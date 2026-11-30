@@ -29,6 +29,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			res.status(404).json({ error: 'Link not found' });
 			return;
 		}
+		// A wrong title typed in a library cast would otherwise come back on every recast
+		await db.forgetUserMappedIMDbId(hash, imdbId);
 		res.status(200).json({ message: 'Link deleted successfully' });
 	} catch (error) {
 		handleApiError(error, res, `Failed to delete link for ${imdbId}, ${error}`);

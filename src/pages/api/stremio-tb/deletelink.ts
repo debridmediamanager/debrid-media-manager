@@ -49,6 +49,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			});
 			return;
 		}
+		// A wrong title typed in a library cast would otherwise come back on every recast
+		await db.forgetUserMappedIMDbId(hash, imdbId);
 
 		res.status(200).json({
 			status: 'success',

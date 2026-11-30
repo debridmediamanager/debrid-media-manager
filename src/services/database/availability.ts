@@ -169,6 +169,20 @@ export class AvailabilityService extends DatabaseClient {
 	}
 
 	/**
+	 * Drops the title a member typed for a hash when a cast filed under it is removed, so the
+	 * next library cast asks again instead of reusing a wrong pick for good. Only the
+	 * `user_mapped` placeholder `saveIMDBIdMapping` creates goes, and only while it still names
+	 * the removed cast's title: a release Real-Debrid reported cached keeps its page.
+	 */
+	public async forgetUserMappedIMDbId(hash: string, castImdbId: string): Promise<boolean> {
+		const imdbId = castImdbId.split(':')[0];
+		const { count } = await this.prisma.available.deleteMany({
+			where: { hash, imdbId, status: 'user_mapped' },
+		});
+		return count > 0;
+	}
+
+	/**
 	 * Records a torrent as cached on Real-Debrid, with its files.
 	 *
 	 * Both names are cut to their `varchar(191)` columns here rather than left to

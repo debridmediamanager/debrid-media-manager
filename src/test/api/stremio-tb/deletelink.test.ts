@@ -6,6 +6,7 @@ const mockHelpers = vi.hoisted(() => ({
 
 const mockDb = vi.hoisted(() => ({
 	deleteTorBoxCastedLink: vi.fn(),
+	forgetUserMappedIMDbId: vi.fn(),
 }));
 
 vi.mock('@/utils/torboxCastApiHelpers', () => mockHelpers);
@@ -117,6 +118,47 @@ describe('API /api/stremio-tb/deletelink', () => {
 			status: 'success',
 			message: 'Link deleted successfully',
 		});
+	});
+
+	// Regression (support thread 1575408491429105766): a member who picked the wrong title
+	// when casting a TorBox library item removed the cast in Manage, but every recast from
+	// the library reused the title they had typed, because removal left it filed under the
+	// hash. Removing the cast now forgets that typed title, so the next cast asks again.
+	it('forgets the title typed for the hash when its cast is removed', async () => {
+		mockHelpers.resolveTorBoxUser.mockResolvedValue({ valid: true, userId: 'FDKZ3zXr2rmI' });
+		mockDb.deleteTorBoxCastedLink.mockResolvedValue(true);
+		const req = createMockRequest({
+			method: 'DELETE',
+			body: {
+				apiKey: 'valid-key',
+				imdbId: 'tt14227972',
+				hash: '4e22e7336a16240f46f9913fd4eaeac0185a9384',
+			},
+		});
+		const res = createMockResponse();
+
+		await handler(req, res);
+
+		expect(res._getStatusCode()).toBe(200);
+		expect(mockDb.forgetUserMappedIMDbId).toHaveBeenCalledWith(
+			'4e22e7336a16240f46f9913fd4eaeac0185a9384',
+			'tt14227972'
+		);
+	});
+
+	it('leaves the typed title alone when no cast was removed', async () => {
+		mockHelpers.resolveTorBoxUser.mockResolvedValue({ valid: true, userId: 'tb-user-456' });
+		mockDb.deleteTorBoxCastedLink.mockResolvedValue(false);
+		const req = createMockRequest({
+			method: 'DELETE',
+			body: { apiKey: 'valid-key', imdbId: 'tt123', hash: 'abc' },
+		});
+		const res = createMockResponse();
+
+		await handler(req, res);
+
+		expect(res._getStatusCode()).toBe(404);
+		expect(mockDb.forgetUserMappedIMDbId).not.toHaveBeenCalled();
 	});
 
 	it('returns 500 on error', async () => {

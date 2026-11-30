@@ -26,6 +26,7 @@ vi.mock('@/utils/castApiHelpers', () => ({
 vi.mock('@/services/repository', () => ({
 	repository: {
 		deleteCastedLink: mockDeleteCastedLink,
+		forgetUserMappedIMDbId: vi.fn(),
 	},
 }));
 

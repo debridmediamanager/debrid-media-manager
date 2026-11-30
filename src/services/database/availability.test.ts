@@ -309,6 +309,22 @@ describe('AvailabilityService', () => {
 		expect(create.imdbId).toBe('tt0119099');
 	});
 
+	it('forgets only a typed title, and only the one the removed cast was filed under', async () => {
+		deleteManyRowMock.mockResolvedValue({ count: 1 });
+		const forgot = await service.forgetUserMappedIMDbId(
+			'4e22e7336a16240f46f9913fd4eaeac0185a9384',
+			'tt4791426:1:6'
+		);
+		expect(forgot).toBe(true);
+		expect(deleteManyRowMock).toHaveBeenCalledWith({
+			where: {
+				hash: '4e22e7336a16240f46f9913fd4eaeac0185a9384',
+				imdbId: 'tt4791426',
+				status: 'user_mapped',
+			},
+		});
+	});
+
 	it('never moves an existing row to a title typed in a cast', async () => {
 		upsertMock.mockResolvedValue({});
 		await service.saveIMDBIdMapping('a'.repeat(40), 'tt0068646');

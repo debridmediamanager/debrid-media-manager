@@ -637,6 +637,18 @@ export class Repository {
 		return this.availabilityService.saveIMDBIdMapping(hash, imdbId);
 	}
 
+	/**
+	 * Forgets a typed title once a cast under it is removed; see
+	 * `AvailabilityService.forgetUserMappedIMDbId`. Never fails the removal it follows.
+	 */
+	public async forgetUserMappedIMDbId(hash: string, castImdbId: string): Promise<void> {
+		try {
+			await this.availabilityService.forgetUserMappedIMDbId(hash, castImdbId);
+		} catch (error) {
+			console.error('Failed to forget the typed title of a removed cast:', error);
+		}
+	}
+
 	public async upsertAvailability(data: AvailabilityUpsert) {
 		if (await isHashBlocked(data.hash)) return;
 		return this.availabilityService.upsertAvailability(data);
