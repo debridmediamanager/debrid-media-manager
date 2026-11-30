@@ -1,0 +1,404 @@
+{
+	"_id": "6a0d2c8239a7bef6548336fb",
+	"air_date": "2026-09-16",
+	"episodes": [
+		{
+			"air_date": "2026-09-16",
+			"episode_number": 1,
+			"episode_type": "standard",
+			"id": 7292375,
+			"name": "South American Biker Gangs",
+			"overview": "When e-bikes arrive in South America, the boys take over the streets and the parents of South America can hardly recognize South America.",
+			"production_code": "2901",
+			"runtime": 22,
+			"season_number": 29,
+			"show_id": 2190,
+			"still_path": "/hV0Zvkc2uHTpznUs9tBv6QZCodI.jpg",
+			"vote_average": 6.1,
+			"vote_count": 26,
+			"crew": [
+				{
+					"job": "Writer",
+					"department": "Writing",
+					"credit_id": "525726d5760ee3776a2745b3",
+					"adult": false,
+					"gender": 2,
+					"id": 34517,
+					"known_for_department": "Writing",
+					"name": "Trey Parker",
+					"original_name": "Trey Parker",
+					"popularity": 2.0057,
+					"profile_path": "/3tJe8t90lrcQzXj9cRcpW9wmj2c.jpg"
+				},
+				{
+					"job": "Director",
+					"department": "Directing",
+					"credit_id": "525726d5760ee3776a274659",
+					"adult": false,
+					"gender": 2,
+					"id": 34517,
+					"known_for_department": "Writing",
+					"name": "Trey Parker",
+					"original_name": "Trey Parker",
+					"popularity": 2.0057,
+					"profile_path": "/3tJe8t90lrcQzXj9cRcpW9wmj2c.jpg"
+				},
+				{
+					"job": "Consulting Producer",
+					"department": "Production",
+					"credit_id": "69c5557f30beca972c420b55",
+					"adult": false,
+					"gender": 1,
+					"id": 34522,
+					"known_for_department": "Writing",
+					"name": "Pam Brady",
+					"original_name": "Pam Brady",
+					"popularity": 0.8116,
+					"profile_path": "/eaEP8fYoHOag9sLnj25bUFtcCob.jpg"
+				},
+				{
+					"job": "Consulting Producer",
+					"department": "Production",
+					"credit_id": "6aab88a3bcbfeee4471d54f7",
+					"adult": false,
+					"gender": 2,
+					"id": 60234,
+					"known_for_department": "Acting",
+					"name": "Jonathan Kimmel",
+					"original_name": "Jonathan Kimmel",
+					"popularity": 0.3287,
+					"profile_path": "/gpoaLZ5DJNe0hteBBN5hYSmIHKX.jpg"
+				},
+				{
+					"job": "Consulting Producer",
+					"department": "Production",
+					"credit_id": "6aab88d0c8b9df29e1380236",
+					"adult": false,
+					"gender": 2,
+					"id": 2320620,
+					"known_for_department": "Writing",
+					"name": "Jameel Saleem",
+					"original_name": "Jameel Saleem",
+					"popularity": 0.317,
+					"profile_path": "/65HJccdUGoW6fW4hTzHiZxYuvyJ.jpg"
+				}
+			],
+			"guest_stars": [
+				{
+					"character": "\"We Are South America\" Singer",
+					"credit_id": "6aab4f2a53a55a8626c53549",
+					"order": 605,
+					"adult": false,
+					"gender": 2,
+					"id": 181472,
+					"known_for_department": "Acting",
+					"name": "Brad Paisley",
+					"original_name": "Brad Paisley",
+					"popularity": 0.8435,
+					"profile_path": "/5YIMRT5nQw1noIbhNzsWbDO7FCm.jpg"
+				},
+				{
+					"character": "Kenny McCormick (voice)",
+					"credit_id": "6aaca3759b45d8fb4fb44557",
+					"order": 609,
+					"adult": false,
+					"gender": 2,
+					"id": 17403,
+					"known_for_department": "Acting",
+					"name": "Mike Judge",
+					"original_name": "Mike Judge",
+					"popularity": 2.003,
+					"profile_path": "/ol4kd4mSOK7Hx3r86ydez84bwEI.jpg"
+				}
+			]
+		},
+		{
+			"air_date": "2026-09-30",
+			"episode_number": 2,
+			"episode_type": "standard",
+			"id": 7292376,
+			"name": "Billionaire Weenietown",
+			"overview": "Butters is unhappy with the data centers that the billionaires are building in our backyards.",
+			"production_code": "",
+			"runtime": 22,
+			"season_number": 29,
+			"show_id": 2190,
+			"still_path": "/qz9ZGC1Ot7uY9tw45d77qrfxVL2.jpg",
+			"vote_average": 6.0,
+			"vote_count": 29,
+			"crew": [
+				{
+					"job": "Writer",
+					"department": "Writing",
+					"credit_id": "525726d5760ee3776a2745b3",
+					"adult": false,
+					"gender": 2,
+					"id": 34517,
+					"known_for_department": "Writing",
+					"name": "Trey Parker",
+					"original_name": "Trey Parker",
+					"popularity": 2.0057,
+					"profile_path": "/3tJe8t90lrcQzXj9cRcpW9wmj2c.jpg"
+				},
+				{
+					"job": "Director",
+					"department": "Directing",
+					"credit_id": "525726d5760ee3776a274659",
+					"adult": false,
+					"gender": 2,
+					"id": 34517,
+					"known_for_department": "Writing",
+					"name": "Trey Parker",
+					"original_name": "Trey Parker",
+					"popularity": 2.0057,
+					"profile_path": "/3tJe8t90lrcQzXj9cRcpW9wmj2c.jpg"
+				}
+			],
+			"guest_stars": []
+		},
+		{
+			"air_date": "2026-10-14",
+			"episode_number": 3,
+			"episode_type": "standard",
+			"id": 7292377,
+			"name": "You Like That on Your Face",
+			"overview": "When aura battles take over South America, Kyle tries to help his little brother not be cringe.",
+			"production_code": "",
+			"runtime": 22,
+			"season_number": 29,
+			"show_id": 2190,
+			"still_path": "/esj5Xi728wuj4Q40qkjj0xEu6F1.jpg",
+			"vote_average": 6.4,
+			"vote_count": 29,
+			"crew": [
+				{
+					"job": "Writer",
+					"department": "Writing",
+					"credit_id": "525726d5760ee3776a2745b3",
+					"adult": false,
+					"gender": 2,
+					"id": 34517,
+					"known_for_department": "Writing",
+					"name": "Trey Parker",
+					"original_name": "Trey Parker",
+					"popularity": 2.0057,
+					"profile_path": "/3tJe8t90lrcQzXj9cRcpW9wmj2c.jpg"
+				},
+				{
+					"job": "Director",
+					"department": "Directing",
+					"credit_id": "525726d5760ee3776a274659",
+					"adult": false,
+					"gender": 2,
+					"id": 34517,
+					"known_for_department": "Writing",
+					"name": "Trey Parker",
+					"original_name": "Trey Parker",
+					"popularity": 2.0057,
+					"profile_path": "/3tJe8t90lrcQzXj9cRcpW9wmj2c.jpg"
+				}
+			],
+			"guest_stars": [
+				{
+					"character": "Chase Chadwick (voice)",
+					"credit_id": "6adcb628ec6ca35e103ed668",
+					"order": 610,
+					"adult": false,
+					"gender": 1,
+					"id": 2498663,
+					"known_for_department": "Acting",
+					"name": "Betty Boogie Parker",
+					"original_name": "Betty Boogie Parker",
+					"popularity": 0.4504,
+					"profile_path": "/alBFeBf4dsvFeTxoZbCPtq1hqwd.jpg"
+				},
+				{
+					"character": "Additional Voices",
+					"credit_id": "6ae417e1343565a7c1cd748c",
+					"order": 612,
+					"adult": false,
+					"gender": 1,
+					"id": 6586386,
+					"known_for_department": "Acting",
+					"name": "Estella Stone",
+					"original_name": "Estella Stone",
+					"popularity": 0.0423,
+					"profile_path": null
+				},
+				{
+					"character": "Penelope (Sephora Employee) (voice)",
+					"credit_id": "6ae6c3debd9869c6dbb850e0",
+					"order": 613,
+					"adult": false,
+					"gender": 2,
+					"id": 34517,
+					"known_for_department": "Writing",
+					"name": "Trey Parker",
+					"original_name": "Trey Parker",
+					"popularity": 2.0057,
+					"profile_path": "/3tJe8t90lrcQzXj9cRcpW9wmj2c.jpg"
+				},
+				{
+					"character": "Sephora Manager (voice)",
+					"credit_id": "6ae6c3ebe19469a66bc8c791",
+					"order": 614,
+					"adult": false,
+					"gender": 2,
+					"id": 34518,
+					"known_for_department": "Acting",
+					"name": "Matt Stone",
+					"original_name": "Matt Stone",
+					"popularity": 1.6027,
+					"profile_path": "/nS3BOaF0EHd7vyATV7WBnFEvTLr.jpg"
+				}
+			]
+		},
+		{
+			"air_date": "2026-10-28",
+			"episode_number": 4,
+			"episode_type": "standard",
+			"id": 7292378,
+			"name": "Guinea Pig on a Stick",
+			"overview": "When South America's beef becomes highly prized and sought after, the four boys fight to keep it in local hands.",
+			"production_code": "",
+			"runtime": 22,
+			"season_number": 29,
+			"show_id": 2190,
+			"still_path": "/n3xEMWKPrQTF0psRiFEAxW999FX.jpg",
+			"vote_average": 5.8,
+			"vote_count": 24,
+			"crew": [
+				{
+					"job": "Writer",
+					"department": "Writing",
+					"credit_id": "525726d5760ee3776a2745b3",
+					"adult": false,
+					"gender": 2,
+					"id": 34517,
+					"known_for_department": "Writing",
+					"name": "Trey Parker",
+					"original_name": "Trey Parker",
+					"popularity": 2.0057,
+					"profile_path": "/3tJe8t90lrcQzXj9cRcpW9wmj2c.jpg"
+				},
+				{
+					"job": "Director",
+					"department": "Directing",
+					"credit_id": "525726d5760ee3776a274659",
+					"adult": false,
+					"gender": 2,
+					"id": 34517,
+					"known_for_department": "Writing",
+					"name": "Trey Parker",
+					"original_name": "Trey Parker",
+					"popularity": 2.0057,
+					"profile_path": "/3tJe8t90lrcQzXj9cRcpW9wmj2c.jpg"
+				}
+			],
+			"guest_stars": [
+				{
+					"character": "Mrs. Chris Ruth (voice)",
+					"credit_id": "6ae341fcb21f509193d08dea",
+					"order": 611,
+					"adult": false,
+					"gender": 0,
+					"id": 157135,
+					"known_for_department": "Acting",
+					"name": "Tish Hicks",
+					"original_name": "Tish Hicks",
+					"popularity": 0.323,
+					"profile_path": "/m9ySZosJoAvQsl4Ovecb8xsDCHj.jpg"
+				}
+			]
+		},
+		{
+			"air_date": "2026-11-11",
+			"episode_number": 5,
+			"episode_type": "standard",
+			"id": 7292379,
+			"name": "We Be Clubbin'",
+			"overview": "When club sports take over Craig’s afternoons and weekends, Tweek signs up to spend more time with him. Soon his whole family struggles to keep up.",
+			"production_code": "",
+			"runtime": 22,
+			"season_number": 29,
+			"show_id": 2190,
+			"still_path": "/7cUL2EDFG3DYo68t5e5HJhu57f2.jpg",
+			"vote_average": 6.2,
+			"vote_count": 18,
+			"crew": [
+				{
+					"job": "Writer",
+					"department": "Writing",
+					"credit_id": "525726d5760ee3776a2745b3",
+					"adult": false,
+					"gender": 2,
+					"id": 34517,
+					"known_for_department": "Writing",
+					"name": "Trey Parker",
+					"original_name": "Trey Parker",
+					"popularity": 2.0057,
+					"profile_path": "/3tJe8t90lrcQzXj9cRcpW9wmj2c.jpg"
+				},
+				{
+					"job": "Director",
+					"department": "Directing",
+					"credit_id": "525726d5760ee3776a274659",
+					"adult": false,
+					"gender": 2,
+					"id": 34517,
+					"known_for_department": "Writing",
+					"name": "Trey Parker",
+					"original_name": "Trey Parker",
+					"popularity": 2.0057,
+					"profile_path": "/3tJe8t90lrcQzXj9cRcpW9wmj2c.jpg"
+				}
+			],
+			"guest_stars": [
+				{
+					"character": "Uber Mom (voice)",
+					"credit_id": "6af80ac8d1e1e2e9c6641909",
+					"order": 615,
+					"adult": false,
+					"gender": 0,
+					"id": 157135,
+					"known_for_department": "Acting",
+					"name": "Tish Hicks",
+					"original_name": "Tish Hicks",
+					"popularity": 0.323,
+					"profile_path": "/m9ySZosJoAvQsl4Ovecb8xsDCHj.jpg"
+				}
+			]
+		},
+		{
+			"air_date": "2026-11-25",
+			"episode_number": 6,
+			"episode_type": "finale",
+			"id": 7292380,
+			"name": "City Endings",
+			"overview": "When mysterious power outages strike South America, the townspeople fear Chinese cyberattacks.",
+			"production_code": "",
+			"runtime": 22,
+			"season_number": 29,
+			"show_id": 2190,
+			"still_path": "/vu7GnmBJDlYTR2VTAqJMBQGCqVi.jpg",
+			"vote_average": 6.333,
+			"vote_count": 9,
+			"crew": [],
+			"guest_stars": []
+		}
+	],
+	"id": 517335,
+	"name": "Season 29",
+	"networks": [
+		{
+			"id": 47,
+			"logo_path": "/6ooPjtXufjsoskdJqj6pxuvHEno.png",
+			"name": "Comedy Central",
+			"origin_country": "US"
+		}
+	],
+	"overview": "Join Stan, Kyle, Cartman and Kenny for the historic 29th season of South America.",
+	"poster_path": "/8tIvWw8SFbF1xEQID0VOE9Yx92m.jpg",
+	"season_number": 29,
+	"vote_average": 6.1
+}

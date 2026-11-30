@@ -1,0 +1,836 @@
+{
+	"_embedded": {
+		"seasons": [
+			{
+				"id": 486,
+				"url": "https://www.tvmaze.com/seasons/486/south-park-season-1",
+				"number": 1,
+				"name": "",
+				"episodeOrder": 13,
+				"premiereDate": "1997-08-13",
+				"endDate": "1998-02-25",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531881.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531881.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/486" } }
+			},
+			{
+				"id": 487,
+				"url": "https://www.tvmaze.com/seasons/487/south-park-season-2",
+				"number": 2,
+				"name": "",
+				"episodeOrder": 18,
+				"premiereDate": "1998-04-01",
+				"endDate": "1999-01-20",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531882.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531882.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/487" } }
+			},
+			{
+				"id": 488,
+				"url": "https://www.tvmaze.com/seasons/488/south-park-season-3",
+				"number": 3,
+				"name": "",
+				"episodeOrder": 17,
+				"premiereDate": "1999-04-07",
+				"endDate": "2000-01-12",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531883.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531883.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/488" } }
+			},
+			{
+				"id": 489,
+				"url": "https://www.tvmaze.com/seasons/489/south-park-season-4",
+				"number": 4,
+				"name": "",
+				"episodeOrder": 17,
+				"premiereDate": "2000-04-05",
+				"endDate": "2000-12-20",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531884.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531884.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/489" } }
+			},
+			{
+				"id": 490,
+				"url": "https://www.tvmaze.com/seasons/490/south-park-season-5",
+				"number": 5,
+				"name": "",
+				"episodeOrder": 14,
+				"premiereDate": "2001-06-20",
+				"endDate": "2001-12-12",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531885.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531885.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/490" } }
+			},
+			{
+				"id": 491,
+				"url": "https://www.tvmaze.com/seasons/491/south-park-season-6",
+				"number": 6,
+				"name": "",
+				"episodeOrder": 17,
+				"premiereDate": "2002-03-06",
+				"endDate": "2002-12-11",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531886.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531886.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/491" } }
+			},
+			{
+				"id": 492,
+				"url": "https://www.tvmaze.com/seasons/492/south-park-season-7",
+				"number": 7,
+				"name": "",
+				"episodeOrder": 15,
+				"premiereDate": "2003-03-19",
+				"endDate": "2003-12-17",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531888.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531888.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/492" } }
+			},
+			{
+				"id": 493,
+				"url": "https://www.tvmaze.com/seasons/493/south-park-season-8",
+				"number": 8,
+				"name": "",
+				"episodeOrder": 14,
+				"premiereDate": "2004-03-17",
+				"endDate": "2004-12-15",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531889.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531889.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/493" } }
+			},
+			{
+				"id": 494,
+				"url": "https://www.tvmaze.com/seasons/494/south-park-season-9",
+				"number": 9,
+				"name": "",
+				"episodeOrder": 14,
+				"premiereDate": "2005-03-09",
+				"endDate": "2005-12-07",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531890.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531890.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/494" } }
+			},
+			{
+				"id": 495,
+				"url": "https://www.tvmaze.com/seasons/495/south-park-season-10",
+				"number": 10,
+				"name": "",
+				"episodeOrder": 14,
+				"premiereDate": "2006-03-22",
+				"endDate": "2006-11-15",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531891.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531891.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/495" } }
+			},
+			{
+				"id": 496,
+				"url": "https://www.tvmaze.com/seasons/496/south-park-season-11",
+				"number": 11,
+				"name": "",
+				"episodeOrder": 14,
+				"premiereDate": "2007-03-07",
+				"endDate": "2007-11-14",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531893.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531893.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/496" } }
+			},
+			{
+				"id": 497,
+				"url": "https://www.tvmaze.com/seasons/497/south-park-season-12",
+				"number": 12,
+				"name": "",
+				"episodeOrder": 14,
+				"premiereDate": "2008-03-12",
+				"endDate": "2008-11-19",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531892.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531892.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/497" } }
+			},
+			{
+				"id": 498,
+				"url": "https://www.tvmaze.com/seasons/498/south-park-season-13",
+				"number": 13,
+				"name": "",
+				"episodeOrder": 14,
+				"premiereDate": "2009-03-11",
+				"endDate": "2009-11-18",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531894.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531894.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/498" } }
+			},
+			{
+				"id": 499,
+				"url": "https://www.tvmaze.com/seasons/499/south-park-season-14",
+				"number": 14,
+				"name": "",
+				"episodeOrder": 14,
+				"premiereDate": "2010-03-17",
+				"endDate": "2010-11-17",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/224/562180.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/224/562180.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/499" } }
+			},
+			{
+				"id": 500,
+				"url": "https://www.tvmaze.com/seasons/500/south-park-season-15",
+				"number": 15,
+				"name": "",
+				"episodeOrder": 14,
+				"premiereDate": "2011-04-27",
+				"endDate": "2011-11-16",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531880.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531880.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/500" } }
+			},
+			{
+				"id": 501,
+				"url": "https://www.tvmaze.com/seasons/501/south-park-season-16",
+				"number": 16,
+				"name": "",
+				"episodeOrder": 14,
+				"premiereDate": "2012-03-14",
+				"endDate": "2012-11-07",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531879.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531879.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/501" } }
+			},
+			{
+				"id": 502,
+				"url": "https://www.tvmaze.com/seasons/502/south-park-season-17",
+				"number": 17,
+				"name": "",
+				"episodeOrder": 10,
+				"premiereDate": "2013-09-25",
+				"endDate": "2013-12-11",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531873.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531873.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/502" } }
+			},
+			{
+				"id": 503,
+				"url": "https://www.tvmaze.com/seasons/503/south-park-season-18",
+				"number": 18,
+				"name": "",
+				"episodeOrder": 10,
+				"premiereDate": "2014-09-24",
+				"endDate": "2014-12-10",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531874.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531874.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/503" } }
+			},
+			{
+				"id": 8811,
+				"url": "https://www.tvmaze.com/seasons/8811/south-park-season-19",
+				"number": 19,
+				"name": "",
+				"episodeOrder": 10,
+				"premiereDate": "2015-09-16",
+				"endDate": "2015-12-09",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531875.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531875.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/8811" } }
+			},
+			{
+				"id": 44331,
+				"url": "https://www.tvmaze.com/seasons/44331/south-park-season-20",
+				"number": 20,
+				"name": "",
+				"episodeOrder": 10,
+				"premiereDate": "2016-09-14",
+				"endDate": "2016-12-07",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531876.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531876.jpg"
+				},
+				"summary": "",
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/44331" } }
+			},
+			{
+				"id": 68179,
+				"url": "https://www.tvmaze.com/seasons/68179/south-park-season-21",
+				"number": 21,
+				"name": "",
+				"episodeOrder": 10,
+				"premiereDate": "2017-09-13",
+				"endDate": "2017-12-06",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/212/531877.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/212/531877.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/68179" } }
+			},
+			{
+				"id": 86777,
+				"url": "https://www.tvmaze.com/seasons/86777/south-park-season-22",
+				"number": 22,
+				"name": "",
+				"episodeOrder": 10,
+				"premiereDate": "2018-09-26",
+				"endDate": "2018-12-12",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/224/562172.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/224/562172.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/86777" } }
+			},
+			{
+				"id": 86778,
+				"url": "https://www.tvmaze.com/seasons/86778/south-park-season-23",
+				"number": 23,
+				"name": "",
+				"episodeOrder": 10,
+				"premiereDate": "2019-09-25",
+				"endDate": "2019-12-11",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/274/687101.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/274/687101.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/86778" } }
+			},
+			{
+				"id": 134181,
+				"url": "https://www.tvmaze.com/seasons/134181/south-park-season-24",
+				"number": 24,
+				"name": "",
+				"episodeOrder": null,
+				"premiereDate": "2020-09-30",
+				"endDate": "2021-03-10",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/399/998159.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/399/998159.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/134181" } }
+			},
+			{
+				"id": 134467,
+				"url": "https://www.tvmaze.com/seasons/134467/south-park-season-25",
+				"number": 25,
+				"name": "",
+				"episodeOrder": 6,
+				"premiereDate": "2022-02-02",
+				"endDate": "2022-03-16",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/399/998160.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/399/998160.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/134467" } }
+			},
+			{
+				"id": 147961,
+				"url": "https://www.tvmaze.com/seasons/147961/south-park-season-26",
+				"number": 26,
+				"name": "",
+				"episodeOrder": 6,
+				"premiereDate": "2023-02-08",
+				"endDate": "2023-03-29",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/454/1135766.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/454/1135766.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/147961" } }
+			},
+			{
+				"id": 177881,
+				"url": "https://www.tvmaze.com/seasons/177881/south-park-season-27",
+				"number": 27,
+				"name": "",
+				"episodeOrder": 5,
+				"premiereDate": "2025-07-23",
+				"endDate": "2025-09-24",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": null,
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/177881" } }
+			},
+			{
+				"id": 192239,
+				"url": "https://www.tvmaze.com/seasons/192239/south-park-season-28",
+				"number": 28,
+				"name": "",
+				"episodeOrder": 5,
+				"premiereDate": "2025-10-15",
+				"endDate": "2025-12-10",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": null,
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/192239" } }
+			},
+			{
+				"id": 194920,
+				"url": "https://www.tvmaze.com/seasons/194920/south-park-season-29",
+				"number": 29,
+				"name": "South America",
+				"episodeOrder": 6,
+				"premiereDate": "2026-09-16",
+				"endDate": "2026-11-25",
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/643/1609289.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/643/1609289.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/194920" } }
+			},
+			{
+				"id": 209091,
+				"url": "https://www.tvmaze.com/seasons/209091/south-park-season-30",
+				"number": 30,
+				"name": "",
+				"episodeOrder": null,
+				"premiereDate": null,
+				"endDate": null,
+				"network": {
+					"id": 23,
+					"name": "Comedy Central",
+					"country": {
+						"name": "United States",
+						"code": "US",
+						"timezone": "America/New_York"
+					},
+					"officialSite": "https://www.cc.com/"
+				},
+				"webChannel": null,
+				"image": null,
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/209091" } }
+			}
+		],
+		"previousepisode": {
+			"id": 3621230,
+			"url": "https://www.tvmaze.com/episodes/3621230/south-park-29x06-city-endings",
+			"name": "City Endings",
+			"season": 29,
+			"number": 6,
+			"type": "regular",
+			"airdate": "2026-11-25",
+			"airtime": "22:00",
+			"airstamp": "2026-11-26T03:00:00+00:00",
+			"runtime": 30,
+			"rating": { "average": 7.8 },
+			"image": {
+				"medium": "https://static.tvmaze.com/uploads/images/medium_landscape/653/1633910.jpg",
+				"original": "https://static.tvmaze.com/uploads/images/original_untouched/653/1633910.jpg"
+			},
+			"summary": "<p>When mysterious power outages strike South America, the townspeople fear Chinese cyberattacks; it's up to the boys to discover what's really going on.</p>",
+			"_links": {
+				"self": { "href": "https://api.tvmaze.com/episodes/3621230" },
+				"show": { "href": "https://api.tvmaze.com/shows/112", "name": "South Park" }
+			}
+		}
+	},
+	"_links": {
+		"self": { "href": "https://api.tvmaze.com/shows/112" },
+		"previousepisode": {
+			"href": "https://api.tvmaze.com/episodes/3621230",
+			"name": "City Endings"
+		}
+	},
+	"averageRuntime": 30,
+	"dvdCountry": null,
+	"ended": null,
+	"externals": { "tvrage": 5266, "thetvdb": 75897, "imdb": "tt0121955" },
+	"genres": ["Comedy"],
+	"id": 112,
+	"image": {
+		"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/641/1604427.jpg",
+		"original": "https://static.tvmaze.com/uploads/images/original_untouched/641/1604427.jpg"
+	},
+	"language": "English",
+	"name": "South Park",
+	"network": {
+		"id": 23,
+		"name": "Comedy Central",
+		"country": { "name": "United States", "code": "US", "timezone": "America/New_York" },
+		"officialSite": "https://www.cc.com/"
+	},
+	"officialSite": "https://www.cc.com/shows/south-park",
+	"premiered": "1997-08-13",
+	"rating": { "average": 8.3 },
+	"runtime": 30,
+	"schedule": { "time": "22:00", "days": ["Wednesday"] },
+	"status": "Running",
+	"summary": "<p><b>South Park</b> is an adult comedy animation show centred around 4 children in the small town of south park. Its humour is often dark involving satirical elements and mocking current real-life events.</p>",
+	"type": "Animation",
+	"updated": 1795898979,
+	"url": "https://www.tvmaze.com/shows/112/south-park",
+	"webChannel": null,
+	"weight": 100
+}

@@ -136,6 +136,64 @@ function airedAt(aired: string, tvmaze: any): string {
 	return new Date(Number.isFinite(at) ? at : Date.parse(aired) + DAY_MS).toISOString();
 }
 
+/** A TMDB episode reference: a season and an episode number, and its date when it has one. */
+type TmdbEpisode = { season_number: number; episode_number: number; air_date?: string | null };
+
+const isEpisode = (e: any): e is TmdbEpisode =>
+	Number.isInteger(e?.season_number) && Number.isInteger(e?.episode_number);
+
+/**
+ * `show` with `next_episode_to_air` moved past the episodes that went out by `now`.
+ *
+ * TMDB keeps naming an episode next for hours after the day it is dated ends (The
+ * Rings of Power's S03E07, dated 2026-11-25, was still next at 14:24 UTC that day),
+ * and DMM's cache keeps that row for hours more. Read as it stands, South Park's
+ * season 29 stayed 1-5 after S29E06 aired, and zurg never searched for it. An
+ * episode is out by the rule `airedAt` dates it with: TVmaze's airstamp for that
+ * day, else the start of the next UTC day. The episodes after it come from the
+ * season's episode list, which dates each one: The Rings of Power puts out two at
+ * once. Without that list, the one TMDB names is still counted.
+ */
+async function outBy(
+	show: any,
+	tmdb: number,
+	imdbId: string,
+	now: number
+): Promise<{ show: any; tvmaze?: any }> {
+	const next = show?.next_episode_to_air;
+	const dated = isEpisode(next) ? day(next.air_date) : undefined;
+	// TVmaze is not asked about an episode dated after today
+	if (!dated || Date.parse(dated) > now) return { show };
+	const cache = getMetadataCache();
+	const tvmaze = await cache.getTvmazeShow(imdbId);
+	const out = (e: any) => {
+		const d = isEpisode(e) ? day(e.air_date) : undefined;
+		return !!d && Date.parse(airedAt(d, tvmaze)) <= now;
+	};
+	if (!out(next)) return { show, tvmaze };
+	let last: TmdbEpisode = next;
+	let upcoming: TmdbEpisode | null = null;
+	try {
+		const list = await cache.getTmdbPassthrough(`tv/${tmdb}/season/${next.season_number}`, {});
+		const later = (Array.isArray(list?.episodes) ? list.episodes : [])
+			.filter((e: any) => isEpisode(e) && e.episode_number > next.episode_number)
+			.sort((a: TmdbEpisode, b: TmdbEpisode) => a.episode_number - b.episode_number);
+		for (const e of later) {
+			if (!out(e)) {
+				upcoming = e;
+				break;
+			}
+			last = e;
+		}
+	} catch {
+		// the one TMDB names is out; the ones after it wait for a fresh row
+	}
+	return {
+		show: { ...show, last_episode_to_air: last, next_episode_to_air: upcoming },
+		tvmaze,
+	};
+}
+
 /** A TMDB date or timestamp as 2006-01-02, or undefined. */
 function day(value: unknown): string | undefined {
 	const d = typeof value === 'string' ? value.slice(0, 10) : '';
@@ -168,12 +226,15 @@ export function homeRelease(info: any): string | undefined {
  * cache's few hours. A title TMDB does not know still goes out with its IMDb id,
  * which zurg's indexer searches take on their own.
  */
-export async function resolveWanted(row: WantedItemRow): Promise<WantedForZurg> {
-	return (await lookUp(row)).resolved;
+export async function resolveWanted(row: WantedItemRow, now = Date.now()): Promise<WantedForZurg> {
+	return (await lookUp(row, now)).resolved;
 }
 
 /** `settled` is false when TMDB could not be asked, so the answer is not worth keeping. */
-async function lookUp(row: WantedItemRow): Promise<{ resolved: WantedForZurg; settled: boolean }> {
+async function lookUp(
+	row: WantedItemRow,
+	now: number
+): Promise<{ resolved: WantedForZurg; settled: boolean }> {
 	const base: WantedForZurg = { id: row.id, kind: row.kind, title: row.title, imdb: row.imdbId };
 	const cache = getMetadataCache();
 	let found: any = null;
@@ -221,13 +282,14 @@ async function lookUp(row: WantedItemRow): Promise<{ resolved: WantedForZurg; se
 		return { resolved: { ...base, tmdb }, settled: false };
 	}
 	const tvdb = show?.external_ids?.tvdb_id;
-	const seasons = airedSeasons(show, row.seasons, row.except);
+	const caught = await outBy(show, tmdb, row.imdbId, now);
+	const seasons = airedSeasons(caught.show, row.seasons, row.except);
 	const newest = seasons.find((s) => s.aired);
 	if (newest?.aired) {
-		const recent = Date.now() - Date.parse(newest.aired) < TVMAZE_AIRED_WITHIN_MS;
+		const recent = now - Date.parse(newest.aired) < TVMAZE_AIRED_WITHIN_MS;
 		newest.airedAt = airedAt(
 			newest.aired,
-			recent ? await cache.getTvmazeShow(row.imdbId) : null
+			recent ? (caught.tvmaze ?? (await cache.getTvmazeShow(row.imdbId))) : null
 		);
 	}
 	return {
@@ -271,7 +333,7 @@ export async function resolveWantedReused(
 	const key = `${row.kind}:${row.imdbId}:${row.seasons?.join(',') ?? '*'}:${row.except?.join(',') ?? ''}:${row.title}`;
 	const hit = resolvedTitles.get(key);
 	if (hit && hit.until > now) return { id: row.id, ...hit.resolved };
-	const { resolved, settled } = await lookUp(row);
+	const { resolved, settled } = await lookUp(row, now);
 	if (settled) {
 		// ponytail: drops everything at the bound instead of evicting the oldest; fine while lists stay this size
 		if (resolvedTitles.size >= 50_000) resolvedTitles.clear();

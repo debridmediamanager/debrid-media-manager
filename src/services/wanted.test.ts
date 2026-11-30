@@ -4,9 +4,17 @@ import mala from '@/test/fixtures/metadata/tmdb-movie-1686301-mala-release-dates
 import anAffair from '@/test/fixtures/metadata/tmdb-movie-253822-an-affair-titles.json';
 import lesMiserables from '@/test/fixtures/metadata/tmdb-movie-82695-les-miserables-titles.json';
 import thirdRock from '@/test/fixtures/metadata/tmdb-tv-155-3rd-rock-from-the-sun.json';
+import southParkCached from '@/test/fixtures/metadata/tmdb-tv-2190-south-park-cached-2026-11-12.json';
+import southParkSeason29 from '@/test/fixtures/metadata/tmdb-tv-2190-south-park-season-29.json';
 import dailyShow from '@/test/fixtures/metadata/tmdb-tv-2224-the-daily-show.json';
 import bakeOffAppended from '@/test/fixtures/metadata/tmdb-tv-34549-great-british-bake-off-appended.json';
 import simpsons from '@/test/fixtures/metadata/tmdb-tv-456-the-simpsons.json';
+import loveIslandSeason8 from '@/test/fixtures/metadata/tmdb-tv-79792-love-island-australia-season-8.json';
+import loveIsland from '@/test/fixtures/metadata/tmdb-tv-79792-love-island-australia.json';
+import ringsOfPowerCached from '@/test/fixtures/metadata/tmdb-tv-84773-the-rings-of-power-cached-2026-11-25.json';
+import ringsOfPowerSeason3 from '@/test/fixtures/metadata/tmdb-tv-84773-the-rings-of-power-season-3.json';
+import southParkTvmaze from '@/test/fixtures/metadata/tvmaze-112-south-park.json';
+import loveIslandTvmaze from '@/test/fixtures/metadata/tvmaze-32798-love-island-australia.json';
 import simpsonsTvmaze from '@/test/fixtures/metadata/tvmaze-83-the-simpsons.json';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -23,6 +31,7 @@ const cache = vi.hoisted(() => ({
 	getTmdbTvInfo: vi.fn(),
 	getTmdbMovieInfo: vi.fn(),
 	getTvmazeShow: vi.fn(),
+	getTmdbPassthrough: vi.fn(),
 }));
 vi.mock('@/services/metadataCache', () => ({ getMetadataCache: () => cache }));
 
@@ -175,6 +184,101 @@ describe('airedAt', () => {
 		});
 		expect(seasons[0]).not.toHaveProperty('airedAt');
 		expect(cache.getTvmazeShow).not.toHaveBeenCalled();
+	});
+});
+
+// Discord 1575376700290764830: TMDB keeps naming an episode next for hours after
+// its day ends, and DMM's cache keeps that row for hours more. South Park's season 29
+// stayed 1-5 on Wanted after S29E06 aired at 03:00 UTC on 2026-11-26, so zurg never
+// searched for it; The Rings of Power's S03E07 and E08, out on 2026-11-24, were not
+// asked for either.
+describe('an episode TMDB still names next after it aired', () => {
+	const southPark = row({ imdbId: 'tt0121955', title: 'South Park', seasons: [29] });
+	const ringsOfPower = row({
+		imdbId: 'tt7631058',
+		title: 'The Lord of the Rings: The Rings of Power',
+		seasons: [3],
+	});
+	const season = async (r: ReturnType<typeof row>, at: string) => {
+		const [only] = (await resolveWanted(r, Date.parse(at))).seasons!;
+		return only;
+	};
+	beforeEach(() => {
+		cache.searchTmdbByImdb.mockReset();
+		cache.getTmdbTvInfo.mockReset();
+		cache.getTvmazeShow.mockReset();
+		cache.getTmdbPassthrough.mockReset();
+	});
+
+	it('lists it once TVmaze says it went out, and dates it so zurg searches at once', async () => {
+		cache.searchTmdbByImdb.mockResolvedValue({ tv_results: [{ id: southParkCached.id }] });
+		cache.getTmdbTvInfo.mockResolvedValue(southParkCached);
+		cache.getTvmazeShow.mockResolvedValue(southParkTvmaze);
+		cache.getTmdbPassthrough.mockResolvedValue(southParkSeason29);
+
+		expect(await season(southPark, '2026-11-26T05:04:00Z')).toEqual({
+			season: 29,
+			episodes: [1, 2, 3, 4, 5, 6],
+			aired: '2026-11-25',
+			airedAt: '2026-11-26T03:00:00.000Z',
+		});
+		expect(cache.getTmdbPassthrough).toHaveBeenCalledWith('tv/2190/season/29', {});
+	});
+
+	it('leaves it off until it goes out', async () => {
+		cache.searchTmdbByImdb.mockResolvedValue({ tv_results: [{ id: southParkCached.id }] });
+		cache.getTmdbTvInfo.mockResolvedValue(southParkCached);
+		cache.getTvmazeShow.mockResolvedValue(southParkTvmaze);
+		cache.getTmdbPassthrough.mockResolvedValue(southParkSeason29);
+
+		const before = await season(southPark, '2026-11-26T02:59:00Z');
+		expect(before.episodes).toEqual([1, 2, 3, 4, 5]);
+		expect(before.airing).toBe(true);
+		// a week ahead of its date, TVmaze and the season list are not asked
+		await season(southPark, '2026-11-18T12:00:00Z');
+		expect(cache.getTvmazeShow).toHaveBeenCalledTimes(1);
+		expect(cache.getTmdbPassthrough).not.toHaveBeenCalled();
+	});
+
+	it('lists the episodes that went out with it, which the season list dates', async () => {
+		cache.searchTmdbByImdb.mockResolvedValue({ tv_results: [{ id: ringsOfPowerCached.id }] });
+		cache.getTmdbTvInfo.mockResolvedValue(ringsOfPowerCached);
+		cache.getTvmazeShow.mockResolvedValue(null);
+		cache.getTmdbPassthrough.mockResolvedValue(ringsOfPowerSeason3);
+
+		const caught = await season(ringsOfPower, '2026-11-26T05:04:00Z');
+		expect(caught.episodes).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+		expect(caught.airing).toBeUndefined();
+	});
+
+	// Fresh from TMDB at 21:57 UTC on 2026-11-30, S08E21 was still next, fifteen hours
+	// after it went out in Australia.
+	it('reads a fresh TMDB answer the same way', async () => {
+		cache.searchTmdbByImdb.mockResolvedValue({ tv_results: [{ id: loveIsland.id }] });
+		cache.getTmdbTvInfo.mockResolvedValue(loveIsland);
+		cache.getTvmazeShow.mockResolvedValue(loveIslandTvmaze);
+		cache.getTmdbPassthrough.mockResolvedValue(loveIslandSeason8);
+		const show = row({ imdbId: 'tt8467296', title: 'Love Island Australia', seasons: [8] });
+
+		const caught = await season(show, '2026-11-30T21:57:00Z');
+		expect(caught.episodes.at(-1)).toBe(21);
+		expect(caught).toMatchObject({
+			airing: true,
+			aired: '2026-11-30',
+			airedAt: '2026-11-30T07:00:00.000Z',
+		});
+		expect((await season(show, '2026-11-30T06:59:00Z')).episodes.at(-1)).toBe(20);
+	});
+
+	it('lists at least the one TMDB names when the season list cannot be read', async () => {
+		cache.searchTmdbByImdb.mockResolvedValue({ tv_results: [{ id: ringsOfPowerCached.id }] });
+		cache.getTmdbTvInfo.mockResolvedValue(ringsOfPowerCached);
+		cache.getTvmazeShow.mockResolvedValue(null);
+		cache.getTmdbPassthrough.mockRejectedValue(new Error('TMDB down'));
+
+		const caught = await season(ringsOfPower, '2026-11-26T05:04:00Z');
+		expect(caught.episodes).toEqual([1, 2, 3, 4, 5, 6, 7]);
+		expect(caught).toMatchObject({ airing: true, aired: '2026-11-25' });
 	});
 });
 

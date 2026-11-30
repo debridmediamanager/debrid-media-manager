@@ -1,0 +1,290 @@
+{
+	"_embedded": {
+		"seasons": [
+			{
+				"id": 76938,
+				"url": "https://www.tvmaze.com/seasons/76938/love-island-australia-season-1",
+				"number": 1,
+				"name": "",
+				"episodeOrder": 30,
+				"premiereDate": "2018-05-27",
+				"endDate": "2018-07-05",
+				"network": {
+					"id": 120,
+					"name": "Nine Network",
+					"country": {
+						"name": "Australia",
+						"code": "AU",
+						"timezone": "Australia/Sydney"
+					},
+					"officialSite": null
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/574/1436115.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/574/1436115.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/76938" } }
+			},
+			{
+				"id": 100637,
+				"url": "https://www.tvmaze.com/seasons/100637/love-island-australia-season-2",
+				"number": 2,
+				"name": "",
+				"episodeOrder": null,
+				"premiereDate": "2019-10-07",
+				"endDate": "2019-11-14",
+				"network": {
+					"id": 120,
+					"name": "Nine Network",
+					"country": {
+						"name": "Australia",
+						"code": "AU",
+						"timezone": "Australia/Sydney"
+					},
+					"officialSite": null
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/574/1436120.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/574/1436120.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/100637" } }
+			},
+			{
+				"id": 130140,
+				"url": "https://www.tvmaze.com/seasons/130140/love-island-australia-season-3",
+				"number": 3,
+				"name": "",
+				"episodeOrder": null,
+				"premiereDate": "2021-10-11",
+				"endDate": "2021-11-24",
+				"network": {
+					"id": 120,
+					"name": "Nine Network",
+					"country": {
+						"name": "Australia",
+						"code": "AU",
+						"timezone": "Australia/Sydney"
+					},
+					"officialSite": null
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/574/1436119.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/574/1436119.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/130140" } }
+			},
+			{
+				"id": 143973,
+				"url": "https://www.tvmaze.com/seasons/143973/love-island-australia-season-4",
+				"number": 4,
+				"name": "",
+				"episodeOrder": 29,
+				"premiereDate": "2022-10-31",
+				"endDate": "2022-12-20",
+				"network": {
+					"id": 120,
+					"name": "Nine Network",
+					"country": {
+						"name": "Australia",
+						"code": "AU",
+						"timezone": "Australia/Sydney"
+					},
+					"officialSite": null
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/574/1436116.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/574/1436116.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/143973" } }
+			},
+			{
+				"id": 159049,
+				"url": "https://www.tvmaze.com/seasons/159049/love-island-australia-season-5",
+				"number": 5,
+				"name": "",
+				"episodeOrder": 29,
+				"premiereDate": "2023-10-30",
+				"endDate": "2023-12-18",
+				"network": null,
+				"webChannel": {
+					"id": 317,
+					"name": "9Now",
+					"country": {
+						"name": "Australia",
+						"code": "AU",
+						"timezone": "Australia/Sydney"
+					},
+					"officialSite": null
+				},
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/574/1436113.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/574/1436113.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/159049" } }
+			},
+			{
+				"id": 175858,
+				"url": "https://www.tvmaze.com/seasons/175858/love-island-australia-season-6",
+				"number": 6,
+				"name": "",
+				"episodeOrder": 29,
+				"premiereDate": "2024-10-28",
+				"endDate": "2024-12-16",
+				"network": {
+					"id": 1145,
+					"name": "9Go!",
+					"country": {
+						"name": "Australia",
+						"code": "AU",
+						"timezone": "Australia/Sydney"
+					},
+					"officialSite": null
+				},
+				"webChannel": null,
+				"image": {
+					"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/574/1436114.jpg",
+					"original": "https://static.tvmaze.com/uploads/images/original_untouched/574/1436114.jpg"
+				},
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/175858" } }
+			},
+			{
+				"id": 192305,
+				"url": "https://www.tvmaze.com/seasons/192305/love-island-australia-season-7",
+				"number": 7,
+				"name": "",
+				"episodeOrder": 29,
+				"premiereDate": "2025-10-27",
+				"endDate": "2025-12-15",
+				"network": null,
+				"webChannel": {
+					"id": 317,
+					"name": "9Now",
+					"country": {
+						"name": "Australia",
+						"code": "AU",
+						"timezone": "Australia/Sydney"
+					},
+					"officialSite": null
+				},
+				"image": null,
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/192305" } }
+			},
+			{
+				"id": 207317,
+				"url": "https://www.tvmaze.com/seasons/207317/love-island-australia-season-8",
+				"number": 8,
+				"name": "",
+				"episodeOrder": null,
+				"premiereDate": "2026-10-26",
+				"endDate": "2026-12-14",
+				"network": null,
+				"webChannel": {
+					"id": 317,
+					"name": "9Now",
+					"country": {
+						"name": "Australia",
+						"code": "AU",
+						"timezone": "Australia/Sydney"
+					},
+					"officialSite": null
+				},
+				"image": null,
+				"summary": null,
+				"_links": { "self": { "href": "https://api.tvmaze.com/seasons/207317" } }
+			}
+		],
+		"nextepisode": {
+			"id": 3801790,
+			"url": "https://www.tvmaze.com/episodes/3801790/love-island-australia-8x22-episode-22",
+			"name": "Episode 22",
+			"season": 8,
+			"number": 22,
+			"type": "regular",
+			"airdate": "2026-12-01",
+			"airtime": "18:00",
+			"airstamp": "2026-12-01T07:00:00+00:00",
+			"runtime": null,
+			"rating": { "average": null },
+			"image": null,
+			"summary": null,
+			"_links": {
+				"self": { "href": "https://api.tvmaze.com/episodes/3801790" },
+				"show": {
+					"href": "https://api.tvmaze.com/shows/32798",
+					"name": "Love Island Australia"
+				}
+			}
+		},
+		"previousepisode": {
+			"id": 3801789,
+			"url": "https://www.tvmaze.com/episodes/3801789/love-island-australia-8x21-episode-21",
+			"name": "Episode 21",
+			"season": 8,
+			"number": 21,
+			"type": "regular",
+			"airdate": "2026-11-30",
+			"airtime": "18:00",
+			"airstamp": "2026-11-30T07:00:00+00:00",
+			"runtime": null,
+			"rating": { "average": null },
+			"image": null,
+			"summary": null,
+			"_links": {
+				"self": { "href": "https://api.tvmaze.com/episodes/3801789" },
+				"show": {
+					"href": "https://api.tvmaze.com/shows/32798",
+					"name": "Love Island Australia"
+				}
+			}
+		}
+	},
+	"_links": {
+		"self": { "href": "https://api.tvmaze.com/shows/32798" },
+		"previousepisode": {
+			"href": "https://api.tvmaze.com/episodes/3801789",
+			"name": "Episode 21"
+		},
+		"nextepisode": { "href": "https://api.tvmaze.com/episodes/3801790", "name": "Episode 22" }
+	},
+	"averageRuntime": 62,
+	"dvdCountry": null,
+	"ended": null,
+	"externals": { "tvrage": null, "thetvdb": 347813, "imdb": "tt8467296" },
+	"genres": ["Romance"],
+	"id": 32798,
+	"image": {
+		"medium": "https://static.tvmaze.com/uploads/images/medium_portrait/648/1620205.jpg",
+		"original": "https://static.tvmaze.com/uploads/images/original_untouched/648/1620205.jpg"
+	},
+	"language": "English",
+	"name": "Love Island Australia",
+	"network": null,
+	"officialSite": "https://www.9now.com.au/love-island-australia",
+	"premiered": "2018-05-27",
+	"rating": { "average": 7.5 },
+	"runtime": null,
+	"schedule": { "time": "18:00", "days": ["Monday", "Tuesday", "Wednesday", "Thursday"] },
+	"status": "Running",
+	"summary": "<p>Taking the hottest international reality show format right now and unleashing it on 9GO!, the multi-million-dollar stripped format commission, <b>Love Island Australia</b>, will see sexy young Aussie singles on the lookout for romance, jetting off to a summer paradise to find love in the sun in Spain.</p><p>Not only must they must choose their partner wisely and stay the course as sexy new singles enter the island, but they also must win the hearts of the public, convincing them – and themselves – that their newfound love is real.</p><p>Throughout weeks of dates, challenges, eliminations and sexy new singles, all in front of our eyes, viewers will get to decide who they want to stay, who they want to boot, and ultimately who they want to crown the hottest couple on Love Island Australia. The winning couple are handed a pot of money to start their new lives together, but there's a catch: one is given the chance to share the money or walk away with it all for them self. Were they after love or money all along?</p>",
+	"type": "Reality",
+	"updated": 1793527066,
+	"url": "https://www.tvmaze.com/shows/32798/love-island-australia",
+	"webChannel": {
+		"id": 317,
+		"name": "9Now",
+		"country": { "name": "Australia", "code": "AU", "timezone": "Australia/Sydney" },
+		"officialSite": null
+	},
+	"weight": 97
+}

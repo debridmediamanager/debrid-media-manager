@@ -1,0 +1,203 @@
+{
+	"adult": false,
+	"backdrop_path": "/e4HxxfDlSmlOzXaNoSuNZLX9IA7.jpg",
+	"created_by": [
+		{
+			"id": 1488073,
+			"credit_id": "63bc15bafa404600875664a5",
+			"name": "Brent Baker",
+			"original_name": "Brent Baker",
+			"gender": 0,
+			"profile_path": null
+		},
+		{
+			"id": 3653146,
+			"credit_id": "63bc15cafa4046007d4d5350",
+			"name": "Tom Gould",
+			"original_name": "Tom Gould",
+			"gender": 0,
+			"profile_path": null
+		},
+		{
+			"id": 3864657,
+			"credit_id": "63bc15d0f8595800f71f1739",
+			"name": "Joe Scarrat",
+			"original_name": "Joe Scarrat",
+			"gender": 0,
+			"profile_path": null
+		},
+		{
+			"id": 1250917,
+			"credit_id": "63bc15c2ae6f093c82ed5458",
+			"name": "Mark Busk-Cowley",
+			"original_name": "Mark Busk-Cowley",
+			"gender": 0,
+			"profile_path": null
+		}
+	],
+	"episode_run_time": [55],
+	"first_air_date": "2018-05-27",
+	"genres": [{ "id": 10764, "name": "Reality" }],
+	"homepage": "https://www.9now.com.au/love-island-australia",
+	"id": 79792,
+	"in_production": true,
+	"languages": ["en"],
+	"last_air_date": "2026-11-19",
+	"last_episode_to_air": {
+		"id": 8166699,
+		"name": "Episode 20",
+		"overview": "Hotel Amor is testing connections as it reaches an epic conclusion. Who is the waiting mystery man? At a shocking firepit we learn which Islanders will Stick and which will Twist.",
+		"vote_average": 0.0,
+		"vote_count": 0,
+		"air_date": "2026-11-26",
+		"episode_number": 20,
+		"episode_type": "standard",
+		"production_code": null,
+		"runtime": 66,
+		"season_number": 8,
+		"show_id": 79792,
+		"still_path": "/hACrxu1gERPMRRLPtVt22sRUtkc.jpg"
+	},
+	"name": "Love Island Australia",
+	"networks": [
+		{
+			"id": 66,
+			"logo_path": "/pXibAQSgIIanNkSg68dUooI7IGU.png",
+			"name": "Nine Network",
+			"origin_country": "AU"
+		},
+		{
+			"id": 254,
+			"logo_path": "/zN5mOCSAD1Z1gWNYCwjeH2CfrQv.png",
+			"name": "9Go!",
+			"origin_country": "AU"
+		},
+		{
+			"id": 7089,
+			"logo_path": "/vNjjmsvvJx48MONvpp61EYVSztG.png",
+			"name": "9now",
+			"origin_country": "AU"
+		}
+	],
+	"next_episode_to_air": {
+		"id": 8166700,
+		"name": "Episode 21",
+		"overview": "Hotel Amor saw four new bombs test couples connections, and the fallout is causing friction and fighting in the Villa. Strap in because it's drama, drama and more drama!",
+		"vote_average": 0.0,
+		"vote_count": 0,
+		"air_date": "2026-11-30",
+		"episode_number": 21,
+		"episode_type": "standard",
+		"production_code": null,
+		"runtime": 77,
+		"season_number": 8,
+		"show_id": 79792,
+		"still_path": "/f6Fi8RIEZKv7YqensvPJeScgLVi.jpg"
+	},
+	"number_of_episodes": 219,
+	"number_of_seasons": 8,
+	"origin_country": ["AU"],
+	"original_language": "en",
+	"original_name": "Love Island Australia",
+	"overview": "The Australian version of the hit UK's reality show, Love Island. In Mallorca, Spain, 10 Aussie singles will play the ultimate game of love. After finding their match, they must stay together while surviving temptations as new singles enter the villa.",
+	"popularity": 19.0426,
+	"poster_path": "/ogkVvAeQT65FtEdKwu7JzB7RX35.jpg",
+	"production_companies": [
+		{
+			"id": 73038,
+			"logo_path": "/edWFduxUOuyLBmkZLigguFhI31a.png",
+			"name": "ITV Studios Australia",
+			"origin_country": "AU"
+		}
+	],
+	"production_countries": [{ "iso_3166_1": "AU", "name": "Australia" }],
+	"seasons": [
+		{
+			"air_date": "2018-05-27",
+			"episode_count": 30,
+			"id": 104257,
+			"name": "Season 1",
+			"overview": "Hosted by Sophie Monk from the Spanish island of Mallorca, 10 beautiful Aussie singles will play the ultimate game of love. After they find their match, they must stay together while surviving temptations as new singles enter the villa.",
+			"poster_path": "/eAOZWC8TjiB0eo4NbtlosBVs89U.jpg",
+			"season_number": 1,
+			"vote_average": 6.0
+		},
+		{
+			"air_date": "2019-10-07",
+			"episode_count": 29,
+			"id": 133736,
+			"name": "Season 2",
+			"overview": "'Love Island Australia' is back and off to Fiji, where a new set of singles hope to find love (and $50,000), with a whole bunch of twists, too. Hosted by Sophie Monk.",
+			"poster_path": "/wTlRGRGDVR3Q4SYfGrFGaRuTi8y.jpg",
+			"season_number": 2,
+			"vote_average": 5.1
+		},
+		{
+			"air_date": "2021-10-11",
+			"episode_count": 27,
+			"id": 209888,
+			"name": "Season 3",
+			"overview": "It's off to beautiful Byron Bay for a bunch of sexy singles looking for love. But with Bombshells & Casa Amor, there's no time to relax. Hosted by Sophie Monk.",
+			"poster_path": "/ClTYvzlzFurzigd7UYTbmophzI.jpg",
+			"season_number": 3,
+			"vote_average": 5.4
+		},
+		{
+			"air_date": "2022-10-31",
+			"episode_count": 29,
+			"id": 312738,
+			"name": "Season 4",
+			"overview": "Love Island Australia is back in Mallorca, Spain for the hottest season yet. Join the Islanders for a summer of love with more dates, drama and romance than ever before. Hosted by Sophie Monk.",
+			"poster_path": "/cDHA4vnFdQATI6jxQKWVfYjjdaG.jpg",
+			"season_number": 4,
+			"vote_average": 9.2
+		},
+		{
+			"air_date": "2023-10-30",
+			"episode_count": 29,
+			"id": 361066,
+			"name": "Season 5",
+			"overview": "Love Island is back in Mallorca, where our Islanders are hoping to find 'the one', they must\n\ncouple up and stay together to secure their place in the villa or risk being dumped.",
+			"poster_path": "/9O7vlFaiHx3itwdIJd4a9Uv1u4j.jpg",
+			"season_number": 5,
+			"vote_average": 0.0
+		},
+		{
+			"air_date": "2024-10-28",
+			"episode_count": 29,
+			"id": 424193,
+			"name": "Season 6",
+			"overview": "Welcome to Love Island Season 6! A luxurious place where our islanders will enjoy a\n\nsizzling summer. They're smoking hot, desperately single, and ready to fall in love.",
+			"poster_path": "/o6EcZQtZkxEyPj5ZZ2wU3XKXvRp.jpg",
+			"season_number": 6,
+			"vote_average": 0.0
+		},
+		{
+			"air_date": "2025-10-27",
+			"episode_count": 29,
+			"id": 478606,
+			"name": "Season 7",
+			"overview": "Love Island Australia returns in the most sinful season ever. Sophie Monk returns as host.",
+			"poster_path": "/mlwB1T8o0vj1F4ISxpBtiuRG0nm.jpg",
+			"season_number": 7,
+			"vote_average": 0.0
+		},
+		{
+			"air_date": "2026-10-26",
+			"episode_count": 25,
+			"id": 549364,
+			"name": "Season 8",
+			"overview": "",
+			"poster_path": "/A5lKINhat8NSGocGeOKYMUOEYik.jpg",
+			"season_number": 8,
+			"vote_average": 8.1
+		}
+	],
+	"softcore": false,
+	"spoken_languages": [{ "english_name": "English", "iso_639_1": "en", "name": "English" }],
+	"status": "Returning Series",
+	"tagline": "",
+	"type": "Reality",
+	"vote_average": 5.1,
+	"vote_count": 38
+}
