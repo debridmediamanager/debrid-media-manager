@@ -1,5 +1,11 @@
 import { BackToDashboard, SupportLine } from '@/components/IndexerSetup';
-import { magicMountRoot, needsUsernameSlot, SAB_DAILY, sabUrlBase } from '@/services/sabnzbdProxy';
+import {
+	magicMountRoot,
+	needsUsernameSlot,
+	SAB_DAILY,
+	SAB_KEY_SEPARATOR,
+	sabUrlBase,
+} from '@/services/sabnzbdProxy';
 import { GATEKEEPER_URL } from '@/utils/gatekeeper';
 import { toasterPosition } from '@/utils/toastOptions';
 import { AlertTriangle, Check, Copy, Eye, EyeOff, Loader2 } from 'lucide-react';
@@ -50,11 +56,14 @@ function Field({
 	value,
 	hint,
 	blank = '(leave blank)',
+	copy,
 }: {
 	label: string;
 	value: string;
 	hint?: string;
 	blank?: string;
+	/** What the copy button copies, when `value` is masked on screen. */
+	copy?: string;
 }) {
 	return (
 		<div
@@ -66,7 +75,7 @@ function Field({
 				<code className="min-w-0 flex-1 rounded bg-gray-800 px-2 py-1.5 font-mono text-sm break-all text-cyan-300 sm:truncate">
 					{value || <span className="text-gray-400">{blank}</span>}
 				</code>
-				{value ? <CopyButton value={value} label={label} /> : null}
+				{value ? <CopyButton value={copy ?? value} label={label} /> : null}
 			</div>
 			{hint ? <div className="text-xs text-gray-400 sm:w-48 sm:shrink-0">{hint}</div> : null}
 		</div>
@@ -139,6 +148,7 @@ type TestState =
 export default function SabnzbdSetupPage() {
 	const [mountRoot, setMountRoot] = useState('/mnt/zurg/__all__');
 	const [apiKey, setApiKey] = useState('');
+	const [dmmKey, setDmmKey] = useState('');
 	const [showKey, setShowKey] = useState(false);
 	const [category, setCategory] = useState('movies');
 	const [test, setTest] = useState<TestState>({ kind: 'idle' });
@@ -158,6 +168,15 @@ export default function SabnzbdSetupPage() {
 		return url.port || (url.protocol === 'https:' ? '443' : '80');
 	}, [origin]);
 	const useSsl = origin.startsWith('https:');
+
+	// *arr sends DMM only its API Key field, so a sponsor's DMM API key rides
+	// there behind the Real-Debrid token (`splitSabApiKey`).
+	const dmmKeyValue = dmmKey.trim();
+	const dmmKeyMalformed = dmmKeyValue !== '' && !/^[0-9a-f]{64}$/.test(dmmKeyValue);
+	const fieldKey =
+		apiKey.trim() && dmmKeyValue
+			? `${apiKey.trim()}${SAB_KEY_SEPARATOR}${dmmKeyValue}`
+			: apiKey.trim();
 
 	async function checkToken(key: string): Promise<TokenResult> {
 		try {
@@ -208,7 +227,8 @@ export default function SabnzbdSetupPage() {
 			return;
 		}
 		setTest({ kind: 'running' });
-		const [token, service] = await Promise.all([checkToken(key), checkService(key)]);
+		// The token alone to Real-Debrid; the whole field, as *arr will send it, to DMM.
+		const [token, service] = await Promise.all([checkToken(key), checkService(fieldKey)]);
 		setTest({ kind: 'done', token, service });
 	}
 
@@ -287,6 +307,29 @@ export default function SabnzbdSetupPage() {
 							go empty — the jobs are filed under the old token.
 						</span>
 					</div>
+					<label htmlFor="sab-dmm-key" className="mt-4 block text-gray-300">
+						Sponsors: your DMM API key <span className="text-gray-400">(optional)</span>
+					</label>
+					<input
+						id="sab-dmm-key"
+						type={showKey ? 'text' : 'password'}
+						value={dmmKey}
+						onChange={(e) => setDmmKey(e.target.value)}
+						placeholder="Paste your 64-character DMM API key"
+						className="mt-1 w-full rounded bg-gray-800 px-2 py-2.5 font-mono text-sm text-gray-200"
+						spellCheck={false}
+						autoComplete="off"
+					/>
+					{dmmKeyMalformed ? (
+						<p className="mt-2 text-xs text-yellow-400">
+							That is not a DMM API key. It is 64 characters of 0-9 and a-f.
+						</p>
+					) : (
+						<p className="mt-2 text-xs text-gray-400">
+							It goes in the same API Key field, after your Real-Debrid token and a
+							comma. Radarr and Sonarr send DMM nothing else once API Key is set.
+						</p>
+					)}
 				</Card>
 
 				<Card title="2. Where the finished release will appear">
@@ -430,20 +473,22 @@ export default function SabnzbdSetupPage() {
 						<Field label="URL Base" value={urlBase} />
 						<Field
 							label="API Key"
-							value={apiKey ? (showKey ? apiKey : '•'.repeat(20)) : ''}
-							hint={apiKey ? undefined : 'your Real-Debrid token, from step 1'}
+							value={fieldKey ? (showKey ? fieldKey : '•'.repeat(20)) : ''}
+							copy={fieldKey}
+							hint={
+								!apiKey
+									? 'your Real-Debrid token, from step 1'
+									: dmmKeyValue
+										? 'Real-Debrid token, a comma, your DMM API key'
+										: undefined
+							}
 						/>
 						<Field
 							label="Username"
 							value={viaUsername ? mountRoot.trim() : ''}
 							hint={viaUsername ? 'carries your mount root' : undefined}
 						/>
-						<Field
-							label="Password"
-							value=""
-							blank="(blank, or your DMM API key)"
-							hint="sponsors only, for the allowance below"
-						/>
+						<Field label="Password" value="" />
 						{/* Picked here rather than copied: it must be one nzb2rd knows */}
 						<div
 							data-testid="field-Category"
@@ -570,10 +615,13 @@ export default function SabnzbdSetupPage() {
 					</p>
 					<p className="mt-2 text-gray-300">
 						Sponsors get <strong>{SAB_DAILY.sponsor}</strong> and a place ahead of the
-						normal queue. *arr cannot tell DMM you sponsor, so put your DMM API key in
-						the <strong>Password</strong> field above. Without it a sponsor&apos;s grab
-						counts as a normal one. Both last as long as your sponsorship. A grab still
-						waiting when it ends moves back to the normal queue and allowance.
+						normal queue. *arr cannot tell DMM you sponsor, so add your DMM API key to
+						the <strong>API Key</strong> field after your Real-Debrid token, separated
+						by a comma (step 1 builds it). Radarr and Sonarr leave out the Password
+						field whenever API Key is set, so a key put there never reaches DMM. Without
+						it a sponsor&apos;s grab counts as a normal one. Both last as long as your
+						sponsorship. A grab still waiting when it ends moves back to the normal
+						queue and allowance.
 					</p>
 				</Card>
 

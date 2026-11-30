@@ -155,6 +155,57 @@ describe('SABnzbd proxy', () => {
 			expect(mockRepository.getSponsorByDmmApiKey).not.toHaveBeenCalled();
 		});
 
+		// Radarr 7.0.3.10918 builds every call as `mode`, its own parameters, then
+		// `apikey` and `output` (SabnzbdProxy.BuildRequest), and leaves Username
+		// and Password out whenever API Key is set. These URLs are built the same
+		// way, not captured from a live Radarr.
+		const RD_KEY = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ABCDEFGHIJKLMNOP';
+		const radarr = (mode: string, own: string, apiKey: string) =>
+			`mode=${mode}${own}&apikey=${encodeURIComponent(apiKey)}&output=json`;
+
+		it("gives Radarr's grab the sponsor tier when API Key carries both keys", async () => {
+			expect(
+				await addfile(
+					radarr('addfile', '&cat=movies&priority=-100', `${RD_KEY},${SPONSOR_KEY}`)
+				)
+			).toBe(
+				`http://nzb2rd.test:3200/mnt/zurg/__all__/api?mode=addfile&cat=movies&apikey=${RD_KEY}&output=json&priority=1&sponsor=ZP1M`
+			);
+			expect(mockRepository.getSponsorByDmmApiKey).toHaveBeenCalledWith(SPONSOR_KEY);
+		});
+
+		it("cuts the DMM key off Radarr's polls so its queue stays filed under the RD key", async () => {
+			global.fetch = upstream({ queue: { slots: [] } }) as any;
+			await get(
+				`${SAB_PREFIX}/api?${radarr('queue', '&start=0&limit=0', `${RD_KEY} , ${SPONSOR_KEY}`)}`
+			);
+			expect(vi.mocked(global.fetch).mock.calls[0][0]).toBe(
+				`http://nzb2rd.test:3200/api?mode=queue&start=0&limit=0&apikey=${RD_KEY}&output=json`
+			);
+			expect(mockRepository.getSponsorByDmmApiKey).not.toHaveBeenCalled();
+		});
+
+		it("leaves a lapsed sponsor's combined key in the normal tier, still without the DMM key", async () => {
+			expect(
+				await addfile(radarr('addfile', '&cat=movies', `${RD_KEY},${'d'.repeat(64)}`))
+			).toBe(
+				`http://nzb2rd.test:3200/mnt/zurg/__all__/api?mode=addfile&cat=movies&apikey=${RD_KEY}&output=json`
+			);
+		});
+
+		it('forwards a key that only looks combined untouched', async () => {
+			for (const key of [
+				`tb:${'a'.repeat(8)}-1234`,
+				`${RD_KEY},notakey`,
+				`,${SPONSOR_KEY}`,
+			]) {
+				vi.mocked(global.fetch).mockClear();
+				expect(await addfile(radarr('addfile', '', key))).toBe(
+					`http://nzb2rd.test:3200/mnt/zurg/__all__/api?${radarr('addfile', '', key)}`
+				);
+			}
+		});
+
 		it('treats a failed lookup as a normal grab rather than failing it', async () => {
 			mockRepository.getSponsorByDmmApiKey = vi.fn().mockRejectedValue(new Error('db down'));
 			expect(await addfile(`mode=addfile&apikey=RDKEY&ma_password=${SPONSOR_KEY}`)).toBe(

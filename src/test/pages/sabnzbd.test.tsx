@@ -71,7 +71,9 @@ describe('SABnzbd setup page', () => {
 
 	it('states the shared daily allowance and where a sponsor puts their key', () => {
 		render(<SabnzbdSetupPage />);
-		expect(within(field('Password')).getByText(/or your DMM API key/)).toBeTruthy();
+		// Radarr and Sonarr never send Password once API Key is set.
+		expect(within(field('Password')).getByText('(leave blank)')).toBeTruthy();
+		expect(screen.getByText(/leave out the Password/)).toBeTruthy();
 		expect(screen.getByText(/300 GB of Usenet/)).toBeTruthy();
 		expect(screen.getByText('2 TB')).toBeTruthy();
 	});
@@ -88,6 +90,41 @@ describe('SABnzbd setup page', () => {
 		expect(within(field('API Key')).queryByText('SECRETRDTOKEN')).toBeNull();
 		fireEvent.click(screen.getByLabelText('Show token'));
 		expect(within(field('API Key')).getByText('SECRETRDTOKEN')).toBeTruthy();
+	});
+
+	it("puts a sponsor's DMM API key in the API Key field after the token", async () => {
+		const dmmKey = 'c'.repeat(64);
+		const copied = vi.fn().mockResolvedValue(undefined);
+		Object.assign(navigator, { clipboard: { writeText: copied } });
+		render(<SabnzbdSetupPage />);
+		setApiKey('RDTOKEN');
+		fireEvent.change(screen.getByLabelText(/Sponsors: your DMM API key/), {
+			target: { value: ` ${dmmKey} ` },
+		});
+
+		expect(within(field('API Key')).queryByText(`RDTOKEN,${dmmKey}`)).toBeNull();
+		fireEvent.click(within(field('API Key')).getByLabelText('Copy API Key'));
+		await waitFor(() => expect(copied).toHaveBeenCalledWith(`RDTOKEN,${dmmKey}`));
+		fireEvent.click(screen.getByLabelText('Show token'));
+		expect(within(field('API Key')).getByText(`RDTOKEN,${dmmKey}`)).toBeTruthy();
+
+		fireEvent.click(screen.getByText('Test these settings'));
+		expect(await screen.findByText('The download client answered')).toBeTruthy();
+		expect(sabCall()).toBe(
+			`/api/sabnzbd/mnt/zurg/__all__/api?mode=get_config&apikey=RDTOKEN%2C${dmmKey}`
+		);
+		const tokenCall = vi
+			.mocked(global.fetch)
+			.mock.calls.find((c) => String(c[0]).startsWith('/api/realdebrid/validate-token'));
+		expect(JSON.parse(String(tokenCall![1]!.body))).toEqual({ token: 'RDTOKEN' });
+	});
+
+	it('flags a DMM API key that cannot be one', () => {
+		render(<SabnzbdSetupPage />);
+		fireEvent.change(screen.getByLabelText(/Sponsors: your DMM API key/), {
+			target: { value: 'not-a-key' },
+		});
+		expect(screen.getByText(/That is not a DMM API key/)).toBeTruthy();
 	});
 
 	it('tests with the mount root in the path', async () => {

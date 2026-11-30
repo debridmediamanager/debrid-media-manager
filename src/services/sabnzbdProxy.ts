@@ -75,16 +75,51 @@ export function sabTargetPath(reqUrl: string | undefined): string | null {
 }
 
 /**
+ * What a sponsor types between their Real-Debrid key and their DMM API key in
+ * *arr's **API Key** field: `<Real-Debrid key>,<DMM API key>`.
+ *
+ * A comma, because no key nzb2rd takes contains one: RD keys are alphanumeric,
+ * and the other services' keys arrive as `tb:<key>` and the like, so a colon
+ * would be ambiguous. A query string carries it with or without escaping.
+ */
+export const SAB_KEY_SEPARATOR = ',';
+
+/** A DMM API key is a sha256 hex digest (`getSponsorByDmmApiKey`). */
+const DMM_API_KEY = /^[0-9a-f]{64}$/;
+
+/**
+ * Split *arr's API Key field into the Real-Debrid key nzb2rd gets and the DMM
+ * API key that stays here, when it carries both.
+ *
+ * Radarr and Sonarr send `apikey` **or** `ma_username`/`ma_password`, never
+ * both: with API Key set they skip Username and Password (SabnzbdProxy
+ * `BuildRequest`, Radarr 7.0.3 and Sonarr develop, checked 2026-12-01). The
+ * Password field this page once named never arrived from either, so every grab
+ * through them ran in the normal tier, and the API Key field is the only one a
+ * sponsor key can travel in.
+ */
+export function splitSabApiKey(apiKey: string): { rdKey: string; dmmKey: string | null } {
+	const at = apiKey.lastIndexOf(SAB_KEY_SEPARATOR);
+	const rdKey = apiKey.slice(0, at).trim();
+	const dmmKey = apiKey.slice(at + 1).trim();
+	if (at === -1 || !rdKey || !DMM_API_KEY.test(dmmKey)) return { rdKey: apiKey, dmmKey: null };
+	return { rdKey, dmmKey };
+}
+
+/**
  * The nzb2rd target with the sponsor tier decided here, never by the caller.
  *
- * A sponsor puts their DMM API key in *arr's SABnzbd **Password** field, which
- * *arr sends as `ma_password` on every call. On `addfile` an active sponsor's key
- * becomes `priority=1&sponsor=<Sponsorship ID>`, what DMM's web page sends with
- * its own submissions, so a grab through *arr gets the same tier and daily
- * allowance for as long as the sponsorship lasts (nzb2rd asks about the id again
- * before the job starts). The key itself never reaches nzb2rd, and a `priority`
- * or `sponsor` the caller sent is always dropped: nzb2rd trusts both from
- * whoever reaches it.
+ * A sponsor adds their DMM API key to *arr's SABnzbd **API Key** field after
+ * the Real-Debrid key (`splitSabApiKey`). It is cut off on **every** call, not
+ * only `addfile`: nzb2rd files jobs under a hash of `apikey`, so a poll that
+ * still carried it would show an empty queue and history. A client that sends
+ * the key as `ma_password` (the SABnzbd password) is honoured too. On `addfile`
+ * an active sponsor's key becomes `priority=1&sponsor=<Sponsorship ID>`, what
+ * DMM's web page sends with its own submissions, so a grab through *arr gets
+ * the same tier and daily allowance for as long as the sponsorship lasts
+ * (nzb2rd asks about the id again before the job starts). The key itself never
+ * reaches nzb2rd, and a `priority` or `sponsor` the caller sent is always
+ * dropped: nzb2rd trusts both from whoever reaches it.
  *
  * `sponsorOfKey` answers the Sponsorship ID of an active sponsor's key, or null.
  */
@@ -94,8 +129,12 @@ export async function sabForwardPath(
 ): Promise<string> {
 	const [path, query] = splitQuery(target);
 	const params = new URLSearchParams(query);
-	const key = params.get('ma_password') ?? '';
-	if (!['priority', 'sponsor', 'ma_password'].some((name) => params.has(name))) return target;
+	const { rdKey, dmmKey } = splitSabApiKey(params.get('apikey') ?? '');
+	if (!dmmKey && !['priority', 'sponsor', 'ma_password'].some((name) => params.has(name))) {
+		return target;
+	}
+	const key = dmmKey ?? params.get('ma_password') ?? '';
+	if (dmmKey) params.set('apikey', rdKey);
 	params.delete('priority');
 	params.delete('sponsor');
 	params.delete('ma_password');

@@ -67,7 +67,7 @@ const PERKS: { href?: string; name: string; what: string }[] = [
 	{
 		href: '/sabnzbd',
 		name: 'SABnzbd for Sonarr and Radarr',
-		what: 'the same priority and allowance for their uploads, with your key as the Password',
+		what: 'the same priority and allowance for their uploads, with your key after the Real-Debrid token in API Key',
 	},
 	{
 		href: 'https://zurg.debridmediamanager.com/',

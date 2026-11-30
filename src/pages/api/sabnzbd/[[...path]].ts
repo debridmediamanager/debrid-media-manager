@@ -17,7 +17,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 //
 //   Host      debridmediamanager.com     Port 443, SSL on
 //   URL Base  api/sabnzbd/<mount root>   e.g. api/sabnzbd/mnt/zurg/__all__
-//   API Key   the user's Real-Debrid API key
+//   API Key   the user's Real-Debrid API key; a sponsor appends `,<DMM API key>`
 //
 // The mount root is the user's own zurg/rclone path; it is what nzb2rd names in
 // history so *arr can import the finished release. Windows users leave it out of

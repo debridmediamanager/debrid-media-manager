@@ -109,7 +109,7 @@ describe('/api-docs OpenAPI document', () => {
 	it('tells SABnzbd users the allowance and where a sponsor key goes', () => {
 		const sab = byPath('/api/sabnzbd/{mountRoot}/api');
 		expect(sab.description).toMatch(/300 GB of Usenet per account, 2 TB/);
-		expect(sab.description).toMatch(/your DMM API key as the Password/);
+		expect(sab.description).toMatch(/Sponsors append a comma and their DMM API key/);
 	});
 
 	it('tells the two identify endpoints apart by what they read', () => {

@@ -150,13 +150,15 @@ export const openApiDocument = {
 					name: 'apikey',
 					in: 'query',
 					required: true,
-					description: 'Your Real-Debrid API key',
+					description:
+						'Your Real-Debrid API key. Sponsors add a comma and their DMM API key (`<Real-Debrid key>,<DMM API key>`); DMM keeps that part and nzb2rd never sees it',
 					schema: { type: 'string' },
 				},
 				{
 					name: 'ma_password',
 					in: 'query',
-					description: 'Sponsors: your DMM API key',
+					description:
+						'Sponsors: your DMM API key, for clients that send it beside `apikey`. Radarr and Sonarr do not',
 					schema: { type: 'string' },
 				},
 			],
@@ -165,7 +167,7 @@ export const openApiDocument = {
 				security: [],
 				operationId: 'sabnzbdApi',
 				summary: 'SABnzbd download client',
-				description: `A SABnzbd API for Sonarr and Radarr: \`version\`, \`get_config\`, \`queue\`, \`history\` and their deletes. Grabs are rebuilt as torrents in your Real-Debrid account, under the same daily allowance as DMM's own pages: ${SAB_DAILY.normal} of Usenet per account, ${SAB_DAILY.sponsor} and a place ahead in the queue for sponsors, while the sponsorship is active.\n\nIn the *arr, set Host \`debridmediamanager.com\`, port 443 with SSL, URL Base \`api/sabnzbd/<mount root>\`, your Real-Debrid API key as the API Key, and (sponsors) your DMM API key as the Password.\n\n**Limit:** ${perAddress}.`,
+				description: `A SABnzbd API for Sonarr and Radarr: \`version\`, \`get_config\`, \`queue\`, \`history\` and their deletes. Grabs are rebuilt as torrents in your Real-Debrid account, under the same daily allowance as DMM's own pages: ${SAB_DAILY.normal} of Usenet per account, ${SAB_DAILY.sponsor} and a place ahead in the queue for sponsors, while the sponsorship is active.\n\nIn the *arr, set Host \`debridmediamanager.com\`, port 443 with SSL, URL Base \`api/sabnzbd/<mount root>\`, and your Real-Debrid API key as the API Key. Sponsors append a comma and their DMM API key to it: Radarr and Sonarr leave out the Password field whenever API Key is set.\n\n**Limit:** ${perAddress}.`,
 				externalDocs: {
 					url: 'https://debridmediamanager.com/sabnzbd',
 					description: 'SABnzbd setup',
