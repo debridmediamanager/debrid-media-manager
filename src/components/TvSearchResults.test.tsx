@@ -94,6 +94,16 @@ describe('TvSearchResults', () => {
 		cleanup();
 	});
 
+	// Regression: the card title was clamped to two lines, so a long release name lost
+	// the quality and group at its end ("Long torrent names keep getting cut off").
+	it('shows a long release name in full, without clamping it', () => {
+		const title =
+			'Breaking Bad (2008) S02 1080p 10bit BluRay x265 HEVC [Org Zee Cafe Hindi DDP 2.0 ~ 224kbps + English AAC 5.1] ESub ~ Silence';
+		renderTv({ filteredResults: [{ ...baseTvResult, title }] });
+		const heading = screen.getByRole('heading', { name: title });
+		expect(heading.className).not.toMatch(/line-clamp|truncate|text-ellipsis/);
+	});
+
 	it('identifies a TorBox-only reporter, which the report endpoint requires', () => {
 		// It sent an empty id, and `/api/report` answers that with a 400.
 		renderTv({ rdKey: null, torboxKey: 'tb-key' });

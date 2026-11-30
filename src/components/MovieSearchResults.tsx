@@ -633,7 +633,7 @@ const MovieSearchResults = ({
 						className={`border-2 border-gray-700 ${borderColor(downloaded, downloading)} ${getMovieCountClass(r.videoCount, isAvailable(r))} overflow-hidden rounded-lg shadow transition-shadow duration-200 ease-in hover:shadow-lg`}
 					>
 						<div className="sibling-space-y-2 p-1">
-							<h2 className="line-clamp-2 overflow-hidden text-sm leading-tight font-bold break-words text-ellipsis">
+							<h2 className="text-sm leading-tight font-bold [overflow-wrap:anywhere]">
 								{r.title}
 							</h2>
 

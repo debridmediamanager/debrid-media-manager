@@ -514,6 +514,8 @@ function TorrentRow({
 				</td>
 				<td
 					onClick={() => onShowInfo(torrent)}
+					// From lg up the cell is one truncated line; hovering shows the whole name
+					title={torrent.filename}
 					className="truncate px-0.5 py-1 text-sm max-lg:grow max-lg:basis-[calc(100%-2rem)] max-lg:[overflow-wrap:anywhere] max-lg:whitespace-normal lg:max-w-0"
 				>
 					{isMagnetRow ? (

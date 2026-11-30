@@ -89,6 +89,16 @@ describe('MovieSearchResults', () => {
 		cleanup();
 	});
 
+	// Regression: the card title was clamped to two lines, so a long release name lost
+	// the quality and group at its end ("Long torrent names keep getting cut off").
+	it('shows a long release name in full, without clamping it', () => {
+		const title =
+			'The Matrix (1999) REMASTERED 1080p BluRay x264 Dual Audio [Hindi DD5.1 + English DD5.1] ESubs [www.MoviezAddiction.pro].mkv';
+		renderComponent({ filteredResults: [{ ...baseResult, title }] });
+		const heading = screen.getByRole('heading', { name: title });
+		expect(heading.className).not.toMatch(/line-clamp|truncate|text-ellipsis/);
+	});
+
 	it('adds torrents to RD and copies magnet links by default', async () => {
 		const { props } = renderComponent();
 
