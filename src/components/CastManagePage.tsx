@@ -217,16 +217,11 @@ export function CastManagePage({
 
 	const getStremioUrl = (link: CastedLink): string => {
 		const baseImdbId = link.imdbId.split(':')[0];
-		const filename = link.url.split('/').pop() || '';
-		const info = ptt.parse(filename);
-		const seasonNumber = info.season;
-		const episodeNumber = info.episode;
-
-		if (seasonNumber !== undefined && episodeNumber !== undefined) {
-			return getStremioDetailUrl(baseImdbId, {
-				season: seasonNumber,
-				episode: episodeNumber,
-			});
+		// The cast key says which episode the row is; the name may not (`6 серия.mp4`
+		// was cast as S1E6 without naming a season).
+		const episode = getEpisodeInfo(link.imdbId);
+		if (episode) {
+			return getStremioDetailUrl(baseImdbId, episode);
 		}
 		return getStremioDetailUrl(baseImdbId);
 	};

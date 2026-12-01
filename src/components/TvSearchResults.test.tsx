@@ -1,4 +1,5 @@
 import type { SearchResult } from '@/services/mediasearch';
+import myLoveEunDong from '@/test/fixtures/torbox/my-love-eun-dong-checkcached.json';
 import { OUTER_LIMITS, outerLimitsVideos } from '@/test/utils/internetArchiveFixtures';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -215,6 +216,44 @@ describe('TvSearchResults', () => {
 			expect(files).toHaveLength(17);
 			for (const { filename } of files) expect(filename).toMatch(/\.mkv$/);
 		});
+	});
+
+	// Regression: the cast filter knew `S01E05` and `1x05` only, so a release
+	// that numbers episodes without a season (`[BigBoss]My Love Eun Dong 6
+	// серия.mp4`, the real TorBox listing) had no episode files and no Cast (TB).
+	it('casts TorBox every episode of a release that names no season', async () => {
+		const listing = myLoveEunDong.torrent.files.map((f) => ({
+			fileId: f.id,
+			filename: f.name,
+			filesize: f.size / 1024 / 1024,
+		}));
+		const episodeIds = myLoveEunDong.torrent.files
+			.filter((f) => f.name.endsWith('.mp4'))
+			.map((f) => `${f.id}`);
+		const release: SearchResult = {
+			...baseTvResult,
+			hash: myLoveEunDong.torrent.hash,
+			tbAvailable: true,
+			files: listing,
+			tbFiles: listing,
+			videoCount: 16,
+			medianFileSize: 1100,
+		};
+		const handleCastTorBox = vi.fn().mockResolvedValue(undefined);
+		renderTv({
+			filteredResults: [release],
+			torboxKey: 'tb',
+			handleCastTorBox,
+			episodeMaxSize: '0',
+		});
+
+		await userEvent.click(await screen.findByRole('button', { name: /Cast \(TB\)/i }));
+
+		await waitFor(() => expect(handleCastTorBox).toHaveBeenCalledTimes(1));
+		const [hash, ids] = handleCastTorBox.mock.calls[0];
+		expect(hash).toBe(myLoveEunDong.torrent.hash);
+		expect(episodeIds).toHaveLength(16);
+		expect([...ids].sort()).toEqual([...episodeIds].sort());
 	});
 
 	// No trustworthy ids means no cast button - offering one would cast a guess.

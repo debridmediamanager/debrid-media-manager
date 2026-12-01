@@ -166,4 +166,25 @@ describe('/api/stremio-ad/cast/series/[imdbid]', () => {
 			0
 		);
 	});
+
+	// Regression: the browser parses `6 серия.mp4` to episode 6 and no season,
+	// and the endpoint filed that episode under the bare imdb id - the movie key.
+	it('files an episode sent without a season as season 1', async () => {
+		const body = {
+			...baseBody,
+			files: [
+				{
+					fileIndex: 0,
+					link: baseBody.files[0].link,
+					filename: '[BigBoss]My Love Eun Dong 6 серия.mp4',
+					fileSize: 1,
+					episode: 6,
+				},
+			],
+		};
+		const req = createMockRequest({ method: 'POST', query: { imdbid: 'tt4791426' }, body });
+		const res = createMockResponse();
+		await handler(req, res);
+		expect(mockSaveCast.mock.calls[0][0]).toBe('tt4791426:1:6');
+	});
 });

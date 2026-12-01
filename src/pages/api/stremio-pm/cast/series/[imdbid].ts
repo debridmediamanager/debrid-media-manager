@@ -1,6 +1,6 @@
 import { directDownloadPremiumize } from '@/services/premiumize';
 import { repository as db } from '@/services/repository';
-import { oneFilePerEpisode } from '@/utils/castLibraryPlan';
+import { oneFilePerEpisode, showEpisodeOf } from '@/utils/castLibraryPlan';
 import { generatePremiumizeUserId } from '@/utils/premiumizeCastApiHelpers';
 import {
 	matchPremiumizeFile,
@@ -9,7 +9,6 @@ import {
 } from '@/utils/premiumizeCastFiles';
 import { readProviderKey } from '@/utils/providerKeyHeader';
 import { NextApiRequest, NextApiResponse } from 'next';
-import ptt from 'parse-torrent-title';
 
 // SERIES cast: one directdl resolves the whole release, then every episode in
 // it is stored under its own `imdbid:season:episode` key.
@@ -62,7 +61,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		// the episode's row, so the later save would replace the earlier. Named files
 		// are cast as asked: that is a choice, not a whole release.
 		const targets: (PremiumizeVideoFile | string)[] = wholeRelease
-			? oneFilePerEpisode(files, (file) => ({ filename: file.filename, size: file.size }))
+			? oneFilePerEpisode(
+					files,
+					(file) => ({ filename: file.filename, size: file.size }),
+					true
+				)
 			: requested;
 
 		for (const target of targets) {
@@ -72,11 +75,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 				continue;
 			}
 
-			const info = ptt.parse(file.filename);
+			// A show's episode with no season named is season 1 (`showEpisodeOf`).
+			const info = showEpisodeOf(file.filename);
 			// The bare imdb id is the *movie* key, and the table is unique on
 			// (imdbId, userId, hash) - writing an episode there would overwrite
 			// whatever else this release already cast.
-			if (info.season == null || info.episode == null) {
+			if (!info) {
 				// An extra, a sample or a featurette when we picked the files
 				// ourselves - not something the caller asked for and failed to get.
 				if (!wholeRelease) {

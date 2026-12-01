@@ -5,8 +5,8 @@ import {
 	getTorrentInfo,
 	unrestrictLink,
 } from '@/services/realDebrid';
-import ptt from 'parse-torrent-title';
 import { handleSelectFilesInRd } from './addMagnet';
+import { showEpisodeOf } from './castLibraryPlan';
 import { retryRdAddThroughPause } from './rdAddPause';
 
 // `torrentInfo.links` covers the *selected* files only, one link per selected
@@ -80,10 +80,11 @@ export const getStreamUrl = async (
 			// This used to test `=== 'tv'`, so the anime route - which passes
 			// 'anime' - never parsed anything and wrote every episode of a batch
 			// to the same key, one overwriting the next.
+			// A name with an episode and no season is season 1 (`showEpisodeOf`).
 			if (mediaType !== 'movie') {
-				const info = ptt.parse(resp.filename.split('/').pop() || '');
-				seasonNumber = info.season ?? -1;
-				episodeNumber = info.episode ?? -1;
+				const info = showEpisodeOf(resp.filename);
+				seasonNumber = info?.season ?? -1;
+				episodeNumber = info?.episode ?? -1;
 			}
 
 			fileSize = Math.round(resp.filesize / 1024 / 1024);

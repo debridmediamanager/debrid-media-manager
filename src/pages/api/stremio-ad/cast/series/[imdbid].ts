@@ -65,14 +65,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 				continue;
 			}
 
+			// The browser parses the name and sends no season when it names none
+			// (`Show 6 серия.mp4`): on a show that is season 1 (`showEpisodeOf`).
 			let episodeImdbId = imdbid;
-			if (
-				typeof season === 'number' &&
-				season >= 0 &&
-				typeof episode === 'number' &&
-				episode >= 0
-			) {
-				episodeImdbId = `${imdbid}:${season}:${episode}`;
+			if (typeof episode === 'number' && episode >= 0) {
+				const fileSeason = typeof season === 'number' && season >= 0 ? season : 1;
+				episodeImdbId = `${imdbid}:${fileSeason}:${episode}`;
 			}
 
 			try {

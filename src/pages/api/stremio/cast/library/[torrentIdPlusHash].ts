@@ -1,3 +1,4 @@
+import { castsAsShow } from '@/services/castTitleKind';
 import { getTorrentInfo } from '@/services/realDebrid';
 import { repository as db } from '@/services/repository';
 import { generateUserId } from '@/utils/castApiHelpers';
@@ -142,10 +143,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		});
 		return;
 	}
-	const plan = planLibraryCast(imdbid, castable, ({ file }) => ({
-		filename: file.path,
-		size: file.bytes,
-	}));
+	const plan = planLibraryCast(
+		imdbid,
+		castable,
+		({ file }) => ({ filename: file.path, size: file.bytes }),
+		await castsAsShow(imdbid)
+	);
 
 	for (const { file: entry, stremioKey } of plan) {
 		try {

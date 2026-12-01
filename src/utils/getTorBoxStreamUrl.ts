@@ -10,7 +10,7 @@ import {
 import { TorBoxFile, TorBoxTorrentInfo } from '@/services/types';
 import { CastItemGoneError } from '@/utils/castAddonFailure';
 import { delay } from '@/utils/delay';
-import ptt from 'parse-torrent-title';
+import { showEpisodeOf } from './castLibraryPlan';
 
 const MAX_POLL_ATTEMPTS = 30;
 const POLL_INTERVAL_MS = 2000;
@@ -178,12 +178,12 @@ export const getTorBoxStreamUrl = async (
 
 			streamUrl = downloadResult.data;
 
-			// Parse season/episode from filename if TV
+			// Parse season/episode from filename if TV; no season named is season 1
 			if (mediaType === 'tv' || mediaType === 'series') {
 				const filename = file.name || file.short_name || '';
-				const info = ptt.parse(filename.split('/').pop() || '');
-				seasonNumber = info.season ?? -1;
-				episodeNumber = info.episode ?? -1;
+				const info = showEpisodeOf(filename);
+				seasonNumber = info?.season ?? -1;
+				episodeNumber = info?.episode ?? -1;
 			}
 
 			fileSize = Math.round((file.size || 0) / 1024 / 1024);
@@ -488,11 +488,11 @@ export const getTorBoxStreamUrlKeepTorrent = async (
 
 		streamUrl = downloadResult.data;
 
-		// Parse season/episode from filename if TV
+		// Parse season/episode from filename if TV; no season named is season 1
 		if (mediaType === 'tv' || mediaType === 'series') {
-			const info = ptt.parse(filename.split('/').pop() || '');
-			seasonNumber = info.season ?? -1;
-			episodeNumber = info.episode ?? -1;
+			const info = showEpisodeOf(filename);
+			seasonNumber = info?.season ?? -1;
+			episodeNumber = info?.episode ?? -1;
 		}
 
 		fileSize = Math.round((file.size || 0) / 1024 / 1024);

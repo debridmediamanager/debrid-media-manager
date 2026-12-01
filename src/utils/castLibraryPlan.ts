@@ -10,12 +10,44 @@ export type PlannedCast<T> = {
 
 type Describe<T> = (file: T) => { filename: string; size: number };
 
-const episodeOf = (filename: string) => {
+export type FileEpisode = { season: number; episode: number };
+
+const SEASON_IN_CHAPTER = /\bcap(?:[ií]tulo)?[ ._]?(\d{1,2})(\d{2})(?!\d)/i;
+
+/**
+ * A show's episode from one file's name, with season 1 when the name gives none.
+ *
+ * Plenty of releases number episodes and never name a season: `[BigBoss]My Love
+ * Eun Dong 6 серия.mp4`, `Show Episode 5`, a fansub's `Show - 05 (1080p)`. The
+ * parser finds the episode and no season, and every cast path used to read that
+ * as no episode at all - a library cast kept only the biggest file, under the
+ * movie key. On a show that is season 1, which is also what the anime cast has
+ * always done for absolutely numbered fansubs. A movie's file never comes here:
+ * `Part 2` of a film is not an episode.
+ */
+export const showEpisodeOf = (filename: string): FileEpisode | null => {
+	const name = filename.split('/').pop() || filename;
+	const info = ptt.parse(name);
+	if (info.episode == null) return null;
+	if (info.season != null) return { season: info.season, episode: info.episode };
+	// Spanish releases fold the season into the chapter number: `Slow Horses
+	// [Cap.603]` is S06E03 and `[Cap.1012]` S10E12, which the parser reads as
+	// episode 603 of no season.
+	const chapter = SEASON_IN_CHAPTER.exec(name);
+	if (chapter) return { season: Number(chapter[1]), episode: Number(chapter[2]) };
+	return { season: 1, episode: info.episode };
+};
+
+/** Season and episode only when the name states both: the reading for an unknown title. */
+const statedEpisodeOf = (filename: string): FileEpisode | null => {
 	const info = ptt.parse(filename.split('/').pop() || filename);
 	return info.season != null && info.episode != null
 		? { season: info.season, episode: info.episode }
 		: null;
 };
+
+const episodeOf = (filename: string, isShow: boolean) =>
+	isShow ? showEpisodeOf(filename) : statedEpisodeOf(filename);
 
 /**
  * Keeps one file per episode: the biggest.
@@ -31,9 +63,9 @@ const episodeOf = (filename: string) => {
  * Files with no season and episode are returned unchanged and in place: what to
  * do with those is the caller's decision.
  */
-export const oneFilePerEpisode = <T>(files: T[], describe: Describe<T>): T[] => {
+export const oneFilePerEpisode = <T>(files: T[], describe: Describe<T>, isShow: boolean): T[] => {
 	const keys = files.map((file) => {
-		const episode = episodeOf(describe(file).filename);
+		const episode = episodeOf(describe(file).filename, isShow);
 		return episode ? `${episode.season}:${episode.episode}` : null;
 	});
 	const biggest = new Map<string, number>();
@@ -66,18 +98,23 @@ export const oneFilePerEpisode = <T>(files: T[], describe: Describe<T>): T[] => 
  * `info.season && info.episode` was the old test, which reads season 0 and
  * episode 0 as absent and drops specials onto the movie key with everything
  * else; a present-check keeps them.
+ *
+ * `isShow` says the title is a series: then a file with an episode number and no
+ * season is that episode of season 1 (see `showEpisodeOf`). For a movie, or a
+ * title whose type is unknown, only a stated season and episode count.
  */
 export const planLibraryCast = <T>(
 	imdbId: string,
 	files: T[],
-	describe: Describe<T>
+	describe: Describe<T>,
+	isShow: boolean
 ): PlannedCast<T>[] => {
 	const planned: PlannedCast<T>[] = [];
 	const featureless: { file: T; size: number }[] = [];
 
-	for (const file of oneFilePerEpisode(files, describe)) {
+	for (const file of oneFilePerEpisode(files, describe, isShow)) {
 		const { filename, size } = describe(file);
-		const info = episodeOf(filename);
+		const info = episodeOf(filename, isShow);
 		if (info) {
 			planned.push({
 				file,

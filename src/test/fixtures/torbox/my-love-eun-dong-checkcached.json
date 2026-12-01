@@ -1,0 +1,268 @@
+{
+	"imdbId": "tt4791426",
+	"source": "TorBox GET /v1/api/torrents/checkcached?format=list&list_files=true, captured 2026-12-01",
+	"titleType": "tvSeries",
+	"torrent": {
+		"name": "Моя любимая Ын Дон  My Love Eun-Dong [1616] [Корея, 2015, романтика, комедия, HDTVRip] [RAW] [720p]   Sub Rus",
+		"size": 18160003648,
+		"hash": "4e22e7336a16240f46f9913fd4eaeac0185a9384",
+		"files": [
+			{
+				"id": 16,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 1 серия.ass",
+				"size": 80902,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 1 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 8,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 1 серия.mp4",
+				"size": 1149048938,
+				"opensubtitles_hash": "1d34160603d5e3e8",
+				"short_name": "[BigBoss]My Love Eun Dong 1 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 20,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 10 серия.ass",
+				"size": 76005,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 10 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 1,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 10 серия.mp4",
+				"size": 1164320338,
+				"opensubtitles_hash": "fabbdec713270dcd",
+				"short_name": "[BigBoss]My Love Eun Dong 10 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 23,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 11 серия.ass",
+				"size": 71827,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 11 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 30,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 11 серия.mp4",
+				"size": 1096623592,
+				"opensubtitles_hash": "7678458e3d830276",
+				"short_name": "[BigBoss]My Love Eun Dong 11 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 2,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 12 серия.ass",
+				"size": 62562,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 12 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 27,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 12 серия.mp4",
+				"size": 1097168005,
+				"opensubtitles_hash": "eaf424ee9f3cdd22",
+				"short_name": "[BigBoss]My Love Eun Dong 12 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 13,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 13 серия.ass",
+				"size": 86982,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 13 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 31,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 13 серия.mp4",
+				"size": 1140681957,
+				"opensubtitles_hash": "4a03ee788f2899aa",
+				"short_name": "[BigBoss]My Love Eun Dong 13 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 22,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 14 серия.ass",
+				"size": 73490,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 14 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 28,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 14 серия.mp4",
+				"size": 984157253,
+				"opensubtitles_hash": "3c215140aae88a15",
+				"short_name": "[BigBoss]My Love Eun Dong 14 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 3,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 15 серия.ass",
+				"size": 61245,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 15 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 29,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 15 серия.mp4",
+				"size": 1118449860,
+				"opensubtitles_hash": "308f1b5207740856",
+				"short_name": "[BigBoss]My Love Eun Dong 15 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 18,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 16 серия.ass",
+				"size": 77451,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 16 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 5,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 16 серия.mp4",
+				"size": 1160887882,
+				"opensubtitles_hash": "d28a3bf05018061f",
+				"short_name": "[BigBoss]My Love Eun Dong 16 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 17,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 2 серия.ass",
+				"size": 78892,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 2 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 10,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 2 серия.mp4",
+				"size": 1129304193,
+				"opensubtitles_hash": "322c91ab5b17e335",
+				"short_name": "[BigBoss]My Love Eun Dong 2 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 11,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 3 серия.ass",
+				"size": 96095,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 3 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 25,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 3 серия.mp4",
+				"size": 1098937507,
+				"opensubtitles_hash": "fa988794eb127f87",
+				"short_name": "[BigBoss]My Love Eun Dong 3 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 12,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 4 серия.ass",
+				"size": 95937,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 4 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 4,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 4 серия.mp4",
+				"size": 1126255430,
+				"opensubtitles_hash": "817aeafbb21933eb",
+				"short_name": "[BigBoss]My Love Eun Dong 4 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 15,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 5 серия.ass",
+				"size": 84628,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 5 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 7,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 5 серия.mp4",
+				"size": 1125346094,
+				"opensubtitles_hash": "9531c04ac939b0e3",
+				"short_name": "[BigBoss]My Love Eun Dong 5 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 14,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 6 серия.ass",
+				"size": 85742,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 6 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 26,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 6 серия.mp4",
+				"size": 1419652819,
+				"opensubtitles_hash": "af438ce236a9f70e",
+				"short_name": "[BigBoss]My Love Eun Dong 6 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 19,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 7 серия.ass",
+				"size": 77131,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 7 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 9,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 7 серия.mp4",
+				"size": 1050259545,
+				"opensubtitles_hash": "870b3455aa0b31ee",
+				"short_name": "[BigBoss]My Love Eun Dong 7 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 21,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 8 серия.ass",
+				"size": 73621,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 8 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 0,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 8 серия.mp4",
+				"size": 1150558693,
+				"opensubtitles_hash": "71a2927e0db88682",
+				"short_name": "[BigBoss]My Love Eun Dong 8 серия.mp4",
+				"mimetype": "video/mp4"
+			},
+			{
+				"id": 24,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 9 серия.ass",
+				"size": 66412,
+				"opensubtitles_hash": null,
+				"short_name": "[BigBoss]My Love Eun Dong 9 серия.ass",
+				"mimetype": "text/plain"
+			},
+			{
+				"id": 6,
+				"name": "Моя любимая Ын Дон/[BigBoss]My Love Eun Dong 9 серия.mp4",
+				"size": 1147102620,
+				"opensubtitles_hash": "fbd34623254a68f4",
+				"short_name": "[BigBoss]My Love Eun Dong 9 серия.mp4",
+				"mimetype": "video/mp4"
+			}
+		]
+	}
+}

@@ -6,6 +6,7 @@ import {
 	requestDownloadLink,
 	requestWebDownloadLink,
 } from '@/services/torbox';
+import myLoveEunDong from '@/test/fixtures/torbox/my-love-eun-dong-checkcached.json';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
 import { generateTorBoxUserId } from '@/utils/torboxCastApiHelpers';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -13,6 +14,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@/services/repository');
 vi.mock('@/services/torbox');
 vi.mock('@/utils/torboxCastApiHelpers');
+// `requestdl` spacing: a 16-episode cast would otherwise wait out 15 pauses
+vi.mock('@/utils/delay', () => ({ delay: vi.fn().mockResolvedValue(undefined) }));
 
 const mockRepository = vi.mocked(repository);
 const mockGetTorrentList = vi.mocked(getTorrentList);
@@ -145,6 +148,41 @@ describe('/api/stremio-tb/cast/library/[torrentIdPlusHash]', () => {
 			42,
 			7
 		);
+	});
+
+	// Regression: `[BigBoss]My Love Eun Dong 6 серия.mp4` names an episode and no
+	// season, so the cast of this real release kept one row - episode 6, the
+	// biggest - under the series' bare imdb id. A show's files are season 1.
+	it('casts each episode of a show whose files name no season as season 1', async () => {
+		mockRepository.getIMDBIdByHash = vi.fn().mockResolvedValue(myLoveEunDong.imdbId);
+		mockRepository.getImdbTitleType = vi.fn().mockResolvedValue(myLoveEunDong.titleType);
+		mockGetTorrentList.mockResolvedValue({
+			success: true,
+			data: { id: 77, ...myLoveEunDong.torrent },
+		} as any);
+		mockRequestDownloadLink.mockResolvedValue({ success: true, data: 'https://tb/dl' } as any);
+
+		const req = createMockRequest({
+			query: { torrentIdPlusHash: `77:${myLoveEunDong.torrent.hash}`, apiKey: 'key' },
+		});
+		await handler(req, res);
+
+		const keys = vi.mocked(mockRepository.saveTorBoxCast).mock.calls.map((c) => c[0]);
+		expect(keys).toHaveLength(16);
+		expect(new Set(keys)).toEqual(
+			new Set(Array.from({ length: 16 }, (_, i) => `tt4791426:1:${i + 1}`))
+		);
+		expect(mockRepository.saveTorBoxCast).toHaveBeenCalledWith(
+			'tt4791426:1:6',
+			'user1',
+			myLoveEunDong.torrent.hash,
+			'[BigBoss]My Love Eun Dong 6 серия.mp4',
+			'https://tb/dl',
+			expect.any(Number),
+			77,
+			myLoveEunDong.torrent.files.find((f) => f.name.endsWith(' 6 серия.mp4'))!.id
+		);
+		expect(res.status).toHaveBeenCalledWith(200);
 	});
 
 	it('reports the files it could not get a link for instead of dropping them', async () => {

@@ -1,4 +1,5 @@
 import { getMagnetFiles, getMagnetStatusAd, isAdStatusReady } from '@/services/allDebrid';
+import { castsAsShow } from '@/services/castTitleKind';
 import { repository as db } from '@/services/repository';
 import { sendAllDebridApiError } from '@/utils/allDebridApiError';
 import { generateAllDebridUserId } from '@/utils/allDebridCastApiHelpers';
@@ -138,7 +139,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		const plan = planLibraryCast(
 			imdbid,
 			videoFiles.map((file, index) => ({ file, index })),
-			({ file }) => ({ filename: file.path, size: file.size })
+			({ file }) => ({ filename: file.path, size: file.size }),
+			await castsAsShow(imdbid)
 		);
 
 		for (const { file: entry, stremioKey } of plan) {

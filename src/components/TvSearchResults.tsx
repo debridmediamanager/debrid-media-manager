@@ -1,6 +1,6 @@
 import type { DebridService } from '@/hooks/useAvailabilityCheck';
 import { FileData, SearchResult } from '@/services/mediasearch';
-import { oneFilePerEpisode } from '@/utils/castLibraryPlan';
+import { oneFilePerEpisode, showEpisodeOf } from '@/utils/castLibraryPlan';
 import { downloadMagnetFile } from '@/utils/downloadMagnet';
 import { getEpisodeCountClass, getEpisodeCountLabel } from '@/utils/episodeUtils';
 import { canReportWith, reporterIdFor } from '@/utils/reporterId';
@@ -489,20 +489,21 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 						const rdColor = btnColor(r.rdAvailable, r.noVideos || !!r.archiveOnly?.rd);
 						const adColor = btnColor(r.adAvailable, r.noVideos || !!r.archiveOnly?.ad);
 						const tbColor = btnColor(r.tbAvailable, r.noVideos || !!r.archiveOnly?.tb);
-						let epRegex1 = /S(\d+)\s?E(\d+)/i;
-						let epRegex2 = /[^\d](\d{1,2})x(\d{1,2})[^\d]/i;
+						// The files the cast endpoints can key: anything the parser reads an
+						// episode from, with season 1 when the name gives none (`6 серия`,
+						// `Episode 5`, `Show - 05`). Two regexes for `S01E05` and `1x05` hid
+						// the cast buttons on releases that never name a season.
 						const episodeFilesOf = (files: FileData[] | undefined) =>
-							(files ?? []).filter(
-								(f) => f.filename.match(epRegex1) || f.filename.match(epRegex2)
-							);
+							(files ?? []).filter((f) => showEpisodeOf(f.filename) !== null);
 						// One file per episode, the biggest: an Internet Archive torrent
 						// holds every episode twice, the upload and the .mp4 the Archive
 						// derives from it, and both would land on the episode's cast row.
 						const castFilesOf = (files: FileData[] | undefined) =>
-							oneFilePerEpisode(episodeFilesOf(files), (f) => ({
-								filename: f.filename,
-								size: f.filesize,
-							}));
+							oneFilePerEpisode(
+								episodeFilesOf(files),
+								(f) => ({ filename: f.filename, size: f.filesize }),
+								true
+							);
 						const castableFiles = castFilesOf(r.files);
 						// `r.files` holds whichever availability check answered last, and
 						// the four run concurrently. RD file ids and TorBox file ids are

@@ -1,3 +1,4 @@
+import myLoveEunDong from '@/test/fixtures/torbox/my-love-eun-dong-checkcached.json';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/torbox', () => ({
@@ -340,6 +341,21 @@ describe('getTorBoxStreamUrlKeepTorrent', () => {
 		);
 
 		expect(mockDeleteTorrent).not.toHaveBeenCalled();
+	});
+
+	// Regression: the show page's Cast (TB) parsed `6 серия.mp4` - an episode
+	// with no season - to season -1 and refused the file. On a show it is S01E06.
+	it('reads an episode with no season named as season 1 of the series', async () => {
+		const files = myLoveEunDong.torrent.files;
+		const episode6 = files.find((f) => f.name.endsWith(' 6 серия.mp4'))!;
+		setupCached();
+		setupExistingTorrent(makeTorrent({ files }));
+		setupDownloadLink();
+
+		const result = await getTorBoxStreamUrlKeepTorrent(API_KEY, HASH, episode6.id, 'series');
+
+		expect(result[1]).toBe(1);
+		expect(result[2]).toBe(6);
 	});
 });
 

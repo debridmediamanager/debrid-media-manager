@@ -1,6 +1,7 @@
 import handler from '@/pages/api/stremio-pm/cast/series/[imdbid]';
 import { directDownloadPremiumize } from '@/services/premiumize';
 import { repository } from '@/services/repository';
+import myLoveEunDong from '@/test/fixtures/torbox/my-love-eun-dong-checkcached.json';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
 import {
 	OUTER_LIMITS,
@@ -41,6 +42,27 @@ describe('/api/stremio-pm/cast/series/[imdbid]', () => {
 		res = createMockResponse();
 		vi.mocked(generatePremiumizeUserId).mockResolvedValue('pm-user-1');
 		mockRepository.savePremiumizeCast = vi.fn().mockResolvedValue(undefined);
+	});
+
+	// Regression: `[BigBoss]My Love Eun Dong 6 серия.mp4` names an episode and
+	// no season, and was skipped as an extra: the whole release cast nothing.
+	it('casts every episode of a release that names no season as season 1', async () => {
+		mockDirectDl.mockResolvedValue(
+			myLoveEunDong.torrent.files.map((f) => ({
+				path: f.name,
+				size: f.size,
+				link: `https://cdn/${f.id}`,
+				stream_link: null,
+			})) as any
+		);
+
+		await handler(post({ hash: HASH }), res);
+
+		const keys = vi.mocked(mockRepository.savePremiumizeCast).mock.calls.map((c) => c[0]);
+		expect(new Set(keys)).toEqual(
+			new Set(Array.from({ length: 16 }, (_, i) => `tt999:1:${i + 1}`))
+		);
+		expect(keys).toHaveLength(16);
 	});
 
 	it('rejects a GET', async () => {

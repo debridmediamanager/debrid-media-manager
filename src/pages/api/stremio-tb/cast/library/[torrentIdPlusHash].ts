@@ -1,3 +1,4 @@
+import { castsAsShow } from '@/services/castTitleKind';
 import { repository as db } from '@/services/repository';
 import {
 	getTorrentList,
@@ -155,10 +156,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		}
 
 		const failedFiles: string[] = [];
-		const plan = planLibraryCast(imdbid, videoFiles, (file) => ({
-			filename: file.name || file.short_name || '',
-			size: file.size || 0,
-		}));
+		const plan = planLibraryCast(
+			imdbid,
+			videoFiles,
+			(file) => ({ filename: file.name || file.short_name || '', size: file.size || 0 }),
+			await castsAsShow(imdbid)
+		);
 
 		for (let i = 0; i < plan.length; i++) {
 			const { file, stremioKey } = plan[i];

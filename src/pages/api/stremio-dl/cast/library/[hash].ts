@@ -1,3 +1,4 @@
+import { castsAsShow } from '@/services/castTitleKind';
 import { repository as db } from '@/services/repository';
 import { planLibraryCast } from '@/utils/castLibraryPlan';
 import {
@@ -143,10 +144,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			return;
 		}
 
-		const plan = planLibraryCast(imdbid, files, (file) => ({
-			filename: file.filename,
-			size: file.size,
-		}));
+		const plan = planLibraryCast(
+			imdbid,
+			files,
+			(file) => ({ filename: file.filename, size: file.size }),
+			await castsAsShow(imdbid)
+		);
 
 		for (const { file, stremioKey } of plan) {
 			await db.saveDebridLinkCast(
