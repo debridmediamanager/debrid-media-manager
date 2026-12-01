@@ -20,8 +20,9 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 //   API Key   the user's Real-Debrid API key; a sponsor appends `,<DMM API key>`
 //
 // The mount root is the user's own zurg/rclone path; it is what nzb2rd names in
-// history so *arr can import the finished release. Windows users leave it out of
-// the URL Base and set the Username field to `D:\zurg` instead.
+// history so *arr can import the finished release. A Windows root goes there
+// too, with forward slashes (`api/sabnzbd/D:/zurg`): Radarr and Sonarr send no
+// Username once API Key is set.
 
 // The body is a multipart NZB upload on `mode=addfile` and must reach nzb2rd
 // byte-for-byte, so Next must not parse it into `req.body` first.

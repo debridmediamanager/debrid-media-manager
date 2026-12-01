@@ -55,18 +55,31 @@ describe('SABnzbd setup page', () => {
 		expect(within(field('URL Base')).getByText('api/sabnzbd/data/media')).toBeTruthy();
 	});
 
-	// The trap this page exists to head off: nzb2rd reads the URL-Base form off
-	// the raw path without decoding it, so these two have to go via Username.
+	// Radarr and Sonarr send no Username once API Key is set, so a mount root
+	// left there never reaches DMM: every path has to ride in the URL Base.
 	it.each([
-		['a Windows path', 'D:\\zurg'],
-		['a path with a space', '/mnt/my mount'],
-	])('routes %s to the Username field instead of the URL Base', (_label, value) => {
+		['a Windows path', 'D:\\zurg\\nzbs', 'api/sabnzbd/D:/zurg/nzbs'],
+		['a Windows path with a space', 'D:\\My Zurg\\nzbs', 'api/sabnzbd/D:/My Zurg/nzbs'],
+		['a path with a space', '/mnt/my mount', 'api/sabnzbd/mnt/my mount'],
+	])('puts %s in the URL Base and leaves Username blank', (_label, value, urlBase) => {
 		render(<SabnzbdSetupPage />);
 		setMountRoot(value);
 
+		expect(within(field('URL Base')).getByText(urlBase)).toBeTruthy();
+		expect(within(field('Username')).getByText('(leave blank)')).toBeTruthy();
+	});
+
+	it('tells a Windows user who set up the old way to move the path', () => {
+		render(<SabnzbdSetupPage />);
+		setMountRoot('D:\\zurg');
+		expect(screen.getByText(/never send Username once API Key is set/)).toBeTruthy();
+	});
+
+	it('asks for a drive letter instead of a network share', () => {
+		render(<SabnzbdSetupPage />);
+		setMountRoot('\\\\nas\\zurg');
 		expect(within(field('URL Base')).getByText('api/sabnzbd')).toBeTruthy();
-		expect(within(field('Username')).getByText(value)).toBeTruthy();
-		expect(screen.getByText(/cannot travel in a URL/)).toBeTruthy();
+		expect(screen.getByText(/Map it to a drive letter/)).toBeTruthy();
 	});
 
 	it('states the shared daily allowance and where a sponsor puts their key', () => {
@@ -136,7 +149,7 @@ describe('SABnzbd setup page', () => {
 		expect(sabCall()).toBe('/api/sabnzbd/mnt/zurg/__all__/api?mode=get_config&apikey=RDTOKEN');
 	});
 
-	it('tests with ma_username when the mount root cannot ride in the path', async () => {
+	it('tests a Windows root in the path, as Radarr will send it', async () => {
 		global.fetch = routeFetch(
 			{ body: { valid: true, username: 'ben', premium: true } },
 			{ body: { config: { misc: { complete_dir: 'D:\\zurg', categories: [] } } } }
@@ -147,9 +160,7 @@ describe('SABnzbd setup page', () => {
 		fireEvent.click(screen.getByText('Test these settings'));
 
 		await waitFor(() => expect(sabCall()).toBeTruthy());
-		expect(sabCall()).toBe(
-			'/api/sabnzbd/api?mode=get_config&apikey=RDTOKEN&ma_username=D%3A%5Czurg'
-		);
+		expect(sabCall()).toBe('/api/sabnzbd/D:/zurg/api?mode=get_config&apikey=RDTOKEN');
 	});
 
 	it('reports the categories the service actually offers', async () => {

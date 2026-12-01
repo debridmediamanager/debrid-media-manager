@@ -53,9 +53,9 @@ function splitQuery(url: string): [string, string] {
  * Base. So a Radarr with URL Base `api/sabnzbd/mnt/zurg/__all__` arrives here as
  * `/api/sabnzbd/mnt/zurg/__all__/api` and reaches nzb2rd as
  * `/mnt/zurg/__all__/api`, which is what makes the `storage` path in history
- * point at the user's own zurg mount. A Windows path cannot survive in a URL, so
- * those users put the mount root in `ma_username` instead and the prefix here is
- * empty — nzb2rd accepts both.
+ * point at the user's own zurg mount. A Windows root comes the same way, as
+ * `/D:/zurg/api` (`sabUrlBase`); the path is passed on undecoded and nzb2rd
+ * decodes it.
  */
 export function sabTargetPath(reqUrl: string | undefined): string | null {
 	if (!reqUrl) return null;
@@ -162,34 +162,39 @@ export function sabMode(reqUrl: string | undefined): string {
 }
 
 /**
- * Whether a mount root has to travel in *arr's **Username** field rather than
- * its URL Base — which is the setup question users get wrong.
- *
- * nzb2rd reads the URL-Base form straight off the raw request path and never
- * percent-decodes it, so `/mnt/my mount` arrives as `/mnt/my%20mount` and every
- * import path it then reports is wrong. A Windows root cannot survive in a URL
- * path at all. `ma_username` is a query parameter, so it decodes normally and
- * both cases work there.
+ * Whether a mount root is a Windows network share (`\\nas\share`), the one
+ * shape that cannot ride in *arr's URL Base: .NET sends its leading `\\` as
+ * `//`, and a repeated slash in a URL path is not a reliable carrier. Map the
+ * share to a drive letter instead.
  */
-export function needsUsernameSlot(mountRoot: string): boolean {
-	const value = mountRoot.trim();
-	if (!value) return false;
-	return /^[A-Za-z]:[\\/]/.test(value) || value.includes('\\') || /[\s%?#]/.test(value);
+export function isUncMountRoot(mountRoot: string): boolean {
+	return /^\\\\[^\\/]/.test(mountRoot.trim());
 }
 
 /**
  * The value to paste into *arr's "URL Base" for a given zurg/rclone mount root.
  *
  * The mount root rides in the URL because that is the only field SABnzbd offers
- * that nzb2rd can read as a path — see `sabTargetPath`. A root that cannot make
- * the trip yields the bare prefix, and the caller sends it via the Username
- * field instead.
+ * that reaches nzb2rd beside the API Key — see `sabTargetPath`. Radarr and
+ * Sonarr send no Username once API Key is set (`splitSabApiKey`), so a Windows
+ * root rides here too: written with forward slashes, which is what .NET sends
+ * for its backslashes anyway (`D:\My Zurg` arrives as `/D:/My%20Zurg/api`, captured
+ * from Radarr 6.3 and Sonarr 4.0 on 2026-12-01). nzb2rd decodes the path and
+ * turns a drive-letter root back into `D:\My Zurg`.
+ *
+ * Spaces and non-ASCII are left as typed, since *arr escapes them itself. Only
+ * `%`, `#` and `?` are escaped here: *arr sends a `%` that already starts an
+ * escape as it is, cuts the path at a `#`, and starts the query at a `?`.
  */
 export function sabUrlBase(mountRoot: string): string {
 	const base = SAB_PREFIX.replace(/^\//, '');
 	const value = mountRoot.trim();
-	if (!value || needsUsernameSlot(value)) return base;
-	const cleaned = value.replace(/^\/+/, '').replace(/\/+$/, '');
+	if (!value || isUncMountRoot(value)) return base;
+	const cleaned = value
+		.split(/[\\/]+/)
+		.filter(Boolean)
+		.map((segment) => segment.replace(/[%#?]/g, (c) => encodeURIComponent(c)))
+		.join('/');
 	return cleaned ? `${base}/${cleaned}` : base;
 }
 

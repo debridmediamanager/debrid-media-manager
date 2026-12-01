@@ -142,7 +142,7 @@ export const openApiDocument = {
 					in: 'path',
 					required: true,
 					description:
-						'Your zurg/rclone mount root, slashes included (`mnt/zurg/__all__`), so the *arr can import the finished release',
+						'Your zurg/rclone mount root, slashes included (`mnt/zurg/__all__`), so the *arr can import the finished release. A Windows root takes forward slashes (`D:/zurg/__all__`)',
 					schema: { type: 'string' },
 				},
 				{ name: 'mode', in: 'query', required: true, schema: { type: 'string' } },
@@ -167,7 +167,7 @@ export const openApiDocument = {
 				security: [],
 				operationId: 'sabnzbdApi',
 				summary: 'SABnzbd download client',
-				description: `A SABnzbd API for Sonarr and Radarr: \`version\`, \`get_config\`, \`queue\`, \`history\` and their deletes. Grabs are rebuilt as torrents in your Real-Debrid account, under the same daily allowance as DMM's own pages: ${SAB_DAILY.normal} of Usenet per account, ${SAB_DAILY.sponsor} and a place ahead in the queue for sponsors, while the sponsorship is active.\n\nIn the *arr, set Host \`debridmediamanager.com\`, port 443 with SSL, URL Base \`api/sabnzbd/<mount root>\`, and your Real-Debrid API key as the API Key. Sponsors append a comma and their DMM API key to it: Radarr and Sonarr leave out the Password field whenever API Key is set.\n\n**Limit:** ${perAddress}.`,
+				description: `A SABnzbd API for Sonarr and Radarr: \`version\`, \`get_config\`, \`queue\`, \`history\` and their deletes. Grabs are rebuilt as torrents in your Real-Debrid account, under the same daily allowance as DMM's own pages: ${SAB_DAILY.normal} of Usenet per account, ${SAB_DAILY.sponsor} and a place ahead in the queue for sponsors, while the sponsorship is active.\n\nIn the *arr, set Host \`debridmediamanager.com\`, port 443 with SSL, URL Base \`api/sabnzbd/<mount root>\` (on Windows \`api/sabnzbd/D:/zurg/__all__\`; Username is never sent), and your Real-Debrid API key as the API Key. Sponsors append a comma and their DMM API key to it: Radarr and Sonarr leave out the Password field whenever API Key is set.\n\n**Limit:** ${perAddress}.`,
 				externalDocs: {
 					url: 'https://debridmediamanager.com/sabnzbd',
 					description: 'SABnzbd setup',

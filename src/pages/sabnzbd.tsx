@@ -1,7 +1,7 @@
 import { BackToDashboard, SupportLine } from '@/components/IndexerSetup';
 import {
+	isUncMountRoot,
 	magicMountRoot,
-	needsUsernameSlot,
 	SAB_DAILY,
 	SAB_KEY_SEPARATOR,
 	sabUrlBase,
@@ -158,7 +158,8 @@ export default function SabnzbdSetupPage() {
 	const [origin, setOrigin] = useState('');
 	useEffect(() => setOrigin(window.location.origin), []);
 
-	const viaUsername = needsUsernameSlot(mountRoot);
+	const uncRoot = isUncMountRoot(mountRoot);
+	const windowsRoot = /^[A-Za-z]:([\\/]|$)/.test(mountRoot.trim());
 	const magicRoot = magicMountRoot(mountRoot);
 	const urlBase = sabUrlBase(mountRoot);
 	const host = useMemo(() => (origin ? new URL(origin).hostname : ''), [origin]);
@@ -200,7 +201,6 @@ export default function SabnzbdSetupPage() {
 
 	async function checkService(key: string): Promise<ServiceResult> {
 		const params = new URLSearchParams({ mode: 'get_config', apikey: key });
-		if (viaUsername) params.set('ma_username', mountRoot.trim());
 		try {
 			const body = await (await fetch(`/${urlBase}/api?${params}`)).json();
 			if (body?.status === false) {
@@ -335,9 +335,10 @@ export default function SabnzbdSetupPage() {
 				<Card title="2. Where the finished release will appear">
 					<p className="mb-3 text-gray-300">
 						Your zurg or rclone mount root, written exactly as{' '}
-						<strong>Radarr sees it</strong> — if *arr runs in Docker, that is the path
-						inside its container. DMM has no view of your filesystem; it only names this
-						path in history so *arr knows where to import from.
+						<strong>Radarr sees it</strong>, like <code>D:\zurg\__all__</code> on
+						Windows. If *arr runs in Docker, that is the path inside its container. DMM
+						has no view of your filesystem; it only names this path in history so *arr
+						knows where to import from.
 					</p>
 					<input
 						type="text"
@@ -347,16 +348,21 @@ export default function SabnzbdSetupPage() {
 						className="w-full rounded bg-gray-800 px-2 py-2.5 font-mono text-sm text-gray-200"
 						spellCheck={false}
 					/>
-					{viaUsername ? (
+					{uncRoot ? (
 						<div className="mt-3 flex gap-2 rounded border-2 border-yellow-500/30 p-3 text-xs text-gray-300">
 							<AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-yellow-400" />
 							<span>
-								That path cannot travel in a URL, so it goes in SABnzbd&apos;s{' '}
-								<strong>Username</strong> field instead — the form below already
-								accounts for it. Windows paths and any path containing a space take
-								this route.
+								A network share cannot travel to DMM. Map it to a drive letter in
+								Windows and enter that, like <code>Z:\zurg</code>.
 							</span>
 						</div>
+					) : windowsRoot ? (
+						<p className="mt-2 text-xs text-gray-400">
+							A Windows path goes in <strong>URL Base</strong> with forward slashes,
+							as below. Set up before December 2026 with this path in Username? Move
+							it to URL Base: Radarr and Sonarr never send Username once API Key is
+							set.
+						</p>
 					) : (
 						<p className="mt-2 text-xs text-gray-400">
 							Leave it blank if you only want *arr to track progress. Everything still
@@ -483,11 +489,7 @@ export default function SabnzbdSetupPage() {
 										: undefined
 							}
 						/>
-						<Field
-							label="Username"
-							value={viaUsername ? mountRoot.trim() : ''}
-							hint={viaUsername ? 'carries your mount root' : undefined}
-						/>
+						<Field label="Username" value="" />
 						<Field label="Password" value="" />
 						{/* Picked here rather than copied: it must be one nzb2rd knows */}
 						<div
