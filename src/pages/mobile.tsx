@@ -11,12 +11,13 @@ import { useEffect, useState } from 'react';
 
 const PLAY_GROUP = 'https://groups.google.com/g/dmm-mobile-beta';
 const PLAY_OPT_IN = 'https://play.google.com/apps/testing/com.debridmediamanager.library';
+const AMAZON_LISTING = 'https://www.amazon.com/dp/B0HRQBCR4M';
 
 const ADD_SOURCE = `source?url=${encodeURIComponent(MOBILE_ALTSTORE_SOURCE)}`;
 const BUTTON =
 	'mt-1 inline-block rounded bg-cyan-700 px-4 py-2 font-semibold !text-white !no-underline hover:bg-cyan-600';
 
-/** Where to get DMM Mobile: the APK from GitHub or the Google Play test, and the iOS build for AltStore or SideStore. */
+/** Where to get DMM Mobile: the APK from GitHub, the Google Play test or the Amazon Appstore, and the iOS build for AltStore or SideStore. */
 export default function MobilePage() {
 	// The release page until GitHub names the newest files.
 	const [apks, setApks] = useState({ arm64: MOBILE_RELEASES_URL, armv7: MOBILE_RELEASES_URL });
@@ -71,6 +72,19 @@ export default function MobilePage() {
 				<p>
 					The Play build and the downloaded file are signed differently, so one does not
 					update the other. Uninstall one before you install the other.
+				</p>
+			</section>
+			<section>
+				<h2>Amazon Appstore</h2>
+				<p>
+					On a Fire TV or Fire tablet, install{' '}
+					<a href={AMAZON_LISTING}>Debrid Media Manager from the Amazon Appstore</a>, or
+					search the Appstore on the device for Debrid Media Manager. The Appstore keeps
+					it updated.
+				</p>
+				<p>
+					The Amazon build is signed differently from the downloaded file and the Play
+					build too. Uninstall the other one first.
 				</p>
 			</section>
 			<section>
