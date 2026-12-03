@@ -66,7 +66,13 @@ cd $ROOT/app
 sudo install -m 0644 -o root -g root /tmp/dmm-imdb-import.logrotate /etc/logrotate.d/dmm-imdb-import
 rm -f /tmp/dmm-imdb-import.logrotate
 sudo logrotate -d /etc/logrotate.d/dmm-imdb-import >/dev/null 2>&1 || { echo "logrotate rejected the rule"; exit 1; }
-( crontab -l 2>/dev/null | grep -vF "$ROOT/run.sh" | grep -vF "/home/ben/imdb_import.sh"; echo "$CRON_LINE" ) | crontab -
+# Keep a line that already runs run.sh as it is: the host wraps its cron jobs in
+# ~/bin/cron-notify, and replacing that line dropped the wrapper.
+current="\$(crontab -l 2>/dev/null || true)"
+{
+	printf '%s\n' "\$current" | grep -vF "/home/ben/imdb_import.sh" || true
+	[[ "\$current" == *"$ROOT/run.sh"* ]] || echo "$CRON_LINE"
+} | crontab -
 [ -f $ROOT/imdb-import.env ] || echo "WARNING: $ROOT/imdb-import.env does not exist yet"
 echo "installed $COMMIT"
 REMOTE
