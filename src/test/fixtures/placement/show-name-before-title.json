@@ -1,0 +1,2339 @@
+{
+	"answers": {
+		"find": {
+			"tt0768475": {
+				"movie_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"id": 65232,
+						"show_id": 1428,
+						"season_number": 1,
+						"episode_number": 8
+					}
+				]
+			}
+		},
+		"show": {
+			"1428": {
+				"id": 1428,
+				"name": "MythBusters",
+				"original_name": "MythBusters",
+				"external_ids": {
+					"imdb_id": "tt0383126",
+					"tvdb_id": 73388
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 25,
+						"air_date": "2004-03-21"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 11,
+						"air_date": "2003-01-23"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 17,
+						"air_date": "2004-01-11"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 20,
+						"air_date": "2005-02-16"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 28,
+						"air_date": "2006-01-11"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 25,
+						"air_date": "2007-01-10"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 19,
+						"air_date": "2008-01-16"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 23,
+						"air_date": "2009-04-08"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 23,
+						"air_date": "2010-01-04"
+					},
+					{
+						"season_number": 9,
+						"episode_count": 21,
+						"air_date": "2011-04-06"
+					},
+					{
+						"season_number": 10,
+						"episode_count": 20,
+						"air_date": "2012-03-25"
+					},
+					{
+						"season_number": 11,
+						"episode_count": 11,
+						"air_date": "2013-05-01"
+					},
+					{
+						"season_number": 12,
+						"episode_count": 15,
+						"air_date": "2014-01-04"
+					},
+					{
+						"season_number": 13,
+						"episode_count": 14,
+						"air_date": "2015-01-10"
+					},
+					{
+						"season_number": 14,
+						"episode_count": 11,
+						"air_date": "2016-01-02"
+					},
+					{
+						"season_number": 15,
+						"episode_count": 6,
+						"air_date": "2017-11-15"
+					},
+					{
+						"season_number": 16,
+						"episode_count": 8,
+						"air_date": "2018-01-03"
+					}
+				]
+			}
+		},
+		"season": {
+			"1428/0": {
+				"episodes": [
+					{
+						"id": 1001610,
+						"episode_number": 1,
+						"name": "Best Animal Myths",
+						"air_date": "2004-03-21",
+						"runtime": null
+					},
+					{
+						"id": 1001611,
+						"episode_number": 2,
+						"name": "Best Electric Myths",
+						"air_date": "2004-05-06",
+						"runtime": null
+					},
+					{
+						"id": 1001612,
+						"episode_number": 3,
+						"name": "Best Explosions",
+						"air_date": "2004-06-09",
+						"runtime": null
+					},
+					{
+						"id": 1158525,
+						"episode_number": 4,
+						"name": "Buster Special",
+						"air_date": "2005-02-02",
+						"runtime": null
+					},
+					{
+						"id": 1158526,
+						"episode_number": 5,
+						"name": "Ultimate MythBusters",
+						"air_date": "2005-02-09",
+						"runtime": null
+					},
+					{
+						"id": 1158527,
+						"episode_number": 6,
+						"name": "MythBusters Outtakes",
+						"air_date": "2005-03-16",
+						"runtime": null
+					},
+					{
+						"id": 1158529,
+						"episode_number": 7,
+						"name": "Shop 'til You Drop",
+						"air_date": "2005-04-06",
+						"runtime": null
+					},
+					{
+						"id": 1158530,
+						"episode_number": 8,
+						"name": "MythBusters Revealed",
+						"air_date": "2005-04-27",
+						"runtime": null
+					},
+					{
+						"id": 1158531,
+						"episode_number": 9,
+						"name": "Hollywood on Trial",
+						"air_date": "2005-05-11",
+						"runtime": null
+					},
+					{
+						"id": 1001613,
+						"episode_number": 10,
+						"name": "Young Scientist Special",
+						"air_date": "2008-04-26",
+						"runtime": null
+					},
+					{
+						"id": 1158556,
+						"episode_number": 11,
+						"name": "Viewers' Special Threequel",
+						"air_date": "2008-11-19",
+						"runtime": null
+					},
+					{
+						"id": 1158562,
+						"episode_number": 12,
+						"name": "Top 25 Moments",
+						"air_date": "2010-06-16",
+						"runtime": 84
+					},
+					{
+						"id": 1001614,
+						"episode_number": 13,
+						"name": "Car Conundrum",
+						"air_date": "2010-06-23",
+						"runtime": null
+					},
+					{
+						"id": 1001615,
+						"episode_number": 14,
+						"name": "Alcohol Myths",
+						"air_date": "2010-06-30",
+						"runtime": null
+					},
+					{
+						"id": 1001616,
+						"episode_number": 15,
+						"name": "Duct Tape Hour 2",
+						"air_date": "2010-07-07",
+						"runtime": null
+					},
+					{
+						"id": 1001617,
+						"episode_number": 16,
+						"name": "Knock Your Socks Off",
+						"air_date": "2010-07-14",
+						"runtime": null
+					},
+					{
+						"id": 1001618,
+						"episode_number": 17,
+						"name": "Viewer Special Threequel",
+						"air_date": "2010-07-21",
+						"runtime": null
+					},
+					{
+						"id": 1001619,
+						"episode_number": 18,
+						"name": "Bottle Bash",
+						"air_date": "2010-07-28",
+						"runtime": null
+					},
+					{
+						"id": 1001620,
+						"episode_number": 19,
+						"name": "Unarmed and Unharmed",
+						"air_date": "2010-10-06",
+						"runtime": null
+					},
+					{
+						"id": 65446,
+						"episode_number": 20,
+						"name": "Phone Book Friction",
+						"air_date": "2010-10-13",
+						"runtime": null
+					},
+					{
+						"id": 1001624,
+						"episode_number": 21,
+						"name": "Duct Tape Hour",
+						"air_date": "2010-10-20",
+						"runtime": null
+					},
+					{
+						"id": 1001625,
+						"episode_number": 22,
+						"name": "Curving Bullets",
+						"air_date": "2010-10-27",
+						"runtime": null
+					},
+					{
+						"id": 1158564,
+						"episode_number": 23,
+						"name": "Location, Location, Location",
+						"air_date": "2011-11-09",
+						"runtime": null
+					},
+					{
+						"id": 1158567,
+						"episode_number": 24,
+						"name": "Explosions A to Z",
+						"air_date": "2012-11-25",
+						"runtime": null
+					},
+					{
+						"id": 1176408,
+						"episode_number": 25,
+						"name": "Duct Tape: The Return",
+						"air_date": "2016-03-06",
+						"runtime": null
+					}
+				]
+			},
+			"1428/1": {
+				"episodes": [
+					{
+						"id": 65243,
+						"episode_number": 1,
+						"name": "Jet-Assisted Chevy",
+						"air_date": "2003-01-23",
+						"runtime": 45
+					},
+					{
+						"id": 65242,
+						"episode_number": 2,
+						"name": "Biscuit Bazooka",
+						"air_date": "2003-01-23",
+						"runtime": null
+					},
+					{
+						"id": 65244,
+						"episode_number": 3,
+						"name": "Poppy-Seed Drug Test",
+						"air_date": "2003-03-07",
+						"runtime": null
+					},
+					{
+						"id": 65227,
+						"episode_number": 4,
+						"name": "Exploding Toilet",
+						"air_date": "2003-09-23",
+						"runtime": null
+					},
+					{
+						"id": 65228,
+						"episode_number": 5,
+						"name": "Cell Phone Destroys Gas Station",
+						"air_date": "2003-10-03",
+						"runtime": null
+					},
+					{
+						"id": 65229,
+						"episode_number": 6,
+						"name": "Barrel of Bricks",
+						"air_date": "2003-10-10",
+						"runtime": null
+					},
+					{
+						"id": 65230,
+						"episode_number": 7,
+						"name": "Penny Drop",
+						"air_date": "2003-10-17",
+						"runtime": null
+					},
+					{
+						"id": 65232,
+						"episode_number": 8,
+						"name": "Buried Alive",
+						"air_date": "2003-10-24",
+						"runtime": null
+					},
+					{
+						"id": 65231,
+						"episode_number": 9,
+						"name": "Lightning Strikes/Tongue Piercing",
+						"air_date": "2003-11-07",
+						"runtime": null
+					},
+					{
+						"id": 65236,
+						"episode_number": 10,
+						"name": "Stinky Car",
+						"air_date": "2003-12-05",
+						"runtime": null
+					},
+					{
+						"id": 65233,
+						"episode_number": 11,
+						"name": "Alcatraz Escape",
+						"air_date": "2003-12-12",
+						"runtime": null
+					}
+				]
+			},
+			"1428/2": {
+				"episodes": [
+					{
+						"id": 1001608,
+						"episode_number": 1,
+						"name": "Explosive Decompression",
+						"air_date": "2004-01-11",
+						"runtime": null
+					},
+					{
+						"id": 1158519,
+						"episode_number": 2,
+						"name": "Chicken Gun",
+						"air_date": "2004-01-18",
+						"runtime": null
+					},
+					{
+						"id": 1001606,
+						"episode_number": 3,
+						"name": "Break Step Bridge",
+						"air_date": "2004-01-25",
+						"runtime": null
+					},
+					{
+						"id": 1001605,
+						"episode_number": 4,
+						"name": "Sinking Titanic",
+						"air_date": "2004-02-22",
+						"runtime": null
+					},
+					{
+						"id": 1001604,
+						"episode_number": 5,
+						"name": "Buried in Concrete",
+						"air_date": "2004-02-25",
+						"runtime": null
+					},
+					{
+						"id": 65249,
+						"episode_number": 6,
+						"name": "Myths Revisited",
+						"air_date": "2004-06-08",
+						"runtime": null
+					},
+					{
+						"id": 65250,
+						"episode_number": 7,
+						"name": "Scuba Diver and Car Capers",
+						"air_date": "2004-07-27",
+						"runtime": null
+					},
+					{
+						"id": 65248,
+						"episode_number": 8,
+						"name": "Ancient Death Ray",
+						"air_date": "2004-09-29",
+						"runtime": null
+					},
+					{
+						"id": 65247,
+						"episode_number": 9,
+						"name": "Elevator of Death, Levitation Machine",
+						"air_date": "2004-10-06",
+						"runtime": null
+					},
+					{
+						"id": 65246,
+						"episode_number": 10,
+						"name": "Beat the Radar Detector",
+						"air_date": "2004-10-13",
+						"runtime": null
+					},
+					{
+						"id": 65245,
+						"episode_number": 11,
+						"name": "Quicksand",
+						"air_date": "2004-10-20",
+						"runtime": null
+					},
+					{
+						"id": 65251,
+						"episode_number": 12,
+						"name": "Exploding Jawbreaker",
+						"air_date": "2004-10-27",
+						"runtime": null
+					},
+					{
+						"id": 1056946,
+						"episode_number": 13,
+						"name": "Pingpong Rescue",
+						"air_date": "2004-11-03",
+						"runtime": null
+					},
+					{
+						"id": 1057056,
+						"episode_number": 14,
+						"name": "Boom-Lift Catapult",
+						"air_date": "2004-11-10",
+						"runtime": null
+					},
+					{
+						"id": 1057057,
+						"episode_number": 15,
+						"name": "Exploding House",
+						"air_date": "2004-11-16",
+						"runtime": null
+					},
+					{
+						"id": 1158521,
+						"episode_number": 16,
+						"name": "Ming Dynasty Astronaut",
+						"air_date": "2004-12-05",
+						"runtime": null
+					},
+					{
+						"id": 1212610,
+						"episode_number": 17,
+						"name": "Viewers-Choice/Christmas Special",
+						"air_date": "2004-12-22",
+						"runtime": null
+					}
+				]
+			},
+			"1428/3": {
+				"episodes": [
+					{
+						"id": 1056960,
+						"episode_number": 1,
+						"name": "Brown Note",
+						"air_date": "2005-02-16",
+						"runtime": null
+					},
+					{
+						"id": 1056961,
+						"episode_number": 2,
+						"name": "Salsa Escape",
+						"air_date": "2005-02-23",
+						"runtime": null
+					},
+					{
+						"id": 65261,
+						"episode_number": 3,
+						"name": "Exploding Port-a-Potty",
+						"air_date": "2005-03-02",
+						"runtime": null
+					},
+					{
+						"id": 65262,
+						"episode_number": 4,
+						"name": "Is Yawning Contagious?",
+						"air_date": "2005-03-09",
+						"runtime": null
+					},
+					{
+						"id": 65260,
+						"episode_number": 5,
+						"name": "Cooling a Six-Pack",
+						"air_date": "2005-03-23",
+						"runtime": null
+					},
+					{
+						"id": 65268,
+						"episode_number": 6,
+						"name": "Son of a Gun",
+						"air_date": "2005-03-30",
+						"runtime": null
+					},
+					{
+						"id": 1056964,
+						"episode_number": 7,
+						"name": "Breaking Glass",
+						"air_date": "2005-05-18",
+						"runtime": null
+					},
+					{
+						"id": 65265,
+						"episode_number": 8,
+						"name": "Jet Pack",
+						"air_date": "2005-06-09",
+						"runtime": null
+					},
+					{
+						"id": 65264,
+						"episode_number": 9,
+						"name": "Killer Brace Position",
+						"air_date": "2005-06-22",
+						"runtime": null
+					},
+					{
+						"id": 65263,
+						"episode_number": 10,
+						"name": "Bullet Proof Water",
+						"air_date": "2005-07-13",
+						"runtime": 60
+					},
+					{
+						"id": 1285521,
+						"episode_number": 11,
+						"name": "Jaws Special",
+						"air_date": "2005-07-17",
+						"runtime": null
+					},
+					{
+						"id": 65267,
+						"episode_number": 12,
+						"name": "Border Slingshot",
+						"air_date": "2005-07-27",
+						"runtime": 60
+					},
+					{
+						"id": 65272,
+						"episode_number": 13,
+						"name": "Killer Tissue Box",
+						"air_date": "2005-08-03",
+						"runtime": null
+					},
+					{
+						"id": 65273,
+						"episode_number": 14,
+						"name": "Escape Slide Parachute",
+						"air_date": "2005-08-10",
+						"runtime": null
+					},
+					{
+						"id": 65270,
+						"episode_number": 15,
+						"name": "MythBusters Revisited",
+						"air_date": "2005-10-12",
+						"runtime": null
+					},
+					{
+						"id": 65275,
+						"episode_number": 16,
+						"name": "Chinese Invasion Alarm",
+						"air_date": "2005-10-19",
+						"runtime": null
+					},
+					{
+						"id": 65276,
+						"episode_number": 17,
+						"name": "Confederate Rocket",
+						"air_date": "2005-10-26",
+						"runtime": 60
+					},
+					{
+						"id": 65274,
+						"episode_number": 18,
+						"name": "Vodka Myths",
+						"air_date": "2005-11-02",
+						"runtime": null
+					},
+					{
+						"id": 65271,
+						"episode_number": 19,
+						"name": "Steel Toe-Cap Amputation",
+						"air_date": "2005-11-09",
+						"runtime": 60
+					},
+					{
+						"id": 65269,
+						"episode_number": 20,
+						"name": "Seasickness - Kill or Cure",
+						"air_date": "2005-11-16",
+						"runtime": null
+					}
+				]
+			},
+			"1428/4": {
+				"episodes": [
+					{
+						"id": 65286,
+						"episode_number": 1,
+						"name": "Paper Crossbow",
+						"air_date": "2006-01-11",
+						"runtime": 60
+					},
+					{
+						"id": 65285,
+						"episode_number": 2,
+						"name": "Shredded Plane",
+						"air_date": "2006-01-18",
+						"runtime": null
+					},
+					{
+						"id": 65284,
+						"episode_number": 3,
+						"name": "Archimedes Death Ray Revisited",
+						"air_date": "2006-01-25",
+						"runtime": null
+					},
+					{
+						"id": 65287,
+						"episode_number": 4,
+						"name": "Helium Football",
+						"air_date": "2006-02-01",
+						"runtime": null
+					},
+					{
+						"id": 65294,
+						"episode_number": 5,
+						"name": "Franklin's Kite",
+						"air_date": "2006-03-08",
+						"runtime": null
+					},
+					{
+						"id": 65293,
+						"episode_number": 6,
+						"name": "Cell Phones on Planes",
+						"air_date": "2006-03-15",
+						"runtime": null
+					},
+					{
+						"id": 65291,
+						"episode_number": 7,
+						"name": "Bullets Fired Up",
+						"air_date": "2006-04-19",
+						"runtime": null
+					},
+					{
+						"id": 65288,
+						"episode_number": 8,
+						"name": "Myths Re-Opened",
+						"air_date": "2006-04-26",
+						"runtime": null
+					},
+					{
+						"id": 65289,
+						"episode_number": 9,
+						"name": "Mind Control",
+						"air_date": "2006-05-03",
+						"runtime": null
+					},
+					{
+						"id": 65290,
+						"episode_number": 10,
+						"name": "Exploding Pants",
+						"air_date": "2006-05-10",
+						"runtime": null
+					},
+					{
+						"id": 65292,
+						"episode_number": 11,
+						"name": "Crimes and Myth-Demeanors (1)",
+						"air_date": "2006-07-12",
+						"runtime": null
+					},
+					{
+						"id": 65296,
+						"episode_number": 12,
+						"name": "Steam Cannon",
+						"air_date": "2006-07-19",
+						"runtime": null
+					},
+					{
+						"id": 65302,
+						"episode_number": 13,
+						"name": "Whirlpool/Snowplow",
+						"air_date": "2006-07-26",
+						"runtime": null
+					},
+					{
+						"id": 65298,
+						"episode_number": 14,
+						"name": "Mentos and Soda",
+						"air_date": "2006-08-09",
+						"runtime": null
+					},
+					{
+						"id": 65301,
+						"episode_number": 15,
+						"name": "Shattering Subwoofer",
+						"air_date": "2006-08-16",
+						"runtime": null
+					},
+					{
+						"id": 65300,
+						"episode_number": 16,
+						"name": "Crimes and Myth-Demeanors (2)",
+						"air_date": "2006-08-23",
+						"runtime": null
+					},
+					{
+						"id": 65304,
+						"episode_number": 17,
+						"name": "Earthquake Machine",
+						"air_date": "2006-08-30",
+						"runtime": null
+					},
+					{
+						"id": 65299,
+						"episode_number": 18,
+						"name": "Deadly Straw",
+						"air_date": "2006-09-06",
+						"runtime": null
+					},
+					{
+						"id": 1056968,
+						"episode_number": 19,
+						"name": "Mega Movie Myths",
+						"air_date": "2006-09-13",
+						"runtime": null
+					},
+					{
+						"id": 65295,
+						"episode_number": 20,
+						"name": "Killer Cable Snaps",
+						"air_date": "2006-10-11",
+						"runtime": null
+					},
+					{
+						"id": 65303,
+						"episode_number": 21,
+						"name": "Air Cylinder Rocket",
+						"air_date": "2006-10-18",
+						"runtime": null
+					},
+					{
+						"id": 1166721,
+						"episode_number": 22,
+						"name": "More Myths Revisited",
+						"air_date": "2006-10-25",
+						"runtime": null
+					},
+					{
+						"id": 65306,
+						"episode_number": 23,
+						"name": "Exploding Lighter",
+						"air_date": "2006-11-01",
+						"runtime": null
+					},
+					{
+						"id": 65305,
+						"episode_number": 24,
+						"name": "Concrete Glider",
+						"air_date": "2006-11-08",
+						"runtime": null
+					},
+					{
+						"id": 65308,
+						"episode_number": 25,
+						"name": "Firearms Folklore",
+						"air_date": "2006-11-29",
+						"runtime": null
+					},
+					{
+						"id": 1056951,
+						"episode_number": 26,
+						"name": "Anti-Gravity Device",
+						"air_date": "2006-12-06",
+						"runtime": null
+					},
+					{
+						"id": 1285523,
+						"episode_number": 27,
+						"name": "Holiday Special",
+						"air_date": "2006-12-06",
+						"runtime": 42
+					},
+					{
+						"id": 65309,
+						"episode_number": 28,
+						"name": "22,000-Foot Fall",
+						"air_date": "2006-12-13",
+						"runtime": null
+					}
+				]
+			},
+			"1428/5": {
+				"episodes": [
+					{
+						"id": 65312,
+						"episode_number": 1,
+						"name": "Hindenburg Mystery",
+						"air_date": "2007-01-10",
+						"runtime": null
+					},
+					{
+						"id": 65335,
+						"episode_number": 2,
+						"name": "Pirate Special (1)",
+						"air_date": "2007-01-17",
+						"runtime": null
+					},
+					{
+						"id": 65314,
+						"episode_number": 3,
+						"name": "Underwater Car",
+						"air_date": "2007-01-24",
+						"runtime": null
+					},
+					{
+						"id": 65316,
+						"episode_number": 4,
+						"name": "Speed Cameras",
+						"air_date": "2007-03-07",
+						"runtime": 60
+					},
+					{
+						"id": 65319,
+						"episode_number": 5,
+						"name": "Dog Myths",
+						"air_date": "2007-03-14",
+						"runtime": 60
+					},
+					{
+						"id": 65334,
+						"episode_number": 6,
+						"name": "More Myths Reopened",
+						"air_date": "2007-03-21",
+						"runtime": null
+					},
+					{
+						"id": 65315,
+						"episode_number": 7,
+						"name": "Voice Flame Extinguisher",
+						"air_date": "2007-04-11",
+						"runtime": 60
+					},
+					{
+						"id": 65313,
+						"episode_number": 8,
+						"name": "Birds in a Truck",
+						"air_date": "2007-04-18",
+						"runtime": null
+					},
+					{
+						"id": 65320,
+						"episode_number": 9,
+						"name": "Walking on Water",
+						"air_date": "2007-04-25",
+						"runtime": 60
+					},
+					{
+						"id": 65317,
+						"episode_number": 10,
+						"name": "Western Myths",
+						"air_date": "2007-05-30",
+						"runtime": null
+					},
+					{
+						"id": 65318,
+						"episode_number": 11,
+						"name": "Big Rig Myths",
+						"air_date": "2007-06-06",
+						"runtime": 60
+					},
+					{
+						"id": 65321,
+						"episode_number": 12,
+						"name": "Grenades and Guts",
+						"air_date": "2007-06-13",
+						"runtime": null
+					},
+					{
+						"id": 65322,
+						"episode_number": 13,
+						"name": "Snow Special",
+						"air_date": "2007-06-20",
+						"runtime": 60
+					},
+					{
+						"id": 65323,
+						"episode_number": 14,
+						"name": "Baseball Myths",
+						"air_date": "2007-08-08",
+						"runtime": null
+					},
+					{
+						"id": 65324,
+						"episode_number": 15,
+						"name": "Viewers' Special (1)",
+						"air_date": "2007-08-15",
+						"runtime": null
+					},
+					{
+						"id": 65336,
+						"episode_number": 16,
+						"name": "Red Flag to a Bull",
+						"air_date": "2007-08-22",
+						"runtime": null
+					},
+					{
+						"id": 65325,
+						"episode_number": 17,
+						"name": "Superhero Hour",
+						"air_date": "2007-08-29",
+						"runtime": 60
+					},
+					{
+						"id": 65326,
+						"episode_number": 18,
+						"name": "Myth Revolution",
+						"air_date": "2007-09-05",
+						"runtime": null
+					},
+					{
+						"id": 65327,
+						"episode_number": 19,
+						"name": "Trailblazers",
+						"air_date": "2007-10-31",
+						"runtime": null
+					},
+					{
+						"id": 65328,
+						"episode_number": 20,
+						"name": "Exploding Water Heater",
+						"air_date": "2007-11-07",
+						"runtime": null
+					},
+					{
+						"id": 65329,
+						"episode_number": 21,
+						"name": "Special Supersized Myths",
+						"air_date": "2007-11-14",
+						"runtime": 94
+					},
+					{
+						"id": 65330,
+						"episode_number": 22,
+						"name": "Shooting Fish in a Barrel",
+						"air_date": "2007-11-21",
+						"runtime": null
+					},
+					{
+						"id": 65331,
+						"episode_number": 23,
+						"name": "Pirates (2)",
+						"air_date": "2007-11-28",
+						"runtime": null
+					},
+					{
+						"id": 65332,
+						"episode_number": 24,
+						"name": "Confederate Steam Gun",
+						"air_date": "2007-12-05",
+						"runtime": null
+					},
+					{
+						"id": 65333,
+						"episode_number": 25,
+						"name": "Airplane Hour",
+						"air_date": "2007-12-12",
+						"runtime": 60
+					}
+				]
+			},
+			"1428/6": {
+				"episodes": [
+					{
+						"id": 65337,
+						"episode_number": 1,
+						"name": "James Bond (1)",
+						"air_date": "2008-01-16",
+						"runtime": null
+					},
+					{
+						"id": 65339,
+						"episode_number": 2,
+						"name": "Lead Balloon",
+						"air_date": "2008-01-23",
+						"runtime": 60
+					},
+					{
+						"id": 65338,
+						"episode_number": 3,
+						"name": "Airplane on a Conveyor Belt",
+						"air_date": "2008-01-30",
+						"runtime": null
+					},
+					{
+						"id": 65340,
+						"episode_number": 4,
+						"name": "James Bond (2)",
+						"air_date": "2008-02-06",
+						"runtime": null
+					},
+					{
+						"id": 65342,
+						"episode_number": 5,
+						"name": "Viewers' Special (2)",
+						"air_date": "2008-02-13",
+						"runtime": null
+					},
+					{
+						"id": 65341,
+						"episode_number": 6,
+						"name": "MacGyver Myths",
+						"air_date": "2008-02-20",
+						"runtime": 60
+					},
+					{
+						"id": 65343,
+						"episode_number": 7,
+						"name": "Alaska Special (1)",
+						"air_date": "2008-04-23",
+						"runtime": 60
+					},
+					{
+						"id": 65344,
+						"episode_number": 8,
+						"name": "Shark Week Special",
+						"air_date": "2008-07-27",
+						"runtime": null
+					},
+					{
+						"id": 65349,
+						"episode_number": 9,
+						"name": "Exploding Steak",
+						"air_date": "2008-08-06",
+						"runtime": null
+					},
+					{
+						"id": 65350,
+						"episode_number": 10,
+						"name": "NASA Moon Landing",
+						"air_date": "2008-08-27",
+						"runtime": null
+					},
+					{
+						"id": 65355,
+						"episode_number": 11,
+						"name": "Viral Hour",
+						"air_date": "2008-09-03",
+						"runtime": null
+					},
+					{
+						"id": 65353,
+						"episode_number": 12,
+						"name": "Phone Book Friction",
+						"air_date": "2008-09-10",
+						"runtime": 60
+					},
+					{
+						"id": 65351,
+						"episode_number": 13,
+						"name": "Water Stun Gun",
+						"air_date": "2008-09-17",
+						"runtime": null
+					},
+					{
+						"id": 65356,
+						"episode_number": 14,
+						"name": "Blind Driving",
+						"air_date": "2008-10-08",
+						"runtime": null
+					},
+					{
+						"id": 65347,
+						"episode_number": 15,
+						"name": "Ninjas",
+						"air_date": "2008-10-15",
+						"runtime": null
+					},
+					{
+						"id": 65348,
+						"episode_number": 16,
+						"name": "Alcohol Myths",
+						"air_date": "2008-10-22",
+						"runtime": null
+					},
+					{
+						"id": 65354,
+						"episode_number": 17,
+						"name": "Motorcycle Flip",
+						"air_date": "2008-10-29",
+						"runtime": null
+					},
+					{
+						"id": 65352,
+						"episode_number": 18,
+						"name": "Coffin Punch",
+						"air_date": "2008-11-05",
+						"runtime": null
+					},
+					{
+						"id": 65345,
+						"episode_number": 19,
+						"name": "End With a Bang",
+						"air_date": "2008-11-12",
+						"runtime": null
+					}
+				]
+			},
+			"1428/7": {
+				"episodes": [
+					{
+						"id": 65369,
+						"episode_number": 1,
+						"name": "Demolition Derby",
+						"air_date": "2009-04-08",
+						"runtime": null
+					},
+					{
+						"id": 65371,
+						"episode_number": 2,
+						"name": "Alaska Special (2)",
+						"air_date": "2009-04-15",
+						"runtime": null
+					},
+					{
+						"id": 65370,
+						"episode_number": 3,
+						"name": "Banana Slip/Double Dip",
+						"air_date": "2009-04-22",
+						"runtime": null
+					},
+					{
+						"id": 65373,
+						"episode_number": 4,
+						"name": "YouTube Special",
+						"air_date": "2009-04-29",
+						"runtime": null
+					},
+					{
+						"id": 65372,
+						"episode_number": 5,
+						"name": "Swimming in Syrup",
+						"air_date": "2009-05-06",
+						"runtime": null
+					},
+					{
+						"id": 65374,
+						"episode_number": 6,
+						"name": "Exploding Bumper",
+						"air_date": "2009-05-13",
+						"runtime": null
+					},
+					{
+						"id": 65376,
+						"episode_number": 7,
+						"name": "Seesaw Saga",
+						"air_date": "2009-05-20",
+						"runtime": null
+					},
+					{
+						"id": 65375,
+						"episode_number": 8,
+						"name": "Thermite vs. Ice",
+						"air_date": "2009-05-27",
+						"runtime": null
+					},
+					{
+						"id": 65377,
+						"episode_number": 9,
+						"name": "Prison Escape",
+						"air_date": "2009-06-03",
+						"runtime": null
+					},
+					{
+						"id": 65380,
+						"episode_number": 10,
+						"name": "Curving Bullets",
+						"air_date": "2009-06-10",
+						"runtime": null
+					},
+					{
+						"id": 65378,
+						"episode_number": 11,
+						"name": "Car vs. Rain",
+						"air_date": "2009-06-17",
+						"runtime": 60
+					},
+					{
+						"id": 65379,
+						"episode_number": 12,
+						"name": "Knock Your Socks Off",
+						"air_date": "2009-10-07",
+						"runtime": null
+					},
+					{
+						"id": 65357,
+						"episode_number": 13,
+						"name": "Duct Tape Hour",
+						"air_date": "2009-10-14",
+						"runtime": null
+					},
+					{
+						"id": 65358,
+						"episode_number": 14,
+						"name": "Clean Car vs. Dirty Car",
+						"air_date": "2009-10-21",
+						"runtime": null
+					},
+					{
+						"id": 65359,
+						"episode_number": 15,
+						"name": "Greased Lightning",
+						"air_date": "2009-10-28",
+						"runtime": null
+					},
+					{
+						"id": 65360,
+						"episode_number": 16,
+						"name": "Hurricane Windows",
+						"air_date": "2009-11-04",
+						"runtime": null
+					},
+					{
+						"id": 65361,
+						"episode_number": 17,
+						"name": "Crash and Burn",
+						"air_date": "2009-11-11",
+						"runtime": null
+					},
+					{
+						"id": 65362,
+						"episode_number": 18,
+						"name": "Myth Evolution",
+						"air_date": "2009-11-18",
+						"runtime": null
+					},
+					{
+						"id": 65363,
+						"episode_number": 19,
+						"name": "Dumpster Diving",
+						"air_date": "2009-11-25",
+						"runtime": null
+					},
+					{
+						"id": 65364,
+						"episode_number": 20,
+						"name": "Antacid Jail Break",
+						"air_date": "2009-12-02",
+						"runtime": null
+					},
+					{
+						"id": 65365,
+						"episode_number": 21,
+						"name": "Unarmed and Unharmed",
+						"air_date": "2009-12-09",
+						"runtime": null
+					},
+					{
+						"id": 65366,
+						"episode_number": 22,
+						"name": "Hidden Nasties",
+						"air_date": "2009-12-16",
+						"runtime": null
+					},
+					{
+						"id": 65367,
+						"episode_number": 23,
+						"name": "Mini Myth Mayhem",
+						"air_date": "2009-12-28",
+						"runtime": null
+					}
+				]
+			},
+			"1428/8": {
+				"episodes": [
+					{
+						"id": 1057022,
+						"episode_number": 1,
+						"name": "Boomerang Bullet",
+						"air_date": "2010-01-04",
+						"runtime": 60
+					},
+					{
+						"id": 1001576,
+						"episode_number": 2,
+						"name": "Soda Cup Killer",
+						"air_date": "2010-03-24",
+						"runtime": 60
+					},
+					{
+						"id": 65381,
+						"episode_number": 3,
+						"name": "Dive to Survive",
+						"air_date": "2010-03-31",
+						"runtime": 60
+					},
+					{
+						"id": 65382,
+						"episode_number": 4,
+						"name": "Spy Car Escape (1)",
+						"air_date": "2010-04-07",
+						"runtime": 60
+					},
+					{
+						"id": 65383,
+						"episode_number": 5,
+						"name": "Bottle Bash",
+						"air_date": "2010-04-14",
+						"runtime": null
+					},
+					{
+						"id": 65384,
+						"episode_number": 6,
+						"name": "No Pain, No Gain",
+						"air_date": "2010-04-28",
+						"runtime": 60
+					},
+					{
+						"id": 65385,
+						"episode_number": 7,
+						"name": "Mythssion Control",
+						"air_date": "2010-05-05",
+						"runtime": null
+					},
+					{
+						"id": 65386,
+						"episode_number": 8,
+						"name": "Duct Tape Hour (2)",
+						"air_date": "2010-05-12",
+						"runtime": 60
+					},
+					{
+						"id": 65394,
+						"episode_number": 9,
+						"name": "Waterslide Wipeout",
+						"air_date": "2010-05-19",
+						"runtime": 60
+					},
+					{
+						"id": 65397,
+						"episode_number": 10,
+						"name": "Fireball Stun Gun",
+						"air_date": "2010-06-02",
+						"runtime": 60
+					},
+					{
+						"id": 65395,
+						"episode_number": 11,
+						"name": "Flu Fiction",
+						"air_date": "2010-06-09",
+						"runtime": 60
+					},
+					{
+						"id": 65396,
+						"episode_number": 12,
+						"name": "Hair of the Dog",
+						"air_date": "2010-10-06",
+						"runtime": null
+					},
+					{
+						"id": 1057024,
+						"episode_number": 13,
+						"name": "Storm Chasing Myths",
+						"air_date": "2010-10-13",
+						"runtime": 60
+					},
+					{
+						"id": 1053493,
+						"episode_number": 14,
+						"name": "Cold Feet",
+						"air_date": "2010-10-20",
+						"runtime": 60
+					},
+					{
+						"id": 1053494,
+						"episode_number": 15,
+						"name": "Tablecloth Chaos",
+						"air_date": "2010-10-27",
+						"runtime": null
+					},
+					{
+						"id": 1053495,
+						"episode_number": 16,
+						"name": "Arrow Machine Gun",
+						"air_date": "2010-11-03",
+						"runtime": 60
+					},
+					{
+						"id": 1053498,
+						"episode_number": 17,
+						"name": "Mini Myth Madness",
+						"air_date": "2010-11-10",
+						"runtime": null
+					},
+					{
+						"id": 1053499,
+						"episode_number": 18,
+						"name": "Reverse Engineering",
+						"air_date": "2010-11-17",
+						"runtime": null
+					},
+					{
+						"id": 65405,
+						"episode_number": 19,
+						"name": "Inverted Underwater Car",
+						"air_date": "2010-11-24",
+						"runtime": null
+					},
+					{
+						"id": 65407,
+						"episode_number": 20,
+						"name": "Bug Special",
+						"air_date": "2010-12-01",
+						"runtime": null
+					},
+					{
+						"id": 65391,
+						"episode_number": 21,
+						"name": "President's Challenge",
+						"air_date": "2010-12-08",
+						"runtime": null
+					},
+					{
+						"id": 65392,
+						"episode_number": 22,
+						"name": "Green Hornet Special",
+						"air_date": "2010-12-15",
+						"runtime": null
+					},
+					{
+						"id": 65408,
+						"episode_number": 23,
+						"name": "Operation Valkyrie",
+						"air_date": "2010-12-22",
+						"runtime": null
+					}
+				]
+			},
+			"1428/9": {
+				"episodes": [
+					{
+						"id": 65410,
+						"episode_number": 1,
+						"name": "Mission Impossible Mask",
+						"air_date": "2011-04-06",
+						"runtime": 60
+					},
+					{
+						"id": 65413,
+						"episode_number": 2,
+						"name": "Blue Ice",
+						"air_date": "2011-04-13",
+						"runtime": null
+					},
+					{
+						"id": 65412,
+						"episode_number": 3,
+						"name": "Running on Water",
+						"air_date": "2011-04-20",
+						"runtime": null
+					},
+					{
+						"id": 65411,
+						"episode_number": 4,
+						"name": "Bubble Trouble",
+						"air_date": "2011-04-27",
+						"runtime": null
+					},
+					{
+						"id": 65416,
+						"episode_number": 5,
+						"name": "Torpedo Tastic",
+						"air_date": "2011-05-04",
+						"runtime": null
+					},
+					{
+						"id": 65414,
+						"episode_number": 6,
+						"name": "Blow Your Own Sail",
+						"air_date": "2011-05-11",
+						"runtime": null
+					},
+					{
+						"id": 65415,
+						"episode_number": 7,
+						"name": "Spy Car (2)",
+						"air_date": "2011-05-18",
+						"runtime": null
+					},
+					{
+						"id": 65418,
+						"episode_number": 8,
+						"name": "Dodge a Bullet",
+						"air_date": "2011-06-01",
+						"runtime": null
+					},
+					{
+						"id": 65417,
+						"episode_number": 9,
+						"name": "Fixing a Flat",
+						"air_date": "2011-06-08",
+						"runtime": null
+					},
+					{
+						"id": 1285549,
+						"episode_number": 10,
+						"name": "Planes, Trains, and Automobiles",
+						"air_date": "2011-06-15",
+						"runtime": null
+					},
+					{
+						"id": 65419,
+						"episode_number": 11,
+						"name": "Let There be Light",
+						"air_date": "2011-06-22",
+						"runtime": null
+					},
+					{
+						"id": 65422,
+						"episode_number": 12,
+						"name": "Paper Armor",
+						"air_date": "2011-06-29",
+						"runtime": null
+					},
+					{
+						"id": 65421,
+						"episode_number": 13,
+						"name": "Bikes and Bazookas",
+						"air_date": "2011-09-28",
+						"runtime": null
+					},
+					{
+						"id": 65423,
+						"episode_number": 14,
+						"name": "Newton's Crane Cradle",
+						"air_date": "2011-10-05",
+						"runtime": null
+					},
+					{
+						"id": 65424,
+						"episode_number": 15,
+						"name": "Walk a Straight Line",
+						"air_date": "2011-10-12",
+						"runtime": null
+					},
+					{
+						"id": 65425,
+						"episode_number": 16,
+						"name": "Duct Tape Plane",
+						"air_date": "2011-10-19",
+						"runtime": 60
+					},
+					{
+						"id": 65426,
+						"episode_number": 17,
+						"name": "Flying Guillotine",
+						"air_date": "2011-10-26",
+						"runtime": null
+					},
+					{
+						"id": 65427,
+						"episode_number": 18,
+						"name": "Drain Disaster",
+						"air_date": "2011-11-02",
+						"runtime": null
+					},
+					{
+						"id": 1285548,
+						"episode_number": 19,
+						"name": "Wet and Wild",
+						"air_date": "2011-11-16",
+						"runtime": null
+					},
+					{
+						"id": 65430,
+						"episode_number": 20,
+						"name": "Wheel of Mythfortune",
+						"air_date": "2011-11-23",
+						"runtime": null
+					},
+					{
+						"id": 65428,
+						"episode_number": 21,
+						"name": "Toilet Bomb",
+						"air_date": "2011-11-30",
+						"runtime": null
+					}
+				]
+			},
+			"1428/10": {
+				"episodes": [
+					{
+						"id": 65433,
+						"episode_number": 1,
+						"name": "Duct Tape Island",
+						"air_date": "2012-03-25",
+						"runtime": null
+					},
+					{
+						"id": 65432,
+						"episode_number": 2,
+						"name": "Fire vs. Ice",
+						"air_date": "2012-04-01",
+						"runtime": null
+					},
+					{
+						"id": 65434,
+						"episode_number": 3,
+						"name": "Square Wheels",
+						"air_date": "2012-04-08",
+						"runtime": null
+					},
+					{
+						"id": 65435,
+						"episode_number": 4,
+						"name": "Swinging Pirates",
+						"air_date": "2012-04-15",
+						"runtime": null
+					},
+					{
+						"id": 65437,
+						"episode_number": 5,
+						"name": "Battle of the Sexes",
+						"air_date": "2012-04-22",
+						"runtime": 60
+					},
+					{
+						"id": 65436,
+						"episode_number": 6,
+						"name": "Driving in Heels",
+						"air_date": "2012-04-29",
+						"runtime": 60
+					},
+					{
+						"id": 65438,
+						"episode_number": 7,
+						"name": "Revenge of the Myth",
+						"air_date": "2012-05-06",
+						"runtime": null
+					},
+					{
+						"id": 65440,
+						"episode_number": 8,
+						"name": "Bouncing Bullet",
+						"air_date": "2012-05-13",
+						"runtime": null
+					},
+					{
+						"id": 1160782,
+						"episode_number": 9,
+						"name": "Mailbag Special",
+						"air_date": "2012-05-20",
+						"runtime": null
+					},
+					{
+						"id": 65441,
+						"episode_number": 10,
+						"name": "Bubble Pack Plunge",
+						"air_date": "2012-06-03",
+						"runtime": null
+					},
+					{
+						"id": 65442,
+						"episode_number": 11,
+						"name": "Duel Dilemmas",
+						"air_date": "2012-06-10",
+						"runtime": null
+					},
+					{
+						"id": 65443,
+						"episode_number": 12,
+						"name": "Hollywood Gunslingers",
+						"air_date": "2012-06-17",
+						"runtime": null
+					},
+					{
+						"id": 1285550,
+						"episode_number": 13,
+						"name": "Jawsome Shark Special",
+						"air_date": "2012-08-13",
+						"runtime": null
+					},
+					{
+						"id": 1057066,
+						"episode_number": 14,
+						"name": "Titanic Survival",
+						"air_date": "2012-10-07",
+						"runtime": null
+					},
+					{
+						"id": 1057070,
+						"episode_number": 15,
+						"name": "Trench Torpedo",
+						"air_date": "2012-10-14",
+						"runtime": null
+					},
+					{
+						"id": 1057073,
+						"episode_number": 16,
+						"name": "Hail Hijynx",
+						"air_date": "2012-10-21",
+						"runtime": 60
+					},
+					{
+						"id": 1057075,
+						"episode_number": 17,
+						"name": "Fright Night",
+						"air_date": "2012-10-28",
+						"runtime": null
+					},
+					{
+						"id": 1057077,
+						"episode_number": 18,
+						"name": "Mini Myth Medley",
+						"air_date": "2012-11-04",
+						"runtime": null
+					},
+					{
+						"id": 1057078,
+						"episode_number": 19,
+						"name": "Cannonball Chemistry",
+						"air_date": "2012-11-11",
+						"runtime": null
+					},
+					{
+						"id": 1057079,
+						"episode_number": 20,
+						"name": "Food Fables",
+						"air_date": "2012-11-18",
+						"runtime": null
+					}
+				]
+			},
+			"1428/11": {
+				"episodes": [
+					{
+						"id": 1158575,
+						"episode_number": 1,
+						"name": "JATO Rocket Car: Mission Accomplished?",
+						"air_date": "2013-05-01",
+						"runtime": 60
+					},
+					{
+						"id": 1158576,
+						"episode_number": 2,
+						"name": "Deadliest Catch Crabtastic Special",
+						"air_date": "2013-05-08",
+						"runtime": null
+					},
+					{
+						"id": 1158577,
+						"episode_number": 3,
+						"name": "Down and Dirty/Earthquake Survival",
+						"air_date": "2013-05-15",
+						"runtime": 60
+					},
+					{
+						"id": 1158578,
+						"episode_number": 4,
+						"name": "Indy Car Special",
+						"air_date": "2013-05-22",
+						"runtime": 60
+					},
+					{
+						"id": 1158579,
+						"episode_number": 5,
+						"name": "Battle of the Sexes: Round 2",
+						"air_date": "2013-05-29",
+						"runtime": null
+					},
+					{
+						"id": 1158580,
+						"episode_number": 6,
+						"name": "Motorcycle Water Ski",
+						"air_date": "2013-06-05",
+						"runtime": null
+					},
+					{
+						"id": 1158581,
+						"episode_number": 7,
+						"name": "Hypermiling/Crash Cushions",
+						"air_date": "2013-06-12",
+						"runtime": null
+					},
+					{
+						"id": 1158582,
+						"episode_number": 8,
+						"name": "Duct Tape Canyon",
+						"air_date": "2013-06-19",
+						"runtime": 60
+					},
+					{
+						"id": 1158583,
+						"episode_number": 9,
+						"name": "Painting With Explosives/Bifurcated Boat",
+						"air_date": "2013-06-26",
+						"runtime": null
+					},
+					{
+						"id": 1158584,
+						"episode_number": 10,
+						"name": "Breaking Bad Special",
+						"air_date": "2013-08-12",
+						"runtime": null
+					},
+					{
+						"id": 1158585,
+						"episode_number": 11,
+						"name": "Zombie Special",
+						"air_date": "2013-10-17",
+						"runtime": null
+					}
+				]
+			},
+			"1428/12": {
+				"episodes": [
+					{
+						"id": 1158587,
+						"episode_number": 1,
+						"name": "Star Wars Special",
+						"air_date": "2014-01-04",
+						"runtime": 43
+					},
+					{
+						"id": 1158588,
+						"episode_number": 2,
+						"name": "Moonshiner Myths",
+						"air_date": "2014-01-11",
+						"runtime": 43
+					},
+					{
+						"id": 1158593,
+						"episode_number": 3,
+						"name": "Hollywood Car Crash Cliches",
+						"air_date": "2014-01-18",
+						"runtime": 43
+					},
+					{
+						"id": 1158589,
+						"episode_number": 4,
+						"name": "Car Chase Chaos / Animal Antics",
+						"air_date": "2014-01-25",
+						"runtime": 43
+					},
+					{
+						"id": 1158590,
+						"episode_number": 5,
+						"name": "*DO* Try This at Home?",
+						"air_date": "2014-02-01",
+						"runtime": 43
+					},
+					{
+						"id": 1158591,
+						"episode_number": 6,
+						"name": "Mythssion Impossible",
+						"air_date": "2014-02-15",
+						"runtime": null
+					},
+					{
+						"id": 1158592,
+						"episode_number": 7,
+						"name": "Bullet Baloney",
+						"air_date": "2014-02-22",
+						"runtime": null
+					},
+					{
+						"id": 1158594,
+						"episode_number": 8,
+						"name": "Supersonic Ping Pong/Ice Cannon",
+						"air_date": "2014-03-01",
+						"runtime": 60
+					},
+					{
+						"id": 1158595,
+						"episode_number": 9,
+						"name": "Fire in the Hole",
+						"air_date": "2014-07-10",
+						"runtime": 60
+					},
+					{
+						"id": 1158596,
+						"episode_number": 10,
+						"name": "Household Disasters",
+						"air_date": "2014-07-17",
+						"runtime": null
+					},
+					{
+						"id": 1158597,
+						"episode_number": 11,
+						"name": "Commercial Myths",
+						"air_date": "2014-07-24",
+						"runtime": null
+					},
+					{
+						"id": 1158598,
+						"episode_number": 12,
+						"name": "Road Rage",
+						"air_date": "2014-07-31",
+						"runtime": 60
+					},
+					{
+						"id": 1158599,
+						"episode_number": 13,
+						"name": "Laws of Attraction",
+						"air_date": "2014-08-07",
+						"runtime": null
+					},
+					{
+						"id": 1158600,
+						"episode_number": 14,
+						"name": "Traffic Tricks",
+						"air_date": "2014-08-07",
+						"runtime": null
+					},
+					{
+						"id": 1158601,
+						"episode_number": 15,
+						"name": "Plane Boarding",
+						"air_date": "2014-08-21",
+						"runtime": null
+					}
+				]
+			},
+			"1428/13": {
+				"episodes": [
+					{
+						"id": 1158606,
+						"episode_number": 1,
+						"name": "The Simpsons: D'oh!",
+						"air_date": "2015-01-10",
+						"runtime": 43
+					},
+					{
+						"id": 1158607,
+						"episode_number": 2,
+						"name": "The Busters of the Lost Myths",
+						"air_date": "2015-01-17",
+						"runtime": 43
+					},
+					{
+						"id": 1158608,
+						"episode_number": 3,
+						"name": "A-Team Special",
+						"air_date": "2015-01-24",
+						"runtime": 43
+					},
+					{
+						"id": 1158609,
+						"episode_number": 4,
+						"name": "Video Game Special",
+						"air_date": "2015-01-31",
+						"runtime": 43
+					},
+					{
+						"id": 1158610,
+						"episode_number": 5,
+						"name": "Transformers",
+						"air_date": "2015-02-07",
+						"runtime": 43
+					},
+					{
+						"id": 1158611,
+						"episode_number": 6,
+						"name": "San Francisco Drift",
+						"air_date": "2015-02-14",
+						"runtime": 43
+					},
+					{
+						"id": 1158612,
+						"episode_number": 7,
+						"name": "Blow It Out of the Water",
+						"air_date": "2015-07-18",
+						"runtime": 42
+					},
+					{
+						"id": 1158613,
+						"episode_number": 8,
+						"name": "Flights of Fantasy",
+						"air_date": "2015-07-25",
+						"runtime": 43
+					},
+					{
+						"id": 1158614,
+						"episode_number": 9,
+						"name": "Accidental Ammo",
+						"air_date": "2015-08-01",
+						"runtime": 43
+					},
+					{
+						"id": 1158615,
+						"episode_number": 10,
+						"name": "Dangerous Driving",
+						"air_date": "2015-08-08",
+						"runtime": 43
+					},
+					{
+						"id": 1158616,
+						"episode_number": 11,
+						"name": "Supernatural Shooters",
+						"air_date": "2015-08-15",
+						"runtime": 43
+					},
+					{
+						"id": 1158617,
+						"episode_number": 12,
+						"name": "Unfinished Business",
+						"air_date": "2015-08-22",
+						"runtime": 43
+					},
+					{
+						"id": 1158618,
+						"episode_number": 13,
+						"name": "MythBusters vs. Jaws",
+						"air_date": "2015-08-29",
+						"runtime": 43
+					},
+					{
+						"id": 1158619,
+						"episode_number": 14,
+						"name": "Star Wars (2) - The Myths Strike Back",
+						"air_date": "2015-09-05",
+						"runtime": 43
+					}
+				]
+			},
+			"1428/14": {
+				"episodes": [
+					{
+						"id": 1158621,
+						"episode_number": 1,
+						"name": "MythBusters Revealed",
+						"air_date": "2016-01-02",
+						"runtime": 43
+					},
+					{
+						"id": 1158622,
+						"episode_number": 2,
+						"name": "The Explosion Special",
+						"air_date": "2016-01-09",
+						"runtime": 43
+					},
+					{
+						"id": 1158623,
+						"episode_number": 3,
+						"name": "Tanker Crush",
+						"air_date": "2016-01-16",
+						"runtime": 43
+					},
+					{
+						"id": 1158624,
+						"episode_number": 4,
+						"name": "Cooking Chaos",
+						"air_date": "2016-01-23",
+						"runtime": 43
+					},
+					{
+						"id": 1158625,
+						"episode_number": 5,
+						"name": "Driven to Destruction",
+						"air_date": "2016-01-30",
+						"runtime": 43
+					},
+					{
+						"id": 1158626,
+						"episode_number": 6,
+						"name": "Volunteer Special",
+						"air_date": "2016-02-06",
+						"runtime": 43
+					},
+					{
+						"id": 1158627,
+						"episode_number": 7,
+						"name": "Failure Is Not an Option!",
+						"air_date": "2016-02-13",
+						"runtime": 43
+					},
+					{
+						"id": 1158629,
+						"episode_number": 8,
+						"name": "Rocketman",
+						"air_date": "2016-02-20",
+						"runtime": 43
+					},
+					{
+						"id": 1158628,
+						"episode_number": 9,
+						"name": "Reddit Special",
+						"air_date": "2016-02-27",
+						"runtime": 43
+					},
+					{
+						"id": 1158630,
+						"episode_number": 10,
+						"name": "Grand Finale",
+						"air_date": "2016-03-05",
+						"runtime": 43
+					},
+					{
+						"id": 1158631,
+						"episode_number": 11,
+						"name": "Reunion",
+						"air_date": "2016-03-05",
+						"runtime": 43
+					}
+				]
+			},
+			"1428/15": {
+				"episodes": [
+					{
+						"id": 1393214,
+						"episode_number": 1,
+						"name": "Heads Will Roll",
+						"air_date": "2017-11-15",
+						"runtime": 42
+					},
+					{
+						"id": 1402427,
+						"episode_number": 2,
+						"name": "Chimney Cannon",
+						"air_date": "2017-11-22",
+						"runtime": 43
+					},
+					{
+						"id": 1402428,
+						"episode_number": 3,
+						"name": "Earthquake Water Heater",
+						"air_date": "2017-11-29",
+						"runtime": 43
+					},
+					{
+						"id": 1402429,
+						"episode_number": 4,
+						"name": "Rock 'n' Roll Road Rage",
+						"air_date": "2017-12-06",
+						"runtime": 43
+					},
+					{
+						"id": 1412327,
+						"episode_number": 5,
+						"name": "Invisible Assassins",
+						"air_date": "2017-12-13",
+						"runtime": 43
+					},
+					{
+						"id": 1437498,
+						"episode_number": 6,
+						"name": "Dead Body Double",
+						"air_date": "2017-12-20",
+						"runtime": 42
+					}
+				]
+			},
+			"1428/16": {
+				"episodes": [
+					{
+						"id": 2182339,
+						"episode_number": 1,
+						"name": "Fire Arrow vs. Gas Tank",
+						"air_date": "2018-01-03",
+						"runtime": 43
+					},
+					{
+						"id": 2182340,
+						"episode_number": 2,
+						"name": "Pane In The Glass",
+						"air_date": "2018-01-10",
+						"runtime": 43
+					},
+					{
+						"id": 2182341,
+						"episode_number": 3,
+						"name": "Wild Wild West",
+						"air_date": "2018-01-17",
+						"runtime": 43
+					},
+					{
+						"id": 2182342,
+						"episode_number": 4,
+						"name": "Spike In The Road",
+						"air_date": "2018-01-24",
+						"runtime": 43
+					},
+					{
+						"id": 2182343,
+						"episode_number": 5,
+						"name": "Dynamite Deposit",
+						"air_date": "2018-01-31",
+						"runtime": 42
+					},
+					{
+						"id": 2182344,
+						"episode_number": 6,
+						"name": "Backseat Getaway Driver",
+						"air_date": "2018-02-07",
+						"runtime": 42
+					},
+					{
+						"id": 2182345,
+						"episode_number": 7,
+						"name": "Electrified Escape",
+						"air_date": "2018-02-14",
+						"runtime": 42
+					},
+					{
+						"id": 2182346,
+						"episode_number": 8,
+						"name": "Dropping a Bomb",
+						"air_date": "2018-02-21",
+						"runtime": 42
+					}
+				]
+			}
+		},
+		"episodeShow": {},
+		"seasonEpisodes": {}
+	},
+	"placed": [
+		[0, 25, null],
+		[14, 2, null],
+		[14, 3, null],
+		[14, 4, null],
+		[14, 5, null],
+		[14, 6, null],
+		[14, 7, null],
+		[14, 8, null],
+		[14, 9, null],
+		[14, 10, null],
+		[null, null, null],
+		[14, 11, null]
+	],
+	"request": {
+		"name": "MythBusters S16 1080p Rus",
+		"hash": null,
+		"imdbId": "tt0768475",
+		"files": [
+			{
+				"path": "MythBusters_S16E11_Duct_Tape-The_Return_1080p_rus_eng.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MythBusters_S16E01_The_Explosion_Special_1080p_rus_eng.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MythBusters_S16E02_Tanker_Crush_1080p_rus_eng.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MythBusters_S16E03_Cooking_Chaos_1080p_rus_eng.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MythBusters_S16E04_Driven_to_Destruction_1080p_rus_eng.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MythBusters_S16E05_Volunteer_Special_1080p_rus_eng.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MythBusters_S16E06_Failure_Is_Not_an_Option_1080p_rus_eng.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MythBusters_S16E07_Rocketmen_1080p_rus_eng.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MythBusters_S16E08_The_Reddit_Special_1080p_rus_eng.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MythBusters_S16E09_Grand_Finale_1080p_rus_eng.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MythBusters_S16E00_MythBusters_Revealed-The_Behind_the_Scenes_Season_Opener_1080p_rus_eng.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MythBusters_S16E10_MythBusters-The_Reunion_1080p_rus_eng.mkv",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "MythBusters S16 1080p Rus as zurg on fun asks it on 2026-12-04 (the release's name, its 12 videos, no hash, tt0768475, `parts` and `shows` as zurg sends them); TMDB's find for tt0768475, show 1428 and its seasons 0-16 from TMDB's own API the same day, cut to the fields placement reads. The pack's season 16 is TMDB's season 14 (2016), and `S16E10_MythBusters-The_Reunion` puts the show's name and an article before the title TMDB gives S14E11, \"Reunion\"; live DMM left it unplaced"
+}

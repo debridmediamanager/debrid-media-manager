@@ -63,6 +63,7 @@ import segmentAbbreviations from '@/test/fixtures/placement/segment-abbreviation
 import segmentLetters from '@/test/fixtures/placement/segment-letters.json';
 import segmentTitles from '@/test/fixtures/placement/segment-titles.json';
 import serialPack from '@/test/fixtures/placement/serial-in-show-pack.json';
+import showNameFirst from '@/test/fixtures/placement/show-name-before-title.json';
 import showNamedTitles from '@/test/fixtures/placement/show-named-titles.json';
 import showsByTitle from '@/test/fixtures/placement/shows-named-by-title.json';
 import byRuntime from '@/test/fixtures/placement/shows-told-apart-by-runtime.json';
@@ -457,6 +458,26 @@ describe('a two-episode file titled once for both parts (Hey Arnold! on fun, 202
 			season: 5,
 			episode: 33,
 			episodeEnd: 34,
+		});
+	});
+});
+
+describe("a title after the show's name and an article (MythBusters S16 on fun, 2026-12-04)", () => {
+	// the pack's season 16 is TMDB's season 14; `S16E10_MythBusters-The_Reunion` is its S14E11 "Reunion"
+	it('places it on the episode TMDB titles without them', async () => {
+		const { releases } = await place(
+			[showNameFirst.request as PlaceRequest],
+			Infinity,
+			recordedSources(showNameFirst.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', imdbId: 'tt0768475', tmdbId: 1428 });
+		expect(releases[0].files.map((f) => [f.season, f.episode, f.episodeEnd])).toEqual(
+			showNameFirst.placed
+		);
+		expect(releases[0].files.at(-1)).toMatchObject({
+			path: 'MythBusters_S16E10_MythBusters-The_Reunion_1080p_rus_eng.mkv',
+			season: 14,
+			episode: 11,
 		});
 	});
 });

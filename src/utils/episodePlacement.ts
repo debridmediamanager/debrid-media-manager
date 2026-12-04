@@ -1817,20 +1817,24 @@ async function byName(
 							head === name || (head === `${name}s` && list[k - 1].endsWith('s'))
 					)
 				)
-					return list.slice(k).join('');
+					return list.slice(k);
 			}
 		// or after it: The World at War's `S00E01 - The Making of the Series` is S0E9 "The Making of
 		// the Series: The World at War"
 		for (let k = list.length - 1; k > 0; k--)
-			if (shows.includes(list.slice(k).join(''))) return list.slice(0, k).join('');
-		return list.join('');
+			if (shows.includes(list.slice(k).join(''))) return list.slice(0, k);
+		return list;
 	};
-	const own = unshown(title.whole);
+	// what is left, its leading article aside: MythBusters' `S16E10_MythBusters-The_Reunion` is S14E11
+	// "Reunion"
+	const key = (text: string) => {
+		const rest = unshown(text);
+		return (rest.length > 1 && /^(?:the|a|an)$/.test(rest[0]) ? rest.slice(1) : rest).join('');
+	};
+	const own = key(title.whole);
 	const all = [...(listed ?? []).map((row) => ({ ...row, season: season! })), ...others.flat()];
 	const shown =
-		own.length >= 6 && numbers.end === null
-			? all.filter((row) => unshown(row.name) === own)
-			: [];
+		own.length >= 6 && numbers.end === null ? all.filter((row) => key(row.name) === own) : [];
 	if (shown.length === 1) return [shown[0].season, shown[0].episode];
 	// a title TMDB gives one episode, and the part of it a file holds: Star Wars Rebels'
 	// `S02E01.The.Siege.of.Lothal.Part2` is the second part of TMDB's S0E6 "The Siege of Lothal"
