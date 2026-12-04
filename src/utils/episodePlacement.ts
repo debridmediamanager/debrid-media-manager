@@ -2071,6 +2071,11 @@ export async function specialOf(
 			)
 		: [];
 	if (named.length === 1) return at(named[0]);
+	// several titled so but for the part the file names in parentheses: Archer's
+	// `S03E00.Heart.of.Archness.(2).BluRay…` is S0E4 "Heart of Archness (2)"
+	const untagged = token ? titledAs(stem.slice(token.index + token[0].length)) : '';
+	const parted = named.filter((row) => titledAs(row.name) === untagged);
+	if (named.length > 1 && untagged !== own && parted.length === 1) return at(parted[0]);
 	// several titled so: the one of the year the file names (`call.the.midwife.s11e00.christmas.special.
 	// 2022` is "Christmas Special 2022"), else the one aired after the season before the file's and by
 	// its own's end: Would I Lie to You's `S15E00.At.Christmas` is S0E12 "At Christmas 2021" of

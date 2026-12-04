@@ -1,0 +1,1469 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt1486217": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt1486217": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 10283
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"10283": {
+				"id": 10283,
+				"name": "Archer",
+				"original_name": "Archer",
+				"external_ids": {
+					"imdb_id": "tt1486217",
+					"tvdb_id": 110381
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 33,
+						"air_date": null
+					},
+					{
+						"season_number": 1,
+						"episode_count": 10,
+						"air_date": "2009-09-17"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 13,
+						"air_date": "2011-01-27"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 10,
+						"air_date": "2012-01-19"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 13,
+						"air_date": "2013-01-17"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 13,
+						"air_date": "2014-01-13"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 13,
+						"air_date": "2015-01-08"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 10,
+						"air_date": "2016-03-31"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 8,
+						"air_date": "2017-04-05"
+					},
+					{
+						"season_number": 9,
+						"episode_count": 8,
+						"air_date": "2018-04-25"
+					},
+					{
+						"season_number": 10,
+						"episode_count": 9,
+						"air_date": "2019-05-29"
+					},
+					{
+						"season_number": 11,
+						"episode_count": 8,
+						"air_date": "2020-09-16"
+					},
+					{
+						"season_number": 12,
+						"episode_count": 8,
+						"air_date": "2021-08-25"
+					},
+					{
+						"season_number": 13,
+						"episode_count": 8,
+						"air_date": "2022-08-24"
+					},
+					{
+						"season_number": 14,
+						"episode_count": 9,
+						"air_date": "2023-08-30"
+					}
+				]
+			}
+		},
+		"season": {
+			"10283/0": {
+				"episodes": [
+					{
+						"id": 422240,
+						"episode_number": 1,
+						"name": "Archersaurus",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 422241,
+						"episode_number": 2,
+						"name": "Unaired Network Promo",
+						"air_date": null,
+						"runtime": 1
+					},
+					{
+						"id": 1206544,
+						"episode_number": 3,
+						"name": "Heart of Archness (1)",
+						"air_date": "2011-09-15",
+						"runtime": 22
+					},
+					{
+						"id": 1206545,
+						"episode_number": 4,
+						"name": "Heart of Archness (2)",
+						"air_date": "2011-09-22",
+						"runtime": 22
+					},
+					{
+						"id": 1206546,
+						"episode_number": 5,
+						"name": "Heart of Archness (3)",
+						"air_date": "2011-09-29",
+						"runtime": 22
+					},
+					{
+						"id": 1020826,
+						"episode_number": 6,
+						"name": "L'Espion Mal Fait",
+						"air_date": "2011-12-27",
+						"runtime": 5
+					},
+					{
+						"id": 1020825,
+						"episode_number": 7,
+						"name": "Danger Zone",
+						"air_date": "2013-10-10",
+						"runtime": 2
+					},
+					{
+						"id": 1363202,
+						"episode_number": 8,
+						"name": "With Conan O'Brien",
+						"air_date": "2015-01-20",
+						"runtime": 2
+					},
+					{
+						"id": 2185148,
+						"episode_number": 9,
+						"name": "Book-on-Tape Fail",
+						"air_date": "2015-01-22",
+						"runtime": 2
+					},
+					{
+						"id": 2185149,
+						"episode_number": 10,
+						"name": "Cooking with Archer",
+						"air_date": "2015-01-24",
+						"runtime": 3
+					},
+					{
+						"id": 2185150,
+						"episode_number": 11,
+						"name": "\"Gator 2\" Trailer",
+						"air_date": "2015-01-27",
+						"runtime": 2
+					},
+					{
+						"id": 2185151,
+						"episode_number": 12,
+						"name": "Archer Season 3 at Comic-Con 2012",
+						"air_date": "2015-01-29",
+						"runtime": 3
+					},
+					{
+						"id": 2185152,
+						"episode_number": 13,
+						"name": "Heart of Archness Trilogy Enhanced",
+						"air_date": "2015-01-31",
+						"runtime": 59
+					},
+					{
+						"id": 2185155,
+						"episode_number": 14,
+						"name": "Fishermans Daughter",
+						"air_date": "2015-02-03",
+						"runtime": 4
+					},
+					{
+						"id": 2185158,
+						"episode_number": 15,
+						"name": "Archer Live!",
+						"air_date": "2015-02-05",
+						"runtime": 22
+					},
+					{
+						"id": 2185194,
+						"episode_number": 16,
+						"name": "\"Midnight Blues\" Music Video by Cherlene Tunt",
+						"air_date": "2015-02-07",
+						"runtime": 4
+					},
+					{
+						"id": 2185195,
+						"episode_number": 17,
+						"name": "Cherlene Tunt Interview on Wake Up Country",
+						"air_date": "2015-02-10",
+						"runtime": 2
+					},
+					{
+						"id": 2185196,
+						"episode_number": 18,
+						"name": "Old Pam Poovey",
+						"air_date": "2015-02-12",
+						"runtime": 3
+					},
+					{
+						"id": 2186743,
+						"episode_number": 19,
+						"name": "Season 1 Deleted Scenes",
+						"air_date": "2015-02-14",
+						"runtime": 4
+					},
+					{
+						"id": 2186745,
+						"episode_number": 20,
+						"name": "The Making of Archer",
+						"air_date": "2015-02-17",
+						"runtime": 17
+					},
+					{
+						"id": 2186761,
+						"episode_number": 21,
+						"name": "Archersaurus - Self Extinction",
+						"air_date": "2015-02-19",
+						"runtime": 3
+					},
+					{
+						"id": 2186762,
+						"episode_number": 22,
+						"name": "Dear Archer",
+						"air_date": "2015-02-21",
+						"runtime": 5
+					},
+					{
+						"id": 2186763,
+						"episode_number": 23,
+						"name": "Semper Fi",
+						"air_date": "2015-02-24",
+						"runtime": 2
+					},
+					{
+						"id": 2186765,
+						"episode_number": 24,
+						"name": "ISIS Infiltrates Comic-Con",
+						"air_date": "2015-02-28",
+						"runtime": 14
+					},
+					{
+						"id": 2186768,
+						"episode_number": 25,
+						"name": "Slay-J",
+						"air_date": "2015-03-05",
+						"runtime": 6
+					},
+					{
+						"id": 2186769,
+						"episode_number": 26,
+						"name": "Cooking with Milton",
+						"air_date": "2015-03-07",
+						"runtime": 4
+					},
+					{
+						"id": 2186766,
+						"episode_number": 27,
+						"name": "Archer Comic Con Message - SDCC 15",
+						"air_date": "2015-07-11",
+						"runtime": 3
+					},
+					{
+						"id": 2284518,
+						"episode_number": 28,
+						"name": "Archer Reviews Every James Bond Film",
+						"air_date": "2016-03-25",
+						"runtime": 5
+					},
+					{
+						"id": 3857054,
+						"episode_number": 29,
+						"name": "That Time Archer Met Kingsman",
+						"air_date": "2017-07-20",
+						"runtime": 3
+					},
+					{
+						"id": 3977383,
+						"episode_number": 30,
+						"name": "Archer, P.I.",
+						"air_date": "2016-02-01",
+						"runtime": 1
+					},
+					{
+						"id": 3977384,
+						"episode_number": 31,
+						"name": "Archer, P.I. App Promo",
+						"air_date": "2017-03-23",
+						"runtime": 2
+					},
+					{
+						"id": 6616671,
+						"episode_number": 32,
+						"name": "Needs to be deleted!",
+						"air_date": null,
+						"runtime": 5
+					},
+					{
+						"id": 6616672,
+						"episode_number": 33,
+						"name": "Needs to be deleted!",
+						"air_date": "2017-03-28",
+						"runtime": 2
+					}
+				]
+			},
+			"10283/1": {
+				"episodes": [
+					{
+						"id": 422183,
+						"episode_number": 1,
+						"name": "Mole Hunt",
+						"air_date": "2009-09-17",
+						"runtime": 22
+					},
+					{
+						"id": 422196,
+						"episode_number": 2,
+						"name": "Training Day",
+						"air_date": "2010-01-14",
+						"runtime": 22
+					},
+					{
+						"id": 422197,
+						"episode_number": 3,
+						"name": "Diversity Hire",
+						"air_date": "2010-01-21",
+						"runtime": 22
+					},
+					{
+						"id": 422200,
+						"episode_number": 4,
+						"name": "Killing Utne",
+						"air_date": "2010-01-28",
+						"runtime": 22
+					},
+					{
+						"id": 422205,
+						"episode_number": 5,
+						"name": "Honeypot",
+						"air_date": "2010-02-04",
+						"runtime": 22
+					},
+					{
+						"id": 422206,
+						"episode_number": 6,
+						"name": "Skorpio",
+						"air_date": "2010-02-11",
+						"runtime": 22
+					},
+					{
+						"id": 422209,
+						"episode_number": 7,
+						"name": "Skytanic",
+						"air_date": "2010-02-18",
+						"runtime": 22
+					},
+					{
+						"id": 422210,
+						"episode_number": 8,
+						"name": "The Rock",
+						"air_date": "2010-03-04",
+						"runtime": 22
+					},
+					{
+						"id": 422212,
+						"episode_number": 9,
+						"name": "Job Offer",
+						"air_date": "2010-03-11",
+						"runtime": 22
+					},
+					{
+						"id": 422213,
+						"episode_number": 10,
+						"name": "Dial M for Mother",
+						"air_date": "2010-03-18",
+						"runtime": 22
+					}
+				]
+			},
+			"10283/2": {
+				"episodes": [
+					{
+						"id": 422215,
+						"episode_number": 1,
+						"name": "Swiss Miss",
+						"air_date": "2011-01-27",
+						"runtime": 21
+					},
+					{
+						"id": 422219,
+						"episode_number": 2,
+						"name": "A Going Concern",
+						"air_date": "2011-02-03",
+						"runtime": 21
+					},
+					{
+						"id": 422225,
+						"episode_number": 3,
+						"name": "Blood Test",
+						"air_date": "2011-02-10",
+						"runtime": 21
+					},
+					{
+						"id": 422229,
+						"episode_number": 4,
+						"name": "Pipeline Fever",
+						"air_date": "2011-02-17",
+						"runtime": 21
+					},
+					{
+						"id": 422231,
+						"episode_number": 5,
+						"name": "The Double Deuce",
+						"air_date": "2011-02-24",
+						"runtime": 20
+					},
+					{
+						"id": 422232,
+						"episode_number": 6,
+						"name": "Tragical History",
+						"air_date": "2011-03-03",
+						"runtime": 20
+					},
+					{
+						"id": 422233,
+						"episode_number": 7,
+						"name": "Movie Star",
+						"air_date": "2011-03-10",
+						"runtime": 20
+					},
+					{
+						"id": 422234,
+						"episode_number": 8,
+						"name": "Stage Two",
+						"air_date": "2011-03-17",
+						"runtime": 21
+					},
+					{
+						"id": 422235,
+						"episode_number": 9,
+						"name": "Placebo Effect",
+						"air_date": "2011-03-24",
+						"runtime": 21
+					},
+					{
+						"id": 422236,
+						"episode_number": 10,
+						"name": "El Secuestro",
+						"air_date": "2011-03-31",
+						"runtime": 20
+					},
+					{
+						"id": 422237,
+						"episode_number": 11,
+						"name": "Jeu Monégasque",
+						"air_date": "2011-04-07",
+						"runtime": 21
+					},
+					{
+						"id": 422238,
+						"episode_number": 12,
+						"name": "White Nights",
+						"air_date": "2011-04-14",
+						"runtime": 20
+					},
+					{
+						"id": 422239,
+						"episode_number": 13,
+						"name": "Double Trouble",
+						"air_date": "2011-04-21",
+						"runtime": 21
+					}
+				]
+			},
+			"10283/3": {
+				"episodes": [
+					{
+						"id": 422245,
+						"episode_number": 1,
+						"name": "The Man from Jupiter",
+						"air_date": "2012-01-19",
+						"runtime": 20
+					},
+					{
+						"id": 422246,
+						"episode_number": 2,
+						"name": "El Contador",
+						"air_date": "2012-01-26",
+						"runtime": 21
+					},
+					{
+						"id": 422247,
+						"episode_number": 3,
+						"name": "The Limited",
+						"air_date": "2012-02-02",
+						"runtime": 20
+					},
+					{
+						"id": 422248,
+						"episode_number": 4,
+						"name": "Drift Problem",
+						"air_date": "2012-02-09",
+						"runtime": 20
+					},
+					{
+						"id": 422249,
+						"episode_number": 5,
+						"name": "Lo Scandalo",
+						"air_date": "2012-02-16",
+						"runtime": 21
+					},
+					{
+						"id": 422251,
+						"episode_number": 6,
+						"name": "Bloody Ferlin",
+						"air_date": "2012-02-23",
+						"runtime": 21
+					},
+					{
+						"id": 422250,
+						"episode_number": 7,
+						"name": "Crossing Over",
+						"air_date": "2012-03-01",
+						"runtime": 21
+					},
+					{
+						"id": 422252,
+						"episode_number": 8,
+						"name": "Skin Game",
+						"air_date": "2012-03-08",
+						"runtime": 21
+					},
+					{
+						"id": 422253,
+						"episode_number": 9,
+						"name": "Space Race (1)",
+						"air_date": "2012-03-15",
+						"runtime": 20
+					},
+					{
+						"id": 422254,
+						"episode_number": 10,
+						"name": "Space Race (2)",
+						"air_date": "2012-03-22",
+						"runtime": 21
+					}
+				]
+			},
+			"10283/4": {
+				"episodes": [
+					{
+						"id": 422255,
+						"episode_number": 1,
+						"name": "Fugue and Riffs",
+						"air_date": "2013-01-17",
+						"runtime": 21
+					},
+					{
+						"id": 422257,
+						"episode_number": 2,
+						"name": "The Wind Cries Mary",
+						"air_date": "2013-01-24",
+						"runtime": 21
+					},
+					{
+						"id": 422256,
+						"episode_number": 3,
+						"name": "Legs",
+						"air_date": "2013-01-31",
+						"runtime": 20
+					},
+					{
+						"id": 422258,
+						"episode_number": 4,
+						"name": "Midnight Ron",
+						"air_date": "2013-02-07",
+						"runtime": 20
+					},
+					{
+						"id": 422259,
+						"episode_number": 5,
+						"name": "Viscous Coupling",
+						"air_date": "2013-02-14",
+						"runtime": 20
+					},
+					{
+						"id": 422177,
+						"episode_number": 6,
+						"name": "Once Bitten",
+						"air_date": "2013-02-21",
+						"runtime": 21
+					},
+					{
+						"id": 422260,
+						"episode_number": 7,
+						"name": "Live and Let Dine",
+						"air_date": "2013-02-28",
+						"runtime": 20
+					},
+					{
+						"id": 422182,
+						"episode_number": 8,
+						"name": "Coyote Lovely",
+						"air_date": "2013-03-07",
+						"runtime": 21
+					},
+					{
+						"id": 422179,
+						"episode_number": 9,
+						"name": "The Honeymooners",
+						"air_date": "2013-03-14",
+						"runtime": 20
+					},
+					{
+						"id": 422263,
+						"episode_number": 10,
+						"name": "Un Chien Tangerine",
+						"air_date": "2013-03-21",
+						"runtime": 20
+					},
+					{
+						"id": 422262,
+						"episode_number": 11,
+						"name": "The Papal Chase",
+						"air_date": "2013-03-28",
+						"runtime": 19
+					},
+					{
+						"id": 422261,
+						"episode_number": 12,
+						"name": "Sea Tunt (1)",
+						"air_date": "2013-04-04",
+						"runtime": 21
+					},
+					{
+						"id": 422264,
+						"episode_number": 13,
+						"name": "Sea Tunt (2)",
+						"air_date": "2013-04-11",
+						"runtime": 21
+					}
+				]
+			},
+			"10283/5": {
+				"episodes": [
+					{
+						"id": 971121,
+						"episode_number": 1,
+						"name": "White Elephant",
+						"air_date": "2014-01-13",
+						"runtime": 19
+					},
+					{
+						"id": 971111,
+						"episode_number": 2,
+						"name": "A Kiss While Dying",
+						"air_date": "2014-01-20",
+						"runtime": 21
+					},
+					{
+						"id": 970668,
+						"episode_number": 3,
+						"name": "A Debt of Honor",
+						"air_date": "2014-01-27",
+						"runtime": 21
+					},
+					{
+						"id": 970725,
+						"episode_number": 4,
+						"name": "House Call",
+						"air_date": "2014-02-03",
+						"runtime": 21
+					},
+					{
+						"id": 970976,
+						"episode_number": 5,
+						"name": "Southbound and Down",
+						"air_date": "2014-02-24",
+						"runtime": 21
+					},
+					{
+						"id": 971760,
+						"episode_number": 6,
+						"name": "Baby Shower",
+						"air_date": "2014-03-03",
+						"runtime": 20
+					},
+					{
+						"id": 972063,
+						"episode_number": 7,
+						"name": "Smugglers' Blues",
+						"air_date": "2014-03-10",
+						"runtime": 20
+					},
+					{
+						"id": 972323,
+						"episode_number": 8,
+						"name": "The Rules of Extraction",
+						"air_date": "2014-03-17",
+						"runtime": 21
+					},
+					{
+						"id": 972681,
+						"episode_number": 9,
+						"name": "On the Carpet",
+						"air_date": "2014-03-24",
+						"runtime": 20
+					},
+					{
+						"id": 973067,
+						"episode_number": 10,
+						"name": "Palace Intrigue (1)",
+						"air_date": "2014-03-31",
+						"runtime": 20
+					},
+					{
+						"id": 973285,
+						"episode_number": 11,
+						"name": "Palace Intrigue (2)",
+						"air_date": "2014-04-07",
+						"runtime": 20
+					},
+					{
+						"id": 973561,
+						"episode_number": 12,
+						"name": "Filibuster",
+						"air_date": "2014-04-14",
+						"runtime": 20
+					},
+					{
+						"id": 973957,
+						"episode_number": 13,
+						"name": "Arrival/Departure",
+						"air_date": "2014-04-21",
+						"runtime": 21
+					}
+				]
+			},
+			"10283/6": {
+				"episodes": [
+					{
+						"id": 1019376,
+						"episode_number": 1,
+						"name": "The Holdout",
+						"air_date": "2015-01-08",
+						"runtime": 21
+					},
+					{
+						"id": 1029902,
+						"episode_number": 2,
+						"name": "Three to Tango",
+						"air_date": "2015-01-15",
+						"runtime": 20
+					},
+					{
+						"id": 1029903,
+						"episode_number": 3,
+						"name": "The Archer Sanction",
+						"air_date": "2015-01-22",
+						"runtime": 20
+					},
+					{
+						"id": 1029904,
+						"episode_number": 4,
+						"name": "Edie's Wedding",
+						"air_date": "2015-01-29",
+						"runtime": 21
+					},
+					{
+						"id": 1036414,
+						"episode_number": 5,
+						"name": "Vision Quest",
+						"air_date": "2015-02-05",
+						"runtime": 20
+					},
+					{
+						"id": 1036415,
+						"episode_number": 6,
+						"name": "Sitting",
+						"air_date": "2015-02-12",
+						"runtime": 19
+					},
+					{
+						"id": 1038110,
+						"episode_number": 7,
+						"name": "Nellis",
+						"air_date": "2015-02-19",
+						"runtime": 19
+					},
+					{
+						"id": 1042169,
+						"episode_number": 8,
+						"name": "The Kanes",
+						"air_date": "2015-02-26",
+						"runtime": 21
+					},
+					{
+						"id": 1042170,
+						"episode_number": 9,
+						"name": "Pocket Listing",
+						"air_date": "2015-03-05",
+						"runtime": 20
+					},
+					{
+						"id": 1042171,
+						"episode_number": 10,
+						"name": "Reignition Sequence",
+						"air_date": "2015-03-12",
+						"runtime": 22
+					},
+					{
+						"id": 1043065,
+						"episode_number": 11,
+						"name": "Achub Y Morfilod",
+						"air_date": "2015-03-19",
+						"runtime": 22
+					},
+					{
+						"id": 1044109,
+						"episode_number": 12,
+						"name": "Drastic Voyage (1)",
+						"air_date": "2015-03-26",
+						"runtime": 21
+					},
+					{
+						"id": 1044842,
+						"episode_number": 13,
+						"name": "Drastic Voyage (2)",
+						"air_date": "2015-04-02",
+						"runtime": 21
+					}
+				]
+			},
+			"10283/7": {
+				"episodes": [
+					{
+						"id": 1182918,
+						"episode_number": 1,
+						"name": "The Figgis Agency",
+						"air_date": "2016-03-31",
+						"runtime": 21
+					},
+					{
+						"id": 1183158,
+						"episode_number": 2,
+						"name": "The Handoff",
+						"air_date": "2016-04-07",
+						"runtime": 22
+					},
+					{
+						"id": 1183159,
+						"episode_number": 3,
+						"name": "Deadly Prep",
+						"air_date": "2016-04-14",
+						"runtime": 23
+					},
+					{
+						"id": 1187569,
+						"episode_number": 4,
+						"name": "Motherless Child",
+						"air_date": "2016-04-21",
+						"runtime": 21
+					},
+					{
+						"id": 1187848,
+						"episode_number": 5,
+						"name": "Bel Panto (1)",
+						"air_date": "2016-04-28",
+						"runtime": 21
+					},
+					{
+						"id": 1187849,
+						"episode_number": 6,
+						"name": "Bel Panto (2)",
+						"air_date": "2016-05-05",
+						"runtime": 21
+					},
+					{
+						"id": 1187850,
+						"episode_number": 7,
+						"name": "Double Indecency",
+						"air_date": "2016-05-12",
+						"runtime": 19
+					},
+					{
+						"id": 1187851,
+						"episode_number": 8,
+						"name": "Liquid Lunch",
+						"air_date": "2016-05-19",
+						"runtime": 20
+					},
+					{
+						"id": 1187852,
+						"episode_number": 9,
+						"name": "Deadly Velvet (1)",
+						"air_date": "2016-05-26",
+						"runtime": 21
+					},
+					{
+						"id": 1187853,
+						"episode_number": 10,
+						"name": "Deadly Velvet (2)",
+						"air_date": "2016-06-02",
+						"runtime": 24
+					}
+				]
+			},
+			"10283/8": {
+				"episodes": [
+					{
+						"id": 1277037,
+						"episode_number": 1,
+						"name": "No Good Deed",
+						"air_date": "2017-04-05",
+						"runtime": 20
+					},
+					{
+						"id": 1300298,
+						"episode_number": 2,
+						"name": "Berenice",
+						"air_date": "2017-04-12",
+						"runtime": 19
+					},
+					{
+						"id": 1300299,
+						"episode_number": 3,
+						"name": "Jane Doe",
+						"air_date": "2017-04-19",
+						"runtime": 20
+					},
+					{
+						"id": 1300300,
+						"episode_number": 4,
+						"name": "Ladyfingers",
+						"air_date": "2017-04-26",
+						"runtime": 21
+					},
+					{
+						"id": 1300301,
+						"episode_number": 5,
+						"name": "Sleepers Wake",
+						"air_date": "2017-05-03",
+						"runtime": 20
+					},
+					{
+						"id": 1300302,
+						"episode_number": 6,
+						"name": "Waxing Gibbous",
+						"air_date": "2017-05-10",
+						"runtime": 20
+					},
+					{
+						"id": 1300303,
+						"episode_number": 7,
+						"name": "Gramercy, Halberd!",
+						"air_date": "2017-05-17",
+						"runtime": 18
+					},
+					{
+						"id": 1300304,
+						"episode_number": 8,
+						"name": "Auflösung",
+						"air_date": "2017-05-24",
+						"runtime": 19
+					}
+				]
+			},
+			"10283/9": {
+				"episodes": [
+					{
+						"id": 1445206,
+						"episode_number": 1,
+						"name": "Strange Pilot",
+						"air_date": "2018-04-25",
+						"runtime": 19
+					},
+					{
+						"id": 1481461,
+						"episode_number": 2,
+						"name": "Disheartening Situation",
+						"air_date": "2018-05-02",
+						"runtime": 21
+					},
+					{
+						"id": 1481678,
+						"episode_number": 3,
+						"name": "Different Modes of Preparing the Fruit",
+						"air_date": "2018-05-09",
+						"runtime": 20
+					},
+					{
+						"id": 1481679,
+						"episode_number": 4,
+						"name": "A Warrior in Costume",
+						"air_date": "2018-05-16",
+						"runtime": 20
+					},
+					{
+						"id": 1481680,
+						"episode_number": 5,
+						"name": "Strange Doings in the Taboo Groves",
+						"air_date": "2018-05-23",
+						"runtime": 21
+					},
+					{
+						"id": 1481681,
+						"episode_number": 6,
+						"name": "Some Remarks on Cannibalism",
+						"air_date": "2018-05-30",
+						"runtime": 19
+					},
+					{
+						"id": 1481682,
+						"episode_number": 7,
+						"name": "Comparative Wickedness of Civilized and Unenlightened Peoples",
+						"air_date": "2018-06-06",
+						"runtime": 19
+					},
+					{
+						"id": 1481683,
+						"episode_number": 8,
+						"name": "A Discovery",
+						"air_date": "2018-06-13",
+						"runtime": 20
+					}
+				]
+			},
+			"10283/10": {
+				"episodes": [
+					{
+						"id": 1764827,
+						"episode_number": 1,
+						"name": "Bort the Garj",
+						"air_date": "2019-05-29",
+						"runtime": 20
+					},
+					{
+						"id": 1786003,
+						"episode_number": 2,
+						"name": "Happy Borthday",
+						"air_date": "2019-06-05",
+						"runtime": 21
+					},
+					{
+						"id": 1813247,
+						"episode_number": 3,
+						"name": "The Leftovers",
+						"air_date": "2019-06-12",
+						"runtime": 24
+					},
+					{
+						"id": 1813249,
+						"episode_number": 4,
+						"name": "Dining with the Zarglorp",
+						"air_date": "2019-06-19",
+						"runtime": 23
+					},
+					{
+						"id": 1813250,
+						"episode_number": 5,
+						"name": "Mr. Deadly Goes to Town",
+						"air_date": "2019-06-26",
+						"runtime": 23
+					},
+					{
+						"id": 1813253,
+						"episode_number": 6,
+						"name": "Road Trip",
+						"air_date": "2019-07-10",
+						"runtime": 20
+					},
+					{
+						"id": 1813254,
+						"episode_number": 7,
+						"name": "Space Pirates",
+						"air_date": "2019-07-17",
+						"runtime": 22
+					},
+					{
+						"id": 1839080,
+						"episode_number": 8,
+						"name": "Cubert",
+						"air_date": "2019-07-24",
+						"runtime": 21
+					},
+					{
+						"id": 1839081,
+						"episode_number": 9,
+						"name": "Robert De Niro",
+						"air_date": "2019-07-31",
+						"runtime": 23
+					}
+				]
+			},
+			"10283/11": {
+				"episodes": [
+					{
+						"id": 2043632,
+						"episode_number": 1,
+						"name": "The Orpheus Gambit",
+						"air_date": "2020-09-16",
+						"runtime": 24
+					},
+					{
+						"id": 2368650,
+						"episode_number": 2,
+						"name": "Bloodsploosh",
+						"air_date": "2020-09-16",
+						"runtime": 20
+					},
+					{
+						"id": 2430041,
+						"episode_number": 3,
+						"name": "Helping Hands",
+						"air_date": "2020-09-23",
+						"runtime": 22
+					},
+					{
+						"id": 2430042,
+						"episode_number": 4,
+						"name": "Robot Factory",
+						"air_date": "2020-09-30",
+						"runtime": 24
+					},
+					{
+						"id": 2430043,
+						"episode_number": 5,
+						"name": "Best Friends",
+						"air_date": "2020-10-07",
+						"runtime": 23
+					},
+					{
+						"id": 2430044,
+						"episode_number": 6,
+						"name": "The Double Date",
+						"air_date": "2020-10-14",
+						"runtime": 22
+					},
+					{
+						"id": 2442038,
+						"episode_number": 7,
+						"name": "Caught Napping",
+						"air_date": "2020-10-21",
+						"runtime": 22
+					},
+					{
+						"id": 2449567,
+						"episode_number": 8,
+						"name": "Cold Fusion",
+						"air_date": "2020-10-28",
+						"runtime": 23
+					}
+				]
+			},
+			"10283/12": {
+				"episodes": [
+					{
+						"id": 3002901,
+						"episode_number": 1,
+						"name": "Identity Crisis",
+						"air_date": "2021-08-25",
+						"runtime": 23
+					},
+					{
+						"id": 3002905,
+						"episode_number": 2,
+						"name": "Lowjacked",
+						"air_date": "2021-08-25",
+						"runtime": 21
+					},
+					{
+						"id": 3132785,
+						"episode_number": 3,
+						"name": "London Time",
+						"air_date": "2021-09-01",
+						"runtime": 23
+					},
+					{
+						"id": 3132786,
+						"episode_number": 4,
+						"name": "Photo Op",
+						"air_date": "2021-09-08",
+						"runtime": 23
+					},
+					{
+						"id": 3136999,
+						"episode_number": 5,
+						"name": "Shots",
+						"air_date": "2021-09-15",
+						"runtime": 22
+					},
+					{
+						"id": 3150511,
+						"episode_number": 6,
+						"name": "Dingo, Baby, Et Cetera",
+						"air_date": "2021-09-22",
+						"runtime": 22
+					},
+					{
+						"id": 3172784,
+						"episode_number": 7,
+						"name": "Colt Express",
+						"air_date": "2021-09-29",
+						"runtime": 22
+					},
+					{
+						"id": 3202422,
+						"episode_number": 8,
+						"name": "Mission: Difficult",
+						"air_date": "2021-10-06",
+						"runtime": 24
+					}
+				]
+			},
+			"10283/13": {
+				"episodes": [
+					{
+						"id": 3834414,
+						"episode_number": 1,
+						"name": "The Big Con",
+						"air_date": "2022-08-24",
+						"runtime": 25
+					},
+					{
+						"id": 3903037,
+						"episode_number": 2,
+						"name": "Operation: Fang",
+						"air_date": "2022-08-31",
+						"runtime": 23
+					},
+					{
+						"id": 3903038,
+						"episode_number": 3,
+						"name": "Saturday",
+						"air_date": "2022-09-07",
+						"runtime": 23
+					},
+					{
+						"id": 3903039,
+						"episode_number": 4,
+						"name": "The Laws of Attraction",
+						"air_date": "2022-09-14",
+						"runtime": 23
+					},
+					{
+						"id": 3909319,
+						"episode_number": 5,
+						"name": "Out of Network",
+						"air_date": "2022-09-21",
+						"runtime": 23
+					},
+					{
+						"id": 3909320,
+						"episode_number": 6,
+						"name": "Bank Run at Mr. Bank's Bank",
+						"air_date": "2022-09-28",
+						"runtime": 24
+					},
+					{
+						"id": 3909323,
+						"episode_number": 7,
+						"name": "Distraction Action",
+						"air_date": "2022-10-05",
+						"runtime": 24
+					},
+					{
+						"id": 3909325,
+						"episode_number": 8,
+						"name": "Dough, Ray and Me",
+						"air_date": "2022-10-12",
+						"runtime": 23
+					}
+				]
+			},
+			"10283/14": {
+				"episodes": [
+					{
+						"id": 4444073,
+						"episode_number": 1,
+						"name": "The Anglerfish Stratagem",
+						"air_date": "2023-08-30",
+						"runtime": 23
+					},
+					{
+						"id": 4444074,
+						"episode_number": 2,
+						"name": "30 for 30",
+						"air_date": "2023-08-30",
+						"runtime": 23
+					},
+					{
+						"id": 4444075,
+						"episode_number": 3,
+						"name": "Plaque Removal",
+						"air_date": "2023-09-06",
+						"runtime": 23
+					},
+					{
+						"id": 4591058,
+						"episode_number": 4,
+						"name": "Chill Barry",
+						"air_date": "2023-09-13",
+						"runtime": 24
+					},
+					{
+						"id": 4591059,
+						"episode_number": 5,
+						"name": "Keys Open Doors",
+						"air_date": "2023-09-20",
+						"runtime": 24
+					},
+					{
+						"id": 4591060,
+						"episode_number": 6,
+						"name": "Face Off",
+						"air_date": "2023-09-27",
+						"runtime": 24
+					},
+					{
+						"id": 4591875,
+						"episode_number": 7,
+						"name": "Mission Out of Control Room",
+						"air_date": "2023-10-04",
+						"runtime": 24
+					},
+					{
+						"id": 4591877,
+						"episode_number": 8,
+						"name": "Breaking Fabian",
+						"air_date": "2023-10-11",
+						"runtime": 23
+					},
+					{
+						"id": 4813902,
+						"episode_number": 9,
+						"name": "Into the Cold",
+						"air_date": "2023-12-17",
+						"runtime": 65
+					}
+				]
+			}
+		}
+	},
+	"placed": [
+		[
+			"Archer.S03E00.Heart.of.Archness.(1).BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+			"S0E3"
+		],
+		[
+			"Archer.S03E00.Heart.of.Archness.(2).BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+			"S0E4"
+		],
+		[
+			"Archer.S03E00.Heart.of.Archness.(3).BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+			"S0E5"
+		],
+		[
+			"Archer.S03E01.The.Man.From.Jupiter.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+			"S3E1"
+		],
+		["Archer.S03E02.El.Contador.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv", "S3E2"],
+		["Archer.S03E03.The.Limited.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv", "S3E3"],
+		["Archer.S03E04.Drift.Problem.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv", "S3E4"],
+		["Archer.S03E05.Lo.Scandalo.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv", "S3E5"],
+		["Archer.S03E06.Bloody.Ferlin.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv", "S3E6"],
+		["Archer.S03E07.Crossing.Over.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv", "S3E7"],
+		["Archer.S03E08.Skin.Game.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv", "S3E8"],
+		["Archer.S03E09.Space.Race.(1).BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv", "S3E9"],
+		["Archer.S03E10.Space.Race.(2).BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv", "S3E10"]
+	],
+	"request": {
+		"name": "Archer.S03.2012.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR",
+		"hash": null,
+		"imdbId": "tt1486217",
+		"files": [
+			{
+				"path": "Archer.S03E00.Heart.of.Archness.(1).BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Archer.S03E00.Heart.of.Archness.(2).BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Archer.S03E00.Heart.of.Archness.(3).BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Archer.S03E01.The.Man.From.Jupiter.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Archer.S03E02.El.Contador.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Archer.S03E03.The.Limited.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Archer.S03E04.Drift.Problem.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Archer.S03E05.Lo.Scandalo.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Archer.S03E06.Bloody.Ferlin.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Archer.S03E07.Crossing.Over.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Archer.S03E08.Skin.Game.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Archer.S03E09.Space.Race.(1).BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Archer.S03E10.Space.Race.(2).BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "`Archer.S03.2012.BluRay.1080p.AVC.DTS-HD.MA.5.1.REMUX-FraMeSToR` from production's PlacementMiss record, 2026-12-04: the release's name and its 13 videos as DMM's AvailableFile list holds them for its hash (Real-Debrid's layout), tt1486217, `parts` and `shows`; the hash left out. TMDB's find, show 10283 and the seasons placement read, from TMDB's own API the same day, cut to the fields placement reads. Live DMM left the three `S03E00.Heart.of.Archness.(N)` files unplaced; TMDB's season 0 lists them as S0E3-E5 \"Heart of Archness (1)\" to \"(3)\"."
+}

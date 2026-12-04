@@ -23,6 +23,7 @@ import betweenTitled from '@/test/fixtures/placement/between-titled-files.json';
 import bracketed from '@/test/fixtures/placement/bracketed-titles.json';
 import cjkSeasons from '@/test/fixtures/placement/cjk-season-titles.json';
 import directorsCuts from '@/test/fixtures/placement/directors-cut-primes.json';
+import e00Parts from '@/test/fixtures/placement/e00-parts-in-parentheses.json';
 import e00Pilot from '@/test/fixtures/placement/e00-pilot.json';
 import betweenPairs from '@/test/fixtures/placement/episodes-between-aligned-pairs.json';
 import fairyTail from '@/test/fixtures/placement/fairy-tail-ovas.json';
@@ -702,6 +703,25 @@ describe('segment titles holding marks of their own (El Tigre on zurg on fun, 20
 			recordedSources(segmentMarks.answers)
 		);
 		expect(releases[0].files[0].episodeEnd).toBeNull();
+	});
+});
+
+describe("a season's episode 0 that names its part in parentheses (Archer S03, 2026-12-04)", () => {
+	it('places each part on the special TMDB titles with it', async () => {
+		const { releases } = await place(
+			[e00Parts.request as PlaceRequest],
+			Infinity,
+			recordedSources(e00Parts.answers)
+		);
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null ? null : `S${f.season}E${f.episode}`,
+		]);
+		expect(at).toEqual(e00Parts.placed);
+		// TMDB's S0E3-E5 "Heart of Archness (1)" to "(3)", all three aired before season 3
+		expect(at.filter(([path]) => path!.includes('Archness')).map(([, place]) => place)).toEqual(
+			['S0E3', 'S0E4', 'S0E5']
+		);
 	});
 });
 
