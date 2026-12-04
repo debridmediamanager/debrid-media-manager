@@ -981,6 +981,16 @@ describe('segment titles joined by "and" or "&" (production\'s placement misses,
 		expect(at('Karen.2.0.and.InSpongeiac')).toBeNull();
 		expect(at('Team.Up.Is.Go.and.Chum.Fricassee')).toBeNull();
 	});
+
+	it('takes a file its title placed nowhere off every episode of a titled run', async () => {
+		const at = await placed(joinedByAndSpelled, 387);
+		// `S08E12.Barnacle.Face.&.Pet.Sitter.Pat` is S8E13-14; `S08E14.Bubble.Trouble.&.The.Way.of.the.
+		// Sponge`, TMDB's S8E28 "Bubble Troubles" and S8E27, went by its number onto S8E14 beside it
+		expect(at('Barnacle.Face.&.Pet.Sitter.Pat')).toBe('S8E13-14');
+		expect(at('Bubble.Trouble.&.The.Way.of.the.Sponge')).toBeNull();
+		// and `S08E21.Squiditis.&.Demolition.Doofus` onto S8E21, which `S08E08` holds with S8E20
+		expect(at('Squiditis.&.Demolition.Doofus')).toBeNull();
+	});
 });
 
 describe('placeReleases over real releases', () => {

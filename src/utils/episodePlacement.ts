@@ -2365,7 +2365,14 @@ export async function airDated(show: PlacementShow, path: string): Promise<Place
 export function yieldToTitles(placements: (Placement | null)[]): (Placement | null)[] {
 	// a part of an episode yields only to a file titled onto that same part
 	const key = (p: Placement) => `${p.season}|${p.episode}|${p.part ?? ''}`;
-	const named = new Set(placements.flatMap((p) => (p?.titled ? [key(p)] : [])));
+	// and to every episode of a titled run: SpongeBob's `S08E12.Barnacle.Face.&.Pet.Sitter.Pat` holds
+	// S8E13-E14, so `S08E14.Bubble.Trouble.&.The.Way.of.the.Sponge`, its title placing it nowhere, is
+	// no S8E14
+	const run = (p: Placement) =>
+		Array.from({ length: (p.episodeEnd ?? p.episode) - p.episode + 1 }, (_, n) =>
+			key({ ...p, episode: p.episode + n })
+		);
+	const named = new Set(placements.flatMap((p) => (p?.titled ? run(p) : [])));
 	return placements.map((p) => (p && !p.titled && named.has(key(p)) ? null : p));
 }
 
