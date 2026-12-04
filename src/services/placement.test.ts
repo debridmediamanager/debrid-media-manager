@@ -68,6 +68,7 @@ import runTogether from '@/test/fixtures/placement/run-together-segments.json';
 import runningBeforeTitle from '@/test/fixtures/placement/running-number-before-title.json';
 import sBeforeNxm from '@/test/fixtures/placement/s-before-nxm.json';
 import saga from '@/test/fixtures/placement/saga-titles.json';
+import seasonHyphen from '@/test/fixtures/placement/season-hyphen-episode.json';
 import seasonOvas from '@/test/fixtures/placement/season-ovas.json';
 import seasonSubtitles from '@/test/fixtures/placement/season-subtitles.json';
 import seasonZeroSpecials from '@/test/fixtures/placement/season-zero-specials.json';
@@ -708,6 +709,29 @@ describe('segment titles holding marks of their own (El Tigre on zurg on fun, 20
 			recordedSources(segmentMarks.answers)
 		);
 		expect(releases[0].files[0].episodeEnd).toBeNull();
+	});
+});
+
+describe('a file numbered with a hyphen between season and episode (Happy Days, 2026-12-04)', () => {
+	it('reads `3-07` in a season 3 folder as S3E7 and its title after it', async () => {
+		const { releases } = await place(
+			[seasonHyphen.request as PlaceRequest],
+			Infinity,
+			recordedSources(seasonHyphen.answers)
+		);
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null ? null : `S${f.season}E${f.episode}`,
+		]);
+		expect(at).toEqual(seasonHyphen.placed);
+		const on = (part: string) => at.find(([path]) => path!.includes(part))![1];
+		// TMDB's S3E7 "Jailhouse Rock", S11E17 "Passages (2)"
+		expect(on('3-07 - Jailhouse Rock')).toBe('S3E7');
+		expect(on('11-17 Passages 2')).toBe('S11E17');
+		// S11E4 "Welcome Home (1)", once S11E1 "Because It's There"
+		expect(on('11-04 Welcome Home 1')).toBe('S11E4');
+		// the title after `4-04`, not `04 A place…`: TMDB's S4E7 "A Place of His Own"
+		expect(on('4-04 - A place of his own')).toBe('S4E7');
 	});
 });
 

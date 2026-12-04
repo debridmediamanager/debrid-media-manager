@@ -250,6 +250,9 @@ const SHOW_CODE = /^(.*?\S)\s+-\s+([1-9])(\d{2})([ab])\s+-\s+\S/i;
 // `aaf-wilty.302` in `Would.I.Lie.To.You.S03E01`, `Family.Guy.2301` in a season 23 pack: the
 // season and episode as one number.
 const SCENE_SHORTHAND = /(?:^|[\s._-])(\d{1,2})(\d{2})(?=[\s._-]|$)/g;
+// `Happy Days - Season 3/Happy Days - 3-07 - Jailhouse Rock`: the season unpadded, a hyphen, the
+// episode; `01-02` is a range.
+const SEASON_HYPHEN = /(?:^|[\s._-])([1-9]\d?)-(\d{2})(?=[\s._-]|$)/g;
 // `[CyC] Natsume Yuujinchou Shi 03`: a season as a Japanese numeral (shi, four), capitalised.
 const JAPANESE_NUMERALS = ['Ni', 'San', 'Shi', 'Go', 'Roku', 'Nana', 'Hachi', 'Kyuu', 'Juu'];
 const JAPANESE_SEASON = new RegExp(
@@ -552,6 +555,11 @@ export function fileNumbers(
 		if (code && positive(code[1]) === folderSeason && positive(code[2])) {
 			return coded(Number(code[2]), folderSeason);
 		}
+		// the folder's season before the episode, joined by a hyphen
+		const hyphened = [...stem.matchAll(SEASON_HYPHEN)].find(
+			(found) => Number(found[1]) === folderSeason && positive(found[2])
+		);
+		if (hyphened) return { season: folderSeason, episode: Number(hyphened[2]), end: null };
 	}
 	// any number of the name that starts with its season: a year may come first
 	const shorthand =
@@ -1587,7 +1595,10 @@ function titleRest(file: string, numbers: FileNumbers): string {
 	// a group's bracket is no episode token (`[0x539]`); it can be the number (`[Episode 19] …`)
 	const grouped = stem.match(LEADING_GROUPS)?.[0].length ?? 0;
 	const token = SCENE_TOKEN.exec(stem.slice(grouped));
-	const number = new RegExp(`(?<!\\d)0*${numbers.episode}(?!\\d)`).exec(stem);
+	// its season before it too: `Happy Days - 4-04 - A place of his own` is titled after `4-04`
+	const number =
+		new RegExp(`(?<!\\d)0*${numbers.season}-0*${numbers.episode}(?!\\d)`).exec(stem) ??
+		new RegExp(`(?<!\\d)0*${numbers.episode}(?!\\d)`).exec(stem);
 	const rest = token
 		? stem
 				.slice(grouped + token.index + token[0].length)

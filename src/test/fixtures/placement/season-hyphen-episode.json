@@ -1,0 +1,3410 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0070992": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt0070992": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 3845
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"3845": {
+				"id": 3845,
+				"name": "Happy Days",
+				"original_name": "Happy Days",
+				"external_ids": {
+					"imdb_id": "tt0070992",
+					"tvdb_id": 74475
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 5,
+						"air_date": "1976-01-12"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 16,
+						"air_date": "1974-01-15"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 23,
+						"air_date": "1974-09-10"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 23,
+						"air_date": "1975-09-09"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 24,
+						"air_date": "1976-09-21"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 26,
+						"air_date": "1977-09-13"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 27,
+						"air_date": "1978-09-12"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 25,
+						"air_date": "1979-09-11"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 22,
+						"air_date": "1980-11-11"
+					},
+					{
+						"season_number": 9,
+						"episode_count": 22,
+						"air_date": "1981-10-06"
+					},
+					{
+						"season_number": 10,
+						"episode_count": 22,
+						"air_date": "1982-09-28"
+					},
+					{
+						"season_number": 11,
+						"episode_count": 22,
+						"air_date": "1983-09-27"
+					}
+				]
+			},
+			"313735": {
+				"id": 313735,
+				"name": "Our Happy Days",
+				"original_name": "기쁜 우리 좋은 날",
+				"external_ids": {
+					"imdb_id": "tt40529758",
+					"tvdb_id": 474292
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 122,
+						"air_date": "2026-03-30"
+					}
+				]
+			},
+			"920": {
+				"id": 920,
+				"name": "The Fonz and the Happy Days Gang",
+				"original_name": "The Fonz and the Happy Days Gang",
+				"external_ids": {
+					"imdb_id": "tt0173547",
+					"tvdb_id": 71109
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "1980-11-08"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 11,
+						"air_date": "1981-09-12"
+					}
+				]
+			},
+			"285001": {
+				"id": 285001,
+				"name": "Happy Days",
+				"original_name": "Happy Days",
+				"external_ids": {
+					"imdb_id": "tt28981044",
+					"tvdb_id": null
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 1,
+						"air_date": "2024-08-19"
+					}
+				]
+			},
+			"226824": {
+				"id": 226824,
+				"name": "Farewell, Happy Days",
+				"original_name": "さらば、佳き日",
+				"external_ids": {
+					"imdb_id": "tt28061748",
+					"tvdb_id": 435790
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 8,
+						"air_date": "2023-06-12"
+					}
+				]
+			},
+			"57239": {
+				"id": 57239,
+				"name": "Happy 300 Days",
+				"original_name": "遇見幸福300天",
+				"external_ids": {
+					"imdb_id": "tt6357786",
+					"tvdb_id": 282202
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 15,
+						"air_date": "2013-03-08"
+					}
+				]
+			},
+			"263342": {
+				"id": 263342,
+				"name": "Jamie Oliver Happy Days LIVE!",
+				"original_name": "Jamie Oliver Happy Days LIVE!",
+				"external_ids": {
+					"imdb_id": null,
+					"tvdb_id": 256496
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 4,
+						"air_date": "2001-09-29"
+					}
+				]
+			},
+			"333402": {
+				"id": 333402,
+				"name": "Mimi Happy Days Revived",
+				"original_name": "Mimi Happy Days Revived",
+				"external_ids": {
+					"imdb_id": "tt38357902",
+					"tvdb_id": null
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 7,
+						"air_date": "2025-07-22"
+					}
+				]
+			}
+		},
+		"season": {
+			"3845/0": {
+				"episodes": [
+					{
+						"id": 3099651,
+						"episode_number": 1,
+						"name": "The Second Anniversary Show",
+						"air_date": "1976-01-12",
+						"runtime": 22
+					},
+					{
+						"id": 3099652,
+						"episode_number": 2,
+						"name": "The Third Anniversary Show",
+						"air_date": "1977-02-04",
+						"runtime": 25
+					},
+					{
+						"id": 3099653,
+						"episode_number": 3,
+						"name": "The Fourth Anniversary Show",
+						"air_date": "1978-03-23",
+						"runtime": 25
+					},
+					{
+						"id": 268502,
+						"episode_number": 4,
+						"name": "The Happy Days Reunion Special",
+						"air_date": "1992-03-03",
+						"runtime": 90
+					},
+					{
+						"id": 268503,
+						"episode_number": 5,
+						"name": "Happy Days: 30th Anniversary Reunion",
+						"air_date": "2005-02-03",
+						"runtime": 120
+					}
+				]
+			},
+			"3845/1": {
+				"episodes": [
+					{
+						"id": 268096,
+						"episode_number": 1,
+						"name": "All the Way",
+						"air_date": "1974-01-15",
+						"runtime": 25
+					},
+					{
+						"id": 268097,
+						"episode_number": 2,
+						"name": "The Lemon",
+						"air_date": "1974-01-22",
+						"runtime": 25
+					},
+					{
+						"id": 268098,
+						"episode_number": 3,
+						"name": "Richie's Cup Runneth Over",
+						"air_date": "1974-01-29",
+						"runtime": 25
+					},
+					{
+						"id": 268099,
+						"episode_number": 4,
+						"name": "Guess Who's Coming to Visit",
+						"air_date": "1974-02-05",
+						"runtime": 25
+					},
+					{
+						"id": 268100,
+						"episode_number": 5,
+						"name": "Hardware Jungle",
+						"air_date": "1974-02-12",
+						"runtime": 25
+					},
+					{
+						"id": 268101,
+						"episode_number": 6,
+						"name": "The Deadly Dares",
+						"air_date": "1974-02-19",
+						"runtime": 25
+					},
+					{
+						"id": 268105,
+						"episode_number": 7,
+						"name": "Fonzie Drops In",
+						"air_date": "1974-02-26",
+						"runtime": 25
+					},
+					{
+						"id": 268109,
+						"episode_number": 8,
+						"name": "The Skin Game",
+						"air_date": "1974-03-05",
+						"runtime": 25
+					},
+					{
+						"id": 268112,
+						"episode_number": 9,
+						"name": "Breaking Up Is Hard to Do",
+						"air_date": "1974-03-12",
+						"runtime": 25
+					},
+					{
+						"id": 268114,
+						"episode_number": 10,
+						"name": "Give the Band a Hand",
+						"air_date": "1974-03-26",
+						"runtime": 25
+					},
+					{
+						"id": 268116,
+						"episode_number": 11,
+						"name": "Because She's There",
+						"air_date": "1974-04-02",
+						"runtime": 25
+					},
+					{
+						"id": 268119,
+						"episode_number": 12,
+						"name": "In the Name of Love",
+						"air_date": "1974-04-09",
+						"runtime": 25
+					},
+					{
+						"id": 268121,
+						"episode_number": 13,
+						"name": "Great Expectations",
+						"air_date": "1974-04-16",
+						"runtime": 25
+					},
+					{
+						"id": 268122,
+						"episode_number": 14,
+						"name": "The Best Man",
+						"air_date": "1974-04-23",
+						"runtime": 25
+					},
+					{
+						"id": 268123,
+						"episode_number": 15,
+						"name": "Knock Around the Block",
+						"air_date": "1974-04-30",
+						"runtime": 25
+					},
+					{
+						"id": 268124,
+						"episode_number": 16,
+						"name": "Be the First on Your Block",
+						"air_date": "1974-05-07",
+						"runtime": 25
+					}
+				]
+			},
+			"3845/2": {
+				"episodes": [
+					{
+						"id": 268052,
+						"episode_number": 1,
+						"name": "Richie Moves Out",
+						"air_date": "1974-09-10",
+						"runtime": 25
+					},
+					{
+						"id": 268054,
+						"episode_number": 2,
+						"name": "Richie's Car",
+						"air_date": "1974-09-17",
+						"runtime": 25
+					},
+					{
+						"id": 268055,
+						"episode_number": 3,
+						"name": "Who's Sorry Now?",
+						"air_date": "1974-09-24",
+						"runtime": 25
+					},
+					{
+						"id": 268056,
+						"episode_number": 4,
+						"name": "You Go to My Head",
+						"air_date": "1974-10-01",
+						"runtime": 25
+					},
+					{
+						"id": 268059,
+						"episode_number": 5,
+						"name": "R.O.T.C.",
+						"air_date": "1974-10-08",
+						"runtime": 25
+					},
+					{
+						"id": 268060,
+						"episode_number": 6,
+						"name": "Haunted",
+						"air_date": "1974-10-29",
+						"runtime": 25
+					},
+					{
+						"id": 268062,
+						"episode_number": 7,
+						"name": "Wish Upon a Star",
+						"air_date": "1974-11-12",
+						"runtime": 25
+					},
+					{
+						"id": 268065,
+						"episode_number": 8,
+						"name": "Not with My Sister, You Don't",
+						"air_date": "1974-11-19",
+						"runtime": 25
+					},
+					{
+						"id": 268066,
+						"episode_number": 9,
+						"name": "Big Money",
+						"air_date": "1974-11-26",
+						"runtime": 25
+					},
+					{
+						"id": 268069,
+						"episode_number": 10,
+						"name": "A Star Is Bored",
+						"air_date": "1974-12-03",
+						"runtime": 25
+					},
+					{
+						"id": 268070,
+						"episode_number": 11,
+						"name": "Guess Who's Coming to Christmas",
+						"air_date": "1974-12-17",
+						"runtime": 25
+					},
+					{
+						"id": 268072,
+						"episode_number": 12,
+						"name": "Open House",
+						"air_date": "1975-01-07",
+						"runtime": 25
+					},
+					{
+						"id": 268074,
+						"episode_number": 13,
+						"name": "Fonzie's Getting Married",
+						"air_date": "1975-01-14",
+						"runtime": 25
+					},
+					{
+						"id": 268075,
+						"episode_number": 14,
+						"name": "The Cunningham Caper",
+						"air_date": "1975-01-21",
+						"runtime": 25
+					},
+					{
+						"id": 268077,
+						"episode_number": 15,
+						"name": "The Not Making of the President",
+						"air_date": "1975-01-28",
+						"runtime": 25
+					},
+					{
+						"id": 268078,
+						"episode_number": 16,
+						"name": "Cruisin'",
+						"air_date": "1975-02-11",
+						"runtime": 25
+					},
+					{
+						"id": 268080,
+						"episode_number": 17,
+						"name": "The Howdy Doody Show",
+						"air_date": "1975-02-18",
+						"runtime": 25
+					},
+					{
+						"id": 268086,
+						"episode_number": 18,
+						"name": "Get a Job",
+						"air_date": "1975-02-25",
+						"runtime": 25
+					},
+					{
+						"id": 268087,
+						"episode_number": 19,
+						"name": "Fonzie Joins the Band",
+						"air_date": "1975-03-04",
+						"runtime": 25
+					},
+					{
+						"id": 268089,
+						"episode_number": 20,
+						"name": "Fish and the Fins",
+						"air_date": "1975-03-11",
+						"runtime": 25
+					},
+					{
+						"id": 268090,
+						"episode_number": 21,
+						"name": "Richie's Flip Side",
+						"air_date": "1975-03-18",
+						"runtime": 25
+					},
+					{
+						"id": 268093,
+						"episode_number": 22,
+						"name": "Kiss Me Sickly",
+						"air_date": "1975-04-29",
+						"runtime": 25
+					},
+					{
+						"id": 268094,
+						"episode_number": 23,
+						"name": "Goin' to Chicago",
+						"air_date": "1975-05-06",
+						"runtime": 25
+					}
+				]
+			},
+			"3845/3": {
+				"episodes": [
+					{
+						"id": 268212,
+						"episode_number": 1,
+						"name": "Fonzie Moves In",
+						"air_date": "1975-09-09",
+						"runtime": 25
+					},
+					{
+						"id": 268217,
+						"episode_number": 2,
+						"name": "Motorcycle",
+						"air_date": "1975-09-16",
+						"runtime": 25
+					},
+					{
+						"id": 268219,
+						"episode_number": 3,
+						"name": "Fearless Fonzarelli  (1)",
+						"air_date": "1975-09-23",
+						"runtime": 25
+					},
+					{
+						"id": 268222,
+						"episode_number": 4,
+						"name": "Fearless Fonzarelli  (2)",
+						"air_date": "1975-09-30",
+						"runtime": 25
+					},
+					{
+						"id": 268225,
+						"episode_number": 5,
+						"name": "The Other Richie Cunningham",
+						"air_date": "1975-10-07",
+						"runtime": 25
+					},
+					{
+						"id": 268228,
+						"episode_number": 6,
+						"name": "Richie Fights Back",
+						"air_date": "1975-10-14",
+						"runtime": 25
+					},
+					{
+						"id": 268232,
+						"episode_number": 7,
+						"name": "Jailhouse Rock",
+						"air_date": "1975-10-21",
+						"runtime": 25
+					},
+					{
+						"id": 268234,
+						"episode_number": 8,
+						"name": "Howard's 45th Fiasco",
+						"air_date": "1975-10-28",
+						"runtime": 25
+					},
+					{
+						"id": 268237,
+						"episode_number": 9,
+						"name": "Fonzie the Flatfoot",
+						"air_date": "1975-11-04",
+						"runtime": 25
+					},
+					{
+						"id": 268239,
+						"episode_number": 10,
+						"name": "A Date with Fonzie",
+						"air_date": "1975-11-11",
+						"runtime": 25
+					},
+					{
+						"id": 268246,
+						"episode_number": 11,
+						"name": "Three on a Porch",
+						"air_date": "1975-11-18",
+						"runtime": 25
+					},
+					{
+						"id": 268251,
+						"episode_number": 12,
+						"name": "Fonzie's New Friend",
+						"air_date": "1975-11-25",
+						"runtime": 25
+					},
+					{
+						"id": 268253,
+						"episode_number": 13,
+						"name": "They Call It Potsie Love",
+						"air_date": "1975-12-02",
+						"runtime": 25
+					},
+					{
+						"id": 268256,
+						"episode_number": 14,
+						"name": "Tell It to the Marines",
+						"air_date": "1975-12-16",
+						"runtime": 25
+					},
+					{
+						"id": 268259,
+						"episode_number": 15,
+						"name": "Dance Contest",
+						"air_date": "1976-01-06",
+						"runtime": 25
+					},
+					{
+						"id": 268241,
+						"episode_number": 16,
+						"name": "Fonzie the Salesman",
+						"air_date": "1976-01-13",
+						"runtime": 25
+					},
+					{
+						"id": 268264,
+						"episode_number": 17,
+						"name": "Football Frolics",
+						"air_date": "1976-01-20",
+						"runtime": 25
+					},
+					{
+						"id": 268267,
+						"episode_number": 18,
+						"name": "Fonzie the Superstar",
+						"air_date": "1976-01-27",
+						"runtime": 25
+					},
+					{
+						"id": 268272,
+						"episode_number": 19,
+						"name": "Two Angry Men",
+						"air_date": "1976-02-03",
+						"runtime": 25
+					},
+					{
+						"id": 268275,
+						"episode_number": 20,
+						"name": "Beauty Contest",
+						"air_date": "1976-02-10",
+						"runtime": 25
+					},
+					{
+						"id": 268277,
+						"episode_number": 21,
+						"name": "Bringing Up Spike",
+						"air_date": "1976-02-17",
+						"runtime": 25
+					},
+					{
+						"id": 268280,
+						"episode_number": 22,
+						"name": "A Sight for Sore Eyes",
+						"air_date": "1976-02-24",
+						"runtime": 25
+					},
+					{
+						"id": 268283,
+						"episode_number": 23,
+						"name": "Arnold's Wedding",
+						"air_date": "1976-03-02",
+						"runtime": 25
+					}
+				]
+			},
+			"3845/4": {
+				"episodes": [
+					{
+						"id": 268284,
+						"episode_number": 1,
+						"name": "Fonzie Loves Pinky  (1)",
+						"air_date": "1976-09-21",
+						"runtime": 25
+					},
+					{
+						"id": 268285,
+						"episode_number": 2,
+						"name": "Fonzie Loves Pinky  (2)",
+						"air_date": "1976-09-21",
+						"runtime": 25
+					},
+					{
+						"id": 268286,
+						"episode_number": 3,
+						"name": "Fonzie Loves Pinky  (3)",
+						"air_date": "1976-09-28",
+						"runtime": 25
+					},
+					{
+						"id": 268287,
+						"episode_number": 4,
+						"name": "A Mind of His Own",
+						"air_date": "1976-10-05",
+						"runtime": 25
+					},
+					{
+						"id": 268290,
+						"episode_number": 5,
+						"name": "Fonzie the Father",
+						"air_date": "1976-10-19",
+						"runtime": 25
+					},
+					{
+						"id": 268292,
+						"episode_number": 6,
+						"name": "Fonzie's Hero",
+						"air_date": "1976-10-26",
+						"runtime": 25
+					},
+					{
+						"id": 268294,
+						"episode_number": 7,
+						"name": "A Place of His Own",
+						"air_date": "1976-11-09",
+						"runtime": 25
+					},
+					{
+						"id": 268297,
+						"episode_number": 8,
+						"name": "They Shoot Fonzies, Don't They?",
+						"air_date": "1976-11-16",
+						"runtime": 25
+					},
+					{
+						"id": 268302,
+						"episode_number": 9,
+						"name": "The Muckrakers",
+						"air_date": "1976-11-23",
+						"runtime": 25
+					},
+					{
+						"id": 268303,
+						"episode_number": 10,
+						"name": "A.K.A. the Fonz",
+						"air_date": "1976-11-30",
+						"runtime": 25
+					},
+					{
+						"id": 268304,
+						"episode_number": 11,
+						"name": "Richie Branches Out",
+						"air_date": "1976-12-07",
+						"runtime": 25
+					},
+					{
+						"id": 268305,
+						"episode_number": 12,
+						"name": "Fonzie's Old Lady",
+						"air_date": "1977-01-04",
+						"runtime": 25
+					},
+					{
+						"id": 268306,
+						"episode_number": 13,
+						"name": "Time Capsule",
+						"air_date": "1977-01-11",
+						"runtime": 25
+					},
+					{
+						"id": 268307,
+						"episode_number": 14,
+						"name": "The Book of Records",
+						"air_date": "1977-01-18",
+						"runtime": 25
+					},
+					{
+						"id": 268308,
+						"episode_number": 15,
+						"name": "A Shot in the Dark",
+						"air_date": "1977-01-25",
+						"runtime": 25
+					},
+					{
+						"id": 268309,
+						"episode_number": 16,
+						"name": "Marion Rebels",
+						"air_date": "1977-02-01",
+						"runtime": 25
+					},
+					{
+						"id": 268311,
+						"episode_number": 17,
+						"name": "Graduation  (1)",
+						"air_date": "1977-02-08",
+						"runtime": 25
+					},
+					{
+						"id": 268312,
+						"episode_number": 18,
+						"name": "Graduation  (2)",
+						"air_date": "1977-02-15",
+						"runtime": 25
+					},
+					{
+						"id": 268313,
+						"episode_number": 19,
+						"name": "The Physical",
+						"air_date": "1977-02-22",
+						"runtime": 25
+					},
+					{
+						"id": 268314,
+						"episode_number": 20,
+						"name": "Joanie's Weird Boyfriend",
+						"air_date": "1977-03-01",
+						"runtime": 25
+					},
+					{
+						"id": 268315,
+						"episode_number": 21,
+						"name": "Fonz-How, Inc.",
+						"air_date": "1977-03-08",
+						"runtime": 25
+					},
+					{
+						"id": 268316,
+						"episode_number": 22,
+						"name": "Spunky Come Home",
+						"air_date": "1977-03-15",
+						"runtime": 25
+					},
+					{
+						"id": 268317,
+						"episode_number": 23,
+						"name": "The Last of the Big Time Malphs",
+						"air_date": "1977-03-22",
+						"runtime": 25
+					},
+					{
+						"id": 268318,
+						"episode_number": 24,
+						"name": "Fonzie's Baptism",
+						"air_date": "1977-03-29",
+						"runtime": 25
+					}
+				]
+			},
+			"3845/5": {
+				"episodes": [
+					{
+						"id": 268125,
+						"episode_number": 1,
+						"name": "Hollywood  (1)",
+						"air_date": "1977-09-13",
+						"runtime": 25
+					},
+					{
+						"id": 268126,
+						"episode_number": 2,
+						"name": "Hollywood  (2)",
+						"air_date": "1977-09-13",
+						"runtime": 25
+					},
+					{
+						"id": 268127,
+						"episode_number": 3,
+						"name": "Hollywood  (3)",
+						"air_date": "1977-09-20",
+						"runtime": 25
+					},
+					{
+						"id": 268128,
+						"episode_number": 4,
+						"name": "Hard Cover",
+						"air_date": "1977-09-27",
+						"runtime": 25
+					},
+					{
+						"id": 268129,
+						"episode_number": 5,
+						"name": "My Cousin, the Cheat",
+						"air_date": "1977-10-04",
+						"runtime": 25
+					},
+					{
+						"id": 268130,
+						"episode_number": 6,
+						"name": "Fonsillectomy",
+						"air_date": "1977-10-25",
+						"runtime": 25
+					},
+					{
+						"id": 268133,
+						"episode_number": 7,
+						"name": "The Apartment",
+						"air_date": "1977-11-01",
+						"runtime": 25
+					},
+					{
+						"id": 268134,
+						"episode_number": 8,
+						"name": "Fonzie and Leather Tuscadero  (1)",
+						"air_date": "1977-11-08",
+						"runtime": 25
+					},
+					{
+						"id": 268136,
+						"episode_number": 9,
+						"name": "Fonzie and Leather Tuscadero  (2)",
+						"air_date": "1977-11-15",
+						"runtime": 25
+					},
+					{
+						"id": 268137,
+						"episode_number": 10,
+						"name": "My Fair Fonzie",
+						"air_date": "1977-11-22",
+						"runtime": 25
+					},
+					{
+						"id": 268141,
+						"episode_number": 11,
+						"name": "Bye Bye Blackball",
+						"air_date": "1977-11-29",
+						"runtime": 25
+					},
+					{
+						"id": 268143,
+						"episode_number": 12,
+						"name": "Requiem for a Malph",
+						"air_date": "1977-12-06",
+						"runtime": 25
+					},
+					{
+						"id": 268145,
+						"episode_number": 13,
+						"name": "Nose for News",
+						"air_date": "1977-12-13",
+						"runtime": 25
+					},
+					{
+						"id": 268149,
+						"episode_number": 14,
+						"name": "Grandpa's Visit",
+						"air_date": "1978-01-03",
+						"runtime": 25
+					},
+					{
+						"id": 268150,
+						"episode_number": 15,
+						"name": "Potsie Gets Pinned",
+						"air_date": "1978-01-10",
+						"runtime": 25
+					},
+					{
+						"id": 268151,
+						"episode_number": 16,
+						"name": "Joanie's First Kiss",
+						"air_date": "1978-01-17",
+						"runtime": 25
+					},
+					{
+						"id": 268155,
+						"episode_number": 17,
+						"name": "Marion's Misgivings",
+						"air_date": "1978-01-24",
+						"runtime": 25
+					},
+					{
+						"id": 268156,
+						"episode_number": 18,
+						"name": "Richie Almost Dies",
+						"air_date": "1978-01-31",
+						"runtime": 25
+					},
+					{
+						"id": 268157,
+						"episode_number": 19,
+						"name": "Spunkless Spunky",
+						"air_date": "1978-02-07",
+						"runtime": 25
+					},
+					{
+						"id": 268159,
+						"episode_number": 20,
+						"name": "Be My Valentine",
+						"air_date": "1978-02-14",
+						"runtime": 25
+					},
+					{
+						"id": 268160,
+						"episode_number": 21,
+						"name": "Our Gang",
+						"air_date": "1978-02-21",
+						"runtime": 25
+					},
+					{
+						"id": 268161,
+						"episode_number": 22,
+						"name": "My Favorite Orkan",
+						"air_date": "1978-02-28",
+						"runtime": 25
+					},
+					{
+						"id": 268167,
+						"episode_number": 23,
+						"name": "Do You Want to Dance?",
+						"air_date": "1978-05-09",
+						"runtime": 25
+					},
+					{
+						"id": 268178,
+						"episode_number": 24,
+						"name": "Second Wind",
+						"air_date": "1978-05-16",
+						"runtime": 25
+					},
+					{
+						"id": 268179,
+						"episode_number": 25,
+						"name": "Rules to Date By",
+						"air_date": "1978-05-23",
+						"runtime": 25
+					},
+					{
+						"id": 268180,
+						"episode_number": 26,
+						"name": "Fonzie for the Defense",
+						"air_date": "1978-05-30",
+						"runtime": 25
+					}
+				]
+			},
+			"3845/6": {
+				"episodes": [
+					{
+						"id": 268181,
+						"episode_number": 1,
+						"name": "Westward Ho  (1)",
+						"air_date": "1978-09-12",
+						"runtime": 25
+					},
+					{
+						"id": 268182,
+						"episode_number": 2,
+						"name": "Westward Ho  (2)",
+						"air_date": "1978-09-12",
+						"runtime": 25
+					},
+					{
+						"id": 268183,
+						"episode_number": 3,
+						"name": "Westward Ho  (3)",
+						"air_date": "1978-09-19",
+						"runtime": 25
+					},
+					{
+						"id": 268184,
+						"episode_number": 4,
+						"name": "Fonzie's Blindness",
+						"air_date": "1978-09-26",
+						"runtime": 25
+					},
+					{
+						"id": 268185,
+						"episode_number": 5,
+						"name": "Casanova Cunningham",
+						"air_date": "1978-10-05",
+						"runtime": 25
+					},
+					{
+						"id": 268186,
+						"episode_number": 6,
+						"name": "Kid Stuff",
+						"air_date": "1978-10-10",
+						"runtime": 25
+					},
+					{
+						"id": 268187,
+						"episode_number": 7,
+						"name": "Sweet Sixteen",
+						"air_date": "1978-10-17",
+						"runtime": 25
+					},
+					{
+						"id": 268188,
+						"episode_number": 8,
+						"name": "Fearless Malph",
+						"air_date": "1978-10-24",
+						"runtime": 25
+					},
+					{
+						"id": 268189,
+						"episode_number": 9,
+						"name": "The Evil Eye",
+						"air_date": "1978-10-31",
+						"runtime": 25
+					},
+					{
+						"id": 268190,
+						"episode_number": 10,
+						"name": "The Claw Meets the Fonz",
+						"air_date": "1978-11-03",
+						"runtime": 25
+					},
+					{
+						"id": 268191,
+						"episode_number": 11,
+						"name": "The Fonz Is Allergic to Girls",
+						"air_date": "1978-11-14",
+						"runtime": 25
+					},
+					{
+						"id": 268192,
+						"episode_number": 12,
+						"name": "The First Thanksgiving",
+						"air_date": "1978-11-21",
+						"runtime": 25
+					},
+					{
+						"id": 268193,
+						"episode_number": 13,
+						"name": "The Kissing Bandit",
+						"air_date": "1978-11-28",
+						"runtime": 25
+					},
+					{
+						"id": 268209,
+						"episode_number": 14,
+						"name": "The Magic Show",
+						"air_date": "1978-12-05",
+						"runtime": 25
+					},
+					{
+						"id": 268194,
+						"episode_number": 15,
+						"name": "Richie Gets Framed",
+						"air_date": "1978-12-12",
+						"runtime": 25
+					},
+					{
+						"id": 268195,
+						"episode_number": 16,
+						"name": "Christmas Time",
+						"air_date": "1978-12-19",
+						"runtime": 25
+					},
+					{
+						"id": 268196,
+						"episode_number": 17,
+						"name": "Smokin' Ain't Cool",
+						"air_date": "1979-01-16",
+						"runtime": 25
+					},
+					{
+						"id": 268197,
+						"episode_number": 18,
+						"name": "Ralph Versus Potsie",
+						"air_date": "1979-01-23",
+						"runtime": 25
+					},
+					{
+						"id": 268198,
+						"episode_number": 19,
+						"name": "Stolen Melodies",
+						"air_date": "1979-02-02",
+						"runtime": 25
+					},
+					{
+						"id": 268199,
+						"episode_number": 20,
+						"name": "Married Strangers",
+						"air_date": "1979-02-06",
+						"runtime": 25
+					},
+					{
+						"id": 268200,
+						"episode_number": 21,
+						"name": "Marion, Fairy Godmother",
+						"air_date": "1979-02-13",
+						"runtime": 25
+					},
+					{
+						"id": 268201,
+						"episode_number": 22,
+						"name": "Fonzie's Funeral  (1)",
+						"air_date": "1979-02-20",
+						"runtime": 25
+					},
+					{
+						"id": 268202,
+						"episode_number": 23,
+						"name": "Fonzie's Funeral  (2)",
+						"air_date": "1979-02-27",
+						"runtime": 25
+					},
+					{
+						"id": 268203,
+						"episode_number": 24,
+						"name": "Mork Returns",
+						"air_date": "1979-03-06",
+						"runtime": 25
+					},
+					{
+						"id": 268205,
+						"episode_number": 25,
+						"name": "The Duel",
+						"air_date": "1979-03-13",
+						"runtime": 25
+					},
+					{
+						"id": 268207,
+						"episode_number": 26,
+						"name": "Chachi's Incredo-Wax",
+						"air_date": "1979-05-08",
+						"runtime": 25
+					},
+					{
+						"id": 268208,
+						"episode_number": 27,
+						"name": "Potsie Quits School",
+						"air_date": "1979-05-15",
+						"runtime": 45
+					}
+				]
+			},
+			"3845/7": {
+				"episodes": [
+					{
+						"id": 268424,
+						"episode_number": 1,
+						"name": "Shotgun Wedding (I)",
+						"air_date": "1979-09-11",
+						"runtime": 25
+					},
+					{
+						"id": 268425,
+						"episode_number": 2,
+						"name": "Chachi Sells His Soul",
+						"air_date": "1979-09-18",
+						"runtime": 25
+					},
+					{
+						"id": 268426,
+						"episode_number": 3,
+						"name": "Fonz Meets Kat",
+						"air_date": "1979-09-25",
+						"runtime": 25
+					},
+					{
+						"id": 268427,
+						"episode_number": 4,
+						"name": "Marion Goes to Jail",
+						"air_date": "1979-10-02",
+						"runtime": 25
+					},
+					{
+						"id": 268428,
+						"episode_number": 5,
+						"name": "Richie's Job",
+						"air_date": "1979-10-09",
+						"runtime": 25
+					},
+					{
+						"id": 268429,
+						"episode_number": 6,
+						"name": "Richie Falls in Love",
+						"air_date": "1979-10-23",
+						"runtime": 25
+					},
+					{
+						"id": 268430,
+						"episode_number": 7,
+						"name": "Fonzie's a Thespian",
+						"air_date": "1979-10-30",
+						"runtime": 25
+					},
+					{
+						"id": 268431,
+						"episode_number": 8,
+						"name": "Burlesque",
+						"air_date": "1979-11-06",
+						"runtime": 25
+					},
+					{
+						"id": 268432,
+						"episode_number": 9,
+						"name": "Joanie Busts Out",
+						"air_date": "1979-11-13",
+						"runtime": 25
+					},
+					{
+						"id": 268433,
+						"episode_number": 10,
+						"name": "King Richard's Big Night",
+						"air_date": "1979-11-20",
+						"runtime": 25
+					},
+					{
+						"id": 268434,
+						"episode_number": 11,
+						"name": "Fonzie Versus the She Devils",
+						"air_date": "1979-11-27",
+						"runtime": 25
+					},
+					{
+						"id": 268435,
+						"episode_number": 12,
+						"name": "The Mechanic",
+						"air_date": "1979-12-04",
+						"runtime": 25
+					},
+					{
+						"id": 268436,
+						"episode_number": 13,
+						"name": "They're Closing Inspiration Point",
+						"air_date": "1979-12-11",
+						"runtime": 25
+					},
+					{
+						"id": 268437,
+						"episode_number": 14,
+						"name": "Here Comes the Bride Again",
+						"air_date": "1979-12-18",
+						"runtime": 25
+					},
+					{
+						"id": 268440,
+						"episode_number": 15,
+						"name": "Ah, Wilderness",
+						"air_date": "1980-01-08",
+						"runtime": 25
+					},
+					{
+						"id": 268441,
+						"episode_number": 16,
+						"name": "Joanie's Dilemma",
+						"air_date": "1980-01-15",
+						"runtime": 25
+					},
+					{
+						"id": 268442,
+						"episode_number": 17,
+						"name": "Hot Stuff",
+						"air_date": "1980-01-22",
+						"runtime": 25
+					},
+					{
+						"id": 268443,
+						"episode_number": 18,
+						"name": "The New Arnold's",
+						"air_date": "1980-01-29",
+						"runtime": 25
+					},
+					{
+						"id": 268444,
+						"episode_number": 19,
+						"name": "The Hucksters",
+						"air_date": "1980-02-05",
+						"runtime": 25
+					},
+					{
+						"id": 268445,
+						"episode_number": 20,
+						"name": "Allison",
+						"air_date": "1980-02-12",
+						"runtime": 25
+					},
+					{
+						"id": 268447,
+						"episode_number": 21,
+						"name": "Fools Rush In",
+						"air_date": "1980-02-26",
+						"runtime": 25
+					},
+					{
+						"id": 268449,
+						"episode_number": 22,
+						"name": "Father & Son",
+						"air_date": "1980-03-04",
+						"runtime": 25
+					},
+					{
+						"id": 268451,
+						"episode_number": 23,
+						"name": "A Potsie Is Born",
+						"air_date": "1980-03-11",
+						"runtime": 25
+					},
+					{
+						"id": 268452,
+						"episode_number": 24,
+						"name": "The Roaring Twenties",
+						"air_date": "1980-03-25",
+						"runtime": 25
+					},
+					{
+						"id": 268453,
+						"episode_number": 25,
+						"name": "Ralph's Family Problem",
+						"air_date": "1980-05-06",
+						"runtime": 25
+					}
+				]
+			},
+			"3845/8": {
+				"episodes": [
+					{
+						"id": 268454,
+						"episode_number": 1,
+						"name": "No Tell Motel",
+						"air_date": "1980-11-11",
+						"runtime": 25
+					},
+					{
+						"id": 268455,
+						"episode_number": 2,
+						"name": "Live and Learn",
+						"air_date": "1980-11-18",
+						"runtime": 25
+					},
+					{
+						"id": 268456,
+						"episode_number": 3,
+						"name": "Dreams Can Come True",
+						"air_date": "1980-11-25",
+						"runtime": 25
+					},
+					{
+						"id": 268457,
+						"episode_number": 4,
+						"name": "Hello, Roger",
+						"air_date": "1980-12-02",
+						"runtime": 25
+					},
+					{
+						"id": 268458,
+						"episode_number": 5,
+						"name": "Joanie Gets Wheels",
+						"air_date": "1980-12-09",
+						"runtime": 25
+					},
+					{
+						"id": 268459,
+						"episode_number": 6,
+						"name": "White Christmas",
+						"air_date": "1980-12-16",
+						"runtime": 25
+					},
+					{
+						"id": 268460,
+						"episode_number": 7,
+						"name": "And the Winner Is",
+						"air_date": "1980-12-30",
+						"runtime": 25
+					},
+					{
+						"id": 268461,
+						"episode_number": 8,
+						"name": "If You Knew Rosa",
+						"air_date": "1981-01-06",
+						"runtime": 25
+					},
+					{
+						"id": 268462,
+						"episode_number": 9,
+						"name": "The Sixth Sense",
+						"air_date": "1981-01-13",
+						"runtime": 25
+					},
+					{
+						"id": 268463,
+						"episode_number": 10,
+						"name": "It Only Hurts When I Smile",
+						"air_date": "1981-01-27",
+						"runtime": 25
+					},
+					{
+						"id": 268465,
+						"episode_number": 11,
+						"name": "Welcome to My Nightmare",
+						"air_date": "1981-02-03",
+						"runtime": 25
+					},
+					{
+						"id": 268466,
+						"episode_number": 12,
+						"name": "Broadway It's Not",
+						"air_date": "1981-02-10",
+						"runtime": 25
+					},
+					{
+						"id": 268468,
+						"episode_number": 13,
+						"name": "Bride & Gloom",
+						"air_date": "1981-02-17",
+						"runtime": 25
+					},
+					{
+						"id": 268469,
+						"episode_number": 14,
+						"name": "Hello, Mrs. Arcola",
+						"air_date": "1981-02-24",
+						"runtime": 25
+					},
+					{
+						"id": 268470,
+						"episode_number": 15,
+						"name": "Fonzie Gets Shot",
+						"air_date": "1981-03-03",
+						"runtime": 25
+					},
+					{
+						"id": 268471,
+						"episode_number": 16,
+						"name": "Potsie on His Own",
+						"air_date": "1981-03-17",
+						"runtime": 25
+					},
+					{
+						"id": 268472,
+						"episode_number": 17,
+						"name": "Tall Story",
+						"air_date": "1981-04-07",
+						"runtime": 25
+					},
+					{
+						"id": 268473,
+						"episode_number": 18,
+						"name": "Scholarship",
+						"air_date": "1981-04-14",
+						"runtime": 25
+					},
+					{
+						"id": 268474,
+						"episode_number": 19,
+						"name": "R. C. & L. B. Forever",
+						"air_date": "1981-05-05",
+						"runtime": 25
+					},
+					{
+						"id": 268475,
+						"episode_number": 20,
+						"name": "Howard's Bowling Buddy",
+						"air_date": "1981-05-12",
+						"runtime": 25
+					},
+					{
+						"id": 268476,
+						"episode_number": 21,
+						"name": "Mother and Child Reunion",
+						"air_date": "1981-05-19",
+						"runtime": 25
+					},
+					{
+						"id": 268477,
+						"episode_number": 22,
+						"name": "American Musical",
+						"air_date": "1981-05-26",
+						"runtime": 25
+					}
+				]
+			},
+			"3845/9": {
+				"episodes": [
+					{
+						"id": 268478,
+						"episode_number": 1,
+						"name": "Home Movies  (1)",
+						"air_date": "1981-10-06",
+						"runtime": 25
+					},
+					{
+						"id": 268479,
+						"episode_number": 2,
+						"name": "Home Movies  (2)",
+						"air_date": "1981-10-06",
+						"runtime": 25
+					},
+					{
+						"id": 268480,
+						"episode_number": 3,
+						"name": "Not with My Mother You Don't",
+						"air_date": "1981-10-13",
+						"runtime": 25
+					},
+					{
+						"id": 268481,
+						"episode_number": 4,
+						"name": "Another Night at Antoine's",
+						"air_date": "1981-10-27",
+						"runtime": 25
+					},
+					{
+						"id": 268482,
+						"episode_number": 5,
+						"name": "Little Baby Cunningham",
+						"air_date": "1981-11-03",
+						"runtime": 25
+					},
+					{
+						"id": 268483,
+						"episode_number": 6,
+						"name": "The Other Guy",
+						"air_date": "1981-11-10",
+						"runtime": 25
+					},
+					{
+						"id": 268485,
+						"episode_number": 7,
+						"name": "Fonzie, the Substitute",
+						"air_date": "1981-11-17",
+						"runtime": 25
+					},
+					{
+						"id": 268487,
+						"episode_number": 8,
+						"name": "Just a Piccalo",
+						"air_date": "1981-11-24",
+						"runtime": 25
+					},
+					{
+						"id": 268488,
+						"episode_number": 9,
+						"name": "No Thank You",
+						"air_date": "1981-12-01",
+						"runtime": 25
+					},
+					{
+						"id": 268489,
+						"episode_number": 10,
+						"name": "Baby, It's Cold Inside",
+						"air_date": "1981-12-08",
+						"runtime": 25
+					},
+					{
+						"id": 268490,
+						"episode_number": 11,
+						"name": "Hello, Tough Guy",
+						"air_date": "1981-12-15",
+						"runtime": 25
+					},
+					{
+						"id": 268491,
+						"episode_number": 12,
+						"name": "To Beanie or Not to Beanie",
+						"air_date": "1982-01-05",
+						"runtime": 25
+					},
+					{
+						"id": 268492,
+						"episode_number": 13,
+						"name": "Southern Crossing",
+						"air_date": "1982-01-12",
+						"runtime": 25
+					},
+					{
+						"id": 268493,
+						"episode_number": 14,
+						"name": "Grandma Nussbaum",
+						"air_date": "1982-01-19",
+						"runtime": 25
+					},
+					{
+						"id": 268494,
+						"episode_number": 15,
+						"name": "Poobah Doo Dah",
+						"air_date": "1982-01-26",
+						"runtime": 25
+					},
+					{
+						"id": 268495,
+						"episode_number": 16,
+						"name": "A Touch of Classical",
+						"air_date": "1982-02-02",
+						"runtime": 25
+					},
+					{
+						"id": 268496,
+						"episode_number": 17,
+						"name": "Hi Yo Fonzie, Away",
+						"air_date": "1982-02-09",
+						"runtime": 25
+					},
+					{
+						"id": 268497,
+						"episode_number": 18,
+						"name": "Great Expectations",
+						"air_date": "1982-02-16",
+						"runtime": 25
+					},
+					{
+						"id": 268498,
+						"episode_number": 19,
+						"name": "Hello, Flip",
+						"air_date": "1982-02-23",
+						"runtime": 25
+					},
+					{
+						"id": 268499,
+						"episode_number": 20,
+						"name": "Chachi's Future",
+						"air_date": "1982-03-02",
+						"runtime": 25
+					},
+					{
+						"id": 268500,
+						"episode_number": 21,
+						"name": "Tell-Tale Tart",
+						"air_date": "1982-03-16",
+						"runtime": 25
+					},
+					{
+						"id": 268501,
+						"episode_number": 22,
+						"name": "Love and Marriage",
+						"air_date": "1982-03-23",
+						"runtime": 25
+					}
+				]
+			},
+			"3845/10": {
+				"episodes": [
+					{
+						"id": 268319,
+						"episode_number": 1,
+						"name": "A Woman Not Under the Influence",
+						"air_date": "1982-09-28",
+						"runtime": 25
+					},
+					{
+						"id": 268320,
+						"episode_number": 2,
+						"name": "Letting Go",
+						"air_date": "1982-10-12",
+						"runtime": 25
+					},
+					{
+						"id": 268321,
+						"episode_number": 3,
+						"name": "Empty Nest",
+						"air_date": "1982-10-19",
+						"runtime": 25
+					},
+					{
+						"id": 268322,
+						"episode_number": 4,
+						"name": "A Night at the Circus",
+						"air_date": "1982-10-26",
+						"runtime": 25
+					},
+					{
+						"id": 268323,
+						"episode_number": 5,
+						"name": "Little Case of Revenge",
+						"air_date": "1982-11-09",
+						"runtime": 25
+					},
+					{
+						"id": 268329,
+						"episode_number": 6,
+						"name": "Who Gives a Hootenanny?",
+						"air_date": "1982-11-16",
+						"runtime": 25
+					},
+					{
+						"id": 268331,
+						"episode_number": 7,
+						"name": "Going Steady",
+						"air_date": "1982-11-23",
+						"runtime": 25
+					},
+					{
+						"id": 268332,
+						"episode_number": 8,
+						"name": "Such a Nice Girl",
+						"air_date": "1982-11-30",
+						"runtime": 25
+					},
+					{
+						"id": 268337,
+						"episode_number": 9,
+						"name": "There's No Business Like No Business",
+						"air_date": "1982-12-07",
+						"runtime": 25
+					},
+					{
+						"id": 268339,
+						"episode_number": 10,
+						"name": "All I Want for Christmas",
+						"air_date": "1982-12-14",
+						"runtime": 25
+					},
+					{
+						"id": 268345,
+						"episode_number": 11,
+						"name": "Since I Don't Have You",
+						"air_date": "1982-12-28",
+						"runtime": 25
+					},
+					{
+						"id": 268348,
+						"episode_number": 12,
+						"name": "Hello, Pfisters",
+						"air_date": "1983-01-04",
+						"runtime": 25
+					},
+					{
+						"id": 268353,
+						"episode_number": 13,
+						"name": "I Drink, Therefore I Am",
+						"air_date": "1983-01-11",
+						"runtime": 25
+					},
+					{
+						"id": 268360,
+						"episode_number": 14,
+						"name": "Prisoner of Love",
+						"air_date": "1983-01-18",
+						"runtime": 25
+					},
+					{
+						"id": 268362,
+						"episode_number": 15,
+						"name": "Life Is More Important Than Show Business",
+						"air_date": "1983-01-25",
+						"runtime": 25
+					},
+					{
+						"id": 268365,
+						"episode_number": 16,
+						"name": "Nervous Romance",
+						"air_date": "1983-02-01",
+						"runtime": 25
+					},
+					{
+						"id": 268366,
+						"episode_number": 17,
+						"name": "I'm Not at Liberty",
+						"air_date": "1983-02-08",
+						"runtime": 25
+					},
+					{
+						"id": 268367,
+						"episode_number": 18,
+						"name": "Wild Blue Yonder",
+						"air_date": "1983-02-15",
+						"runtime": 25
+					},
+					{
+						"id": 268369,
+						"episode_number": 19,
+						"name": "May the Best Man Win",
+						"air_date": "1983-02-22",
+						"runtime": 25
+					},
+					{
+						"id": 268385,
+						"episode_number": 20,
+						"name": "Babysitting",
+						"air_date": "1983-03-01",
+						"runtime": 25
+					},
+					{
+						"id": 268386,
+						"episode_number": 21,
+						"name": "Turn Around and You're Home",
+						"air_date": "1983-03-15",
+						"runtime": 25
+					},
+					{
+						"id": 268387,
+						"episode_number": 22,
+						"name": "Affairs of the Heart",
+						"air_date": "1983-03-22",
+						"runtime": 25
+					}
+				]
+			},
+			"3845/11": {
+				"episodes": [
+					{
+						"id": 268388,
+						"episode_number": 1,
+						"name": "Because It's There",
+						"air_date": "1983-09-27",
+						"runtime": 25
+					},
+					{
+						"id": 268389,
+						"episode_number": 2,
+						"name": "The Ballad of Joanie and Chachi",
+						"air_date": "1983-10-04",
+						"runtime": 25
+					},
+					{
+						"id": 268390,
+						"episode_number": 3,
+						"name": "Where the Guys Are",
+						"air_date": "1983-10-18",
+						"runtime": 25
+					},
+					{
+						"id": 268393,
+						"episode_number": 4,
+						"name": "Welcome Home  (1)",
+						"air_date": "1983-10-25",
+						"runtime": 25
+					},
+					{
+						"id": 268394,
+						"episode_number": 5,
+						"name": "Welcome Home  (2)",
+						"air_date": "1983-11-01",
+						"runtime": 25
+					},
+					{
+						"id": 268396,
+						"episode_number": 6,
+						"name": "Glove Story",
+						"air_date": "1983-11-08",
+						"runtime": 25
+					},
+					{
+						"id": 268397,
+						"episode_number": 7,
+						"name": "Vocational Education",
+						"air_date": "1983-11-22",
+						"runtime": 25
+					},
+					{
+						"id": 268398,
+						"episode_number": 8,
+						"name": "Arthur, Arthur",
+						"air_date": "1983-12-06",
+						"runtime": 25
+					},
+					{
+						"id": 268399,
+						"episode_number": 9,
+						"name": "You Get What You Pay For",
+						"air_date": "1983-12-13",
+						"runtime": 25
+					},
+					{
+						"id": 268400,
+						"episode_number": 10,
+						"name": "Kiss Me, Teach",
+						"air_date": "1984-01-10",
+						"runtime": 25
+					},
+					{
+						"id": 268401,
+						"episode_number": 11,
+						"name": "The People vs. The Fonz",
+						"air_date": "1984-01-17",
+						"runtime": 25
+					},
+					{
+						"id": 268404,
+						"episode_number": 12,
+						"name": "Like Mother, Like Daughter",
+						"air_date": "1984-01-24",
+						"runtime": 25
+					},
+					{
+						"id": 268405,
+						"episode_number": 13,
+						"name": "Social Studies",
+						"air_date": "1984-01-31",
+						"runtime": 25
+					},
+					{
+						"id": 268406,
+						"episode_number": 14,
+						"name": "The Spirit Is Willing",
+						"air_date": "1984-04-24",
+						"runtime": 25
+					},
+					{
+						"id": 268407,
+						"episode_number": 15,
+						"name": "Fonzie Moves Out",
+						"air_date": "1984-05-01",
+						"runtime": 25
+					},
+					{
+						"id": 268411,
+						"episode_number": 16,
+						"name": "Passages  (1)",
+						"air_date": "1984-05-08",
+						"runtime": 25
+					},
+					{
+						"id": 268413,
+						"episode_number": 17,
+						"name": "Passages  (2)",
+						"air_date": "1984-05-08",
+						"runtime": 25
+					},
+					{
+						"id": 268417,
+						"episode_number": 18,
+						"name": "So How Was Your Weekend?",
+						"air_date": "1984-06-28",
+						"runtime": 25
+					},
+					{
+						"id": 268418,
+						"episode_number": 19,
+						"name": "Low Notes",
+						"air_date": "1984-07-05",
+						"runtime": 25
+					},
+					{
+						"id": 268419,
+						"episode_number": 20,
+						"name": "School Dazed",
+						"air_date": "1984-07-12",
+						"runtime": 25
+					},
+					{
+						"id": 268420,
+						"episode_number": 21,
+						"name": "Good News, Bad News",
+						"air_date": "1984-07-19",
+						"runtime": 25
+					},
+					{
+						"id": 268421,
+						"episode_number": 22,
+						"name": "Fonzie's Spots",
+						"air_date": "1984-09-24",
+						"runtime": 25
+					}
+				]
+			},
+			"285001/1": {
+				"episodes": [
+					{
+						"id": 6002072,
+						"episode_number": 1,
+						"name": "Special day with mother",
+						"air_date": "2024-08-19",
+						"runtime": null
+					}
+				]
+			},
+			"285001/10": null,
+			"285001/11": null,
+			"285001/2": null,
+			"285001/3": null,
+			"285001/4": null,
+			"285001/5": null,
+			"285001/7": null,
+			"285001/8": null,
+			"285001/9": null,
+			"285001/6": null
+		},
+		"searchTv": {
+			"Happy Days": {
+				"results": [
+					{
+						"id": 3845,
+						"name": "Happy Days",
+						"original_name": "Happy Days",
+						"first_air_date": "1974-01-15"
+					},
+					{
+						"id": 313735,
+						"name": "Our Happy Days",
+						"original_name": "기쁜 우리 좋은 날",
+						"first_air_date": "2026-03-30"
+					},
+					{
+						"id": 920,
+						"name": "The Fonz and the Happy Days Gang",
+						"original_name": "The Fonz and the Happy Days Gang",
+						"first_air_date": "1980-11-08"
+					},
+					{
+						"id": 285001,
+						"name": "Happy Days",
+						"original_name": "Happy Days",
+						"first_air_date": "2024-08-19"
+					},
+					{
+						"id": 226824,
+						"name": "Farewell, Happy Days",
+						"original_name": "さらば、佳き日",
+						"first_air_date": "2023-06-12"
+					},
+					{
+						"id": 57239,
+						"name": "Happy 300 Days",
+						"original_name": "遇見幸福300天",
+						"first_air_date": "2013-03-08"
+					},
+					{
+						"id": 263342,
+						"name": "Jamie Oliver Happy Days LIVE!",
+						"original_name": "Jamie Oliver Happy Days LIVE!",
+						"first_air_date": "2001-09-29"
+					},
+					{
+						"id": 333402,
+						"name": "Mimi Happy Days Revived",
+						"original_name": "Mimi Happy Days Revived",
+						"first_air_date": "2025-07-22"
+					}
+				]
+			}
+		}
+	},
+	"placed": [
+		["Happy Days - S01E01 - All The Way (Dvd Rips).mkv", "S1E1"],
+		["Happy Days - S01E02 - The Lemon (Dvd Rips).mkv", "S1E2"],
+		["Happy Days - S01E03 - Richie's Cup Runneth Over (Dvd Rips).mkv", "S1E3"],
+		["Happy Days - S01E04 - Guess Who's Coming to Visit (Dvd Rips).mkv", "S1E4"],
+		["Happy Days - S01E05 - Hardware Jungle (Dvd Rips).mkv", "S1E5"],
+		["Happy Days - S01E06 - The Deadly Dares (Dvd Rips).mkv", "S1E6"],
+		["Happy Days - S01E07 - Fonzie Drops In (Dvd Rips).mkv", "S1E7"],
+		["Happy Days - S01E08 - The Skin Game (Dvd Rips).mkv", "S1E8"],
+		["Happy Days - S01E09 - Breaking Up is Hard to Do (Dvd Rips).mkv", "S1E9"],
+		["Happy Days - S01E10 - Give the Band a Hand (Dvd Rips).mkv", "S1E10"],
+		["Happy Days - S01E11 - Because She's There (Dvd Rips).mkv", "S1E11"],
+		["Happy Days - S01E12 - In The Name of Love (Dvd Rips).mkv", "S1E12"],
+		["Happy Days - S01E13 - Great Expectations (Dvd Rips).mkv", "S1E13"],
+		["Happy Days - S01E14 - The Best Man (Dvd Rips).mkv", "S1E14"],
+		["Happy Days - S01E15 - Knock Around the Block (Dvd Rips).mkv", "S1E15"],
+		["Happy Days - S01E16 - Be The First On Your Block (Dvd Rips).mkv", "S1E16"],
+		["S10 Episode 1 - A Woman Not Under The Influence.mkv", "S10E1"],
+		["S10 Episode 10 - All I Want For Christmas.mkv", "S10E10"],
+		["S10 Episode 11 - Since I Don't Have You (Pixellated).mkv", "S10E11"],
+		["S10 Episode 12 - Hello, Pfisters (Pixellated).mkv", "S10E12"],
+		["S10 Episode 13 - I Drink, Therefore I Am.mkv", "S10E13"],
+		["S10 Episode 14 - Prisoner Of Love.mkv", "S10E14"],
+		["S10 Episode 15 - Life Is More Important Than Show Business.mkv", "S10E15"],
+		["S10 Episode 16 - Nervous Romance.mkv", "S10E16"],
+		["S10 Episode 17 - I'm Not At Liberty.mkv", "S10E17"],
+		["S10 Episode 18 - Wild Blue Yonder.mkv", "S10E18"],
+		["S10 Episode 19 - May The Best Man Win.mkv", "S10E19"],
+		["S10 Episode 2 - Letting Go.mkv", "S10E2"],
+		["S10 Episode 20 - Babysitting.mkv", "S10E20"],
+		["S10 Episode 21 - Turn Around And You're Home.mkv", "S10E21"],
+		["S10 Episode 22 - Affairs Of The Heart.mkv", "S10E22"],
+		["S10 Episode 3 - Empty Nest.mkv", "S10E3"],
+		["S10 Episode 4 - A Night At The Circus.mkv", "S10E4"],
+		["S10 Episode 5 - A Little Case Of Revenge.mkv", "S10E5"],
+		["S10 Episode 6 - Who Gives A Hootenanny.mkv", "S10E6"],
+		["S10 Episode 7 - Going Steady.mkv", "S10E7"],
+		["S10 Episode 8 - Such A Nice Girl.mkv", "S10E8"],
+		["S10 Episode 9 - There's No Business Like No Business.mkv", "S10E9"],
+		["Happy Days 11-01 Because It's There.mkv", "S11E1"],
+		["Happy Days 11-02 The Ballad of Joanie And Chachi.mkv", "S11E2"],
+		["Happy Days 11-03 Where The Guys Are.mkv", "S11E3"],
+		["Happy Days 11-04 Welcome Home 1.mkv", "S11E4"],
+		["Happy Days 11-05 Welcome Home 2.mkv", "S11E5"],
+		["Happy Days 11-06 Glove Story.mkv", "S11E6"],
+		["Happy Days 11-07 Vocational Education.mkv", "S11E7"],
+		["Happy Days 11-08 Arthur Arthur.mkv", "S11E8"],
+		["Happy Days 11-09 You Get What You Pay For.mkv", "S11E9"],
+		["Happy Days 11-10 Kiss Me Teach.mkv", "S11E10"],
+		["Happy Days 11-11 The People Vs The Fonz.mkv", "S11E11"],
+		["Happy Days 11-12 Like Mother Like Daughter.mkv", "S11E12"],
+		["Happy Days 11-13 Social Studies.mkv", "S11E13"],
+		["Happy Days 11-14 The Spirit Is Willing.mkv", "S11E14"],
+		["Happy Days 11-15 Fonzie Moves Out.mkv", "S11E15"],
+		["Happy Days 11-16 Passages 1.mkv", "S11E16"],
+		["Happy Days 11-17 Passages 2.mkv", "S11E17"],
+		["Happy Days 11-18 So How Was Your Weekend.mkv", "S11E18"],
+		["Happy Days 11-19 Low Notes.mkv", "S11E19"],
+		["Happy Days 11-20 School Dazed.mkv", "S11E20"],
+		["Happy Days 11-21 Good News Bad News.mkv", "S11E21"],
+		["Happy Days 11-22 Fonzies Spots.mkv", "S11E22"],
+		["HAPPY DAYS s02e01 Richie moves out.mkv", "S2E1"],
+		["HAPPY DAYS s02e02 Richie's car.mkv", "S2E2"],
+		["HAPPY DAYS s02e03 Who's sorry now.mkv", "S2E3"],
+		["HAPPY DAYS s02e04 You go to my head.mkv", "S2E4"],
+		["HAPPY DAYS s02e05 R-O-T-C.mkv", "S2E5"],
+		["HAPPY DAYS s02e06 Haunted.mkv", "S2E6"],
+		["HAPPY DAYS s02e07 Wish upon a star.mkv", "S2E7"],
+		["HAPPY DAYS s02e08 Not with my sister you don't.mkv", "S2E8"],
+		["HAPPY DAYS s02e09 Big money.mkv", "S2E9"],
+		["HAPPY DAYS s02e10 A star is bored.mkv", "S2E10"],
+		["HAPPY DAYS s02e11 Guess who's coming to christmas.mkv", "S2E11"],
+		["HAPPY DAYS s02e12 Open house.mkv", "S2E12"],
+		["HAPPY DAYS s02e13 Fonzie's getting married.mkv", "S2E13"],
+		["HAPPY DAYS s02e14 The Cunningham paper.mkv", "S2E14"],
+		["HAPPY DAYS s02e15 The not making of the president.mkv", "S2E15"],
+		["HAPPY DAYS s02e16 Cruisin'.mkv", "S2E16"],
+		["HAPPY DAYS s02e17 The howdy doody show.mkv", "S2E17"],
+		["HAPPY DAYS s02e18 Get a job.mkv", "S2E18"],
+		["HAPPY DAYS s02e19 Fonzie joins the band.mkv", "S2E19"],
+		["HAPPY DAYS s02e20 Fish and the fins.mkv", "S2E20"],
+		["HAPPY DAYS s02e21 Richie's flip side.mkv", "S2E21"],
+		["HAPPY DAYS s02e22 Kiss me sickly.mkv", "S2E22"],
+		["HAPPY DAYS s02e23 Goin' to Chicago.mkv", "S2E23"],
+		["Happy Days - 3-01 - Fonzie Moves In.mkv", "S3E1"],
+		["Happy Days - 3-02 - The Motorcycle.mkv", "S3E2"],
+		["Happy Days - 3-03 - Fearless Fonzarelli  part1of2.mkv", "S3E3"],
+		["Happy Days - 3-04 - Fearless Fonzarelli  part2of2.mkv", "S3E4"],
+		["Happy Days - 3-05 - The Other Richie Cunningham.mkv", "S3E5"],
+		["Happy Days - 3-06 - Richie Fights Back.mkv", "S3E6"],
+		["Happy Days - 3-07 - Jailhouse Rock.mkv", "S3E7"],
+		["Happy Days - 3-08 - Howard s 45th Fiasco.mkv", "S3E8"],
+		["Happy Days - 3-09 - Fonzie the Flatfoot.mkv", "S3E9"],
+		["Happy Days - 3-10 - A Date with Fonzie.mkv", "S3E10"],
+		["Happy Days - 3-11 - Fonzie the Salesman.mkv", "S3E16"],
+		["Happy Days - 3-12 - Three on a Porch.mkv", "S3E11"],
+		["Happy Days - 3-13 - Fonzie s New Friend.mkv", "S3E12"],
+		["Happy Days - 3-14 - They Call It Potsie Love.mkv", "S3E13"],
+		["Happy Days - 3-15 - Tell It to the Marines.mkv", "S3E14"],
+		["Happy Days - 3-16 - Dance Contest.mkv", "S3E15"],
+		["Happy Days - 3-18 - Football Frolics.mkv", "S3E17"],
+		["Happy Days - 3-19 - Fonzie the Superstar.mkv", "S3E18"],
+		["Happy Days - 3-20 - Two Angry Men.mkv", "S3E19"],
+		["Happy Days - 3-21 - Beauty Contest.mkv", "S3E20"],
+		["Happy Days - 3-22 - Bringing Up Spike.mkv", "S3E21"],
+		["Happy Days - 3-23 - A Sight for Sore Eyes.mkv", "S3E22"],
+		["Happy Days - 3-24 - Arnold s Wedding.mkv", "S3E23"],
+		["Happy Days - 4-01 - Fonzie loves Pinky - Part 1   2.mkv", "S4E1"],
+		["Happy Days - 4-02 - Fonzie loves Pinky - Part 3.mkv", "S4E3"],
+		["Happy Days - 4-03 - A mind of their own.mkv", null],
+		["Happy Days - 4-04 - A place of his own.mkv", "S4E7"],
+		["Happy Days - 4-05 - Fonzie the father.mkv", "S4E5"],
+		["Happy Days - 4-06 - Fonzie s hero.mkv", "S4E6"],
+		["Happy Days - 4-07 - They shoot fonzies   don t they.mkv", "S4E8"],
+		["Happy Days - 4-08 - A.K.mkv", null],
+		["Happy Days - 4-09 - Richie branches out.mkv", "S4E11"],
+		["Happy Days - 4-10 - the muckrakers.mkv", "S4E9"],
+		["Happy Days - 4-11 - Marion Rebels.mkv", "S4E16"],
+		["Happy Days - 4-12 - Fonzie s Old Lady.mkv", "S4E12"],
+		["Happy Days - 4-13 - Time Capsule.mkv", "S4E13"],
+		["Happy Days - 4-14 - A Shot In The Dark.mkv", "S4E15"],
+		["Happy Days - 4-15 - The Book Of Records.mkv", "S4E14"],
+		["Happy Days - 4-16 - The graduation Part - 1.mkv", "S4E17"],
+		["Happy Days - 4-17 - The graduation Part - 2.mkv", "S4E18"],
+		["Happy Days - 4-18 - The Physical.mkv", "S4E19"],
+		["Happy Days - 4-19 - Joanie s weird boyfriend.mkv", "S4E20"],
+		["Happy Days - 4-20 - Fonz - How Inc.mkv", "S4E21"],
+		["Happy Days - 4-21 - Spunky Come Home.mkv", "S4E22"],
+		["Happy Days - 4-22 - Last of the bigtime malph.mkv", "S4E23"],
+		["Happy Days - 4-23 - Fonzie s Baptism.mkv", "S4E24"],
+		["Happy Days - 4-24 - 3rd Anniversary Show.mkv", null],
+		["S05 Episode 1 - Hollywood (1).mkv", "S5E1"],
+		["S05 Episode 10 - My Fair Fonzie.mkv", "S5E10"],
+		["S05 Episode 11 - Bye Bye Blackball.mkv", "S5E11"],
+		["S05 Episode 12 - Requiem For A Malph.mkv", "S5E12"],
+		["S05 Episode 13 - Nose For News.mkv", "S5E13"],
+		["S05 Episode 14 - Grandpa's Visit.mkv", "S5E14"],
+		["S05 Episode 15 - Potsie Gets Pinned.mkv", "S5E15"],
+		["S05 Episode 16 - Joanie's First Kiss.mkv", "S5E16"],
+		["S05 Episode 17 - Marion's Misgivings.mkv", "S5E17"],
+		["S05 Episode 18 - Richie Almost Dies.mkv", "S5E18"],
+		["S05 Episode 19 - Spunkless Spunky.mkv", "S5E19"],
+		["S05 Episode 2 - Hollywood (2).mkv", "S5E2"],
+		["S05 Episode 20 - Be My Valentine.mkv", "S5E20"],
+		["S05 Episode 21 - Our Gang.mkv", "S5E21"],
+		["S05 Episode 22 - My Favourite Orkan.mkv", "S5E22"],
+		["S05 Episode 23 - 4th Anniversary Special.mkv", null],
+		["S05 Episode 24 - Do You Want To Dance.mkv", "S5E23"],
+		["S05 Episode 25 - Second Wind.mkv", "S5E24"],
+		["S05 Episode 26 - Rules To Date By.mkv", "S5E25"],
+		["S05 Episode 27 - Fonzie For The Defense.mkv", "S5E26"],
+		["S05 Episode 3 - Hollywood (3).mkv", "S5E3"],
+		["S05 Episode 4 - Hard Cover.mkv", "S5E4"],
+		["S05 Episode 5 - My Cousin, The Cheat.mkv", "S5E5"],
+		["S05 Episode 6 - Fonsillectomy.mkv", "S5E6"],
+		["S05 Episode 7 - The Apartment.mkv", "S5E7"],
+		["S05 Episode 8 - Fonzie And The Leather Tuscadero (1).mkv", "S5E8"],
+		["S05 Episode 9 - Fonzie & The Leather Tuscadero (2).mkv", "S5E9"],
+		["Happy Days - S07E01 - Shotgun Wedding.mkv", "S7E1"],
+		["Happy Days - S07E02 - Chachi Sells His Soul.mkv", "S7E2"],
+		["Happy Days - S07E03 - Fonzie Meets Kat.mkv", "S7E3"],
+		["Happy Days - S07E04 - Marion Goes To Jail.mkv", "S7E4"],
+		["Happy Days - S07E05 - Richie's Job.mkv", "S7E5"],
+		["Happy Days - S07E06 - Richie Falls In Love.mkv", "S7E6"],
+		["Happy Days - S07E07 - Fonzie's A Thespian.mkv", "S7E7"],
+		["Happy Days - S07E08 - Burlesque.mkv", "S7E8"],
+		["Happy Days - S07E09 - Joannie Busts Out.mkv", "S7E9"],
+		["Happy Days - S07E10 - King Richard's Big Knight.mkv", "S7E10"],
+		["Happy Days - S07E11 - Fonzie vs The She Devils.mkv", "S7E11"],
+		["Happy Days - S07E12 - The Mechanic.mkv", "S7E12"],
+		["Happy Days - S07E13 - They're Closing Inspiration Point.mkv", "S7E13"],
+		["Happy Days - S07E14 - Here Comes The Bride, Again.mkv", "S7E14"],
+		["Happy Days - S07E15 - Ah, Wilderness.mkv", "S7E15"],
+		["Happy Days - S07E16 - Joanie's Dilemma.mkv", "S7E16"],
+		["Happy Days - S07E17 - Hot Stuff.mkv", "S7E17"],
+		["Happy Days - S07E18  -The New Arnold's.mkv", "S7E18"],
+		["Happy Days - S07E19 - The Hucksters.mkv", "S7E19"],
+		["Happy Days - S07E20 - Allison.mkv", "S7E20"],
+		["Happy Days - S07E21 - Fools Rush In.mkv", "S7E21"],
+		["Happy Days - S07E22 - Father & Son.mkv", "S7E22"],
+		["Happy Days - S07E23 - A Potsie Is Born.mkv", "S7E23"],
+		["Happy Days - S07E24 - The Roaring Twenties.mkv", "S7E24"],
+		["Happy Days - S07E25 - Ralph's Family Problem.mkv", "S7E25"],
+		["S08 Episode 1 - No Tell Motel.mkv", "S8E1"],
+		["S08 Episode 10 - It Only Hurts When I Smile.mkv", "S8E10"],
+		["S08 Episode 11 - Welcome To My Nightmare.mkv", "S8E11"],
+		["S08 Episode 12 - Broadway It's Not.mkv", "S8E12"],
+		["S08 Episode 13 - Bridge & Gloom.mkv", "S8E13"],
+		["S08 Episode 14 - Hello, Mrs Arcola.mkv", "S8E14"],
+		["S08 Episode 15 - Fonzie Gets Shot.mkv", "S8E15"],
+		["S08 Episode 16 - Potsie On His Own.mkv", "S8E16"],
+		["S08 Episode 17 - Tall Story.mkv", "S8E17"],
+		["S08 Episode 18 - Scholarship.mkv", "S8E18"],
+		["S08 Episode 19 - R.C. & L.B. Forever.mkv", "S8E19"],
+		["S08 Episode 2 - Live And Learn.mkv", "S8E2"],
+		["S08 Episode 20 - Howard's Bowling Buddy.mkv", "S8E20"],
+		["S08 Episode 21 - Mother And Child Reunion.mkv", "S8E21"],
+		["S08 Episode 22 - American Musical.mkv", "S8E22"],
+		["S08 Episode 3 - Dreams Can Come True.mkv", "S8E3"],
+		["S08 Episode 4 - Hello, Roger.mkv", "S8E4"],
+		["S08 Episode 5 - Joanie Gets Wheels.mkv", "S8E5"],
+		["S08 Episode 6 - White Christmas.mkv", "S8E6"],
+		["S08 Episode 7 - And The Winner Is.mkv", "S8E7"],
+		["S08 Episode 8 - If You Knew Rosa.mkv", "S8E8"],
+		["S08 Episode 9 - The Sixth Sense.mkv", "S8E9"],
+		["S09 Episode 1 - Home Movies (Part 1).mkv", "S9E1"],
+		["S09 Episode 10 - Baby, It's Cold Inside.mkv", "S9E10"],
+		["S09 Episode 11 - Hello, Tough Guy.mkv", "S9E11"],
+		["S09 Episode 12 - To Beanie Or Not To Beanie.mkv", "S9E12"],
+		["S09 Episode 13 - Southern Crossing.mkv", "S9E13"],
+		["S09 Episode 14 - Grandma Nussbaum.mkv", "S9E14"],
+		["S09 Episode 15 - Poobah, Doo Dah.mkv", "S9E15"],
+		["S09 Episode 16 - A Touth Of Classical.mkv", "S9E16"],
+		["S09 Episode 17 - Hi Yo Fonzie.mkv", "S9E17"],
+		["S09 Episode 18 - Great Expectations.mkv", "S9E18"],
+		["S09 Episode 19 - Hello, Flip.mkv", "S9E19"],
+		["S09 Episode 2 - Home Movies (Part 2).mkv", "S9E2"],
+		["S09 Episode 20 - Chachi's Future.mkv", "S9E20"],
+		["S09 Episode 21 - Tell-Tale Tart.mkv", "S9E21"],
+		["S09 Episode 22 - Love And Marriage.mkv", "S9E22"],
+		["S09 Episode 3 - Not With My Mother You Don't!.mkv", "S9E3"],
+		["S09 Episode 4 - Another Night At Antoine's.mkv", "S9E4"],
+		["S09 Episode 5 - Little Baby Cunningham.mkv", "S9E5"],
+		["S09 Episode 6 - The Other Guy.mkv", "S9E6"],
+		["S09 Episode 7 - Fonzie, The Substitute.mkv", "S9E7"],
+		["S09 Episode 8 - Just A Piccalo.mkv", "S9E8"],
+		["S09 Episode 9 - No, Thank You.mkv", "S9E9"],
+		["Happy Days - S06E01 - Westward Ho 1.mkv", "S6E1"],
+		["Happy Days - S06E02 - Westward Ho 2.mkv", "S6E2"],
+		["Happy Days - S06E03 - Westward Ho 3.mkv", "S6E3"],
+		["Happy Days - S06E04 - Fonzie's Blindness.mkv", "S6E4"],
+		["Happy Days - S06E05 - Casanova Cunningham.mkv", "S6E5"],
+		["Happy Days - S06E06 - Kid Stuff.mkv", "S6E6"],
+		["Happy Days - S06E07 - Sweet Sixteen.mkv", "S6E7"],
+		["Happy Days - S06E08 - Fearless Malph.mkv", "S6E8"],
+		["Happy Days - S06E09 - The Evil Eye.mkv", "S6E9"],
+		["Happy Days - S06E10 - The Claw Meets The Fonz.mkv", "S6E10"],
+		["Happy Days - S06E11 - The Fonz Is Allergic To Girls.mkv", "S6E11"],
+		["Happy Days - S06E12 - The First Thanksgiving.mkv", "S6E12"],
+		["Happy Days - S06E13 - The Kissing Bandit.mkv", "S6E13"],
+		["Happy Days - S06E14 - The Magic Show.mkv", "S6E14"],
+		["Happy Days - S06E15 - Richie Gets Framed.mkv", "S6E15"],
+		["Happy Days - S06E16 - Christmas Time.mkv", "S6E16"],
+		["Happy Days - S06E17 - Smoking Ain't Cool.mkv", "S6E17"],
+		["Happy Days - S06E18 - Ralph vs Potsie.mkv", "S6E18"],
+		["Happy Days - S06E19 - Stolen Melodies (Susi Quatro).mkv", "S6E19"],
+		["Happy Days - S06E22 - Fonzie's Funeral 1.mkv", "S6E22"],
+		["Happy Days - S06E23 - Fonzie's Funeral 2.mkv", "S6E23"],
+		["Happy Days - S06E24 - Mork Returns.mkv", "S6E24"],
+		["Happy Days - S06E25 - The Duel.mkv", "S6E25"],
+		["Happy Days - S06E26 - Chachi's Incredo Wax.mkv", "S6E26"],
+		["Happy Days - S06E27 - Potsie Quits School.mkv", "S6E27"],
+		["Happy days - S06E20 - Married Strangers.mkv", "S6E20"],
+		["Happy days - S06E21 - Marion Fairy Godmother.mkv", "S6E21"]
+	],
+	"request": {
+		"name": "Happy Days 1974 Seasons 1 to 11 Complete TVRips x264 [i_c]",
+		"hash": null,
+		"imdbId": "tt0070992",
+		"files": [
+			{
+				"path": "Happy Days - S01E01 - All The Way (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E02 - The Lemon (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E03 - Richie's Cup Runneth Over (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E04 - Guess Who's Coming to Visit (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E05 - Hardware Jungle (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E06 - The Deadly Dares (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E07 - Fonzie Drops In (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E08 - The Skin Game (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E09 - Breaking Up is Hard to Do (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E10 - Give the Band a Hand (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E11 - Because She's There (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E12 - In The Name of Love (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E13 - Great Expectations (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E14 - The Best Man (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E15 - Knock Around the Block (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "Happy Days - S01E16 - Be The First On Your Block (Dvd Rips).mkv",
+				"folder": "Happy Days - Season 1"
+			},
+			{
+				"path": "S10 Episode 1 - A Woman Not Under The Influence.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 10 - All I Want For Christmas.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 11 - Since I Don't Have You (Pixellated).mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 12 - Hello, Pfisters (Pixellated).mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 13 - I Drink, Therefore I Am.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 14 - Prisoner Of Love.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 15 - Life Is More Important Than Show Business.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 16 - Nervous Romance.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 17 - I'm Not At Liberty.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 18 - Wild Blue Yonder.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 19 - May The Best Man Win.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 2 - Letting Go.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 20 - Babysitting.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 21 - Turn Around And You're Home.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 22 - Affairs Of The Heart.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 3 - Empty Nest.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 4 - A Night At The Circus.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 5 - A Little Case Of Revenge.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 6 - Who Gives A Hootenanny.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 7 - Going Steady.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 8 - Such A Nice Girl.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "S10 Episode 9 - There's No Business Like No Business.mkv",
+				"folder": "Happy Days - Season 10"
+			},
+			{
+				"path": "Happy Days 11-01 Because It's There.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-02 The Ballad of Joanie And Chachi.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-03 Where The Guys Are.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-04 Welcome Home 1.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-05 Welcome Home 2.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-06 Glove Story.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-07 Vocational Education.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-08 Arthur Arthur.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-09 You Get What You Pay For.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-10 Kiss Me Teach.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-11 The People Vs The Fonz.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-12 Like Mother Like Daughter.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-13 Social Studies.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-14 The Spirit Is Willing.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-15 Fonzie Moves Out.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-16 Passages 1.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-17 Passages 2.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-18 So How Was Your Weekend.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-19 Low Notes.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-20 School Dazed.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-21 Good News Bad News.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "Happy Days 11-22 Fonzies Spots.mkv",
+				"folder": "Happy Days - Season 11"
+			},
+			{
+				"path": "HAPPY DAYS s02e01 Richie moves out.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e02 Richie's car.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e03 Who's sorry now.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e04 You go to my head.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e05 R-O-T-C.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e06 Haunted.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e07 Wish upon a star.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e08 Not with my sister you don't.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e09 Big money.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e10 A star is bored.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e11 Guess who's coming to christmas.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e12 Open house.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e13 Fonzie's getting married.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e14 The Cunningham paper.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e15 The not making of the president.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e16 Cruisin'.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e17 The howdy doody show.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e18 Get a job.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e19 Fonzie joins the band.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e20 Fish and the fins.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e21 Richie's flip side.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e22 Kiss me sickly.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "HAPPY DAYS s02e23 Goin' to Chicago.mkv",
+				"folder": "Happy Days - Season 2"
+			},
+			{
+				"path": "Happy Days - 3-01 - Fonzie Moves In.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-02 - The Motorcycle.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-03 - Fearless Fonzarelli  part1of2.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-04 - Fearless Fonzarelli  part2of2.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-05 - The Other Richie Cunningham.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-06 - Richie Fights Back.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-07 - Jailhouse Rock.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-08 - Howard s 45th Fiasco.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-09 - Fonzie the Flatfoot.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-10 - A Date with Fonzie.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-11 - Fonzie the Salesman.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-12 - Three on a Porch.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-13 - Fonzie s New Friend.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-14 - They Call It Potsie Love.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-15 - Tell It to the Marines.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-16 - Dance Contest.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-18 - Football Frolics.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-19 - Fonzie the Superstar.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-20 - Two Angry Men.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-21 - Beauty Contest.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-22 - Bringing Up Spike.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-23 - A Sight for Sore Eyes.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 3-24 - Arnold s Wedding.mkv",
+				"folder": "Happy Days - Season 3"
+			},
+			{
+				"path": "Happy Days - 4-01 - Fonzie loves Pinky - Part 1   2.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-02 - Fonzie loves Pinky - Part 3.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-03 - A mind of their own.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-04 - A place of his own.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-05 - Fonzie the father.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-06 - Fonzie s hero.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-07 - They shoot fonzies   don t they.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-08 - A.K.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-09 - Richie branches out.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-10 - the muckrakers.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-11 - Marion Rebels.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-12 - Fonzie s Old Lady.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-13 - Time Capsule.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-14 - A Shot In The Dark.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-15 - The Book Of Records.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-16 - The graduation Part - 1.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-17 - The graduation Part - 2.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-18 - The Physical.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-19 - Joanie s weird boyfriend.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-20 - Fonz - How Inc.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-21 - Spunky Come Home.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-22 - Last of the bigtime malph.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-23 - Fonzie s Baptism.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "Happy Days - 4-24 - 3rd Anniversary Show.mkv",
+				"folder": "Happy Days - Season 4"
+			},
+			{
+				"path": "S05 Episode 1 - Hollywood (1).mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 10 - My Fair Fonzie.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 11 - Bye Bye Blackball.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 12 - Requiem For A Malph.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 13 - Nose For News.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 14 - Grandpa's Visit.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 15 - Potsie Gets Pinned.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 16 - Joanie's First Kiss.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 17 - Marion's Misgivings.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 18 - Richie Almost Dies.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 19 - Spunkless Spunky.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 2 - Hollywood (2).mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 20 - Be My Valentine.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 21 - Our Gang.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 22 - My Favourite Orkan.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 23 - 4th Anniversary Special.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 24 - Do You Want To Dance.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 25 - Second Wind.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 26 - Rules To Date By.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 27 - Fonzie For The Defense.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 3 - Hollywood (3).mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 4 - Hard Cover.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 5 - My Cousin, The Cheat.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 6 - Fonsillectomy.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 7 - The Apartment.mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 8 - Fonzie And The Leather Tuscadero (1).mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "S05 Episode 9 - Fonzie & The Leather Tuscadero (2).mkv",
+				"folder": "Happy Days - Season 5"
+			},
+			{
+				"path": "Happy Days - S07E01 - Shotgun Wedding.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E02 - Chachi Sells His Soul.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E03 - Fonzie Meets Kat.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E04 - Marion Goes To Jail.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E05 - Richie's Job.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E06 - Richie Falls In Love.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E07 - Fonzie's A Thespian.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E08 - Burlesque.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E09 - Joannie Busts Out.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E10 - King Richard's Big Knight.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E11 - Fonzie vs The She Devils.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E12 - The Mechanic.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E13 - They're Closing Inspiration Point.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E14 - Here Comes The Bride, Again.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E15 - Ah, Wilderness.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E16 - Joanie's Dilemma.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E17 - Hot Stuff.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E18  -The New Arnold's.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E19 - The Hucksters.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E20 - Allison.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E21 - Fools Rush In.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E22 - Father & Son.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E23 - A Potsie Is Born.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E24 - The Roaring Twenties.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "Happy Days - S07E25 - Ralph's Family Problem.mkv",
+				"folder": "Happy Days - Season 7"
+			},
+			{
+				"path": "S08 Episode 1 - No Tell Motel.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 10 - It Only Hurts When I Smile.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 11 - Welcome To My Nightmare.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 12 - Broadway It's Not.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 13 - Bridge & Gloom.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 14 - Hello, Mrs Arcola.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 15 - Fonzie Gets Shot.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 16 - Potsie On His Own.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 17 - Tall Story.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 18 - Scholarship.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 19 - R.C. & L.B. Forever.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 2 - Live And Learn.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 20 - Howard's Bowling Buddy.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 21 - Mother And Child Reunion.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 22 - American Musical.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 3 - Dreams Can Come True.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 4 - Hello, Roger.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 5 - Joanie Gets Wheels.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 6 - White Christmas.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 7 - And The Winner Is.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 8 - If You Knew Rosa.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S08 Episode 9 - The Sixth Sense.mkv",
+				"folder": "Happy Days - Season 8"
+			},
+			{
+				"path": "S09 Episode 1 - Home Movies (Part 1).mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 10 - Baby, It's Cold Inside.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 11 - Hello, Tough Guy.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 12 - To Beanie Or Not To Beanie.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 13 - Southern Crossing.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 14 - Grandma Nussbaum.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 15 - Poobah, Doo Dah.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 16 - A Touth Of Classical.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 17 - Hi Yo Fonzie.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 18 - Great Expectations.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 19 - Hello, Flip.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 2 - Home Movies (Part 2).mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 20 - Chachi's Future.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 21 - Tell-Tale Tart.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 22 - Love And Marriage.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 3 - Not With My Mother You Don't!.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 4 - Another Night At Antoine's.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 5 - Little Baby Cunningham.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 6 - The Other Guy.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 7 - Fonzie, The Substitute.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 8 - Just A Piccalo.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "S09 Episode 9 - No, Thank You.mkv",
+				"folder": "Happy Days - Season 9"
+			},
+			{
+				"path": "Happy Days - S06E01 - Westward Ho 1.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E02 - Westward Ho 2.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E03 - Westward Ho 3.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E04 - Fonzie's Blindness.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E05 - Casanova Cunningham.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E06 - Kid Stuff.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E07 - Sweet Sixteen.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E08 - Fearless Malph.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E09 - The Evil Eye.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E10 - The Claw Meets The Fonz.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E11 - The Fonz Is Allergic To Girls.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E12 - The First Thanksgiving.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E13 - The Kissing Bandit.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E14 - The Magic Show.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E15 - Richie Gets Framed.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E16 - Christmas Time.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E17 - Smoking Ain't Cool.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E18 - Ralph vs Potsie.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E19 - Stolen Melodies (Susi Quatro).mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E22 - Fonzie's Funeral 1.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E23 - Fonzie's Funeral 2.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E24 - Mork Returns.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E25 - The Duel.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E26 - Chachi's Incredo Wax.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy Days - S06E27 - Potsie Quits School.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy days - S06E20 - Married Strangers.mkv",
+				"folder": "Happy Days - season 6"
+			},
+			{
+				"path": "Happy days - S06E21 - Marion Fairy Godmother.mkv",
+				"folder": "Happy Days - season 6"
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "`Happy Days 1974 Seasons 1 to 11 Complete TVRips x264 [i_c]` from production's PlacementMiss record, 2026-12-04: the release's name and its 253 videos and folders as DMM's AvailableFile list holds them for its hash (Real-Debrid's layout), tt0070992, `parts` and `shows`; the hash left out. TMDB's find, show 3845 and the seasons placement read, from TMDB's own API the same day, cut to the fields placement reads. Live DMM left 67 files unplaced: `Happy Days - Season 3/Happy Days - 3-07 - Jailhouse Rock` numbers its files with a hyphen between season and episode; `placed` is each file's season and episode."
+}
