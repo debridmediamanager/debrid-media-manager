@@ -1,0 +1,2481 @@
+{
+	"answers": {
+		"find": {
+			"tt1694423": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 40290
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"40290": {
+				"id": 40290,
+				"name": "MasterChef",
+				"original_name": "MasterChef",
+				"external_ids": {
+					"imdb_id": "tt1694423",
+					"tvdb_id": 167751
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 4,
+						"air_date": "2016-01-18"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 8,
+						"air_date": "2010-07-27"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 20,
+						"air_date": "2011-06-06"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 20,
+						"air_date": "2012-06-04"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 25,
+						"air_date": "2013-05-22"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 19,
+						"air_date": "2014-05-26"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 20,
+						"air_date": "2015-05-20"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 19,
+						"air_date": "2016-06-01"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 21,
+						"air_date": "2017-05-30"
+					},
+					{
+						"season_number": 9,
+						"episode_count": 23,
+						"air_date": "2018-05-30"
+					},
+					{
+						"season_number": 10,
+						"episode_count": 25,
+						"air_date": "2019-05-29"
+					},
+					{
+						"season_number": 11,
+						"episode_count": 18,
+						"air_date": "2021-06-02"
+					},
+					{
+						"season_number": 12,
+						"episode_count": 20,
+						"air_date": "2022-05-25"
+					},
+					{
+						"season_number": 13,
+						"episode_count": 20,
+						"air_date": "2023-05-24"
+					},
+					{
+						"season_number": 14,
+						"episode_count": 19,
+						"air_date": "2024-05-29"
+					},
+					{
+						"season_number": 15,
+						"episode_count": 18,
+						"air_date": "2025-05-21"
+					},
+					{
+						"season_number": 16,
+						"episode_count": 18,
+						"air_date": "2026-04-15"
+					}
+				]
+			}
+		},
+		"season": {
+			"40290/0": {
+				"episodes": [
+					{
+						"id": 1160073,
+						"episode_number": 1,
+						"name": "Celebrity Showdown (2016)",
+						"air_date": "2016-01-18",
+						"runtime": null
+					},
+					{
+						"id": 1636045,
+						"episode_number": 2,
+						"name": "Celebrity Showdown (2017)",
+						"air_date": "2017-01-02",
+						"runtime": null
+					},
+					{
+						"id": 3004929,
+						"episode_number": 3,
+						"name": "Celebrity Family Showdown (2019) Part 1",
+						"air_date": "2019-05-15",
+						"runtime": null
+					},
+					{
+						"id": 3004931,
+						"episode_number": 4,
+						"name": "Celebrity Family Showdown (2019) Part 2",
+						"air_date": "2019-05-22",
+						"runtime": null
+					}
+				]
+			},
+			"40290/1": {
+				"episodes": [
+					{
+						"id": 872216,
+						"episode_number": 1,
+						"name": "Auditions (1)",
+						"air_date": "2010-07-27",
+						"runtime": 43
+					},
+					{
+						"id": 872217,
+						"episode_number": 2,
+						"name": "Auditions (2)",
+						"air_date": "2010-08-03",
+						"runtime": 43
+					},
+					{
+						"id": 872218,
+						"episode_number": 3,
+						"name": "Top 14",
+						"air_date": "2010-08-10",
+						"runtime": 43
+					},
+					{
+						"id": 872220,
+						"episode_number": 4,
+						"name": "Top 14 Compete",
+						"air_date": "2010-08-18",
+						"runtime": 86
+					},
+					{
+						"id": 872221,
+						"episode_number": 5,
+						"name": "Top 11 Compete",
+						"air_date": "2010-08-25",
+						"runtime": 86
+					},
+					{
+						"id": 872222,
+						"episode_number": 6,
+						"name": "Top 9 Compete",
+						"air_date": "2010-09-01",
+						"runtime": 86
+					},
+					{
+						"id": 872225,
+						"episode_number": 7,
+						"name": "Top 6 Compete",
+						"air_date": "2010-09-08",
+						"runtime": 86
+					},
+					{
+						"id": 872227,
+						"episode_number": 8,
+						"name": "Winner Revealed",
+						"air_date": "2010-09-15",
+						"runtime": 86
+					}
+				]
+			},
+			"40290/2": {
+				"episodes": [
+					{
+						"id": 872229,
+						"episode_number": 1,
+						"name": "Audition 1",
+						"air_date": "2011-06-06",
+						"runtime": null
+					},
+					{
+						"id": 872230,
+						"episode_number": 2,
+						"name": "Audition 2",
+						"air_date": "2011-06-07",
+						"runtime": null
+					},
+					{
+						"id": 872231,
+						"episode_number": 3,
+						"name": "Audition 3 & Top 38 Revealed",
+						"air_date": "2011-06-13",
+						"runtime": null
+					},
+					{
+						"id": 872232,
+						"episode_number": 4,
+						"name": "Top 18 Revealed",
+						"air_date": "2011-06-14",
+						"runtime": null
+					},
+					{
+						"id": 872233,
+						"episode_number": 5,
+						"name": "Top 16 Revealed",
+						"air_date": "2011-06-20",
+						"runtime": null
+					},
+					{
+						"id": 872235,
+						"episode_number": 6,
+						"name": "Top 16 Compete",
+						"air_date": "2011-06-21",
+						"runtime": null
+					},
+					{
+						"id": 872234,
+						"episode_number": 7,
+						"name": "Top 15 Compete",
+						"air_date": "2011-06-27",
+						"runtime": null
+					},
+					{
+						"id": 872236,
+						"episode_number": 8,
+						"name": "Top 14 Compete",
+						"air_date": "2011-06-28",
+						"runtime": null
+					},
+					{
+						"id": 872237,
+						"episode_number": 9,
+						"name": "Top 13 Compete",
+						"air_date": "2011-07-05",
+						"runtime": null
+					},
+					{
+						"id": 872238,
+						"episode_number": 10,
+						"name": "Top 12 Compete",
+						"air_date": "2011-07-11",
+						"runtime": null
+					},
+					{
+						"id": 872239,
+						"episode_number": 11,
+						"name": "Top 11 Compete",
+						"air_date": "2011-07-18",
+						"runtime": null
+					},
+					{
+						"id": 872240,
+						"episode_number": 12,
+						"name": "Top 10 Compete",
+						"air_date": "2011-07-19",
+						"runtime": null
+					},
+					{
+						"id": 872241,
+						"episode_number": 13,
+						"name": "Top 9 Compete",
+						"air_date": "2011-07-26",
+						"runtime": null
+					},
+					{
+						"id": 872242,
+						"episode_number": 14,
+						"name": "Top 8 Compete",
+						"air_date": "2011-08-01",
+						"runtime": null
+					},
+					{
+						"id": 872244,
+						"episode_number": 15,
+						"name": "Top 8 Compete Again",
+						"air_date": "2011-08-02",
+						"runtime": null
+					},
+					{
+						"id": 872243,
+						"episode_number": 16,
+						"name": "Top 6 Compete",
+						"air_date": "2011-08-08",
+						"runtime": null
+					},
+					{
+						"id": 872246,
+						"episode_number": 17,
+						"name": "Top 5 Compete",
+						"air_date": "2011-08-09",
+						"runtime": null
+					},
+					{
+						"id": 872245,
+						"episode_number": 18,
+						"name": "Top 4 Compete",
+						"air_date": "2011-08-15",
+						"runtime": null
+					},
+					{
+						"id": 872247,
+						"episode_number": 19,
+						"name": "Top 3 Compete",
+						"air_date": "2011-08-16",
+						"runtime": null
+					},
+					{
+						"id": 872248,
+						"episode_number": 20,
+						"name": "Winner Revealed",
+						"air_date": "2011-08-16",
+						"runtime": null
+					}
+				]
+			},
+			"40290/3": {
+				"episodes": [
+					{
+						"id": 872249,
+						"episode_number": 1,
+						"name": "Auditions (1)",
+						"air_date": "2012-06-04",
+						"runtime": 43
+					},
+					{
+						"id": 872250,
+						"episode_number": 2,
+						"name": "Auditions (2)",
+						"air_date": "2012-06-05",
+						"runtime": 43
+					},
+					{
+						"id": 872251,
+						"episode_number": 3,
+						"name": "Auditions (3) and Top 36 Bootcamp",
+						"air_date": "2012-06-11",
+						"runtime": 43
+					},
+					{
+						"id": 872253,
+						"episode_number": 4,
+						"name": "Top 18 Compete",
+						"air_date": "2012-06-12",
+						"runtime": 43
+					},
+					{
+						"id": 872252,
+						"episode_number": 5,
+						"name": "Top 16 Compete",
+						"air_date": "2012-06-18",
+						"runtime": 43
+					},
+					{
+						"id": 872254,
+						"episode_number": 6,
+						"name": "Top 15 Compete",
+						"air_date": "2012-06-19",
+						"runtime": 43
+					},
+					{
+						"id": 872255,
+						"episode_number": 7,
+						"name": "Top 14 Compete",
+						"air_date": "2012-06-25",
+						"runtime": 43
+					},
+					{
+						"id": 872256,
+						"episode_number": 8,
+						"name": "Top 13 Compete",
+						"air_date": "2012-06-26",
+						"runtime": 42
+					},
+					{
+						"id": 872257,
+						"episode_number": 9,
+						"name": "Top 12 Compete",
+						"air_date": "2012-07-02",
+						"runtime": 43
+					},
+					{
+						"id": 872258,
+						"episode_number": 10,
+						"name": "Top 11 Compete",
+						"air_date": "2012-07-03",
+						"runtime": 43
+					},
+					{
+						"id": 872259,
+						"episode_number": 11,
+						"name": "Top Nine Compete",
+						"air_date": "2012-07-09",
+						"runtime": 43
+					},
+					{
+						"id": 872261,
+						"episode_number": 12,
+						"name": "Top 8 Compete",
+						"air_date": "2012-07-16",
+						"runtime": 43
+					},
+					{
+						"id": 872260,
+						"episode_number": 13,
+						"name": "Top 7 Compete",
+						"air_date": "2012-07-17",
+						"runtime": 43
+					},
+					{
+						"id": 872262,
+						"episode_number": 14,
+						"name": "Top 6 Compete, Pt. 1",
+						"air_date": "2012-07-23",
+						"runtime": 43
+					},
+					{
+						"id": 872263,
+						"episode_number": 15,
+						"name": "Top 6 Compete, Pt. 2",
+						"air_date": "2012-07-24",
+						"runtime": 43
+					},
+					{
+						"id": 872264,
+						"episode_number": 16,
+						"name": "Top 6 Compete, Pt. 3",
+						"air_date": "2012-08-14",
+						"runtime": 43
+					},
+					{
+						"id": 872266,
+						"episode_number": 17,
+						"name": "Top 5 Compete",
+						"air_date": "2012-08-21",
+						"runtime": 43
+					},
+					{
+						"id": 872265,
+						"episode_number": 18,
+						"name": "Top 4 Compete",
+						"air_date": "2012-08-28",
+						"runtime": 43
+					},
+					{
+						"id": 872268,
+						"episode_number": 19,
+						"name": "Top 3 Compete",
+						"air_date": "2012-09-04",
+						"runtime": 42
+					},
+					{
+						"id": 872267,
+						"episode_number": 20,
+						"name": "Winner Chosen",
+						"air_date": "2012-09-10",
+						"runtime": 43
+					}
+				]
+			},
+			"40290/4": {
+				"episodes": [
+					{
+						"id": 872272,
+						"episode_number": 1,
+						"name": "Auditions No. 1",
+						"air_date": "2013-05-22",
+						"runtime": null
+					},
+					{
+						"id": 872273,
+						"episode_number": 2,
+						"name": "Auditions No. 2",
+						"air_date": "2013-05-22",
+						"runtime": null
+					},
+					{
+						"id": 872269,
+						"episode_number": 3,
+						"name": "Top 19 Revealed",
+						"air_date": "2013-05-29",
+						"runtime": null
+					},
+					{
+						"id": 872274,
+						"episode_number": 4,
+						"name": "Top 19 Compete",
+						"air_date": "2013-05-29",
+						"runtime": null
+					},
+					{
+						"id": 872275,
+						"episode_number": 5,
+						"name": "Top 18 Compete",
+						"air_date": "2013-06-05",
+						"runtime": null
+					},
+					{
+						"id": 872276,
+						"episode_number": 6,
+						"name": "Top 17 Compete",
+						"air_date": "2013-06-05",
+						"runtime": null
+					},
+					{
+						"id": 872270,
+						"episode_number": 7,
+						"name": "Top 16 Compete (1)",
+						"air_date": "2013-06-12",
+						"runtime": null
+					},
+					{
+						"id": 872271,
+						"episode_number": 8,
+						"name": "Top 16 Compete (2)",
+						"air_date": "2013-06-12",
+						"runtime": null
+					},
+					{
+						"id": 872277,
+						"episode_number": 9,
+						"name": "Top 15 Compete",
+						"air_date": "2013-06-19",
+						"runtime": null
+					},
+					{
+						"id": 872278,
+						"episode_number": 10,
+						"name": "Top 14 Compete",
+						"air_date": "2013-06-19",
+						"runtime": null
+					},
+					{
+						"id": 872279,
+						"episode_number": 11,
+						"name": "Top 13 Compete",
+						"air_date": "2013-06-26",
+						"runtime": null
+					},
+					{
+						"id": 872280,
+						"episode_number": 12,
+						"name": "Top 12 Compete",
+						"air_date": "2013-06-26",
+						"runtime": null
+					},
+					{
+						"id": 872281,
+						"episode_number": 13,
+						"name": "Top 11 Compete",
+						"air_date": "2013-07-10",
+						"runtime": null
+					},
+					{
+						"id": 872282,
+						"episode_number": 14,
+						"name": "Top 10 Compete",
+						"air_date": "2013-07-10",
+						"runtime": null
+					},
+					{
+						"id": 872283,
+						"episode_number": 15,
+						"name": "Top 9 Compete",
+						"air_date": "2013-07-17",
+						"runtime": null
+					},
+					{
+						"id": 872284,
+						"episode_number": 16,
+						"name": "Top 8 Compete",
+						"air_date": "2013-07-24",
+						"runtime": null
+					},
+					{
+						"id": 979494,
+						"episode_number": 17,
+						"name": "Top 7 Compete",
+						"air_date": "2013-07-31",
+						"runtime": null
+					},
+					{
+						"id": 979495,
+						"episode_number": 18,
+						"name": "Top 6 Compete",
+						"air_date": "2013-08-07",
+						"runtime": null
+					},
+					{
+						"id": 872285,
+						"episode_number": 19,
+						"name": "Top 7 Compete Again",
+						"air_date": "2013-08-14",
+						"runtime": null
+					},
+					{
+						"id": 979496,
+						"episode_number": 20,
+						"name": "Top 6 Compete",
+						"air_date": "2013-08-21",
+						"runtime": null
+					},
+					{
+						"id": 979497,
+						"episode_number": 21,
+						"name": "Top 5 Compete (1)",
+						"air_date": "2013-08-28",
+						"runtime": null
+					},
+					{
+						"id": 979498,
+						"episode_number": 22,
+						"name": "Top 5 Compete (2)",
+						"air_date": "2013-08-28",
+						"runtime": null
+					},
+					{
+						"id": 979499,
+						"episode_number": 23,
+						"name": "Top 4 Compete",
+						"air_date": "2013-09-04",
+						"runtime": null
+					},
+					{
+						"id": 979500,
+						"episode_number": 24,
+						"name": "Top 3 Compete",
+						"air_date": "2013-09-04",
+						"runtime": null
+					},
+					{
+						"id": 979501,
+						"episode_number": 25,
+						"name": "Winner Chosen",
+						"air_date": "2013-09-11",
+						"runtime": null
+					}
+				]
+			},
+			"40290/5": {
+				"episodes": [
+					{
+						"id": 990196,
+						"episode_number": 1,
+						"name": "Top 30 Compete",
+						"air_date": "2014-05-26",
+						"runtime": null
+					},
+					{
+						"id": 990317,
+						"episode_number": 2,
+						"name": "Top 22 Compete",
+						"air_date": "2014-06-02",
+						"runtime": null
+					},
+					{
+						"id": 990195,
+						"episode_number": 3,
+						"name": "Top 20 Compete",
+						"air_date": "2014-06-09",
+						"runtime": null
+					},
+					{
+						"id": 990197,
+						"episode_number": 4,
+						"name": "Top 18 Compete",
+						"air_date": "2014-06-16",
+						"runtime": null
+					},
+					{
+						"id": 990198,
+						"episode_number": 5,
+						"name": "Top 17 Compete",
+						"air_date": "2014-06-23",
+						"runtime": null
+					},
+					{
+						"id": 990199,
+						"episode_number": 6,
+						"name": "Top 16 Compete",
+						"air_date": "2014-06-30",
+						"runtime": null
+					},
+					{
+						"id": 991011,
+						"episode_number": 7,
+						"name": "Top 15 Compete",
+						"air_date": "2014-07-07",
+						"runtime": null
+					},
+					{
+						"id": 993029,
+						"episode_number": 8,
+						"name": "Top 14 Compete",
+						"air_date": "2014-07-14",
+						"runtime": null
+					},
+					{
+						"id": 994578,
+						"episode_number": 9,
+						"name": "Top 13 Compete",
+						"air_date": "2014-07-21",
+						"runtime": null
+					},
+					{
+						"id": 996108,
+						"episode_number": 10,
+						"name": "Top 12 Compete",
+						"air_date": "2014-07-28",
+						"runtime": null
+					},
+					{
+						"id": 1000463,
+						"episode_number": 11,
+						"name": "Top 11 Compete",
+						"air_date": "2014-08-04",
+						"runtime": null
+					},
+					{
+						"id": 1001499,
+						"episode_number": 12,
+						"name": "Top 10 Compete",
+						"air_date": "2014-08-11",
+						"runtime": null
+					},
+					{
+						"id": 1003295,
+						"episode_number": 13,
+						"name": "Top 8 Compete",
+						"air_date": "2014-08-18",
+						"runtime": null
+					},
+					{
+						"id": 1003937,
+						"episode_number": 14,
+						"name": "Top 7 Compete",
+						"air_date": "2014-08-25",
+						"runtime": null
+					},
+					{
+						"id": 1004210,
+						"episode_number": 15,
+						"name": "Top 6 Compete",
+						"air_date": "2014-09-01",
+						"runtime": null
+					},
+					{
+						"id": 1004997,
+						"episode_number": 16,
+						"name": "Top 5 Compete",
+						"air_date": "2014-09-08",
+						"runtime": null
+					},
+					{
+						"id": 1004998,
+						"episode_number": 17,
+						"name": "Top 4 Compete",
+						"air_date": "2014-09-08",
+						"runtime": null
+					},
+					{
+						"id": 1005049,
+						"episode_number": 18,
+						"name": "Top 3 Compete",
+						"air_date": "2014-09-15",
+						"runtime": null
+					},
+					{
+						"id": 1005050,
+						"episode_number": 19,
+						"name": "Winner Chosen",
+						"air_date": "2014-09-15",
+						"runtime": null
+					}
+				]
+			},
+			"40290/6": {
+				"episodes": [
+					{
+						"id": 1046367,
+						"episode_number": 1,
+						"name": "Let the Battle Commence",
+						"air_date": "2015-05-20",
+						"runtime": null
+					},
+					{
+						"id": 1060635,
+						"episode_number": 2,
+						"name": "The Battle Continues",
+						"air_date": "2015-05-27",
+						"runtime": null
+					},
+					{
+						"id": 1063751,
+						"episode_number": 3,
+						"name": "You're the Apple of My Eye",
+						"air_date": "2015-05-27",
+						"runtime": null
+					},
+					{
+						"id": 1061873,
+						"episode_number": 4,
+						"name": "Cinnamon Roll-er Coaster",
+						"air_date": "2015-06-03",
+						"runtime": null
+					},
+					{
+						"id": 1065931,
+						"episode_number": 5,
+						"name": "Clawing to Victory",
+						"air_date": "2015-06-10",
+						"runtime": null
+					},
+					{
+						"id": 1069589,
+						"episode_number": 6,
+						"name": "What Happens in Vegas Steaks in Vegas",
+						"air_date": "2015-06-17",
+						"runtime": null
+					},
+					{
+						"id": 1073043,
+						"episode_number": 7,
+						"name": "Bring Home the Bacon",
+						"air_date": "2015-06-24",
+						"runtime": null
+					},
+					{
+						"id": 1077296,
+						"episode_number": 8,
+						"name": "Happy Birthday MasterChef",
+						"air_date": "2015-07-01",
+						"runtime": null
+					},
+					{
+						"id": 1077665,
+						"episode_number": 9,
+						"name": "Gordon's Greatest Hits",
+						"air_date": "2015-07-08",
+						"runtime": null
+					},
+					{
+						"id": 1088518,
+						"episode_number": 10,
+						"name": "Rice Rice Baby",
+						"air_date": "2015-07-15",
+						"runtime": null
+					},
+					{
+						"id": 1088519,
+						"episode_number": 11,
+						"name": "Moo-vers And Bakers",
+						"air_date": "2015-07-22",
+						"runtime": null
+					},
+					{
+						"id": 1088520,
+						"episode_number": 12,
+						"name": "Family Reunion",
+						"air_date": "2015-07-29",
+						"runtime": null
+					},
+					{
+						"id": 1092328,
+						"episode_number": 13,
+						"name": "A Little Southern Flare",
+						"air_date": "2015-08-05",
+						"runtime": null
+					},
+					{
+						"id": 1092329,
+						"episode_number": 14,
+						"name": "Getting A-Head in the Competition",
+						"air_date": "2015-08-12",
+						"runtime": null
+					},
+					{
+						"id": 1094441,
+						"episode_number": 15,
+						"name": "A Storm's A-Brewing",
+						"air_date": "2015-08-19",
+						"runtime": null
+					},
+					{
+						"id": 1101228,
+						"episode_number": 16,
+						"name": "The Restaurant Takeover",
+						"air_date": "2015-08-26",
+						"runtime": null
+					},
+					{
+						"id": 1101357,
+						"episode_number": 17,
+						"name": "Return of the Champions",
+						"air_date": "2015-09-02",
+						"runtime": null
+					},
+					{
+						"id": 1101358,
+						"episode_number": 18,
+						"name": "Think Inside the Box",
+						"air_date": "2015-09-09",
+						"runtime": null
+					},
+					{
+						"id": 1103736,
+						"episode_number": 19,
+						"name": "Team Gordon Ramsay",
+						"air_date": "2015-09-16",
+						"runtime": null
+					},
+					{
+						"id": 1103737,
+						"episode_number": 20,
+						"name": "The Finale",
+						"air_date": "2015-09-16",
+						"runtime": null
+					}
+				]
+			},
+			"40290/7": {
+				"episodes": [
+					{
+						"id": 1144609,
+						"episode_number": 1,
+						"name": "Battle for a White Apron, Part 1",
+						"air_date": "2016-06-01",
+						"runtime": null
+					},
+					{
+						"id": 1197289,
+						"episode_number": 2,
+						"name": "Battle for a White Apron, Part 2",
+						"air_date": "2016-06-08",
+						"runtime": null
+					},
+					{
+						"id": 1197290,
+						"episode_number": 3,
+						"name": "Wolfgang Puck",
+						"air_date": "2016-06-15",
+						"runtime": null
+					},
+					{
+						"id": 1201062,
+						"episode_number": 4,
+						"name": "A MasterChef Wedding",
+						"air_date": "2016-06-22",
+						"runtime": null
+					},
+					{
+						"id": 1202526,
+						"episode_number": 5,
+						"name": "A Mexican Mystery",
+						"air_date": "2016-06-29",
+						"runtime": null
+					},
+					{
+						"id": 1203682,
+						"episode_number": 6,
+						"name": "Gordon Ramsay Masterclass",
+						"air_date": "2016-07-06",
+						"runtime": null
+					},
+					{
+						"id": 1211687,
+						"episode_number": 7,
+						"name": "Vets, Jets, and Home Cooks",
+						"air_date": "2016-07-13",
+						"runtime": null
+					},
+					{
+						"id": 1207584,
+						"episode_number": 8,
+						"name": "The Good, the Bad and the Offal",
+						"air_date": "2016-07-20",
+						"runtime": null
+					},
+					{
+						"id": 1209842,
+						"episode_number": 9,
+						"name": "A Piece of Cake",
+						"air_date": "2016-07-27",
+						"runtime": null
+					},
+					{
+						"id": 1211690,
+						"episode_number": 10,
+						"name": "The Weakest Links",
+						"air_date": "2016-08-03",
+						"runtime": null
+					},
+					{
+						"id": 1211691,
+						"episode_number": 11,
+						"name": "Sweet Surprise",
+						"air_date": "2016-08-03",
+						"runtime": null
+					},
+					{
+						"id": 1216968,
+						"episode_number": 12,
+						"name": "5 Star Food",
+						"air_date": "2016-08-24",
+						"runtime": null
+					},
+					{
+						"id": 1216969,
+						"episode_number": 13,
+						"name": "Hot Potato",
+						"air_date": "2016-08-24",
+						"runtime": null
+					},
+					{
+						"id": 1217346,
+						"episode_number": 14,
+						"name": "Tag Team",
+						"air_date": "2016-08-31",
+						"runtime": null
+					},
+					{
+						"id": 1217350,
+						"episode_number": 15,
+						"name": "Pop-Up Restaurant",
+						"air_date": "2016-08-31",
+						"runtime": null
+					},
+					{
+						"id": 1217349,
+						"episode_number": 16,
+						"name": "Family Drama",
+						"air_date": "2016-09-07",
+						"runtime": null
+					},
+					{
+						"id": 1217351,
+						"episode_number": 17,
+						"name": "Critics Choice",
+						"air_date": "2016-09-07",
+						"runtime": null
+					},
+					{
+						"id": 1217352,
+						"episode_number": 18,
+						"name": "The Finale (1)",
+						"air_date": "2016-09-13",
+						"runtime": null
+					},
+					{
+						"id": 1223325,
+						"episode_number": 19,
+						"name": "The Finale (2)",
+						"air_date": "2016-09-14",
+						"runtime": null
+					}
+				]
+			},
+			"40290/8": {
+				"episodes": [
+					{
+						"id": 1323127,
+						"episode_number": 1,
+						"name": "Battle for a White Apron, Pt. 1",
+						"air_date": "2017-05-31",
+						"runtime": null
+					},
+					{
+						"id": 1325620,
+						"episode_number": 2,
+						"name": "Battle for a White Apron, Pt. 2",
+						"air_date": "2017-06-07",
+						"runtime": null
+					},
+					{
+						"id": 1328753,
+						"episode_number": 3,
+						"name": "America's Grocery Bag",
+						"air_date": "2017-06-14",
+						"runtime": null
+					},
+					{
+						"id": 1328754,
+						"episode_number": 4,
+						"name": "Feeding the Lifeguards",
+						"air_date": "2017-06-21",
+						"runtime": null
+					},
+					{
+						"id": 1328755,
+						"episode_number": 5,
+						"name": "Shell-Shocked & Scrambled",
+						"air_date": "2017-06-28",
+						"runtime": null
+					},
+					{
+						"id": 1337364,
+						"episode_number": 6,
+						"name": "Silenced by the Lambs",
+						"air_date": "2017-07-12",
+						"runtime": null
+					},
+					{
+						"id": 1339095,
+						"episode_number": 7,
+						"name": "Breakfast, Lunch & Winner",
+						"air_date": "2017-07-19",
+						"runtime": null
+					},
+					{
+						"id": 1341394,
+						"episode_number": 8,
+						"name": "Whole-y Cow!",
+						"air_date": "2017-07-26",
+						"runtime": null
+					},
+					{
+						"id": 1343984,
+						"episode_number": 9,
+						"name": "Holy Cannoli",
+						"air_date": "2017-08-02",
+						"runtime": null
+					},
+					{
+						"id": 1343985,
+						"episode_number": 10,
+						"name": "The MasterChef Returns",
+						"air_date": "2017-08-09",
+						"runtime": null
+					},
+					{
+						"id": 1343986,
+						"episode_number": 11,
+						"name": "Vegas Deluxe & Oyster Shucks",
+						"air_date": "2017-08-16",
+						"runtime": null
+					},
+					{
+						"id": 1354707,
+						"episode_number": 12,
+						"name": "In a Pinch",
+						"air_date": "2017-08-23",
+						"runtime": null
+					},
+					{
+						"id": 1354708,
+						"episode_number": 13,
+						"name": "Gordon’s Game of Chicken",
+						"air_date": "2017-08-23",
+						"runtime": null
+					},
+					{
+						"id": 1358448,
+						"episode_number": 14,
+						"name": "A Mexican Tag Team Challenge",
+						"air_date": "2017-08-30",
+						"runtime": null
+					},
+					{
+						"id": 1358474,
+						"episode_number": 15,
+						"name": "The Great Outdoors",
+						"air_date": "2017-08-30",
+						"runtime": null
+					},
+					{
+						"id": 1360788,
+						"episode_number": 16,
+						"name": "Chopsticks & Pasta",
+						"air_date": "2017-09-06",
+						"runtime": null
+					},
+					{
+						"id": 1360789,
+						"episode_number": 17,
+						"name": "Pop-Up Restaurant",
+						"air_date": "2017-09-06",
+						"runtime": null
+					},
+					{
+						"id": 1360790,
+						"episode_number": 18,
+						"name": "Something Fishy",
+						"air_date": "2017-09-13",
+						"runtime": null
+					},
+					{
+						"id": 1360791,
+						"episode_number": 19,
+						"name": "The Semi-Finals",
+						"air_date": "2017-09-13",
+						"runtime": null
+					},
+					{
+						"id": 1360792,
+						"episode_number": 20,
+						"name": "The Finale (1)",
+						"air_date": "2017-09-20",
+						"runtime": null
+					},
+					{
+						"id": 1360793,
+						"episode_number": 21,
+						"name": "The Finale (2)",
+						"air_date": "2017-09-20",
+						"runtime": null
+					}
+				]
+			},
+			"40290/9": {
+				"episodes": [
+					{
+						"id": 1498764,
+						"episode_number": 1,
+						"name": "The Judges Do Battle (1)",
+						"air_date": "2018-05-30",
+						"runtime": null
+					},
+					{
+						"id": 1498765,
+						"episode_number": 2,
+						"name": "The Judges Do Battle (2)",
+						"air_date": "2018-05-30",
+						"runtime": 60
+					},
+					{
+						"id": 1501711,
+						"episode_number": 3,
+						"name": "The Judges Do Battle (3)",
+						"air_date": "2018-06-06",
+						"runtime": null
+					},
+					{
+						"id": 1503892,
+						"episode_number": 4,
+						"name": "Home State Heroes",
+						"air_date": "2018-06-06",
+						"runtime": 60
+					},
+					{
+						"id": 1506041,
+						"episode_number": 5,
+						"name": "Gordon Ramsay Masterclass",
+						"air_date": "2018-06-13",
+						"runtime": null
+					},
+					{
+						"id": 1509461,
+						"episode_number": 6,
+						"name": "Trouble Brewing",
+						"air_date": "2018-06-20",
+						"runtime": null
+					},
+					{
+						"id": 1512424,
+						"episode_number": 7,
+						"name": "World Cup Dishes",
+						"air_date": "2018-06-27",
+						"runtime": null
+					},
+					{
+						"id": 1518924,
+						"episode_number": 8,
+						"name": "A Gordon Ramsay Wedding",
+						"air_date": "2018-07-11",
+						"runtime": null
+					},
+					{
+						"id": 1525915,
+						"episode_number": 9,
+						"name": "The Big Not Easy",
+						"air_date": "2018-07-18",
+						"runtime": null
+					},
+					{
+						"id": 1530771,
+						"episode_number": 10,
+						"name": "Rise or Fall",
+						"air_date": "2018-07-25",
+						"runtime": null
+					},
+					{
+						"id": 1535321,
+						"episode_number": 11,
+						"name": "The Kids Are Alright",
+						"air_date": "2018-08-01",
+						"runtime": null
+					},
+					{
+						"id": 1543869,
+						"episode_number": 12,
+						"name": "Frying Tonight; Just for the Halibut Part 1",
+						"air_date": "2018-08-08",
+						"runtime": null
+					},
+					{
+						"id": 1550417,
+						"episode_number": 13,
+						"name": "Just for the Halibut",
+						"air_date": "2018-08-15",
+						"runtime": null
+					},
+					{
+						"id": 1557160,
+						"episode_number": 14,
+						"name": "Sky's the Limit",
+						"air_date": "2018-08-22",
+						"runtime": null
+					},
+					{
+						"id": 1557161,
+						"episode_number": 15,
+						"name": "Tag Team",
+						"air_date": "2018-08-22",
+						"runtime": null
+					},
+					{
+						"id": 1560644,
+						"episode_number": 16,
+						"name": "American Heroes",
+						"air_date": "2018-08-29",
+						"runtime": null
+					},
+					{
+						"id": 1560645,
+						"episode_number": 17,
+						"name": "Waste Not Want Not",
+						"air_date": "2018-08-29",
+						"runtime": null
+					},
+					{
+						"id": 1564420,
+						"episode_number": 18,
+						"name": "Restaurant Takeover",
+						"air_date": "2018-09-05",
+						"runtime": null
+					},
+					{
+						"id": 1564421,
+						"episode_number": 19,
+						"name": "Cooking With Heart",
+						"air_date": "2018-09-05",
+						"runtime": null
+					},
+					{
+						"id": 1570052,
+						"episode_number": 20,
+						"name": "Battle of the Beef",
+						"air_date": "2018-09-12",
+						"runtime": null
+					},
+					{
+						"id": 1570053,
+						"episode_number": 21,
+						"name": "The Semi Final",
+						"air_date": "2018-09-12",
+						"runtime": null
+					},
+					{
+						"id": 1574910,
+						"episode_number": 22,
+						"name": "The Finale (1)",
+						"air_date": "2018-09-19",
+						"runtime": null
+					},
+					{
+						"id": 1574911,
+						"episode_number": 23,
+						"name": "The Finale (2)",
+						"air_date": "2018-09-19",
+						"runtime": null
+					}
+				]
+			},
+			"40290/10": {
+				"episodes": [
+					{
+						"id": 1800938,
+						"episode_number": 1,
+						"name": "The Epic 10th Season Auditions - Pt. 1",
+						"air_date": "2019-05-29",
+						"runtime": 60
+					},
+					{
+						"id": 1809174,
+						"episode_number": 2,
+						"name": "Auditions - Pt. 2 / The Battle Round",
+						"air_date": "2019-06-05",
+						"runtime": 60
+					},
+					{
+						"id": 1816252,
+						"episode_number": 3,
+						"name": "Gordon's Mystery Box",
+						"air_date": "2019-06-12",
+						"runtime": 60
+					},
+					{
+						"id": 1818798,
+						"episode_number": 4,
+						"name": "10th Season Pool Party!",
+						"air_date": "2019-06-19",
+						"runtime": 60
+					},
+					{
+						"id": 1818799,
+						"episode_number": 5,
+						"name": "The Blind Chicken Show",
+						"air_date": "2019-06-20",
+						"runtime": 60
+					},
+					{
+						"id": 1818800,
+						"episode_number": 6,
+						"name": "Hot & Spicy",
+						"air_date": "2019-06-26",
+						"runtime": 60
+					},
+					{
+						"id": 1818801,
+						"episode_number": 7,
+						"name": "Gordon Takes on a Tarte",
+						"air_date": "2019-06-27",
+						"runtime": 60
+					},
+					{
+						"id": 1827001,
+						"episode_number": 8,
+						"name": "Joe Takes a Risk",
+						"air_date": "2019-07-10",
+						"runtime": 60
+					},
+					{
+						"id": 1827002,
+						"episode_number": 9,
+						"name": "Tag Team Tears & Tantrums",
+						"air_date": "2019-07-11",
+						"runtime": null
+					},
+					{
+						"id": 1838185,
+						"episode_number": 10,
+						"name": "Gerron's Wedding",
+						"air_date": "2019-07-17",
+						"runtime": 60
+					},
+					{
+						"id": 1838186,
+						"episode_number": 11,
+						"name": "Backyard BBQ",
+						"air_date": "2019-07-18",
+						"runtime": null
+					},
+					{
+						"id": 1842538,
+						"episode_number": 12,
+						"name": "King of The Crabs",
+						"air_date": "2019-07-24",
+						"runtime": 60
+					},
+					{
+						"id": 1842539,
+						"episode_number": 13,
+						"name": "Someone's Toast",
+						"air_date": "2019-07-25",
+						"runtime": 60
+					},
+					{
+						"id": 1848906,
+						"episode_number": 14,
+						"name": "Let Them Eat Cake",
+						"air_date": "2019-07-31",
+						"runtime": 60
+					},
+					{
+						"id": 1848907,
+						"episode_number": 15,
+						"name": "Small Dessert, Big Problems",
+						"air_date": "2019-08-01",
+						"runtime": 60
+					},
+					{
+						"id": 1855715,
+						"episode_number": 16,
+						"name": "NASCAR Finish Line Feed",
+						"air_date": "2019-08-07",
+						"runtime": 60
+					},
+					{
+						"id": 1861742,
+						"episode_number": 17,
+						"name": "Box in a Box in a Box",
+						"air_date": "2019-08-08",
+						"runtime": 60
+					},
+					{
+						"id": 1861743,
+						"episode_number": 18,
+						"name": "Mind Blowing Food",
+						"air_date": "2019-08-14",
+						"runtime": 60
+					},
+					{
+						"id": 1861744,
+						"episode_number": 19,
+						"name": "Pigging Out",
+						"air_date": "2019-08-15",
+						"runtime": 60
+					},
+					{
+						"id": 1869088,
+						"episode_number": 20,
+						"name": "One Pan Wonder",
+						"air_date": "2019-08-21",
+						"runtime": 60
+					},
+					{
+						"id": 1878047,
+						"episode_number": 21,
+						"name": "Family Reunion",
+						"air_date": "2019-08-28",
+						"runtime": 60
+					},
+					{
+						"id": 1890182,
+						"episode_number": 22,
+						"name": "London Calling (1)",
+						"air_date": "2019-09-04",
+						"runtime": 60
+					},
+					{
+						"id": 1901760,
+						"episode_number": 23,
+						"name": "London Calling (2)",
+						"air_date": "2019-09-11",
+						"runtime": 60
+					},
+					{
+						"id": 1906571,
+						"episode_number": 24,
+						"name": "The Finale (1)",
+						"air_date": "2019-09-18",
+						"runtime": 60
+					},
+					{
+						"id": 1906572,
+						"episode_number": 25,
+						"name": "The Finale (2)",
+						"air_date": "2019-09-18",
+						"runtime": 60
+					}
+				]
+			},
+			"40290/11": {
+				"episodes": [
+					{
+						"id": 2886667,
+						"episode_number": 1,
+						"name": "Emeril Lagasse: Auditions Round 1",
+						"air_date": "2021-06-02",
+						"runtime": 42
+					},
+					{
+						"id": 2886669,
+						"episode_number": 2,
+						"name": "Curtis Stone: Auditions Round 2",
+						"air_date": "2021-06-09",
+						"runtime": 42
+					},
+					{
+						"id": 2886670,
+						"episode_number": 3,
+						"name": "Paula Deen: Auditions Round 3",
+						"air_date": "2021-06-16",
+						"runtime": 42
+					},
+					{
+						"id": 2886671,
+						"episode_number": 4,
+						"name": "Chef Morimoto: Monkfish Challenge",
+						"air_date": "2021-06-23",
+						"runtime": 42
+					},
+					{
+						"id": 2886672,
+						"episode_number": 5,
+						"name": "Sherry Yard: Dessert Challenge",
+						"air_date": "2021-06-30",
+						"runtime": 42
+					},
+					{
+						"id": 3042059,
+						"episode_number": 6,
+						"name": "Michael Mina: Meat Roulette",
+						"air_date": "2021-07-07",
+						"runtime": 42
+					},
+					{
+						"id": 3063581,
+						"episode_number": 7,
+						"name": "Nancy Silverton: Pasta Challenge",
+						"air_date": "2021-07-14",
+						"runtime": 42
+					},
+					{
+						"id": 3063582,
+						"episode_number": 8,
+						"name": "Jonathan Waxman: California Mystery Box",
+						"air_date": "2021-07-21",
+						"runtime": 42
+					},
+					{
+						"id": 3098010,
+						"episode_number": 9,
+						"name": "Roy Choi: Elevated Street Food",
+						"air_date": "2021-08-11",
+						"runtime": 42
+					},
+					{
+						"id": 3098011,
+						"episode_number": 10,
+						"name": "Cook for Your Legend",
+						"air_date": "2021-08-18",
+						"runtime": 42
+					},
+					{
+						"id": 3098012,
+						"episode_number": 11,
+						"name": "Dominique Crenn: The Wall",
+						"air_date": "2021-08-25",
+						"runtime": 42
+					},
+					{
+						"id": 3141486,
+						"episode_number": 12,
+						"name": "Niki Nakayama: Kaiseki",
+						"air_date": "2021-08-25",
+						"runtime": 42
+					},
+					{
+						"id": 3141488,
+						"episode_number": 13,
+						"name": "Legends Dinner",
+						"air_date": "2021-09-01",
+						"runtime": 42
+					},
+					{
+						"id": 3141489,
+						"episode_number": 14,
+						"name": "Ludo Lefebvre: Timed Out Mystery Box",
+						"air_date": "2021-09-01",
+						"runtime": 42
+					},
+					{
+						"id": 3178346,
+						"episode_number": 15,
+						"name": "Semi-Final - 3 Chef Showdown (1)",
+						"air_date": "2021-09-08",
+						"runtime": 42
+					},
+					{
+						"id": 3178347,
+						"episode_number": 16,
+						"name": "Semi-Final: 3 Chef Showdown (2)",
+						"air_date": "2021-09-08",
+						"runtime": 42
+					},
+					{
+						"id": 3178353,
+						"episode_number": 17,
+						"name": "Finale: Curtis Stone (1)",
+						"air_date": "2021-09-15",
+						"runtime": 42
+					},
+					{
+						"id": 3178362,
+						"episode_number": 18,
+						"name": "Finale: Michael Cimarusti (2)",
+						"air_date": "2021-09-15",
+						"runtime": 42
+					}
+				]
+			},
+			"40290/12": {
+				"episodes": [
+					{
+						"id": 3672469,
+						"episode_number": 1,
+						"name": "Audition Battles (1)",
+						"air_date": "2022-05-25",
+						"runtime": null
+					},
+					{
+						"id": 3737500,
+						"episode_number": 2,
+						"name": "Audition Battles (2)",
+						"air_date": "2022-06-01",
+						"runtime": null
+					},
+					{
+						"id": 3745161,
+						"episode_number": 3,
+						"name": "Audition Battles (3)",
+						"air_date": "2022-06-08",
+						"runtime": null
+					},
+					{
+						"id": 3763284,
+						"episode_number": 4,
+						"name": "Dish That Sent You Home",
+						"air_date": "2022-06-15",
+						"runtime": null
+					},
+					{
+						"id": 3784961,
+						"episode_number": 5,
+						"name": "Winners Mystery Box - Spirit of Vegas",
+						"air_date": "2022-06-22",
+						"runtime": null
+					},
+					{
+						"id": 3789615,
+						"episode_number": 6,
+						"name": "Feeding the U.S. Coast Guard",
+						"air_date": "2022-06-29",
+						"runtime": null
+					},
+					{
+						"id": 3817072,
+						"episode_number": 7,
+						"name": "Gordon Ramsay Loves Vegans!",
+						"air_date": "2022-07-13",
+						"runtime": null
+					},
+					{
+						"id": 3830390,
+						"episode_number": 8,
+						"name": "Southern Fusion with Guest Chef Tiffany Derry",
+						"air_date": "2022-07-20",
+						"runtime": null
+					},
+					{
+						"id": 3839761,
+						"episode_number": 9,
+						"name": "Bake to Win",
+						"air_date": "2022-07-27",
+						"runtime": null
+					},
+					{
+						"id": 3848510,
+						"episode_number": 10,
+						"name": "Cooking for Horse Town U.S.A.",
+						"air_date": "2022-08-03",
+						"runtime": null
+					},
+					{
+						"id": 3872060,
+						"episode_number": 11,
+						"name": "Winners Mystery Box - Christine Ha",
+						"air_date": "2022-08-10",
+						"runtime": null
+					},
+					{
+						"id": 3872061,
+						"episode_number": 12,
+						"name": "Tag Team",
+						"air_date": "2022-08-17",
+						"runtime": null
+					},
+					{
+						"id": 3872062,
+						"episode_number": 13,
+						"name": "GrubHub Challenge",
+						"air_date": "2022-08-17",
+						"runtime": null
+					},
+					{
+						"id": 3872064,
+						"episode_number": 14,
+						"name": "Gas Station Gourmet",
+						"air_date": "2022-08-24",
+						"runtime": null
+					},
+					{
+						"id": 3872065,
+						"episode_number": 15,
+						"name": "Winners Mystery Box - Gerron Hurt",
+						"air_date": "2022-08-24",
+						"runtime": null
+					},
+					{
+						"id": 3907260,
+						"episode_number": 16,
+						"name": "The Wall",
+						"air_date": "2022-08-31",
+						"runtime": null
+					},
+					{
+						"id": 3907261,
+						"episode_number": 17,
+						"name": "Restaurant Takeover - Spago",
+						"air_date": "2022-08-31",
+						"runtime": null
+					},
+					{
+						"id": 3917343,
+						"episode_number": 18,
+						"name": "Semi Finals",
+						"air_date": "2022-09-07",
+						"runtime": null
+					},
+					{
+						"id": 3917359,
+						"episode_number": 19,
+						"name": "Finale - Special Guest Graham Elliot (1)",
+						"air_date": "2022-09-07",
+						"runtime": null
+					},
+					{
+						"id": 3932031,
+						"episode_number": 20,
+						"name": "Finale - Special Guest Christina Tosi (2)",
+						"air_date": "2022-09-14",
+						"runtime": null
+					}
+				]
+			},
+			"40290/13": {
+				"episodes": [
+					{
+						"id": 4423353,
+						"episode_number": 1,
+						"name": "Regional Auditions - The Northeast",
+						"air_date": "2023-05-24",
+						"runtime": 45
+					},
+					{
+						"id": 4477377,
+						"episode_number": 2,
+						"name": "Regional Auditions - The Midwest",
+						"air_date": "2023-05-31",
+						"runtime": 45
+					},
+					{
+						"id": 4477378,
+						"episode_number": 3,
+						"name": "Regional Auditions - The West",
+						"air_date": "2023-06-07",
+						"runtime": 45
+					},
+					{
+						"id": 4499214,
+						"episode_number": 4,
+						"name": "Regional Auditions - The South",
+						"air_date": "2023-06-14",
+						"runtime": 45
+					},
+					{
+						"id": 4524183,
+						"episode_number": 5,
+						"name": "State Fair Food",
+						"air_date": "2023-06-21",
+						"runtime": 45
+					},
+					{
+						"id": 4544854,
+						"episode_number": 6,
+						"name": "Apple Mystery Box",
+						"air_date": "2023-07-12",
+						"runtime": 45
+					},
+					{
+						"id": 4544855,
+						"episode_number": 7,
+						"name": "Trial By Fire: Field Challenge",
+						"air_date": "2023-07-19",
+						"runtime": 45
+					},
+					{
+						"id": 4544857,
+						"episode_number": 8,
+						"name": "Birds of a Feather Mystery Box",
+						"air_date": "2023-08-02",
+						"runtime": 45
+					},
+					{
+						"id": 4544858,
+						"episode_number": 9,
+						"name": "United Cakes Of America",
+						"air_date": "2023-08-09",
+						"runtime": 45
+					},
+					{
+						"id": 4544859,
+						"episode_number": 10,
+						"name": "Dodgers Stadium Field Challenge",
+						"air_date": "2023-08-16",
+						"runtime": 45
+					},
+					{
+						"id": 4653957,
+						"episode_number": 11,
+						"name": "Military Rations Mystery Box",
+						"air_date": "2023-08-23",
+						"runtime": 45
+					},
+					{
+						"id": 4676395,
+						"episode_number": 12,
+						"name": "Tag Team",
+						"air_date": "2023-08-23",
+						"runtime": 45
+					},
+					{
+						"id": 4676425,
+						"episode_number": 13,
+						"name": "Fish Out of Water Mystery Box",
+						"air_date": "2023-08-30",
+						"runtime": 45
+					},
+					{
+						"id": 4676436,
+						"episode_number": 14,
+						"name": "Kelsey's Stadium Food",
+						"air_date": "2023-08-30",
+						"runtime": 45
+					},
+					{
+						"id": 4682331,
+						"episode_number": 15,
+						"name": "Patio Grilling Challenge",
+						"air_date": "2023-09-06",
+						"runtime": 45
+					},
+					{
+						"id": 4682332,
+						"episode_number": 16,
+						"name": "The Wall",
+						"air_date": "2023-09-06",
+						"runtime": 45
+					},
+					{
+						"id": 4706977,
+						"episode_number": 17,
+						"name": "Restaurant Takeover Hell's Kitchen",
+						"air_date": "2023-09-13",
+						"runtime": 45
+					},
+					{
+						"id": 4706981,
+						"episode_number": 18,
+						"name": "Semi-Finals: Pasta & Keeping Up with Gordon",
+						"air_date": "2023-09-13",
+						"runtime": 45
+					},
+					{
+						"id": 4729458,
+						"episode_number": 19,
+						"name": "Finale (1)",
+						"air_date": "2023-09-20",
+						"runtime": null
+					},
+					{
+						"id": 4729459,
+						"episode_number": 20,
+						"name": "Finale (2)",
+						"air_date": "2023-09-20",
+						"runtime": null
+					}
+				]
+			},
+			"40290/14": {
+				"episodes": [
+					{
+						"id": 5290770,
+						"episode_number": 1,
+						"name": "Millennials Auditions",
+						"air_date": "2024-05-29",
+						"runtime": 43
+					},
+					{
+						"id": 5372908,
+						"episode_number": 2,
+						"name": "Baby Boomer Auditions",
+						"air_date": "2024-06-05",
+						"runtime": 43
+					},
+					{
+						"id": 5380695,
+						"episode_number": 3,
+						"name": "Gen Z Auditions",
+						"air_date": "2024-06-12",
+						"runtime": 43
+					},
+					{
+						"id": 5380696,
+						"episode_number": 4,
+						"name": "Gen X Auditions",
+						"air_date": "2024-06-19",
+						"runtime": 43
+					},
+					{
+						"id": 5380697,
+						"episode_number": 5,
+						"name": "Back to the Future -- Mystery Box",
+						"air_date": "2024-06-26",
+						"runtime": 43
+					},
+					{
+						"id": 5380698,
+						"episode_number": 6,
+						"name": "Age Is Just a Number",
+						"air_date": "2024-07-10",
+						"runtime": 43
+					},
+					{
+						"id": 5467063,
+						"episode_number": 7,
+						"name": "LAFC Field Challenge",
+						"air_date": "2024-07-17",
+						"runtime": 43
+					},
+					{
+						"id": 5499134,
+						"episode_number": 8,
+						"name": "Birthday Bakes",
+						"air_date": "2024-08-14",
+						"runtime": 43
+					},
+					{
+						"id": 5509907,
+						"episode_number": 9,
+						"name": "Memory Lane: Mystery Box",
+						"air_date": "2024-08-14",
+						"runtime": 43
+					},
+					{
+						"id": 5514025,
+						"episode_number": 10,
+						"name": "Beer Necessities",
+						"air_date": "2024-08-21",
+						"runtime": 43
+					},
+					{
+						"id": 5514026,
+						"episode_number": 11,
+						"name": "Quarry Field Challenge",
+						"air_date": "2024-08-21",
+						"runtime": 43
+					},
+					{
+						"id": 5536601,
+						"episode_number": 12,
+						"name": "Tag Team",
+						"air_date": "2024-08-28",
+						"runtime": 43
+					},
+					{
+						"id": 5536605,
+						"episode_number": 13,
+						"name": "Storm's a Brewin'",
+						"air_date": "2024-08-28",
+						"runtime": 43
+					},
+					{
+						"id": 5563515,
+						"episode_number": 14,
+						"name": "Feel The Burn - Mystery Box",
+						"air_date": "2024-09-04",
+						"runtime": 43
+					},
+					{
+						"id": 5563521,
+						"episode_number": 15,
+						"name": "The Wall",
+						"air_date": "2024-09-04",
+						"runtime": 43
+					},
+					{
+						"id": 5563533,
+						"episode_number": 16,
+						"name": "Ramsay's Rooftop Restaurant Takeover",
+						"air_date": "2024-09-11",
+						"runtime": 43
+					},
+					{
+						"id": 5563540,
+						"episode_number": 17,
+						"name": "Semi Final",
+						"air_date": "2024-09-11",
+						"runtime": 43
+					},
+					{
+						"id": 5596206,
+						"episode_number": 18,
+						"name": "Finale: Part One",
+						"air_date": "2024-09-18",
+						"runtime": 43
+					},
+					{
+						"id": 5596226,
+						"episode_number": 19,
+						"name": "Finale: Part Two",
+						"air_date": "2024-09-18",
+						"runtime": 46
+					}
+				]
+			},
+			"40290/15": {
+				"episodes": [
+					{
+						"id": 6170160,
+						"episode_number": 1,
+						"name": "The Audition Battles",
+						"air_date": "2025-05-21",
+						"runtime": 42
+					},
+					{
+						"id": 6253799,
+						"episode_number": 2,
+						"name": "Audition Battles Continue",
+						"air_date": "2025-05-28",
+						"runtime": 42
+					},
+					{
+						"id": 6258143,
+						"episode_number": 3,
+						"name": "Second Chance Battles",
+						"air_date": "2025-06-04",
+						"runtime": 42
+					},
+					{
+						"id": 6258144,
+						"episode_number": 4,
+						"name": "Dinner Party Dish",
+						"air_date": "2025-06-11",
+						"runtime": 42
+					},
+					{
+						"id": 6258145,
+						"episode_number": 5,
+						"name": "Mister-y & Mrs Box",
+						"air_date": "2025-06-18",
+						"runtime": 42
+					},
+					{
+						"id": 6258146,
+						"episode_number": 6,
+						"name": "Pier Pressure",
+						"air_date": "2025-06-25",
+						"runtime": 42
+					},
+					{
+						"id": 6338371,
+						"episode_number": 7,
+						"name": "Mystery Box",
+						"air_date": "2025-07-09",
+						"runtime": 42
+					},
+					{
+						"id": 6350451,
+						"episode_number": 8,
+						"name": "Recipe Telephone",
+						"air_date": "2025-07-16",
+						"runtime": 42
+					},
+					{
+						"id": 6350454,
+						"episode_number": 9,
+						"name": "Train to Table",
+						"air_date": "2025-07-23",
+						"runtime": 42
+					},
+					{
+						"id": 6350459,
+						"episode_number": 10,
+						"name": "The Great Ingredient Bid Off",
+						"air_date": "2025-07-30",
+						"runtime": 42
+					},
+					{
+						"id": 6415404,
+						"episode_number": 11,
+						"name": "Macaron Mayhem",
+						"air_date": "2025-08-06",
+						"runtime": 42
+					},
+					{
+						"id": 6418634,
+						"episode_number": 12,
+						"name": "Backyard BBQ",
+						"air_date": "2025-08-13",
+						"runtime": 42
+					},
+					{
+						"id": 6418643,
+						"episode_number": 13,
+						"name": "Divide & Conquer",
+						"air_date": "2025-08-20",
+						"runtime": 42
+					},
+					{
+						"id": 6418653,
+						"episode_number": 14,
+						"name": "The Wall",
+						"air_date": "2025-08-27",
+						"runtime": 42
+					},
+					{
+						"id": 6496903,
+						"episode_number": 15,
+						"name": "Keeping Up With Gordon - Tag Team Style! ",
+						"air_date": "2025-09-03",
+						"runtime": 42
+					},
+					{
+						"id": 6496907,
+						"episode_number": 16,
+						"name": "Road To The Finale",
+						"air_date": "2025-09-10",
+						"runtime": 42
+					},
+					{
+						"id": 6496911,
+						"episode_number": 17,
+						"name": "Grand Finale Part I",
+						"air_date": "2025-09-17",
+						"runtime": 42
+					},
+					{
+						"id": 6496913,
+						"episode_number": 18,
+						"name": "Grand Finale Part II",
+						"air_date": "2025-09-17",
+						"runtime": 42
+					}
+				]
+			},
+			"40290/16": {
+				"episodes": [
+					{
+						"id": 7091552,
+						"episode_number": 1,
+						"name": "Auditions Day 1 (Europe)",
+						"air_date": "2026-04-15",
+						"runtime": 42
+					},
+					{
+						"id": 7153881,
+						"episode_number": 2,
+						"name": "Auditions Day 2 (Asia-Pacific)",
+						"air_date": "2026-04-22",
+						"runtime": 42
+					},
+					{
+						"id": 7193678,
+						"episode_number": 3,
+						"name": "Auditions Day 3: Africa",
+						"air_date": "2026-04-29",
+						"runtime": 42
+					},
+					{
+						"id": 7193681,
+						"episode_number": 4,
+						"name": "Auditions Day 4: Americas",
+						"air_date": "2026-05-06",
+						"runtime": 42
+					},
+					{
+						"id": 7244322,
+						"episode_number": 5,
+						"name": "Game Day Gourmet",
+						"air_date": "2026-05-13",
+						"runtime": 41
+					},
+					{
+						"id": 7244324,
+						"episode_number": 6,
+						"name": "Eggs Benedict",
+						"air_date": "2026-05-20",
+						"runtime": 42
+					},
+					{
+						"id": 7306073,
+						"episode_number": 7,
+						"name": "Team Pitch to Plate",
+						"air_date": "2026-05-27",
+						"runtime": 42
+					},
+					{
+						"id": 7306075,
+						"episode_number": 8,
+						"name": "World Cup Cookoff",
+						"air_date": "2026-06-03",
+						"runtime": 42
+					},
+					{
+						"id": 7371732,
+						"episode_number": 9,
+						"name": "Bittersweet Mystery Box",
+						"air_date": "2026-07-15",
+						"runtime": 41
+					},
+					{
+						"id": 7514766,
+						"episode_number": 10,
+						"name": "Wheel of Fusion",
+						"air_date": "2026-07-22",
+						"runtime": 41
+					},
+					{
+						"id": 7514767,
+						"episode_number": 11,
+						"name": "Royal Wedding",
+						"air_date": "2026-07-29",
+						"runtime": 42
+					},
+					{
+						"id": 7572971,
+						"episode_number": 12,
+						"name": "Global Feed",
+						"air_date": "2026-08-05",
+						"runtime": 42
+					},
+					{
+						"id": 7572972,
+						"episode_number": 13,
+						"name": "Tag Team",
+						"air_date": "2026-08-12",
+						"runtime": 42
+					},
+					{
+						"id": 7616827,
+						"episode_number": 14,
+						"name": "The Wall",
+						"air_date": "2026-08-19",
+						"runtime": 42
+					},
+					{
+						"id": 7671098,
+						"episode_number": 15,
+						"name": "Restaurant Takeover",
+						"air_date": "2026-08-26",
+						"runtime": 42
+					},
+					{
+						"id": 7709022,
+						"episode_number": 16,
+						"name": "Keeping Up with Gordon and Tiffany",
+						"air_date": "2026-09-02",
+						"runtime": 42
+					},
+					{
+						"id": 7760179,
+						"episode_number": 17,
+						"name": "Finale (1)",
+						"air_date": "2026-09-09",
+						"runtime": 42
+					},
+					{
+						"id": 7765758,
+						"episode_number": 18,
+						"name": "Finale (2)",
+						"air_date": "2026-09-16",
+						"runtime": 42
+					}
+				]
+			}
+		},
+		"episodeShow": {},
+		"seasonEpisodes": {}
+	},
+	"placed": [
+		[1, 1, null],
+		[1, 2, null],
+		[1, 3, null],
+		[1, 4, 1],
+		[1, 4, 2],
+		[1, 5, 1],
+		[1, 5, 2],
+		[1, 6, 1],
+		[1, 6, 2],
+		[1, 7, 1],
+		[1, 7, 2],
+		[1, 8, 1],
+		[1, 8, 2]
+	],
+	"request": {
+		"name": "MasterChef.US.S01.1080p.HULU.WEBRip.AAC2.0.x264-QOQ[rartv]",
+		"hash": null,
+		"imdbId": "tt1694423",
+		"files": [
+			{
+				"path": "MasterChef.US.S01E01.Auditions.Part.1.1080p.Hulu.WEB-DL.AAC2.0.H.264-QOQ.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MasterChef.US.S01E02.Auditions.Part.2.1080p.Hulu.WEB-DL.AAC2.0.H.264-QOQ.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MasterChef.US.S01E03.Top.14.Revealed.1080p.Hulu.WEB-DL.AAC2.0.H.264-QOQ.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MasterChef.US.S01E04.Top.14.Compete.Part.1.1080p.Hulu.WEB-DL.AAC2.0.H.264-QOQ.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MasterChef.US.S01E05.Top.14.Compete.Part.2.1080p.Hulu.WEB-DL.AAC2.0.H.264-QOQ.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MasterChef.US.S01E06.Top.11.Compete.Part.1.1080p.Hulu.WEB-DL.AAC2.0.H.264-QOQ.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MasterChef.US.S01E07.Top.11.Compete.Part.2.1080p.Hulu.WEB-DL.AAC2.0.H.264-QOQ.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MasterChef.US.S01E08.Top.9.Compete.Part.1.1080p.Hulu.WEB-DL.AAC2.0.H.264-QOQ.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MasterChef.US.S01E09.Top.9.Compete.Part.2.1080p.Hulu.WEB-DL.AAC2.0.H.264-QOQ.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MasterChef.US.S01E10.Top.6.Compete.Part.1.1080p.Hulu.WEB-DL.AAC2.0.H.264-QOQ.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MasterChef.US.S01E11.Top.6.Compete.Part.2.1080p.Hulu.WEB-DL.AAC2.0.H.264-QOQ.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MasterChef.US.S01E12.Winner.Revealed.Part.1.1080p.Hulu.WEB-DL.AAC2.0.H.264-QOQ.mkv",
+				"folder": ""
+			},
+			{
+				"path": "MasterChef.US.S01E13.Winner.Revealed.Part.2.1080p.Hulu.WEB-DL.AAC2.0.H.264-QOQ.mkv",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "production's PlacementMiss (a sponsor's zurg), 2026-12-04: the release's 13 videos as DMM lists them for its hash, with `parts` and `shows`"
+}

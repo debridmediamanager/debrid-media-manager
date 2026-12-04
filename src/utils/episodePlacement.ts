@@ -1852,6 +1852,23 @@ async function byName(
 				}))
 			)
 	);
+	// a title TMDB gives one episode, and the part of it a file holds: Star Wars Rebels'
+	// `S02E01.The.Siege.of.Lothal.Part2` is the second part of TMDB's S0E6 "The Siege of Lothal";
+	// never where the episode at the file's number is that title's sequel: Brooklyn Nine-Nine's
+	// `S03E05_Halloween Part III` is S3E5 "Halloween III", not the third part of S1E6 "Halloween"
+	const parted = /^(.*\S) (?:part|pt) ?(\d{1,2})$/.exec(title.whole);
+	const followed = at && ` ${words(at.name).join(' ')} `.includes(` ${parted?.[1]} `);
+	const partOf = <T extends { name: string }>(list: T[]) => {
+		const whole =
+			parted && !followed && numbers.end === null
+				? titled({ whole: parted[1], first: parted[1] }, list, [0, 2])
+				: null;
+		return whole && !PART.test(words(whole.name).join(' ')) ? whole : null;
+	};
+	// in the file's own season before another season's title: MasterChef's `S01E10.Top.6.Compete.Part.1`
+	// is the first part of S1E7 "Top 6 Compete", not S3E14 "Top 6 Compete, Pt. 1"
+	const ownPart = partOf(listed ?? []);
+	if (ownPart) return [season!, ownPart.episode, undefined, Number(parted![2])];
 	const anywhere = titled(title, others.flat());
 	if (anywhere) return [anywhere.season, anywhere.episode];
 	// or the run in another season, named by two of its segments at least: Mickey Mouse Works'
@@ -1896,16 +1913,9 @@ async function byName(
 	const shown =
 		own.length >= 6 && numbers.end === null ? all.filter((row) => key(row.name) === own) : [];
 	if (shown.length === 1) return [shown[0].season, shown[0].episode];
-	// a title TMDB gives one episode, and the part of it a file holds: Star Wars Rebels'
-	// `S02E01.The.Siege.of.Lothal.Part2` is the second part of TMDB's S0E6 "The Siege of Lothal"
-	const parted = /^(.*\S) (?:part|pt) ?(\d{1,2})$/.exec(title.whole);
-	const whole = parted && titled({ whole: parted[1], first: parted[1] }, all, [0, 2]);
-	// never where the episode at the file's number is that title's sequel: Brooklyn Nine-Nine's
-	// `S03E05_Halloween Part III` is S3E5 "Halloween III", not the third part of S1E6 "Halloween"
-	const followed = at && ` ${words(at.name).join(' ')} `.includes(` ${parted?.[1]} `);
-	return whole && !followed && numbers.end === null && !PART.test(words(whole.name).join(' '))
-		? [whole.season, whole.episode, undefined, Number(parted[2])]
-		: null;
+	// else in any season
+	const whole = partOf(all);
+	return whole ? [whole.season, whole.episode, undefined, Number(parted![2])] : null;
 }
 
 // What names a special as one beside its title: `- OVA - Water Slide`, `DC Comics Special II`.

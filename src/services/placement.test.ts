@@ -46,6 +46,7 @@ import office from '@/test/fixtures/placement/office-tvdb-order.json';
 import otherShows from '@/test/fixtures/placement/other-show-files.json';
 import partFigures from '@/test/fixtures/placement/part-figures.json';
 import partTitlesSpoken from '@/test/fixtures/placement/part-titles-spoken.json';
+import partsInOwnSeason from '@/test/fixtures/placement/parts-in-own-season.json';
 import qiNumberedSpecials from '@/test/fixtures/placement/qi-numbered-specials.json';
 import releaseTags from '@/test/fixtures/placement/release-tags.json';
 import cases from '@/test/fixtures/placement/releases.json';
@@ -446,6 +447,24 @@ describe("a part written in roman figures or run into its number (production's P
 		);
 		const file = releases[0].files.find((f) => f.path.includes(name))!;
 		expect([file.season, file.episode, file.part ?? null]).toEqual(expected);
+	});
+});
+
+describe("a season's parts of episodes later seasons title alike (MasterChef S01, production's PlacementMiss)", () => {
+	// TMDB lists season 1 as eight 86-minute episodes, the pack as 13 halves: `S01E05.Top.14.Compete.Part.2`
+	// is S1E4 "Top 14 Compete" though seasons 2-5 have one too, `S01E10.Top.6.Compete.Part.1` S1E7, not
+	// S3E14 "Top 6 Compete, Pt. 1"
+	it("places each part on its own season's episode", async () => {
+		const { releases } = await place(
+			[partsInOwnSeason.request as PlaceRequest],
+			Infinity,
+			recordedSources(partsInOwnSeason.answers),
+			async () => [null]
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', imdbId: 'tt1694423', tmdbId: 40290 });
+		expect(releases[0].files.map((f) => [f.season, f.episode, f.part ?? null])).toEqual(
+			partsInOwnSeason.placed
+		);
 	});
 });
 
