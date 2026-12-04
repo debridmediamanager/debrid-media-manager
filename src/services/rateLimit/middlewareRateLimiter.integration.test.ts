@@ -10,6 +10,7 @@ import {
 	getRateLimitConfig,
 	HybridRateLimiter,
 	RATE_LIMIT_CONFIGS,
+	rateLimitBucket,
 	RedisRateLimiter,
 } from './middlewareRateLimiter';
 
@@ -193,6 +194,26 @@ describe.skipIf(!dockerAvailable)('Redis Rate Limiter Integration Tests', () => 
 			// Verify it's using Redis by checking the key exists
 			const keys = await redis.keys('ratelimit:hybrid-user1:*');
 			expect(keys.length).toBe(1);
+
+			await limiter.disconnect();
+		});
+
+		// The path /api/newznab/usage takes: peek through the wrapper reads the
+		// Redis set check wrote, not an empty in-memory map beside it.
+		it('peeks at the same Redis counter check spends', async () => {
+			const limiter = new HybridRateLimiter(redisUrl);
+			await limiter.check('hybrid-peek', testConfig);
+			await limiter.check('hybrid-peek', testConfig);
+
+			// Another swarm replica's grab, written straight to Redis: only a peek
+			// that reads Redis can see it.
+			const key = `ratelimit:hybrid-peek:${rateLimitBucket(testConfig)}`;
+			expect(await redis.zcard(key)).toBe(2);
+			await redis.zadd(key, Math.floor(Date.now() / 1000), 'other-replica');
+
+			expect((await limiter.peek('hybrid-peek', testConfig)).used).toBe(3);
+			expect((await limiter.peek('hybrid-peek', testConfig)).used).toBe(3);
+			expect(await redis.zcard(key)).toBe(3);
 
 			await limiter.disconnect();
 		});
