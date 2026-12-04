@@ -1,0 +1,1505 @@
+{
+	"answers": {
+		"find": {
+			"tt0600758": {
+				"movie_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"id": 30156,
+						"show_id": 537,
+						"season_number": 1,
+						"episode_number": 1
+					}
+				]
+			}
+		},
+		"show": {
+			"537": {
+				"id": 537,
+				"name": "Hey Arnold!",
+				"original_name": "Hey Arnold!",
+				"external_ids": {
+					"imdb_id": "tt0115200",
+					"tvdb_id": 72005
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 1,
+						"air_date": "1994-06-16"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 38,
+						"air_date": "1996-10-07"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 37,
+						"air_date": "1997-09-22"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 38,
+						"air_date": "1998-08-31"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 31,
+						"air_date": "1999-03-10"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 42,
+						"air_date": "2001-03-04"
+					}
+				]
+			}
+		},
+		"season": {
+			"537/0": {
+				"episodes": [
+					{
+						"id": 30222,
+						"episode_number": 1,
+						"name": "The Lost Pilot",
+						"air_date": "1994-06-16",
+						"runtime": 11
+					}
+				]
+			},
+			"537/1": {
+				"episodes": [
+					{
+						"id": 30156,
+						"episode_number": 1,
+						"name": "Downtown as Fruits",
+						"air_date": "1996-10-07",
+						"runtime": 12
+					},
+					{
+						"id": 1163964,
+						"episode_number": 2,
+						"name": "Eugene's Bike",
+						"air_date": "1996-10-07",
+						"runtime": 12
+					},
+					{
+						"id": 30155,
+						"episode_number": 3,
+						"name": "The Little Pink Book",
+						"air_date": "1996-10-09",
+						"runtime": 12
+					},
+					{
+						"id": 1163983,
+						"episode_number": 4,
+						"name": "Field Trip",
+						"air_date": "1996-10-09",
+						"runtime": 12
+					},
+					{
+						"id": 30157,
+						"episode_number": 5,
+						"name": "Arnold's Hat",
+						"air_date": "1996-10-14",
+						"runtime": 12
+					},
+					{
+						"id": 1163982,
+						"episode_number": 6,
+						"name": "Stoop Kid",
+						"air_date": "1996-10-14",
+						"runtime": 12
+					},
+					{
+						"id": 30161,
+						"episode_number": 7,
+						"name": "Helga's Makeover",
+						"air_date": "1996-10-16",
+						"runtime": 12
+					},
+					{
+						"id": 1163978,
+						"episode_number": 8,
+						"name": "The Old Building",
+						"air_date": "1996-10-16",
+						"runtime": 12
+					},
+					{
+						"id": 30158,
+						"episode_number": 9,
+						"name": "6th Grade Girls",
+						"air_date": "1996-11-04",
+						"runtime": 12
+					},
+					{
+						"id": 1163980,
+						"episode_number": 10,
+						"name": "The Baseball",
+						"air_date": "1996-11-04",
+						"runtime": 12
+					},
+					{
+						"id": 30159,
+						"episode_number": 11,
+						"name": "Heat",
+						"air_date": "1996-11-11",
+						"runtime": 12
+					},
+					{
+						"id": 1163979,
+						"episode_number": 12,
+						"name": "Snow",
+						"air_date": "1996-11-11",
+						"runtime": 12
+					},
+					{
+						"id": 30160,
+						"episode_number": 13,
+						"name": "Operation Ruthless",
+						"air_date": "1996-11-18",
+						"runtime": 12
+					},
+					{
+						"id": 1163981,
+						"episode_number": 14,
+						"name": "The Vacant Lot",
+						"air_date": "1996-11-18",
+						"runtime": 12
+					},
+					{
+						"id": 30171,
+						"episode_number": 15,
+						"name": "The List",
+						"air_date": "1996-11-25",
+						"runtime": 12
+					},
+					{
+						"id": 1163977,
+						"episode_number": 16,
+						"name": "Haunted Train",
+						"air_date": "1996-11-25",
+						"runtime": 12
+					},
+					{
+						"id": 30167,
+						"episode_number": 17,
+						"name": "Mugged",
+						"air_date": "1996-12-02",
+						"runtime": 12
+					},
+					{
+						"id": 1163976,
+						"episode_number": 18,
+						"name": "Roughin' It",
+						"air_date": "1996-12-02",
+						"runtime": 12
+					},
+					{
+						"id": 30168,
+						"episode_number": 19,
+						"name": "Door #16",
+						"air_date": "1996-12-09",
+						"runtime": 12
+					},
+					{
+						"id": 1163975,
+						"episode_number": 20,
+						"name": "Arnold as Cupid",
+						"air_date": "1996-12-09",
+						"runtime": 12
+					},
+					{
+						"id": 30174,
+						"episode_number": 21,
+						"name": "Arnold's Christmas",
+						"air_date": "1996-12-14",
+						"runtime": 25
+					},
+					{
+						"id": 30162,
+						"episode_number": 22,
+						"name": "Benchwarmer",
+						"air_date": "1996-12-16",
+						"runtime": 11
+					},
+					{
+						"id": 1163974,
+						"episode_number": 23,
+						"name": "Cool Jerk",
+						"air_date": "1996-12-16",
+						"runtime": 11
+					},
+					{
+						"id": 30170,
+						"episode_number": 24,
+						"name": "Das Subway",
+						"air_date": "1996-12-23",
+						"runtime": 11
+					},
+					{
+						"id": 1163973,
+						"episode_number": 25,
+						"name": "Wheezin' Ed",
+						"air_date": "1996-12-23",
+						"runtime": 11
+					},
+					{
+						"id": 30166,
+						"episode_number": 26,
+						"name": "Arnold the Tutor",
+						"air_date": "1996-12-30",
+						"runtime": 11
+					},
+					{
+						"id": 1163972,
+						"episode_number": 27,
+						"name": "Gerald Comes Over",
+						"air_date": "1996-12-30",
+						"runtime": 11
+					},
+					{
+						"id": 30163,
+						"episode_number": 28,
+						"name": "Spelling Bee",
+						"air_date": "1997-01-06",
+						"runtime": 11
+					},
+					{
+						"id": 1163971,
+						"episode_number": 29,
+						"name": "Pigeon Man",
+						"air_date": "1997-01-06",
+						"runtime": 11
+					},
+					{
+						"id": 30165,
+						"episode_number": 30,
+						"name": "Olga Comes Home",
+						"air_date": "1997-01-13",
+						"runtime": 11
+					},
+					{
+						"id": 1163970,
+						"episode_number": 31,
+						"name": "Sally's Comet",
+						"air_date": "1997-01-13",
+						"runtime": 11
+					},
+					{
+						"id": 30164,
+						"episode_number": 32,
+						"name": "Abner Come Home",
+						"air_date": "1997-01-20",
+						"runtime": 11
+					},
+					{
+						"id": 1163969,
+						"episode_number": 33,
+						"name": "The Sewer King",
+						"air_date": "1997-01-20",
+						"runtime": 11
+					},
+					{
+						"id": 30169,
+						"episode_number": 34,
+						"name": "False Alarm",
+						"air_date": "1997-01-27",
+						"runtime": 11
+					},
+					{
+						"id": 1163968,
+						"episode_number": 35,
+						"name": "World Records",
+						"air_date": "1997-01-27",
+						"runtime": 11
+					},
+					{
+						"id": 30173,
+						"episode_number": 36,
+						"name": "Magic Show",
+						"air_date": "1997-02-03",
+						"runtime": 11
+					},
+					{
+						"id": 1163967,
+						"episode_number": 37,
+						"name": "24 Hours to Live",
+						"air_date": "1997-02-03",
+						"runtime": 11
+					},
+					{
+						"id": 1163966,
+						"episode_number": 38,
+						"name": "Arnold's Valentine",
+						"air_date": "1997-02-14",
+						"runtime": 24
+					}
+				]
+			},
+			"537/2": {
+				"episodes": [
+					{
+						"id": 30108,
+						"episode_number": 1,
+						"name": "Save the Tree",
+						"air_date": "1997-09-22",
+						"runtime": 11
+					},
+					{
+						"id": 1269253,
+						"episode_number": 2,
+						"name": "New Teacher",
+						"air_date": "1997-09-22",
+						"runtime": 11
+					},
+					{
+						"id": 30106,
+						"episode_number": 3,
+						"name": "Helga's Love Potion",
+						"air_date": "1997-09-24",
+						"runtime": 11
+					},
+					{
+						"id": 1269254,
+						"episode_number": 4,
+						"name": "Gerald's Secret",
+						"air_date": "1997-09-24",
+						"runtime": 11
+					},
+					{
+						"id": 30107,
+						"episode_number": 5,
+						"name": "The Big Scoop",
+						"air_date": "1997-09-29",
+						"runtime": 11
+					},
+					{
+						"id": 1269255,
+						"episode_number": 6,
+						"name": "Harold's Kitty",
+						"air_date": "1997-09-29",
+						"runtime": 11
+					},
+					{
+						"id": 30113,
+						"episode_number": 7,
+						"name": "Longest Monday",
+						"air_date": "1997-10-01",
+						"runtime": 11
+					},
+					{
+						"id": 1269256,
+						"episode_number": 8,
+						"name": "Eugene's Pet",
+						"air_date": "1997-10-01",
+						"runtime": 11
+					},
+					{
+						"id": 30110,
+						"episode_number": 9,
+						"name": "Monkey Business",
+						"air_date": "1997-10-06",
+						"runtime": 11
+					},
+					{
+						"id": 1269257,
+						"episode_number": 10,
+						"name": "Big Caesar",
+						"air_date": "1997-10-06",
+						"runtime": 11
+					},
+					{
+						"id": 30111,
+						"episode_number": 11,
+						"name": "Ransom",
+						"air_date": "1997-10-08",
+						"runtime": 11
+					},
+					{
+						"id": 1269258,
+						"episode_number": 12,
+						"name": "Ms. Perfect",
+						"air_date": "1997-10-08",
+						"runtime": 11
+					},
+					{
+						"id": 30115,
+						"episode_number": 13,
+						"name": "Arnold's Halloween",
+						"air_date": "1997-10-27",
+						"runtime": 23
+					},
+					{
+						"id": 30109,
+						"episode_number": 14,
+						"name": "Arnold Saves Sid",
+						"air_date": "1997-10-13",
+						"runtime": 11
+					},
+					{
+						"id": 1269272,
+						"episode_number": 15,
+						"name": "Hookey",
+						"air_date": "1997-10-13",
+						"runtime": 11
+					},
+					{
+						"id": 30112,
+						"episode_number": 16,
+						"name": "Freeze Frame",
+						"air_date": "1997-10-15",
+						"runtime": 11
+					},
+					{
+						"id": 1269271,
+						"episode_number": 17,
+						"name": "Phoebe Cheats",
+						"air_date": "1997-10-15",
+						"runtime": 11
+					},
+					{
+						"id": 30114,
+						"episode_number": 18,
+						"name": "Mud Bowl",
+						"air_date": "1997-10-20",
+						"runtime": 11
+					},
+					{
+						"id": 1269270,
+						"episode_number": 19,
+						"name": "Gerald Moves Out",
+						"air_date": "1997-10-20",
+						"runtime": 11
+					},
+					{
+						"id": 30122,
+						"episode_number": 20,
+						"name": "The High Life",
+						"air_date": "1997-10-22",
+						"runtime": 11
+					},
+					{
+						"id": 1269269,
+						"episode_number": 21,
+						"name": "Best Friends",
+						"air_date": "1997-10-22",
+						"runtime": 11
+					},
+					{
+						"id": 30116,
+						"episode_number": 22,
+						"name": "Steely Phil",
+						"air_date": "1997-10-29",
+						"runtime": 11
+					},
+					{
+						"id": 1269268,
+						"episode_number": 23,
+						"name": "Quantity Time",
+						"air_date": "1997-10-29",
+						"runtime": 11
+					},
+					{
+						"id": 30117,
+						"episode_number": 24,
+						"name": "Eating Contest",
+						"air_date": "1997-11-03",
+						"runtime": 11
+					},
+					{
+						"id": 1269267,
+						"episode_number": 25,
+						"name": "Rhonda's Glasses",
+						"air_date": "1997-11-03",
+						"runtime": 11
+					},
+					{
+						"id": 30123,
+						"episode_number": 26,
+						"name": "Helga's Boyfriend",
+						"air_date": "1997-11-05",
+						"runtime": 11
+					},
+					{
+						"id": 1269266,
+						"episode_number": 27,
+						"name": "Crush on Teacher",
+						"air_date": "1997-11-05",
+						"runtime": 11
+					},
+					{
+						"id": 30120,
+						"episode_number": 28,
+						"name": "Hall Monitor",
+						"air_date": "1997-11-10",
+						"runtime": 11
+					},
+					{
+						"id": 1269264,
+						"episode_number": 29,
+						"name": "Harold's Bar Mitzvah",
+						"air_date": "1997-11-10",
+						"runtime": 11
+					},
+					{
+						"id": 30118,
+						"episode_number": 30,
+						"name": "Coach Wittenberg",
+						"air_date": "1997-11-12",
+						"runtime": 11
+					},
+					{
+						"id": 1269263,
+						"episode_number": 31,
+						"name": "Four-Eyed Jack",
+						"air_date": "1997-11-12",
+						"runtime": 11
+					},
+					{
+						"id": 30119,
+						"episode_number": 32,
+						"name": "Eugene Goes Bad",
+						"air_date": "1997-11-17",
+						"runtime": 11
+					},
+					{
+						"id": 1269262,
+						"episode_number": 33,
+						"name": "What's Opera, Arnold?",
+						"air_date": "1997-11-17",
+						"runtime": 11
+					},
+					{
+						"id": 30121,
+						"episode_number": 34,
+						"name": "Tour de Pond",
+						"air_date": "1997-11-24",
+						"runtime": 11
+					},
+					{
+						"id": 1269261,
+						"episode_number": 35,
+						"name": "Teachers' Strike",
+						"air_date": "1997-11-24",
+						"runtime": 11
+					},
+					{
+						"id": 30124,
+						"episode_number": 36,
+						"name": "Runaway Float",
+						"air_date": "1997-12-01",
+						"runtime": 11
+					},
+					{
+						"id": 1269259,
+						"episode_number": 37,
+						"name": "Partners",
+						"air_date": "1997-12-01",
+						"runtime": 11
+					}
+				]
+			},
+			"537/3": {
+				"episodes": [
+					{
+						"id": 30175,
+						"episode_number": 1,
+						"name": "Helga Blabs It All",
+						"air_date": "1998-08-31",
+						"runtime": 11
+					},
+					{
+						"id": 1269273,
+						"episode_number": 2,
+						"name": "Harold the Butcher",
+						"air_date": "1998-08-31",
+						"runtime": 11
+					},
+					{
+						"id": 30185,
+						"episode_number": 3,
+						"name": "Dangerous Lumber",
+						"air_date": "1998-09-02",
+						"runtime": 11
+					},
+					{
+						"id": 1269274,
+						"episode_number": 4,
+						"name": "Mr. Hyunh Goes Country",
+						"air_date": "1998-09-02",
+						"runtime": 11
+					},
+					{
+						"id": 30176,
+						"episode_number": 5,
+						"name": "Casa Paradiso",
+						"air_date": "1998-09-07",
+						"runtime": 11
+					},
+					{
+						"id": 1269275,
+						"episode_number": 6,
+						"name": "Gerald's Tonsils",
+						"air_date": "1998-09-07",
+						"runtime": 11
+					},
+					{
+						"id": 30182,
+						"episode_number": 7,
+						"name": "Arnold's Room",
+						"air_date": "1998-09-09",
+						"runtime": 11
+					},
+					{
+						"id": 1269276,
+						"episode_number": 8,
+						"name": "Helga vs. Big Patty",
+						"air_date": "1998-09-09",
+						"runtime": 11
+					},
+					{
+						"id": 30183,
+						"episode_number": 9,
+						"name": "Stinky Goes Hollywood",
+						"air_date": "1998-09-16",
+						"runtime": 11
+					},
+					{
+						"id": 1269277,
+						"episode_number": 10,
+						"name": "Olga Gets Engaged",
+						"air_date": "1998-09-16",
+						"runtime": 11
+					},
+					{
+						"id": 30181,
+						"episode_number": 11,
+						"name": "Curly Snaps",
+						"air_date": "1998-09-23",
+						"runtime": 11
+					},
+					{
+						"id": 1269278,
+						"episode_number": 12,
+						"name": "Preteen Scream",
+						"air_date": "1998-09-23",
+						"runtime": 11
+					},
+					{
+						"id": 30180,
+						"episode_number": 13,
+						"name": "Grandpa's Birthday",
+						"air_date": "1998-09-30",
+						"runtime": 11
+					},
+					{
+						"id": 1269279,
+						"episode_number": 14,
+						"name": "Road Trip",
+						"air_date": "1998-09-30",
+						"runtime": 11
+					},
+					{
+						"id": 30177,
+						"episode_number": 15,
+						"name": "Sid's Revenge",
+						"air_date": "1998-10-07",
+						"runtime": 11
+					},
+					{
+						"id": 1269280,
+						"episode_number": 16,
+						"name": "Roller Coaster",
+						"air_date": "1998-10-07",
+						"runtime": 11
+					},
+					{
+						"id": 30184,
+						"episode_number": 17,
+						"name": "The Aptitude Test",
+						"air_date": "1998-10-14",
+						"runtime": 11
+					},
+					{
+						"id": 1269281,
+						"episode_number": 18,
+						"name": "Oskar Gets a Job",
+						"air_date": "1998-10-14",
+						"runtime": 11
+					},
+					{
+						"id": 30179,
+						"episode_number": 19,
+						"name": "Arnold Betrays Iggy",
+						"air_date": "1998-10-19",
+						"runtime": 11
+					},
+					{
+						"id": 1269282,
+						"episode_number": 20,
+						"name": "Helga and the Nanny",
+						"air_date": "1998-10-19",
+						"runtime": 11
+					},
+					{
+						"id": 30178,
+						"episode_number": 21,
+						"name": "Career Day",
+						"air_date": "1998-10-21",
+						"runtime": 11
+					},
+					{
+						"id": 1269283,
+						"episode_number": 22,
+						"name": "Hey Harold!",
+						"air_date": "1998-10-21",
+						"runtime": 11
+					},
+					{
+						"id": 30188,
+						"episode_number": 23,
+						"name": "Best Man",
+						"air_date": "1998-11-02",
+						"runtime": 11
+					},
+					{
+						"id": 1269284,
+						"episode_number": 24,
+						"name": "Cool Party",
+						"air_date": "1998-11-02",
+						"runtime": 11
+					},
+					{
+						"id": 30186,
+						"episode_number": 25,
+						"name": "Arnold & Lila",
+						"air_date": "1998-11-04",
+						"runtime": 11
+					},
+					{
+						"id": 1269285,
+						"episode_number": 26,
+						"name": "Grand Prix",
+						"air_date": "1998-11-04",
+						"runtime": 11
+					},
+					{
+						"id": 30192,
+						"episode_number": 27,
+						"name": "Arnold's Thanksgiving",
+						"air_date": "1998-11-18",
+						"runtime": 23
+					},
+					{
+						"id": 30193,
+						"episode_number": 28,
+						"name": "Helga's Show",
+						"air_date": "1998-11-25",
+						"runtime": 11
+					},
+					{
+						"id": 1269286,
+						"episode_number": 29,
+						"name": "The Flood",
+						"air_date": "1998-11-25",
+						"runtime": 11
+					},
+					{
+						"id": 30190,
+						"episode_number": 30,
+						"name": "Phoebe Takes the Fall",
+						"air_date": "1998-12-07",
+						"runtime": 11
+					},
+					{
+						"id": 1269287,
+						"episode_number": 31,
+						"name": "The Pig War",
+						"air_date": "1998-12-07",
+						"runtime": 11
+					},
+					{
+						"id": 30187,
+						"episode_number": 32,
+						"name": "Part Time Friends",
+						"air_date": "1998-12-07",
+						"runtime": 11
+					},
+					{
+						"id": 1269288,
+						"episode_number": 33,
+						"name": "Biosquare",
+						"air_date": "1998-12-07",
+						"runtime": 11
+					},
+					{
+						"id": 30189,
+						"episode_number": 34,
+						"name": "Crabby Author",
+						"air_date": "1998-12-28",
+						"runtime": 11
+					},
+					{
+						"id": 1269289,
+						"episode_number": 35,
+						"name": "Rich Kid",
+						"air_date": "1999-01-04",
+						"runtime": 11
+					},
+					{
+						"id": 30191,
+						"episode_number": 36,
+						"name": "Girl Trouble",
+						"air_date": "1999-01-04",
+						"runtime": 11
+					},
+					{
+						"id": 1269290,
+						"episode_number": 37,
+						"name": "School Dance",
+						"air_date": "1999-01-04",
+						"runtime": 11
+					},
+					{
+						"id": 30194,
+						"episode_number": 38,
+						"name": "School Play",
+						"air_date": "1999-03-08",
+						"runtime": 24
+					}
+				]
+			},
+			"537/4": {
+				"episodes": [
+					{
+						"id": 30126,
+						"episode_number": 1,
+						"name": "Full Moon",
+						"air_date": "1999-03-10",
+						"runtime": 11
+					},
+					{
+						"id": 30128,
+						"episode_number": 2,
+						"name": "Student Teacher",
+						"air_date": "1999-03-10",
+						"runtime": 11
+					},
+					{
+						"id": 30127,
+						"episode_number": 3,
+						"name": "Big Gino",
+						"air_date": "1999-03-15",
+						"runtime": 11
+					},
+					{
+						"id": 30125,
+						"episode_number": 4,
+						"name": "Jamie O in Love",
+						"air_date": "1999-03-15",
+						"runtime": 11
+					},
+					{
+						"id": 30131,
+						"episode_number": 5,
+						"name": "Eugene's Birthday",
+						"air_date": "1999-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 30133,
+						"episode_number": 6,
+						"name": "Stinky's Pumpkin",
+						"air_date": "1999-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 30129,
+						"episode_number": 7,
+						"name": "The Beeper Queen",
+						"air_date": "1999-03-29",
+						"runtime": 11
+					},
+					{
+						"id": 30130,
+						"episode_number": 8,
+						"name": "Oskar Can't Read?",
+						"air_date": "1999-03-29",
+						"runtime": 11
+					},
+					{
+						"id": 30132,
+						"episode_number": 9,
+						"name": "Dinner for Four",
+						"air_date": "1999-03-31",
+						"runtime": 11
+					},
+					{
+						"id": 30137,
+						"episode_number": 10,
+						"name": "Phoebe Skips",
+						"air_date": "1999-03-31",
+						"runtime": 11
+					},
+					{
+						"id": 30136,
+						"episode_number": 11,
+						"name": "Helga's Parrot",
+						"air_date": "1999-04-05",
+						"runtime": 11
+					},
+					{
+						"id": 30135,
+						"episode_number": 12,
+						"name": "Chocolate Turtles",
+						"air_date": "1999-04-05",
+						"runtime": 11
+					},
+					{
+						"id": 30138,
+						"episode_number": 13,
+						"name": "Love and Cheese",
+						"air_date": "1999-04-07",
+						"runtime": 11
+					},
+					{
+						"id": 30140,
+						"episode_number": 14,
+						"name": "Weighing Harold",
+						"air_date": "1999-04-07",
+						"runtime": 11
+					},
+					{
+						"id": 30139,
+						"episode_number": 15,
+						"name": "Back to School",
+						"air_date": "1999-09-11",
+						"runtime": 11
+					},
+					{
+						"id": 30141,
+						"episode_number": 16,
+						"name": "Egg Story",
+						"air_date": "1999-09-11",
+						"runtime": 11
+					},
+					{
+						"id": 30134,
+						"episode_number": 17,
+						"name": "It Girl",
+						"air_date": "1999-09-18",
+						"runtime": 11
+					},
+					{
+						"id": 30105,
+						"episode_number": 18,
+						"name": "Deconstructing Arnold",
+						"air_date": "1999-09-18",
+						"runtime": 11
+					},
+					{
+						"id": 30142,
+						"episode_number": 19,
+						"name": "Grudge Match",
+						"air_date": "1999-09-25",
+						"runtime": 11
+					},
+					{
+						"id": 30143,
+						"episode_number": 20,
+						"name": "Polishing Rhonda",
+						"air_date": "1999-09-25",
+						"runtime": 11
+					},
+					{
+						"id": 30144,
+						"episode_number": 21,
+						"name": "Weird Cousin",
+						"air_date": "1999-10-09",
+						"runtime": 11
+					},
+					{
+						"id": 30145,
+						"episode_number": 22,
+						"name": "Baby Oskar",
+						"air_date": "1999-10-09",
+						"runtime": 11
+					},
+					{
+						"id": 30146,
+						"episode_number": 23,
+						"name": "Grandpa's Sister",
+						"air_date": "1999-10-16",
+						"runtime": 11
+					},
+					{
+						"id": 30147,
+						"episode_number": 24,
+						"name": "Synchronized Swimming",
+						"air_date": "1999-10-16",
+						"runtime": 11
+					},
+					{
+						"id": 30148,
+						"episode_number": 25,
+						"name": "Helga Sleepwalks",
+						"air_date": "1999-10-23",
+						"runtime": 11
+					},
+					{
+						"id": 30149,
+						"episode_number": 26,
+						"name": "Fighting Families",
+						"air_date": "1999-10-23",
+						"runtime": 11
+					},
+					{
+						"id": 30150,
+						"episode_number": 27,
+						"name": "Headless Cabbie",
+						"air_date": "1999-10-30",
+						"runtime": 11
+					},
+					{
+						"id": 30151,
+						"episode_number": 28,
+						"name": "Friday the 13th",
+						"air_date": "1999-10-30",
+						"runtime": 11
+					},
+					{
+						"id": 30152,
+						"episode_number": 29,
+						"name": "Veterans Day",
+						"air_date": "1999-11-06",
+						"runtime": 23
+					},
+					{
+						"id": 30153,
+						"episode_number": 30,
+						"name": "Helga on the Couch",
+						"air_date": "1999-12-04",
+						"runtime": 23
+					},
+					{
+						"id": 30154,
+						"episode_number": 31,
+						"name": "Dino Checks Out",
+						"air_date": "1999-12-11",
+						"runtime": 23
+					}
+				]
+			},
+			"537/5": {
+				"episodes": [
+					{
+						"id": 30197,
+						"episode_number": 1,
+						"name": "Monkeyman!",
+						"air_date": "2001-03-04",
+						"runtime": 11
+					},
+					{
+						"id": 30219,
+						"episode_number": 2,
+						"name": "Buses, Bikes, and Subways",
+						"air_date": "2001-03-04",
+						"runtime": 11
+					},
+					{
+						"id": 30200,
+						"episode_number": 3,
+						"name": "Helga's Masquerade",
+						"air_date": "2001-03-11",
+						"runtime": 11
+					},
+					{
+						"id": 30221,
+						"episode_number": 4,
+						"name": "Mr. Green Runs",
+						"air_date": "2001-03-11",
+						"runtime": 11
+					},
+					{
+						"id": 30196,
+						"episode_number": 5,
+						"name": "Sid the Vampire Slayer",
+						"air_date": "2001-03-18",
+						"runtime": 11
+					},
+					{
+						"id": 30220,
+						"episode_number": 6,
+						"name": "Big Sis",
+						"air_date": "2001-03-18",
+						"runtime": 11
+					},
+					{
+						"id": 30201,
+						"episode_number": 7,
+						"name": "Bag of Money",
+						"air_date": "2001-04-05",
+						"runtime": 11
+					},
+					{
+						"id": 1269303,
+						"episode_number": 8,
+						"name": "Principal Simmons",
+						"air_date": "2001-04-05",
+						"runtime": 11
+					},
+					{
+						"id": 30202,
+						"episode_number": 9,
+						"name": "New Bully on the Block",
+						"air_date": "2001-04-12",
+						"runtime": 11
+					},
+					{
+						"id": 1269304,
+						"episode_number": 10,
+						"name": "Phoebe Breaks a Leg",
+						"air_date": "2001-04-12",
+						"runtime": 11
+					},
+					{
+						"id": 30198,
+						"episode_number": 11,
+						"name": "Helga's Locket",
+						"air_date": "2000-04-19",
+						"runtime": 11
+					},
+					{
+						"id": 1269305,
+						"episode_number": 12,
+						"name": "Sid and Germs",
+						"air_date": "2001-04-19",
+						"runtime": 11
+					},
+					{
+						"id": 30195,
+						"episode_number": 13,
+						"name": "Suspended",
+						"air_date": "2000-04-26",
+						"runtime": 11
+					},
+					{
+						"id": 1269306,
+						"episode_number": 14,
+						"name": "Ernie in Love",
+						"air_date": "2001-04-26",
+						"runtime": 11
+					},
+					{
+						"id": 30199,
+						"episode_number": 15,
+						"name": "Parents Day",
+						"air_date": "2001-05-10",
+						"runtime": 24
+					},
+					{
+						"id": 30204,
+						"episode_number": 16,
+						"name": "Summer Love",
+						"air_date": "2001-06-21",
+						"runtime": 24
+					},
+					{
+						"id": 30211,
+						"episode_number": 17,
+						"name": "Stuck in a Tree",
+						"air_date": "2002-01-05",
+						"runtime": 11
+					},
+					{
+						"id": 1269307,
+						"episode_number": 18,
+						"name": "Rhonda Goes Broke",
+						"air_date": "2002-01-05",
+						"runtime": 11
+					},
+					{
+						"id": 30208,
+						"episode_number": 19,
+						"name": "Beaned",
+						"air_date": "2002-01-12",
+						"runtime": 11
+					},
+					{
+						"id": 1269308,
+						"episode_number": 20,
+						"name": "Old Iron Man",
+						"air_date": "2002-01-12",
+						"runtime": 11
+					},
+					{
+						"id": 30210,
+						"episode_number": 21,
+						"name": "Arnold Visits Arnie",
+						"air_date": "2002-01-26",
+						"runtime": 11
+					},
+					{
+						"id": 1269309,
+						"episode_number": 22,
+						"name": "Chocolate Boy",
+						"air_date": "2002-01-26",
+						"runtime": 11
+					},
+					{
+						"id": 30206,
+						"episode_number": 23,
+						"name": "Harold vs. Patty",
+						"air_date": "2002-02-03",
+						"runtime": 11
+					},
+					{
+						"id": 1269310,
+						"episode_number": 24,
+						"name": "Rich Guy",
+						"air_date": "2002-02-03",
+						"runtime": 11
+					},
+					{
+						"id": 30207,
+						"episode_number": 25,
+						"name": "April Fool's Day",
+						"air_date": "2002-04-01",
+						"runtime": 23
+					},
+					{
+						"id": 30203,
+						"episode_number": 26,
+						"name": "Gerald's Game",
+						"air_date": "2002-04-27",
+						"runtime": 11
+					},
+					{
+						"id": 1269311,
+						"episode_number": 27,
+						"name": "Fishing Trip",
+						"air_date": "2002-04-27",
+						"runtime": 11
+					},
+					{
+						"id": 30205,
+						"episode_number": 28,
+						"name": "Married",
+						"air_date": "2002-05-11",
+						"runtime": 22
+					},
+					{
+						"id": 30209,
+						"episode_number": 29,
+						"name": "On the Lam",
+						"air_date": "2002-06-01",
+						"runtime": 11
+					},
+					{
+						"id": 1269312,
+						"episode_number": 30,
+						"name": "Family Man",
+						"air_date": "2002-06-01",
+						"runtime": 11
+					},
+					{
+						"id": 30215,
+						"episode_number": 31,
+						"name": "The Racing Mule",
+						"air_date": "2002-10-14",
+						"runtime": 11
+					},
+					{
+						"id": 1269314,
+						"episode_number": 32,
+						"name": "Curly's Girl",
+						"air_date": "2002-10-14",
+						"runtime": 11
+					},
+					{
+						"id": 30218,
+						"episode_number": 33,
+						"name": "The Journal (1)",
+						"air_date": "2002-11-11",
+						"runtime": 25
+					},
+					{
+						"id": 30213,
+						"episode_number": 34,
+						"name": "The Journal (2)",
+						"air_date": "2002-11-11",
+						"runtime": 23
+					},
+					{
+						"id": 30214,
+						"episode_number": 35,
+						"name": "Timberly Loves Arnold",
+						"air_date": "2003-01-28",
+						"runtime": 11
+					},
+					{
+						"id": 1269315,
+						"episode_number": 36,
+						"name": "Eugene, Eugene!",
+						"air_date": "2003-01-28",
+						"runtime": 11
+					},
+					{
+						"id": 30212,
+						"episode_number": 37,
+						"name": "Ghost Bride",
+						"air_date": "2003-11-11",
+						"runtime": 11
+					},
+					{
+						"id": 1269316,
+						"episode_number": 38,
+						"name": "Gerald vs. Jamie O",
+						"air_date": "2003-11-11",
+						"runtime": 11
+					},
+					{
+						"id": 30216,
+						"episode_number": 39,
+						"name": "A Day in the Life of a Classroom",
+						"air_date": "2003-11-15",
+						"runtime": 11
+					},
+					{
+						"id": 1269317,
+						"episode_number": 40,
+						"name": "Big Bob's Crisis",
+						"air_date": "2003-11-15",
+						"runtime": 11
+					},
+					{
+						"id": 30217,
+						"episode_number": 41,
+						"name": "Phoebe's Little Problem",
+						"air_date": "2004-06-08",
+						"runtime": 11
+					},
+					{
+						"id": 1269318,
+						"episode_number": 42,
+						"name": "Grandpa's Packard",
+						"air_date": "2004-06-08",
+						"runtime": 11
+					}
+				]
+			}
+		},
+		"episodeShow": {},
+		"seasonEpisodes": {}
+	},
+	"placed": [
+		[5, 5, 6],
+		[5, 7, 8],
+		[5, 9, 10],
+		[5, 11, null],
+		[5, 13, null],
+		[5, 17, 18],
+		[5, 19, 20],
+		[5, 21, 22],
+		[5, 23, 24],
+		[5, 25, null],
+		[5, 26, 27],
+		[5, 28, null],
+		[5, 29, 30],
+		[5, 31, 32],
+		[5, 35, null],
+		[5, 37, 38],
+		[5, 39, 40],
+		[5, 41, 42],
+		[5, 33, 34]
+	],
+	"request": {
+		"name": "Hey Arnold! 576p",
+		"hash": null,
+		"imdbId": "tt0600758",
+		"files": [
+			{
+				"path": "Hey Arnold!_S05E01_Sid the Vampire Slayer - Big Sis.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E03_Bag of Money - Principal Simmons.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E04_New Bully on the Block - Phoebe Breaks a Leg.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E06_Helga's Locket - Sid and Germs.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E09_Suspended - Ernie in Love.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E05_Stuck in a Tree - Rhonda Goes Broke.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E07_Beaned - Old Iron Man.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E10_Arnold Visits Arnie - Chocolate Boy.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E11_Harold vs. Patty - Rich Guy.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E18_April Fools Day.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E02_Gerald's Game - Fishing Trip.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E16_Married.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E13_On the Lam - Family Man.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E12_The Racing Mule - Curly's Girl.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E17_Timberly Loves Arnold - Eugene, Eugene!.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E08_Ghost Bride - Gerald vs. Jamie O.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E15_A Day in the Life of a Classroom - Big Bob's Crisis.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E14_Phoebe's Little Problem - Grandpa's Packard.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Hey Arnold!_S05E19-20_The Journal.mkv",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "Hey Arnold! 576p as zurg on fun asks it on 2026-12-04, its season 5 files alone (19 of 99 videos: the release's name, no hash, tt0600758, `parts` and `shows` as zurg sends them, each file with its folder); TMDB's find for tt0600758, show 537 and its seasons 0-5 from TMDB's own API the same day, cut to the fields placement reads. The pack numbers its files in another order than TMDB, by the half hour, and names its two-part `S05E19-20_The Journal` once. Live DMM left that file unplaced: its title read \"20 the journal\", and TMDB titles both halves \"The Journal (1)\" and \"The Journal (2)\""
+}

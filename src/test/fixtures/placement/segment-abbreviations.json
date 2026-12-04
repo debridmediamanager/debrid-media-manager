@@ -6378,11 +6378,11 @@
 					},
 					{
 						"path": "Hey Arnold!_S05E19-20_The Journal.mkv",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"season": 5,
+						"episode": 33,
+						"episodeEnd": 34,
+						"how": "tmdb",
+						"tmdbEpisodeId": 30218
 					}
 				]
 			}

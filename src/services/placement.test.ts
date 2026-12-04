@@ -78,6 +78,7 @@ import titleParts from '@/test/fixtures/placement/title-parts.json';
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
 import tvdbSegments from '@/test/fixtures/placement/tvdb-segments.json';
+import twoPartRange from '@/test/fixtures/placement/two-part-title-range.json';
 import wwe from '@/test/fixtures/placement/wwe-air-dates.json';
 import yearInName from '@/test/fixtures/placement/year-in-show-name.json';
 import { buildAnimeIndex, spelledAlike } from '@/utils/episodePlacement';
@@ -436,6 +437,27 @@ describe('a show whose name carries a year (Reply 1988 on fun, 2026-12-04)', () 
 			])
 		).toEqual(yearInName.placed);
 		expect(releases[0].files.every((f) => f.season === 1)).toBe(true);
+	});
+});
+
+describe('a two-episode file titled once for both parts (Hey Arnold! on fun, 2026-12-04)', () => {
+	// `S05E19-20_The Journal` is TMDB's S5E33-E34, "The Journal (1)" and "The Journal (2)"
+	it('places it on the parts its title names', async () => {
+		const { releases } = await place(
+			[twoPartRange.request as PlaceRequest],
+			Infinity,
+			recordedSources(twoPartRange.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', imdbId: 'tt0600758', tmdbId: 537 });
+		expect(releases[0].files.map((f) => [f.season, f.episode, f.episodeEnd])).toEqual(
+			twoPartRange.placed
+		);
+		expect(releases[0].files.at(-1)).toMatchObject({
+			path: 'Hey Arnold!_S05E19-20_The Journal.mkv',
+			season: 5,
+			episode: 33,
+			episodeEnd: 34,
+		});
 	});
 });
 

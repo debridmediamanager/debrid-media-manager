@@ -1528,6 +1528,10 @@ function titleRest(file: string, numbers: FileNumbers): string {
 		? stem
 				.slice(grouped + token.index + token[0].length)
 				.replace(MORE_EPISODES, '')
+				// and the last episode of a range given bare: `Hey Arnold!_S05E19-20_The Journal`
+				.replace(/^-(\d{1,3})(?!\d)/, (bare, end) =>
+					Number(end) === numbers.end ? '' : bare
+				)
 				.replace(SEGMENT_LETTER, '')
 		: numbers.coded
 			? stem.replace(SHOW_CODE_LEAD, '').replace(TITLE_LEAD, '')
@@ -1709,6 +1713,28 @@ async function byName(
 			listed.map((row) => ({ ...row, season: season! }))
 		));
 	if (run) return run;
+	// a file of several episodes titled as TMDB titles each of them but for its part, when they are
+	// that many parts from the first, in a row and aired within a day: Hey Arnold's `S05E19-20_The
+	// Journal` is TMDB's S5E33-E34 "The Journal (1)" and "The Journal (2)"
+	if (listed && numbers.end !== null && !PART.test(title.whole)) {
+		const own = title.whole.replace(/ /g, '');
+		const parts = listed.filter((row) => {
+			const name = words(row.name).join(' ');
+			return PART.test(name) && name.replace(PART, '').replace(/ /g, '') === own;
+		});
+		const days = parts.map((row) => dayOf(row.airDate));
+		if (
+			parts.length === numbers.end - numbers.episode + 1 &&
+			parts.every(
+				(row, n) =>
+					row.episode === parts[0].episode + n &&
+					/(\d{1,2})$/.exec(words(row.name).join(' '))?.[1] === String(n + 1)
+			) &&
+			days.every((day) => day !== null) &&
+			Math.max(...(days as number[])) - Math.min(...(days as number[])) <= 1
+		)
+			return [season!, parts[0].episode, parts.at(-1)!.episode];
+	}
 	// a special by the title before its subtitle too, within the specials alone
 	const inSeason = listed && titled(title, listed, season === 0 ? [0, 1, 2, 3] : undefined);
 	if (inSeason) return [season!, inSeason.episode];
