@@ -92379,7 +92379,7 @@
 						"path": "Hey Arnold! - S03E18 - Crabby Author + Rich Kid.mkv",
 						"season": 3,
 						"episode": 34,
-						"episodeEnd": null,
+						"episodeEnd": 35,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30189
 					},
@@ -92587,7 +92587,7 @@
 						"path": "Hey Arnold! - S05E07 - Helga's Locket + Sid and Germs.mkv",
 						"season": 5,
 						"episode": 11,
-						"episodeEnd": null,
+						"episodeEnd": 12,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30198
 					},
@@ -92595,7 +92595,7 @@
 						"path": "Hey Arnold! - S05E08 - Suspended + Ernie in Love.mkv",
 						"season": 5,
 						"episode": 13,
-						"episodeEnd": null,
+						"episodeEnd": 14,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30195
 					},
@@ -96664,7 +96664,7 @@
 						"path": "311a-b - Tour de Ferb; Skiddley Whiffers.mkv",
 						"season": 3,
 						"episode": 18,
-						"episodeEnd": null,
+						"episodeEnd": 19,
 						"how": "tmdb",
 						"tmdbEpisodeId": 115129
 					},
@@ -96703,10 +96703,10 @@
 					{
 						"path": "316a-b - Ferb Latin; Lotsa Latkes.mkv",
 						"season": 3,
-						"episode": 26,
-						"episodeEnd": null,
+						"episode": 25,
+						"episodeEnd": 26,
 						"how": "tmdb",
-						"tmdbEpisodeId": 115148
+						"tmdbEpisodeId": 115141
 					},
 					{
 						"path": "317a - A Phineas and Ferb Family Christmas.mkv",
@@ -96767,10 +96767,10 @@
 					{
 						"path": "324a-b - Quietest Day Ever; Bully Bromance Breakup.mkv",
 						"season": 3,
-						"episode": 39,
-						"episodeEnd": null,
+						"episode": 38,
+						"episodeEnd": 39,
 						"how": "tmdb",
-						"tmdbEpisodeId": 115186
+						"tmdbEpisodeId": 954502
 					},
 					{
 						"path": "325a-b - The Doonkelberry Imperative; Buford Confidential.mkv",
@@ -96816,7 +96816,7 @@
 						"path": "330a-b - Doofapus; Norm Unleashed.mkv",
 						"season": 3,
 						"episode": 53,
-						"episodeEnd": null,
+						"episodeEnd": 54,
 						"how": "tmdb",
 						"tmdbEpisodeId": 115231
 					},
@@ -96936,7 +96936,7 @@
 						"path": "410a-b - Great Balls of Water; Where's Pinky_.mkv",
 						"season": 4,
 						"episode": 13,
-						"episodeEnd": null,
+						"episodeEnd": 14,
 						"how": "tmdb",
 						"tmdbEpisodeId": 115247
 					},
@@ -96952,7 +96952,7 @@
 						"path": "413a-b - Thanks But No Thanks; Troy Story.mkv",
 						"season": 4,
 						"episode": 23,
-						"episodeEnd": null,
+						"episodeEnd": 24,
 						"how": "tmdb",
 						"tmdbEpisodeId": 115254
 					},
@@ -96960,7 +96960,7 @@
 						"path": "414a-b - Love at First Byte; One Good Turn.mkv",
 						"season": 4,
 						"episode": 20,
-						"episodeEnd": null,
+						"episodeEnd": 21,
 						"how": "tmdb",
 						"tmdbEpisodeId": 115277
 					},

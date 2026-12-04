@@ -12972,11 +12972,11 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E03.Something.Narwhal.This.Way.Comes.C.H.U.M.S.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
-						"season": 13,
-						"episode": 3,
+						"season": null,
+						"episode": null,
 						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 2638536
+						"how": null,
+						"tmdbEpisodeId": null
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E04.SpongeBobs.Road.to.Christmas.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
@@ -12988,19 +12988,19 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E05.Goofy.Scoopers.Pat.the.Dog.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
-						"season": 13,
-						"episode": 5,
+						"season": null,
+						"episode": null,
 						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 3515062
+						"how": null,
+						"tmdbEpisodeId": null
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E06.Potato.Puff.There.Will.Be.Grease.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
 						"season": 13,
-						"episode": 6,
-						"episodeEnd": null,
+						"episode": 21,
+						"episodeEnd": 22,
 						"how": "tmdb",
-						"tmdbEpisodeId": 2638538
+						"tmdbEpisodeId": 3652505
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E07.The.Big.Bad.Bubble.Bass.Sea-Man.Sponge.Haters.Club.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
@@ -13012,11 +13012,11 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E08.Food.PBFTT.Truck.Upturn.Girls.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
-						"season": 13,
-						"episode": 8,
+						"season": null,
+						"episode": null,
 						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 3034151
+						"how": null,
+						"tmdbEpisodeId": null
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E09.Say.Awww.Patrick.the.Mailman.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
@@ -13061,26 +13061,26 @@
 					{
 						"path": "Spongebob.Squarepants.S13E14.Salty.Sponge.Karen.for.Spot.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
 						"season": 13,
-						"episode": 14,
-						"episodeEnd": null,
+						"episode": 39,
+						"episodeEnd": 40,
 						"how": "tmdb",
-						"tmdbEpisodeId": 3034158
+						"tmdbEpisodeId": 3869810
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E15.The.Flower.Plot.SpongeBob.on.Parade.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
-						"season": 13,
-						"episode": 15,
+						"season": null,
+						"episode": null,
 						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 3358400
+						"how": null,
+						"tmdbEpisodeId": null
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E16.Delivery.to.Monster.Island.Ride.Patrick.Ride.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
 						"season": 13,
-						"episode": 16,
-						"episodeEnd": null,
+						"episode": 45,
+						"episodeEnd": 46,
 						"how": "tmdb",
-						"tmdbEpisodeId": 3358401
+						"tmdbEpisodeId": 4117560
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E17.Hot.Crossed.Nuts.Sir.Urchin.and.Snail.Fail.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
@@ -13093,10 +13093,10 @@
 					{
 						"path": "Spongebob.Squarepants.S13E18.Friendiversary.Mandatory.Music.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
 						"season": 13,
-						"episode": 18,
-						"episodeEnd": null,
+						"episode": 49,
+						"episodeEnd": 50,
 						"how": "tmdb",
-						"tmdbEpisodeId": 3034157
+						"tmdbEpisodeId": 4117565
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E19.Arbor.Day.Disarray.Aint.That.the.Tooth.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
@@ -13109,10 +13109,10 @@
 					{
 						"path": "Spongebob.Squarepants.S13E20.Ma.and.Pas.Big.Hurrah.Yellow.Pavement.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
 						"season": 13,
-						"episode": 20,
-						"episodeEnd": null,
+						"episode": 41,
+						"episodeEnd": 42,
 						"how": "tmdb",
-						"tmdbEpisodeId": 2638539
+						"tmdbEpisodeId": 4117556
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E21.My.Friend.Patty.Fun-Believable.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
@@ -13125,18 +13125,18 @@
 					{
 						"path": "Spongebob.Squarepants.S13E22.Dopey.Dick.Plankton.and.the.Beanstalk.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
 						"season": 13,
-						"episode": 22,
-						"episodeEnd": null,
+						"episode": 53,
+						"episodeEnd": 54,
 						"how": "tmdb",
-						"tmdbEpisodeId": 3652506
+						"tmdbEpisodeId": 4117567
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E23.Spatula.of.the.Heavens.Garys.Playhouse.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
 						"season": 13,
-						"episode": 23,
-						"episodeEnd": null,
+						"episode": 57,
+						"episodeEnd": 58,
 						"how": "tmdb",
-						"tmdbEpisodeId": 3529474
+						"tmdbEpisodeId": 4163942
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E24.Swimming.Fools.The.Goobfather.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
@@ -13157,10 +13157,10 @@
 					{
 						"path": "Spongebob.Squarepants.S13E26.SquidBird.Allergy.Attack.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
 						"season": 13,
-						"episode": 26,
-						"episodeEnd": null,
+						"episode": 61,
+						"episodeEnd": 62,
 						"how": "tmdb",
-						"tmdbEpisodeId": 3672185
+						"tmdbEpisodeId": 4163986
 					}
 				]
 			}
@@ -13380,19 +13380,19 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E13.Doodle.DimensionMoving.Bubble.Bass.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"season": 11,
+						"episode": 24,
+						"episodeEnd": 25,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1376935
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E14.High.Sea.DivingBottle.Burglars.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"season": 11,
+						"episode": 27,
+						"episodeEnd": 28,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1462977
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E15.Sanitation.InsanityBunny.Hunt.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",

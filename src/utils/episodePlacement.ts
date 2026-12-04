@@ -1590,7 +1590,7 @@ function glued(rest: string, candidates: { name: string }[]): string[] | null {
  * Hey Arnold's `S01E14 - Tutoring Torvald + Gerald Comes Over` is TMDB's S1E26-E27 ("Arnold the
  * Tutor", "Gerald Comes Over"), Pinky and the Brain's `S2E5 E6 - Robin Brain, The Mummy` its
  * S2E10-E11. Each segment titled as one episode alone, the rest the episodes their places in the
- * file say, and every episode of the run aired within a day of the others.
+ * file say, and, where a place says one, every episode of the run aired within a day of the others.
  */
 async function bySegments(
 	show: PlacementShow,
@@ -1640,6 +1640,9 @@ async function bySegments(
 				? hits[0].found.episode - hits[0].at
 				: null;
 	if (start === null) return null;
+	// every segment titled, the titles alone vouch for the run: TMDB dates Gumball's "The Pressure"
+	// and "The Painting", one half-hour's segments, a week apart
+	if (hits.length === parts.length) return [season, start, start + parts.length - 1];
 	const listed = (await show.episodes(season)) ?? [];
 	const run = Array.from({ length: parts.length }, (_, n) =>
 		listed.find((row) => row.episode === start + n)

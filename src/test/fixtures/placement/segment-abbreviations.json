@@ -5940,7 +5940,7 @@
 						"path": "Hey Arnold!_S03E04_Crabby Author - Rich Kid.mkv",
 						"season": 3,
 						"episode": 34,
-						"episodeEnd": null,
+						"episodeEnd": 35,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30189
 					},
@@ -6276,7 +6276,7 @@
 						"path": "Hey Arnold!_S05E06_Helga's Locket - Sid and Germs.mkv",
 						"season": 5,
 						"episode": 11,
-						"episodeEnd": null,
+						"episodeEnd": 12,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30198
 					},
@@ -6300,7 +6300,7 @@
 						"path": "Hey Arnold!_S05E09_Suspended - Ernie in Love.mkv",
 						"season": 5,
 						"episode": 13,
-						"episodeEnd": null,
+						"episodeEnd": 14,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30195
 					},

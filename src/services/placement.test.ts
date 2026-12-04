@@ -62,6 +62,7 @@ import secondChanceTvdb from '@/test/fixtures/placement/second-chance-tvdb-name.
 import segmentAbbreviations from '@/test/fixtures/placement/segment-abbreviations.json';
 import segmentLetters from '@/test/fixtures/placement/segment-letters.json';
 import segmentTitles from '@/test/fixtures/placement/segment-titles.json';
+import segmentsDaysApart from '@/test/fixtures/placement/segments-days-apart.json';
 import serialPack from '@/test/fixtures/placement/serial-in-show-pack.json';
 import showNameFirst from '@/test/fixtures/placement/show-name-before-title.json';
 import showNamedTitles from '@/test/fixtures/placement/show-named-titles.json';
@@ -479,6 +480,27 @@ describe("a title after the show's name and an article (MythBusters S16 on fun, 
 			season: 14,
 			episode: 11,
 		});
+	});
+});
+
+describe("a half-hour's segments TMDB dates apart (Gumball S01 on fun, 2026-12-04)", () => {
+	// TMDB dates "The Pressure" and "The Painting", one half-hour's two segments, a week apart; a
+	// run needed its episodes aired within a day even where the file titled every one of them
+	it('places the file on the run its titles name', async () => {
+		const { releases } = await place(
+			[segmentsDaysApart.request as PlaceRequest],
+			Infinity,
+			recordedSources(segmentsDaysApart.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', imdbId: 'tt1942683', tmdbId: 37606 });
+		expect(
+			releases[0].files.map((f) => [
+				f.path,
+				f.season === null
+					? null
+					: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+			])
+		).toEqual(segmentsDaysApart.placed);
 	});
 });
 
