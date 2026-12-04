@@ -1,0 +1,376 @@
+{
+	"answers": {
+		"find": {
+			"tt0163929": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 10821
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"10821": {
+				"id": 10821,
+				"name": "Blue's Clues",
+				"original_name": "Blue's Clues",
+				"external_ids": {
+					"imdb_id": "tt0163929"
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 16,
+						"air_date": "1994-09-22"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 20,
+						"air_date": "1996-09-08"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 20,
+						"air_date": "1997-11-03"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 32,
+						"air_date": "1999-03-14"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 29,
+						"air_date": "2001-04-09"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 41,
+						"air_date": "2002-04-30"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 11,
+						"air_date": "2004-02-08"
+					}
+				]
+			}
+		},
+		"season": {
+			"10821/4": {
+				"episodes": [
+					{
+						"id": 437229,
+						"episode_number": 1,
+						"name": "Imagine Nation",
+						"air_date": "2001-04-09"
+					},
+					{
+						"id": 437214,
+						"episode_number": 2,
+						"name": "Adventure!",
+						"air_date": "2001-04-09"
+					},
+					{
+						"id": 437213,
+						"episode_number": 3,
+						"name": "The Anything Box",
+						"air_date": "2001-04-16"
+					},
+					{
+						"id": 437215,
+						"episode_number": 4,
+						"name": "Superfriends!",
+						"air_date": "2001-04-23"
+					},
+					{
+						"id": 437216,
+						"episode_number": 5,
+						"name": "What's New, Blue?",
+						"air_date": "2001-10-09"
+					},
+					{
+						"id": 437217,
+						"episode_number": 6,
+						"name": "Blue's New Place",
+						"air_date": "2001-10-15"
+					},
+					{
+						"id": 437218,
+						"episode_number": 7,
+						"name": "Mr. Salt and Mrs. Pepper Day",
+						"air_date": "2001-10-22"
+					},
+					{
+						"id": 437219,
+						"episode_number": 8,
+						"name": "The Baby's Here!",
+						"air_date": "2001-10-22"
+					},
+					{
+						"id": 437220,
+						"episode_number": 9,
+						"name": "Making Changes",
+						"air_date": "2001-10-29"
+					},
+					{
+						"id": 437221,
+						"episode_number": 10,
+						"name": "Bugs!",
+						"air_date": "2001-11-05"
+					},
+					{
+						"id": 437222,
+						"episode_number": 11,
+						"name": "¡Un día con Plum!",
+						"air_date": "2001-11-19"
+					},
+					{
+						"id": 437223,
+						"episode_number": 12,
+						"name": "What's Inside?",
+						"air_date": "2001-11-26"
+					},
+					{
+						"id": 437224,
+						"episode_number": 13,
+						"name": "Blocks",
+						"air_date": "2001-12-03"
+					},
+					{
+						"id": 437231,
+						"episode_number": 14,
+						"name": "Let's Boogie",
+						"air_date": "2002-01-28"
+					},
+					{
+						"id": 437225,
+						"episode_number": 15,
+						"name": "Blue's Backyard Ballgame Bonanza",
+						"air_date": "2002-02-15"
+					},
+					{
+						"id": 437228,
+						"episode_number": 16,
+						"name": "Let's Plant!",
+						"air_date": "2002-03-11"
+					},
+					{
+						"id": 437227,
+						"episode_number": 17,
+						"name": "Rhyme Time",
+						"air_date": "2003-11-24"
+					},
+					{
+						"id": 437226,
+						"episode_number": 18,
+						"name": "Puppets",
+						"air_date": "2003-11-25"
+					},
+					{
+						"id": 437230,
+						"episode_number": 19,
+						"name": "Blue's Book Nook",
+						"air_date": "2003-11-26"
+					},
+					{
+						"id": 437233,
+						"episode_number": 20,
+						"name": "Something to Do, Blue",
+						"air_date": "2006-08-01"
+					},
+					{
+						"id": 437232,
+						"episode_number": 21,
+						"name": "Blue's School",
+						"air_date": "2006-08-01"
+					},
+					{
+						"id": 5382509,
+						"episode_number": 22,
+						"name": "Joe and Tell",
+						"air_date": "2002-04-29"
+					},
+					{
+						"id": 5382506,
+						"episode_number": 23,
+						"name": "Joe Gets a Clue",
+						"air_date": "2002-04-29"
+					},
+					{
+						"id": 5382504,
+						"episode_number": 24,
+						"name": "Steve Goes to College",
+						"air_date": "2002-04-29"
+					},
+					{
+						"id": 6466160,
+						"episode_number": 25,
+						"name": "Episode 25",
+						"air_date": null
+					},
+					{
+						"id": 6466159,
+						"episode_number": 26,
+						"name": "Episode 26",
+						"air_date": null
+					},
+					{
+						"id": 6466158,
+						"episode_number": 27,
+						"name": "Episode 27",
+						"air_date": null
+					},
+					{
+						"id": 6466156,
+						"episode_number": 28,
+						"name": "Episode 28",
+						"air_date": null
+					},
+					{
+						"id": 6466154,
+						"episode_number": 29,
+						"name": "Episode 29",
+						"air_date": null
+					}
+				]
+			}
+		},
+		"episodeShow": {},
+		"seasonEpisodes": {}
+	},
+	"placed": [
+		[4, 1],
+		[4, 2],
+		[4, 3],
+		[4, 4],
+		[4, 5],
+		[4, 6],
+		[4, 7],
+		[4, 8],
+		[4, 10],
+		[4, 9],
+		[4, 11],
+		[4, 12],
+		[4, 13],
+		[4, 15],
+		[4, 18],
+		[4, 17],
+		[4, 16],
+		[4, 19],
+		[4, 14],
+		[4, 21],
+		[4, 20],
+		[4, 23],
+		[4, 23],
+		[4, 24]
+	],
+	"request": {
+		"name": "Blues.Clues.S04.576p.AMZN.WEB-DL.DDP2.0.x264-AndreMor",
+		"hash": null,
+		"imdbId": "tt0163929",
+		"files": [
+			{
+				"path": "Blues.Clues.S04E01.Imagine.Nation.576p.AMZN.WEB-DL.DDP2.0.AVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E02.Adventure.576p.AMZN.WEB-DL.DDP2.0.AVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E03.The.Anything.Box.576p.AMZN.WEB-DL.DDP2.0.AVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E04.Superfriends.576p.AMZN.WEB-DL.DDP2.0.AVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E05.Whats.New.Blue.1.576p.AMZN.WEB-DL.DDP2.0.x264-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E06.Blues.New.Place.2.576p.AMZN.WEB-DL.DDP2.0.x264-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E07.Mr.Salt.and.Mrs.Pepper.Day.3.576p.AMZN.WEB-DL.DDP2.0.x264-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E08.The.Babys.Here.4.576p.AMZN.WEB-DL.DDP2.0.HEVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E09.Bugs.576p.AMZN.WEB-DL.DDP2.0.HEVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E10.Making.Changes.5.576p.AMZN.WEB-DL.DDP2.0.HEVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E11.Un.Dia.Con.Plum.576p.AMZN.WEB-DL.DDP2.0.AVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E12.Whats.Inside.576p.AMZN.WEB-DL.DDP2.0.x264-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E13.Blocks.576p.AMZN.WEB-DL.DDP2.0.x264-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E14.Blues.Backyard.Ballgame.Bonanza.576p.AMZN.WEB-DL.DDP2.0.AVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E15.Puppets.576p.AMZN.WEB-DL.DDP2.0.AVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E16.Rhyme.Time.576p.AMZN.WEB-DL.AAC2.0.AVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E17.Lets.Plant.576p.AMZN.WEB-DL.DDP2.0.x264-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E18.Blues.Book.Nook.576p.AMZN.WEB-DL.DDP2.0.x264-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E19.Lets.Boogie.576p.AMZN.WEB-DL.DDP2.0.AVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E20.Blues.School.576p.AMZN.WEB-DL.DDP2.0.AVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E21.Something.To.Do.Blue.576p.AMZN.WEB-DL.DDP2.0.AVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E23.Joe.Gets.a.Clue.2.576p.AMZN.WEB-DL.DDP2.0.AVC-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E23.Joe.Gets.a.Clue.2.576p.AMZN.WEB-DL.DDP2.0.x264-AndreMor.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Blues.Clues.S04E24.Steve.Goes.To.College.3.576p.AMZN.WEB-DL.DDP2.0.x264-AndreMor.mp4",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "Blues.Clues.S04.576p.AMZN.WEB-DL.DDP2.0.x264-AndreMor as zurg-usenet on fun asks it on 2026-12-04 (the release's name, its 24 videos by the names they carry inside its RAR set, no hash, a Usenet copy, and tt0163929; `parts` and `shows` as zurg sends them); TMDB's find for tt0163929, show 10821 and its season 4 from TMDB's own API the same day, cut to the fields placement reads. The pack numbers its files in another order than TMDB and ends the five titles of two story arcs with the arc's count (`Making.Changes.5`, `Joe.Gets.a.Clue.2`). Live DMM left `S04E10.Making.Changes.5` unplaced: `S04E09.Bugs` took S4E10 by its title and \"Making Changes 5\" named no episode."
+}

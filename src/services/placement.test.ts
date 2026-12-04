@@ -16,6 +16,7 @@ import onePaceFun from '@/test/fixtures/onepace/fun-releases-2026-11-09.json';
 import accented from '@/test/fixtures/placement/accented-titles.json';
 import pastCour from '@/test/fixtures/placement/anime-past-cour.json';
 import answers from '@/test/fixtures/placement/answers.json';
+import arcTitles from '@/test/fixtures/placement/arc-numbered-titles.json';
 import articleShows from '@/test/fixtures/placement/article-shows.json';
 import betweenTitled from '@/test/fixtures/placement/between-titled-files.json';
 import bracketed from '@/test/fixtures/placement/bracketed-titles.json';
@@ -378,6 +379,24 @@ describe('a pack numbered in another order than TMDB, named by its titles', () =
 			[null, null],
 			[null, null],
 		]);
+	});
+});
+
+describe("a pack that ends an arc's titles with the arc's count (Blue's Clues S04 on fun, 2026-12-04)", () => {
+	// `S04E09.Bugs` takes S4E10 "Bugs!" by its title; `S04E10.Making.Changes.5` is S4E9 "Making Changes"
+	it('places each file on the episode its title names, the count aside', async () => {
+		const { releases } = await place(
+			[arcTitles.request as PlaceRequest],
+			Infinity,
+			recordedSources(arcTitles.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', imdbId: 'tt0163929', tmdbId: 10821 });
+		expect(releases[0].files.map((f) => [f.season, f.episode])).toEqual(arcTitles.placed);
+		expect(releases[0].files[9]).toMatchObject({
+			path: 'Blues.Clues.S04E10.Making.Changes.5.576p.AMZN.WEB-DL.DDP2.0.HEVC-AndreMor.mp4',
+			season: 4,
+			episode: 9,
+		});
 	});
 });
 

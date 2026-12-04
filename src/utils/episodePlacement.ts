@@ -1715,6 +1715,32 @@ async function byName(
 	const spoken = (text: string) => spelling(text).join(' ');
 	const alike = (listed ?? []).filter((row) => spoken(row.name) === spoken(title.whole));
 	if (alike.length === 1) return [season!, alike[0].episode];
+	// a count the file sets after a title TMDB leaves uncounted, in a numbered season: Blue's Clues'
+	// `S04E10.Making.Changes.5` (the fifth of an arc) is S4E9 "Making Changes"; never a part the
+	// file marks as one (`Pirates Special (2)`, `Part 2`), nor an episode that is itself a part,
+	const counted =
+		listed && season !== null && season >= 1 && season < 1900
+			? / (\d{1,2})$/.exec(title.whole)
+			: null;
+	const marked =
+		counted &&
+		new RegExp(
+			`\\(\\s*0*${counted[1]}\\s*\\)|(?:part|pt)[\\s._-]*0*${counted[1]}(?!\\d)`,
+			'i'
+		).test(file);
+	// nor a sequel the episode at the file's number is: Robot Chicken's `S05E19 Casablankman 2` is
+	// S5E19 "Casablankman II", not S5E12 "Casablankman"
+	const sequel =
+		counted && at && words(at.name).join(' ').includes(title.whole.slice(0, counted.index));
+	if (counted && !marked && !sequel) {
+		const bare = title.whole.slice(0, counted.index);
+		const uncounted =
+			bare.replace(/ /g, '').length >= 4
+				? titled({ whole: bare, first: bare }, listed!, [0, 2])
+				: null;
+		if (uncounted && !/ (?:part |pt )?\d{1,2}$/.test(words(uncounted.name).join(' ')))
+			return [season!, uncounted.episode];
+	}
 	// a year-numbered file's title among the episodes TMDB aired that year: MythBusters' `S2007E18
 	// Myth Evolution` (TVDB's "Myth Evolution!" of 2007) is not TMDB's S7E18 "Myth Evolution" of
 	// 2009, TVDB's "Myth Evolution 2", nor `S2008E20 Viewer Special Threequel` its S0E17, the 2010
