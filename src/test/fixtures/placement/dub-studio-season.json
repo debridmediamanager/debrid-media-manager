@@ -1,0 +1,6793 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0096697": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt0096697": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 456
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"456": {
+				"id": 456,
+				"name": "The Simpsons",
+				"original_name": "The Simpsons",
+				"external_ids": {
+					"imdb_id": "tt0096697",
+					"tvdb_id": 71663
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 82,
+						"air_date": "1987-04-19"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "1989-12-17"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 22,
+						"air_date": "1990-10-11"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 24,
+						"air_date": "1991-09-19"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 22,
+						"air_date": "1992-09-24"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 22,
+						"air_date": "1993-09-30"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 25,
+						"air_date": "1994-09-04"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 25,
+						"air_date": "1995-09-17"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 25,
+						"air_date": "1996-10-27"
+					},
+					{
+						"season_number": 9,
+						"episode_count": 25,
+						"air_date": "1997-09-21"
+					},
+					{
+						"season_number": 10,
+						"episode_count": 23,
+						"air_date": "1998-08-23"
+					},
+					{
+						"season_number": 11,
+						"episode_count": 22,
+						"air_date": "1999-09-26"
+					},
+					{
+						"season_number": 12,
+						"episode_count": 21,
+						"air_date": "2000-11-01"
+					},
+					{
+						"season_number": 13,
+						"episode_count": 22,
+						"air_date": "2001-11-06"
+					},
+					{
+						"season_number": 14,
+						"episode_count": 22,
+						"air_date": "2002-11-03"
+					},
+					{
+						"season_number": 15,
+						"episode_count": 22,
+						"air_date": "2003-11-02"
+					},
+					{
+						"season_number": 16,
+						"episode_count": 21,
+						"air_date": "2004-11-07"
+					},
+					{
+						"season_number": 17,
+						"episode_count": 22,
+						"air_date": "2005-09-11"
+					},
+					{
+						"season_number": 18,
+						"episode_count": 22,
+						"air_date": "2006-09-10"
+					},
+					{
+						"season_number": 19,
+						"episode_count": 20,
+						"air_date": "2007-09-23"
+					},
+					{
+						"season_number": 20,
+						"episode_count": 21,
+						"air_date": "2008-09-28"
+					},
+					{
+						"season_number": 21,
+						"episode_count": 23,
+						"air_date": "2009-09-27"
+					},
+					{
+						"season_number": 22,
+						"episode_count": 22,
+						"air_date": "2010-09-26"
+					},
+					{
+						"season_number": 23,
+						"episode_count": 22,
+						"air_date": "2011-09-25"
+					},
+					{
+						"season_number": 24,
+						"episode_count": 22,
+						"air_date": "2012-09-30"
+					},
+					{
+						"season_number": 25,
+						"episode_count": 22,
+						"air_date": "2013-09-29"
+					},
+					{
+						"season_number": 26,
+						"episode_count": 22,
+						"air_date": "2014-09-28"
+					},
+					{
+						"season_number": 27,
+						"episode_count": 22,
+						"air_date": "2015-09-27"
+					},
+					{
+						"season_number": 28,
+						"episode_count": 22,
+						"air_date": "2016-09-25"
+					},
+					{
+						"season_number": 29,
+						"episode_count": 21,
+						"air_date": "2017-10-01"
+					},
+					{
+						"season_number": 30,
+						"episode_count": 23,
+						"air_date": "2018-09-30"
+					},
+					{
+						"season_number": 31,
+						"episode_count": 22,
+						"air_date": "2019-09-29"
+					},
+					{
+						"season_number": 32,
+						"episode_count": 22,
+						"air_date": "2020-09-27"
+					},
+					{
+						"season_number": 33,
+						"episode_count": 22,
+						"air_date": "2021-09-26"
+					},
+					{
+						"season_number": 34,
+						"episode_count": 22,
+						"air_date": "2022-09-25"
+					},
+					{
+						"season_number": 35,
+						"episode_count": 18,
+						"air_date": "2023-10-01"
+					},
+					{
+						"season_number": 36,
+						"episode_count": 18,
+						"air_date": "2024-09-29"
+					},
+					{
+						"season_number": 37,
+						"episode_count": 15,
+						"air_date": "2025-09-28"
+					},
+					{
+						"season_number": 38,
+						"episode_count": 15,
+						"air_date": "2026-09-27"
+					}
+				]
+			}
+		},
+		"season": {
+			"456/0": {
+				"episodes": [
+					{
+						"id": 62205,
+						"episode_number": 1,
+						"name": "Good Night",
+						"air_date": "1987-04-19",
+						"runtime": 2
+					},
+					{
+						"id": 62206,
+						"episode_number": 2,
+						"name": "Watching TV",
+						"air_date": "1987-05-03",
+						"runtime": 2
+					},
+					{
+						"id": 62207,
+						"episode_number": 3,
+						"name": "Jumping Bart",
+						"air_date": "1987-05-10",
+						"runtime": 2
+					},
+					{
+						"id": 62166,
+						"episode_number": 4,
+						"name": "Babysitting Maggie",
+						"air_date": "1987-05-31",
+						"runtime": 2
+					},
+					{
+						"id": 62209,
+						"episode_number": 5,
+						"name": "The Pacifier",
+						"air_date": "1987-06-21",
+						"runtime": 2
+					},
+					{
+						"id": 62208,
+						"episode_number": 6,
+						"name": "Burping Contest",
+						"air_date": "1987-06-28",
+						"runtime": 2
+					},
+					{
+						"id": 62210,
+						"episode_number": 7,
+						"name": "Dinner Time",
+						"air_date": "1987-07-12",
+						"runtime": 2
+					},
+					{
+						"id": 62211,
+						"episode_number": 8,
+						"name": "Making Faces",
+						"air_date": "1987-09-22",
+						"runtime": 2
+					},
+					{
+						"id": 62214,
+						"episode_number": 9,
+						"name": "The Funeral",
+						"air_date": "1987-10-04",
+						"runtime": 2
+					},
+					{
+						"id": 62213,
+						"episode_number": 10,
+						"name": "Maggie's Brain",
+						"air_date": "1987-10-11",
+						"runtime": 2
+					},
+					{
+						"id": 62212,
+						"episode_number": 11,
+						"name": "Football",
+						"air_date": "1987-10-18",
+						"runtime": 2
+					},
+					{
+						"id": 62215,
+						"episode_number": 12,
+						"name": "House of Cards",
+						"air_date": "1987-10-25",
+						"runtime": 2
+					},
+					{
+						"id": 62169,
+						"episode_number": 13,
+						"name": "Bart and Homer's Dinner",
+						"air_date": "1987-11-01",
+						"runtime": 2
+					},
+					{
+						"id": 62170,
+						"episode_number": 14,
+						"name": "Space Patrol",
+						"air_date": "1987-11-08",
+						"runtime": 2
+					},
+					{
+						"id": 62168,
+						"episode_number": 15,
+						"name": "Bart's Haircut",
+						"air_date": "1987-11-15",
+						"runtime": 2
+					},
+					{
+						"id": 62172,
+						"episode_number": 16,
+						"name": "World War III",
+						"air_date": "1987-11-22",
+						"runtime": 2
+					},
+					{
+						"id": 62173,
+						"episode_number": 17,
+						"name": "The Perfect Crime",
+						"air_date": "1987-12-13",
+						"runtime": 2
+					},
+					{
+						"id": 62171,
+						"episode_number": 18,
+						"name": "Scary Stories",
+						"air_date": "1987-12-20",
+						"runtime": 2
+					},
+					{
+						"id": 62175,
+						"episode_number": 19,
+						"name": "Grampa and the Kids",
+						"air_date": "1988-01-10",
+						"runtime": 2
+					},
+					{
+						"id": 62174,
+						"episode_number": 20,
+						"name": "Gone Fishin' (Sort of)",
+						"air_date": "1988-01-24",
+						"runtime": 2
+					},
+					{
+						"id": 62176,
+						"episode_number": 21,
+						"name": "Skateboarding",
+						"air_date": "1988-02-07",
+						"runtime": 2
+					},
+					{
+						"id": 62177,
+						"episode_number": 22,
+						"name": "The Pagans",
+						"air_date": "1988-02-14",
+						"runtime": 2
+					},
+					{
+						"id": 62179,
+						"episode_number": 23,
+						"name": "Closeted",
+						"air_date": "1988-02-21",
+						"runtime": 2
+					},
+					{
+						"id": 62178,
+						"episode_number": 24,
+						"name": "The Aquarium",
+						"air_date": "1988-02-28",
+						"runtime": 2
+					},
+					{
+						"id": 62180,
+						"episode_number": 25,
+						"name": "Family Portrait",
+						"air_date": "1988-03-06",
+						"runtime": 2
+					},
+					{
+						"id": 62181,
+						"episode_number": 26,
+						"name": "Bart's Hiccups",
+						"air_date": "1988-03-13",
+						"runtime": 2
+					},
+					{
+						"id": 62182,
+						"episode_number": 27,
+						"name": "The Money Jar",
+						"air_date": "1988-03-20",
+						"runtime": 2
+					},
+					{
+						"id": 62184,
+						"episode_number": 28,
+						"name": "The Art Museum",
+						"air_date": "1988-05-01",
+						"runtime": 2
+					},
+					{
+						"id": 62183,
+						"episode_number": 29,
+						"name": "Zoo Story",
+						"air_date": "1988-05-08",
+						"runtime": 2
+					},
+					{
+						"id": 62185,
+						"episode_number": 30,
+						"name": "Shut Up, Simpsons",
+						"air_date": "1988-11-06",
+						"runtime": 2
+					},
+					{
+						"id": 62186,
+						"episode_number": 31,
+						"name": "Shell Game",
+						"air_date": "1988-11-13",
+						"runtime": 2
+					},
+					{
+						"id": 62187,
+						"episode_number": 32,
+						"name": "The Bart Simpson Show",
+						"air_date": "1988-11-20",
+						"runtime": 2
+					},
+					{
+						"id": 62189,
+						"episode_number": 33,
+						"name": "Punching Bag",
+						"air_date": "1988-11-27",
+						"runtime": 2
+					},
+					{
+						"id": 62188,
+						"episode_number": 34,
+						"name": "Simpsons Christmas",
+						"air_date": "1988-12-18",
+						"runtime": 2
+					},
+					{
+						"id": 62190,
+						"episode_number": 35,
+						"name": "The Krusty the Clown Show",
+						"air_date": "1989-01-15",
+						"runtime": 2
+					},
+					{
+						"id": 62191,
+						"episode_number": 36,
+						"name": "Bart the Hero",
+						"air_date": "1989-01-29",
+						"runtime": 2
+					},
+					{
+						"id": 62193,
+						"episode_number": 37,
+						"name": "Bart's Little Fantasy",
+						"air_date": "1989-02-05",
+						"runtime": 2
+					},
+					{
+						"id": 62192,
+						"episode_number": 38,
+						"name": "Scary Movie",
+						"air_date": "1989-02-12",
+						"runtime": 2
+					},
+					{
+						"id": 62195,
+						"episode_number": 39,
+						"name": "Home Hypnotism",
+						"air_date": "1989-02-19",
+						"runtime": 2
+					},
+					{
+						"id": 62194,
+						"episode_number": 40,
+						"name": "Shoplifting",
+						"air_date": "1989-02-26",
+						"runtime": 2
+					},
+					{
+						"id": 62197,
+						"episode_number": 41,
+						"name": "Echo Canyon",
+						"air_date": "1989-03-12",
+						"runtime": 2
+					},
+					{
+						"id": 62196,
+						"episode_number": 42,
+						"name": "Bathtime",
+						"air_date": "1989-03-19",
+						"runtime": 2
+					},
+					{
+						"id": 62199,
+						"episode_number": 43,
+						"name": "Bart's Nightmare",
+						"air_date": "1989-03-26",
+						"runtime": 2
+					},
+					{
+						"id": 62198,
+						"episode_number": 44,
+						"name": "Bart of the Jungle",
+						"air_date": "1989-04-16",
+						"runtime": 2
+					},
+					{
+						"id": 62200,
+						"episode_number": 45,
+						"name": "Family Therapy",
+						"air_date": "1989-04-23",
+						"runtime": 2
+					},
+					{
+						"id": 62201,
+						"episode_number": 46,
+						"name": "Maggie in Peril (1)",
+						"air_date": "1989-04-30",
+						"runtime": 2
+					},
+					{
+						"id": 62202,
+						"episode_number": 47,
+						"name": "Maggie in Peril (The Thrilling Conclusion) (2)",
+						"air_date": "1989-05-07",
+						"runtime": 2
+					},
+					{
+						"id": 62203,
+						"episode_number": 48,
+						"name": "TV Simpsons",
+						"air_date": "1989-05-14",
+						"runtime": 2
+					},
+					{
+						"id": 2011574,
+						"episode_number": 49,
+						"name": "Homer and Bart Visit the NFL on FOX",
+						"air_date": "1995-09-03",
+						"runtime": 22
+					},
+					{
+						"id": 62204,
+						"episode_number": 50,
+						"name": "Springfield's Most Wanted",
+						"air_date": "1995-09-17",
+						"runtime": 22
+					},
+					{
+						"id": 62218,
+						"episode_number": 51,
+						"name": "A Culture Show Special",
+						"air_date": "2007-07-25",
+						"runtime": 22
+					},
+					{
+						"id": 62224,
+						"episode_number": 52,
+						"name": "The Simpsons' Christmas Message",
+						"air_date": "2008-12-25",
+						"runtime": 22
+					},
+					{
+						"id": 62216,
+						"episode_number": 53,
+						"name": "The Simpsons 20th Anniversary Special in 3-D on Ice",
+						"air_date": "2010-01-10",
+						"runtime": 42
+					},
+					{
+						"id": 62219,
+						"episode_number": 54,
+						"name": "Access All Areas",
+						"air_date": "2010-01-11",
+						"runtime": 22
+					},
+					{
+						"id": 62220,
+						"episode_number": 55,
+						"name": "Mischief and Mayhem",
+						"air_date": "2010-01-12",
+						"runtime": 22
+					},
+					{
+						"id": 62221,
+						"episode_number": 56,
+						"name": "Celebrity Friends",
+						"air_date": "2010-01-13",
+						"runtime": 22
+					},
+					{
+						"id": 2671425,
+						"episode_number": 57,
+						"name": "Homer Votes 2012",
+						"air_date": "2012-09-20",
+						"runtime": 22
+					},
+					{
+						"id": 2671427,
+						"episode_number": 58,
+						"name": "Mr. Burns Endorses Romney",
+						"air_date": "2012-11-01",
+						"runtime": 22
+					},
+					{
+						"id": 2671428,
+						"episode_number": 59,
+						"name": "Fiscal Cliff",
+						"air_date": "2012-12-04",
+						"runtime": 22
+					},
+					{
+						"id": 2671433,
+						"episode_number": 60,
+						"name": "Maggie Sucks",
+						"air_date": "2013-01-28",
+						"runtime": 22
+					},
+					{
+						"id": 2671436,
+						"episode_number": 61,
+						"name": "Oscar-Nominated",
+						"air_date": "2013-01-31",
+						"runtime": 22
+					},
+					{
+						"id": 2671440,
+						"episode_number": 62,
+						"name": "Ice Bucket Challenge",
+						"air_date": "2014-08-26",
+						"runtime": 22
+					},
+					{
+						"id": 2671441,
+						"episode_number": 63,
+						"name": "Willie's Views On Scottish Independence",
+						"air_date": "2014-09-12",
+						"runtime": 22
+					},
+					{
+						"id": 2671354,
+						"episode_number": 64,
+						"name": "Trumptastic Voyage",
+						"air_date": "2015-07-07",
+						"runtime": 2
+					},
+					{
+						"id": 2671448,
+						"episode_number": 65,
+						"name": "Marge Simpson's ALS Ice Bucket Challenge",
+						"air_date": "2015-09-08",
+						"runtime": 22
+					},
+					{
+						"id": 2671451,
+						"episode_number": 66,
+						"name": "Join The Simpsons at the Daytona 500",
+						"air_date": "2016-02-10",
+						"runtime": 22
+					},
+					{
+						"id": 2474322,
+						"episode_number": 67,
+						"name": "The Debateful Eight",
+						"air_date": "2016-02-20",
+						"runtime": 2
+					},
+					{
+						"id": 2671454,
+						"episode_number": 68,
+						"name": "Pokémon Now?",
+						"air_date": "2016-07-16",
+						"runtime": 22
+					},
+					{
+						"id": 2671371,
+						"episode_number": 69,
+						"name": "3 a.m.",
+						"air_date": "2016-07-30",
+						"runtime": 22
+					},
+					{
+						"id": 2671456,
+						"episode_number": 70,
+						"name": "Homer from the Green Room at San Diego Comic-Con 2016",
+						"air_date": "2016-08-16",
+						"runtime": 22
+					},
+					{
+						"id": 2671457,
+						"episode_number": 71,
+						"name": "Homer Votes 2016",
+						"air_date": "2016-10-14",
+						"runtime": 22
+					},
+					{
+						"id": 2671462,
+						"episode_number": 72,
+						"name": "Happy Daytona Day!",
+						"air_date": "2017-02-09",
+						"runtime": 22
+					},
+					{
+						"id": 2671373,
+						"episode_number": 73,
+						"name": "Donald Trump's First 100 Days In Office",
+						"air_date": "2017-04-26",
+						"runtime": 1
+					},
+					{
+						"id": 2671375,
+						"episode_number": 74,
+						"name": "125 Days: Donald Trump Makes One Last Try to Patch Things Up with Comey",
+						"air_date": "2017-05-26",
+						"runtime": 22
+					},
+					{
+						"id": 2671468,
+						"episode_number": 75,
+						"name": "Moe Live Tweets!",
+						"air_date": "2017-07-03",
+						"runtime": 22
+					},
+					{
+						"id": 2671474,
+						"episode_number": 76,
+						"name": "A Public Announcement About the Eclipse",
+						"air_date": "2017-08-27",
+						"runtime": 22
+					},
+					{
+						"id": 2671480,
+						"episode_number": 77,
+						"name": "A Message from Moe About Puerto Rico",
+						"air_date": "2017-11-03",
+						"runtime": 22
+					},
+					{
+						"id": 2671376,
+						"episode_number": 78,
+						"name": "Mueller Meets Trump",
+						"air_date": "2017-12-14",
+						"runtime": 22
+					},
+					{
+						"id": 2671377,
+						"episode_number": 79,
+						"name": "A Tale of Two Trumps",
+						"air_date": "2018-03-23",
+						"runtime": 22
+					},
+					{
+						"id": 2671378,
+						"episode_number": 80,
+						"name": "West Wing Story",
+						"air_date": "2019-08-20",
+						"runtime": 22
+					},
+					{
+						"id": 5983827,
+						"episode_number": 81,
+						"name": "The Past and the Furious",
+						"air_date": "2025-02-12",
+						"runtime": 24
+					},
+					{
+						"id": 6152559,
+						"episode_number": 82,
+						"name": "Yellow Planet",
+						"air_date": "2025-04-22",
+						"runtime": 22
+					}
+				]
+			},
+			"456/1": {
+				"episodes": [
+					{
+						"id": 62228,
+						"episode_number": 1,
+						"name": "Simpsons Roasting on an Open Fire",
+						"air_date": "1989-12-17",
+						"runtime": 24
+					},
+					{
+						"id": 62227,
+						"episode_number": 2,
+						"name": "Bart the Genius",
+						"air_date": "1990-01-14",
+						"runtime": 24
+					},
+					{
+						"id": 62226,
+						"episode_number": 3,
+						"name": "Homer's Odyssey",
+						"air_date": "1990-01-21",
+						"runtime": 24
+					},
+					{
+						"id": 62238,
+						"episode_number": 4,
+						"name": "There's No Disgrace Like Home",
+						"air_date": "1990-01-28",
+						"runtime": 23
+					},
+					{
+						"id": 62234,
+						"episode_number": 5,
+						"name": "Bart the General",
+						"air_date": "1990-02-04",
+						"runtime": 23
+					},
+					{
+						"id": 62235,
+						"episode_number": 6,
+						"name": "Moaning Lisa",
+						"air_date": "1990-02-11",
+						"runtime": 24
+					},
+					{
+						"id": 62237,
+						"episode_number": 7,
+						"name": "The Call of the Simpsons",
+						"air_date": "1990-02-18",
+						"runtime": 24
+					},
+					{
+						"id": 62229,
+						"episode_number": 8,
+						"name": "The Telltale Head",
+						"air_date": "1990-02-25",
+						"runtime": 23
+					},
+					{
+						"id": 62236,
+						"episode_number": 9,
+						"name": "Life on the Fast Lane",
+						"air_date": "1990-03-18",
+						"runtime": 24
+					},
+					{
+						"id": 62230,
+						"episode_number": 10,
+						"name": "Homer's Night Out",
+						"air_date": "1990-03-25",
+						"runtime": 24
+					},
+					{
+						"id": 62232,
+						"episode_number": 11,
+						"name": "The Crepes of Wrath",
+						"air_date": "1990-04-15",
+						"runtime": 24
+					},
+					{
+						"id": 62231,
+						"episode_number": 12,
+						"name": "Krusty Gets Busted",
+						"air_date": "1990-04-29",
+						"runtime": 24
+					},
+					{
+						"id": 62233,
+						"episode_number": 13,
+						"name": "Some Enchanted Evening",
+						"air_date": "1990-05-13",
+						"runtime": 23
+					}
+				]
+			},
+			"456/2": {
+				"episodes": [
+					{
+						"id": 62256,
+						"episode_number": 1,
+						"name": "Bart Gets an 'F'",
+						"air_date": "1990-10-11",
+						"runtime": 24
+					},
+					{
+						"id": 62252,
+						"episode_number": 2,
+						"name": "Simpson and Delilah",
+						"air_date": "1990-10-18",
+						"runtime": 24
+					},
+					{
+						"id": 62247,
+						"episode_number": 3,
+						"name": "Treehouse of Horror",
+						"air_date": "1990-10-25",
+						"runtime": 24
+					},
+					{
+						"id": 62239,
+						"episode_number": 4,
+						"name": "Two Cars in Every Garage and Three Eyes on Every Fish",
+						"air_date": "1990-11-01",
+						"runtime": 24
+					},
+					{
+						"id": 62259,
+						"episode_number": 5,
+						"name": "Dancin' Homer",
+						"air_date": "1990-11-08",
+						"runtime": 24
+					},
+					{
+						"id": 62251,
+						"episode_number": 6,
+						"name": "Dead Putting Society",
+						"air_date": "1990-11-15",
+						"runtime": 24
+					},
+					{
+						"id": 62258,
+						"episode_number": 7,
+						"name": "Bart vs. Thanksgiving",
+						"air_date": "1990-11-22",
+						"runtime": 24
+					},
+					{
+						"id": 62240,
+						"episode_number": 8,
+						"name": "Bart the Daredevil",
+						"air_date": "1990-12-06",
+						"runtime": 23
+					},
+					{
+						"id": 62253,
+						"episode_number": 9,
+						"name": "Itchy & Scratchy & Marge",
+						"air_date": "1990-12-20",
+						"runtime": 24
+					},
+					{
+						"id": 62242,
+						"episode_number": 10,
+						"name": "Bart Gets Hit by a Car",
+						"air_date": "1991-01-10",
+						"runtime": 24
+					},
+					{
+						"id": 62246,
+						"episode_number": 11,
+						"name": "One Fish, Two Fish, Blowfish, Blue Fish",
+						"air_date": "1991-01-24",
+						"runtime": 24
+					},
+					{
+						"id": 62250,
+						"episode_number": 12,
+						"name": "The Way We Was",
+						"air_date": "1991-01-31",
+						"runtime": 24
+					},
+					{
+						"id": 62254,
+						"episode_number": 13,
+						"name": "Homer vs. Lisa and the 8th Commandment",
+						"air_date": "1991-02-07",
+						"runtime": 24
+					},
+					{
+						"id": 62244,
+						"episode_number": 14,
+						"name": "Principal Charming",
+						"air_date": "1991-02-14",
+						"runtime": 24
+					},
+					{
+						"id": 62257,
+						"episode_number": 15,
+						"name": "Oh Brother, Where Art Thou?",
+						"air_date": "1991-02-21",
+						"runtime": 24
+					},
+					{
+						"id": 62255,
+						"episode_number": 16,
+						"name": "Bart's Dog Gets an 'F'",
+						"air_date": "1991-03-07",
+						"runtime": 24
+					},
+					{
+						"id": 62243,
+						"episode_number": 17,
+						"name": "Old Money",
+						"air_date": "1991-03-28",
+						"runtime": 23
+					},
+					{
+						"id": 62260,
+						"episode_number": 18,
+						"name": "Brush with Greatness",
+						"air_date": "1991-04-11",
+						"runtime": 23
+					},
+					{
+						"id": 62249,
+						"episode_number": 19,
+						"name": "Lisa's Substitute",
+						"air_date": "1991-04-25",
+						"runtime": 23
+					},
+					{
+						"id": 62248,
+						"episode_number": 20,
+						"name": "The War of the Simpsons",
+						"air_date": "1991-05-02",
+						"runtime": 24
+					},
+					{
+						"id": 62241,
+						"episode_number": 21,
+						"name": "Three Men and a Comic Book",
+						"air_date": "1991-05-09",
+						"runtime": 23
+					},
+					{
+						"id": 62245,
+						"episode_number": 22,
+						"name": "Blood Feud",
+						"air_date": "1991-07-11",
+						"runtime": 24
+					}
+				]
+			},
+			"456/3": {
+				"episodes": [
+					{
+						"id": 62282,
+						"episode_number": 1,
+						"name": "Stark Raving Dad",
+						"air_date": "1991-09-19",
+						"runtime": 23
+					},
+					{
+						"id": 62276,
+						"episode_number": 2,
+						"name": "Mr. Lisa Goes to Washington",
+						"air_date": "1991-09-26",
+						"runtime": 23
+					},
+					{
+						"id": 62261,
+						"episode_number": 3,
+						"name": "When Flanders Failed",
+						"air_date": "1991-10-03",
+						"runtime": 23
+					},
+					{
+						"id": 62262,
+						"episode_number": 4,
+						"name": "Bart the Murderer",
+						"air_date": "1991-10-10",
+						"runtime": 23
+					},
+					{
+						"id": 62270,
+						"episode_number": 5,
+						"name": "Homer Defined",
+						"air_date": "1991-10-17",
+						"runtime": 23
+					},
+					{
+						"id": 62267,
+						"episode_number": 6,
+						"name": "Like Father, Like Clown",
+						"air_date": "1991-10-24",
+						"runtime": 23
+					},
+					{
+						"id": 62266,
+						"episode_number": 7,
+						"name": "Treehouse of Horror II",
+						"air_date": "1991-10-31",
+						"runtime": 23
+					},
+					{
+						"id": 62268,
+						"episode_number": 8,
+						"name": "Lisa's Pony",
+						"air_date": "1991-11-07",
+						"runtime": 23
+					},
+					{
+						"id": 62280,
+						"episode_number": 9,
+						"name": "Saturdays of Thunder",
+						"air_date": "1991-11-14",
+						"runtime": 23
+					},
+					{
+						"id": 62275,
+						"episode_number": 10,
+						"name": "Flaming Moe's",
+						"air_date": "1991-11-21",
+						"runtime": 23
+					},
+					{
+						"id": 62264,
+						"episode_number": 11,
+						"name": "Burns Verkaufen der Kraftwerk",
+						"air_date": "1991-12-05",
+						"runtime": 23
+					},
+					{
+						"id": 62272,
+						"episode_number": 12,
+						"name": "I Married Marge",
+						"air_date": "1991-12-26",
+						"runtime": 23
+					},
+					{
+						"id": 62279,
+						"episode_number": 13,
+						"name": "Radio Bart",
+						"air_date": "1992-01-09",
+						"runtime": 23
+					},
+					{
+						"id": 62273,
+						"episode_number": 14,
+						"name": "Lisa the Greek",
+						"air_date": "1992-01-23",
+						"runtime": 23
+					},
+					{
+						"id": 62281,
+						"episode_number": 15,
+						"name": "Homer Alone",
+						"air_date": "1992-02-06",
+						"runtime": 23
+					},
+					{
+						"id": 62274,
+						"episode_number": 16,
+						"name": "Bart the Lover",
+						"air_date": "1992-02-13",
+						"runtime": 23
+					},
+					{
+						"id": 62284,
+						"episode_number": 17,
+						"name": "Homer at the Bat",
+						"air_date": "1992-02-20",
+						"runtime": 23
+					},
+					{
+						"id": 62277,
+						"episode_number": 18,
+						"name": "Separate Vocations",
+						"air_date": "1992-02-27",
+						"runtime": 23
+					},
+					{
+						"id": 62269,
+						"episode_number": 19,
+						"name": "Dog of Death",
+						"air_date": "1992-03-12",
+						"runtime": 23
+					},
+					{
+						"id": 62263,
+						"episode_number": 20,
+						"name": "Colonel Homer",
+						"air_date": "1992-03-26",
+						"runtime": 23
+					},
+					{
+						"id": 62265,
+						"episode_number": 21,
+						"name": "Black Widower",
+						"air_date": "1992-04-09",
+						"runtime": 23
+					},
+					{
+						"id": 62271,
+						"episode_number": 22,
+						"name": "The Otto Show",
+						"air_date": "1992-04-23",
+						"runtime": 23
+					},
+					{
+						"id": 62283,
+						"episode_number": 23,
+						"name": "Bart's Friend Falls in Love",
+						"air_date": "1992-05-07",
+						"runtime": 23
+					},
+					{
+						"id": 62278,
+						"episode_number": 24,
+						"name": "Brother, Can You Spare Two Dimes?",
+						"air_date": "1992-08-27",
+						"runtime": 23
+					}
+				]
+			},
+			"456/4": {
+				"episodes": [
+					{
+						"id": 62294,
+						"episode_number": 1,
+						"name": "Kamp Krusty",
+						"air_date": "1992-09-24",
+						"runtime": 23
+					},
+					{
+						"id": 62287,
+						"episode_number": 2,
+						"name": "A Streetcar Named Marge",
+						"air_date": "1992-10-01",
+						"runtime": 23
+					},
+					{
+						"id": 62305,
+						"episode_number": 3,
+						"name": "Homer the Heretic",
+						"air_date": "1992-10-08",
+						"runtime": 23
+					},
+					{
+						"id": 62296,
+						"episode_number": 4,
+						"name": "Lisa the Beauty Queen",
+						"air_date": "1992-10-15",
+						"runtime": 23
+					},
+					{
+						"id": 62289,
+						"episode_number": 5,
+						"name": "Treehouse of Horror III",
+						"air_date": "1992-10-29",
+						"runtime": 23
+					},
+					{
+						"id": 62306,
+						"episode_number": 6,
+						"name": "Itchy & Scratchy: The Movie",
+						"air_date": "1992-11-03",
+						"runtime": 23
+					},
+					{
+						"id": 62295,
+						"episode_number": 7,
+						"name": "Marge Gets a Job",
+						"air_date": "1992-11-05",
+						"runtime": 23
+					},
+					{
+						"id": 62302,
+						"episode_number": 8,
+						"name": "New Kid on the Block",
+						"air_date": "1992-11-12",
+						"runtime": 22
+					},
+					{
+						"id": 62300,
+						"episode_number": 9,
+						"name": "Mr. Plow",
+						"air_date": "1992-11-19",
+						"runtime": 23
+					},
+					{
+						"id": 62288,
+						"episode_number": 10,
+						"name": "Lisa's First Word",
+						"air_date": "1992-12-03",
+						"runtime": 23
+					},
+					{
+						"id": 62285,
+						"episode_number": 11,
+						"name": "Homer's Triple Bypass",
+						"air_date": "1992-12-17",
+						"runtime": 23
+					},
+					{
+						"id": 62286,
+						"episode_number": 12,
+						"name": "Marge vs. the Monorail",
+						"air_date": "1993-01-14",
+						"runtime": 23
+					},
+					{
+						"id": 62298,
+						"episode_number": 13,
+						"name": "Selma's Choice",
+						"air_date": "1993-01-21",
+						"runtime": 23
+					},
+					{
+						"id": 62301,
+						"episode_number": 14,
+						"name": "Brother from the Same Planet",
+						"air_date": "1993-02-04",
+						"runtime": 23
+					},
+					{
+						"id": 62290,
+						"episode_number": 15,
+						"name": "I Love Lisa",
+						"air_date": "1993-02-11",
+						"runtime": 23
+					},
+					{
+						"id": 62303,
+						"episode_number": 16,
+						"name": "Duffless",
+						"air_date": "1993-02-18",
+						"runtime": 23
+					},
+					{
+						"id": 62297,
+						"episode_number": 17,
+						"name": "Last Exit to Springfield",
+						"air_date": "1993-03-11",
+						"runtime": 23
+					},
+					{
+						"id": 62293,
+						"episode_number": 18,
+						"name": "So It's Come to This: A Simpsons Clip Show",
+						"air_date": "1993-04-01",
+						"runtime": 23
+					},
+					{
+						"id": 62291,
+						"episode_number": 19,
+						"name": "The Front",
+						"air_date": "1993-04-15",
+						"runtime": 23
+					},
+					{
+						"id": 62304,
+						"episode_number": 20,
+						"name": "Whacking Day",
+						"air_date": "1993-04-29",
+						"runtime": 23
+					},
+					{
+						"id": 62299,
+						"episode_number": 21,
+						"name": "Marge in Chains",
+						"air_date": "1993-05-06",
+						"runtime": 23
+					},
+					{
+						"id": 62292,
+						"episode_number": 22,
+						"name": "Krusty Gets Kancelled",
+						"air_date": "1993-05-13",
+						"runtime": 23
+					}
+				]
+			},
+			"456/5": {
+				"episodes": [
+					{
+						"id": 62307,
+						"episode_number": 1,
+						"name": "Homer's Barbershop Quartet",
+						"air_date": "1993-09-30",
+						"runtime": 23
+					},
+					{
+						"id": 62308,
+						"episode_number": 2,
+						"name": "Cape Feare",
+						"air_date": "1993-10-07",
+						"runtime": 23
+					},
+					{
+						"id": 62309,
+						"episode_number": 3,
+						"name": "Homer Goes to College",
+						"air_date": "1993-10-14",
+						"runtime": 23
+					},
+					{
+						"id": 62310,
+						"episode_number": 4,
+						"name": "Rosebud",
+						"air_date": "1993-10-21",
+						"runtime": 23
+					},
+					{
+						"id": 62311,
+						"episode_number": 5,
+						"name": "Treehouse of Horror IV",
+						"air_date": "1993-10-28",
+						"runtime": 23
+					},
+					{
+						"id": 62312,
+						"episode_number": 6,
+						"name": "Marge on the Lam",
+						"air_date": "1993-11-04",
+						"runtime": 23
+					},
+					{
+						"id": 62313,
+						"episode_number": 7,
+						"name": "Bart's Inner Child",
+						"air_date": "1993-11-11",
+						"runtime": 23
+					},
+					{
+						"id": 62314,
+						"episode_number": 8,
+						"name": "Boy-Scoutz 'N the Hood",
+						"air_date": "1993-11-18",
+						"runtime": 23
+					},
+					{
+						"id": 62315,
+						"episode_number": 9,
+						"name": "The Last Temptation of Homer",
+						"air_date": "1993-12-09",
+						"runtime": 23
+					},
+					{
+						"id": 62316,
+						"episode_number": 10,
+						"name": "$pringfield (Or, How I Learned to Stop Worrying and Love Legalized Gambling)",
+						"air_date": "1993-12-16",
+						"runtime": 23
+					},
+					{
+						"id": 62317,
+						"episode_number": 11,
+						"name": "Homer the Vigilante",
+						"air_date": "1994-01-06",
+						"runtime": 23
+					},
+					{
+						"id": 62318,
+						"episode_number": 12,
+						"name": "Bart Gets Famous",
+						"air_date": "1994-02-03",
+						"runtime": 23
+					},
+					{
+						"id": 62319,
+						"episode_number": 13,
+						"name": "Homer and Apu",
+						"air_date": "1994-02-10",
+						"runtime": 23
+					},
+					{
+						"id": 62320,
+						"episode_number": 14,
+						"name": "Lisa vs. Malibu Stacy",
+						"air_date": "1994-02-17",
+						"runtime": 23
+					},
+					{
+						"id": 62321,
+						"episode_number": 15,
+						"name": "Deep Space Homer",
+						"air_date": "1994-02-24",
+						"runtime": 23
+					},
+					{
+						"id": 62322,
+						"episode_number": 16,
+						"name": "Homer Loves Flanders",
+						"air_date": "1994-03-17",
+						"runtime": 23
+					},
+					{
+						"id": 62323,
+						"episode_number": 17,
+						"name": "Bart Gets an Elephant",
+						"air_date": "1994-03-31",
+						"runtime": 23
+					},
+					{
+						"id": 62324,
+						"episode_number": 18,
+						"name": "Burns' Heir",
+						"air_date": "1994-04-14",
+						"runtime": 23
+					},
+					{
+						"id": 62325,
+						"episode_number": 19,
+						"name": "Sweet Seymour Skinner's Baadasssss Song",
+						"air_date": "1994-04-28",
+						"runtime": 23
+					},
+					{
+						"id": 62326,
+						"episode_number": 20,
+						"name": "The Boy Who Knew Too Much",
+						"air_date": "1994-05-05",
+						"runtime": 23
+					},
+					{
+						"id": 62327,
+						"episode_number": 21,
+						"name": "Lady Bouvier's Lover",
+						"air_date": "1994-05-12",
+						"runtime": 23
+					},
+					{
+						"id": 62328,
+						"episode_number": 22,
+						"name": "Secrets of a Successful Marriage",
+						"air_date": "1994-05-19",
+						"runtime": 23
+					}
+				]
+			},
+			"456/6": {
+				"episodes": [
+					{
+						"id": 62337,
+						"episode_number": 1,
+						"name": "Bart of Darkness",
+						"air_date": "1994-09-04",
+						"runtime": 23
+					},
+					{
+						"id": 62335,
+						"episode_number": 2,
+						"name": "Lisa's Rival",
+						"air_date": "1994-09-11",
+						"runtime": 23
+					},
+					{
+						"id": 62329,
+						"episode_number": 3,
+						"name": "Another Simpsons Clip Show",
+						"air_date": "1994-09-25",
+						"runtime": 23
+					},
+					{
+						"id": 62349,
+						"episode_number": 4,
+						"name": "Itchy & Scratchy Land",
+						"air_date": "1994-10-02",
+						"runtime": 23
+					},
+					{
+						"id": 62332,
+						"episode_number": 5,
+						"name": "Sideshow Bob Roberts",
+						"air_date": "1994-10-09",
+						"runtime": 23
+					},
+					{
+						"id": 62338,
+						"episode_number": 6,
+						"name": "Treehouse of Horror V",
+						"air_date": "1994-10-30",
+						"runtime": 23
+					},
+					{
+						"id": 62331,
+						"episode_number": 7,
+						"name": "Bart's Girlfriend",
+						"air_date": "1994-11-06",
+						"runtime": 23
+					},
+					{
+						"id": 62342,
+						"episode_number": 8,
+						"name": "Lisa on Ice",
+						"air_date": "1994-11-13",
+						"runtime": 23
+					},
+					{
+						"id": 62351,
+						"episode_number": 9,
+						"name": "Homer Badman",
+						"air_date": "1994-11-27",
+						"runtime": 23
+					},
+					{
+						"id": 62334,
+						"episode_number": 10,
+						"name": "Grampa vs. Sexual Inadequacy",
+						"air_date": "1994-12-04",
+						"runtime": 23
+					},
+					{
+						"id": 62345,
+						"episode_number": 11,
+						"name": "Fear of Flying",
+						"air_date": "1994-12-18",
+						"runtime": 23
+					},
+					{
+						"id": 62339,
+						"episode_number": 12,
+						"name": "Homer the Great",
+						"air_date": "1995-01-08",
+						"runtime": 23
+					},
+					{
+						"id": 62347,
+						"episode_number": 13,
+						"name": "And Maggie Makes Three",
+						"air_date": "1995-01-22",
+						"runtime": 23
+					},
+					{
+						"id": 62346,
+						"episode_number": 14,
+						"name": "Bart's Comet",
+						"air_date": "1995-02-05",
+						"runtime": 23
+					},
+					{
+						"id": 62333,
+						"episode_number": 15,
+						"name": "Homie the Clown",
+						"air_date": "1995-02-12",
+						"runtime": 23
+					},
+					{
+						"id": 62344,
+						"episode_number": 16,
+						"name": "Bart vs. Australia",
+						"air_date": "1995-02-19",
+						"runtime": 23
+					},
+					{
+						"id": 62348,
+						"episode_number": 17,
+						"name": "Homer vs. Patty and Selma",
+						"air_date": "1995-02-26",
+						"runtime": 23
+					},
+					{
+						"id": 62330,
+						"episode_number": 18,
+						"name": "A Star Is Burns",
+						"air_date": "1995-03-05",
+						"runtime": 23
+					},
+					{
+						"id": 62340,
+						"episode_number": 19,
+						"name": "Lisa's Wedding",
+						"air_date": "1995-03-19",
+						"runtime": 23
+					},
+					{
+						"id": 62336,
+						"episode_number": 20,
+						"name": "Two Dozen and One Greyhounds",
+						"air_date": "1995-04-09",
+						"runtime": 23
+					},
+					{
+						"id": 62352,
+						"episode_number": 21,
+						"name": "The PTA Disbands",
+						"air_date": "1995-04-16",
+						"runtime": 23
+					},
+					{
+						"id": 62353,
+						"episode_number": 22,
+						"name": "Round Springfield",
+						"air_date": "1995-04-30",
+						"runtime": 23
+					},
+					{
+						"id": 62350,
+						"episode_number": 23,
+						"name": "The Springfield Connection",
+						"air_date": "1995-05-07",
+						"runtime": 23
+					},
+					{
+						"id": 62341,
+						"episode_number": 24,
+						"name": "Lemon of Troy",
+						"air_date": "1995-05-14",
+						"runtime": 23
+					},
+					{
+						"id": 62343,
+						"episode_number": 25,
+						"name": "Who Shot Mr. Burns? (1)",
+						"air_date": "1995-05-21",
+						"runtime": 23
+					}
+				]
+			},
+			"456/7": {
+				"episodes": [
+					{
+						"id": 62377,
+						"episode_number": 1,
+						"name": "Who Shot Mr. Burns? (2)",
+						"air_date": "1995-09-17",
+						"runtime": 24
+					},
+					{
+						"id": 62369,
+						"episode_number": 2,
+						"name": "Radioactive Man",
+						"air_date": "1995-09-24",
+						"runtime": 23
+					},
+					{
+						"id": 62354,
+						"episode_number": 3,
+						"name": "Home Sweet Homediddly-Dum-Doodily",
+						"air_date": "1995-10-01",
+						"runtime": 23
+					},
+					{
+						"id": 62366,
+						"episode_number": 4,
+						"name": "Bart Sells His Soul",
+						"air_date": "1995-10-08",
+						"runtime": 23
+					},
+					{
+						"id": 62359,
+						"episode_number": 5,
+						"name": "Lisa the Vegetarian",
+						"air_date": "1995-10-15",
+						"runtime": 23
+					},
+					{
+						"id": 62372,
+						"episode_number": 6,
+						"name": "Treehouse of Horror VI",
+						"air_date": "1995-10-29",
+						"runtime": 23
+					},
+					{
+						"id": 62358,
+						"episode_number": 7,
+						"name": "King-Size Homer",
+						"air_date": "1995-11-05",
+						"runtime": 23
+					},
+					{
+						"id": 62368,
+						"episode_number": 8,
+						"name": "Mother Simpson",
+						"air_date": "1995-11-19",
+						"runtime": 23
+					},
+					{
+						"id": 62362,
+						"episode_number": 9,
+						"name": "Sideshow Bob's Last Gleaming",
+						"air_date": "1995-11-26",
+						"runtime": 23
+					},
+					{
+						"id": 62374,
+						"episode_number": 10,
+						"name": "The Simpsons 138th Episode Spectacular",
+						"air_date": "1995-12-03",
+						"runtime": 23
+					},
+					{
+						"id": 62364,
+						"episode_number": 11,
+						"name": "Marge Be Not Proud",
+						"air_date": "1995-12-17",
+						"runtime": 23
+					},
+					{
+						"id": 62356,
+						"episode_number": 12,
+						"name": "Team Homer",
+						"air_date": "1996-01-07",
+						"runtime": 24
+					},
+					{
+						"id": 62376,
+						"episode_number": 13,
+						"name": "Two Bad Neighbors",
+						"air_date": "1996-01-14",
+						"runtime": 23
+					},
+					{
+						"id": 62375,
+						"episode_number": 14,
+						"name": "Scenes from the Class Struggle in Springfield",
+						"air_date": "1996-02-04",
+						"runtime": 23
+					},
+					{
+						"id": 62363,
+						"episode_number": 15,
+						"name": "Bart the Fink",
+						"air_date": "1996-02-11",
+						"runtime": 23
+					},
+					{
+						"id": 62365,
+						"episode_number": 16,
+						"name": "Lisa the Iconoclast",
+						"air_date": "1996-02-18",
+						"runtime": 23
+					},
+					{
+						"id": 62370,
+						"episode_number": 17,
+						"name": "Homer the Smithers",
+						"air_date": "1996-02-25",
+						"runtime": 23
+					},
+					{
+						"id": 62360,
+						"episode_number": 18,
+						"name": "The Day the Violence Died",
+						"air_date": "1996-03-17",
+						"runtime": 23
+					},
+					{
+						"id": 62357,
+						"episode_number": 19,
+						"name": "A Fish Called Selma",
+						"air_date": "1996-03-24",
+						"runtime": 23
+					},
+					{
+						"id": 62373,
+						"episode_number": 20,
+						"name": "Bart on the Road",
+						"air_date": "1996-03-31",
+						"runtime": 23
+					},
+					{
+						"id": 62367,
+						"episode_number": 21,
+						"name": "22 Short Films About Springfield",
+						"air_date": "1996-04-14",
+						"runtime": 23
+					},
+					{
+						"id": 62378,
+						"episode_number": 22,
+						"name": "Raging Abe Simpson and His Grumbling Grandson in 'The Curse of the Flying Hellfish'",
+						"air_date": "1996-04-28",
+						"runtime": 23
+					},
+					{
+						"id": 62355,
+						"episode_number": 23,
+						"name": "Much Apu About Nothing",
+						"air_date": "1996-05-05",
+						"runtime": 23
+					},
+					{
+						"id": 62371,
+						"episode_number": 24,
+						"name": "Homerpalooza",
+						"air_date": "1996-05-19",
+						"runtime": 23
+					},
+					{
+						"id": 62361,
+						"episode_number": 25,
+						"name": "Summer of 4 Ft. 2",
+						"air_date": "1996-05-19",
+						"runtime": 23
+					}
+				]
+			},
+			"456/8": {
+				"episodes": [
+					{
+						"id": 62385,
+						"episode_number": 1,
+						"name": "Treehouse of Horror VII",
+						"air_date": "1996-10-27",
+						"runtime": 23
+					},
+					{
+						"id": 62390,
+						"episode_number": 2,
+						"name": "You Only Move Twice",
+						"air_date": "1996-11-03",
+						"runtime": 23
+					},
+					{
+						"id": 62386,
+						"episode_number": 3,
+						"name": "The Homer They Fall",
+						"air_date": "1996-11-10",
+						"runtime": 23
+					},
+					{
+						"id": 62391,
+						"episode_number": 4,
+						"name": "Burns, Baby Burns",
+						"air_date": "1996-11-17",
+						"runtime": 23
+					},
+					{
+						"id": 62379,
+						"episode_number": 5,
+						"name": "Bart After Dark",
+						"air_date": "1996-11-24",
+						"runtime": 23
+					},
+					{
+						"id": 62381,
+						"episode_number": 6,
+						"name": "A Milhouse Divided",
+						"air_date": "1996-12-01",
+						"runtime": 23
+					},
+					{
+						"id": 62380,
+						"episode_number": 7,
+						"name": "Lisa's Date with Density",
+						"air_date": "1996-12-15",
+						"runtime": 23
+					},
+					{
+						"id": 62402,
+						"episode_number": 8,
+						"name": "Hurricane Neddy",
+						"air_date": "1996-12-29",
+						"runtime": 23
+					},
+					{
+						"id": 62403,
+						"episode_number": 9,
+						"name": "El Viaje Misterioso de Nuestro Jomer (The Mysterious Voyage of Homer)",
+						"air_date": "1997-01-05",
+						"runtime": 23
+					},
+					{
+						"id": 62392,
+						"episode_number": 10,
+						"name": "The Springfield Files",
+						"air_date": "1997-01-12",
+						"runtime": 23
+					},
+					{
+						"id": 62388,
+						"episode_number": 11,
+						"name": "The Twisted World of Marge Simpson",
+						"air_date": "1997-01-19",
+						"runtime": 23
+					},
+					{
+						"id": 62382,
+						"episode_number": 12,
+						"name": "Mountain of Madness",
+						"air_date": "1997-02-02",
+						"runtime": 23
+					},
+					{
+						"id": 62395,
+						"episode_number": 13,
+						"name": "Simpsoncalifragilisticexpiala (Annoyed Grunt) cious",
+						"air_date": "1997-02-07",
+						"runtime": 23
+					},
+					{
+						"id": 62387,
+						"episode_number": 14,
+						"name": "The Itchy & Scratchy & Poochie Show",
+						"air_date": "1997-02-09",
+						"runtime": 23
+					},
+					{
+						"id": 62383,
+						"episode_number": 15,
+						"name": "Homer's Phobia",
+						"air_date": "1997-02-16",
+						"runtime": 23
+					},
+					{
+						"id": 62400,
+						"episode_number": 16,
+						"name": "Brother from Another Series",
+						"air_date": "1997-02-23",
+						"runtime": 23
+					},
+					{
+						"id": 62398,
+						"episode_number": 17,
+						"name": "My Sister, My Sitter",
+						"air_date": "1997-03-02",
+						"runtime": 23
+					},
+					{
+						"id": 62394,
+						"episode_number": 18,
+						"name": "Homer vs. the Eighteenth Amendment",
+						"air_date": "1997-03-16",
+						"runtime": 23
+					},
+					{
+						"id": 62393,
+						"episode_number": 19,
+						"name": "Grade School Confidential",
+						"air_date": "1997-04-06",
+						"runtime": 23
+					},
+					{
+						"id": 62396,
+						"episode_number": 20,
+						"name": "The Canine Mutiny",
+						"air_date": "1997-04-13",
+						"runtime": 23
+					},
+					{
+						"id": 62401,
+						"episode_number": 21,
+						"name": "The Old Man and the Lisa",
+						"air_date": "1997-04-20",
+						"runtime": 23
+					},
+					{
+						"id": 62397,
+						"episode_number": 22,
+						"name": "In Marge We Trust",
+						"air_date": "1997-04-27",
+						"runtime": 23
+					},
+					{
+						"id": 62399,
+						"episode_number": 23,
+						"name": "Homer's Enemy",
+						"air_date": "1997-05-04",
+						"runtime": 23
+					},
+					{
+						"id": 62389,
+						"episode_number": 24,
+						"name": "The Simpsons Spin-Off Showcase",
+						"air_date": "1997-05-11",
+						"runtime": 23
+					},
+					{
+						"id": 62384,
+						"episode_number": 25,
+						"name": "The Secret War of Lisa Simpson",
+						"air_date": "1997-05-18",
+						"runtime": 23
+					}
+				]
+			},
+			"456/9": {
+				"episodes": [
+					{
+						"id": 62420,
+						"episode_number": 1,
+						"name": "The City of New York vs. Homer Simpson",
+						"air_date": "1997-09-21",
+						"runtime": 23
+					},
+					{
+						"id": 62414,
+						"episode_number": 2,
+						"name": "The Principal and the Pauper",
+						"air_date": "1997-09-28",
+						"runtime": 23
+					},
+					{
+						"id": 62423,
+						"episode_number": 3,
+						"name": "Lisa's Sax",
+						"air_date": "1997-10-19",
+						"runtime": 23
+					},
+					{
+						"id": 62405,
+						"episode_number": 4,
+						"name": "Treehouse of Horror VIII",
+						"air_date": "1997-10-26",
+						"runtime": 23
+					},
+					{
+						"id": 62415,
+						"episode_number": 5,
+						"name": "The Cartridge Family",
+						"air_date": "1997-11-02",
+						"runtime": 23
+					},
+					{
+						"id": 62427,
+						"episode_number": 6,
+						"name": "Bart Star",
+						"air_date": "1997-11-09",
+						"runtime": 23
+					},
+					{
+						"id": 62406,
+						"episode_number": 7,
+						"name": "The Two Mrs. Nahasapeemapetilons",
+						"air_date": "1997-11-16",
+						"runtime": 23
+					},
+					{
+						"id": 62422,
+						"episode_number": 8,
+						"name": "Lisa the Skeptic",
+						"air_date": "1997-11-23",
+						"runtime": 23
+					},
+					{
+						"id": 62419,
+						"episode_number": 9,
+						"name": "Realty Bites",
+						"air_date": "1997-12-07",
+						"runtime": 23
+					},
+					{
+						"id": 62404,
+						"episode_number": 10,
+						"name": "Miracle on Evergreen Terrace",
+						"air_date": "1997-12-21",
+						"runtime": 23
+					},
+					{
+						"id": 62417,
+						"episode_number": 11,
+						"name": "All Singing, All Dancing",
+						"air_date": "1998-01-04",
+						"runtime": 23
+					},
+					{
+						"id": 62424,
+						"episode_number": 12,
+						"name": "Bart Carny",
+						"air_date": "1998-01-11",
+						"runtime": 23
+					},
+					{
+						"id": 62411,
+						"episode_number": 13,
+						"name": "The Joy of Sect",
+						"air_date": "1998-02-08",
+						"runtime": 23
+					},
+					{
+						"id": 62426,
+						"episode_number": 14,
+						"name": "Das Bus",
+						"air_date": "1998-02-15",
+						"runtime": 23
+					},
+					{
+						"id": 62413,
+						"episode_number": 15,
+						"name": "The Last Temptation of Krust",
+						"air_date": "1998-02-22",
+						"runtime": 23
+					},
+					{
+						"id": 62408,
+						"episode_number": 16,
+						"name": "Dumbbell Indemnity",
+						"air_date": "1998-03-01",
+						"runtime": 23
+					},
+					{
+						"id": 62416,
+						"episode_number": 17,
+						"name": "Lisa the Simpson",
+						"air_date": "1998-03-08",
+						"runtime": 23
+					},
+					{
+						"id": 62409,
+						"episode_number": 18,
+						"name": "This Little Wiggy",
+						"air_date": "1998-03-22",
+						"runtime": 23
+					},
+					{
+						"id": 62425,
+						"episode_number": 19,
+						"name": "Simpson Tide",
+						"air_date": "1998-03-29",
+						"runtime": 23
+					},
+					{
+						"id": 62407,
+						"episode_number": 20,
+						"name": "The Trouble with Trillions",
+						"air_date": "1998-04-05",
+						"runtime": 23
+					},
+					{
+						"id": 62410,
+						"episode_number": 21,
+						"name": "Girly Edition",
+						"air_date": "1998-04-19",
+						"runtime": 23
+					},
+					{
+						"id": 62421,
+						"episode_number": 22,
+						"name": "Trash of the Titans",
+						"air_date": "1998-04-26",
+						"runtime": 23
+					},
+					{
+						"id": 62412,
+						"episode_number": 23,
+						"name": "King of the Hill",
+						"air_date": "1998-05-03",
+						"runtime": 23
+					},
+					{
+						"id": 62428,
+						"episode_number": 24,
+						"name": "Lost Our Lisa",
+						"air_date": "1998-05-10",
+						"runtime": 23
+					},
+					{
+						"id": 62418,
+						"episode_number": 25,
+						"name": "Natural Born Kissers",
+						"air_date": "1998-05-17",
+						"runtime": 23
+					}
+				]
+			},
+			"456/10": {
+				"episodes": [
+					{
+						"id": 62445,
+						"episode_number": 1,
+						"name": "Lard of the Dance",
+						"air_date": "1998-08-23",
+						"runtime": 23
+					},
+					{
+						"id": 62434,
+						"episode_number": 2,
+						"name": "The Wizard of Evergreen Terrace",
+						"air_date": "1998-09-20",
+						"runtime": 23
+					},
+					{
+						"id": 62430,
+						"episode_number": 3,
+						"name": "Bart the Mother",
+						"air_date": "1998-09-27",
+						"runtime": 23
+					},
+					{
+						"id": 62447,
+						"episode_number": 4,
+						"name": "Treehouse of Horror IX",
+						"air_date": "1998-10-25",
+						"runtime": 23
+					},
+					{
+						"id": 62442,
+						"episode_number": 5,
+						"name": "When You Dish Upon a Star",
+						"air_date": "1998-11-08",
+						"runtime": 23
+					},
+					{
+						"id": 62449,
+						"episode_number": 6,
+						"name": "D'oh-in' in the Wind",
+						"air_date": "1998-11-15",
+						"runtime": 23
+					},
+					{
+						"id": 62450,
+						"episode_number": 7,
+						"name": "Lisa Gets an 'A'",
+						"air_date": "1998-11-22",
+						"runtime": 23
+					},
+					{
+						"id": 62448,
+						"episode_number": 8,
+						"name": "Homer Simpson in: 'Kidney Trouble'",
+						"air_date": "1998-12-06",
+						"runtime": 23
+					},
+					{
+						"id": 62438,
+						"episode_number": 9,
+						"name": "Mayored to the Mob",
+						"air_date": "1998-12-20",
+						"runtime": 23
+					},
+					{
+						"id": 62432,
+						"episode_number": 10,
+						"name": "Viva Ned Flanders",
+						"air_date": "1999-01-10",
+						"runtime": 23
+					},
+					{
+						"id": 62436,
+						"episode_number": 11,
+						"name": "Wild Barts Can't Be Broken",
+						"air_date": "1999-01-17",
+						"runtime": 23
+					},
+					{
+						"id": 62429,
+						"episode_number": 12,
+						"name": "Sunday, Cruddy Sunday",
+						"air_date": "1999-01-31",
+						"runtime": 23
+					},
+					{
+						"id": 62439,
+						"episode_number": 13,
+						"name": "Homer to the Max",
+						"air_date": "1999-02-07",
+						"runtime": 23
+					},
+					{
+						"id": 62444,
+						"episode_number": 14,
+						"name": "I'm with Cupid",
+						"air_date": "1999-02-14",
+						"runtime": 23
+					},
+					{
+						"id": 62451,
+						"episode_number": 15,
+						"name": "Marge Simpson in: 'Screaming Yellow Honkers'",
+						"air_date": "1999-02-21",
+						"runtime": 23
+					},
+					{
+						"id": 62441,
+						"episode_number": 16,
+						"name": "Make Room for Lisa",
+						"air_date": "1999-02-28",
+						"runtime": 23
+					},
+					{
+						"id": 62443,
+						"episode_number": 17,
+						"name": "Maximum Homerdrive",
+						"air_date": "1999-03-28",
+						"runtime": 23
+					},
+					{
+						"id": 62435,
+						"episode_number": 18,
+						"name": "Simpsons Bible Stories",
+						"air_date": "1999-04-04",
+						"runtime": 23
+					},
+					{
+						"id": 62431,
+						"episode_number": 19,
+						"name": "Mom and Pop Art",
+						"air_date": "1999-04-11",
+						"runtime": 23
+					},
+					{
+						"id": 62440,
+						"episode_number": 20,
+						"name": "The Old Man and the 'C' Student",
+						"air_date": "1999-04-25",
+						"runtime": 23
+					},
+					{
+						"id": 62446,
+						"episode_number": 21,
+						"name": "Monty Can't Buy Me Love",
+						"air_date": "1999-05-02",
+						"runtime": 23
+					},
+					{
+						"id": 62433,
+						"episode_number": 22,
+						"name": "They Saved Lisa's Brain",
+						"air_date": "1999-05-09",
+						"runtime": 23
+					},
+					{
+						"id": 62437,
+						"episode_number": 23,
+						"name": "Thirty Minutes Over Tokyo",
+						"air_date": "1999-05-16",
+						"runtime": 23
+					}
+				]
+			},
+			"456/11": {
+				"episodes": [
+					{
+						"id": 62458,
+						"episode_number": 1,
+						"name": "Beyond Blunderdome",
+						"air_date": "1999-09-26",
+						"runtime": 23
+					},
+					{
+						"id": 62469,
+						"episode_number": 2,
+						"name": "Brother's Little Helper",
+						"air_date": "1999-10-03",
+						"runtime": 23
+					},
+					{
+						"id": 62465,
+						"episode_number": 3,
+						"name": "Guess Who's Coming to Criticize Dinner?",
+						"air_date": "1999-10-24",
+						"runtime": 23
+					},
+					{
+						"id": 62453,
+						"episode_number": 4,
+						"name": "Treehouse of Horror X",
+						"air_date": "1999-10-31",
+						"runtime": 23
+					},
+					{
+						"id": 62473,
+						"episode_number": 5,
+						"name": "E-I-E-I-(Annoyed Grunt)",
+						"air_date": "1999-11-07",
+						"runtime": 23
+					},
+					{
+						"id": 62471,
+						"episode_number": 6,
+						"name": "Hello Gutter, Hello Fadder",
+						"air_date": "1999-11-14",
+						"runtime": 23
+					},
+					{
+						"id": 62463,
+						"episode_number": 7,
+						"name": "Eight Misbehavin'",
+						"air_date": "1999-11-21",
+						"runtime": 23
+					},
+					{
+						"id": 62461,
+						"episode_number": 8,
+						"name": "Take My Wife, Sleaze",
+						"air_date": "1999-11-28",
+						"runtime": 23
+					},
+					{
+						"id": 62457,
+						"episode_number": 9,
+						"name": "Grift of the Magi",
+						"air_date": "1999-12-19",
+						"runtime": 23
+					},
+					{
+						"id": 62464,
+						"episode_number": 10,
+						"name": "Little Big Mom",
+						"air_date": "2000-01-09",
+						"runtime": 23
+					},
+					{
+						"id": 62466,
+						"episode_number": 11,
+						"name": "Faith Off",
+						"air_date": "2000-01-16",
+						"runtime": 23
+					},
+					{
+						"id": 62470,
+						"episode_number": 12,
+						"name": "The Mansion Family",
+						"air_date": "2000-01-23",
+						"runtime": 23
+					},
+					{
+						"id": 62468,
+						"episode_number": 13,
+						"name": "Saddlesore Galactica",
+						"air_date": "2000-02-06",
+						"runtime": 23
+					},
+					{
+						"id": 62467,
+						"episode_number": 14,
+						"name": "Alone Again, Natura-Diddily",
+						"air_date": "2000-02-13",
+						"runtime": 23
+					},
+					{
+						"id": 62460,
+						"episode_number": 15,
+						"name": "Missionary: Impossible",
+						"air_date": "2000-02-20",
+						"runtime": 23
+					},
+					{
+						"id": 62459,
+						"episode_number": 16,
+						"name": "Pygmoelian",
+						"air_date": "2000-02-27",
+						"runtime": 23
+					},
+					{
+						"id": 62452,
+						"episode_number": 17,
+						"name": "Bart to the Future",
+						"air_date": "2000-03-19",
+						"runtime": 22
+					},
+					{
+						"id": 62455,
+						"episode_number": 18,
+						"name": "Days of Wine and D'oh'ses",
+						"air_date": "2000-04-09",
+						"runtime": 23
+					},
+					{
+						"id": 62454,
+						"episode_number": 19,
+						"name": "Kill the Alligator and Run",
+						"air_date": "2000-04-30",
+						"runtime": 23
+					},
+					{
+						"id": 62472,
+						"episode_number": 20,
+						"name": "Last Tap Dance in Springfield",
+						"air_date": "2000-05-07",
+						"runtime": 23
+					},
+					{
+						"id": 62456,
+						"episode_number": 21,
+						"name": "It's a Mad, Mad, Mad, Mad Marge",
+						"air_date": "2000-05-14",
+						"runtime": 23
+					},
+					{
+						"id": 62462,
+						"episode_number": 22,
+						"name": "Behind the Laughter",
+						"air_date": "2000-05-21",
+						"runtime": 23
+					}
+				]
+			},
+			"456/12": {
+				"episodes": [
+					{
+						"id": 62474,
+						"episode_number": 1,
+						"name": "Treehouse of Horror XI",
+						"air_date": "2000-11-01",
+						"runtime": 23
+					},
+					{
+						"id": 62476,
+						"episode_number": 2,
+						"name": "A Tale of Two Springfields",
+						"air_date": "2000-11-05",
+						"runtime": 22
+					},
+					{
+						"id": 62490,
+						"episode_number": 3,
+						"name": "Insane Clown Poppy",
+						"air_date": "2000-11-12",
+						"runtime": 23
+					},
+					{
+						"id": 62475,
+						"episode_number": 4,
+						"name": "Lisa the Tree Hugger",
+						"air_date": "2000-11-19",
+						"runtime": 23
+					},
+					{
+						"id": 62488,
+						"episode_number": 5,
+						"name": "Homer vs. Dignity",
+						"air_date": "2000-11-26",
+						"runtime": 22
+					},
+					{
+						"id": 62481,
+						"episode_number": 6,
+						"name": "The Computer Wore Menace Shoes",
+						"air_date": "2000-12-03",
+						"runtime": 23
+					},
+					{
+						"id": 62477,
+						"episode_number": 7,
+						"name": "The Great Money Caper",
+						"air_date": "2000-12-10",
+						"runtime": 23
+					},
+					{
+						"id": 62491,
+						"episode_number": 8,
+						"name": "Skinner's Sense of Snow",
+						"air_date": "2000-12-17",
+						"runtime": 24
+					},
+					{
+						"id": 62489,
+						"episode_number": 9,
+						"name": "HOMЯ",
+						"air_date": "2001-01-07",
+						"runtime": 23
+					},
+					{
+						"id": 62484,
+						"episode_number": 10,
+						"name": "Pokey Mom",
+						"air_date": "2001-01-14",
+						"runtime": 23
+					},
+					{
+						"id": 62482,
+						"episode_number": 11,
+						"name": "Worst Episode Ever",
+						"air_date": "2001-02-04",
+						"runtime": 23
+					},
+					{
+						"id": 62479,
+						"episode_number": 12,
+						"name": "Tennis the Menace",
+						"air_date": "2001-02-11",
+						"runtime": 23
+					},
+					{
+						"id": 62487,
+						"episode_number": 13,
+						"name": "Day of the Jackanapes",
+						"air_date": "2001-02-18",
+						"runtime": 23
+					},
+					{
+						"id": 62485,
+						"episode_number": 14,
+						"name": "New Kids on the Blecch",
+						"air_date": "2001-02-25",
+						"runtime": 23
+					},
+					{
+						"id": 62478,
+						"episode_number": 15,
+						"name": "Hungry, Hungry Homer",
+						"air_date": "2001-03-04",
+						"runtime": 23
+					},
+					{
+						"id": 62493,
+						"episode_number": 16,
+						"name": "Bye Bye Nerdie",
+						"air_date": "2001-03-11",
+						"runtime": 23
+					},
+					{
+						"id": 62486,
+						"episode_number": 17,
+						"name": "Simpson Safari",
+						"air_date": "2001-04-01",
+						"runtime": 23
+					},
+					{
+						"id": 62483,
+						"episode_number": 18,
+						"name": "Trilogy of Error",
+						"air_date": "2001-04-29",
+						"runtime": 23
+					},
+					{
+						"id": 62494,
+						"episode_number": 19,
+						"name": "I'm Goin' to Praiseland",
+						"air_date": "2001-05-06",
+						"runtime": 23
+					},
+					{
+						"id": 62492,
+						"episode_number": 20,
+						"name": "Children of a Lesser Clod",
+						"air_date": "2001-05-13",
+						"runtime": 23
+					},
+					{
+						"id": 62480,
+						"episode_number": 21,
+						"name": "Simpsons Tall Tales",
+						"air_date": "2001-05-20",
+						"runtime": 23
+					}
+				]
+			},
+			"456/13": {
+				"episodes": [
+					{
+						"id": 62498,
+						"episode_number": 1,
+						"name": "Treehouse of Horror XII",
+						"air_date": "2001-11-06",
+						"runtime": 23
+					},
+					{
+						"id": 62514,
+						"episode_number": 2,
+						"name": "The Parent Rap",
+						"air_date": "2001-11-11",
+						"runtime": 23
+					},
+					{
+						"id": 62499,
+						"episode_number": 3,
+						"name": "Homer the Moe",
+						"air_date": "2001-11-18",
+						"runtime": 23
+					},
+					{
+						"id": 62503,
+						"episode_number": 4,
+						"name": "A Hunka Hunka Burns in Love",
+						"air_date": "2001-12-02",
+						"runtime": 23
+					},
+					{
+						"id": 62505,
+						"episode_number": 5,
+						"name": "The Blunder Years",
+						"air_date": "2001-12-09",
+						"runtime": 23
+					},
+					{
+						"id": 62497,
+						"episode_number": 6,
+						"name": "She of Little Faith",
+						"air_date": "2001-12-16",
+						"runtime": 23
+					},
+					{
+						"id": 62506,
+						"episode_number": 7,
+						"name": "Brawl in the Family",
+						"air_date": "2002-01-06",
+						"runtime": 23
+					},
+					{
+						"id": 62515,
+						"episode_number": 8,
+						"name": "Sweets and Sour Marge",
+						"air_date": "2002-01-20",
+						"runtime": 23
+					},
+					{
+						"id": 62501,
+						"episode_number": 9,
+						"name": "Jaws Wired Shut",
+						"air_date": "2002-01-27",
+						"runtime": 23
+					},
+					{
+						"id": 62513,
+						"episode_number": 10,
+						"name": "Half-Decent Proposal",
+						"air_date": "2002-02-10",
+						"runtime": 23
+					},
+					{
+						"id": 62510,
+						"episode_number": 11,
+						"name": "The Bart Wants What It Wants",
+						"air_date": "2002-02-17",
+						"runtime": 23
+					},
+					{
+						"id": 62500,
+						"episode_number": 12,
+						"name": "The Lastest Gun in the West",
+						"air_date": "2002-02-24",
+						"runtime": 23
+					},
+					{
+						"id": 62502,
+						"episode_number": 13,
+						"name": "The Old Man and the Key",
+						"air_date": "2002-03-10",
+						"runtime": 22
+					},
+					{
+						"id": 62511,
+						"episode_number": 14,
+						"name": "Tales from the Public Domain",
+						"air_date": "2002-03-17",
+						"runtime": 23
+					},
+					{
+						"id": 62495,
+						"episode_number": 15,
+						"name": "Blame It on Lisa",
+						"air_date": "2002-03-31",
+						"runtime": 23
+					},
+					{
+						"id": 62516,
+						"episode_number": 16,
+						"name": "Weekend at Burnsie's",
+						"air_date": "2002-04-07",
+						"runtime": 23
+					},
+					{
+						"id": 62507,
+						"episode_number": 17,
+						"name": "Gump Roast",
+						"air_date": "2002-04-21",
+						"runtime": 22
+					},
+					{
+						"id": 62508,
+						"episode_number": 18,
+						"name": "I Am Furious (Yellow)",
+						"air_date": "2002-04-28",
+						"runtime": 23
+					},
+					{
+						"id": 62512,
+						"episode_number": 19,
+						"name": "The Sweetest Apu",
+						"air_date": "2002-05-05",
+						"runtime": 22
+					},
+					{
+						"id": 62504,
+						"episode_number": 20,
+						"name": "Little Girl in the Big Ten",
+						"air_date": "2002-05-12",
+						"runtime": 23
+					},
+					{
+						"id": 62496,
+						"episode_number": 21,
+						"name": "The Frying Game",
+						"air_date": "2002-05-19",
+						"runtime": 22
+					},
+					{
+						"id": 62509,
+						"episode_number": 22,
+						"name": "Poppa's Got a Brand New Badge",
+						"air_date": "2002-05-22",
+						"runtime": 23
+					}
+				]
+			},
+			"456/14": {
+				"episodes": [
+					{
+						"id": 62517,
+						"episode_number": 1,
+						"name": "Treehouse of Horror XIII",
+						"air_date": "2002-11-03",
+						"runtime": 23
+					},
+					{
+						"id": 62525,
+						"episode_number": 2,
+						"name": "How I Spent My Strummer Vacation",
+						"air_date": "2002-11-10",
+						"runtime": 23
+					},
+					{
+						"id": 62526,
+						"episode_number": 3,
+						"name": "Bart vs. Lisa vs. the Third Grade",
+						"air_date": "2002-11-17",
+						"runtime": 22
+					},
+					{
+						"id": 62529,
+						"episode_number": 4,
+						"name": "Large Marge",
+						"air_date": "2002-11-24",
+						"runtime": 23
+					},
+					{
+						"id": 62519,
+						"episode_number": 5,
+						"name": "Helter Shelter",
+						"air_date": "2002-12-01",
+						"runtime": 23
+					},
+					{
+						"id": 62533,
+						"episode_number": 6,
+						"name": "The Great Louse Detective",
+						"air_date": "2002-12-15",
+						"runtime": 23
+					},
+					{
+						"id": 62537,
+						"episode_number": 7,
+						"name": "Special Edna",
+						"air_date": "2003-01-05",
+						"runtime": 23
+					},
+					{
+						"id": 62531,
+						"episode_number": 8,
+						"name": "The Dad Who Knew Too Little",
+						"air_date": "2003-01-12",
+						"runtime": 23
+					},
+					{
+						"id": 62538,
+						"episode_number": 9,
+						"name": "The Strong Arms of the Ma",
+						"air_date": "2003-02-02",
+						"runtime": 22
+					},
+					{
+						"id": 62535,
+						"episode_number": 10,
+						"name": "Pray Anything",
+						"air_date": "2003-02-09",
+						"runtime": 22
+					},
+					{
+						"id": 62528,
+						"episode_number": 11,
+						"name": "Barting Over",
+						"air_date": "2003-02-16",
+						"runtime": 23
+					},
+					{
+						"id": 62530,
+						"episode_number": 12,
+						"name": "I'm Spelling as Fast as I Can",
+						"air_date": "2003-02-16",
+						"runtime": 23
+					},
+					{
+						"id": 62523,
+						"episode_number": 13,
+						"name": "A Star is Born Again",
+						"air_date": "2003-03-02",
+						"runtime": 23
+					},
+					{
+						"id": 62521,
+						"episode_number": 14,
+						"name": "Mr. Spritz Goes to Washington",
+						"air_date": "2003-03-09",
+						"runtime": 23
+					},
+					{
+						"id": 62522,
+						"episode_number": 15,
+						"name": "C.E. D'oh",
+						"air_date": "2003-03-16",
+						"runtime": 23
+					},
+					{
+						"id": 62536,
+						"episode_number": 16,
+						"name": "'Scuse Me While I Miss the Sky",
+						"air_date": "2003-03-30",
+						"runtime": 23
+					},
+					{
+						"id": 62520,
+						"episode_number": 17,
+						"name": "Three Gays of the Condo",
+						"air_date": "2003-04-13",
+						"runtime": 23
+					},
+					{
+						"id": 62518,
+						"episode_number": 18,
+						"name": "Dude, Where's My Ranch?",
+						"air_date": "2003-04-27",
+						"runtime": 23
+					},
+					{
+						"id": 62524,
+						"episode_number": 19,
+						"name": "Old Yeller-Belly",
+						"air_date": "2003-05-04",
+						"runtime": 23
+					},
+					{
+						"id": 62527,
+						"episode_number": 20,
+						"name": "Brake My Wife, Please",
+						"air_date": "2003-05-11",
+						"runtime": 23
+					},
+					{
+						"id": 62532,
+						"episode_number": 21,
+						"name": "The Bart of War",
+						"air_date": "2003-05-18",
+						"runtime": 23
+					},
+					{
+						"id": 62534,
+						"episode_number": 22,
+						"name": "Moe Baby Blues",
+						"air_date": "2003-05-18",
+						"runtime": 23
+					}
+				]
+			},
+			"456/15": {
+				"episodes": [
+					{
+						"id": 62558,
+						"episode_number": 1,
+						"name": "Treehouse of Horror XIV",
+						"air_date": "2003-11-02",
+						"runtime": 23
+					},
+					{
+						"id": 62552,
+						"episode_number": 2,
+						"name": "My Mother the Carjacker",
+						"air_date": "2003-11-09",
+						"runtime": 23
+					},
+					{
+						"id": 62542,
+						"episode_number": 3,
+						"name": "The President Wore Pearls",
+						"air_date": "2003-11-16",
+						"runtime": 23
+					},
+					{
+						"id": 62539,
+						"episode_number": 4,
+						"name": "The Regina Monologues",
+						"air_date": "2003-11-23",
+						"runtime": 23
+					},
+					{
+						"id": 62549,
+						"episode_number": 5,
+						"name": "The Fat and the Furriest",
+						"air_date": "2003-11-30",
+						"runtime": 22
+					},
+					{
+						"id": 62545,
+						"episode_number": 6,
+						"name": "Today I Am a Clown",
+						"air_date": "2003-12-07",
+						"runtime": 23
+					},
+					{
+						"id": 62553,
+						"episode_number": 7,
+						"name": "'Tis the Fifteenth Season",
+						"air_date": "2003-12-14",
+						"runtime": 23
+					},
+					{
+						"id": 62548,
+						"episode_number": 8,
+						"name": "Marge vs. Singles, Seniors, Childless Couples and Teens, and Gays",
+						"air_date": "2004-01-04",
+						"runtime": 23
+					},
+					{
+						"id": 62559,
+						"episode_number": 9,
+						"name": "I, (Annoyed Grunt)-Bot",
+						"air_date": "2004-01-11",
+						"runtime": 23
+					},
+					{
+						"id": 62551,
+						"episode_number": 10,
+						"name": "Diatribe of a Mad Housewife",
+						"air_date": "2004-01-25",
+						"runtime": 23
+					},
+					{
+						"id": 62554,
+						"episode_number": 11,
+						"name": "Margical History Tour",
+						"air_date": "2004-02-08",
+						"runtime": 23
+					},
+					{
+						"id": 62556,
+						"episode_number": 12,
+						"name": "Milhouse Doesn't Live Here Anymore",
+						"air_date": "2004-02-15",
+						"runtime": 23
+					},
+					{
+						"id": 62557,
+						"episode_number": 13,
+						"name": "Smart and Smarter",
+						"air_date": "2004-02-22",
+						"runtime": 23
+					},
+					{
+						"id": 62560,
+						"episode_number": 14,
+						"name": "The Ziff Who Came to Dinner",
+						"air_date": "2004-03-14",
+						"runtime": 23
+					},
+					{
+						"id": 62546,
+						"episode_number": 15,
+						"name": "Co-Dependent's Day",
+						"air_date": "2004-03-21",
+						"runtime": 23
+					},
+					{
+						"id": 62544,
+						"episode_number": 16,
+						"name": "The Wandering Juvie",
+						"air_date": "2004-03-28",
+						"runtime": 23
+					},
+					{
+						"id": 62550,
+						"episode_number": 17,
+						"name": "My Big Fat Geek Wedding",
+						"air_date": "2004-04-18",
+						"runtime": 23
+					},
+					{
+						"id": 62555,
+						"episode_number": 18,
+						"name": "Catch 'Em If You Can",
+						"air_date": "2004-04-25",
+						"runtime": 23
+					},
+					{
+						"id": 62543,
+						"episode_number": 19,
+						"name": "Simple Simpson",
+						"air_date": "2004-05-02",
+						"runtime": 23
+					},
+					{
+						"id": 62547,
+						"episode_number": 20,
+						"name": "The Way We Weren't",
+						"air_date": "2004-05-09",
+						"runtime": 23
+					},
+					{
+						"id": 62540,
+						"episode_number": 21,
+						"name": "Bart-Mangled Banner",
+						"air_date": "2004-05-16",
+						"runtime": 23
+					},
+					{
+						"id": 62541,
+						"episode_number": 22,
+						"name": "Fraudcast News",
+						"air_date": "2004-05-23",
+						"runtime": 23
+					}
+				]
+			},
+			"456/16": {
+				"episodes": [
+					{
+						"id": 62574,
+						"episode_number": 1,
+						"name": "Treehouse of Horror XV",
+						"air_date": "2004-11-07",
+						"runtime": 23
+					},
+					{
+						"id": 62578,
+						"episode_number": 2,
+						"name": "All's Fair in Oven War",
+						"air_date": "2004-11-14",
+						"runtime": 23
+					},
+					{
+						"id": 62575,
+						"episode_number": 3,
+						"name": "Sleeping with the Enemy",
+						"air_date": "2004-11-21",
+						"runtime": 23
+					},
+					{
+						"id": 62576,
+						"episode_number": 4,
+						"name": "She Used to Be My Girl",
+						"air_date": "2004-12-05",
+						"runtime": 23
+					},
+					{
+						"id": 62564,
+						"episode_number": 5,
+						"name": "Fat Man and Little Boy",
+						"air_date": "2004-12-12",
+						"runtime": 23
+					},
+					{
+						"id": 62579,
+						"episode_number": 6,
+						"name": "Midnight Rx",
+						"air_date": "2005-01-16",
+						"runtime": 23
+					},
+					{
+						"id": 62563,
+						"episode_number": 7,
+						"name": "Mommie Beerest",
+						"air_date": "2005-01-30",
+						"runtime": 23
+					},
+					{
+						"id": 62572,
+						"episode_number": 8,
+						"name": "Homer and Ned's Hail Mary Pass",
+						"air_date": "2005-02-06",
+						"runtime": 23
+					},
+					{
+						"id": 62561,
+						"episode_number": 9,
+						"name": "Pranksta Rap",
+						"air_date": "2005-02-13",
+						"runtime": 23
+					},
+					{
+						"id": 62571,
+						"episode_number": 10,
+						"name": "There's Something About Marrying",
+						"air_date": "2005-02-20",
+						"runtime": 23
+					},
+					{
+						"id": 62580,
+						"episode_number": 11,
+						"name": "On a Clear Day I Can't See My Sister",
+						"air_date": "2005-03-06",
+						"runtime": 23
+					},
+					{
+						"id": 62565,
+						"episode_number": 12,
+						"name": "Goo Goo Gai Pan",
+						"air_date": "2005-03-13",
+						"runtime": 23
+					},
+					{
+						"id": 62577,
+						"episode_number": 13,
+						"name": "Mobile Homer",
+						"air_date": "2005-03-20",
+						"runtime": 23
+					},
+					{
+						"id": 62567,
+						"episode_number": 14,
+						"name": "The Seven-Beer Snitch",
+						"air_date": "2005-04-03",
+						"runtime": 23
+					},
+					{
+						"id": 62568,
+						"episode_number": 15,
+						"name": "Future-Drama",
+						"air_date": "2005-04-17",
+						"runtime": 23
+					},
+					{
+						"id": 62581,
+						"episode_number": 16,
+						"name": "Don't Fear the Roofer",
+						"air_date": "2005-05-01",
+						"runtime": 23
+					},
+					{
+						"id": 62570,
+						"episode_number": 17,
+						"name": "The Heartbroke Kid",
+						"air_date": "2005-05-01",
+						"runtime": 23
+					},
+					{
+						"id": 62562,
+						"episode_number": 18,
+						"name": "A Star Is Torn",
+						"air_date": "2005-05-08",
+						"runtime": 23
+					},
+					{
+						"id": 62569,
+						"episode_number": 19,
+						"name": "Thank God It's Doomsday",
+						"air_date": "2005-05-08",
+						"runtime": 23
+					},
+					{
+						"id": 62573,
+						"episode_number": 20,
+						"name": "Home Away from Homer",
+						"air_date": "2005-05-15",
+						"runtime": 23
+					},
+					{
+						"id": 62566,
+						"episode_number": 21,
+						"name": "The Father, the Son and the Holy Guest Star",
+						"air_date": "2005-05-15",
+						"runtime": 23
+					}
+				]
+			},
+			"456/17": {
+				"episodes": [
+					{
+						"id": 62603,
+						"episode_number": 1,
+						"name": "The Bonfire of the Manatees",
+						"air_date": "2005-09-11",
+						"runtime": 22
+					},
+					{
+						"id": 62584,
+						"episode_number": 2,
+						"name": "The Girl Who Slept Too Little",
+						"air_date": "2005-09-18",
+						"runtime": 23
+					},
+					{
+						"id": 62591,
+						"episode_number": 3,
+						"name": "Milhouse of Sand and Fog",
+						"air_date": "2005-09-25",
+						"runtime": 23
+					},
+					{
+						"id": 62582,
+						"episode_number": 4,
+						"name": "Treehouse of Horror XVI",
+						"air_date": "2005-11-06",
+						"runtime": 23
+					},
+					{
+						"id": 62602,
+						"episode_number": 5,
+						"name": "Marge's Son Poisoning",
+						"air_date": "2005-11-13",
+						"runtime": 23
+					},
+					{
+						"id": 62585,
+						"episode_number": 6,
+						"name": "See Homer Run",
+						"air_date": "2005-11-20",
+						"runtime": 23
+					},
+					{
+						"id": 62596,
+						"episode_number": 7,
+						"name": "The Last of the Red Hat Mamas",
+						"air_date": "2005-11-27",
+						"runtime": 23
+					},
+					{
+						"id": 62600,
+						"episode_number": 8,
+						"name": "The Italian Bob",
+						"air_date": "2005-12-11",
+						"runtime": 23
+					},
+					{
+						"id": 62597,
+						"episode_number": 9,
+						"name": "Simpsons Christmas Stories",
+						"air_date": "2005-12-18",
+						"runtime": 23
+					},
+					{
+						"id": 62593,
+						"episode_number": 10,
+						"name": "Homer's Paternity Coot",
+						"air_date": "2006-01-08",
+						"runtime": 23
+					},
+					{
+						"id": 62589,
+						"episode_number": 11,
+						"name": "We're on the Road to D'ohwhere",
+						"air_date": "2006-01-29",
+						"runtime": 23
+					},
+					{
+						"id": 62588,
+						"episode_number": 12,
+						"name": "My Fair Laddy",
+						"air_date": "2006-02-26",
+						"runtime": 23
+					},
+					{
+						"id": 62583,
+						"episode_number": 13,
+						"name": "The Seemingly Never-Ending Story",
+						"air_date": "2006-03-12",
+						"runtime": 23
+					},
+					{
+						"id": 62598,
+						"episode_number": 14,
+						"name": "Bart Has Two Mommies",
+						"air_date": "2006-03-19",
+						"runtime": 23
+					},
+					{
+						"id": 62587,
+						"episode_number": 15,
+						"name": "Homer Simpson, This Is Your Wife",
+						"air_date": "2006-03-26",
+						"runtime": 22
+					},
+					{
+						"id": 62586,
+						"episode_number": 16,
+						"name": "Million Dollar Abie",
+						"air_date": "2006-04-02",
+						"runtime": 23
+					},
+					{
+						"id": 62599,
+						"episode_number": 17,
+						"name": "Kiss Kiss, Bang Bangalore",
+						"air_date": "2006-04-09",
+						"runtime": 23
+					},
+					{
+						"id": 62592,
+						"episode_number": 18,
+						"name": "The Wettest Stories Ever Told",
+						"air_date": "2006-04-23",
+						"runtime": 23
+					},
+					{
+						"id": 62590,
+						"episode_number": 19,
+						"name": "Girls Just Want to Have Sums",
+						"air_date": "2006-04-30",
+						"runtime": 23
+					},
+					{
+						"id": 62595,
+						"episode_number": 20,
+						"name": "Regarding Margie",
+						"air_date": "2006-05-07",
+						"runtime": 23
+					},
+					{
+						"id": 62601,
+						"episode_number": 21,
+						"name": "The Monkey Suit",
+						"air_date": "2006-05-14",
+						"runtime": 22
+					},
+					{
+						"id": 62594,
+						"episode_number": 22,
+						"name": "Marge and Homer Turn a Couple Play",
+						"air_date": "2006-05-21",
+						"runtime": 23
+					}
+				]
+			},
+			"456/18": {
+				"episodes": [
+					{
+						"id": 62621,
+						"episode_number": 1,
+						"name": "The Mook, the Chef, the Wife and Her Homer",
+						"air_date": "2006-09-10",
+						"runtime": 22
+					},
+					{
+						"id": 62615,
+						"episode_number": 2,
+						"name": "Jazzy and the Pussycats",
+						"air_date": "2006-09-17",
+						"runtime": 23
+					},
+					{
+						"id": 62624,
+						"episode_number": 3,
+						"name": "Please Homer, Don't Hammer 'Em",
+						"air_date": "2006-09-24",
+						"runtime": 23
+					},
+					{
+						"id": 62616,
+						"episode_number": 4,
+						"name": "Treehouse of Horror XVII",
+						"air_date": "2006-11-05",
+						"runtime": 23
+					},
+					{
+						"id": 62606,
+						"episode_number": 5,
+						"name": "G.I. (Annoyed Grunt)",
+						"air_date": "2006-11-12",
+						"runtime": 22
+					},
+					{
+						"id": 62605,
+						"episode_number": 6,
+						"name": "Moe'N'a Lisa",
+						"air_date": "2006-11-19",
+						"runtime": 23
+					},
+					{
+						"id": 62608,
+						"episode_number": 7,
+						"name": "Ice Cream of Margie (With the Light Blue Hair)",
+						"air_date": "2006-11-26",
+						"runtime": 23
+					},
+					{
+						"id": 62625,
+						"episode_number": 8,
+						"name": "The Haw-Hawed Couple",
+						"air_date": "2006-12-10",
+						"runtime": 23
+					},
+					{
+						"id": 62620,
+						"episode_number": 9,
+						"name": "Kill Gil, Volumes I & II",
+						"air_date": "2006-12-17",
+						"runtime": 23
+					},
+					{
+						"id": 62619,
+						"episode_number": 10,
+						"name": "The Wife Aquatic",
+						"air_date": "2007-01-07",
+						"runtime": 22
+					},
+					{
+						"id": 62612,
+						"episode_number": 11,
+						"name": "Revenge Is a Dish Best Served Three Times",
+						"air_date": "2007-01-28",
+						"runtime": 23
+					},
+					{
+						"id": 62614,
+						"episode_number": 12,
+						"name": "Little Big Girl",
+						"air_date": "2007-02-11",
+						"runtime": 22
+					},
+					{
+						"id": 62622,
+						"episode_number": 13,
+						"name": "Springfield Up",
+						"air_date": "2007-02-18",
+						"runtime": 23
+					},
+					{
+						"id": 62609,
+						"episode_number": 14,
+						"name": "Yokel Chords",
+						"air_date": "2007-03-04",
+						"runtime": 23
+					},
+					{
+						"id": 62613,
+						"episode_number": 15,
+						"name": "Rome-Old and Juli-Eh",
+						"air_date": "2007-03-11",
+						"runtime": 22
+					},
+					{
+						"id": 62623,
+						"episode_number": 16,
+						"name": "Homerazzi",
+						"air_date": "2007-03-25",
+						"runtime": 22
+					},
+					{
+						"id": 62604,
+						"episode_number": 17,
+						"name": "Marge Gamer",
+						"air_date": "2007-04-22",
+						"runtime": 23
+					},
+					{
+						"id": 62610,
+						"episode_number": 18,
+						"name": "The Boys of Bummer",
+						"air_date": "2007-04-29",
+						"runtime": 23
+					},
+					{
+						"id": 62607,
+						"episode_number": 19,
+						"name": "Crook and Ladder",
+						"air_date": "2007-05-06",
+						"runtime": 23
+					},
+					{
+						"id": 62611,
+						"episode_number": 20,
+						"name": "Stop or My Dog Will Shoot!",
+						"air_date": "2007-05-13",
+						"runtime": 23
+					},
+					{
+						"id": 62618,
+						"episode_number": 21,
+						"name": "24 Minutes",
+						"air_date": "2007-05-20",
+						"runtime": 23
+					},
+					{
+						"id": 62617,
+						"episode_number": 22,
+						"name": "You Kent Always Say What You Want",
+						"air_date": "2007-05-20",
+						"runtime": 23
+					}
+				]
+			},
+			"456/19": {
+				"episodes": [
+					{
+						"id": 62645,
+						"episode_number": 1,
+						"name": "He Loves to Fly and He D'ohs",
+						"air_date": "2007-09-23",
+						"runtime": 22
+					},
+					{
+						"id": 62628,
+						"episode_number": 2,
+						"name": "The Homer of Seville",
+						"air_date": "2007-09-30",
+						"runtime": 23
+					},
+					{
+						"id": 62627,
+						"episode_number": 3,
+						"name": "Midnight Towboy",
+						"air_date": "2007-10-07",
+						"runtime": 23
+					},
+					{
+						"id": 62629,
+						"episode_number": 4,
+						"name": "I Don't Wanna Know Why the Caged Bird Sings",
+						"air_date": "2007-10-14",
+						"runtime": 23
+					},
+					{
+						"id": 62626,
+						"episode_number": 5,
+						"name": "Treehouse of Horror XVIII",
+						"air_date": "2007-11-04",
+						"runtime": 23
+					},
+					{
+						"id": 62640,
+						"episode_number": 6,
+						"name": "Little Orphan Millie",
+						"air_date": "2007-11-11",
+						"runtime": 23
+					},
+					{
+						"id": 62630,
+						"episode_number": 7,
+						"name": "Husbands and Knives",
+						"air_date": "2007-11-18",
+						"runtime": 23
+					},
+					{
+						"id": 62641,
+						"episode_number": 8,
+						"name": "Funeral for a Fiend",
+						"air_date": "2007-11-25",
+						"runtime": 23
+					},
+					{
+						"id": 62639,
+						"episode_number": 9,
+						"name": "Eternal Moonshine of the Simpson Mind",
+						"air_date": "2007-12-16",
+						"runtime": 23
+					},
+					{
+						"id": 62643,
+						"episode_number": 10,
+						"name": "E Pluribus Wiggum",
+						"air_date": "2008-01-06",
+						"runtime": 23
+					},
+					{
+						"id": 62633,
+						"episode_number": 11,
+						"name": "That 90's Show",
+						"air_date": "2008-01-27",
+						"runtime": 23
+					},
+					{
+						"id": 62637,
+						"episode_number": 12,
+						"name": "Love, Springfieldian Style",
+						"air_date": "2008-02-17",
+						"runtime": 23
+					},
+					{
+						"id": 62644,
+						"episode_number": 13,
+						"name": "The Debarted",
+						"air_date": "2008-03-02",
+						"runtime": 23
+					},
+					{
+						"id": 62636,
+						"episode_number": 14,
+						"name": "Dial 'N' for Nerder",
+						"air_date": "2008-03-09",
+						"runtime": 23
+					},
+					{
+						"id": 62638,
+						"episode_number": 15,
+						"name": "Smoke on the Daughter",
+						"air_date": "2008-03-30",
+						"runtime": 23
+					},
+					{
+						"id": 62642,
+						"episode_number": 16,
+						"name": "Papa Don't Leech",
+						"air_date": "2008-04-13",
+						"runtime": 23
+					},
+					{
+						"id": 62635,
+						"episode_number": 17,
+						"name": "Apocalypse Cow",
+						"air_date": "2008-04-27",
+						"runtime": 23
+					},
+					{
+						"id": 62631,
+						"episode_number": 18,
+						"name": "Any Given Sundance",
+						"air_date": "2008-05-04",
+						"runtime": 23
+					},
+					{
+						"id": 62632,
+						"episode_number": 19,
+						"name": "Mona Leaves-a",
+						"air_date": "2008-05-11",
+						"runtime": 23
+					},
+					{
+						"id": 62634,
+						"episode_number": 20,
+						"name": "All About Lisa",
+						"air_date": "2008-05-18",
+						"runtime": 23
+					}
+				]
+			},
+			"456/20": {
+				"episodes": [
+					{
+						"id": 62653,
+						"episode_number": 1,
+						"name": "Sex, Pies and Idiot Scrapes",
+						"air_date": "2008-09-28",
+						"runtime": 23
+					},
+					{
+						"id": 62654,
+						"episode_number": 2,
+						"name": "Lost Verizon",
+						"air_date": "2008-10-05",
+						"runtime": 23
+					},
+					{
+						"id": 62655,
+						"episode_number": 3,
+						"name": "Double, Double, Boy in Trouble",
+						"air_date": "2008-10-19",
+						"runtime": 23
+					},
+					{
+						"id": 62646,
+						"episode_number": 4,
+						"name": "Treehouse of Horror XIX",
+						"air_date": "2008-11-02",
+						"runtime": 23
+					},
+					{
+						"id": 62656,
+						"episode_number": 5,
+						"name": "Dangerous Curves",
+						"air_date": "2008-11-09",
+						"runtime": 23
+					},
+					{
+						"id": 62652,
+						"episode_number": 6,
+						"name": "Homer and Lisa Exchange Cross Words",
+						"air_date": "2008-11-16",
+						"runtime": 23
+					},
+					{
+						"id": 62657,
+						"episode_number": 7,
+						"name": "Mypods and Boomsticks",
+						"air_date": "2008-11-30",
+						"runtime": 23
+					},
+					{
+						"id": 62647,
+						"episode_number": 8,
+						"name": "The Burns and the Bees",
+						"air_date": "2008-12-07",
+						"runtime": 23
+					},
+					{
+						"id": 62648,
+						"episode_number": 9,
+						"name": "Lisa the Drama Queen",
+						"air_date": "2009-01-25",
+						"runtime": 22
+					},
+					{
+						"id": 62665,
+						"episode_number": 10,
+						"name": "Take My Life, Please",
+						"air_date": "2009-02-15",
+						"runtime": 22
+					},
+					{
+						"id": 62666,
+						"episode_number": 11,
+						"name": "How the Test Was Won",
+						"air_date": "2009-03-01",
+						"runtime": 22
+					},
+					{
+						"id": 62651,
+						"episode_number": 12,
+						"name": "No Loan Again, Naturally",
+						"air_date": "2009-03-08",
+						"runtime": 22
+					},
+					{
+						"id": 62660,
+						"episode_number": 13,
+						"name": "Gone Maggie Gone",
+						"air_date": "2009-03-15",
+						"runtime": 23
+					},
+					{
+						"id": 62658,
+						"episode_number": 14,
+						"name": "In the Name of the Grandfather",
+						"air_date": "2009-03-22",
+						"runtime": 23
+					},
+					{
+						"id": 62661,
+						"episode_number": 15,
+						"name": "Wedding for Disaster",
+						"air_date": "2009-03-29",
+						"runtime": 23
+					},
+					{
+						"id": 62662,
+						"episode_number": 16,
+						"name": "Eeny Teeny Maya Moe",
+						"air_date": "2009-04-05",
+						"runtime": 23
+					},
+					{
+						"id": 62663,
+						"episode_number": 17,
+						"name": "The Good, the Sad and the Drugly",
+						"air_date": "2009-04-19",
+						"runtime": 23
+					},
+					{
+						"id": 62664,
+						"episode_number": 18,
+						"name": "Father Knows Worst",
+						"air_date": "2009-04-26",
+						"runtime": 23
+					},
+					{
+						"id": 62649,
+						"episode_number": 19,
+						"name": "Waverly Hills 9-0-2-1-D'oh",
+						"air_date": "2009-05-03",
+						"runtime": 23
+					},
+					{
+						"id": 62650,
+						"episode_number": 20,
+						"name": "Four Great Women and a Manicure",
+						"air_date": "2009-05-10",
+						"runtime": 23
+					},
+					{
+						"id": 62659,
+						"episode_number": 21,
+						"name": "Coming to Homerica",
+						"air_date": "2009-05-17",
+						"runtime": 22
+					}
+				]
+			},
+			"456/21": {
+				"episodes": [
+					{
+						"id": 62667,
+						"episode_number": 1,
+						"name": "Homer the Whopper",
+						"air_date": "2009-09-27",
+						"runtime": 22
+					},
+					{
+						"id": 62688,
+						"episode_number": 2,
+						"name": "Bart Gets a 'Z'",
+						"air_date": "2009-10-04",
+						"runtime": 23
+					},
+					{
+						"id": 62668,
+						"episode_number": 3,
+						"name": "The Great Wife Hope",
+						"air_date": "2009-10-11",
+						"runtime": 22
+					},
+					{
+						"id": 62689,
+						"episode_number": 4,
+						"name": "Treehouse of Horror XX",
+						"air_date": "2009-10-18",
+						"runtime": 23
+					},
+					{
+						"id": 62669,
+						"episode_number": 5,
+						"name": "The Devil Wears Nada",
+						"air_date": "2009-11-15",
+						"runtime": 23
+					},
+					{
+						"id": 62670,
+						"episode_number": 6,
+						"name": "Pranks and Greens",
+						"air_date": "2009-11-22",
+						"runtime": 22
+					},
+					{
+						"id": 62678,
+						"episode_number": 7,
+						"name": "Rednecks and Broomsticks",
+						"air_date": "2009-11-29",
+						"runtime": 22
+					},
+					{
+						"id": 62672,
+						"episode_number": 8,
+						"name": "Oh Brother, Where Bart Thou?",
+						"air_date": "2009-12-13",
+						"runtime": 23
+					},
+					{
+						"id": 62671,
+						"episode_number": 9,
+						"name": "Thursdays with Abie",
+						"air_date": "2010-01-03",
+						"runtime": 23
+					},
+					{
+						"id": 62673,
+						"episode_number": 10,
+						"name": "Once Upon a Time in Springfield",
+						"air_date": "2010-01-10",
+						"runtime": 22
+					},
+					{
+						"id": 62679,
+						"episode_number": 11,
+						"name": "Million Dollar Maybe",
+						"air_date": "2010-01-31",
+						"runtime": 23
+					},
+					{
+						"id": 62680,
+						"episode_number": 12,
+						"name": "Boy Meets Curl",
+						"air_date": "2010-02-14",
+						"runtime": 23
+					},
+					{
+						"id": 62681,
+						"episode_number": 13,
+						"name": "The Color Yellow",
+						"air_date": "2010-02-21",
+						"runtime": 23
+					},
+					{
+						"id": 62682,
+						"episode_number": 14,
+						"name": "Postcards from the Wedge",
+						"air_date": "2010-03-14",
+						"runtime": 23
+					},
+					{
+						"id": 62683,
+						"episode_number": 15,
+						"name": "Stealing First Base",
+						"air_date": "2010-03-21",
+						"runtime": 22
+					},
+					{
+						"id": 62687,
+						"episode_number": 16,
+						"name": "The Greatest Story Ever D'ohed",
+						"air_date": "2010-03-28",
+						"runtime": 23
+					},
+					{
+						"id": 62684,
+						"episode_number": 17,
+						"name": "American History X-cellent",
+						"air_date": "2010-04-11",
+						"runtime": 22
+					},
+					{
+						"id": 62685,
+						"episode_number": 18,
+						"name": "Chief of Hearts",
+						"air_date": "2010-04-18",
+						"runtime": 22
+					},
+					{
+						"id": 62674,
+						"episode_number": 19,
+						"name": "The Squirt and the Whale",
+						"air_date": "2010-04-25",
+						"runtime": 22
+					},
+					{
+						"id": 62677,
+						"episode_number": 20,
+						"name": "To Surveil with Love",
+						"air_date": "2010-05-02",
+						"runtime": 22
+					},
+					{
+						"id": 62675,
+						"episode_number": 21,
+						"name": "Moe Letter Blues",
+						"air_date": "2010-05-09",
+						"runtime": 22
+					},
+					{
+						"id": 62676,
+						"episode_number": 22,
+						"name": "The Bob Next Door",
+						"air_date": "2010-05-16",
+						"runtime": 22
+					},
+					{
+						"id": 62686,
+						"episode_number": 23,
+						"name": "Judge Me Tender",
+						"air_date": "2010-05-23",
+						"runtime": 22
+					}
+				]
+			},
+			"456/22": {
+				"episodes": [
+					{
+						"id": 62690,
+						"episode_number": 1,
+						"name": "Elementary School Musical",
+						"air_date": "2010-09-26",
+						"runtime": 23
+					},
+					{
+						"id": 62691,
+						"episode_number": 2,
+						"name": "Loan-a-Lisa",
+						"air_date": "2010-10-03",
+						"runtime": 23
+					},
+					{
+						"id": 62693,
+						"episode_number": 3,
+						"name": "MoneyBART",
+						"air_date": "2010-10-10",
+						"runtime": 22
+					},
+					{
+						"id": 62710,
+						"episode_number": 4,
+						"name": "Treehouse of Horror XXI",
+						"air_date": "2010-11-07",
+						"runtime": 23
+					},
+					{
+						"id": 62692,
+						"episode_number": 5,
+						"name": "Lisa Simpson, This Isn't Your Life",
+						"air_date": "2010-11-14",
+						"runtime": 23
+					},
+					{
+						"id": 62696,
+						"episode_number": 6,
+						"name": "The Fool Monty",
+						"air_date": "2010-11-21",
+						"runtime": 23
+					},
+					{
+						"id": 62695,
+						"episode_number": 7,
+						"name": "How Munched Is That Birdie in the Window?",
+						"air_date": "2010-11-28",
+						"runtime": 22
+					},
+					{
+						"id": 62694,
+						"episode_number": 8,
+						"name": "The Fight Before Christmas",
+						"air_date": "2010-12-05",
+						"runtime": 23
+					},
+					{
+						"id": 973697,
+						"episode_number": 9,
+						"name": "Donnie Fatso",
+						"air_date": "2010-12-12",
+						"runtime": 23
+					},
+					{
+						"id": 62697,
+						"episode_number": 10,
+						"name": "Moms I'd Like to Forget",
+						"air_date": "2011-01-09",
+						"runtime": 22
+					},
+					{
+						"id": 62698,
+						"episode_number": 11,
+						"name": "Flaming Moe",
+						"air_date": "2011-01-16",
+						"runtime": 23
+					},
+					{
+						"id": 62701,
+						"episode_number": 12,
+						"name": "Homer the Father",
+						"air_date": "2011-01-23",
+						"runtime": 22
+					},
+					{
+						"id": 62700,
+						"episode_number": 13,
+						"name": "The Blue and the Gray",
+						"air_date": "2011-02-13",
+						"runtime": 23
+					},
+					{
+						"id": 62699,
+						"episode_number": 14,
+						"name": "Angry Dad: The Movie",
+						"air_date": "2011-02-20",
+						"runtime": 23
+					},
+					{
+						"id": 62709,
+						"episode_number": 15,
+						"name": "The Scorpion's Tale",
+						"air_date": "2011-03-06",
+						"runtime": 23
+					},
+					{
+						"id": 62702,
+						"episode_number": 16,
+						"name": "A Midsummer's Nice Dream",
+						"air_date": "2011-03-13",
+						"runtime": 22
+					},
+					{
+						"id": 62708,
+						"episode_number": 17,
+						"name": "Love Is a Many Strangled Thing",
+						"air_date": "2011-03-27",
+						"runtime": 22
+					},
+					{
+						"id": 62704,
+						"episode_number": 18,
+						"name": "The Great Simpsina",
+						"air_date": "2011-04-10",
+						"runtime": 23
+					},
+					{
+						"id": 62703,
+						"episode_number": 19,
+						"name": "The Real Housewives of Fat Tony",
+						"air_date": "2011-05-01",
+						"runtime": 23
+					},
+					{
+						"id": 62705,
+						"episode_number": 20,
+						"name": "Homer Scissorhands",
+						"air_date": "2011-05-08",
+						"runtime": 23
+					},
+					{
+						"id": 62706,
+						"episode_number": 21,
+						"name": "500 Keys",
+						"air_date": "2011-05-15",
+						"runtime": 23
+					},
+					{
+						"id": 62707,
+						"episode_number": 22,
+						"name": "The Ned-liest Catch",
+						"air_date": "2011-05-22",
+						"runtime": 23
+					}
+				]
+			},
+			"456/23": {
+				"episodes": [
+					{
+						"id": 62711,
+						"episode_number": 1,
+						"name": "The Falcon and the D'ohman",
+						"air_date": "2011-09-25",
+						"runtime": 23
+					},
+					{
+						"id": 62712,
+						"episode_number": 2,
+						"name": "Bart Stops to Smell the Roosevelts",
+						"air_date": "2011-10-02",
+						"runtime": 23
+					},
+					{
+						"id": 62713,
+						"episode_number": 3,
+						"name": "Treehouse of Horror XXII",
+						"air_date": "2011-10-30",
+						"runtime": 23
+					},
+					{
+						"id": 62714,
+						"episode_number": 4,
+						"name": "Replaceable You",
+						"air_date": "2011-11-06",
+						"runtime": 23
+					},
+					{
+						"id": 62716,
+						"episode_number": 5,
+						"name": "The Food Wife",
+						"air_date": "2011-11-13",
+						"runtime": 23
+					},
+					{
+						"id": 62715,
+						"episode_number": 6,
+						"name": "The Book Job",
+						"air_date": "2011-11-20",
+						"runtime": 23
+					},
+					{
+						"id": 62717,
+						"episode_number": 7,
+						"name": "The Man in the Blue Flannel Pants",
+						"air_date": "2011-11-27",
+						"runtime": 23
+					},
+					{
+						"id": 62732,
+						"episode_number": 8,
+						"name": "The Ten-Per-Cent Solution",
+						"air_date": "2011-12-04",
+						"runtime": 23
+					},
+					{
+						"id": 62718,
+						"episode_number": 9,
+						"name": "Holidays of Future Passed",
+						"air_date": "2011-12-11",
+						"runtime": 23
+					},
+					{
+						"id": 62719,
+						"episode_number": 10,
+						"name": "Politically Inept, with Homer Simpson",
+						"air_date": "2012-01-08",
+						"runtime": 23
+					},
+					{
+						"id": 62720,
+						"episode_number": 11,
+						"name": "The D'oh-cial Network",
+						"air_date": "2012-01-15",
+						"runtime": 23
+					},
+					{
+						"id": 62721,
+						"episode_number": 12,
+						"name": "Moe Goes from Rags to Riches",
+						"air_date": "2012-01-29",
+						"runtime": 23
+					},
+					{
+						"id": 62723,
+						"episode_number": 13,
+						"name": "The Daughter Also Rises",
+						"air_date": "2012-02-12",
+						"runtime": 23
+					},
+					{
+						"id": 62722,
+						"episode_number": 14,
+						"name": "At Long Last Leave",
+						"air_date": "2012-02-19",
+						"runtime": 22
+					},
+					{
+						"id": 62725,
+						"episode_number": 15,
+						"name": "Exit Through the Kwik-E-Mart",
+						"air_date": "2012-03-04",
+						"runtime": 23
+					},
+					{
+						"id": 62724,
+						"episode_number": 16,
+						"name": "How I Wet Your Mother",
+						"air_date": "2012-03-11",
+						"runtime": 23
+					},
+					{
+						"id": 62728,
+						"episode_number": 17,
+						"name": "Them, Robot",
+						"air_date": "2012-03-18",
+						"runtime": 22
+					},
+					{
+						"id": 62727,
+						"episode_number": 18,
+						"name": "Beware My Cheating Bart",
+						"air_date": "2012-04-15",
+						"runtime": 23
+					},
+					{
+						"id": 62726,
+						"episode_number": 19,
+						"name": "A Totally Fun Thing That Bart Will Never Do Again",
+						"air_date": "2012-04-29",
+						"runtime": 23
+					},
+					{
+						"id": 62729,
+						"episode_number": 20,
+						"name": "The Spy Who Learned Me",
+						"air_date": "2012-05-06",
+						"runtime": 23
+					},
+					{
+						"id": 62731,
+						"episode_number": 21,
+						"name": "Ned 'n Edna's Blend Agenda",
+						"air_date": "2012-05-13",
+						"runtime": 22
+					},
+					{
+						"id": 62730,
+						"episode_number": 22,
+						"name": "Lisa Goes Gaga",
+						"air_date": "2012-05-20",
+						"runtime": 23
+					}
+				]
+			},
+			"456/24": {
+				"episodes": [
+					{
+						"id": 62733,
+						"episode_number": 1,
+						"name": "Moonshine River",
+						"air_date": "2012-09-30",
+						"runtime": 22
+					},
+					{
+						"id": 62734,
+						"episode_number": 2,
+						"name": "Treehouse of Horror XXIII",
+						"air_date": "2012-10-07",
+						"runtime": 23
+					},
+					{
+						"id": 62735,
+						"episode_number": 3,
+						"name": "Adventures in Baby-Getting",
+						"air_date": "2012-11-04",
+						"runtime": 22
+					},
+					{
+						"id": 62736,
+						"episode_number": 4,
+						"name": "Gone Abie Gone",
+						"air_date": "2012-11-11",
+						"runtime": 23
+					},
+					{
+						"id": 62737,
+						"episode_number": 5,
+						"name": "Penny-Wiseguys",
+						"air_date": "2012-11-18",
+						"runtime": 22
+					},
+					{
+						"id": 62739,
+						"episode_number": 6,
+						"name": "A Tree Grows in Springfield",
+						"air_date": "2012-11-25",
+						"runtime": 23
+					},
+					{
+						"id": 62738,
+						"episode_number": 7,
+						"name": "The Day the Earth Stood Cool",
+						"air_date": "2012-12-09",
+						"runtime": 23
+					},
+					{
+						"id": 62742,
+						"episode_number": 8,
+						"name": "To Cur, with Love",
+						"air_date": "2012-12-16",
+						"runtime": 22
+					},
+					{
+						"id": 62743,
+						"episode_number": 9,
+						"name": "Homer Goes to Prep School",
+						"air_date": "2013-01-06",
+						"runtime": 22
+					},
+					{
+						"id": 62741,
+						"episode_number": 10,
+						"name": "A Test Before Trying",
+						"air_date": "2013-01-13",
+						"runtime": 23
+					},
+					{
+						"id": 62740,
+						"episode_number": 11,
+						"name": "The Changing of the Guardian",
+						"air_date": "2013-01-27",
+						"runtime": 22
+					},
+					{
+						"id": 62745,
+						"episode_number": 12,
+						"name": "Love Is a Many-Splintered Thing",
+						"air_date": "2013-02-10",
+						"runtime": 22
+					},
+					{
+						"id": 62744,
+						"episode_number": 13,
+						"name": "Hardly Kirk-ing",
+						"air_date": "2013-02-17",
+						"runtime": 22
+					},
+					{
+						"id": 1005926,
+						"episode_number": 14,
+						"name": "Gorgeous Grampa",
+						"air_date": "2013-03-03",
+						"runtime": 23
+					},
+					{
+						"id": 62747,
+						"episode_number": 15,
+						"name": "Black-Eyed, Please",
+						"air_date": "2013-03-10",
+						"runtime": 22
+					},
+					{
+						"id": 62752,
+						"episode_number": 16,
+						"name": "Dark Knight Court",
+						"air_date": "2013-03-17",
+						"runtime": 23
+					},
+					{
+						"id": 62746,
+						"episode_number": 17,
+						"name": "What Animated Women Want",
+						"air_date": "2013-04-14",
+						"runtime": 23
+					},
+					{
+						"id": 62748,
+						"episode_number": 18,
+						"name": "Pulpit Friction",
+						"air_date": "2013-04-28",
+						"runtime": 23
+					},
+					{
+						"id": 62750,
+						"episode_number": 19,
+						"name": "Whiskey Business",
+						"air_date": "2013-05-05",
+						"runtime": 23
+					},
+					{
+						"id": 62749,
+						"episode_number": 20,
+						"name": "The Fabulous Faker Boy",
+						"air_date": "2013-05-12",
+						"runtime": 23
+					},
+					{
+						"id": 62751,
+						"episode_number": 21,
+						"name": "The Saga of Carl",
+						"air_date": "2013-05-19",
+						"runtime": 23
+					},
+					{
+						"id": 62753,
+						"episode_number": 22,
+						"name": "Dangers on a Train",
+						"air_date": "2013-05-19",
+						"runtime": 23
+					}
+				]
+			},
+			"456/25": {
+				"episodes": [
+					{
+						"id": 62754,
+						"episode_number": 1,
+						"name": "Homerland",
+						"air_date": "2013-09-29",
+						"runtime": 22
+					},
+					{
+						"id": 62755,
+						"episode_number": 2,
+						"name": "Treehouse of Horror XXIV",
+						"air_date": "2013-10-06",
+						"runtime": 23
+					},
+					{
+						"id": 966226,
+						"episode_number": 3,
+						"name": "Four Regrettings and a Funeral",
+						"air_date": "2013-11-03",
+						"runtime": 22
+					},
+					{
+						"id": 966227,
+						"episode_number": 4,
+						"name": "YOLO",
+						"air_date": "2013-11-10",
+						"runtime": 22
+					},
+					{
+						"id": 966228,
+						"episode_number": 5,
+						"name": "Labor Pains",
+						"air_date": "2013-11-17",
+						"runtime": 22
+					},
+					{
+						"id": 968360,
+						"episode_number": 6,
+						"name": "The Kid Is All Right",
+						"air_date": "2013-11-24",
+						"runtime": 23
+					},
+					{
+						"id": 968808,
+						"episode_number": 7,
+						"name": "Yellow Subterfuge",
+						"air_date": "2013-12-08",
+						"runtime": 22
+					},
+					{
+						"id": 968955,
+						"episode_number": 8,
+						"name": "White Christmas Blues",
+						"air_date": "2013-12-15",
+						"runtime": 22
+					},
+					{
+						"id": 970232,
+						"episode_number": 9,
+						"name": "Steal This Episode",
+						"air_date": "2014-01-05",
+						"runtime": 23
+					},
+					{
+						"id": 970374,
+						"episode_number": 10,
+						"name": "Married to the Blob",
+						"air_date": "2014-01-12",
+						"runtime": 22
+					},
+					{
+						"id": 970868,
+						"episode_number": 11,
+						"name": "Specs and the City",
+						"air_date": "2014-01-26",
+						"runtime": 23
+					},
+					{
+						"id": 972559,
+						"episode_number": 12,
+						"name": "Diggs",
+						"air_date": "2014-03-09",
+						"runtime": 23
+					},
+					{
+						"id": 972605,
+						"episode_number": 13,
+						"name": "The Man Who Grew Too Much",
+						"air_date": "2014-03-09",
+						"runtime": 22
+					},
+					{
+						"id": 972972,
+						"episode_number": 14,
+						"name": "The Winter of His Content",
+						"air_date": "2014-03-16",
+						"runtime": 22
+					},
+					{
+						"id": 1013042,
+						"episode_number": 15,
+						"name": "The War of Art",
+						"air_date": "2014-03-23",
+						"runtime": 23
+					},
+					{
+						"id": 1013043,
+						"episode_number": 16,
+						"name": "You Don't Have to Live Like a Referee",
+						"air_date": "2014-03-30",
+						"runtime": 23
+					},
+					{
+						"id": 973921,
+						"episode_number": 17,
+						"name": "Luca$",
+						"air_date": "2014-04-06",
+						"runtime": 23
+					},
+					{
+						"id": 973983,
+						"episode_number": 18,
+						"name": "Days of Future Future",
+						"air_date": "2014-04-13",
+						"runtime": 23
+					},
+					{
+						"id": 974707,
+						"episode_number": 19,
+						"name": "What to Expect When Bart's Expecting",
+						"air_date": "2014-04-27",
+						"runtime": 22
+					},
+					{
+						"id": 973819,
+						"episode_number": 20,
+						"name": "Brick Like Me",
+						"air_date": "2014-05-04",
+						"runtime": 23
+					},
+					{
+						"id": 975262,
+						"episode_number": 21,
+						"name": "Pay Pal",
+						"air_date": "2014-05-11",
+						"runtime": 22
+					},
+					{
+						"id": 1013044,
+						"episode_number": 22,
+						"name": "The Yellow Badge of Cowardge",
+						"air_date": "2014-05-18",
+						"runtime": 22
+					}
+				]
+			},
+			"456/26": {
+				"episodes": [
+					{
+						"id": 1001513,
+						"episode_number": 1,
+						"name": "Clown in the Dumps",
+						"air_date": "2014-09-28",
+						"runtime": 22
+					},
+					{
+						"id": 1001514,
+						"episode_number": 2,
+						"name": "The Wreck of the Relationship",
+						"air_date": "2014-10-05",
+						"runtime": 23
+					},
+					{
+						"id": 1001515,
+						"episode_number": 3,
+						"name": "Super Franchise Me",
+						"air_date": "2014-10-12",
+						"runtime": 22
+					},
+					{
+						"id": 1001516,
+						"episode_number": 4,
+						"name": "Treehouse of Horror XXV",
+						"air_date": "2014-10-19",
+						"runtime": 23
+					},
+					{
+						"id": 1001517,
+						"episode_number": 5,
+						"name": "Opposites A-Frack",
+						"air_date": "2014-11-02",
+						"runtime": 23
+					},
+					{
+						"id": 1001518,
+						"episode_number": 6,
+						"name": "Simpsorama",
+						"air_date": "2014-11-09",
+						"runtime": 22
+					},
+					{
+						"id": 1017187,
+						"episode_number": 7,
+						"name": "Blazed and Confused",
+						"air_date": "2014-11-16",
+						"runtime": 22
+					},
+					{
+						"id": 1004856,
+						"episode_number": 8,
+						"name": "Covercraft",
+						"air_date": "2014-11-23",
+						"runtime": 23
+					},
+					{
+						"id": 1001519,
+						"episode_number": 9,
+						"name": "I Won't Be Home for Christmas",
+						"air_date": "2014-12-07",
+						"runtime": 22
+					},
+					{
+						"id": 1013213,
+						"episode_number": 10,
+						"name": "The Man Who Came to Be Dinner",
+						"air_date": "2015-01-04",
+						"runtime": 23
+					},
+					{
+						"id": 1004855,
+						"episode_number": 11,
+						"name": "Bart's New Friend",
+						"air_date": "2015-01-11",
+						"runtime": 22
+					},
+					{
+						"id": 1017851,
+						"episode_number": 12,
+						"name": "The Musk Who Fell to Earth",
+						"air_date": "2015-01-25",
+						"runtime": 22
+					},
+					{
+						"id": 1037294,
+						"episode_number": 13,
+						"name": "Walking Big & Tall",
+						"air_date": "2015-02-08",
+						"runtime": 23
+					},
+					{
+						"id": 1038253,
+						"episode_number": 14,
+						"name": "My Fare Lady",
+						"air_date": "2015-02-15",
+						"runtime": 22
+					},
+					{
+						"id": 1041446,
+						"episode_number": 15,
+						"name": "The Princess Guide",
+						"air_date": "2015-03-01",
+						"runtime": 23
+					},
+					{
+						"id": 1043141,
+						"episode_number": 16,
+						"name": "Sky Police",
+						"air_date": "2015-03-08",
+						"runtime": 23
+					},
+					{
+						"id": 1043390,
+						"episode_number": 17,
+						"name": "Waiting for Duffman",
+						"air_date": "2015-03-15",
+						"runtime": 23
+					},
+					{
+						"id": 1049363,
+						"episode_number": 18,
+						"name": "Peeping Mom",
+						"air_date": "2015-04-19",
+						"runtime": 23
+					},
+					{
+						"id": 1050520,
+						"episode_number": 19,
+						"name": "The Kids Are All Fight",
+						"air_date": "2015-04-26",
+						"runtime": 22
+					},
+					{
+						"id": 1050973,
+						"episode_number": 20,
+						"name": "Let's Go Fly a Coot",
+						"air_date": "2015-05-03",
+						"runtime": 23
+					},
+					{
+						"id": 1053244,
+						"episode_number": 21,
+						"name": "Bull-E",
+						"air_date": "2015-05-10",
+						"runtime": 23
+					},
+					{
+						"id": 1054816,
+						"episode_number": 22,
+						"name": "Mathlete's Feat",
+						"air_date": "2015-05-17",
+						"runtime": 22
+					}
+				]
+			},
+			"456/27": {
+				"episodes": [
+					{
+						"id": 1080740,
+						"episode_number": 1,
+						"name": "Every Man's Dream",
+						"air_date": "2015-09-27",
+						"runtime": 22
+					},
+					{
+						"id": 1106281,
+						"episode_number": 2,
+						"name": "Cue Detective",
+						"air_date": "2015-10-04",
+						"runtime": 23
+					},
+					{
+						"id": 1131233,
+						"episode_number": 3,
+						"name": "Puffless",
+						"air_date": "2015-10-11",
+						"runtime": 23
+					},
+					{
+						"id": 1130983,
+						"episode_number": 4,
+						"name": "Halloween of Horror",
+						"air_date": "2015-10-18",
+						"runtime": 23
+					},
+					{
+						"id": 1132939,
+						"episode_number": 5,
+						"name": "Treehouse of Horror XXVI",
+						"air_date": "2015-10-25",
+						"runtime": 22
+					},
+					{
+						"id": 1132940,
+						"episode_number": 6,
+						"name": "Friend with Benefit",
+						"air_date": "2015-11-08",
+						"runtime": 23
+					},
+					{
+						"id": 1132941,
+						"episode_number": 7,
+						"name": "Lisa with an 'S'",
+						"air_date": "2015-11-22",
+						"runtime": 22
+					},
+					{
+						"id": 1132942,
+						"episode_number": 8,
+						"name": "Paths of Glory",
+						"air_date": "2015-12-06",
+						"runtime": 23
+					},
+					{
+						"id": 1132943,
+						"episode_number": 9,
+						"name": "Barthood",
+						"air_date": "2015-12-13",
+						"runtime": 23
+					},
+					{
+						"id": 1152250,
+						"episode_number": 10,
+						"name": "The Girl Code",
+						"air_date": "2016-01-03",
+						"runtime": 23
+					},
+					{
+						"id": 1156507,
+						"episode_number": 11,
+						"name": "Teenage Mutant Milk-Caused Hurdles",
+						"air_date": "2016-01-10",
+						"runtime": 22
+					},
+					{
+						"id": 1157689,
+						"episode_number": 12,
+						"name": "Much Apu About Something",
+						"air_date": "2016-01-17",
+						"runtime": 22
+					},
+					{
+						"id": 1161119,
+						"episode_number": 13,
+						"name": "Love Is in the N2-O2-Ar-CO2-Ne-He-CH4",
+						"air_date": "2016-02-14",
+						"runtime": 22
+					},
+					{
+						"id": 1161120,
+						"episode_number": 14,
+						"name": "Gal of Constant Sorrow",
+						"air_date": "2016-02-21",
+						"runtime": 22
+					},
+					{
+						"id": 1172007,
+						"episode_number": 15,
+						"name": "Lisa the Veterinarian",
+						"air_date": "2016-03-06",
+						"runtime": 23
+					},
+					{
+						"id": 1172008,
+						"episode_number": 16,
+						"name": "The Marge-ian Chronicles",
+						"air_date": "2016-03-13",
+						"runtime": 23
+					},
+					{
+						"id": 1183520,
+						"episode_number": 17,
+						"name": "The Burns Cage",
+						"air_date": "2016-04-03",
+						"runtime": 22
+					},
+					{
+						"id": 1184941,
+						"episode_number": 18,
+						"name": "How Lisa Got Her Marge Back",
+						"air_date": "2016-04-10",
+						"runtime": 22
+					},
+					{
+						"id": 1184942,
+						"episode_number": 19,
+						"name": "Fland Canyon",
+						"air_date": "2016-04-24",
+						"runtime": 22
+					},
+					{
+						"id": 1189950,
+						"episode_number": 20,
+						"name": "To Courier with Love",
+						"air_date": "2016-05-08",
+						"runtime": 22
+					},
+					{
+						"id": 1189951,
+						"episode_number": 21,
+						"name": "Simprovised",
+						"air_date": "2016-05-15",
+						"runtime": 23
+					},
+					{
+						"id": 1189952,
+						"episode_number": 22,
+						"name": "Orange is the New Yellow",
+						"air_date": "2016-05-22",
+						"runtime": 22
+					}
+				]
+			},
+			"456/28": {
+				"episodes": [
+					{
+						"id": 1225236,
+						"episode_number": 1,
+						"name": "Monty Burns' Fleeing Circus",
+						"air_date": "2016-09-25",
+						"runtime": 22
+					},
+					{
+						"id": 1225237,
+						"episode_number": 2,
+						"name": "Friends and Family",
+						"air_date": "2016-10-02",
+						"runtime": 22
+					},
+					{
+						"id": 1229930,
+						"episode_number": 3,
+						"name": "The Town",
+						"air_date": "2016-10-09",
+						"runtime": 23
+					},
+					{
+						"id": 1231937,
+						"episode_number": 4,
+						"name": "Treehouse of Horror XXVII",
+						"air_date": "2016-10-16",
+						"runtime": 23
+					},
+					{
+						"id": 1233504,
+						"episode_number": 5,
+						"name": "Trust But Clarify",
+						"air_date": "2016-10-23",
+						"runtime": 22
+					},
+					{
+						"id": 1237134,
+						"episode_number": 6,
+						"name": "There Will Be Buds",
+						"air_date": "2016-11-06",
+						"runtime": 23
+					},
+					{
+						"id": 1237135,
+						"episode_number": 7,
+						"name": "Havana Wild Weekend",
+						"air_date": "2016-11-13",
+						"runtime": 22
+					},
+					{
+						"id": 1241320,
+						"episode_number": 8,
+						"name": "Dad Behavior",
+						"air_date": "2016-11-20",
+						"runtime": 22
+					},
+					{
+						"id": 1241321,
+						"episode_number": 9,
+						"name": "The Last Traction Hero",
+						"air_date": "2016-12-04",
+						"runtime": 23
+					},
+					{
+						"id": 1243898,
+						"episode_number": 10,
+						"name": "The Nightmare After Krustmas",
+						"air_date": "2016-12-11",
+						"runtime": 22
+					},
+					{
+						"id": 1251127,
+						"episode_number": 11,
+						"name": "Pork and Burns",
+						"air_date": "2017-01-08",
+						"runtime": 22
+					},
+					{
+						"id": 1254286,
+						"episode_number": 12,
+						"name": "The Great Phatsby (1)",
+						"air_date": "2017-01-15",
+						"runtime": 22
+					},
+					{
+						"id": 1287482,
+						"episode_number": 13,
+						"name": "The Great Phatsby (2)",
+						"air_date": "2017-01-15",
+						"runtime": 22
+					},
+					{
+						"id": 1273069,
+						"episode_number": 14,
+						"name": "Fatzcarraldo",
+						"air_date": "2017-02-12",
+						"runtime": 22
+					},
+					{
+						"id": 1273070,
+						"episode_number": 15,
+						"name": "The Cad and the Hat",
+						"air_date": "2017-02-19",
+						"runtime": 22
+					},
+					{
+						"id": 1273071,
+						"episode_number": 16,
+						"name": "Kamp Krustier",
+						"air_date": "2017-03-05",
+						"runtime": 22
+					},
+					{
+						"id": 1260638,
+						"episode_number": 17,
+						"name": "22 for 30",
+						"air_date": "2017-03-12",
+						"runtime": 23
+					},
+					{
+						"id": 1281176,
+						"episode_number": 18,
+						"name": "A Father's Watch",
+						"air_date": "2017-03-19",
+						"runtime": 22
+					},
+					{
+						"id": 1296180,
+						"episode_number": 19,
+						"name": "The Caper Chase",
+						"air_date": "2017-04-02",
+						"runtime": 23
+					},
+					{
+						"id": 1310664,
+						"episode_number": 20,
+						"name": "Looking for Mr. Goodbart",
+						"air_date": "2017-04-30",
+						"runtime": 22
+					},
+					{
+						"id": 1310683,
+						"episode_number": 21,
+						"name": "Moho House",
+						"air_date": "2017-05-07",
+						"runtime": 23
+					},
+					{
+						"id": 1310684,
+						"episode_number": 22,
+						"name": "Dogtown",
+						"air_date": "2017-05-21",
+						"runtime": 22
+					}
+				]
+			},
+			"456/29": {
+				"episodes": [
+					{
+						"id": 1347490,
+						"episode_number": 1,
+						"name": "The Serfsons",
+						"air_date": "2017-10-01",
+						"runtime": 23
+					},
+					{
+						"id": 1347491,
+						"episode_number": 2,
+						"name": "Springfield Splendor",
+						"air_date": "2017-10-08",
+						"runtime": 23
+					},
+					{
+						"id": 1377990,
+						"episode_number": 3,
+						"name": "Whistler's Father",
+						"air_date": "2017-10-15",
+						"runtime": 22
+					},
+					{
+						"id": 1347492,
+						"episode_number": 4,
+						"name": "Treehouse of Horror XXVIII",
+						"air_date": "2017-10-22",
+						"runtime": 22
+					},
+					{
+						"id": 1382761,
+						"episode_number": 5,
+						"name": "Grampy Can Ya Hear Me",
+						"air_date": "2017-11-05",
+						"runtime": 22
+					},
+					{
+						"id": 1382762,
+						"episode_number": 6,
+						"name": "The Old Blue Mayor She Ain't What She Used to Be",
+						"air_date": "2017-11-12",
+						"runtime": 22
+					},
+					{
+						"id": 1394949,
+						"episode_number": 7,
+						"name": "Singin' in the Lane",
+						"air_date": "2017-11-19",
+						"runtime": 22
+					},
+					{
+						"id": 1395280,
+						"episode_number": 8,
+						"name": "Mr. Lisa's Opus",
+						"air_date": "2017-12-03",
+						"runtime": 22
+					},
+					{
+						"id": 1395281,
+						"episode_number": 9,
+						"name": "Gone Boy",
+						"air_date": "2017-12-10",
+						"runtime": 22
+					},
+					{
+						"id": 1406765,
+						"episode_number": 10,
+						"name": "Haw-Haw Land",
+						"air_date": "2018-01-07",
+						"runtime": 23
+					},
+					{
+						"id": 1406766,
+						"episode_number": 11,
+						"name": "Frink Gets Testy",
+						"air_date": "2018-01-14",
+						"runtime": 22
+					},
+					{
+						"id": 1423672,
+						"episode_number": 12,
+						"name": "Homer Is Where the Art Isn't",
+						"air_date": "2018-03-18",
+						"runtime": 22
+					},
+					{
+						"id": 1460128,
+						"episode_number": 13,
+						"name": "3 Scenes Plus a Tag from a Marriage",
+						"air_date": "2018-03-25",
+						"runtime": 23
+					},
+					{
+						"id": 1460466,
+						"episode_number": 14,
+						"name": "Fears of a Clown",
+						"air_date": "2018-04-01",
+						"runtime": 22
+					},
+					{
+						"id": 1460468,
+						"episode_number": 15,
+						"name": "No Good Read Goes Unpunished",
+						"air_date": "2018-04-08",
+						"runtime": 22
+					},
+					{
+						"id": 1460471,
+						"episode_number": 16,
+						"name": "King Leer",
+						"air_date": "2018-04-15",
+						"runtime": 23
+					},
+					{
+						"id": 1472123,
+						"episode_number": 17,
+						"name": "Lisa Gets the Blues",
+						"air_date": "2018-04-22",
+						"runtime": 22
+					},
+					{
+						"id": 1472124,
+						"episode_number": 18,
+						"name": "Forgive and Regret",
+						"air_date": "2018-04-29",
+						"runtime": 23
+					},
+					{
+						"id": 1472125,
+						"episode_number": 19,
+						"name": "Left Behind",
+						"air_date": "2018-05-06",
+						"runtime": 22
+					},
+					{
+						"id": 1472126,
+						"episode_number": 20,
+						"name": "Throw Grampa from the Dane",
+						"air_date": "2018-05-13",
+						"runtime": 23
+					},
+					{
+						"id": 1472127,
+						"episode_number": 21,
+						"name": "Flanders' Ladder",
+						"air_date": "2018-05-20",
+						"runtime": 22
+					}
+				]
+			},
+			"456/30": {
+				"episodes": [
+					{
+						"id": 1582216,
+						"episode_number": 1,
+						"name": "Bart's Not Dead",
+						"air_date": "2018-09-30",
+						"runtime": 22
+					},
+					{
+						"id": 1582217,
+						"episode_number": 2,
+						"name": "Heartbreak Hotel",
+						"air_date": "2018-10-07",
+						"runtime": 23
+					},
+					{
+						"id": 1582218,
+						"episode_number": 3,
+						"name": "My Way or the Highway to Heaven",
+						"air_date": "2018-10-14",
+						"runtime": 23
+					},
+					{
+						"id": 1582219,
+						"episode_number": 4,
+						"name": "Treehouse of Horror XXIX",
+						"air_date": "2018-10-21",
+						"runtime": 23
+					},
+					{
+						"id": 1601223,
+						"episode_number": 5,
+						"name": "Baby You Can't Drive My Car",
+						"air_date": "2018-11-04",
+						"runtime": 22
+					},
+					{
+						"id": 1601224,
+						"episode_number": 6,
+						"name": "From Russia Without Love",
+						"air_date": "2018-11-11",
+						"runtime": 23
+					},
+					{
+						"id": 1617014,
+						"episode_number": 7,
+						"name": "Werking Mom",
+						"air_date": "2018-11-18",
+						"runtime": 23
+					},
+					{
+						"id": 1617015,
+						"episode_number": 8,
+						"name": "Krusty the Clown",
+						"air_date": "2018-11-25",
+						"runtime": 23
+					},
+					{
+						"id": 1617016,
+						"episode_number": 9,
+						"name": "Daddicus Finch",
+						"air_date": "2018-12-02",
+						"runtime": 22
+					},
+					{
+						"id": 1638543,
+						"episode_number": 10,
+						"name": "'Tis the 30th Season",
+						"air_date": "2018-12-09",
+						"runtime": 22
+					},
+					{
+						"id": 1662599,
+						"episode_number": 11,
+						"name": "Mad About the Toy",
+						"air_date": "2019-01-06",
+						"runtime": 23
+					},
+					{
+						"id": 1662600,
+						"episode_number": 12,
+						"name": "The Girl on the Bus",
+						"air_date": "2019-01-13",
+						"runtime": 23
+					},
+					{
+						"id": 1693637,
+						"episode_number": 13,
+						"name": "I'm Dancing as Fat as I Can",
+						"air_date": "2019-02-10",
+						"runtime": 23
+					},
+					{
+						"id": 1693638,
+						"episode_number": 14,
+						"name": "The Clown Stays in the Picture",
+						"air_date": "2019-02-17",
+						"runtime": 23
+					},
+					{
+						"id": 1693639,
+						"episode_number": 15,
+						"name": "101 Mitigations",
+						"air_date": "2019-03-03",
+						"runtime": 22
+					},
+					{
+						"id": 1722242,
+						"episode_number": 16,
+						"name": "I Want You (She's So Heavy)",
+						"air_date": "2019-03-10",
+						"runtime": 22
+					},
+					{
+						"id": 1730443,
+						"episode_number": 17,
+						"name": "E My Sports",
+						"air_date": "2019-03-17",
+						"runtime": 23
+					},
+					{
+						"id": 1737343,
+						"episode_number": 18,
+						"name": "Bart vs. Itchy & Scratchy",
+						"air_date": "2019-03-24",
+						"runtime": 23
+					},
+					{
+						"id": 1737344,
+						"episode_number": 19,
+						"name": "Girl's in the Band",
+						"air_date": "2019-03-31",
+						"runtime": 22
+					},
+					{
+						"id": 1737345,
+						"episode_number": 20,
+						"name": "I'm Just a Girl Who Can't Say D'oh",
+						"air_date": "2019-04-07",
+						"runtime": 22
+					},
+					{
+						"id": 1754576,
+						"episode_number": 21,
+						"name": "D'oh Canada",
+						"air_date": "2019-04-28",
+						"runtime": 22
+					},
+					{
+						"id": 1773907,
+						"episode_number": 22,
+						"name": "Woo-Hoo Dunnit?",
+						"air_date": "2019-05-05",
+						"runtime": 23
+					},
+					{
+						"id": 1773909,
+						"episode_number": 23,
+						"name": "Crystal Blue-Haired Persuasion",
+						"air_date": "2019-05-12",
+						"runtime": 22
+					}
+				]
+			},
+			"456/31": {
+				"episodes": [
+					{
+						"id": 1905561,
+						"episode_number": 1,
+						"name": "The Winter of Our Monetized Content",
+						"air_date": "2019-09-29",
+						"runtime": 22
+					},
+					{
+						"id": 1942102,
+						"episode_number": 2,
+						"name": "Go Big or Go Homer",
+						"air_date": "2019-10-06",
+						"runtime": 23
+					},
+					{
+						"id": 1942103,
+						"episode_number": 3,
+						"name": "The Fat Blue Line",
+						"air_date": "2019-10-13",
+						"runtime": 23
+					},
+					{
+						"id": 1942104,
+						"episode_number": 4,
+						"name": "Treehouse of Horror XXX",
+						"air_date": "2019-10-20",
+						"runtime": 23
+					},
+					{
+						"id": 1970819,
+						"episode_number": 5,
+						"name": "Gorillas on the Mast",
+						"air_date": "2019-11-03",
+						"runtime": 23
+					},
+					{
+						"id": 1970820,
+						"episode_number": 6,
+						"name": "Marge the Lumberjill",
+						"air_date": "2019-11-10",
+						"runtime": 23
+					},
+					{
+						"id": 1970821,
+						"episode_number": 7,
+						"name": "Livin La Pura Vida",
+						"air_date": "2019-11-17",
+						"runtime": 23
+					},
+					{
+						"id": 1975375,
+						"episode_number": 8,
+						"name": "Thanksgiving of Horror",
+						"air_date": "2019-11-24",
+						"runtime": 27
+					},
+					{
+						"id": 1987528,
+						"episode_number": 9,
+						"name": "Todd, Todd, Why Hast Thou Forsaken Me?",
+						"air_date": "2019-12-01",
+						"runtime": 22
+					},
+					{
+						"id": 1987529,
+						"episode_number": 10,
+						"name": "Bobby: It's Cold Outside",
+						"air_date": "2019-12-15",
+						"runtime": 23
+					},
+					{
+						"id": 2017503,
+						"episode_number": 11,
+						"name": "Hail to the Teeth",
+						"air_date": "2020-01-05",
+						"runtime": 23
+					},
+					{
+						"id": 2162535,
+						"episode_number": 12,
+						"name": "The Miseducation of Lisa Simpson",
+						"air_date": "2020-02-16",
+						"runtime": 23
+					},
+					{
+						"id": 2162536,
+						"episode_number": 13,
+						"name": "Frinkcoin",
+						"air_date": "2020-02-23",
+						"runtime": 23
+					},
+					{
+						"id": 2162537,
+						"episode_number": 14,
+						"name": "Bart the Bad Guy",
+						"air_date": "2020-03-01",
+						"runtime": 23
+					},
+					{
+						"id": 2174858,
+						"episode_number": 15,
+						"name": "Screenless",
+						"air_date": "2020-03-08",
+						"runtime": 23
+					},
+					{
+						"id": 2178477,
+						"episode_number": 16,
+						"name": "Better Off Ned",
+						"air_date": "2020-03-15",
+						"runtime": 23
+					},
+					{
+						"id": 2188240,
+						"episode_number": 17,
+						"name": "Highway to Well",
+						"air_date": "2020-03-22",
+						"runtime": 23
+					},
+					{
+						"id": 2188241,
+						"episode_number": 18,
+						"name": "The Incredible Lightness of Being a Baby",
+						"air_date": "2020-04-19",
+						"runtime": 23
+					},
+					{
+						"id": 2234005,
+						"episode_number": 19,
+						"name": "Warrin' Priests (1)",
+						"air_date": "2020-04-26",
+						"runtime": 23
+					},
+					{
+						"id": 2234006,
+						"episode_number": 20,
+						"name": "Warrin' Priests (2)",
+						"air_date": "2020-05-03",
+						"runtime": 23
+					},
+					{
+						"id": 2234007,
+						"episode_number": 21,
+						"name": "The Hateful Eight-Year-Olds",
+						"air_date": "2020-05-10",
+						"runtime": 23
+					},
+					{
+						"id": 2234008,
+						"episode_number": 22,
+						"name": "The Way of the Dog",
+						"air_date": "2020-05-17",
+						"runtime": 23
+					}
+				]
+			},
+			"456/32": {
+				"episodes": [
+					{
+						"id": 2354524,
+						"episode_number": 1,
+						"name": "Undercover Burns",
+						"air_date": "2020-09-27",
+						"runtime": 22
+					},
+					{
+						"id": 2445645,
+						"episode_number": 2,
+						"name": "I, Carumbus",
+						"air_date": "2020-10-04",
+						"runtime": 22
+					},
+					{
+						"id": 2445652,
+						"episode_number": 3,
+						"name": "Now Museum, Now You Don't",
+						"air_date": "2020-10-11",
+						"runtime": 22
+					},
+					{
+						"id": 2445655,
+						"episode_number": 4,
+						"name": "Treehouse of Horror XXXI",
+						"air_date": "2020-11-01",
+						"runtime": 22
+					},
+					{
+						"id": 2470480,
+						"episode_number": 5,
+						"name": "The 7 Beer Itch",
+						"air_date": "2020-11-08",
+						"runtime": 22
+					},
+					{
+						"id": 2470481,
+						"episode_number": 6,
+						"name": "Podcast News",
+						"air_date": "2020-11-15",
+						"runtime": 22
+					},
+					{
+						"id": 2500165,
+						"episode_number": 7,
+						"name": "Three Dreams Denied",
+						"air_date": "2020-11-22",
+						"runtime": 22
+					},
+					{
+						"id": 2505401,
+						"episode_number": 8,
+						"name": "The Road to Cincinnati",
+						"air_date": "2020-11-29",
+						"runtime": 22
+					},
+					{
+						"id": 2505404,
+						"episode_number": 9,
+						"name": "Sorry Not Sorry",
+						"air_date": "2020-12-06",
+						"runtime": 22
+					},
+					{
+						"id": 2518994,
+						"episode_number": 10,
+						"name": "A Springfield Summer Christmas for Christmas",
+						"air_date": "2020-12-13",
+						"runtime": 22
+					},
+					{
+						"id": 2528752,
+						"episode_number": 11,
+						"name": "The Dad Feelings Limited",
+						"air_date": "2021-01-03",
+						"runtime": 22
+					},
+					{
+						"id": 2528753,
+						"episode_number": 12,
+						"name": "Diary Queen",
+						"air_date": "2021-02-21",
+						"runtime": 22
+					},
+					{
+						"id": 2528754,
+						"episode_number": 13,
+						"name": "Wad Goals",
+						"air_date": "2021-02-28",
+						"runtime": 22
+					},
+					{
+						"id": 2528755,
+						"episode_number": 14,
+						"name": "Yokel Hero",
+						"air_date": "2021-03-07",
+						"runtime": 22
+					},
+					{
+						"id": 2528756,
+						"episode_number": 15,
+						"name": "Do Pizza Bots Dream of Electric Guitars",
+						"air_date": "2021-03-14",
+						"runtime": 22
+					},
+					{
+						"id": 2528757,
+						"episode_number": 16,
+						"name": "Manger Things",
+						"air_date": "2021-03-21",
+						"runtime": 22
+					},
+					{
+						"id": 2752755,
+						"episode_number": 17,
+						"name": "Uncut Femmes",
+						"air_date": "2021-03-28",
+						"runtime": 22
+					},
+					{
+						"id": 2753203,
+						"episode_number": 18,
+						"name": "Burger Kings",
+						"air_date": "2021-04-11",
+						"runtime": 22
+					},
+					{
+						"id": 2753204,
+						"episode_number": 19,
+						"name": "Panic on the Streets of Springfield",
+						"air_date": "2021-04-18",
+						"runtime": 24
+					},
+					{
+						"id": 2804133,
+						"episode_number": 20,
+						"name": "Mother and Child Reunion",
+						"air_date": "2021-05-09",
+						"runtime": 22
+					},
+					{
+						"id": 2804132,
+						"episode_number": 21,
+						"name": "The Man from G.R.A.M.P.A.",
+						"air_date": "2021-05-16",
+						"runtime": 22
+					},
+					{
+						"id": 2804134,
+						"episode_number": 22,
+						"name": "The Last Barfighter",
+						"air_date": "2021-05-23",
+						"runtime": 22
+					}
+				]
+			},
+			"456/33": {
+				"episodes": [
+					{
+						"id": 2914234,
+						"episode_number": 1,
+						"name": "The Star of the Backstage",
+						"air_date": "2021-09-26",
+						"runtime": 22
+					},
+					{
+						"id": 3143787,
+						"episode_number": 2,
+						"name": "Bart's in Jail",
+						"air_date": "2021-10-03",
+						"runtime": 22
+					},
+					{
+						"id": 3143789,
+						"episode_number": 3,
+						"name": "Treehouse of Horror XXXII",
+						"air_date": "2021-10-10",
+						"runtime": 22
+					},
+					{
+						"id": 3240606,
+						"episode_number": 4,
+						"name": "The Wayz We Were",
+						"air_date": "2021-10-17",
+						"runtime": 22
+					},
+					{
+						"id": 3271550,
+						"episode_number": 5,
+						"name": "Lisa's Belly",
+						"air_date": "2021-10-24",
+						"runtime": 22
+					},
+					{
+						"id": 3271553,
+						"episode_number": 6,
+						"name": "A Serious Flanders (1)",
+						"air_date": "2021-11-07",
+						"runtime": 22
+					},
+					{
+						"id": 3271554,
+						"episode_number": 7,
+						"name": "A Serious Flanders (2)",
+						"air_date": "2021-11-14",
+						"runtime": 22
+					},
+					{
+						"id": 3271555,
+						"episode_number": 8,
+						"name": "Portrait of a Lackey on Fire",
+						"air_date": "2021-11-21",
+						"runtime": 22
+					},
+					{
+						"id": 3271556,
+						"episode_number": 9,
+						"name": "Mothers and Other Strangers",
+						"air_date": "2021-11-28",
+						"runtime": 22
+					},
+					{
+						"id": 3271557,
+						"episode_number": 10,
+						"name": "A Made Maggie",
+						"air_date": "2021-12-19",
+						"runtime": 22
+					},
+					{
+						"id": 3329780,
+						"episode_number": 11,
+						"name": "The Longest Marge",
+						"air_date": "2022-01-02",
+						"runtime": 22
+					},
+					{
+						"id": 3409200,
+						"episode_number": 12,
+						"name": "Pixelated and Afraid",
+						"air_date": "2022-02-27",
+						"runtime": 22
+					},
+					{
+						"id": 3529695,
+						"episode_number": 13,
+						"name": "Boyz N the Highlands",
+						"air_date": "2022-03-06",
+						"runtime": 22
+					},
+					{
+						"id": 3529696,
+						"episode_number": 14,
+						"name": "You Won't Believe What This Episode Is About -- Act Three Will Shock You!",
+						"air_date": "2022-03-13",
+						"runtime": 22
+					},
+					{
+						"id": 3529697,
+						"episode_number": 15,
+						"name": "Bart the Cool Kid",
+						"air_date": "2022-03-20",
+						"runtime": 22
+					},
+					{
+						"id": 3608735,
+						"episode_number": 16,
+						"name": "Pretty Whittle Liar",
+						"air_date": "2022-03-27",
+						"runtime": 22
+					},
+					{
+						"id": 3608736,
+						"episode_number": 17,
+						"name": "The Sound of Bleeding Gums",
+						"air_date": "2022-04-10",
+						"runtime": 22
+					},
+					{
+						"id": 3658427,
+						"episode_number": 18,
+						"name": "My Octopus and a Teacher",
+						"air_date": "2022-04-24",
+						"runtime": 22
+					},
+					{
+						"id": 3680067,
+						"episode_number": 19,
+						"name": "Girls Just Shauna Have Fun",
+						"air_date": "2022-05-01",
+						"runtime": 22
+					},
+					{
+						"id": 3680068,
+						"episode_number": 20,
+						"name": "Marge the Meanie",
+						"air_date": "2022-05-08",
+						"runtime": 22
+					},
+					{
+						"id": 3680069,
+						"episode_number": 21,
+						"name": "Meat Is Murder",
+						"air_date": "2022-05-15",
+						"runtime": 22
+					},
+					{
+						"id": 3680070,
+						"episode_number": 22,
+						"name": "Poorhouse Rock",
+						"air_date": "2022-05-22",
+						"runtime": 22
+					}
+				]
+			},
+			"456/34": {
+				"episodes": [
+					{
+						"id": 3776335,
+						"episode_number": 1,
+						"name": "Habeas Tortoise",
+						"air_date": "2022-09-25",
+						"runtime": 22
+					},
+					{
+						"id": 3961025,
+						"episode_number": 2,
+						"name": "One Angry Lisa",
+						"air_date": "2022-10-02",
+						"runtime": 22
+					},
+					{
+						"id": 3961036,
+						"episode_number": 3,
+						"name": "Lisa the Boy Scout",
+						"air_date": "2022-10-09",
+						"runtime": 22
+					},
+					{
+						"id": 3972271,
+						"episode_number": 4,
+						"name": "The King of Nice",
+						"air_date": "2022-10-16",
+						"runtime": 22
+					},
+					{
+						"id": 3983575,
+						"episode_number": 5,
+						"name": "Not It",
+						"air_date": "2022-10-23",
+						"runtime": 22
+					},
+					{
+						"id": 3983576,
+						"episode_number": 6,
+						"name": "Treehouse of Horror XXXIII",
+						"air_date": "2022-10-30",
+						"runtime": 22
+					},
+					{
+						"id": 3983577,
+						"episode_number": 7,
+						"name": "From Beer to Paternity",
+						"air_date": "2022-11-13",
+						"runtime": 22
+					},
+					{
+						"id": 3983579,
+						"episode_number": 8,
+						"name": "Step Brother from the Same Planet",
+						"air_date": "2022-11-20",
+						"runtime": 22
+					},
+					{
+						"id": 3983581,
+						"episode_number": 9,
+						"name": "When Nelson Met Lisa",
+						"air_date": "2022-11-27",
+						"runtime": 22
+					},
+					{
+						"id": 4057778,
+						"episode_number": 10,
+						"name": "Game Done Changed",
+						"air_date": "2022-12-04",
+						"runtime": 22
+					},
+					{
+						"id": 4058911,
+						"episode_number": 11,
+						"name": "Top Goon",
+						"air_date": "2022-12-11",
+						"runtime": 22
+					},
+					{
+						"id": 4090730,
+						"episode_number": 12,
+						"name": "My Life as a Vlog",
+						"air_date": "2023-01-01",
+						"runtime": 22
+					},
+					{
+						"id": 4121319,
+						"episode_number": 13,
+						"name": "The Many Saints of Springfield",
+						"air_date": "2023-02-19",
+						"runtime": 22
+					},
+					{
+						"id": 4121320,
+						"episode_number": 14,
+						"name": "Carl Carlson Rides Again",
+						"air_date": "2023-02-26",
+						"runtime": 22
+					},
+					{
+						"id": 4166361,
+						"episode_number": 15,
+						"name": "Bartless",
+						"air_date": "2023-03-05",
+						"runtime": 22
+					},
+					{
+						"id": 4166364,
+						"episode_number": 16,
+						"name": "Hostile Kirk Place",
+						"air_date": "2023-03-12",
+						"runtime": 22
+					},
+					{
+						"id": 4166369,
+						"episode_number": 17,
+						"name": "Pin Gal",
+						"air_date": "2023-03-19",
+						"runtime": 22
+					},
+					{
+						"id": 4166372,
+						"episode_number": 18,
+						"name": "Fan-ily Feud",
+						"air_date": "2023-04-23",
+						"runtime": 22
+					},
+					{
+						"id": 4220022,
+						"episode_number": 19,
+						"name": "Write Off This Episode",
+						"air_date": "2023-04-30",
+						"runtime": 22
+					},
+					{
+						"id": 4220023,
+						"episode_number": 20,
+						"name": "The Very Hungry Caterpillars",
+						"air_date": "2023-05-07",
+						"runtime": 22
+					},
+					{
+						"id": 4220024,
+						"episode_number": 21,
+						"name": "Clown v. Board of Education",
+						"air_date": "2023-05-14",
+						"runtime": 22
+					},
+					{
+						"id": 4220025,
+						"episode_number": 22,
+						"name": "Homer's Adventures Through the Windshield Glass",
+						"air_date": "2023-05-21",
+						"runtime": 22
+					}
+				]
+			},
+			"456/35": {
+				"episodes": [
+					{
+						"id": 4349600,
+						"episode_number": 1,
+						"name": "Homer's Crossing",
+						"air_date": "2023-10-01",
+						"runtime": 22
+					},
+					{
+						"id": 4727841,
+						"episode_number": 2,
+						"name": "A Mid-Childhood Night's Dream",
+						"air_date": "2023-10-08",
+						"runtime": 22
+					},
+					{
+						"id": 4777197,
+						"episode_number": 3,
+						"name": "McMansion & Wife",
+						"air_date": "2023-10-22",
+						"runtime": 22
+					},
+					{
+						"id": 4777198,
+						"episode_number": 4,
+						"name": "Thirst Trap: A Corporate Love Story",
+						"air_date": "2023-10-29",
+						"runtime": 22
+					},
+					{
+						"id": 4777201,
+						"episode_number": 5,
+						"name": "Treehouse of Horror XXXIV",
+						"air_date": "2023-11-05",
+						"runtime": 22
+					},
+					{
+						"id": 4777203,
+						"episode_number": 6,
+						"name": "Iron Marge",
+						"air_date": "2023-11-12",
+						"runtime": 22
+					},
+					{
+						"id": 4888890,
+						"episode_number": 7,
+						"name": "It's a Blunderful Life",
+						"air_date": "2023-11-19",
+						"runtime": 22
+					},
+					{
+						"id": 4901172,
+						"episode_number": 8,
+						"name": "AE Bonny Romance",
+						"air_date": "2023-12-03",
+						"runtime": 22
+					},
+					{
+						"id": 4901173,
+						"episode_number": 9,
+						"name": "Murder, She Boat",
+						"air_date": "2023-12-17",
+						"runtime": 22
+					},
+					{
+						"id": 4922136,
+						"episode_number": 10,
+						"name": "Do the Wrong Thing",
+						"air_date": "2023-12-24",
+						"runtime": 22
+					},
+					{
+						"id": 4960585,
+						"episode_number": 11,
+						"name": "Frinkenstein's Monster",
+						"air_date": "2024-02-18",
+						"runtime": 22
+					},
+					{
+						"id": 4977098,
+						"episode_number": 12,
+						"name": "Lisa Gets an F1",
+						"air_date": "2024-02-25",
+						"runtime": 22
+					},
+					{
+						"id": 5134341,
+						"episode_number": 13,
+						"name": "Clan of the Cave Mom",
+						"air_date": "2024-03-24",
+						"runtime": 22
+					},
+					{
+						"id": 5196481,
+						"episode_number": 14,
+						"name": "Night of the Living Wage",
+						"air_date": "2024-04-07",
+						"runtime": 22
+					},
+					{
+						"id": 5222078,
+						"episode_number": 15,
+						"name": "Cremains of the Day",
+						"air_date": "2024-04-21",
+						"runtime": 22
+					},
+					{
+						"id": 5258145,
+						"episode_number": 16,
+						"name": "The Tell-Tale Pants",
+						"air_date": "2024-05-05",
+						"runtime": 22
+					},
+					{
+						"id": 5286315,
+						"episode_number": 17,
+						"name": "The Tipping Point",
+						"air_date": "2024-05-12",
+						"runtime": 22
+					},
+					{
+						"id": 5290118,
+						"episode_number": 18,
+						"name": "Bart's Brain",
+						"air_date": "2024-05-19",
+						"runtime": 22
+					}
+				]
+			},
+			"456/36": {
+				"episodes": [
+					{
+						"id": 5221102,
+						"episode_number": 1,
+						"name": "Bart's Birthday",
+						"air_date": "2024-09-29",
+						"runtime": 23
+					},
+					{
+						"id": 5505009,
+						"episode_number": 2,
+						"name": "The Yellow Lotus",
+						"air_date": "2024-10-06",
+						"runtime": 23
+					},
+					{
+						"id": 5474938,
+						"episode_number": 3,
+						"name": "Desperately Seeking Lisa",
+						"air_date": "2024-10-20",
+						"runtime": 24
+					},
+					{
+						"id": 5474939,
+						"episode_number": 4,
+						"name": "Shoddy Heat",
+						"air_date": "2024-10-27",
+						"runtime": 23
+					},
+					{
+						"id": 5474940,
+						"episode_number": 5,
+						"name": "Treehouse of Horror XXXV",
+						"air_date": "2024-11-03",
+						"runtime": 24
+					},
+					{
+						"id": 5652042,
+						"episode_number": 6,
+						"name": "Women in Shorts",
+						"air_date": "2024-11-10",
+						"runtime": 24
+					},
+					{
+						"id": 5652045,
+						"episode_number": 7,
+						"name": "Treehouse of Horror Presents: Simpsons Wicked This Way Comes",
+						"air_date": "2024-11-24",
+						"runtime": 23
+					},
+					{
+						"id": 5782593,
+						"episode_number": 8,
+						"name": "Convenience Airways",
+						"air_date": "2024-12-08",
+						"runtime": 23
+					},
+					{
+						"id": 5800619,
+						"episode_number": 9,
+						"name": "Homer and Her Sisters",
+						"air_date": "2024-12-15",
+						"runtime": 24
+					},
+					{
+						"id": 5832285,
+						"episode_number": 10,
+						"name": "The Man Who Flew Too Much",
+						"air_date": "2024-12-22",
+						"runtime": 23
+					},
+					{
+						"id": 5832756,
+						"episode_number": 11,
+						"name": "Bottle Episode",
+						"air_date": "2024-12-29",
+						"runtime": 24
+					},
+					{
+						"id": 5928120,
+						"episode_number": 12,
+						"name": "The Flandshees of Innersimpson",
+						"air_date": "2025-03-30",
+						"runtime": 22
+					},
+					{
+						"id": 6072205,
+						"episode_number": 13,
+						"name": "The Last Man Expanding",
+						"air_date": "2025-04-06",
+						"runtime": 23
+					},
+					{
+						"id": 6072206,
+						"episode_number": 14,
+						"name": "P.S. I Hate You",
+						"air_date": "2025-04-13",
+						"runtime": 23
+					},
+					{
+						"id": 6072207,
+						"episode_number": 15,
+						"name": "Abe League of Their Moe",
+						"air_date": "2025-04-27",
+						"runtime": 23
+					},
+					{
+						"id": 6140318,
+						"episode_number": 16,
+						"name": "Stew Lies",
+						"air_date": "2025-05-04",
+						"runtime": 23
+					},
+					{
+						"id": 6140319,
+						"episode_number": 17,
+						"name": "Full Heart, Empty Pool",
+						"air_date": "2025-05-11",
+						"runtime": 23
+					},
+					{
+						"id": 6210189,
+						"episode_number": 18,
+						"name": "Estranger Things",
+						"air_date": "2025-05-18",
+						"runtime": 24
+					}
+				]
+			},
+			"456/37": {
+				"episodes": [
+					{
+						"id": 6524120,
+						"episode_number": 1,
+						"name": "Thrifty Ways to Thieve Your Mother",
+						"air_date": "2025-09-28",
+						"runtime": 23
+					},
+					{
+						"id": 6524121,
+						"episode_number": 2,
+						"name": "Keep Chalm and Gary On",
+						"air_date": "2025-10-05",
+						"runtime": 23
+					},
+					{
+						"id": 6540948,
+						"episode_number": 3,
+						"name": "Treehouse of Horror XXXVI",
+						"air_date": "2025-10-19",
+						"runtime": 24
+					},
+					{
+						"id": 6413990,
+						"episode_number": 4,
+						"name": "Men Behaving Manly",
+						"air_date": "2025-10-26",
+						"runtime": 23
+					},
+					{
+						"id": 6540949,
+						"episode_number": 5,
+						"name": "Bad Boys... for Life?",
+						"air_date": "2025-11-02",
+						"runtime": 23
+					},
+					{
+						"id": 6662002,
+						"episode_number": 6,
+						"name": "Bart 'N' Frink",
+						"air_date": "2025-11-09",
+						"runtime": 23
+					},
+					{
+						"id": 6662003,
+						"episode_number": 7,
+						"name": "Sashes to Sashes",
+						"air_date": "2025-11-16",
+						"runtime": 23
+					},
+					{
+						"id": 6662004,
+						"episode_number": 8,
+						"name": "The Day of the Jack-Up",
+						"air_date": "2025-11-23",
+						"runtime": 23
+					},
+					{
+						"id": 6663887,
+						"episode_number": 9,
+						"name": "Aunt Misbehavin'",
+						"air_date": "2025-11-30",
+						"runtime": 23
+					},
+					{
+						"id": 6670895,
+						"episode_number": 10,
+						"name": "Guess Who's Coming to Skinner",
+						"air_date": "2025-12-07",
+						"runtime": 23
+					},
+					{
+						"id": 6694279,
+						"episode_number": 11,
+						"name": "Parahormonal Activity",
+						"air_date": "2025-12-14",
+						"runtime": 24
+					},
+					{
+						"id": 6663890,
+						"episode_number": 12,
+						"name": "¡The Fall Guy-Yi-Yi!",
+						"air_date": "2025-12-28",
+						"runtime": 24
+					},
+					{
+						"id": 6742196,
+						"episode_number": 13,
+						"name": "Seperance",
+						"air_date": "2026-01-04",
+						"runtime": 22
+					},
+					{
+						"id": 6878206,
+						"episode_number": 14,
+						"name": "Irrational Treasure [800th episode]",
+						"air_date": "2026-02-15",
+						"runtime": 24
+					},
+					{
+						"id": 6883535,
+						"episode_number": 15,
+						"name": "Homer? A Cracker Bro?",
+						"air_date": "2026-02-15",
+						"runtime": 23
+					}
+				]
+			},
+			"456/38": {
+				"episodes": [
+					{
+						"id": 7530182,
+						"episode_number": 1,
+						"name": "The Children's Book Job",
+						"air_date": "2026-09-27",
+						"runtime": 21
+					},
+					{
+						"id": 7797727,
+						"episode_number": 2,
+						"name": "Diary of a Chimpy Kid",
+						"air_date": "2026-10-04",
+						"runtime": 21
+					},
+					{
+						"id": 7871627,
+						"episode_number": 3,
+						"name": "Treehouse of Horror Presents: The Revengening",
+						"air_date": "2026-10-18",
+						"runtime": 21
+					},
+					{
+						"id": 7871624,
+						"episode_number": 4,
+						"name": "Treehouse of Horror XXXVII",
+						"air_date": "2026-10-25",
+						"runtime": 21
+					},
+					{
+						"id": 7947301,
+						"episode_number": 5,
+						"name": "Testing 1-2-3",
+						"air_date": "2026-11-01",
+						"runtime": 21
+					},
+					{
+						"id": 7871604,
+						"episode_number": 6,
+						"name": "The Kosmic Kruiser",
+						"air_date": "2026-11-08",
+						"runtime": 21
+					},
+					{
+						"id": 7970233,
+						"episode_number": 7,
+						"name": "Dream Scenari-Moe",
+						"air_date": "2026-11-15",
+						"runtime": 21
+					},
+					{
+						"id": 8011197,
+						"episode_number": 8,
+						"name": "Curb Your Expectations",
+						"air_date": "2026-11-22",
+						"runtime": 21
+					},
+					{
+						"id": 8011199,
+						"episode_number": 9,
+						"name": "Jersey Score",
+						"air_date": "2026-11-29",
+						"runtime": 21
+					},
+					{
+						"id": 8011200,
+						"episode_number": 10,
+						"name": "Don't Marge with Texas",
+						"air_date": "2026-12-06",
+						"runtime": 21
+					},
+					{
+						"id": 8011201,
+						"episode_number": 11,
+						"name": "Bog",
+						"air_date": "2026-12-13",
+						"runtime": null
+					},
+					{
+						"id": 8011202,
+						"episode_number": 12,
+						"name": "The Offendables",
+						"air_date": "2026-12-20",
+						"runtime": null
+					},
+					{
+						"id": 8011204,
+						"episode_number": 13,
+						"name": "Lock, Stock and One Stupid Narrator",
+						"air_date": "2026-12-27",
+						"runtime": null
+					},
+					{
+						"id": 8011205,
+						"episode_number": 14,
+						"name": "Billionaire on the Bayou",
+						"air_date": "2027-01-03",
+						"runtime": null
+					},
+					{
+						"id": 8011206,
+						"episode_number": 15,
+						"name": "Lenny Goes Squiggy",
+						"air_date": "2027-01-03",
+						"runtime": null
+					}
+				]
+			}
+		}
+	},
+	"placed": [
+		["01. Moonshine River.mkv", "S24E1"],
+		["02. Treehouse of Horror 23.mkv", "S24E2"],
+		["03. Adventures in Baby-Getting.mkv", "S24E3"],
+		["04. Gone Abie Gone.mkv", "S24E4"],
+		["05. Penny Wiseguys.mkv", "S24E5"],
+		["06. A Tree Grows in Springfield.mkv", "S24E6"],
+		["07. The Day the Earth Stood Cool.mkv", "S24E7"],
+		["08. To Cur With Love.mkv", "S24E8"],
+		["09. Homer Goes to Prep School.mkv", "S24E9"],
+		["10. A Test Before Trying.mkv", "S24E10"],
+		["11. The Changing of the Guardian.mkv", "S24E11"],
+		["12. Love is a Many Splintered Thing.mkv", "S24E12"],
+		["13. Hardly Kirk-ing.mkv", "S24E13"],
+		["14. Gorgeous Grampa.mkv", "S24E14"],
+		["15. Blake-Eyed Please.mkv", "S24E15"],
+		["16. Dark Knight Court.mkv", "S24E16"],
+		["17. What Animated Women Want.mkv", "S24E17"],
+		["18. Pulpit Friction.mkv", "S24E18"],
+		["19. Whiskey Business.mkv", "S24E19"],
+		["20. The Fabulous Faker Boy.mkv", "S24E20"],
+		["21. The Saga of Carl.mkv", "S24E21"],
+		["22. Dangers on a Train.mkv", "S24E22"]
+	],
+	"request": {
+		"name": "Симпсоны  The Simpsons  Сезон 24  Серии 1-22 из 22 [2012 WEB-DL 720p] 2x MVO (2x2 VO-production) + Ukr + Original + Sub (Rus Eng)",
+		"hash": null,
+		"imdbId": "tt0096697",
+		"files": [
+			{
+				"path": "01. Moonshine River.mkv",
+				"folder": null
+			},
+			{
+				"path": "02. Treehouse of Horror 23.mkv",
+				"folder": null
+			},
+			{
+				"path": "03. Adventures in Baby-Getting.mkv",
+				"folder": null
+			},
+			{
+				"path": "04. Gone Abie Gone.mkv",
+				"folder": null
+			},
+			{
+				"path": "05. Penny Wiseguys.mkv",
+				"folder": null
+			},
+			{
+				"path": "06. A Tree Grows in Springfield.mkv",
+				"folder": null
+			},
+			{
+				"path": "07. The Day the Earth Stood Cool.mkv",
+				"folder": null
+			},
+			{
+				"path": "08. To Cur With Love.mkv",
+				"folder": null
+			},
+			{
+				"path": "09. Homer Goes to Prep School.mkv",
+				"folder": null
+			},
+			{
+				"path": "10. A Test Before Trying.mkv",
+				"folder": null
+			},
+			{
+				"path": "11. The Changing of the Guardian.mkv",
+				"folder": null
+			},
+			{
+				"path": "12. Love is a Many Splintered Thing.mkv",
+				"folder": null
+			},
+			{
+				"path": "13. Hardly Kirk-ing.mkv",
+				"folder": null
+			},
+			{
+				"path": "14. Gorgeous Grampa.mkv",
+				"folder": null
+			},
+			{
+				"path": "15. Blake-Eyed Please.mkv",
+				"folder": null
+			},
+			{
+				"path": "16. Dark Knight Court.mkv",
+				"folder": null
+			},
+			{
+				"path": "17. What Animated Women Want.mkv",
+				"folder": null
+			},
+			{
+				"path": "18. Pulpit Friction.mkv",
+				"folder": null
+			},
+			{
+				"path": "19. Whiskey Business.mkv",
+				"folder": null
+			},
+			{
+				"path": "20. The Fabulous Faker Boy.mkv",
+				"folder": null
+			},
+			{
+				"path": "21. The Saga of Carl.mkv",
+				"folder": null
+			},
+			{
+				"path": "22. Dangers on a Train.mkv",
+				"folder": null
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "`Симпсоны  The Simpsons  Сезон 24  Серии 1-22 из 22 [2012 WEB-DL 720p] 2x MVO (2x2 VO-production) + Ukr + Original + Sub (Rus Eng)` from production's PlacementMiss record, 2026-12-04: the release's name and its 22 videos as DMM's AvailableFile list holds them for its hash, tt0096697, `parts` and `shows`; the hash left out. Each file's `folder` is null (unknown): rebuilt at the top (`\"\"`) the release places, and only null or a folder of its own leaves the 21 files production missed unplaced, so what zurg sent was not the top. TMDB's find, show 456 and the seasons placement read, from TMDB's own API the same day, cut to the fields placement reads. The name reads as seasons 24 and 2, the dub studio `2x2` as an NxM; `placed` is each file's season and episode."
+}

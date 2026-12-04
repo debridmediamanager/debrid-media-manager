@@ -293,6 +293,7 @@ const SPECIAL_ZERO = /(?:^|[^a-z0-9])s\d{1,2}[\s._-]*e0{1,3}(?![0-9])/i;
 const MEDIA_EXTENSION =
 	/\.(?:mkv|mp4|m4v|avi|mov|wmv|ts|m2ts|mts|mpg|mpeg|webm|flv|vob|iso|divx|ogm|3gp|rmvb|asf|srt|ass|ssa|sub|idx)$/i;
 const RESOLUTIONS = new Set([480, 576, 720, 1080, 2160]);
+const NXM_TOKEN = /(?<![a-z\d])\d{1,2}x\d{1,3}(?![a-z\d])/gi;
 
 // A daily show's air date: `WWE.RAW.2026.10.05`, `RAW 2026.09.14 1080`, `Saturday Night Live 2018 12.04`.
 const AIR_DATE = /(?<!\d)((?:19|20)\d{2})[\s._-](0[1-9]|1[0-2])[\s._-](0[1-9]|[12]\d|3[01])(?!\d)/;
@@ -485,7 +486,12 @@ function releaseSeason(release: string): number | null {
 	const fansub = FANSUB_SEASON.exec(release);
 	if (fansub) return Number(fansub[1] ?? fansub[2]);
 	const seasons = namedSeasons(release.replace(DASHED_NUMBER, ' '));
-	return seasons.size === 1 ? [...seasons][0] : seasons.size ? null : cjkSeason(release);
+	if (seasons.size > 1) {
+		// a dub studio's name is no season: `Симпсоны  The Simpsons  Сезон 24 … (2x2 VO-production)`
+		const worded = namedSeasons(release.replace(DASHED_NUMBER, ' ').replace(NXM_TOKEN, ' '));
+		return worded.size === 1 ? [...worded][0] : null;
+	}
+	return seasons.size === 1 ? [...seasons][0] : cjkSeason(release);
 }
 
 /**

@@ -23,6 +23,7 @@ import betweenTitled from '@/test/fixtures/placement/between-titled-files.json';
 import bracketed from '@/test/fixtures/placement/bracketed-titles.json';
 import cjkSeasons from '@/test/fixtures/placement/cjk-season-titles.json';
 import directorsCuts from '@/test/fixtures/placement/directors-cut-primes.json';
+import dubStudio from '@/test/fixtures/placement/dub-studio-season.json';
 import e00Parts from '@/test/fixtures/placement/e00-parts-in-parentheses.json';
 import e00Pilot from '@/test/fixtures/placement/e00-pilot.json';
 import betweenPairs from '@/test/fixtures/placement/episodes-between-aligned-pairs.json';
@@ -703,6 +704,54 @@ describe('segment titles holding marks of their own (El Tigre on zurg on fun, 20
 			recordedSources(segmentMarks.answers)
 		);
 		expect(releases[0].files[0].episodeEnd).toBeNull();
+	});
+});
+
+describe("a release whose dub studio's name reads as a season (The Simpsons S24, 2026-12-04)", () => {
+	// `Сезон 24 … (2x2 VO-production)`: `2x2` read as season 2 beside 24, so `01. Moonshine River`,
+	// a pack's number with no season, had none
+	it('numbers its files in the season its name says', async () => {
+		const { releases } = await place(
+			[dubStudio.request as PlaceRequest],
+			Infinity,
+			recordedSources(dubStudio.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', imdbId: 'tt0096697', tmdbId: 456 });
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null ? null : `S${f.season}E${f.episode}`,
+		]);
+		expect(at).toEqual(dubStudio.placed);
+		// TMDB's S24E1 "Moonshine River" to S24E22 "Dangers on a Train"
+		expect(at.map(([, place]) => place)).toEqual(
+			Array.from({ length: 22 }, (_, n) => `S24E${n + 1}`)
+		);
+	});
+});
+
+describe("a season's episode 0 aired after its season (Death in Paradise S11, 2026-12-04)", () => {
+	const placed = async (files: { path: string; folder: string }[]) => {
+		const request = e00AfterSeason.request as PlaceRequest;
+		const { releases } = await place(
+			[{ ...request, files }],
+			Infinity,
+			recordedSources(e00AfterSeason.answers)
+		);
+		return releases[0].files.map((f) => [
+			f.path,
+			f.season === null ? null : `S${f.season}E${f.episode}`,
+		]);
+	};
+
+	it('places it on the special titled so that aired before the next season', async () => {
+		// TMDB's S0E1 "Christmas Special" (2021-12-26), not "Christmas Special 2024", "2025" or "2026"
+		expect(await placed(e00AfterSeason.request.files)).toEqual(e00AfterSeason.placed);
+	});
+
+	it('leaves it unplaced where no special titled so aired near its season', async () => {
+		// made from the release's request: none aired from series 7's end to series 9's start
+		const path = 'Death.in.Paradise.S08E00.Christmas.Special.mkv';
+		expect(await placed([{ path, folder: '' }])).toEqual([[path, null]]);
 	});
 });
 
