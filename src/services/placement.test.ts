@@ -23,6 +23,7 @@ import betweenTitled from '@/test/fixtures/placement/between-titled-files.json';
 import bracketed from '@/test/fixtures/placement/bracketed-titles.json';
 import cjkSeasons from '@/test/fixtures/placement/cjk-season-titles.json';
 import directorsCuts from '@/test/fixtures/placement/directors-cut-primes.json';
+import e00Pilot from '@/test/fixtures/placement/e00-pilot.json';
 import betweenPairs from '@/test/fixtures/placement/episodes-between-aligned-pairs.json';
 import fairyTail from '@/test/fixtures/placement/fairy-tail-ovas.json';
 import filmNumbered from '@/test/fixtures/placement/film-numbered-specials.json';
@@ -701,6 +702,40 @@ describe('segment titles holding marks of their own (El Tigre on zurg on fun, 20
 			recordedSources(segmentMarks.answers)
 		);
 		expect(releases[0].files[0].episodeEnd).toBeNull();
+	});
+});
+
+describe("a season's episode 0 titled as TMDB titles one special (How the West Was Won, 2026-12-04)", () => {
+	const placed = async (path: string) => {
+		const request = e00Pilot.request as PlaceRequest;
+		const { releases } = await place(
+			[{ ...request, files: [{ path, folder: '' }] }],
+			Infinity,
+			recordedSources(e00Pilot.answers)
+		);
+		const [file] = releases[0].files;
+		return file.season === null ? null : `S${file.season}E${file.episode}`;
+	};
+
+	it('places a short title on the one special titled so', async () => {
+		const { releases } = await place(
+			[e00Pilot.request as PlaceRequest],
+			Infinity,
+			recordedSources(e00Pilot.answers)
+		);
+		expect(
+			releases[0].files.map((f) => [
+				f.path,
+				f.season === null ? null : `S${f.season}E${f.episode}`,
+			])
+		).toEqual(e00Pilot.placed);
+		// TMDB's S0E1 "Pilot", the season's only special
+		expect(await placed('How the West Was Won S01E00 Pilot.mkv')).toBe('S0E1');
+	});
+
+	it('leaves an episode 0 no special is titled as unplaced', async () => {
+		expect(await placed('How the West Was Won S01E00 Promo.mkv')).toBeNull();
+		expect(await placed('How the West Was Won S01E00.mkv')).toBeNull();
 	});
 });
 

@@ -2062,12 +2062,14 @@ export async function specialOf(
 				.join(' ')
 		);
 	const own = token ? titledAs(stem.slice(token.index + token[0].length), true) : '';
-	const named =
-		own.length >= 6
-			? specials.filter((row) =>
-					[false, true].some((tagged) => titledAs(row.name, tagged) === own)
-				)
-			: [];
+	// a title of six letters or more, or of four after a season's episode 0, which says the file is a
+	// special: `How the West Was Won S01E00 Pilot` is S0E1 "Pilot"
+	const long = own.length >= (SPECIAL_ZERO.test(stem) ? 4 : 6);
+	const named = long
+		? specials.filter((row) =>
+				[false, true].some((tagged) => titledAs(row.name, tagged) === own)
+			)
+		: [];
 	if (named.length === 1) return at(named[0]);
 	// several titled so: the one of the year the file names (`call.the.midwife.s11e00.christmas.special.
 	// 2022` is "Christmas Special 2022"), else the one aired after the season before the file's and by
@@ -2099,7 +2101,7 @@ export async function specialOf(
 	if (named.length) return null;
 	// a season's episode 0 no special is titled as, but an episode TMDB lists in a season:
 	// `King.Of.The.Road.US.S01E00.Highway.To.Hell.10.Years.On.The.Road` is S1E1
-	if (own.length >= 6 && SPECIAL_ZERO.test(stem)) {
+	if (long && SPECIAL_ZERO.test(stem)) {
 		const lists = await Promise.all(
 			show.seasons
 				.filter((row) => row.season > 0)

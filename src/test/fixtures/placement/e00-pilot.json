@@ -1,0 +1,305 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0077027": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt0077027": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 2562
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"2562": {
+				"id": 2562,
+				"name": "How the West Was Won",
+				"original_name": "How the West Was Won",
+				"external_ids": {
+					"imdb_id": "tt0077027",
+					"tvdb_id": 71214
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 1,
+						"air_date": "1976-01-19"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 3,
+						"air_date": "1977-02-06"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 14,
+						"air_date": "1978-02-12"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 11,
+						"air_date": "1979-01-15"
+					}
+				]
+			}
+		},
+		"season": {
+			"2562/0": {
+				"episodes": [
+					{
+						"id": 198326,
+						"episode_number": 1,
+						"name": "Pilot",
+						"air_date": "1976-01-19",
+						"runtime": 60
+					}
+				]
+			},
+			"2562/1": {
+				"episodes": [
+					{
+						"id": 2278080,
+						"episode_number": 1,
+						"name": "Provost Marshal",
+						"air_date": "1977-02-06",
+						"runtime": 60
+					},
+					{
+						"id": 2278081,
+						"episode_number": 2,
+						"name": "Erika",
+						"air_date": "1977-02-13",
+						"runtime": 60
+					},
+					{
+						"id": 2278082,
+						"episode_number": 3,
+						"name": "Bowie John Christie",
+						"air_date": "1977-02-20",
+						"runtime": 60
+					}
+				]
+			},
+			"2562/2": {
+				"episodes": [
+					{
+						"id": 198274,
+						"episode_number": 1,
+						"name": "Buffalo Story",
+						"air_date": "1978-02-12",
+						"runtime": 60
+					},
+					{
+						"id": 198275,
+						"episode_number": 2,
+						"name": "Mormon Story",
+						"air_date": "1978-02-19",
+						"runtime": 60
+					},
+					{
+						"id": 198285,
+						"episode_number": 3,
+						"name": "Interlude",
+						"air_date": "1978-02-26",
+						"runtime": 60
+					},
+					{
+						"id": 198286,
+						"episode_number": 4,
+						"name": "Orville Gant",
+						"air_date": "1978-03-05",
+						"runtime": 60
+					},
+					{
+						"id": 198292,
+						"episode_number": 5,
+						"name": "Amnesty",
+						"air_date": "1978-03-12",
+						"runtime": 60
+					},
+					{
+						"id": 198308,
+						"episode_number": 6,
+						"name": "Cattle Drive",
+						"air_date": "1978-03-19",
+						"runtime": 60
+					},
+					{
+						"id": 198301,
+						"episode_number": 7,
+						"name": "Robber's Roost",
+						"air_date": "1978-03-26",
+						"runtime": 60
+					},
+					{
+						"id": 198316,
+						"episode_number": 8,
+						"name": "Deek",
+						"air_date": "1978-04-09",
+						"runtime": 60
+					},
+					{
+						"id": 2278067,
+						"episode_number": 9,
+						"name": "The Judge",
+						"air_date": "1978-04-16",
+						"runtime": 60
+					},
+					{
+						"id": 198303,
+						"episode_number": 10,
+						"name": "Gold",
+						"air_date": "1978-04-23",
+						"runtime": 60
+					},
+					{
+						"id": 198307,
+						"episode_number": 11,
+						"name": "Brothers",
+						"air_date": "1978-04-30",
+						"runtime": 60
+					},
+					{
+						"id": 2278071,
+						"episode_number": 12,
+						"name": "Secrets",
+						"air_date": "1978-05-07",
+						"runtime": 60
+					},
+					{
+						"id": 2278072,
+						"episode_number": 13,
+						"name": "The Hearing",
+						"air_date": "1978-05-14",
+						"runtime": 60
+					},
+					{
+						"id": 2278073,
+						"episode_number": 14,
+						"name": "The Posse",
+						"air_date": "1978-05-21",
+						"runtime": 60
+					}
+				]
+			},
+			"2562/3": {
+				"episodes": [
+					{
+						"id": 198328,
+						"episode_number": 1,
+						"name": "The Gunfighter",
+						"air_date": "1979-01-15",
+						"runtime": 60
+					},
+					{
+						"id": 198329,
+						"episode_number": 2,
+						"name": "The Rustler",
+						"air_date": "1979-01-22",
+						"runtime": 60
+					},
+					{
+						"id": 198330,
+						"episode_number": 3,
+						"name": "The Enemy",
+						"air_date": "1979-02-05",
+						"runtime": 60
+					},
+					{
+						"id": 2278077,
+						"episode_number": 4,
+						"name": "The Innocent",
+						"air_date": "1979-02-12",
+						"runtime": 60
+					},
+					{
+						"id": 198333,
+						"episode_number": 5,
+						"name": "Hillary",
+						"air_date": "1979-02-26",
+						"runtime": 60
+					},
+					{
+						"id": 198334,
+						"episode_number": 6,
+						"name": "L'Affaire Riel",
+						"air_date": "1979-03-05",
+						"runtime": 60
+					},
+					{
+						"id": 198336,
+						"episode_number": 7,
+						"name": "The Scavengers",
+						"air_date": "1979-03-12",
+						"runtime": 60
+					},
+					{
+						"id": 198339,
+						"episode_number": 8,
+						"name": "The Forgotten",
+						"air_date": "1979-03-19",
+						"runtime": 60
+					},
+					{
+						"id": 198337,
+						"episode_number": 9,
+						"name": "Luke",
+						"air_date": "1979-04-02",
+						"runtime": 60
+					},
+					{
+						"id": 198340,
+						"episode_number": 10,
+						"name": "China Girl",
+						"air_date": "1979-04-16",
+						"runtime": 60
+					},
+					{
+						"id": 198341,
+						"episode_number": 11,
+						"name": "The Slavers",
+						"air_date": "1979-04-23",
+						"runtime": 60
+					}
+				]
+			}
+		}
+	},
+	"placed": [
+		["How the West Was Won S01E00 Pilot.mkv", "S0E1"],
+		["How the West Was Won S01E01 Provost Marshal.mkv", "S1E1"],
+		["How the West Was Won S01E02 Erika.mkv", "S1E2"],
+		["How the West Was Won S01E03 Bowie John Christie.mkv", "S1E3"]
+	],
+	"request": {
+		"name": "How the West Was Won 1977 Season 1 Complete WEB x264 [i_c]",
+		"hash": null,
+		"imdbId": "tt0077027",
+		"files": [
+			{
+				"path": "How the West Was Won S01E00 Pilot.mkv",
+				"folder": ""
+			},
+			{
+				"path": "How the West Was Won S01E01 Provost Marshal.mkv",
+				"folder": ""
+			},
+			{
+				"path": "How the West Was Won S01E02 Erika.mkv",
+				"folder": ""
+			},
+			{
+				"path": "How the West Was Won S01E03 Bowie John Christie.mkv",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "`How the West Was Won 1977 Season 1 Complete WEB x264 [i_c]` from production's PlacementMiss record, 2026-12-04: the release's name and its 4 videos as DMM's AvailableFile list holds them for its hash (Real-Debrid's layout), tt0077027, `parts` and `shows`; the hash left out. TMDB's find, show 2562 and the seasons placement read, from TMDB's own API the same day, cut to the fields placement reads. Live DMM left `How the West Was Won S01E00 Pilot` unplaced; TMDB's season 0 lists one episode, S0E1 \"Pilot\"."
+}
