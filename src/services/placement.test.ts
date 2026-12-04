@@ -2443,6 +2443,8 @@ describe('segment titles run together with no mark between them', () => {
 		// TMDB's S11E13 "Cuddle E. Hugs" and S11E17 "Pat the Horse" are no run: by its number on
 		// S11E5 "Feral Friends" before
 		expect(eleven('S11E09.Cuddle.E.HugsPat.the.Horse')).toEqual([null, null, null]);
+		// TMDB's S11E44 "Appointment TV" and S11E45 "Karen's Virus": `TVKarens` read as one word before
+		expect(eleven('S11E22.Appointment.TVKarens.Virus')).toEqual([11, 44, 45]);
 		const thirteen = await placed('Spongebob.Squarepants.S13');
 		// TMDB's S13E47 "Hot Crossed Nuts" and S13E48 "Sir Urchin and Snail Fail"
 		expect(thirteen('S13E17.Hot.Crossed.Nuts.Sir.Urchin.and.Snail.Fail')).toEqual([13, 47, 48]);

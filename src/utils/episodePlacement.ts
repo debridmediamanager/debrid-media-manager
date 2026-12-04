@@ -1560,7 +1560,12 @@ const SEGMENTS = /\s+[-+]\s+|;|,\s|(?<!\b(?:vs|mrs?|ms|dr|no))\.\s|__|--/i;
  * Snail Fail". Null where they divide no way, or more than one.
  */
 function glued(rest: string, candidates: { name: string }[]): string[] | null {
-	const list = titleText(rest.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2'))?.whole.split(' ') ?? [];
+	// a word begins at a capital after a small letter, or before one after capitals:
+	// `Appointment.TVKarens.Virus` is "Appointment TV" and "Karen's Virus"
+	const list =
+		titleText(
+			rest.replace(/(\p{Ll})(\p{Lu})|(\p{Lu})(\p{Lu}\p{Ll})/gu, '$1$3 $2$4')
+		)?.whole.split(' ') ?? [];
 	// every candidate's title as titled() compares it, to try only the runs of words that name one
 	const keys = new Set(
 		candidates.flatMap((item) => {

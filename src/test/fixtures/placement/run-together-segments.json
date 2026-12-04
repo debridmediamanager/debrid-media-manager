@@ -13452,11 +13452,11 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E22.Appointment.TVKarens.Virus.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"season": 11,
+						"episode": 44,
+						"episodeEnd": 45,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1544250
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E23.BubbletownGirls.Night.Out.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
