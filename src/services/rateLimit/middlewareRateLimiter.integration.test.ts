@@ -11,6 +11,7 @@ import {
 	HybridRateLimiter,
 	RATE_LIMIT_CONFIGS,
 	rateLimitBucket,
+	REDIS_CHECK_INTERVAL,
 	RedisRateLimiter,
 } from './middlewareRateLimiter';
 
@@ -218,6 +219,28 @@ describe.skipIf(!dockerAvailable)('Redis Rate Limiter Integration Tests', () => 
 			await limiter.disconnect();
 		});
 
+		// A replica that lost Redis once must come back to it for reads too. Peek
+		// used to skip the 30-second retry check runs, so a replica that only
+		// served /api/newznab/usage after the blip kept answering from its empty
+		// in-memory map for good.
+		it('peek retries Redis once the recheck interval has passed', async () => {
+			const limiter = new HybridRateLimiter(redisUrl);
+			await limiter.check('hybrid-peek-retry', testConfig);
+			await limiter.check('hybrid-peek-retry', testConfig);
+
+			const state = limiter as unknown as { redisAvailable: boolean; lastRedisCheck: number };
+			state.redisAvailable = false;
+			state.lastRedisCheck = Date.now();
+			// Inside the interval it stays on the in-memory map, as check does.
+			expect((await limiter.peek('hybrid-peek-retry', testConfig)).used).toBe(0);
+
+			state.lastRedisCheck = Date.now() - REDIS_CHECK_INTERVAL - 1;
+			expect((await limiter.peek('hybrid-peek-retry', testConfig)).used).toBe(2);
+			expect(limiter.isRedisAvailable()).toBe(true);
+
+			await limiter.disconnect();
+		});
+
 		it('should fall back to in-memory when Redis URL is not provided', async () => {
 			const limiter = new HybridRateLimiter(undefined);
 
@@ -278,6 +301,47 @@ describe.skipIf(!dockerAvailable)('Redis Rate Limiter Integration Tests', () => 
 	// spent from it, or bumped its expiry, would move the limit it reports.
 	describe('RedisRateLimiter.peek', () => {
 		const config = { name: 'peekGrabDay', rateLimit: 3, windowSeconds: 86400 };
+
+		// Another replica's check can trim the set between two separate reads. The
+		// count and the member that dates `freesAt` have to come from one snapshot,
+		// or a full budget is reported with no time it frees up.
+		it('reads the count and freesAt from one snapshot', async () => {
+			const key = 'ratelimit:peek-race:peekGrabDay';
+			const now = Math.floor(Date.now() / 1000);
+			await redis.zadd(key, now - 300, 'a', now - 200, 'b', now - 100, 'c');
+
+			// Deletes the key once the first command sent straight to the client
+			// has answered: what another replica's trim would do in that gap.
+			let interfered = false;
+			const racing = new Proxy(redis, {
+				get(target, prop, receiver) {
+					const value = Reflect.get(target, prop, receiver);
+					if (typeof value !== 'function') return value;
+					return (...args: unknown[]) => {
+						const out = value.apply(target, args);
+						if (!interfered && out instanceof Promise) {
+							return out.then(async (result) => {
+								if (!interfered) {
+									interfered = true;
+									await redis.del(key);
+								}
+								return result;
+							});
+						}
+						return out;
+					};
+				},
+			});
+
+			const usage = await new RedisRateLimiter(racing as Redis).peek('peek-race', config);
+
+			if (usage.used >= usage.limit) {
+				expect(usage.freesAt).toBe((now - 300 + config.windowSeconds) * 1000);
+			} else {
+				expect(usage.freesAt).toBeNull();
+			}
+			await redis.del(key);
+		});
 
 		it('reports what check counted and spends nothing', async () => {
 			const limiter = new RedisRateLimiter(redis);

@@ -234,28 +234,42 @@ export class RedisRateLimiter {
 	 * Reads what `check` would count, and writes nothing: no trim, no entry, no
 	 * expiry bump. `check` trims everything at or before the window start, so the
 	 * lower bound here is exclusive to count exactly the members it keeps.
+	 *
+	 * One MULTI, so the count and the member that dates `freesAt` come from the
+	 * same snapshot: another replica's `check` can trim the set between two
+	 * separate reads and leave a full budget with no time it frees up.
 	 */
 	async peek(identifier: string, config: RateLimitConfig): Promise<RateLimitUsage> {
 		const key = `ratelimit:${identifier}:${rateLimitBucket(config)}`;
 		const windowStart = Math.floor(Date.now() / 1000) - config.windowSeconds;
-		const used = await this.client.zcount(key, `(${windowStart}`, '+inf');
-
 		// A budget that counts refusals can hold more than its limit. The next
 		// request goes through once all but `limit - 1` of the members have aged
-		// out, so the one that has to age out last is at offset `used - limit`.
-		let freesAt: number | null = null;
-		if (used >= config.rateLimit) {
-			const [, score] = await this.client.zrangebyscore(
+		// out, so the one that has to age out last is the `limit`-th newest,
+		// whatever the count: it can be asked for in the same transaction.
+		const results = await this.client
+			.multi()
+			.zcount(key, `(${windowStart}`, '+inf')
+			.zrevrangebyscore(
 				key,
-				`(${windowStart}`,
 				'+inf',
+				`(${windowStart}`,
 				'WITHSCORES',
 				'LIMIT',
-				used - config.rateLimit,
+				config.rateLimit - 1,
 				1
-			);
-			if (score !== undefined) freesAt = (Number(score) + config.windowSeconds) * 1000;
-		}
+			)
+			.exec();
+		if (!results) throw new Error('Rate limit peek transaction was discarded');
+		const [[countError, count], [rangeError, range]] = results;
+		if (countError) throw countError;
+		if (rangeError) throw rangeError;
+
+		const used = Number(count);
+		const score = (range as string[])[1];
+		const freesAt =
+			used >= config.rateLimit && score !== undefined
+				? (Number(score) + config.windowSeconds) * 1000
+				: null;
 
 		return { used, limit: config.rateLimit, windowSeconds: config.windowSeconds, freesAt };
 	}
@@ -337,9 +351,20 @@ export class HybridRateLimiter {
 		return this.inMemoryRateLimiter.check(identifier, config);
 	}
 
-	/** `check` without spending: the same store answers, so the count is the one enforced. */
+	/**
+	 * `check` without spending: the same store answers, so the count is the one
+	 * enforced. It runs the same 30-second Redis retry as `check`, so a replica
+	 * that lost Redis once does not answer reads from its in-memory map for good.
+	 * Unlike `check` it tries Redis on the call that re-enables it: a failed read
+	 * costs nothing and falls back below.
+	 */
 	async peek(identifier: string, config: RateLimitConfig): Promise<RateLimitUsage> {
 		const client = this.initRedis();
+		const now = Date.now();
+		if (!this.redisAvailable && now - this.lastRedisCheck > REDIS_CHECK_INTERVAL) {
+			this.redisAvailable = true;
+			this.lastRedisCheck = now;
+		}
 		if (client && this.redisRateLimiter && this.redisAvailable) {
 			try {
 				return await this.redisRateLimiter.peek(identifier, config);
