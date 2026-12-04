@@ -1,0 +1,293 @@
+{
+	"answers": {
+		"find": {
+			"tt5182866": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 64010
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"64010": {
+				"id": 64010,
+				"name": "Reply 1988",
+				"original_name": "응답하라 1988",
+				"external_ids": {
+					"imdb_id": "tt5182866"
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 2,
+						"air_date": "2015-10-30"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 20,
+						"air_date": "2015-11-06"
+					}
+				]
+			}
+		},
+		"season": {
+			"64010/0": {
+				"episodes": [
+					{
+						"id": 1150186,
+						"episode_number": 1,
+						"name": "Viewing Instructions",
+						"air_date": "2015-10-30"
+					},
+					{
+						"id": 1157930,
+						"episode_number": 2,
+						"name": "Behind",
+						"air_date": "2016-01-02"
+					}
+				]
+			},
+			"64010/1": {
+				"episodes": [
+					{
+						"id": 1109628,
+						"episode_number": 1,
+						"name": "Hand in Hand",
+						"air_date": "2015-11-06"
+					},
+					{
+						"id": 1135261,
+						"episode_number": 2,
+						"name": "One Thing You Misunderstood About Me",
+						"air_date": "2015-11-07"
+					},
+					{
+						"id": 1135262,
+						"episode_number": 3,
+						"name": "The Rich are Innocent, and the Poor are Guilty",
+						"air_date": "2015-11-13"
+					},
+					{
+						"id": 1135263,
+						"episode_number": 4,
+						"name": "Can't Help~ing",
+						"air_date": "2015-11-14"
+					},
+					{
+						"id": 1135264,
+						"episode_number": 5,
+						"name": "Preparing for Winter",
+						"air_date": "2015-11-20"
+					},
+					{
+						"id": 1135265,
+						"episode_number": 6,
+						"name": "The First Snow is Falling",
+						"air_date": "2015-11-21"
+					},
+					{
+						"id": 1135266,
+						"episode_number": 7,
+						"name": "To That Person",
+						"air_date": "2015-11-27"
+					},
+					{
+						"id": 1135267,
+						"episode_number": 8,
+						"name": "One Warm Remark",
+						"air_date": "2015-11-28"
+					},
+					{
+						"id": 1135268,
+						"episode_number": 9,
+						"name": "What it Means to Cross the Line",
+						"air_date": "2015-12-04"
+					},
+					{
+						"id": 1135269,
+						"episode_number": 10,
+						"name": "Memory",
+						"air_date": "2015-12-05"
+					},
+					{
+						"id": 1142363,
+						"episode_number": 11,
+						"name": "Three Prophecies",
+						"air_date": "2015-12-11"
+					},
+					{
+						"id": 1142364,
+						"episode_number": 12,
+						"name": "What It Means To Love Someone",
+						"air_date": "2015-12-12"
+					},
+					{
+						"id": 1142365,
+						"episode_number": 13,
+						"name": "Superman is Back",
+						"air_date": "2015-12-18"
+					},
+					{
+						"id": 1142367,
+						"episode_number": 14,
+						"name": "Don't You Worry",
+						"air_date": "2015-12-19"
+					},
+					{
+						"id": 1142368,
+						"episode_number": 15,
+						"name": "Between Love and Friendship",
+						"air_date": "2015-12-25"
+					},
+					{
+						"id": 1142369,
+						"episode_number": 16,
+						"name": "Life is an Irony (1)",
+						"air_date": "2015-12-26"
+					},
+					{
+						"id": 1151204,
+						"episode_number": 17,
+						"name": "Life is an Irony (2)",
+						"air_date": "2016-01-08"
+					},
+					{
+						"id": 1151205,
+						"episode_number": 18,
+						"name": "Goodbye, My First Love",
+						"air_date": "2016-01-09"
+					},
+					{
+						"id": 1151206,
+						"episode_number": 19,
+						"name": "You Did Your Very Best",
+						"air_date": "2016-01-15"
+					},
+					{
+						"id": 1151207,
+						"episode_number": 20,
+						"name": "Goodbye, My Youth. Goodbye, Ssangmundong.",
+						"air_date": "2016-01-16"
+					}
+				]
+			}
+		},
+		"episodeShow": {},
+		"seasonEpisodes": {}
+	},
+	"placed": [
+		["Reply.1988.S01E01.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E1"],
+		["Reply.1988.S01E02.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E2"],
+		["Reply.1988.S01E03.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E3"],
+		["Reply.1988.S01E04.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E4"],
+		["Reply.1988.S01E05.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E5"],
+		["Reply.1988.S01E06.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E6"],
+		["Reply.1988.S01E07.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E7"],
+		["Reply.1988.S01E08.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E8"],
+		["Reply.1988.S01E09.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E9"],
+		["Reply.1988.S01E10.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E10"],
+		["Reply.1988.S01E11.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E11"],
+		["Reply.1988.S01E12.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E12"],
+		["Reply.1988.S01E13.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E13"],
+		["Reply.1988.S01E14.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E14"],
+		["Reply.1988.S01E15.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E15"],
+		["Reply.1988.S01E16.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E16"],
+		["Reply.1988.S01E17.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E17"],
+		["Reply.1988.S01E18.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E18"],
+		["Reply.1988.S01E19.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E19"],
+		["Reply.1988.S01E20.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv", "S1E20"]
+	],
+	"request": {
+		"name": "Reply.1988.2015.S01.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR",
+		"hash": null,
+		"imdbId": "tt5182866",
+		"files": [
+			{
+				"path": "Reply.1988.S01E01.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E02.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E03.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E04.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E05.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E06.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E07.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E08.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E09.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E10.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E11.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E12.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E13.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E14.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E15.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E16.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E17.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E18.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E19.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Reply.1988.S01E20.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR.mkv",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "Reply.1988.2015.S01.BluRay.REMUX.1080p.AVC.DTS-HD.MA.2.0.MMR as zurg on fun asks it on 2026-12-04 (the release's name, its 20 videos as its placement table lists them, tt5182866, `parts` and `shows`; the hash left out); TMDB's find for tt5182866, show 64010 and the seasons placement read, from TMDB's own API the same day, cut to the fields placement reads. Live DMM left all 20 files unplaced: `Reply.1988.S01E01` read 1988 as a date before the show began (2015)."
+}

@@ -79,6 +79,7 @@ import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
 import tvdbSegments from '@/test/fixtures/placement/tvdb-segments.json';
 import wwe from '@/test/fixtures/placement/wwe-air-dates.json';
+import yearInName from '@/test/fixtures/placement/year-in-show-name.json';
 import { buildAnimeIndex, spelledAlike } from '@/utils/episodePlacement';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -416,6 +417,25 @@ describe('a title TMDB writes with a heart (SpongeBob S07 on fun, 2026-12-04)', 
 		]);
 		expect(placed).toEqual(heartTitle.placed);
 		expect(placed.find(([path]) => path!.includes('I.Heart.Dancing'))?.[1]).toBe('S7E2');
+	});
+});
+
+describe('a show whose name carries a year (Reply 1988 on fun, 2026-12-04)', () => {
+	// `Reply.1988.S01E01` is no file dated before the show began, as `Buck Rogers 1939 E02` is
+	it('places files named with it', async () => {
+		const { releases } = await place(
+			[yearInName.request as PlaceRequest],
+			Infinity,
+			recordedSources(yearInName.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', imdbId: 'tt5182866', tmdbId: 64010 });
+		expect(
+			releases[0].files.map((f) => [
+				f.path,
+				f.season === null ? null : `S${f.season}E${f.episode}`,
+			])
+		).toEqual(yearInName.placed);
+		expect(releases[0].files.every((f) => f.season === 1)).toBe(true);
 	});
 });
 

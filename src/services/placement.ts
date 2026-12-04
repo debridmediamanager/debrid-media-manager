@@ -1888,7 +1888,9 @@ async function placeFiles(
 			/(?:^|[\s._([-])((?:19|20)\d{2})[\s._)\]-]+(?:s\d{1,2}[\s._-]*)?e\d{1,3}(?!\d)/i.exec(
 				stem
 			)?.[1];
-		return year !== undefined && Number(year) < began - 1;
+		// never a year the show's own name carries: `Reply.1988.S01E01` is Reply 1988, of 2015
+		const titled = year !== undefined && placement.names.some((name) => name.includes(year));
+		return year !== undefined && !titled && Number(year) < began - 1;
 	};
 	const dropped = yielded.map((found, at) =>
 		found &&
