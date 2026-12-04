@@ -45,6 +45,7 @@ import mythbusters from '@/test/fixtures/placement/mythbusters-year-titles.json'
 import office from '@/test/fixtures/placement/office-tvdb-order.json';
 import otherShows from '@/test/fixtures/placement/other-show-files.json';
 import partFigures from '@/test/fixtures/placement/part-figures.json';
+import partSpokenWrittenOut from '@/test/fixtures/placement/part-spoken-written-out.json';
 import partTitlesSpoken from '@/test/fixtures/placement/part-titles-spoken.json';
 import partsInOwnSeason from '@/test/fixtures/placement/parts-in-own-season.json';
 import qiNumberedSpecials from '@/test/fixtures/placement/qi-numbered-specials.json';
@@ -465,6 +466,24 @@ describe("a season's parts of episodes later seasons title alike (MasterChef S01
 		expect(releases[0].files.map((f) => [f.season, f.episode, f.part ?? null])).toEqual(
 			partsInOwnSeason.placed
 		);
+	});
+});
+
+describe("a part written out after a title spelled as spoken (Married... with Children S02, production's PlacementMiss)", () => {
+	// `S02E06.Girls.Just.Wanna.Have.Fun.Part.1` went by its number to S2E6 "Girls Just Want to Have
+	// Fun (2)", and `S02E07…Part.2` nowhere
+	it.each([
+		['S02E06.Girls.Just.Wanna.Have.Fun.Part.1', [2, 5]],
+		['S02E07.Girls.Just.Wanna.Have.Fun.Part.2', [2, 6]],
+	])('places %s on its own part', async (name, expected) => {
+		const { releases } = await place(
+			[partSpokenWrittenOut.request as PlaceRequest],
+			Infinity,
+			recordedSources(partSpokenWrittenOut.answers),
+			async () => [null]
+		);
+		const file = releases[0].files.find((f) => f.path.includes(name))!;
+		expect([file.season, file.episode]).toEqual(expected);
 	});
 });
 

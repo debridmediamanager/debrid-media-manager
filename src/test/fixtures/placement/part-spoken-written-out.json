@@ -1,0 +1,2142 @@
+{
+	"answers": {
+		"find": {
+			"tt0092400": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 4239
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"4239": {
+				"id": 4239,
+				"name": "Married... with Children",
+				"original_name": "Married... with Children",
+				"external_ids": {
+					"imdb_id": "tt0092400",
+					"tvdb_id": 76385
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 14,
+						"air_date": "1986-12-12"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "1987-04-05"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 22,
+						"air_date": "1987-09-27"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 21,
+						"air_date": "1988-11-06"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 23,
+						"air_date": "1989-09-03"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 25,
+						"air_date": "1990-09-23"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 26,
+						"air_date": "1991-09-08"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 26,
+						"air_date": "1992-09-13"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 26,
+						"air_date": "1993-09-05"
+					},
+					{
+						"season_number": 9,
+						"episode_count": 26,
+						"air_date": "1994-09-04"
+					},
+					{
+						"season_number": 10,
+						"episode_count": 26,
+						"air_date": "1995-09-17"
+					},
+					{
+						"season_number": 11,
+						"episode_count": 24,
+						"air_date": "1996-09-28"
+					}
+				]
+			}
+		},
+		"season": {
+			"4239/0": {
+				"episodes": [
+					{
+						"id": 289576,
+						"episode_number": 1,
+						"name": "Original Pilot",
+						"air_date": "1986-12-12",
+						"runtime": 22
+					},
+					{
+						"id": 289577,
+						"episode_number": 2,
+						"name": "Backstage with the Bundys",
+						"air_date": "1992-09-05",
+						"runtime": 22
+					},
+					{
+						"id": 289578,
+						"episode_number": 3,
+						"name": "The Best O' Bundy",
+						"air_date": "1995-02-05",
+						"runtime": 22
+					},
+					{
+						"id": 289579,
+						"episode_number": 4,
+						"name": "My Favorite Married...",
+						"air_date": "1995-04-30",
+						"runtime": 22
+					},
+					{
+						"id": 289580,
+						"episode_number": 5,
+						"name": "The Al Bundy Sports Spectacular",
+						"air_date": "1995-11-26",
+						"runtime": 22
+					},
+					{
+						"id": 289581,
+						"episode_number": 6,
+						"name": "A Day in the Life",
+						"air_date": "1993-06-07",
+						"runtime": 22
+					},
+					{
+						"id": 2298125,
+						"episode_number": 7,
+						"name": "Reunion Special",
+						"air_date": "2003-02-16",
+						"runtime": 43
+					},
+					{
+						"id": 289585,
+						"episode_number": 8,
+						"name": "Married... with Children 2012 Reunion",
+						"air_date": "2012-04-22",
+						"runtime": 22
+					},
+					{
+						"id": 3863515,
+						"episode_number": 9,
+						"name": "Bud speaking",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 3863516,
+						"episode_number": 10,
+						"name": "Peggy speaking",
+						"air_date": null,
+						"runtime": 27
+					},
+					{
+						"id": 4235807,
+						"episode_number": 11,
+						"name": "Best of Married... with Children - (All Seasons)",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 4235809,
+						"episode_number": 12,
+						"name": "Where Is The Cast of Married... with Children Now?",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 4235811,
+						"episode_number": 13,
+						"name": "The Wide World of Bundy",
+						"air_date": "1995-11-26",
+						"runtime": 22
+					},
+					{
+						"id": 2333911,
+						"episode_number": 14,
+						"name": "I'll See You in Court",
+						"air_date": "2002-06-18",
+						"runtime": 21
+					}
+				]
+			},
+			"4239/1": {
+				"episodes": [
+					{
+						"id": 289597,
+						"episode_number": 1,
+						"name": "Pilot",
+						"air_date": "1987-04-05",
+						"runtime": 22
+					},
+					{
+						"id": 289595,
+						"episode_number": 2,
+						"name": "Thinnergy",
+						"air_date": "1987-04-12",
+						"runtime": 22
+					},
+					{
+						"id": 289586,
+						"episode_number": 3,
+						"name": "But I Didn't Shoot the Deputy",
+						"air_date": "1987-04-19",
+						"runtime": 22
+					},
+					{
+						"id": 289593,
+						"episode_number": 4,
+						"name": "Whose Room Is It Anyway",
+						"air_date": "1987-04-26",
+						"runtime": 22
+					},
+					{
+						"id": 289594,
+						"episode_number": 5,
+						"name": "Have You Driven a Ford Lately?",
+						"air_date": "1987-05-03",
+						"runtime": 22
+					},
+					{
+						"id": 289587,
+						"episode_number": 6,
+						"name": "Sixteen Years and What Do You Get?",
+						"air_date": "1987-05-10",
+						"runtime": 22
+					},
+					{
+						"id": 289589,
+						"episode_number": 7,
+						"name": "Married... Without Children",
+						"air_date": "1987-05-17",
+						"runtime": 22
+					},
+					{
+						"id": 289588,
+						"episode_number": 8,
+						"name": "The Poker Game",
+						"air_date": "1987-05-24",
+						"runtime": 22
+					},
+					{
+						"id": 289590,
+						"episode_number": 9,
+						"name": "Peggy Sue Got Work",
+						"air_date": "1987-05-31",
+						"runtime": 22
+					},
+					{
+						"id": 289591,
+						"episode_number": 10,
+						"name": "Al Loses His Cherry",
+						"air_date": "1987-06-07",
+						"runtime": 22
+					},
+					{
+						"id": 289592,
+						"episode_number": 11,
+						"name": "Nightmare on Al's Street",
+						"air_date": "1987-06-14",
+						"runtime": 22
+					},
+					{
+						"id": 289596,
+						"episode_number": 12,
+						"name": "Where's the Boss?",
+						"air_date": "1987-06-21",
+						"runtime": 22
+					},
+					{
+						"id": 289598,
+						"episode_number": 13,
+						"name": "Johnny Be Gone",
+						"air_date": "1987-06-28",
+						"runtime": 22
+					}
+				]
+			},
+			"4239/2": {
+				"episodes": [
+					{
+						"id": 289599,
+						"episode_number": 1,
+						"name": "Poppy's by the Tree (1)",
+						"air_date": "1987-09-27",
+						"runtime": 22
+					},
+					{
+						"id": 289600,
+						"episode_number": 2,
+						"name": "Poppy's by the Tree (2)",
+						"air_date": "1987-09-27",
+						"runtime": 22
+					},
+					{
+						"id": 289601,
+						"episode_number": 3,
+						"name": "If I Were a Rich Man",
+						"air_date": "1987-10-04",
+						"runtime": 22
+					},
+					{
+						"id": 289602,
+						"episode_number": 4,
+						"name": "Buck Can Do It",
+						"air_date": "1987-10-11",
+						"runtime": 22
+					},
+					{
+						"id": 289603,
+						"episode_number": 5,
+						"name": "Girls Just Want to Have Fun (1)",
+						"air_date": "1987-10-18",
+						"runtime": 22
+					},
+					{
+						"id": 289605,
+						"episode_number": 6,
+						"name": "Girls Just Want to Have Fun (2)",
+						"air_date": "1987-10-18",
+						"runtime": 22
+					},
+					{
+						"id": 289604,
+						"episode_number": 7,
+						"name": "For Whom the Bell Tolls",
+						"air_date": "1987-10-25",
+						"runtime": 22
+					},
+					{
+						"id": 289606,
+						"episode_number": 8,
+						"name": "Born to Walk",
+						"air_date": "1987-11-01",
+						"runtime": 22
+					},
+					{
+						"id": 289607,
+						"episode_number": 9,
+						"name": "Alley of the Dolls",
+						"air_date": "1987-11-08",
+						"runtime": 22
+					},
+					{
+						"id": 289608,
+						"episode_number": 10,
+						"name": "The Razor's Edge",
+						"air_date": "1987-11-15",
+						"runtime": 22
+					},
+					{
+						"id": 289609,
+						"episode_number": 11,
+						"name": "How Do You Spell Revenge?",
+						"air_date": "1987-11-22",
+						"runtime": 22
+					},
+					{
+						"id": 289610,
+						"episode_number": 12,
+						"name": "Earth Angel",
+						"air_date": "1987-12-06",
+						"runtime": 22
+					},
+					{
+						"id": 289611,
+						"episode_number": 13,
+						"name": "You Better Watch Out",
+						"air_date": "1987-12-20",
+						"runtime": 22
+					},
+					{
+						"id": 289612,
+						"episode_number": 14,
+						"name": "Guys and Dolls",
+						"air_date": "1988-01-10",
+						"runtime": 22
+					},
+					{
+						"id": 289613,
+						"episode_number": 15,
+						"name": "Build a Better Mousetrap",
+						"air_date": "1988-01-24",
+						"runtime": 22
+					},
+					{
+						"id": 289614,
+						"episode_number": 16,
+						"name": "Master the Possibilities",
+						"air_date": "1988-02-07",
+						"runtime": 22
+					},
+					{
+						"id": 289615,
+						"episode_number": 17,
+						"name": "Peggy Loves Al, Yeah Yeah, Yeah",
+						"air_date": "1988-02-14",
+						"runtime": 22
+					},
+					{
+						"id": 289616,
+						"episode_number": 18,
+						"name": "The Great Escape",
+						"air_date": "1988-02-21",
+						"runtime": 22
+					},
+					{
+						"id": 289617,
+						"episode_number": 19,
+						"name": "Impo-Dent",
+						"air_date": "1988-02-28",
+						"runtime": 22
+					},
+					{
+						"id": 289619,
+						"episode_number": 20,
+						"name": "Just Married... With Children",
+						"air_date": "1988-03-06",
+						"runtime": 22
+					},
+					{
+						"id": 289618,
+						"episode_number": 21,
+						"name": "Father Lode",
+						"air_date": "1988-03-13",
+						"runtime": 22
+					},
+					{
+						"id": 289620,
+						"episode_number": 22,
+						"name": "All in the Family",
+						"air_date": "1988-05-01",
+						"runtime": 22
+					}
+				]
+			},
+			"4239/3": {
+				"episodes": [
+					{
+						"id": 289623,
+						"episode_number": 1,
+						"name": "He Thought He Could",
+						"air_date": "1988-11-06",
+						"runtime": 22
+					},
+					{
+						"id": 289622,
+						"episode_number": 2,
+						"name": "I'm Going to Sweatland",
+						"air_date": "1988-11-20",
+						"runtime": 22
+					},
+					{
+						"id": 289624,
+						"episode_number": 3,
+						"name": "Poke High",
+						"air_date": "1988-11-27",
+						"runtime": 22
+					},
+					{
+						"id": 289625,
+						"episode_number": 4,
+						"name": "The Camping Show",
+						"air_date": "1988-12-11",
+						"runtime": 22
+					},
+					{
+						"id": 289626,
+						"episode_number": 5,
+						"name": "A Dump of My Own",
+						"air_date": "1989-01-08",
+						"runtime": 22
+					},
+					{
+						"id": 289627,
+						"episode_number": 6,
+						"name": "Her Cups Runneth Over",
+						"air_date": "1989-01-15",
+						"runtime": 22
+					},
+					{
+						"id": 289628,
+						"episode_number": 7,
+						"name": "The Bald and the Beautiful",
+						"air_date": "1989-01-29",
+						"runtime": 22
+					},
+					{
+						"id": 289642,
+						"episode_number": 8,
+						"name": "The Gypsy Cried",
+						"air_date": "1989-02-05",
+						"runtime": 22
+					},
+					{
+						"id": 289629,
+						"episode_number": 9,
+						"name": "Requiem for a Dead Barber",
+						"air_date": "1989-02-12",
+						"runtime": 22
+					},
+					{
+						"id": 289630,
+						"episode_number": 10,
+						"name": "Eatin' Out",
+						"air_date": "1989-02-19",
+						"runtime": 22
+					},
+					{
+						"id": 289631,
+						"episode_number": 11,
+						"name": "My Mom, the Mom",
+						"air_date": "1989-02-26",
+						"runtime": 22
+					},
+					{
+						"id": 289632,
+						"episode_number": 12,
+						"name": "Can't Dance, Don't Ask Me",
+						"air_date": "1989-03-19",
+						"runtime": 22
+					},
+					{
+						"id": 289634,
+						"episode_number": 13,
+						"name": "A Three Job, No Income Family",
+						"air_date": "1989-03-19",
+						"runtime": 22
+					},
+					{
+						"id": 289633,
+						"episode_number": 14,
+						"name": "The Harder They Fall",
+						"air_date": "1989-03-26",
+						"runtime": 22
+					},
+					{
+						"id": 289635,
+						"episode_number": 15,
+						"name": "The House That Peg Lost",
+						"air_date": "1989-04-09",
+						"runtime": 22
+					},
+					{
+						"id": 289636,
+						"episode_number": 16,
+						"name": "Married... with Prom Queen (1)",
+						"air_date": "1989-04-23",
+						"runtime": 22
+					},
+					{
+						"id": 289637,
+						"episode_number": 17,
+						"name": "Married... with Prom Queen: The Sequel (2)",
+						"air_date": "1989-04-30",
+						"runtime": 22
+					},
+					{
+						"id": 289638,
+						"episode_number": 18,
+						"name": "The Dateless Amigo",
+						"air_date": "1989-05-07",
+						"runtime": 22
+					},
+					{
+						"id": 289640,
+						"episode_number": 19,
+						"name": "The Computer Show",
+						"air_date": "1989-05-14",
+						"runtime": 22
+					},
+					{
+						"id": 289639,
+						"episode_number": 20,
+						"name": "Life's a Beach",
+						"air_date": "1989-05-21",
+						"runtime": 22
+					},
+					{
+						"id": 289641,
+						"episode_number": 21,
+						"name": "Here's Lookin' at You, Kid",
+						"air_date": "1989-05-21",
+						"runtime": 22
+					}
+				]
+			},
+			"4239/4": {
+				"episodes": [
+					{
+						"id": 289647,
+						"episode_number": 1,
+						"name": "Hot off the Grill",
+						"air_date": "1989-09-03",
+						"runtime": 22
+					},
+					{
+						"id": 289648,
+						"episode_number": 2,
+						"name": "Dead Men Don't Do Aerobics",
+						"air_date": "1989-09-10",
+						"runtime": 22
+					},
+					{
+						"id": 289649,
+						"episode_number": 3,
+						"name": "Buck Saves the Day",
+						"air_date": "1989-09-24",
+						"runtime": 22
+					},
+					{
+						"id": 289650,
+						"episode_number": 4,
+						"name": "Tooth or Consequences",
+						"air_date": "1989-10-01",
+						"runtime": 22
+					},
+					{
+						"id": 289651,
+						"episode_number": 5,
+						"name": "He Ain't Much, but He's Mine",
+						"air_date": "1989-10-08",
+						"runtime": 22
+					},
+					{
+						"id": 289652,
+						"episode_number": 6,
+						"name": "Fair Exchange",
+						"air_date": "1989-10-29",
+						"runtime": 22
+					},
+					{
+						"id": 289653,
+						"episode_number": 7,
+						"name": "Desperately Seeking Miss October",
+						"air_date": "1989-11-05",
+						"runtime": 22
+					},
+					{
+						"id": 289654,
+						"episode_number": 8,
+						"name": "976-SHOE",
+						"air_date": "1989-11-12",
+						"runtime": 22
+					},
+					{
+						"id": 289655,
+						"episode_number": 9,
+						"name": "Oh, What a Feeling",
+						"air_date": "1989-11-19",
+						"runtime": 22
+					},
+					{
+						"id": 289656,
+						"episode_number": 10,
+						"name": "At the Zoo",
+						"air_date": "1989-11-26",
+						"runtime": 22
+					},
+					{
+						"id": 289658,
+						"episode_number": 11,
+						"name": "It's a Bundyful Life (1)",
+						"air_date": "1989-12-17",
+						"runtime": 22
+					},
+					{
+						"id": 289657,
+						"episode_number": 12,
+						"name": "It's a Bundyful Life (2)",
+						"air_date": "1989-12-17",
+						"runtime": 22
+					},
+					{
+						"id": 289645,
+						"episode_number": 13,
+						"name": "Who'll Stop the Rain",
+						"air_date": "1990-01-07",
+						"runtime": 22
+					},
+					{
+						"id": 289646,
+						"episode_number": 14,
+						"name": "A Taxing Problem",
+						"air_date": "1990-01-14",
+						"runtime": 22
+					},
+					{
+						"id": 289644,
+						"episode_number": 15,
+						"name": "Rock and Roll Girl",
+						"air_date": "1990-02-04",
+						"runtime": 22
+					},
+					{
+						"id": 289659,
+						"episode_number": 16,
+						"name": "You Gotta Know When to Fold 'Em (1)",
+						"air_date": "1990-02-11",
+						"runtime": 22
+					},
+					{
+						"id": 289660,
+						"episode_number": 17,
+						"name": "You Gotta Know When to Fold 'Em (2)",
+						"air_date": "1990-02-18",
+						"runtime": 22
+					},
+					{
+						"id": 289661,
+						"episode_number": 18,
+						"name": "What Goes Around Came Around",
+						"air_date": "1990-02-25",
+						"runtime": 22
+					},
+					{
+						"id": 289662,
+						"episode_number": 19,
+						"name": "Peggy Turns 300",
+						"air_date": "1990-03-25",
+						"runtime": 22
+					},
+					{
+						"id": 289663,
+						"episode_number": 20,
+						"name": "Peggy Made a Little Lamb",
+						"air_date": "1990-04-15",
+						"runtime": 22
+					},
+					{
+						"id": 289664,
+						"episode_number": 21,
+						"name": "Rain Girl",
+						"air_date": "1990-04-29",
+						"runtime": 22
+					},
+					{
+						"id": 289665,
+						"episode_number": 22,
+						"name": "The Agony of De-Feet",
+						"air_date": "1990-05-06",
+						"runtime": 22
+					},
+					{
+						"id": 289666,
+						"episode_number": 23,
+						"name": "Yard Sale",
+						"air_date": "1990-05-13",
+						"runtime": 22
+					}
+				]
+			},
+			"4239/5": {
+				"episodes": [
+					{
+						"id": 289669,
+						"episode_number": 1,
+						"name": "We'll Follow the Sun",
+						"air_date": "1990-09-23",
+						"runtime": 22
+					},
+					{
+						"id": 289668,
+						"episode_number": 2,
+						"name": "Al... with Kelly",
+						"air_date": "1990-09-30",
+						"runtime": 22
+					},
+					{
+						"id": 289670,
+						"episode_number": 3,
+						"name": "Sue Casa, His Casa",
+						"air_date": "1990-10-07",
+						"runtime": 22
+					},
+					{
+						"id": 289671,
+						"episode_number": 4,
+						"name": "The Unnatural",
+						"air_date": "1990-10-14",
+						"runtime": 22
+					},
+					{
+						"id": 289672,
+						"episode_number": 5,
+						"name": "The Dance Show",
+						"air_date": "1990-10-21",
+						"runtime": 22
+					},
+					{
+						"id": 289673,
+						"episode_number": 6,
+						"name": "Kelly Bounces Back",
+						"air_date": "1990-10-28",
+						"runtime": 22
+					},
+					{
+						"id": 289674,
+						"episode_number": 7,
+						"name": "Married... with Aliens",
+						"air_date": "1990-11-04",
+						"runtime": 22
+					},
+					{
+						"id": 289675,
+						"episode_number": 8,
+						"name": "Wabbit Season",
+						"air_date": "1990-11-11",
+						"runtime": 22
+					},
+					{
+						"id": 289677,
+						"episode_number": 9,
+						"name": "Do Ya Think I'm Sexy",
+						"air_date": "1990-11-18",
+						"runtime": 22
+					},
+					{
+						"id": 289676,
+						"episode_number": 10,
+						"name": "One Down, Two to Go",
+						"air_date": "1990-11-25",
+						"runtime": 22
+					},
+					{
+						"id": 289678,
+						"episode_number": 11,
+						"name": "And Baby Makes Money",
+						"air_date": "1990-12-16",
+						"runtime": 22
+					},
+					{
+						"id": 289679,
+						"episode_number": 12,
+						"name": "Married... with Who",
+						"air_date": "1991-01-06",
+						"runtime": 22
+					},
+					{
+						"id": 289680,
+						"episode_number": 13,
+						"name": "The Godfather",
+						"air_date": "1991-02-03",
+						"runtime": 22
+					},
+					{
+						"id": 289681,
+						"episode_number": 14,
+						"name": "Look Who's Barking",
+						"air_date": "1991-02-10",
+						"runtime": 22
+					},
+					{
+						"id": 289682,
+						"episode_number": 15,
+						"name": "A Man's Castle",
+						"air_date": "1991-02-17",
+						"runtime": 22
+					},
+					{
+						"id": 289683,
+						"episode_number": 16,
+						"name": "All Night Security Dude",
+						"air_date": "1991-02-24",
+						"runtime": 22
+					},
+					{
+						"id": 289684,
+						"episode_number": 17,
+						"name": "Oldies but Young 'Uns",
+						"air_date": "1991-03-17",
+						"runtime": 22
+					},
+					{
+						"id": 289685,
+						"episode_number": 18,
+						"name": "Weenie Tot Lovers & Other Strangers",
+						"air_date": "1991-03-24",
+						"runtime": 22
+					},
+					{
+						"id": 289687,
+						"episode_number": 19,
+						"name": "Kids! Wadaya Gonna Do?",
+						"air_date": "1991-04-07",
+						"runtime": 22
+					},
+					{
+						"id": 289686,
+						"episode_number": 20,
+						"name": "Top of the Heap",
+						"air_date": "1991-04-07",
+						"runtime": 22
+					},
+					{
+						"id": 289688,
+						"episode_number": 21,
+						"name": "You Better Shop Around (1)",
+						"air_date": "1991-04-14",
+						"runtime": 22
+					},
+					{
+						"id": 289689,
+						"episode_number": 22,
+						"name": "You Better Shop Around (2)",
+						"air_date": "1991-04-21",
+						"runtime": 22
+					},
+					{
+						"id": 289690,
+						"episode_number": 23,
+						"name": "Route 666 (1)",
+						"air_date": "1991-04-28",
+						"runtime": 22
+					},
+					{
+						"id": 289667,
+						"episode_number": 24,
+						"name": "Route 666 (2)",
+						"air_date": "1991-05-05",
+						"runtime": 22
+					},
+					{
+						"id": 289691,
+						"episode_number": 25,
+						"name": "Buck the Stud",
+						"air_date": "1991-05-19",
+						"runtime": 22
+					}
+				]
+			},
+			"4239/6": {
+				"episodes": [
+					{
+						"id": 289693,
+						"episode_number": 1,
+						"name": "She's Having My Baby (1)",
+						"air_date": "1991-09-08",
+						"runtime": 22
+					},
+					{
+						"id": 289694,
+						"episode_number": 2,
+						"name": "She's Having My Baby (2)",
+						"air_date": "1991-09-15",
+						"runtime": 22
+					},
+					{
+						"id": 289695,
+						"episode_number": 3,
+						"name": "If Al Had a Hammer",
+						"air_date": "1991-09-22",
+						"runtime": 22
+					},
+					{
+						"id": 289696,
+						"episode_number": 4,
+						"name": "Cheese, Cues and Blood",
+						"air_date": "1991-09-29",
+						"runtime": 22
+					},
+					{
+						"id": 289697,
+						"episode_number": 5,
+						"name": "Looking for a Desk in All the Wrong Places",
+						"air_date": "1991-10-06",
+						"runtime": 22
+					},
+					{
+						"id": 289698,
+						"episode_number": 6,
+						"name": "Buck Has a Belly Ache",
+						"air_date": "1991-10-13",
+						"runtime": 22
+					},
+					{
+						"id": 289699,
+						"episode_number": 7,
+						"name": "If I Could See Me Now",
+						"air_date": "1991-10-27",
+						"runtime": 22
+					},
+					{
+						"id": 289700,
+						"episode_number": 8,
+						"name": "God's Shoes",
+						"air_date": "1991-11-06",
+						"runtime": 22
+					},
+					{
+						"id": 289692,
+						"episode_number": 9,
+						"name": "Kelly Does Hollywood (1)",
+						"air_date": "1991-11-10",
+						"runtime": 22
+					},
+					{
+						"id": 289702,
+						"episode_number": 10,
+						"name": "Kelly Does Hollywood (2)",
+						"air_date": "1991-11-17",
+						"runtime": 22
+					},
+					{
+						"id": 289701,
+						"episode_number": 11,
+						"name": "Al Bundy, Shoe Dick",
+						"air_date": "1991-11-24",
+						"runtime": 22
+					},
+					{
+						"id": 289704,
+						"episode_number": 12,
+						"name": "So This Is How Sinatra Felt",
+						"air_date": "1991-12-01",
+						"runtime": 22
+					},
+					{
+						"id": 289703,
+						"episode_number": 13,
+						"name": "I Who Have Nothing",
+						"air_date": "1991-12-22",
+						"runtime": 22
+					},
+					{
+						"id": 289705,
+						"episode_number": 14,
+						"name": "The Mystery of Skull Island",
+						"air_date": "1992-01-05",
+						"runtime": 22
+					},
+					{
+						"id": 289706,
+						"episode_number": 15,
+						"name": "Just Shoe It",
+						"air_date": "1992-01-19",
+						"runtime": 22
+					},
+					{
+						"id": 289707,
+						"episode_number": 16,
+						"name": "Rites of Passage",
+						"air_date": "1992-02-09",
+						"runtime": 22
+					},
+					{
+						"id": 289708,
+						"episode_number": 17,
+						"name": "The Egg and I",
+						"air_date": "1992-02-16",
+						"runtime": 22
+					},
+					{
+						"id": 289709,
+						"episode_number": 18,
+						"name": "My Dinner With Anthrax",
+						"air_date": "1992-02-23",
+						"runtime": 22
+					},
+					{
+						"id": 289710,
+						"episode_number": 19,
+						"name": "Psychic Avengers",
+						"air_date": "1992-03-01",
+						"runtime": 22
+					},
+					{
+						"id": 289711,
+						"episode_number": 20,
+						"name": "Hi I.Q.",
+						"air_date": "1992-03-22",
+						"runtime": 22
+					},
+					{
+						"id": 289713,
+						"episode_number": 21,
+						"name": "Teacher Pets",
+						"air_date": "1992-04-05",
+						"runtime": 22
+					},
+					{
+						"id": 289712,
+						"episode_number": 22,
+						"name": "The Goodbye Girl",
+						"air_date": "1992-04-19",
+						"runtime": 22
+					},
+					{
+						"id": 289714,
+						"episode_number": 23,
+						"name": "The Gas Station Show",
+						"air_date": "1992-04-26",
+						"runtime": 22
+					},
+					{
+						"id": 289715,
+						"episode_number": 24,
+						"name": "England Show (1)",
+						"air_date": "1992-05-03",
+						"runtime": 22
+					},
+					{
+						"id": 289716,
+						"episode_number": 25,
+						"name": "England Show (2)",
+						"air_date": "1992-05-10",
+						"runtime": 22
+					},
+					{
+						"id": 289717,
+						"episode_number": 26,
+						"name": "England Show (3)",
+						"air_date": "1992-05-17",
+						"runtime": 22
+					}
+				]
+			},
+			"4239/7": {
+				"episodes": [
+					{
+						"id": 289719,
+						"episode_number": 1,
+						"name": "Magnificent Seven",
+						"air_date": "1992-09-13",
+						"runtime": 22
+					},
+					{
+						"id": 289720,
+						"episode_number": 2,
+						"name": "T-R-A-Something-Something Spells Tramp",
+						"air_date": "1992-09-20",
+						"runtime": 22
+					},
+					{
+						"id": 289721,
+						"episode_number": 3,
+						"name": "Every Bundy Has a Birthday",
+						"air_date": "1992-09-27",
+						"runtime": 22
+					},
+					{
+						"id": 289722,
+						"episode_number": 4,
+						"name": "Al on the Rocks",
+						"air_date": "1992-10-04",
+						"runtime": 22
+					},
+					{
+						"id": 289723,
+						"episode_number": 5,
+						"name": "What I Did for Love",
+						"air_date": "1992-10-11",
+						"runtime": 22
+					},
+					{
+						"id": 289724,
+						"episode_number": 6,
+						"name": "Frat Chance",
+						"air_date": "1992-10-25",
+						"runtime": 22
+					},
+					{
+						"id": 289725,
+						"episode_number": 7,
+						"name": "The Chicago Wine Party",
+						"air_date": "1992-11-01",
+						"runtime": 22
+					},
+					{
+						"id": 289726,
+						"episode_number": 8,
+						"name": "Kelly Doesn't Live Here Anymore",
+						"air_date": "1992-11-08",
+						"runtime": 22
+					},
+					{
+						"id": 289727,
+						"episode_number": 9,
+						"name": "Rock of Ages",
+						"air_date": "1992-11-15",
+						"runtime": 22
+					},
+					{
+						"id": 289728,
+						"episode_number": 10,
+						"name": "Death of a Shoe Salesman",
+						"air_date": "1992-11-22",
+						"runtime": 22
+					},
+					{
+						"id": 289729,
+						"episode_number": 11,
+						"name": "The Old College Try",
+						"air_date": "1992-12-13",
+						"runtime": 22
+					},
+					{
+						"id": 289730,
+						"episode_number": 12,
+						"name": "Christmas",
+						"air_date": "1992-12-20",
+						"runtime": 22
+					},
+					{
+						"id": 289731,
+						"episode_number": 13,
+						"name": "Wedding Show",
+						"air_date": "1993-01-10",
+						"runtime": 22
+					},
+					{
+						"id": 289732,
+						"episode_number": 14,
+						"name": "It Doesn't Get Any Better Than This",
+						"air_date": "1993-01-24",
+						"runtime": 22
+					},
+					{
+						"id": 289733,
+						"episode_number": 15,
+						"name": "Heels on Wheels",
+						"air_date": "1993-02-07",
+						"runtime": 22
+					},
+					{
+						"id": 289734,
+						"episode_number": 16,
+						"name": "Mr. Empty Pants",
+						"air_date": "1993-02-14",
+						"runtime": 22
+					},
+					{
+						"id": 289735,
+						"episode_number": 17,
+						"name": "You Can't Miss",
+						"air_date": "1993-02-21",
+						"runtime": 22
+					},
+					{
+						"id": 289736,
+						"episode_number": 18,
+						"name": "Peggy and the Pirates",
+						"air_date": "1993-02-28",
+						"runtime": 22
+					},
+					{
+						"id": 289737,
+						"episode_number": 19,
+						"name": "Go for the Old",
+						"air_date": "1993-03-14",
+						"runtime": 22
+					},
+					{
+						"id": 289739,
+						"episode_number": 20,
+						"name": "Un-Alful Entry",
+						"air_date": "1993-03-28",
+						"runtime": 22
+					},
+					{
+						"id": 289718,
+						"episode_number": 21,
+						"name": "Movie Show",
+						"air_date": "1993-04-11",
+						"runtime": 22
+					},
+					{
+						"id": 289738,
+						"episode_number": 22,
+						"name": "'Til Death Do Us Part",
+						"air_date": "1993-04-25",
+						"runtime": 22
+					},
+					{
+						"id": 289740,
+						"episode_number": 23,
+						"name": "'Tis Time to Smell the Roses",
+						"air_date": "1993-05-02",
+						"runtime": 22
+					},
+					{
+						"id": 289741,
+						"episode_number": 24,
+						"name": "Old Insurance Dodge",
+						"air_date": "1993-05-09",
+						"runtime": 22
+					},
+					{
+						"id": 289742,
+						"episode_number": 25,
+						"name": "The Wedding Repercussions",
+						"air_date": "1993-05-16",
+						"runtime": 22
+					},
+					{
+						"id": 289743,
+						"episode_number": 26,
+						"name": "The Proposition",
+						"air_date": "1993-05-23",
+						"runtime": 22
+					}
+				]
+			},
+			"4239/8": {
+				"episodes": [
+					{
+						"id": 289744,
+						"episode_number": 1,
+						"name": "A Tisket, a Tasket, Can Peg Make a Basket?",
+						"air_date": "1993-09-05",
+						"runtime": 22
+					},
+					{
+						"id": 289745,
+						"episode_number": 2,
+						"name": "Hood 'n the Boyz",
+						"air_date": "1993-09-12",
+						"runtime": 22
+					},
+					{
+						"id": 289746,
+						"episode_number": 3,
+						"name": "Proud to Be Your Bud",
+						"air_date": "1993-09-19",
+						"runtime": 22
+					},
+					{
+						"id": 289747,
+						"episode_number": 4,
+						"name": "Luck of the Bundys",
+						"air_date": "1993-09-26",
+						"runtime": 22
+					},
+					{
+						"id": 289748,
+						"episode_number": 5,
+						"name": "Banking on Marcy",
+						"air_date": "1993-10-03",
+						"runtime": 22
+					},
+					{
+						"id": 289749,
+						"episode_number": 6,
+						"name": "No Chicken, No Check",
+						"air_date": "1993-10-10",
+						"runtime": 22
+					},
+					{
+						"id": 289750,
+						"episode_number": 7,
+						"name": "Take My Wife, Please",
+						"air_date": "1993-10-24",
+						"runtime": 22
+					},
+					{
+						"id": 289751,
+						"episode_number": 8,
+						"name": "Scared Single",
+						"air_date": "1993-11-07",
+						"runtime": 22
+					},
+					{
+						"id": 289752,
+						"episode_number": 9,
+						"name": "NO MA'AM",
+						"air_date": "1993-11-14",
+						"runtime": 22
+					},
+					{
+						"id": 289753,
+						"episode_number": 10,
+						"name": "Dances With Weezy",
+						"air_date": "1993-11-21",
+						"runtime": 22
+					},
+					{
+						"id": 289754,
+						"episode_number": 11,
+						"name": "Change for a Buck",
+						"air_date": "1993-11-28",
+						"runtime": 22
+					},
+					{
+						"id": 289755,
+						"episode_number": 12,
+						"name": "A Little Off the Top",
+						"air_date": "1993-12-12",
+						"runtime": 22
+					},
+					{
+						"id": 289756,
+						"episode_number": 13,
+						"name": "The Worst Noel",
+						"air_date": "1993-12-19",
+						"runtime": 22
+					},
+					{
+						"id": 289757,
+						"episode_number": 14,
+						"name": "Sofa So Good",
+						"air_date": "1994-01-16",
+						"runtime": 22
+					},
+					{
+						"id": 289758,
+						"episode_number": 15,
+						"name": "Honey, I Blew Up Myself",
+						"air_date": "1994-01-23",
+						"runtime": 22
+					},
+					{
+						"id": 289759,
+						"episode_number": 16,
+						"name": "How Green Was My Apple",
+						"air_date": "1994-02-06",
+						"runtime": 22
+					},
+					{
+						"id": 289760,
+						"episode_number": 17,
+						"name": "Valentine's Day Massacre",
+						"air_date": "1994-02-13",
+						"runtime": 22
+					},
+					{
+						"id": 289761,
+						"episode_number": 18,
+						"name": "Get Outta Dodge",
+						"air_date": "1994-02-20",
+						"runtime": 22
+					},
+					{
+						"id": 289762,
+						"episode_number": 19,
+						"name": "Field of Screams",
+						"air_date": "1994-02-27",
+						"runtime": 22
+					},
+					{
+						"id": 289763,
+						"episode_number": 20,
+						"name": "The D'Arcy Files",
+						"air_date": "1994-03-20",
+						"runtime": 22
+					},
+					{
+						"id": 289764,
+						"episode_number": 21,
+						"name": "Nooner or Later",
+						"air_date": "1994-04-10",
+						"runtime": 22
+					},
+					{
+						"id": 289765,
+						"episode_number": 22,
+						"name": "Ride Scare",
+						"air_date": "1994-04-24",
+						"runtime": 22
+					},
+					{
+						"id": 289766,
+						"episode_number": 23,
+						"name": "The Legend of Ironhead Haynes",
+						"air_date": "1994-05-01",
+						"runtime": 22
+					},
+					{
+						"id": 289767,
+						"episode_number": 24,
+						"name": "Assault and Batteries",
+						"air_date": "1994-05-08",
+						"runtime": 22
+					},
+					{
+						"id": 289768,
+						"episode_number": 25,
+						"name": "Al Goes Deep",
+						"air_date": "1994-05-15",
+						"runtime": 22
+					},
+					{
+						"id": 289769,
+						"episode_number": 26,
+						"name": "Kelly Knows Something",
+						"air_date": "1994-05-22",
+						"runtime": 22
+					}
+				]
+			},
+			"4239/9": {
+				"episodes": [
+					{
+						"id": 289770,
+						"episode_number": 1,
+						"name": "Shoeway to Heaven",
+						"air_date": "1994-09-04",
+						"runtime": 22
+					},
+					{
+						"id": 289771,
+						"episode_number": 2,
+						"name": "Driving Mr. Boondy",
+						"air_date": "1994-09-11",
+						"runtime": 22
+					},
+					{
+						"id": 289772,
+						"episode_number": 3,
+						"name": "Kelly Breaks Out",
+						"air_date": "1994-09-18",
+						"runtime": 22
+					},
+					{
+						"id": 289773,
+						"episode_number": 4,
+						"name": "Naughty but Niece",
+						"air_date": "1994-09-25",
+						"runtime": 22
+					},
+					{
+						"id": 289774,
+						"episode_number": 5,
+						"name": "Business Sucks (1)",
+						"air_date": "1994-10-02",
+						"runtime": 22
+					},
+					{
+						"id": 289775,
+						"episode_number": 6,
+						"name": "Business Still Sucks (2)",
+						"air_date": "1994-10-09",
+						"runtime": 22
+					},
+					{
+						"id": 289776,
+						"episode_number": 7,
+						"name": "Dial B for Virgin",
+						"air_date": "1994-10-16",
+						"runtime": 22
+					},
+					{
+						"id": 289777,
+						"episode_number": 8,
+						"name": "Sleepless in Chicago",
+						"air_date": "1994-10-23",
+						"runtime": 22
+					},
+					{
+						"id": 289778,
+						"episode_number": 9,
+						"name": "No Pot to Pease In",
+						"air_date": "1994-11-06",
+						"runtime": 22
+					},
+					{
+						"id": 289779,
+						"episode_number": 10,
+						"name": "Dud Bowl",
+						"air_date": "1994-11-13",
+						"runtime": 22
+					},
+					{
+						"id": 289780,
+						"episode_number": 11,
+						"name": "A Man for No Seasons",
+						"air_date": "1994-11-27",
+						"runtime": 22
+					},
+					{
+						"id": 289781,
+						"episode_number": 12,
+						"name": "I Want My Psycho Dad (1)",
+						"air_date": "1994-12-11",
+						"runtime": 22
+					},
+					{
+						"id": 289782,
+						"episode_number": 13,
+						"name": "I Want My Psycho Dad (2)",
+						"air_date": "1994-12-18",
+						"runtime": 22
+					},
+					{
+						"id": 289783,
+						"episode_number": 14,
+						"name": "The Naked and the Dead, But Mostly the Naked",
+						"air_date": "1995-01-08",
+						"runtime": 22
+					},
+					{
+						"id": 289784,
+						"episode_number": 15,
+						"name": "Kelly Takes a Shot",
+						"air_date": "1995-01-15",
+						"runtime": 22
+					},
+					{
+						"id": 289785,
+						"episode_number": 16,
+						"name": "Get the Dodge Outta Hell",
+						"air_date": "1995-02-05",
+						"runtime": 22
+					},
+					{
+						"id": 289786,
+						"episode_number": 17,
+						"name": "25 Years and What Do You Get?",
+						"air_date": "1995-02-12",
+						"runtime": 22
+					},
+					{
+						"id": 289787,
+						"episode_number": 18,
+						"name": "Ship Happens (1)",
+						"air_date": "1995-02-19",
+						"runtime": 22
+					},
+					{
+						"id": 289788,
+						"episode_number": 19,
+						"name": "Ship Happens (2)",
+						"air_date": "1995-02-26",
+						"runtime": 22
+					},
+					{
+						"id": 289789,
+						"episode_number": 20,
+						"name": "Something Larry This Way Comes",
+						"air_date": "1995-03-12",
+						"runtime": 22
+					},
+					{
+						"id": 289790,
+						"episode_number": 21,
+						"name": "And Bingo Was Her Game-O",
+						"air_date": "1995-03-26",
+						"runtime": 22
+					},
+					{
+						"id": 289791,
+						"episode_number": 22,
+						"name": "User Friendly",
+						"air_date": "1995-04-09",
+						"runtime": 22
+					},
+					{
+						"id": 289792,
+						"episode_number": 23,
+						"name": "Pump Fiction",
+						"air_date": "1995-04-30",
+						"runtime": 22
+					},
+					{
+						"id": 289793,
+						"episode_number": 24,
+						"name": "Radio Free Trumaine",
+						"air_date": "1995-05-07",
+						"runtime": 22
+					},
+					{
+						"id": 289794,
+						"episode_number": 25,
+						"name": "Shoeless Al",
+						"air_date": "1995-05-14",
+						"runtime": 22
+					},
+					{
+						"id": 289795,
+						"episode_number": 26,
+						"name": "The Undergraduate",
+						"air_date": "1995-05-21",
+						"runtime": 22
+					}
+				]
+			},
+			"4239/10": {
+				"episodes": [
+					{
+						"id": 289796,
+						"episode_number": 1,
+						"name": "Guess Who's Coming to Breakfast, Lunch and Dinner",
+						"air_date": "1995-09-17",
+						"runtime": 22
+					},
+					{
+						"id": 289797,
+						"episode_number": 2,
+						"name": "A Shoe Room With a View",
+						"air_date": "1995-09-24",
+						"runtime": 22
+					},
+					{
+						"id": 289798,
+						"episode_number": 3,
+						"name": "Requiem for a Dead Briard",
+						"air_date": "1995-10-01",
+						"runtime": 22
+					},
+					{
+						"id": 289799,
+						"episode_number": 4,
+						"name": "Reverend Al",
+						"air_date": "1995-10-08",
+						"runtime": 22
+					},
+					{
+						"id": 289801,
+						"episode_number": 5,
+						"name": "How Bleen Was My Kelly",
+						"air_date": "1995-10-15",
+						"runtime": 22
+					},
+					{
+						"id": 289800,
+						"episode_number": 6,
+						"name": "The Weaker Sex",
+						"air_date": "1995-10-22",
+						"runtime": 22
+					},
+					{
+						"id": 289802,
+						"episode_number": 7,
+						"name": "Flight of the Bumblebee",
+						"air_date": "1995-10-29",
+						"runtime": 22
+					},
+					{
+						"id": 289803,
+						"episode_number": 8,
+						"name": "Blonde and Blonder",
+						"air_date": "1995-11-05",
+						"runtime": 22
+					},
+					{
+						"id": 289804,
+						"episode_number": 9,
+						"name": "The Two That Got Away",
+						"air_date": "1995-11-19",
+						"runtime": 22
+					},
+					{
+						"id": 289805,
+						"episode_number": 10,
+						"name": "Dud Bowl II",
+						"air_date": "1995-11-26",
+						"runtime": 22
+					},
+					{
+						"id": 289806,
+						"episode_number": 11,
+						"name": "Bearly Men",
+						"air_date": "1995-12-03",
+						"runtime": 22
+					},
+					{
+						"id": 289807,
+						"episode_number": 12,
+						"name": "Love Conquers Al",
+						"air_date": "1995-12-10",
+						"runtime": 22
+					},
+					{
+						"id": 289808,
+						"episode_number": 13,
+						"name": "I Can't Believe It's Butter",
+						"air_date": "1995-12-17",
+						"runtime": 22
+					},
+					{
+						"id": 289809,
+						"episode_number": 14,
+						"name": "The Hood, the Bud and the Kelly (1)",
+						"air_date": "1996-01-07",
+						"runtime": 22
+					},
+					{
+						"id": 289810,
+						"episode_number": 15,
+						"name": "The Hood, the Bud and the Kelly (2)",
+						"air_date": "1996-01-14",
+						"runtime": 22
+					},
+					{
+						"id": 289811,
+						"episode_number": 16,
+						"name": "Calendar Girl",
+						"air_date": "1996-02-04",
+						"runtime": 22
+					},
+					{
+						"id": 289812,
+						"episode_number": 17,
+						"name": "The Agony and the Extra C",
+						"air_date": "1996-02-11",
+						"runtime": 22
+					},
+					{
+						"id": 289813,
+						"episode_number": 18,
+						"name": "Spring Break (1)",
+						"air_date": "1996-02-18",
+						"runtime": 22
+					},
+					{
+						"id": 289814,
+						"episode_number": 19,
+						"name": "Spring Break (2)",
+						"air_date": "1996-02-25",
+						"runtime": 22
+					},
+					{
+						"id": 289815,
+						"episode_number": 20,
+						"name": "Turning Japanese",
+						"air_date": "1996-03-17",
+						"runtime": 22
+					},
+					{
+						"id": 289816,
+						"episode_number": 21,
+						"name": "Al Goes to the Dogs",
+						"air_date": "1996-03-24",
+						"runtime": 22
+					},
+					{
+						"id": 289817,
+						"episode_number": 22,
+						"name": "Enemies",
+						"air_date": "1996-04-14",
+						"runtime": 22
+					},
+					{
+						"id": 289818,
+						"episode_number": 23,
+						"name": "Bud Hits the Books",
+						"air_date": "1996-04-28",
+						"runtime": 22
+					},
+					{
+						"id": 289819,
+						"episode_number": 24,
+						"name": "Kiss of the Coffee Woman",
+						"air_date": "1996-05-05",
+						"runtime": 22
+					},
+					{
+						"id": 289820,
+						"episode_number": 25,
+						"name": "Torch Song Duet",
+						"air_date": "1996-05-19",
+						"runtime": 22
+					},
+					{
+						"id": 289821,
+						"episode_number": 26,
+						"name": "The Joke's on Al",
+						"air_date": "1996-05-19",
+						"runtime": 22
+					}
+				]
+			},
+			"4239/11": {
+				"episodes": [
+					{
+						"id": 289822,
+						"episode_number": 1,
+						"name": "Twisted",
+						"air_date": "1996-09-28",
+						"runtime": 22
+					},
+					{
+						"id": 289823,
+						"episode_number": 2,
+						"name": "Children of the Corns",
+						"air_date": "1996-10-05",
+						"runtime": 22
+					},
+					{
+						"id": 289824,
+						"episode_number": 3,
+						"name": "Kelly's Gotta Habit",
+						"air_date": "1996-10-12",
+						"runtime": 22
+					},
+					{
+						"id": 289825,
+						"episode_number": 4,
+						"name": "Requiem for a Chevyweight (1)",
+						"air_date": "1996-11-10",
+						"runtime": 22
+					},
+					{
+						"id": 289826,
+						"episode_number": 5,
+						"name": "Requiem for a Chevyweight (2)",
+						"air_date": "1996-11-17",
+						"runtime": 22
+					},
+					{
+						"id": 289827,
+						"episode_number": 6,
+						"name": "A Bundy Thanksgiving",
+						"air_date": "1996-11-24",
+						"runtime": 22
+					},
+					{
+						"id": 289828,
+						"episode_number": 7,
+						"name": "The Juggs Have Left the Building",
+						"air_date": "1996-12-01",
+						"runtime": 22
+					},
+					{
+						"id": 289829,
+						"episode_number": 8,
+						"name": "God Help Ye Merry Bundymen",
+						"air_date": "1996-12-22",
+						"runtime": 22
+					},
+					{
+						"id": 289830,
+						"episode_number": 9,
+						"name": "Crimes Against Obesity",
+						"air_date": "1996-12-29",
+						"runtime": 22
+					},
+					{
+						"id": 289831,
+						"episode_number": 10,
+						"name": "The Stepford Peg",
+						"air_date": "1997-01-06",
+						"runtime": 22
+					},
+					{
+						"id": 289832,
+						"episode_number": 11,
+						"name": "Bud on the Side",
+						"air_date": "1997-01-13",
+						"runtime": 22
+					},
+					{
+						"id": 289833,
+						"episode_number": 12,
+						"name": "Grime and Punishment",
+						"air_date": "1997-01-20",
+						"runtime": 22
+					},
+					{
+						"id": 289834,
+						"episode_number": 13,
+						"name": "T*R*A*S*H",
+						"air_date": "1997-01-27",
+						"runtime": 22
+					},
+					{
+						"id": 289835,
+						"episode_number": 14,
+						"name": "Breaking Up Is Easy to Do (1)",
+						"air_date": "1997-02-24",
+						"runtime": 22
+					},
+					{
+						"id": 289836,
+						"episode_number": 15,
+						"name": "Breaking Up Is Easy to Do (2)",
+						"air_date": "1997-02-24",
+						"runtime": 22
+					},
+					{
+						"id": 289837,
+						"episode_number": 16,
+						"name": "Breaking Up Is Easy to Do (3)",
+						"air_date": "1997-03-03",
+						"runtime": 22
+					},
+					{
+						"id": 289839,
+						"episode_number": 17,
+						"name": "Live Nude Peg",
+						"air_date": "1997-03-10",
+						"runtime": 22
+					},
+					{
+						"id": 289838,
+						"episode_number": 18,
+						"name": "A Babe in Toyland",
+						"air_date": "1997-03-17",
+						"runtime": 22
+					},
+					{
+						"id": 289840,
+						"episode_number": 19,
+						"name": "Birthday Boy Toy",
+						"air_date": "1997-03-31",
+						"runtime": 22
+					},
+					{
+						"id": 289842,
+						"episode_number": 20,
+						"name": "Lez Be Friends",
+						"air_date": "1997-04-10",
+						"runtime": 22
+					},
+					{
+						"id": 289841,
+						"episode_number": 21,
+						"name": "Damn Bundys",
+						"air_date": "1997-04-28",
+						"runtime": 22
+					},
+					{
+						"id": 289843,
+						"episode_number": 22,
+						"name": "The Desperate Half-Hour",
+						"air_date": "1997-05-05",
+						"runtime": 22
+					},
+					{
+						"id": 289844,
+						"episode_number": 23,
+						"name": "How to Marry a Moron",
+						"air_date": "1997-05-05",
+						"runtime": 22
+					},
+					{
+						"id": 289845,
+						"episode_number": 24,
+						"name": "Chicago Shoe Exchange",
+						"air_date": "1997-06-09",
+						"runtime": 22
+					}
+				]
+			}
+		},
+		"episodeShow": {},
+		"seasonEpisodes": {}
+	},
+	"request": {
+		"name": "Married.With.Children.S02.AMZN.WEBRip.DDP2.0.x264-CasStudio[rartv]",
+		"hash": null,
+		"imdbId": "tt0092400",
+		"files": [
+			{
+				"path": "Married.With.Children.S02E01.Buck.Can.Do.It.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E02.Poppys.By.The.Tree.Part.I.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E03.Poppys.By.The.Tree.Part.II.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E04.If.I.Were.A.Rich.Man.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E05.For.Whom.The.Bell.Tolls.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E06.Girls.Just.Wanna.Have.Fun.Part.1.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E07.Girls.Just.Wanna.Have.Fun.Part.2.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E08.Born.To.Walk.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E09.Alley.Of.The.Dolls.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E10.The.Razors.Edge.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E11.How.Do.You.Spell.Revenge.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E12.Earth.Angel.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E13.You.Better.Watch.Out.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E14.Guys.And.Dolls.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E15.Build.A.Better.Mousetrap.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E16.Master.The.Possibilities.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E17.Peggy.Loves.Al.Yeah.Yeah.Yeah.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E18.The.Great.Escape.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E19.Impo-Dent.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E20.Just.Married.With.Children.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E21.Father.Lode.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Married.With.Children.S02E22.All.In.The.Family.AMZN.WEB-DL.DDP2.0.H.264-CasStudio.mkv",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "production's PlacementMiss (a sponsor's zurg), 2026-12-04: the release's 22 videos as DMM lists them for its hash, with `parts` and `shows`"
+}

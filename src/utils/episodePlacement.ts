@@ -1783,8 +1783,12 @@ async function byName(
 	const inSeason = listed && titled(title, listed, season === 0 ? [0, 1, 2, 3] : undefined);
 	if (inSeason) return [season!, inSeason.episode];
 	// or spelled alike in it: Married... with Children's `S02E07 - Girls Just Wanna Have Fun (2)` is
-	// TMDB's S2E6 "Girls Just Want to Have Fun (2)"
-	const spoken = (text: string) => spelling(text).join(' ');
+	// TMDB's S2E6 "Girls Just Want to Have Fun (2)", its part written out or not (`Girls.Just.Wanna.Have.
+	// Fun.Part.1` is S2E5 "…(1)", not S2E6 "…(2)" at its number)
+	const spoken = (text: string) =>
+		spelling(text)
+			.join(' ')
+			.replace(/ (?:part|pt)(?= \d{1,2}$)/, '');
 	const alike = (listed ?? []).filter((row) => spoken(row.name) === spoken(title.whole));
 	if (alike.length === 1) return [season!, alike[0].episode];
 	// a count the file sets after a title TMDB leaves uncounted, in a numbered season: Blue's Clues'
