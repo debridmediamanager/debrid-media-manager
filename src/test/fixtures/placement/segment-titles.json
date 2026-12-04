@@ -15913,7 +15913,7 @@
 						"path": "Jimmy Neutron - S01E08 - The Phantom of Retroland; My Son, the Hamster.mkv",
 						"season": 1,
 						"episode": 14,
-						"episodeEnd": null,
+						"episodeEnd": 15,
 						"how": "tmdb",
 						"tmdbEpisodeId": 149599
 					},
@@ -16288,10 +16288,10 @@
 					{
 						"path": "Jimmy Neutron - S03E17 - Carl Wheezer, Boy Genius; The Evil Beneath.mkv",
 						"season": 3,
-						"episode": 16,
-						"episodeEnd": null,
+						"episode": 15,
+						"episodeEnd": 16,
 						"how": "tmdb",
-						"tmdbEpisodeId": 149581
+						"tmdbEpisodeId": 149590
 					},
 					{
 						"path": "Jimmy Neutron - S03E18 - Who Framed Jimmy Neutron; Flippy.mkv",

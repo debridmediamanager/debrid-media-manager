@@ -1710,12 +1710,15 @@ async function bySegments(
 	let hyphened = false;
 	// or, where no mark parts a title of one episode, as one run of words: a mark can be a title's own,
 	// as the comma in El Tigre's `Fool's Goal-El Tigre, El Jefe` ("Fool's Goal", "El Tigre, El Jefe")
-	if (parts.length === 1 || !named(parts)) {
+	// or where only some do, as the run of titles every word falls into: Animaniacs' `Deduces Wild, Rest
+	// in Pieces & U.N. Me` is S3E1-E3, the period no mark between its segments
+	const unnamed = parts.length === 1 || !named(parts);
+	if (unnamed || !parts.every((part) => named([part]))) {
 		const run = glued(rest, candidates);
 		if (run) [parts, whole] = [run, run.join(' ')];
 		// or at a hyphen joining a word to a capital's, where that names one: El Tigre's `The Moustache
 		// Kid-Puma Licito` is S1E13 "The Mustache Kid" and S1E14 "Puma Licito"
-		else if (named(cut(HYPHENED))) [parts, hyphened] = [cut(HYPHENED), true];
+		else if (unnamed && named(cut(HYPHENED))) [parts, hyphened] = [cut(HYPHENED), true];
 	}
 	if (parts.length < 2 || parts.join(' ') !== whole) return null;
 	// a title TMDB gives one episode is that one's, commas and all: Johnny Bravo's "Welcome Back, Bravo"

@@ -1002,6 +1002,17 @@ describe('segment titles joined by "and" or "&" (production\'s placement misses,
 		expect(at('S01E19 - Meatballs or Consequences')).toBe('S1E42-43');
 		expect(at('S01E20 - Hitchcock Opening')).toBeNull();
 	});
+
+	it('reads the titles as the run every word divides into where a mark parts some alone', async () => {
+		const at = await placed(joinedByCommas, 82);
+		// TMDB's S1E4 "Yakko's World", S1E5 "Cookies for Einstein" and S1E6 "Win Big": cut at the comma
+		// alone, `Cookies for Einstein & Win Big` named nothing and the run came out one short
+		expect(at("S01E02 - Yakko's World, Cookies for Einstein & Win Big")).toBe('S1E4-6');
+		// S3E1 "Deduces Wild" to S3E3 "U.N. Me", unplaced before
+		expect(at('S03E03 - Deduces Wild, Rest in Pieces & U.N. Me')).toBe('S3E1-3');
+		// S1E87, S1E132 and S1E133 are no run: on S1E87-88 before, which `S01E35` holds
+		expect(at('S01E49 - Very Special Opening, A Christmas Plotz')).toBeNull();
+	});
 });
 
 describe("one segment of an episode TMDB titles by its segments (production's placement misses, 2026-12-04)", () => {

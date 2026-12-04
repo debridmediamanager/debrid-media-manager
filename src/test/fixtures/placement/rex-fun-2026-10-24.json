@@ -92219,7 +92219,7 @@
 						"path": "Hey Arnold! - S02E17 - Eugene Goes Bad + What's Opera, Arnold.mkv",
 						"season": 2,
 						"episode": 32,
-						"episodeEnd": null,
+						"episodeEnd": 33,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30119
 					},
@@ -92411,7 +92411,7 @@
 						"path": "Hey Arnold! - S04E02 - Big Gino + Jamie O. In Love.mkv",
 						"season": 4,
 						"episode": 3,
-						"episodeEnd": null,
+						"episodeEnd": 4,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30127
 					},
@@ -92699,7 +92699,7 @@
 						"path": "Hey Arnold! - S05E21 - Timberly Loves Arnold + Eugene, Eugene!.mkv",
 						"season": 5,
 						"episode": 35,
-						"episodeEnd": null,
+						"episodeEnd": 36,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30214
 					},
@@ -94914,7 +94914,7 @@
 						"path": "Jimmy Neutron - S01E08 - The Phantom of Retroland; My Son, the Hamster.mkv",
 						"season": 1,
 						"episode": 14,
-						"episodeEnd": null,
+						"episodeEnd": 15,
 						"how": "tmdb",
 						"tmdbEpisodeId": 149599
 					},
@@ -95297,10 +95297,10 @@
 					{
 						"path": "Jimmy Neutron - S03E17 - Carl Wheezer, Boy Genius; The Evil Beneath.mkv",
 						"season": 3,
-						"episode": 16,
-						"episodeEnd": null,
+						"episode": 15,
+						"episodeEnd": 16,
 						"how": "tmdb",
-						"tmdbEpisodeId": 149581
+						"tmdbEpisodeId": 149590
 					},
 					{
 						"path": "Jimmy Neutron - S03E18 - Who Framed Jimmy Neutron; Flippy.mkv",
@@ -96103,10 +96103,10 @@
 					{
 						"path": "105a-b - Raging Bully; Lights, Candace, Action!.mkv",
 						"season": 1,
-						"episode": 6,
-						"episodeEnd": null,
+						"episode": 5,
+						"episodeEnd": 6,
 						"how": "tmdb",
-						"tmdbEpisodeId": 114688
+						"tmdbEpisodeId": 1202881
 					},
 					{
 						"path": "106a-b - Get That Bigfoot Outa My Face!; Tree to Get Ready.mkv",
@@ -96352,7 +96352,7 @@
 						"path": "210a-b - Oh, There You Are, Perry; Swiss Family Phineas.mkv",
 						"season": 2,
 						"episode": 17,
-						"episodeEnd": null,
+						"episodeEnd": 18,
 						"how": "tmdb",
 						"tmdbEpisodeId": 115015
 					},
@@ -96528,7 +96528,7 @@
 						"path": "232a-b - We Call It Maze; Ladies and Gentlemen, Meet Max Modem!.mkv",
 						"season": 2,
 						"episode": 58,
-						"episodeEnd": null,
+						"episodeEnd": 59,
 						"how": "tmdb",
 						"tmdbEpisodeId": 115064
 					},
@@ -96584,7 +96584,7 @@
 						"path": "301a-b - Run, Candace, Run; Last Train to Bustville.mkv",
 						"season": 3,
 						"episode": 3,
-						"episodeEnd": null,
+						"episodeEnd": 4,
 						"how": "tmdb",
 						"tmdbEpisodeId": 115096
 					},
@@ -96928,7 +96928,7 @@
 						"path": "409a-b - La Candace-Cabra; Happy Birthday, Isabella.mkv",
 						"season": 4,
 						"episode": 18,
-						"episodeEnd": null,
+						"episodeEnd": 19,
 						"how": "tmdb",
 						"tmdbEpisodeId": 115275
 					},

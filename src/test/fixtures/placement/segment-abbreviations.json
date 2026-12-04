@@ -5900,7 +5900,7 @@
 						"path": "Hey Arnold!_S02E13_Eugene Goes Bad - What's Opera, Arnold.mkv",
 						"season": 2,
 						"episode": 32,
-						"episodeEnd": null,
+						"episodeEnd": 33,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30119
 					},
@@ -6364,7 +6364,7 @@
 						"path": "Hey Arnold!_S05E17_Timberly Loves Arnold - Eugene, Eugene!.mkv",
 						"season": 5,
 						"episode": 35,
-						"episodeEnd": null,
+						"episodeEnd": 36,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30214
 					},
