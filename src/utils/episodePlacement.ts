@@ -215,9 +215,10 @@ export function releaseSeasons(name: string): number[] {
 // `Season 6`, `Stagione 6`, `S2 (2009-11)`, `Saturday Night Live -  Season 05`; `Season 2006` names none.
 const FOLDER_SEASON =
 	/(?:^|[\s._-])(?:season|stagione|staffel|saison|temporada|s)[\s._-]*(\d{1,2})(?:$|[^\d\-–+&,e])/i;
-// A name of several seasons: `Season 1 2 3 4`, `S01-S07`, `Seasons 1-15`, `Complete Series`.
+// A name of several seasons: `Season 1 2 3 4`, `S01-S07`, `Seasons 1-15`, `Complete Series`; not
+// one season complete: `Wagon Train - Season 3 complete - cOOt`
 const SEVERAL_SEASONS =
-	/seasons|complete|\bs\d{1,2}\s*[-+&]\s*s?\d|season[\s._]*\d{1,2}[\s._,&+-]+\d/i;
+	/seasons|(?<!(?:season|\bs)[\s._-]*\d{1,2}[\s._-]*)complete|\bs\d{1,2}\s*[-+&]\s*s?\d|season[\s._]*\d{1,2}[\s._,&+-]+\d/i;
 // A folder of what is not an episode: Smallville's `Stagione 6/Extra`.
 const EXTRAS_FOLDER =
 	/^(?:extras?|bonus|featurettes?|behind the scenes|deleted scenes|interviews?|trailers?|samples?|other)$/i;

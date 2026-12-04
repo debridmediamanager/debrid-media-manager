@@ -46,6 +46,7 @@ import lost from '@/test/fixtures/placement/lost-tvdb-order.json';
 import namesakes from '@/test/fixtures/placement/miniseries-namesake-films.json';
 import mythbusters from '@/test/fixtures/placement/mythbusters-year-titles.json';
 import office from '@/test/fixtures/placement/office-tvdb-order.json';
+import oneSeasonComplete from '@/test/fixtures/placement/one-season-complete.json';
 import otherShows from '@/test/fixtures/placement/other-show-files.json';
 import partFigures from '@/test/fixtures/placement/part-figures.json';
 import partSpokenWrittenOut from '@/test/fixtures/placement/part-spoken-written-out.json';
@@ -704,6 +705,28 @@ describe('segment titles holding marks of their own (El Tigre on zurg on fun, 20
 			recordedSources(segmentMarks.answers)
 		);
 		expect(releases[0].files[0].episodeEnd).toBeNull();
+	});
+});
+
+describe('a release of one season complete (Wagon Train S3, 2026-12-04)', () => {
+	// `Season 3 complete` read as a name of several seasons, so `01 - The Stage Coach Story` had none
+	it('numbers its files in that season', async () => {
+		const { releases } = await place(
+			[oneSeasonComplete.request as PlaceRequest],
+			Infinity,
+			recordedSources(oneSeasonComplete.answers)
+		);
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null ? null : `S${f.season}E${f.episode}`,
+		]);
+		expect(at).toEqual(oneSeasonComplete.placed);
+		const on = (part: string) => at.find(([path]) => path!.includes(part))![1];
+		// TMDB's S3E1 "The Stagecoach Story", S3E19 "The Benjamin Burns Story"
+		expect(on('01 - The Stage Coach Story')).toBe('S3E1');
+		expect(on('19 - The Benjamin Burns Story')).toBe('S3E19');
+		// S3E29 "Trial for Murder (1)", once S1E1 "The Willy Moran Story" by the bare number
+		expect(on('29 - Trial For Murder pt. 1')).toBe('S3E29');
 	});
 });
 

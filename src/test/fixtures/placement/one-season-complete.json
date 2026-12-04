@@ -1,0 +1,2291 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0050073": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt0050073": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 6081
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"6081": {
+				"id": 6081,
+				"name": "Wagon Train",
+				"original_name": "Wagon Train",
+				"external_ids": {
+					"imdb_id": "tt0050073",
+					"tvdb_id": 76974
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 39,
+						"air_date": "1957-09-18"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 38,
+						"air_date": "1958-10-01"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 37,
+						"air_date": "1959-09-30"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 38,
+						"air_date": "1960-09-28"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 37,
+						"air_date": "1961-09-27"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 37,
+						"air_date": "1962-09-19"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 32,
+						"air_date": "1963-09-16"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 26,
+						"air_date": "1964-09-20"
+					}
+				]
+			}
+		},
+		"season": {
+			"6081/1": {
+				"episodes": [
+					{
+						"id": 1105406,
+						"episode_number": 1,
+						"name": "The Willy Moran Story",
+						"air_date": "1957-09-18",
+						"runtime": 51
+					},
+					{
+						"id": 1742215,
+						"episode_number": 2,
+						"name": "The Jean LeBec Story",
+						"air_date": "1957-09-25",
+						"runtime": 51
+					},
+					{
+						"id": 1742216,
+						"episode_number": 3,
+						"name": "The John Cameron Story",
+						"air_date": "1957-10-02",
+						"runtime": 51
+					},
+					{
+						"id": 1742217,
+						"episode_number": 4,
+						"name": "The Ruth Owens Story",
+						"air_date": "1957-10-09",
+						"runtime": 51
+					},
+					{
+						"id": 1742218,
+						"episode_number": 5,
+						"name": "The Les Rand Story",
+						"air_date": "1957-10-16",
+						"runtime": 51
+					},
+					{
+						"id": 1742219,
+						"episode_number": 6,
+						"name": "The Nels Stack Story",
+						"air_date": "1957-10-23",
+						"runtime": 50
+					},
+					{
+						"id": 1742220,
+						"episode_number": 7,
+						"name": "The Emily Rossiter Story",
+						"air_date": "1957-10-30",
+						"runtime": 50
+					},
+					{
+						"id": 1742222,
+						"episode_number": 8,
+						"name": "The John Darro Story",
+						"air_date": "1957-11-06",
+						"runtime": 50
+					},
+					{
+						"id": 1742224,
+						"episode_number": 9,
+						"name": "The Charles Avery Story",
+						"air_date": "1957-11-13",
+						"runtime": 50
+					},
+					{
+						"id": 1742226,
+						"episode_number": 10,
+						"name": "The Mary Halstead Story",
+						"air_date": "1957-11-20",
+						"runtime": 50
+					},
+					{
+						"id": 1742228,
+						"episode_number": 11,
+						"name": "The Zeke Thomas Story",
+						"air_date": "1957-11-27",
+						"runtime": 50
+					},
+					{
+						"id": 1742230,
+						"episode_number": 12,
+						"name": "The Riley Gratton Story",
+						"air_date": "1957-12-04",
+						"runtime": 51
+					},
+					{
+						"id": 1742232,
+						"episode_number": 13,
+						"name": "The Clara Beauchamp Story",
+						"air_date": "1957-12-11",
+						"runtime": 50
+					},
+					{
+						"id": 1742234,
+						"episode_number": 14,
+						"name": "The Julie Gage Story",
+						"air_date": "1957-12-18",
+						"runtime": 50
+					},
+					{
+						"id": 1742238,
+						"episode_number": 15,
+						"name": "The Cliff Grundy Story",
+						"air_date": "1957-12-25",
+						"runtime": 50
+					},
+					{
+						"id": 1742239,
+						"episode_number": 16,
+						"name": "The Luke O'Malley Story",
+						"air_date": "1958-01-01",
+						"runtime": 50
+					},
+					{
+						"id": 1742240,
+						"episode_number": 17,
+						"name": "The Jesse Cowan Story",
+						"air_date": "1958-01-08",
+						"runtime": 50
+					},
+					{
+						"id": 1742241,
+						"episode_number": 18,
+						"name": "The Gabe Carswell Story",
+						"air_date": "1958-01-15",
+						"runtime": 50
+					},
+					{
+						"id": 1742242,
+						"episode_number": 19,
+						"name": "The Honorable Don Charlie Story",
+						"air_date": "1958-01-22",
+						"runtime": 50
+					},
+					{
+						"id": 1742243,
+						"episode_number": 20,
+						"name": "The Dora Gray Story",
+						"air_date": "1958-01-29",
+						"runtime": 50
+					},
+					{
+						"id": 1742244,
+						"episode_number": 21,
+						"name": "The Annie MacGregor Story",
+						"air_date": "1958-02-05",
+						"runtime": 49
+					},
+					{
+						"id": 1742245,
+						"episode_number": 22,
+						"name": "The Bill Tawnee Story",
+						"air_date": "1958-02-12",
+						"runtime": 50
+					},
+					{
+						"id": 1742250,
+						"episode_number": 23,
+						"name": "The Mark Hanford Story",
+						"air_date": "1958-02-26",
+						"runtime": 50
+					},
+					{
+						"id": 1742253,
+						"episode_number": 24,
+						"name": "The Bernal Sierra Story",
+						"air_date": "1958-03-12",
+						"runtime": 50
+					},
+					{
+						"id": 1742257,
+						"episode_number": 25,
+						"name": "The Marie Dupree Story",
+						"air_date": "1958-03-19",
+						"runtime": 50
+					},
+					{
+						"id": 1742262,
+						"episode_number": 26,
+						"name": "A Man Called Horse",
+						"air_date": "1958-03-26",
+						"runtime": 50
+					},
+					{
+						"id": 1742275,
+						"episode_number": 27,
+						"name": "The Sarah Drummond Story",
+						"air_date": "1958-04-02",
+						"runtime": 50
+					},
+					{
+						"id": 1742277,
+						"episode_number": 28,
+						"name": "The Sally Potter Story",
+						"air_date": "1958-04-09",
+						"runtime": 50
+					},
+					{
+						"id": 1742278,
+						"episode_number": 29,
+						"name": "The Daniel Barrister Story",
+						"air_date": "1958-04-16",
+						"runtime": 50
+					},
+					{
+						"id": 1742279,
+						"episode_number": 30,
+						"name": "The Major Adams Story (1)",
+						"air_date": "1958-04-23",
+						"runtime": 50
+					},
+					{
+						"id": 1742280,
+						"episode_number": 31,
+						"name": "The Major Adams Story (2)",
+						"air_date": "1958-04-30",
+						"runtime": 49
+					},
+					{
+						"id": 1742281,
+						"episode_number": 32,
+						"name": "The Charles Maury Story",
+						"air_date": "1958-05-07",
+						"runtime": 50
+					},
+					{
+						"id": 1742282,
+						"episode_number": 33,
+						"name": "The Dan Hogan Story",
+						"air_date": "1958-05-14",
+						"runtime": 50
+					},
+					{
+						"id": 1742283,
+						"episode_number": 34,
+						"name": "The Ruttledge Munroe Story",
+						"air_date": "1958-05-21",
+						"runtime": 50
+					},
+					{
+						"id": 1742284,
+						"episode_number": 35,
+						"name": "The Rex Montana Story",
+						"air_date": "1958-05-28",
+						"runtime": 50
+					},
+					{
+						"id": 1742285,
+						"episode_number": 36,
+						"name": "The Cassie Tanner Story",
+						"air_date": "1958-06-04",
+						"runtime": 50
+					},
+					{
+						"id": 1742286,
+						"episode_number": 37,
+						"name": "The John Wilbot Story",
+						"air_date": "1958-06-11",
+						"runtime": 49
+					},
+					{
+						"id": 1742287,
+						"episode_number": 38,
+						"name": "The Monty Britton Story",
+						"air_date": "1958-06-18",
+						"runtime": 50
+					},
+					{
+						"id": 1742288,
+						"episode_number": 39,
+						"name": "The Sacramento Story",
+						"air_date": "1958-06-25",
+						"runtime": 49
+					}
+				]
+			},
+			"6081/6": {
+				"episodes": [
+					{
+						"id": 1105411,
+						"episode_number": 1,
+						"name": "The Wagon Train Mutiny",
+						"air_date": "1962-09-19",
+						"runtime": null
+					},
+					{
+						"id": 2615500,
+						"episode_number": 2,
+						"name": "The Caroline Casteel Story",
+						"air_date": "1962-09-26",
+						"runtime": null
+					},
+					{
+						"id": 2615501,
+						"episode_number": 3,
+						"name": "The Madame Sagittarius Story",
+						"air_date": "1962-10-03",
+						"runtime": null
+					},
+					{
+						"id": 2638994,
+						"episode_number": 4,
+						"name": "The Martin Gatsby Story",
+						"air_date": "1962-10-10",
+						"runtime": null
+					},
+					{
+						"id": 2638995,
+						"episode_number": 5,
+						"name": "The John Augustus Story",
+						"air_date": "1962-10-17",
+						"runtime": null
+					},
+					{
+						"id": 2638997,
+						"episode_number": 6,
+						"name": "The Mavis Grant Story",
+						"air_date": "1962-10-24",
+						"runtime": null
+					},
+					{
+						"id": 2638998,
+						"episode_number": 7,
+						"name": "The Lisa Raincloud Story",
+						"air_date": "1962-10-31",
+						"runtime": null
+					},
+					{
+						"id": 2638999,
+						"episode_number": 8,
+						"name": "The Shiloh Degnan Story",
+						"air_date": "1962-11-07",
+						"runtime": null
+					},
+					{
+						"id": 2639000,
+						"episode_number": 9,
+						"name": "The Levy-McGowan Story",
+						"air_date": "1962-11-14",
+						"runtime": null
+					},
+					{
+						"id": 2639001,
+						"episode_number": 10,
+						"name": "The John Bernard Story",
+						"air_date": "1962-11-21",
+						"runtime": null
+					},
+					{
+						"id": 2639002,
+						"episode_number": 11,
+						"name": "The Kurt Davos Story",
+						"air_date": "1962-11-28",
+						"runtime": null
+					},
+					{
+						"id": 2639003,
+						"episode_number": 12,
+						"name": "The Eve Newhope Story",
+						"air_date": "1962-12-05",
+						"runtime": null
+					},
+					{
+						"id": 2639004,
+						"episode_number": 13,
+						"name": "The Orly French Story",
+						"air_date": "1962-12-12",
+						"runtime": null
+					},
+					{
+						"id": 2639008,
+						"episode_number": 14,
+						"name": "The Donna Fuller Story",
+						"air_date": "1962-12-19",
+						"runtime": null
+					},
+					{
+						"id": 2639013,
+						"episode_number": 15,
+						"name": "The Sam Darland Story",
+						"air_date": "1962-12-26",
+						"runtime": null
+					},
+					{
+						"id": 2639016,
+						"episode_number": 16,
+						"name": "The Abel Weatherly Story",
+						"air_date": "1963-01-02",
+						"runtime": null
+					},
+					{
+						"id": 2639018,
+						"episode_number": 17,
+						"name": "The Davey Baxter Story",
+						"air_date": "1963-01-09",
+						"runtime": null
+					},
+					{
+						"id": 2639019,
+						"episode_number": 18,
+						"name": "The Johnny Masters Story",
+						"air_date": "1963-01-16",
+						"runtime": null
+					},
+					{
+						"id": 2639020,
+						"episode_number": 19,
+						"name": "The Naomi Kaylor Story",
+						"air_date": "1963-01-30",
+						"runtime": null
+					},
+					{
+						"id": 2639021,
+						"episode_number": 20,
+						"name": "The Hollister John Garrison Story",
+						"air_date": "1963-02-06",
+						"runtime": null
+					},
+					{
+						"id": 2639022,
+						"episode_number": 21,
+						"name": "The Lily Legend Story",
+						"air_date": "1963-02-13",
+						"runtime": null
+					},
+					{
+						"id": 2639025,
+						"episode_number": 22,
+						"name": "Charlie Wooster - Outlaw",
+						"air_date": "1963-02-20",
+						"runtime": null
+					},
+					{
+						"id": 2639028,
+						"episode_number": 23,
+						"name": "The Sara Proctor Story",
+						"air_date": "1963-02-27",
+						"runtime": null
+					},
+					{
+						"id": 2639032,
+						"episode_number": 24,
+						"name": "The Emmett Lawton Story",
+						"air_date": "1963-03-06",
+						"runtime": null
+					},
+					{
+						"id": 2639033,
+						"episode_number": 25,
+						"name": "The Annie Duggan Story",
+						"air_date": "1963-03-13",
+						"runtime": null
+					},
+					{
+						"id": 2639034,
+						"episode_number": 26,
+						"name": "The Michael McGoo Story",
+						"air_date": "1963-03-20",
+						"runtime": null
+					},
+					{
+						"id": 2639035,
+						"episode_number": 27,
+						"name": "The Adam MacKenzie Story",
+						"air_date": "1963-03-27",
+						"runtime": null
+					},
+					{
+						"id": 2639036,
+						"episode_number": 28,
+						"name": "The Tom Tuesday Story",
+						"air_date": "1963-04-03",
+						"runtime": null
+					},
+					{
+						"id": 2639037,
+						"episode_number": 29,
+						"name": "The Heather and Hamish Story",
+						"air_date": "1963-04-10",
+						"runtime": null
+					},
+					{
+						"id": 2639038,
+						"episode_number": 30,
+						"name": "The Blane Wessels Story",
+						"air_date": "1963-04-17",
+						"runtime": null
+					},
+					{
+						"id": 2639039,
+						"episode_number": 31,
+						"name": "The Tom O'Neal Story",
+						"air_date": "1963-04-24",
+						"runtime": null
+					},
+					{
+						"id": 2639040,
+						"episode_number": 32,
+						"name": "The Clarence Mullins Story",
+						"air_date": "1963-05-01",
+						"runtime": null
+					},
+					{
+						"id": 2639041,
+						"episode_number": 33,
+						"name": "The David Garner Story",
+						"air_date": "1963-05-08",
+						"runtime": null
+					},
+					{
+						"id": 2639042,
+						"episode_number": 34,
+						"name": "Alias Bill Hawks",
+						"air_date": "1963-05-15",
+						"runtime": null
+					},
+					{
+						"id": 2639043,
+						"episode_number": 35,
+						"name": "The Antone Rose Story",
+						"air_date": "1963-05-22",
+						"runtime": null
+					},
+					{
+						"id": 2639044,
+						"episode_number": 36,
+						"name": "The Jim Whitlow Story",
+						"air_date": "1963-05-29",
+						"runtime": null
+					},
+					{
+						"id": 2639046,
+						"episode_number": 37,
+						"name": "The Barnaby West Story",
+						"air_date": "1963-06-05",
+						"runtime": null
+					}
+				]
+			},
+			"6081/3": {
+				"episodes": [
+					{
+						"id": 1105408,
+						"episode_number": 1,
+						"name": "The Stagecoach Story",
+						"air_date": "1959-09-30",
+						"runtime": 51
+					},
+					{
+						"id": 2618885,
+						"episode_number": 2,
+						"name": "The Greenhorn Story",
+						"air_date": "1959-10-07",
+						"runtime": 51
+					},
+					{
+						"id": 2618886,
+						"episode_number": 3,
+						"name": "The C.L. Harding Story",
+						"air_date": "1959-10-14",
+						"runtime": 50
+					},
+					{
+						"id": 2618887,
+						"episode_number": 4,
+						"name": "The Estaban Zamora Story",
+						"air_date": "1959-10-21",
+						"runtime": 50
+					},
+					{
+						"id": 2618889,
+						"episode_number": 5,
+						"name": "The Elizabeth McQueeny Story",
+						"air_date": "1959-10-28",
+						"runtime": 51
+					},
+					{
+						"id": 2618891,
+						"episode_number": 6,
+						"name": "The Martha Barham Story",
+						"air_date": "1959-11-04",
+						"runtime": 50
+					},
+					{
+						"id": 2618892,
+						"episode_number": 7,
+						"name": "The Cappy Darrin Story",
+						"air_date": "1959-11-11",
+						"runtime": 50
+					},
+					{
+						"id": 2618893,
+						"episode_number": 8,
+						"name": "The Felizia Kingdom Story",
+						"air_date": "1959-11-18",
+						"runtime": 50
+					},
+					{
+						"id": 2618894,
+						"episode_number": 9,
+						"name": "The Jess MacAbee Story",
+						"air_date": "1959-11-25",
+						"runtime": 51
+					},
+					{
+						"id": 1757587,
+						"episode_number": 10,
+						"name": "The Danny Benedict Story",
+						"air_date": "1959-12-02",
+						"runtime": 51
+					},
+					{
+						"id": 2625434,
+						"episode_number": 11,
+						"name": "The Vittorio Bottecelli Story",
+						"air_date": "1959-12-16",
+						"runtime": 50
+					},
+					{
+						"id": 2625438,
+						"episode_number": 12,
+						"name": "The St. Nicholas Story",
+						"air_date": "1959-12-23",
+						"runtime": 50
+					},
+					{
+						"id": 2625440,
+						"episode_number": 13,
+						"name": "The Ruth Marshall Story",
+						"air_date": "1959-12-30",
+						"runtime": 51
+					},
+					{
+						"id": 2625443,
+						"episode_number": 14,
+						"name": "The Lita Foladaire Story",
+						"air_date": "1960-01-06",
+						"runtime": 51
+					},
+					{
+						"id": 2625448,
+						"episode_number": 15,
+						"name": "The Colonel Harris Story",
+						"air_date": "1960-01-13",
+						"runtime": 51
+					},
+					{
+						"id": 2625451,
+						"episode_number": 16,
+						"name": "The Marie Brandt Story",
+						"air_date": "1960-01-20",
+						"runtime": 50
+					},
+					{
+						"id": 2625454,
+						"episode_number": 17,
+						"name": "The Larry Hanify Story",
+						"air_date": "1960-01-27",
+						"runtime": 51
+					},
+					{
+						"id": 2625457,
+						"episode_number": 18,
+						"name": "The Clayton Tucker Story",
+						"air_date": "1960-02-10",
+						"runtime": 50
+					},
+					{
+						"id": 2625460,
+						"episode_number": 19,
+						"name": "The Benjamin Burns Story",
+						"air_date": "1960-02-17",
+						"runtime": 50
+					},
+					{
+						"id": 2625462,
+						"episode_number": 20,
+						"name": "The Ricky and Laurie Bell Story",
+						"air_date": "1960-02-24",
+						"runtime": 51
+					},
+					{
+						"id": 2625463,
+						"episode_number": 21,
+						"name": "The Tom Tuckett Story",
+						"air_date": "1960-03-02",
+						"runtime": 50
+					},
+					{
+						"id": 2625464,
+						"episode_number": 22,
+						"name": "The Tracy Sadler Story",
+						"air_date": "1960-03-09",
+						"runtime": 50
+					},
+					{
+						"id": 2625468,
+						"episode_number": 23,
+						"name": "The Alexander Portlass Story",
+						"air_date": "1960-03-16",
+						"runtime": 50
+					},
+					{
+						"id": 2625470,
+						"episode_number": 24,
+						"name": "The Christine Elliott Story",
+						"air_date": "1960-03-23",
+						"runtime": 50
+					},
+					{
+						"id": 2625471,
+						"episode_number": 25,
+						"name": "The Joshua Gilliam Story",
+						"air_date": "1960-03-30",
+						"runtime": 51
+					},
+					{
+						"id": 2625472,
+						"episode_number": 26,
+						"name": "The Maggie Hamilton Story",
+						"air_date": "1960-04-06",
+						"runtime": 50
+					},
+					{
+						"id": 2625480,
+						"episode_number": 27,
+						"name": "The Jonas Murdock Story",
+						"air_date": "1960-04-13",
+						"runtime": 50
+					},
+					{
+						"id": 2625486,
+						"episode_number": 28,
+						"name": "The Amos Gibbon Story",
+						"air_date": "1960-04-20",
+						"runtime": 50
+					},
+					{
+						"id": 2623649,
+						"episode_number": 29,
+						"name": "Trial for Murder (1)",
+						"air_date": "1960-04-27",
+						"runtime": 51
+					},
+					{
+						"id": 2623652,
+						"episode_number": 30,
+						"name": "Trial for Murder (2)",
+						"air_date": "1960-05-04",
+						"runtime": 50
+					},
+					{
+						"id": 2625498,
+						"episode_number": 31,
+						"name": "The Countess Baranof Story",
+						"air_date": "1960-05-11",
+						"runtime": 50
+					},
+					{
+						"id": 2625503,
+						"episode_number": 32,
+						"name": "The Dick Jarvis Story",
+						"air_date": "1960-05-18",
+						"runtime": 50
+					},
+					{
+						"id": 2625506,
+						"episode_number": 33,
+						"name": "Dr. Swift Cloud",
+						"air_date": "1960-05-25",
+						"runtime": 50
+					},
+					{
+						"id": 2625509,
+						"episode_number": 34,
+						"name": "The Luke Grant Story",
+						"air_date": "1960-06-01",
+						"runtime": 50
+					},
+					{
+						"id": 2625512,
+						"episode_number": 35,
+						"name": "The Charlene Brenton Story",
+						"air_date": "1960-06-08",
+						"runtime": 50
+					},
+					{
+						"id": 2625516,
+						"episode_number": 36,
+						"name": "The Sam Livingston Story",
+						"air_date": "1960-06-15",
+						"runtime": 50
+					},
+					{
+						"id": 2625520,
+						"episode_number": 37,
+						"name": "The Shadrack Bennington Story",
+						"air_date": "1960-06-22",
+						"runtime": 50
+					}
+				]
+			},
+			"6081/2": {
+				"episodes": [
+					{
+						"id": 1105407,
+						"episode_number": 1,
+						"name": "Around the Horn",
+						"air_date": "1958-10-01",
+						"runtime": 51
+					},
+					{
+						"id": 1742290,
+						"episode_number": 2,
+						"name": "The Juan Ortega Story",
+						"air_date": "1958-10-08",
+						"runtime": 51
+					},
+					{
+						"id": 1742291,
+						"episode_number": 3,
+						"name": "The Jennifer Churchill Story",
+						"air_date": "1958-10-15",
+						"runtime": 50
+					},
+					{
+						"id": 1742292,
+						"episode_number": 4,
+						"name": "The Tobias Jones Story",
+						"air_date": "1958-10-22",
+						"runtime": 51
+					},
+					{
+						"id": 2614954,
+						"episode_number": 5,
+						"name": "The Liam Fitzmorgan Story",
+						"air_date": "1958-10-28",
+						"runtime": 50
+					},
+					{
+						"id": 2614955,
+						"episode_number": 6,
+						"name": "The Doctor Willoughby Story",
+						"air_date": "1958-11-15",
+						"runtime": 51
+					},
+					{
+						"id": 2615262,
+						"episode_number": 7,
+						"name": "The Bije Wilcox Story",
+						"air_date": "1958-11-19",
+						"runtime": 51
+					},
+					{
+						"id": 2615263,
+						"episode_number": 8,
+						"name": "The Millie Davis Story",
+						"air_date": "1958-11-26",
+						"runtime": 51
+					},
+					{
+						"id": 2615264,
+						"episode_number": 9,
+						"name": "The Sakae Ito Story",
+						"air_date": "1958-12-03",
+						"runtime": 51
+					},
+					{
+						"id": 2615265,
+						"episode_number": 10,
+						"name": "The Tent City Story",
+						"air_date": "1958-12-10",
+						"runtime": 51
+					},
+					{
+						"id": 2615266,
+						"episode_number": 11,
+						"name": "The Beauty Jamison Story",
+						"air_date": "1958-12-17",
+						"runtime": 51
+					},
+					{
+						"id": 2615267,
+						"episode_number": 12,
+						"name": "The Mary Ellen Thomas Story",
+						"air_date": "1958-12-24",
+						"runtime": 51
+					},
+					{
+						"id": 2615269,
+						"episode_number": 13,
+						"name": "The Dick Richardson Story",
+						"air_date": "1958-12-31",
+						"runtime": 51
+					},
+					{
+						"id": 2615270,
+						"episode_number": 14,
+						"name": "The Kitty Angel Story",
+						"air_date": "1959-01-07",
+						"runtime": 50
+					},
+					{
+						"id": 2615275,
+						"episode_number": 15,
+						"name": "The Flint McCullough Story",
+						"air_date": "1959-01-14",
+						"runtime": 51
+					},
+					{
+						"id": 2615276,
+						"episode_number": 16,
+						"name": "The Hunter Malloy Story",
+						"air_date": "1959-01-21",
+						"runtime": 51
+					},
+					{
+						"id": 2615277,
+						"episode_number": 17,
+						"name": "The Ben Courtney Story",
+						"air_date": "1959-01-28",
+						"runtime": 51
+					},
+					{
+						"id": 2615278,
+						"episode_number": 18,
+						"name": "The Ella Lindstrom Story",
+						"air_date": "1959-02-04",
+						"runtime": 51
+					},
+					{
+						"id": 2615279,
+						"episode_number": 19,
+						"name": "The Last Man",
+						"air_date": "1959-02-11",
+						"runtime": 50
+					},
+					{
+						"id": 2615281,
+						"episode_number": 20,
+						"name": "The Old Man Charvanaugh Story",
+						"air_date": "1959-02-18",
+						"runtime": 51
+					},
+					{
+						"id": 2615282,
+						"episode_number": 21,
+						"name": "The Annie Griffith Story",
+						"air_date": "1959-02-25",
+						"runtime": 51
+					},
+					{
+						"id": 2615283,
+						"episode_number": 22,
+						"name": "The Jasper Cato Story",
+						"air_date": "1959-03-04",
+						"runtime": 50
+					},
+					{
+						"id": 2615284,
+						"episode_number": 23,
+						"name": "The Vivian Carter Story",
+						"air_date": "1959-03-11",
+						"runtime": 50
+					},
+					{
+						"id": 2615285,
+						"episode_number": 24,
+						"name": "The Conchita Vasquez Story",
+						"air_date": "1959-03-18",
+						"runtime": 50
+					},
+					{
+						"id": 2615286,
+						"episode_number": 25,
+						"name": "The Sister Rita Story",
+						"air_date": "1959-03-25",
+						"runtime": 50
+					},
+					{
+						"id": 2615289,
+						"episode_number": 26,
+						"name": "The Matthew Lowry Story",
+						"air_date": "1959-04-01",
+						"runtime": 51
+					},
+					{
+						"id": 2615293,
+						"episode_number": 27,
+						"name": "The Swift Cloud Story",
+						"air_date": "1959-04-08",
+						"runtime": 51
+					},
+					{
+						"id": 2615294,
+						"episode_number": 28,
+						"name": "The Vincent Eaglewood Story",
+						"air_date": "1959-04-15",
+						"runtime": 51
+					},
+					{
+						"id": 2615295,
+						"episode_number": 29,
+						"name": "The Clara Duncan Story",
+						"air_date": "1959-04-22",
+						"runtime": 50
+					},
+					{
+						"id": 2615296,
+						"episode_number": 30,
+						"name": "The Duke LeMay Story",
+						"air_date": "1959-04-29",
+						"runtime": 50
+					},
+					{
+						"id": 2615300,
+						"episode_number": 31,
+						"name": "The Kate Parker Story",
+						"air_date": "1959-05-06",
+						"runtime": 50
+					},
+					{
+						"id": 2615304,
+						"episode_number": 32,
+						"name": "The Steve Campden Story",
+						"air_date": "1959-05-13",
+						"runtime": 51
+					},
+					{
+						"id": 2615309,
+						"episode_number": 33,
+						"name": "Chuck Wooster, Wagonmaster",
+						"air_date": "1959-05-20",
+						"runtime": 50
+					},
+					{
+						"id": 2615311,
+						"episode_number": 34,
+						"name": "The Jose Maria Moran Story",
+						"air_date": "1959-05-27",
+						"runtime": 50
+					},
+					{
+						"id": 2615312,
+						"episode_number": 35,
+						"name": "The Andrew Hale Story",
+						"air_date": "1959-06-03",
+						"runtime": 50
+					},
+					{
+						"id": 2615313,
+						"episode_number": 36,
+						"name": "The Rodney Lawrence Story",
+						"air_date": "1959-06-10",
+						"runtime": 50
+					},
+					{
+						"id": 2615314,
+						"episode_number": 37,
+						"name": "The Steele Family",
+						"air_date": "1959-06-17",
+						"runtime": 51
+					},
+					{
+						"id": 2615315,
+						"episode_number": 38,
+						"name": "The Jenny Tannen Story",
+						"air_date": "1959-06-24",
+						"runtime": 50
+					}
+				]
+			},
+			"6081/8": {
+				"episodes": [
+					{
+						"id": 1105413,
+						"episode_number": 1,
+						"name": "The Bob Stuart Story",
+						"air_date": "1964-09-20",
+						"runtime": null
+					},
+					{
+						"id": 2632899,
+						"episode_number": 2,
+						"name": "The Hide Hunters",
+						"air_date": "1964-09-27",
+						"runtime": null
+					},
+					{
+						"id": 2632910,
+						"episode_number": 3,
+						"name": "The John Gillman Story",
+						"air_date": "1964-10-04",
+						"runtime": null
+					},
+					{
+						"id": 2632913,
+						"episode_number": 4,
+						"name": "The Race Town Story",
+						"air_date": "1964-10-11",
+						"runtime": null
+					},
+					{
+						"id": 2632917,
+						"episode_number": 5,
+						"name": "The Barbara Lindquist Story",
+						"air_date": "1964-10-18",
+						"runtime": null
+					},
+					{
+						"id": 2632919,
+						"episode_number": 6,
+						"name": "The Brian Conlin Story",
+						"air_date": "1964-10-25",
+						"runtime": null
+					},
+					{
+						"id": 2632924,
+						"episode_number": 7,
+						"name": "The Alice Whitetree Story",
+						"air_date": "1964-11-01",
+						"runtime": null
+					},
+					{
+						"id": 1530166,
+						"episode_number": 8,
+						"name": "Those Who Stay Behind",
+						"air_date": "1964-11-08",
+						"runtime": null
+					},
+					{
+						"id": 2632858,
+						"episode_number": 9,
+						"name": "The Nancy Styles Story",
+						"air_date": "1964-11-22",
+						"runtime": null
+					},
+					{
+						"id": 2632862,
+						"episode_number": 10,
+						"name": "The Richard Bloodgood Story",
+						"air_date": "1964-11-29",
+						"runtime": null
+					},
+					{
+						"id": 2632864,
+						"episode_number": 11,
+						"name": "The Clay Shelby Story",
+						"air_date": "1964-12-06",
+						"runtime": null
+					},
+					{
+						"id": 2632866,
+						"episode_number": 12,
+						"name": "Little Girl Lost",
+						"air_date": "1964-12-13",
+						"runtime": null
+					},
+					{
+						"id": 2632872,
+						"episode_number": 13,
+						"name": "The Hector Heatherton Story",
+						"air_date": "1964-12-20",
+						"runtime": null
+					},
+					{
+						"id": 2632878,
+						"episode_number": 14,
+						"name": "The Echo Pass Story",
+						"air_date": "1965-01-03",
+						"runtime": null
+					},
+					{
+						"id": 2632885,
+						"episode_number": 15,
+						"name": "The Chottsie Gubenheimer Story",
+						"air_date": "1965-01-10",
+						"runtime": null
+					},
+					{
+						"id": 2632889,
+						"episode_number": 16,
+						"name": "The Wanda Snow Story",
+						"air_date": "1965-01-17",
+						"runtime": null
+					},
+					{
+						"id": 2632929,
+						"episode_number": 17,
+						"name": "The Isaiah Quickfox Story",
+						"air_date": "1965-01-31",
+						"runtime": null
+					},
+					{
+						"id": 2632934,
+						"episode_number": 18,
+						"name": "Herman",
+						"air_date": "1965-02-14",
+						"runtime": null
+					},
+					{
+						"id": 2632938,
+						"episode_number": 19,
+						"name": "The Bonnie Brooke Story",
+						"air_date": "1965-02-21",
+						"runtime": null
+					},
+					{
+						"id": 2632941,
+						"episode_number": 20,
+						"name": "The Miss Mary Lee McIntosh Story",
+						"air_date": "1965-02-28",
+						"runtime": null
+					},
+					{
+						"id": 2632944,
+						"episode_number": 21,
+						"name": "The Captain Sam Story",
+						"air_date": "1965-03-21",
+						"runtime": null
+					},
+					{
+						"id": 2632948,
+						"episode_number": 22,
+						"name": "The Betsy Blee Smith Story",
+						"air_date": "1965-03-28",
+						"runtime": null
+					},
+					{
+						"id": 2632952,
+						"episode_number": 23,
+						"name": "The Katy Piper Story",
+						"air_date": "1965-04-11",
+						"runtime": null
+					},
+					{
+						"id": 2632956,
+						"episode_number": 24,
+						"name": "The Indian Girl Story",
+						"air_date": "1965-04-18",
+						"runtime": null
+					},
+					{
+						"id": 2632960,
+						"episode_number": 25,
+						"name": "The Silver Lady",
+						"air_date": "1965-04-25",
+						"runtime": null
+					},
+					{
+						"id": 2632965,
+						"episode_number": 26,
+						"name": "The Jarbo Pierce Story",
+						"air_date": "1965-05-02",
+						"runtime": null
+					}
+				]
+			},
+			"6081/7": {
+				"episodes": [
+					{
+						"id": 1105412,
+						"episode_number": 1,
+						"name": "The Molly Kincaid Story",
+						"air_date": "1963-09-16",
+						"runtime": null
+					},
+					{
+						"id": 1632093,
+						"episode_number": 2,
+						"name": "The Fort Pierce Story",
+						"air_date": "1963-09-23",
+						"runtime": 60
+					},
+					{
+						"id": 1632094,
+						"episode_number": 3,
+						"name": "The Gus Morgan Story",
+						"air_date": "1963-09-30",
+						"runtime": null
+					},
+					{
+						"id": 2632798,
+						"episode_number": 4,
+						"name": "The Widow O'Rourke Story",
+						"air_date": "1963-10-07",
+						"runtime": null
+					},
+					{
+						"id": 2632802,
+						"episode_number": 5,
+						"name": "The Robert Harrison Clarke Story",
+						"air_date": "1963-10-14",
+						"runtime": null
+					},
+					{
+						"id": 2632807,
+						"episode_number": 6,
+						"name": "The Myra Marshall Story",
+						"air_date": "1963-10-21",
+						"runtime": null
+					},
+					{
+						"id": 2632812,
+						"episode_number": 7,
+						"name": "The Sam Spicer Story",
+						"air_date": "1963-10-28",
+						"runtime": null
+					},
+					{
+						"id": 2632819,
+						"episode_number": 8,
+						"name": "The Sam Pulaski Story",
+						"air_date": "1963-11-04",
+						"runtime": null
+					},
+					{
+						"id": 2632825,
+						"episode_number": 9,
+						"name": "The Eli Bancroft Story",
+						"air_date": "1963-11-11",
+						"runtime": null
+					},
+					{
+						"id": 2632829,
+						"episode_number": 10,
+						"name": "The Kitty Pryer Story",
+						"air_date": "1963-11-18",
+						"runtime": 60
+					},
+					{
+						"id": 2632831,
+						"episode_number": 11,
+						"name": "The Sandra Cummings Story",
+						"air_date": "1963-12-02",
+						"runtime": null
+					},
+					{
+						"id": 2632836,
+						"episode_number": 12,
+						"name": "The Bleeker Story",
+						"air_date": "1963-12-09",
+						"runtime": null
+					},
+					{
+						"id": 2632839,
+						"episode_number": 13,
+						"name": "The Story of Cain",
+						"air_date": "1963-12-16",
+						"runtime": null
+					},
+					{
+						"id": 2632844,
+						"episode_number": 14,
+						"name": "The Cassie Vance Story",
+						"air_date": "1963-12-23",
+						"runtime": 60
+					},
+					{
+						"id": 2632847,
+						"episode_number": 15,
+						"name": "The Fenton Canaby Story",
+						"air_date": "1963-12-30",
+						"runtime": null
+					},
+					{
+						"id": 2639051,
+						"episode_number": 16,
+						"name": "The Michael Malone Story",
+						"air_date": "1964-01-06",
+						"runtime": null
+					},
+					{
+						"id": 2639052,
+						"episode_number": 17,
+						"name": "The Jed Whitmore Story",
+						"air_date": "1964-01-13",
+						"runtime": null
+					},
+					{
+						"id": 2639053,
+						"episode_number": 18,
+						"name": "The Geneva Balfour Story",
+						"air_date": "1964-01-20",
+						"runtime": null
+					},
+					{
+						"id": 2639054,
+						"episode_number": 19,
+						"name": "The Kate Crawley Story",
+						"air_date": "1964-01-27",
+						"runtime": null
+					},
+					{
+						"id": 2639055,
+						"episode_number": 20,
+						"name": "The Grover Allen Story",
+						"air_date": "1964-02-03",
+						"runtime": null
+					},
+					{
+						"id": 2639056,
+						"episode_number": 21,
+						"name": "The Andrew Elliott Story",
+						"air_date": "1964-02-10",
+						"runtime": null
+					},
+					{
+						"id": 2639057,
+						"episode_number": 22,
+						"name": "The Melanie Craig Story",
+						"air_date": "1964-02-17",
+						"runtime": null
+					},
+					{
+						"id": 2639058,
+						"episode_number": 23,
+						"name": "The Pearlie Garnet Story",
+						"air_date": "1964-02-24",
+						"runtime": null
+					},
+					{
+						"id": 2639059,
+						"episode_number": 24,
+						"name": "The Trace McCloud Story",
+						"air_date": "1964-03-02",
+						"runtime": null
+					},
+					{
+						"id": 2639060,
+						"episode_number": 25,
+						"name": "The Duncan McIvor Story",
+						"air_date": "1964-03-09",
+						"runtime": 60
+					},
+					{
+						"id": 2639061,
+						"episode_number": 26,
+						"name": "The Ben Engel Story",
+						"air_date": "1964-03-16",
+						"runtime": 60
+					},
+					{
+						"id": 2639062,
+						"episode_number": 27,
+						"name": "The Whipping",
+						"air_date": "1964-03-23",
+						"runtime": 60
+					},
+					{
+						"id": 2639063,
+						"episode_number": 28,
+						"name": "The Santiago Quesada Story",
+						"air_date": "1964-03-30",
+						"runtime": 60
+					},
+					{
+						"id": 2639064,
+						"episode_number": 29,
+						"name": "The Stark Bluff Story",
+						"air_date": "1964-04-06",
+						"runtime": null
+					},
+					{
+						"id": 2639065,
+						"episode_number": 30,
+						"name": "The Link Cheney Story",
+						"air_date": "1964-04-13",
+						"runtime": 60
+					},
+					{
+						"id": 2639066,
+						"episode_number": 31,
+						"name": "The Zebedee Titus Story",
+						"air_date": "1964-04-20",
+						"runtime": 60
+					},
+					{
+						"id": 2639067,
+						"episode_number": 32,
+						"name": "Last Circle Up",
+						"air_date": "1964-04-27",
+						"runtime": 60
+					}
+				]
+			},
+			"6081/4": {
+				"episodes": [
+					{
+						"id": 1105409,
+						"episode_number": 1,
+						"name": "Wagons Ho!",
+						"air_date": "1960-09-28",
+						"runtime": null
+					},
+					{
+						"id": 2625529,
+						"episode_number": 2,
+						"name": "The Horace Best Story",
+						"air_date": "1960-10-05",
+						"runtime": null
+					},
+					{
+						"id": 2625530,
+						"episode_number": 3,
+						"name": "The Albert Farnsworth Story",
+						"air_date": "1960-10-12",
+						"runtime": null
+					},
+					{
+						"id": 2625531,
+						"episode_number": 4,
+						"name": "The Allison Justis Story",
+						"air_date": "1960-10-19",
+						"runtime": 60
+					},
+					{
+						"id": 2625532,
+						"episode_number": 5,
+						"name": "The Jose Morales Story",
+						"air_date": "1960-10-26",
+						"runtime": null
+					},
+					{
+						"id": 2625533,
+						"episode_number": 6,
+						"name": "The Princess of a Lost Tribe",
+						"air_date": "1960-11-02",
+						"runtime": null
+					},
+					{
+						"id": 2625534,
+						"episode_number": 7,
+						"name": "The Cathy Eckhart Story",
+						"air_date": "1960-11-09",
+						"runtime": 60
+					},
+					{
+						"id": 2625535,
+						"episode_number": 8,
+						"name": "The Bleymier Story",
+						"air_date": "1960-11-16",
+						"runtime": null
+					},
+					{
+						"id": 2625536,
+						"episode_number": 9,
+						"name": "The Colter Craven Story",
+						"air_date": "1960-11-23",
+						"runtime": null
+					},
+					{
+						"id": 2625538,
+						"episode_number": 10,
+						"name": "The Jane Hawkins Story",
+						"air_date": "1960-11-30",
+						"runtime": 60
+					},
+					{
+						"id": 2625539,
+						"episode_number": 11,
+						"name": "The Candy O'Hara Story",
+						"air_date": "1960-12-07",
+						"runtime": null
+					},
+					{
+						"id": 2625540,
+						"episode_number": 12,
+						"name": "The River Crossing",
+						"air_date": "1960-12-14",
+						"runtime": 60
+					},
+					{
+						"id": 2625541,
+						"episode_number": 13,
+						"name": "The Roger Bigelow Story",
+						"air_date": "1960-12-21",
+						"runtime": 60
+					},
+					{
+						"id": 2625542,
+						"episode_number": 14,
+						"name": "The Jeremy Dow Story",
+						"air_date": "1960-12-28",
+						"runtime": 60
+					},
+					{
+						"id": 2625543,
+						"episode_number": 15,
+						"name": "The Earl Packer Story",
+						"air_date": "1961-01-04",
+						"runtime": 60
+					},
+					{
+						"id": 2632632,
+						"episode_number": 16,
+						"name": "The Patience Miller Story",
+						"air_date": "1961-01-11",
+						"runtime": 60
+					},
+					{
+						"id": 2632635,
+						"episode_number": 17,
+						"name": "The Sam Elder Story",
+						"air_date": "1961-01-18",
+						"runtime": 60
+					},
+					{
+						"id": 2632638,
+						"episode_number": 18,
+						"name": "The Weight of Command",
+						"air_date": "1961-01-25",
+						"runtime": 60
+					},
+					{
+						"id": 2632643,
+						"episode_number": 19,
+						"name": "The Prarie Story",
+						"air_date": "1961-02-01",
+						"runtime": null
+					},
+					{
+						"id": 2632650,
+						"episode_number": 20,
+						"name": "Path of the Serpent",
+						"air_date": "1961-02-08",
+						"runtime": null
+					},
+					{
+						"id": 2632657,
+						"episode_number": 21,
+						"name": "The Odyssey of Flint McCullough",
+						"air_date": "1961-02-15",
+						"runtime": null
+					},
+					{
+						"id": 2632664,
+						"episode_number": 22,
+						"name": "The Beth Pearson Story",
+						"air_date": "1961-02-22",
+						"runtime": 60
+					},
+					{
+						"id": 2632669,
+						"episode_number": 23,
+						"name": "The Jed Polke Story",
+						"air_date": "1961-03-01",
+						"runtime": null
+					},
+					{
+						"id": 2632676,
+						"episode_number": 24,
+						"name": "The Nancy Palmer Story",
+						"air_date": "1961-03-08",
+						"runtime": 60
+					},
+					{
+						"id": 2632689,
+						"episode_number": 25,
+						"name": "The Christopher Hale Story",
+						"air_date": "1961-03-15",
+						"runtime": null
+					},
+					{
+						"id": 2632692,
+						"episode_number": 26,
+						"name": "The Tiburcio Mendez Story",
+						"air_date": "1961-03-22",
+						"runtime": null
+					},
+					{
+						"id": 2632699,
+						"episode_number": 27,
+						"name": "The Nellie Jefferson Story",
+						"air_date": "1961-04-05",
+						"runtime": null
+					},
+					{
+						"id": 2632705,
+						"episode_number": 28,
+						"name": "The Saul Bevins Story",
+						"air_date": "1961-04-12",
+						"runtime": null
+					},
+					{
+						"id": 2632710,
+						"episode_number": 29,
+						"name": "The Joe Muharich Story",
+						"air_date": "1961-04-19",
+						"runtime": null
+					},
+					{
+						"id": 2632715,
+						"episode_number": 30,
+						"name": "The Duke Shannon Story",
+						"air_date": "1961-04-26",
+						"runtime": null
+					},
+					{
+						"id": 2632719,
+						"episode_number": 31,
+						"name": "The Will Santee Story",
+						"air_date": "1961-05-03",
+						"runtime": null
+					},
+					{
+						"id": 2632722,
+						"episode_number": 32,
+						"name": "The Jim Bridger Story",
+						"air_date": "1961-05-10",
+						"runtime": null
+					},
+					{
+						"id": 2632725,
+						"episode_number": 33,
+						"name": "The Eleanor Culhane Story",
+						"air_date": "1961-05-17",
+						"runtime": null
+					},
+					{
+						"id": 2632728,
+						"episode_number": 34,
+						"name": "The Chalice",
+						"air_date": "1961-05-24",
+						"runtime": null
+					},
+					{
+						"id": 2632731,
+						"episode_number": 35,
+						"name": "The Janet Hale Story",
+						"air_date": "1961-05-31",
+						"runtime": 60
+					},
+					{
+						"id": 2632733,
+						"episode_number": 36,
+						"name": "Wagon to Fort Anderson",
+						"air_date": "1961-06-07",
+						"runtime": null
+					},
+					{
+						"id": 2632737,
+						"episode_number": 37,
+						"name": "The Ah Chong Story",
+						"air_date": "1961-06-14",
+						"runtime": null
+					},
+					{
+						"id": 2632741,
+						"episode_number": 38,
+						"name": "The Don Alvarado Story",
+						"air_date": "1961-06-21",
+						"runtime": null
+					}
+				]
+			},
+			"6081/5": {
+				"episodes": [
+					{
+						"id": 1105410,
+						"episode_number": 1,
+						"name": "The Captain Dan Brady Story",
+						"air_date": "1961-09-27",
+						"runtime": null
+					},
+					{
+						"id": 2632748,
+						"episode_number": 2,
+						"name": "The Kitty Albright Story",
+						"air_date": "1961-10-04",
+						"runtime": null
+					},
+					{
+						"id": 2632752,
+						"episode_number": 3,
+						"name": "The Maud Frazer Story",
+						"air_date": "1961-10-11",
+						"runtime": null
+					},
+					{
+						"id": 2632756,
+						"episode_number": 4,
+						"name": "The Selena Hartnell Story",
+						"air_date": "1961-10-18",
+						"runtime": null
+					},
+					{
+						"id": 2632758,
+						"episode_number": 5,
+						"name": "The Clementine Jones Story",
+						"air_date": "1961-10-25",
+						"runtime": null
+					},
+					{
+						"id": 2632762,
+						"episode_number": 6,
+						"name": "The Jenna Douglas Story",
+						"air_date": "1961-11-01",
+						"runtime": null
+					},
+					{
+						"id": 2632764,
+						"episode_number": 7,
+						"name": "The Artie Matthewson Story",
+						"air_date": "1961-11-08",
+						"runtime": null
+					},
+					{
+						"id": 2632768,
+						"episode_number": 8,
+						"name": "The Mark Miner Story",
+						"air_date": "1961-11-15",
+						"runtime": null
+					},
+					{
+						"id": 2632773,
+						"episode_number": 9,
+						"name": "The Bruce Saybrook Story",
+						"air_date": "1961-11-22",
+						"runtime": null
+					},
+					{
+						"id": 2632777,
+						"episode_number": 10,
+						"name": "The Lizabeth Ann Calhoun Story",
+						"air_date": "1961-12-06",
+						"runtime": null
+					},
+					{
+						"id": 2635305,
+						"episode_number": 11,
+						"name": "The Traitor",
+						"air_date": "1961-12-13",
+						"runtime": null
+					},
+					{
+						"id": 2635306,
+						"episode_number": 12,
+						"name": "The Bettina May Story",
+						"air_date": "1961-12-20",
+						"runtime": null
+					},
+					{
+						"id": 2635307,
+						"episode_number": 13,
+						"name": "Clyde",
+						"air_date": "1961-12-27",
+						"runtime": null
+					},
+					{
+						"id": 2635308,
+						"episode_number": 14,
+						"name": "The Martin Onyx Story",
+						"air_date": "1962-01-03",
+						"runtime": null
+					},
+					{
+						"id": 2635309,
+						"episode_number": 15,
+						"name": "The Dick Pederson Story",
+						"air_date": "1962-01-10",
+						"runtime": null
+					},
+					{
+						"id": 2635310,
+						"episode_number": 16,
+						"name": "The Hobie Redman Story",
+						"air_date": "1962-01-17",
+						"runtime": null
+					},
+					{
+						"id": 2635311,
+						"episode_number": 17,
+						"name": "The Malachi Hobart Story",
+						"air_date": "1962-01-24",
+						"runtime": null
+					},
+					{
+						"id": 2635312,
+						"episode_number": 18,
+						"name": "The Dr. Denker Story",
+						"air_date": "1962-01-31",
+						"runtime": null
+					},
+					{
+						"id": 2635313,
+						"episode_number": 19,
+						"name": "The Lonnie Fallon Story",
+						"air_date": "1962-02-07",
+						"runtime": null
+					},
+					{
+						"id": 2635314,
+						"episode_number": 20,
+						"name": "The Jeff Hartfield Story",
+						"air_date": "1962-02-14",
+						"runtime": null
+					},
+					{
+						"id": 2635315,
+						"episode_number": 21,
+						"name": "The Daniel Clay Story",
+						"air_date": "1962-02-21",
+						"runtime": null
+					},
+					{
+						"id": 2635316,
+						"episode_number": 22,
+						"name": "The Lieutenant Burton Story",
+						"air_date": "1962-02-28",
+						"runtime": null
+					},
+					{
+						"id": 2635317,
+						"episode_number": 23,
+						"name": "The Charley Shutup Story",
+						"air_date": "1962-03-07",
+						"runtime": null
+					},
+					{
+						"id": 2635318,
+						"episode_number": 24,
+						"name": "The Amos Billings Story",
+						"air_date": "1962-03-14",
+						"runtime": null
+					},
+					{
+						"id": 2635319,
+						"episode_number": 25,
+						"name": "The Baylor Crowfoot Story",
+						"air_date": "1962-03-21",
+						"runtime": null
+					},
+					{
+						"id": 2635320,
+						"episode_number": 26,
+						"name": "The George B. Hanrahan Story",
+						"air_date": "1962-03-28",
+						"runtime": null
+					},
+					{
+						"id": 2635321,
+						"episode_number": 27,
+						"name": "The Swamp Devil",
+						"air_date": "1962-04-04",
+						"runtime": 60
+					},
+					{
+						"id": 2635322,
+						"episode_number": 28,
+						"name": "The Cole Crawford Story",
+						"air_date": "1962-04-11",
+						"runtime": null
+					},
+					{
+						"id": 2635323,
+						"episode_number": 29,
+						"name": "The Levi Hale Story",
+						"air_date": "1962-04-18",
+						"runtime": null
+					},
+					{
+						"id": 2635324,
+						"episode_number": 30,
+						"name": "The Terry Morrell Story",
+						"air_date": "1962-04-25",
+						"runtime": null
+					},
+					{
+						"id": 2635325,
+						"episode_number": 31,
+						"name": "The Jud Steele Story",
+						"air_date": "1962-05-02",
+						"runtime": null
+					},
+					{
+						"id": 2635326,
+						"episode_number": 32,
+						"name": "The Mary Beckett Story",
+						"air_date": "1962-05-09",
+						"runtime": null
+					},
+					{
+						"id": 2635327,
+						"episode_number": 33,
+						"name": "The Nancy Davis Story",
+						"air_date": "1962-05-16",
+						"runtime": null
+					},
+					{
+						"id": 2635328,
+						"episode_number": 34,
+						"name": "The Frank Carter Story",
+						"air_date": "1962-05-23",
+						"runtime": null
+					},
+					{
+						"id": 2635329,
+						"episode_number": 35,
+						"name": "The John Turnbull Story",
+						"air_date": "1962-05-30",
+						"runtime": null
+					},
+					{
+						"id": 2635330,
+						"episode_number": 36,
+						"name": "The Hiram Winthrop Story",
+						"air_date": "1962-06-06",
+						"runtime": null
+					},
+					{
+						"id": 2635331,
+						"episode_number": 37,
+						"name": "The Heather Mahoney Story",
+						"air_date": "1962-06-13",
+						"runtime": null
+					}
+				]
+			}
+		}
+	},
+	"placed": [
+		["01 - The Stage Coach Story.avi", "S3E1"],
+		["02 - The Greenhorn Story.avi", "S3E2"],
+		["03 - The C. L. Harding Story.avi", "S3E3"],
+		["04 - The Estaban Zamora Story.avi", "S3E4"],
+		["05 - The Elizabeth McQueeny Story.avi", "S3E5"],
+		["06 - The Martha Barham Story.avi", "S3E6"],
+		["07 - The Cappy Darrin Story.avi", "S3E7"],
+		["08 - The Felizia Kingdom.avi", "S3E8"],
+		["09 - The Jess MacAbbee Story.avi", "S3E9"],
+		["10 - The Danny Benedick Story.avi", "S3E10"],
+		["11 - The Vittorio Bottecelli Story.avi", "S3E11"],
+		["12 - The St. Nicholas Story.avi", "S3E12"],
+		["13 - The Ruth Marshal Story.avi", "S3E13"],
+		["14 - The Lita Foladaire Story.avi", "S3E14"],
+		["15 - The Colonel Harris Story.avi", "S3E15"],
+		["16 - The Marie Brant Story.avi", "S3E16"],
+		["17 - The Larry Hanify Story.avi", "S3E17"],
+		["18 - The Clayton Tucker Story.avi", "S3E18"],
+		["19 - The Benjamin Burns Story.avi", "S3E19"],
+		["20 - The Ricky And Laura Bell Story.avi", "S3E20"],
+		["21 - The Tom Tuckett Story.avi", "S3E21"],
+		["22 - The Tracy Sadler Story.avi", "S3E22"],
+		["23 - The Alexander Portlass Story.avi", "S3E23"],
+		["24 - The Amos Gibbon Story.avi", "S3E28"],
+		["25 - The Joshua Gilliam Story.avi", "S3E25"],
+		["26 - The Maggie Hamilton Story.avi", "S3E26"],
+		["27 - The Jonas Murdock Story.avi", "S3E27"],
+		["28 - The Amos Gibbon Story.avi", "S3E28"],
+		["29 - Trial For Murder pt. 1.avi", "S3E29"],
+		["30 - Trial For Murder pt. 2.avi", "S3E30"],
+		["31 - The Countess Baranof Story.avi", "S3E31"],
+		["32 - The Dick Jarvis Story.avi", "S3E32"],
+		["33 - The Dr. Swift Cloud Story.avi", "S3E33"],
+		["34 - The Luke Grant Story.avi", "S3E34"],
+		["35 - The Charlene Brenton Story.avi", "S3E35"],
+		["36 - The Sam Livingston Story.avi", "S3E36"],
+		["37 - The Shad Bennington Story.avi", "S3E37"]
+	],
+	"request": {
+		"name": "Wagon Train - Season 3 complete - cOOt",
+		"hash": null,
+		"imdbId": "tt0050073",
+		"files": [
+			{
+				"path": "01 - The Stage Coach Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "02 - The Greenhorn Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "03 - The C. L. Harding Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "04 - The Estaban Zamora Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "05 - The Elizabeth McQueeny Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "06 - The Martha Barham Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "07 - The Cappy Darrin Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "08 - The Felizia Kingdom.avi",
+				"folder": ""
+			},
+			{
+				"path": "09 - The Jess MacAbbee Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "10 - The Danny Benedick Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "11 - The Vittorio Bottecelli Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "12 - The St. Nicholas Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "13 - The Ruth Marshal Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "14 - The Lita Foladaire Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "15 - The Colonel Harris Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "16 - The Marie Brant Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "17 - The Larry Hanify Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "18 - The Clayton Tucker Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "19 - The Benjamin Burns Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "20 - The Ricky And Laura Bell Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "21 - The Tom Tuckett Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "22 - The Tracy Sadler Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "23 - The Alexander Portlass Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "24 - The Amos Gibbon Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "25 - The Joshua Gilliam Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "26 - The Maggie Hamilton Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "27 - The Jonas Murdock Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "28 - The Amos Gibbon Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "29 - Trial For Murder pt. 1.avi",
+				"folder": ""
+			},
+			{
+				"path": "30 - Trial For Murder pt. 2.avi",
+				"folder": ""
+			},
+			{
+				"path": "31 - The Countess Baranof Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "32 - The Dick Jarvis Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "33 - The Dr. Swift Cloud Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "34 - The Luke Grant Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "35 - The Charlene Brenton Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "36 - The Sam Livingston Story.avi",
+				"folder": ""
+			},
+			{
+				"path": "37 - The Shad Bennington Story.avi",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "`Wagon Train - Season 3 complete - cOOt` from production's PlacementMiss record, 2026-12-04: the release's name and its 37 videos as DMM's AvailableFile list holds them for its hash (Real-Debrid's layout, every file at the top), tt0050073, `parts` and `shows`; the hash left out. TMDB's find, show 6081 and the seasons placement read, from TMDB's own API the same day, cut to the fields placement reads. Live DMM left 35 files unplaced: `complete` read as a name of several seasons, so `01 - The Stage Coach Story` had none; `placed` is each file's season and episode."
+}
