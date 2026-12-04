@@ -64,6 +64,7 @@ import fun1025 from '@/test/fixtures/placement/rex-fun-2026-10-25.json';
 import fun1101 from '@/test/fixtures/placement/rex-fun-2026-11-01.json';
 import runTogether from '@/test/fixtures/placement/run-together-segments.json';
 import runningBeforeTitle from '@/test/fixtures/placement/running-number-before-title.json';
+import sBeforeNxm from '@/test/fixtures/placement/s-before-nxm.json';
 import saga from '@/test/fixtures/placement/saga-titles.json';
 import seasonOvas from '@/test/fixtures/placement/season-ovas.json';
 import seasonSubtitles from '@/test/fixtures/placement/season-subtitles.json';
@@ -705,6 +706,27 @@ describe('segment titles holding marks of their own (El Tigre on zurg on fun, 20
 			recordedSources(segmentMarks.answers)
 		);
 		expect(releases[0].files[0].episodeEnd).toBeNull();
+	});
+});
+
+describe('a file numbered `s01x01` (Spider-Man and His Amazing Friends, 2026-12-04)', () => {
+	it('reads it as season 1 episode 1', async () => {
+		const { releases } = await place(
+			[sBeforeNxm.request as PlaceRequest],
+			Infinity,
+			recordedSources(sBeforeNxm.answers)
+		);
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null ? null : `S${f.season}E${f.episode}`,
+		]);
+		expect(at).toEqual(sBeforeNxm.placed);
+		const on = (part: string) => at.find(([path]) => path!.includes(part))![1];
+		// TMDB's S1E1 "Triumph of the Green Goblin", S3E1 "Spider-Man Unmasked!"
+		expect(on('s01x01')).toBe('S1E1');
+		expect(on('s03x01')).toBe('S3E1');
+		// S1E6 "7 Little Superheroes", once S1E7 by the number its title starts with
+		expect(on('s01x06')).toBe('S1E6');
 	});
 });
 

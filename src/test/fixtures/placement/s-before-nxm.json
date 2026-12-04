@@ -1,0 +1,370 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0083481": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt0083481": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 1269
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"1269": {
+				"id": 1269,
+				"name": "Spider-Man and His Amazing Friends",
+				"original_name": "Spider-Man and His Amazing Friends",
+				"external_ids": {
+					"imdb_id": "tt0083481",
+					"tvdb_id": 71880
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "1981-09-12"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 3,
+						"air_date": "1982-09-18"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 8,
+						"air_date": "1983-09-17"
+					}
+				]
+			}
+		},
+		"season": {
+			"1269/1": {
+				"episodes": [
+					{
+						"id": 1037356,
+						"episode_number": 1,
+						"name": "Triumph of the Green Goblin",
+						"air_date": "1981-09-12",
+						"runtime": 24
+					},
+					{
+						"id": 1186115,
+						"episode_number": 2,
+						"name": "The Crime of All Centuries",
+						"air_date": "1981-09-19",
+						"runtime": 26
+					},
+					{
+						"id": 1186116,
+						"episode_number": 3,
+						"name": "The Fantastic Mr. Frump!",
+						"air_date": "1981-09-26",
+						"runtime": 26
+					},
+					{
+						"id": 1186117,
+						"episode_number": 4,
+						"name": "Sunfire",
+						"air_date": "1981-10-03",
+						"runtime": null
+					},
+					{
+						"id": 1186118,
+						"episode_number": 5,
+						"name": "Swarm",
+						"air_date": "1981-10-10",
+						"runtime": 26
+					},
+					{
+						"id": 1186119,
+						"episode_number": 6,
+						"name": "7 Little Superheroes",
+						"air_date": "1981-10-17",
+						"runtime": 26
+					},
+					{
+						"id": 1186120,
+						"episode_number": 7,
+						"name": "Video-Man",
+						"air_date": "1981-10-24",
+						"runtime": 26
+					},
+					{
+						"id": 1186121,
+						"episode_number": 8,
+						"name": "The Prison Plot",
+						"air_date": "1981-10-31",
+						"runtime": 26
+					},
+					{
+						"id": 1186122,
+						"episode_number": 9,
+						"name": "Spidey Goes Hollywood",
+						"air_date": "1981-11-07",
+						"runtime": 26
+					},
+					{
+						"id": 1186123,
+						"episode_number": 10,
+						"name": "The Vengeance of Loki!",
+						"air_date": "1981-11-14",
+						"runtime": 26
+					},
+					{
+						"id": 1186124,
+						"episode_number": 11,
+						"name": "Knights and Demons",
+						"air_date": "1981-11-21",
+						"runtime": 26
+					},
+					{
+						"id": 1186125,
+						"episode_number": 12,
+						"name": "Pawns of the Kingpin",
+						"air_date": "1981-11-28",
+						"runtime": 26
+					},
+					{
+						"id": 1186126,
+						"episode_number": 13,
+						"name": "The Quest of the Red Skull",
+						"air_date": "1981-12-05",
+						"runtime": null
+					}
+				]
+			},
+			"1269/2": {
+				"episodes": [
+					{
+						"id": 1186127,
+						"episode_number": 1,
+						"name": "The Origin of the Iceman",
+						"air_date": "1982-09-18",
+						"runtime": 24
+					},
+					{
+						"id": 1186129,
+						"episode_number": 2,
+						"name": "A Fire-Star is Born",
+						"air_date": "1982-09-25",
+						"runtime": 24
+					},
+					{
+						"id": 1186128,
+						"episode_number": 3,
+						"name": "Along Came Spidey",
+						"air_date": "1982-10-02",
+						"runtime": 24
+					}
+				]
+			},
+			"1269/3": {
+				"episodes": [
+					{
+						"id": 1289308,
+						"episode_number": 1,
+						"name": "Spider-Man Unmasked!",
+						"air_date": "1983-09-17",
+						"runtime": 24
+					},
+					{
+						"id": 1289309,
+						"episode_number": 2,
+						"name": "The Bride of Dracula!",
+						"air_date": "1983-09-24",
+						"runtime": 24
+					},
+					{
+						"id": 1289310,
+						"episode_number": 3,
+						"name": "The Education of a Superhero",
+						"air_date": "1983-10-01",
+						"runtime": 24
+					},
+					{
+						"id": 1289311,
+						"episode_number": 4,
+						"name": "Attack of the Arachnoid",
+						"air_date": "1983-10-08",
+						"runtime": 24
+					},
+					{
+						"id": 1289312,
+						"episode_number": 5,
+						"name": "The Origin of the Spider-Friends",
+						"air_date": "1983-10-15",
+						"runtime": 24
+					},
+					{
+						"id": 1289313,
+						"episode_number": 6,
+						"name": "Spidey Meets the Girl from Tomorrow",
+						"air_date": "1983-10-22",
+						"runtime": 24
+					},
+					{
+						"id": 1289315,
+						"episode_number": 7,
+						"name": "The X-Men Adventure",
+						"air_date": "1983-10-29",
+						"runtime": 24
+					},
+					{
+						"id": 1289316,
+						"episode_number": 8,
+						"name": "Mission: Save the Guardstar",
+						"air_date": "1983-11-05",
+						"runtime": 24
+					}
+				]
+			}
+		}
+	},
+	"placed": [
+		[
+			"Spider-Man and His Amazing Friends - s01x01 - The Triumph Of The Green Goblin.mkv",
+			"S1E1"
+		],
+		["Spider-Man and His Amazing Friends - s01x02 - The Crime of All Centuries.mkv", "S1E2"],
+		["Spider-Man and His Amazing Friends - s01x03 - The Fantastic Mr. Frump!.mkv", "S1E3"],
+		["Spider-Man and His Amazing Friends - s01x04 - Sunfire.mkv", "S1E4"],
+		["Spider-Man and His Amazing Friends - s01x05 - Swarm.mkv", "S1E5"],
+		["Spider-Man and His Amazing Friends - s01x06 - 7 Little Superheroes.mkv", "S1E6"],
+		["Spider-Man and His Amazing Friends - s01x07 - Video-Man.mkv", "S1E7"],
+		["Spider-Man and His Amazing Friends - s01x08 - The Prison Plot.mkv", "S1E8"],
+		["Spider-Man and His Amazing Friends - s01x09 - Spidey Goes Hollywood.mkv", "S1E9"],
+		["Spider-Man and His Amazing Friends - s01x10 - The Vengeance of Loki.mkv", "S1E10"],
+		["Spider-Man and His Amazing Friends - s01x11 - Knights and Demons.mkv", "S1E11"],
+		["Spider-Man and His Amazing Friends - s01x12 - Pawns of the Kingpin.mkv", "S1E12"],
+		["Spider-Man and His Amazing Friends - s01x13 - The Quest of the Red Skull.mkv", "S1E13"],
+		["Spider-Man and His Amazing Friends - s02x01 - The Origin of the Iceman.mkv", "S2E1"],
+		["Spider-Man and His Amazing Friends - s02x02 - A Fire-Star is Born.mkv", "S2E2"],
+		["Spider-Man and His Amazing Friends - s02x03 - Along Came Spidey.mkv", "S2E3"],
+		["Spider-Man and His Amazing Friends - s03x01 - Spider-Man Unmasked!.mkv", "S3E1"],
+		["Spider-Man and His Amazing Friends - s03x02 - The Bride of Dracula!.mkv", "S3E2"],
+		["Spider-Man and His Amazing Friends - s03x03 - The Education of a Superhero.mkv", "S3E3"],
+		["Spider-Man and His Amazing Friends - s03x04 - Attack of the Arachnoid.mkv", "S3E4"],
+		[
+			"Spider-Man and His Amazing Friends - s03x05 - The Origin of the Spider-Friends.mkv",
+			"S3E5"
+		],
+		[
+			"Spider-Man and His Amazing Friends - s03x06 - Spidey Meets the Girl from Tomorrow.mkv",
+			"S3E6"
+		],
+		["Spider-Man and His Amazing Friends - s03x07  - The X-Men Adventure.mkv", "S3E7"],
+		["Spider-Man and His Amazing Friends - s03x08 - Mission Save the Guardstar.mkv", "S3E8"]
+	],
+	"request": {
+		"name": "Человек-паук и его удивительные друзья  Spider-Man and His Amazing Friends [S01-03] (1981-1983) WEB-DL | P, L1",
+		"hash": null,
+		"imdbId": "tt0083481",
+		"files": [
+			{
+				"path": "Spider-Man and His Amazing Friends - s01x01 - The Triumph Of The Green Goblin.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s01x02 - The Crime of All Centuries.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s01x03 - The Fantastic Mr. Frump!.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s01x04 - Sunfire.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s01x05 - Swarm.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s01x06 - 7 Little Superheroes.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s01x07 - Video-Man.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s01x08 - The Prison Plot.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s01x09 - Spidey Goes Hollywood.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s01x10 - The Vengeance of Loki.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s01x11 - Knights and Demons.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s01x12 - Pawns of the Kingpin.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s01x13 - The Quest of the Red Skull.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s02x01 - The Origin of the Iceman.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s02x02 - A Fire-Star is Born.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s02x03 - Along Came Spidey.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s03x01 - Spider-Man Unmasked!.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s03x02 - The Bride of Dracula!.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s03x03 - The Education of a Superhero.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s03x04 - Attack of the Arachnoid.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s03x05 - The Origin of the Spider-Friends.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s03x06 - Spidey Meets the Girl from Tomorrow.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s03x07  - The X-Men Adventure.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Spider-Man and His Amazing Friends - s03x08 - Mission Save the Guardstar.mkv",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "`Человек-паук и его удивительные друзья  Spider-Man and His Amazing Friends [S01-03] (1981-1983) WEB-DL | P, L1` from production's PlacementMiss record, 2026-12-04: the release's name and its 24 videos as DMM's AvailableFile list holds them for its hash (Real-Debrid's layout), tt0083481, `parts` and `shows`; the hash left out. TMDB's find, show 1269 and the seasons placement read, from TMDB's own API the same day, cut to the fields placement reads. Live DMM left 23 files unplaced and put `s01x06 - 7 Little Superheroes` on S1E7: `s01x01` was read as no episode; `placed` is each file's season and episode."
+}

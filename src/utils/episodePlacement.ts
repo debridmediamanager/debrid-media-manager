@@ -294,6 +294,8 @@ const SPECIAL_ZERO = /(?:^|[^a-z0-9])s\d{1,2}[\s._-]*e0{1,3}(?![0-9])/i;
 const MEDIA_EXTENSION =
 	/\.(?:mkv|mp4|m4v|avi|mov|wmv|ts|m2ts|mts|mpg|mpeg|webm|flv|vob|iso|divx|ogm|3gp|rmvb|asf|srt|ass|ssa|sub|idx)$/i;
 const RESOLUTIONS = new Set([480, 576, 720, 1080, 2160]);
+// `Spider-Man and His Amazing Friends - s01x01 - …`: `3x04` with an `s` before it.
+const S_NXM = /(?<![a-z\d])s(?=\d{1,2}x\d)/gi;
 const NXM_TOKEN = /(?<![a-z\d])\d{1,2}x\d{1,3}(?![a-z\d])/gi;
 
 // A daily show's air date: `WWE.RAW.2026.10.05`, `RAW 2026.09.14 1080`, `Saturday Night Live 2018 12.04`.
@@ -329,8 +331,8 @@ const fold = (text: string) => text.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase()
 function sceneNumbers(name: string): FileNumbers | null {
 	const year = YEAR_EPISODE.exec(name);
 	if (year) return { season: Number(year[1]), episode: Number(year[2]), end: null };
-	const pairs = [...namedEpisodes(name.replace(TITLED_RUNNING, ''))].map((key) =>
-		key.split(':').map(Number)
+	const pairs = [...namedEpisodes(name.replace(TITLED_RUNNING, '').replace(S_NXM, ''))].map(
+		(key) => key.split(':').map(Number)
 	);
 	if (pairs.length > 0) {
 		// the first as named: `Family Guy - S11E16 - 12 and a Half Angry Men` is no episode 12
@@ -1562,7 +1564,7 @@ const SHOW_CODE_LEAD = /^\D*?\S\s+-\s+(?=[1-9]\d{2}[ab]\s+-\s)/i;
 const TITLE_LEAD = /^-?\d+(?:\.\d+)?(?:[a-z](?:-[a-z])?|-\d{1,2})?\.?\s*(?:-\s+)?/;
 // The episode token of a scene name, and further episodes of a multi-episode file after it.
 const SCENE_TOKEN =
-	/(?:^|[^a-z0-9])(?:s\d{1,2}[\s._-]*e\d{1,3}|\d{1,2}x\d{1,3}|s?(?:19|20)\d{2}[xe]\d{2})(?![0-9])/i;
+	/(?:^|[^a-z0-9])(?:s\d{1,2}[\s._-]*e\d{1,3}|s?\d{1,2}x\d{1,3}|s?(?:19|20)\d{2}[xe]\d{2})(?![0-9])/i;
 const MORE_EPISODES = /^(?:[\s._-]*-?[\s._-]*e\d{1,3}(?![0-9]))*/i;
 // A half-hour's segment letter joined to its number: `SpongeBob SquarePants S01E01B Reef Blower`.
 const SEGMENT_LETTER = /^[a-d](?=[\s._-]|$)/i;

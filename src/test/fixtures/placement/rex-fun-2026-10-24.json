@@ -102811,11 +102811,11 @@
 					},
 					{
 						"path": "Beavis and Butt-head S03X01 A Very Special Christmas with Beavis and Butt-head-other.mp4",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 232,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 1394717
 					},
 					{
 						"path": "Beavis and Butt-head S04E01 Wall of Youth.mp4",
@@ -103622,19 +103622,19 @@
 					},
 					{
 						"path": "Beavis and Butt-head S06X01 Bungholio, Lord of the Harvest-other.mp4",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 3,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 510275
 					},
 					{
 						"path": "Beavis and Butt-head S06X02 Beavis and Butt-head Do Christmas-other.mp4",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 4,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 510274
 					},
 					{
 						"path": "Beavis and Butt-head S07E01 Butt Butt Hike!.mp4",
