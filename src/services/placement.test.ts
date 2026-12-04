@@ -34,6 +34,7 @@ import filmsTitledApart from '@/test/fixtures/placement/films-titled-apart.json'
 import filmsBeforeColons from '@/test/fixtures/placement/films-titled-before-a-colon.json';
 import filmsTitledByShow from '@/test/fixtures/placement/films-titled-by-show.json';
 import firefly from '@/test/fixtures/placement/firefly-1437.json';
+import heartTitle from '@/test/fixtures/placement/heart-in-title.json';
 import spelled from '@/test/fixtures/placement/identifier-titles-spelled.json';
 import imdbSeries from '@/test/fixtures/placement/imdb-series.json';
 import kitchenNightmares from '@/test/fixtures/placement/kitchen-nightmares-tvdb.json';
@@ -397,6 +398,24 @@ describe("a pack that ends an arc's titles with the arc's count (Blue's Clues S0
 			season: 4,
 			episode: 9,
 		});
+	});
+});
+
+describe('a title TMDB writes with a heart (SpongeBob S07 on fun, 2026-12-04)', () => {
+	it('reads the heart as the file spells it', async () => {
+		const { releases } = await place(
+			[heartTitle.request as PlaceRequest],
+			Infinity,
+			recordedSources(heartTitle.answers)
+		);
+		const placed = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+		]);
+		expect(placed).toEqual(heartTitle.placed);
+		expect(placed.find(([path]) => path!.includes('I.Heart.Dancing'))?.[1]).toBe('S7E2');
 	});
 });
 

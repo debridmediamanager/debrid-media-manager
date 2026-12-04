@@ -1233,6 +1233,8 @@ const words = (text: string): string[] => {
 			.toLowerCase()
 			.replace(/['’`]/g, '')
 			.replace(/&/g, ' and ')
+			// a heart is read: SpongeBob's `S07E08.I.Heart.Dancing` is TMDB's "I ♥ Dancing"
+			.replace(/[♥♡❤]\uFE0F?/g, ' heart ')
 			.split(/[^\p{L}\p{N}]+/u)
 			.filter(Boolean)
 			.map((word) => (word === 'vs' ? 'versus' : word));
