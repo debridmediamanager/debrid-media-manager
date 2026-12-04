@@ -1,0 +1,1219 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt13292830": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt13292830": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 155780
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"155780": {
+				"id": 155780,
+				"name": "Batwheels",
+				"original_name": "Batwheels",
+				"external_ids": {
+					"imdb_id": "tt13292830",
+					"tvdb_id": 389662
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 24,
+						"air_date": "2022-09-05"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 37,
+						"air_date": "2022-10-15"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 37,
+						"air_date": "2024-02-12"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 28,
+						"air_date": "2025-12-05"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 9,
+						"air_date": "2026-11-27"
+					}
+				]
+			},
+			"307904": {
+				"id": 307904,
+				"name": "Meet the Batwheels",
+				"original_name": "Meet the Batwheels",
+				"external_ids": {
+					"imdb_id": "tt23017430",
+					"tvdb_id": null
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 24,
+						"air_date": "2022-09-12"
+					}
+				]
+			}
+		},
+		"season": {
+			"155780/0": {
+				"episodes": [
+					{
+						"id": 3961104,
+						"episode_number": 1,
+						"name": "Meet the Batwheels",
+						"air_date": "2022-09-05",
+						"runtime": 3
+					},
+					{
+						"id": 3961105,
+						"episode_number": 2,
+						"name": "Calling All Batwheels",
+						"air_date": "2022-09-12",
+						"runtime": 3
+					},
+					{
+						"id": 3967314,
+						"episode_number": 3,
+						"name": "Bam!",
+						"air_date": "2022-09-19",
+						"runtime": 3
+					},
+					{
+						"id": 3984598,
+						"episode_number": 4,
+						"name": "Buff Tuff",
+						"air_date": "2022-09-26",
+						"runtime": 3
+					},
+					{
+						"id": 3988449,
+						"episode_number": 5,
+						"name": "Faster",
+						"air_date": "2022-10-03",
+						"runtime": 3
+					},
+					{
+						"id": 4001476,
+						"episode_number": 6,
+						"name": "Fly",
+						"air_date": "2022-10-10",
+						"runtime": 3
+					},
+					{
+						"id": 4010863,
+						"episode_number": 7,
+						"name": "Spooky Batcave",
+						"air_date": "2022-10-17",
+						"runtime": 3
+					},
+					{
+						"id": 4013927,
+						"episode_number": 8,
+						"name": "Robin's Ride",
+						"air_date": "2022-10-24",
+						"runtime": 3
+					},
+					{
+						"id": 4013940,
+						"episode_number": 9,
+						"name": "Bam's Bubble Trouble",
+						"air_date": "2022-10-31",
+						"runtime": 3
+					},
+					{
+						"id": 4013953,
+						"episode_number": 10,
+						"name": "Wheelin' and Dealin'",
+						"air_date": "2022-11-21",
+						"runtime": 3
+					},
+					{
+						"id": 4013961,
+						"episode_number": 11,
+						"name": "Interview with a Crime-Fighter",
+						"air_date": "2022-12-05",
+						"runtime": 3
+					},
+					{
+						"id": 4090180,
+						"episode_number": 12,
+						"name": "The Best Present in the World",
+						"air_date": "2022-12-12",
+						"runtime": 3
+					},
+					{
+						"id": 4232132,
+						"episode_number": 13,
+						"name": "Silly Stowaway",
+						"air_date": "2023-01-09",
+						"runtime": 3
+					},
+					{
+						"id": 4232133,
+						"episode_number": 14,
+						"name": "The Knight Shift",
+						"air_date": "2023-02-13",
+						"runtime": 3
+					},
+					{
+						"id": 4288953,
+						"episode_number": 15,
+						"name": "Rockin' Robin",
+						"air_date": "2023-03-06",
+						"runtime": 3
+					},
+					{
+						"id": 4405523,
+						"episode_number": 16,
+						"name": "Bibi Bops",
+						"air_date": "2023-04-10",
+						"runtime": 3
+					},
+					{
+						"id": 4527919,
+						"episode_number": 17,
+						"name": "Batwingin' It",
+						"air_date": "2023-05-15",
+						"runtime": 3
+					},
+					{
+						"id": 4527923,
+						"episode_number": 18,
+						"name": "Bad to the Chrome",
+						"air_date": "2023-06-05",
+						"runtime": 3
+					},
+					{
+						"id": 4613573,
+						"episode_number": 19,
+						"name": "A Joking Matter",
+						"air_date": "2023-07-03",
+						"runtime": 3
+					},
+					{
+						"id": 4613574,
+						"episode_number": 20,
+						"name": "Parking Problems",
+						"air_date": "2023-08-07",
+						"runtime": 4
+					},
+					{
+						"id": 4727997,
+						"episode_number": 21,
+						"name": "Bat Surfin'",
+						"air_date": "2023-08-28",
+						"runtime": 3
+					},
+					{
+						"id": 4919061,
+						"episode_number": 22,
+						"name": "I'll Be Your Shelter",
+						"air_date": "2023-10-16",
+						"runtime": 4
+					},
+					{
+						"id": 4919380,
+						"episode_number": 23,
+						"name": "Jet Set",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 4919381,
+						"episode_number": 24,
+						"name": "Bad Day",
+						"air_date": null,
+						"runtime": 2
+					}
+				]
+			},
+			"155780/1": {
+				"episodes": [
+					{
+						"id": 4013245,
+						"episode_number": 1,
+						"name": "Secret Origin of the Batwheels",
+						"air_date": "2022-10-15",
+						"runtime": 34
+					},
+					{
+						"id": 3452197,
+						"episode_number": 2,
+						"name": "Stop That Ducky!",
+						"air_date": "2022-10-17",
+						"runtime": 12
+					},
+					{
+						"id": 3967241,
+						"episode_number": 3,
+						"name": "Buff's BFF",
+						"air_date": "2022-10-17",
+						"runtime": 12
+					},
+					{
+						"id": 3967242,
+						"episode_number": 4,
+						"name": "Up in the Air",
+						"air_date": "2022-10-17",
+						"runtime": 12
+					},
+					{
+						"id": 3967243,
+						"episode_number": 5,
+						"name": "Bibi's Do-Over",
+						"air_date": "2022-10-17",
+						"runtime": 12
+					},
+					{
+						"id": 3967244,
+						"episode_number": 6,
+						"name": "Sidekicked to the Curb",
+						"air_date": "2022-10-17",
+						"runtime": 12
+					},
+					{
+						"id": 3967245,
+						"episode_number": 7,
+						"name": "Keep Calm and Roll On",
+						"air_date": "2022-10-17",
+						"runtime": 11
+					},
+					{
+						"id": 3967246,
+						"episode_number": 8,
+						"name": "Bam's Upgrade",
+						"air_date": "2022-10-17",
+						"runtime": 12
+					},
+					{
+						"id": 4044212,
+						"episode_number": 9,
+						"name": "Redbird's Bogus Beach Day",
+						"air_date": "2022-11-07",
+						"runtime": 12
+					},
+					{
+						"id": 4044230,
+						"episode_number": 10,
+						"name": "Cave Sweet Cave",
+						"air_date": "2022-11-07",
+						"runtime": 12
+					},
+					{
+						"id": 4045499,
+						"episode_number": 11,
+						"name": "Scaredy-Bat",
+						"air_date": "2022-11-14",
+						"runtime": 12
+					},
+					{
+						"id": 4045502,
+						"episode_number": 12,
+						"name": "Riddle Me This",
+						"air_date": "2022-11-14",
+						"runtime": 12
+					},
+					{
+						"id": 4045512,
+						"episode_number": 13,
+						"name": "Zoomsday",
+						"air_date": "2022-11-21",
+						"runtime": 12
+					},
+					{
+						"id": 4045518,
+						"episode_number": 14,
+						"name": "Rev and Let Rev",
+						"air_date": "2022-11-21",
+						"runtime": 12
+					},
+					{
+						"id": 4045521,
+						"episode_number": 15,
+						"name": "Batcomputer for a Day",
+						"air_date": "2022-11-28",
+						"runtime": 12
+					},
+					{
+						"id": 4045523,
+						"episode_number": 16,
+						"name": "Grass Is Greener",
+						"air_date": "2022-11-28",
+						"runtime": 12
+					},
+					{
+						"id": 4088827,
+						"episode_number": 17,
+						"name": "Holidays on Ice",
+						"air_date": "2022-12-05",
+						"runtime": 22
+					},
+					{
+						"id": 4376219,
+						"episode_number": 18,
+						"name": "Bam's Clawful Mistake",
+						"air_date": "2023-05-01",
+						"runtime": 12
+					},
+					{
+						"id": 4376220,
+						"episode_number": 19,
+						"name": "Harley Did It",
+						"air_date": "2023-05-01",
+						"runtime": 12
+					},
+					{
+						"id": 4376221,
+						"episode_number": 20,
+						"name": "Buff in a China Shop",
+						"air_date": "2023-05-01",
+						"runtime": 12
+					},
+					{
+						"id": 4376223,
+						"episode_number": 21,
+						"name": "A Tale of Two Bibis",
+						"air_date": "2023-05-01",
+						"runtime": 12
+					},
+					{
+						"id": 4376224,
+						"episode_number": 22,
+						"name": "Batty Race",
+						"air_date": "2023-05-01",
+						"runtime": 11
+					},
+					{
+						"id": 4546313,
+						"episode_number": 23,
+						"name": "When You're A Jet",
+						"air_date": "2023-07-03",
+						"runtime": 12
+					},
+					{
+						"id": 4550879,
+						"episode_number": 24,
+						"name": "Ride Along",
+						"air_date": "2023-07-10",
+						"runtime": 12
+					},
+					{
+						"id": 4557685,
+						"episode_number": 25,
+						"name": "Wheels Just Wanna Have Fun",
+						"air_date": "2023-07-17",
+						"runtime": 11
+					},
+					{
+						"id": 4562333,
+						"episode_number": 26,
+						"name": "Tough Buff Blues",
+						"air_date": "2023-07-24",
+						"runtime": 12
+					},
+					{
+						"id": 4562334,
+						"episode_number": 27,
+						"name": "Wheel Side Story",
+						"air_date": "2023-07-31",
+						"runtime": 12
+					},
+					{
+						"id": 4630427,
+						"episode_number": 28,
+						"name": "Ace in the Hole",
+						"air_date": "2023-09-11",
+						"runtime": 12
+					},
+					{
+						"id": 4650484,
+						"episode_number": 29,
+						"name": "Mechanic Panic",
+						"air_date": "2023-09-12",
+						"runtime": 12
+					},
+					{
+						"id": 4650485,
+						"episode_number": 30,
+						"name": "Improvise My Ride",
+						"air_date": "2023-09-13",
+						"runtime": 11
+					},
+					{
+						"id": 4650498,
+						"episode_number": 31,
+						"name": "Dynamic Du-Oh-No",
+						"air_date": "2023-09-14",
+						"runtime": 12
+					},
+					{
+						"id": 4650499,
+						"episode_number": 32,
+						"name": "To the Batmobile!",
+						"air_date": "2023-09-15",
+						"runtime": 12
+					},
+					{
+						"id": 4735547,
+						"episode_number": 33,
+						"name": "The Dark Night",
+						"air_date": "2023-11-06",
+						"runtime": 12
+					},
+					{
+						"id": 4735559,
+						"episode_number": 34,
+						"name": "License to Joke",
+						"air_date": "2023-11-07",
+						"runtime": 12
+					},
+					{
+						"id": 4735572,
+						"episode_number": 35,
+						"name": "Bibi's Bad Day",
+						"air_date": "2023-11-08",
+						"runtime": 12
+					},
+					{
+						"id": 4735586,
+						"episode_number": 36,
+						"name": "A Jet Out of Water",
+						"air_date": "2023-11-09",
+						"runtime": 12
+					},
+					{
+						"id": 4735593,
+						"episode_number": 37,
+						"name": "Batty Body Swap",
+						"air_date": "2023-11-10",
+						"runtime": 12
+					}
+				]
+			},
+			"155780/2": {
+				"episodes": [
+					{
+						"id": 5016370,
+						"episode_number": 1,
+						"name": "Nightbike",
+						"air_date": "2024-02-12",
+						"runtime": 12
+					},
+					{
+						"id": 5071514,
+						"episode_number": 2,
+						"name": "Bat-Light Blow-Out",
+						"air_date": "2024-02-13",
+						"runtime": 12
+					},
+					{
+						"id": 5071360,
+						"episode_number": 3,
+						"name": "Kitty's Sleepover",
+						"air_date": "2024-02-14",
+						"runtime": 12
+					},
+					{
+						"id": 5071364,
+						"episode_number": 4,
+						"name": "Mission: Stuffed Animal",
+						"air_date": "2024-02-15",
+						"runtime": 12
+					},
+					{
+						"id": 5071371,
+						"episode_number": 5,
+						"name": "Follow the Bouncing Bam",
+						"air_date": "2024-02-16",
+						"runtime": 12
+					},
+					{
+						"id": 5302348,
+						"episode_number": 6,
+						"name": "Big Rig Bam",
+						"air_date": "2024-05-20",
+						"runtime": 12
+					},
+					{
+						"id": 5304831,
+						"episode_number": 7,
+						"name": "Air-Show Don't Tell",
+						"air_date": "2024-05-21",
+						"runtime": 12
+					},
+					{
+						"id": 5304833,
+						"episode_number": 8,
+						"name": "Monster Truck Amok",
+						"air_date": "2024-05-22",
+						"runtime": 11
+					},
+					{
+						"id": 5304834,
+						"episode_number": 9,
+						"name": "Razzle Dazzle Frazzle",
+						"air_date": "2024-05-23",
+						"runtime": 12
+					},
+					{
+						"id": 5304835,
+						"episode_number": 10,
+						"name": "Multi-MOE",
+						"air_date": "2024-05-24",
+						"runtime": 12
+					},
+					{
+						"id": 5589248,
+						"episode_number": 11,
+						"name": "The Ulti-Bat Rises",
+						"air_date": "2025-02-17",
+						"runtime": 22
+					},
+					{
+						"id": 5589249,
+						"episode_number": 12,
+						"name": "A T-Rexcellent Adventure",
+						"air_date": "2025-02-18",
+						"runtime": 11
+					},
+					{
+						"id": 5589250,
+						"episode_number": 13,
+						"name": "Bats in Show",
+						"air_date": "2025-02-19",
+						"runtime": 12
+					},
+					{
+						"id": 5589251,
+						"episode_number": 14,
+						"name": "The Gotham Guardians",
+						"air_date": "2025-02-20",
+						"runtime": 12
+					},
+					{
+						"id": 5589252,
+						"episode_number": 15,
+						"name": "Save the Bat Dance for Me",
+						"air_date": "2025-02-21",
+						"runtime": 12
+					},
+					{
+						"id": 5611713,
+						"episode_number": 16,
+						"name": "Nightbike's Noisy Night",
+						"air_date": "2025-03-31",
+						"runtime": 12
+					},
+					{
+						"id": 5611714,
+						"episode_number": 17,
+						"name": "Bite-Sized Buff",
+						"air_date": "2025-04-01",
+						"runtime": 12
+					},
+					{
+						"id": 5611715,
+						"episode_number": 18,
+						"name": "Redbird-O-Flage",
+						"air_date": "2025-04-02",
+						"runtime": 12
+					},
+					{
+						"id": 5611716,
+						"episode_number": 19,
+						"name": "Pumpkin Panic",
+						"air_date": "2024-09-21",
+						"runtime": 12
+					},
+					{
+						"id": 5611717,
+						"episode_number": 20,
+						"name": "The Wizard of Bats",
+						"air_date": "2024-09-21",
+						"runtime": 23
+					},
+					{
+						"id": 5777759,
+						"episode_number": 21,
+						"name": "The Great Christmas Caper",
+						"air_date": "2024-12-06",
+						"runtime": 23
+					},
+					{
+						"id": 5823616,
+						"episode_number": 22,
+						"name": "The Batgirlmobile",
+						"air_date": "2024-12-09",
+						"runtime": 12
+					},
+					{
+						"id": 5830065,
+						"episode_number": 23,
+						"name": "Music Meister Mayhem",
+						"air_date": "2024-12-13",
+						"runtime": 12
+					},
+					{
+						"id": 5830067,
+						"episode_number": 24,
+						"name": "Batwing and the Nets",
+						"air_date": "2024-12-13",
+						"runtime": 12
+					},
+					{
+						"id": 5830068,
+						"episode_number": 25,
+						"name": "Clay Date",
+						"air_date": "2024-12-13",
+						"runtime": 12
+					},
+					{
+						"id": 5830070,
+						"episode_number": 26,
+						"name": "Wish Upon a Car",
+						"air_date": "2024-12-13",
+						"runtime": 12
+					},
+					{
+						"id": 5830071,
+						"episode_number": 27,
+						"name": "Bibi's Bat-Belt Blunder",
+						"air_date": "2024-12-13",
+						"runtime": 12
+					},
+					{
+						"id": 5830072,
+						"episode_number": 28,
+						"name": "Lend Me Your Volunteer",
+						"air_date": "2024-12-13",
+						"runtime": 12
+					},
+					{
+						"id": 5830073,
+						"episode_number": 29,
+						"name": "Condiment Chaos!",
+						"air_date": "2024-12-13",
+						"runtime": 12
+					},
+					{
+						"id": 5830074,
+						"episode_number": 30,
+						"name": "Bat-Blast-Off!",
+						"air_date": "2024-12-13",
+						"runtime": 12
+					},
+					{
+						"id": 5830076,
+						"episode_number": 31,
+						"name": "Flight of the Kitty",
+						"air_date": "2024-12-13",
+						"runtime": 12
+					},
+					{
+						"id": 5830077,
+						"episode_number": 32,
+						"name": "The Bestah Way",
+						"air_date": "2024-12-13",
+						"runtime": 12
+					},
+					{
+						"id": 5830079,
+						"episode_number": 33,
+						"name": "MOE Alone",
+						"air_date": "2024-12-13",
+						"runtime": 12
+					},
+					{
+						"id": 5830080,
+						"episode_number": 34,
+						"name": "Bat-Buds Forever",
+						"air_date": "2024-12-13",
+						"runtime": 11
+					},
+					{
+						"id": 5830081,
+						"episode_number": 35,
+						"name": "Banebuggy",
+						"air_date": "2024-12-13",
+						"runtime": 11
+					},
+					{
+						"id": 5830082,
+						"episode_number": 36,
+						"name": "Spiffledipped",
+						"air_date": "2024-12-13",
+						"runtime": 12
+					},
+					{
+						"id": 5830083,
+						"episode_number": 37,
+						"name": "Bibi and the Bad Seed",
+						"air_date": "2024-12-13",
+						"runtime": 12
+					}
+				]
+			},
+			"155780/3": {
+				"episodes": [
+					{
+						"id": 6741574,
+						"episode_number": 1,
+						"name": "Gotham, We Have a Problem",
+						"air_date": "2025-12-05",
+						"runtime": 21
+					},
+					{
+						"id": 6741575,
+						"episode_number": 2,
+						"name": "Betterwheels",
+						"air_date": "2025-12-05",
+						"runtime": 11
+					},
+					{
+						"id": 6741576,
+						"episode_number": 3,
+						"name": "The Tumbler Begins",
+						"air_date": "2025-12-05",
+						"runtime": 11
+					},
+					{
+						"id": 6741577,
+						"episode_number": 4,
+						"name": "Sizzie Strong",
+						"air_date": "2025-12-05",
+						"runtime": 11
+					},
+					{
+						"id": 6921176,
+						"episode_number": 5,
+						"name": "Kitty Kong",
+						"air_date": "2026-02-06",
+						"runtime": 11
+					},
+					{
+						"id": 6921182,
+						"episode_number": 6,
+						"name": "Sidecar Chaos",
+						"air_date": "2026-02-06",
+						"runtime": 11
+					},
+					{
+						"id": 6921185,
+						"episode_number": 7,
+						"name": "Flight Night",
+						"air_date": "2026-02-06",
+						"runtime": 11
+					},
+					{
+						"id": 6921196,
+						"episode_number": 8,
+						"name": "It's My Bat Birthday Too, Yeah",
+						"air_date": "2026-02-06",
+						"runtime": 11
+					},
+					{
+						"id": 6921198,
+						"episode_number": 9,
+						"name": "Batdraft",
+						"air_date": "2026-02-06",
+						"runtime": 11
+					},
+					{
+						"id": 7846696,
+						"episode_number": 10,
+						"name": "Presto Change-o",
+						"air_date": "2026-05-22",
+						"runtime": 11
+					},
+					{
+						"id": 7846697,
+						"episode_number": 11,
+						"name": "Caped Crusader Caper",
+						"air_date": "2026-05-22",
+						"runtime": 11
+					},
+					{
+						"id": 7846698,
+						"episode_number": 12,
+						"name": "Aqua-Wheels",
+						"air_date": "2026-05-22",
+						"runtime": 11
+					},
+					{
+						"id": 7846699,
+						"episode_number": 13,
+						"name": "You Talkin' to Me?",
+						"air_date": "2026-05-22",
+						"runtime": 11
+					},
+					{
+						"id": 7846700,
+						"episode_number": 14,
+						"name": "The Butler Did It",
+						"air_date": "2026-05-22",
+						"runtime": 11
+					},
+					{
+						"id": 7846701,
+						"episode_number": 15,
+						"name": "A Purr-fect Pair",
+						"air_date": "2026-07-17",
+						"runtime": 11
+					},
+					{
+						"id": 7846702,
+						"episode_number": 16,
+						"name": "Third Wheel",
+						"air_date": "2026-07-17",
+						"runtime": 11
+					},
+					{
+						"id": 7846704,
+						"episode_number": 17,
+						"name": "Skatin' Ace",
+						"air_date": "2026-07-17",
+						"runtime": 10
+					},
+					{
+						"id": 7846715,
+						"episode_number": 18,
+						"name": "Bats of Clay",
+						"air_date": "2026-07-17",
+						"runtime": 11
+					},
+					{
+						"id": 7846716,
+						"episode_number": 19,
+						"name": "Double Trouble",
+						"air_date": "2026-07-17",
+						"runtime": 11
+					},
+					{
+						"id": 8032728,
+						"episode_number": 20,
+						"name": "Ski Blanket Bingo",
+						"air_date": "2026-09-19",
+						"runtime": 11
+					},
+					{
+						"id": 8032729,
+						"episode_number": 21,
+						"name": "Holographic Heist",
+						"air_date": "2026-09-19",
+						"runtime": 11
+					},
+					{
+						"id": 8032730,
+						"episode_number": 22,
+						"name": "Bat-Babies",
+						"air_date": "2026-09-19",
+						"runtime": 11
+					},
+					{
+						"id": 8032732,
+						"episode_number": 23,
+						"name": "Feline Flash Mob",
+						"air_date": "2026-09-19",
+						"runtime": 11
+					},
+					{
+						"id": 8032733,
+						"episode_number": 24,
+						"name": "Oh Crow You Don't",
+						"air_date": "2026-10-02",
+						"runtime": 11
+					},
+					{
+						"id": 8189174,
+						"episode_number": 25,
+						"name": "Green Arrow Down",
+						"air_date": "2026-10-03",
+						"runtime": null
+					},
+					{
+						"id": 8189175,
+						"episode_number": 26,
+						"name": "Rearview Window",
+						"air_date": "2026-10-09",
+						"runtime": null
+					},
+					{
+						"id": 8189177,
+						"episode_number": 27,
+						"name": "New Years Robbin Eve",
+						"air_date": "2026-10-10",
+						"runtime": null
+					},
+					{
+						"id": 8189178,
+						"episode_number": 28,
+						"name": "Calling All Batmobiles",
+						"air_date": "2026-10-16",
+						"runtime": null
+					}
+				]
+			},
+			"155780/4": {
+				"episodes": [
+					{
+						"id": 8193907,
+						"episode_number": 1,
+						"name": "Gotham-Grand Prix: Ready Set….. Bat-Racers!",
+						"air_date": "2026-11-27",
+						"runtime": 23
+					},
+					{
+						"id": 8193912,
+						"episode_number": 2,
+						"name": "Gotham-Grand Prix: The Canyon-Ball Run",
+						"air_date": "2026-11-27",
+						"runtime": 23
+					},
+					{
+						"id": 8193922,
+						"episode_number": 3,
+						"name": "Gotham Grand Prix: The Forest Freeway",
+						"air_date": "2026-11-27",
+						"runtime": 23
+					},
+					{
+						"id": 8193926,
+						"episode_number": 4,
+						"name": "Gotham Grand Prix: The Great Glacier Race",
+						"air_date": "2026-11-27",
+						"runtime": 20
+					},
+					{
+						"id": 8193964,
+						"episode_number": 5,
+						"name": "Gotham Grand Prix: The Desert Derby",
+						"air_date": "2026-11-27",
+						"runtime": 20
+					},
+					{
+						"id": 8193970,
+						"episode_number": 6,
+						"name": "Gotham Grand Prix: The Tunnel Track",
+						"air_date": "2026-11-27",
+						"runtime": 20
+					},
+					{
+						"id": 8193978,
+						"episode_number": 7,
+						"name": "Gotham Grand Prix: The Rainy Raceway",
+						"air_date": "2026-11-27",
+						"runtime": 20
+					},
+					{
+						"id": 8193986,
+						"episode_number": 8,
+						"name": "Gotham Grand Prix: Mountain Moto-Cross",
+						"air_date": "2026-11-27",
+						"runtime": 23
+					},
+					{
+						"id": 8193991,
+						"episode_number": 9,
+						"name": "Gotham Grand Prix: Flash to the Finish",
+						"air_date": "2026-11-27",
+						"runtime": 20
+					}
+				]
+			}
+		},
+		"searchTv": {
+			"Batwheels": {
+				"results": [
+					{
+						"id": 155780,
+						"name": "Batwheels",
+						"original_name": "Batwheels",
+						"first_air_date": "2022-10-15"
+					},
+					{
+						"id": 307904,
+						"name": "Meet the Batwheels",
+						"original_name": "Meet the Batwheels",
+						"first_air_date": "2022-09-12"
+					}
+				]
+			}
+		}
+	},
+	"placed": [
+		[
+			"Batwheels.S01E01.Secret.Origin.of.the.Batwheels.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E1"
+		],
+		[
+			"Batwheels.S01E02.Stop.That.Ducky.&.Buffs.BFF.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E2"
+		],
+		[
+			"Batwheels.S01E03.Up.in.the.Air.&.Bibis.Do-Over.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E4-5"
+		],
+		[
+			"Batwheels.S01E04.Sidekicked.to.the.Curb.&.Keep.Calm.and.Roll.On.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E6-7"
+		],
+		[
+			"Batwheels.S01E05.Bams.Upgrade.&.Redbirds.Bogus.Beach.Day.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E8-9"
+		],
+		[
+			"Batwheels.S01E06.Cave.Sweet.Cave.&.Scaredy-Bat.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E10-11"
+		],
+		[
+			"Batwheels.S01E07.Riddle.Me.This.&.Zoomsday.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E12-13"
+		],
+		[
+			"Batwheels.S01E08.Rev.and.Let.Rev.&.Batcomputer.for.a.Day.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E14-15"
+		],
+		["Batwheels.S01E09.Holidays.on.Ice.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv", "S1E17"],
+		[
+			"Batwheels.S01E10.Grass.is.Greener.&.Bams.Clawful.Mistake.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			null
+		],
+		[
+			"Batwheels.S01E11.Harley.Did.It.&.Buff.in.a.China.Shop.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E19-20"
+		],
+		[
+			"Batwheels.S01E12.A.Tale.of.Two.Bibis.&.Batty.Race.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E21-22"
+		],
+		[
+			"Batwheels.S01E13.When.Youre.A.Jet.&.Ride.Along.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E23-24"
+		],
+		[
+			"Batwheels.S01E14.Wheels.Just.Wanna.Have.Fun.&.Tough.Buff.Blues.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E25-26"
+		],
+		[
+			"Batwheels.S01E15.Wheel.Side.Story.&.Ace.in.the.Hole.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E27-28"
+		],
+		[
+			"Batwheels.S01E16.Mechanic.Panic.&.Improvise.My.Ride.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E29-30"
+		],
+		[
+			"Batwheels.S01E17.Dynamic.Du-Oh-No.&.To.the.Batmobile.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E31-32"
+		],
+		[
+			"Batwheels.S01E18.The.Dark.Night.&.License.to.Joke.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E33-34"
+		],
+		[
+			"Batwheels.S01E19.Bibis.Bad.Day.&.A.Jet.Out.of.Water.&.Batty.Body.Swap.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+			"S1E35-37"
+		]
+	],
+	"request": {
+		"name": "Batwheels.S01.COMPLETE.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC[TGx]",
+		"hash": null,
+		"imdbId": "tt13292830",
+		"files": [
+			{
+				"path": "Batwheels.S01E01.Secret.Origin.of.the.Batwheels.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E02.Stop.That.Ducky.&.Buffs.BFF.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E03.Up.in.the.Air.&.Bibis.Do-Over.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E04.Sidekicked.to.the.Curb.&.Keep.Calm.and.Roll.On.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E05.Bams.Upgrade.&.Redbirds.Bogus.Beach.Day.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E06.Cave.Sweet.Cave.&.Scaredy-Bat.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E07.Riddle.Me.This.&.Zoomsday.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E08.Rev.and.Let.Rev.&.Batcomputer.for.a.Day.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E09.Holidays.on.Ice.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E10.Grass.is.Greener.&.Bams.Clawful.Mistake.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E11.Harley.Did.It.&.Buff.in.a.China.Shop.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E12.A.Tale.of.Two.Bibis.&.Batty.Race.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E13.When.Youre.A.Jet.&.Ride.Along.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E14.Wheels.Just.Wanna.Have.Fun.&.Tough.Buff.Blues.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E15.Wheel.Side.Story.&.Ace.in.the.Hole.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E16.Mechanic.Panic.&.Improvise.My.Ride.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E17.Dynamic.Du-Oh-No.&.To.the.Batmobile.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E18.The.Dark.Night.&.License.to.Joke.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Batwheels.S01E19.Bibis.Bad.Day.&.A.Jet.Out.of.Water.&.Batty.Body.Swap.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC.mkv",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "Batwheels.S01.COMPLETE.1080p.NF.WEB-DL.DDP5.1.H.264-XEBEC[TGx] as DMM's file list for the release's hash holds it on 2026-12-04 (the release's name, its 19 videos, no hash, tt13292830, `parts` and `shows`), one of production's recorded placement misses; TMDB's find for tt13292830, show 155780 and the seasons placement read, the search for its name and the shows it found, from TMDB's own API the same day, cut to the fields placement reads. Production left `S01E17.Dynamic.Du-Oh-No.&.To.the.Batmobile` unplaced. `placed` is each file's TMDB season and episodes"
+}

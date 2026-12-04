@@ -78,6 +78,8 @@ import segmentLetters from '@/test/fixtures/placement/segment-letters.json';
 import segmentMarks from '@/test/fixtures/placement/segment-marks-in-titles.json';
 import segmentTitles from '@/test/fixtures/placement/segment-titles.json';
 import segmentsDaysApart from '@/test/fixtures/placement/segments-days-apart.json';
+import joinedByAndSpelled from '@/test/fixtures/placement/segments-joined-by-and-spelled.json';
+import joinedByAnd from '@/test/fixtures/placement/segments-joined-by-and.json';
 import serialPack from '@/test/fixtures/placement/serial-in-show-pack.json';
 import showNameFirst from '@/test/fixtures/placement/show-name-before-title.json';
 import showNamedTitles from '@/test/fixtures/placement/show-named-titles.json';
@@ -935,6 +937,49 @@ describe("a running number between a file's episode and its title (Thomas & Frie
 		expect(at.map(([, place]) => place)).toEqual(
 			Array.from({ length: 26 }, (_, n) => `S2E${n + 1}`)
 		);
+	});
+});
+
+describe('segment titles joined by "and" or "&" (production\'s placement misses, 2026-12-04)', () => {
+	const placed = async (
+		fixture: { request: unknown; answers: unknown; placed: unknown },
+		tmdbId: number
+	) => {
+		const { releases } = await place(
+			[fixture.request as PlaceRequest],
+			Infinity,
+			recordedSources(fixture.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', tmdbId });
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+		]);
+		expect(at).toEqual(fixture.placed);
+		return (part: string) => at.find(([path]) => path!.includes(part))![1];
+	};
+
+	it('parts the titles at an `&` where each names an episode', async () => {
+		const at = await placed(joinedByAnd, 155780);
+		// TMDB's S1E31 "Dynamic Du-Oh-No" and S1E32 "To the Batmobile!", unplaced before
+		expect(at('Dynamic.Du-Oh-No.&.To.the.Batmobile')).toBe('S1E31-32');
+		// S1E6 "Sidekicked to the Curb" and S1E7 "Keep Calm and Roll On", an "and" of its own
+		expect(at('Sidekicked.to.the.Curb.&.Keep.Calm.and.Roll.On')).toBe('S1E6-7');
+		expect(at('Bibis.Bad.Day.&.A.Jet.Out.of.Water.&.Batty.Body.Swap')).toBe('S1E35-37');
+		// S1E16 "Grass Is Greener" and S1E18 "Bam's Clawful Mistake" are no run, nor is the file
+		// the S1E18 between its neighbours' S1E17 and S1E19
+		expect(at('Grass.is.Greener.&.Bams.Clawful.Mistake')).toBeNull();
+	});
+
+	it('parts them at a spelled "and" where each names an episode of a run', async () => {
+		const at = await placed(joinedByAndSpelled, 387);
+		// TMDB's S8E21 "Patrick's Staycation" and S8E20 "Walking the Plankton", in TMDB's order
+		expect(at("Patrick's.Staycation.and.Walking.the.Plankton")).toBe('S8E20-21');
+		// S8E40 "Karen 2.0" and S8E36 "InSPONGEiac", S8E49 and S8E51: no runs, left unplaced
+		expect(at('Karen.2.0.and.InSpongeiac')).toBeNull();
+		expect(at('Team.Up.Is.Go.and.Chum.Fricassee')).toBeNull();
 	});
 });
 

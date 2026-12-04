@@ -31,6 +31,7 @@ import {
 	fileNumbers,
 	keepImdbOrder,
 	lookupAnime,
+	namesApart,
 	normalizeTitle,
 	numberedByTvdb,
 	parseName,
@@ -1919,9 +1920,22 @@ async function placeFiles(
 		}
 		return null;
 	};
+	// never a file whose title names episodes apart: Batwheels' `S01E10.Grass.is.Greener.&.Bams.
+	// Clawful.Mistake`, TMDB's S1E16 and S1E18, is no S1E18 between `S01E09` and `S01E11`
+	const apart = await Promise.all(
+		dropped.map((found, at) =>
+			!found && numbers[at]
+				? namesApart(
+						placement,
+						numbers[at]!,
+						titledAs(release.files[at].path).split('/').pop()!
+					)
+				: false
+		)
+	);
 	const kept = dropped.map((found, at) => {
 		const own = numbers[at];
-		if (found || !own || own.end !== null || earlier(at)) return found;
+		if (found || !own || own.end !== null || earlier(at) || apart[at]) return found;
 		const [before, after] = [
 			nearest(own.season, own.episode, -1),
 			nearest(own.season, own.episode, 1),

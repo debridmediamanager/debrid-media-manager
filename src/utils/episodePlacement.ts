@@ -1666,6 +1666,12 @@ function glued(rest: string, candidates: { name: string }[]): string[] | null {
 			for (const after of ways[to].slice(0, 2 - ways[from].length))
 				ways[from].push([part, ...after]);
 		}
+		// an "and" (or `&`) between two titles joins them, where no title holds it: SpongeBob's
+		// `S08E08.Patrick's.Staycation.and.Walking.the.Plankton` is "Patrick's Staycation" and
+		// "Walking the Plankton"; PAW Patrol's "Pups and Cats Save HumCatDingerMan" is one title
+		if (from > 0 && list[from] === 'and')
+			for (const after of ways[from + 1].filter((way) => way.length))
+				if (ways[from].length < 2) ways[from].push(after);
 	}
 	return ways[0].length === 1 && ways[0][0].length > 1 ? ways[0][0] : null;
 }
@@ -1683,7 +1689,7 @@ async function bySegments(
 	file: string,
 	candidates: { season: number; episode: number; name: string; airDate: string | null }[],
 	least = 1
-): Promise<[number, number, number] | null> {
+): Promise<[number, number, number] | 'apart' | null> {
 	// what a title says in parentheses is no segment of its own: `Идеально (англ. Perfect)`
 	const rest = titleRest(file, numbers).replace(/\([^()]*\)/g, ' ');
 	let whole = titleText(rest)?.whole;
@@ -1736,7 +1742,8 @@ async function bySegments(
 			: new Set(hits.map((hit) => hit.found.episode - hit.at)).size === 1
 				? hits[0].found.episode - hits[0].at
 				: null;
-	if (start === null) return null;
+	// every segment titled as an episode, but no run of them: the titles say the file is none
+	if (start === null) return hits.length === parts.length ? 'apart' : null;
 	// every segment titled, the titles alone vouch for the run: TMDB dates Gumball's "The Pressure"
 	// and "The Painting", one half-hour's segments, a week apart
 	if (hits.length === parts.length) return [season, start, start + parts.length - 1];
@@ -1759,6 +1766,29 @@ async function bySegments(
 		Math.max(...(days as number[])) - Math.min(...(days as number[])) <= 1
 		? [season, start, start + parts.length - 1]
 		: null;
+}
+
+/**
+ * Whether every segment a file's title names is an episode of its season and they are no run:
+ * Batwheels' `S01E10.Grass.is.Greener.&.Bams.Clawful.Mistake` is TMDB's S1E16 and S1E18, so no
+ * one episode between its neighbours' either.
+ */
+export async function namesApart(
+	show: PlacementShow,
+	numbers: FileNumbers,
+	file: string
+): Promise<boolean> {
+	const { season } = numbers;
+	const listed = season === null ? null : await show.episodes(season);
+	return (
+		Boolean(listed) &&
+		(await bySegments(
+			show,
+			numbers,
+			file,
+			listed!.map((row) => ({ ...row, season: season! }))
+		)) === 'apart'
+	);
 }
 
 /**
@@ -1823,7 +1853,7 @@ async function byName(
 			file,
 			listed.map((row) => ({ ...row, season: season! }))
 		));
-	if (run) return run;
+	if (Array.isArray(run)) return run;
 	// a file of several episodes titled as TMDB titles each of them but for its part, when they are
 	// that many parts from the first, in a row and aired within a day: Hey Arnold's `S05E19-20_The
 	// Journal` is TMDB's S5E33-E34 "The Journal (1)" and "The Journal (2)"
@@ -1944,7 +1974,7 @@ async function byName(
 	// season to `1x08`
 	for (const list of others) {
 		const elsewhere = list.length && (await bySegments(show, numbers, file, list, 2));
-		if (elsewhere) return elsewhere;
+		if (Array.isArray(elsewhere)) return elsewhere;
 	}
 	// TMDB's title with the show's name before it: Ed, Edd n Eddy's `S00E05 - Big Picture Show` is
 	// "Ed, Edd n Eddy's Big Picture Show", ODDTAXI's `S00E14 [Picture Drama]` "Odd Taxi Picture Drama"

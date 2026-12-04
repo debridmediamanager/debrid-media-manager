@@ -1,0 +1,5914 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0206512": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt0206512": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 387
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"387": {
+				"id": 387,
+				"name": "SpongeBob SquarePants",
+				"original_name": "SpongeBob SquarePants",
+				"external_ids": {
+					"imdb_id": "tt0206512",
+					"tvdb_id": 75886
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 113,
+						"air_date": "2001-01-01"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 41,
+						"air_date": "1999-05-01"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 36,
+						"air_date": "2000-10-26"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 40,
+						"air_date": "2002-01-21"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 40,
+						"air_date": "2005-05-06"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 36,
+						"air_date": "2007-04-13"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 47,
+						"air_date": "2008-03-03"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 52,
+						"air_date": "2009-07-19"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 52,
+						"air_date": "2011-03-26"
+					},
+					{
+						"season_number": 9,
+						"episode_count": 47,
+						"air_date": "2012-10-27"
+					},
+					{
+						"season_number": 10,
+						"episode_count": 20,
+						"air_date": "2017-02-25"
+					},
+					{
+						"season_number": 11,
+						"episode_count": 51,
+						"air_date": "2017-09-23"
+					},
+					{
+						"season_number": 12,
+						"episode_count": 35,
+						"air_date": "2019-01-12"
+					},
+					{
+						"season_number": 13,
+						"episode_count": 64,
+						"air_date": "2020-10-22"
+					},
+					{
+						"season_number": 14,
+						"episode_count": 23,
+						"air_date": "2023-11-02"
+					},
+					{
+						"season_number": 15,
+						"episode_count": 24,
+						"air_date": "2024-12-03"
+					},
+					{
+						"season_number": 16,
+						"episode_count": 22,
+						"air_date": "2025-06-26"
+					},
+					{
+						"season_number": 17,
+						"episode_count": 26,
+						"air_date": "2026-06-12"
+					},
+					{
+						"season_number": 18,
+						"episode_count": 5,
+						"air_date": "2026-11-27"
+					}
+				]
+			},
+			"270818": {
+				"id": 270818,
+				"name": "The Bikini Bottom Inquirer",
+				"original_name": "The Bikini Bottom Inquirer",
+				"external_ids": {
+					"imdb_id": null,
+					"tvdb_id": null
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 8,
+						"air_date": "2022-11-19"
+					}
+				]
+			},
+			"270426": {
+				"id": 270426,
+				"name": "Bikini Bottom Mysteries",
+				"original_name": "Bikini Bottom Mysteries",
+				"external_ids": {
+					"imdb_id": "tt18951144",
+					"tvdb_id": null
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 10,
+						"air_date": "2018-11-06"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 10,
+						"air_date": "2019-07-27"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 3,
+						"air_date": "2020-10-25"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 2,
+						"air_date": "2023-05-06"
+					}
+				]
+			}
+		},
+		"season": {
+			"387/0": {
+				"episodes": [
+					{
+						"id": 7258047,
+						"episode_number": 1,
+						"name": "Astrology With Squidward: Cancer",
+						"air_date": "2001-01-01",
+						"runtime": 1
+					},
+					{
+						"id": 7258048,
+						"episode_number": 2,
+						"name": "Astrology With Squidward: Gemini",
+						"air_date": "2001-01-01",
+						"runtime": 1
+					},
+					{
+						"id": 7258050,
+						"episode_number": 3,
+						"name": "Astrology With Squidward: Leo",
+						"air_date": "2001-01-01",
+						"runtime": 1
+					},
+					{
+						"id": 7258051,
+						"episode_number": 4,
+						"name": "Astrology With Squidward: Pisces",
+						"air_date": "2001-01-01",
+						"runtime": 1
+					},
+					{
+						"id": 7258056,
+						"episode_number": 5,
+						"name": "Astrology With Squidward: Sagittarius",
+						"air_date": "2001-01-01",
+						"runtime": 1
+					},
+					{
+						"id": 7258063,
+						"episode_number": 6,
+						"name": "Astrology With Squidward: Taurus",
+						"air_date": "2001-01-01",
+						"runtime": 1
+					},
+					{
+						"id": 5890362,
+						"episode_number": 7,
+						"name": "You Wish",
+						"air_date": "2001-03-09",
+						"runtime": 22
+					},
+					{
+						"id": 6615187,
+						"episode_number": 8,
+						"name": "Backstage Pants",
+						"air_date": "2002-03-12",
+						"runtime": 14
+					},
+					{
+						"id": 6617614,
+						"episode_number": 9,
+						"name": "SpongeBob's Start",
+						"air_date": "2002-03-12",
+						"runtime": 3
+					},
+					{
+						"id": 7253100,
+						"episode_number": 10,
+						"name": "Drawing Characters",
+						"air_date": "2002-03-12",
+						"runtime": 3
+					},
+					{
+						"id": 7253106,
+						"episode_number": 11,
+						"name": "The Graveyard Shift: In the Beginning",
+						"air_date": "2002-03-12",
+						"runtime": 3
+					},
+					{
+						"id": 7253109,
+						"episode_number": 12,
+						"name": "Show Design",
+						"air_date": "2002-03-12",
+						"runtime": 3
+					},
+					{
+						"id": 6042071,
+						"episode_number": 13,
+						"name": "Holiday Party",
+						"air_date": "2002-12-04",
+						"runtime": 2
+					},
+					{
+						"id": 6042072,
+						"episode_number": 14,
+						"name": "Plankton's Holiday Hits",
+						"air_date": "2002-12-04",
+						"runtime": 1
+					},
+					{
+						"id": 7258170,
+						"episode_number": 15,
+						"name": "SpongeBob (Re-Hydrated)",
+						"air_date": "2003-01-01",
+						"runtime": 1
+					},
+					{
+						"id": 6390387,
+						"episode_number": 16,
+						"name": "Bikini Bottom's 7 Life Strategies",
+						"air_date": "2003-03-04",
+						"runtime": 3
+					},
+					{
+						"id": 7253112,
+						"episode_number": 17,
+						"name": "Behind the Scenes: Special Delivery",
+						"air_date": "2003-07-29",
+						"runtime": 1
+					},
+					{
+						"id": 6390336,
+						"episode_number": 18,
+						"name": "The Origin of SpongeBob SquarePants",
+						"air_date": "2003-10-28",
+						"runtime": 11
+					},
+					{
+						"id": 6390337,
+						"episode_number": 19,
+						"name": "Recollections From the First Season Crew",
+						"air_date": "2003-10-28",
+						"runtime": 6
+					},
+					{
+						"id": 6390341,
+						"episode_number": 20,
+						"name": "Everybody's Talking: The Voices Behind SpongeBob SquarePants",
+						"air_date": "2003-10-28",
+						"runtime": 15
+					},
+					{
+						"id": 6390347,
+						"episode_number": 21,
+						"name": "Drawing the Goo Lagoon",
+						"air_date": "2003-10-28",
+						"runtime": 3
+					},
+					{
+						"id": 6390582,
+						"episode_number": 22,
+						"name": "Around the World With SpongeBob SquarePants",
+						"air_date": "2004-10-05",
+						"runtime": 1
+					},
+					{
+						"id": 7258036,
+						"episode_number": 23,
+						"name": "Inside the Pineapple with David Hasselhoff",
+						"air_date": "2004-11-15",
+						"runtime": 12
+					},
+					{
+						"id": 7253115,
+						"episode_number": 24,
+						"name": "The Absorbing Tale Behind The SpongeBob SquarePants Movie",
+						"air_date": "2005-03-01",
+						"runtime": 19
+					},
+					{
+						"id": 7253121,
+						"episode_number": 25,
+						"name": "Case of the Sponge \"Bob\"",
+						"air_date": "2005-03-01",
+						"runtime": 15
+					},
+					{
+						"id": 7253125,
+						"episode_number": 26,
+						"name": "Saving the Surf",
+						"air_date": "2005-03-01",
+						"runtime": 4
+					},
+					{
+						"id": 1026532,
+						"episode_number": 27,
+						"name": "The Endless Summer",
+						"air_date": "2005-06-30",
+						"runtime": 3
+					},
+					{
+						"id": 6390621,
+						"episode_number": 28,
+						"name": "How to Draw SpongeBob SquarePants & His Underwater Buddies",
+						"air_date": "2005-09-27",
+						"runtime": 27
+					},
+					{
+						"id": 6390655,
+						"episode_number": 29,
+						"name": "Behind the Scenes: The Voices of SpongeBob & Friends",
+						"air_date": "2006-09-12",
+						"runtime": 7
+					},
+					{
+						"id": 6390651,
+						"episode_number": 30,
+						"name": "Crossing the Street",
+						"air_date": "2006-11-02",
+						"runtime": 1
+					},
+					{
+						"id": 6390652,
+						"episode_number": 31,
+						"name": "Anything for Baby",
+						"air_date": "2006-11-02",
+						"runtime": 1
+					},
+					{
+						"id": 6390653,
+						"episode_number": 32,
+						"name": "Flowers for Sandy",
+						"air_date": "2006-11-02",
+						"runtime": 1
+					},
+					{
+						"id": 6390654,
+						"episode_number": 33,
+						"name": "Me Money",
+						"air_date": "2006-11-02",
+						"runtime": 1
+					},
+					{
+						"id": 6042073,
+						"episode_number": 34,
+						"name": "Pie",
+						"air_date": "2006-11-02",
+						"runtime": 1
+					},
+					{
+						"id": 6390658,
+						"episode_number": 35,
+						"name": "Behind the Scenes With Pick Boy and SpongeBob",
+						"air_date": "2007-01-09",
+						"runtime": 7
+					},
+					{
+						"id": 6390666,
+						"episode_number": 36,
+						"name": "Can't Swim",
+						"air_date": "2007-01-12",
+						"runtime": 1
+					},
+					{
+						"id": 6390673,
+						"episode_number": 37,
+						"name": "Loop dee Loop",
+						"air_date": "2007-03-28",
+						"runtime": 1
+					},
+					{
+						"id": 6390669,
+						"episode_number": 38,
+						"name": "Remodeling",
+						"air_date": "2007-04-05",
+						"runtime": 1
+					},
+					{
+						"id": 7253128,
+						"episode_number": 39,
+						"name": "Behind the Pantis",
+						"air_date": "2007-11-12",
+						"runtime": 12
+					},
+					{
+						"id": 7253126,
+						"episode_number": 40,
+						"name": "Inside the SpongeBob Animation Studios",
+						"air_date": "2007-11-13",
+						"runtime": 2
+					},
+					{
+						"id": 7258179,
+						"episode_number": 41,
+						"name": "Are We There Yet?",
+						"air_date": "2007-11-13",
+						"runtime": 1
+					},
+					{
+						"id": 7258180,
+						"episode_number": 42,
+						"name": "Beware Flying Jellyfish",
+						"air_date": "2007-11-13",
+						"runtime": 1
+					},
+					{
+						"id": 7258181,
+						"episode_number": 43,
+						"name": "Documenting Our Road Trip",
+						"air_date": "2007-11-13",
+						"runtime": 1
+					},
+					{
+						"id": 7258189,
+						"episode_number": 44,
+						"name": "Sea Horse Riding Made Easy",
+						"air_date": "2008-04-15",
+						"runtime": 1
+					},
+					{
+						"id": 7258192,
+						"episode_number": 45,
+						"name": "Spurskate",
+						"air_date": "2008-04-15",
+						"runtime": 1
+					},
+					{
+						"id": 7258194,
+						"episode_number": 46,
+						"name": "Saloon Door Sorrows",
+						"air_date": "2008-04-15",
+						"runtime": 1
+					},
+					{
+						"id": 7258196,
+						"episode_number": 47,
+						"name": "Yokel to Tough Guy",
+						"air_date": "2008-04-15",
+						"runtime": 1
+					},
+					{
+						"id": 6042074,
+						"episode_number": 48,
+						"name": "What if SpongeBob Was Gone? (Gary)",
+						"air_date": "2008-10-14",
+						"runtime": 1
+					},
+					{
+						"id": 6042075,
+						"episode_number": 49,
+						"name": "What if SpongeBob Was Gone? (Sandy)",
+						"air_date": "2008-10-14",
+						"runtime": 1
+					},
+					{
+						"id": 6042076,
+						"episode_number": 50,
+						"name": "What if SpongeBob Was Gone? (Mr. Krabs)",
+						"air_date": "2008-10-14",
+						"runtime": 1
+					},
+					{
+						"id": 6042077,
+						"episode_number": 51,
+						"name": "What if SpongeBob Was Gone? (Patrick)",
+						"air_date": "2008-10-14",
+						"runtime": 1
+					},
+					{
+						"id": 7253129,
+						"episode_number": 52,
+						"name": "Plankton's Special Sinister Commentary",
+						"air_date": "2009-03-03",
+						"runtime": 9
+					},
+					{
+						"id": 6042078,
+						"episode_number": 53,
+						"name": "Separation Anxiety",
+						"air_date": "2009-04-22",
+						"runtime": 1
+					},
+					{
+						"id": 6042079,
+						"episode_number": 54,
+						"name": "Surfing Dreams",
+						"air_date": "2009-04-22",
+						"runtime": 1
+					},
+					{
+						"id": 6042080,
+						"episode_number": 55,
+						"name": "SpongeBoard",
+						"air_date": "2009-04-22",
+						"runtime": 1
+					},
+					{
+						"id": 7253131,
+						"episode_number": 56,
+						"name": "How the Episode \"The Big Wave\" Was Filmed in Greek",
+						"air_date": "2009-09-21",
+						"runtime": null
+					},
+					{
+						"id": 6324566,
+						"episode_number": 57,
+						"name": "Square Roots: The Story of SpongeBob SquarePants",
+						"air_date": "2009-09-22",
+						"runtime": 43
+					},
+					{
+						"id": 2462261,
+						"episode_number": 58,
+						"name": "Life Lessons from Bikini Bottom",
+						"air_date": "2009-09-22",
+						"runtime": 9
+					},
+					{
+						"id": 7258023,
+						"episode_number": 59,
+						"name": "Help Wanted: The Seven Seas Edition",
+						"air_date": "2009-09-22",
+						"runtime": 11
+					},
+					{
+						"id": 7258033,
+						"episode_number": 60,
+						"name": "Behind the Scenes of the SpongeBob Opening",
+						"air_date": "2009-09-25",
+						"runtime": 7
+					},
+					{
+						"id": 6042083,
+						"episode_number": 61,
+						"name": "Balloons",
+						"air_date": "2009-12-08",
+						"runtime": 1
+					},
+					{
+						"id": 6042084,
+						"episode_number": 62,
+						"name": "Juice Man",
+						"air_date": "2009-12-08",
+						"runtime": 1
+					},
+					{
+						"id": 6042089,
+						"episode_number": 63,
+						"name": "Traffic",
+						"air_date": "2009-12-08",
+						"runtime": 1
+					},
+					{
+						"id": 6042092,
+						"episode_number": 64,
+						"name": "The Outfit",
+						"air_date": "2009-12-08",
+						"runtime": 1
+					},
+					{
+						"id": 6390696,
+						"episode_number": 65,
+						"name": "How to Make SpongeBob SquarePants",
+						"air_date": "2010-03-16",
+						"runtime": 5
+					},
+					{
+						"id": 6042093,
+						"episode_number": 66,
+						"name": "SpongeGod",
+						"air_date": "2010-07-13",
+						"runtime": 1
+					},
+					{
+						"id": 6042094,
+						"episode_number": 67,
+						"name": "The Story of King Neptune",
+						"air_date": "2010-07-13",
+						"runtime": 1
+					},
+					{
+						"id": 6390746,
+						"episode_number": 68,
+						"name": "Tips for Jellyfish Fields",
+						"air_date": "2010-10-05",
+						"runtime": 1
+					},
+					{
+						"id": 6390747,
+						"episode_number": 69,
+						"name": "Jellyfishing Safety Tips",
+						"air_date": "2010-10-05",
+						"runtime": 1
+					},
+					{
+						"id": 6390748,
+						"episode_number": 70,
+						"name": "Plankton Pays",
+						"air_date": "2010-10-05",
+						"runtime": 1
+					},
+					{
+						"id": 6042099,
+						"episode_number": 71,
+						"name": "Moldy Sponge",
+						"air_date": "2010-10-30",
+						"runtime": 1
+					},
+					{
+						"id": 6390752,
+						"episode_number": 72,
+						"name": "SpongeBob's Legendary Dance Party",
+						"air_date": "2010-11-16",
+						"runtime": 1
+					},
+					{
+						"id": 6390756,
+						"episode_number": 73,
+						"name": "Things to Do When Encountering a Legendary Creature",
+						"air_date": "2010-11-16",
+						"runtime": 1
+					},
+					{
+						"id": 6390760,
+						"episode_number": 74,
+						"name": "The Legend of SpongeBob",
+						"air_date": "2010-11-16",
+						"runtime": 1
+					},
+					{
+						"id": 7258035,
+						"episode_number": 75,
+						"name": "Behind the Scenes: Legends of Bikini Bottom",
+						"air_date": "2010-11-16",
+						"runtime": 6
+					},
+					{
+						"id": 6390762,
+						"episode_number": 76,
+						"name": "GumShoe SquarePants",
+						"air_date": "2011-03-08",
+						"runtime": 1
+					},
+					{
+						"id": 6390763,
+						"episode_number": 77,
+						"name": "SpongeLock Holmes and Dr. Patson",
+						"air_date": "2011-03-08",
+						"runtime": 1
+					},
+					{
+						"id": 6390764,
+						"episode_number": 78,
+						"name": "What if the Mystery Ended This Way...?",
+						"air_date": "2011-03-08",
+						"runtime": 1
+					},
+					{
+						"id": 6042097,
+						"episode_number": 79,
+						"name": "Time Machine",
+						"air_date": "2011-06-14",
+						"runtime": 1
+					},
+					{
+						"id": 6042098,
+						"episode_number": 80,
+						"name": "Lessons Learned",
+						"air_date": "2011-06-14",
+						"runtime": 1
+					},
+					{
+						"id": 6390749,
+						"episode_number": 81,
+						"name": "And Krabs Saves the Day",
+						"air_date": "2011-06-14",
+						"runtime": 1
+					},
+					{
+						"id": 1026533,
+						"episode_number": 82,
+						"name": "Sandy's Vacation in Ruins",
+						"air_date": "2011-11-12",
+						"runtime": 5
+					},
+					{
+						"id": 7258037,
+						"episode_number": 83,
+						"name": "Change of Sea-Nery: Getting to the Bottom of a Stop-motion Bikini Bottom",
+						"air_date": "2012-11-06",
+						"runtime": 8
+					},
+					{
+						"id": 7258171,
+						"episode_number": 84,
+						"name": "Plankton's Diary: Karen",
+						"air_date": "2013-04-12",
+						"runtime": 1
+					},
+					{
+						"id": 7258172,
+						"episode_number": 85,
+						"name": "Plankton's Diary: Evil Laugh",
+						"air_date": "2013-04-19",
+						"runtime": 1
+					},
+					{
+						"id": 7258174,
+						"episode_number": 86,
+						"name": "Plankton's Diary: Plankton's Evil Plan",
+						"air_date": "2013-06-09",
+						"runtime": 2
+					},
+					{
+						"id": 7258215,
+						"episode_number": 87,
+						"name": "Plankton. A Thank You Would Be Nice.",
+						"air_date": "2015-06-08",
+						"runtime": 3
+					},
+					{
+						"id": 7258231,
+						"episode_number": 88,
+						"name": "Gary's Holiday Sing-Along",
+						"air_date": "2015-12-09",
+						"runtime": 2
+					},
+					{
+						"id": 6394360,
+						"episode_number": 89,
+						"name": "Frozen Krabby Patty",
+						"air_date": "2017-02-18",
+						"runtime": 1
+					},
+					{
+						"id": 6394362,
+						"episode_number": 90,
+						"name": "More Feeling",
+						"air_date": "2017-02-18",
+						"runtime": 1
+					},
+					{
+						"id": 6394371,
+						"episode_number": 91,
+						"name": "What Else Can a Krabby Patty Do?",
+						"air_date": "2017-02-18",
+						"runtime": 1
+					},
+					{
+						"id": 6394399,
+						"episode_number": 92,
+						"name": "Krabby Patty Report",
+						"air_date": "2017-02-18",
+						"runtime": 1
+					},
+					{
+						"id": 6394413,
+						"episode_number": 93,
+						"name": "Krabby Patty Jingle",
+						"air_date": "2017-02-18",
+						"runtime": 1
+					},
+					{
+						"id": 7258216,
+						"episode_number": 94,
+						"name": "Bike Safety Tips",
+						"air_date": "2017-05-15",
+						"runtime": 1
+					},
+					{
+						"id": 6394359,
+						"episode_number": 95,
+						"name": "Plankton's Color Nullifier",
+						"air_date": "2017-11-03",
+						"runtime": 2
+					},
+					{
+						"id": 2780336,
+						"episode_number": 96,
+						"name": "SpongeBob Appreciation Day: Patchy's Beach Bash!",
+						"air_date": "2019-01-04",
+						"runtime": 23
+					},
+					{
+						"id": 6324567,
+						"episode_number": 97,
+						"name": "Movie Etiquette",
+						"air_date": "2019-05-24",
+						"runtime": 1
+					},
+					{
+						"id": 5726133,
+						"episode_number": 98,
+						"name": "Patchy's Playlist",
+						"air_date": "2019-11-30",
+						"runtime": 22
+					},
+					{
+						"id": 2780335,
+						"episode_number": 99,
+						"name": "The SpongeBob Musical: Live on Stage!",
+						"air_date": "2019-12-07",
+						"runtime": 113
+					},
+					{
+						"id": 2280003,
+						"episode_number": 100,
+						"name": "The Stars of SpongeBob Fan Favorites Special",
+						"air_date": "2020-06-05",
+						"runtime": 23
+					},
+					{
+						"id": 5726126,
+						"episode_number": 101,
+						"name": "SpongeBob's Spookiest Scenes Countdown Special",
+						"air_date": "2020-10-02",
+						"runtime": 22
+					},
+					{
+						"id": 5726122,
+						"episode_number": 102,
+						"name": "The SpongeBob SportsPants Countdown Special",
+						"air_date": "2021-01-10",
+						"runtime": 20
+					},
+					{
+						"id": 7258219,
+						"episode_number": 103,
+						"name": "SpongeBob SquarePants Sings Keep It Cool",
+						"air_date": "2021-10-23",
+						"runtime": 3
+					},
+					{
+						"id": 3358387,
+						"episode_number": 104,
+						"name": "The Patrick Star Fan Favorites Special",
+						"air_date": "2021-11-12",
+						"runtime": 23
+					},
+					{
+						"id": 3240098,
+						"episode_number": 105,
+						"name": "Twas the Night Before Spongemas",
+						"air_date": "2022-12-22",
+						"runtime": 22
+					},
+					{
+						"id": 6394455,
+						"episode_number": 106,
+						"name": "The Tidal Zone: A SpongeBob Universe Special",
+						"air_date": "2023-01-13",
+						"runtime": 45
+					},
+					{
+						"id": 5726072,
+						"episode_number": 107,
+						"name": "A Very Patchy Holiday Livestream",
+						"air_date": "2023-12-15",
+						"runtime": 22
+					},
+					{
+						"id": 5726121,
+						"episode_number": 108,
+						"name": "SpongeBob's Super Bowl Party",
+						"air_date": "2024-02-05",
+						"runtime": 22
+					},
+					{
+						"id": 7258034,
+						"episode_number": 109,
+						"name": "Super Bowl LVIII: Live from Bikini Bottom",
+						"air_date": "2024-02-11",
+						"runtime": 264
+					},
+					{
+						"id": 5809316,
+						"episode_number": 110,
+						"name": "Beneath the Bun: Secrets of the Krabby Patty",
+						"air_date": "2024-12-23",
+						"runtime": 22
+					},
+					{
+						"id": 7790619,
+						"episode_number": 111,
+						"name": "The Best Medicine",
+						"air_date": "2025-02-16",
+						"runtime": 1
+					},
+					{
+						"id": 5974220,
+						"episode_number": 112,
+						"name": "SpongeBob: Order Up!",
+						"air_date": "2025-07-18",
+						"runtime": 3
+					},
+					{
+						"id": 7441923,
+						"episode_number": 113,
+						"name": "Shanghaied (SpongeBob Day Edition)",
+						"air_date": "2026-07-14",
+						"runtime": 16
+					}
+				]
+			},
+			"387/1": {
+				"episodes": [
+					{
+						"id": 1001260,
+						"episode_number": 1,
+						"name": "Help Wanted",
+						"air_date": "1999-05-01",
+						"runtime": 9
+					},
+					{
+						"id": 1001261,
+						"episode_number": 2,
+						"name": "Reef Blower",
+						"air_date": "1999-05-01",
+						"runtime": 3
+					},
+					{
+						"id": 1001262,
+						"episode_number": 3,
+						"name": "Tea at the Treedome",
+						"air_date": "1999-05-01",
+						"runtime": 11
+					},
+					{
+						"id": 1001263,
+						"episode_number": 4,
+						"name": "Bubblestand",
+						"air_date": "1999-07-17",
+						"runtime": 12
+					},
+					{
+						"id": 1001264,
+						"episode_number": 5,
+						"name": "Ripped Pants",
+						"air_date": "1999-07-17",
+						"runtime": 12
+					},
+					{
+						"id": 1001265,
+						"episode_number": 6,
+						"name": "Jellyfishing",
+						"air_date": "1999-07-31",
+						"runtime": 12
+					},
+					{
+						"id": 1001266,
+						"episode_number": 7,
+						"name": "Plankton!",
+						"air_date": "1999-07-31",
+						"runtime": 12
+					},
+					{
+						"id": 1001267,
+						"episode_number": 8,
+						"name": "Naughty Nautical Neighbors",
+						"air_date": "1999-08-07",
+						"runtime": 11
+					},
+					{
+						"id": 1001268,
+						"episode_number": 9,
+						"name": "Boating School",
+						"air_date": "1999-08-07",
+						"runtime": 11
+					},
+					{
+						"id": 1001269,
+						"episode_number": 10,
+						"name": "Pizza Delivery",
+						"air_date": "1999-08-14",
+						"runtime": 11
+					},
+					{
+						"id": 1001270,
+						"episode_number": 11,
+						"name": "Home Sweet Pineapple",
+						"air_date": "1999-08-14",
+						"runtime": 11
+					},
+					{
+						"id": 1001271,
+						"episode_number": 12,
+						"name": "Mermaid Man and Barnacle Boy",
+						"air_date": "1999-08-21",
+						"runtime": 11
+					},
+					{
+						"id": 1001272,
+						"episode_number": 13,
+						"name": "Pickles",
+						"air_date": "1999-08-21",
+						"runtime": 11
+					},
+					{
+						"id": 1001273,
+						"episode_number": 14,
+						"name": "Hall Monitor",
+						"air_date": "1999-08-28",
+						"runtime": 11
+					},
+					{
+						"id": 1001274,
+						"episode_number": 15,
+						"name": "Jellyfish Jam",
+						"air_date": "1999-08-28",
+						"runtime": 11
+					},
+					{
+						"id": 1001275,
+						"episode_number": 16,
+						"name": "Sandy's Rocket",
+						"air_date": "1999-09-04",
+						"runtime": 11
+					},
+					{
+						"id": 1001276,
+						"episode_number": 17,
+						"name": "Squeaky Boots",
+						"air_date": "1999-09-04",
+						"runtime": 11
+					},
+					{
+						"id": 1001277,
+						"episode_number": 18,
+						"name": "Nature Pants",
+						"air_date": "1999-09-11",
+						"runtime": 11
+					},
+					{
+						"id": 1001278,
+						"episode_number": 19,
+						"name": "Opposite Day",
+						"air_date": "1999-09-11",
+						"runtime": 11
+					},
+					{
+						"id": 1001279,
+						"episode_number": 20,
+						"name": "Culture Shock",
+						"air_date": "1999-09-18",
+						"runtime": 11
+					},
+					{
+						"id": 1001280,
+						"episode_number": 21,
+						"name": "F.U.N.",
+						"air_date": "1999-09-18",
+						"runtime": 11
+					},
+					{
+						"id": 1001281,
+						"episode_number": 22,
+						"name": "MuscleBob BuffPants",
+						"air_date": "1999-09-25",
+						"runtime": 11
+					},
+					{
+						"id": 1001282,
+						"episode_number": 23,
+						"name": "Squidward the Unfriendly Ghost",
+						"air_date": "1999-09-25",
+						"runtime": 11
+					},
+					{
+						"id": 1001283,
+						"episode_number": 24,
+						"name": "The Chaperone",
+						"air_date": "1999-10-02",
+						"runtime": 11
+					},
+					{
+						"id": 1001284,
+						"episode_number": 25,
+						"name": "Employee of the Month",
+						"air_date": "1999-10-02",
+						"runtime": 11
+					},
+					{
+						"id": 1001285,
+						"episode_number": 26,
+						"name": "Scaredy Pants",
+						"air_date": "1999-10-28",
+						"runtime": 11
+					},
+					{
+						"id": 1001286,
+						"episode_number": 27,
+						"name": "I Was a Teenage Gary",
+						"air_date": "1999-10-28",
+						"runtime": 11
+					},
+					{
+						"id": 1001287,
+						"episode_number": 28,
+						"name": "SB-129",
+						"air_date": "1999-12-31",
+						"runtime": 12
+					},
+					{
+						"id": 1001288,
+						"episode_number": 29,
+						"name": "Karate Choppers",
+						"air_date": "1999-12-31",
+						"runtime": 11
+					},
+					{
+						"id": 1001289,
+						"episode_number": 30,
+						"name": "Sleepy Time",
+						"air_date": "2000-01-17",
+						"runtime": 12
+					},
+					{
+						"id": 1001290,
+						"episode_number": 31,
+						"name": "Suds",
+						"air_date": "2000-01-17",
+						"runtime": 12
+					},
+					{
+						"id": 1001291,
+						"episode_number": 32,
+						"name": "Valentine's Day",
+						"air_date": "2000-02-14",
+						"runtime": 11
+					},
+					{
+						"id": 1001292,
+						"episode_number": 33,
+						"name": "The Paper",
+						"air_date": "2000-02-14",
+						"runtime": 11
+					},
+					{
+						"id": 1001293,
+						"episode_number": 34,
+						"name": "Arrgh!",
+						"air_date": "2000-03-15",
+						"runtime": 11
+					},
+					{
+						"id": 1001294,
+						"episode_number": 35,
+						"name": "Rock Bottom",
+						"air_date": "2000-03-15",
+						"runtime": 11
+					},
+					{
+						"id": 1001295,
+						"episode_number": 36,
+						"name": "Texas",
+						"air_date": "2000-03-22",
+						"runtime": 11
+					},
+					{
+						"id": 1001296,
+						"episode_number": 37,
+						"name": "Walking Small",
+						"air_date": "2000-03-22",
+						"runtime": 11
+					},
+					{
+						"id": 1001297,
+						"episode_number": 38,
+						"name": "Fools in April",
+						"air_date": "2000-04-01",
+						"runtime": 11
+					},
+					{
+						"id": 1001298,
+						"episode_number": 39,
+						"name": "Neptune's Spatula",
+						"air_date": "2000-04-01",
+						"runtime": 12
+					},
+					{
+						"id": 1001299,
+						"episode_number": 40,
+						"name": "Hooky",
+						"air_date": "2000-04-08",
+						"runtime": 11
+					},
+					{
+						"id": 1001300,
+						"episode_number": 41,
+						"name": "Mermaid Man and Barnacle Boy II",
+						"air_date": "2000-04-08",
+						"runtime": 11
+					}
+				]
+			},
+			"387/2": {
+				"episodes": [
+					{
+						"id": 1108183,
+						"episode_number": 1,
+						"name": "Something Smells",
+						"air_date": "2000-10-26",
+						"runtime": 11
+					},
+					{
+						"id": 1108184,
+						"episode_number": 2,
+						"name": "Bossy Boots",
+						"air_date": "2000-10-26",
+						"runtime": 11
+					},
+					{
+						"id": 1108181,
+						"episode_number": 3,
+						"name": "Your Shoe's Untied",
+						"air_date": "2000-11-02",
+						"runtime": 11
+					},
+					{
+						"id": 1108182,
+						"episode_number": 4,
+						"name": "Squid's Day Off",
+						"air_date": "2000-11-02",
+						"runtime": 11
+					},
+					{
+						"id": 1108185,
+						"episode_number": 5,
+						"name": "Big Pink Loser",
+						"air_date": "2000-11-16",
+						"runtime": 11
+					},
+					{
+						"id": 1108186,
+						"episode_number": 6,
+						"name": "Bubble Buddy",
+						"air_date": "2000-11-16",
+						"runtime": 11
+					},
+					{
+						"id": 1108187,
+						"episode_number": 7,
+						"name": "Mermaid Man & Barnacle Boy III",
+						"air_date": "2000-11-27",
+						"runtime": 11
+					},
+					{
+						"id": 1108188,
+						"episode_number": 8,
+						"name": "Squirrel Jokes",
+						"air_date": "2000-11-27",
+						"runtime": 11
+					},
+					{
+						"id": 1108214,
+						"episode_number": 9,
+						"name": "Christmas Who?",
+						"air_date": "2000-12-06",
+						"runtime": 24
+					},
+					{
+						"id": 1108189,
+						"episode_number": 10,
+						"name": "Dying for Pie",
+						"air_date": "2000-12-28",
+						"runtime": 11
+					},
+					{
+						"id": 1108190,
+						"episode_number": 11,
+						"name": "Imitation Krabs",
+						"air_date": "2000-12-28",
+						"runtime": 11
+					},
+					{
+						"id": 1108191,
+						"episode_number": 12,
+						"name": "Wormy",
+						"air_date": "2001-02-17",
+						"runtime": 11
+					},
+					{
+						"id": 1108192,
+						"episode_number": 13,
+						"name": "Patty Hype",
+						"air_date": "2001-02-17",
+						"runtime": 11
+					},
+					{
+						"id": 1108197,
+						"episode_number": 14,
+						"name": "Survival of the Idiots",
+						"air_date": "2001-03-05",
+						"runtime": 11
+					},
+					{
+						"id": 1108198,
+						"episode_number": 15,
+						"name": "Dumped",
+						"air_date": "2001-03-05",
+						"runtime": 11
+					},
+					{
+						"id": 1108199,
+						"episode_number": 16,
+						"name": "Grandma's Kisses",
+						"air_date": "2001-03-06",
+						"runtime": 11
+					},
+					{
+						"id": 1108200,
+						"episode_number": 17,
+						"name": "Squidville",
+						"air_date": "2001-03-06",
+						"runtime": 11
+					},
+					{
+						"id": 1108201,
+						"episode_number": 18,
+						"name": "No Free Rides",
+						"air_date": "2001-03-07",
+						"runtime": 11
+					},
+					{
+						"id": 1108202,
+						"episode_number": 19,
+						"name": "I'm Your Biggest Fanatic",
+						"air_date": "2001-03-07",
+						"runtime": 11
+					},
+					{
+						"id": 1108205,
+						"episode_number": 20,
+						"name": "Pressure",
+						"air_date": "2001-03-08",
+						"runtime": 11
+					},
+					{
+						"id": 1108206,
+						"episode_number": 21,
+						"name": "The Smoking Peanut",
+						"air_date": "2001-03-08",
+						"runtime": 11
+					},
+					{
+						"id": 1108203,
+						"episode_number": 22,
+						"name": "Shanghaied",
+						"air_date": "2001-03-09",
+						"runtime": 16
+					},
+					{
+						"id": 1108207,
+						"episode_number": 23,
+						"name": "Prehibernation Week",
+						"air_date": "2001-05-05",
+						"runtime": 11
+					},
+					{
+						"id": 1108208,
+						"episode_number": 24,
+						"name": "Life of Crime",
+						"air_date": "2001-05-05",
+						"runtime": 11
+					},
+					{
+						"id": 1108209,
+						"episode_number": 25,
+						"name": "The Secret Box",
+						"air_date": "2001-09-07",
+						"runtime": 11
+					},
+					{
+						"id": 1108210,
+						"episode_number": 26,
+						"name": "Band Geeks",
+						"air_date": "2001-09-07",
+						"runtime": 12
+					},
+					{
+						"id": 1108211,
+						"episode_number": 27,
+						"name": "Sailor Mouth",
+						"air_date": "2001-09-21",
+						"runtime": 12
+					},
+					{
+						"id": 1108212,
+						"episode_number": 28,
+						"name": "Artist Unknown",
+						"air_date": "2001-09-21",
+						"runtime": 12
+					},
+					{
+						"id": 1108213,
+						"episode_number": 29,
+						"name": "Jellyfish Hunter",
+						"air_date": "2001-09-28",
+						"runtime": 12
+					},
+					{
+						"id": 1108221,
+						"episode_number": 30,
+						"name": "The Fry Cook Games",
+						"air_date": "2001-09-28",
+						"runtime": 12
+					},
+					{
+						"id": 1952655,
+						"episode_number": 31,
+						"name": "Just One Bite",
+						"air_date": "2001-10-05",
+						"runtime": 11
+					},
+					{
+						"id": 1952656,
+						"episode_number": 32,
+						"name": "The Bully",
+						"air_date": "2001-10-05",
+						"runtime": 11
+					},
+					{
+						"id": 1108222,
+						"episode_number": 33,
+						"name": "Squid on Strike",
+						"air_date": "2001-10-12",
+						"runtime": 12
+					},
+					{
+						"id": 1108223,
+						"episode_number": 34,
+						"name": "Sandy, SpongeBob, and the Worm",
+						"air_date": "2001-10-12",
+						"runtime": 11
+					},
+					{
+						"id": 1108219,
+						"episode_number": 35,
+						"name": "Procrastination",
+						"air_date": "2001-11-30",
+						"runtime": 12
+					},
+					{
+						"id": 1108220,
+						"episode_number": 36,
+						"name": "I'm with Stupid",
+						"air_date": "2001-11-30",
+						"runtime": 11
+					}
+				]
+			},
+			"387/3": {
+				"episodes": [
+					{
+						"id": 1026253,
+						"episode_number": 1,
+						"name": "Mermaid Man and Barnacle Boy IV",
+						"air_date": "2002-01-21",
+						"runtime": 11
+					},
+					{
+						"id": 1026254,
+						"episode_number": 2,
+						"name": "Doing Time",
+						"air_date": "2002-01-21",
+						"runtime": 11
+					},
+					{
+						"id": 1952668,
+						"episode_number": 3,
+						"name": "Welcome to the Chum Bucket",
+						"air_date": "2002-01-21",
+						"runtime": 11
+					},
+					{
+						"id": 1952669,
+						"episode_number": 4,
+						"name": "Frankendoodle",
+						"air_date": "2002-01-21",
+						"runtime": 11
+					},
+					{
+						"id": 1026255,
+						"episode_number": 5,
+						"name": "Snowball Effect",
+						"air_date": "2002-02-22",
+						"runtime": 11
+					},
+					{
+						"id": 1026256,
+						"episode_number": 6,
+						"name": "One Krab's Trash",
+						"air_date": "2002-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 1026251,
+						"episode_number": 7,
+						"name": "Nasty Patty",
+						"air_date": "2002-03-01",
+						"runtime": 11
+					},
+					{
+						"id": 1026252,
+						"episode_number": 8,
+						"name": "Idiot Box",
+						"air_date": "2002-03-01",
+						"runtime": 11
+					},
+					{
+						"id": 1026257,
+						"episode_number": 9,
+						"name": "As Seen on TV",
+						"air_date": "2002-03-08",
+						"runtime": 11
+					},
+					{
+						"id": 1026258,
+						"episode_number": 10,
+						"name": "Can You Spare a Dime?",
+						"air_date": "2002-03-08",
+						"runtime": 11
+					},
+					{
+						"id": 1026259,
+						"episode_number": 11,
+						"name": "No Weenies Allowed",
+						"air_date": "2002-03-15",
+						"runtime": 11
+					},
+					{
+						"id": 1026260,
+						"episode_number": 12,
+						"name": "Squilliam Returns",
+						"air_date": "2002-03-15",
+						"runtime": 12
+					},
+					{
+						"id": 1026245,
+						"episode_number": 13,
+						"name": "The Algae's Always Greener",
+						"air_date": "2002-03-22",
+						"runtime": 12
+					},
+					{
+						"id": 1026246,
+						"episode_number": 14,
+						"name": "SpongeGuard on Duty",
+						"air_date": "2002-03-22",
+						"runtime": 11
+					},
+					{
+						"id": 1026261,
+						"episode_number": 15,
+						"name": "Krab Borg",
+						"air_date": "2002-03-29",
+						"runtime": 12
+					},
+					{
+						"id": 1026262,
+						"episode_number": 16,
+						"name": "Rock-a-Bye Bivalve",
+						"air_date": "2002-03-29",
+						"runtime": 11
+					},
+					{
+						"id": 1026263,
+						"episode_number": 17,
+						"name": "Wet Painters",
+						"air_date": "2002-05-10",
+						"runtime": 11
+					},
+					{
+						"id": 1026264,
+						"episode_number": 18,
+						"name": "Krusty Krab Training Video",
+						"air_date": "2002-05-10",
+						"runtime": 12
+					},
+					{
+						"id": 1026265,
+						"episode_number": 19,
+						"name": "Party Pooper Pants",
+						"air_date": "2002-05-17",
+						"runtime": 24
+					},
+					{
+						"id": 1026266,
+						"episode_number": 20,
+						"name": "Chocolate with Nuts",
+						"air_date": "2002-06-01",
+						"runtime": 11
+					},
+					{
+						"id": 1026267,
+						"episode_number": 21,
+						"name": "Mermaid Man and Barnacle Boy V",
+						"air_date": "2002-06-01",
+						"runtime": 12
+					},
+					{
+						"id": 1026247,
+						"episode_number": 22,
+						"name": "Club SpongeBob",
+						"air_date": "2002-07-12",
+						"runtime": 11
+					},
+					{
+						"id": 1026248,
+						"episode_number": 23,
+						"name": "My Pretty Seahorse",
+						"air_date": "2002-07-12",
+						"runtime": 11
+					},
+					{
+						"id": 1952665,
+						"episode_number": 24,
+						"name": "Graveyard Shift",
+						"air_date": "2002-09-06",
+						"runtime": 12
+					},
+					{
+						"id": 1952666,
+						"episode_number": 25,
+						"name": "Krusty Love",
+						"air_date": "2002-09-06",
+						"runtime": 12
+					},
+					{
+						"id": 1026268,
+						"episode_number": 26,
+						"name": "New Student Starfish",
+						"air_date": "2002-09-20",
+						"runtime": 12
+					},
+					{
+						"id": 1026270,
+						"episode_number": 27,
+						"name": "Clams",
+						"air_date": "2002-09-20",
+						"runtime": 12
+					},
+					{
+						"id": 1026271,
+						"episode_number": 28,
+						"name": "The Great Snail Race",
+						"air_date": "2003-01-24",
+						"runtime": 12
+					},
+					{
+						"id": 1026272,
+						"episode_number": 29,
+						"name": "Mid-Life Crustacean",
+						"air_date": "2003-01-24",
+						"runtime": 11
+					},
+					{
+						"id": 1172021,
+						"episode_number": 30,
+						"name": "The Sponge Who Could Fly",
+						"air_date": "2003-03-21",
+						"runtime": 24
+					},
+					{
+						"id": 1952670,
+						"episode_number": 31,
+						"name": "Gary Takes a Bath",
+						"air_date": "2003-07-26",
+						"runtime": 7
+					},
+					{
+						"id": 1026273,
+						"episode_number": 32,
+						"name": "Born Again Krabs",
+						"air_date": "2003-10-04",
+						"runtime": 12
+					},
+					{
+						"id": 1026274,
+						"episode_number": 33,
+						"name": "I Had an Accident",
+						"air_date": "2003-10-04",
+						"runtime": 12
+					},
+					{
+						"id": 1026276,
+						"episode_number": 34,
+						"name": "Missing Identity",
+						"air_date": "2004-01-19",
+						"runtime": 11
+					},
+					{
+						"id": 1026275,
+						"episode_number": 35,
+						"name": "Plankton's Army",
+						"air_date": "2004-01-19",
+						"runtime": 11
+					},
+					{
+						"id": 1026269,
+						"episode_number": 36,
+						"name": "Ugh",
+						"air_date": "2004-03-05",
+						"runtime": 24
+					},
+					{
+						"id": 1026277,
+						"episode_number": 37,
+						"name": "Krabby Land",
+						"air_date": "2004-04-03",
+						"runtime": 11
+					},
+					{
+						"id": 1026278,
+						"episode_number": 38,
+						"name": "The Camping Episode",
+						"air_date": "2004-04-03",
+						"runtime": 11
+					},
+					{
+						"id": 1026279,
+						"episode_number": 39,
+						"name": "SpongeBob Meets the Strangler",
+						"air_date": "2004-10-11",
+						"runtime": 11
+					},
+					{
+						"id": 1026280,
+						"episode_number": 40,
+						"name": "Pranks a Lot",
+						"air_date": "2004-10-11",
+						"runtime": 11
+					}
+				]
+			},
+			"387/4": {
+				"episodes": [
+					{
+						"id": 1026281,
+						"episode_number": 1,
+						"name": "Fear of a Krabby Patty",
+						"air_date": "2005-05-06",
+						"runtime": 11
+					},
+					{
+						"id": 1026282,
+						"episode_number": 2,
+						"name": "Shell of a Man",
+						"air_date": "2005-05-06",
+						"runtime": 11
+					},
+					{
+						"id": 1026283,
+						"episode_number": 3,
+						"name": "The Lost Mattress",
+						"air_date": "2005-05-13",
+						"runtime": 11
+					},
+					{
+						"id": 1026284,
+						"episode_number": 4,
+						"name": "Krabs vs. Plankton",
+						"air_date": "2005-05-13",
+						"runtime": 11
+					},
+					{
+						"id": 1172912,
+						"episode_number": 5,
+						"name": "Skill Crane",
+						"air_date": "2005-05-20",
+						"runtime": 11
+					},
+					{
+						"id": 1026286,
+						"episode_number": 6,
+						"name": "Good Neighbors",
+						"air_date": "2005-05-20",
+						"runtime": 12
+					},
+					{
+						"id": 1026287,
+						"episode_number": 7,
+						"name": "Selling Out",
+						"air_date": "2005-09-23",
+						"runtime": 11
+					},
+					{
+						"id": 1026288,
+						"episode_number": 8,
+						"name": "Funny Pants",
+						"air_date": "2005-09-30",
+						"runtime": 11
+					},
+					{
+						"id": 1026290,
+						"episode_number": 9,
+						"name": "Mermaid Man & Barnacle Boy VI - The Motion Picture",
+						"air_date": "2005-10-07",
+						"runtime": 11
+					},
+					{
+						"id": 1026289,
+						"episode_number": 10,
+						"name": "Enemy In-Law",
+						"air_date": "2005-10-14",
+						"runtime": 11
+					},
+					{
+						"id": 1026291,
+						"episode_number": 11,
+						"name": "Patrick SmartPants",
+						"air_date": "2005-10-21",
+						"runtime": 11
+					},
+					{
+						"id": 1026292,
+						"episode_number": 12,
+						"name": "SquidBob TentaclePants",
+						"air_date": "2005-11-04",
+						"runtime": 11
+					},
+					{
+						"id": 1026285,
+						"episode_number": 13,
+						"name": "Have You Seen This Snail?",
+						"air_date": "2005-11-11",
+						"runtime": 25
+					},
+					{
+						"id": 1172916,
+						"episode_number": 14,
+						"name": "Dunces and Dragons",
+						"air_date": "2006-02-20",
+						"runtime": 24
+					},
+					{
+						"id": 1026293,
+						"episode_number": 15,
+						"name": "Krusty Towers",
+						"air_date": "2006-04-01",
+						"runtime": 11
+					},
+					{
+						"id": 1026294,
+						"episode_number": 16,
+						"name": "Mrs. Puff, You're Fired",
+						"air_date": "2006-04-01",
+						"runtime": 11
+					},
+					{
+						"id": 1026296,
+						"episode_number": 17,
+						"name": "Chimps Ahoy",
+						"air_date": "2006-05-05",
+						"runtime": 11
+					},
+					{
+						"id": 1026295,
+						"episode_number": 18,
+						"name": "Ghost Host",
+						"air_date": "2006-05-05",
+						"runtime": 11
+					},
+					{
+						"id": 1026297,
+						"episode_number": 19,
+						"name": "Whale of a Birthday",
+						"air_date": "2006-05-12",
+						"runtime": 11
+					},
+					{
+						"id": 1026298,
+						"episode_number": 20,
+						"name": "Karate Island",
+						"air_date": "2006-05-12",
+						"runtime": 11
+					},
+					{
+						"id": 1026299,
+						"episode_number": 21,
+						"name": "All That Glitters",
+						"air_date": "2006-06-02",
+						"runtime": 11
+					},
+					{
+						"id": 1026300,
+						"episode_number": 22,
+						"name": "Wishing You Well",
+						"air_date": "2006-06-02",
+						"runtime": 11
+					},
+					{
+						"id": 1026301,
+						"episode_number": 23,
+						"name": "New Leaf",
+						"air_date": "2006-09-22",
+						"runtime": 11
+					},
+					{
+						"id": 1026302,
+						"episode_number": 24,
+						"name": "Once Bitten",
+						"air_date": "2006-09-29",
+						"runtime": 11
+					},
+					{
+						"id": 1026303,
+						"episode_number": 25,
+						"name": "Squidtastic Voyage",
+						"air_date": "2006-10-06",
+						"runtime": 11
+					},
+					{
+						"id": 1026304,
+						"episode_number": 26,
+						"name": "Bummer Vacation",
+						"air_date": "2006-10-13",
+						"runtime": 11
+					},
+					{
+						"id": 1026305,
+						"episode_number": 27,
+						"name": "Best Day Ever",
+						"air_date": "2006-11-10",
+						"runtime": 12
+					},
+					{
+						"id": 1026306,
+						"episode_number": 28,
+						"name": "Wigstruck",
+						"air_date": "2006-11-17",
+						"runtime": 11
+					},
+					{
+						"id": 1026307,
+						"episode_number": 29,
+						"name": "That's No Lady",
+						"air_date": "2006-11-25",
+						"runtime": 11
+					},
+					{
+						"id": 1026308,
+						"episode_number": 30,
+						"name": "The Thing",
+						"air_date": "2007-01-15",
+						"runtime": 11
+					},
+					{
+						"id": 1026309,
+						"episode_number": 31,
+						"name": "Hocus Pocus",
+						"air_date": "2007-01-15",
+						"runtime": 11
+					},
+					{
+						"id": 1026310,
+						"episode_number": 32,
+						"name": "Driven to Tears",
+						"air_date": "2007-02-19",
+						"runtime": 11
+					},
+					{
+						"id": 1026311,
+						"episode_number": 33,
+						"name": "Rule of Dumb",
+						"air_date": "2007-02-19",
+						"runtime": 11
+					},
+					{
+						"id": 1026312,
+						"episode_number": 34,
+						"name": "The Pink Purloiner",
+						"air_date": "2007-02-19",
+						"runtime": 11
+					},
+					{
+						"id": 1026313,
+						"episode_number": 35,
+						"name": "The Gift of Gum",
+						"air_date": "2007-02-19",
+						"runtime": 11
+					},
+					{
+						"id": 1952677,
+						"episode_number": 36,
+						"name": "Rise and Shine",
+						"air_date": "2007-02-19",
+						"runtime": 4
+					},
+					{
+						"id": 1952678,
+						"episode_number": 37,
+						"name": "Waiting",
+						"air_date": "2007-02-19",
+						"runtime": 7
+					},
+					{
+						"id": 1952679,
+						"episode_number": 38,
+						"name": "Sing a Song of Patrick",
+						"air_date": "2007-02-19",
+						"runtime": 11
+					},
+					{
+						"id": 1172915,
+						"episode_number": 39,
+						"name": "Born to Be Wild",
+						"air_date": "2007-03-31",
+						"runtime": 11
+					},
+					{
+						"id": 1172914,
+						"episode_number": 40,
+						"name": "Best Frenemies",
+						"air_date": "2007-03-31",
+						"runtime": 11
+					}
+				]
+			},
+			"387/5": {
+				"episodes": [
+					{
+						"id": 1026314,
+						"episode_number": 1,
+						"name": "Friend or Foe",
+						"air_date": "2007-04-13",
+						"runtime": 24
+					},
+					{
+						"id": 1026322,
+						"episode_number": 2,
+						"name": "Spy Buddies",
+						"air_date": "2007-07-23",
+						"runtime": 11
+					},
+					{
+						"id": 1026323,
+						"episode_number": 3,
+						"name": "Boat Smarts",
+						"air_date": "2007-07-23",
+						"runtime": 4
+					},
+					{
+						"id": 1026324,
+						"episode_number": 4,
+						"name": "Good Ol' Whatshisname",
+						"air_date": "2007-07-23",
+						"runtime": 7
+					},
+					{
+						"id": 1026334,
+						"episode_number": 5,
+						"name": "The Krusty Sponge",
+						"air_date": "2007-07-24",
+						"runtime": 11
+					},
+					{
+						"id": 1952680,
+						"episode_number": 6,
+						"name": "Squid Wood",
+						"air_date": "2007-07-24",
+						"runtime": 11
+					},
+					{
+						"id": 1026325,
+						"episode_number": 7,
+						"name": "New Digs",
+						"air_date": "2007-07-25",
+						"runtime": 11
+					},
+					{
+						"id": 1026326,
+						"episode_number": 8,
+						"name": "Krabs à la Mode",
+						"air_date": "2007-07-25",
+						"runtime": 11
+					},
+					{
+						"id": 1026329,
+						"episode_number": 9,
+						"name": "To Love a Patty",
+						"air_date": "2007-07-26",
+						"runtime": 11
+					},
+					{
+						"id": 1026330,
+						"episode_number": 10,
+						"name": "Breath of Fresh Squidward",
+						"air_date": "2007-07-26",
+						"runtime": 12
+					},
+					{
+						"id": 1026327,
+						"episode_number": 11,
+						"name": "Roller Cowards",
+						"air_date": "2007-07-27",
+						"runtime": 11
+					},
+					{
+						"id": 1026328,
+						"episode_number": 12,
+						"name": "Bucket Sweet Bucket",
+						"air_date": "2007-07-27",
+						"runtime": 11
+					},
+					{
+						"id": 1026316,
+						"episode_number": 13,
+						"name": "The Original Fry Cook",
+						"air_date": "2007-07-30",
+						"runtime": 11
+					},
+					{
+						"id": 1026318,
+						"episode_number": 14,
+						"name": "Night Light",
+						"air_date": "2007-07-30",
+						"runtime": 11
+					},
+					{
+						"id": 1026331,
+						"episode_number": 15,
+						"name": "Money Talks",
+						"air_date": "2007-07-31",
+						"runtime": 7
+					},
+					{
+						"id": 1026332,
+						"episode_number": 16,
+						"name": "SpongeBob vs. The Patty Gadget",
+						"air_date": "2007-07-31",
+						"runtime": 4
+					},
+					{
+						"id": 1026333,
+						"episode_number": 17,
+						"name": "Slimy Dancing",
+						"air_date": "2007-07-31",
+						"runtime": 11
+					},
+					{
+						"id": 1026336,
+						"episode_number": 18,
+						"name": "A Flea in Her Dome",
+						"air_date": "2007-08-01",
+						"runtime": 11
+					},
+					{
+						"id": 1249334,
+						"episode_number": 19,
+						"name": "The Donut of Shame",
+						"air_date": "2007-08-01",
+						"runtime": 8
+					},
+					{
+						"id": 1026337,
+						"episode_number": 20,
+						"name": "The Krusty Plate",
+						"air_date": "2007-08-01",
+						"runtime": 4
+					},
+					{
+						"id": 1026341,
+						"episode_number": 21,
+						"name": "Picture Day",
+						"air_date": "2007-08-02",
+						"runtime": 7
+					},
+					{
+						"id": 1026342,
+						"episode_number": 22,
+						"name": "Pat No Pay",
+						"air_date": "2007-08-02",
+						"runtime": 5
+					},
+					{
+						"id": 1026343,
+						"episode_number": 23,
+						"name": "BlackJack",
+						"air_date": "2007-08-02",
+						"runtime": 12
+					},
+					{
+						"id": 1026344,
+						"episode_number": 24,
+						"name": "Blackened Sponge",
+						"air_date": "2007-08-03",
+						"runtime": 11
+					},
+					{
+						"id": 1026345,
+						"episode_number": 25,
+						"name": "Mermaid Man vs SpongeBob",
+						"air_date": "2007-08-03",
+						"runtime": 11
+					},
+					{
+						"id": 1026339,
+						"episode_number": 26,
+						"name": "Le Big Switch",
+						"air_date": "2007-09-19",
+						"runtime": 10
+					},
+					{
+						"id": 1026321,
+						"episode_number": 27,
+						"name": "Fungus Among Us",
+						"air_date": "2007-09-29",
+						"runtime": 11
+					},
+					{
+						"id": 1026340,
+						"episode_number": 28,
+						"name": "Atlantis SquarePantis",
+						"air_date": "2007-11-12",
+						"runtime": 43
+					},
+					{
+						"id": 1026346,
+						"episode_number": 29,
+						"name": "The Inmates of Summer",
+						"air_date": "2007-11-23",
+						"runtime": 11
+					},
+					{
+						"id": 1026352,
+						"episode_number": 30,
+						"name": "The Two Faces of Squidward",
+						"air_date": "2007-11-23",
+						"runtime": 11
+					},
+					{
+						"id": 1026350,
+						"episode_number": 31,
+						"name": "The Battle of Bikini Bottom",
+						"air_date": "2007-11-23",
+						"runtime": 11
+					},
+					{
+						"id": 1185109,
+						"episode_number": 32,
+						"name": "Banned in Bikini Bottom",
+						"air_date": "2007-11-23",
+						"runtime": 11
+					},
+					{
+						"id": 1026353,
+						"episode_number": 33,
+						"name": "SpongeHenge",
+						"air_date": "2007-11-23",
+						"runtime": 11
+					},
+					{
+						"id": 1026349,
+						"episode_number": 34,
+						"name": "20,000 Patties Under the Sea",
+						"air_date": "2007-11-23",
+						"runtime": 11
+					},
+					{
+						"id": 1026315,
+						"episode_number": 35,
+						"name": "Stanley S. SquarePants",
+						"air_date": "2007-11-23",
+						"runtime": 10
+					},
+					{
+						"id": 1026347,
+						"episode_number": 36,
+						"name": "To Save a Squirrel",
+						"air_date": "2007-11-23",
+						"runtime": 10
+					}
+				]
+			},
+			"387/6": {
+				"episodes": [
+					{
+						"id": 1026354,
+						"episode_number": 1,
+						"name": "Krabby Road",
+						"air_date": "2008-03-03",
+						"runtime": 12
+					},
+					{
+						"id": 1026355,
+						"episode_number": 2,
+						"name": "Not Normal",
+						"air_date": "2008-03-04",
+						"runtime": 11
+					},
+					{
+						"id": 1026356,
+						"episode_number": 3,
+						"name": "Gone",
+						"air_date": "2008-03-05",
+						"runtime": 11
+					},
+					{
+						"id": 1026357,
+						"episode_number": 4,
+						"name": "Suction Cup Symphony",
+						"air_date": "2008-03-06",
+						"runtime": 11
+					},
+					{
+						"id": 1026358,
+						"episode_number": 5,
+						"name": "Penny Foolish",
+						"air_date": "2008-03-07",
+						"runtime": 11
+					},
+					{
+						"id": 1026359,
+						"episode_number": 6,
+						"name": "Nautical Novice",
+						"air_date": "2008-03-29",
+						"runtime": 11
+					},
+					{
+						"id": 1026360,
+						"episode_number": 7,
+						"name": "Spongicus",
+						"air_date": "2008-03-29",
+						"runtime": 11
+					},
+					{
+						"id": 1952681,
+						"episode_number": 8,
+						"name": "Pest of the West",
+						"air_date": "2008-04-11",
+						"runtime": 24
+					},
+					{
+						"id": 1026361,
+						"episode_number": 9,
+						"name": "The Splinter",
+						"air_date": "2008-06-02",
+						"runtime": 11
+					},
+					{
+						"id": 1026362,
+						"episode_number": 10,
+						"name": "Giant Squidward",
+						"air_date": "2008-06-03",
+						"runtime": 12
+					},
+					{
+						"id": 1026363,
+						"episode_number": 11,
+						"name": "A Life in a Day",
+						"air_date": "2008-06-04",
+						"runtime": 11
+					},
+					{
+						"id": 1026364,
+						"episode_number": 12,
+						"name": "Sun Bleached",
+						"air_date": "2008-06-05",
+						"runtime": 11
+					},
+					{
+						"id": 1026365,
+						"episode_number": 13,
+						"name": "House Fancy",
+						"air_date": "2008-06-06",
+						"runtime": 11
+					},
+					{
+						"id": 1026366,
+						"episode_number": 14,
+						"name": "No Nose Knows",
+						"air_date": "2008-08-04",
+						"runtime": 11
+					},
+					{
+						"id": 1026367,
+						"episode_number": 15,
+						"name": "Patty Caper",
+						"air_date": "2008-08-05",
+						"runtime": 11
+					},
+					{
+						"id": 1026368,
+						"episode_number": 16,
+						"name": "Plankton's Regular",
+						"air_date": "2008-08-06",
+						"runtime": 11
+					},
+					{
+						"id": 1026369,
+						"episode_number": 17,
+						"name": "Boating Buddies",
+						"air_date": "2008-08-07",
+						"runtime": 11
+					},
+					{
+						"id": 1026370,
+						"episode_number": 18,
+						"name": "The Krabby Kronicle",
+						"air_date": "2008-08-08",
+						"runtime": 12
+					},
+					{
+						"id": 1952682,
+						"episode_number": 19,
+						"name": "What Ever Happened to SpongeBob?",
+						"air_date": "2008-10-13",
+						"runtime": 24
+					},
+					{
+						"id": 1026371,
+						"episode_number": 20,
+						"name": "The Slumber Party",
+						"air_date": "2008-11-28",
+						"runtime": 12
+					},
+					{
+						"id": 1026372,
+						"episode_number": 21,
+						"name": "Grooming Gary",
+						"air_date": "2008-11-28",
+						"runtime": 11
+					},
+					{
+						"id": 1026373,
+						"episode_number": 22,
+						"name": "Porous Pockets",
+						"air_date": "2008-11-28",
+						"runtime": 11
+					},
+					{
+						"id": 1026374,
+						"episode_number": 23,
+						"name": "Krusty Krushers",
+						"air_date": "2008-11-28",
+						"runtime": 11
+					},
+					{
+						"id": 1026375,
+						"episode_number": 24,
+						"name": "The Card",
+						"air_date": "2008-11-28",
+						"runtime": 11
+					},
+					{
+						"id": 1026377,
+						"episode_number": 25,
+						"name": "Dear Vikings",
+						"air_date": "2008-11-28",
+						"runtime": 11
+					},
+					{
+						"id": 1026376,
+						"episode_number": 26,
+						"name": "Ditchin'",
+						"air_date": "2008-11-28",
+						"runtime": 11
+					},
+					{
+						"id": 1026378,
+						"episode_number": 27,
+						"name": "Shuffle-Boarding",
+						"air_date": "2009-02-16",
+						"runtime": 11
+					},
+					{
+						"id": 1026379,
+						"episode_number": 28,
+						"name": "Slide Whistle Stooges",
+						"air_date": "2009-02-16",
+						"runtime": 12
+					},
+					{
+						"id": 1026380,
+						"episode_number": 29,
+						"name": "Cephalopod Lodge",
+						"air_date": "2009-02-17",
+						"runtime": 11
+					},
+					{
+						"id": 1026381,
+						"episode_number": 30,
+						"name": "Grandpappy the Pirate",
+						"air_date": "2009-02-18",
+						"runtime": 11
+					},
+					{
+						"id": 1026382,
+						"episode_number": 31,
+						"name": "Professor Squidward",
+						"air_date": "2009-02-19",
+						"runtime": 11
+					},
+					{
+						"id": 1026383,
+						"episode_number": 32,
+						"name": "Sand Castles in the Sand",
+						"air_date": "2009-03-16",
+						"runtime": 11
+					},
+					{
+						"id": 1026384,
+						"episode_number": 33,
+						"name": "Toy Store of Doom",
+						"air_date": "2009-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 1026385,
+						"episode_number": 34,
+						"name": "Pet or Pests",
+						"air_date": "2009-03-18",
+						"runtime": 11
+					},
+					{
+						"id": 1026386,
+						"episode_number": 35,
+						"name": "Komputer Overload",
+						"air_date": "2009-03-19",
+						"runtime": 11
+					},
+					{
+						"id": 1026387,
+						"episode_number": 36,
+						"name": "Choir Boys",
+						"air_date": "2009-03-20",
+						"runtime": 11
+					},
+					{
+						"id": 1249421,
+						"episode_number": 37,
+						"name": "SpongeBob SquarePants vs. The Big One",
+						"air_date": "2009-04-17",
+						"runtime": 24
+					},
+					{
+						"id": 1249428,
+						"episode_number": 38,
+						"name": "Shell Shocked",
+						"air_date": "2009-06-01",
+						"runtime": 11
+					},
+					{
+						"id": 1249432,
+						"episode_number": 39,
+						"name": "Pineapple Fever",
+						"air_date": "2009-06-02",
+						"runtime": 11
+					},
+					{
+						"id": 1249430,
+						"episode_number": 40,
+						"name": "Single Cell Anniversary",
+						"air_date": "2009-06-03",
+						"runtime": 11
+					},
+					{
+						"id": 1249422,
+						"episode_number": 41,
+						"name": "Squid’s Visit",
+						"air_date": "2009-06-04",
+						"runtime": 11
+					},
+					{
+						"id": 1249424,
+						"episode_number": 42,
+						"name": "Gullible Pants",
+						"air_date": "2009-06-05",
+						"runtime": 11
+					},
+					{
+						"id": 1249423,
+						"episode_number": 43,
+						"name": "To SquarePants or Not to SquarePants",
+						"air_date": "2009-06-17",
+						"runtime": 11
+					},
+					{
+						"id": 1249427,
+						"episode_number": 44,
+						"name": "No Hat for Pat",
+						"air_date": "2009-06-19",
+						"runtime": 11
+					},
+					{
+						"id": 1249425,
+						"episode_number": 45,
+						"name": "Overbooked",
+						"air_date": "2009-06-19",
+						"runtime": 11
+					},
+					{
+						"id": 1249429,
+						"episode_number": 46,
+						"name": "Chum Bucket Supreme",
+						"air_date": "2009-06-19",
+						"runtime": 11
+					},
+					{
+						"id": 1249433,
+						"episode_number": 47,
+						"name": "Chum Caverns",
+						"air_date": "2009-07-18",
+						"runtime": 11
+					}
+				]
+			},
+			"387/7": {
+				"episodes": [
+					{
+						"id": 1026401,
+						"episode_number": 1,
+						"name": "Tentacle-Vision",
+						"air_date": "2009-07-19",
+						"runtime": 11
+					},
+					{
+						"id": 1026395,
+						"episode_number": 2,
+						"name": "I ♥ Dancing",
+						"air_date": "2009-07-19",
+						"runtime": 12
+					},
+					{
+						"id": 1026400,
+						"episode_number": 3,
+						"name": "Growth Spout",
+						"air_date": "2009-07-19",
+						"runtime": 11
+					},
+					{
+						"id": 1026403,
+						"episode_number": 4,
+						"name": "Stuck in the Wringer",
+						"air_date": "2009-07-19",
+						"runtime": 11
+					},
+					{
+						"id": 1026399,
+						"episode_number": 5,
+						"name": "Someone's in the Kitchen with Sandy",
+						"air_date": "2009-07-19",
+						"runtime": 11
+					},
+					{
+						"id": 1026402,
+						"episode_number": 6,
+						"name": "The Inside Job",
+						"air_date": "2009-07-19",
+						"runtime": 11
+					},
+					{
+						"id": 1952684,
+						"episode_number": 7,
+						"name": "Goo Goo Gas",
+						"air_date": "2009-07-19",
+						"runtime": 11
+					},
+					{
+						"id": 1026405,
+						"episode_number": 8,
+						"name": "The Curse of Bikini Bottom",
+						"air_date": "2009-10-24",
+						"runtime": 11
+					},
+					{
+						"id": 1952686,
+						"episode_number": 9,
+						"name": "Truth or Square",
+						"air_date": "2009-11-06",
+						"runtime": 52
+					},
+					{
+						"id": 1026407,
+						"episode_number": 10,
+						"name": "Model Sponge",
+						"air_date": "2009-11-27",
+						"runtime": 11
+					},
+					{
+						"id": 1026406,
+						"episode_number": 11,
+						"name": "Greasy Buffoons",
+						"air_date": "2009-11-27",
+						"runtime": 11
+					},
+					{
+						"id": 1026409,
+						"episode_number": 12,
+						"name": "A Pal for Gary",
+						"air_date": "2010-01-02",
+						"runtime": 11
+					},
+					{
+						"id": 1026408,
+						"episode_number": 13,
+						"name": "Keep Bikini Bottom Beautiful",
+						"air_date": "2010-01-02",
+						"runtime": 11
+					},
+					{
+						"id": 1026410,
+						"episode_number": 14,
+						"name": "Gary in Love",
+						"air_date": "2010-02-06",
+						"runtime": 11
+					},
+					{
+						"id": 1026411,
+						"episode_number": 15,
+						"name": "Rodeo Daze",
+						"air_date": "2010-02-06",
+						"runtime": 11
+					},
+					{
+						"id": 1026412,
+						"episode_number": 16,
+						"name": "Back to the Past",
+						"air_date": "2010-02-15",
+						"runtime": 16
+					},
+					{
+						"id": 1026413,
+						"episode_number": 17,
+						"name": "The Bad Guy Club for Villains",
+						"air_date": "2010-02-15",
+						"runtime": 9
+					},
+					{
+						"id": 1026414,
+						"episode_number": 18,
+						"name": "A Day Without Tears",
+						"air_date": "2010-03-22",
+						"runtime": 11
+					},
+					{
+						"id": 1026415,
+						"episode_number": 19,
+						"name": "Summer Job",
+						"air_date": "2010-03-23",
+						"runtime": 11
+					},
+					{
+						"id": 1026416,
+						"episode_number": 20,
+						"name": "Squidward in Clarinetland",
+						"air_date": "2010-03-24",
+						"runtime": 11
+					},
+					{
+						"id": 1026417,
+						"episode_number": 21,
+						"name": "One Coarse Meal",
+						"air_date": "2010-03-25",
+						"runtime": 11
+					},
+					{
+						"id": 1026418,
+						"episode_number": 22,
+						"name": "The Play's the Thing",
+						"air_date": "2010-03-26",
+						"runtime": 12
+					},
+					{
+						"id": 1026419,
+						"episode_number": 23,
+						"name": "SpongeBob's Last Stand",
+						"air_date": "2010-04-22",
+						"runtime": 24
+					},
+					{
+						"id": 1026420,
+						"episode_number": 24,
+						"name": "Enchanted Tiki Dreams",
+						"air_date": "2010-06-19",
+						"runtime": 12
+					},
+					{
+						"id": 1952687,
+						"episode_number": 25,
+						"name": "The Clash of Triton",
+						"air_date": "2010-07-05",
+						"runtime": 24
+					},
+					{
+						"id": 1026421,
+						"episode_number": 26,
+						"name": "Gramma's Secret Recipe",
+						"air_date": "2010-07-06",
+						"runtime": 12
+					},
+					{
+						"id": 1026422,
+						"episode_number": 27,
+						"name": "The Cent of Money",
+						"air_date": "2010-07-07",
+						"runtime": 11
+					},
+					{
+						"id": 1026404,
+						"episode_number": 28,
+						"name": "That Sinking Feeling",
+						"air_date": "2010-07-08",
+						"runtime": 12
+					},
+					{
+						"id": 1026396,
+						"episode_number": 29,
+						"name": "Karate Star",
+						"air_date": "2010-07-09",
+						"runtime": 12
+					},
+					{
+						"id": 1249451,
+						"episode_number": 30,
+						"name": "You Don’t Know Sponge",
+						"air_date": "2010-08-09",
+						"runtime": 12
+					},
+					{
+						"id": 1249447,
+						"episode_number": 31,
+						"name": "Hide and Then What Happens?",
+						"air_date": "2010-08-09",
+						"runtime": 11
+					},
+					{
+						"id": 1026388,
+						"episode_number": 32,
+						"name": "Yours, Mine and Mine",
+						"air_date": "2010-09-11",
+						"runtime": 11
+					},
+					{
+						"id": 1026389,
+						"episode_number": 33,
+						"name": "Kracked Krabs",
+						"air_date": "2010-09-11",
+						"runtime": 11
+					},
+					{
+						"id": 1249444,
+						"episode_number": 34,
+						"name": "Buried in Time",
+						"air_date": "2010-09-18",
+						"runtime": 11
+					},
+					{
+						"id": 1249448,
+						"episode_number": 35,
+						"name": "Shellback Shenanigans",
+						"air_date": "2010-09-18",
+						"runtime": 11
+					},
+					{
+						"id": 1249449,
+						"episode_number": 36,
+						"name": "The Masterpiece",
+						"air_date": "2010-10-02",
+						"runtime": 11
+					},
+					{
+						"id": 1249450,
+						"episode_number": 37,
+						"name": "Whelk Attack",
+						"air_date": "2010-10-02",
+						"runtime": 11
+					},
+					{
+						"id": 1249453,
+						"episode_number": 38,
+						"name": "Krusty Dogs",
+						"air_date": "2010-10-09",
+						"runtime": 11
+					},
+					{
+						"id": 1249454,
+						"episode_number": 39,
+						"name": "The Wreck of the Mauna Loa",
+						"air_date": "2010-10-09",
+						"runtime": 12
+					},
+					{
+						"id": 1026398,
+						"episode_number": 40,
+						"name": "The Great Patty Caper",
+						"air_date": "2010-11-11",
+						"runtime": 22
+					},
+					{
+						"id": 1249445,
+						"episode_number": 41,
+						"name": "The Abrasive Side",
+						"air_date": "2010-11-27",
+						"runtime": 11
+					},
+					{
+						"id": 1249446,
+						"episode_number": 42,
+						"name": "Earworm",
+						"air_date": "2010-11-27",
+						"runtime": 11
+					},
+					{
+						"id": 1249455,
+						"episode_number": 43,
+						"name": "New Fish in Town",
+						"air_date": "2011-01-15",
+						"runtime": 12
+					},
+					{
+						"id": 1249457,
+						"episode_number": 44,
+						"name": "Big Sister Sam",
+						"air_date": "2011-01-15",
+						"runtime": 12
+					},
+					{
+						"id": 1026397,
+						"episode_number": 45,
+						"name": "Sponge-Cano!",
+						"air_date": "2011-01-28",
+						"runtime": 11
+					},
+					{
+						"id": 1026393,
+						"episode_number": 46,
+						"name": "The Main Drain",
+						"air_date": "2011-01-28",
+						"runtime": 11
+					},
+					{
+						"id": 1026390,
+						"episode_number": 47,
+						"name": "The Monster Who Came to Bikini Bottom",
+						"air_date": "2011-01-28",
+						"runtime": 12
+					},
+					{
+						"id": 1026391,
+						"episode_number": 48,
+						"name": "Welcome to the Bikini Bottom Triangle",
+						"air_date": "2011-01-28",
+						"runtime": 12
+					},
+					{
+						"id": 1026394,
+						"episode_number": 49,
+						"name": "Trench Billies",
+						"air_date": "2011-01-29",
+						"runtime": 11
+					},
+					{
+						"id": 1249456,
+						"episode_number": 50,
+						"name": "Love That Squid",
+						"air_date": "2011-02-12",
+						"runtime": 11
+					},
+					{
+						"id": 1249452,
+						"episode_number": 51,
+						"name": "Tunnel of Glove",
+						"air_date": "2011-02-12",
+						"runtime": 12
+					},
+					{
+						"id": 1249458,
+						"episode_number": 52,
+						"name": "Perfect Chemistry",
+						"air_date": "2011-02-26",
+						"runtime": 12
+					}
+				]
+			},
+			"387/8": {
+				"episodes": [
+					{
+						"id": 1026427,
+						"episode_number": 1,
+						"name": "A Friendly Game",
+						"air_date": "2011-03-26",
+						"runtime": 12
+					},
+					{
+						"id": 1026431,
+						"episode_number": 2,
+						"name": "Oral Report",
+						"air_date": "2011-03-26",
+						"runtime": 11
+					},
+					{
+						"id": 1026428,
+						"episode_number": 3,
+						"name": "Sentimental Sponge",
+						"air_date": "2011-04-02",
+						"runtime": 11
+					},
+					{
+						"id": 1026430,
+						"episode_number": 4,
+						"name": "Squidward's School for Grown Ups",
+						"air_date": "2011-06-04",
+						"runtime": 11
+					},
+					{
+						"id": 1952691,
+						"episode_number": 5,
+						"name": "The Curse of the Hex",
+						"air_date": "2011-06-11",
+						"runtime": 12
+					},
+					{
+						"id": 1026426,
+						"episode_number": 6,
+						"name": "The Hot Shot",
+						"air_date": "2011-06-18",
+						"runtime": 11
+					},
+					{
+						"id": 1026424,
+						"episode_number": 7,
+						"name": "The Other Patty",
+						"air_date": "2011-06-25",
+						"runtime": 12
+					},
+					{
+						"id": 1026429,
+						"episode_number": 8,
+						"name": "Frozen Face-Off",
+						"air_date": "2011-07-15",
+						"runtime": 23
+					},
+					{
+						"id": 1026423,
+						"episode_number": 9,
+						"name": "Accidents Will Happen",
+						"air_date": "2011-07-18",
+						"runtime": 12
+					},
+					{
+						"id": 1026425,
+						"episode_number": 10,
+						"name": "Drive Thru",
+						"air_date": "2011-07-19",
+						"runtime": 12
+					},
+					{
+						"id": 1026432,
+						"episode_number": 11,
+						"name": "Sweet and Sour Squid",
+						"air_date": "2011-07-20",
+						"runtime": 12
+					},
+					{
+						"id": 1026433,
+						"episode_number": 12,
+						"name": "The Googly Artiste",
+						"air_date": "2011-07-21",
+						"runtime": 11
+					},
+					{
+						"id": 1026442,
+						"episode_number": 13,
+						"name": "Barnacle Face",
+						"air_date": "2011-09-16",
+						"runtime": 12
+					},
+					{
+						"id": 1026443,
+						"episode_number": 14,
+						"name": "Pet Sitter Pat",
+						"air_date": "2011-09-16",
+						"runtime": 23
+					},
+					{
+						"id": 1026440,
+						"episode_number": 15,
+						"name": "Mermaid Man Begins",
+						"air_date": "2011-09-23",
+						"runtime": 11
+					},
+					{
+						"id": 1026441,
+						"episode_number": 16,
+						"name": "Plankton's Good Eye",
+						"air_date": "2011-09-23",
+						"runtime": 11
+					},
+					{
+						"id": 1026444,
+						"episode_number": 17,
+						"name": "House Sittin' for Sandy",
+						"air_date": "2011-09-30",
+						"runtime": 11
+					},
+					{
+						"id": 1026445,
+						"episode_number": 18,
+						"name": "Smoothe Jazz at Bikini Bottom",
+						"air_date": "2011-09-30",
+						"runtime": 11
+					},
+					{
+						"id": 1026439,
+						"episode_number": 19,
+						"name": "Ghoul Fools",
+						"air_date": "2011-10-21",
+						"runtime": 22
+					},
+					{
+						"id": 1026436,
+						"episode_number": 20,
+						"name": "Walking the Plankton",
+						"air_date": "2011-11-07",
+						"runtime": 11
+					},
+					{
+						"id": 1026435,
+						"episode_number": 21,
+						"name": "Patrick's Staycation",
+						"air_date": "2011-11-08",
+						"runtime": 12
+					},
+					{
+						"id": 1026438,
+						"episode_number": 22,
+						"name": "Mr. Krabs Takes a Vacation",
+						"air_date": "2011-11-09",
+						"runtime": 11
+					},
+					{
+						"id": 1026437,
+						"episode_number": 23,
+						"name": "Mooncation",
+						"air_date": "2011-11-10",
+						"runtime": 12
+					},
+					{
+						"id": 1026434,
+						"episode_number": 24,
+						"name": "A SquarePants Family Vacation",
+						"air_date": "2011-11-11",
+						"runtime": 22
+					},
+					{
+						"id": 1026448,
+						"episode_number": 25,
+						"name": "The Krabby Patty That Ate Bikini Bottom",
+						"air_date": "2011-11-25",
+						"runtime": 12
+					},
+					{
+						"id": 1218409,
+						"episode_number": 26,
+						"name": "Bubble Buddy Returns",
+						"air_date": "2011-11-25",
+						"runtime": 11
+					},
+					{
+						"id": 1026447,
+						"episode_number": 27,
+						"name": "The Way of the Sponge",
+						"air_date": "2011-11-26",
+						"runtime": 11
+					},
+					{
+						"id": 1026446,
+						"episode_number": 28,
+						"name": "Bubble Troubles",
+						"air_date": "2011-11-26",
+						"runtime": 11
+					},
+					{
+						"id": 1218412,
+						"episode_number": 29,
+						"name": "Are You Happy Now?",
+						"air_date": "2012-03-31",
+						"runtime": 12
+					},
+					{
+						"id": 1218414,
+						"episode_number": 30,
+						"name": "Planet of the Jellyfish",
+						"air_date": "2012-03-31",
+						"runtime": 11
+					},
+					{
+						"id": 1218410,
+						"episode_number": 31,
+						"name": "Restraining SpongeBob",
+						"air_date": "2012-04-02",
+						"runtime": 12
+					},
+					{
+						"id": 1218420,
+						"episode_number": 32,
+						"name": "Glove World R.I.P.",
+						"air_date": "2012-04-03",
+						"runtime": 11
+					},
+					{
+						"id": 1218416,
+						"episode_number": 33,
+						"name": "Home Sweet Rubble",
+						"air_date": "2012-04-04",
+						"runtime": 11
+					},
+					{
+						"id": 1218411,
+						"episode_number": 34,
+						"name": "Fiasco!",
+						"air_date": "2012-04-05",
+						"runtime": 11
+					},
+					{
+						"id": 1218415,
+						"episode_number": 35,
+						"name": "Free Samples",
+						"air_date": "2012-04-06",
+						"runtime": 12
+					},
+					{
+						"id": 1218418,
+						"episode_number": 36,
+						"name": "InSPONGEiac",
+						"air_date": "2012-04-09",
+						"runtime": 11
+					},
+					{
+						"id": 1218423,
+						"episode_number": 37,
+						"name": "Treats!",
+						"air_date": "2012-04-10",
+						"runtime": 12
+					},
+					{
+						"id": 1218421,
+						"episode_number": 38,
+						"name": "Squiditis",
+						"air_date": "2012-04-11",
+						"runtime": 11
+					},
+					{
+						"id": 1218424,
+						"episode_number": 39,
+						"name": "For Here or to Go",
+						"air_date": "2012-04-12",
+						"runtime": 11
+					},
+					{
+						"id": 1218417,
+						"episode_number": 40,
+						"name": "Karen 2.0",
+						"air_date": "2012-04-13",
+						"runtime": 11
+					},
+					{
+						"id": 1953575,
+						"episode_number": 41,
+						"name": "Extreme Spots",
+						"air_date": "2012-07-21",
+						"runtime": 11
+					},
+					{
+						"id": 1953576,
+						"episode_number": 42,
+						"name": "Squirrel Record",
+						"air_date": "2012-07-21",
+						"runtime": 11
+					},
+					{
+						"id": 1218422,
+						"episode_number": 43,
+						"name": "Demolition Doofus",
+						"air_date": "2012-07-21",
+						"runtime": 11
+					},
+					{
+						"id": 1218419,
+						"episode_number": 44,
+						"name": "Face Freeze!",
+						"air_date": "2012-07-21",
+						"runtime": 11
+					},
+					{
+						"id": 1218428,
+						"episode_number": 45,
+						"name": "The Good Krabby Name",
+						"air_date": "2012-09-03",
+						"runtime": 12
+					},
+					{
+						"id": 1953578,
+						"episode_number": 46,
+						"name": "Squid Baby",
+						"air_date": "2012-09-03",
+						"runtime": 11
+					},
+					{
+						"id": 1953579,
+						"episode_number": 47,
+						"name": "License to Milkshake",
+						"air_date": "2012-09-07",
+						"runtime": 11
+					},
+					{
+						"id": 1218430,
+						"episode_number": 48,
+						"name": "Hello Bikini Bottom!",
+						"air_date": "2012-10-08",
+						"runtime": 23
+					},
+					{
+						"id": 1218426,
+						"episode_number": 49,
+						"name": "Super Evil Aquatic Villain Team Up Is Go!",
+						"air_date": "2012-10-14",
+						"runtime": 11
+					},
+					{
+						"id": 1953580,
+						"episode_number": 50,
+						"name": "Gary's New Toy",
+						"air_date": "2012-10-14",
+						"runtime": 11
+					},
+					{
+						"id": 1218427,
+						"episode_number": 51,
+						"name": "Chum Fricassee",
+						"air_date": "2012-10-21",
+						"runtime": 11
+					},
+					{
+						"id": 1218429,
+						"episode_number": 52,
+						"name": "Move It or Lose It",
+						"air_date": "2012-10-21",
+						"runtime": 11
+					}
+				]
+			},
+			"387/9": {
+				"episodes": [
+					{
+						"id": 1026451,
+						"episode_number": 1,
+						"name": "Patrick-Man!",
+						"air_date": "2012-10-27",
+						"runtime": 11
+					},
+					{
+						"id": 1026457,
+						"episode_number": 2,
+						"name": "Eek, an Urchin!",
+						"air_date": "2012-10-27",
+						"runtime": 11
+					},
+					{
+						"id": 1026456,
+						"episode_number": 3,
+						"name": "Bumper to Bumper",
+						"air_date": "2012-11-17",
+						"runtime": 11
+					},
+					{
+						"id": 1953581,
+						"episode_number": 4,
+						"name": "It's a SpongeBob Christmas!",
+						"air_date": "2012-11-23",
+						"runtime": 25
+					},
+					{
+						"id": 1026458,
+						"episode_number": 5,
+						"name": "Squid Defense",
+						"air_date": "2013-01-01",
+						"runtime": 11
+					},
+					{
+						"id": 1026463,
+						"episode_number": 6,
+						"name": "Plankton’s Pet",
+						"air_date": "2013-01-19",
+						"runtime": 11
+					},
+					{
+						"id": 1026455,
+						"episode_number": 7,
+						"name": "Little Yellow Book",
+						"air_date": "2013-03-02",
+						"runtime": 11
+					},
+					{
+						"id": 1026460,
+						"episode_number": 8,
+						"name": "Evil Spatula",
+						"air_date": "2013-03-09",
+						"runtime": 11
+					},
+					{
+						"id": 1026459,
+						"episode_number": 9,
+						"name": "Jailbreak!",
+						"air_date": "2013-03-16",
+						"runtime": 11
+					},
+					{
+						"id": 1026462,
+						"episode_number": 10,
+						"name": "Safe Deposit Krabs",
+						"air_date": "2013-05-25",
+						"runtime": 11
+					},
+					{
+						"id": 1026464,
+						"episode_number": 11,
+						"name": "Don’t Look Now",
+						"air_date": "2013-10-14",
+						"runtime": 11
+					},
+					{
+						"id": 1026465,
+						"episode_number": 12,
+						"name": "Séance Shméance",
+						"air_date": "2013-10-14",
+						"runtime": 11
+					},
+					{
+						"id": 1026468,
+						"episode_number": 13,
+						"name": "SpongeBob, You’re Fired",
+						"air_date": "2013-11-11",
+						"runtime": 22
+					},
+					{
+						"id": 1026461,
+						"episode_number": 14,
+						"name": "It Came from Goo Lagoon",
+						"air_date": "2014-02-17",
+						"runtime": 22
+					},
+					{
+						"id": 1026466,
+						"episode_number": 15,
+						"name": "Kenny the Cat",
+						"air_date": "2014-03-29",
+						"runtime": 11
+					},
+					{
+						"id": 1026467,
+						"episode_number": 16,
+						"name": "Yeti Krabs",
+						"air_date": "2015-03-29",
+						"runtime": 11
+					},
+					{
+						"id": 1026469,
+						"episode_number": 17,
+						"name": "Lost in Bikini Bottom",
+						"air_date": "2015-07-16",
+						"runtime": 11
+					},
+					{
+						"id": 1026470,
+						"episode_number": 18,
+						"name": "Tutor Sauce",
+						"air_date": "2015-07-16",
+						"runtime": 11
+					},
+					{
+						"id": 1026472,
+						"episode_number": 19,
+						"name": "The Executive Treatment",
+						"air_date": "2015-09-07",
+						"runtime": 11
+					},
+					{
+						"id": 1026471,
+						"episode_number": 20,
+						"name": "Squid Plus One",
+						"air_date": "2015-09-07",
+						"runtime": 11
+					},
+					{
+						"id": 1026474,
+						"episode_number": 21,
+						"name": "Pull Up a Barrel",
+						"air_date": "2015-09-18",
+						"runtime": 11
+					},
+					{
+						"id": 1026473,
+						"episode_number": 22,
+						"name": "Company Picnic",
+						"air_date": "2015-09-25",
+						"runtime": 11
+					},
+					{
+						"id": 1026476,
+						"episode_number": 23,
+						"name": "What's Eating Patrick?",
+						"air_date": "2015-10-02",
+						"runtime": 11
+					},
+					{
+						"id": 1026475,
+						"episode_number": 24,
+						"name": "Sanctuary!",
+						"air_date": "2015-10-16",
+						"runtime": 11
+					},
+					{
+						"id": 1026477,
+						"episode_number": 25,
+						"name": "Patrick! The Game",
+						"air_date": "2015-11-11",
+						"runtime": 11
+					},
+					{
+						"id": 1026478,
+						"episode_number": 26,
+						"name": "The Sewers of Bikini Bottom",
+						"air_date": "2015-11-11",
+						"runtime": 11
+					},
+					{
+						"id": 1026479,
+						"episode_number": 27,
+						"name": "SpongeBob LongPants",
+						"air_date": "2016-02-15",
+						"runtime": 11
+					},
+					{
+						"id": 1026480,
+						"episode_number": 28,
+						"name": "Larry's Gym",
+						"air_date": "2016-02-15",
+						"runtime": 11
+					},
+					{
+						"id": 1026483,
+						"episode_number": 29,
+						"name": "Mall Girl Pearl",
+						"air_date": "2016-03-12",
+						"runtime": 11
+					},
+					{
+						"id": 1026484,
+						"episode_number": 30,
+						"name": "Two Thumbs Down",
+						"air_date": "2016-03-12",
+						"runtime": 11
+					},
+					{
+						"id": 1026481,
+						"episode_number": 31,
+						"name": "The Fish Bowl",
+						"air_date": "2016-05-02",
+						"runtime": 11
+					},
+					{
+						"id": 1026482,
+						"episode_number": 32,
+						"name": "Married to Money",
+						"air_date": "2016-05-03",
+						"runtime": 11
+					},
+					{
+						"id": 1026485,
+						"episode_number": 33,
+						"name": "Sharks vs. Pods",
+						"air_date": "2016-05-04",
+						"runtime": 11
+					},
+					{
+						"id": 1026486,
+						"episode_number": 34,
+						"name": "CopyBob DittoPants",
+						"air_date": "2016-05-05",
+						"runtime": 11
+					},
+					{
+						"id": 1026487,
+						"episode_number": 35,
+						"name": "Sold!",
+						"air_date": "2016-05-06",
+						"runtime": 11
+					},
+					{
+						"id": 1026488,
+						"episode_number": 36,
+						"name": "Lame and Fortune",
+						"air_date": "2016-07-11",
+						"runtime": 11
+					},
+					{
+						"id": 1026490,
+						"episode_number": 37,
+						"name": "Sandy’s Nutmare",
+						"air_date": "2016-07-12",
+						"runtime": 11
+					},
+					{
+						"id": 1147611,
+						"episode_number": 38,
+						"name": "Food Con Castaways",
+						"air_date": "2016-07-13",
+						"runtime": 11
+					},
+					{
+						"id": 1147607,
+						"episode_number": 39,
+						"name": "Pineapple Invasion",
+						"air_date": "2016-07-14",
+						"runtime": 11
+					},
+					{
+						"id": 1147608,
+						"episode_number": 40,
+						"name": "Salsa Imbecilicus",
+						"air_date": "2016-07-15",
+						"runtime": 11
+					},
+					{
+						"id": 1147605,
+						"episode_number": 41,
+						"name": "Bulletin Board",
+						"air_date": "2016-10-01",
+						"runtime": 11
+					},
+					{
+						"id": 1147609,
+						"episode_number": 42,
+						"name": "Mutiny on the Krusty",
+						"air_date": "2016-10-08",
+						"runtime": 11
+					},
+					{
+						"id": 1953584,
+						"episode_number": 43,
+						"name": "Whirlybrains",
+						"air_date": "2016-10-15",
+						"runtime": 11
+					},
+					{
+						"id": 1147606,
+						"episode_number": 44,
+						"name": "Snail Mail",
+						"air_date": "2016-10-22",
+						"runtime": 11
+					},
+					{
+						"id": 1953583,
+						"episode_number": 45,
+						"name": "MermaidPants",
+						"air_date": "2016-10-29",
+						"runtime": 11
+					},
+					{
+						"id": 1249464,
+						"episode_number": 46,
+						"name": "The Whole Tooth",
+						"air_date": "2016-12-03",
+						"runtime": 11
+					},
+					{
+						"id": 1026489,
+						"episode_number": 47,
+						"name": "Goodbye, Krabby Patty?",
+						"air_date": "2017-02-20",
+						"runtime": 22
+					}
+				]
+			},
+			"387/10": {
+				"episodes": [
+					{
+						"id": 1026496,
+						"episode_number": 1,
+						"name": "Mimic Madness",
+						"air_date": "2017-02-25",
+						"runtime": 11
+					},
+					{
+						"id": 1026495,
+						"episode_number": 2,
+						"name": "House Worming",
+						"air_date": "2017-02-25",
+						"runtime": 11
+					},
+					{
+						"id": 1026498,
+						"episode_number": 3,
+						"name": "Snooze You Lose",
+						"air_date": "2017-03-04",
+						"runtime": 11
+					},
+					{
+						"id": 1026497,
+						"episode_number": 4,
+						"name": "Krusty Katering",
+						"air_date": "2017-03-04",
+						"runtime": 11
+					},
+					{
+						"id": 1026499,
+						"episode_number": 5,
+						"name": "SpongeBob's Place",
+						"air_date": "2017-03-11",
+						"runtime": 11
+					},
+					{
+						"id": 1026501,
+						"episode_number": 6,
+						"name": "Plankton Gets the Boot",
+						"air_date": "2017-03-11",
+						"runtime": 11
+					},
+					{
+						"id": 1026502,
+						"episode_number": 7,
+						"name": "Life Insurance",
+						"air_date": "2017-03-18",
+						"runtime": 11
+					},
+					{
+						"id": 1026500,
+						"episode_number": 8,
+						"name": "Burst Your Bubble",
+						"air_date": "2017-03-18",
+						"runtime": 11
+					},
+					{
+						"id": 1026504,
+						"episode_number": 9,
+						"name": "Plankton Retires",
+						"air_date": "2017-03-25",
+						"runtime": 11
+					},
+					{
+						"id": 1026503,
+						"episode_number": 10,
+						"name": "Trident Trouble",
+						"air_date": "2017-03-25",
+						"runtime": 11
+					},
+					{
+						"id": 1026493,
+						"episode_number": 11,
+						"name": "Unreal Estate",
+						"air_date": "2017-06-03",
+						"runtime": 11
+					},
+					{
+						"id": 1026494,
+						"episode_number": 12,
+						"name": "Code Yellow",
+						"air_date": "2017-06-03",
+						"runtime": 11
+					},
+					{
+						"id": 1026508,
+						"episode_number": 13,
+						"name": "The Getaway",
+						"air_date": "2017-06-10",
+						"runtime": 11
+					},
+					{
+						"id": 1026507,
+						"episode_number": 14,
+						"name": "Lost and Found",
+						"air_date": "2017-06-10",
+						"runtime": 11
+					},
+					{
+						"id": 1146999,
+						"episode_number": 15,
+						"name": "Patrick's Coupon",
+						"air_date": "2017-06-17",
+						"runtime": 11
+					},
+					{
+						"id": 1147004,
+						"episode_number": 16,
+						"name": "Out of the Picture",
+						"air_date": "2017-06-17",
+						"runtime": 11
+					},
+					{
+						"id": 1953586,
+						"episode_number": 17,
+						"name": "Spot Returns",
+						"air_date": "2017-06-24",
+						"runtime": 11
+					},
+					{
+						"id": 1953588,
+						"episode_number": 18,
+						"name": "The Check-Up",
+						"air_date": "2017-06-24",
+						"runtime": 11
+					},
+					{
+						"id": 1026506,
+						"episode_number": 19,
+						"name": "Sportz?",
+						"air_date": "2017-07-16",
+						"runtime": 11
+					},
+					{
+						"id": 1953585,
+						"episode_number": 20,
+						"name": "Spin the Bottle",
+						"air_date": "2017-07-16",
+						"runtime": 11
+					}
+				]
+			},
+			"387/11": {
+				"episodes": [
+					{
+						"id": 1372576,
+						"episode_number": 1,
+						"name": "Cave Dwelling Sponge",
+						"air_date": "2017-09-23",
+						"runtime": 11
+					},
+					{
+						"id": 1372577,
+						"episode_number": 2,
+						"name": "The Clam Whisperer",
+						"air_date": "2017-09-23",
+						"runtime": 11
+					},
+					{
+						"id": 1372579,
+						"episode_number": 3,
+						"name": "Man Ray Returns",
+						"air_date": "2017-09-30",
+						"runtime": 11
+					},
+					{
+						"id": 1333135,
+						"episode_number": 4,
+						"name": "Larry the Floor Manager",
+						"air_date": "2017-09-30",
+						"runtime": 11
+					},
+					{
+						"id": 1953589,
+						"episode_number": 5,
+						"name": "Feral Friends",
+						"air_date": "2017-10-07",
+						"runtime": 16
+					},
+					{
+						"id": 1953591,
+						"episode_number": 6,
+						"name": "Don't Wake Patrick",
+						"air_date": "2017-10-07",
+						"runtime": 6
+					},
+					{
+						"id": 1376818,
+						"episode_number": 7,
+						"name": "The Legend of Boo-Kini Bottom",
+						"air_date": "2017-10-13",
+						"runtime": 22
+					},
+					{
+						"id": 1376929,
+						"episode_number": 8,
+						"name": "Krabby Patty Creature Feature",
+						"air_date": "2017-10-21",
+						"runtime": 11
+					},
+					{
+						"id": 1376930,
+						"episode_number": 9,
+						"name": "Teacher's Pests",
+						"air_date": "2017-10-21",
+						"runtime": 11
+					},
+					{
+						"id": 1376900,
+						"episode_number": 10,
+						"name": "No Pictures, Please",
+						"air_date": "2017-11-06",
+						"runtime": 11
+					},
+					{
+						"id": 1376928,
+						"episode_number": 11,
+						"name": "Stuck on the Roof",
+						"air_date": "2017-11-06",
+						"runtime": 11
+					},
+					{
+						"id": 1372578,
+						"episode_number": 12,
+						"name": "There's a Sponge in My Soup",
+						"air_date": "2017-11-07",
+						"runtime": 11
+					},
+					{
+						"id": 1392272,
+						"episode_number": 13,
+						"name": "Cuddle E. Hugs",
+						"air_date": "2017-11-08",
+						"runtime": 11
+					},
+					{
+						"id": 1376934,
+						"episode_number": 14,
+						"name": "ScavengerPants",
+						"air_date": "2017-11-09",
+						"runtime": 11
+					},
+					{
+						"id": 1376933,
+						"episode_number": 15,
+						"name": "Squid Noir",
+						"air_date": "2017-11-10",
+						"runtime": 11
+					},
+					{
+						"id": 4551275,
+						"episode_number": 16,
+						"name": "The Incredible Shrinking Sponge",
+						"air_date": "2018-11-26",
+						"runtime": 11
+					},
+					{
+						"id": 1392273,
+						"episode_number": 17,
+						"name": "Pat the Horse",
+						"air_date": "2017-12-02",
+						"runtime": 11
+					},
+					{
+						"id": 1392274,
+						"episode_number": 18,
+						"name": "Chatterbox Gary",
+						"air_date": "2018-02-12",
+						"runtime": 11
+					},
+					{
+						"id": 1392275,
+						"episode_number": 19,
+						"name": "Don't Feed the Clowns",
+						"air_date": "2018-02-12",
+						"runtime": 11
+					},
+					{
+						"id": 1429583,
+						"episode_number": 20,
+						"name": "Drive Happy",
+						"air_date": "2018-02-13",
+						"runtime": 11
+					},
+					{
+						"id": 1429584,
+						"episode_number": 21,
+						"name": "Old Man Patrick",
+						"air_date": "2018-02-14",
+						"runtime": 11
+					},
+					{
+						"id": 1429585,
+						"episode_number": 22,
+						"name": "Fun-Sized Friends",
+						"air_date": "2018-02-15",
+						"runtime": 11
+					},
+					{
+						"id": 1429586,
+						"episode_number": 23,
+						"name": "Grandmum's the Word",
+						"air_date": "2018-02-16",
+						"runtime": 11
+					},
+					{
+						"id": 1376935,
+						"episode_number": 24,
+						"name": "Doodle Dimension",
+						"air_date": "2018-03-09",
+						"runtime": 11
+					},
+					{
+						"id": 1455652,
+						"episode_number": 25,
+						"name": "Moving Bubble Bass",
+						"air_date": "2018-03-16",
+						"runtime": 11
+					},
+					{
+						"id": 1376932,
+						"episode_number": 26,
+						"name": "Bunny Hunt",
+						"air_date": "2018-03-30",
+						"runtime": 11
+					},
+					{
+						"id": 1462977,
+						"episode_number": 27,
+						"name": "High Sea Diving",
+						"air_date": "2018-04-06",
+						"runtime": 11
+					},
+					{
+						"id": 1462978,
+						"episode_number": 28,
+						"name": "Bottle Burglars",
+						"air_date": "2018-04-13",
+						"runtime": 11
+					},
+					{
+						"id": 1376931,
+						"episode_number": 29,
+						"name": "Sanitation Insanity",
+						"air_date": "2018-05-07",
+						"runtime": 11
+					},
+					{
+						"id": 1462979,
+						"episode_number": 30,
+						"name": "My Leg!",
+						"air_date": "2018-05-08",
+						"runtime": 11
+					},
+					{
+						"id": 1484629,
+						"episode_number": 31,
+						"name": "Ink Lemonade",
+						"air_date": "2018-05-09",
+						"runtime": 11
+					},
+					{
+						"id": 1484630,
+						"episode_number": 32,
+						"name": "Mustard O' Mine",
+						"air_date": "2018-05-10",
+						"runtime": 11
+					},
+					{
+						"id": 1544241,
+						"episode_number": 33,
+						"name": "Whale Watching",
+						"air_date": "2018-08-06",
+						"runtime": 11
+					},
+					{
+						"id": 1544242,
+						"episode_number": 34,
+						"name": "Krusty Kleaners",
+						"air_date": "2018-08-07",
+						"runtime": 11
+					},
+					{
+						"id": 1544243,
+						"episode_number": 35,
+						"name": "Patnocchio",
+						"air_date": "2018-08-08",
+						"runtime": 11
+					},
+					{
+						"id": 1544244,
+						"episode_number": 36,
+						"name": "ChefBob",
+						"air_date": "2018-08-09",
+						"runtime": 11
+					},
+					{
+						"id": 1544240,
+						"episode_number": 37,
+						"name": "Shopping List",
+						"air_date": "2018-09-24",
+						"runtime": 11
+					},
+					{
+						"id": 1544245,
+						"episode_number": 38,
+						"name": "Library Cards",
+						"air_date": "2018-09-25",
+						"runtime": 11
+					},
+					{
+						"id": 1544246,
+						"episode_number": 39,
+						"name": "Plankton Paranoia",
+						"air_date": "2018-09-26",
+						"runtime": 11
+					},
+					{
+						"id": 1544248,
+						"episode_number": 40,
+						"name": "Call the Cops",
+						"air_date": "2018-09-27",
+						"runtime": 11
+					},
+					{
+						"id": 1544253,
+						"episode_number": 41,
+						"name": "The Grill Is Gone",
+						"air_date": "2018-10-21",
+						"runtime": 11
+					},
+					{
+						"id": 1544252,
+						"episode_number": 42,
+						"name": "The Night Patty",
+						"air_date": "2018-10-21",
+						"runtime": 11
+					},
+					{
+						"id": 1544254,
+						"episode_number": 43,
+						"name": "Bubble Town",
+						"air_date": "2018-10-28",
+						"runtime": 11
+					},
+					{
+						"id": 1544250,
+						"episode_number": 44,
+						"name": "Appointment TV",
+						"air_date": "2018-10-28",
+						"runtime": 11
+					},
+					{
+						"id": 1544251,
+						"episode_number": 45,
+						"name": "Karen's Virus",
+						"air_date": "2018-11-04",
+						"runtime": 11
+					},
+					{
+						"id": 1544255,
+						"episode_number": 46,
+						"name": "Girls' Night Out",
+						"air_date": "2018-11-04",
+						"runtime": 11
+					},
+					{
+						"id": 1544247,
+						"episode_number": 47,
+						"name": "Surf n' Turf",
+						"air_date": "2018-11-11",
+						"runtime": 11
+					},
+					{
+						"id": 1896510,
+						"episode_number": 48,
+						"name": "FarmerBob",
+						"air_date": "2018-11-11",
+						"runtime": 11
+					},
+					{
+						"id": 1544256,
+						"episode_number": 49,
+						"name": "Squirrel Jelly",
+						"air_date": "2018-11-18",
+						"runtime": 16
+					},
+					{
+						"id": 1544257,
+						"episode_number": 50,
+						"name": "The String",
+						"air_date": "2018-11-18",
+						"runtime": 6
+					},
+					{
+						"id": 1544249,
+						"episode_number": 51,
+						"name": "Goons on the Moon",
+						"air_date": "2018-11-25",
+						"runtime": 24
+					}
+				]
+			},
+			"387/12": {
+				"episodes": [
+					{
+						"id": 1673047,
+						"episode_number": 1,
+						"name": "The Nitwitting",
+						"air_date": "2019-01-13",
+						"runtime": 11
+					},
+					{
+						"id": 1674888,
+						"episode_number": 2,
+						"name": "The Ballad of Filthy Muck",
+						"air_date": "2019-01-20",
+						"runtime": 11
+					},
+					{
+						"id": 1674889,
+						"episode_number": 3,
+						"name": "The Krusty Slammer",
+						"air_date": "2019-01-27",
+						"runtime": 11
+					},
+					{
+						"id": 1674892,
+						"episode_number": 4,
+						"name": "King Plankton",
+						"air_date": "2019-06-22",
+						"runtime": 11
+					},
+					{
+						"id": 1838494,
+						"episode_number": 5,
+						"name": "Stormy Weather",
+						"air_date": "2019-06-22",
+						"runtime": 11
+					},
+					{
+						"id": 1674893,
+						"episode_number": 6,
+						"name": "Sandy's Nutty Nieces",
+						"air_date": "2019-06-29",
+						"runtime": 11
+					},
+					{
+						"id": 1838495,
+						"episode_number": 7,
+						"name": "Insecurity Guards",
+						"air_date": "2019-06-29",
+						"runtime": 11
+					},
+					{
+						"id": 1838496,
+						"episode_number": 8,
+						"name": "Broken Alarm",
+						"air_date": "2019-07-06",
+						"runtime": 11
+					},
+					{
+						"id": 1838497,
+						"episode_number": 9,
+						"name": "Senior Discount",
+						"air_date": "2019-07-06",
+						"runtime": 11
+					},
+					{
+						"id": 2614076,
+						"episode_number": 10,
+						"name": "SpongeBob's Big Birthday Blowout",
+						"air_date": "2019-07-12",
+						"runtime": 44
+					},
+					{
+						"id": 1674887,
+						"episode_number": 11,
+						"name": "Gary & Spot",
+						"air_date": "2019-07-27",
+						"runtime": 11
+					},
+					{
+						"id": 1838498,
+						"episode_number": 12,
+						"name": "Gary's Got Legs",
+						"air_date": "2019-07-27",
+						"runtime": 11
+					},
+					{
+						"id": 1867592,
+						"episode_number": 13,
+						"name": "The Krusty Bucket",
+						"air_date": "2019-08-10",
+						"runtime": 11
+					},
+					{
+						"id": 1867591,
+						"episode_number": 14,
+						"name": "Karen’s Baby",
+						"air_date": "2019-08-10",
+						"runtime": 11
+					},
+					{
+						"id": 1674891,
+						"episode_number": 15,
+						"name": "Mind the Gap",
+						"air_date": "2019-09-14",
+						"runtime": 11
+					},
+					{
+						"id": 1674890,
+						"episode_number": 16,
+						"name": "Breakin'",
+						"air_date": "2019-09-14",
+						"runtime": 6
+					},
+					{
+						"id": 1850799,
+						"episode_number": 17,
+						"name": "SpongeBob in RandomLand",
+						"air_date": "2019-09-21",
+						"runtime": 11
+					},
+					{
+						"id": 1929541,
+						"episode_number": 18,
+						"name": "SpongeBob's Bad Habit",
+						"air_date": "2019-09-21",
+						"runtime": 11
+					},
+					{
+						"id": 1929547,
+						"episode_number": 19,
+						"name": "The Goofy Newbie",
+						"air_date": "2019-09-28",
+						"runtime": 11
+					},
+					{
+						"id": 1929545,
+						"episode_number": 20,
+						"name": "Squid's on a Bus",
+						"air_date": "2019-09-28",
+						"runtime": 11
+					},
+					{
+						"id": 1935629,
+						"episode_number": 21,
+						"name": "The Ghost of Plankton",
+						"air_date": "2019-10-12",
+						"runtime": 11
+					},
+					{
+						"id": 1945073,
+						"episode_number": 22,
+						"name": "A Cabin in the Kelp",
+						"air_date": "2019-10-12",
+						"runtime": 11
+					},
+					{
+						"id": 1972518,
+						"episode_number": 23,
+						"name": "Dirty Bubble Returns",
+						"air_date": "2019-11-23",
+						"runtime": 11
+					},
+					{
+						"id": 1972519,
+						"episode_number": 24,
+						"name": "Handemonium",
+						"air_date": "2019-11-23",
+						"runtime": 15
+					},
+					{
+						"id": 1983730,
+						"episode_number": 25,
+						"name": "Plankton's Old Chum",
+						"air_date": "2019-11-30",
+						"runtime": 11
+					},
+					{
+						"id": 1983732,
+						"episode_number": 26,
+						"name": "The Hankering",
+						"air_date": "2019-11-30",
+						"runtime": 11
+					},
+					{
+						"id": 2031434,
+						"episode_number": 27,
+						"name": "Escape from Beneath Glove World",
+						"air_date": "2020-01-18",
+						"runtime": 24
+					},
+					{
+						"id": 2060908,
+						"episode_number": 28,
+						"name": "Who R Zoo?",
+						"air_date": "2020-02-08",
+						"runtime": 11
+					},
+					{
+						"id": 2060909,
+						"episode_number": 29,
+						"name": "Biddy Sitting",
+						"air_date": "2020-02-08",
+						"runtime": 11
+					},
+					{
+						"id": 2174211,
+						"episode_number": 30,
+						"name": "Shell Games",
+						"air_date": "2020-03-07",
+						"runtime": 11
+					},
+					{
+						"id": 2174210,
+						"episode_number": 31,
+						"name": "Jolly Lodgers",
+						"air_date": "2020-03-07",
+						"runtime": 11
+					},
+					{
+						"id": 2200847,
+						"episode_number": 32,
+						"name": "Swamp Mates",
+						"air_date": "2020-04-11",
+						"runtime": 16
+					},
+					{
+						"id": 2206298,
+						"episode_number": 33,
+						"name": "One Trick Sponge",
+						"air_date": "2020-04-11",
+						"runtime": 11
+					},
+					{
+						"id": 2331924,
+						"episode_number": 34,
+						"name": "Boss for a Day",
+						"air_date": "2020-07-17",
+						"runtime": 11
+					},
+					{
+						"id": 2331921,
+						"episode_number": 35,
+						"name": "Pineapple RV",
+						"air_date": "2020-07-17",
+						"runtime": 11
+					}
+				]
+			},
+			"387/13": {
+				"episodes": [
+					{
+						"id": 2638534,
+						"episode_number": 1,
+						"name": "A Place for Pets",
+						"air_date": "2020-10-22",
+						"runtime": 11
+					},
+					{
+						"id": 2638535,
+						"episode_number": 2,
+						"name": "Lockdown for Love",
+						"air_date": "2020-10-22",
+						"runtime": 11
+					},
+					{
+						"id": 2638536,
+						"episode_number": 3,
+						"name": "Krusty Koncessionaires",
+						"air_date": "2020-11-07",
+						"runtime": 14
+					},
+					{
+						"id": 2638537,
+						"episode_number": 4,
+						"name": "Dream Hoppers",
+						"air_date": "2020-11-07",
+						"runtime": 7
+					},
+					{
+						"id": 3515062,
+						"episode_number": 5,
+						"name": "My Two Krabses",
+						"air_date": "2021-01-18",
+						"runtime": 11
+					},
+					{
+						"id": 2638538,
+						"episode_number": 6,
+						"name": "Lighthouse Louie",
+						"air_date": "2021-01-18",
+						"runtime": 11
+					},
+					{
+						"id": 3034150,
+						"episode_number": 7,
+						"name": "Bubble Bass’s Tab",
+						"air_date": "2021-04-09",
+						"runtime": 11
+					},
+					{
+						"id": 3034151,
+						"episode_number": 8,
+						"name": "Kooky Cooks",
+						"air_date": "2021-04-09",
+						"runtime": 11
+					},
+					{
+						"id": 3034152,
+						"episode_number": 9,
+						"name": "Under the Small Top",
+						"air_date": "2021-04-16",
+						"runtime": 11
+					},
+					{
+						"id": 3034153,
+						"episode_number": 10,
+						"name": "Squidward's Sick Daze",
+						"air_date": "2021-04-16",
+						"runtime": 11
+					},
+					{
+						"id": 3034154,
+						"episode_number": 11,
+						"name": "Knock Knock, Who’s There?",
+						"air_date": "2021-04-23",
+						"runtime": 11
+					},
+					{
+						"id": 3034155,
+						"episode_number": 12,
+						"name": "Plankton’s Intern",
+						"air_date": "2021-04-30",
+						"runtime": 11
+					},
+					{
+						"id": 3358399,
+						"episode_number": 13,
+						"name": "Pat the Dog",
+						"air_date": "2021-07-09",
+						"runtime": 11
+					},
+					{
+						"id": 3034158,
+						"episode_number": 14,
+						"name": "Pat Hearts Squid",
+						"air_date": "2021-07-09",
+						"runtime": 11
+					},
+					{
+						"id": 3358400,
+						"episode_number": 15,
+						"name": "Something Narwhal This Way Comes",
+						"air_date": "2021-11-19",
+						"runtime": 11
+					},
+					{
+						"id": 3358401,
+						"episode_number": 16,
+						"name": "C.H.U.M.S",
+						"air_date": "2021-11-19",
+						"runtime": 11
+					},
+					{
+						"id": 3358402,
+						"episode_number": 17,
+						"name": "SpongeBob's Road to Christmas",
+						"air_date": "2021-12-10",
+						"runtime": 24
+					},
+					{
+						"id": 3034157,
+						"episode_number": 18,
+						"name": "Patrick’s Tantrum",
+						"air_date": "2022-02-25",
+						"runtime": 11
+					},
+					{
+						"id": 3401928,
+						"episode_number": 19,
+						"name": "Goofy Scoopers",
+						"air_date": "2022-02-25",
+						"runtime": 11
+					},
+					{
+						"id": 2638539,
+						"episode_number": 20,
+						"name": "Hiccup Plague",
+						"air_date": "2022-04-22",
+						"runtime": 11
+					},
+					{
+						"id": 3652505,
+						"episode_number": 21,
+						"name": "Potato Puff",
+						"air_date": "2022-04-22",
+						"runtime": 11
+					},
+					{
+						"id": 3652506,
+						"episode_number": 22,
+						"name": "There Will Be Grease",
+						"air_date": "2022-04-29",
+						"runtime": 11
+					},
+					{
+						"id": 3529474,
+						"episode_number": 23,
+						"name": "Kwarantined Krab",
+						"air_date": "2022-04-29",
+						"runtime": 11
+					},
+					{
+						"id": 3672183,
+						"episode_number": 24,
+						"name": "The Big Bad Bubble Bass",
+						"air_date": "2022-05-06",
+						"runtime": 11
+					},
+					{
+						"id": 3672184,
+						"episode_number": 25,
+						"name": "Sea-Man Sponge Haters Club",
+						"air_date": "2022-05-06",
+						"runtime": 11
+					},
+					{
+						"id": 3672185,
+						"episode_number": 26,
+						"name": "Food PBBFT! Truck",
+						"air_date": "2022-05-13",
+						"runtime": 11
+					},
+					{
+						"id": 3672186,
+						"episode_number": 27,
+						"name": "Upturn Girls",
+						"air_date": "2022-05-13",
+						"runtime": 11
+					},
+					{
+						"id": 3678817,
+						"episode_number": 28,
+						"name": "Say Awww!",
+						"air_date": "2022-05-20",
+						"runtime": 11
+					},
+					{
+						"id": 3720102,
+						"episode_number": 29,
+						"name": "Patrick the Mailman",
+						"air_date": "2022-05-20",
+						"runtime": 11
+					},
+					{
+						"id": 3678816,
+						"episode_number": 30,
+						"name": "Captain Pipsqueak",
+						"air_date": "2022-07-22",
+						"runtime": 11
+					},
+					{
+						"id": 3805442,
+						"episode_number": 31,
+						"name": "Plane to Sea",
+						"air_date": "2022-07-22",
+						"runtime": 11
+					},
+					{
+						"id": 3869803,
+						"episode_number": 32,
+						"name": "Squidferatu",
+						"air_date": "2022-10-14",
+						"runtime": 15
+					},
+					{
+						"id": 3869804,
+						"episode_number": 33,
+						"name": "Slappy Daze",
+						"air_date": "2022-10-14",
+						"runtime": 7
+					},
+					{
+						"id": 3869805,
+						"episode_number": 34,
+						"name": "Welcome to Binary Bottom",
+						"air_date": "2023-01-13",
+						"runtime": 11
+					},
+					{
+						"id": 3869806,
+						"episode_number": 35,
+						"name": "You're Going to Pay... Phone",
+						"air_date": "2023-01-13",
+						"runtime": 7
+					},
+					{
+						"id": 3869807,
+						"episode_number": 36,
+						"name": "A Skin Wrinkle in Time",
+						"air_date": "2023-01-13",
+						"runtime": 4
+					},
+					{
+						"id": 3869808,
+						"episode_number": 37,
+						"name": "Abandon Twits",
+						"air_date": "2023-01-20",
+						"runtime": 11
+					},
+					{
+						"id": 3869809,
+						"episode_number": 38,
+						"name": "Wallhalla",
+						"air_date": "2023-01-20",
+						"runtime": 11
+					},
+					{
+						"id": 3869810,
+						"episode_number": 39,
+						"name": "The Salty Sponge",
+						"air_date": "2023-01-27",
+						"runtime": 11
+					},
+					{
+						"id": 3869811,
+						"episode_number": 40,
+						"name": "Karen for Spot",
+						"air_date": "2023-02-03",
+						"runtime": 11
+					},
+					{
+						"id": 4117556,
+						"episode_number": 41,
+						"name": "Ma and Pa’s Big Hurrah",
+						"air_date": "2023-03-10",
+						"runtime": 11
+					},
+					{
+						"id": 4117557,
+						"episode_number": 42,
+						"name": "Yellow Pavement",
+						"air_date": "2023-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 4117558,
+						"episode_number": 43,
+						"name": "The Flower Plot",
+						"air_date": "2023-03-24",
+						"runtime": 11
+					},
+					{
+						"id": 4117559,
+						"episode_number": 44,
+						"name": "SpongeBob’s on Parade",
+						"air_date": "2023-03-31",
+						"runtime": 11
+					},
+					{
+						"id": 4117560,
+						"episode_number": 45,
+						"name": "Delivery to Monster Island",
+						"air_date": "2023-04-07",
+						"runtime": 11
+					},
+					{
+						"id": 4117561,
+						"episode_number": 46,
+						"name": "Ride Patrick Ride",
+						"air_date": "2023-06-19",
+						"runtime": 11
+					},
+					{
+						"id": 4117562,
+						"episode_number": 47,
+						"name": "Hot Crossed Nuts",
+						"air_date": "2023-06-20",
+						"runtime": 11
+					},
+					{
+						"id": 4117563,
+						"episode_number": 48,
+						"name": "Sir Urchin and Snail Fail",
+						"air_date": "2023-06-21",
+						"runtime": 11
+					},
+					{
+						"id": 4117565,
+						"episode_number": 49,
+						"name": "Friendiversary",
+						"air_date": "2023-06-22",
+						"runtime": 11
+					},
+					{
+						"id": 4117566,
+						"episode_number": 50,
+						"name": "Mandatory Music",
+						"air_date": "2023-06-26",
+						"runtime": 11
+					},
+					{
+						"id": 4117543,
+						"episode_number": 51,
+						"name": "Arbor Day Disarray",
+						"air_date": "2023-06-27",
+						"runtime": 11
+					},
+					{
+						"id": 4117545,
+						"episode_number": 52,
+						"name": "Ain’t That the Tooth",
+						"air_date": "2023-06-28",
+						"runtime": 11
+					},
+					{
+						"id": 4117567,
+						"episode_number": 53,
+						"name": "Dopey Dick",
+						"air_date": "2023-06-29",
+						"runtime": 15
+					},
+					{
+						"id": 4117568,
+						"episode_number": 54,
+						"name": "Plankton and the Beanstalk",
+						"air_date": "2023-07-17",
+						"runtime": 7
+					},
+					{
+						"id": 4163944,
+						"episode_number": 55,
+						"name": "My Friend Patty",
+						"air_date": "2023-07-18",
+						"runtime": 11
+					},
+					{
+						"id": 4117572,
+						"episode_number": 56,
+						"name": "FUN-Believable",
+						"air_date": "2023-07-19",
+						"runtime": 11
+					},
+					{
+						"id": 4163942,
+						"episode_number": 57,
+						"name": "Spatula of the Heavens",
+						"air_date": "2023-07-20",
+						"runtime": 11
+					},
+					{
+						"id": 4117570,
+						"episode_number": 58,
+						"name": "Gary’s Playhouse",
+						"air_date": "2023-08-07",
+						"runtime": 11
+					},
+					{
+						"id": 4163985,
+						"episode_number": 59,
+						"name": "Swimming Fools",
+						"air_date": "2023-08-08",
+						"runtime": 11
+					},
+					{
+						"id": 4163946,
+						"episode_number": 60,
+						"name": "The Goobfather",
+						"air_date": "2023-08-09",
+						"runtime": 11
+					},
+					{
+						"id": 4163986,
+						"episode_number": 61,
+						"name": "SquidBird",
+						"air_date": "2023-08-10",
+						"runtime": 11
+					},
+					{
+						"id": 4163987,
+						"episode_number": 62,
+						"name": "Allergy Attack!",
+						"air_date": "2023-10-30",
+						"runtime": 11
+					},
+					{
+						"id": 4163988,
+						"episode_number": 63,
+						"name": "Big Top Flop",
+						"air_date": "2023-10-31",
+						"runtime": 11
+					},
+					{
+						"id": 4163989,
+						"episode_number": 64,
+						"name": "Sandy, Help Us!",
+						"air_date": "2023-11-01",
+						"runtime": 11
+					}
+				]
+			},
+			"387/14": {
+				"episodes": [
+					{
+						"id": 4752974,
+						"episode_number": 1,
+						"name": "Single-Celled Defense",
+						"air_date": "2023-11-02",
+						"runtime": 11
+					},
+					{
+						"id": 4752975,
+						"episode_number": 2,
+						"name": "Buff for Puff",
+						"air_date": "2023-11-20",
+						"runtime": 11
+					},
+					{
+						"id": 4752976,
+						"episode_number": 3,
+						"name": "We Heart Hoops",
+						"air_date": "2023-11-21",
+						"runtime": 11
+					},
+					{
+						"id": 4752977,
+						"episode_number": 4,
+						"name": "SpongeChovy",
+						"air_date": "2023-11-22",
+						"runtime": 11
+					},
+					{
+						"id": 4752978,
+						"episode_number": 5,
+						"name": "BassWard",
+						"air_date": "2023-11-23",
+						"runtime": 11
+					},
+					{
+						"id": 4752979,
+						"episode_number": 6,
+						"name": "Squidiot Box",
+						"air_date": "2024-02-12",
+						"runtime": 11
+					},
+					{
+						"id": 4752981,
+						"episode_number": 7,
+						"name": "Don't Make Me Laugh",
+						"air_date": "2024-02-12",
+						"runtime": 11
+					},
+					{
+						"id": 4752982,
+						"episode_number": 8,
+						"name": "Momageddon",
+						"air_date": "2024-02-14",
+						"runtime": 11
+					},
+					{
+						"id": 4752983,
+						"episode_number": 9,
+						"name": "Pet the Rock",
+						"air_date": "2024-02-14",
+						"runtime": 11
+					},
+					{
+						"id": 4752984,
+						"episode_number": 10,
+						"name": "Tango Tangle",
+						"air_date": "2024-02-20",
+						"runtime": 11
+					},
+					{
+						"id": 4752985,
+						"episode_number": 11,
+						"name": "Necro-Nom-Nom-Nom-I-Con",
+						"air_date": "2024-02-26",
+						"runtime": 11
+					},
+					{
+						"id": 4752980,
+						"episode_number": 12,
+						"name": "Blood Is Thicker Than Grease",
+						"air_date": "2024-07-15",
+						"runtime": 11
+					},
+					{
+						"id": 4752986,
+						"episode_number": 13,
+						"name": "PL-1413",
+						"air_date": "2024-07-15",
+						"runtime": 11
+					},
+					{
+						"id": 4752987,
+						"episode_number": 14,
+						"name": "In the Mood to Feud",
+						"air_date": "2024-07-16",
+						"runtime": 11
+					},
+					{
+						"id": 4752971,
+						"episode_number": 15,
+						"name": "Mooned!",
+						"air_date": "2024-07-17",
+						"runtime": 11
+					},
+					{
+						"id": 4752972,
+						"episode_number": 16,
+						"name": "Hysterical History",
+						"air_date": "2024-07-18",
+						"runtime": 11
+					},
+					{
+						"id": 5026322,
+						"episode_number": 17,
+						"name": "The Dirty Bubble Bass",
+						"air_date": "2024-07-22",
+						"runtime": 11
+					},
+					{
+						"id": 5026323,
+						"episode_number": 18,
+						"name": "Sheldon SquarePants",
+						"air_date": "2024-07-23",
+						"runtime": 11
+					},
+					{
+						"id": 5456426,
+						"episode_number": 19,
+						"name": "Sammy Suckerfish",
+						"air_date": "2024-07-24",
+						"runtime": 11
+					},
+					{
+						"id": 5456427,
+						"episode_number": 20,
+						"name": "Big League Bob",
+						"air_date": "2024-07-25",
+						"runtime": 11
+					},
+					{
+						"id": 4752973,
+						"episode_number": 21,
+						"name": "Kreepaway Kamp",
+						"air_date": "2024-10-10",
+						"runtime": 46
+					},
+					{
+						"id": 5026315,
+						"episode_number": 22,
+						"name": "Snow Yellow",
+						"air_date": "2024-11-11",
+						"runtime": 24
+					},
+					{
+						"id": 5726119,
+						"episode_number": 23,
+						"name": "Sandy's Country Christmas",
+						"air_date": "2024-12-02",
+						"runtime": 22
+					}
+				]
+			},
+			"387/15": {
+				"episodes": [
+					{
+						"id": 5633034,
+						"episode_number": 1,
+						"name": "UpWard",
+						"air_date": "2024-12-03",
+						"runtime": 11
+					},
+					{
+						"id": 5633035,
+						"episode_number": 2,
+						"name": "Unidentified Flailing Octopus",
+						"air_date": "2024-12-05",
+						"runtime": 11
+					},
+					{
+						"id": 5633036,
+						"episode_number": 3,
+						"name": "Bad Luck Bob",
+						"air_date": "2024-12-11",
+						"runtime": 11
+					},
+					{
+						"id": 5633037,
+						"episode_number": 4,
+						"name": "The Sandman Cometh",
+						"air_date": "2024-12-13",
+						"runtime": 11
+					},
+					{
+						"id": 5643043,
+						"episode_number": 5,
+						"name": "Biscuit Ballyhoo",
+						"air_date": "2024-12-15",
+						"runtime": 11
+					},
+					{
+						"id": 5643044,
+						"episode_number": 6,
+						"name": "Student Driver Survivor",
+						"air_date": "2024-12-17",
+						"runtime": 11
+					},
+					{
+						"id": 5694618,
+						"episode_number": 7,
+						"name": "Wiener Takes All",
+						"air_date": "2024-12-19",
+						"runtime": 11
+					},
+					{
+						"id": 5694619,
+						"episode_number": 8,
+						"name": "Stuck in an Elevator",
+						"air_date": "2024-12-24",
+						"runtime": 11
+					},
+					{
+						"id": 5767198,
+						"episode_number": 9,
+						"name": "Squidness Protection",
+						"air_date": "2025-02-14",
+						"runtime": 11
+					},
+					{
+						"id": 5733787,
+						"episode_number": 10,
+						"name": "Dome Alone",
+						"air_date": "2025-02-14",
+						"runtime": 11
+					},
+					{
+						"id": 5733788,
+						"episode_number": 11,
+						"name": "Wary Gary",
+						"air_date": "2025-02-21",
+						"runtime": 11
+					},
+					{
+						"id": 5733789,
+						"episode_number": 12,
+						"name": "Pinned",
+						"air_date": "2025-02-21",
+						"runtime": 11
+					},
+					{
+						"id": 5829074,
+						"episode_number": 13,
+						"name": "Jeffy T's Prankwell Emporium",
+						"air_date": "2025-02-28",
+						"runtime": 11
+					},
+					{
+						"id": 5829075,
+						"episode_number": 14,
+						"name": "A Taste of Plankton",
+						"air_date": "2025-02-28",
+						"runtime": 11
+					},
+					{
+						"id": 5676609,
+						"episode_number": 15,
+						"name": "Smartificial Intelligence",
+						"air_date": "2025-03-07",
+						"runtime": 11
+					},
+					{
+						"id": 5965208,
+						"episode_number": 16,
+						"name": "Firehouse Bob",
+						"air_date": "2025-03-07",
+						"runtime": 11
+					},
+					{
+						"id": 5965221,
+						"episode_number": 17,
+						"name": "Pablum Plankton",
+						"air_date": "2025-03-14",
+						"runtime": 11
+					},
+					{
+						"id": 5965237,
+						"episode_number": 18,
+						"name": "MuseBob ModelPants",
+						"air_date": "2025-03-14",
+						"runtime": 11
+					},
+					{
+						"id": 5965256,
+						"episode_number": 19,
+						"name": "Delivery of Doom",
+						"air_date": "2025-06-06",
+						"runtime": 11
+					},
+					{
+						"id": 5965259,
+						"episode_number": 20,
+						"name": "My Father the Boat",
+						"air_date": "2025-06-06",
+						"runtime": 11
+					},
+					{
+						"id": 6002862,
+						"episode_number": 21,
+						"name": "Who's Afraid of Mr. Snippers?",
+						"air_date": "2025-06-13",
+						"runtime": 11
+					},
+					{
+						"id": 6002863,
+						"episode_number": 22,
+						"name": "A Fish Called Sandy",
+						"air_date": "2025-06-13",
+						"runtime": 11
+					},
+					{
+						"id": 6002866,
+						"episode_number": 23,
+						"name": "Making Waves",
+						"air_date": "2025-06-20",
+						"runtime": 11
+					},
+					{
+						"id": 6002865,
+						"episode_number": 24,
+						"name": "Captain Quasar: The Next Iteration",
+						"air_date": "2025-06-20",
+						"runtime": 11
+					}
+				]
+			},
+			"387/16": {
+				"episodes": [
+					{
+						"id": 6249004,
+						"episode_number": 1,
+						"name": "SpongeBob and Patrick's Timeline Twist-Up",
+						"air_date": "2025-06-27",
+						"runtime": 45
+					},
+					{
+						"id": 6240472,
+						"episode_number": 2,
+						"name": "Bizarro Bottom",
+						"air_date": "2025-09-12",
+						"runtime": 11
+					},
+					{
+						"id": 6240473,
+						"episode_number": 3,
+						"name": "Squidward's Tough Break",
+						"air_date": "2025-09-12",
+						"runtime": 11
+					},
+					{
+						"id": 6314575,
+						"episode_number": 4,
+						"name": "Curse of the WereDoodle",
+						"air_date": "2025-09-19",
+						"runtime": 11
+					},
+					{
+						"id": 6314576,
+						"episode_number": 5,
+						"name": "Gorilla Suit Day",
+						"air_date": "2025-09-19",
+						"runtime": 11
+					},
+					{
+						"id": 6314669,
+						"episode_number": 6,
+						"name": "Exchange Student Driver",
+						"air_date": "2025-09-26",
+						"runtime": 11
+					},
+					{
+						"id": 6319200,
+						"episode_number": 7,
+						"name": "The Kreepy Krab",
+						"air_date": "2025-09-26",
+						"runtime": 11
+					},
+					{
+						"id": 6394535,
+						"episode_number": 8,
+						"name": "The Haunted Bucket",
+						"air_date": "2025-10-03",
+						"runtime": 16
+					},
+					{
+						"id": 6394539,
+						"episode_number": 9,
+						"name": "Go Fetch!",
+						"air_date": "2025-10-03",
+						"runtime": 7
+					},
+					{
+						"id": 6394456,
+						"episode_number": 10,
+						"name": "Laundro-Madness",
+						"air_date": "2025-10-10",
+						"runtime": 11
+					},
+					{
+						"id": 6394457,
+						"episode_number": 11,
+						"name": "Hog Huntin",
+						"air_date": "2025-10-17",
+						"runtime": 11
+					},
+					{
+						"id": 6394459,
+						"episode_number": 12,
+						"name": "SpongeBob TrashPants",
+						"air_date": "2025-10-24",
+						"runtime": 11
+					},
+					{
+						"id": 6394465,
+						"episode_number": 13,
+						"name": "Krusty Kafeteria",
+						"air_date": "2025-10-24",
+						"runtime": 11
+					},
+					{
+						"id": 6394540,
+						"episode_number": 14,
+						"name": "Heart of Garbage",
+						"air_date": "2025-11-07",
+						"runtime": 11
+					},
+					{
+						"id": 6394542,
+						"episode_number": 15,
+						"name": "Near-Mint Plankton",
+						"air_date": "2025-11-07",
+						"runtime": 11
+					},
+					{
+						"id": 6394544,
+						"episode_number": 16,
+						"name": "Pardon My Wand",
+						"air_date": "2025-11-14",
+						"runtime": 11
+					},
+					{
+						"id": 6394545,
+						"episode_number": 17,
+						"name": "Stupor-stition",
+						"air_date": "2025-11-14",
+						"runtime": 11
+					},
+					{
+						"id": 6394546,
+						"episode_number": 18,
+						"name": "Pigskin Pearl",
+						"air_date": "2025-11-28",
+						"runtime": 23
+					},
+					{
+						"id": 6394547,
+						"episode_number": 19,
+						"name": "The Green Tentacle",
+						"air_date": "2026-05-15",
+						"runtime": 11
+					},
+					{
+						"id": 6394548,
+						"episode_number": 20,
+						"name": "Happy Krabby Birthday",
+						"air_date": "2026-05-22",
+						"runtime": 11
+					},
+					{
+						"id": 6394549,
+						"episode_number": 21,
+						"name": "Karate Pals",
+						"air_date": "2026-05-29",
+						"runtime": 11
+					},
+					{
+						"id": 6394550,
+						"episode_number": 22,
+						"name": "Karen's Klatch",
+						"air_date": "2026-06-05",
+						"runtime": 11
+					}
+				]
+			},
+			"387/17": {
+				"episodes": [
+					{
+						"id": 6615498,
+						"episode_number": 1,
+						"name": "Kiss of the Nematode",
+						"air_date": "2026-06-12",
+						"runtime": 11
+					},
+					{
+						"id": 6615499,
+						"episode_number": 2,
+						"name": "Brainless Brawn",
+						"air_date": "2026-06-12",
+						"runtime": 11
+					},
+					{
+						"id": 7107529,
+						"episode_number": 3,
+						"name": "Home Away from Home",
+						"air_date": "2026-06-19",
+						"runtime": 11
+					},
+					{
+						"id": 7107540,
+						"episode_number": 4,
+						"name": "SpongeBob SpareParts",
+						"air_date": "2026-06-19",
+						"runtime": 11
+					},
+					{
+						"id": 7107542,
+						"episode_number": 5,
+						"name": "The Lady in the Lighthouse",
+						"air_date": "2026-06-26",
+						"runtime": 11
+					},
+					{
+						"id": 7107557,
+						"episode_number": 6,
+						"name": "Bitter Groans and Gardens",
+						"air_date": "2026-06-26",
+						"runtime": 11
+					},
+					{
+						"id": 7142101,
+						"episode_number": 7,
+						"name": "Plankton's Squeeze Play",
+						"air_date": "2026-07-10",
+						"runtime": 11
+					},
+					{
+						"id": 7142135,
+						"episode_number": 8,
+						"name": "How the West Was Dumb",
+						"air_date": "2026-07-10",
+						"runtime": 11
+					},
+					{
+						"id": 6615495,
+						"episode_number": 9,
+						"name": "The Nerds",
+						"air_date": "2026-07-17",
+						"runtime": 11
+					},
+					{
+						"id": 6615496,
+						"episode_number": 10,
+						"name": "The SquarePants Method",
+						"air_date": "2026-07-17",
+						"runtime": 11
+					},
+					{
+						"id": 7142086,
+						"episode_number": 11,
+						"name": "The Fry Cook and the Elves",
+						"air_date": "2026-07-24",
+						"runtime": 11
+					},
+					{
+						"id": 7142087,
+						"episode_number": 12,
+						"name": "It's About Mime",
+						"air_date": "2026-07-24",
+						"runtime": 11
+					},
+					{
+						"id": 7269212,
+						"episode_number": 13,
+						"name": "My Tighty Whiteys",
+						"air_date": "2026-07-31",
+						"runtime": 11
+					},
+					{
+						"id": 7269213,
+						"episode_number": 14,
+						"name": "What Ever Happened to Baby Prunes?",
+						"air_date": "2026-07-31",
+						"runtime": 11
+					},
+					{
+						"id": 7280938,
+						"episode_number": 15,
+						"name": "Night School Knuckleheads",
+						"air_date": "2026-08-07",
+						"runtime": 11
+					},
+					{
+						"id": 7280939,
+						"episode_number": 16,
+						"name": "Painfully Employed",
+						"air_date": "2026-08-07",
+						"runtime": 11
+					},
+					{
+						"id": 7390034,
+						"episode_number": 17,
+						"name": "Duct Tape Dystopia",
+						"air_date": "2026-08-21",
+						"runtime": 11
+					},
+					{
+						"id": 7390035,
+						"episode_number": 18,
+						"name": "Farmer's Market Feud",
+						"air_date": "2026-08-21",
+						"runtime": 11
+					},
+					{
+						"id": 7390047,
+						"episode_number": 19,
+						"name": "Rock Bottom Games",
+						"air_date": "2026-08-28",
+						"runtime": 11
+					},
+					{
+						"id": 7390039,
+						"episode_number": 20,
+						"name": "Clicking with a Clique",
+						"air_date": "2026-08-28",
+						"runtime": 11
+					},
+					{
+						"id": 7404477,
+						"episode_number": 21,
+						"name": "Backyard Bickering",
+						"air_date": "2026-11-06",
+						"runtime": 11
+					},
+					{
+						"id": 7390048,
+						"episode_number": 22,
+						"name": "A Hair Grows on Patrick",
+						"air_date": "2026-11-06",
+						"runtime": 11
+					},
+					{
+						"id": 7390051,
+						"episode_number": 23,
+						"name": "Yoga Yahoos",
+						"air_date": "2026-11-13",
+						"runtime": 11
+					},
+					{
+						"id": 7404474,
+						"episode_number": 24,
+						"name": "Sounds Like Trouble",
+						"air_date": "2026-11-13",
+						"runtime": 11
+					},
+					{
+						"id": 7404475,
+						"episode_number": 25,
+						"name": "Upturn's Bunch",
+						"air_date": "2026-11-20",
+						"runtime": 11
+					},
+					{
+						"id": 7404476,
+						"episode_number": 26,
+						"name": "Free with Every Meal",
+						"air_date": "2026-11-20",
+						"runtime": 11
+					}
+				]
+			},
+			"387/18": {
+				"episodes": [
+					{
+						"id": 8019910,
+						"episode_number": 1,
+						"name": "Merry Christmas, Mr. Plankton",
+						"air_date": "2026-11-27",
+						"runtime": 44
+					},
+					{
+						"id": 8019907,
+						"episode_number": 2,
+						"name": "Imagine That!",
+						"air_date": null,
+						"runtime": 11
+					},
+					{
+						"id": 8019909,
+						"episode_number": 3,
+						"name": "The Family Worm",
+						"air_date": null,
+						"runtime": 11
+					},
+					{
+						"id": 8150614,
+						"episode_number": 4,
+						"name": "Amazing Quirks",
+						"air_date": null,
+						"runtime": 11
+					},
+					{
+						"id": 8150615,
+						"episode_number": 5,
+						"name": "Banks a Lot",
+						"air_date": null,
+						"runtime": 11
+					}
+				]
+			}
+		},
+		"searchTv": {
+			"SpongeBob SquarePants": {
+				"results": [
+					{
+						"id": 387,
+						"name": "SpongeBob SquarePants",
+						"original_name": "SpongeBob SquarePants",
+						"first_air_date": "1999-05-01"
+					},
+					{
+						"id": 270818,
+						"name": "The Bikini Bottom Inquirer",
+						"original_name": "The Bikini Bottom Inquirer",
+						"first_air_date": "2022-11-19"
+					},
+					{
+						"id": 270426,
+						"name": "Bikini Bottom Mysteries",
+						"original_name": "Bikini Bottom Mysteries",
+						"first_air_date": "2018-11-06"
+					}
+				]
+			}
+		}
+	},
+	"placed": [
+		[
+			"SpongeBob.SquarePants.S08E01.Accidents.Will.Happen.&.The.Other.Patty.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E1"
+		],
+		[
+			"SpongeBob.SquarePants.S08E02.Drive.Thru.&.The.Hot.Shot.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E2"
+		],
+		[
+			"SpongeBob.SquarePants.S08E03.A.Friendly.Game.&.Sentimental.Sponge.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E3"
+		],
+		[
+			"SpongeBob.SquarePants.S08E04.Frozen.Face.Off.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E8"
+		],
+		[
+			"SpongeBob.SquarePants.S08E05.Squidward's.School.for.Grown.Ups.&.Oral.Report.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E5"
+		],
+		[
+			"SpongeBob.SquarePants.S08E06.Sweet.and.Sour.Squidward.&.The.Googly.Artiste.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E6"
+		],
+		[
+			"SpongeBob.SquarePants.S08E07.A.SquarePants.Family.Vacation.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E24"
+		],
+		[
+			"SpongeBob.SquarePants.S08E08.Patrick's.Staycation.and.Walking.the.Plankton.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E20-21"
+		],
+		[
+			"SpongeBob.SquarePants.S08E09.Mooncation.&.Mr.Krabs.Takes.a.Vacation.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E22-23"
+		],
+		[
+			"SpongeBob.SquarePants.S08E10.Ghoul.Fools.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E19"
+		],
+		[
+			"SpongeBob.SquarePants.S08E11.Mermaidman.Begins.&.Plankton's.Good.Eye.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E15-16"
+		],
+		[
+			"SpongeBob.SquarePants.S08E12.Barnacle.Face.&.Pet.Sitter.Pat.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E13-14"
+		],
+		[
+			"SpongeBob.SquarePants.S08E13.House.Sittin'.for.Sandy.&.Smoothe.Jazz.at.Bikini.Bottom.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E17-18"
+		],
+		[
+			"SpongeBob.SquarePants.S08E14.Bubble.Trouble.&.The.Way.of.the.Sponge.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E14"
+		],
+		[
+			"SpongeBob.SquarePants.S08E15.The.Krabby.Patty.That.Ate.Bikini.Bottom.&.Bubble.Buddy.Returns.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E25-26"
+		],
+		[
+			"SpongeBob.SquarePants.S08E16.Restraining.SpongeBob.&.Fiasco.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E16"
+		],
+		[
+			"SpongeBob.SquarePants.S08E17.Are.You.Happy.Now.&.Planet.of.the.Jellyfish.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E29-30"
+		],
+		[
+			"SpongeBob.SquarePants.S08E18.Free.Samples.&.Home.Sweet.Rubble.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E18"
+		],
+		[
+			"SpongeBob.SquarePants.S08E19.Karen.2.0.and.InSpongeiac.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			null
+		],
+		[
+			"SpongeBob.SquarePants.S08E20.Face.Freeze.&.Glove.World.R.I.P.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			null
+		],
+		[
+			"SpongeBob.SquarePants.S08E21.Squiditis.&.Demolition.Doofus.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E21"
+		],
+		[
+			"SpongeBob.SquarePants.S08E22.Treats.&.For.Here.or.to.Go.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			null
+		],
+		[
+			"SpongeBob.SquarePants.S08E23.It's.a.SpongeBob.Christmas.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S9E4"
+		],
+		[
+			"SpongeBob.SquarePants.S08E24.Super.Evil.Aquatic.Villain.Team.Up.Is.Go.and.Chum.Fricassee.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			null
+		],
+		[
+			"SpongeBob.SquarePants.S08E25.The.Good.Krabby.Name.&.Move.It.or.Lose.It.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			null
+		],
+		[
+			"SpongeBob.SquarePants.S08E26.Hello.Bikini.Bottom.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+			"S8E48"
+		]
+	],
+	"request": {
+		"name": "SpongeBob.SquarePants.S08.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB",
+		"hash": null,
+		"imdbId": "tt0206512",
+		"files": [
+			{
+				"path": "SpongeBob.SquarePants.S08E01.Accidents.Will.Happen.&.The.Other.Patty.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E02.Drive.Thru.&.The.Hot.Shot.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E03.A.Friendly.Game.&.Sentimental.Sponge.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E04.Frozen.Face.Off.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E05.Squidward's.School.for.Grown.Ups.&.Oral.Report.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E06.Sweet.and.Sour.Squidward.&.The.Googly.Artiste.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E07.A.SquarePants.Family.Vacation.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E08.Patrick's.Staycation.and.Walking.the.Plankton.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E09.Mooncation.&.Mr.Krabs.Takes.a.Vacation.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E10.Ghoul.Fools.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E11.Mermaidman.Begins.&.Plankton's.Good.Eye.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E12.Barnacle.Face.&.Pet.Sitter.Pat.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E13.House.Sittin'.for.Sandy.&.Smoothe.Jazz.at.Bikini.Bottom.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E14.Bubble.Trouble.&.The.Way.of.the.Sponge.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E15.The.Krabby.Patty.That.Ate.Bikini.Bottom.&.Bubble.Buddy.Returns.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E16.Restraining.SpongeBob.&.Fiasco.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E17.Are.You.Happy.Now.&.Planet.of.the.Jellyfish.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E18.Free.Samples.&.Home.Sweet.Rubble.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E19.Karen.2.0.and.InSpongeiac.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E20.Face.Freeze.&.Glove.World.R.I.P.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E21.Squiditis.&.Demolition.Doofus.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E22.Treats.&.For.Here.or.to.Go.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E23.It's.a.SpongeBob.Christmas.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E24.Super.Evil.Aquatic.Villain.Team.Up.Is.Go.and.Chum.Fricassee.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E25.The.Good.Krabby.Name.&.Move.It.or.Lose.It.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			},
+			{
+				"path": "SpongeBob.SquarePants.S08E26.Hello.Bikini.Bottom.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB.mkv",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "SpongeBob.SquarePants.S08.1080p.SKST.WEB-DL.DD+2.0.H.264-playWEB as DMM's file list for the release's hash holds it on 2026-12-04 (the release's name, its 26 videos, no hash, tt0206512, `parts` and `shows`), one of production's recorded placement misses; TMDB's find for tt0206512, show 387 and the seasons placement read, the search for its name and the shows it found, from TMDB's own API the same day, cut to the fields placement reads. Production left `S08E08.Patrick's.Staycation.and.Walking.the.Plankton`, `S08E19.Karen.2.0.and.InSpongeiac` and `S08E24.Super.Evil.Aquatic.Villain.Team.Up.Is.Go.and.Chum.Fricassee` unplaced. `placed` is each file's TMDB season and episodes"
+}
