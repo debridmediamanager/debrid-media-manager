@@ -44,6 +44,7 @@ import namesakes from '@/test/fixtures/placement/miniseries-namesake-films.json'
 import mythbusters from '@/test/fixtures/placement/mythbusters-year-titles.json';
 import office from '@/test/fixtures/placement/office-tvdb-order.json';
 import otherShows from '@/test/fixtures/placement/other-show-files.json';
+import partFigures from '@/test/fixtures/placement/part-figures.json';
 import partTitlesSpoken from '@/test/fixtures/placement/part-titles-spoken.json';
 import qiNumberedSpecials from '@/test/fixtures/placement/qi-numbered-specials.json';
 import releaseTags from '@/test/fixtures/placement/release-tags.json';
@@ -418,6 +419,33 @@ describe("a title's count on an episode TMDB lists whole (production's Placement
 
 	it('leaves a count TMDB keeps itself unplaced', async () => {
 		expect(await placed(1)).toEqual([['Breaking', null, null, null]]);
+	});
+});
+
+describe("a part written in roman figures or run into its number (production's PlacementMiss)", () => {
+	// `Part.II`, `Pt2` and `Part_2` are the parts TMDB writes "(2)", ": Part 2" and "Part II": Tron
+	// Uprising's `S01E02.The.Renegade.Part.I` went by its number to S1E2 "The Renegade (2)"
+	it.each([
+		[0, 'Tron.Uprising.S01E02.The.Renegade.Part.I.', [1, 1, null]],
+		[0, 'Tron.Uprising.S01E03.The.Renegade.Part.II.', [1, 2, null]],
+		[1, 'America.S01E01.A.New.War.Begins.Part.I.', [1, 1, 1]],
+		[1, 'America.S01E02.A.New.War.Begins.Part.II.', [1, 1, 2]],
+		[1, 'America.S01E08.When.One.Ends.Another.Begins.Part.II.', [1, 4, 2]],
+		[2, 'Bears S02E05 (Wedding Bells - Pt2)', [2, 7, null]],
+		[3, 'Roundhouse_S04E07_Family_History_Part_1', [4, 2, null]],
+		[3, 'Roundhouse_S04E08_Family_History_Part_2', [4, 3, null]],
+		// and a sequel TMDB numbers so is no part: `Halloween Part III` is S3E5 "Halloween III"
+		[4, 'Nine-Nine_S03E05_Halloween Part III', [3, 5, null]],
+		[4, 'Nine-Nine_S01E06_Halloween.', [1, 6, null]],
+	])('places %s: %s', async (at, name, expected) => {
+		const { releases } = await place(
+			[partFigures.cases[at].request as PlaceRequest],
+			Infinity,
+			recordedSources(partFigures.answers),
+			async () => [null]
+		);
+		const file = releases[0].files.find((f) => f.path.includes(name))!;
+		expect([file.season, file.episode, file.part ?? null]).toEqual(expected);
 	});
 });
 

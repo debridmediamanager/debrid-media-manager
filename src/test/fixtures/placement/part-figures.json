@@ -1,0 +1,2437 @@
+{
+	"answers": {
+		"find": {
+			"tt1812523": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 34356
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt2167393": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 56304
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt0078566": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 10266
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt0103530": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 6594
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt2467372": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 48891
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"34356": {
+				"id": 34356,
+				"name": "TRON: Uprising",
+				"original_name": "TRON: Uprising",
+				"external_ids": {
+					"imdb_id": "tt1812523",
+					"tvdb_id": 258480
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 1,
+						"air_date": "2012-05-18"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 18,
+						"air_date": "2012-06-07"
+					}
+				]
+			},
+			"56304": {
+				"id": 56304,
+				"name": "The Men Who Built America",
+				"original_name": "The Men Who Built America",
+				"external_ids": {
+					"imdb_id": "tt2167393",
+					"tvdb_id": 262447
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 4,
+						"air_date": "2012-10-16"
+					}
+				]
+			},
+			"10266": {
+				"id": 10266,
+				"name": "The Bad News Bears",
+				"original_name": "The Bad News Bears",
+				"external_ids": {
+					"imdb_id": "tt0078566",
+					"tvdb_id": 71613
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "1979-03-24"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 14,
+						"air_date": "1979-09-15"
+					}
+				]
+			},
+			"6594": {
+				"id": 6594,
+				"name": "Roundhouse",
+				"original_name": "Roundhouse",
+				"external_ids": {
+					"imdb_id": "tt0103530",
+					"tvdb_id": 78504
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "1992-08-15"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 11,
+						"air_date": "1993-06-19"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 15,
+						"air_date": "1993-12-11"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 13,
+						"air_date": "1994-06-04"
+					}
+				]
+			},
+			"48891": {
+				"id": 48891,
+				"name": "Brooklyn Nine-Nine",
+				"original_name": "Brooklyn Nine-Nine",
+				"external_ids": {
+					"imdb_id": "tt2467372",
+					"tvdb_id": 269586
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 9,
+						"air_date": "2013-08-11"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 22,
+						"air_date": "2013-09-17"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 23,
+						"air_date": "2014-09-28"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 23,
+						"air_date": "2015-09-27"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 22,
+						"air_date": "2016-09-20"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 22,
+						"air_date": "2017-09-26"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 18,
+						"air_date": "2019-01-10"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 13,
+						"air_date": "2020-02-06"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 9,
+						"air_date": "2021-08-12"
+					}
+				]
+			}
+		},
+		"season": {
+			"34356/0": {
+				"episodes": [
+					{
+						"id": 786458,
+						"episode_number": 1,
+						"name": "Beck's Beginning",
+						"air_date": "2012-05-18",
+						"runtime": 34
+					}
+				]
+			},
+			"34356/1": {
+				"episodes": [
+					{
+						"id": 786460,
+						"episode_number": 1,
+						"name": "The Renegade (1)",
+						"air_date": "2012-06-07",
+						"runtime": 24
+					},
+					{
+						"id": 786461,
+						"episode_number": 2,
+						"name": "The Renegade (2)",
+						"air_date": "2012-06-14",
+						"runtime": 24
+					},
+					{
+						"id": 786459,
+						"episode_number": 3,
+						"name": "Blackout",
+						"air_date": "2012-06-21",
+						"runtime": 24
+					},
+					{
+						"id": 786462,
+						"episode_number": 4,
+						"name": "Identity",
+						"air_date": "2012-06-28",
+						"runtime": 24
+					},
+					{
+						"id": 786463,
+						"episode_number": 5,
+						"name": "Isolated",
+						"air_date": "2012-07-05",
+						"runtime": 24
+					},
+					{
+						"id": 786464,
+						"episode_number": 6,
+						"name": "Price of Power",
+						"air_date": "2012-07-12",
+						"runtime": 24
+					},
+					{
+						"id": 786465,
+						"episode_number": 7,
+						"name": "The Reward",
+						"air_date": "2012-10-19",
+						"runtime": 24
+					},
+					{
+						"id": 786467,
+						"episode_number": 8,
+						"name": "Scars (1)",
+						"air_date": "2012-10-26",
+						"runtime": 24
+					},
+					{
+						"id": 786466,
+						"episode_number": 9,
+						"name": "Scars (2)",
+						"air_date": "2012-11-02",
+						"runtime": 24
+					},
+					{
+						"id": 786468,
+						"episode_number": 10,
+						"name": "Grounded",
+						"air_date": "2012-12-03",
+						"runtime": 24
+					},
+					{
+						"id": 786470,
+						"episode_number": 11,
+						"name": "We Both Know How This Ends",
+						"air_date": "2012-12-10",
+						"runtime": 24
+					},
+					{
+						"id": 786469,
+						"episode_number": 12,
+						"name": "The Stranger",
+						"air_date": "2012-12-17",
+						"runtime": 24
+					},
+					{
+						"id": 786471,
+						"episode_number": 13,
+						"name": "Tagged",
+						"air_date": "2012-12-24",
+						"runtime": 24
+					},
+					{
+						"id": 786473,
+						"episode_number": 14,
+						"name": "State of Mind",
+						"air_date": "2012-12-31",
+						"runtime": 24
+					},
+					{
+						"id": 786472,
+						"episode_number": 15,
+						"name": "Welcome Home",
+						"air_date": "2013-01-07",
+						"runtime": 24
+					},
+					{
+						"id": 786475,
+						"episode_number": 16,
+						"name": "Rendezvous",
+						"air_date": "2013-01-14",
+						"runtime": 24
+					},
+					{
+						"id": 786476,
+						"episode_number": 17,
+						"name": "No Bounds",
+						"air_date": "2013-01-21",
+						"runtime": 24
+					},
+					{
+						"id": 786474,
+						"episode_number": 18,
+						"name": "Terminal",
+						"air_date": "2013-01-28",
+						"runtime": 24
+					}
+				]
+			},
+			"56304/1": {
+				"episodes": [
+					{
+						"id": 1050459,
+						"episode_number": 1,
+						"name": "A New War Begins",
+						"air_date": "2012-10-16",
+						"runtime": 120
+					},
+					{
+						"id": 1050460,
+						"episode_number": 2,
+						"name": "Bloody Battles",
+						"air_date": "2012-10-23",
+						"runtime": 120
+					},
+					{
+						"id": 1050461,
+						"episode_number": 3,
+						"name": "Changing the Game",
+						"air_date": "2012-10-30",
+						"runtime": 120
+					},
+					{
+						"id": 1050462,
+						"episode_number": 4,
+						"name": "When One Ends, Another Begins",
+						"air_date": "2012-11-11",
+						"runtime": 120
+					}
+				]
+			},
+			"10266/1": {
+				"episodes": [
+					{
+						"id": 421801,
+						"episode_number": 1,
+						"name": "Here Comes the Coach",
+						"air_date": "1979-03-24",
+						"runtime": 30
+					},
+					{
+						"id": 421802,
+						"episode_number": 2,
+						"name": "Amanda Joins the Bears",
+						"air_date": "1979-03-31",
+						"runtime": 30
+					},
+					{
+						"id": 421803,
+						"episode_number": 3,
+						"name": "Nakedness is Next to Godliness",
+						"air_date": "1979-04-07",
+						"runtime": 30
+					},
+					{
+						"id": 421804,
+						"episode_number": 4,
+						"name": "The Kelly Story",
+						"air_date": "1979-04-21",
+						"runtime": 30
+					},
+					{
+						"id": 421805,
+						"episode_number": 5,
+						"name": "Tanner's Bird",
+						"air_date": "1979-04-28",
+						"runtime": 30
+					},
+					{
+						"id": 421806,
+						"episode_number": 6,
+						"name": "Emily Loves Morris",
+						"air_date": "1979-05-05",
+						"runtime": 30
+					},
+					{
+						"id": 421807,
+						"episode_number": 7,
+						"name": "The Food Caper",
+						"air_date": "1979-05-12",
+						"runtime": 30
+					},
+					{
+						"id": 421808,
+						"episode_number": 8,
+						"name": "Men Will Be Boys",
+						"air_date": "1979-05-19",
+						"runtime": 30
+					},
+					{
+						"id": 421809,
+						"episode_number": 9,
+						"name": "Three's a Crowd",
+						"air_date": "1979-05-26",
+						"runtime": 30
+					},
+					{
+						"id": 421810,
+						"episode_number": 10,
+						"name": "Save the Bears",
+						"air_date": "1979-06-02",
+						"runtime": 30
+					},
+					{
+						"id": 421811,
+						"episode_number": 11,
+						"name": "Dance Fever",
+						"air_date": "1979-06-09",
+						"runtime": 30
+					},
+					{
+						"id": 421812,
+						"episode_number": 12,
+						"name": "Fielder's Choice",
+						"air_date": "1979-06-16",
+						"runtime": 30
+					},
+					{
+						"id": 7925281,
+						"episode_number": 13,
+						"name": "Episode 13",
+						"air_date": "1979-06-23",
+						"runtime": null
+					}
+				]
+			},
+			"10266/2": {
+				"episodes": [
+					{
+						"id": 421827,
+						"episode_number": 1,
+						"name": "Run Down",
+						"air_date": "1979-09-15",
+						"runtime": 30
+					},
+					{
+						"id": 421828,
+						"episode_number": 2,
+						"name": "Buttermaker Rides Again",
+						"air_date": "1979-09-22",
+						"runtime": 30
+					},
+					{
+						"id": 421829,
+						"episode_number": 3,
+						"name": "First Base",
+						"air_date": "1979-09-29",
+						"runtime": 30
+					},
+					{
+						"id": 421830,
+						"episode_number": 4,
+						"name": "Wedding Bells: Part 1",
+						"air_date": "1979-10-06",
+						"runtime": 30
+					},
+					{
+						"id": 421831,
+						"episode_number": 5,
+						"name": "The Birds, the Bees and the Bears",
+						"air_date": "1980-06-07",
+						"runtime": 30
+					},
+					{
+						"id": 421832,
+						"episode_number": 6,
+						"name": "Lights Out",
+						"air_date": "1980-06-14",
+						"runtime": 30
+					},
+					{
+						"id": 421833,
+						"episode_number": 7,
+						"name": "Wedding Bells: Part 2",
+						"air_date": "1980-06-21",
+						"runtime": 30
+					},
+					{
+						"id": 421834,
+						"episode_number": 8,
+						"name": "Matched Set",
+						"air_date": "1980-06-28",
+						"runtime": 30
+					},
+					{
+						"id": 421835,
+						"episode_number": 9,
+						"name": "Old Timers' Day",
+						"air_date": "1980-07-12",
+						"runtime": 30
+					},
+					{
+						"id": 421836,
+						"episode_number": 10,
+						"name": "Scrambled Eggs",
+						"air_date": "1980-07-19",
+						"runtime": 30
+					},
+					{
+						"id": 421837,
+						"episode_number": 11,
+						"name": "Double Play",
+						"air_date": "1980-07-26",
+						"runtime": 30
+					},
+					{
+						"id": 421838,
+						"episode_number": 12,
+						"name": "The Good Life",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 421839,
+						"episode_number": 13,
+						"name": "The Pride of the Bears",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 1512423,
+						"episode_number": 14,
+						"name": "The Headless Ghost of MacKintosh Manor",
+						"air_date": null,
+						"runtime": 30
+					}
+				]
+			},
+			"6594/1": {
+				"episodes": [
+					{
+						"id": 956881,
+						"episode_number": 1,
+						"name": "You Can't Fire Your Family",
+						"air_date": "1992-08-15",
+						"runtime": 25
+					},
+					{
+						"id": 956877,
+						"episode_number": 2,
+						"name": "New Kid on the Block (The New Kid)",
+						"air_date": "1992-08-22",
+						"runtime": 25
+					},
+					{
+						"id": 959855,
+						"episode_number": 3,
+						"name": "Last One Picked (Sports)",
+						"air_date": "1992-08-29",
+						"runtime": 25
+					},
+					{
+						"id": 956879,
+						"episode_number": 4,
+						"name": "Education",
+						"air_date": "1992-09-05",
+						"runtime": 25
+					},
+					{
+						"id": 956880,
+						"episode_number": 5,
+						"name": "First Date",
+						"air_date": "1992-09-12",
+						"runtime": 25
+					},
+					{
+						"id": 956882,
+						"episode_number": 6,
+						"name": "Crushes/Idealism",
+						"air_date": "1992-09-19",
+						"runtime": 25
+					},
+					{
+						"id": 956878,
+						"episode_number": 7,
+						"name": "Beauty",
+						"air_date": "1992-11-07",
+						"runtime": 25
+					},
+					{
+						"id": 959856,
+						"episode_number": 8,
+						"name": "Time",
+						"air_date": "1992-11-21",
+						"runtime": 25
+					},
+					{
+						"id": 958441,
+						"episode_number": 9,
+						"name": "Conflict",
+						"air_date": "1992-11-28",
+						"runtime": 25
+					},
+					{
+						"id": 956883,
+						"episode_number": 10,
+						"name": "TV On Trial",
+						"air_date": "1993-01-09",
+						"runtime": 25
+					},
+					{
+						"id": 959857,
+						"episode_number": 11,
+						"name": "Politics",
+						"air_date": "1993-01-16",
+						"runtime": 25
+					},
+					{
+						"id": 956884,
+						"episode_number": 12,
+						"name": "Economy",
+						"air_date": "1993-02-20",
+						"runtime": 25
+					},
+					{
+						"id": 956885,
+						"episode_number": 13,
+						"name": "School Play",
+						"air_date": "1993-02-27",
+						"runtime": 25
+					}
+				]
+			},
+			"6594/2": {
+				"episodes": [
+					{
+						"id": 956871,
+						"episode_number": 1,
+						"name": "The Game of Popularity",
+						"air_date": "1993-06-19",
+						"runtime": 25
+					},
+					{
+						"id": 956870,
+						"episode_number": 2,
+						"name": "Environment",
+						"air_date": "1993-06-26",
+						"runtime": 25
+					},
+					{
+						"id": 958439,
+						"episode_number": 3,
+						"name": "Pets",
+						"air_date": "1993-07-03",
+						"runtime": 25
+					},
+					{
+						"id": 956874,
+						"episode_number": 4,
+						"name": "Divorce",
+						"air_date": "1993-07-10",
+						"runtime": 25
+					},
+					{
+						"id": 956873,
+						"episode_number": 5,
+						"name": "Trouble",
+						"air_date": "1993-07-17",
+						"runtime": 25
+					},
+					{
+						"id": 956872,
+						"episode_number": 6,
+						"name": "Independence",
+						"air_date": "1993-07-24",
+						"runtime": 25
+					},
+					{
+						"id": 958438,
+						"episode_number": 7,
+						"name": "Fears",
+						"air_date": "1993-08-14",
+						"runtime": 25
+					},
+					{
+						"id": 958440,
+						"episode_number": 8,
+						"name": "Best Friends",
+						"air_date": "1993-08-28",
+						"runtime": 25
+					},
+					{
+						"id": 956875,
+						"episode_number": 9,
+						"name": "New Baby",
+						"air_date": "1993-09-04",
+						"runtime": 25
+					},
+					{
+						"id": 956876,
+						"episode_number": 10,
+						"name": "Summer",
+						"air_date": "1993-09-11",
+						"runtime": 25
+					},
+					{
+						"id": 959854,
+						"episode_number": 11,
+						"name": "Technology",
+						"air_date": "1993-09-18",
+						"runtime": 25
+					}
+				]
+			},
+			"6594/3": {
+				"episodes": [
+					{
+						"id": 958444,
+						"episode_number": 1,
+						"name": "Happy Holidays",
+						"air_date": "1993-12-11",
+						"runtime": 25
+					},
+					{
+						"id": 958442,
+						"episode_number": 2,
+						"name": "Jealousy",
+						"air_date": "1994-01-08",
+						"runtime": 25
+					},
+					{
+						"id": 956891,
+						"episode_number": 3,
+						"name": "Talent",
+						"air_date": "1994-01-15",
+						"runtime": 25
+					},
+					{
+						"id": 956886,
+						"episode_number": 4,
+						"name": "Feminism",
+						"air_date": "1994-01-22",
+						"runtime": 25
+					},
+					{
+						"id": 959858,
+						"episode_number": 5,
+						"name": "Gang Violence",
+						"air_date": "1994-01-29",
+						"runtime": 25
+					},
+					{
+						"id": 956888,
+						"episode_number": 6,
+						"name": "Prejudice",
+						"air_date": "1994-02-12",
+						"runtime": 25
+					},
+					{
+						"id": 958443,
+						"episode_number": 7,
+						"name": "Music",
+						"air_date": "1994-02-19",
+						"runtime": 25
+					},
+					{
+						"id": 956889,
+						"episode_number": 8,
+						"name": "Love",
+						"air_date": "1994-03-05",
+						"runtime": 25
+					},
+					{
+						"id": 958445,
+						"episode_number": 9,
+						"name": "Self-Image",
+						"air_date": "1994-03-19",
+						"runtime": 25
+					},
+					{
+						"id": 958446,
+						"episode_number": 10,
+						"name": "Practical Jokes & Guilt",
+						"air_date": "1994-03-26",
+						"runtime": 25
+					},
+					{
+						"id": 959859,
+						"episode_number": 11,
+						"name": "Running Away/Wizard of Oz Parody",
+						"air_date": "1994-04-02",
+						"runtime": 25
+					},
+					{
+						"id": 956892,
+						"episode_number": 12,
+						"name": "Materialism",
+						"air_date": "1994-04-16",
+						"runtime": 25
+					},
+					{
+						"id": 956887,
+						"episode_number": 13,
+						"name": "Rights",
+						"air_date": "1994-05-22",
+						"runtime": 25
+					},
+					{
+						"id": 956893,
+						"episode_number": 14,
+						"name": "Lying",
+						"air_date": "1994-07-24",
+						"runtime": 25
+					},
+					{
+						"id": 956890,
+						"episode_number": 15,
+						"name": "Growing Up Too Soon",
+						"air_date": "1994-08-07",
+						"runtime": 25
+					}
+				]
+			},
+			"6594/4": {
+				"episodes": [
+					{
+						"id": 956897,
+						"episode_number": 1,
+						"name": "Mistakes",
+						"air_date": "1994-06-04",
+						"runtime": 25
+					},
+					{
+						"id": 956898,
+						"episode_number": 2,
+						"name": "Family History Part I",
+						"air_date": "1994-08-20",
+						"runtime": 25
+					},
+					{
+						"id": 959860,
+						"episode_number": 3,
+						"name": "Family History Part II",
+						"air_date": "1994-08-27",
+						"runtime": 25
+					},
+					{
+						"id": 956901,
+						"episode_number": 4,
+						"name": "Summer Camp",
+						"air_date": "1994-09-04",
+						"runtime": 25
+					},
+					{
+						"id": 958447,
+						"episode_number": 5,
+						"name": "Change",
+						"air_date": "1994-09-11",
+						"runtime": 25
+					},
+					{
+						"id": 956895,
+						"episode_number": 6,
+						"name": "Disaster",
+						"air_date": "1994-09-18",
+						"runtime": 25
+					},
+					{
+						"id": 956896,
+						"episode_number": 7,
+						"name": "Justice",
+						"air_date": "1994-09-25",
+						"runtime": 25
+					},
+					{
+						"id": 958448,
+						"episode_number": 8,
+						"name": "War & Peace",
+						"air_date": "1994-11-06",
+						"runtime": 25
+					},
+					{
+						"id": 956900,
+						"episode_number": 9,
+						"name": "Staying in School",
+						"air_date": "1995-01-22",
+						"runtime": 25
+					},
+					{
+						"id": 956894,
+						"episode_number": 10,
+						"name": "Myth, Superstition, and Luck",
+						"air_date": "1995-02-12",
+						"runtime": 25
+					},
+					{
+						"id": 956899,
+						"episode_number": 11,
+						"name": "Endings",
+						"air_date": "1995-02-26",
+						"runtime": 25
+					},
+					{
+						"id": 958449,
+						"episode_number": 12,
+						"name": "Success & Stress",
+						"air_date": "1995-03-12",
+						"runtime": 25
+					},
+					{
+						"id": 958450,
+						"episode_number": 13,
+						"name": "Cinderella Parody/Obsession",
+						"air_date": "1995-03-26",
+						"runtime": 25
+					}
+				]
+			},
+			"48891/0": {
+				"episodes": [
+					{
+						"id": 5077261,
+						"episode_number": 1,
+						"name": "Six Minute Preview",
+						"air_date": "2013-08-11",
+						"runtime": 8
+					},
+					{
+						"id": 2297385,
+						"episode_number": 2,
+						"name": "Detective Skills with Hitchcock and Scully: Preparing for the Stakeout",
+						"air_date": "2015-08-30",
+						"runtime": 2
+					},
+					{
+						"id": 2297386,
+						"episode_number": 3,
+						"name": "Detective Skills with Hitchcock and Scully: How to Stay Awake During a Stakeout",
+						"air_date": "2015-09-06",
+						"runtime": 1
+					},
+					{
+						"id": 2297388,
+						"episode_number": 4,
+						"name": "Detective Skills with Hitchcock and Scully: Processing the Perp",
+						"air_date": "2015-09-14",
+						"runtime": 2
+					},
+					{
+						"id": 5077248,
+						"episode_number": 5,
+						"name": "A Very Terry Christmas - Terry Crews' Yule Log",
+						"air_date": "2018-12-14",
+						"runtime": 45
+					},
+					{
+						"id": 5077266,
+						"episode_number": 6,
+						"name": "Comic-Con Panel 2019",
+						"air_date": "2019-07-22",
+						"runtime": 45
+					},
+					{
+						"id": 5077309,
+						"episode_number": 7,
+						"name": "Nine-Nine Day: The Ultimate Fan Event",
+						"air_date": "2021-09-09",
+						"runtime": 100
+					},
+					{
+						"id": 5134320,
+						"episode_number": 8,
+						"name": "Get Your Cop On",
+						"air_date": "2021-08-12",
+						"runtime": 5
+					},
+					{
+						"id": 5134321,
+						"episode_number": 9,
+						"name": "The Squad",
+						"air_date": "2021-08-12",
+						"runtime": 5
+					}
+				]
+			},
+			"48891/1": {
+				"episodes": [
+					{
+						"id": 915551,
+						"episode_number": 1,
+						"name": "Pilot",
+						"air_date": "2013-09-17",
+						"runtime": 23
+					},
+					{
+						"id": 915553,
+						"episode_number": 2,
+						"name": "The Tagger",
+						"air_date": "2013-09-24",
+						"runtime": 21
+					},
+					{
+						"id": 915554,
+						"episode_number": 3,
+						"name": "The Slump",
+						"air_date": "2013-10-01",
+						"runtime": 22
+					},
+					{
+						"id": 915552,
+						"episode_number": 4,
+						"name": "M.E. Time",
+						"air_date": "2013-10-08",
+						"runtime": 22
+					},
+					{
+						"id": 915555,
+						"episode_number": 5,
+						"name": "The Vulture",
+						"air_date": "2013-10-15",
+						"runtime": 22
+					},
+					{
+						"id": 968146,
+						"episode_number": 6,
+						"name": "Halloween",
+						"air_date": "2013-10-22",
+						"runtime": 22
+					},
+					{
+						"id": 967877,
+						"episode_number": 7,
+						"name": "48 Hours",
+						"air_date": "2013-11-05",
+						"runtime": 22
+					},
+					{
+						"id": 967880,
+						"episode_number": 8,
+						"name": "Old School",
+						"air_date": "2013-11-12",
+						"runtime": 22
+					},
+					{
+						"id": 967879,
+						"episode_number": 9,
+						"name": "Sal's Pizza",
+						"air_date": "2013-11-19",
+						"runtime": 22
+					},
+					{
+						"id": 968723,
+						"episode_number": 10,
+						"name": "Thanksgiving",
+						"air_date": "2013-11-26",
+						"runtime": 22
+					},
+					{
+						"id": 968799,
+						"episode_number": 11,
+						"name": "Christmas",
+						"air_date": "2013-12-03",
+						"runtime": 22
+					},
+					{
+						"id": 970251,
+						"episode_number": 12,
+						"name": "Pontiac Bandit",
+						"air_date": "2014-01-07",
+						"runtime": 22
+					},
+					{
+						"id": 970379,
+						"episode_number": 13,
+						"name": "The Bet",
+						"air_date": "2014-01-14",
+						"runtime": 22
+					},
+					{
+						"id": 970643,
+						"episode_number": 14,
+						"name": "The Ebony Falcon",
+						"air_date": "2014-01-21",
+						"runtime": 22
+					},
+					{
+						"id": 970922,
+						"episode_number": 15,
+						"name": "Operation: Broken Feather",
+						"air_date": "2014-02-02",
+						"runtime": 22
+					},
+					{
+						"id": 971284,
+						"episode_number": 16,
+						"name": "The Party",
+						"air_date": "2014-02-04",
+						"runtime": 21
+					},
+					{
+						"id": 971479,
+						"episode_number": 17,
+						"name": "Full Boyle",
+						"air_date": "2014-02-11",
+						"runtime": 22
+					},
+					{
+						"id": 972004,
+						"episode_number": 18,
+						"name": "The Apartment",
+						"air_date": "2014-02-25",
+						"runtime": 22
+					},
+					{
+						"id": 972341,
+						"episode_number": 19,
+						"name": "Tactical Village",
+						"air_date": "2014-03-04",
+						"runtime": 22
+					},
+					{
+						"id": 972691,
+						"episode_number": 20,
+						"name": "Fancy Brudgom",
+						"air_date": "2014-03-11",
+						"runtime": 21
+					},
+					{
+						"id": 973086,
+						"episode_number": 21,
+						"name": "Unsolvable",
+						"air_date": "2014-03-18",
+						"runtime": 22
+					},
+					{
+						"id": 973302,
+						"episode_number": 22,
+						"name": "Charges and Specs",
+						"air_date": "2014-03-25",
+						"runtime": 22
+					}
+				]
+			},
+			"48891/2": {
+				"episodes": [
+					{
+						"id": 1004769,
+						"episode_number": 1,
+						"name": "Undercover",
+						"air_date": "2014-09-28",
+						"runtime": 22
+					},
+					{
+						"id": 1004770,
+						"episode_number": 2,
+						"name": "Chocolate Milk",
+						"air_date": "2014-10-05",
+						"runtime": 22
+					},
+					{
+						"id": 1009811,
+						"episode_number": 3,
+						"name": "The Jimmy Jab Games",
+						"air_date": "2014-10-12",
+						"runtime": 22
+					},
+					{
+						"id": 1010284,
+						"episode_number": 4,
+						"name": "Halloween II",
+						"air_date": "2014-10-19",
+						"runtime": 22
+					},
+					{
+						"id": 1012043,
+						"episode_number": 5,
+						"name": "The Mole",
+						"air_date": "2014-11-02",
+						"runtime": 22
+					},
+					{
+						"id": 1011853,
+						"episode_number": 6,
+						"name": "Jake and Sophia",
+						"air_date": "2014-11-09",
+						"runtime": 22
+					},
+					{
+						"id": 1012950,
+						"episode_number": 7,
+						"name": "Lockdown",
+						"air_date": "2014-11-16",
+						"runtime": 21
+					},
+					{
+						"id": 1014440,
+						"episode_number": 8,
+						"name": "USPIS",
+						"air_date": "2014-11-23",
+						"runtime": 22
+					},
+					{
+						"id": 1016956,
+						"episode_number": 9,
+						"name": "The Road Trip",
+						"air_date": "2014-11-30",
+						"runtime": 22
+					},
+					{
+						"id": 1018187,
+						"episode_number": 10,
+						"name": "The Pontiac Bandit Returns",
+						"air_date": "2014-12-07",
+						"runtime": 22
+					},
+					{
+						"id": 1022916,
+						"episode_number": 11,
+						"name": "Stakeout",
+						"air_date": "2014-12-14",
+						"runtime": 22
+					},
+					{
+						"id": 1022917,
+						"episode_number": 12,
+						"name": "Beach House",
+						"air_date": "2015-01-04",
+						"runtime": 22
+					},
+					{
+						"id": 1022918,
+						"episode_number": 13,
+						"name": "Payback",
+						"air_date": "2015-01-11",
+						"runtime": 22
+					},
+					{
+						"id": 1032003,
+						"episode_number": 14,
+						"name": "The Defense Rests",
+						"air_date": "2015-01-25",
+						"runtime": 22
+					},
+					{
+						"id": 1037113,
+						"episode_number": 15,
+						"name": "Windbreaker City",
+						"air_date": "2015-02-08",
+						"runtime": 22
+					},
+					{
+						"id": 1038357,
+						"episode_number": 16,
+						"name": "The Wednesday Incident",
+						"air_date": "2015-02-15",
+						"runtime": 22
+					},
+					{
+						"id": 1041361,
+						"episode_number": 17,
+						"name": "Boyle-Linetti Wedding",
+						"air_date": "2015-03-01",
+						"runtime": 22
+					},
+					{
+						"id": 1042433,
+						"episode_number": 18,
+						"name": "Captain Peralta",
+						"air_date": "2015-03-08",
+						"runtime": 22
+					},
+					{
+						"id": 1043567,
+						"episode_number": 19,
+						"name": "Sabotage",
+						"air_date": "2015-03-15",
+						"runtime": 21
+					},
+					{
+						"id": 1050494,
+						"episode_number": 20,
+						"name": "AC/DC",
+						"air_date": "2015-04-26",
+						"runtime": 22
+					},
+					{
+						"id": 1052898,
+						"episode_number": 21,
+						"name": "Det. Dave Majors",
+						"air_date": "2015-05-03",
+						"runtime": 22
+					},
+					{
+						"id": 1053440,
+						"episode_number": 22,
+						"name": "The Chopper",
+						"air_date": "2015-05-10",
+						"runtime": 22
+					},
+					{
+						"id": 1054900,
+						"episode_number": 23,
+						"name": "Johnny and Dora",
+						"air_date": "2015-05-17",
+						"runtime": 22
+					}
+				]
+			},
+			"48891/3": {
+				"episodes": [
+					{
+						"id": 1097832,
+						"episode_number": 1,
+						"name": "New Captain",
+						"air_date": "2015-09-27",
+						"runtime": 22
+					},
+					{
+						"id": 1097833,
+						"episode_number": 2,
+						"name": "The Funeral",
+						"air_date": "2015-10-04",
+						"runtime": 22
+					},
+					{
+						"id": 1107199,
+						"episode_number": 3,
+						"name": "Boyle's Hunch",
+						"air_date": "2015-10-11",
+						"runtime": 22
+					},
+					{
+						"id": 1110048,
+						"episode_number": 4,
+						"name": "The Oolong Slayer",
+						"air_date": "2015-10-18",
+						"runtime": 21
+					},
+					{
+						"id": 1131714,
+						"episode_number": 5,
+						"name": "Halloween III",
+						"air_date": "2015-10-25",
+						"runtime": 22
+					},
+					{
+						"id": 1131715,
+						"episode_number": 6,
+						"name": "Into the Woods",
+						"air_date": "2015-11-08",
+						"runtime": 22
+					},
+					{
+						"id": 1131716,
+						"episode_number": 7,
+						"name": "The Mattress",
+						"air_date": "2015-11-15",
+						"runtime": 21
+					},
+					{
+						"id": 1136866,
+						"episode_number": 8,
+						"name": "Ava",
+						"air_date": "2015-11-22",
+						"runtime": 21
+					},
+					{
+						"id": 1136867,
+						"episode_number": 9,
+						"name": "The Swedes",
+						"air_date": "2015-12-06",
+						"runtime": 22
+					},
+					{
+						"id": 1138484,
+						"episode_number": 10,
+						"name": "Yippie Kayak",
+						"air_date": "2015-12-13",
+						"runtime": 21
+					},
+					{
+						"id": 1152278,
+						"episode_number": 11,
+						"name": "Hostage Situation",
+						"air_date": "2016-01-05",
+						"runtime": 21
+					},
+					{
+						"id": 1152279,
+						"episode_number": 12,
+						"name": "9 Days",
+						"air_date": "2016-01-19",
+						"runtime": 22
+					},
+					{
+						"id": 1161355,
+						"episode_number": 13,
+						"name": "The Cruise",
+						"air_date": "2016-01-26",
+						"runtime": 21
+					},
+					{
+						"id": 1161404,
+						"episode_number": 14,
+						"name": "Karen Peralta",
+						"air_date": "2016-02-02",
+						"runtime": 22
+					},
+					{
+						"id": 1161405,
+						"episode_number": 15,
+						"name": "The 9-8",
+						"air_date": "2016-02-09",
+						"runtime": 22
+					},
+					{
+						"id": 1163062,
+						"episode_number": 16,
+						"name": "House Mouses",
+						"air_date": "2016-02-16",
+						"runtime": 22
+					},
+					{
+						"id": 1166940,
+						"episode_number": 17,
+						"name": "Adrian Pimento",
+						"air_date": "2016-02-23",
+						"runtime": 21
+					},
+					{
+						"id": 1166941,
+						"episode_number": 18,
+						"name": "Cheddar",
+						"air_date": "2016-03-01",
+						"runtime": 22
+					},
+					{
+						"id": 1172728,
+						"episode_number": 19,
+						"name": "Terry Kitties",
+						"air_date": "2016-03-15",
+						"runtime": 22
+					},
+					{
+						"id": 1174511,
+						"episode_number": 20,
+						"name": "Paranoia",
+						"air_date": "2016-03-29",
+						"runtime": 21
+					},
+					{
+						"id": 1181840,
+						"episode_number": 21,
+						"name": "Maximum Security",
+						"air_date": "2016-04-05",
+						"runtime": 22
+					},
+					{
+						"id": 1181841,
+						"episode_number": 22,
+						"name": "Bureau",
+						"air_date": "2016-04-12",
+						"runtime": 22
+					},
+					{
+						"id": 1181842,
+						"episode_number": 23,
+						"name": "Greg and Larry",
+						"air_date": "2016-04-19",
+						"runtime": 22
+					}
+				]
+			},
+			"48891/4": {
+				"episodes": [
+					{
+						"id": 1206222,
+						"episode_number": 1,
+						"name": "Coral Palms (1)",
+						"air_date": "2016-09-20",
+						"runtime": 22
+					},
+					{
+						"id": 1223128,
+						"episode_number": 2,
+						"name": "Coral Palms (2)",
+						"air_date": "2016-09-27",
+						"runtime": 22
+					},
+					{
+						"id": 1223833,
+						"episode_number": 3,
+						"name": "Coral Palms (3)",
+						"air_date": "2016-10-04",
+						"runtime": 21
+					},
+					{
+						"id": 1225523,
+						"episode_number": 4,
+						"name": "The Night Shift (I)",
+						"air_date": "2016-10-11",
+						"runtime": 22
+					},
+					{
+						"id": 1228347,
+						"episode_number": 5,
+						"name": "Halloween IV",
+						"air_date": "2016-10-18",
+						"runtime": 21
+					},
+					{
+						"id": 1236045,
+						"episode_number": 6,
+						"name": "Monster in the Closet",
+						"air_date": "2016-11-15",
+						"runtime": 21
+					},
+					{
+						"id": 1236798,
+						"episode_number": 7,
+						"name": "Mr. Santiago",
+						"air_date": "2016-11-22",
+						"runtime": 22
+					},
+					{
+						"id": 1231128,
+						"episode_number": 8,
+						"name": "Skyfire Cycle",
+						"air_date": "2016-11-29",
+						"runtime": 22
+					},
+					{
+						"id": 1241859,
+						"episode_number": 9,
+						"name": "The Overmining",
+						"air_date": "2016-12-06",
+						"runtime": 22
+					},
+					{
+						"id": 1241860,
+						"episode_number": 10,
+						"name": "Captain Latvia",
+						"air_date": "2016-12-13",
+						"runtime": 21
+					},
+					{
+						"id": 1247262,
+						"episode_number": 11,
+						"name": "The Fugitive (1)",
+						"air_date": "2017-01-01",
+						"runtime": 20
+					},
+					{
+						"id": 1249785,
+						"episode_number": 12,
+						"name": "The Fugitive (2)",
+						"air_date": "2017-01-01",
+						"runtime": 22
+					},
+					{
+						"id": 1258300,
+						"episode_number": 13,
+						"name": "The Audit",
+						"air_date": "2017-04-11",
+						"runtime": 22
+					},
+					{
+						"id": 1298152,
+						"episode_number": 14,
+						"name": "Serve & Protect",
+						"air_date": "2017-04-18",
+						"runtime": 22
+					},
+					{
+						"id": 1300491,
+						"episode_number": 15,
+						"name": "The Last Ride",
+						"air_date": "2017-04-25",
+						"runtime": 22
+					},
+					{
+						"id": 1303163,
+						"episode_number": 16,
+						"name": "Moo Moo",
+						"air_date": "2017-05-02",
+						"runtime": 21
+					},
+					{
+						"id": 1308198,
+						"episode_number": 17,
+						"name": "Cop-Con",
+						"air_date": "2017-05-09",
+						"runtime": 22
+					},
+					{
+						"id": 1308199,
+						"episode_number": 18,
+						"name": "Chasing Amy",
+						"air_date": "2017-05-09",
+						"runtime": 22
+					},
+					{
+						"id": 1309428,
+						"episode_number": 19,
+						"name": "Your Honor",
+						"air_date": "2017-05-16",
+						"runtime": 22
+					},
+					{
+						"id": 1309429,
+						"episode_number": 20,
+						"name": "The Slaughterhouse",
+						"air_date": "2017-05-16",
+						"runtime": 21
+					},
+					{
+						"id": 1313832,
+						"episode_number": 21,
+						"name": "The Bank Job",
+						"air_date": "2017-05-23",
+						"runtime": 22
+					},
+					{
+						"id": 1313833,
+						"episode_number": 22,
+						"name": "Crime & Punishment",
+						"air_date": "2017-05-23",
+						"runtime": 22
+					}
+				]
+			},
+			"48891/5": {
+				"episodes": [
+					{
+						"id": 1353983,
+						"episode_number": 1,
+						"name": "The Big House (1)",
+						"air_date": "2017-09-26",
+						"runtime": 22
+					},
+					{
+						"id": 1368191,
+						"episode_number": 2,
+						"name": "The Big House (2)",
+						"air_date": "2017-10-03",
+						"runtime": 22
+					},
+					{
+						"id": 1371839,
+						"episode_number": 3,
+						"name": "Kicks",
+						"air_date": "2017-10-10",
+						"runtime": 22
+					},
+					{
+						"id": 1374428,
+						"episode_number": 4,
+						"name": "HalloVeen",
+						"air_date": "2017-10-17",
+						"runtime": 22
+					},
+					{
+						"id": 1379527,
+						"episode_number": 5,
+						"name": "Bad Beat",
+						"air_date": "2017-11-07",
+						"runtime": 22
+					},
+					{
+						"id": 1384133,
+						"episode_number": 6,
+						"name": "The Venue",
+						"air_date": "2017-11-14",
+						"runtime": 22
+					},
+					{
+						"id": 1387093,
+						"episode_number": 7,
+						"name": "Two Turkeys",
+						"air_date": "2017-11-21",
+						"runtime": 22
+					},
+					{
+						"id": 1387881,
+						"episode_number": 8,
+						"name": "Return to Skyfire",
+						"air_date": "2017-11-28",
+						"runtime": 22
+					},
+					{
+						"id": 1394740,
+						"episode_number": 9,
+						"name": "99",
+						"air_date": "2017-12-05",
+						"runtime": 22
+					},
+					{
+						"id": 1400205,
+						"episode_number": 10,
+						"name": "Game Night",
+						"air_date": "2017-12-12",
+						"runtime": 22
+					},
+					{
+						"id": 1400206,
+						"episode_number": 11,
+						"name": "The Favor",
+						"air_date": "2017-12-12",
+						"runtime": 22
+					},
+					{
+						"id": 1448957,
+						"episode_number": 12,
+						"name": "Safe House",
+						"air_date": "2018-03-18",
+						"runtime": 22
+					},
+					{
+						"id": 1449288,
+						"episode_number": 13,
+						"name": "The Negotiation",
+						"air_date": "2018-03-25",
+						"runtime": 22
+					},
+					{
+						"id": 1452849,
+						"episode_number": 14,
+						"name": "The Box",
+						"air_date": "2018-04-01",
+						"runtime": 22
+					},
+					{
+						"id": 1454570,
+						"episode_number": 15,
+						"name": "The Puzzle Master",
+						"air_date": "2018-04-08",
+						"runtime": 22
+					},
+					{
+						"id": 1460059,
+						"episode_number": 16,
+						"name": "NutriBoom",
+						"air_date": "2018-04-15",
+						"runtime": 21
+					},
+					{
+						"id": 1460060,
+						"episode_number": 17,
+						"name": "DFW",
+						"air_date": "2018-04-15",
+						"runtime": 22
+					},
+					{
+						"id": 1462045,
+						"episode_number": 18,
+						"name": "Gray Star Mutual",
+						"air_date": "2018-04-22",
+						"runtime": 22
+					},
+					{
+						"id": 1462494,
+						"episode_number": 19,
+						"name": "Bachelor/ette Party",
+						"air_date": "2018-04-29",
+						"runtime": 22
+					},
+					{
+						"id": 1469581,
+						"episode_number": 20,
+						"name": "Show Me Going",
+						"air_date": "2018-05-06",
+						"runtime": 22
+					},
+					{
+						"id": 1473136,
+						"episode_number": 21,
+						"name": "White Whale",
+						"air_date": "2018-05-13",
+						"runtime": 22
+					},
+					{
+						"id": 1477935,
+						"episode_number": 22,
+						"name": "Jake & Amy",
+						"air_date": "2018-05-20",
+						"runtime": 22
+					}
+				]
+			},
+			"48891/6": {
+				"episodes": [
+					{
+						"id": 1645240,
+						"episode_number": 1,
+						"name": "Honeymoon",
+						"air_date": "2019-01-10",
+						"runtime": 22
+					},
+					{
+						"id": 1645241,
+						"episode_number": 2,
+						"name": "Hitchcock & Scully",
+						"air_date": "2019-01-17",
+						"runtime": 22
+					},
+					{
+						"id": 1664108,
+						"episode_number": 3,
+						"name": "The Tattler",
+						"air_date": "2019-01-24",
+						"runtime": 22
+					},
+					{
+						"id": 1677231,
+						"episode_number": 4,
+						"name": "Four Movements",
+						"air_date": "2019-01-31",
+						"runtime": 22
+					},
+					{
+						"id": 1682689,
+						"episode_number": 5,
+						"name": "A Tale of Two Bandits",
+						"air_date": "2019-02-07",
+						"runtime": 22
+					},
+					{
+						"id": 1682690,
+						"episode_number": 6,
+						"name": "The Crime Scene",
+						"air_date": "2019-02-14",
+						"runtime": 22
+					},
+					{
+						"id": 1697317,
+						"episode_number": 7,
+						"name": "The Honeypot",
+						"air_date": "2019-02-21",
+						"runtime": 22
+					},
+					{
+						"id": 1711115,
+						"episode_number": 8,
+						"name": "He Said, She Said",
+						"air_date": "2019-02-28",
+						"runtime": 22
+					},
+					{
+						"id": 1705434,
+						"episode_number": 9,
+						"name": "The Golden Child",
+						"air_date": "2019-03-07",
+						"runtime": 22
+					},
+					{
+						"id": 1730442,
+						"episode_number": 10,
+						"name": "Gintars",
+						"air_date": "2019-03-14",
+						"runtime": 22
+					},
+					{
+						"id": 1705433,
+						"episode_number": 11,
+						"name": "The Therapist",
+						"air_date": "2019-03-21",
+						"runtime": 22
+					},
+					{
+						"id": 1738279,
+						"episode_number": 12,
+						"name": "Casecation",
+						"air_date": "2019-04-11",
+						"runtime": 22
+					},
+					{
+						"id": 1745726,
+						"episode_number": 13,
+						"name": "The Bimbo",
+						"air_date": "2019-04-18",
+						"runtime": 22
+					},
+					{
+						"id": 1753960,
+						"episode_number": 14,
+						"name": "Ticking Clocks",
+						"air_date": "2019-04-25",
+						"runtime": 22
+					},
+					{
+						"id": 1762637,
+						"episode_number": 15,
+						"name": "Return of the King",
+						"air_date": "2019-05-02",
+						"runtime": 22
+					},
+					{
+						"id": 1782130,
+						"episode_number": 16,
+						"name": "Cinco de Mayo",
+						"air_date": "2019-05-09",
+						"runtime": 22
+					},
+					{
+						"id": 1782131,
+						"episode_number": 17,
+						"name": "Sicko (1)",
+						"air_date": "2019-05-16",
+						"runtime": 22
+					},
+					{
+						"id": 1782132,
+						"episode_number": 18,
+						"name": "Suicide Squad (2)",
+						"air_date": "2019-05-16",
+						"runtime": 22
+					}
+				]
+			},
+			"48891/7": {
+				"episodes": [
+					{
+						"id": 1979187,
+						"episode_number": 1,
+						"name": "Manhunter",
+						"air_date": "2020-02-06",
+						"runtime": 22
+					},
+					{
+						"id": 2052439,
+						"episode_number": 2,
+						"name": "Captain Kim",
+						"air_date": "2020-02-06",
+						"runtime": 22
+					},
+					{
+						"id": 2065558,
+						"episode_number": 3,
+						"name": "Pimemento",
+						"air_date": "2020-02-13",
+						"runtime": 22
+					},
+					{
+						"id": 2162221,
+						"episode_number": 4,
+						"name": "The Jimmy Jab Games II",
+						"air_date": "2020-02-20",
+						"runtime": 22
+					},
+					{
+						"id": 2162222,
+						"episode_number": 5,
+						"name": "Debbie",
+						"air_date": "2020-02-27",
+						"runtime": 22
+					},
+					{
+						"id": 2169651,
+						"episode_number": 6,
+						"name": "Trying",
+						"air_date": "2020-03-05",
+						"runtime": 22
+					},
+					{
+						"id": 2176218,
+						"episode_number": 7,
+						"name": "Ding Dong",
+						"air_date": "2020-03-12",
+						"runtime": 22
+					},
+					{
+						"id": 2182203,
+						"episode_number": 8,
+						"name": "The Takeback",
+						"air_date": "2020-03-19",
+						"runtime": 22
+					},
+					{
+						"id": 2187202,
+						"episode_number": 9,
+						"name": "Dillman",
+						"air_date": "2020-03-26",
+						"runtime": 22
+					},
+					{
+						"id": 2195425,
+						"episode_number": 10,
+						"name": "Admiral Peralta",
+						"air_date": "2020-04-02",
+						"runtime": 22
+					},
+					{
+						"id": 2202960,
+						"episode_number": 11,
+						"name": "Valloweaster",
+						"air_date": "2020-04-09",
+						"runtime": 20
+					},
+					{
+						"id": 2209188,
+						"episode_number": 12,
+						"name": "Ransom",
+						"air_date": "2020-04-16",
+						"runtime": 22
+					},
+					{
+						"id": 2218581,
+						"episode_number": 13,
+						"name": "Lights Out",
+						"air_date": "2020-04-23",
+						"runtime": 22
+					}
+				]
+			},
+			"48891/8": {
+				"episodes": [
+					{
+						"id": 2964771,
+						"episode_number": 1,
+						"name": "The Good Ones",
+						"air_date": "2021-08-12",
+						"runtime": 22
+					},
+					{
+						"id": 2964844,
+						"episode_number": 2,
+						"name": "The Lake House",
+						"air_date": "2021-08-12",
+						"runtime": 22
+					},
+					{
+						"id": 3102356,
+						"episode_number": 3,
+						"name": "Blue Flu",
+						"air_date": "2021-08-19",
+						"runtime": 22
+					},
+					{
+						"id": 3102357,
+						"episode_number": 4,
+						"name": "Balancing",
+						"air_date": "2021-08-19",
+						"runtime": 22
+					},
+					{
+						"id": 3125123,
+						"episode_number": 5,
+						"name": "PB&J",
+						"air_date": "2021-08-26",
+						"runtime": 22
+					},
+					{
+						"id": 3125125,
+						"episode_number": 6,
+						"name": "The Set Up",
+						"air_date": "2021-08-26",
+						"runtime": 22
+					},
+					{
+						"id": 3143280,
+						"episode_number": 7,
+						"name": "Game of Boyles",
+						"air_date": "2021-09-02",
+						"runtime": 22
+					},
+					{
+						"id": 3143281,
+						"episode_number": 8,
+						"name": "Renewal",
+						"air_date": "2021-09-02",
+						"runtime": 22
+					},
+					{
+						"id": 3172868,
+						"episode_number": 9,
+						"name": "The Last Day",
+						"air_date": "2021-09-16",
+						"runtime": 46
+					}
+				]
+			}
+		},
+		"episodeShow": {},
+		"seasonEpisodes": {}
+	},
+	"cases": [
+		{
+			"from": "production's PlacementMiss (a sponsor's zurg), rebuilt from DMM's record of the miss with `parts` and `shows`: 2026-12-04, the release's 19 videos as DMM lists them for its hash",
+			"request": {
+				"name": "Tron.Uprising.S01.1080p.WEB-DL.DD5.1.H264-iT00NZ[rartv]",
+				"hash": null,
+				"imdbId": "tt1812523",
+				"files": [
+					{
+						"path": "Tron.Uprising.S01E01.Becks.Beginning.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E02.The.Renegade.Part.I.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E03.The.Renegade.Part.II.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E04.Blackout.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E05.Identity.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E06.Isolated.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E07.Price.of.Power.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E08.The.Reward.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E09.Scars,.Pt.1.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E10.Scars.Pt.2.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E11.Grounded.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E12.We.Both.Know.How.This.Ends.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E13.The.Stranger.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E14.Tagged.1080p.WEB-DL.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E15.State.of.Mind.1080p.WEB.DL.DD5.1.H264.iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E16.Welcome.Home.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E17.Rendezvous.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E18.No.Bounds.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tron.Uprising.S01E19.Terminal.1080p.WEB-DL.DD5.1.H264-iT00NZ.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			}
+		},
+		{
+			"from": "production's PlacementMiss (a sponsor's zurg), rebuilt from DMM's record of the miss with `parts` and `shows`: 2026-12-04, the release's 8 videos as DMM lists them for its hash",
+			"request": {
+				"name": "The.Men.Who.Built.America.S01.1080p.BluRay.DD+.5.1.x264-c0kE",
+				"hash": null,
+				"imdbId": "tt2167393",
+				"files": [
+					{
+						"path": "The.Men.Who.Built.America.S01E01.A.New.War.Begins.Part.I.1080p.BluRay.DD+.5.1.x264-c0kE.mkv",
+						"folder": ""
+					},
+					{
+						"path": "The.Men.Who.Built.America.S01E02.A.New.War.Begins.Part.II.1080p.BluRay.DD+.5.1.x264-c0kE.mkv",
+						"folder": ""
+					},
+					{
+						"path": "The.Men.Who.Built.America.S01E03.Bloody.Battles.Part.I.1080p.BluRay.DD+.5.1.x264-c0kE.mkv",
+						"folder": ""
+					},
+					{
+						"path": "The.Men.Who.Built.America.S01E04.Bloody.Battles.Part.II.1080p.BluRay.DD+.5.1.x264-c0kE.mkv",
+						"folder": ""
+					},
+					{
+						"path": "The.Men.Who.Built.America.S01E05.Changing.the.Game.Part.I.1080p.BluRay.DD+.5.1.x264-c0kE.mkv",
+						"folder": ""
+					},
+					{
+						"path": "The.Men.Who.Built.America.S01E06.Changing.the.Game.Part.II.1080p.BluRay.DD+.5.1.x264-c0kE.mkv",
+						"folder": ""
+					},
+					{
+						"path": "The.Men.Who.Built.America.S01E07.When.One.Ends.Another.Begins.Part.I.1080p.BluRay.DD+.5.1.x264-c0kE.mkv",
+						"folder": ""
+					},
+					{
+						"path": "The.Men.Who.Built.America.S01E08.When.One.Ends.Another.Begins.Part.II.1080p.BluRay.DD+.5.1.x264-c0kE.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			}
+		},
+		{
+			"from": "production's PlacementMiss (a sponsor's zurg), rebuilt from DMM's record of the miss with `parts` and `shows`: 2026-12-04, the release's 26 videos as DMM lists them for its hash",
+			"request": {
+				"name": "The Bad News Bears (Complete TV series in MP4 format)",
+				"hash": null,
+				"imdbId": "tt0078566",
+				"files": [
+					{
+						"path": "Bad News Bears S01E01 (Here Comes the Coach).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S01E02 (Amanda Joins the Bears).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S01E03 (Nakedness is Next to Godliness).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S01E04 (The Kelly Story).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S01E05 (Tanner's Bird).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S01E06 (Emily Loves Morris).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S01E07 (The Food Caper).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S01E08 (Men Will Be Boys).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S01E09 (Three's a Crowd).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S01E10 (Save the Bears).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S01E11 (Dance Fever).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S01E12 (Fielder's Choice).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E01 (Run Down).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E02 (Buttermaker Rides Again).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E03 (First Base).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E04 (Wedding Bells - Pt1).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E05 (Wedding Bells - Pt2).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E06 (The Birds, the Bees, and the Bears).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E07 (Lights Out).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E08 (Matched Set).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E09 (Old Timers' Day).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E10 (Scrambled Eggs).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E11 (Good Life).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E12 (Double Play).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E13 (The Pride of the Bears).mp4",
+						"folder": ""
+					},
+					{
+						"path": "Bad News Bears S02E14 (The Headless Ghost of Mackintosh Manor).mp4",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			}
+		},
+		{
+			"from": "production's PlacementMiss (a sponsor's zurg), rebuilt from DMM's record of the miss with `parts` and `shows`: 2026-12-04, the 8 of the release's 52 videos DMM left unplaced",
+			"request": {
+				"name": "Roundhouse S01-S04 webrip ac3 x264-xpost",
+				"hash": null,
+				"imdbId": "tt0103530",
+				"files": [
+					{
+						"path": "Roundhouse_S03E12_Confidence.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Roundhouse_S03E13_Guilt.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Roundhouse_S04E10_Stress_and_Success.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Roundhouse_S01E07_Individuality.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Roundhouse_S04E08_Family_History_Part_2.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Roundhouse_S04E07_Family_History_Part_1.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Roundhouse_S03E14_Rules.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Roundhouse_S03E02_Violence.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			}
+		},
+		{
+			"from": "production's PlacementMiss (a sponsor's zurg), rebuilt from DMM's record of the miss with `parts` and `shows`: 2026-12-03, the release's four `Halloween` videos of the 153 DMM lists for its hash",
+			"request": {
+				"name": "Brooklyn Nine-Nine Season 1 - 8 1080p NF WEBRip x264 AAC HQ",
+				"hash": null,
+				"imdbId": "tt2467372",
+				"files": [
+					{
+						"path": "Brooklyn Nine-Nine_S01E06_Halloween.mp4",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Brooklyn Nine-Nine_S02E04_Halloween II.mp4",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Brooklyn Nine-Nine_S03E05_Halloween Part III.mp4",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Brooklyn Nine-Nine_S04E05_Halloween IV.mp4",
+						"folder": "Season 4"
+					}
+				],
+				"parts": true,
+				"shows": true
+			}
+		}
+	]
+}

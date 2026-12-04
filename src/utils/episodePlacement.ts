@@ -1223,6 +1223,7 @@ async function airedAsTvdbTitles<T extends { airDate: string | null }>(
 // Remembered by text: placement asks the same episode names again for every file of a pack,
 // ~45% of a 12 s stall on 2026-11-11. Callers get a copy, since some shift and pop it.
 const wordCache = new Map<string, readonly string[]>();
+const PART_ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
 const words = (text: string): string[] => {
 	let cached = wordCache.get(text);
 	if (!cached) {
@@ -1237,7 +1238,17 @@ const words = (text: string): string[] => {
 			.replace(/[♥♡❤]\uFE0F?/g, ' heart ')
 			.split(/[^\p{L}\p{N}]+/u)
 			.filter(Boolean)
-			.map((word) => (word === 'vs' ? 'versus' : word));
+			.map((word) => (word === 'vs' ? 'versus' : word))
+			// a part by its figure: Ratched's `Angel.of.Mercy.Part.II` is TMDB's "Angel of Mercy (2)", The
+			// Dick Van Dyke Show's `Stacey Petrie - Pt1` its "Stacey Petrie: Part I"
+			.flatMap((word) =>
+				/^(?:part|pt)\d{1,2}$/.test(word) ? word.split(/(?<=[a-z])(?=\d)/) : [word]
+			)
+			.map((word, n, list) =>
+				n && /^(?:part|pt)$/.test(list[n - 1]) && PART_ROMAN.includes(word)
+					? String(PART_ROMAN.indexOf(word) + 1)
+					: word
+			);
 		wordCache.set(text, cached);
 	}
 	return [...cached];
@@ -1889,7 +1900,10 @@ async function byName(
 	// `S02E01.The.Siege.of.Lothal.Part2` is the second part of TMDB's S0E6 "The Siege of Lothal"
 	const parted = /^(.*\S) (?:part|pt) ?(\d{1,2})$/.exec(title.whole);
 	const whole = parted && titled({ whole: parted[1], first: parted[1] }, all, [0, 2]);
-	return whole && numbers.end === null && !PART.test(words(whole.name).join(' '))
+	// never where the episode at the file's number is that title's sequel: Brooklyn Nine-Nine's
+	// `S03E05_Halloween Part III` is S3E5 "Halloween III", not the third part of S1E6 "Halloween"
+	const followed = at && ` ${words(at.name).join(' ')} `.includes(` ${parted?.[1]} `);
+	return whole && !followed && numbers.end === null && !PART.test(words(whole.name).join(' '))
 		? [whole.season, whole.episode, undefined, Number(parted[2])]
 		: null;
 }
