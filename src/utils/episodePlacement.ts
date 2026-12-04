@@ -1400,6 +1400,8 @@ const spelling = (text: string) =>
 				word
 					.replace(/(?<=..[^aeiou\d])re(?=s?$)/, 'er')
 					.replace(/(?<=\D{3})our(?=$|s$|ed$|ing$|ite$|ites$)/, 'or')
+					// `Judgement Day` is The New Batman Adventures' S2E9 "Judgment Day"
+					.replace(/(?<=..)dgement(?=s?$)/, 'dgment')
 		);
 
 /** Letters inserted, dropped, changed or swapped with the next to make one word the other. */

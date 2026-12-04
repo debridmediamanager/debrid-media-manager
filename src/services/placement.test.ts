@@ -3146,6 +3146,8 @@ describe("a file of another show in a show's release", () => {
 		const pack = await placed('BATMAN The Animated Series (1992-1999)');
 		expect(pack('Holiday Knights')).toEqual(['tv', 4625, 1, 1, 'The New Batman Adventures']);
 		expect(pack('Heart of Ice')).toEqual([null, 2098, 1, 3, null]);
+		// TMDB's S2E9 "Judgment Day"
+		expect(pack('Judgement Day')).toEqual(['tv', 4625, 2, 9, 'The New Batman Adventures']);
 	});
 
 	it('answers a file of the show the id sent named, which most of the pack is not', async () => {

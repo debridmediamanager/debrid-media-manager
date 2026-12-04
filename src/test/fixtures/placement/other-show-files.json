@@ -12819,11 +12819,14 @@
 					},
 					{
 						"path": "The New Batman Adventures - S02 E09 - Judgement Day (1080p - BluRay).mp4",
-						"season": null,
-						"episode": null,
+						"season": 2,
+						"episode": 9,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 335614,
+						"kind": "tv",
+						"imdbId": "tt0118266",
+						"tmdbId": 4625
 					},
 					{
 						"path": "The New Batman Adventures - S02 E10 - Beware The Creeper (1080p - BluRay).mp4",
