@@ -59,6 +59,7 @@ import fun1024 from '@/test/fixtures/placement/rex-fun-2026-10-24.json';
 import fun1025 from '@/test/fixtures/placement/rex-fun-2026-10-25.json';
 import fun1101 from '@/test/fixtures/placement/rex-fun-2026-11-01.json';
 import runTogether from '@/test/fixtures/placement/run-together-segments.json';
+import runningBeforeTitle from '@/test/fixtures/placement/running-number-before-title.json';
 import saga from '@/test/fixtures/placement/saga-titles.json';
 import seasonOvas from '@/test/fixtures/placement/season-ovas.json';
 import seasonSubtitles from '@/test/fixtures/placement/season-subtitles.json';
@@ -700,6 +701,30 @@ describe('segment titles holding marks of their own (El Tigre on zurg on fun, 20
 			recordedSources(segmentMarks.answers)
 		);
 		expect(releases[0].files[0].episodeEnd).toBeNull();
+	});
+});
+
+describe("a running number between a file's episode and its title (Thomas & Friends, 2026-12-04)", () => {
+	// `S02E01 - 027 - Thomas, Percy and the Coal`: 027 was read as the end of a range S2E1-27, and as
+	// a segment title before "Thomas, Percy and the Coal", which put every file a place early
+	it('places each file on its own episode', async () => {
+		const { releases } = await place(
+			[runningBeforeTitle.request as PlaceRequest],
+			Infinity,
+			recordedSources(runningBeforeTitle.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', imdbId: 'tt0086815', tmdbId: 2304 });
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+		]);
+		expect(at).toEqual(runningBeforeTitle.placed);
+		// TMDB's S2E1 "Thomas, Percy and the Coal" to S2E26, one file each
+		expect(at.map(([, place]) => place)).toEqual(
+			Array.from({ length: 26 }, (_, n) => `S2E${n + 1}`)
+		);
 	});
 });
 

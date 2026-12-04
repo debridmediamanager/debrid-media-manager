@@ -1,0 +1,5569 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0086815": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt0086815": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 2304
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"2304": {
+				"id": 2304,
+				"name": "Thomas & Friends",
+				"original_name": "Thomas & Friends",
+				"external_ids": {
+					"imdb_id": "tt0086815",
+					"tvdb_id": 78949
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 153,
+						"air_date": "2008-09-01"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 26,
+						"air_date": "1984-10-09"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 26,
+						"air_date": "1986-09-24"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 26,
+						"air_date": "1992-02-25"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 26,
+						"air_date": "1996-03-04"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 26,
+						"air_date": "1998-09-14"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 26,
+						"air_date": "2002-09-16"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 26,
+						"air_date": "2003-11-03"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 26,
+						"air_date": "2004-10-04"
+					},
+					{
+						"season_number": 9,
+						"episode_count": 26,
+						"air_date": "2005-10-31"
+					},
+					{
+						"season_number": 10,
+						"episode_count": 28,
+						"air_date": "2006-10-02"
+					},
+					{
+						"season_number": 11,
+						"episode_count": 26,
+						"air_date": "2007-09-03"
+					},
+					{
+						"season_number": 12,
+						"episode_count": 20,
+						"air_date": "2008-09-01"
+					},
+					{
+						"season_number": 13,
+						"episode_count": 20,
+						"air_date": "2010-01-25"
+					},
+					{
+						"season_number": 14,
+						"episode_count": 20,
+						"air_date": "2010-10-11"
+					},
+					{
+						"season_number": 15,
+						"episode_count": 20,
+						"air_date": "2011-03-01"
+					},
+					{
+						"season_number": 16,
+						"episode_count": 20,
+						"air_date": "2012-02-20"
+					},
+					{
+						"season_number": 17,
+						"episode_count": 26,
+						"air_date": "2013-06-03"
+					},
+					{
+						"season_number": 18,
+						"episode_count": 26,
+						"air_date": "2014-08-25"
+					},
+					{
+						"season_number": 19,
+						"episode_count": 26,
+						"air_date": "2015-09-21"
+					},
+					{
+						"season_number": 20,
+						"episode_count": 28,
+						"air_date": "2016-09-05"
+					},
+					{
+						"season_number": 21,
+						"episode_count": 18,
+						"air_date": "2017-09-18"
+					},
+					{
+						"season_number": 22,
+						"episode_count": 26,
+						"air_date": "2018-09-03"
+					},
+					{
+						"season_number": 23,
+						"episode_count": 23,
+						"air_date": "2019-09-02"
+					},
+					{
+						"season_number": 24,
+						"episode_count": 23,
+						"air_date": "2020-05-02"
+					}
+				]
+			}
+		},
+		"season": {
+			"2304/0": {
+				"episodes": [
+					{
+						"id": 169689,
+						"episode_number": 1,
+						"name": "The Great Discovery",
+						"air_date": "2008-09-01",
+						"runtime": 61
+					},
+					{
+						"id": 169691,
+						"episode_number": 2,
+						"name": "Accidents Will Happen",
+						"air_date": "1998-10-05",
+						"runtime": 3
+					},
+					{
+						"id": 169690,
+						"episode_number": 3,
+						"name": "Calling All Engines",
+						"air_date": "2005-09-01",
+						"runtime": 60
+					},
+					{
+						"id": 169764,
+						"episode_number": 4,
+						"name": "Accidents Will Happen (Song)",
+						"air_date": "1998-10-05",
+						"runtime": 3
+					},
+					{
+						"id": 169692,
+						"episode_number": 6,
+						"name": "Hero of the Rails",
+						"air_date": "2010-06-25",
+						"runtime": 17
+					},
+					{
+						"id": 169765,
+						"episode_number": 7,
+						"name": "Mud Glorious Mud",
+						"air_date": "2007-10-19",
+						"runtime": 17
+					},
+					{
+						"id": 169696,
+						"episode_number": 8,
+						"name": "[unknown]",
+						"air_date": "2008-11-14",
+						"runtime": 17
+					},
+					{
+						"id": 169695,
+						"episode_number": 9,
+						"name": "Misty Island Rescue",
+						"air_date": "2010-07-09",
+						"runtime": 17
+					},
+					{
+						"id": 169694,
+						"episode_number": 10,
+						"name": "A Big Day for Thomas",
+						"air_date": "2010-09-17",
+						"runtime": 17
+					},
+					{
+						"id": 169697,
+						"episode_number": 11,
+						"name": "The Runaway Kite",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169699,
+						"episode_number": 13,
+						"name": "Tales from the Tracks",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169700,
+						"episode_number": 14,
+						"name": "Sing-Along: Be Brave",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169698,
+						"episode_number": 15,
+						"name": "Sing-Along: Engine Roll Call",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169701,
+						"episode_number": 16,
+						"name": "Sing-Along: Troublesome Trucks",
+						"air_date": "2012-02-17",
+						"runtime": 17
+					},
+					{
+						"id": 169702,
+						"episode_number": 17,
+						"name": "Thomas & His Friends Help Out",
+						"air_date": "2009-01-06",
+						"runtime": 17
+					},
+					{
+						"id": 169767,
+						"episode_number": 18,
+						"name": "Mud Glorious Mud",
+						"air_date": "2009-01-06",
+						"runtime": 17
+					},
+					{
+						"id": 169768,
+						"episode_number": 19,
+						"name": "Creaky Cranky",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169704,
+						"episode_number": 20,
+						"name": "Holiday Express",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169769,
+						"episode_number": 21,
+						"name": "Merry Winter Wish",
+						"air_date": "2010-10-12",
+						"runtime": 17
+					},
+					{
+						"id": 169706,
+						"episode_number": 23,
+						"name": "The Greatest Stories 65 Years Special : Part 1",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169705,
+						"episode_number": 24,
+						"name": "The Greatest Stories 65 Years Special : Part 2",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169770,
+						"episode_number": 25,
+						"name": "The Lion of Sodor",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169708,
+						"episode_number": 26,
+						"name": "Sing-Along: The Snow Song",
+						"air_date": "1998-02-17",
+						"runtime": 17
+					},
+					{
+						"id": 169709,
+						"episode_number": 27,
+						"name": "Sing-Along: Winter Wonderland",
+						"air_date": "2012-02-17",
+						"runtime": 17
+					},
+					{
+						"id": 169707,
+						"episode_number": 28,
+						"name": "Sing-Along: The Red Balloon",
+						"air_date": "2012-02-17",
+						"runtime": 17
+					},
+					{
+						"id": 169711,
+						"episode_number": 29,
+						"name": "Railway Friends",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169710,
+						"episode_number": 30,
+						"name": "Down at the Station: Water",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169712,
+						"episode_number": 31,
+						"name": "Wobbly Wheels & Whistles",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169715,
+						"episode_number": 32,
+						"name": "Team Up With Thomas",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169771,
+						"episode_number": 33,
+						"name": "Percy and the Bandstand",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169713,
+						"episode_number": 34,
+						"name": "High Speed Adventures",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169714,
+						"episode_number": 35,
+						"name": "Hooray for Thomas",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169772,
+						"episode_number": 36,
+						"name": "James and the Red Balloon",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169773,
+						"episode_number": 37,
+						"name": "Make Someone Happy",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169774,
+						"episode_number": 38,
+						"name": "Salty's Secret",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169718,
+						"episode_number": 39,
+						"name": "Sing-Along: Emily",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169716,
+						"episode_number": 40,
+						"name": "Sing-Along: The Work Song",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169717,
+						"episode_number": 41,
+						"name": "Sing-Along: Engine Rollcall",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169722,
+						"episode_number": 42,
+						"name": "Sing-Along: Day and Night",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169720,
+						"episode_number": 43,
+						"name": "Rules and Regulations (Song)",
+						"air_date": "1993-10-04",
+						"runtime": 3
+					},
+					{
+						"id": 169719,
+						"episode_number": 44,
+						"name": "Sing-Along: Sir Topham Hatt",
+						"air_date": "2000-04-10",
+						"runtime": 3
+					},
+					{
+						"id": 169721,
+						"episode_number": 45,
+						"name": "Songs From Sodor",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169724,
+						"episode_number": 46,
+						"name": "Sing-Along:Engine Roll Call",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169723,
+						"episode_number": 47,
+						"name": "Song: There Once was an Engine who Ran Away",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169727,
+						"episode_number": 48,
+						"name": "Sing-Along: Dream Song",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169725,
+						"episode_number": 49,
+						"name": "Day of the Diesels",
+						"air_date": "2011-01-05",
+						"runtime": 17
+					},
+					{
+						"id": 169726,
+						"episode_number": 50,
+						"name": "The Birthday Express",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169731,
+						"episode_number": 51,
+						"name": "It's Great To Be An Engine",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169730,
+						"episode_number": 52,
+						"name": "Peep Peep Hurray",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169728,
+						"episode_number": 53,
+						"name": "All Aboard With The Steam Team",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169729,
+						"episode_number": 54,
+						"name": "Heave Ho!",
+						"air_date": "2009-07-27",
+						"runtime": 17
+					},
+					{
+						"id": 169733,
+						"episode_number": 55,
+						"name": "Merry Christmas Thomas!",
+						"air_date": "2011-10-11",
+						"runtime": 17
+					},
+					{
+						"id": 169732,
+						"episode_number": 56,
+						"name": "Ultimate Christmas",
+						"air_date": "2011-12-16",
+						"runtime": 17
+					},
+					{
+						"id": 169734,
+						"episode_number": 57,
+						"name": "Blue Mountain Mystery",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169766,
+						"episode_number": 58,
+						"name": "Thomas & Friends (60 Minutes Australia)",
+						"air_date": "1994-10-09",
+						"runtime": 13
+					},
+					{
+						"id": 169736,
+						"episode_number": 59,
+						"name": "Gone Fishing",
+						"air_date": "1995-02-28",
+						"runtime": 3
+					},
+					{
+						"id": 169739,
+						"episode_number": 62,
+						"name": "Island Song",
+						"air_date": "1996-03-04",
+						"runtime": 3
+					},
+					{
+						"id": 169740,
+						"episode_number": 63,
+						"name": "Let’s Have A Race (Song)",
+						"air_date": "1996-03-04",
+						"runtime": 3
+					},
+					{
+						"id": 169741,
+						"episode_number": 64,
+						"name": "Toby (Sing A Long)",
+						"air_date": "1996-03-04",
+						"runtime": 3
+					},
+					{
+						"id": 169693,
+						"episode_number": 65,
+						"name": "Night Train (Song)",
+						"air_date": "1998-02-17",
+						"runtime": null
+					},
+					{
+						"id": 169703,
+						"episode_number": 66,
+						"name": "Thomas Christmas Song",
+						"air_date": "1996-10-07",
+						"runtime": null
+					},
+					{
+						"id": 169775,
+						"episode_number": 67,
+						"name": "Thomas Gets Bumped",
+						"air_date": "1991-12-18",
+						"runtime": 17
+					},
+					{
+						"id": 169745,
+						"episode_number": 68,
+						"name": "Trouble on the Tracks",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169744,
+						"episode_number": 69,
+						"name": "Trust Thomas",
+						"air_date": "2009-01-06",
+						"runtime": 17
+					},
+					{
+						"id": 169776,
+						"episode_number": 70,
+						"name": "Thomas in Charge!",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169777,
+						"episode_number": 71,
+						"name": "Pop Goes Thomas",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169746,
+						"episode_number": 72,
+						"name": "Together on the Tracks",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169749,
+						"episode_number": 73,
+						"name": "The Runaway Kite",
+						"air_date": "2012-11-14",
+						"runtime": 17
+					},
+					{
+						"id": 169747,
+						"episode_number": 74,
+						"name": "Percy's Ghostly Trick",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169748,
+						"episode_number": 75,
+						"name": "Team Up With Thomas",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169778,
+						"episode_number": 76,
+						"name": "10 Years of Thomas",
+						"air_date": "1999-09-14",
+						"runtime": 17
+					},
+					{
+						"id": 169750,
+						"episode_number": 77,
+						"name": "Cranky Bugs and Other Thomas Stories",
+						"air_date": "1999-02-02",
+						"runtime": 17
+					},
+					{
+						"id": 169751,
+						"episode_number": 78,
+						"name": "Engine and Escapades",
+						"air_date": "2007-10-22",
+						"runtime": 17
+					},
+					{
+						"id": 169753,
+						"episode_number": 79,
+						"name": "New Friends for Thomas and Other Adventures",
+						"air_date": "2004-03-16",
+						"runtime": 17
+					},
+					{
+						"id": 169755,
+						"episode_number": 80,
+						"name": "Percy Takes The Plunge",
+						"air_date": "1993-12-19",
+						"runtime": 17
+					},
+					{
+						"id": 169752,
+						"episode_number": 81,
+						"name": "Thomas' Sodor Celebration!",
+						"air_date": "2005-03-08",
+						"runtime": 17
+					},
+					{
+						"id": 169754,
+						"episode_number": 82,
+						"name": "Songs from the Station",
+						"air_date": "2005-05-03",
+						"runtime": 17
+					},
+					{
+						"id": 169757,
+						"episode_number": 83,
+						"name": "Steamies vs Diesels and Other Thomas Adventures",
+						"air_date": "2004-05-18",
+						"runtime": 17
+					},
+					{
+						"id": 169756,
+						"episode_number": 84,
+						"name": "Best of Percy",
+						"air_date": "2001-07-24",
+						"runtime": 17
+					},
+					{
+						"id": 169758,
+						"episode_number": 85,
+						"name": "The Early Years: Disc 1",
+						"air_date": "2004-10-26",
+						"runtime": 17
+					},
+					{
+						"id": 169759,
+						"episode_number": 86,
+						"name": "The Early Years: Disc 2",
+						"air_date": "2004-10-26",
+						"runtime": 17
+					},
+					{
+						"id": 169779,
+						"episode_number": 87,
+						"name": "Thomas and the Treasure",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169760,
+						"episode_number": 88,
+						"name": "Music Video : Troublesome Trucks",
+						"air_date": "2006-02-07",
+						"runtime": 3
+					},
+					{
+						"id": 169784,
+						"episode_number": 89,
+						"name": "The Red Balloon (Music Video)",
+						"air_date": "2005-01-25",
+						"runtime": 3
+					},
+					{
+						"id": 169785,
+						"episode_number": 90,
+						"name": "Salty (Music Video)",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 169786,
+						"episode_number": 91,
+						"name": "The Whistle Song (Music Video)",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 169783,
+						"episode_number": 92,
+						"name": "There Once Was an Engine Who Ran Away. (Song)",
+						"air_date": null,
+						"runtime": 2
+					},
+					{
+						"id": 169782,
+						"episode_number": 93,
+						"name": "Engine Roll Call (Sing A Long)",
+						"air_date": null,
+						"runtime": 1
+					},
+					{
+						"id": 169781,
+						"episode_number": 94,
+						"name": "Sounds (Sing A Long)",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 169780,
+						"episode_number": 95,
+						"name": "A World Around You (Sing A Long)",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 169763,
+						"episode_number": 96,
+						"name": "Emily (Song)",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 169762,
+						"episode_number": 97,
+						"name": "Surprises (Short Version)",
+						"air_date": "2004-08-29",
+						"runtime": 1
+					},
+					{
+						"id": 6237520,
+						"episode_number": 99,
+						"name": "Down The Mine - Pilot Version",
+						"air_date": "2025-05-09",
+						"runtime": 5
+					},
+					{
+						"id": 169761,
+						"episode_number": 101,
+						"name": "The Good Old Days (Special)",
+						"air_date": "2022-12-21",
+						"runtime": 6
+					},
+					{
+						"id": 169735,
+						"episode_number": 102,
+						"name": "Rescue on the Rails",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169737,
+						"episode_number": 103,
+						"name": "Schoolhouse Delivery",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169738,
+						"episode_number": 104,
+						"name": "Blue Mountain Mystery",
+						"air_date": null,
+						"runtime": 17
+					},
+					{
+						"id": 169743,
+						"episode_number": 105,
+						"name": "James Learns a Lesson",
+						"air_date": "2009-01-20",
+						"runtime": 17
+					},
+					{
+						"id": 169742,
+						"episode_number": 106,
+						"name": "Percy Saves the Day",
+						"air_date": "2005-07-26",
+						"runtime": 17
+					},
+					{
+						"id": 7360524,
+						"episode_number": 107,
+						"name": "Sounds",
+						"air_date": "2004-10-04",
+						"runtime": 28
+					},
+					{
+						"id": 7360528,
+						"episode_number": 108,
+						"name": "Differences",
+						"air_date": "2004-10-05",
+						"runtime": 28
+					},
+					{
+						"id": 7360536,
+						"episode_number": 109,
+						"name": "Personality",
+						"air_date": "2004-10-06",
+						"runtime": 28
+					},
+					{
+						"id": 7360564,
+						"episode_number": 110,
+						"name": "Listening",
+						"air_date": "2004-10-07",
+						"runtime": 28
+					},
+					{
+						"id": 7360572,
+						"episode_number": 111,
+						"name": "Surprises",
+						"air_date": "2004-10-08",
+						"runtime": 28
+					},
+					{
+						"id": 7360581,
+						"episode_number": 112,
+						"name": "Responsibility",
+						"air_date": "2004-10-09",
+						"runtime": 28
+					},
+					{
+						"id": 7360620,
+						"episode_number": 113,
+						"name": "Determination",
+						"air_date": "2004-10-10",
+						"runtime": 28
+					},
+					{
+						"id": 7360637,
+						"episode_number": 114,
+						"name": "Sharing",
+						"air_date": "2004-10-11",
+						"runtime": 28
+					},
+					{
+						"id": 7360660,
+						"episode_number": 115,
+						"name": "Patience",
+						"air_date": "2004-10-12",
+						"runtime": 28
+					},
+					{
+						"id": 7360695,
+						"episode_number": 116,
+						"name": "Difficulties",
+						"air_date": "2004-10-13",
+						"runtime": 28
+					},
+					{
+						"id": 7360703,
+						"episode_number": 117,
+						"name": "Confidence",
+						"air_date": "2004-10-14",
+						"runtime": 28
+					},
+					{
+						"id": 7360725,
+						"episode_number": 118,
+						"name": "Helping",
+						"air_date": "2004-10-15",
+						"runtime": 28
+					},
+					{
+						"id": 7360760,
+						"episode_number": 119,
+						"name": "The Weather",
+						"air_date": "2004-10-16",
+						"runtime": 28
+					},
+					{
+						"id": 7360780,
+						"episode_number": 120,
+						"name": "Colours",
+						"air_date": "2005-10-31",
+						"runtime": 28
+					},
+					{
+						"id": 7360810,
+						"episode_number": 121,
+						"name": "Respect",
+						"air_date": "2005-11-01",
+						"runtime": 28
+					},
+					{
+						"id": 7360820,
+						"episode_number": 122,
+						"name": "Caring",
+						"air_date": "2005-11-02",
+						"runtime": 28
+					},
+					{
+						"id": 7361300,
+						"episode_number": 123,
+						"name": "Celebration",
+						"air_date": "2005-11-03",
+						"runtime": 28
+					},
+					{
+						"id": 7361303,
+						"episode_number": 124,
+						"name": "Achievement",
+						"air_date": "2005-11-04",
+						"runtime": 28
+					},
+					{
+						"id": 7361305,
+						"episode_number": 125,
+						"name": "Change",
+						"air_date": "2005-11-05",
+						"runtime": 28
+					},
+					{
+						"id": 7361309,
+						"episode_number": 126,
+						"name": "Night and Day",
+						"air_date": "2005-11-06",
+						"runtime": 28
+					},
+					{
+						"id": 7361317,
+						"episode_number": 127,
+						"name": "Shapes",
+						"air_date": "2005-11-07",
+						"runtime": 28
+					},
+					{
+						"id": 7361321,
+						"episode_number": 128,
+						"name": "Pride",
+						"air_date": "2005-11-08",
+						"runtime": 28
+					},
+					{
+						"id": 7361323,
+						"episode_number": 129,
+						"name": "Lost and Found",
+						"air_date": "2005-11-09",
+						"runtime": 28
+					},
+					{
+						"id": 7361325,
+						"episode_number": 130,
+						"name": "Bravery",
+						"air_date": "2005-11-10",
+						"runtime": 28
+					},
+					{
+						"id": 7361333,
+						"episode_number": 131,
+						"name": "Loyalty",
+						"air_date": "2005-11-11",
+						"runtime": 28
+					},
+					{
+						"id": 7361353,
+						"episode_number": 132,
+						"name": "Seasons",
+						"air_date": "2005-11-12",
+						"runtime": 28
+					},
+					{
+						"id": 7361356,
+						"episode_number": 133,
+						"name": "Thomas' Winter Tales",
+						"air_date": "2005-11-18",
+						"runtime": 50
+					},
+					{
+						"id": 7361372,
+						"episode_number": 134,
+						"name": "Being Reliable",
+						"air_date": "2006-10-02",
+						"runtime": 28
+					},
+					{
+						"id": 7363696,
+						"episode_number": 135,
+						"name": "Connections",
+						"air_date": "2006-10-03",
+						"runtime": 28
+					},
+					{
+						"id": 7363706,
+						"episode_number": 136,
+						"name": "Clues",
+						"air_date": "2006-10-04",
+						"runtime": 28
+					},
+					{
+						"id": 7363718,
+						"episode_number": 137,
+						"name": "Friendship",
+						"air_date": "2006-10-05",
+						"runtime": 28
+					},
+					{
+						"id": 7363837,
+						"episode_number": 138,
+						"name": "Special Days",
+						"air_date": "2006-10-06",
+						"runtime": 28
+					},
+					{
+						"id": 7363878,
+						"episode_number": 139,
+						"name": "Old and New",
+						"air_date": "2006-10-07",
+						"runtime": 28
+					},
+					{
+						"id": 7363944,
+						"episode_number": 140,
+						"name": "Imagination",
+						"air_date": "2006-10-08",
+						"runtime": 28
+					},
+					{
+						"id": 7363997,
+						"episode_number": 141,
+						"name": "Navigation",
+						"air_date": "2006-10-09",
+						"runtime": 28
+					},
+					{
+						"id": 7363999,
+						"episode_number": 142,
+						"name": "Big and Small",
+						"air_date": "2006-10-10",
+						"runtime": 28
+					},
+					{
+						"id": 7364005,
+						"episode_number": 143,
+						"name": "Favourite Places",
+						"air_date": "2006-10-11",
+						"runtime": 28
+					},
+					{
+						"id": 7364008,
+						"episode_number": 144,
+						"name": "The Way I See It",
+						"air_date": "2006-10-12",
+						"runtime": 28
+					},
+					{
+						"id": 7364009,
+						"episode_number": 145,
+						"name": "Strength",
+						"air_date": "2006-10-13",
+						"runtime": 28
+					},
+					{
+						"id": 7364013,
+						"episode_number": 146,
+						"name": "Discovery",
+						"air_date": "2006-10-14",
+						"runtime": 28
+					},
+					{
+						"id": 7364017,
+						"episode_number": 147,
+						"name": "Feelings",
+						"air_date": "2006-10-15",
+						"runtime": 28
+					},
+					{
+						"id": 7364018,
+						"episode_number": 148,
+						"name": "New Friends",
+						"air_date": "2007-09-03",
+						"runtime": 28
+					},
+					{
+						"id": 7364020,
+						"episode_number": 149,
+						"name": "Hopes and Dreams",
+						"air_date": "2007-09-04",
+						"runtime": 28
+					},
+					{
+						"id": 7364021,
+						"episode_number": 150,
+						"name": "The Unexpected",
+						"air_date": "2007-09-05",
+						"runtime": 28
+					},
+					{
+						"id": 7364022,
+						"episode_number": 151,
+						"name": "Believing",
+						"air_date": "2007-09-06",
+						"runtime": 28
+					},
+					{
+						"id": 7364023,
+						"episode_number": 152,
+						"name": "Sights and Sounds",
+						"air_date": "2007-09-07",
+						"runtime": 28
+					},
+					{
+						"id": 7364024,
+						"episode_number": 153,
+						"name": "Being on Time",
+						"air_date": "2007-09-08",
+						"runtime": 28
+					},
+					{
+						"id": 7364025,
+						"episode_number": 154,
+						"name": "Experience",
+						"air_date": "2007-09-09",
+						"runtime": 28
+					},
+					{
+						"id": 7364026,
+						"episode_number": 155,
+						"name": "Fun and Games",
+						"air_date": "2007-09-10",
+						"runtime": 28
+					},
+					{
+						"id": 7364028,
+						"episode_number": 156,
+						"name": "Pushing and Pulling",
+						"air_date": "2007-09-11",
+						"runtime": 28
+					},
+					{
+						"id": 7364034,
+						"episode_number": 157,
+						"name": "Directions",
+						"air_date": "2007-09-12",
+						"runtime": 28
+					},
+					{
+						"id": 7364035,
+						"episode_number": 158,
+						"name": "Variety",
+						"air_date": "2008-09-13",
+						"runtime": 28
+					},
+					{
+						"id": 7364036,
+						"episode_number": 159,
+						"name": "Doing Your Best",
+						"air_date": "2008-09-20",
+						"runtime": 28
+					},
+					{
+						"id": 7364038,
+						"episode_number": 160,
+						"name": "Team Work",
+						"air_date": "2008-09-27",
+						"runtime": 28
+					}
+				]
+			},
+			"2304/1": {
+				"episodes": [
+					{
+						"id": 169338,
+						"episode_number": 1,
+						"name": "Thomas & Gordon",
+						"air_date": "1984-10-09",
+						"runtime": 5
+					},
+					{
+						"id": 169339,
+						"episode_number": 2,
+						"name": "Edward & Gordon",
+						"air_date": "1984-10-09",
+						"runtime": 5
+					},
+					{
+						"id": 169340,
+						"episode_number": 3,
+						"name": "The Sad Story of Henry",
+						"air_date": "1984-10-16",
+						"runtime": 5
+					},
+					{
+						"id": 169341,
+						"episode_number": 4,
+						"name": "Edward, Gordon and Henry",
+						"air_date": "1984-10-16",
+						"runtime": 5
+					},
+					{
+						"id": 169342,
+						"episode_number": 5,
+						"name": "Thomas's Train",
+						"air_date": "1984-10-23",
+						"runtime": 5
+					},
+					{
+						"id": 169343,
+						"episode_number": 6,
+						"name": "Thomas and the Trucks",
+						"air_date": "1984-10-23",
+						"runtime": 5
+					},
+					{
+						"id": 169344,
+						"episode_number": 7,
+						"name": "Thomas and the Breakdown Train",
+						"air_date": "1984-10-30",
+						"runtime": 5
+					},
+					{
+						"id": 169345,
+						"episode_number": 8,
+						"name": "James and the Coaches",
+						"air_date": "1984-10-30",
+						"runtime": 5
+					},
+					{
+						"id": 169346,
+						"episode_number": 9,
+						"name": "Troublesome Trucks",
+						"air_date": "1984-11-06",
+						"runtime": 5
+					},
+					{
+						"id": 169347,
+						"episode_number": 10,
+						"name": "James and the Express",
+						"air_date": "1984-11-06",
+						"runtime": 5
+					},
+					{
+						"id": 169348,
+						"episode_number": 11,
+						"name": "Thomas and the Guard",
+						"air_date": "1984-11-13",
+						"runtime": 5
+					},
+					{
+						"id": 169349,
+						"episode_number": 12,
+						"name": "Thomas Goes Fishing",
+						"air_date": "1984-11-13",
+						"runtime": 5
+					},
+					{
+						"id": 169350,
+						"episode_number": 13,
+						"name": "Thomas, Terence and the Snow",
+						"air_date": "1984-11-20",
+						"runtime": 5
+					},
+					{
+						"id": 169351,
+						"episode_number": 14,
+						"name": "Thomas and Bertie",
+						"air_date": "1984-11-20",
+						"runtime": 5
+					},
+					{
+						"id": 169352,
+						"episode_number": 15,
+						"name": "Tenders and Turntables",
+						"air_date": "1984-11-27",
+						"runtime": 5
+					},
+					{
+						"id": 169353,
+						"episode_number": 16,
+						"name": "Trouble in the Shed",
+						"air_date": "1984-11-27",
+						"runtime": 5
+					},
+					{
+						"id": 169354,
+						"episode_number": 17,
+						"name": "Percy Runs Away",
+						"air_date": "1984-12-04",
+						"runtime": 5
+					},
+					{
+						"id": 169355,
+						"episode_number": 18,
+						"name": "Coal",
+						"air_date": "1984-12-04",
+						"runtime": 5
+					},
+					{
+						"id": 169356,
+						"episode_number": 19,
+						"name": "The Flying Kipper",
+						"air_date": "1984-12-11",
+						"runtime": 5
+					},
+					{
+						"id": 169357,
+						"episode_number": 20,
+						"name": "Whistles and Sneezes",
+						"air_date": "1984-12-11",
+						"runtime": 5
+					},
+					{
+						"id": 169358,
+						"episode_number": 21,
+						"name": "Toby and the Stout Gentleman",
+						"air_date": "1984-12-18",
+						"runtime": 5
+					},
+					{
+						"id": 169359,
+						"episode_number": 22,
+						"name": "Thomas in Trouble",
+						"air_date": "1984-12-18",
+						"runtime": 5
+					},
+					{
+						"id": 169360,
+						"episode_number": 23,
+						"name": "Dirty Objects",
+						"air_date": "1984-12-25",
+						"runtime": 5
+					},
+					{
+						"id": 169363,
+						"episode_number": 24,
+						"name": "Thomas's Christmas Party",
+						"air_date": "1984-12-25",
+						"runtime": 5
+					},
+					{
+						"id": 169361,
+						"episode_number": 25,
+						"name": "Off the Rails",
+						"air_date": "1985-01-08",
+						"runtime": 5
+					},
+					{
+						"id": 169362,
+						"episode_number": 26,
+						"name": "Down the Mine",
+						"air_date": "1985-01-08",
+						"runtime": 5
+					}
+				]
+			},
+			"2304/2": {
+				"episodes": [
+					{
+						"id": 169364,
+						"episode_number": 1,
+						"name": "Thomas, Percy and the Coal",
+						"air_date": "1986-09-24",
+						"runtime": 5
+					},
+					{
+						"id": 169389,
+						"episode_number": 2,
+						"name": "Cows",
+						"air_date": "1986-09-24",
+						"runtime": 5
+					},
+					{
+						"id": 169365,
+						"episode_number": 3,
+						"name": "Bertie's Chase",
+						"air_date": "1986-10-01",
+						"runtime": 5
+					},
+					{
+						"id": 169366,
+						"episode_number": 4,
+						"name": "Saved from Scrap",
+						"air_date": "1986-10-01",
+						"runtime": 5
+					},
+					{
+						"id": 169367,
+						"episode_number": 5,
+						"name": "Old Iron",
+						"air_date": "1986-10-08",
+						"runtime": 5
+					},
+					{
+						"id": 169368,
+						"episode_number": 6,
+						"name": "Thomas and Trevor",
+						"air_date": "1986-10-08",
+						"runtime": 5
+					},
+					{
+						"id": 169369,
+						"episode_number": 7,
+						"name": "Percy and the Signal",
+						"air_date": "1986-10-15",
+						"runtime": 5
+					},
+					{
+						"id": 169370,
+						"episode_number": 8,
+						"name": "Duck Takes Charge",
+						"air_date": "1986-10-15",
+						"runtime": 5
+					},
+					{
+						"id": 169371,
+						"episode_number": 9,
+						"name": "Percy and Harold",
+						"air_date": "1986-10-22",
+						"runtime": 5
+					},
+					{
+						"id": 169372,
+						"episode_number": 10,
+						"name": "The Runaway",
+						"air_date": "1986-10-22",
+						"runtime": 5
+					},
+					{
+						"id": 169373,
+						"episode_number": 11,
+						"name": "Percy Takes the Plunge",
+						"air_date": "1986-10-29",
+						"runtime": 5
+					},
+					{
+						"id": 169374,
+						"episode_number": 12,
+						"name": "Pop Goes the Diesel",
+						"air_date": "1986-10-29",
+						"runtime": 5
+					},
+					{
+						"id": 169375,
+						"episode_number": 13,
+						"name": "Dirty Work",
+						"air_date": "1986-11-05",
+						"runtime": 5
+					},
+					{
+						"id": 169376,
+						"episode_number": 14,
+						"name": "A Close Shave",
+						"air_date": "1986-11-05",
+						"runtime": 5
+					},
+					{
+						"id": 169377,
+						"episode_number": 15,
+						"name": "Better Late Than Never",
+						"air_date": "1986-11-12",
+						"runtime": 5
+					},
+					{
+						"id": 169378,
+						"episode_number": 16,
+						"name": "Break Van",
+						"air_date": "1986-11-12",
+						"runtime": 5
+					},
+					{
+						"id": 169379,
+						"episode_number": 17,
+						"name": "The Deputation",
+						"air_date": "1986-11-19",
+						"runtime": 5
+					},
+					{
+						"id": 169380,
+						"episode_number": 18,
+						"name": "Thomas Comes to Breakfast",
+						"air_date": "1986-11-19",
+						"runtime": 5
+					},
+					{
+						"id": 169381,
+						"episode_number": 19,
+						"name": "Daisy",
+						"air_date": "1986-11-26",
+						"runtime": 5
+					},
+					{
+						"id": 169382,
+						"episode_number": 20,
+						"name": "Percy's Predicament",
+						"air_date": "1986-11-26",
+						"runtime": 5
+					},
+					{
+						"id": 169383,
+						"episode_number": 21,
+						"name": "The Diseasel",
+						"air_date": "1986-12-03",
+						"runtime": 5
+					},
+					{
+						"id": 169384,
+						"episode_number": 22,
+						"name": "Wrong Road",
+						"air_date": "1986-12-03",
+						"runtime": 5
+					},
+					{
+						"id": 169385,
+						"episode_number": 23,
+						"name": "Edward's Exploit",
+						"air_date": "1986-12-10",
+						"runtime": 5
+					},
+					{
+						"id": 169386,
+						"episode_number": 24,
+						"name": "Ghost Train",
+						"air_date": "1986-12-10",
+						"runtime": 5
+					},
+					{
+						"id": 169387,
+						"episode_number": 25,
+						"name": "Woolly Bear",
+						"air_date": "1986-12-17",
+						"runtime": 5
+					},
+					{
+						"id": 169388,
+						"episode_number": 26,
+						"name": "Thomas and the Missing Christmas Tree",
+						"air_date": "1986-12-17",
+						"runtime": 5
+					}
+				]
+			},
+			"2304/3": {
+				"episodes": [
+					{
+						"id": 169390,
+						"episode_number": 1,
+						"name": "A Scarf for Percy",
+						"air_date": "1992-02-25",
+						"runtime": 5
+					},
+					{
+						"id": 169391,
+						"episode_number": 2,
+						"name": "Percy's Promise",
+						"air_date": "1992-03-03",
+						"runtime": 5
+					},
+					{
+						"id": 169392,
+						"episode_number": 3,
+						"name": "Time for Trouble",
+						"air_date": "1992-03-17",
+						"runtime": 5
+					},
+					{
+						"id": 169394,
+						"episode_number": 4,
+						"name": "Gordon and the Famous Visitor",
+						"air_date": "1992-03-24",
+						"runtime": 5
+					},
+					{
+						"id": 169395,
+						"episode_number": 5,
+						"name": "Donald's Duck",
+						"air_date": "1992-03-31",
+						"runtime": 5
+					},
+					{
+						"id": 169393,
+						"episode_number": 6,
+						"name": "Thomas Gets Bumped",
+						"air_date": "1992-04-07",
+						"runtime": 5
+					},
+					{
+						"id": 169396,
+						"episode_number": 7,
+						"name": "Thomas, Percy and the Dragon",
+						"air_date": "1992-04-07",
+						"runtime": 5
+					},
+					{
+						"id": 169397,
+						"episode_number": 8,
+						"name": "Diesel Does it Again",
+						"air_date": "1992-04-14",
+						"runtime": 5
+					},
+					{
+						"id": 169398,
+						"episode_number": 9,
+						"name": "Henry's Forest",
+						"air_date": "1992-04-14",
+						"runtime": 5
+					},
+					{
+						"id": 169399,
+						"episode_number": 10,
+						"name": "The Trouble with Mud",
+						"air_date": "1992-04-21",
+						"runtime": 5
+					},
+					{
+						"id": 169400,
+						"episode_number": 11,
+						"name": "No Joke for James",
+						"air_date": "1992-04-21",
+						"runtime": 5
+					},
+					{
+						"id": 169401,
+						"episode_number": 12,
+						"name": "Thomas, Percy and the Post Train",
+						"air_date": "1992-04-28",
+						"runtime": 5
+					},
+					{
+						"id": 169402,
+						"episode_number": 13,
+						"name": "Trust Thomas",
+						"air_date": "1992-04-28",
+						"runtime": 5
+					},
+					{
+						"id": 169403,
+						"episode_number": 14,
+						"name": "Mavis",
+						"air_date": "1992-05-05",
+						"runtime": 5
+					},
+					{
+						"id": 169404,
+						"episode_number": 15,
+						"name": "Toby's Tightrope",
+						"air_date": "1992-05-05",
+						"runtime": 5
+					},
+					{
+						"id": 169405,
+						"episode_number": 16,
+						"name": "Edward, Trevor and the Really Useful Party",
+						"air_date": "1992-05-12",
+						"runtime": 5
+					},
+					{
+						"id": 169406,
+						"episode_number": 17,
+						"name": "Buzz, Buzz",
+						"air_date": "1992-05-12",
+						"runtime": 5
+					},
+					{
+						"id": 169407,
+						"episode_number": 18,
+						"name": "All at Sea",
+						"air_date": "1992-05-19",
+						"runtime": 5
+					},
+					{
+						"id": 169408,
+						"episode_number": 19,
+						"name": "One Good Turn",
+						"air_date": "1992-05-26",
+						"runtime": 5
+					},
+					{
+						"id": 169409,
+						"episode_number": 20,
+						"name": "Tender Engines",
+						"air_date": "1992-06-02",
+						"runtime": 5
+					},
+					{
+						"id": 169410,
+						"episode_number": 21,
+						"name": "Escape",
+						"air_date": "1992-06-09",
+						"runtime": 5
+					},
+					{
+						"id": 169411,
+						"episode_number": 22,
+						"name": "Oliver Owns Up",
+						"air_date": "1992-06-16",
+						"runtime": 5
+					},
+					{
+						"id": 169412,
+						"episode_number": 23,
+						"name": "Bulgy",
+						"air_date": "1992-06-23",
+						"runtime": 5
+					},
+					{
+						"id": 169413,
+						"episode_number": 24,
+						"name": "Heroes",
+						"air_date": "1992-06-30",
+						"runtime": 5
+					},
+					{
+						"id": 169414,
+						"episode_number": 25,
+						"name": "Percy, James and the Fruitful Day",
+						"air_date": "1992-07-07",
+						"runtime": 5
+					},
+					{
+						"id": 169415,
+						"episode_number": 26,
+						"name": "Thomas and Percy's Christmas Adventure",
+						"air_date": "1992-07-14",
+						"runtime": 5
+					}
+				]
+			},
+			"2304/4": {
+				"episodes": [
+					{
+						"id": 169416,
+						"episode_number": 1,
+						"name": "Granpuff (1)",
+						"air_date": "1996-03-04",
+						"runtime": 5
+					},
+					{
+						"id": 169419,
+						"episode_number": 2,
+						"name": "Sleeping Beauty (2)",
+						"air_date": "1996-03-05",
+						"runtime": 5
+					},
+					{
+						"id": 169417,
+						"episode_number": 3,
+						"name": "Bulldog",
+						"air_date": "1996-03-06",
+						"runtime": 5
+					},
+					{
+						"id": 169418,
+						"episode_number": 4,
+						"name": "You Can't Win",
+						"air_date": "1996-03-07",
+						"runtime": 5
+					},
+					{
+						"id": 169420,
+						"episode_number": 5,
+						"name": "Four Little Engines",
+						"air_date": "1996-03-08",
+						"runtime": 5
+					},
+					{
+						"id": 169421,
+						"episode_number": 6,
+						"name": "A Bad Day For Sir Handel",
+						"air_date": "1996-03-11",
+						"runtime": 5
+					},
+					{
+						"id": 169422,
+						"episode_number": 7,
+						"name": "Peter Sam & The Refreshment Lady",
+						"air_date": "1996-03-12",
+						"runtime": 5
+					},
+					{
+						"id": 169423,
+						"episode_number": 8,
+						"name": "Trucks",
+						"air_date": "1996-03-13",
+						"runtime": 5
+					},
+					{
+						"id": 169424,
+						"episode_number": 9,
+						"name": "Home At Last",
+						"air_date": "1996-03-14",
+						"runtime": 5
+					},
+					{
+						"id": 169425,
+						"episode_number": 10,
+						"name": "Rock 'n' Roll",
+						"air_date": "1996-03-15",
+						"runtime": 5
+					},
+					{
+						"id": 169426,
+						"episode_number": 11,
+						"name": "Special Funnel",
+						"air_date": "1996-03-18",
+						"runtime": 5
+					},
+					{
+						"id": 169427,
+						"episode_number": 12,
+						"name": "Steam Roller",
+						"air_date": "1996-03-19",
+						"runtime": 5
+					},
+					{
+						"id": 169440,
+						"episode_number": 13,
+						"name": "Passengers & Polish",
+						"air_date": "1996-03-20",
+						"runtime": 5
+					},
+					{
+						"id": 169428,
+						"episode_number": 14,
+						"name": "Gallant Old Engine",
+						"air_date": "1996-03-21",
+						"runtime": 5
+					},
+					{
+						"id": 169429,
+						"episode_number": 15,
+						"name": "Rusty To the Rescue",
+						"air_date": "1996-03-22",
+						"runtime": 5
+					},
+					{
+						"id": 169430,
+						"episode_number": 16,
+						"name": "Thomas & Stepney (1)",
+						"air_date": "1996-03-25",
+						"runtime": 5
+					},
+					{
+						"id": 169431,
+						"episode_number": 17,
+						"name": "Train Stops Play (2)",
+						"air_date": "1996-03-26",
+						"runtime": 5
+					},
+					{
+						"id": 169432,
+						"episode_number": 18,
+						"name": "Bowled Out (3)",
+						"air_date": "1996-03-27",
+						"runtime": 5
+					},
+					{
+						"id": 169441,
+						"episode_number": 19,
+						"name": "Henry & the Elephant",
+						"air_date": "1996-03-28",
+						"runtime": 5
+					},
+					{
+						"id": 169433,
+						"episode_number": 20,
+						"name": "Toad Stands By",
+						"air_date": "1996-03-29",
+						"runtime": 5
+					},
+					{
+						"id": 169434,
+						"episode_number": 21,
+						"name": "Bull's Eyes",
+						"air_date": "1996-04-01",
+						"runtime": 5
+					},
+					{
+						"id": 169435,
+						"episode_number": 22,
+						"name": "Thomas & the Special Letter",
+						"air_date": "1996-04-02",
+						"runtime": 5
+					},
+					{
+						"id": 169436,
+						"episode_number": 23,
+						"name": "Paint Pots & Queens",
+						"air_date": "1996-04-03",
+						"runtime": 5
+					},
+					{
+						"id": 169437,
+						"episode_number": 24,
+						"name": "Fish",
+						"air_date": "1996-04-04",
+						"runtime": 5
+					},
+					{
+						"id": 169438,
+						"episode_number": 25,
+						"name": "Special Attraction",
+						"air_date": "1996-04-05",
+						"runtime": 5
+					},
+					{
+						"id": 169439,
+						"episode_number": 26,
+						"name": "Mind That Bike",
+						"air_date": "1996-04-08",
+						"runtime": 5
+					}
+				]
+			},
+			"2304/5": {
+				"episodes": [
+					{
+						"id": 169442,
+						"episode_number": 1,
+						"name": "Cranky Bugs",
+						"air_date": "1998-09-14",
+						"runtime": 5
+					},
+					{
+						"id": 169443,
+						"episode_number": 2,
+						"name": "Horrid Lorry",
+						"air_date": "1998-09-15",
+						"runtime": 5
+					},
+					{
+						"id": 169444,
+						"episode_number": 3,
+						"name": "A Better View For Gordon",
+						"air_date": "1998-09-16",
+						"runtime": 5
+					},
+					{
+						"id": 169445,
+						"episode_number": 4,
+						"name": "Lady Hatt's Birthday Party",
+						"air_date": "1998-09-17",
+						"runtime": 5
+					},
+					{
+						"id": 169446,
+						"episode_number": 5,
+						"name": "James & The Trouble With Trees",
+						"air_date": "1998-09-18",
+						"runtime": 5
+					},
+					{
+						"id": 169447,
+						"episode_number": 6,
+						"name": "Gordon & The Gremlin",
+						"air_date": "1998-09-21",
+						"runtime": 5
+					},
+					{
+						"id": 169448,
+						"episode_number": 7,
+						"name": "Bye George!",
+						"air_date": "1998-09-22",
+						"runtime": 5
+					},
+					{
+						"id": 169449,
+						"episode_number": 8,
+						"name": "Baa!",
+						"air_date": "1998-09-23",
+						"runtime": 5
+					},
+					{
+						"id": 169450,
+						"episode_number": 9,
+						"name": "Put Upon Percy",
+						"air_date": "1998-09-24",
+						"runtime": 5
+					},
+					{
+						"id": 169451,
+						"episode_number": 10,
+						"name": "Toby & The Flood",
+						"air_date": "1998-09-25",
+						"runtime": 5
+					},
+					{
+						"id": 169452,
+						"episode_number": 11,
+						"name": "Haunted Henry",
+						"air_date": "1998-09-28",
+						"runtime": 5
+					},
+					{
+						"id": 169453,
+						"episode_number": 12,
+						"name": "Double Teething Troubles",
+						"air_date": "1998-09-29",
+						"runtime": 5
+					},
+					{
+						"id": 169454,
+						"episode_number": 13,
+						"name": "Stepney Gets Lost",
+						"air_date": "1998-09-30",
+						"runtime": 5
+					},
+					{
+						"id": 169455,
+						"episode_number": 14,
+						"name": "Toby's Discovery",
+						"air_date": "1998-10-01",
+						"runtime": 5
+					},
+					{
+						"id": 169466,
+						"episode_number": 15,
+						"name": "Something In The Air",
+						"air_date": "1998-10-02",
+						"runtime": 5
+					},
+					{
+						"id": 169456,
+						"episode_number": 16,
+						"name": "Thomas, Percy & Old Slowcoach",
+						"air_date": "1998-10-05",
+						"runtime": 5
+					},
+					{
+						"id": 169457,
+						"episode_number": 17,
+						"name": "Thomas & The Rumours",
+						"air_date": "1998-10-06",
+						"runtime": 5
+					},
+					{
+						"id": 169458,
+						"episode_number": 18,
+						"name": "Oliver's Find",
+						"air_date": "1998-10-07",
+						"runtime": 5
+					},
+					{
+						"id": 169459,
+						"episode_number": 19,
+						"name": "Happy Ever After",
+						"air_date": "1998-10-08",
+						"runtime": 5
+					},
+					{
+						"id": 169460,
+						"episode_number": 20,
+						"name": "Sir Topham Hatt's Holiday",
+						"air_date": "1998-10-09",
+						"runtime": 5
+					},
+					{
+						"id": 169461,
+						"episode_number": 21,
+						"name": "A Surprise For Percy",
+						"air_date": "1998-10-12",
+						"runtime": 5
+					},
+					{
+						"id": 169462,
+						"episode_number": 22,
+						"name": "Make Someone Happy",
+						"air_date": "1998-10-13",
+						"runtime": 5
+					},
+					{
+						"id": 169467,
+						"episode_number": 23,
+						"name": "Busy Going Backwards",
+						"air_date": "1998-10-14",
+						"runtime": 5
+					},
+					{
+						"id": 169463,
+						"episode_number": 24,
+						"name": "Duncan Gets Spooked",
+						"air_date": "1998-10-15",
+						"runtime": 5
+					},
+					{
+						"id": 169465,
+						"episode_number": 25,
+						"name": "Rusty & The Boulder",
+						"air_date": "1998-10-16",
+						"runtime": 5
+					},
+					{
+						"id": 169464,
+						"episode_number": 26,
+						"name": "Snow",
+						"air_date": "1998-10-19",
+						"runtime": 5
+					}
+				]
+			},
+			"2304/6": {
+				"episodes": [
+					{
+						"id": 169469,
+						"episode_number": 1,
+						"name": "Salty's Secret",
+						"air_date": "2002-09-16",
+						"runtime": 5
+					},
+					{
+						"id": 169470,
+						"episode_number": 2,
+						"name": "Harvey To The Rescue",
+						"air_date": "2002-09-17",
+						"runtime": 5
+					},
+					{
+						"id": 169468,
+						"episode_number": 3,
+						"name": "No Sleep For Cranky",
+						"air_date": "2002-09-18",
+						"runtime": 5
+					},
+					{
+						"id": 169471,
+						"episode_number": 4,
+						"name": "A Bad Day For Harold The Helicopter",
+						"air_date": "2002-09-19",
+						"runtime": 5
+					},
+					{
+						"id": 169472,
+						"episode_number": 5,
+						"name": "Elizabeth The Vintage Lorry",
+						"air_date": "2002-09-20",
+						"runtime": 5
+					},
+					{
+						"id": 169473,
+						"episode_number": 6,
+						"name": "The Fogman",
+						"air_date": "2002-09-23",
+						"runtime": 5
+					},
+					{
+						"id": 169474,
+						"episode_number": 7,
+						"name": "Jack Jumps In (1)",
+						"air_date": "2002-09-24",
+						"runtime": 5
+					},
+					{
+						"id": 169475,
+						"episode_number": 8,
+						"name": "A Friend In Need (2)",
+						"air_date": "2002-09-25",
+						"runtime": 5
+					},
+					{
+						"id": 169476,
+						"episode_number": 9,
+						"name": "It's Only Snow",
+						"air_date": "2002-09-26",
+						"runtime": 5
+					},
+					{
+						"id": 169477,
+						"episode_number": 10,
+						"name": "Twin Trouble",
+						"air_date": "2002-09-27",
+						"runtime": 5
+					},
+					{
+						"id": 169478,
+						"episode_number": 11,
+						"name": "The World's Strongest Engine",
+						"air_date": "2002-09-30",
+						"runtime": 5
+					},
+					{
+						"id": 169479,
+						"episode_number": 12,
+						"name": "Scaredy Engines",
+						"air_date": "2002-10-01",
+						"runtime": 5
+					},
+					{
+						"id": 169480,
+						"episode_number": 13,
+						"name": "Percy & The Haunted Mine",
+						"air_date": "2002-10-02",
+						"runtime": 5
+					},
+					{
+						"id": 169481,
+						"episode_number": 14,
+						"name": "Middle Engine",
+						"air_date": "2002-10-03",
+						"runtime": 5
+					},
+					{
+						"id": 169482,
+						"episode_number": 15,
+						"name": "James & The Red Balloon",
+						"air_date": "2002-10-04",
+						"runtime": 5
+					},
+					{
+						"id": 169483,
+						"episode_number": 16,
+						"name": "Jack Frost",
+						"air_date": "2002-10-07",
+						"runtime": 5
+					},
+					{
+						"id": 169484,
+						"episode_number": 17,
+						"name": "Gordon Takes A Tumble",
+						"air_date": "2002-10-08",
+						"runtime": 5
+					},
+					{
+						"id": 169485,
+						"episode_number": 18,
+						"name": "Percy's Chocolate Crunch",
+						"air_date": "2002-10-09",
+						"runtime": 5
+					},
+					{
+						"id": 169486,
+						"episode_number": 19,
+						"name": "Buffer Bother",
+						"air_date": "2002-10-10",
+						"runtime": 5
+					},
+					{
+						"id": 169487,
+						"episode_number": 20,
+						"name": "Toby Had A Little Lamb",
+						"air_date": "2002-10-11",
+						"runtime": 5
+					},
+					{
+						"id": 169488,
+						"episode_number": 21,
+						"name": "Thomas, Percy and the Squeak",
+						"air_date": "2002-10-14",
+						"runtime": 5
+					},
+					{
+						"id": 169489,
+						"episode_number": 22,
+						"name": "Thomas The Jet Engine",
+						"air_date": "2002-10-15",
+						"runtime": 5
+					},
+					{
+						"id": 169490,
+						"episode_number": 23,
+						"name": "Edward The Very Useful Engine",
+						"air_date": "2002-10-16",
+						"runtime": 5
+					},
+					{
+						"id": 169491,
+						"episode_number": 24,
+						"name": "Dunkin' Duncan",
+						"air_date": "2002-10-17",
+						"runtime": 5
+					},
+					{
+						"id": 169492,
+						"episode_number": 25,
+						"name": "Rusty Saves The Day",
+						"air_date": "2002-10-18",
+						"runtime": 5
+					},
+					{
+						"id": 169493,
+						"episode_number": 26,
+						"name": "Faulty Whistles",
+						"air_date": "2002-10-21",
+						"runtime": 5
+					}
+				]
+			},
+			"2304/7": {
+				"episodes": [
+					{
+						"id": 169494,
+						"episode_number": 1,
+						"name": "Emily's New Coaches",
+						"air_date": "2003-11-03",
+						"runtime": 5
+					},
+					{
+						"id": 169495,
+						"episode_number": 2,
+						"name": "Percy Gets It Right",
+						"air_date": "2003-11-03",
+						"runtime": 5
+					},
+					{
+						"id": 169496,
+						"episode_number": 3,
+						"name": "Bill, Ben & Fergus",
+						"air_date": "2003-11-04",
+						"runtime": 5
+					},
+					{
+						"id": 169497,
+						"episode_number": 4,
+						"name": "The Old Bridge",
+						"air_date": "2003-11-04",
+						"runtime": 5
+					},
+					{
+						"id": 169498,
+						"episode_number": 5,
+						"name": "Edward's Brass Band",
+						"air_date": "2003-11-05",
+						"runtime": 5
+					},
+					{
+						"id": 169499,
+						"episode_number": 6,
+						"name": "What's The Matter With Henry?",
+						"air_date": "2003-11-05",
+						"runtime": 5
+					},
+					{
+						"id": 169500,
+						"episode_number": 7,
+						"name": "James & The Queen Of Sodor",
+						"air_date": "2003-11-06",
+						"runtime": 5
+					},
+					{
+						"id": 169501,
+						"episode_number": 8,
+						"name": "The Refreshment Lady's Tea Shop",
+						"air_date": "2003-11-06",
+						"runtime": 5
+					},
+					{
+						"id": 169502,
+						"episode_number": 9,
+						"name": "The Spotless Record",
+						"air_date": "2003-11-07",
+						"runtime": 5
+					},
+					{
+						"id": 169503,
+						"episode_number": 10,
+						"name": "Toby's Windmill",
+						"air_date": "2003-11-07",
+						"runtime": 5
+					},
+					{
+						"id": 169504,
+						"episode_number": 11,
+						"name": "Bad Day At Castle Loch",
+						"air_date": "2003-11-08",
+						"runtime": 5
+					},
+					{
+						"id": 169505,
+						"episode_number": 12,
+						"name": "Rheneas & The Roller Coaster",
+						"air_date": "2003-11-08",
+						"runtime": 5
+					},
+					{
+						"id": 169506,
+						"episode_number": 13,
+						"name": "Salty's Stormy Tale",
+						"air_date": "2003-11-09",
+						"runtime": 5
+					},
+					{
+						"id": 169507,
+						"episode_number": 14,
+						"name": "Snow Engine",
+						"air_date": "2003-11-09",
+						"runtime": 5
+					},
+					{
+						"id": 169508,
+						"episode_number": 15,
+						"name": "Something Fishy",
+						"air_date": "2003-11-10",
+						"runtime": 5
+					},
+					{
+						"id": 169509,
+						"episode_number": 16,
+						"name": "The Runaway Elephant",
+						"air_date": "2003-11-10",
+						"runtime": 5
+					},
+					{
+						"id": 169510,
+						"episode_number": 17,
+						"name": "Peace & Quiet",
+						"air_date": "2003-11-11",
+						"runtime": 5
+					},
+					{
+						"id": 169511,
+						"episode_number": 18,
+						"name": "Fergus Breaks The Rules",
+						"air_date": "2003-11-11",
+						"runtime": 5
+					},
+					{
+						"id": 169512,
+						"episode_number": 19,
+						"name": "Bulgy Rides Again",
+						"air_date": "2003-11-12",
+						"runtime": 5
+					},
+					{
+						"id": 169513,
+						"episode_number": 20,
+						"name": "Harold & The Flying Horse",
+						"air_date": "2003-11-12",
+						"runtime": 5
+					},
+					{
+						"id": 169514,
+						"episode_number": 21,
+						"name": "The Grand Opening",
+						"air_date": "2003-11-13",
+						"runtime": 5
+					},
+					{
+						"id": 169515,
+						"episode_number": 22,
+						"name": "Best Dressed Engine",
+						"air_date": "2003-11-13",
+						"runtime": 5
+					},
+					{
+						"id": 169516,
+						"episode_number": 23,
+						"name": "Gordon & Spencer",
+						"air_date": "2003-11-14",
+						"runtime": 5
+					},
+					{
+						"id": 169517,
+						"episode_number": 24,
+						"name": "Not So Hasty Puddings",
+						"air_date": "2003-11-14",
+						"runtime": 5
+					},
+					{
+						"id": 169518,
+						"episode_number": 25,
+						"name": "Trusty Rusty",
+						"air_date": "2003-11-15",
+						"runtime": 5
+					},
+					{
+						"id": 169519,
+						"episode_number": 26,
+						"name": "Three Cheers For Thomas",
+						"air_date": "2003-11-15",
+						"runtime": 5
+					}
+				]
+			},
+			"2304/8": {
+				"episodes": [
+					{
+						"id": 169520,
+						"episode_number": 1,
+						"name": "Thomas and the Tuba",
+						"air_date": "2004-10-04",
+						"runtime": 10
+					},
+					{
+						"id": 169521,
+						"episode_number": 2,
+						"name": "Percy's New Whistle",
+						"air_date": "2004-10-04",
+						"runtime": 10
+					},
+					{
+						"id": 169522,
+						"episode_number": 3,
+						"name": "Thomas to the Rescue",
+						"air_date": "2004-10-05",
+						"runtime": 10
+					},
+					{
+						"id": 169523,
+						"episode_number": 4,
+						"name": "Henry and the Wishing Tree",
+						"air_date": "2004-10-05",
+						"runtime": 10
+					},
+					{
+						"id": 169524,
+						"episode_number": 5,
+						"name": "James Gets a New Coat",
+						"air_date": "2004-10-06",
+						"runtime": 10
+					},
+					{
+						"id": 169525,
+						"episode_number": 6,
+						"name": "Thomas Saves the Day",
+						"air_date": "2004-10-06",
+						"runtime": 10
+					},
+					{
+						"id": 169526,
+						"episode_number": 7,
+						"name": "Percy's Big Mistake",
+						"air_date": "2004-10-07",
+						"runtime": 10
+					},
+					{
+						"id": 169527,
+						"episode_number": 8,
+						"name": "Thomas, Emily and the Snowplough",
+						"air_date": "2004-10-07",
+						"runtime": 10
+					},
+					{
+						"id": 169528,
+						"episode_number": 9,
+						"name": "Don't Tell Thomas",
+						"air_date": "2004-10-08",
+						"runtime": 10
+					},
+					{
+						"id": 169529,
+						"episode_number": 10,
+						"name": "Emily's New Route",
+						"air_date": "2004-10-08",
+						"runtime": 10
+					},
+					{
+						"id": 169530,
+						"episode_number": 11,
+						"name": "Thomas and the Firework Display",
+						"air_date": "2004-10-09",
+						"runtime": 10
+					},
+					{
+						"id": 169531,
+						"episode_number": 12,
+						"name": "Gordon Takes Charge",
+						"air_date": "2004-10-09",
+						"runtime": 10
+					},
+					{
+						"id": 169532,
+						"episode_number": 13,
+						"name": "Spic and Span",
+						"air_date": "2004-10-10",
+						"runtime": 10
+					},
+					{
+						"id": 169533,
+						"episode_number": 14,
+						"name": "Edward the Great",
+						"air_date": "2004-10-10",
+						"runtime": 10
+					},
+					{
+						"id": 169534,
+						"episode_number": 15,
+						"name": "Squeak, Rattle and Roll",
+						"air_date": "2004-10-11",
+						"runtime": 10
+					},
+					{
+						"id": 169535,
+						"episode_number": 16,
+						"name": "Thomas and the Circus",
+						"air_date": "2004-10-11",
+						"runtime": 10
+					},
+					{
+						"id": 169536,
+						"episode_number": 17,
+						"name": "Thomas Gets It Right",
+						"air_date": "2004-10-12",
+						"runtime": 10
+					},
+					{
+						"id": 169537,
+						"episode_number": 18,
+						"name": "As Good As Gordon",
+						"air_date": "2004-10-12",
+						"runtime": 10
+					},
+					{
+						"id": 169538,
+						"episode_number": 19,
+						"name": "Fish",
+						"air_date": "2004-10-13",
+						"runtime": 10
+					},
+					{
+						"id": 169539,
+						"episode_number": 20,
+						"name": "Emily's Adventure",
+						"air_date": "2004-10-13",
+						"runtime": 10
+					},
+					{
+						"id": 169540,
+						"episode_number": 21,
+						"name": "Halloween",
+						"air_date": "2004-10-14",
+						"runtime": 10
+					},
+					{
+						"id": 169541,
+						"episode_number": 22,
+						"name": "You Can Do It, Toby!",
+						"air_date": "2004-10-14",
+						"runtime": 10
+					},
+					{
+						"id": 169545,
+						"episode_number": 23,
+						"name": "James Goes Too Far",
+						"air_date": "2004-10-15",
+						"runtime": 10
+					},
+					{
+						"id": 169542,
+						"episode_number": 24,
+						"name": "Chickens To School",
+						"air_date": "2004-10-15",
+						"runtime": 10
+					},
+					{
+						"id": 169543,
+						"episode_number": 25,
+						"name": "Too Hot For Thomas",
+						"air_date": "2004-10-16",
+						"runtime": 10
+					},
+					{
+						"id": 169544,
+						"episode_number": 26,
+						"name": "Percy and the Magic Carpet",
+						"air_date": "2004-10-16",
+						"runtime": 10
+					}
+				]
+			},
+			"2304/9": {
+				"episodes": [
+					{
+						"id": 169546,
+						"episode_number": 1,
+						"name": "Percy and the Oil Painting",
+						"air_date": "2005-10-31",
+						"runtime": 10
+					},
+					{
+						"id": 169547,
+						"episode_number": 2,
+						"name": "Thomas and the Rainbow",
+						"air_date": "2005-10-31",
+						"runtime": 10
+					},
+					{
+						"id": 169548,
+						"episode_number": 3,
+						"name": "Thomas's Milkshake Muddle",
+						"air_date": "2005-11-01",
+						"runtime": 10
+					},
+					{
+						"id": 169549,
+						"episode_number": 4,
+						"name": "Mighty Mac",
+						"air_date": "2005-11-01",
+						"runtime": 10
+					},
+					{
+						"id": 169550,
+						"episode_number": 5,
+						"name": "Molly's Special Special",
+						"air_date": "2005-11-02",
+						"runtime": 10
+					},
+					{
+						"id": 169551,
+						"episode_number": 6,
+						"name": "Respect For Gordon",
+						"air_date": "2005-11-02",
+						"runtime": 10
+					},
+					{
+						"id": 169555,
+						"episode_number": 7,
+						"name": "Thomas and the Birthday Picnic",
+						"air_date": "2005-11-03",
+						"runtime": 10
+					},
+					{
+						"id": 169552,
+						"episode_number": 8,
+						"name": "Tuneful Toots",
+						"air_date": "2005-11-03",
+						"runtime": 10
+					},
+					{
+						"id": 169556,
+						"episode_number": 9,
+						"name": "Thomas and the Toy Shop",
+						"air_date": "2005-11-04",
+						"runtime": 10
+					},
+					{
+						"id": 169557,
+						"episode_number": 10,
+						"name": "Rheneas and the Dinosaur",
+						"air_date": "2005-11-04",
+						"runtime": 10
+					},
+					{
+						"id": 169558,
+						"episode_number": 11,
+						"name": "Thomas and the New Engine",
+						"air_date": "2005-11-05",
+						"runtime": 10
+					},
+					{
+						"id": 169560,
+						"episode_number": 12,
+						"name": "Toby Feels Left Out",
+						"air_date": "2005-11-05",
+						"runtime": 10
+					},
+					{
+						"id": 169559,
+						"episode_number": 13,
+						"name": "Thomas Tries His Best",
+						"air_date": "2005-11-06",
+						"runtime": 10
+					},
+					{
+						"id": 169565,
+						"episode_number": 14,
+						"name": "The Magic Lamp",
+						"air_date": "2005-11-06",
+						"runtime": 10
+					},
+					{
+						"id": 169562,
+						"episode_number": 15,
+						"name": "Thomas and the Statue",
+						"air_date": "2005-11-07",
+						"runtime": 10
+					},
+					{
+						"id": 169561,
+						"episode_number": 16,
+						"name": "Henry and the Flagpole",
+						"air_date": "2005-11-07",
+						"runtime": 10
+					},
+					{
+						"id": 169563,
+						"episode_number": 17,
+						"name": "Emily Knows Best",
+						"air_date": "2005-11-08",
+						"runtime": 10
+					},
+					{
+						"id": 169564,
+						"episode_number": 18,
+						"name": "Thomas's Day Off",
+						"air_date": "2005-11-08",
+						"runtime": 10
+					},
+					{
+						"id": 169566,
+						"episode_number": 19,
+						"name": "Thomas's New Trucks",
+						"air_date": "2005-11-09",
+						"runtime": 10
+					},
+					{
+						"id": 169553,
+						"episode_number": 20,
+						"name": "Duncan and the Old Mine",
+						"air_date": "2005-11-09",
+						"runtime": 10
+					},
+					{
+						"id": 169567,
+						"episode_number": 21,
+						"name": "Bold and Brave",
+						"air_date": "2005-11-10",
+						"runtime": 10
+					},
+					{
+						"id": 169570,
+						"episode_number": 22,
+						"name": "Skarloey the Brave",
+						"air_date": "2005-11-10",
+						"runtime": 10
+					},
+					{
+						"id": 169569,
+						"episode_number": 23,
+						"name": "Saving Edward",
+						"air_date": "2005-11-11",
+						"runtime": 10
+					},
+					{
+						"id": 169568,
+						"episode_number": 24,
+						"name": "Thomas and the Golden Eagle",
+						"air_date": "2005-11-11",
+						"runtime": 10
+					},
+					{
+						"id": 169554,
+						"episode_number": 25,
+						"name": "Keeping Up With James",
+						"air_date": "2005-11-12",
+						"runtime": 10
+					},
+					{
+						"id": 169571,
+						"episode_number": 26,
+						"name": "Flour Power",
+						"air_date": "2005-11-12",
+						"runtime": 10
+					}
+				]
+			},
+			"2304/10": {
+				"episodes": [
+					{
+						"id": 169572,
+						"episode_number": 1,
+						"name": "Follow That Flour",
+						"air_date": "2006-10-02",
+						"runtime": 10
+					},
+					{
+						"id": 169573,
+						"episode_number": 2,
+						"name": "A Smooth Ride",
+						"air_date": "2006-10-02",
+						"runtime": 10
+					},
+					{
+						"id": 169574,
+						"episode_number": 3,
+						"name": "Thomas and the Jet Plane",
+						"air_date": "2006-10-03",
+						"runtime": 10
+					},
+					{
+						"id": 169575,
+						"episode_number": 4,
+						"name": "Percy and the Funfair",
+						"air_date": "2006-10-03",
+						"runtime": 10
+					},
+					{
+						"id": 169576,
+						"episode_number": 5,
+						"name": "The Green Controller",
+						"air_date": "2006-10-04",
+						"runtime": 10
+					},
+					{
+						"id": 169577,
+						"episode_number": 6,
+						"name": "Duncan Drops a Clanger",
+						"air_date": "2006-10-04",
+						"runtime": 10
+					},
+					{
+						"id": 169578,
+						"episode_number": 7,
+						"name": "Thomas's Tricky Tree",
+						"air_date": "2006-10-05",
+						"runtime": 10
+					},
+					{
+						"id": 169579,
+						"episode_number": 8,
+						"name": "Toby's Afternoon Off",
+						"air_date": "2006-10-05",
+						"runtime": 10
+					},
+					{
+						"id": 169580,
+						"episode_number": 9,
+						"name": "It's Good To Be Gordon",
+						"air_date": "2006-10-06",
+						"runtime": 10
+					},
+					{
+						"id": 169581,
+						"episode_number": 10,
+						"name": "Seeing the Sights",
+						"air_date": "2006-10-06",
+						"runtime": 10
+					},
+					{
+						"id": 169582,
+						"episode_number": 11,
+						"name": "Fearless Freddie",
+						"air_date": "2006-10-07",
+						"runtime": 10
+					},
+					{
+						"id": 169583,
+						"episode_number": 12,
+						"name": "Toby's New Shed",
+						"air_date": "2006-10-07",
+						"runtime": 10
+					},
+					{
+						"id": 169584,
+						"episode_number": 13,
+						"name": "Big Strong Henry",
+						"air_date": "2006-10-08",
+						"runtime": 10
+					},
+					{
+						"id": 169585,
+						"episode_number": 14,
+						"name": "Sticky Toffee Thomas",
+						"air_date": "2006-10-08",
+						"runtime": 10
+					},
+					{
+						"id": 169586,
+						"episode_number": 15,
+						"name": "Which Way Now?",
+						"air_date": "2006-10-09",
+						"runtime": 10
+					},
+					{
+						"id": 169587,
+						"episode_number": 16,
+						"name": "Thomas and the Shooting Star",
+						"air_date": "2006-10-09",
+						"runtime": 10
+					},
+					{
+						"id": 169588,
+						"episode_number": 17,
+						"name": "Edward Strikes Out",
+						"air_date": "2006-10-10",
+						"runtime": 10
+					},
+					{
+						"id": 169589,
+						"episode_number": 18,
+						"name": "Topped Off Thomas",
+						"air_date": "2006-10-10",
+						"runtime": 10
+					},
+					{
+						"id": 169590,
+						"episode_number": 19,
+						"name": "Wharf and Peace",
+						"air_date": "2006-10-11",
+						"runtime": 10
+					},
+					{
+						"id": 169591,
+						"episode_number": 20,
+						"name": "Thomas's Frosty Friend",
+						"air_date": "2006-10-11",
+						"runtime": 10
+					},
+					{
+						"id": 169592,
+						"episode_number": 21,
+						"name": "Emily and the Special Coaches",
+						"air_date": "2006-10-12",
+						"runtime": 10
+					},
+					{
+						"id": 169593,
+						"episode_number": 22,
+						"name": "Thomas and the Colours",
+						"air_date": "2006-10-12",
+						"runtime": 10
+					},
+					{
+						"id": 169594,
+						"episode_number": 23,
+						"name": "Thomas and the Birthday Mail",
+						"air_date": "2006-10-13",
+						"runtime": 10
+					},
+					{
+						"id": 169595,
+						"episode_number": 24,
+						"name": "Duncan's Bluff",
+						"air_date": "2006-10-13",
+						"runtime": 10
+					},
+					{
+						"id": 169596,
+						"episode_number": 25,
+						"name": "Missing Trucks",
+						"air_date": "2006-10-14",
+						"runtime": 10
+					},
+					{
+						"id": 169597,
+						"episode_number": 26,
+						"name": "Thomas and the Treasure",
+						"air_date": "2006-10-14",
+						"runtime": 10
+					},
+					{
+						"id": 169598,
+						"episode_number": 27,
+						"name": "James the Second Best",
+						"air_date": "2006-10-15",
+						"runtime": 10
+					},
+					{
+						"id": 169599,
+						"episode_number": 28,
+						"name": "Thomas and Skarloey's Big Day Out",
+						"air_date": "2006-10-15",
+						"runtime": 10
+					}
+				]
+			},
+			"2304/11": {
+				"episodes": [
+					{
+						"id": 169623,
+						"episode_number": 1,
+						"name": "Thomas and the Storyteller",
+						"air_date": "2007-09-03",
+						"runtime": 10
+					},
+					{
+						"id": 169624,
+						"episode_number": 2,
+						"name": "Emily's Rubbish",
+						"air_date": "2007-09-03",
+						"runtime": 10
+					},
+					{
+						"id": 169625,
+						"episode_number": 3,
+						"name": "Dream On",
+						"air_date": "2007-09-04",
+						"runtime": 10
+					},
+					{
+						"id": 169626,
+						"episode_number": 4,
+						"name": "Dirty Work",
+						"air_date": "2007-09-04",
+						"runtime": 10
+					},
+					{
+						"id": 169627,
+						"episode_number": 5,
+						"name": "Hector the Horrid!",
+						"air_date": "2007-09-05",
+						"runtime": 10
+					},
+					{
+						"id": 169628,
+						"episode_number": 6,
+						"name": "Gordon and the Engineer",
+						"air_date": "2007-09-05",
+						"runtime": 10
+					},
+					{
+						"id": 169629,
+						"episode_number": 7,
+						"name": "Thomas and the Spaceship",
+						"air_date": "2007-09-06",
+						"runtime": 10
+					},
+					{
+						"id": 169630,
+						"episode_number": 8,
+						"name": "Henry's Lucky Day",
+						"air_date": "2007-09-06",
+						"runtime": 10
+					},
+					{
+						"id": 169631,
+						"episode_number": 9,
+						"name": "Thomas and the Lighthouse",
+						"air_date": "2007-09-07",
+						"runtime": 10
+					},
+					{
+						"id": 169632,
+						"episode_number": 10,
+						"name": "Thomas and the Big Bang",
+						"air_date": "2007-09-07",
+						"runtime": 10
+					},
+					{
+						"id": 169633,
+						"episode_number": 11,
+						"name": "Smoke and Mirrors",
+						"air_date": "2007-09-08",
+						"runtime": 10
+					},
+					{
+						"id": 169634,
+						"episode_number": 12,
+						"name": "Thomas Sets Sail",
+						"air_date": "2007-09-08",
+						"runtime": 10
+					},
+					{
+						"id": 169635,
+						"episode_number": 13,
+						"name": "Don't Be Silly, Billy",
+						"air_date": "2007-09-09",
+						"runtime": 10
+					},
+					{
+						"id": 169636,
+						"episode_number": 14,
+						"name": "Edward and the Mail",
+						"air_date": "2007-09-09",
+						"runtime": 10
+					},
+					{
+						"id": 169637,
+						"episode_number": 15,
+						"name": "Hide and Peep",
+						"air_date": "2007-09-10",
+						"runtime": 10
+					},
+					{
+						"id": 169638,
+						"episode_number": 16,
+						"name": "Toby's Triumph",
+						"air_date": "2007-09-10",
+						"runtime": 10
+					},
+					{
+						"id": 169639,
+						"episode_number": 17,
+						"name": "Thomas and the Runaway Car",
+						"air_date": "2007-09-11",
+						"runtime": 10
+					},
+					{
+						"id": 169640,
+						"episode_number": 18,
+						"name": "Thomas In Trouble",
+						"air_date": "2007-09-11",
+						"runtime": 10
+					},
+					{
+						"id": 169641,
+						"episode_number": 19,
+						"name": "Thomas and the Stinky Cheese",
+						"air_date": "2007-09-12",
+						"runtime": 10
+					},
+					{
+						"id": 169642,
+						"episode_number": 20,
+						"name": "Percy and the Left Luggage",
+						"air_date": "2007-09-12",
+						"runtime": 10
+					},
+					{
+						"id": 169648,
+						"episode_number": 21,
+						"name": "Skarloey Storms Through",
+						"air_date": "2008-01-09",
+						"runtime": 10
+					},
+					{
+						"id": 169644,
+						"episode_number": 22,
+						"name": "Cool Truckings",
+						"air_date": "2008-01-10",
+						"runtime": 10
+					},
+					{
+						"id": 169647,
+						"episode_number": 23,
+						"name": "Wash Behind Your Buffers",
+						"air_date": "2008-01-11",
+						"runtime": 10
+					},
+					{
+						"id": 169643,
+						"episode_number": 24,
+						"name": "Duncan Does It All",
+						"air_date": "2008-01-13",
+						"runtime": 10
+					},
+					{
+						"id": 169645,
+						"episode_number": 25,
+						"name": "Sir Handel In Charge",
+						"air_date": "2008-01-14",
+						"runtime": 10
+					},
+					{
+						"id": 169646,
+						"episode_number": 26,
+						"name": "Ding-A-Ling",
+						"air_date": "2008-01-15",
+						"runtime": 10
+					}
+				]
+			},
+			"2304/12": {
+				"episodes": [
+					{
+						"id": 169649,
+						"episode_number": 1,
+						"name": "Thomas and the Billboard",
+						"air_date": "2008-09-01",
+						"runtime": 10
+					},
+					{
+						"id": 169650,
+						"episode_number": 2,
+						"name": "Steady Eddie",
+						"air_date": "2008-09-02",
+						"runtime": 10
+					},
+					{
+						"id": 169652,
+						"episode_number": 3,
+						"name": "Rosie's Funfair Special",
+						"air_date": "2008-09-03",
+						"runtime": 10
+					},
+					{
+						"id": 169653,
+						"episode_number": 4,
+						"name": "Mountain Marvel",
+						"air_date": "2008-09-04",
+						"runtime": 10
+					},
+					{
+						"id": 169651,
+						"episode_number": 5,
+						"name": "Henry Gets It Wrong",
+						"air_date": "2008-09-05",
+						"runtime": 10
+					},
+					{
+						"id": 169656,
+						"episode_number": 6,
+						"name": "Heave Ho Thomas!",
+						"air_date": "2008-09-08",
+						"runtime": 10
+					},
+					{
+						"id": 169654,
+						"episode_number": 7,
+						"name": "Toby's Special Surprise",
+						"air_date": "2008-09-09",
+						"runtime": 10
+					},
+					{
+						"id": 169658,
+						"episode_number": 8,
+						"name": "Excellent Emily",
+						"air_date": "2008-09-10",
+						"runtime": 10
+					},
+					{
+						"id": 169655,
+						"episode_number": 9,
+						"name": "The Party Surprise",
+						"air_date": "2008-09-11",
+						"runtime": 10
+					},
+					{
+						"id": 169657,
+						"episode_number": 10,
+						"name": "Saved You!",
+						"air_date": "2008-09-12",
+						"runtime": 10
+					},
+					{
+						"id": 169659,
+						"episode_number": 11,
+						"name": "Duncan and the Hot Air Balloon",
+						"air_date": "2008-09-15",
+						"runtime": 10
+					},
+					{
+						"id": 169660,
+						"episode_number": 12,
+						"name": "James Works It Out",
+						"air_date": "2008-09-16",
+						"runtime": 10
+					},
+					{
+						"id": 169662,
+						"episode_number": 13,
+						"name": "Tram Trouble",
+						"air_date": "2008-09-17",
+						"runtime": 10
+					},
+					{
+						"id": 169661,
+						"episode_number": 14,
+						"name": "Don't Go Back",
+						"air_date": "2008-09-18",
+						"runtime": 10
+					},
+					{
+						"id": 169665,
+						"episode_number": 15,
+						"name": "Gordon Takes a Shortcut",
+						"air_date": "2008-09-19",
+						"runtime": 10
+					},
+					{
+						"id": 169666,
+						"episode_number": 16,
+						"name": "The Man in the Hills",
+						"air_date": "2008-09-22",
+						"runtime": 10
+					},
+					{
+						"id": 169664,
+						"episode_number": 17,
+						"name": "Thomas Puts the Brakes On",
+						"air_date": "2008-09-23",
+						"runtime": 10
+					},
+					{
+						"id": 169663,
+						"episode_number": 18,
+						"name": "Percy and the Bandstand",
+						"air_date": "2008-09-24",
+						"runtime": 10
+					},
+					{
+						"id": 169667,
+						"episode_number": 19,
+						"name": "Push Me, Pull You",
+						"air_date": "2008-09-25",
+						"runtime": 10
+					},
+					{
+						"id": 169668,
+						"episode_number": 20,
+						"name": "Best Friends",
+						"air_date": "2008-09-26",
+						"runtime": 10
+					}
+				]
+			},
+			"2304/13": {
+				"episodes": [
+					{
+						"id": 169670,
+						"episode_number": 1,
+						"name": "Creaky Cranky",
+						"air_date": "2010-01-25",
+						"runtime": 11
+					},
+					{
+						"id": 169669,
+						"episode_number": 2,
+						"name": "The Lion of Sodor",
+						"air_date": "2010-01-26",
+						"runtime": 11
+					},
+					{
+						"id": 169671,
+						"episode_number": 3,
+						"name": "Tickled Pink",
+						"air_date": "2010-01-27",
+						"runtime": 11
+					},
+					{
+						"id": 169673,
+						"episode_number": 4,
+						"name": "Double Trouble",
+						"air_date": "2010-01-28",
+						"runtime": 11
+					},
+					{
+						"id": 169672,
+						"episode_number": 5,
+						"name": "Slippy Sodor",
+						"air_date": "2010-01-29",
+						"runtime": 11
+					},
+					{
+						"id": 169674,
+						"episode_number": 6,
+						"name": "The Early Bird",
+						"air_date": "2010-02-01",
+						"runtime": 11
+					},
+					{
+						"id": 169677,
+						"episode_number": 7,
+						"name": "Play Time",
+						"air_date": "2010-02-02",
+						"runtime": 11
+					},
+					{
+						"id": 169675,
+						"episode_number": 8,
+						"name": "Thomas and the Pigs",
+						"air_date": "2010-02-03",
+						"runtime": 11
+					},
+					{
+						"id": 169676,
+						"episode_number": 9,
+						"name": "Time for a Story",
+						"air_date": "2010-02-04",
+						"runtime": 11
+					},
+					{
+						"id": 169679,
+						"episode_number": 10,
+						"name": "Percy's Parcel",
+						"air_date": "2010-02-05",
+						"runtime": 11
+					},
+					{
+						"id": 169678,
+						"episode_number": 11,
+						"name": "Toby's New Whistle",
+						"air_date": "2010-02-08",
+						"runtime": 11
+					},
+					{
+						"id": 169680,
+						"episode_number": 12,
+						"name": "A Blooming Mess",
+						"air_date": "2010-02-09",
+						"runtime": 11
+					},
+					{
+						"id": 169682,
+						"episode_number": 13,
+						"name": "Thomas and the Runaway Kite",
+						"air_date": "2010-02-10",
+						"runtime": 11
+					},
+					{
+						"id": 169681,
+						"episode_number": 14,
+						"name": "Steamy Sodor",
+						"air_date": "2010-02-11",
+						"runtime": 11
+					},
+					{
+						"id": 169683,
+						"episode_number": 15,
+						"name": "Splish, Splash, Splosh!",
+						"air_date": "2010-02-12",
+						"runtime": 11
+					},
+					{
+						"id": 169685,
+						"episode_number": 16,
+						"name": "The Biggest Present of All",
+						"air_date": "2010-02-15",
+						"runtime": 11
+					},
+					{
+						"id": 169684,
+						"episode_number": 17,
+						"name": "Snow Tracks",
+						"air_date": "2010-02-16",
+						"runtime": 11
+					},
+					{
+						"id": 169686,
+						"episode_number": 18,
+						"name": "Henry's Good Deeds",
+						"air_date": "2010-02-17",
+						"runtime": 11
+					},
+					{
+						"id": 169687,
+						"episode_number": 19,
+						"name": "Buzzy Bees",
+						"air_date": "2010-02-18",
+						"runtime": 11
+					},
+					{
+						"id": 169688,
+						"episode_number": 20,
+						"name": "Hiro Helps Out",
+						"air_date": "2010-02-19",
+						"runtime": 11
+					}
+				]
+			},
+			"2304/14": {
+				"episodes": [
+					{
+						"id": 169808,
+						"episode_number": 1,
+						"name": "Thomas's Tall Friend",
+						"air_date": "2010-10-11",
+						"runtime": 11
+					},
+					{
+						"id": 169807,
+						"episode_number": 2,
+						"name": "James in the Dark",
+						"air_date": "2010-10-12",
+						"runtime": 11
+					},
+					{
+						"id": 169810,
+						"episode_number": 3,
+						"name": "Pingy Pongy Pick Up",
+						"air_date": "2010-10-13",
+						"runtime": 11
+					},
+					{
+						"id": 169809,
+						"episode_number": 4,
+						"name": "Charlie and Eddie",
+						"air_date": "2010-10-14",
+						"runtime": 11
+					},
+					{
+						"id": 169811,
+						"episode_number": 5,
+						"name": "Toby and the Whistling Woods",
+						"air_date": "2010-10-15",
+						"runtime": 11
+					},
+					{
+						"id": 169815,
+						"episode_number": 6,
+						"name": "Henry's Health and Safety",
+						"air_date": "2010-10-18",
+						"runtime": 11
+					},
+					{
+						"id": 169812,
+						"episode_number": 7,
+						"name": "Diesel's Special Delivery",
+						"air_date": "2010-10-19",
+						"runtime": 11
+					},
+					{
+						"id": 169813,
+						"episode_number": 8,
+						"name": "Pop Goes Thomas",
+						"air_date": "2010-10-20",
+						"runtime": 11
+					},
+					{
+						"id": 169814,
+						"episode_number": 9,
+						"name": "Victor Says Yes",
+						"air_date": "2010-10-21",
+						"runtime": 11
+					},
+					{
+						"id": 169819,
+						"episode_number": 10,
+						"name": "Thomas in Charge",
+						"air_date": "2010-10-22",
+						"runtime": 11
+					},
+					{
+						"id": 169817,
+						"episode_number": 11,
+						"name": "Being Percy",
+						"air_date": "2010-10-25",
+						"runtime": 11
+					},
+					{
+						"id": 169818,
+						"episode_number": 12,
+						"name": "Merry Winter Wish",
+						"air_date": "2010-10-26",
+						"runtime": 11
+					},
+					{
+						"id": 169816,
+						"episode_number": 13,
+						"name": "Thomas and the Snowman Party",
+						"air_date": "2010-10-27",
+						"runtime": 11
+					},
+					{
+						"id": 169822,
+						"episode_number": 14,
+						"name": "Thomas's Crazy Day",
+						"air_date": "2010-10-28",
+						"runtime": 11
+					},
+					{
+						"id": 169820,
+						"episode_number": 15,
+						"name": "Jumping Jobi Wood!",
+						"air_date": "2010-10-29",
+						"runtime": 11
+					},
+					{
+						"id": 169821,
+						"episode_number": 16,
+						"name": "Thomas and Scruff",
+						"air_date": "2010-11-01",
+						"runtime": 11
+					},
+					{
+						"id": 169823,
+						"episode_number": 17,
+						"name": "O the Indignity",
+						"air_date": "2010-11-02",
+						"runtime": 11
+					},
+					{
+						"id": 169825,
+						"episode_number": 18,
+						"name": "Jitters and Japes",
+						"air_date": "2010-11-03",
+						"runtime": 11
+					},
+					{
+						"id": 169824,
+						"episode_number": 19,
+						"name": "Merry Misty Island",
+						"air_date": "2010-11-04",
+						"runtime": 11
+					},
+					{
+						"id": 169826,
+						"episode_number": 20,
+						"name": "Henry's Magic Box",
+						"air_date": "2010-11-08",
+						"runtime": 11
+					}
+				]
+			},
+			"2304/15": {
+				"episodes": [
+					{
+						"id": 169789,
+						"episode_number": 1,
+						"name": "Gordon and Ferdinand",
+						"air_date": "2011-03-01",
+						"runtime": 11
+					},
+					{
+						"id": 169787,
+						"episode_number": 2,
+						"name": "Toby and Bash",
+						"air_date": "2011-03-02",
+						"runtime": 11
+					},
+					{
+						"id": 169788,
+						"episode_number": 3,
+						"name": "Emily and Dash",
+						"air_date": "2011-03-03",
+						"runtime": 11
+					},
+					{
+						"id": 169791,
+						"episode_number": 4,
+						"name": "Percy's New Friends",
+						"air_date": "2011-03-04",
+						"runtime": 11
+					},
+					{
+						"id": 169792,
+						"episode_number": 5,
+						"name": "Edward the Hero",
+						"air_date": "2011-03-07",
+						"runtime": 11
+					},
+					{
+						"id": 169790,
+						"episode_number": 6,
+						"name": "James to the Rescue",
+						"air_date": "2011-03-08",
+						"runtime": 17
+					},
+					{
+						"id": 169794,
+						"episode_number": 7,
+						"name": "Happy Hiro",
+						"air_date": "2011-03-09",
+						"runtime": 11
+					},
+					{
+						"id": 169795,
+						"episode_number": 8,
+						"name": "Up, Up and Away",
+						"air_date": "2011-03-10",
+						"runtime": 11
+					},
+					{
+						"id": 169793,
+						"episode_number": 9,
+						"name": "Henry's Happy Coal",
+						"air_date": "2011-03-11",
+						"runtime": 11
+					},
+					{
+						"id": 169799,
+						"episode_number": 10,
+						"name": "Let It Snow",
+						"air_date": "2011-03-14",
+						"runtime": 11
+					},
+					{
+						"id": 169796,
+						"episode_number": 11,
+						"name": "Surprise, Surprise",
+						"air_date": "2011-03-15",
+						"runtime": 11
+					},
+					{
+						"id": 169797,
+						"episode_number": 12,
+						"name": "Spencer the Grand",
+						"air_date": "2011-03-16",
+						"runtime": 11
+					},
+					{
+						"id": 169798,
+						"episode_number": 13,
+						"name": "Stop That Bus!",
+						"air_date": "2011-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 169802,
+						"episode_number": 14,
+						"name": "Stuck On You",
+						"air_date": "2011-03-18",
+						"runtime": 11
+					},
+					{
+						"id": 169800,
+						"episode_number": 15,
+						"name": "Big Belle",
+						"air_date": "2011-03-21",
+						"runtime": 11
+					},
+					{
+						"id": 169803,
+						"episode_number": 16,
+						"name": "Kevin the Steamie",
+						"air_date": "2011-03-22",
+						"runtime": 11
+					},
+					{
+						"id": 169801,
+						"episode_number": 17,
+						"name": "Wonky Whistle",
+						"air_date": "2011-03-23",
+						"runtime": 11
+					},
+					{
+						"id": 169805,
+						"episode_number": 18,
+						"name": "Percy the Snowman",
+						"air_date": "2011-03-24",
+						"runtime": 11
+					},
+					{
+						"id": 169806,
+						"episode_number": 19,
+						"name": "Tree Trouble",
+						"air_date": "2011-03-25",
+						"runtime": 11
+					},
+					{
+						"id": 169804,
+						"episode_number": 20,
+						"name": "Fiery Flynn",
+						"air_date": "2011-03-28",
+						"runtime": 11
+					}
+				]
+			},
+			"2304/16": {
+				"episodes": [
+					{
+						"id": 169827,
+						"episode_number": 1,
+						"name": "Race To The Rescue",
+						"air_date": "2012-02-20",
+						"runtime": 11
+					},
+					{
+						"id": 169828,
+						"episode_number": 2,
+						"name": "Ol' Wheezy Wobbles",
+						"air_date": "2012-02-21",
+						"runtime": 11
+					},
+					{
+						"id": 169829,
+						"episode_number": 3,
+						"name": "Express Coming Through",
+						"air_date": "2012-02-22",
+						"runtime": 11
+					},
+					{
+						"id": 169832,
+						"episode_number": 4,
+						"name": "Percy & The Monster Of Brendam",
+						"air_date": "2012-02-23",
+						"runtime": 11
+					},
+					{
+						"id": 169831,
+						"episode_number": 5,
+						"name": "Ho Ho Snowman",
+						"air_date": "2012-02-24",
+						"runtime": 11
+					},
+					{
+						"id": 169830,
+						"episode_number": 6,
+						"name": "Flash Bang Wallop!",
+						"air_date": "2012-02-27",
+						"runtime": 11
+					},
+					{
+						"id": 169835,
+						"episode_number": 7,
+						"name": "Thomas & The Rubbish Train",
+						"air_date": "2012-02-28",
+						"runtime": 11
+					},
+					{
+						"id": 169833,
+						"episode_number": 8,
+						"name": "Thomas Toots The Crows",
+						"air_date": "2012-02-29",
+						"runtime": 11
+					},
+					{
+						"id": 169836,
+						"episode_number": 9,
+						"name": "Bust My Buffers",
+						"air_date": "2012-03-01",
+						"runtime": 11
+					},
+					{
+						"id": 169834,
+						"episode_number": 10,
+						"name": "Percy & The Calliope",
+						"air_date": "2012-03-02",
+						"runtime": 11
+					},
+					{
+						"id": 169837,
+						"episode_number": 11,
+						"name": "Thomas & The Sounds Of Sodor",
+						"air_date": "2012-03-05",
+						"runtime": 11
+					},
+					{
+						"id": 169838,
+						"episode_number": 12,
+						"name": "Salty's Surprise",
+						"air_date": "2012-03-06",
+						"runtime": 11
+					},
+					{
+						"id": 169839,
+						"episode_number": 13,
+						"name": "Sodor Surprise Day",
+						"air_date": "2012-03-07",
+						"runtime": 11
+					},
+					{
+						"id": 169840,
+						"episode_number": 14,
+						"name": "Emily's Winter Party Special",
+						"air_date": "2012-03-08",
+						"runtime": 11
+					},
+					{
+						"id": 169842,
+						"episode_number": 15,
+						"name": "Muddy Matters",
+						"air_date": "2012-03-09",
+						"runtime": 11
+					},
+					{
+						"id": 169841,
+						"episode_number": 16,
+						"name": "Whiff's Wish",
+						"air_date": "2012-03-12",
+						"runtime": 11
+					},
+					{
+						"id": 169845,
+						"episode_number": 17,
+						"name": "Welcome Stafford!",
+						"air_date": "2012-03-13",
+						"runtime": 11
+					},
+					{
+						"id": 169846,
+						"episode_number": 18,
+						"name": "Don't Bother Victor!",
+						"air_date": "2012-03-14",
+						"runtime": 11
+					},
+					{
+						"id": 169844,
+						"episode_number": 19,
+						"name": "Happy Birthday Sir!",
+						"air_date": "2012-03-15",
+						"runtime": 11
+					},
+					{
+						"id": 169843,
+						"episode_number": 20,
+						"name": "Christmas Tree Express",
+						"air_date": "2012-12-25",
+						"runtime": 11
+					}
+				]
+			},
+			"2304/17": {
+				"episodes": [
+					{
+						"id": 169847,
+						"episode_number": 1,
+						"name": "Kevin's Cranky Friend",
+						"air_date": "2013-06-03",
+						"runtime": 11
+					},
+					{
+						"id": 169848,
+						"episode_number": 2,
+						"name": "Scruff's Makeover",
+						"air_date": "2013-06-04",
+						"runtime": 11
+					},
+					{
+						"id": 169849,
+						"episode_number": 3,
+						"name": "Wayward Winston",
+						"air_date": "2013-06-05",
+						"runtime": 11
+					},
+					{
+						"id": 169850,
+						"episode_number": 4,
+						"name": "Gordon Runs Dry",
+						"air_date": "2013-06-06",
+						"runtime": 11
+					},
+					{
+						"id": 169851,
+						"episode_number": 5,
+						"name": "Calm Down Caitlin",
+						"air_date": "2013-06-07",
+						"runtime": 11
+					},
+					{
+						"id": 169852,
+						"episode_number": 6,
+						"name": "Steamie Stafford",
+						"air_date": "2013-06-10",
+						"runtime": 11
+					},
+					{
+						"id": 169853,
+						"episode_number": 7,
+						"name": "Henry's Hero",
+						"air_date": "2013-06-11",
+						"runtime": 11
+					},
+					{
+						"id": 169854,
+						"episode_number": 8,
+						"name": "Luke's New Friend",
+						"air_date": "2013-06-12",
+						"runtime": 11
+					},
+					{
+						"id": 169856,
+						"episode_number": 9,
+						"name": "The Switch",
+						"air_date": "2013-06-13",
+						"runtime": 11
+					},
+					{
+						"id": 169855,
+						"episode_number": 10,
+						"name": "Not Now, Charlie!",
+						"air_date": "2013-06-14",
+						"runtime": 11
+					},
+					{
+						"id": 169858,
+						"episode_number": 11,
+						"name": "The Lost Puff",
+						"air_date": "2013-09-30",
+						"runtime": 11
+					},
+					{
+						"id": 169859,
+						"episode_number": 12,
+						"name": "The Thomas Way",
+						"air_date": "2013-10-01",
+						"runtime": 11
+					},
+					{
+						"id": 169860,
+						"episode_number": 13,
+						"name": "The Phantom Express",
+						"air_date": "2013-10-02",
+						"runtime": 11
+					},
+					{
+						"id": 169861,
+						"episode_number": 14,
+						"name": "Percy's Lucky Day",
+						"air_date": "2013-10-03",
+						"runtime": 11
+					},
+					{
+						"id": 169862,
+						"episode_number": 15,
+						"name": "Bill Or Ben?",
+						"air_date": "2013-10-04",
+						"runtime": 11
+					},
+					{
+						"id": 169863,
+						"episode_number": 16,
+						"name": "Too Many Fire Engines",
+						"air_date": "2013-11-05",
+						"runtime": 11
+					},
+					{
+						"id": 169864,
+						"episode_number": 17,
+						"name": "No Snow For Thomas",
+						"air_date": "2013-12-23",
+						"runtime": 11
+					},
+					{
+						"id": 169866,
+						"episode_number": 18,
+						"name": "Santa's Little Engine",
+						"air_date": "2013-12-24",
+						"runtime": 11
+					},
+					{
+						"id": 169865,
+						"episode_number": 19,
+						"name": "The Missing Christmas Decorations",
+						"air_date": "2013-12-25",
+						"runtime": 11
+					},
+					{
+						"id": 169857,
+						"episode_number": 20,
+						"name": "The Frozen Turntable",
+						"air_date": "2013-12-26",
+						"runtime": 11
+					},
+					{
+						"id": 968907,
+						"episode_number": 21,
+						"name": "Away From The Sea",
+						"air_date": "2014-07-05",
+						"runtime": 11
+					},
+					{
+						"id": 968928,
+						"episode_number": 22,
+						"name": "Gone Fishing",
+						"air_date": "2014-07-05",
+						"runtime": 11
+					},
+					{
+						"id": 968911,
+						"episode_number": 23,
+						"name": "The Afternoon Tea Express",
+						"air_date": "2014-07-06",
+						"runtime": 11
+					},
+					{
+						"id": 968909,
+						"episode_number": 24,
+						"name": "The Smelly Kipper",
+						"air_date": "2014-07-06",
+						"runtime": 11
+					},
+					{
+						"id": 968906,
+						"episode_number": 25,
+						"name": "No More Mr Nice Engine",
+						"air_date": "2014-11-21",
+						"runtime": 11
+					},
+					{
+						"id": 968908,
+						"episode_number": 26,
+						"name": "Thomas' Shortcut",
+						"air_date": "2014-11-21",
+						"runtime": 11
+					}
+				]
+			},
+			"2304/18": {
+				"episodes": [
+					{
+						"id": 1233612,
+						"episode_number": 1,
+						"name": "Old Reliable Edward",
+						"air_date": "2014-08-25",
+						"runtime": 11
+					},
+					{
+						"id": 1233613,
+						"episode_number": 2,
+						"name": "Not So Slow Coaches",
+						"air_date": "2014-08-26",
+						"runtime": 11
+					},
+					{
+						"id": 1233614,
+						"episode_number": 3,
+						"name": "Flatbeds Of Fear",
+						"air_date": "2014-08-27",
+						"runtime": 11
+					},
+					{
+						"id": 1233727,
+						"episode_number": 4,
+						"name": "Disappearing Diesels",
+						"air_date": "2014-08-28",
+						"runtime": 11
+					},
+					{
+						"id": 1233728,
+						"episode_number": 5,
+						"name": "Signals Crossed",
+						"air_date": "2014-08-29",
+						"runtime": 11
+					},
+					{
+						"id": 1233729,
+						"episode_number": 6,
+						"name": "Toad's Adventure",
+						"air_date": "2014-09-01",
+						"runtime": 11
+					},
+					{
+						"id": 1233730,
+						"episode_number": 7,
+						"name": "Duck In The Water",
+						"air_date": "2014-09-02",
+						"runtime": 11
+					},
+					{
+						"id": 1233731,
+						"episode_number": 8,
+						"name": "Duck & The Slip Coaches",
+						"air_date": "2014-09-03",
+						"runtime": 11
+					},
+					{
+						"id": 1233732,
+						"episode_number": 9,
+						"name": "Thomas The Quarry Engine",
+						"air_date": "2014-09-04",
+						"runtime": 11
+					},
+					{
+						"id": 1233733,
+						"episode_number": 10,
+						"name": "Thomas & The Emergency Cable",
+						"air_date": "2014-09-05",
+						"runtime": 11
+					},
+					{
+						"id": 1233734,
+						"episode_number": 11,
+						"name": "Duncan & The Grumpy Passenger",
+						"air_date": "2014-09-08",
+						"runtime": 11
+					},
+					{
+						"id": 1233735,
+						"episode_number": 12,
+						"name": "Marion & The Pipe",
+						"air_date": "2014-09-09",
+						"runtime": 11
+					},
+					{
+						"id": 1233737,
+						"episode_number": 13,
+						"name": "Missing Gator",
+						"air_date": "2014-09-10",
+						"runtime": 11
+					},
+					{
+						"id": 1233738,
+						"episode_number": 14,
+						"name": "No Steam Without Coal",
+						"air_date": "2014-09-11",
+						"runtime": 11
+					},
+					{
+						"id": 1233739,
+						"episode_number": 15,
+						"name": "Spencer's VIP",
+						"air_date": "2014-09-12",
+						"runtime": 11
+					},
+					{
+						"id": 1233740,
+						"episode_number": 16,
+						"name": "Toad's Bright Idea",
+						"air_date": "2014-09-15",
+						"runtime": 11
+					},
+					{
+						"id": 1233741,
+						"episode_number": 17,
+						"name": "Long Lost Friend",
+						"air_date": "2014-12-23",
+						"runtime": 11
+					},
+					{
+						"id": 1233742,
+						"episode_number": 18,
+						"name": "Last Train For Christmas",
+						"air_date": "2014-12-24",
+						"runtime": 11
+					},
+					{
+						"id": 1233743,
+						"episode_number": 19,
+						"name": "Duncan The Humbug",
+						"air_date": "2014-12-25",
+						"runtime": 11
+					},
+					{
+						"id": 1233744,
+						"episode_number": 20,
+						"name": "The Perfect Gift",
+						"air_date": "2014-12-26",
+						"runtime": 11
+					},
+					{
+						"id": 1233745,
+						"episode_number": 21,
+						"name": "Emily Saves The World",
+						"air_date": "2015-07-27",
+						"runtime": 11
+					},
+					{
+						"id": 1233746,
+						"episode_number": 22,
+						"name": "Timothy & The Rainbow Truck",
+						"air_date": "2015-07-28",
+						"runtime": 11
+					},
+					{
+						"id": 1233747,
+						"episode_number": 23,
+						"name": "Marion & The Dinosaurs",
+						"air_date": "2015-07-29",
+						"runtime": 11
+					},
+					{
+						"id": 1233748,
+						"episode_number": 24,
+						"name": "Samson At Your Service",
+						"air_date": "2015-07-30",
+						"runtime": 11
+					},
+					{
+						"id": 1233749,
+						"episode_number": 25,
+						"name": "Samson Sent For Scrap",
+						"air_date": "2015-07-31",
+						"runtime": 11
+					},
+					{
+						"id": 1233750,
+						"episode_number": 26,
+						"name": "Millie & The Volcano",
+						"air_date": "2015-07-31",
+						"runtime": 11
+					}
+				]
+			},
+			"2304/19": {
+				"episodes": [
+					{
+						"id": 1233754,
+						"episode_number": 1,
+						"name": "Who's Geoffrey?",
+						"air_date": "2015-09-21",
+						"runtime": 11
+					},
+					{
+						"id": 1233755,
+						"episode_number": 2,
+						"name": "The Truth About Toby",
+						"air_date": "2015-09-22",
+						"runtime": 11
+					},
+					{
+						"id": 1233756,
+						"episode_number": 3,
+						"name": "Lost Property",
+						"air_date": "2015-09-23",
+						"runtime": 11
+					},
+					{
+						"id": 1233757,
+						"episode_number": 4,
+						"name": "Henry Spots Trouble",
+						"air_date": "2015-09-24",
+						"runtime": 11
+					},
+					{
+						"id": 1233758,
+						"episode_number": 5,
+						"name": "A Cranky Christmas",
+						"air_date": "2016-01-04",
+						"runtime": 11
+					},
+					{
+						"id": 1233759,
+						"episode_number": 6,
+						"name": "Snow Place Like Home",
+						"air_date": "2016-01-05",
+						"runtime": 11
+					},
+					{
+						"id": 1233760,
+						"episode_number": 7,
+						"name": "The Beast Of Sodor",
+						"air_date": "2016-01-06",
+						"runtime": 11
+					},
+					{
+						"id": 1233761,
+						"episode_number": 8,
+						"name": "Toad And The Whale",
+						"air_date": "2016-03-14",
+						"runtime": 11
+					},
+					{
+						"id": 1233768,
+						"episode_number": 9,
+						"name": "Very Important Sheep",
+						"air_date": "2016-03-15",
+						"runtime": 11
+					},
+					{
+						"id": 1233762,
+						"episode_number": 10,
+						"name": "Salty All At Sea",
+						"air_date": "2016-03-16",
+						"runtime": 11
+					},
+					{
+						"id": 1233763,
+						"episode_number": 11,
+						"name": "Den and Dart",
+						"air_date": "2016-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 1233764,
+						"episode_number": 12,
+						"name": "Helping Hiro",
+						"air_date": "2016-03-18",
+						"runtime": 11
+					},
+					{
+						"id": 1233765,
+						"episode_number": 13,
+						"name": "Slow Stephen",
+						"air_date": "2016-07-11",
+						"runtime": 11
+					},
+					{
+						"id": 1233766,
+						"episode_number": 14,
+						"name": "Two Wheels Good",
+						"air_date": "2016-07-12",
+						"runtime": 11
+					},
+					{
+						"id": 1233769,
+						"episode_number": 15,
+						"name": "Reds vs Blues",
+						"air_date": "2016-07-13",
+						"runtime": 11
+					},
+					{
+						"id": 1233770,
+						"episode_number": 16,
+						"name": "Best Engine Ever",
+						"air_date": "2016-07-14",
+						"runtime": 11
+					},
+					{
+						"id": 1233771,
+						"episode_number": 17,
+						"name": "The Little Engine Who Raced Ahead",
+						"air_date": "2016-07-15",
+						"runtime": 11
+					},
+					{
+						"id": 1233772,
+						"episode_number": 18,
+						"name": "Philip To The Rescue",
+						"air_date": "2016-07-18",
+						"runtime": 11
+					},
+					{
+						"id": 1233780,
+						"episode_number": 19,
+						"name": "Diesel's Ghostly Christmas (1)",
+						"air_date": "2016-12-26",
+						"runtime": 11
+					},
+					{
+						"id": 2279060,
+						"episode_number": 20,
+						"name": "Diesel's Ghostly Christmas (2)",
+						"air_date": "2016-12-26",
+						"runtime": 11
+					},
+					{
+						"id": 1233773,
+						"episode_number": 21,
+						"name": "Thomas The Babysitter",
+						"air_date": "2017-03-06",
+						"runtime": 11
+					},
+					{
+						"id": 1233778,
+						"episode_number": 22,
+						"name": "Rocky Rescue",
+						"air_date": "2017-03-06",
+						"runtime": 11
+					},
+					{
+						"id": 1233776,
+						"episode_number": 23,
+						"name": "The Other Side Of The Mountain",
+						"air_date": "2017-03-07",
+						"runtime": 11
+					},
+					{
+						"id": 1233775,
+						"episode_number": 24,
+						"name": "No Help At All",
+						"air_date": "2017-03-08",
+						"runtime": 11
+					},
+					{
+						"id": 1233779,
+						"episode_number": 25,
+						"name": "Goodbye Fat Controller",
+						"air_date": "2017-03-09",
+						"runtime": 11
+					},
+					{
+						"id": 1233777,
+						"episode_number": 26,
+						"name": "Wild Water Rescue",
+						"air_date": "2017-03-10",
+						"runtime": 11
+					}
+				]
+			},
+			"2304/20": {
+				"episodes": [
+					{
+						"id": 1321952,
+						"episode_number": 1,
+						"name": "Sidney Sings",
+						"air_date": "2016-09-05",
+						"runtime": 11
+					},
+					{
+						"id": 1233829,
+						"episode_number": 2,
+						"name": "Toby's New Friend",
+						"air_date": "2016-09-06",
+						"runtime": 11
+					},
+					{
+						"id": 1233830,
+						"episode_number": 3,
+						"name": "Henry Gets the Express",
+						"air_date": "2016-09-07",
+						"runtime": 11
+					},
+					{
+						"id": 1233831,
+						"episode_number": 4,
+						"name": "Diesel and the Ducklings",
+						"air_date": "2016-09-08",
+						"runtime": 11
+					},
+					{
+						"id": 1233832,
+						"episode_number": 5,
+						"name": "Bradford the Brake Van",
+						"air_date": "2016-09-09",
+						"runtime": 11
+					},
+					{
+						"id": 2188263,
+						"episode_number": 6,
+						"name": "Saving Time",
+						"air_date": "2016-11-21",
+						"runtime": 11
+					},
+					{
+						"id": 2188261,
+						"episode_number": 7,
+						"name": "Ryan and Daisy",
+						"air_date": "2016-11-22",
+						"runtime": 11
+					},
+					{
+						"id": 2188262,
+						"episode_number": 8,
+						"name": "Pouty James",
+						"air_date": "2016-11-23",
+						"runtime": 11
+					},
+					{
+						"id": 2188264,
+						"episode_number": 9,
+						"name": "Blown Away",
+						"air_date": "2016-11-24",
+						"runtime": 11
+					},
+					{
+						"id": 2188276,
+						"episode_number": 10,
+						"name": "The Way She Does It",
+						"air_date": "2016-11-25",
+						"runtime": 11
+					},
+					{
+						"id": 1233837,
+						"episode_number": 11,
+						"name": "Letters to Santa",
+						"air_date": "2016-12-27",
+						"runtime": 11
+					},
+					{
+						"id": 1233836,
+						"episode_number": 12,
+						"name": "Love Me Tender",
+						"air_date": "2016-12-28",
+						"runtime": 11
+					},
+					{
+						"id": 1233833,
+						"episode_number": 13,
+						"name": "The Railcar and the Coaches",
+						"air_date": "2016-12-29",
+						"runtime": 11
+					},
+					{
+						"id": 2188275,
+						"episode_number": 14,
+						"name": "Mucking About",
+						"air_date": "2017-06-05",
+						"runtime": 11
+					},
+					{
+						"id": 2188265,
+						"episode_number": 15,
+						"name": "Cautious Connor",
+						"air_date": "2017-06-06",
+						"runtime": 11
+					},
+					{
+						"id": 2188266,
+						"episode_number": 16,
+						"name": "All in Vain",
+						"air_date": "2017-06-07",
+						"runtime": 11
+					},
+					{
+						"id": 2188267,
+						"episode_number": 17,
+						"name": "Buckled Tracks and Bumpy Trucks",
+						"air_date": "2017-06-08",
+						"runtime": 11
+					},
+					{
+						"id": 2188268,
+						"episode_number": 18,
+						"name": "Tit for Tat",
+						"air_date": "2017-06-09",
+						"runtime": 11
+					},
+					{
+						"id": 2188269,
+						"episode_number": 19,
+						"name": "Mike's Whistle",
+						"air_date": "2017-06-12",
+						"runtime": 11
+					},
+					{
+						"id": 2188270,
+						"episode_number": 20,
+						"name": "Useful Railway",
+						"air_date": "2017-06-13",
+						"runtime": 11
+					},
+					{
+						"id": 2188271,
+						"episode_number": 21,
+						"name": "Henry in the Dark",
+						"air_date": "2017-07-24",
+						"runtime": 11
+					},
+					{
+						"id": 2188272,
+						"episode_number": 22,
+						"name": "Three Steam Engines Gruff",
+						"air_date": "2017-07-25",
+						"runtime": 11
+					},
+					{
+						"id": 2188273,
+						"episode_number": 23,
+						"name": "Engine of the Future",
+						"air_date": "2017-07-26",
+						"runtime": 11
+					},
+					{
+						"id": 2188274,
+						"episode_number": 24,
+						"name": "Hugo and the Airship",
+						"air_date": "2017-07-27",
+						"runtime": 11
+					},
+					{
+						"id": 2278373,
+						"episode_number": 25,
+						"name": "The Missing Breakdown Train",
+						"air_date": "2017-07-28",
+						"runtime": 11
+					},
+					{
+						"id": 2278376,
+						"episode_number": 26,
+						"name": "Skiff and the Mermaid",
+						"air_date": "2017-07-31",
+						"runtime": 11
+					},
+					{
+						"id": 1233834,
+						"episode_number": 27,
+						"name": "The Christmas Coffeepot",
+						"air_date": "2017-12-14",
+						"runtime": 11
+					},
+					{
+						"id": 1233835,
+						"episode_number": 28,
+						"name": "Over the Hill",
+						"air_date": "2017-12-20",
+						"runtime": 11
+					}
+				]
+			},
+			"2304/21": {
+				"episodes": [
+					{
+						"id": 2198824,
+						"episode_number": 1,
+						"name": "Springtime for Diesel",
+						"air_date": "2017-09-18",
+						"runtime": 11
+					},
+					{
+						"id": 2198828,
+						"episode_number": 2,
+						"name": "A Most Singular Engine",
+						"air_date": "2017-09-19",
+						"runtime": 11
+					},
+					{
+						"id": 2198830,
+						"episode_number": 3,
+						"name": "Dowager Hatt's Busy Day",
+						"air_date": "2017-09-20",
+						"runtime": 11
+					},
+					{
+						"id": 2198831,
+						"episode_number": 4,
+						"name": "Stuck in Gear",
+						"air_date": "2017-09-21",
+						"runtime": 11
+					},
+					{
+						"id": 2198832,
+						"episode_number": 5,
+						"name": "Runaway Engine",
+						"air_date": "2017-09-22",
+						"runtime": 11
+					},
+					{
+						"id": 2198833,
+						"episode_number": 6,
+						"name": "P.A. Problems",
+						"air_date": "2017-09-25",
+						"runtime": 11
+					},
+					{
+						"id": 2198834,
+						"episode_number": 7,
+						"name": "Hasty Hannah",
+						"air_date": "2017-09-26",
+						"runtime": 11
+					},
+					{
+						"id": 2198835,
+						"episode_number": 8,
+						"name": "Cranky at the End of the Line",
+						"air_date": "2017-09-27",
+						"runtime": 11
+					},
+					{
+						"id": 2198836,
+						"episode_number": 9,
+						"name": "New Crane on the Dock",
+						"air_date": "2017-09-28",
+						"runtime": 11
+					},
+					{
+						"id": 2198837,
+						"episode_number": 10,
+						"name": "Unscheduled Stops",
+						"air_date": "2017-09-29",
+						"runtime": 11
+					},
+					{
+						"id": 2198838,
+						"episode_number": 11,
+						"name": "Phillip's Number",
+						"air_date": "2017-10-02",
+						"runtime": 11
+					},
+					{
+						"id": 2198839,
+						"episode_number": 12,
+						"name": "The Fastest Red Engine on Sodor",
+						"air_date": "2017-10-03",
+						"runtime": 11
+					},
+					{
+						"id": 2198840,
+						"episode_number": 13,
+						"name": "A Shed for Edward",
+						"air_date": "2017-10-04",
+						"runtime": 11
+					},
+					{
+						"id": 2198841,
+						"episode_number": 14,
+						"name": "The Big Freeze",
+						"air_date": "2017-12-01",
+						"runtime": 11
+					},
+					{
+						"id": 2198842,
+						"episode_number": 15,
+						"name": "Emily in the Middle",
+						"air_date": "2017-12-06",
+						"runtime": 11
+					},
+					{
+						"id": 2198843,
+						"episode_number": 16,
+						"name": "Terence Breaks the Ice",
+						"air_date": "2017-12-11",
+						"runtime": 11
+					},
+					{
+						"id": 2198847,
+						"episode_number": 17,
+						"name": "Daisy's Perfect Christmas",
+						"air_date": "2017-12-18",
+						"runtime": 11
+					},
+					{
+						"id": 2198849,
+						"episode_number": 18,
+						"name": "Confused Coaches",
+						"air_date": "2017-12-22",
+						"runtime": 11
+					}
+				]
+			},
+			"2304/22": {
+				"episodes": [
+					{
+						"id": 2198850,
+						"episode_number": 1,
+						"name": "Number One Engine",
+						"air_date": "2018-09-03",
+						"runtime": 11
+					},
+					{
+						"id": 2198851,
+						"episode_number": 2,
+						"name": "Forever and Ever",
+						"air_date": "2018-09-04",
+						"runtime": 11
+					},
+					{
+						"id": 2198852,
+						"episode_number": 3,
+						"name": "Confusion Without Delay",
+						"air_date": "2018-09-05",
+						"runtime": 11
+					},
+					{
+						"id": 2198853,
+						"episode_number": 4,
+						"name": "Trusty Trunky",
+						"air_date": "2018-09-06",
+						"runtime": 11
+					},
+					{
+						"id": 2198854,
+						"episode_number": 5,
+						"name": "What Rebecca Does",
+						"air_date": "2018-09-07",
+						"runtime": 11
+					},
+					{
+						"id": 2198855,
+						"episode_number": 6,
+						"name": "Thomas Goes To Bollywood",
+						"air_date": "2018-09-10",
+						"runtime": 11
+					},
+					{
+						"id": 2198856,
+						"episode_number": 7,
+						"name": "Thomas in the Wild",
+						"air_date": "2018-09-11",
+						"runtime": 11
+					},
+					{
+						"id": 2198857,
+						"episode_number": 8,
+						"name": "Thomas and the Monkey Palace",
+						"air_date": "2018-09-12",
+						"runtime": 11
+					},
+					{
+						"id": 2198858,
+						"episode_number": 9,
+						"name": "An Engine of Many Colours",
+						"air_date": "2018-09-13",
+						"runtime": 11
+					},
+					{
+						"id": 2198859,
+						"episode_number": 10,
+						"name": "Outback Thomas",
+						"air_date": "2018-09-14",
+						"runtime": 11
+					},
+					{
+						"id": 2198860,
+						"episode_number": 11,
+						"name": "School of Duck",
+						"air_date": "2018-09-17",
+						"runtime": 11
+					},
+					{
+						"id": 2198861,
+						"episode_number": 12,
+						"name": "Tiger Trouble",
+						"air_date": "2018-09-18",
+						"runtime": 11
+					},
+					{
+						"id": 2198862,
+						"episode_number": 13,
+						"name": "Seeing is Believing",
+						"air_date": "2018-09-19",
+						"runtime": 11
+					},
+					{
+						"id": 2198863,
+						"episode_number": 14,
+						"name": "Apology Impossible",
+						"air_date": "2018-09-20",
+						"runtime": 11
+					},
+					{
+						"id": 2198864,
+						"episode_number": 15,
+						"name": "The Water Wheel",
+						"air_date": "2018-09-21",
+						"runtime": 11
+					},
+					{
+						"id": 2198865,
+						"episode_number": 16,
+						"name": "Samson and the Fireworks",
+						"air_date": "2018-11-05",
+						"runtime": 11
+					},
+					{
+						"id": 2198866,
+						"episode_number": 17,
+						"name": "Runaway Truck",
+						"air_date": "2018-12-03",
+						"runtime": 11
+					},
+					{
+						"id": 2198867,
+						"episode_number": 18,
+						"name": "Thomas' Animal Ark",
+						"air_date": "2018-12-10",
+						"runtime": 11
+					},
+					{
+						"id": 2198868,
+						"episode_number": 19,
+						"name": "Cyclone Thomas",
+						"air_date": "2018-12-17",
+						"runtime": 11
+					},
+					{
+						"id": 2198869,
+						"episode_number": 20,
+						"name": "Kangaroo Christmas",
+						"air_date": "2018-12-22",
+						"runtime": 11
+					},
+					{
+						"id": 2198870,
+						"episode_number": 21,
+						"name": "Thomas and The Dragon",
+						"air_date": "2019-02-05",
+						"runtime": 11
+					},
+					{
+						"id": 2198871,
+						"episode_number": 22,
+						"name": "Rosie is Red",
+						"air_date": "2019-02-14",
+						"runtime": 11
+					},
+					{
+						"id": 2198872,
+						"episode_number": 23,
+						"name": "The Case of the Puzzling Parts",
+						"air_date": "2019-02-18",
+						"runtime": 11
+					},
+					{
+						"id": 2198873,
+						"episode_number": 24,
+						"name": "Banjo and the Bushfire",
+						"air_date": "2019-02-19",
+						"runtime": 11
+					},
+					{
+						"id": 2198874,
+						"episode_number": 25,
+						"name": "Counting on Nia",
+						"air_date": "2019-02-20",
+						"runtime": 11
+					},
+					{
+						"id": 2198875,
+						"episode_number": 26,
+						"name": "Hunt the Truck",
+						"air_date": "2019-05-15",
+						"runtime": 11
+					}
+				]
+			},
+			"2304/23": {
+				"episodes": [
+					{
+						"id": 2404922,
+						"episode_number": 1,
+						"name": "Free the Roads",
+						"air_date": "2019-09-02",
+						"runtime": 11
+					},
+					{
+						"id": 2404923,
+						"episode_number": 2,
+						"name": "Crowning Around",
+						"air_date": "2019-09-03",
+						"runtime": 11
+					},
+					{
+						"id": 2404924,
+						"episode_number": 3,
+						"name": "Chucklesome Trucks",
+						"air_date": "2019-09-04",
+						"runtime": 11
+					},
+					{
+						"id": 2404926,
+						"episode_number": 4,
+						"name": "The Other Big Engine",
+						"air_date": "2019-09-05",
+						"runtime": 11
+					},
+					{
+						"id": 2404928,
+						"episode_number": 5,
+						"name": "Heart of Gold",
+						"air_date": "2019-09-06",
+						"runtime": 11
+					},
+					{
+						"id": 2404930,
+						"episode_number": 6,
+						"name": "Batucada",
+						"air_date": "2019-09-09",
+						"runtime": 11
+					},
+					{
+						"id": 2404931,
+						"episode_number": 7,
+						"name": "Gordon Gets the Giggles",
+						"air_date": "2019-09-10",
+						"runtime": 11
+					},
+					{
+						"id": 2404933,
+						"episode_number": 8,
+						"name": "Thomas Makes a Mistake",
+						"air_date": "2019-09-11",
+						"runtime": 11
+					},
+					{
+						"id": 2404934,
+						"episode_number": 9,
+						"name": "Diesel Do Right",
+						"air_date": "2019-09-12",
+						"runtime": 11
+					},
+					{
+						"id": 2404936,
+						"episode_number": 10,
+						"name": "Grudge Match",
+						"air_date": "2019-09-13",
+						"runtime": 11
+					},
+					{
+						"id": 2404937,
+						"episode_number": 11,
+						"name": "Steam Team to the Rescue",
+						"air_date": "2019-10-19",
+						"runtime": 22
+					},
+					{
+						"id": 3025902,
+						"episode_number": 12,
+						"name": "Panicky Percy",
+						"air_date": "2019-12-16",
+						"runtime": 11
+					},
+					{
+						"id": 3025904,
+						"episode_number": 13,
+						"name": "All Tracks Lead to Rome",
+						"air_date": "2019-12-21",
+						"runtime": 22
+					},
+					{
+						"id": 3025906,
+						"episode_number": 14,
+						"name": "Mines of Mystery",
+						"air_date": "2019-12-22",
+						"runtime": 22
+					},
+					{
+						"id": 2404939,
+						"episode_number": 15,
+						"name": "Laid Back Shane",
+						"air_date": "2020-05-04",
+						"runtime": 11
+					},
+					{
+						"id": 2404942,
+						"episode_number": 16,
+						"name": "Rangers of the Rails",
+						"air_date": "2020-05-05",
+						"runtime": 11
+					},
+					{
+						"id": 2404940,
+						"episode_number": 17,
+						"name": "Wish You Were Here",
+						"air_date": "2020-05-06",
+						"runtime": 11
+					},
+					{
+						"id": 2404947,
+						"episode_number": 18,
+						"name": "Out of Site",
+						"air_date": "2020-05-07",
+						"runtime": 11
+					},
+					{
+						"id": 2404941,
+						"episode_number": 19,
+						"name": "First Day on Sodor!",
+						"air_date": "2020-05-11",
+						"runtime": 11
+					},
+					{
+						"id": 2404944,
+						"episode_number": 20,
+						"name": "Lorenzo's Solo",
+						"air_date": "2020-05-12",
+						"runtime": 11
+					},
+					{
+						"id": 2404945,
+						"episode_number": 21,
+						"name": "Deep Trouble",
+						"air_date": "2020-05-13",
+						"runtime": 11
+					},
+					{
+						"id": 2404946,
+						"episode_number": 22,
+						"name": "Too Loud, Thomas!",
+						"air_date": "2020-05-14",
+						"runtime": 11
+					},
+					{
+						"id": 2404938,
+						"episode_number": 23,
+						"name": "Diesel Glows Away",
+						"air_date": "2020-05-15",
+						"runtime": 11
+					}
+				]
+			},
+			"2304/24": {
+				"episodes": [
+					{
+						"id": 2556424,
+						"episode_number": 1,
+						"name": "Thomas and the Royal Engine",
+						"air_date": "2020-05-02",
+						"runtime": 23
+					},
+					{
+						"id": 2556402,
+						"episode_number": 2,
+						"name": "Emily's Best Friend",
+						"air_date": "2020-09-07",
+						"runtime": 11
+					},
+					{
+						"id": 2556404,
+						"episode_number": 3,
+						"name": "Thomas' Fuzzy Friend",
+						"air_date": "2020-09-08",
+						"runtime": 11
+					},
+					{
+						"id": 2556406,
+						"episode_number": 4,
+						"name": "The Great Little Railway Show",
+						"air_date": "2020-09-09",
+						"runtime": 11
+					},
+					{
+						"id": 2556407,
+						"episode_number": 5,
+						"name": "Thomas and the Forest Engines",
+						"air_date": "2020-09-10",
+						"runtime": 11
+					},
+					{
+						"id": 2556408,
+						"episode_number": 6,
+						"name": "Emily to the Rescue",
+						"air_date": "2020-09-11",
+						"runtime": 11
+					},
+					{
+						"id": 2556409,
+						"episode_number": 7,
+						"name": "Shankar's Makeover",
+						"air_date": "2020-09-14",
+						"runtime": 11
+					},
+					{
+						"id": 2556410,
+						"episode_number": 8,
+						"name": "Nia and the Unfriendly Elephant",
+						"air_date": "2020-09-15",
+						"runtime": 11
+					},
+					{
+						"id": 2556411,
+						"episode_number": 9,
+						"name": "James the Super Engine",
+						"air_date": "2020-09-16",
+						"runtime": 11
+					},
+					{
+						"id": 2556412,
+						"episode_number": 10,
+						"name": "Thomas' Not-So-Lucky Day",
+						"air_date": "2020-09-17",
+						"runtime": 11
+					},
+					{
+						"id": 2556413,
+						"episode_number": 11,
+						"name": "Ace's Brave Jump",
+						"air_date": "2020-09-18",
+						"runtime": 11
+					},
+					{
+						"id": 2556425,
+						"episode_number": 12,
+						"name": "A New Arrival",
+						"air_date": "2020-10-24",
+						"runtime": 23
+					},
+					{
+						"id": 2556426,
+						"episode_number": 13,
+						"name": "World of Tomorrow",
+						"air_date": "2020-10-25",
+						"runtime": 23
+					},
+					{
+						"id": 2556414,
+						"episode_number": 14,
+						"name": "Nia's Bright Idea",
+						"air_date": "2020-12-05",
+						"runtime": 11
+					},
+					{
+						"id": 2556415,
+						"episode_number": 15,
+						"name": "Cleo's First Snow",
+						"air_date": "2020-12-06",
+						"runtime": 11
+					},
+					{
+						"id": 2556416,
+						"episode_number": 16,
+						"name": "Sonny's Second Chance",
+						"air_date": "2021-01-11",
+						"runtime": 11
+					},
+					{
+						"id": 2556417,
+						"episode_number": 17,
+						"name": "Thomas and the Inventor's Workshop",
+						"air_date": "2021-01-12",
+						"runtime": 11
+					},
+					{
+						"id": 2556418,
+						"episode_number": 18,
+						"name": "The Inventor's Spectacular Bridge",
+						"air_date": "2021-01-13",
+						"runtime": 11
+					},
+					{
+						"id": 2556419,
+						"episode_number": 19,
+						"name": "Yong Bao and the Tiger",
+						"air_date": "2021-01-14",
+						"runtime": 11
+					},
+					{
+						"id": 2556420,
+						"episode_number": 20,
+						"name": "Gordon and Rebecca, Coming Through!",
+						"air_date": "2021-01-15",
+						"runtime": 11
+					},
+					{
+						"id": 2556421,
+						"episode_number": 21,
+						"name": "Kenji on the Rails Again",
+						"air_date": "2021-01-18",
+						"runtime": 11
+					},
+					{
+						"id": 2556422,
+						"episode_number": 22,
+						"name": "Cleo the Road Engine",
+						"air_date": "2021-01-19",
+						"runtime": 11
+					},
+					{
+						"id": 2556423,
+						"episode_number": 23,
+						"name": "Thomas' Animal Friends",
+						"air_date": "2021-01-20",
+						"runtime": 11
+					}
+				]
+			}
+		}
+	},
+	"placed": [
+		[
+			"Thomas The Tank Engine and Friends - S02E01 - 027 - Thomas, Percy and the Coal.mkv",
+			"S2E1"
+		],
+		["Thomas The Tank Engine & Friends - S02E02 - 028 - Cows.mkv", "S2E2"],
+		["Thomas The Tank Engine and Friends - S02E03 - 029 - Berties Chase.mkv", "S2E3"],
+		["Thomas The Tank Engine & Friends - S02E04 - 030 - Saved from Scrap.mkv", "S2E4"],
+		["Thomas The Tank Engine and Friends - S02E05 - 031 - Old Iron.mkv", "S2E5"],
+		["Thomas The Tank Engine & Friends - S02E06 - 032 - Thomas and Trevor.mkv", "S2E6"],
+		["Thomas The Tank Engine and Friends - S02E07 - 033 - Percy and the Signal.mkv", "S2E7"],
+		["Thomas The Tank Engine & Friends - S02E08 - 034 - Duck Takes Charge.mkv", "S2E8"],
+		["Thomas The Tank Engine and Friends - S02E09 - 035 - Percy and Harold.mkv", "S2E9"],
+		["Thomas The Tank Engine & Friends - S02E10 - 036 - The Runaway.mkv", "S2E10"],
+		["Thomas The Tank Engine and Friends - S02E11 - 037 - Percy Takes the Plunge.mkv", "S2E11"],
+		["Thomas The Tank Engine & Friends - S02E12 - 038 - Pop Goes the Diesel.mkv", "S2E12"],
+		["Thomas The Tank Engine and Friends - S02E13 - 039 - Dirty Work.mkv", "S2E13"],
+		["Thomas The Tank Engine & Friends - S02E14 - 040 - A Close Shave.mkv", "S2E14"],
+		["Thomas The Tank Engine and Friends - S02E15 - 041 - Better Late than Never.mkv", "S2E15"],
+		["Thomas The Tank Engine & Friends - S02E16 - 042 - Breakvan.mkv", "S2E16"],
+		["Thomas The Tank Engine and Friends - S02E17 - 043 - The Deputation.mkv", "S2E17"],
+		[
+			"Thomas The Tank Engine & Friends - S02E18 - 044 - Thomas Comes to Breakfast.mkv",
+			"S2E18"
+		],
+		["Thomas The Tank Engine and Friends - S02E19 - 045 - Daisy.mkv", "S2E19"],
+		["Thomas The Tank Engine & Friends - S02E20 - 046 - Percys Predicament.mkv", "S2E20"],
+		["Thomas The Tank Engine and Friends - S02E21 - 047 - The Diseasel.mkv", "S2E21"],
+		["Thomas The Tank Engine & Friends - S02E22 - 048 - Wrong Road.mkv", "S2E22"],
+		["Thomas The Tank Engine and Friends - S02E23 - 049 - Edwards Exploit.mkv", "S2E23"],
+		["Thomas The Tank Engine & Friends - S02E24 - 050 - Ghost Train.mkv", "S2E24"],
+		["Thomas The Tank Engine and Friends - S02E25 - 051 - Wooly Bear.mkv", "S2E25"],
+		[
+			"Thomas The Tank Engine & Friends - S02E26 - 052 - Thomas and The Missing Christmas Tree.mkv",
+			"S2E26"
+		]
+	],
+	"request": {
+		"name": "Thomas The Tank Engine & Friends Season 2",
+		"hash": null,
+		"imdbId": "tt0086815",
+		"files": [
+			{
+				"path": "Thomas The Tank Engine and Friends - S02E01 - 027 - Thomas, Percy and the Coal.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine & Friends - S02E02 - 028 - Cows.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine and Friends - S02E03 - 029 - Berties Chase.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine & Friends - S02E04 - 030 - Saved from Scrap.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine and Friends - S02E05 - 031 - Old Iron.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine & Friends - S02E06 - 032 - Thomas and Trevor.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine and Friends - S02E07 - 033 - Percy and the Signal.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine & Friends - S02E08 - 034 - Duck Takes Charge.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine and Friends - S02E09 - 035 - Percy and Harold.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine & Friends - S02E10 - 036 - The Runaway.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine and Friends - S02E11 - 037 - Percy Takes the Plunge.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine & Friends - S02E12 - 038 - Pop Goes the Diesel.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine and Friends - S02E13 - 039 - Dirty Work.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine & Friends - S02E14 - 040 - A Close Shave.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine and Friends - S02E15 - 041 - Better Late than Never.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine & Friends - S02E16 - 042 - Breakvan.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine and Friends - S02E17 - 043 - The Deputation.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine & Friends - S02E18 - 044 - Thomas Comes to Breakfast.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine and Friends - S02E19 - 045 - Daisy.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine & Friends - S02E20 - 046 - Percys Predicament.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine and Friends - S02E21 - 047 - The Diseasel.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine & Friends - S02E22 - 048 - Wrong Road.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine and Friends - S02E23 - 049 - Edwards Exploit.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine & Friends - S02E24 - 050 - Ghost Train.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine and Friends - S02E25 - 051 - Wooly Bear.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Thomas The Tank Engine & Friends - S02E26 - 052 - Thomas and The Missing Christmas Tree.mkv",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "`Thomas The Tank Engine & Friends Season 2` from production's PlacementMiss record, 2026-12-04: the release's name and its 26 videos as DMM's AvailableFile list holds them for its hash (Real-Debrid's layout), 13 of them under the names zurg sent (`and` where Real-Debrid lists `&`), tt0086815, `parts` and `shows`; the hash left out. TMDB's find, show 2304 and the seasons placement read, from TMDB's own API the same day, cut to the fields placement reads. Live DMM left the 13 `and` files unplaced; its files read `S02E01 - 027 - Thomas, Percy and the Coal`, the show's running number between the episode and the title."
+}

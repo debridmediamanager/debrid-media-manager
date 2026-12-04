@@ -265,6 +265,11 @@ const ZERO_PADDED = /\s-\s(0\d{3})(?:v\d)?\s-\s/;
 const NUMBERED_TITLE = /\s-\s(\d{2,4})(?:v\d)?\s-\s(?=\d)/;
 // `Détective Conan S11E01 - 286 [MULTI]`: the running number after the episode, nothing but tags after it.
 const SCENE_RUNNING = /s\d{1,2}[\s._-]*e\d{1,3}\s+-\s+(\d{2,4})\s*(?=[[(]|$)/i;
+// `Thomas The Tank Engine & Friends - S02E01 - 027 - Thomas, Percy and the Coal`: the running
+// number, three digits, between the episode and its title: neither the end of a range nor a title
+// (nor a count to check, which a production code there would fail)
+const TITLED_RUNNING = /(?<=s\d{1,2}[\s._-]*e\d{1,3})\s+-\s+\d{3}(?=\s+-\s+\S)/i;
+const TITLED_RUNNING_LEAD = /^\s+-\s+\d{3}(?=\s+-\s+\S)/;
 // `Carl.Sagans.Cosmos.10of13`.
 const OF_COUNT = /(?:^|[\s._-])(\d{1,3})of(\d{1,3})(?:[\s._-]|$)/i;
 // `[Coalgirls]_Hunter_X_Hunter_001_(…)`, `House M.D. 14 - Private Lives`: the show's name, then the number.
@@ -322,7 +327,9 @@ const fold = (text: string) => text.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase()
 function sceneNumbers(name: string): FileNumbers | null {
 	const year = YEAR_EPISODE.exec(name);
 	if (year) return { season: Number(year[1]), episode: Number(year[2]), end: null };
-	const pairs = [...namedEpisodes(name)].map((key) => key.split(':').map(Number));
+	const pairs = [...namedEpisodes(name.replace(TITLED_RUNNING, ''))].map((key) =>
+		key.split(':').map(Number)
+	);
 	if (pairs.length > 0) {
 		// the first as named: `Family Guy - S11E16 - 12 and a Half Angry Men` is no episode 12
 		const [season, first] = pairs[0];
@@ -1572,6 +1579,8 @@ function titleRest(file: string, numbers: FileNumbers): string {
 		? stem
 				.slice(grouped + token.index + token[0].length)
 				.replace(MORE_EPISODES, '')
+				// and the running number before the title (`S02E01 - 027 - Thomas, Percy and the Coal`)
+				.replace(TITLED_RUNNING_LEAD, '')
 				// and the last episode of a range given bare: `Hey Arnold!_S05E19-20_The Journal`
 				.replace(/^-(\d{1,3})(?!\d)/, (bare, end) =>
 					Number(end) === numbers.end ? '' : bare
