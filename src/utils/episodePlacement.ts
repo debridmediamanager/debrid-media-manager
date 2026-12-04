@@ -1551,6 +1551,8 @@ function titleRest(file: string, numbers: FileNumbers): string {
 // What separates the titles of the segments a file holds: `Tutoring Torvald + Gerald Comes Over`,
 // `Saftey First; Crime Sheen Investigation`, `Robin Brain, The Mummy`.
 const SEGMENTS = /\s+[-+]\s+|;|,\s|(?<!\b(?:vs|mrs?|ms|dr|no))\.\s|__|--/i;
+// A hyphen that can part them too, or join a title's words: `Zebra Donkey-Adios`, `Boo-Kini`.
+const HYPHENED = /(?<=\p{L})-(?=\p{Lu})/u;
 
 /**
  * The titles of a file's segments run together with no mark between them, read as the one way
@@ -1609,18 +1611,27 @@ async function bySegments(
 	let whole = titleText(rest)?.whole;
 	if (!whole) return null;
 	// the segments before the release's tags
-	let parts: string[] = [];
-	for (const raw of rest.split(SEGMENTS)) {
-		if (parts.join(' ') === whole) break;
-		const part = titleText(raw)?.whole;
-		if (part) parts.push(part);
-	}
+	const cut = (marks: RegExp) => {
+		const list: string[] = [];
+		for (const raw of rest.split(marks)) {
+			if (list.join(' ') === whole) break;
+			const part = titleText(raw)?.whole;
+			if (part) list.push(part);
+		}
+		return list;
+	};
+	const named = (list: string[]) =>
+		list.some((part) => titled({ whole: part, first: part }, candidates, [0, 2]));
+	let parts = cut(SEGMENTS);
+	let hyphened = false;
 	// or, where no mark parts a title of one episode, as one run of words: a mark can be a title's own,
 	// as the comma in El Tigre's `Fool's Goal-El Tigre, El Jefe` ("Fool's Goal", "El Tigre, El Jefe")
-	const named = parts.some((part) => titled({ whole: part, first: part }, candidates, [0, 2]));
-	if (parts.length === 1 || !named) {
+	if (parts.length === 1 || !named(parts)) {
 		const run = glued(rest, candidates);
 		if (run) [parts, whole] = [run, run.join(' ')];
+		// or at a hyphen joining a word to a capital's, where that names one: El Tigre's `The Moustache
+		// Kid-Puma Licito` is S1E13 "The Mustache Kid" and S1E14 "Puma Licito"
+		else if (named(cut(HYPHENED))) [parts, hyphened] = [cut(HYPHENED), true];
 	}
 	if (parts.length < 2 || parts.join(' ') !== whole) return null;
 	// a title TMDB gives one episode is that one's, commas and all: Johnny Bravo's "Welcome Back, Bravo"
@@ -1655,6 +1666,15 @@ async function bySegments(
 	const run = Array.from({ length: parts.length }, (_, n) =>
 		listed.find((row) => row.episode === start + n)
 	);
+	// and a segment parted at a hyphen shares a word with its episode's title: a release's group
+	// (`Trash-GRP`) is no second segment
+	const near = (part: string, name = '') =>
+		spelling(part).some((word) => spelling(name).includes(word));
+	if (
+		hyphened &&
+		parts.some((part, at) => !hits.some((hit) => hit.at === at) && !near(part, run[at]?.name))
+	)
+		return null;
 	// a day apart at most: TMDB dates Mickey Mouse Works' "Vending Machine" a day after the rest
 	const days = run.map((row) => dayOf(row?.airDate ?? null));
 	return days.every((day) => day !== null) &&

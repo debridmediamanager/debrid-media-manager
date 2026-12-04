@@ -533,6 +533,28 @@ describe('segment titles holding marks of their own (El Tigre on zurg on fun, 20
 		// S1E28 "Burrito's Little Helper" and S1E29 "Crouching Tigre, Hidden Dragon"
 		expect(at("Burrito's Little Helper Crouching Tigre, Hidden Dragon")).toBe('S1E28-29');
 	});
+
+	it('parts the titles at a hyphen where one of them names an episode', async () => {
+		const at = await placed();
+		// TMDB's S1E13 "The Mustache Kid" and S1E14 "Puma Licito", spelled otherwise in the first
+		expect(at('The Moustache Kid-Puma Licito')).toBe('S1E13-14');
+		// S1E43 "Oso Solo Mio" and S1E44 "Silver Wolf"
+		expect(at('Oso Sole Mio-Silverwolf')).toBe('S1E43-44');
+		// S1E49 "Back to Escuela" and S1E50 "No Boots, No Belt, No Brero"
+		expect(at("Back To Escuela-No Belt, No Boots, No 'Brero")).toBe('S1E49-50');
+	});
+
+	it("never reads a release group's name after a hyphen as a segment", async () => {
+		// made from the pack's request, no file of it: `Fool's Goal-GRP` is S1E5 alone, never S1E5-E6
+		const request = segmentMarks.request as PlaceRequest;
+		const path = "El Tigre - The Adventures of Manny Rivera S01E03 - Fool's Goal-GRP.mkv";
+		const { releases } = await place(
+			[{ ...request, files: [{ path, folder: '' }] }],
+			Infinity,
+			recordedSources(segmentMarks.answers)
+		);
+		expect(releases[0].files[0].episodeEnd).toBeNull();
+	});
 });
 
 describe('placeReleases over real releases', () => {
