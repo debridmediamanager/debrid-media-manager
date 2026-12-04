@@ -1,0 +1,1025 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0318233": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt0318233": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 178
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"178": {
+				"id": 178,
+				"name": "My Life as a Teenage Robot",
+				"original_name": "My Life as a Teenage Robot",
+				"external_ids": {
+					"imdb_id": "tt0318233",
+					"tvdb_id": 78444
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 3,
+						"air_date": "1999-12-04"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 26,
+						"air_date": "2002-10-18"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 24,
+						"air_date": "2004-09-17"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 26,
+						"air_date": "2005-11-06"
+					}
+				]
+			}
+		},
+		"season": {
+			"178/0": {
+				"episodes": [
+					{
+						"id": 11224,
+						"episode_number": 1,
+						"name": "My Neighbor Was a Teenage Robot",
+						"air_date": "1999-12-04",
+						"runtime": 7
+					},
+					{
+						"id": 3144076,
+						"episode_number": 2,
+						"name": "A Robot For All Seasons",
+						"air_date": "2004-12-08",
+						"runtime": 24
+					},
+					{
+						"id": 3144077,
+						"episode_number": 3,
+						"name": "Escape from Cluster Prime",
+						"air_date": "2005-08-12",
+						"runtime": 24
+					}
+				]
+			},
+			"178/1": {
+				"episodes": [
+					{
+						"id": 11152,
+						"episode_number": 1,
+						"name": "It Came from Next Door",
+						"air_date": "2002-10-18",
+						"runtime": 12
+					},
+					{
+						"id": 11153,
+						"episode_number": 2,
+						"name": "Pest Control",
+						"air_date": "2002-10-18",
+						"runtime": 12
+					},
+					{
+						"id": 11154,
+						"episode_number": 3,
+						"name": "Raggedy Android",
+						"air_date": "2002-10-25",
+						"runtime": 12
+					},
+					{
+						"id": 11155,
+						"episode_number": 4,
+						"name": "Class Action",
+						"air_date": "2002-10-25",
+						"runtime": 12
+					},
+					{
+						"id": 11156,
+						"episode_number": 5,
+						"name": "Attack of the 5½ Ft. Geek",
+						"air_date": "2002-11-01",
+						"runtime": 12
+					},
+					{
+						"id": 11157,
+						"episode_number": 6,
+						"name": "Doom with a View",
+						"air_date": "2002-11-01",
+						"runtime": 12
+					},
+					{
+						"id": 11158,
+						"episode_number": 7,
+						"name": "Ear No Evil",
+						"air_date": "2002-11-15",
+						"runtime": 12
+					},
+					{
+						"id": 11159,
+						"episode_number": 8,
+						"name": "Unlicensed Flying Object",
+						"air_date": "2002-11-15",
+						"runtime": 12
+					},
+					{
+						"id": 11160,
+						"episode_number": 9,
+						"name": "Party Machine",
+						"air_date": "2002-11-22",
+						"runtime": 12
+					},
+					{
+						"id": 11161,
+						"episode_number": 10,
+						"name": "Speak No Evil",
+						"air_date": "2002-11-22",
+						"runtime": 12
+					},
+					{
+						"id": 11162,
+						"episode_number": 11,
+						"name": "See No Evil",
+						"air_date": "2002-11-29",
+						"runtime": 12
+					},
+					{
+						"id": 11163,
+						"episode_number": 12,
+						"name": "The Great Unwashed",
+						"air_date": "2002-11-29",
+						"runtime": 12
+					},
+					{
+						"id": 1659221,
+						"episode_number": 13,
+						"name": "The Return of Raggedy Android",
+						"air_date": "2002-12-08",
+						"runtime": 12
+					},
+					{
+						"id": 11165,
+						"episode_number": 14,
+						"name": "The Boy who Cried Robot",
+						"air_date": "2002-12-08",
+						"runtime": 12
+					},
+					{
+						"id": 11166,
+						"episode_number": 15,
+						"name": "Sibling Tsunami",
+						"air_date": "2002-12-15",
+						"runtime": 12
+					},
+					{
+						"id": 11167,
+						"episode_number": 16,
+						"name": "I Was a Preschool Dropout",
+						"air_date": "2002-12-15",
+						"runtime": 12
+					},
+					{
+						"id": 11168,
+						"episode_number": 17,
+						"name": "Hostile Makeover",
+						"air_date": "2002-12-15",
+						"runtime": 12
+					},
+					{
+						"id": 11169,
+						"episode_number": 18,
+						"name": "Grid Iron Glory",
+						"air_date": "2002-12-15",
+						"runtime": 12
+					},
+					{
+						"id": 11170,
+						"episode_number": 19,
+						"name": "Dressed to Kill",
+						"air_date": "2002-12-22",
+						"runtime": 12
+					},
+					{
+						"id": 11171,
+						"episode_number": 20,
+						"name": "Shell Game",
+						"air_date": "2002-12-22",
+						"runtime": 12
+					},
+					{
+						"id": 11172,
+						"episode_number": 21,
+						"name": "Daydream Believer",
+						"air_date": "2003-02-16",
+						"runtime": 12
+					},
+					{
+						"id": 11164,
+						"episode_number": 22,
+						"name": "This Time with Feeling",
+						"air_date": "2003-02-16",
+						"runtime": 12
+					},
+					{
+						"id": 11173,
+						"episode_number": 23,
+						"name": "Saved by the Shell",
+						"air_date": "2003-02-09",
+						"runtime": 12
+					},
+					{
+						"id": 11174,
+						"episode_number": 24,
+						"name": "Tradeshow Showdown",
+						"air_date": "2003-02-09",
+						"runtime": 12
+					},
+					{
+						"id": 11151,
+						"episode_number": 25,
+						"name": "The Wonderful World of Wizzly",
+						"air_date": "2003-02-23",
+						"runtime": 12
+					},
+					{
+						"id": 11175,
+						"episode_number": 26,
+						"name": "Call Hating",
+						"air_date": "2003-02-23",
+						"runtime": 12
+					}
+				]
+			},
+			"178/2": {
+				"episodes": [
+					{
+						"id": 11193,
+						"episode_number": 1,
+						"name": "Victim of Fashion",
+						"air_date": "2004-09-17",
+						"runtime": 24
+					},
+					{
+						"id": 11179,
+						"episode_number": 2,
+						"name": "Last Action Zero",
+						"air_date": "2004-10-01",
+						"runtime": 12
+					},
+					{
+						"id": 11180,
+						"episode_number": 3,
+						"name": "Mind Over Matter",
+						"air_date": "2004-10-01",
+						"runtime": 12
+					},
+					{
+						"id": 11177,
+						"episode_number": 4,
+						"name": "Future Shock",
+						"air_date": "2004-10-08",
+						"runtime": 12
+					},
+					{
+						"id": 11178,
+						"episode_number": 5,
+						"name": "Humiliation 101",
+						"air_date": "2004-10-08",
+						"runtime": 12
+					},
+					{
+						"id": 11181,
+						"episode_number": 6,
+						"name": "Love 'Em or Leash 'Em",
+						"air_date": "2004-10-15",
+						"runtime": 12
+					},
+					{
+						"id": 11182,
+						"episode_number": 7,
+						"name": "Teen Team Time",
+						"air_date": "2004-10-15",
+						"runtime": 12
+					},
+					{
+						"id": 11176,
+						"episode_number": 8,
+						"name": "Robot for All Seasons",
+						"air_date": "2004-12-08",
+						"runtime": 24
+					},
+					{
+						"id": 11184,
+						"episode_number": 9,
+						"name": "Pajama Party Prankapalooza",
+						"air_date": "2004-11-05",
+						"runtime": 12
+					},
+					{
+						"id": 11188,
+						"episode_number": 10,
+						"name": "Sister Sledgehammer",
+						"air_date": "2004-11-05",
+						"runtime": 12
+					},
+					{
+						"id": 11183,
+						"episode_number": 11,
+						"name": "Dancing with My Shell",
+						"air_date": "2004-11-19",
+						"runtime": 12
+					},
+					{
+						"id": 11185,
+						"episode_number": 12,
+						"name": "Around the World in Eighty Pieces",
+						"air_date": "2004-11-19",
+						"runtime": 12
+					},
+					{
+						"id": 11186,
+						"episode_number": 13,
+						"name": "Armagedroid",
+						"air_date": "2004-12-03",
+						"runtime": 12
+					},
+					{
+						"id": 11187,
+						"episode_number": 14,
+						"name": "Killgore",
+						"air_date": "2004-12-03",
+						"runtime": 12
+					},
+					{
+						"id": 11189,
+						"episode_number": 15,
+						"name": "A Pain in My Sidekick",
+						"air_date": "2004-12-19",
+						"runtime": 12
+					},
+					{
+						"id": 11190,
+						"episode_number": 16,
+						"name": "Crash Pad Crash",
+						"air_date": "2004-12-19",
+						"runtime": 12
+					},
+					{
+						"id": 11192,
+						"episode_number": 17,
+						"name": "Designing Women",
+						"air_date": "2005-01-21",
+						"runtime": 12
+					},
+					{
+						"id": 11194,
+						"episode_number": 18,
+						"name": "Robot Riot",
+						"air_date": "2005-01-21",
+						"runtime": 12
+					},
+					{
+						"id": 11195,
+						"episode_number": 19,
+						"name": "Bradventure",
+						"air_date": "2005-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 11196,
+						"episode_number": 20,
+						"name": "Mama Drama",
+						"air_date": "2005-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 11197,
+						"episode_number": 21,
+						"name": "Toying with Jenny",
+						"air_date": "2005-03-27",
+						"runtime": 12
+					},
+					{
+						"id": 11191,
+						"episode_number": 22,
+						"name": "Teenage Mutant Ninja Troubles",
+						"air_date": "2005-03-27",
+						"runtime": 12
+					},
+					{
+						"id": 2284380,
+						"episode_number": 23,
+						"name": "Escape From Cluster Prime [Part 1]",
+						"air_date": "2005-03-27",
+						"runtime": 24
+					},
+					{
+						"id": 2284382,
+						"episode_number": 24,
+						"name": "Escape From Cluster Prime [Part 2]",
+						"air_date": "2005-08-12",
+						"runtime": 24
+					}
+				]
+			},
+			"178/3": {
+				"episodes": [
+					{
+						"id": 11214,
+						"episode_number": 1,
+						"name": "Weapons of Mass Distraction",
+						"air_date": "2005-11-06",
+						"runtime": 12
+					},
+					{
+						"id": 11215,
+						"episode_number": 2,
+						"name": "There's No Place Like Home School",
+						"air_date": "2005-11-06",
+						"runtime": 12
+					},
+					{
+						"id": 11210,
+						"episode_number": 3,
+						"name": "No Harmony with Melody",
+						"air_date": "2005-11-13",
+						"runtime": 12
+					},
+					{
+						"id": 11203,
+						"episode_number": 4,
+						"name": "Tuckered Out",
+						"air_date": "2005-11-13",
+						"runtime": 12
+					},
+					{
+						"id": 11206,
+						"episode_number": 5,
+						"name": "Stage Fright",
+						"air_date": "2005-11-20",
+						"runtime": 12
+					},
+					{
+						"id": 11205,
+						"episode_number": 6,
+						"name": "Never Say Uncle",
+						"air_date": "2005-11-20",
+						"runtime": 12
+					},
+					{
+						"id": 11207,
+						"episode_number": 7,
+						"name": "A Spoonful of Mayhem",
+						"air_date": "2005-11-27",
+						"runtime": 12
+					},
+					{
+						"id": 11213,
+						"episode_number": 8,
+						"name": "Enclosure of Doom",
+						"air_date": "2005-11-27",
+						"runtime": 12
+					},
+					{
+						"id": 11202,
+						"episode_number": 9,
+						"name": "Teen Idol",
+						"air_date": "2005-12-06",
+						"runtime": 12
+					},
+					{
+						"id": 11198,
+						"episode_number": 10,
+						"name": "Good Old Sheldon",
+						"air_date": "2005-12-06",
+						"runtime": 12
+					},
+					{
+						"id": 11199,
+						"episode_number": 11,
+						"name": "Girl of Steal",
+						"air_date": "2006-01-22",
+						"runtime": 12
+					},
+					{
+						"id": 11201,
+						"episode_number": 12,
+						"name": "Mist Opportunities",
+						"air_date": "2006-01-22",
+						"runtime": 12
+					},
+					{
+						"id": 11218,
+						"episode_number": 13,
+						"name": "The Legion of Evil",
+						"air_date": "2006-02-05",
+						"runtime": 12
+					},
+					{
+						"id": 11219,
+						"episode_number": 14,
+						"name": "The Price of Love",
+						"air_date": "2006-02-05",
+						"runtime": 12
+					},
+					{
+						"id": 11212,
+						"episode_number": 15,
+						"name": "Infectious Personality",
+						"air_date": "2006-03-12",
+						"runtime": 12
+					},
+					{
+						"id": 11221,
+						"episode_number": 16,
+						"name": "Trash Talk",
+						"air_date": "2006-03-12",
+						"runtime": 12
+					},
+					{
+						"id": 11208,
+						"episode_number": 17,
+						"name": "Agent 00' Sheldon",
+						"air_date": "2006-03-26",
+						"runtime": 12
+					},
+					{
+						"id": 11220,
+						"episode_number": 18,
+						"name": "Indes-Tuck-Tible",
+						"air_date": "2006-03-26",
+						"runtime": 12
+					},
+					{
+						"id": 11200,
+						"episode_number": 19,
+						"name": "Puppet Bride",
+						"air_date": "2006-04-09",
+						"runtime": 12
+					},
+					{
+						"id": 11204,
+						"episode_number": 20,
+						"name": "Historionics",
+						"air_date": "2006-04-09",
+						"runtime": 12
+					},
+					{
+						"id": 11216,
+						"episode_number": 21,
+						"name": "Ball and Chain",
+						"air_date": "2006-04-30",
+						"runtime": 12
+					},
+					{
+						"id": 11217,
+						"episode_number": 22,
+						"name": "Labor Day",
+						"air_date": "2006-04-30",
+						"runtime": 12
+					},
+					{
+						"id": 11209,
+						"episode_number": 23,
+						"name": "Voyage to The Planet of The Bikers",
+						"air_date": "2006-05-19",
+						"runtime": 12
+					},
+					{
+						"id": 11211,
+						"episode_number": 24,
+						"name": "Queen Bee",
+						"air_date": "2006-05-19",
+						"runtime": 12
+					},
+					{
+						"id": 11222,
+						"episode_number": 25,
+						"name": "Samurai Vac",
+						"air_date": "2006-06-16",
+						"runtime": 12
+					},
+					{
+						"id": 11223,
+						"episode_number": 26,
+						"name": "Turncoats",
+						"air_date": "2006-06-16",
+						"runtime": 12
+					}
+				]
+			}
+		}
+	},
+	"placed": [
+		["A robot for all seasons [The Cyclonus Horde].avi", "S0E2"],
+		["Escape From Cluster Prime [The Cyclonus Horde].avi", "S0E3"],
+		["How to draw Jenny [The Cyclonus Horde].avi", null],
+		["Intro.avi", null],
+		["My neighbor was a teenage robot [The Cyclonus Horde].avi", "S0E1"],
+		["[10] Speak No Evil [The Cyclonus Horde].avi", "S1E10"],
+		["[11] See No Evil [The Cyclonus Horde].avi", "S1E11"],
+		["[12] The Great Unwashed [The Cyclonus Horde].avi", "S1E12"],
+		["[13] The Return of Raggedy Android [The Cyclonus Horde].avi", "S1E13"],
+		["[14] The Boy Who Cried Robot [The Cyclonus Horde].avi", "S1E14"],
+		["[15] Sibling Tsunami [The Cyclonus Horde].avi", "S1E15"],
+		["[16] I Was A Preschool Dropout [The Cyclonus Horde].avi", "S1E16"],
+		["[17] Hostile Makeover [The Cyclonus Horde].avi", "S1E17"],
+		["[18] Grid Iron Glory [The Cyclonus Horde].avi", "S1E18"],
+		["[19] Dressed To Kill [The Cyclonus Horde].avi", "S1E19"],
+		["[1] It came from next door [The Cyclonus Horde].avi", "S1E1"],
+		["[20] Shell Game [The Cyclonus Horde].avi", "S1E20"],
+		["[21] Daydream Believer [The Cyclonus Horde].avi", "S1E21"],
+		["[22] This Time With Feeling [The Cyclonus Horde].avi", "S1E22"],
+		["[23] Saved by the Shell [The Cyclonus Horde].avi", "S1E23"],
+		["[24] Tradeshow Showdown [The Cyclonus Horde].avi", "S1E24"],
+		["[25] The Wonderful World of Wizzly [The Cyclonus Horde].avi", "S1E25"],
+		["[26] Call Hating [The Cyclonus Horde].avi", "S1E26"],
+		["[2] Pest Control [The Cyclonus Horde].avi", "S1E2"],
+		["[3] Raggedy android [The Cyclonus Horde].avi", "S1E3"],
+		["[4] Class Action [The Cyclonus Horde].avi", "S1E4"],
+		["[5] Attack of the 5 and a half foot Geek [The Cyclonus Horde].avi", "S1E5"],
+		["[6] Doom with a View [The Cyclonus Horde].avi", "S1E6"],
+		["[7] Ear No Evil [The Cyclonus Horde].avi", "S1E7"],
+		["[8] Unlicensed Flying Object [The Cyclonus Horde].avi", "S1E8"],
+		["[9] Party Machine [The Cyclonus Horde].avi", "S1E9"],
+		["[10] Around the world in 80 pieces [The Cyclonus Horde].avi", "S2E12"],
+		["[11] Armagedroid [The Cyclonus Horde].avi", "S2E13"],
+		["[12] Killgore [The Cyclonus Horde].avi", "S2E14"],
+		["[13] A pain in my sidekick [The Cyclonus Horde].avi", "S2E15"],
+		["[14] Crash pad crash [The Cyclonus Horde].avi", "S2E16"],
+		["[15] Victim of fashion [The Cyclonus Horde].avi", "S2E1"],
+		["[16] Designing women [The Cyclonus horde].avi", "S2E17"],
+		["[17] Robot riot [The Cyclonus Horde].avi", "S2E18"],
+		["[18] Bradventure [The Cyclonus Horde].avi", "S2E19"],
+		["[19] Mama drama [The Cyclonus Horde].avi", "S2E20"],
+		["[1] Future Shock [The Cyclonus Horde].avi", "S2E4"],
+		["[20] Toying with Jenny [The Cyclonus Horde].avi", "S2E21"],
+		["[21] Teenage mutant ninja troubles [The Cyclonus Horde].avi", "S2E22"],
+		["[22] Teen idol [The Cyclonus Horde].avi", "S3E9"],
+		["[23] Good old Sheldon [The Cyclonus Horde].avi", "S3E10"],
+		["[2] Humiliation 101 [The Cyclonus Horde].avi", "S2E5"],
+		["[3] Last Action Zero [The Cyclonus horde].avi", "S2E2"],
+		["[4] Mind Over Matter [The Cyclonus Horde].avi", "S2E3"],
+		["[5] Love'em or leash'em [The Cyclonus Horde].avi", "S2E6"],
+		["[6] Teen Team time [The Cyclonus Horde].avi", "S2E7"],
+		["[7] Pajama party prankapalooza [The Cyclonus Horde].avi", "S2E9"],
+		["[8] Sister sledgehammer [The Cyclonus Horde].avi", "S2E10"],
+		["[9] Dancing with my shell [The Cyclonus Horde].avi", "S2E11"],
+		["[10] Mist Opportunities [The Cyclonus Horde].avi", "S3E12"],
+		["[11] The Legion of Evil [The Cyclonus Horde].avi", "S3E13"],
+		["[12] The price of love [The Cyclonus Horde].avi", "S3E14"],
+		["[13] Infectious personality [The Cyclonus Horde].avi", "S3E15"],
+		["[14] Trash talk [The Cyclonus Horde].avi", "S3E16"],
+		["[15] Agent 00Sheldon [The Cyclonus Horde].avi", "S3E17"],
+		["[16] Indes-tuck-tible [The Cyclonus Horde].avi", "S3E18"],
+		["[17] Puppet bride [The Cyclonus Horde].avi", "S3E19"],
+		["[18] Historionics [The Cyclonus Horde.avi", "S3E20"],
+		["[19] Ball and chain [The Cyclonus Horde].avi", "S3E21"],
+		["[1] Weapons of Mass Distraction [The Cyclonus Horde].avi", "S3E1"],
+		["[20] Labor day [The Cyclonus Horde].avi", "S3E22"],
+		["[21] Voyage to the planet of the bikers [The Cyclonus Horde].avi", "S3E23"],
+		["[22] Queen bee [The Cyclonus Horde].avi", "S3E24"],
+		["[23] Samurai Vac [The Cyclonus Horde].avi", "S3E25"],
+		["[24] Turncoats [The Cyclonus Horde].avi", "S3E26"],
+		["[2] There's No Place Like Home School [The Cyclonus Horde].avi", "S3E2"],
+		["[3] No Harmony with Melody [The Cyclonus Horde].avi", "S3E3"],
+		["[4] Tuckered Out [The Cyclonus Horde].avi", "S3E4"],
+		["[5] Stage Fright [The Cyclonus Horde].avi", "S3E5"],
+		["[6] Never Say Uncle [The Cyclonus Horde].avi", "S3E6"],
+		["[7] A Spoonful of Mayhem [The Cyclonus Horde].avi", "S3E7"],
+		["[8] Enclosure of Doom [The Cyclonus Horde].avi", "S3E8"],
+		["[9] Girl of Steal [The Cyclonus Horde].avi", "S3E11"]
+	],
+	"request": {
+		"name": "My Life as a Teenage Robot",
+		"hash": null,
+		"imdbId": "tt0318233",
+		"files": [
+			{
+				"path": "A robot for all seasons [The Cyclonus Horde].avi",
+				"folder": "Extra's"
+			},
+			{
+				"path": "Escape From Cluster Prime [The Cyclonus Horde].avi",
+				"folder": "Extra's"
+			},
+			{
+				"path": "How to draw Jenny [The Cyclonus Horde].avi",
+				"folder": "Extra's"
+			},
+			{
+				"path": "Intro.avi",
+				"folder": "Extra's"
+			},
+			{
+				"path": "My neighbor was a teenage robot [The Cyclonus Horde].avi",
+				"folder": "Extra's"
+			},
+			{
+				"path": "[10] Speak No Evil [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[11] See No Evil [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[12] The Great Unwashed [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[13] The Return of Raggedy Android [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[14] The Boy Who Cried Robot [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[15] Sibling Tsunami [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[16] I Was A Preschool Dropout [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[17] Hostile Makeover [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[18] Grid Iron Glory [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[19] Dressed To Kill [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[1] It came from next door [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[20] Shell Game [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[21] Daydream Believer [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[22] This Time With Feeling [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[23] Saved by the Shell [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[24] Tradeshow Showdown [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[25] The Wonderful World of Wizzly [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[26] Call Hating [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[2] Pest Control [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[3] Raggedy android [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[4] Class Action [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[5] Attack of the 5 and a half foot Geek [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[6] Doom with a View [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[7] Ear No Evil [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[8] Unlicensed Flying Object [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[9] Party Machine [The Cyclonus Horde].avi",
+				"folder": "Season 1"
+			},
+			{
+				"path": "[10] Around the world in 80 pieces [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[11] Armagedroid [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[12] Killgore [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[13] A pain in my sidekick [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[14] Crash pad crash [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[15] Victim of fashion [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[16] Designing women [The Cyclonus horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[17] Robot riot [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[18] Bradventure [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[19] Mama drama [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[1] Future Shock [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[20] Toying with Jenny [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[21] Teenage mutant ninja troubles [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[22] Teen idol [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[23] Good old Sheldon [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[2] Humiliation 101 [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[3] Last Action Zero [The Cyclonus horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[4] Mind Over Matter [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[5] Love'em or leash'em [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[6] Teen Team time [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[7] Pajama party prankapalooza [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[8] Sister sledgehammer [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[9] Dancing with my shell [The Cyclonus Horde].avi",
+				"folder": "Season 2"
+			},
+			{
+				"path": "[10] Mist Opportunities [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[11] The Legion of Evil [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[12] The price of love [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[13] Infectious personality [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[14] Trash talk [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[15] Agent 00Sheldon [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[16] Indes-tuck-tible [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[17] Puppet bride [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[18] Historionics [The Cyclonus Horde.avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[19] Ball and chain [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[1] Weapons of Mass Distraction [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[20] Labor day [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[21] Voyage to the planet of the bikers [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[22] Queen bee [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[23] Samurai Vac [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[24] Turncoats [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[2] There's No Place Like Home School [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[3] No Harmony with Melody [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[4] Tuckered Out [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[5] Stage Fright [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[6] Never Say Uncle [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[7] A Spoonful of Mayhem [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[8] Enclosure of Doom [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			},
+			{
+				"path": "[9] Girl of Steal [The Cyclonus Horde].avi",
+				"folder": "Season 3"
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "`My Life as a Teenage Robot` from production's PlacementMiss record, 2026-12-04: the release's name and its 78 videos and folders as DMM's AvailableFile list holds them for its hash (Real-Debrid's layout), tt0318233, `parts` and `shows`; the hash left out. TMDB's find, show 178 and the seasons placement read, from TMDB's own API the same day, cut to the fields placement reads. Live DMM left 75 files unplaced: `Season 1/[10] Speak No Evil [The Cyclonus Horde]` has its number in brackets; `placed` is each file's season and episode."
+}

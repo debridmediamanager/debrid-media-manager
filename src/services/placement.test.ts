@@ -20,6 +20,8 @@ import arcCountParts from '@/test/fixtures/placement/arc-count-parts.json';
 import arcTitles from '@/test/fixtures/placement/arc-numbered-titles.json';
 import articleShows from '@/test/fixtures/placement/article-shows.json';
 import betweenTitled from '@/test/fixtures/placement/between-titled-files.json';
+import bracketedNumber from '@/test/fixtures/placement/bracketed-number.json';
+import bracketedNxm from '@/test/fixtures/placement/bracketed-nxm.json';
 import bracketed from '@/test/fixtures/placement/bracketed-titles.json';
 import cjkSeasons from '@/test/fixtures/placement/cjk-season-titles.json';
 import directorsCuts from '@/test/fixtures/placement/directors-cut-primes.json';
@@ -706,6 +708,41 @@ describe('segment titles holding marks of their own (El Tigre on zurg on fun, 20
 			recordedSources(segmentMarks.answers)
 		);
 		expect(releases[0].files[0].episodeEnd).toBeNull();
+	});
+});
+
+describe('a number in brackets before the title (2026-12-04)', () => {
+	const placed = async (fixture: typeof bracketedNxm | typeof bracketedNumber) => {
+		const { releases } = await place(
+			[fixture.request as PlaceRequest],
+			Infinity,
+			recordedSources(fixture.answers)
+		);
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null ? null : `S${f.season}E${f.episode}`,
+		]);
+		expect(at).toEqual(fixture.placed);
+		return (part: string) => at.find(([path]) => path!.includes(part))![1];
+	};
+
+	it("reads La Femme Nikita's `[1x01] Nikita` as season 1 episode 1", async () => {
+		const on = await placed(bracketedNxm);
+		// TMDB's S1E1 "Nikita", S3E2 "Someone Else's Shadow", S5E8 "A Time for Every Purpose"
+		expect(on('[1x01] Nikita')).toBe('S1E1');
+		expect(on("[3x02] Someone Else's Shadow")).toBe('S3E2');
+		expect(on('[5x08] A Time For Every Purpose')).toBe('S5E8');
+		// a deleted scene is none of them: `Deleted season 2 - ep. 2.01 …` was S2E2
+		expect(on("ep. 2.01 Nikita's alternative return")).toBeNull();
+	});
+
+	it("reads a Teenage Robot's `Season 1/[10] Speak No Evil` as its season's tenth", async () => {
+		const on = await placed(bracketedNumber);
+		// TMDB's S1E10 "Speak No Evil", S1E1 "It Came from Next Door"
+		expect(on('[10] Speak No Evil')).toBe('S1E10');
+		expect(on('[1] It came from next door')).toBe('S1E1');
+		// the pack numbers season 2 otherwise: its `[11] Armagedroid` is TMDB's S2E13 "Armagedroid"
+		expect(on('[11] Armagedroid')).toBe('S2E13');
 	});
 });
 

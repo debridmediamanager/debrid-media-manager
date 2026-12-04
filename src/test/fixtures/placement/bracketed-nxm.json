@@ -1,0 +1,1583 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0118379": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt0118379": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 167
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"167": {
+				"id": 167,
+				"name": "La Femme Nikita",
+				"original_name": "La Femme Nikita",
+				"external_ids": {
+					"imdb_id": "tt0118379",
+					"tvdb_id": 78527
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 29,
+						"air_date": null
+					},
+					{
+						"season_number": 1,
+						"episode_count": 22,
+						"air_date": "1997-01-13"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 22,
+						"air_date": "1998-01-04"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 22,
+						"air_date": "1999-01-03"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 22,
+						"air_date": "2000-01-09"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 8,
+						"air_date": "2001-01-07"
+					}
+				]
+			},
+			"32868": {
+				"id": 32868,
+				"name": "Nikita",
+				"original_name": "Nikita",
+				"external_ids": {
+					"imdb_id": "tt1592154",
+					"tvdb_id": 164301
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 22,
+						"air_date": "2010-09-09"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 23,
+						"air_date": "2011-09-23"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 22,
+						"air_date": "2012-10-19"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 6,
+						"air_date": "2013-11-21"
+					}
+				]
+			}
+		},
+		"season": {
+			"167/0": {
+				"episodes": [
+					{
+						"id": 10552,
+						"episode_number": 1,
+						"name": "Season 3 - Designing Nikita",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10553,
+						"episode_number": 2,
+						"name": "Season 3 - Gag Reel",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10554,
+						"episode_number": 3,
+						"name": "Season 1 - Cancelled Scenes Disk 1",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10555,
+						"episode_number": 4,
+						"name": "Season 1 - Cancelled Scenes Disk 2",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10557,
+						"episode_number": 5,
+						"name": "Season 1 - Cancelled Scenes Disk 3",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10556,
+						"episode_number": 6,
+						"name": "Section One Declassified: The Making of La Femme Nikita",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10558,
+						"episode_number": 7,
+						"name": "Season 2 - Cancelled Scenes Disk 1",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10560,
+						"episode_number": 8,
+						"name": "Season 2 - Cancelled Scenes Disk 2",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10559,
+						"episode_number": 9,
+						"name": "Season 2 - Cancelled Scenes Disk 3",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10562,
+						"episode_number": 10,
+						"name": "Season 2 - Cancelled Scenes Disk 4",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10561,
+						"episode_number": 11,
+						"name": "Season 2 - Cancelled Scenes Disk 5",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10565,
+						"episode_number": 12,
+						"name": "Season 2 - Cancelled Scene 1 Disk 6",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10563,
+						"episode_number": 13,
+						"name": "Season 2 - Cancelled Scene 2 Disk 6",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10564,
+						"episode_number": 14,
+						"name": "Season 2 - Gag Reel",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10567,
+						"episode_number": 15,
+						"name": "Season 3 - Cancelled Scenes Disk 1",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10566,
+						"episode_number": 16,
+						"name": "Season 3 - Cancelled Scenes Disk 2",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10455,
+						"episode_number": 17,
+						"name": "Season 3 - Cancelled Scenes Disk 3",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10569,
+						"episode_number": 18,
+						"name": "Season 3 - Cancelled Scenes Disk 4",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10568,
+						"episode_number": 19,
+						"name": "Season 3 - Cancelled Scenes Disk 5",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10456,
+						"episode_number": 20,
+						"name": "Season 3 - Cancelled Scenes Disk 6",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10570,
+						"episode_number": 21,
+						"name": "Season 4 - Cancelled Scenes Disk 1",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10571,
+						"episode_number": 22,
+						"name": "Season 4 - Cancelled Scenes Disk 2",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10574,
+						"episode_number": 23,
+						"name": "Season 4 - Cancelled Scenes Disk 5",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10573,
+						"episode_number": 24,
+						"name": "Season 4 - Cancelled Scenes Disk 6",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10572,
+						"episode_number": 25,
+						"name": "Season 4 - Gag Reel",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10575,
+						"episode_number": 26,
+						"name": "Season 5 - Cancelled Scenes Disk 1",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10576,
+						"episode_number": 27,
+						"name": "Season 5: Declassified",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10577,
+						"episode_number": 28,
+						"name": "Season 5 - Cancelled Scenes Disk 3",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 10578,
+						"episode_number": 29,
+						"name": "Season 5 Internet Teaser",
+						"air_date": null,
+						"runtime": 60
+					}
+				]
+			},
+			"167/1": {
+				"episodes": [
+					{
+						"id": 10477,
+						"episode_number": 1,
+						"name": "Nikita",
+						"air_date": "1997-01-13",
+						"runtime": 45
+					},
+					{
+						"id": 10479,
+						"episode_number": 2,
+						"name": "Friend",
+						"air_date": "1997-01-20",
+						"runtime": 45
+					},
+					{
+						"id": 10481,
+						"episode_number": 3,
+						"name": "Simone",
+						"air_date": "1997-01-27",
+						"runtime": 45
+					},
+					{
+						"id": 10478,
+						"episode_number": 4,
+						"name": "Charity",
+						"air_date": "1997-02-03",
+						"runtime": 45
+					},
+					{
+						"id": 10480,
+						"episode_number": 5,
+						"name": "Mother",
+						"air_date": "1997-02-09",
+						"runtime": 45
+					},
+					{
+						"id": 10483,
+						"episode_number": 6,
+						"name": "Love",
+						"air_date": "1997-02-17",
+						"runtime": 45
+					},
+					{
+						"id": 10484,
+						"episode_number": 7,
+						"name": "Treason",
+						"air_date": "1997-02-24",
+						"runtime": 45
+					},
+					{
+						"id": 10482,
+						"episode_number": 8,
+						"name": "Escape",
+						"air_date": "1997-03-03",
+						"runtime": 45
+					},
+					{
+						"id": 10486,
+						"episode_number": 9,
+						"name": "Gray",
+						"air_date": "1997-03-10",
+						"runtime": 45
+					},
+					{
+						"id": 10487,
+						"episode_number": 10,
+						"name": "Choice",
+						"air_date": "1997-04-07",
+						"runtime": 45
+					},
+					{
+						"id": 10485,
+						"episode_number": 11,
+						"name": "Rescue",
+						"air_date": "1997-04-14",
+						"runtime": 45
+					},
+					{
+						"id": 10489,
+						"episode_number": 12,
+						"name": "Innocent",
+						"air_date": "1997-04-21",
+						"runtime": 45
+					},
+					{
+						"id": 10490,
+						"episode_number": 13,
+						"name": "Recruit",
+						"air_date": "1997-06-22",
+						"runtime": 45
+					},
+					{
+						"id": 10488,
+						"episode_number": 14,
+						"name": "Gambit",
+						"air_date": "1997-06-29",
+						"runtime": 45
+					},
+					{
+						"id": 10493,
+						"episode_number": 15,
+						"name": "Obsessed",
+						"air_date": "1997-07-20",
+						"runtime": 45
+					},
+					{
+						"id": 10491,
+						"episode_number": 16,
+						"name": "Noise",
+						"air_date": "1997-07-27",
+						"runtime": 45
+					},
+					{
+						"id": 10492,
+						"episode_number": 17,
+						"name": "War",
+						"air_date": "1997-08-03",
+						"runtime": 45
+					},
+					{
+						"id": 10495,
+						"episode_number": 18,
+						"name": "Missing",
+						"air_date": "1997-08-10",
+						"runtime": 45
+					},
+					{
+						"id": 10494,
+						"episode_number": 19,
+						"name": "Voices",
+						"air_date": "1997-08-17",
+						"runtime": 45
+					},
+					{
+						"id": 10498,
+						"episode_number": 20,
+						"name": "Brainwash",
+						"air_date": "1997-09-21",
+						"runtime": 45
+					},
+					{
+						"id": 10497,
+						"episode_number": 21,
+						"name": "Verdict",
+						"air_date": "1997-09-28",
+						"runtime": 45
+					},
+					{
+						"id": 10496,
+						"episode_number": 22,
+						"name": "Mercy",
+						"air_date": "1997-10-05",
+						"runtime": 45
+					}
+				]
+			},
+			"167/2": {
+				"episodes": [
+					{
+						"id": 10470,
+						"episode_number": 1,
+						"name": "Hard Landing",
+						"air_date": "1998-01-04",
+						"runtime": 45
+					},
+					{
+						"id": 10471,
+						"episode_number": 2,
+						"name": "Spec Ops",
+						"air_date": "1998-01-11",
+						"runtime": 45
+					},
+					{
+						"id": 10457,
+						"episode_number": 3,
+						"name": "Third Person",
+						"air_date": "1998-01-18",
+						"runtime": 45
+					},
+					{
+						"id": 10458,
+						"episode_number": 4,
+						"name": "Approaching Zero",
+						"air_date": "1998-02-01",
+						"runtime": 45
+					},
+					{
+						"id": 10459,
+						"episode_number": 5,
+						"name": "New Regime",
+						"air_date": "1998-03-01",
+						"runtime": 45
+					},
+					{
+						"id": 10460,
+						"episode_number": 6,
+						"name": "Mandatory Refusal",
+						"air_date": "1998-03-08",
+						"runtime": 45
+					},
+					{
+						"id": 10462,
+						"episode_number": 7,
+						"name": "Half-Life",
+						"air_date": "1998-03-22",
+						"runtime": 45
+					},
+					{
+						"id": 10461,
+						"episode_number": 8,
+						"name": "Darkness Visible",
+						"air_date": "1998-03-29",
+						"runtime": 45
+					},
+					{
+						"id": 10463,
+						"episode_number": 9,
+						"name": "Open Heart",
+						"air_date": "1998-04-05",
+						"runtime": 45
+					},
+					{
+						"id": 10464,
+						"episode_number": 10,
+						"name": "First Mission",
+						"air_date": "1998-04-12",
+						"runtime": 45
+					},
+					{
+						"id": 10465,
+						"episode_number": 11,
+						"name": "Psychic Pilgrim",
+						"air_date": "1998-04-19",
+						"runtime": 45
+					},
+					{
+						"id": 10466,
+						"episode_number": 12,
+						"name": "Soul Sacrifice",
+						"air_date": "1998-06-14",
+						"runtime": 45
+					},
+					{
+						"id": 10467,
+						"episode_number": 13,
+						"name": "Not Was",
+						"air_date": "1998-06-21",
+						"runtime": 45
+					},
+					{
+						"id": 10453,
+						"episode_number": 14,
+						"name": "Double Date",
+						"air_date": "1998-06-28",
+						"runtime": 45
+					},
+					{
+						"id": 10472,
+						"episode_number": 15,
+						"name": "Fuzzy Logic",
+						"air_date": "1998-07-05",
+						"runtime": 45
+					},
+					{
+						"id": 10473,
+						"episode_number": 16,
+						"name": "Old Habits",
+						"air_date": "1998-07-12",
+						"runtime": 45
+					},
+					{
+						"id": 10454,
+						"episode_number": 17,
+						"name": "Inside Out",
+						"air_date": "1998-07-26",
+						"runtime": 45
+					},
+					{
+						"id": 10474,
+						"episode_number": 18,
+						"name": "Off Profile",
+						"air_date": "1998-08-02",
+						"runtime": 45
+					},
+					{
+						"id": 10475,
+						"episode_number": 19,
+						"name": "Last Night",
+						"air_date": "1998-08-09",
+						"runtime": 45
+					},
+					{
+						"id": 10476,
+						"episode_number": 20,
+						"name": "In Between",
+						"air_date": "1998-08-16",
+						"runtime": 45
+					},
+					{
+						"id": 10468,
+						"episode_number": 21,
+						"name": "Adrian's Garden (1)",
+						"air_date": "1998-08-23",
+						"runtime": 45
+					},
+					{
+						"id": 10469,
+						"episode_number": 22,
+						"name": "End Game (2)",
+						"air_date": "1998-08-30",
+						"runtime": 45
+					}
+				]
+			},
+			"167/3": {
+				"episodes": [
+					{
+						"id": 10526,
+						"episode_number": 1,
+						"name": "Looking for Michael",
+						"air_date": "1999-01-03",
+						"runtime": 45
+					},
+					{
+						"id": 10527,
+						"episode_number": 2,
+						"name": "Someone Else's Shadow",
+						"air_date": "1999-01-10",
+						"runtime": 45
+					},
+					{
+						"id": 10522,
+						"episode_number": 3,
+						"name": "Opening Night Jitters",
+						"air_date": "1999-01-17",
+						"runtime": 45
+					},
+					{
+						"id": 10523,
+						"episode_number": 4,
+						"name": "Gates of Hell",
+						"air_date": "1999-01-24",
+						"runtime": 45
+					},
+					{
+						"id": 10528,
+						"episode_number": 5,
+						"name": "Imitation of Death",
+						"air_date": "1999-03-07",
+						"runtime": 45
+					},
+					{
+						"id": 10529,
+						"episode_number": 6,
+						"name": "Love and Country",
+						"air_date": "1999-03-21",
+						"runtime": 45
+					},
+					{
+						"id": 10519,
+						"episode_number": 7,
+						"name": "Cat and Mouse",
+						"air_date": "1999-03-28",
+						"runtime": 45
+					},
+					{
+						"id": 10520,
+						"episode_number": 8,
+						"name": "Outside the Box",
+						"air_date": "1999-04-04",
+						"runtime": 45
+					},
+					{
+						"id": 10521,
+						"episode_number": 9,
+						"name": "Slipping Into Darkness",
+						"air_date": "1999-04-11",
+						"runtime": 45
+					},
+					{
+						"id": 10517,
+						"episode_number": 10,
+						"name": "Under the Influence",
+						"air_date": "1999-04-25",
+						"runtime": 45
+					},
+					{
+						"id": 10518,
+						"episode_number": 11,
+						"name": "Walk On By",
+						"air_date": "1999-04-25",
+						"runtime": 45
+					},
+					{
+						"id": 10516,
+						"episode_number": 12,
+						"name": "Threshold of Pain",
+						"air_date": "1999-06-06",
+						"runtime": 45
+					},
+					{
+						"id": 10514,
+						"episode_number": 13,
+						"name": "Beyond the Pale",
+						"air_date": "1999-06-13",
+						"runtime": 45
+					},
+					{
+						"id": 10515,
+						"episode_number": 14,
+						"name": "Hand to Hand",
+						"air_date": "1999-06-20",
+						"runtime": 45
+					},
+					{
+						"id": 10512,
+						"episode_number": 15,
+						"name": "Before I Sleep",
+						"air_date": "1999-06-27",
+						"runtime": 45
+					},
+					{
+						"id": 10510,
+						"episode_number": 16,
+						"name": "I Remember Paris",
+						"air_date": "1999-07-18",
+						"runtime": 45
+					},
+					{
+						"id": 10513,
+						"episode_number": 17,
+						"name": "All Good Things",
+						"air_date": "1999-07-25",
+						"runtime": 45
+					},
+					{
+						"id": 10511,
+						"episode_number": 18,
+						"name": "Third Party Ripoff",
+						"air_date": "1999-08-01",
+						"runtime": 45
+					},
+					{
+						"id": 10508,
+						"episode_number": 19,
+						"name": "Any Means Necessary",
+						"air_date": "1999-08-08",
+						"runtime": 45
+					},
+					{
+						"id": 10509,
+						"episode_number": 20,
+						"name": "Three Eyed Turtle",
+						"air_date": "1999-08-15",
+						"runtime": 45
+					},
+					{
+						"id": 10524,
+						"episode_number": 21,
+						"name": "Playing with Fire (1)",
+						"air_date": "1999-08-22",
+						"runtime": 45
+					},
+					{
+						"id": 10525,
+						"episode_number": 22,
+						"name": "On Borrowed Time (2)",
+						"air_date": "1999-08-29",
+						"runtime": 45
+					}
+				]
+			},
+			"167/4": {
+				"episodes": [
+					{
+						"id": 10530,
+						"episode_number": 1,
+						"name": "Getting Out of Reverse",
+						"air_date": "2000-01-09",
+						"runtime": 45
+					},
+					{
+						"id": 10531,
+						"episode_number": 2,
+						"name": "There Are No Missions",
+						"air_date": "2000-01-09",
+						"runtime": 45
+					},
+					{
+						"id": 10532,
+						"episode_number": 3,
+						"name": "View of the Garden",
+						"air_date": "2000-01-16",
+						"runtime": 45
+					},
+					{
+						"id": 10533,
+						"episode_number": 4,
+						"name": "Into the Looking Glass",
+						"air_date": "2000-01-23",
+						"runtime": 45
+					},
+					{
+						"id": 10534,
+						"episode_number": 5,
+						"name": "Man in the Middle",
+						"air_date": "2000-02-20",
+						"runtime": 45
+					},
+					{
+						"id": 10535,
+						"episode_number": 6,
+						"name": "Love Honor & Cherish",
+						"air_date": "2000-02-27",
+						"runtime": 45
+					},
+					{
+						"id": 10536,
+						"episode_number": 7,
+						"name": "Sympathy For The Devil",
+						"air_date": "2000-03-05",
+						"runtime": 45
+					},
+					{
+						"id": 10537,
+						"episode_number": 8,
+						"name": "No One Lives Forever",
+						"air_date": "2000-03-12",
+						"runtime": 45
+					},
+					{
+						"id": 10538,
+						"episode_number": 9,
+						"name": "Down a Crooked Path",
+						"air_date": "2000-03-19",
+						"runtime": 45
+					},
+					{
+						"id": 10539,
+						"episode_number": 10,
+						"name": "He Came from Four",
+						"air_date": "2000-04-02",
+						"runtime": 45
+					},
+					{
+						"id": 10540,
+						"episode_number": 11,
+						"name": "Time to Be Heroes",
+						"air_date": "2000-04-16",
+						"runtime": 45
+					},
+					{
+						"id": 10541,
+						"episode_number": 12,
+						"name": "Hell Hath No Fury",
+						"air_date": "2000-04-23",
+						"runtime": 45
+					},
+					{
+						"id": 10542,
+						"episode_number": 13,
+						"name": "Kiss the Past Goodbye",
+						"air_date": "2000-06-25",
+						"runtime": 45
+					},
+					{
+						"id": 10543,
+						"episode_number": 14,
+						"name": "Line in the Sand",
+						"air_date": "2000-07-02",
+						"runtime": 45
+					},
+					{
+						"id": 10544,
+						"episode_number": 15,
+						"name": "Abort, Fail, Retry, Terminate",
+						"air_date": "2000-07-16",
+						"runtime": 45
+					},
+					{
+						"id": 10545,
+						"episode_number": 16,
+						"name": "Catch a Falling Star",
+						"air_date": "2000-07-23",
+						"runtime": 45
+					},
+					{
+						"id": 10546,
+						"episode_number": 17,
+						"name": "Sleeping with the Enemy",
+						"air_date": "2000-07-30",
+						"runtime": 45
+					},
+					{
+						"id": 10547,
+						"episode_number": 18,
+						"name": "Toys in the Basement",
+						"air_date": "2000-08-06",
+						"runtime": 45
+					},
+					{
+						"id": 10548,
+						"episode_number": 19,
+						"name": "Time Out of Mind",
+						"air_date": "2000-08-13",
+						"runtime": 45
+					},
+					{
+						"id": 10549,
+						"episode_number": 20,
+						"name": "Face in the Mirror (1)",
+						"air_date": "2000-08-20",
+						"runtime": 45
+					},
+					{
+						"id": 10550,
+						"episode_number": 21,
+						"name": "Up the Rabbit Hole (2)",
+						"air_date": "2000-08-27",
+						"runtime": 45
+					},
+					{
+						"id": 10551,
+						"episode_number": 22,
+						"name": "Four Light Years Farther",
+						"air_date": "2000-08-27",
+						"runtime": 45
+					}
+				]
+			},
+			"167/5": {
+				"episodes": [
+					{
+						"id": 10499,
+						"episode_number": 1,
+						"name": "Déjà Vu All Over Again",
+						"air_date": "2001-01-07",
+						"runtime": 45
+					},
+					{
+						"id": 10500,
+						"episode_number": 2,
+						"name": "A Girl Who Wasn't There",
+						"air_date": "2001-01-14",
+						"runtime": 45
+					},
+					{
+						"id": 10501,
+						"episode_number": 3,
+						"name": "In Through the Out Door",
+						"air_date": "2001-01-21",
+						"runtime": 45
+					},
+					{
+						"id": 10502,
+						"episode_number": 4,
+						"name": "All the World's a Stage",
+						"air_date": "2001-02-04",
+						"runtime": 45
+					},
+					{
+						"id": 10503,
+						"episode_number": 5,
+						"name": "The Man Behind the Curtain",
+						"air_date": "2001-02-11",
+						"runtime": 45
+					},
+					{
+						"id": 10504,
+						"episode_number": 6,
+						"name": "The Evil That Men Do",
+						"air_date": "2001-02-18",
+						"runtime": 45
+					},
+					{
+						"id": 10505,
+						"episode_number": 7,
+						"name": "Let No Man Put Asunder",
+						"air_date": "2001-02-25",
+						"runtime": 45
+					},
+					{
+						"id": 10506,
+						"episode_number": 8,
+						"name": "A Time for Every Purpose",
+						"air_date": "2001-03-04",
+						"runtime": 45
+					}
+				]
+			}
+		},
+		"searchTv": {
+			"La Femme Nikita": {
+				"results": [
+					{
+						"id": 167,
+						"name": "La Femme Nikita",
+						"original_name": "La Femme Nikita",
+						"first_air_date": "1997-01-13"
+					},
+					{
+						"id": 32868,
+						"name": "Nikita",
+						"original_name": "Nikita",
+						"first_air_date": "2010-09-09"
+					}
+				]
+			},
+			"Deleted": {
+				"results": [
+					{
+						"id": 68985,
+						"name": "The Deleted",
+						"original_name": "The Deleted",
+						"first_air_date": "2016-12-04"
+					},
+					{
+						"id": 135687,
+						"name": "User Not Found",
+						"original_name": "@계정을 삭제하였습니다",
+						"first_air_date": "2021-12-03"
+					}
+				]
+			},
+			"LFN Deleted Scene": {
+				"results": []
+			}
+		}
+	},
+	"placed": [
+		["Deleted season 1 - ep. 1.02 Michael and Nikita.avi", null],
+		["Deleted season 2 - ep. 2.01 Nikita's alternative return.avi", null],
+		["Deleted season 2 - ep. 2.11  Psychic Pylgrim .avi", null],
+		["Deleted season 3 - ep. 3.13 Zalman tortures Michael.avi", null],
+		["Deleted season 4 - ep. 4.01Michael refuses Nikita's advances.avi", null],
+		["Deleted season 4 - ep. 4.03 Michael cures Nikita.avi", null],
+		["Deleted season 5 - ep. 5.01 Nikita and O'Brian.avi", null],
+		["Deleted season 5 - ep. 5.07 Walter and Ops drink scene.avi", null],
+		["LFN Deleted Scene S01E01.avi", null],
+		["LFN deleted scenes S3.avi", null],
+		["[1x01] Nikita.avi", "S1E1"],
+		["[1x02] Friend.avi", "S1E2"],
+		["[1x03] Simone.avi", "S1E3"],
+		["[1x04] Charity.avi", "S1E4"],
+		["[1x05] Mother.avi", "S1E5"],
+		["[1x06] Love.avi", "S1E6"],
+		["[1x07] Treason.avi", "S1E7"],
+		["[1x08] Escape.avi", "S1E8"],
+		["[1x09] Gray.avi", "S1E9"],
+		["[1x10] Choice.avi", "S1E10"],
+		["[1x11] Rescue.avi", "S1E11"],
+		["[1x12] Innocent.avi", "S1E12"],
+		["[1x13] Recruit.avi", "S1E13"],
+		["[1x14] Gambit.avi", "S1E14"],
+		["[1x15] Obsessed.avi", "S1E15"],
+		["[1x16] Noise.avi", "S1E16"],
+		["[1x17] War.avi", "S1E17"],
+		["[1x18] Missing.avi", "S1E18"],
+		["[1x19] Voices.avi", "S1E19"],
+		["[1x20] Brainwash.avi", "S1E20"],
+		["[1x21] Verdict.avi", "S1E21"],
+		["[1x22] Mercy.avi", "S1E22"],
+		["[2x01] Hard Landing.avi", "S2E1"],
+		["[2x02] Spec Ops.avi", "S2E2"],
+		["[2x03] Third Person.avi", "S2E3"],
+		["[2x04] Approaching Zero.avi", "S2E4"],
+		["[2x05] New Regime.avi", "S2E5"],
+		["[2x06] Mandatory Refusal.avi", "S2E6"],
+		["[2x07] Half Life.avi", "S2E7"],
+		["[2x08] Darkness Visible.avi", "S2E8"],
+		["[2x09] Open Heart.avi", "S2E9"],
+		["[2x10] First Mission.avi", "S2E10"],
+		["[2x11] Psychic Pilgrim.avi", "S2E11"],
+		["[2x12] Soul Sacrifice.avi", "S2E12"],
+		["[2x13] Not Was.avi", "S2E13"],
+		["[2x14] Double Date.avi", "S2E14"],
+		["[2x15] Fuzzy Logic.avi", "S2E15"],
+		["[2x16] Old Habits.avi", "S2E16"],
+		["[2x17] Inside Out.avi", "S2E17"],
+		["[2x18] Off Profile.avi", "S2E18"],
+		["[2x19] Last Night.avi", "S2E19"],
+		["[2x20] In Between.avi", "S2E20"],
+		["[2x21] Adrians Garden.avi", "S2E21"],
+		["[2x22] End Game.avi", "S2E22"],
+		["[3x01] Looking for Michael.avi", "S3E1"],
+		["[3x02] Someone Else's Shadow.avi", "S3E2"],
+		["[3x03] Opening Night Jitters.avi", "S3E3"],
+		["[3x04] Gates of Hell.avi", "S3E4"],
+		["[3x05] Imitation of Death.avi", "S3E5"],
+		["[3x06] Love and Country.avi", "S3E6"],
+		["[3x07] Cat and Mouse.avi", "S3E7"],
+		["[3x08] Outside the Box.avi", "S3E8"],
+		["[3x09] Slipping into Darkness.avi", "S3E9"],
+		["[3x10] Under the Influence.avi", "S3E10"],
+		["[3x11] Walk on By.avi", "S3E11"],
+		["[3x12] Threshold of Pain.avi", "S3E12"],
+		["[3x13] Beyond the Pale.avi", "S3E13"],
+		["[3x14] Hand to Hand.avi", "S3E14"],
+		["[3x15] Before I Sleep.avi", "S3E15"],
+		["[3x16] I Remember Paris.avi", "S3E16"],
+		["[3x17] All Good Things.avi", "S3E17"],
+		["[3x18] Third Party Ripoff.avi", "S3E18"],
+		["[3x19] Any Means Necessary.avi", "S3E19"],
+		["[3x20] Three-Eyed Turtle.avi", "S3E20"],
+		["[3x21] Playing with Fire (Part 1).avi", "S3E21"],
+		["[3x22] On Borrowed Time (Part 2).avi", "S3E22"],
+		["[4x01] Getting Out Of Reverse.avi", "S4E1"],
+		["[4x02] There Are No Missions.avi", "S4E2"],
+		["[4x03] View Of The Garden.avi", "S4E3"],
+		["[4x04] Into The Looking Glass.avi", "S4E4"],
+		["[4x05] Man In The Middle.avi", "S4E5"],
+		["[4x06] Love Honor & Cherish.avi", "S4E6"],
+		["[4x07] Sympathy For The Devil.avi", "S4E7"],
+		["[4x08] No One Lives Forever.avi", "S4E8"],
+		["[4x09] Down A Crooked Path.avi", "S4E9"],
+		["[4x10] He Came From Four.avi", "S4E10"],
+		["[4x11] Time To Be Heroes.avi", "S4E11"],
+		["[4x12] Hell Hath No Fury.avi", "S4E12"],
+		["[4x13] Kiss The Past Goodbye.avi", "S4E13"],
+		["[4x14] Line In The Sand.avi", "S4E14"],
+		["[4x15] Abort Fail Retry Terminate.avi", "S4E15"],
+		["[4x16] Catch A Falling Star.avi", "S4E16"],
+		["[4x17] Sleeping With The Enemy.avi", "S4E17"],
+		["[4x18] Toys In The Basement.avi", "S4E18"],
+		["[4x19] Time Out Of Mind.avi", "S4E19"],
+		["[4x20] Face In The Mirror.avi", "S4E20"],
+		["[4x21] Up The Rabbit Hole.avi", "S4E21"],
+		["[4x22] Four Light Years Farther.avi", "S4E22"],
+		["[5x01] Deja Vu All Over Again.avi", "S5E1"],
+		["[5x02] A Girl Who Wasn't There.avi", "S5E2"],
+		["[5x03] In Through The Out Door.avi", "S5E3"],
+		["[5x04] All The World's A Stage.avi", "S5E4"],
+		["[5x05] The Man Behind The Curtain.avi", "S5E5"],
+		["[5x06] The Evil That Men Do.avi", "S5E6"],
+		["[5x07] Let No Man Put Asunder.avi", "S5E7"],
+		["[5x08] A Time For Every Purpose.avi", "S5E8"],
+		["[Section One Declassified] -The Making Of LFN - Parte 1.avi", null],
+		["[Section One Declassified] -The Making Of LFN - Parte 2.avi", null]
+	],
+	"request": {
+		"name": "La Femme Nikita 1997 Complete Seasons 1 to 5 Complete 576p SDRip DVD XviD-Exsosus",
+		"hash": null,
+		"imdbId": "tt0118379",
+		"files": [
+			{
+				"path": "Deleted season 1 - ep. 1.02 Michael and Nikita.avi",
+				"folder": "LFN - Deleted Scenes"
+			},
+			{
+				"path": "Deleted season 2 - ep. 2.01 Nikita's alternative return.avi",
+				"folder": "LFN - Deleted Scenes"
+			},
+			{
+				"path": "Deleted season 2 - ep. 2.11  Psychic Pylgrim .avi",
+				"folder": "LFN - Deleted Scenes"
+			},
+			{
+				"path": "Deleted season 3 - ep. 3.13 Zalman tortures Michael.avi",
+				"folder": "LFN - Deleted Scenes"
+			},
+			{
+				"path": "Deleted season 4 - ep. 4.01Michael refuses Nikita's advances.avi",
+				"folder": "LFN - Deleted Scenes"
+			},
+			{
+				"path": "Deleted season 4 - ep. 4.03 Michael cures Nikita.avi",
+				"folder": "LFN - Deleted Scenes"
+			},
+			{
+				"path": "Deleted season 5 - ep. 5.01 Nikita and O'Brian.avi",
+				"folder": "LFN - Deleted Scenes"
+			},
+			{
+				"path": "Deleted season 5 - ep. 5.07 Walter and Ops drink scene.avi",
+				"folder": "LFN - Deleted Scenes"
+			},
+			{
+				"path": "LFN Deleted Scene S01E01.avi",
+				"folder": "LFN - Deleted Scenes"
+			},
+			{
+				"path": "LFN deleted scenes S3.avi",
+				"folder": "LFN - Deleted Scenes"
+			},
+			{
+				"path": "[1x01] Nikita.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x02] Friend.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x03] Simone.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x04] Charity.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x05] Mother.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x06] Love.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x07] Treason.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x08] Escape.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x09] Gray.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x10] Choice.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x11] Rescue.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x12] Innocent.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x13] Recruit.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x14] Gambit.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x15] Obsessed.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x16] Noise.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x17] War.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x18] Missing.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x19] Voices.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x20] Brainwash.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x21] Verdict.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[1x22] Mercy.avi",
+				"folder": "La Femme Nikita - [1997] Season 1"
+			},
+			{
+				"path": "[2x01] Hard Landing.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x02] Spec Ops.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x03] Third Person.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x04] Approaching Zero.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x05] New Regime.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x06] Mandatory Refusal.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x07] Half Life.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x08] Darkness Visible.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x09] Open Heart.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x10] First Mission.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x11] Psychic Pilgrim.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x12] Soul Sacrifice.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x13] Not Was.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x14] Double Date.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x15] Fuzzy Logic.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x16] Old Habits.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x17] Inside Out.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x18] Off Profile.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x19] Last Night.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x20] In Between.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x21] Adrians Garden.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[2x22] End Game.avi",
+				"folder": "La Femme Nikita - [1998] Season 2"
+			},
+			{
+				"path": "[3x01] Looking for Michael.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x02] Someone Else's Shadow.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x03] Opening Night Jitters.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x04] Gates of Hell.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x05] Imitation of Death.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x06] Love and Country.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x07] Cat and Mouse.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x08] Outside the Box.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x09] Slipping into Darkness.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x10] Under the Influence.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x11] Walk on By.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x12] Threshold of Pain.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x13] Beyond the Pale.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x14] Hand to Hand.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x15] Before I Sleep.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x16] I Remember Paris.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x17] All Good Things.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x18] Third Party Ripoff.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x19] Any Means Necessary.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x20] Three-Eyed Turtle.avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x21] Playing with Fire (Part 1).avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[3x22] On Borrowed Time (Part 2).avi",
+				"folder": "La Femme Nikita - [1999] Season 3"
+			},
+			{
+				"path": "[4x01] Getting Out Of Reverse.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x02] There Are No Missions.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x03] View Of The Garden.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x04] Into The Looking Glass.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x05] Man In The Middle.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x06] Love Honor & Cherish.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x07] Sympathy For The Devil.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x08] No One Lives Forever.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x09] Down A Crooked Path.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x10] He Came From Four.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x11] Time To Be Heroes.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x12] Hell Hath No Fury.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x13] Kiss The Past Goodbye.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x14] Line In The Sand.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x15] Abort Fail Retry Terminate.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x16] Catch A Falling Star.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x17] Sleeping With The Enemy.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x18] Toys In The Basement.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x19] Time Out Of Mind.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x20] Face In The Mirror.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x21] Up The Rabbit Hole.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[4x22] Four Light Years Farther.avi",
+				"folder": "La Femme Nikita - [2000] Season 4"
+			},
+			{
+				"path": "[5x01] Deja Vu All Over Again.avi",
+				"folder": "La Femme Nikita - [2001] Season 5"
+			},
+			{
+				"path": "[5x02] A Girl Who Wasn't There.avi",
+				"folder": "La Femme Nikita - [2001] Season 5"
+			},
+			{
+				"path": "[5x03] In Through The Out Door.avi",
+				"folder": "La Femme Nikita - [2001] Season 5"
+			},
+			{
+				"path": "[5x04] All The World's A Stage.avi",
+				"folder": "La Femme Nikita - [2001] Season 5"
+			},
+			{
+				"path": "[5x05] The Man Behind The Curtain.avi",
+				"folder": "La Femme Nikita - [2001] Season 5"
+			},
+			{
+				"path": "[5x06] The Evil That Men Do.avi",
+				"folder": "La Femme Nikita - [2001] Season 5"
+			},
+			{
+				"path": "[5x07] Let No Man Put Asunder.avi",
+				"folder": "La Femme Nikita - [2001] Season 5"
+			},
+			{
+				"path": "[5x08] A Time For Every Purpose.avi",
+				"folder": "La Femme Nikita - [2001] Season 5"
+			},
+			{
+				"path": "[Section One Declassified] -The Making Of LFN - Parte 1.avi",
+				"folder": "The Making Of LFN"
+			},
+			{
+				"path": "[Section One Declassified] -The Making Of LFN - Parte 2.avi",
+				"folder": "The Making Of LFN"
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "`La Femme Nikita 1997 Complete Seasons 1 to 5 Complete 576p SDRip DVD XviD-Exsosus` from production's PlacementMiss record, 2026-12-04: the release's name and its 108 videos and folders as DMM's AvailableFile list holds them for its hash (Real-Debrid's layout), tt0118379, `parts` and `shows`; the hash left out. TMDB's find, show 167 (and 32868, which a search for a file's name found) and the seasons placement read, the searches it made, from TMDB's own API the same day, cut to the fields placement reads. Live DMM left 99 files unplaced: `[1x01] Nikita` lost its number with its bracket, read as a group's; `placed` is each file's season and episode."
+}

@@ -222,6 +222,10 @@ const SEVERAL_SEASONS =
 // A folder of what is not an episode: Smallville's `Stagione 6/Extra`.
 const EXTRAS_FOLDER =
 	/^(?:extras?|bonus|featurettes?|behind the scenes|deleted scenes|interviews?|trailers?|samples?|other)$/i;
+// A number in brackets before the title, no group's name: La Femme Nikita's `[1x01] Nikita`, My
+// Life as a Teenage Robot's `Season 1/[10] Speak No Evil [The Cyclonus Horde]`; never a season 0,
+// which is a group (`[0x539] Seishun Buta Yarou…`)
+const BRACKETED_NUMBER = /^\[(\d{1,3}|0?[1-9]\d?x\d{1,3})\](?=\s)/i;
 // `35. Returning Memories`, `02 - Who Mourns for Adonais`, `-01 Are You Afraid of the Dark`.
 const LEADING = /^-?(\d{1,3})(?:\.\s*|\s+-\s+|\s+)[^\d\s]/;
 // The season's number before the episode's, in that season's folder: `601 - The Tale of…`, `1.01. A Night…`.
@@ -512,7 +516,7 @@ export function fileNumbers(
 	single: boolean
 ): FileNumbers | null {
 	const file = path.split('/').pop() ?? path;
-	const named = file.replace(EXTENSION, '');
+	const named = file.replace(EXTENSION, '').replace(BRACKETED_NUMBER, '$1');
 	const stem = OVA_NUMBER.test(named) ? named.replace(ZURG_EXTRA, '') : named;
 	if (SAMPLE.test(stem) || EXTRA_SUFFIX.test(stem)) return null;
 	const below = (folder?.split('/').pop() ?? '').trim();
@@ -1579,7 +1583,7 @@ export function titleOf(
 
 /** What follows a file's episode token, its code or its number, where its title is. */
 function titleRest(file: string, numbers: FileNumbers): string {
-	const stem = file.replace(EXTENSION, '');
+	const stem = file.replace(EXTENSION, '').replace(BRACKETED_NUMBER, '$1');
 	// a group's bracket is no episode token (`[0x539]`); it can be the number (`[Episode 19] …`)
 	const grouped = stem.match(LEADING_GROUPS)?.[0].length ?? 0;
 	const token = SCENE_TOKEN.exec(stem.slice(grouped));
