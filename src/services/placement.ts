@@ -1905,7 +1905,18 @@ async function placeFiles(
 	// `S02E06.Conflict.and.Growing.Together` is TMDB's S1E19 "Hindering and Restoration", `S02E05` and
 	// `S02E07` S1E18 and S1E20 by their titles; [bonkai77]'s `Bleach.Episode.35`-`38` lie between
 	// `Episode.34` and `Episode.39`, S1E34 and S1E39 by theirs
-	const taken = new Set(dropped.flatMap((p) => (p ? [`${p.season}|${p.episode}`] : [])));
+	// every episode of a run taken: Animaniacs' `S01E19 - Meatballs or Consequences & A Moving
+	// Experience` holds S1E42-E43, so `S01E20` is no S1E43 after it
+	const taken = new Set(
+		dropped.flatMap((p) =>
+			p
+				? Array.from(
+						{ length: (p.episodeEnd ?? p.episode) - p.episode + 1 },
+						(_, n) => `${p.season}|${p.episode + n}`
+					)
+				: []
+		)
+	);
 	const titledAt = new Map<string, Placement>();
 	numbers.forEach((n, i) => {
 		const found = dropped[i];
@@ -1920,38 +1931,34 @@ async function placeFiles(
 		}
 		return null;
 	};
-	// never a file whose title names episodes apart: Batwheels' `S01E10.Grass.is.Greener.&.Bams.
-	// Clawful.Mistake`, TMDB's S1E16 and S1E18, is no S1E18 between `S01E09` and `S01E11`
-	const apart = await Promise.all(
-		dropped.map((found, at) =>
-			!found && numbers[at]
-				? namesApart(
-						placement,
-						numbers[at]!,
-						titledAs(release.files[at].path).split('/').pop()!
-					)
-				: false
-		)
-	);
-	const kept = dropped.map((found, at) => {
+	const kept: (Placement | null)[] = [];
+	for (const [at, found] of dropped.entries()) {
 		const own = numbers[at];
-		if (found || !own || own.end !== null || earlier(at) || apart[at]) return found;
-		const [before, after] = [
-			nearest(own.season, own.episode, -1),
-			nearest(own.season, own.episode, 1),
-		];
-		if (
-			!before ||
-			!after ||
-			before.found.season !== after.found.season ||
-			after.found.episode - before.found.episode !== before.k + after.k
-		)
-			return found;
-		const between = { season: before.found.season, episode: before.found.episode + before.k };
-		return taken.has(`${between.season}|${between.episode}`)
-			? found
-			: { ...between, episodeEnd: null, how: before.found.how };
-	});
+		const [before, after] =
+			found || !own || own.end !== null || earlier(at)
+				? [null, null]
+				: [nearest(own.season, own.episode, -1), nearest(own.season, own.episode, 1)];
+		const between = before &&
+			after &&
+			before.found.season === after.found.season &&
+			after.found.episode - before.found.episode === before.k + after.k && {
+				season: before.found.season,
+				episode: before.found.episode + before.k,
+			};
+		if (!between || taken.has(`${between.season}|${between.episode}`)) {
+			kept.push(found);
+			continue;
+		}
+		// never a file whose title names episodes apart: Batwheels' `S01E10.Grass.is.Greener.&.Bams.
+		// Clawful.Mistake`, TMDB's S1E16 and S1E18, is no S1E18 between `S01E09` and `S01E11`
+		await slice();
+		const path = titledAs(release.files[at].path);
+		kept.push(
+			(await namesApart(placement, own!, path.split('/').pop() ?? path))
+				? found
+				: { ...between, episodeEnd: null, how: before!.found.how }
+		);
+	}
 	// an OVA named by its show and season alone is the special after that season's episodes it holds
 	await slice();
 	const held = kept.filter((found): found is Placement => Boolean(found && found.season > 0));

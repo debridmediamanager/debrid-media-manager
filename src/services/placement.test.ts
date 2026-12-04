@@ -81,6 +81,7 @@ import segmentTitles from '@/test/fixtures/placement/segment-titles.json';
 import segmentsDaysApart from '@/test/fixtures/placement/segments-days-apart.json';
 import joinedByAndSpelled from '@/test/fixtures/placement/segments-joined-by-and-spelled.json';
 import joinedByAnd from '@/test/fixtures/placement/segments-joined-by-and.json';
+import joinedByCommas from '@/test/fixtures/placement/segments-joined-by-commas.json';
 import serialPack from '@/test/fixtures/placement/serial-in-show-pack.json';
 import showNameFirst from '@/test/fixtures/placement/show-name-before-title.json';
 import showNamedTitles from '@/test/fixtures/placement/show-named-titles.json';
@@ -991,6 +992,15 @@ describe('segment titles joined by "and" or "&" (production\'s placement misses,
 		expect(at('Bubble.Trouble.&.The.Way.of.the.Sponge')).toBeNull();
 		// and `S08E21.Squiditis.&.Demolition.Doofus` onto S8E21, which `S08E08` holds with S8E20
 		expect(at('Squiditis.&.Demolition.Doofus')).toBeNull();
+	});
+
+	it('puts no file between its neighbours onto an episode a titled run holds', async () => {
+		const at = await placed(joinedByCommas, 82);
+		// `S01E19 - Meatballs or Consequences & A Moving Experience` is S1E42-43 and `S01E21` begins at
+		// S1E44: `S01E20 - Hitchcock Opening, Hearts of Twilight & The Boids` (S1E48-49 and an opening
+		// TMDB lists not) went between them onto S1E43
+		expect(at('S01E19 - Meatballs or Consequences')).toBe('S1E42-43');
+		expect(at('S01E20 - Hitchcock Opening')).toBeNull();
 	});
 });
 

@@ -1,0 +1,3847 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0105941": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt0105941": {
+				"movie_results": [
+					{
+						"id": 1831498
+					}
+				],
+				"tv_results": [
+					{
+						"id": 82
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"82": {
+				"id": 82,
+				"name": "Animaniacs",
+				"original_name": "Animaniacs",
+				"external_ids": {
+					"imdb_id": "tt0105941",
+					"tvdb_id": 72879
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 4,
+						"air_date": "2006-07-25"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 172,
+						"air_date": "1993-09-13"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 12,
+						"air_date": "1994-09-10"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 46,
+						"air_date": "1995-09-09"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 22,
+						"air_date": "1996-09-07"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 23,
+						"air_date": "1997-09-08"
+					}
+				]
+			},
+			"107124": {
+				"id": 107124,
+				"name": "Animaniacs",
+				"original_name": "Animaniacs",
+				"external_ids": {
+					"imdb_id": "tt6951546",
+					"tvdb_id": null
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 4,
+						"air_date": "2023-03-16"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 42,
+						"air_date": "2020-11-20"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 44,
+						"air_date": "2021-11-04"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 37,
+						"air_date": "2023-02-14"
+					}
+				]
+			},
+			"332485": {
+				"id": 332485,
+				"name": "Feet t vs the Animaniacs 2022",
+				"original_name": "Feet t vs the Animaniacs 2022",
+				"external_ids": {
+					"imdb_id": "tt36368000",
+					"tvdb_id": null
+				},
+				"seasons": [
+					{
+						"season_number": 3,
+						"episode_count": 1,
+						"air_date": null
+					}
+				]
+			}
+		},
+		"season": {
+			"82/0": {
+				"episodes": [
+					{
+						"id": 1280319,
+						"episode_number": 1,
+						"name": "Animaniacs Live!",
+						"air_date": "2006-07-25",
+						"runtime": 29
+					},
+					{
+						"id": 2543319,
+						"episode_number": 2,
+						"name": "The Writers Flipped, They Have No Script",
+						"air_date": "2006-12-05",
+						"runtime": 29
+					},
+					{
+						"id": 2543320,
+						"episode_number": 3,
+						"name": "They Can't Help It If They're Cute, They're Just Drawn That Way",
+						"air_date": "2007-06-19",
+						"runtime": 22
+					},
+					{
+						"id": 2543321,
+						"episode_number": 4,
+						"name": "They're Totally Insane-y In Cadence with Richard Stone",
+						"air_date": "2007-06-19",
+						"runtime": 23
+					}
+				]
+			},
+			"82/1": {
+				"episodes": [
+					{
+						"id": 1004864,
+						"episode_number": 1,
+						"name": "De-Zanitized",
+						"air_date": "1993-09-13",
+						"runtime": 13
+					},
+					{
+						"id": 1906574,
+						"episode_number": 2,
+						"name": "The Monkey Song",
+						"air_date": "1993-09-13",
+						"runtime": 4
+					},
+					{
+						"id": 1906573,
+						"episode_number": 3,
+						"name": "Nighty-Night Toon",
+						"air_date": "1993-09-13",
+						"runtime": 4
+					},
+					{
+						"id": 1004865,
+						"episode_number": 4,
+						"name": "Yakko's World",
+						"air_date": "1993-09-14",
+						"runtime": 4
+					},
+					{
+						"id": 1906568,
+						"episode_number": 5,
+						"name": "Cookies for Einstein",
+						"air_date": "1993-09-14",
+						"runtime": 6
+					},
+					{
+						"id": 1906567,
+						"episode_number": 6,
+						"name": "Win Big",
+						"air_date": "1993-09-14",
+						"runtime": 11
+					},
+					{
+						"id": 1004866,
+						"episode_number": 7,
+						"name": "H.M.S. Yakko",
+						"air_date": "1993-09-15",
+						"runtime": 9
+					},
+					{
+						"id": 1906554,
+						"episode_number": 8,
+						"name": "Slappy Goes Walnuts",
+						"air_date": "1993-09-15",
+						"runtime": 9
+					},
+					{
+						"id": 1906552,
+						"episode_number": 9,
+						"name": "Yakko's Universe",
+						"air_date": "1993-09-15",
+						"runtime": 3
+					},
+					{
+						"id": 1004867,
+						"episode_number": 10,
+						"name": "Hooked On a Ceiling",
+						"air_date": "1993-09-16",
+						"runtime": 9
+					},
+					{
+						"id": 1906551,
+						"episode_number": 11,
+						"name": "Goodfeathers: The Beginning",
+						"air_date": "1993-09-16",
+						"runtime": 12
+					},
+					{
+						"id": 1004868,
+						"episode_number": 12,
+						"name": "Taming of the Screwy",
+						"air_date": "1993-09-17",
+						"runtime": 22
+					},
+					{
+						"id": 1004869,
+						"episode_number": 13,
+						"name": "Temporary Insanity",
+						"air_date": "1993-09-20",
+						"runtime": 12
+					},
+					{
+						"id": 1906548,
+						"episode_number": 14,
+						"name": "Operation: Lollipop",
+						"air_date": "1993-09-20",
+						"runtime": 6
+					},
+					{
+						"id": 1906546,
+						"episode_number": 15,
+						"name": "What Are We?",
+						"air_date": "1993-09-20",
+						"runtime": 3
+					},
+					{
+						"id": 1004870,
+						"episode_number": 16,
+						"name": "Piano Rag",
+						"air_date": "1993-09-21",
+						"runtime": 9
+					},
+					{
+						"id": 1906545,
+						"episode_number": 17,
+						"name": "When Rita Met Runt",
+						"air_date": "1993-09-21",
+						"runtime": 9
+					},
+					{
+						"id": 1004871,
+						"episode_number": 18,
+						"name": "The Big Candy Store",
+						"air_date": "1993-09-22",
+						"runtime": 9
+					},
+					{
+						"id": 1906542,
+						"episode_number": 19,
+						"name": "Bumbie's Mom",
+						"air_date": "1993-09-22",
+						"runtime": 8
+					},
+					{
+						"id": 1004872,
+						"episode_number": 20,
+						"name": "Wally Llama",
+						"air_date": "1993-09-23",
+						"runtime": 7
+					},
+					{
+						"id": 1906465,
+						"episode_number": 21,
+						"name": "Where Rodents Dare",
+						"air_date": "1993-09-23",
+						"runtime": 12
+					},
+					{
+						"id": 1004874,
+						"episode_number": 22,
+						"name": "King Yakko",
+						"air_date": "1993-09-24",
+						"runtime": 22
+					},
+					{
+						"id": 1004873,
+						"episode_number": 23,
+						"name": "No Pain, No Painting",
+						"air_date": "1993-09-27",
+						"runtime": 7
+					},
+					{
+						"id": 1906464,
+						"episode_number": 24,
+						"name": "Les Miseranimals",
+						"air_date": "1993-09-27",
+						"runtime": 11
+					},
+					{
+						"id": 1004875,
+						"episode_number": 25,
+						"name": "Garage Sale of the Century",
+						"air_date": "1993-09-28",
+						"runtime": 6
+					},
+					{
+						"id": 1906458,
+						"episode_number": 26,
+						"name": "West Side Pigeons",
+						"air_date": "1993-09-28",
+						"runtime": 13
+					},
+					{
+						"id": 1004876,
+						"episode_number": 27,
+						"name": "Hello Nice Warners",
+						"air_date": "1993-09-29",
+						"runtime": 10
+					},
+					{
+						"id": 1906457,
+						"episode_number": 28,
+						"name": "La Behemoth",
+						"air_date": "1993-09-29",
+						"runtime": 7
+					},
+					{
+						"id": 1906456,
+						"episode_number": 29,
+						"name": "Little Old Slappy From Pasadena",
+						"air_date": "1993-09-29",
+						"runtime": 3
+					},
+					{
+						"id": 1004877,
+						"episode_number": 30,
+						"name": "La La Law",
+						"air_date": "1993-09-30",
+						"runtime": 8
+					},
+					{
+						"id": 1906452,
+						"episode_number": 31,
+						"name": "Cat on a Hot Steel Beam",
+						"air_date": "1993-09-30",
+						"runtime": 10
+					},
+					{
+						"id": 1004878,
+						"episode_number": 32,
+						"name": "Space Probed",
+						"air_date": "1993-10-01",
+						"runtime": 12
+					},
+					{
+						"id": 1906451,
+						"episode_number": 33,
+						"name": "Battle for the Planet",
+						"air_date": "1993-10-01",
+						"runtime": 8
+					},
+					{
+						"id": 1004879,
+						"episode_number": 34,
+						"name": "Chalkboard Bungle",
+						"air_date": "1993-10-04",
+						"runtime": 8
+					},
+					{
+						"id": 1906448,
+						"episode_number": 35,
+						"name": "Hurray for Slappy",
+						"air_date": "1993-10-04",
+						"runtime": 9
+					},
+					{
+						"id": 1906447,
+						"episode_number": 36,
+						"name": "The Great Wakkorotti: The Master and His Music",
+						"air_date": "1993-10-04",
+						"runtime": 2
+					},
+					{
+						"id": 1004880,
+						"episode_number": 37,
+						"name": "Roll Over, Beethoven",
+						"air_date": "1993-10-05",
+						"runtime": 10
+					},
+					{
+						"id": 1906446,
+						"episode_number": 38,
+						"name": "The Cat and the Fiddle",
+						"air_date": "1993-10-05",
+						"runtime": 9
+					},
+					{
+						"id": 1004881,
+						"episode_number": 39,
+						"name": "Pavlov's Mice",
+						"air_date": "1993-10-06",
+						"runtime": 8
+					},
+					{
+						"id": 1906444,
+						"episode_number": 40,
+						"name": "Chicken Boo-Ryshnikov",
+						"air_date": "1993-10-06",
+						"runtime": 3
+					},
+					{
+						"id": 1906443,
+						"episode_number": 41,
+						"name": "Nothing But the Tooth",
+						"air_date": "1993-10-06",
+						"runtime": 7
+					},
+					{
+						"id": 1004882,
+						"episode_number": 42,
+						"name": "Meatballs or Consequences",
+						"air_date": "1993-10-07",
+						"runtime": 10
+					},
+					{
+						"id": 1906442,
+						"episode_number": 43,
+						"name": "A Moving Experience",
+						"air_date": "1993-10-07",
+						"runtime": 9
+					},
+					{
+						"id": 1004884,
+						"episode_number": 44,
+						"name": "The Flame",
+						"air_date": "1993-10-11",
+						"runtime": 7
+					},
+					{
+						"id": 1906438,
+						"episode_number": 45,
+						"name": "Four Score and Seven Migraines Ago",
+						"air_date": "1993-10-11",
+						"runtime": 6
+					},
+					{
+						"id": 1906437,
+						"episode_number": 46,
+						"name": "Wakko's America",
+						"air_date": "1993-10-11",
+						"runtime": 4
+					},
+					{
+						"id": 1906435,
+						"episode_number": 47,
+						"name": "Davy Omelette",
+						"air_date": "1993-10-11",
+						"runtime": 3
+					},
+					{
+						"id": 1004883,
+						"episode_number": 48,
+						"name": "Hearts of Twilight",
+						"air_date": "1993-10-12",
+						"runtime": 9
+					},
+					{
+						"id": 1906439,
+						"episode_number": 49,
+						"name": "The Boids",
+						"air_date": "1993-10-12",
+						"runtime": 10
+					},
+					{
+						"id": 1004885,
+						"episode_number": 50,
+						"name": "Guardin' the Garden",
+						"air_date": "1993-10-13",
+						"runtime": 7
+					},
+					{
+						"id": 1906431,
+						"episode_number": 51,
+						"name": "Plane Pals",
+						"air_date": "1993-10-13",
+						"runtime": 11
+					},
+					{
+						"id": 1004886,
+						"episode_number": 52,
+						"name": "Be Careful What You Eat",
+						"air_date": "1993-10-15",
+						"runtime": 2
+					},
+					{
+						"id": 1906425,
+						"episode_number": 53,
+						"name": "Up the Crazy River",
+						"air_date": "1993-10-15",
+						"runtime": 8
+					},
+					{
+						"id": 1906423,
+						"episode_number": 54,
+						"name": "Ta da Dump, Ta da Dump, Ta da Dump Dump Dump",
+						"air_date": "1993-10-15",
+						"runtime": 7
+					},
+					{
+						"id": 1004887,
+						"episode_number": 55,
+						"name": "Opportunity Knox",
+						"air_date": "1993-10-18",
+						"runtime": 8
+					},
+					{
+						"id": 1906405,
+						"episode_number": 56,
+						"name": "Wings Take Heart",
+						"air_date": "1993-10-18",
+						"runtime": 8
+					},
+					{
+						"id": 1004888,
+						"episode_number": 57,
+						"name": "Hercule Yakko",
+						"air_date": "1993-10-19",
+						"runtime": 8
+					},
+					{
+						"id": 1906404,
+						"episode_number": 58,
+						"name": "Home on De-Nile",
+						"air_date": "1993-10-19",
+						"runtime": 8
+					},
+					{
+						"id": 1906403,
+						"episode_number": 59,
+						"name": "A Midsummer Night's Dream",
+						"air_date": "1993-10-19",
+						"runtime": 2
+					},
+					{
+						"id": 1004889,
+						"episode_number": 60,
+						"name": "Testimonials",
+						"air_date": "1993-10-21",
+						"runtime": 3
+					},
+					{
+						"id": 1906368,
+						"episode_number": 61,
+						"name": "Babblin' Bijou",
+						"air_date": "1993-10-21",
+						"runtime": 3
+					},
+					{
+						"id": 1906364,
+						"episode_number": 62,
+						"name": "Potty Emergency",
+						"air_date": "1993-10-21",
+						"runtime": 7
+					},
+					{
+						"id": 1906362,
+						"episode_number": 63,
+						"name": "Sir Yaksalot",
+						"air_date": "1993-10-21",
+						"runtime": 7
+					},
+					{
+						"id": 1906360,
+						"episode_number": 64,
+						"name": "You Risk Your Life",
+						"air_date": "1993-10-25",
+						"runtime": 2
+					},
+					{
+						"id": 1004890,
+						"episode_number": 65,
+						"name": "I Got Yer Can",
+						"air_date": "1993-10-25",
+						"runtime": 8
+					},
+					{
+						"id": 1906361,
+						"episode_number": 66,
+						"name": "Jockey for Position",
+						"air_date": "1993-10-25",
+						"runtime": 8
+					},
+					{
+						"id": 1004892,
+						"episode_number": 67,
+						"name": "Moby Or Not Moby",
+						"air_date": "1993-10-26",
+						"runtime": 7
+					},
+					{
+						"id": 1906350,
+						"episode_number": 68,
+						"name": "Mesozoic Mindy",
+						"air_date": "1993-10-26",
+						"runtime": 7
+					},
+					{
+						"id": 1906349,
+						"episode_number": 69,
+						"name": "The Good, The Boo And The Ugly",
+						"air_date": "1993-10-26",
+						"runtime": 7
+					},
+					{
+						"id": 1004894,
+						"episode_number": 70,
+						"name": "Hot, Bothered And Bedeviled",
+						"air_date": "1993-10-28",
+						"runtime": 7
+					},
+					{
+						"id": 1906348,
+						"episode_number": 71,
+						"name": "Moon Over Minerva",
+						"air_date": "1993-10-28",
+						"runtime": 7
+					},
+					{
+						"id": 1906347,
+						"episode_number": 72,
+						"name": "Skullhead Boneyhands",
+						"air_date": "1993-10-28",
+						"runtime": 7
+					},
+					{
+						"id": 1004893,
+						"episode_number": 73,
+						"name": "Draculee, Draculaa",
+						"air_date": "1993-10-29",
+						"runtime": 10
+					},
+					{
+						"id": 1906345,
+						"episode_number": 74,
+						"name": "Phranken-Runt",
+						"air_date": "1993-10-29",
+						"runtime": 11
+					},
+					{
+						"id": 1004895,
+						"episode_number": 75,
+						"name": "O Silly Mio",
+						"air_date": "1993-11-01",
+						"runtime": 6
+					},
+					{
+						"id": 1906344,
+						"episode_number": 76,
+						"name": "Puttin' on the Blitz",
+						"air_date": "1993-11-01",
+						"runtime": 10
+					},
+					{
+						"id": 1906343,
+						"episode_number": 77,
+						"name": "The Great Wakkorotti: The Summer Concert",
+						"air_date": "1993-11-01",
+						"runtime": 2
+					},
+					{
+						"id": 1004897,
+						"episode_number": 78,
+						"name": "Chairman of The Bored",
+						"air_date": "1993-11-02",
+						"runtime": 9
+					},
+					{
+						"id": 2051237,
+						"episode_number": 79,
+						"name": "Planets Song",
+						"air_date": "1993-11-02",
+						"runtime": 1
+					},
+					{
+						"id": 1906342,
+						"episode_number": 80,
+						"name": "Astro-Buttons",
+						"air_date": "1993-11-02",
+						"runtime": 9
+					},
+					{
+						"id": 2051236,
+						"episode_number": 81,
+						"name": "Cartoons in Wakko's Body",
+						"air_date": "1993-11-03",
+						"runtime": 6
+					},
+					{
+						"id": 1004898,
+						"episode_number": 82,
+						"name": "Noah's Lark",
+						"air_date": "1993-11-03",
+						"runtime": 7
+					},
+					{
+						"id": 1906341,
+						"episode_number": 83,
+						"name": "The Big Kiss",
+						"air_date": "1993-11-03",
+						"runtime": 3
+					},
+					{
+						"id": 1906340,
+						"episode_number": 84,
+						"name": "Hiccup",
+						"air_date": "1993-11-03",
+						"runtime": 7
+					},
+					{
+						"id": 1004899,
+						"episode_number": 85,
+						"name": "Clown And Out",
+						"air_date": "1993-11-04",
+						"runtime": 7
+					},
+					{
+						"id": 1906325,
+						"episode_number": 86,
+						"name": "Bubba Bo Bob Brain",
+						"air_date": "1993-11-04",
+						"runtime": 12
+					},
+					{
+						"id": 2051235,
+						"episode_number": 87,
+						"name": "Very Special Opening",
+						"air_date": "1993-11-05",
+						"runtime": 1
+					},
+					{
+						"id": 1004900,
+						"episode_number": 88,
+						"name": "In The Garden of Mindy",
+						"air_date": "1993-11-05",
+						"runtime": 5
+					},
+					{
+						"id": 1906324,
+						"episode_number": 89,
+						"name": "No Place Like Homeless",
+						"air_date": "1993-11-05",
+						"runtime": 5
+					},
+					{
+						"id": 1906323,
+						"episode_number": 90,
+						"name": "Katie Ka-Boo",
+						"air_date": "1993-11-05",
+						"runtime": 3
+					},
+					{
+						"id": 1906322,
+						"episode_number": 91,
+						"name": "Baghdad Cafe",
+						"air_date": "1993-11-05",
+						"runtime": 4
+					},
+					{
+						"id": 1004901,
+						"episode_number": 92,
+						"name": "Critical Condition",
+						"air_date": "1993-11-08",
+						"runtime": 12
+					},
+					{
+						"id": 1906320,
+						"episode_number": 93,
+						"name": "The Three Muska-Warners",
+						"air_date": "1993-11-08",
+						"runtime": 7
+					},
+					{
+						"id": 1004902,
+						"episode_number": 94,
+						"name": "Dough Dough Boys",
+						"air_date": "1993-11-09",
+						"runtime": 9
+					},
+					{
+						"id": 1906319,
+						"episode_number": 95,
+						"name": "Boot Camping",
+						"air_date": "1993-11-09",
+						"runtime": 7
+					},
+					{
+						"id": 1906318,
+						"episode_number": 96,
+						"name": "General Boo-Regard",
+						"air_date": "1993-11-09",
+						"runtime": 3
+					},
+					{
+						"id": 1004903,
+						"episode_number": 97,
+						"name": "Spell-Bound",
+						"air_date": "1993-11-10",
+						"runtime": 21
+					},
+					{
+						"id": 1004904,
+						"episode_number": 98,
+						"name": "Smitten With Kittens",
+						"air_date": "1993-11-11",
+						"runtime": 8
+					},
+					{
+						"id": 2051232,
+						"episode_number": 99,
+						"name": "Alas Poor Skullhead",
+						"air_date": "1993-11-11",
+						"runtime": 2
+					},
+					{
+						"id": 1906308,
+						"episode_number": 100,
+						"name": "White Gloves",
+						"air_date": "1993-11-11",
+						"runtime": 7
+					},
+					{
+						"id": 1004905,
+						"episode_number": 101,
+						"name": "Fair Game",
+						"air_date": "1993-11-12",
+						"runtime": 7
+					},
+					{
+						"id": 2051229,
+						"episode_number": 102,
+						"name": "The Slapper",
+						"air_date": "1993-11-12",
+						"runtime": 1
+					},
+					{
+						"id": 1906307,
+						"episode_number": 103,
+						"name": "Puppet Rulers",
+						"air_date": "1993-11-12",
+						"runtime": 9
+					},
+					{
+						"id": 2051228,
+						"episode_number": 104,
+						"name": "Buttermilk, It Makes a Body Bitter",
+						"air_date": "1993-11-15",
+						"runtime": 1
+					},
+					{
+						"id": 1004906,
+						"episode_number": 105,
+						"name": "Broadcast Nuisance",
+						"air_date": "1993-11-15",
+						"runtime": 8
+					},
+					{
+						"id": 1906289,
+						"episode_number": 106,
+						"name": "Raging Bird",
+						"air_date": "1993-11-15",
+						"runtime": 9
+					},
+					{
+						"id": 2051227,
+						"episode_number": 107,
+						"name": "Animator's Alley",
+						"air_date": "1993-11-16",
+						"runtime": 2
+					},
+					{
+						"id": 1004907,
+						"episode_number": 108,
+						"name": "Can't Buy A Thrill",
+						"air_date": "1993-11-16",
+						"runtime": 7
+					},
+					{
+						"id": 1906280,
+						"episode_number": 109,
+						"name": "Hollywoodchuck",
+						"air_date": "1993-11-16",
+						"runtime": 7
+					},
+					{
+						"id": 1004908,
+						"episode_number": 110,
+						"name": "Of Nice And Men",
+						"air_date": "1993-11-17",
+						"runtime": 7
+					},
+					{
+						"id": 1906279,
+						"episode_number": 111,
+						"name": "What a Dump",
+						"air_date": "1993-11-17",
+						"runtime": 7
+					},
+					{
+						"id": 1906278,
+						"episode_number": 112,
+						"name": "Survey Ladies",
+						"air_date": "1993-11-17",
+						"runtime": 6
+					},
+					{
+						"id": 2051226,
+						"episode_number": 113,
+						"name": "Useless Fact",
+						"air_date": "1993-11-18",
+						"runtime": 2
+					},
+					{
+						"id": 1004909,
+						"episode_number": 114,
+						"name": "The Senses Song",
+						"air_date": "1993-11-18",
+						"runtime": 2
+					},
+					{
+						"id": 1906271,
+						"episode_number": 115,
+						"name": "The World Can Wait",
+						"air_date": "1993-11-18",
+						"runtime": 7
+					},
+					{
+						"id": 1906270,
+						"episode_number": 116,
+						"name": "Kiki's Kitten",
+						"air_date": "1993-11-18",
+						"runtime": 8
+					},
+					{
+						"id": 2051542,
+						"episode_number": 117,
+						"name": "Mary Tyler Dot Song",
+						"air_date": "1993-11-19",
+						"runtime": 1
+					},
+					{
+						"id": 1004910,
+						"episode_number": 118,
+						"name": "Windsor Hassle",
+						"air_date": "1993-11-19",
+						"runtime": 7
+					},
+					{
+						"id": 1906269,
+						"episode_number": 119,
+						"name": "...And Justice for Slappy",
+						"air_date": "1993-11-19",
+						"runtime": 11
+					},
+					{
+						"id": 1004911,
+						"episode_number": 120,
+						"name": "Turkey Jerky",
+						"air_date": "1993-11-22",
+						"runtime": 13
+					},
+					{
+						"id": 1906267,
+						"episode_number": 121,
+						"name": "Wild Blue Yonder",
+						"air_date": "1993-11-22",
+						"runtime": 5
+					},
+					{
+						"id": 1004912,
+						"episode_number": 122,
+						"name": "Video Review",
+						"air_date": "1993-11-23",
+						"runtime": 8
+					},
+					{
+						"id": 1906266,
+						"episode_number": 123,
+						"name": "When Mice Ruled The Earth",
+						"air_date": "1993-11-23",
+						"runtime": 9
+					},
+					{
+						"id": 1004913,
+						"episode_number": 124,
+						"name": "Mobster Mash",
+						"air_date": "1993-11-24",
+						"runtime": 8
+					},
+					{
+						"id": 2051223,
+						"episode_number": 125,
+						"name": "Lake Titicaca",
+						"air_date": "1993-11-24",
+						"runtime": 1
+					},
+					{
+						"id": 1906262,
+						"episode_number": 126,
+						"name": "Icebreakers",
+						"air_date": "1993-11-24",
+						"runtime": 8
+					},
+					{
+						"id": 1004915,
+						"episode_number": 127,
+						"name": "Twas the Day Before Christmas",
+						"air_date": "1993-11-29",
+						"runtime": 6
+					},
+					{
+						"id": 1906261,
+						"episode_number": 128,
+						"name": "Jingle Boo",
+						"air_date": "1993-11-29",
+						"runtime": 3
+					},
+					{
+						"id": 1906260,
+						"episode_number": 129,
+						"name": "The Great Wakkorotti: The Holiday Concert",
+						"air_date": "1993-11-29",
+						"runtime": 2
+					},
+					{
+						"id": 1906259,
+						"episode_number": 130,
+						"name": "Toy Shop Terror",
+						"air_date": "1993-11-29",
+						"runtime": 4
+					},
+					{
+						"id": 2051221,
+						"episode_number": 131,
+						"name": "Yakko's Universe",
+						"air_date": "1993-11-29",
+						"runtime": 2
+					},
+					{
+						"id": 1004914,
+						"episode_number": 132,
+						"name": "A Christmas Plotz",
+						"air_date": "1993-12-06",
+						"runtime": 12
+					},
+					{
+						"id": 1906258,
+						"episode_number": 133,
+						"name": "Little Drummer Warners",
+						"air_date": "1993-12-06",
+						"runtime": 6
+					},
+					{
+						"id": 1004916,
+						"episode_number": 134,
+						"name": "The Warners And The Beanstalk",
+						"air_date": "1994-02-10",
+						"runtime": 9
+					},
+					{
+						"id": 1906251,
+						"episode_number": 135,
+						"name": "Frontier Slappy",
+						"air_date": "1994-02-10",
+						"runtime": 10
+					},
+					{
+						"id": 1004917,
+						"episode_number": 136,
+						"name": "Ups And Downs",
+						"air_date": "1994-02-11",
+						"runtime": 7
+					},
+					{
+						"id": 1906250,
+						"episode_number": 137,
+						"name": "The Brave Little Trailer",
+						"air_date": "1994-02-11",
+						"runtime": 6
+					},
+					{
+						"id": 1906249,
+						"episode_number": 138,
+						"name": "Yes, Always",
+						"air_date": "1994-02-11",
+						"runtime": 7
+					},
+					{
+						"id": 1004918,
+						"episode_number": 139,
+						"name": "Drive-Insane",
+						"air_date": "1994-02-14",
+						"runtime": 9
+					},
+					{
+						"id": 1906247,
+						"episode_number": 140,
+						"name": "Girlfeathers",
+						"air_date": "1994-02-14",
+						"runtime": 8
+					},
+					{
+						"id": 1906246,
+						"episode_number": 141,
+						"name": "I'm Cute",
+						"air_date": "1994-02-14",
+						"runtime": 3
+					},
+					{
+						"id": 1004919,
+						"episode_number": 142,
+						"name": "Brain Meets Brawn",
+						"air_date": "1994-02-15",
+						"runtime": 10
+					},
+					{
+						"id": 1906244,
+						"episode_number": 143,
+						"name": "Meet Minerva",
+						"air_date": "1994-02-15",
+						"runtime": 9
+					},
+					{
+						"id": 1004920,
+						"episode_number": 144,
+						"name": "Gold Rush",
+						"air_date": "1994-02-16",
+						"runtime": 7
+					},
+					{
+						"id": 1906241,
+						"episode_number": 145,
+						"name": "A Gift of Gold",
+						"air_date": "1994-02-16",
+						"runtime": 7
+					},
+					{
+						"id": 2051218,
+						"episode_number": 146,
+						"name": "Dot's Quiet Time",
+						"air_date": "1994-02-16",
+						"runtime": 5
+					},
+					{
+						"id": 1004921,
+						"episode_number": 147,
+						"name": "Schnitzelbank",
+						"air_date": "1994-02-17",
+						"runtime": 3
+					},
+					{
+						"id": 1906239,
+						"episode_number": 148,
+						"name": "The Helpinki Formula",
+						"air_date": "1994-02-17",
+						"runtime": 8
+					},
+					{
+						"id": 1906238,
+						"episode_number": 149,
+						"name": "Les Boutons et le Ballon (Buttons and the Balloon)",
+						"air_date": "1994-02-17",
+						"runtime": 6
+					},
+					{
+						"id": 1906237,
+						"episode_number": 150,
+						"name": "Kung Boo",
+						"air_date": "1994-02-17",
+						"runtime": 5
+					},
+					{
+						"id": 1004922,
+						"episode_number": 151,
+						"name": "Of Course, You Know This Means Warners",
+						"air_date": "1994-02-18",
+						"runtime": 7
+					},
+					{
+						"id": 1906235,
+						"episode_number": 152,
+						"name": "Up A Tree",
+						"air_date": "1994-02-18",
+						"runtime": 8
+					},
+					{
+						"id": 1906234,
+						"episode_number": 153,
+						"name": "Wakko's Gizmo",
+						"air_date": "1994-02-18",
+						"runtime": 4
+					},
+					{
+						"id": 1004923,
+						"episode_number": 154,
+						"name": "Meet John Brain",
+						"air_date": "1994-02-28",
+						"runtime": 8
+					},
+					{
+						"id": 1906232,
+						"episode_number": 155,
+						"name": "Smell Ya Later",
+						"air_date": "1994-02-28",
+						"runtime": 9
+					},
+					{
+						"id": 1004924,
+						"episode_number": 156,
+						"name": "Ragamuffins",
+						"air_date": "1994-03-01",
+						"runtime": 9
+					},
+					{
+						"id": 1906231,
+						"episode_number": 157,
+						"name": "Woodstock Slappy",
+						"air_date": "1994-03-01",
+						"runtime": 10
+					},
+					{
+						"id": 1004925,
+						"episode_number": 158,
+						"name": "Karaoke-Dokie",
+						"air_date": "1994-03-02",
+						"runtime": 8
+					},
+					{
+						"id": 1906230,
+						"episode_number": 159,
+						"name": "The Cranial Crusader",
+						"air_date": "1994-03-02",
+						"runtime": 9
+					},
+					{
+						"id": 1906229,
+						"episode_number": 160,
+						"name": "The Chicken Who Loved Me",
+						"air_date": "1994-03-02",
+						"runtime": 4
+					},
+					{
+						"id": 1004926,
+						"episode_number": 161,
+						"name": "Baloney & Kids",
+						"air_date": "1994-05-02",
+						"runtime": 7
+					},
+					{
+						"id": 1906228,
+						"episode_number": 162,
+						"name": "Super Buttons",
+						"air_date": "1994-05-02",
+						"runtime": 8
+					},
+					{
+						"id": 1906227,
+						"episode_number": 163,
+						"name": "Katie Ka-Boom: The Driving Lesson",
+						"air_date": "1994-05-02",
+						"runtime": 4
+					},
+					{
+						"id": 1004927,
+						"episode_number": 164,
+						"name": "Scare Happy Slappy",
+						"air_date": "1994-05-03",
+						"runtime": 8
+					},
+					{
+						"id": 1906226,
+						"episode_number": 165,
+						"name": "Witch One",
+						"air_date": "1994-05-03",
+						"runtime": 7
+					},
+					{
+						"id": 1906225,
+						"episode_number": 166,
+						"name": "MacBeth",
+						"air_date": "1994-05-03",
+						"runtime": 3
+					},
+					{
+						"id": 1004928,
+						"episode_number": 167,
+						"name": "With Three You Get Eggroll",
+						"air_date": "1994-05-09",
+						"runtime": 8
+					},
+					{
+						"id": 1906223,
+						"episode_number": 168,
+						"name": "Mermaid Mindy",
+						"air_date": "1994-05-09",
+						"runtime": 7
+					},
+					{
+						"id": 1906222,
+						"episode_number": 169,
+						"name": "Katie Ka-Boom: Call Waiting",
+						"air_date": "1994-05-09",
+						"runtime": 4
+					},
+					{
+						"id": 1004929,
+						"episode_number": 170,
+						"name": "Lookit The Fuzzy Heads",
+						"air_date": "1994-05-16",
+						"runtime": 7
+					},
+					{
+						"id": 1906221,
+						"episode_number": 171,
+						"name": "No Face Like Home",
+						"air_date": "1994-05-16",
+						"runtime": 7
+					},
+					{
+						"id": 1004930,
+						"episode_number": 172,
+						"name": "The Warners 65th Anniversary Special",
+						"air_date": "1994-05-23",
+						"runtime": 21
+					}
+				]
+			},
+			"82/2": {
+				"episodes": [
+					{
+						"id": 1004931,
+						"episode_number": 1,
+						"name": "Take My Siblings Please",
+						"air_date": "1994-09-10",
+						"runtime": 5
+					},
+					{
+						"id": 1906602,
+						"episode_number": 2,
+						"name": "The Mindy 500",
+						"air_date": "1994-09-10",
+						"runtime": 6
+					},
+					{
+						"id": 1906601,
+						"episode_number": 3,
+						"name": "Morning Malaise",
+						"air_date": "1994-09-10",
+						"runtime": 5
+					},
+					{
+						"id": 1004934,
+						"episode_number": 4,
+						"name": "We're No Pigeons",
+						"air_date": "1994-09-17",
+						"runtime": 7
+					},
+					{
+						"id": 1906583,
+						"episode_number": 5,
+						"name": "Whistle Stop Mindy",
+						"air_date": "1994-09-17",
+						"runtime": 7
+					},
+					{
+						"id": 1906582,
+						"episode_number": 6,
+						"name": "Katie Ka-Boom: The Broken Date",
+						"air_date": "1994-09-17",
+						"runtime": 3
+					},
+					{
+						"id": 1004932,
+						"episode_number": 7,
+						"name": "Miami Mama-Mia",
+						"air_date": "1994-11-05",
+						"runtime": 7
+					},
+					{
+						"id": 1906581,
+						"episode_number": 8,
+						"name": "Pigeon On the Roof",
+						"air_date": "1994-11-05",
+						"runtime": 9
+					},
+					{
+						"id": 1004935,
+						"episode_number": 9,
+						"name": "I'm Mad!",
+						"air_date": "1994-11-12",
+						"runtime": 5
+					},
+					{
+						"id": 1906579,
+						"episode_number": 10,
+						"name": "Bad Mood Bobby",
+						"air_date": "1994-11-12",
+						"runtime": 6
+					},
+					{
+						"id": 1906578,
+						"episode_number": 11,
+						"name": "Katie Ka-Boom: The Blemish",
+						"air_date": "1994-11-12",
+						"runtime": 2
+					},
+					{
+						"id": 1906577,
+						"episode_number": 12,
+						"name": "Fake",
+						"air_date": "1994-11-12",
+						"runtime": 3
+					}
+				]
+			},
+			"82/3": {
+				"episodes": [
+					{
+						"id": 1081991,
+						"episode_number": 1,
+						"name": "Deduces Wild",
+						"air_date": "1995-09-09",
+						"runtime": 7
+					},
+					{
+						"id": 1906710,
+						"episode_number": 2,
+						"name": "Rest in Pieces",
+						"air_date": "1995-09-09",
+						"runtime": 10
+					},
+					{
+						"id": 1081992,
+						"episode_number": 3,
+						"name": "U.N. Me",
+						"air_date": "1995-09-09",
+						"runtime": 2
+					},
+					{
+						"id": 1906709,
+						"episode_number": 4,
+						"name": "Super Strong Warner Siblings",
+						"air_date": "1995-09-09",
+						"runtime": 6
+					},
+					{
+						"id": 1906708,
+						"episode_number": 5,
+						"name": "Nutcracker Slappy",
+						"air_date": "1995-09-09",
+						"runtime": 7
+					},
+					{
+						"id": 1906707,
+						"episode_number": 6,
+						"name": "Wakko's New Gookie",
+						"air_date": "1995-09-09",
+						"runtime": 4
+					},
+					{
+						"id": 1906706,
+						"episode_number": 7,
+						"name": "A Quake, a Quake!",
+						"air_date": "1995-09-09",
+						"runtime": 3
+					},
+					{
+						"id": 1081993,
+						"episode_number": 8,
+						"name": "Variety Speak",
+						"air_date": "1995-09-16",
+						"runtime": 3
+					},
+					{
+						"id": 1906705,
+						"episode_number": 9,
+						"name": "Three Tenors and You're Out",
+						"air_date": "1995-09-16",
+						"runtime": 12
+					},
+					{
+						"id": 1906704,
+						"episode_number": 10,
+						"name": "Bingo",
+						"air_date": "1995-09-16",
+						"runtime": 4
+					},
+					{
+						"id": 1081994,
+						"episode_number": 11,
+						"name": "A Hard Day's Warners",
+						"air_date": "1995-09-23",
+						"runtime": 7
+					},
+					{
+						"id": 1906701,
+						"episode_number": 12,
+						"name": "Gimme A Break",
+						"air_date": "1995-09-23",
+						"runtime": 8
+					},
+					{
+						"id": 2051217,
+						"episode_number": 13,
+						"name": "Please Please Please Get a Life Foundation",
+						"air_date": "1995-09-23",
+						"runtime": 4
+					},
+					{
+						"id": 2051216,
+						"episode_number": 14,
+						"name": "The Tiger Prince",
+						"air_date": "1995-09-30",
+						"runtime": 5
+					},
+					{
+						"id": 2051215,
+						"episode_number": 15,
+						"name": "All the Words in the English Language",
+						"air_date": "1995-09-30",
+						"runtime": 6
+					},
+					{
+						"id": 1081995,
+						"episode_number": 16,
+						"name": "The Kid In The Lid",
+						"air_date": "1995-09-30",
+						"runtime": 5
+					},
+					{
+						"id": 1906696,
+						"episode_number": 17,
+						"name": "Method To Her Madness",
+						"air_date": "1995-09-30",
+						"runtime": 5
+					},
+					{
+						"id": 1081996,
+						"episode_number": 18,
+						"name": "Gimme The Works",
+						"air_date": "1995-10-21",
+						"runtime": 7
+					},
+					{
+						"id": 1906695,
+						"episode_number": 19,
+						"name": "Buttons in Ows",
+						"air_date": "1995-10-21",
+						"runtime": 7
+					},
+					{
+						"id": 1906694,
+						"episode_number": 20,
+						"name": "Hercules Unwound",
+						"air_date": "1995-10-21",
+						"runtime": 7
+					},
+					{
+						"id": 1081997,
+						"episode_number": 21,
+						"name": "This Pun For Hire",
+						"air_date": "1995-11-04",
+						"runtime": 6
+					},
+					{
+						"id": 1906691,
+						"episode_number": 22,
+						"name": "Star Truck",
+						"air_date": "1995-11-04",
+						"runtime": 5
+					},
+					{
+						"id": 1906690,
+						"episode_number": 23,
+						"name": "Go Fish",
+						"air_date": "1995-11-04",
+						"runtime": 5
+					},
+					{
+						"id": 1906689,
+						"episode_number": 24,
+						"name": "Multiplication Song",
+						"air_date": "1995-11-04",
+						"runtime": 5
+					},
+					{
+						"id": 1081998,
+						"episode_number": 25,
+						"name": "The Presidents Song",
+						"air_date": "1995-11-11",
+						"runtime": 7
+					},
+					{
+						"id": 1906687,
+						"episode_number": 26,
+						"name": "Don't Tread on Us",
+						"air_date": "1995-11-11",
+						"runtime": 7
+					},
+					{
+						"id": 1906686,
+						"episode_number": 27,
+						"name": "The Flame Returns, by Henry Wadsworth Longfellow",
+						"air_date": "1995-11-11",
+						"runtime": 7
+					},
+					{
+						"id": 1081999,
+						"episode_number": 28,
+						"name": "The Sound of Warners",
+						"air_date": "1995-11-18",
+						"runtime": 11
+					},
+					{
+						"id": 1906685,
+						"episode_number": 29,
+						"name": "Yabba Dabba Boo",
+						"air_date": "1995-11-18",
+						"runtime": 10
+					},
+					{
+						"id": 1082000,
+						"episode_number": 30,
+						"name": "My Mother The Squirrel",
+						"air_date": "1996-01-27",
+						"runtime": 5
+					},
+					{
+						"id": 1906680,
+						"episode_number": 31,
+						"name": "The Party",
+						"air_date": "1996-01-27",
+						"runtime": 6
+					},
+					{
+						"id": 1906679,
+						"episode_number": 32,
+						"name": "Oh! Say Can You See?",
+						"air_date": "1996-01-27",
+						"runtime": 5
+					},
+					{
+						"id": 1906678,
+						"episode_number": 33,
+						"name": "The 12 Days of Christmas Song",
+						"air_date": "1996-01-27",
+						"runtime": 5
+					},
+					{
+						"id": 1906676,
+						"episode_number": 34,
+						"name": "Dot's Entertainment",
+						"air_date": "1996-02-03",
+						"runtime": 3
+					},
+					{
+						"id": 1082001,
+						"episode_number": 35,
+						"name": "The Girl with the Googily Goop",
+						"air_date": "1996-02-03",
+						"runtime": 3
+					},
+					{
+						"id": 1082002,
+						"episode_number": 36,
+						"name": "Gunga Dot",
+						"air_date": "1996-02-03",
+						"runtime": 3
+					},
+					{
+						"id": 1906675,
+						"episode_number": 37,
+						"name": "Soccer Coach Slappy",
+						"air_date": "1996-02-03",
+						"runtime": 3
+					},
+					{
+						"id": 1906677,
+						"episode_number": 38,
+						"name": "Belly Button Blues",
+						"air_date": "1996-02-03",
+						"runtime": 3
+					},
+					{
+						"id": 1906673,
+						"episode_number": 39,
+						"name": "Our Final Space Cartoon, We Promise",
+						"air_date": "1996-02-03",
+						"runtime": 3
+					},
+					{
+						"id": 1906674,
+						"episode_number": 40,
+						"name": "Valuable Lesson",
+						"air_date": "1996-02-03",
+						"runtime": 3
+					},
+					{
+						"id": 1082003,
+						"episode_number": 41,
+						"name": "Wakko's 2-Note Song",
+						"air_date": "1996-02-24",
+						"runtime": 3
+					},
+					{
+						"id": 1906623,
+						"episode_number": 42,
+						"name": "Panama Canal",
+						"air_date": "1996-02-24",
+						"runtime": 3
+					},
+					{
+						"id": 1906622,
+						"episode_number": 43,
+						"name": "Hello Nurse",
+						"air_date": "1996-02-24",
+						"runtime": 3
+					},
+					{
+						"id": 1906621,
+						"episode_number": 44,
+						"name": "The Ballad of Magellan",
+						"air_date": "1996-02-24",
+						"runtime": 3
+					},
+					{
+						"id": 1906620,
+						"episode_number": 45,
+						"name": "The Return of the Great Wakkorotti",
+						"air_date": "1996-02-24",
+						"runtime": 4
+					},
+					{
+						"id": 1906619,
+						"episode_number": 46,
+						"name": "The Big Wrap Party Tonight",
+						"air_date": "1996-02-24",
+						"runtime": 3
+					}
+				]
+			},
+			"82/4": {
+				"episodes": [
+					{
+						"id": 1082014,
+						"episode_number": 1,
+						"name": "One Flew Over The Cuckoo Clock",
+						"air_date": "1996-09-07",
+						"runtime": 22
+					},
+					{
+						"id": 1082015,
+						"episode_number": 2,
+						"name": "Cutie And The Beast",
+						"air_date": "1996-09-07",
+						"runtime": 22
+					},
+					{
+						"id": 1906736,
+						"episode_number": 3,
+						"name": "Boo Happens",
+						"air_date": "1996-09-07",
+						"runtime": 22
+					},
+					{
+						"id": 1906735,
+						"episode_number": 4,
+						"name": "Noel",
+						"air_date": "1996-09-07",
+						"runtime": 22
+					},
+					{
+						"id": 1082016,
+						"episode_number": 5,
+						"name": "Jokahontas",
+						"air_date": "1996-09-14",
+						"runtime": 22
+					},
+					{
+						"id": 1906733,
+						"episode_number": 6,
+						"name": "Boids On The Hood",
+						"air_date": "1996-09-14",
+						"runtime": 22
+					},
+					{
+						"id": 1906732,
+						"episode_number": 7,
+						"name": "Mighty Wakko At The Bat",
+						"air_date": "1996-09-14",
+						"runtime": 22
+					},
+					{
+						"id": 1082017,
+						"episode_number": 8,
+						"name": "A Very Very Very Very Special Show",
+						"air_date": "1996-09-21",
+						"runtime": 22
+					},
+					{
+						"id": 1906730,
+						"episode_number": 9,
+						"name": "Night of The Living Buttons",
+						"air_date": "1996-09-21",
+						"runtime": 7
+					},
+					{
+						"id": 1906729,
+						"episode_number": 10,
+						"name": "Soda Jerk",
+						"air_date": "1996-09-21",
+						"runtime": 7
+					},
+					{
+						"id": 1082018,
+						"episode_number": 11,
+						"name": "From Burbank with Love",
+						"air_date": "1996-09-28",
+						"runtime": 7
+					},
+					{
+						"id": 1906728,
+						"episode_number": 12,
+						"name": "Anchors A-Warners",
+						"air_date": "1996-09-28",
+						"runtime": 7
+					},
+					{
+						"id": 1906727,
+						"episode_number": 13,
+						"name": "When You're Traveling...",
+						"air_date": "1996-09-28",
+						"runtime": 7
+					},
+					{
+						"id": 1082019,
+						"episode_number": 14,
+						"name": "Papers for Papa",
+						"air_date": "1996-10-19",
+						"runtime": 7
+					},
+					{
+						"id": 1906724,
+						"episode_number": 15,
+						"name": "Amazing Gladiators",
+						"air_date": "1996-10-19",
+						"runtime": 7
+					},
+					{
+						"id": 1906723,
+						"episode_number": 16,
+						"name": "Pinky And The Ralph",
+						"air_date": "1996-10-19",
+						"runtime": 7
+					},
+					{
+						"id": 1082020,
+						"episode_number": 17,
+						"name": "Ten Short Films About Wakko Warner",
+						"air_date": "1996-11-02",
+						"runtime": 7
+					},
+					{
+						"id": 1906716,
+						"episode_number": 18,
+						"name": "No Time For Love",
+						"air_date": "1996-11-02",
+						"runtime": 7
+					},
+					{
+						"id": 1906715,
+						"episode_number": 19,
+						"name": "The Boo Network",
+						"air_date": "1996-11-02",
+						"runtime": 7
+					},
+					{
+						"id": 1082021,
+						"episode_number": 20,
+						"name": "Pitter Patter of Little Feet",
+						"air_date": "1996-11-16",
+						"runtime": 7
+					},
+					{
+						"id": 1906714,
+						"episode_number": 21,
+						"name": "Mindy In Wonderland",
+						"air_date": "1996-11-16",
+						"runtime": 7
+					},
+					{
+						"id": 1906713,
+						"episode_number": 22,
+						"name": "Ralph's Wedding",
+						"air_date": "1996-11-16",
+						"runtime": 7
+					}
+				]
+			},
+			"82/5": {
+				"episodes": [
+					{
+						"id": 1082004,
+						"episode_number": 1,
+						"name": "Message In A Bottle",
+						"air_date": "1997-09-08",
+						"runtime": 22
+					},
+					{
+						"id": 1906860,
+						"episode_number": 2,
+						"name": "Back In Style",
+						"air_date": "1997-09-08",
+						"runtime": 22
+					},
+					{
+						"id": 1906859,
+						"episode_number": 3,
+						"name": "Bones In The Body",
+						"air_date": "1997-09-08",
+						"runtime": 22
+					},
+					{
+						"id": 1082005,
+						"episode_number": 4,
+						"name": "It",
+						"air_date": "1997-09-13",
+						"runtime": 22
+					},
+					{
+						"id": 1906858,
+						"episode_number": 5,
+						"name": "Dot - The Macadamia Nut",
+						"air_date": "1997-09-13",
+						"runtime": 22
+					},
+					{
+						"id": 1906857,
+						"episode_number": 6,
+						"name": "Bully For Skippy",
+						"air_date": "1997-09-13",
+						"runtime": 22
+					},
+					{
+						"id": 1082006,
+						"episode_number": 7,
+						"name": "Cute First (Ask Questions Later)",
+						"air_date": "1997-10-11",
+						"runtime": 22
+					},
+					{
+						"id": 1906856,
+						"episode_number": 8,
+						"name": "Acquaintances",
+						"air_date": "1997-10-11",
+						"runtime": 22
+					},
+					{
+						"id": 1906855,
+						"episode_number": 9,
+						"name": "Here Comes Attila",
+						"air_date": "1997-10-11",
+						"runtime": 22
+					},
+					{
+						"id": 1906854,
+						"episode_number": 10,
+						"name": "Boo Wonder",
+						"air_date": "1997-10-11",
+						"runtime": 5
+					},
+					{
+						"id": 1082007,
+						"episode_number": 11,
+						"name": "Hooray For North Hollywood (1)",
+						"air_date": "1998-01-03",
+						"runtime": 21
+					},
+					{
+						"id": 1082008,
+						"episode_number": 12,
+						"name": "Hooray For North Hollywood (2)",
+						"air_date": "1998-01-03",
+						"runtime": 21
+					},
+					{
+						"id": 1082009,
+						"episode_number": 13,
+						"name": "The Carpool",
+						"air_date": "1998-02-21",
+						"runtime": 10
+					},
+					{
+						"id": 1906851,
+						"episode_number": 14,
+						"name": "The Sunshine Squirrels",
+						"air_date": "1998-02-21",
+						"runtime": 11
+					},
+					{
+						"id": 1906852,
+						"episode_number": 15,
+						"name": "The Christmas Tree",
+						"air_date": "1997-12-20",
+						"runtime": 7
+					},
+					{
+						"id": 1082010,
+						"episode_number": 16,
+						"name": "Punchline - Why did the Chicken Cross the Road?",
+						"air_date": "1997-11-01",
+						"runtime": 7
+					},
+					{
+						"id": 1906850,
+						"episode_number": 17,
+						"name": "Katie KaBoom: Prom Night",
+						"air_date": "1998-04-25",
+						"runtime": 7
+					},
+					{
+						"id": 1906853,
+						"episode_number": 18,
+						"name": "Punchline - The Chicken or the Egg?",
+						"air_date": "1997-11-01",
+						"runtime": 7
+					},
+					{
+						"id": 1906848,
+						"episode_number": 19,
+						"name": "Magic Time",
+						"air_date": "1998-05-09",
+						"runtime": 7
+					},
+					{
+						"id": 1082011,
+						"episode_number": 20,
+						"name": "The Brain's Apprentice",
+						"air_date": "1998-05-09",
+						"runtime": 7
+					},
+					{
+						"id": 1082013,
+						"episode_number": 21,
+						"name": "Birds On A Wire",
+						"air_date": "1998-05-25",
+						"runtime": 7
+					},
+					{
+						"id": 1906846,
+						"episode_number": 22,
+						"name": "The Scoring Session",
+						"air_date": "1998-05-25",
+						"runtime": 7
+					},
+					{
+						"id": 1906845,
+						"episode_number": 23,
+						"name": "The Animaniacs Suite",
+						"air_date": "1998-05-25",
+						"runtime": 7
+					}
+				]
+			},
+			"107124/0": {
+				"episodes": [
+					{
+						"id": 4366004,
+						"episode_number": 1,
+						"name": "Animaniacs x MasterClass - The Brain Teaches World Domination: Meet Your Instructor",
+						"air_date": "2023-03-17",
+						"runtime": 5
+					},
+					{
+						"id": 4366005,
+						"episode_number": 2,
+						"name": "Animaniacs x MasterClass - The Brain Teaches World Domination: Finding Your Assistant",
+						"air_date": "2023-03-17",
+						"runtime": 5
+					},
+					{
+						"id": 4366007,
+						"episode_number": 3,
+						"name": "Animaniacs x MasterClass - The Brain Teaches World Domination: Disguises and the Art of Subterfuge",
+						"air_date": "2023-03-17",
+						"runtime": 5
+					},
+					{
+						"id": 4366008,
+						"episode_number": 4,
+						"name": "Animaniacs x MasterClass - The Brain Teaches World Domination: Analyzing Your Adversaries",
+						"air_date": "2023-03-17",
+						"runtime": 5
+					}
+				]
+			},
+			"107124/1": {
+				"episodes": [
+					{
+						"id": 2381453,
+						"episode_number": 1,
+						"name": "Jurassic Lark",
+						"air_date": "2020-11-20",
+						"runtime": 2
+					},
+					{
+						"id": 2473385,
+						"episode_number": 2,
+						"name": "Suspended Animation (1)",
+						"air_date": "2020-11-20",
+						"runtime": 8
+					},
+					{
+						"id": 2473386,
+						"episode_number": 3,
+						"name": "Of Mice and Memes",
+						"air_date": "2020-11-20",
+						"runtime": 9
+					},
+					{
+						"id": 2473387,
+						"episode_number": 4,
+						"name": "Suspended Animation (2)",
+						"air_date": "2020-11-20",
+						"runtime": 4
+					},
+					{
+						"id": 2473388,
+						"episode_number": 5,
+						"name": "Warners Unbound",
+						"air_date": "2020-11-20",
+						"runtime": 8
+					},
+					{
+						"id": 2473389,
+						"episode_number": 6,
+						"name": "How to Brain Your Dragon",
+						"air_date": "2020-11-20",
+						"runtime": 11
+					},
+					{
+						"id": 2473390,
+						"episode_number": 7,
+						"name": "Suffragette City",
+						"air_date": "2020-11-20",
+						"runtime": 4
+					},
+					{
+						"id": 2473392,
+						"episode_number": 8,
+						"name": "Gold Meddlers",
+						"air_date": "2020-11-20",
+						"runtime": 12
+					},
+					{
+						"id": 2517996,
+						"episode_number": 9,
+						"name": "Pinko and the Brain",
+						"air_date": "2020-11-20",
+						"runtime": 10
+					},
+					{
+						"id": 2473393,
+						"episode_number": 10,
+						"name": "Math-terpiece Theater: Apples",
+						"air_date": "2020-11-20",
+						"runtime": 2
+					},
+					{
+						"id": 2473391,
+						"episode_number": 11,
+						"name": "Bun Control",
+						"air_date": "2020-11-20",
+						"runtime": 8
+					},
+					{
+						"id": 2473394,
+						"episode_number": 12,
+						"name": "Ex-Mousina",
+						"air_date": "2020-11-20",
+						"runtime": 12
+					},
+					{
+						"id": 2517997,
+						"episode_number": 13,
+						"name": "Bloopf",
+						"air_date": "2020-11-20",
+						"runtime": 2
+					},
+					{
+						"id": 2473395,
+						"episode_number": 14,
+						"name": "Good Warner Hunting",
+						"air_date": "2020-11-20",
+						"runtime": 11
+					},
+					{
+						"id": 2473396,
+						"episode_number": 15,
+						"name": "No Brainer",
+						"air_date": "2020-11-20",
+						"runtime": 11
+					},
+					{
+						"id": 2533822,
+						"episode_number": 16,
+						"name": "Ralph Cam",
+						"air_date": "2020-11-20",
+						"runtime": 2
+					},
+					{
+						"id": 2533823,
+						"episode_number": 17,
+						"name": "The Cutening",
+						"air_date": "2020-11-20",
+						"runtime": 7
+					},
+					{
+						"id": 2533824,
+						"episode_number": 18,
+						"name": "Close Encounters of the Worst Kind",
+						"air_date": "2020-11-20",
+						"runtime": 10
+					},
+					{
+						"id": 2533825,
+						"episode_number": 19,
+						"name": "Equal Time",
+						"air_date": "2020-11-20",
+						"runtime": 7
+					},
+					{
+						"id": 2533826,
+						"episode_number": 20,
+						"name": "Warner She Wrote",
+						"air_date": "2020-11-20",
+						"runtime": 10
+					},
+					{
+						"id": 2533827,
+						"episode_number": 21,
+						"name": "France France Revolution",
+						"air_date": "2020-11-20",
+						"runtime": 7
+					},
+					{
+						"id": 2533828,
+						"episode_number": 22,
+						"name": "Gift Rapper",
+						"air_date": "2020-11-20",
+						"runtime": 6
+					},
+					{
+						"id": 2533829,
+						"episode_number": 23,
+						"name": "WhoDonut",
+						"air_date": "2020-11-20",
+						"runtime": 8
+					},
+					{
+						"id": 2533830,
+						"episode_number": 24,
+						"name": "Mousechurian Candidate",
+						"air_date": "2020-11-20",
+						"runtime": 12
+					},
+					{
+						"id": 2533831,
+						"episode_number": 25,
+						"name": "Starbox and Cindy",
+						"air_date": "2020-11-20",
+						"runtime": 5
+					},
+					{
+						"id": 2533832,
+						"episode_number": 26,
+						"name": "Here Comes Treble",
+						"air_date": "2020-11-20",
+						"runtime": 6
+					},
+					{
+						"id": 2533833,
+						"episode_number": 27,
+						"name": "That's Not the Issue",
+						"air_date": "2020-11-20",
+						"runtime": 3
+					},
+					{
+						"id": 2533834,
+						"episode_number": 28,
+						"name": "Future Brain",
+						"air_date": "2020-11-20",
+						"runtime": 11
+					},
+					{
+						"id": 2533835,
+						"episode_number": 29,
+						"name": "The Incredible Gnome In People's Mouths",
+						"air_date": "2020-11-20",
+						"runtime": 4
+					},
+					{
+						"id": 2533836,
+						"episode_number": 30,
+						"name": "Anima-Nyet",
+						"air_date": "2020-11-20",
+						"runtime": 11
+					},
+					{
+						"id": 2533837,
+						"episode_number": 31,
+						"name": "Babysitter's Flub",
+						"air_date": "2020-11-20",
+						"runtime": 11
+					},
+					{
+						"id": 2533838,
+						"episode_number": 32,
+						"name": "The Warner's Press Conference",
+						"air_date": "2020-11-20",
+						"runtime": 3
+					},
+					{
+						"id": 2533839,
+						"episode_number": 33,
+						"name": "Phantomaniacs",
+						"air_date": "2020-11-20",
+						"runtime": 1
+					},
+					{
+						"id": 2533841,
+						"episode_number": 34,
+						"name": "Fear and Laughter in Burbank",
+						"air_date": "2020-11-20",
+						"runtime": 9
+					},
+					{
+						"id": 2533842,
+						"episode_number": 35,
+						"name": "Bride of Pinky",
+						"air_date": "2020-11-20",
+						"runtime": 13
+					},
+					{
+						"id": 2533843,
+						"episode_number": 36,
+						"name": "Things That Go Bump in the Night",
+						"air_date": "2020-11-20",
+						"runtime": 1
+					},
+					{
+						"id": 2533844,
+						"episode_number": 37,
+						"name": "A Zit!",
+						"air_date": "2020-11-20",
+						"runtime": 3
+					},
+					{
+						"id": 2533845,
+						"episode_number": 38,
+						"name": "1001 Narfs",
+						"air_date": "2020-11-20",
+						"runtime": 13
+					},
+					{
+						"id": 2533846,
+						"episode_number": 39,
+						"name": "Manny Manspreader",
+						"air_date": "2020-11-20",
+						"runtime": 6
+					},
+					{
+						"id": 2533847,
+						"episode_number": 40,
+						"name": "Hindenburg Cola",
+						"air_date": "2020-11-20",
+						"runtime": 10
+					},
+					{
+						"id": 2533848,
+						"episode_number": 41,
+						"name": "Roadent Trip",
+						"air_date": "2020-11-20",
+						"runtime": 11
+					},
+					{
+						"id": 2533849,
+						"episode_number": 42,
+						"name": "FLOTUS, FLOTUS, What Do You Know About Us?",
+						"air_date": "2020-11-20",
+						"runtime": 4
+					}
+				]
+			},
+			"107124/2": {
+				"episodes": [
+					{
+						"id": 3111770,
+						"episode_number": 1,
+						"name": "Rome Sweet Rome",
+						"air_date": "2021-11-05",
+						"runtime": 11
+					},
+					{
+						"id": 3316370,
+						"episode_number": 2,
+						"name": "Backwards Pinky",
+						"air_date": "2021-11-05",
+						"runtime": 11
+					},
+					{
+						"id": 3316371,
+						"episode_number": 3,
+						"name": "Wakko's Short Shorts: Now Loading",
+						"air_date": "2021-11-05",
+						"runtime": 4
+					},
+					{
+						"id": 3316372,
+						"episode_number": 4,
+						"name": "Please Submit",
+						"air_date": "2021-11-05",
+						"runtime": 8
+					},
+					{
+						"id": 3316373,
+						"episode_number": 5,
+						"name": "The Flawed Couple",
+						"air_date": "2021-11-05",
+						"runtime": 12
+					},
+					{
+						"id": 3316374,
+						"episode_number": 6,
+						"name": "Everyday Safety",
+						"air_date": "2021-11-05",
+						"runtime": 4
+					},
+					{
+						"id": 3316375,
+						"episode_number": 7,
+						"name": "Rug of War",
+						"air_date": "2021-11-05",
+						"runtime": 7
+					},
+					{
+						"id": 3316378,
+						"episode_number": 8,
+						"name": "Run Pinky Run",
+						"air_date": "2021-11-05",
+						"runtime": 11
+					},
+					{
+						"id": 3316384,
+						"episode_number": 9,
+						"name": "The Hamburg Tickler",
+						"air_date": "2021-11-05",
+						"runtime": 4
+					},
+					{
+						"id": 3316387,
+						"episode_number": 10,
+						"name": "Ralph World",
+						"air_date": "2021-11-05",
+						"runtime": 1
+					},
+					{
+						"id": 3316388,
+						"episode_number": 11,
+						"name": "My Super Sour Sweet Sixteen",
+						"air_date": "2021-11-05",
+						"runtime": 18
+					},
+					{
+						"id": 3316389,
+						"episode_number": 12,
+						"name": "How to Brain Takes Over the World",
+						"air_date": "2021-11-05",
+						"runtime": 9
+					},
+					{
+						"id": 3316390,
+						"episode_number": 13,
+						"name": "The Warners Are Present",
+						"air_date": "2021-11-05",
+						"runtime": 6
+					},
+					{
+						"id": 3316391,
+						"episode_number": 14,
+						"name": "The Pinktator",
+						"air_date": "2021-11-05",
+						"runtime": 11
+					},
+					{
+						"id": 3316392,
+						"episode_number": 15,
+						"name": "Know Your Scroll",
+						"air_date": "2021-11-05",
+						"runtime": 6
+					},
+					{
+						"id": 3316393,
+						"episode_number": 16,
+						"name": "Yakko's Big Idea",
+						"air_date": "2021-11-05",
+						"runtime": 7
+					},
+					{
+						"id": 3316394,
+						"episode_number": 17,
+						"name": "Mouse Congeniality",
+						"air_date": "2021-11-05",
+						"runtime": 14
+					},
+					{
+						"id": 3316395,
+						"episode_number": 18,
+						"name": "Rejected Animaniac Characters",
+						"air_date": "2021-11-05",
+						"runtime": 5
+					},
+					{
+						"id": 3316396,
+						"episode_number": 19,
+						"name": "Yakko Amakko",
+						"air_date": "2021-11-05",
+						"runtime": 5
+					},
+					{
+						"id": 3316397,
+						"episode_number": 20,
+						"name": "The Longest Word",
+						"air_date": "2021-11-05",
+						"runtime": 5
+					},
+					{
+						"id": 3316398,
+						"episode_number": 21,
+						"name": "Happy Narfday",
+						"air_date": "2021-11-05",
+						"runtime": 10
+					},
+					{
+						"id": 3316399,
+						"episode_number": 22,
+						"name": "Magna Cartoon",
+						"air_date": "2021-11-05",
+						"runtime": 5
+					},
+					{
+						"id": 3316400,
+						"episode_number": 23,
+						"name": "Wakkiver Twist (1)",
+						"air_date": "2021-11-05",
+						"runtime": 6
+					},
+					{
+						"id": 3316401,
+						"episode_number": 24,
+						"name": "Plight of Hand",
+						"air_date": "2021-11-05",
+						"runtime": 12
+					},
+					{
+						"id": 3316403,
+						"episode_number": 25,
+						"name": "Wakkiver Twist (2)",
+						"air_date": "2021-11-05",
+						"runtime": 6
+					},
+					{
+						"id": 3316404,
+						"episode_number": 26,
+						"name": "What Is That?",
+						"air_date": "2021-11-05",
+						"runtime": 2
+					},
+					{
+						"id": 3316405,
+						"episode_number": 27,
+						"name": "Mouse Madness",
+						"air_date": "2021-11-05",
+						"runtime": 11
+					},
+					{
+						"id": 3316406,
+						"episode_number": 28,
+						"name": "Christopher Columbusted",
+						"air_date": "2021-11-05",
+						"runtime": 8
+					},
+					{
+						"id": 3316407,
+						"episode_number": 29,
+						"name": "Fake Medicines",
+						"air_date": "2021-11-05",
+						"runtime": 2
+					},
+					{
+						"id": 3316408,
+						"episode_number": 30,
+						"name": "Cold Open: Exercise Minute",
+						"air_date": "2021-11-05",
+						"runtime": 3
+					},
+					{
+						"id": 3316418,
+						"episode_number": 31,
+						"name": "Reichenbrain Falls",
+						"air_date": "2021-11-05",
+						"runtime": 13
+					},
+					{
+						"id": 3316420,
+						"episode_number": 32,
+						"name": "Targeted Ads",
+						"air_date": "2021-11-05",
+						"runtime": 3
+					},
+					{
+						"id": 3316421,
+						"episode_number": 33,
+						"name": "Starbox and Cindy",
+						"air_date": "2021-11-05",
+						"runtime": 4
+					},
+					{
+						"id": 3316423,
+						"episode_number": 34,
+						"name": "A Brief History of History",
+						"air_date": "2021-11-05",
+						"runtime": 4
+					},
+					{
+						"id": 3316427,
+						"episode_number": 35,
+						"name": "The Incredible Gnome In People's Mouths: \"Gerard\"",
+						"air_date": "2021-11-05",
+						"runtime": 3
+					},
+					{
+						"id": 3316431,
+						"episode_number": 36,
+						"name": "The Prisoner's Dilemma",
+						"air_date": "2021-11-05",
+						"runtime": 14
+					},
+					{
+						"id": 3316432,
+						"episode_number": 37,
+						"name": "Math-terpiece Theatre: Beachballs",
+						"air_date": "2021-11-05",
+						"runtime": 2
+					},
+					{
+						"id": 3316433,
+						"episode_number": 38,
+						"name": "Warner's Ark",
+						"air_date": "2021-11-05",
+						"runtime": 5
+					},
+					{
+						"id": 3316434,
+						"episode_number": 39,
+						"name": "The Apology",
+						"air_date": "2021-11-05",
+						"runtime": 2
+					},
+					{
+						"id": 3316435,
+						"episode_number": 40,
+						"name": "Narf Over Troubled Water",
+						"air_date": "2021-11-05",
+						"runtime": 11
+					},
+					{
+						"id": 3316436,
+						"episode_number": 41,
+						"name": "The Warner's Vault",
+						"air_date": "2021-11-05",
+						"runtime": 4
+					},
+					{
+						"id": 3316438,
+						"episode_number": 42,
+						"name": "80's Cats",
+						"air_date": "2021-11-05",
+						"runtime": 1
+					},
+					{
+						"id": 3316439,
+						"episode_number": 43,
+						"name": "All About the Benjamin",
+						"air_date": "2021-11-05",
+						"runtime": 9
+					},
+					{
+						"id": 3316440,
+						"episode_number": 44,
+						"name": "23 and WB",
+						"air_date": "2021-11-05",
+						"runtime": 12
+					}
+				]
+			},
+			"107124/3": {
+				"episodes": [
+					{
+						"id": 4245049,
+						"episode_number": 1,
+						"name": "Previously On",
+						"air_date": "2023-02-17",
+						"runtime": 2
+					},
+					{
+						"id": 4106348,
+						"episode_number": 2,
+						"name": "Season Three and WB (1)",
+						"air_date": "2023-02-17",
+						"runtime": 7
+					},
+					{
+						"id": 4168834,
+						"episode_number": 3,
+						"name": "How to Friendship",
+						"air_date": "2023-02-17",
+						"runtime": 7
+					},
+					{
+						"id": 4245055,
+						"episode_number": 4,
+						"name": "Season Three and WB (2)",
+						"air_date": "2023-02-17",
+						"runtime": 6
+					},
+					{
+						"id": 4168836,
+						"episode_number": 5,
+						"name": "Soda-Pressed",
+						"air_date": "2023-02-17",
+						"runtime": 9
+					},
+					{
+						"id": 4168837,
+						"episode_number": 6,
+						"name": "A Starbox Is Born",
+						"air_date": "2023-02-17",
+						"runtime": 4
+					},
+					{
+						"id": 4168838,
+						"episode_number": 7,
+						"name": "Royal Flush",
+						"air_date": "2023-02-17",
+						"runtime": 11
+					},
+					{
+						"id": 4168840,
+						"episode_number": 8,
+						"name": "Planet Warner",
+						"air_date": "2023-02-17",
+						"runtime": 8
+					},
+					{
+						"id": 4168841,
+						"episode_number": 9,
+						"name": "Talladega Mice: The Ballad of Pinky Brainy",
+						"air_date": "2023-02-17",
+						"runtime": 10
+					},
+					{
+						"id": 4168843,
+						"episode_number": 10,
+						"name": "D.I.Why",
+						"air_date": "2023-02-17",
+						"runtime": 4
+					},
+					{
+						"id": 4168845,
+						"episode_number": 11,
+						"name": "Fantasy Cold Open",
+						"air_date": "2023-02-17",
+						"runtime": 4
+					},
+					{
+						"id": 4168847,
+						"episode_number": 12,
+						"name": "Über Nachtmare",
+						"air_date": "2023-02-17",
+						"runtime": 8
+					},
+					{
+						"id": 4239538,
+						"episode_number": 13,
+						"name": "Mad Mouse: Furry Road",
+						"air_date": "2023-02-17",
+						"runtime": 13
+					},
+					{
+						"id": 4239539,
+						"episode_number": 14,
+						"name": "Teeniacs",
+						"air_date": "2023-02-17",
+						"runtime": 4
+					},
+					{
+						"id": 4239540,
+						"episode_number": 15,
+						"name": "Dog Days",
+						"air_date": "2023-02-17",
+						"runtime": 5
+					},
+					{
+						"id": 4239541,
+						"episode_number": 16,
+						"name": "Groundmouse Day",
+						"air_date": "2023-02-17",
+						"runtime": 14
+					},
+					{
+						"id": 4239542,
+						"episode_number": 17,
+						"name": "Animaliens",
+						"air_date": "2023-02-17",
+						"runtime": 3
+					},
+					{
+						"id": 4245050,
+						"episode_number": 18,
+						"name": "Murder Pals",
+						"air_date": "2023-02-17",
+						"runtime": 3
+					},
+					{
+						"id": 4239543,
+						"episode_number": 19,
+						"name": "Groundmouse Day Again",
+						"air_date": "2023-02-17",
+						"runtime": 11
+					},
+					{
+						"id": 4239544,
+						"episode_number": 20,
+						"name": "The Island of Dr. Warneau",
+						"air_date": "2023-02-17",
+						"runtime": 8
+					},
+					{
+						"id": 4239545,
+						"episode_number": 21,
+						"name": "Global Warnering",
+						"air_date": "2023-02-17",
+						"runtime": 7
+					},
+					{
+						"id": 4239546,
+						"episode_number": 22,
+						"name": "Lawn in Sixty Seconds",
+						"air_date": "2023-02-17",
+						"runtime": 1
+					},
+					{
+						"id": 4239548,
+						"episode_number": 23,
+						"name": "All's Fair in Love and Door",
+						"air_date": "2023-02-17",
+						"runtime": 12
+					},
+					{
+						"id": 4245051,
+						"episode_number": 24,
+						"name": "Cute Things That Can Kill You",
+						"air_date": "2023-02-17",
+						"runtime": 2
+					},
+					{
+						"id": 4239549,
+						"episode_number": 25,
+						"name": "WARnerGAMES",
+						"air_date": "2023-02-17",
+						"runtime": 10
+					},
+					{
+						"id": 4239550,
+						"episode_number": 26,
+						"name": "Bedtime",
+						"air_date": "2023-02-17",
+						"runtime": 5
+					},
+					{
+						"id": 4239551,
+						"episode_number": 27,
+						"name": "WARnerGAMES2",
+						"air_date": "2023-02-17",
+						"runtime": 8
+					},
+					{
+						"id": 4245052,
+						"episode_number": 28,
+						"name": "Crumbly's Moment",
+						"air_date": "2023-02-17",
+						"runtime": 2
+					},
+					{
+						"id": 4239552,
+						"episode_number": 29,
+						"name": "How the Brain Thieved Christmas (1)",
+						"air_date": "2023-02-17",
+						"runtime": 8
+					},
+					{
+						"id": 4239553,
+						"episode_number": 30,
+						"name": "Santamaniacs",
+						"air_date": "2023-02-17",
+						"runtime": 7
+					},
+					{
+						"id": 4239554,
+						"episode_number": 31,
+						"name": "How the Brain Thieved Christmas (2)",
+						"air_date": "2023-02-17",
+						"runtime": 9
+					},
+					{
+						"id": 4239555,
+						"episode_number": 32,
+						"name": "International Mouse of Mystery",
+						"air_date": "2023-02-17",
+						"runtime": 3
+					},
+					{
+						"id": 4239556,
+						"episode_number": 33,
+						"name": "Aliens Resurrected",
+						"air_date": "2023-02-17",
+						"runtime": 6
+					},
+					{
+						"id": 4245053,
+						"episode_number": 34,
+						"name": "Joe",
+						"air_date": "2023-02-17",
+						"runtime": 1
+					},
+					{
+						"id": 4239557,
+						"episode_number": 35,
+						"name": "The Stickening",
+						"air_date": "2023-02-17",
+						"runtime": 5
+					},
+					{
+						"id": 4245054,
+						"episode_number": 36,
+						"name": "Slappy's Return",
+						"air_date": "2023-02-17",
+						"runtime": 1
+					},
+					{
+						"id": 4239558,
+						"episode_number": 37,
+						"name": "Everyday Safety: Giant Adirondack Chair",
+						"air_date": "2023-02-17",
+						"runtime": 5
+					}
+				]
+			},
+			"107124/4": null,
+			"107124/5": null
+		},
+		"searchTv": {
+			"Animaniacs": {
+				"results": [
+					{
+						"id": 82,
+						"name": "Animaniacs",
+						"original_name": "Animaniacs",
+						"first_air_date": "1993-09-13"
+					},
+					{
+						"id": 107124,
+						"name": "Animaniacs",
+						"original_name": "Animaniacs",
+						"first_air_date": "2020-11-20"
+					},
+					{
+						"id": 332485,
+						"name": "Feet t vs the Animaniacs 2022",
+						"original_name": "Feet t vs the Animaniacs 2022",
+						"first_air_date": ""
+					}
+				]
+			}
+		}
+	},
+	"placed": [
+		["Animaniacs Live! (480p DVD x265 HEVC 10bit AAC 2.0 Ghost).mkv", "S0E1"],
+		[
+			"The Writers Flipped, They Have No Script (480p DVD x265 HEVC 10bit AAC 2.0 Ghost).mkv",
+			"S0E2"
+		],
+		[
+			"They Can't Help It If They're Cute, They're Just Drawn That Way (480p DVD x265 HEVC 10bit AAC 2.0 Ghost).mkv",
+			"S0E3"
+		],
+		[
+			"They're Totally Insan-y In Cadence with Richard Stone (480p DVD x265 HEVC 10bit AAC 2.0 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S01E01 - De-Zanitized, The Monkey Song & Nighty-Night Toon (480p DVD x265 Ghost).mkv",
+			"S1E1"
+		],
+		[
+			"Animaniacs (1993) S01E02 - Yakko's World, Cookies for Einstein & Win Big (480p DVD x265 Ghost).mkv",
+			"S1E4-5"
+		],
+		[
+			"Animaniacs (1993) S01E03 - H.M.S. Yakko, Slappy Goes Walnuts & Yakko's Universe (480p DVD x265 Ghost).mkv",
+			"S1E3"
+		],
+		[
+			"Animaniacs (1993) S01E04 - Hooked on a Ceiling, Goodfeathers & The Beginning (480p DVD x265 Ghost).mkv",
+			"S1E10-11"
+		],
+		["Animaniacs (1993) S01E05 - Taming of the Screwy (480p DVD x265 Ghost).mkv", "S1E12"],
+		[
+			"Animaniacs (1993) S01E06 - Flipper Parody, Temporary Insanity, Operation Lollipop & What Are We (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S01E07 - Piano Rag & When Rita Met Runt (480p DVD x265 Ghost).mkv",
+			"S1E16-17"
+		],
+		[
+			"Animaniacs (1993) S01E08 - The Warner's Lot Song, The Big Candy Store & Bumbie's Mom (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S01E09 - Wally Llama & Where Rodents Dare (480p DVD x265 Ghost).mkv",
+			"S1E20-21"
+		],
+		["Animaniacs (1993) S01E10 - King Yakko (480p DVD x265 Ghost).mkv", "S1E22"],
+		[
+			"Animaniacs (1993) S01E11 - No Pain, No Painting & Les Miseranimals (480p DVD x265 Ghost).mkv",
+			"S1E23-24"
+		],
+		[
+			"Animaniacs (1993) S01E12 - Garage Sale of the Century & West Side Pigeons (480p DVD x265 Ghost).mkv",
+			"S1E25-26"
+		],
+		[
+			"Animaniacs (1993) S01E13 - Hello Nice Warners, La Behemoth & Little Old Slappy from Pasadena (480p DVD x265 Ghost).mkv",
+			"S1E27-28"
+		],
+		[
+			"Animaniacs (1993) S01E14 - La La Law & Cat on a Hot Steel Beam (480p DVD x265 Ghost).mkv",
+			"S1E30-31"
+		],
+		[
+			"Animaniacs (1993) S01E15 - Space Probed & Battle for the Planet (480p DVD x265 Ghost).mkv",
+			"S1E32-33"
+		],
+		[
+			"Animaniacs (1993) S01E16 - Chalkboard Bungle, Hurray for Slappy, The Great Wakkorotti & The Master and His Music (480p DVD x265 Ghost).mkv",
+			"S1E34-36"
+		],
+		[
+			"Animaniacs (1993) S01E17 - Roll Over, Beethoven & The Cat and the Fiddle (480p DVD x265 Ghost).mkv",
+			"S1E37-38"
+		],
+		[
+			"Animaniacs (1993) S01E18 - Pavlov's Mice, Chicken Boo-Ryshnikov & Nothing But the Tooth (480p DVD x265 Ghost).mkv",
+			"S1E39-40"
+		],
+		[
+			"Animaniacs (1993) S01E19 - Meatballs or Consequences & A Moving Experience (480p DVD x265 Ghost).mkv",
+			"S1E42-43"
+		],
+		[
+			"Animaniacs (1993) S01E20 - Hitchcock Opening, Hearts of Twilight & The Boids (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S01E21 - The Flame, Four Score and Seven Migrains Ago Wakko's America & Davy Omelette (480p DVD x265 Ghost).mkv",
+			"S1E44-45"
+		],
+		[
+			"Animaniacs (1993) S01E22 - Guardin' the Garden & Plane Pals (480p DVD x265 Ghost).mkv",
+			"S1E50-51"
+		],
+		[
+			"Animaniacs (1993) S01E23 - Be Careful What You Eat, Up the Crazy River & Ta da Dump, Ta da Dump, Ta da Dump Dump Dump (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S01E24 - Yakko's World of Baldness, Opportunity Knox & Wings Take Heart (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S01E25 - Disasterpiece Theatre, Hercule Yakko, Home on De-Nile & A Midsummer Night's Dream (480p DVD x265 Ghost).mkv",
+			"S1E56-58"
+		],
+		[
+			"Animaniacs (1993) S01E26 - Testimonials, Babblin' Bijou, Potty Emergency & Sir Yaksalot (480p DVD x265 Ghost).mkv",
+			"S1E60-62"
+		],
+		[
+			"Animaniacs (1993) S01E27 - You Risk Your Life, I Got Yer Can & Jockey for Position (480p DVD x265 Ghost).mkv",
+			"S1E64-65"
+		],
+		[
+			"Animaniacs (1993) S01E28 - Moby or Not Moby, Mesozoic Mindy &The Good, the Boo and the Ugly (480p DVD x265 Ghost).mkv",
+			"S1E67-69"
+		],
+		[
+			"Animaniacs (1993) S01E29 - Draculee, Draculaa & Phranken-Runt (480p DVD x265 Ghost).mkv",
+			"S1E73-74"
+		],
+		[
+			"Animaniacs (1993) S01E30 - Hot, Bothered and Bedeviled, Moon Over Minerva & Skullhead Boneyhands (480p DVD x265 Ghost).mkv",
+			"S1E70-72"
+		],
+		[
+			"Animaniacs (1993) S01E31 - O Silly Mio, Puttin' on the Blitz & The Great Wakkorotti, The Summer Concert (480p DVD x265 Ghost).mkv",
+			"S1E75-77"
+		],
+		[
+			"Animaniacs (1993) S01E32 - Chairman of the Bored, Planets Song & Astro-Buttons (480p DVD x265 Ghost).mkv",
+			"S1E78-79"
+		],
+		[
+			"Animaniacs (1993) S01E33 - Cartoons in Wakko's Body, Noah's Lark, The Big Kiss & Hiccup (480p DVD x265 Ghost).mkv",
+			"S1E81-83"
+		],
+		[
+			"Animaniacs (1993) S01E34 - Clown and Out & Bubba Bo Bob Brain (480p DVD x265 Ghost).mkv",
+			"S1E85-86"
+		],
+		[
+			"Animaniacs (1993) S01E35 - Very Special Opening, In the Garden of Mindy, No Place Like Homeless, Katie Ka-Boo & Baghdad Cafe (480p DVD x265 Ghost).mkv",
+			"S1E87-90"
+		],
+		[
+			"Animaniacs (1993) S01E36 - Critical Condition & The Three Muska-Warners (480p DVD x265 Ghost).mkv",
+			"S1E92-93"
+		],
+		[
+			"Animaniacs (1993) S01E37 - Dough Dough Boys, Boot Camping & General Boo-Regard (480p DVD x265 Ghost).mkv",
+			"S1E94-95"
+		],
+		["Animaniacs (1993) S01E38 - Spell-Bound (480p DVD x265 Ghost).mkv", "S1E97"],
+		[
+			"Animaniacs (1993) S01E39 - Smitten with Kittens, Alas Poor Skullhead & White Gloves (480p DVD x265 Ghost).mkv",
+			"S1E98-99"
+		],
+		[
+			"Animaniacs (1993) S01E40 - Casablanca Opening,  Fair Game & The Slapper - Puppet Rulers (480p DVD x265 Ghost).mkv",
+			"S1E101-103"
+		],
+		[
+			"Animaniacs (1993) S01E41 - Buttermilk, It Makes a Body Bitter, Broadcast Nuisance & Raging Bird (480p DVD x265 Ghost).mkv",
+			"S1E104-106"
+		],
+		[
+			"Animaniacs (1993) S01E42 - Animator's Alley, Can't Buy a Thrill & Hollywoodchuck (480p DVD x265 Ghost).mkv",
+			"S1E107-108"
+		],
+		[
+			"Animaniacs (1993) S01E43 - Of Nice and Men, What a Dump & Survey Ladies (480p DVD x265 Ghost).mkv",
+			"S1E110-111"
+		],
+		[
+			"Animaniacs (1993) S01E44 - Useless Facts, The Senses, The World Can Wait & Kiki's Kitten (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S01E45 - Mary Tyler Dot Song,  Windsor Hassle & ...And Justice for Slappy (480p DVD x265 Ghost).mkv",
+			"S1E117-118"
+		],
+		[
+			"Animaniacs (1993) S01E46 - Turkey Jerky & Wild Blue Yonder (480p DVD x265 Ghost).mkv",
+			"S1E120-121"
+		],
+		[
+			"Animaniacs (1993) S01E47 - Video Review & When Mice Ruled the Earth (480p DVD x265 Ghost).mkv",
+			"S1E122-123"
+		],
+		[
+			"Animaniacs (1993) S01E48 - Mobster Mash, Lake Titicaca & Icebreakers (480p DVD x265 Ghost).mkv",
+			"S1E124-125"
+		],
+		[
+			"Animaniacs (1993) S01E49 - Very Special Opening, A Christmas Plotz & Little Drummer Warners (480p DVD x265 Ghost).mkv",
+			"S1E87-88"
+		],
+		[
+			"Animaniacs (1993) S01E50 - Slippin' on the Ice, Twas the Day Before Christmas, Jingle Boo, The Holiday Concert, Toy Shop Terror & Yakko's Universe (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S01E51 - Branimaniacs, The Warners and the Beanstalk & Frontier Slappy (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S01E52 - Ups and Downs, The Brave Little Trailer & Yes, Always (480p DVD x265 Ghost).mkv",
+			"S1E136-138"
+		],
+		[
+			"Animaniacs (1993) S01E53 - Drive-Insane, Girlfeathers & I'm Cute (480p DVD x265 Ghost).mkv",
+			"S1E139-140"
+		],
+		[
+			"Animaniacs (1993) S01E54 - Brain Meets Brawn & Meet Minerva (480p DVD x265 Ghost).mkv",
+			"S1E142-143"
+		],
+		[
+			"Animaniacs (1993) S01E55 - Gold Rush, A Gift of Gold & Dot's Quiet Time (480p DVD x265 Ghost).mkv",
+			"S1E144-145"
+		],
+		[
+			"Animaniacs (1993) S01E56 - Schnitzelbank, The Helpinki Formula, Les Boutons et le Ballon & Kung Bo (480p DVD x265 Ghost).mkv",
+			"S1E147-149"
+		],
+		[
+			"Animaniacs (1993) S01E57 - Of Course, You Know This Means Warners, Up a Tree & Wakko's Gizmo (480p DVD x265 Ghost).mkv",
+			"S1E151-153"
+		],
+		[
+			"Animaniacs (1993) S01E58 - Oh, Oh, Ethel, Meet John Brain & Smell Ya Later (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S01E59 - Ragamuffins & Woodstock Slappy (480p DVD x265 Ghost).mkv",
+			"S1E156-157"
+		],
+		[
+			"Animaniacs (1993) S01E60 - Karaoke-Dokie, The Cranial Crusader &The Chicken Who Loved Me (480p DVD x265 Ghost).mkv",
+			"S1E158-159"
+		],
+		[
+			"Animaniacs (1993) S01E61 - Baloney and Kids, Super Buttons & Katie Ka-Boom The Driving Lesson (480p DVD x265 Ghost).mkv",
+			"S1E161-162"
+		],
+		[
+			"Animaniacs (1993) S01E62 - Scare Happy Slappy, Witch One & MacBeth (480p DVD x265 Ghost).mkv",
+			"S1E164-165"
+		],
+		[
+			"Animaniacs (1993) S01E63 - With Three You Get Eggroll, Mermaid Mindy & Katie Ka-Boom Call Waiting (480p DVD x265 Ghost).mkv",
+			"S1E167-168"
+		],
+		[
+			"Animaniacs (1993) S01E64 - Lookit the Fuzzy Heads & No Face Like Home (480p DVD x265 Ghost).mkv",
+			"S1E170-171"
+		],
+		[
+			"Animaniacs (1993) S01E65 - The Warners' 65th Anniversary Special (480p DVD x265 Ghost).mkv",
+			"S1E172"
+		],
+		[
+			"Animaniacs (1993) S02E01 - Take My Siblings Please, The Mindy 500 & Morning Malaise (480p DVD x265 Ghost).mkv",
+			"S2E1"
+		],
+		[
+			"Animaniacs (1993) S02E02 - Miami Mama-Mia & Pigeon on the Roof (480p DVD x265 Ghost).mkv",
+			"S2E7-8"
+		],
+		[
+			"Animaniacs (1993) S02E03 - We're No Pigeons, Whistle Stop Mindy & Katie Ka-Boom The Broken Date (480p DVD x265 Ghost).mkv",
+			"S2E4-5"
+		],
+		[
+			"Animaniacs (1993) S02E04 - I'm Mad, Bad Mood Bobby, Katie Ka-Boom The Blemish & Fake (480p DVD x265 Ghost).mkv",
+			"S2E9-11"
+		],
+		[
+			"Animaniacs (1993) S03E01 - Super Strong Warner Siblings, Nutcracker Slappy, Wakko's New Gookie & A Quake, a Quake! (480p DVD x265 Ghost).mkv",
+			"S3E4-7"
+		],
+		[
+			"Animaniacs (1993) S03E02 - Variety Speak, Three Tenors and You're Out & Bingo (480p DVD x265 Ghost).mkv",
+			"S3E8-9"
+		],
+		[
+			"Animaniacs (1993) S03E03 - Deduces Wild, Rest in Pieces & U.N. Me (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S03E04 - A Hard Day's Warner, Gimme a Break & Please Please Please Get a Life Foundation (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S03E05 - The Tiger Prince, All the Words in the English Language, The Kid in the Lid & Method to Her Madness (480p DVD x265 Ghost).mkv",
+			"S3E14-15"
+		],
+		[
+			"Animaniacs (1993) S03E06 - The Presidents Song, Don't Tread on Us & The Flame Returns, by Henry Wadsworth Longfellow (480p DVD x265 Ghost).mkv",
+			"S3E25-27"
+		],
+		[
+			"Animaniacs (1993) S03E07 - Gimme the Works, Buttons in Ows & Hercules Unwound (480p DVD x265 Ghost).mkv",
+			"S3E18-19"
+		],
+		[
+			"Animaniacs (1993) S03E08 - This Pun for Hire, Star Truck, Go Fish & Multiplication Song (480p DVD x265 Ghost).mkv",
+			"S3E21-23"
+		],
+		[
+			"Animaniacs (1993) S03E09 - The Sound of Warners & Yabba Dabba Boo (480p DVD x265 Ghost).mkv",
+			"S3E28-29"
+		],
+		[
+			"Animaniacs (1993) S03E10 - My Mother the Squirrel, The Party, Oh Say Can You See & The 12 Days of Christmas Song (480p DVD x265 Ghost).mkv",
+			"S3E30-32"
+		],
+		[
+			"Animaniacs (1993) S03E11 - Dot's Entertainment, The Girl with the Googily Goop & Gunga Dot (480p DVD x265 Ghost).mkv",
+			"S3E34-35"
+		],
+		[
+			"Animaniacs (1993) S03E12 - Soccer Coach Slappy, Belly Button Blues, Our Final Space Cartoon, We Promise & Valuable Lesson (480p DVD x265 Ghost).mkv",
+			"S3E37-40"
+		],
+		[
+			"Animaniacs (1993) S03E13 - Wakko's 2 Note Song, Panama Canal;Hello Nurse, The Ballad of Magellan, The Return of TGW & The Big Wrap Party Tonight (480p DVD x265 Ghost).mkv",
+			"S3E41-45"
+		],
+		[
+			"Animaniacs (1993) S04E01 - One Flew Over the Cuckoo Clock (480p DVD x265 Ghost).mkv",
+			"S4E1"
+		],
+		[
+			"Animaniacs (1993) S04E02 - Cutie and the Beast, Boo Happens & Noel (480p DVD x265 Ghost).mkv",
+			"S4E2"
+		],
+		[
+			"Animaniacs (1993) S04E03 - Jokahontas, Boids on the Hood & Mighty Wakko at the Bat (480p DVD x265 Ghost).mkv",
+			"S4E5-6"
+		],
+		[
+			"Animaniacs (1993) S04E04 - A Very Very Very Very Special Show, Night of the Living Buttons & Soda Jerk (480p DVD x265 Ghost).mkv",
+			"S4E8-9"
+		],
+		[
+			"Animaniacs (1993) S04E05 - From Burbank with Love, Anchors A-Warners & When You're Traveling from Nantucket (480p DVD x265 Ghost).mkv",
+			"S4E11-12"
+		],
+		[
+			"Animaniacs (1993) S04E06 - Papers for Pappa, Amazing Gladiators & Pinky and the Ralph (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S04E07 - Ten Short Films About Wakko Warner, No Time for Love & The Boo Network (480p DVD x265 Ghost).mkv",
+			"S4E17-18"
+		],
+		[
+			"Animaniacs (1993) S04E08 - Pitter Patter of Little Feet, Mindy in Wonderland & Ralph's Wedding (480p DVD x265 Ghost).mkv",
+			"S4E20-21"
+		],
+		[
+			"Animaniacs (1993) S05E01 - Moosage in a Bottle, Back in Style & Bones in the Body (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S05E02 - It, Dot - The Macadamia Nut & Bully for Skippy (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S05E03 - Cute First (Ask Questions Later), Acquaintances, Here Comes Attila & Boo Wonder (480p DVD x265 Ghost).mkv",
+			"S5E7-9"
+		],
+		[
+			"Animaniacs (1993) S05E04 - Magic Time & The Brain's Apprentice (480p DVD x265 Ghost).mkv",
+			"S5E19-20"
+		],
+		[
+			"Animaniacs (1993) S05E05 - Hooray for North Hollywood, Part 1 (480p DVD x265 Ghost).mkv",
+			"S5E11"
+		],
+		[
+			"Animaniacs (1993) S05E06 - Hooray for North Hollywood, Part 2 (480p DVD x265 Ghost).mkv",
+			"S5E12"
+		],
+		[
+			"Animaniacs (1993) S05E07 - The Carpool & The Sunshine Squirrels (480p DVD x265 Ghost).mkv",
+			"S5E13-14"
+		],
+		[
+			"Animaniacs (1993) S05E08 - The Christmas Tree, Punchline (1), Prom Night & Punchline (2) (480p DVD x265 Ghost).mkv",
+			null
+		],
+		[
+			"Animaniacs (1993) S05E09 - Birds on a Wire, The Scoring Session & The Animaniacs Suite (480p DVD x265 Ghost).mkv",
+			"S5E21-22"
+		]
+	],
+	"request": {
+		"name": "Animaniacs (1993) Season 1-5 S01-S05 (480p DVD x265 HEVC 10bit AAC 2.0 Ghost)",
+		"hash": null,
+		"imdbId": "tt0105941",
+		"files": [
+			{
+				"path": "Animaniacs Live! (480p DVD x265 HEVC 10bit AAC 2.0 Ghost).mkv",
+				"folder": "Featurettes"
+			},
+			{
+				"path": "The Writers Flipped, They Have No Script (480p DVD x265 HEVC 10bit AAC 2.0 Ghost).mkv",
+				"folder": "Featurettes"
+			},
+			{
+				"path": "They Can't Help It If They're Cute, They're Just Drawn That Way (480p DVD x265 HEVC 10bit AAC 2.0 Ghost).mkv",
+				"folder": "Featurettes"
+			},
+			{
+				"path": "They're Totally Insan-y In Cadence with Richard Stone (480p DVD x265 HEVC 10bit AAC 2.0 Ghost).mkv",
+				"folder": "Featurettes"
+			},
+			{
+				"path": "Animaniacs (1993) S01E01 - De-Zanitized, The Monkey Song & Nighty-Night Toon (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E02 - Yakko's World, Cookies for Einstein & Win Big (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E03 - H.M.S. Yakko, Slappy Goes Walnuts & Yakko's Universe (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E04 - Hooked on a Ceiling, Goodfeathers & The Beginning (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E05 - Taming of the Screwy (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E06 - Flipper Parody, Temporary Insanity, Operation Lollipop & What Are We (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E07 - Piano Rag & When Rita Met Runt (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E08 - The Warner's Lot Song, The Big Candy Store & Bumbie's Mom (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E09 - Wally Llama & Where Rodents Dare (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E10 - King Yakko (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E11 - No Pain, No Painting & Les Miseranimals (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E12 - Garage Sale of the Century & West Side Pigeons (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E13 - Hello Nice Warners, La Behemoth & Little Old Slappy from Pasadena (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E14 - La La Law & Cat on a Hot Steel Beam (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E15 - Space Probed & Battle for the Planet (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E16 - Chalkboard Bungle, Hurray for Slappy, The Great Wakkorotti & The Master and His Music (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E17 - Roll Over, Beethoven & The Cat and the Fiddle (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E18 - Pavlov's Mice, Chicken Boo-Ryshnikov & Nothing But the Tooth (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E19 - Meatballs or Consequences & A Moving Experience (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E20 - Hitchcock Opening, Hearts of Twilight & The Boids (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E21 - The Flame, Four Score and Seven Migrains Ago Wakko's America & Davy Omelette (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E22 - Guardin' the Garden & Plane Pals (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E23 - Be Careful What You Eat, Up the Crazy River & Ta da Dump, Ta da Dump, Ta da Dump Dump Dump (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E24 - Yakko's World of Baldness, Opportunity Knox & Wings Take Heart (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E25 - Disasterpiece Theatre, Hercule Yakko, Home on De-Nile & A Midsummer Night's Dream (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E26 - Testimonials, Babblin' Bijou, Potty Emergency & Sir Yaksalot (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E27 - You Risk Your Life, I Got Yer Can & Jockey for Position (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E28 - Moby or Not Moby, Mesozoic Mindy &The Good, the Boo and the Ugly (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E29 - Draculee, Draculaa & Phranken-Runt (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E30 - Hot, Bothered and Bedeviled, Moon Over Minerva & Skullhead Boneyhands (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E31 - O Silly Mio, Puttin' on the Blitz & The Great Wakkorotti, The Summer Concert (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E32 - Chairman of the Bored, Planets Song & Astro-Buttons (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E33 - Cartoons in Wakko's Body, Noah's Lark, The Big Kiss & Hiccup (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E34 - Clown and Out & Bubba Bo Bob Brain (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E35 - Very Special Opening, In the Garden of Mindy, No Place Like Homeless, Katie Ka-Boo & Baghdad Cafe (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E36 - Critical Condition & The Three Muska-Warners (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E37 - Dough Dough Boys, Boot Camping & General Boo-Regard (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E38 - Spell-Bound (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E39 - Smitten with Kittens, Alas Poor Skullhead & White Gloves (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E40 - Casablanca Opening,  Fair Game & The Slapper - Puppet Rulers (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E41 - Buttermilk, It Makes a Body Bitter, Broadcast Nuisance & Raging Bird (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E42 - Animator's Alley, Can't Buy a Thrill & Hollywoodchuck (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E43 - Of Nice and Men, What a Dump & Survey Ladies (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E44 - Useless Facts, The Senses, The World Can Wait & Kiki's Kitten (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E45 - Mary Tyler Dot Song,  Windsor Hassle & ...And Justice for Slappy (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E46 - Turkey Jerky & Wild Blue Yonder (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E47 - Video Review & When Mice Ruled the Earth (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E48 - Mobster Mash, Lake Titicaca & Icebreakers (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E49 - Very Special Opening, A Christmas Plotz & Little Drummer Warners (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E50 - Slippin' on the Ice, Twas the Day Before Christmas, Jingle Boo, The Holiday Concert, Toy Shop Terror & Yakko's Universe (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E51 - Branimaniacs, The Warners and the Beanstalk & Frontier Slappy (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E52 - Ups and Downs, The Brave Little Trailer & Yes, Always (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E53 - Drive-Insane, Girlfeathers & I'm Cute (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E54 - Brain Meets Brawn & Meet Minerva (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E55 - Gold Rush, A Gift of Gold & Dot's Quiet Time (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E56 - Schnitzelbank, The Helpinki Formula, Les Boutons et le Ballon & Kung Bo (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E57 - Of Course, You Know This Means Warners, Up a Tree & Wakko's Gizmo (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E58 - Oh, Oh, Ethel, Meet John Brain & Smell Ya Later (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E59 - Ragamuffins & Woodstock Slappy (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E60 - Karaoke-Dokie, The Cranial Crusader &The Chicken Who Loved Me (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E61 - Baloney and Kids, Super Buttons & Katie Ka-Boom The Driving Lesson (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E62 - Scare Happy Slappy, Witch One & MacBeth (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E63 - With Three You Get Eggroll, Mermaid Mindy & Katie Ka-Boom Call Waiting (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E64 - Lookit the Fuzzy Heads & No Face Like Home (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S01E65 - The Warners' 65th Anniversary Special (480p DVD x265 Ghost).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Animaniacs (1993) S02E01 - Take My Siblings Please, The Mindy 500 & Morning Malaise (480p DVD x265 Ghost).mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Animaniacs (1993) S02E02 - Miami Mama-Mia & Pigeon on the Roof (480p DVD x265 Ghost).mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Animaniacs (1993) S02E03 - We're No Pigeons, Whistle Stop Mindy & Katie Ka-Boom The Broken Date (480p DVD x265 Ghost).mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Animaniacs (1993) S02E04 - I'm Mad, Bad Mood Bobby, Katie Ka-Boom The Blemish & Fake (480p DVD x265 Ghost).mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Animaniacs (1993) S03E01 - Super Strong Warner Siblings, Nutcracker Slappy, Wakko's New Gookie & A Quake, a Quake! (480p DVD x265 Ghost).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Animaniacs (1993) S03E02 - Variety Speak, Three Tenors and You're Out & Bingo (480p DVD x265 Ghost).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Animaniacs (1993) S03E03 - Deduces Wild, Rest in Pieces & U.N. Me (480p DVD x265 Ghost).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Animaniacs (1993) S03E04 - A Hard Day's Warner, Gimme a Break & Please Please Please Get a Life Foundation (480p DVD x265 Ghost).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Animaniacs (1993) S03E05 - The Tiger Prince, All the Words in the English Language, The Kid in the Lid & Method to Her Madness (480p DVD x265 Ghost).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Animaniacs (1993) S03E06 - The Presidents Song, Don't Tread on Us & The Flame Returns, by Henry Wadsworth Longfellow (480p DVD x265 Ghost).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Animaniacs (1993) S03E07 - Gimme the Works, Buttons in Ows & Hercules Unwound (480p DVD x265 Ghost).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Animaniacs (1993) S03E08 - This Pun for Hire, Star Truck, Go Fish & Multiplication Song (480p DVD x265 Ghost).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Animaniacs (1993) S03E09 - The Sound of Warners & Yabba Dabba Boo (480p DVD x265 Ghost).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Animaniacs (1993) S03E10 - My Mother the Squirrel, The Party, Oh Say Can You See & The 12 Days of Christmas Song (480p DVD x265 Ghost).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Animaniacs (1993) S03E11 - Dot's Entertainment, The Girl with the Googily Goop & Gunga Dot (480p DVD x265 Ghost).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Animaniacs (1993) S03E12 - Soccer Coach Slappy, Belly Button Blues, Our Final Space Cartoon, We Promise & Valuable Lesson (480p DVD x265 Ghost).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Animaniacs (1993) S03E13 - Wakko's 2 Note Song, Panama Canal;Hello Nurse, The Ballad of Magellan, The Return of TGW & The Big Wrap Party Tonight (480p DVD x265 Ghost).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Animaniacs (1993) S04E01 - One Flew Over the Cuckoo Clock (480p DVD x265 Ghost).mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Animaniacs (1993) S04E02 - Cutie and the Beast, Boo Happens & Noel (480p DVD x265 Ghost).mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Animaniacs (1993) S04E03 - Jokahontas, Boids on the Hood & Mighty Wakko at the Bat (480p DVD x265 Ghost).mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Animaniacs (1993) S04E04 - A Very Very Very Very Special Show, Night of the Living Buttons & Soda Jerk (480p DVD x265 Ghost).mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Animaniacs (1993) S04E05 - From Burbank with Love, Anchors A-Warners & When You're Traveling from Nantucket (480p DVD x265 Ghost).mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Animaniacs (1993) S04E06 - Papers for Pappa, Amazing Gladiators & Pinky and the Ralph (480p DVD x265 Ghost).mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Animaniacs (1993) S04E07 - Ten Short Films About Wakko Warner, No Time for Love & The Boo Network (480p DVD x265 Ghost).mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Animaniacs (1993) S04E08 - Pitter Patter of Little Feet, Mindy in Wonderland & Ralph's Wedding (480p DVD x265 Ghost).mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Animaniacs (1993) S05E01 - Moosage in a Bottle, Back in Style & Bones in the Body (480p DVD x265 Ghost).mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Animaniacs (1993) S05E02 - It, Dot - The Macadamia Nut & Bully for Skippy (480p DVD x265 Ghost).mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Animaniacs (1993) S05E03 - Cute First (Ask Questions Later), Acquaintances, Here Comes Attila & Boo Wonder (480p DVD x265 Ghost).mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Animaniacs (1993) S05E04 - Magic Time & The Brain's Apprentice (480p DVD x265 Ghost).mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Animaniacs (1993) S05E05 - Hooray for North Hollywood, Part 1 (480p DVD x265 Ghost).mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Animaniacs (1993) S05E06 - Hooray for North Hollywood, Part 2 (480p DVD x265 Ghost).mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Animaniacs (1993) S05E07 - The Carpool & The Sunshine Squirrels (480p DVD x265 Ghost).mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Animaniacs (1993) S05E08 - The Christmas Tree, Punchline (1), Prom Night & Punchline (2) (480p DVD x265 Ghost).mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Animaniacs (1993) S05E09 - Birds on a Wire, The Scoring Session & The Animaniacs Suite (480p DVD x265 Ghost).mkv",
+				"folder": "Season 5"
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "Animaniacs (1993) Season 1-5 S01-S05 (480p DVD x265 HEVC 10bit AAC 2.0 Ghost) as DMM's file list for the release's hash holds it on 2026-12-04 (the release's name, its 103 videos, no hash, tt0105941, `parts` and `shows`), one of production's recorded placement misses; TMDB's find for tt0105941, show 82 and the seasons placement read, the search for its name and the shows it found, from TMDB's own API the same day, cut to the fields placement reads. `placed` is each file's TMDB season and episodes"
+}
