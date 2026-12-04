@@ -16,6 +16,7 @@ import onePaceFun from '@/test/fixtures/onepace/fun-releases-2026-11-09.json';
 import accented from '@/test/fixtures/placement/accented-titles.json';
 import pastCour from '@/test/fixtures/placement/anime-past-cour.json';
 import answers from '@/test/fixtures/placement/answers.json';
+import arcCountParts from '@/test/fixtures/placement/arc-count-parts.json';
 import arcTitles from '@/test/fixtures/placement/arc-numbered-titles.json';
 import articleShows from '@/test/fixtures/placement/article-shows.json';
 import betweenTitled from '@/test/fixtures/placement/between-titled-files.json';
@@ -385,6 +386,38 @@ describe('a pack numbered in another order than TMDB, named by its titles', () =
 			[null, null],
 			[null, null],
 		]);
+	});
+});
+
+describe("a title's count on an episode TMDB lists whole (production's PlacementMiss)", () => {
+	// Cheers' `S11E26`-`E28.One.for.the.Road.1`-`3` are the three parts of its 98-minute S11E25, not
+	// three copies of it; Breaking News' `Challenge #5` is no S1E1 beside S1E2 "…Challenge: Episode 2"
+	const placed = async (at: number) => {
+		const { releases } = await place(
+			[arcCountParts.cases[at].request as PlaceRequest],
+			Infinity,
+			recordedSources(arcCountParts.answers),
+			async () => [null]
+		);
+		return releases[0].files.map((f) => [
+			f.path.split(' ')[0],
+			f.season,
+			f.episode,
+			f.part ?? null,
+		]);
+	};
+
+	it('places the count as its part of a long episode', async () => {
+		expect(await placed(0)).toEqual([
+			['Cheers.S11E27.One.for.the.Road.2.720p', 11, 25, 2],
+			['Cheers.S11E26.One.for.the.Road.1.720p', 11, 25, 1],
+			['Cheers.S11E24.Rebecca.Gaines.Rebecca.Loses.2.720p', 11, 23, 2],
+			['Cheers.S11E28.One.for.the.Road.3.720p', 11, 25, 3],
+		]);
+	});
+
+	it('leaves a count TMDB keeps itself unplaced', async () => {
+		expect(await placed(1)).toEqual([['Breaking', null, null, null]]);
 	});
 });
 

@@ -1799,8 +1799,26 @@ async function byName(
 			bare.replace(/ /g, '').length >= 4
 				? titled({ whole: bare, first: bare }, listed!, [0, 2])
 				: null;
-		if (uncounted && !/ (?:part |pt )?\d{1,2}$/.test(words(uncounted.name).join(' ')))
-			return [season!, uncounted.episode];
+		// nor a count TMDB keeps itself: Breaking News' `S01E05 - The Don't Laugh Newsroom Challenge #5`
+		// is no S1E1 "The Don't Laugh Newsroom Challenge" beside S1E2 "…Challenge: Episode 2"
+		const counts = listed!.some(
+			(row) => row !== uncounted && ` ${words(row.name).join(' ')} `.includes(` ${bare} `)
+		);
+		if (
+			uncounted &&
+			!counts &&
+			!/ (?:part |pt )?\d{1,2}$/.test(words(uncounted.name).join(' '))
+		) {
+			// and on an episode as long as that many of the season's, the count is its part: Cheers'
+			// `S11E27.One.for.the.Road.2` is the second part of S11E25 "One for the Road" (98 minutes)
+			const times = listed!.flatMap((row) => (row.runtime ? [row.runtime] : []));
+			const usual = times.sort((x, y) => x - y)[times.length >> 1];
+			const fit = uncounted.runtime && usual ? uncounted.runtime / usual : 0;
+			const part = Number(counted[1]);
+			return fit >= 1.5 && part >= 1 && part <= Math.round(fit)
+				? [season!, uncounted.episode, undefined, part]
+				: [season!, uncounted.episode];
+		}
 	}
 	// a year-numbered file's title among the episodes TMDB aired that year: MythBusters' `S2007E18
 	// Myth Evolution` (TVDB's "Myth Evolution!" of 2007) is not TMDB's S7E18 "Myth Evolution" of

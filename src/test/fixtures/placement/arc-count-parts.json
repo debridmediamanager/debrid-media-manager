@@ -1,0 +1,3090 @@
+{
+	"answers": {
+		"find": {
+			"tt0083399": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 141
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt10887470": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 203942
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"141": {
+				"id": 141,
+				"name": "Cheers",
+				"original_name": "Cheers",
+				"external_ids": {
+					"imdb_id": "tt0083399",
+					"tvdb_id": 77623
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 26,
+						"air_date": "1990-11-08"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 22,
+						"air_date": "1982-09-30"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 22,
+						"air_date": "1983-09-29"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 25,
+						"air_date": "1984-09-27"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 26,
+						"air_date": "1985-09-26"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 26,
+						"air_date": "1986-09-25"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 25,
+						"air_date": "1987-09-24"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 22,
+						"air_date": "1988-10-27"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 26,
+						"air_date": "1989-09-21"
+					},
+					{
+						"season_number": 9,
+						"episode_count": 25,
+						"air_date": "1990-09-20"
+					},
+					{
+						"season_number": 10,
+						"episode_count": 25,
+						"air_date": "1991-09-19"
+					},
+					{
+						"season_number": 11,
+						"episode_count": 25,
+						"air_date": "1992-09-24"
+					}
+				]
+			},
+			"203942": {
+				"id": 203942,
+				"name": "Breaking News: No Laugh Newsroom",
+				"original_name": "Breaking News: No Laugh Newsroom",
+				"external_ids": {
+					"imdb_id": "tt10887470",
+					"tvdb_id": 404643
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 4,
+						"air_date": "2018-07-07"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 23,
+						"air_date": "2019-09-09"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 25,
+						"air_date": "2020-03-02"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 8,
+						"air_date": "2021-04-30"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 16,
+						"air_date": "2021-08-20"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 17,
+						"air_date": "2023-06-12"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 15,
+						"air_date": "2024-04-02"
+					}
+				]
+			}
+		},
+		"season": {
+			"141/0": {
+				"episodes": [
+					{
+						"id": 7888,
+						"episode_number": 1,
+						"name": "Cheers 200th Anniversary Special (1)",
+						"air_date": "1990-11-08",
+						"runtime": 25
+					},
+					{
+						"id": 5147889,
+						"episode_number": 2,
+						"name": "Cheers 200th Anniversary Special (2)",
+						"air_date": "1990-11-08",
+						"runtime": 26
+					},
+					{
+						"id": 7865,
+						"episode_number": 3,
+						"name": "Setting The Bar: A Conversation With Ted Danson",
+						"air_date": "2003-05-20",
+						"runtime": 25
+					},
+					{
+						"id": 7866,
+						"episode_number": 4,
+						"name": "Love At First Fight: Opposites Distract",
+						"air_date": "2003-05-20",
+						"runtime": 25
+					},
+					{
+						"id": 7868,
+						"episode_number": 5,
+						"name": "Coach Ernie Pantusso's Rules Of The Game",
+						"air_date": "2003-05-20",
+						"runtime": 25
+					},
+					{
+						"id": 7867,
+						"episode_number": 6,
+						"name": "I'll Drink To That: Stormin' Norm-isms",
+						"air_date": "2003-05-20",
+						"runtime": 25
+					},
+					{
+						"id": 7869,
+						"episode_number": 7,
+						"name": "Uncle Sam Malone",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7870,
+						"episode_number": 9,
+						"name": "Last Call! A Cheers Celebration",
+						"air_date": "1993-05-20",
+						"runtime": 16
+					},
+					{
+						"id": 7871,
+						"episode_number": 11,
+						"name": "The Guys Behind The Bar",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7872,
+						"episode_number": 12,
+						"name": "Diane Chambers From A-Z",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7873,
+						"episode_number": 13,
+						"name": "Carla The Comeback Queen",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7875,
+						"episode_number": 14,
+						"name": "The Wisdom Of Cliff Claven",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7874,
+						"episode_number": 15,
+						"name": "Carla's Whipping Boy",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7878,
+						"episode_number": 16,
+						"name": "Entrances and Exits",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7876,
+						"episode_number": 17,
+						"name": "Nicholas Colasanto: His Final Season",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7877,
+						"episode_number": 18,
+						"name": "Shrink Warped: Introducing Frasier Crane",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7879,
+						"episode_number": 19,
+						"name": "Virtual Vera",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7880,
+						"episode_number": 20,
+						"name": "The Biography Channel: Cheers",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7881,
+						"episode_number": 21,
+						"name": "Bar Tour: Main",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7882,
+						"episode_number": 22,
+						"name": "Bar Tour: Orignal Bar Design",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7883,
+						"episode_number": 23,
+						"name": "Bar Tour: Melville's",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7884,
+						"episode_number": 24,
+						"name": "Bar Tour: Tecumseh",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7885,
+						"episode_number": 25,
+						"name": "Bar Tour: Geronimo Picture",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7886,
+						"episode_number": 26,
+						"name": "Bar Tour: Most Famous Barstool",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7887,
+						"episode_number": 27,
+						"name": "Bar Tour: Second Most Famous Barstool",
+						"air_date": null,
+						"runtime": 25
+					},
+					{
+						"id": 7889,
+						"episode_number": 28,
+						"name": "Gag Reel: Bloopers from Season 2",
+						"air_date": null,
+						"runtime": 25
+					}
+				]
+			},
+			"141/1": {
+				"episodes": [
+					{
+						"id": 7643,
+						"episode_number": 1,
+						"name": "Give Me a Ring Sometime",
+						"air_date": "1982-09-30",
+						"runtime": 25
+					},
+					{
+						"id": 7644,
+						"episode_number": 2,
+						"name": "Sam's Women",
+						"air_date": "1982-10-07",
+						"runtime": 24
+					},
+					{
+						"id": 7645,
+						"episode_number": 3,
+						"name": "The Tortelli Tort",
+						"air_date": "1982-10-14",
+						"runtime": 24
+					},
+					{
+						"id": 7646,
+						"episode_number": 4,
+						"name": "Sam at Eleven",
+						"air_date": "1982-10-21",
+						"runtime": 24
+					},
+					{
+						"id": 7648,
+						"episode_number": 5,
+						"name": "Coach's Daughter",
+						"air_date": "1982-10-28",
+						"runtime": 24
+					},
+					{
+						"id": 7647,
+						"episode_number": 6,
+						"name": "Any Friend of Diane's",
+						"air_date": "1982-11-04",
+						"runtime": 24
+					},
+					{
+						"id": 7649,
+						"episode_number": 7,
+						"name": "Friends, Romans, Accountants",
+						"air_date": "1982-11-11",
+						"runtime": 24
+					},
+					{
+						"id": 7650,
+						"episode_number": 8,
+						"name": "Truce or Consequences",
+						"air_date": "1982-11-18",
+						"runtime": 24
+					},
+					{
+						"id": 7653,
+						"episode_number": 9,
+						"name": "Coach Returns to Action",
+						"air_date": "1982-11-25",
+						"runtime": 24
+					},
+					{
+						"id": 7651,
+						"episode_number": 10,
+						"name": "Endless Slumper",
+						"air_date": "1982-12-02",
+						"runtime": 23
+					},
+					{
+						"id": 7652,
+						"episode_number": 11,
+						"name": "One for the Book",
+						"air_date": "1982-12-09",
+						"runtime": 23
+					},
+					{
+						"id": 7655,
+						"episode_number": 12,
+						"name": "The Spy Who Came in for a Cold One",
+						"air_date": "1982-12-16",
+						"runtime": 24
+					},
+					{
+						"id": 7656,
+						"episode_number": 13,
+						"name": "Now Pitching, Sam Malone",
+						"air_date": "1983-01-06",
+						"runtime": 23
+					},
+					{
+						"id": 7654,
+						"episode_number": 14,
+						"name": "Let Me Count the Ways",
+						"air_date": "1983-01-13",
+						"runtime": 23
+					},
+					{
+						"id": 7659,
+						"episode_number": 15,
+						"name": "Father Knows Last",
+						"air_date": "1983-01-20",
+						"runtime": 23
+					},
+					{
+						"id": 7660,
+						"episode_number": 16,
+						"name": "The Boys in the Bar",
+						"air_date": "1983-01-27",
+						"runtime": 23
+					},
+					{
+						"id": 7658,
+						"episode_number": 17,
+						"name": "Diane's Perfect Date",
+						"air_date": "1983-02-10",
+						"runtime": 23
+					},
+					{
+						"id": 7657,
+						"episode_number": 18,
+						"name": "No Contest",
+						"air_date": "1983-02-17",
+						"runtime": 23
+					},
+					{
+						"id": 7663,
+						"episode_number": 19,
+						"name": "Pick a Con... Any Con",
+						"air_date": "1983-02-24",
+						"runtime": 23
+					},
+					{
+						"id": 7661,
+						"episode_number": 20,
+						"name": "Someone Single, Someone Blue",
+						"air_date": "1983-03-03",
+						"runtime": 23
+					},
+					{
+						"id": 7662,
+						"episode_number": 21,
+						"name": "Showdown (1)",
+						"air_date": "1983-03-24",
+						"runtime": 23
+					},
+					{
+						"id": 7664,
+						"episode_number": 22,
+						"name": "Showdown (2)",
+						"air_date": "1983-03-31",
+						"runtime": 23
+					}
+				]
+			},
+			"141/2": {
+				"episodes": [
+					{
+						"id": 7665,
+						"episode_number": 1,
+						"name": "Power Play",
+						"air_date": "1983-09-29",
+						"runtime": 23
+					},
+					{
+						"id": 7667,
+						"episode_number": 2,
+						"name": "Little Sister Don't Cha",
+						"air_date": "1983-10-13",
+						"runtime": 23
+					},
+					{
+						"id": 7668,
+						"episode_number": 3,
+						"name": "Personal Business",
+						"air_date": "1983-10-20",
+						"runtime": 23
+					},
+					{
+						"id": 7666,
+						"episode_number": 4,
+						"name": "Homicidal Ham",
+						"air_date": "1983-10-27",
+						"runtime": 23
+					},
+					{
+						"id": 7669,
+						"episode_number": 5,
+						"name": "Sumner's Return",
+						"air_date": "1983-11-03",
+						"runtime": 23
+					},
+					{
+						"id": 7670,
+						"episode_number": 6,
+						"name": "Affairs of the Heart",
+						"air_date": "1983-11-10",
+						"runtime": 23
+					},
+					{
+						"id": 7671,
+						"episode_number": 7,
+						"name": "Old Flames",
+						"air_date": "1983-11-17",
+						"runtime": 23
+					},
+					{
+						"id": 7672,
+						"episode_number": 8,
+						"name": "Manager Coach",
+						"air_date": "1983-11-24",
+						"runtime": 23
+					},
+					{
+						"id": 7673,
+						"episode_number": 9,
+						"name": "They Called Me Mayday",
+						"air_date": "1983-12-01",
+						"runtime": 23
+					},
+					{
+						"id": 7674,
+						"episode_number": 10,
+						"name": "How Do I Love Thee, Let Me Call You Back",
+						"air_date": "1983-12-08",
+						"runtime": 23
+					},
+					{
+						"id": 7675,
+						"episode_number": 11,
+						"name": "Just Three Friends",
+						"air_date": "1983-12-15",
+						"runtime": 23
+					},
+					{
+						"id": 7676,
+						"episode_number": 12,
+						"name": "Where There's a Will...",
+						"air_date": "1983-12-22",
+						"runtime": 24
+					},
+					{
+						"id": 7679,
+						"episode_number": 13,
+						"name": "Battle of the Exes",
+						"air_date": "1984-01-05",
+						"runtime": 24
+					},
+					{
+						"id": 7678,
+						"episode_number": 14,
+						"name": "No Help Wanted",
+						"air_date": "1984-01-12",
+						"runtime": 23
+					},
+					{
+						"id": 7677,
+						"episode_number": 15,
+						"name": "And Coachie Makes Three",
+						"air_date": "1984-01-19",
+						"runtime": 24
+					},
+					{
+						"id": 7682,
+						"episode_number": 16,
+						"name": "Cliff's Rocky Moment",
+						"air_date": "1984-01-26",
+						"runtime": 24
+					},
+					{
+						"id": 7681,
+						"episode_number": 17,
+						"name": "Fortune and Men's Weight",
+						"air_date": "1984-02-02",
+						"runtime": 24
+					},
+					{
+						"id": 7680,
+						"episode_number": 18,
+						"name": "Snow Job",
+						"air_date": "1984-02-09",
+						"runtime": 24
+					},
+					{
+						"id": 7683,
+						"episode_number": 19,
+						"name": "Coach Buries a Grudge",
+						"air_date": "1984-02-16",
+						"runtime": 24
+					},
+					{
+						"id": 7685,
+						"episode_number": 20,
+						"name": "Norman's Conquest",
+						"air_date": "1984-02-23",
+						"runtime": 24
+					},
+					{
+						"id": 7684,
+						"episode_number": 21,
+						"name": "I'll Be Seeing You (1)",
+						"air_date": "1984-05-03",
+						"runtime": 24
+					},
+					{
+						"id": 7686,
+						"episode_number": 22,
+						"name": "I'll Be Seeing You (2)",
+						"air_date": "1984-05-10",
+						"runtime": 24
+					}
+				]
+			},
+			"141/3": {
+				"episodes": [
+					{
+						"id": 7618,
+						"episode_number": 1,
+						"name": "Rebound (1)",
+						"air_date": "1984-09-27",
+						"runtime": 24
+					},
+					{
+						"id": 7619,
+						"episode_number": 2,
+						"name": "Rebound (2)",
+						"air_date": "1984-10-04",
+						"runtime": 24
+					},
+					{
+						"id": 7620,
+						"episode_number": 3,
+						"name": "I Call Your Name",
+						"air_date": "1984-10-18",
+						"runtime": 24
+					},
+					{
+						"id": 7621,
+						"episode_number": 4,
+						"name": "Fairy Tales Can Come True",
+						"air_date": "1984-10-25",
+						"runtime": 24
+					},
+					{
+						"id": 7622,
+						"episode_number": 5,
+						"name": "Sam Turns the Other Cheek",
+						"air_date": "1984-11-01",
+						"runtime": 24
+					},
+					{
+						"id": 7623,
+						"episode_number": 6,
+						"name": "Coach in Love (1)",
+						"air_date": "1984-11-08",
+						"runtime": 23
+					},
+					{
+						"id": 7624,
+						"episode_number": 7,
+						"name": "Coach in Love (2)",
+						"air_date": "1984-11-15",
+						"runtime": 23
+					},
+					{
+						"id": 7625,
+						"episode_number": 8,
+						"name": "Diane Meets Mom",
+						"air_date": "1984-11-22",
+						"runtime": 24
+					},
+					{
+						"id": 7626,
+						"episode_number": 9,
+						"name": "An American Family",
+						"air_date": "1984-11-29",
+						"runtime": 24
+					},
+					{
+						"id": 7627,
+						"episode_number": 10,
+						"name": "Diane's Allergy",
+						"air_date": "1984-12-06",
+						"runtime": 24
+					},
+					{
+						"id": 7628,
+						"episode_number": 11,
+						"name": "Peterson Crusoe",
+						"air_date": "1984-12-13",
+						"runtime": 24
+					},
+					{
+						"id": 7629,
+						"episode_number": 12,
+						"name": "A Ditch in Time",
+						"air_date": "1984-12-20",
+						"runtime": 24
+					},
+					{
+						"id": 7630,
+						"episode_number": 13,
+						"name": "Whodunit?",
+						"air_date": "1985-01-03",
+						"runtime": 24
+					},
+					{
+						"id": 7631,
+						"episode_number": 14,
+						"name": "The Heart Is a Lonely Snipe Hunter",
+						"air_date": "1985-01-10",
+						"runtime": 24
+					},
+					{
+						"id": 7632,
+						"episode_number": 15,
+						"name": "King of the Hill",
+						"air_date": "1985-01-24",
+						"runtime": 24
+					},
+					{
+						"id": 7633,
+						"episode_number": 16,
+						"name": "Teacher's Pet",
+						"air_date": "1985-01-31",
+						"runtime": 24
+					},
+					{
+						"id": 7634,
+						"episode_number": 17,
+						"name": "The Mail Goes to Jail",
+						"air_date": "1985-02-07",
+						"runtime": 23
+					},
+					{
+						"id": 7635,
+						"episode_number": 18,
+						"name": "Bar Bet",
+						"air_date": "1985-02-14",
+						"runtime": 24
+					},
+					{
+						"id": 7636,
+						"episode_number": 19,
+						"name": "Behind Every Great Man",
+						"air_date": "1985-02-21",
+						"runtime": 24
+					},
+					{
+						"id": 7637,
+						"episode_number": 20,
+						"name": "If Ever I Would Leave You",
+						"air_date": "1985-02-28",
+						"runtime": 24
+					},
+					{
+						"id": 7638,
+						"episode_number": 21,
+						"name": "The Executive's Executioner",
+						"air_date": "1985-03-07",
+						"runtime": 24
+					},
+					{
+						"id": 7639,
+						"episode_number": 22,
+						"name": "Cheerio, Cheers",
+						"air_date": "1985-04-11",
+						"runtime": 23
+					},
+					{
+						"id": 7640,
+						"episode_number": 23,
+						"name": "The Bartender's Tale",
+						"air_date": "1985-04-18",
+						"runtime": 24
+					},
+					{
+						"id": 7641,
+						"episode_number": 24,
+						"name": "The Belles of St. Clete's",
+						"air_date": "1985-05-02",
+						"runtime": 24
+					},
+					{
+						"id": 7642,
+						"episode_number": 25,
+						"name": "Rescue Me",
+						"air_date": "1985-05-09",
+						"runtime": 24
+					}
+				]
+			},
+			"141/4": {
+				"episodes": [
+					{
+						"id": 7592,
+						"episode_number": 1,
+						"name": "Birth, Death, Love and Rice",
+						"air_date": "1985-09-26",
+						"runtime": 24
+					},
+					{
+						"id": 7593,
+						"episode_number": 2,
+						"name": "Woody Goes Belly Up",
+						"air_date": "1985-10-03",
+						"runtime": 24
+					},
+					{
+						"id": 7595,
+						"episode_number": 3,
+						"name": "Someday My Prince Will Come",
+						"air_date": "1985-10-17",
+						"runtime": 24
+					},
+					{
+						"id": 7594,
+						"episode_number": 4,
+						"name": "The Groom Wore Clearasil",
+						"air_date": "1985-10-24",
+						"runtime": 24
+					},
+					{
+						"id": 7596,
+						"episode_number": 5,
+						"name": "Diane's Nightmare",
+						"air_date": "1985-10-31",
+						"runtime": 24
+					},
+					{
+						"id": 7597,
+						"episode_number": 6,
+						"name": "I Will Gladly Pay You Tuesday",
+						"air_date": "1985-11-07",
+						"runtime": 24
+					},
+					{
+						"id": 7600,
+						"episode_number": 7,
+						"name": "2 Good 2 Be 4 Real",
+						"air_date": "1985-11-14",
+						"runtime": 24
+					},
+					{
+						"id": 7599,
+						"episode_number": 8,
+						"name": "Love Thy Neighbor",
+						"air_date": "1985-11-21",
+						"runtime": 24
+					},
+					{
+						"id": 7598,
+						"episode_number": 9,
+						"name": "From Beer to Eternity",
+						"air_date": "1985-11-28",
+						"runtime": 23
+					},
+					{
+						"id": 7601,
+						"episode_number": 10,
+						"name": "The Bar Stoolie",
+						"air_date": "1985-12-05",
+						"runtime": 24
+					},
+					{
+						"id": 7602,
+						"episode_number": 11,
+						"name": "Don Juan Is Hell",
+						"air_date": "1985-12-12",
+						"runtime": 24
+					},
+					{
+						"id": 7603,
+						"episode_number": 12,
+						"name": "Fools and Their Money",
+						"air_date": "1985-12-19",
+						"runtime": 24
+					},
+					{
+						"id": 7605,
+						"episode_number": 13,
+						"name": "Take My Shirt...Please?",
+						"air_date": "1986-01-09",
+						"runtime": 23
+					},
+					{
+						"id": 7604,
+						"episode_number": 14,
+						"name": "Suspicion",
+						"air_date": "1986-01-16",
+						"runtime": 24
+					},
+					{
+						"id": 7607,
+						"episode_number": 15,
+						"name": "The Triangle",
+						"air_date": "1986-01-23",
+						"runtime": 24
+					},
+					{
+						"id": 7606,
+						"episode_number": 16,
+						"name": "Cliffie's Big Score",
+						"air_date": "1986-01-30",
+						"runtime": 24
+					},
+					{
+						"id": 7608,
+						"episode_number": 17,
+						"name": "Second Time Around",
+						"air_date": "1986-02-06",
+						"runtime": 24
+					},
+					{
+						"id": 7609,
+						"episode_number": 18,
+						"name": "The Peterson Principle",
+						"air_date": "1986-02-13",
+						"runtime": 23
+					},
+					{
+						"id": 7610,
+						"episode_number": 19,
+						"name": "Dark Imaginings",
+						"air_date": "1986-02-20",
+						"runtime": 24
+					},
+					{
+						"id": 7611,
+						"episode_number": 20,
+						"name": "Save the Last Dance for Me",
+						"air_date": "1986-02-27",
+						"runtime": 24
+					},
+					{
+						"id": 7612,
+						"episode_number": 21,
+						"name": "Fear is My Co-Pilot",
+						"air_date": "1986-03-13",
+						"runtime": 24
+					},
+					{
+						"id": 7613,
+						"episode_number": 22,
+						"name": "Diane Chambers Day",
+						"air_date": "1986-03-20",
+						"runtime": 24
+					},
+					{
+						"id": 7614,
+						"episode_number": 23,
+						"name": "Relief Bartender",
+						"air_date": "1986-03-27",
+						"runtime": 24
+					},
+					{
+						"id": 7616,
+						"episode_number": 24,
+						"name": "Strange Bedfellows (1)",
+						"air_date": "1986-05-01",
+						"runtime": 24
+					},
+					{
+						"id": 7615,
+						"episode_number": 25,
+						"name": "Strange Bedfellows (2)",
+						"air_date": "1986-05-08",
+						"runtime": 24
+					},
+					{
+						"id": 7617,
+						"episode_number": 26,
+						"name": "Strange Bedfellows (3)",
+						"air_date": "1986-05-15",
+						"runtime": 24
+					}
+				]
+			},
+			"141/5": {
+				"episodes": [
+					{
+						"id": 7713,
+						"episode_number": 1,
+						"name": "The Proposal",
+						"air_date": "1986-09-25",
+						"runtime": 24
+					},
+					{
+						"id": 7714,
+						"episode_number": 2,
+						"name": "The Cape Cad",
+						"air_date": "1986-10-02",
+						"runtime": 24
+					},
+					{
+						"id": 7715,
+						"episode_number": 3,
+						"name": "Money Dearest",
+						"air_date": "1986-10-09",
+						"runtime": 23
+					},
+					{
+						"id": 7716,
+						"episode_number": 4,
+						"name": "Abnormal Psychology",
+						"air_date": "1986-10-16",
+						"runtime": 23
+					},
+					{
+						"id": 7717,
+						"episode_number": 5,
+						"name": "House of Horrors With Formal Dining and Used Brick",
+						"air_date": "1986-10-30",
+						"runtime": 24
+					},
+					{
+						"id": 7719,
+						"episode_number": 6,
+						"name": "Tan 'n' Wash",
+						"air_date": "1986-11-06",
+						"runtime": 23
+					},
+					{
+						"id": 7718,
+						"episode_number": 7,
+						"name": "Young Dr. Weinstein",
+						"air_date": "1986-11-13",
+						"runtime": 24
+					},
+					{
+						"id": 7722,
+						"episode_number": 8,
+						"name": "Knights of the Scimitar",
+						"air_date": "1986-11-20",
+						"runtime": 24
+					},
+					{
+						"id": 7720,
+						"episode_number": 9,
+						"name": "Thanksgiving Orphans",
+						"air_date": "1986-11-27",
+						"runtime": 24
+					},
+					{
+						"id": 7721,
+						"episode_number": 10,
+						"name": "Everyone Imitates Art",
+						"air_date": "1986-12-04",
+						"runtime": 23
+					},
+					{
+						"id": 7724,
+						"episode_number": 11,
+						"name": "The Book of Samuel",
+						"air_date": "1986-12-11",
+						"runtime": 24
+					},
+					{
+						"id": 7723,
+						"episode_number": 12,
+						"name": "Dance, Diane, Dance",
+						"air_date": "1986-12-18",
+						"runtime": 23
+					},
+					{
+						"id": 7726,
+						"episode_number": 13,
+						"name": "Chambers vs. Malone",
+						"air_date": "1987-01-08",
+						"runtime": 24
+					},
+					{
+						"id": 7725,
+						"episode_number": 14,
+						"name": "Diamond Sam",
+						"air_date": "1987-01-15",
+						"runtime": 24
+					},
+					{
+						"id": 7728,
+						"episode_number": 15,
+						"name": "Spellbound",
+						"air_date": "1987-01-22",
+						"runtime": 24
+					},
+					{
+						"id": 7727,
+						"episode_number": 16,
+						"name": "Never Love a Goalie (1)",
+						"air_date": "1987-01-29",
+						"runtime": 24
+					},
+					{
+						"id": 7731,
+						"episode_number": 17,
+						"name": "Never Love a Goalie (2)",
+						"air_date": "1987-02-05",
+						"runtime": 24
+					},
+					{
+						"id": 7729,
+						"episode_number": 18,
+						"name": "One Last Fling",
+						"air_date": "1987-02-12",
+						"runtime": 24
+					},
+					{
+						"id": 7730,
+						"episode_number": 19,
+						"name": "Dog Bites Cliff",
+						"air_date": "1987-02-19",
+						"runtime": 23
+					},
+					{
+						"id": 7733,
+						"episode_number": 20,
+						"name": "Dinner at Eight-ish",
+						"air_date": "1987-02-26",
+						"runtime": 24
+					},
+					{
+						"id": 7732,
+						"episode_number": 21,
+						"name": "Simon Says",
+						"air_date": "1987-03-05",
+						"runtime": 24
+					},
+					{
+						"id": 7734,
+						"episode_number": 22,
+						"name": "The Godfather, Part III",
+						"air_date": "1987-03-19",
+						"runtime": 23
+					},
+					{
+						"id": 7735,
+						"episode_number": 23,
+						"name": "Norm's First Hurrah",
+						"air_date": "1987-03-26",
+						"runtime": 23
+					},
+					{
+						"id": 7736,
+						"episode_number": 24,
+						"name": "Cheers: The Motion Picture",
+						"air_date": "1987-04-02",
+						"runtime": 24
+					},
+					{
+						"id": 7737,
+						"episode_number": 25,
+						"name": "A House Is Not a Home",
+						"air_date": "1987-04-30",
+						"runtime": 24
+					},
+					{
+						"id": 7738,
+						"episode_number": 26,
+						"name": "I Do, Adieu",
+						"air_date": "1987-05-07",
+						"runtime": 24
+					}
+				]
+			},
+			"141/6": {
+				"episodes": [
+					{
+						"id": 7787,
+						"episode_number": 1,
+						"name": "Home Is the Sailor",
+						"air_date": "1987-09-24",
+						"runtime": 24
+					},
+					{
+						"id": 7789,
+						"episode_number": 2,
+						"name": "'I' on Sports",
+						"air_date": "1987-10-01",
+						"runtime": 24
+					},
+					{
+						"id": 7788,
+						"episode_number": 3,
+						"name": "Little Carla, Happy at Last (1)",
+						"air_date": "1987-10-15",
+						"runtime": 23
+					},
+					{
+						"id": 7790,
+						"episode_number": 4,
+						"name": "Little Carla, Happy at Last (2)",
+						"air_date": "1987-10-22",
+						"runtime": 23
+					},
+					{
+						"id": 7791,
+						"episode_number": 5,
+						"name": "The Crane Mutiny",
+						"air_date": "1987-10-29",
+						"runtime": 24
+					},
+					{
+						"id": 7792,
+						"episode_number": 6,
+						"name": "Paint Your Office",
+						"air_date": "1987-11-05",
+						"runtime": 24
+					},
+					{
+						"id": 7793,
+						"episode_number": 7,
+						"name": "The Last Angry Mailman",
+						"air_date": "1987-11-12",
+						"runtime": 24
+					},
+					{
+						"id": 7794,
+						"episode_number": 8,
+						"name": "Bidding on the Boys",
+						"air_date": "1987-11-19",
+						"runtime": 24
+					},
+					{
+						"id": 7796,
+						"episode_number": 9,
+						"name": "Pudd'n Head Boyd",
+						"air_date": "1987-11-26",
+						"runtime": 24
+					},
+					{
+						"id": 7795,
+						"episode_number": 10,
+						"name": "A Kiss Is Still a Kiss",
+						"air_date": "1987-12-03",
+						"runtime": 24
+					},
+					{
+						"id": 7798,
+						"episode_number": 11,
+						"name": "My Fair Clavin",
+						"air_date": "1987-12-10",
+						"runtime": 24
+					},
+					{
+						"id": 7797,
+						"episode_number": 12,
+						"name": "Christmas Cheers",
+						"air_date": "1987-12-17",
+						"runtime": 24
+					},
+					{
+						"id": 7799,
+						"episode_number": 13,
+						"name": "Woody for Hire Meets Norman of the Apes",
+						"air_date": "1988-01-07",
+						"runtime": 24
+					},
+					{
+						"id": 7800,
+						"episode_number": 14,
+						"name": "And God Created Woodman",
+						"air_date": "1988-01-14",
+						"runtime": 24
+					},
+					{
+						"id": 7801,
+						"episode_number": 15,
+						"name": "Tale of Two Cuties",
+						"air_date": "1988-01-21",
+						"runtime": 23
+					},
+					{
+						"id": 7802,
+						"episode_number": 16,
+						"name": "Yacht of Fools",
+						"air_date": "1988-02-04",
+						"runtime": 24
+					},
+					{
+						"id": 7803,
+						"episode_number": 17,
+						"name": "To All the Girls I've Loved Before",
+						"air_date": "1988-02-11",
+						"runtime": 24
+					},
+					{
+						"id": 7804,
+						"episode_number": 18,
+						"name": "Let Sleeping Drakes Lie",
+						"air_date": "1988-02-18",
+						"runtime": 24
+					},
+					{
+						"id": 7805,
+						"episode_number": 19,
+						"name": "Airport V",
+						"air_date": "1988-02-25",
+						"runtime": 24
+					},
+					{
+						"id": 7806,
+						"episode_number": 20,
+						"name": "The Sam in the Gray Flannel Suit",
+						"air_date": "1988-03-03",
+						"runtime": 24
+					},
+					{
+						"id": 7807,
+						"episode_number": 21,
+						"name": "Our Hourly Bread",
+						"air_date": "1988-03-10",
+						"runtime": 24
+					},
+					{
+						"id": 7808,
+						"episode_number": 22,
+						"name": "Slumber Party Massacred",
+						"air_date": "1988-03-24",
+						"runtime": 24
+					},
+					{
+						"id": 7809,
+						"episode_number": 23,
+						"name": "Bar Wars",
+						"air_date": "1988-03-31",
+						"runtime": 23
+					},
+					{
+						"id": 7810,
+						"episode_number": 24,
+						"name": "The Big Kiss-Off",
+						"air_date": "1988-04-28",
+						"runtime": 24
+					},
+					{
+						"id": 7811,
+						"episode_number": 25,
+						"name": "Backseat Becky, Up Front",
+						"air_date": "1988-05-05",
+						"runtime": 23
+					}
+				]
+			},
+			"141/7": {
+				"episodes": [
+					{
+						"id": 7766,
+						"episode_number": 1,
+						"name": "How to Recede in Business",
+						"air_date": "1988-10-27",
+						"runtime": 23
+					},
+					{
+						"id": 7767,
+						"episode_number": 2,
+						"name": "Swear to God",
+						"air_date": "1988-11-03",
+						"runtime": 23
+					},
+					{
+						"id": 7768,
+						"episode_number": 3,
+						"name": "Executive Sweet",
+						"air_date": "1988-11-10",
+						"runtime": 23
+					},
+					{
+						"id": 7769,
+						"episode_number": 4,
+						"name": "One Happy Chappy in a Snappy Serape",
+						"air_date": "1988-11-17",
+						"runtime": 24
+					},
+					{
+						"id": 7770,
+						"episode_number": 5,
+						"name": "Those Lips, Those Ice",
+						"air_date": "1988-11-24",
+						"runtime": 23
+					},
+					{
+						"id": 7771,
+						"episode_number": 6,
+						"name": "Norm, is That You?",
+						"air_date": "1988-12-08",
+						"runtime": 24
+					},
+					{
+						"id": 7772,
+						"episode_number": 7,
+						"name": "How to Win Friends and Electrocute People",
+						"air_date": "1988-12-15",
+						"runtime": 24
+					},
+					{
+						"id": 7773,
+						"episode_number": 8,
+						"name": "Jumping Jerks",
+						"air_date": "1988-12-22",
+						"runtime": 24
+					},
+					{
+						"id": 7774,
+						"episode_number": 9,
+						"name": "Send in the Crane",
+						"air_date": "1989-01-05",
+						"runtime": 24
+					},
+					{
+						"id": 7775,
+						"episode_number": 10,
+						"name": "Bar Wars II: The Woodman Strikes Back",
+						"air_date": "1989-01-12",
+						"runtime": 24
+					},
+					{
+						"id": 7776,
+						"episode_number": 11,
+						"name": "Adventures in Housesitting",
+						"air_date": "1989-01-19",
+						"runtime": 24
+					},
+					{
+						"id": 7777,
+						"episode_number": 12,
+						"name": "Please Mr. Postman",
+						"air_date": "1989-02-02",
+						"runtime": 24
+					},
+					{
+						"id": 7778,
+						"episode_number": 13,
+						"name": "Golden Boyd",
+						"air_date": "1989-02-09",
+						"runtime": 24
+					},
+					{
+						"id": 7779,
+						"episode_number": 14,
+						"name": "I Kid You Not",
+						"air_date": "1989-02-16",
+						"runtime": 24
+					},
+					{
+						"id": 7780,
+						"episode_number": 15,
+						"name": "Don't Paint Your Chickens",
+						"air_date": "1989-02-23",
+						"runtime": 24
+					},
+					{
+						"id": 7781,
+						"episode_number": 16,
+						"name": "The Cranemakers",
+						"air_date": "1989-03-02",
+						"runtime": 24
+					},
+					{
+						"id": 7782,
+						"episode_number": 17,
+						"name": "Hot Rocks",
+						"air_date": "1989-03-16",
+						"runtime": 23
+					},
+					{
+						"id": 7783,
+						"episode_number": 18,
+						"name": "What's Up, Doc?",
+						"air_date": "1989-03-30",
+						"runtime": 24
+					},
+					{
+						"id": 7765,
+						"episode_number": 19,
+						"name": "The Gift of the Woodi",
+						"air_date": "1989-04-06",
+						"runtime": 24
+					},
+					{
+						"id": 7784,
+						"episode_number": 20,
+						"name": "Call Me Irresponsible",
+						"air_date": "1989-04-13",
+						"runtime": 24
+					},
+					{
+						"id": 7785,
+						"episode_number": 21,
+						"name": "Sisterly Love",
+						"air_date": "1989-04-27",
+						"runtime": 24
+					},
+					{
+						"id": 7786,
+						"episode_number": 22,
+						"name": "The Visiting Lecher",
+						"air_date": "1989-05-04",
+						"runtime": 24
+					}
+				]
+			},
+			"141/8": {
+				"episodes": [
+					{
+						"id": 7740,
+						"episode_number": 1,
+						"name": "The Improbable Dream (1)",
+						"air_date": "1989-09-21",
+						"runtime": 23
+					},
+					{
+						"id": 7741,
+						"episode_number": 2,
+						"name": "The Improbable Dream (2)",
+						"air_date": "1989-09-28",
+						"runtime": 23
+					},
+					{
+						"id": 7742,
+						"episode_number": 3,
+						"name": "A Bar is Born",
+						"air_date": "1989-10-12",
+						"runtime": 23
+					},
+					{
+						"id": 7743,
+						"episode_number": 4,
+						"name": "How to Marry a Mailman",
+						"air_date": "1989-10-19",
+						"runtime": 23
+					},
+					{
+						"id": 7744,
+						"episode_number": 5,
+						"name": "The Two Faces of Norm",
+						"air_date": "1989-10-26",
+						"runtime": 23
+					},
+					{
+						"id": 7745,
+						"episode_number": 6,
+						"name": "The Stork Brings a Crane",
+						"air_date": "1989-11-02",
+						"runtime": 23
+					},
+					{
+						"id": 7746,
+						"episode_number": 7,
+						"name": "Death Takes a Holiday on Ice",
+						"air_date": "1989-11-09",
+						"runtime": 24
+					},
+					{
+						"id": 7747,
+						"episode_number": 8,
+						"name": "For Real Men Only",
+						"air_date": "1989-11-16",
+						"runtime": 22
+					},
+					{
+						"id": 7748,
+						"episode_number": 9,
+						"name": "Two Girls for Every Boyd",
+						"air_date": "1989-11-23",
+						"runtime": 23
+					},
+					{
+						"id": 7749,
+						"episode_number": 10,
+						"name": "The Art of the Steal",
+						"air_date": "1989-11-30",
+						"runtime": 22
+					},
+					{
+						"id": 7750,
+						"episode_number": 11,
+						"name": "Feeble Attraction",
+						"air_date": "1989-12-07",
+						"runtime": 22
+					},
+					{
+						"id": 7751,
+						"episode_number": 12,
+						"name": "Sam Ahoy",
+						"air_date": "1989-12-14",
+						"runtime": 22
+					},
+					{
+						"id": 7752,
+						"episode_number": 13,
+						"name": "Sammy and the Professor",
+						"air_date": "1990-01-04",
+						"runtime": 23
+					},
+					{
+						"id": 7739,
+						"episode_number": 14,
+						"name": "What is... Cliff Clavin?",
+						"air_date": "1990-01-18",
+						"runtime": 24
+					},
+					{
+						"id": 7753,
+						"episode_number": 15,
+						"name": "Finally! (1)",
+						"air_date": "1990-01-25",
+						"runtime": 23
+					},
+					{
+						"id": 7754,
+						"episode_number": 16,
+						"name": "Finally! (2)",
+						"air_date": "1990-02-01",
+						"runtime": 23
+					},
+					{
+						"id": 7755,
+						"episode_number": 17,
+						"name": "Woody or Won't He",
+						"air_date": "1990-02-08",
+						"runtime": 23
+					},
+					{
+						"id": 7756,
+						"episode_number": 18,
+						"name": "Severe Crane Damage",
+						"air_date": "1990-02-15",
+						"runtime": 23
+					},
+					{
+						"id": 7757,
+						"episode_number": 19,
+						"name": "Indoor Fun with Sammy and Robby",
+						"air_date": "1990-02-22",
+						"runtime": 23
+					},
+					{
+						"id": 7758,
+						"episode_number": 20,
+						"name": "50-50 Carla",
+						"air_date": "1990-03-08",
+						"runtime": 23
+					},
+					{
+						"id": 7759,
+						"episode_number": 21,
+						"name": "Bar Wars III: The Return of Tecumseh",
+						"air_date": "1990-03-15",
+						"runtime": 22
+					},
+					{
+						"id": 7760,
+						"episode_number": 22,
+						"name": "Loverboyd",
+						"air_date": "1990-03-29",
+						"runtime": 23
+					},
+					{
+						"id": 7761,
+						"episode_number": 23,
+						"name": "The Ghost and Mrs. Lebec",
+						"air_date": "1990-04-12",
+						"runtime": 23
+					},
+					{
+						"id": 7762,
+						"episode_number": 24,
+						"name": "Mr. Otis Regrets",
+						"air_date": "1990-04-19",
+						"runtime": 23
+					},
+					{
+						"id": 7763,
+						"episode_number": 25,
+						"name": "Cry Hard (1)",
+						"air_date": "1990-04-26",
+						"runtime": 23
+					},
+					{
+						"id": 7764,
+						"episode_number": 26,
+						"name": "Cry Harder (2)",
+						"air_date": "1990-05-03",
+						"runtime": 23
+					}
+				]
+			},
+			"141/9": {
+				"episodes": [
+					{
+						"id": 7812,
+						"episode_number": 1,
+						"name": "Love Is a Really, Really, Perfectly Okay Thing",
+						"air_date": "1990-09-20",
+						"runtime": 23
+					},
+					{
+						"id": 7813,
+						"episode_number": 2,
+						"name": "Cheers Fouls Out",
+						"air_date": "1990-09-27",
+						"runtime": 23
+					},
+					{
+						"id": 7814,
+						"episode_number": 3,
+						"name": "Rebecca Redux",
+						"air_date": "1990-10-04",
+						"runtime": 22
+					},
+					{
+						"id": 7815,
+						"episode_number": 4,
+						"name": "Where Nobody Knows Your Name",
+						"air_date": "1990-10-11",
+						"runtime": 23
+					},
+					{
+						"id": 7816,
+						"episode_number": 5,
+						"name": "Ma Always Liked You Best",
+						"air_date": "1990-10-18",
+						"runtime": 22
+					},
+					{
+						"id": 7817,
+						"episode_number": 6,
+						"name": "Grease",
+						"air_date": "1990-10-25",
+						"runtime": 23
+					},
+					{
+						"id": 7818,
+						"episode_number": 7,
+						"name": "Breaking In Is Hard to Do",
+						"air_date": "1990-11-01",
+						"runtime": 24
+					},
+					{
+						"id": 3049870,
+						"episode_number": 8,
+						"name": "Bad Neighbor Sam",
+						"air_date": "1990-11-15",
+						"runtime": 23
+					},
+					{
+						"id": 7820,
+						"episode_number": 9,
+						"name": "Veggie-Boyd",
+						"air_date": "1990-11-22",
+						"runtime": 23
+					},
+					{
+						"id": 7821,
+						"episode_number": 10,
+						"name": "Norm and Cliff's Excellent Adventure",
+						"air_date": "1990-12-06",
+						"runtime": 24
+					},
+					{
+						"id": 7822,
+						"episode_number": 11,
+						"name": "Woody Interruptus",
+						"air_date": "1990-12-13",
+						"runtime": 24
+					},
+					{
+						"id": 7823,
+						"episode_number": 12,
+						"name": "Honor Thy Mother",
+						"air_date": "1991-01-03",
+						"runtime": 24
+					},
+					{
+						"id": 7824,
+						"episode_number": 13,
+						"name": "Achilles Hill",
+						"air_date": "1991-01-10",
+						"runtime": 24
+					},
+					{
+						"id": 7825,
+						"episode_number": 14,
+						"name": "The Days of Wine and Neuroses (1)",
+						"air_date": "1991-01-24",
+						"runtime": 24
+					},
+					{
+						"id": 7826,
+						"episode_number": 15,
+						"name": "Wedding Bell Blues (2)",
+						"air_date": "1991-01-31",
+						"runtime": 24
+					},
+					{
+						"id": 7827,
+						"episode_number": 16,
+						"name": "I'm Getting My Act Together and Sticking It in Your Face",
+						"air_date": "1991-02-07",
+						"runtime": 24
+					},
+					{
+						"id": 7828,
+						"episode_number": 17,
+						"name": "Sam Time Next Year",
+						"air_date": "1991-02-14",
+						"runtime": 24
+					},
+					{
+						"id": 7829,
+						"episode_number": 18,
+						"name": "Crash of the Titans",
+						"air_date": "1991-02-21",
+						"runtime": 23
+					},
+					{
+						"id": 7830,
+						"episode_number": 19,
+						"name": "It's a Wonderful Wife",
+						"air_date": "1991-02-28",
+						"runtime": 23
+					},
+					{
+						"id": 7831,
+						"episode_number": 20,
+						"name": "Cheers Has Chili",
+						"air_date": "1991-03-14",
+						"runtime": 24
+					},
+					{
+						"id": 7832,
+						"episode_number": 21,
+						"name": "Carla Loves Clavin",
+						"air_date": "1991-03-21",
+						"runtime": 24
+					},
+					{
+						"id": 7833,
+						"episode_number": 22,
+						"name": "Pitch It Again, Sam",
+						"air_date": "1991-03-28",
+						"runtime": 23
+					},
+					{
+						"id": 7834,
+						"episode_number": 23,
+						"name": "Rat Girl",
+						"air_date": "1991-04-04",
+						"runtime": 23
+					},
+					{
+						"id": 7835,
+						"episode_number": 24,
+						"name": "Home Malone",
+						"air_date": "1991-04-25",
+						"runtime": 23
+					},
+					{
+						"id": 7836,
+						"episode_number": 25,
+						"name": "Uncle Sam Wants You",
+						"air_date": "1991-05-02",
+						"runtime": 23
+					}
+				]
+			},
+			"141/10": {
+				"episodes": [
+					{
+						"id": 7687,
+						"episode_number": 1,
+						"name": "Baby Balk",
+						"air_date": "1991-09-19",
+						"runtime": 23
+					},
+					{
+						"id": 7688,
+						"episode_number": 2,
+						"name": "Get Your Kicks on Route 666",
+						"air_date": "1991-09-26",
+						"runtime": 23
+					},
+					{
+						"id": 7689,
+						"episode_number": 3,
+						"name": "Madame LaCarla",
+						"air_date": "1991-10-03",
+						"runtime": 23
+					},
+					{
+						"id": 7690,
+						"episode_number": 4,
+						"name": "The Norm Who Came to Dinner",
+						"air_date": "1991-10-10",
+						"runtime": 22
+					},
+					{
+						"id": 7691,
+						"episode_number": 5,
+						"name": "Ma's Little Maggie",
+						"air_date": "1991-10-17",
+						"runtime": 23
+					},
+					{
+						"id": 7692,
+						"episode_number": 6,
+						"name": "Unplanned Parenthood",
+						"air_date": "1991-10-24",
+						"runtime": 22
+					},
+					{
+						"id": 7693,
+						"episode_number": 7,
+						"name": "Bar Wars V: The Final Judgement",
+						"air_date": "1991-10-31",
+						"runtime": 22
+					},
+					{
+						"id": 7694,
+						"episode_number": 8,
+						"name": "Where Have All the Floorboards Gone?",
+						"air_date": "1991-11-07",
+						"runtime": 22
+					},
+					{
+						"id": 7695,
+						"episode_number": 9,
+						"name": "Head Over Hill",
+						"air_date": "1991-11-14",
+						"runtime": 22
+					},
+					{
+						"id": 7696,
+						"episode_number": 10,
+						"name": "A Fine French Whine",
+						"air_date": "1991-11-21",
+						"runtime": 22
+					},
+					{
+						"id": 7697,
+						"episode_number": 11,
+						"name": "I'm Okay, You're Defective",
+						"air_date": "1991-12-05",
+						"runtime": 22
+					},
+					{
+						"id": 7698,
+						"episode_number": 12,
+						"name": "Go Make",
+						"air_date": "1991-12-12",
+						"runtime": 22
+					},
+					{
+						"id": 7699,
+						"episode_number": 13,
+						"name": "Don't Shoot... I'm Only the Psychiatrist",
+						"air_date": "1992-01-02",
+						"runtime": 22
+					},
+					{
+						"id": 7700,
+						"episode_number": 14,
+						"name": "No Rest for the Woody",
+						"air_date": "1992-01-09",
+						"runtime": 22
+					},
+					{
+						"id": 7701,
+						"episode_number": 15,
+						"name": "My Son, the Father",
+						"air_date": "1992-01-16",
+						"runtime": 22
+					},
+					{
+						"id": 7702,
+						"episode_number": 16,
+						"name": "One Hugs, the Other Doesn't",
+						"air_date": "1992-01-30",
+						"runtime": 22
+					},
+					{
+						"id": 7703,
+						"episode_number": 17,
+						"name": "A Diminished Rebecca with a Suspended Cliff",
+						"air_date": "1992-02-06",
+						"runtime": 22
+					},
+					{
+						"id": 7704,
+						"episode_number": 18,
+						"name": "License to Hill",
+						"air_date": "1992-02-13",
+						"runtime": 22
+					},
+					{
+						"id": 7705,
+						"episode_number": 19,
+						"name": "Rich Man, Wood Man",
+						"air_date": "1992-02-20",
+						"runtime": 22
+					},
+					{
+						"id": 7706,
+						"episode_number": 20,
+						"name": "Smotherly Love",
+						"air_date": "1992-02-27",
+						"runtime": 22
+					},
+					{
+						"id": 7707,
+						"episode_number": 21,
+						"name": "Take Me Out of the Ball Game",
+						"air_date": "1992-03-26",
+						"runtime": 22
+					},
+					{
+						"id": 7708,
+						"episode_number": 22,
+						"name": "Rebecca's Lover... Not",
+						"air_date": "1992-04-23",
+						"runtime": 22
+					},
+					{
+						"id": 7709,
+						"episode_number": 23,
+						"name": "Bar Wars VI: This Time It's for Real",
+						"air_date": "1992-04-30",
+						"runtime": 22
+					},
+					{
+						"id": 7710,
+						"episode_number": 24,
+						"name": "Heeeeeere's... Cliffy!",
+						"air_date": "1992-05-07",
+						"runtime": 22
+					},
+					{
+						"id": 7711,
+						"episode_number": 25,
+						"name": "An Old-Fashioned Wedding",
+						"air_date": "1992-05-14",
+						"runtime": 42
+					}
+				]
+			},
+			"141/11": {
+				"episodes": [
+					{
+						"id": 7838,
+						"episode_number": 1,
+						"name": "The Little Match Girl",
+						"air_date": "1992-09-24",
+						"runtime": 22
+					},
+					{
+						"id": 7839,
+						"episode_number": 2,
+						"name": "The Beer is Always Greener",
+						"air_date": "1992-10-01",
+						"runtime": 22
+					},
+					{
+						"id": 7840,
+						"episode_number": 3,
+						"name": "The King of Beers",
+						"air_date": "1992-10-08",
+						"runtime": 22
+					},
+					{
+						"id": 7841,
+						"episode_number": 4,
+						"name": "The Magnificent Six",
+						"air_date": "1992-10-22",
+						"runtime": 22
+					},
+					{
+						"id": 7842,
+						"episode_number": 5,
+						"name": "Do Not Forsake Me O' My Postman",
+						"air_date": "1992-10-29",
+						"runtime": 22
+					},
+					{
+						"id": 7843,
+						"episode_number": 6,
+						"name": "Teaching with the Enemy (1)",
+						"air_date": "1992-11-05",
+						"runtime": 22
+					},
+					{
+						"id": 7844,
+						"episode_number": 7,
+						"name": "The Girl in the Plastic Bubble (2)",
+						"air_date": "1992-11-12",
+						"runtime": 22
+					},
+					{
+						"id": 7845,
+						"episode_number": 8,
+						"name": "Ill-Gotten Gaines",
+						"air_date": "1992-11-19",
+						"runtime": 22
+					},
+					{
+						"id": 7846,
+						"episode_number": 9,
+						"name": "Feelings... Whoa, Whoa, Whoa",
+						"air_date": "1992-12-03",
+						"runtime": 22
+					},
+					{
+						"id": 7837,
+						"episode_number": 10,
+						"name": "Daddy's Little Middle-Aged Girl",
+						"air_date": "1992-12-10",
+						"runtime": 22
+					},
+					{
+						"id": 7847,
+						"episode_number": 11,
+						"name": "Love Me, Love My Car",
+						"air_date": "1992-12-17",
+						"runtime": 22
+					},
+					{
+						"id": 7848,
+						"episode_number": 12,
+						"name": "Sunday Dinner",
+						"air_date": "1993-01-07",
+						"runtime": 22
+					},
+					{
+						"id": 7849,
+						"episode_number": 13,
+						"name": "Norm's Big Audit",
+						"air_date": "1993-01-14",
+						"runtime": 22
+					},
+					{
+						"id": 7850,
+						"episode_number": 14,
+						"name": "It's a Mad, Mad, Mad, Mad Bar",
+						"air_date": "1993-01-21",
+						"runtime": 22
+					},
+					{
+						"id": 7851,
+						"episode_number": 15,
+						"name": "Loathe and Marriage",
+						"air_date": "1993-02-04",
+						"runtime": 22
+					},
+					{
+						"id": 7852,
+						"episode_number": 16,
+						"name": "Is There a Doctor in the Howe? (1)",
+						"air_date": "1993-02-11",
+						"runtime": 22
+					},
+					{
+						"id": 7853,
+						"episode_number": 17,
+						"name": "The Bar Manager, The Shrink, His Wife and Her Lover (2)",
+						"air_date": "1993-02-18",
+						"runtime": 22
+					},
+					{
+						"id": 7854,
+						"episode_number": 18,
+						"name": "The Last Picture Show",
+						"air_date": "1993-02-25",
+						"runtime": 22
+					},
+					{
+						"id": 7855,
+						"episode_number": 19,
+						"name": "Bar Wars VII: The Naked Prey",
+						"air_date": "1993-03-18",
+						"runtime": 22
+					},
+					{
+						"id": 7856,
+						"episode_number": 20,
+						"name": "Look Before You Sleep",
+						"air_date": "1993-04-01",
+						"runtime": 22
+					},
+					{
+						"id": 7857,
+						"episode_number": 21,
+						"name": "Woody Gets an Election",
+						"air_date": "1993-04-22",
+						"runtime": 22
+					},
+					{
+						"id": 7858,
+						"episode_number": 22,
+						"name": "It's Lonely on the Top",
+						"air_date": "1993-04-29",
+						"runtime": 22
+					},
+					{
+						"id": 7859,
+						"episode_number": 23,
+						"name": "Rebecca Gaines, Rebecca Loses",
+						"air_date": "1993-05-06",
+						"runtime": 42
+					},
+					{
+						"id": 7860,
+						"episode_number": 24,
+						"name": "The Guy Can't Help It",
+						"air_date": "1993-05-13",
+						"runtime": 22
+					},
+					{
+						"id": 7861,
+						"episode_number": 25,
+						"name": "One for the Road",
+						"air_date": "1993-05-20",
+						"runtime": 98
+					}
+				]
+			},
+			"203942/1": {
+				"episodes": [
+					{
+						"id": 3780711,
+						"episode_number": 1,
+						"name": "The Don't Laugh Newsroom Challenge",
+						"air_date": "2018-07-07",
+						"runtime": 4
+					},
+					{
+						"id": 3780712,
+						"episode_number": 2,
+						"name": "The Don't Laugh Newsroom Challenge: Episode 2",
+						"air_date": "2018-08-02",
+						"runtime": 4
+					},
+					{
+						"id": 3780713,
+						"episode_number": 3,
+						"name": "Don't Laugh News: Bed Bug Alert!",
+						"air_date": "2018-09-04",
+						"runtime": 3
+					},
+					{
+						"id": 3780715,
+						"episode_number": 4,
+						"name": "No Laugh Newsroom: Birthday Cake Bird Birth",
+						"air_date": "2018-10-08",
+						"runtime": 4
+					}
+				]
+			},
+			"203942/2": {
+				"episodes": [
+					{
+						"id": 3938107,
+						"episode_number": 1,
+						"name": "Bummer Tornado Destroys Cool Jail",
+						"air_date": "2019-09-09",
+						"runtime": 6
+					},
+					{
+						"id": 3938108,
+						"episode_number": 2,
+						"name": "Freaky Lobsters Form Fashion Fad",
+						"air_date": "2019-09-09",
+						"runtime": 3
+					},
+					{
+						"id": 3938109,
+						"episode_number": 3,
+						"name": "Unimpressive Colleges Join Cheating Scandal",
+						"air_date": "2019-10-14",
+						"runtime": 5
+					},
+					{
+						"id": 3938110,
+						"episode_number": 4,
+						"name": "You Missed My Soccer Games, Dad",
+						"air_date": "2019-10-21",
+						"runtime": 5
+					},
+					{
+						"id": 3938111,
+						"episode_number": 5,
+						"name": "Climbing Gym Opens on Disappointing Riverwalk",
+						"air_date": "2019-10-28",
+						"runtime": 6
+					},
+					{
+						"id": 3938112,
+						"episode_number": 6,
+						"name": "Disgruntled Sewer Men Demand to Meet Ninja Turtles",
+						"air_date": "2019-11-04",
+						"runtime": 4
+					},
+					{
+						"id": 3938113,
+						"episode_number": 7,
+						"name": "On-Set Hijinks: George Clooney Refuses to Leave Trailer",
+						"air_date": "2019-11-11",
+						"runtime": 7
+					},
+					{
+						"id": 3938114,
+						"episode_number": 8,
+						"name": "Man Turns Home into Home Depot",
+						"air_date": "2019-11-18",
+						"runtime": 4
+					},
+					{
+						"id": 3938115,
+						"episode_number": 9,
+						"name": "\"Jazzy Taint\" Sweeps the Nation",
+						"air_date": "2019-11-25",
+						"runtime": 5
+					},
+					{
+						"id": 3938116,
+						"episode_number": 10,
+						"name": "Webster's Adds New Word for Friend-Zoning Dermatologist",
+						"air_date": "2019-12-02",
+						"runtime": 5
+					},
+					{
+						"id": 3938117,
+						"episode_number": 11,
+						"name": "Weatherman Confuses El Niño with La Llorona",
+						"air_date": "2019-12-09",
+						"runtime": 5
+					},
+					{
+						"id": 3938118,
+						"episode_number": 12,
+						"name": "Super Long Diner Menu Sets New, Stupid Record",
+						"air_date": "2019-12-16",
+						"runtime": 5
+					},
+					{
+						"id": 3938119,
+						"episode_number": 13,
+						"name": "We're Here, We're Queer, We're Deer",
+						"air_date": "2019-12-23",
+						"runtime": 5
+					},
+					{
+						"id": 3938120,
+						"episode_number": 14,
+						"name": "One in Four Americans Attracted to Their Sexy Cars",
+						"air_date": "2019-12-30",
+						"runtime": 4
+					},
+					{
+						"id": 3938121,
+						"episode_number": 15,
+						"name": "True Facts about Grant Anthony O'Brien",
+						"air_date": "2020-01-06",
+						"runtime": 9
+					},
+					{
+						"id": 3938123,
+						"episode_number": 16,
+						"name": "Inspector Gadget's Death Sparks Oscar Buzz",
+						"air_date": "2020-01-06",
+						"runtime": 5
+					},
+					{
+						"id": 3938124,
+						"episode_number": 17,
+						"name": "Song of the Summer Offers Hard Spankings for the Boys",
+						"air_date": "2020-01-13",
+						"runtime": 5
+					},
+					{
+						"id": 3938125,
+						"episode_number": 18,
+						"name": "Spaghetti Shack Shakes Up Galleria",
+						"air_date": "2020-01-20",
+						"runtime": 5
+					},
+					{
+						"id": 3938126,
+						"episode_number": 19,
+						"name": "Dinosaurs Were Technically Birds",
+						"air_date": "2020-01-27",
+						"runtime": 8
+					},
+					{
+						"id": 5037161,
+						"episode_number": 20,
+						"name": "Which of Your Friends Has Their Amber Alerts Turned Off?",
+						"air_date": "2020-02-03",
+						"runtime": 4
+					},
+					{
+						"id": 3938127,
+						"episode_number": 21,
+						"name": "Big Brother’s Little Sister Cannot Be Turned Off",
+						"air_date": "2020-02-10",
+						"runtime": 6
+					},
+					{
+						"id": 3938128,
+						"episode_number": 22,
+						"name": "Moose Running Loose through the Mall of America",
+						"air_date": "2020-02-17",
+						"runtime": 5
+					},
+					{
+						"id": 3938129,
+						"episode_number": 23,
+						"name": "Delicious Kitchen Fire Caramelizes Dozens of People",
+						"air_date": "2020-02-24",
+						"runtime": 4
+					}
+				]
+			},
+			"203942/3": {
+				"episodes": [
+					{
+						"id": 3938132,
+						"episode_number": 1,
+						"name": "YMCA Water Is Only 1% Water (99% Old People Hair)",
+						"air_date": "2020-03-02",
+						"runtime": 5
+					},
+					{
+						"id": 3938133,
+						"episode_number": 2,
+						"name": "News Anchor Wants to Sell You His Smelly Car",
+						"air_date": "2020-03-09",
+						"runtime": 7
+					},
+					{
+						"id": 3938134,
+						"episode_number": 3,
+						"name": "“I Hate My Kids” Says Most Moms",
+						"air_date": "2020-03-16",
+						"runtime": 6
+					},
+					{
+						"id": 3938135,
+						"episode_number": 4,
+						"name": "Conservative Man Accidentally Donates $1 Million to Redtube",
+						"air_date": "2020-03-30",
+						"runtime": 3
+					},
+					{
+						"id": 3938136,
+						"episode_number": 5,
+						"name": "Announcing Frozen 3, Based on the Novel \"Push\" by Sapphire",
+						"air_date": "2020-04-06",
+						"runtime": 5
+					},
+					{
+						"id": 3938137,
+						"episode_number": 6,
+						"name": "BTK Killer Gives a Foreboding Weather Forecast",
+						"air_date": "2020-04-27",
+						"runtime": 5
+					},
+					{
+						"id": 3938138,
+						"episode_number": 7,
+						"name": "News Crew Plans Terrible Trip to the Beach",
+						"air_date": "2020-03-30",
+						"runtime": 4
+					},
+					{
+						"id": 3938139,
+						"episode_number": 8,
+						"name": "Special Musical Broadcast Really Wails",
+						"air_date": "2020-04-13",
+						"runtime": 4
+					},
+					{
+						"id": 3938140,
+						"episode_number": 9,
+						"name": "A Report from the CollegeHumor Office",
+						"air_date": "2020-04-20",
+						"runtime": 6
+					},
+					{
+						"id": 3938141,
+						"episode_number": 10,
+						"name": "U2 Gets Me Too’d at a Scooby Doo Read-Through",
+						"air_date": "2020-05-04",
+						"runtime": 5
+					},
+					{
+						"id": 3938142,
+						"episode_number": 11,
+						"name": "Millennials Are Ruining Our Trash",
+						"air_date": "2020-05-11",
+						"runtime": 8
+					},
+					{
+						"id": 3938143,
+						"episode_number": 12,
+						"name": "Mom Disappointed in Son… Again",
+						"air_date": "2020-05-18",
+						"runtime": 8
+					},
+					{
+						"id": 3938144,
+						"episode_number": 13,
+						"name": "God Does a Really Mean Impression of John Lithgow",
+						"air_date": "2020-05-25",
+						"runtime": 5
+					},
+					{
+						"id": 3938145,
+						"episode_number": 14,
+						"name": "My Weekend Was the Plot of Mrs. Doubtfire",
+						"air_date": "2020-06-01",
+						"runtime": 4
+					},
+					{
+						"id": 3938146,
+						"episode_number": 15,
+						"name": "Hot Dogs Are Made from People (but Still Tasty)",
+						"air_date": "2020-06-22",
+						"runtime": 7
+					},
+					{
+						"id": 3938147,
+						"episode_number": 16,
+						"name": "Good Morning, River View High!",
+						"air_date": "2020-06-08",
+						"runtime": 4
+					},
+					{
+						"id": 3938148,
+						"episode_number": 17,
+						"name": "Welcome to Bug News",
+						"air_date": "2020-06-15",
+						"runtime": 4
+					},
+					{
+						"id": 3938149,
+						"episode_number": 18,
+						"name": "Brian Hitler Is One of the 10 Worst Brians",
+						"air_date": "2020-06-29",
+						"runtime": 7
+					},
+					{
+						"id": 3938150,
+						"episode_number": 19,
+						"name": "I'm Getting a FaceTime from a Greasy Little Puppet",
+						"air_date": "2020-07-06",
+						"runtime": 4
+					},
+					{
+						"id": 3938151,
+						"episode_number": 20,
+						"name": "Handshakes for Men, Hugs for Women",
+						"air_date": "2020-07-13",
+						"runtime": 8
+					},
+					{
+						"id": 3938152,
+						"episode_number": 21,
+						"name": "All Hail Cello Chigglers!",
+						"air_date": "2020-07-27",
+						"runtime": 4
+					},
+					{
+						"id": 3938153,
+						"episode_number": 22,
+						"name": "Spit in Your Hand to Honor the Troops",
+						"air_date": "2020-08-03",
+						"runtime": 7
+					},
+					{
+						"id": 3938154,
+						"episode_number": 23,
+						"name": "True Confessions of Real Newscasters",
+						"air_date": "2020-08-10",
+						"runtime": 5
+					},
+					{
+						"id": 3938155,
+						"episode_number": 24,
+						"name": "Making Peanut Butter Sandwiches with a Bowling Ball",
+						"air_date": "2020-08-17",
+						"runtime": 7
+					},
+					{
+						"id": 3938156,
+						"episode_number": 25,
+						"name": "Huge Idiot Climbs Mount Everest",
+						"air_date": "2020-08-24",
+						"runtime": 6
+					}
+				]
+			},
+			"203942/4": {
+				"episodes": [
+					{
+						"id": 3938165,
+						"episode_number": 1,
+						"name": "A Cavalcade of Carreys",
+						"air_date": "2021-04-30",
+						"runtime": 6
+					},
+					{
+						"id": 3938166,
+						"episode_number": 2,
+						"name": "Grant Anthony O'Brien Has a Mouthful of Water",
+						"air_date": "2021-05-14",
+						"runtime": 9
+					},
+					{
+						"id": 3938167,
+						"episode_number": 3,
+						"name": "Bartending, Improv, and Other Trends of 2011",
+						"air_date": "2021-05-28",
+						"runtime": 10
+					},
+					{
+						"id": 3938168,
+						"episode_number": 4,
+						"name": "Old Rude Donkey's Flamin' Anus Hot Sauce",
+						"air_date": "2021-06-11",
+						"runtime": 7
+					},
+					{
+						"id": 3938169,
+						"episode_number": 5,
+						"name": "The Italian Backstreet Boys' Biggest Hits",
+						"air_date": "2021-06-25",
+						"runtime": 8
+					},
+					{
+						"id": 3938170,
+						"episode_number": 6,
+						"name": "Return of Streep Alert",
+						"air_date": "2021-07-09",
+						"runtime": 5
+					},
+					{
+						"id": 3938171,
+						"episode_number": 7,
+						"name": "Sorry That's My Genitals. They're Exploding",
+						"air_date": "2021-07-23",
+						"runtime": 9
+					},
+					{
+						"id": 3938172,
+						"episode_number": 8,
+						"name": "Grant Uses Others as Puppets to Voice His Opinions",
+						"air_date": "2021-08-06",
+						"runtime": 8
+					}
+				]
+			},
+			"203942/5": {
+				"episodes": [
+					{
+						"id": 3938173,
+						"episode_number": 1,
+						"name": "I'm Horny for Every Fictional Car",
+						"air_date": "2021-08-20",
+						"runtime": 12
+					},
+					{
+						"id": 3938174,
+						"episode_number": 2,
+						"name": "Sam Reich Launches Dropout America",
+						"air_date": "2021-09-03",
+						"runtime": 11
+					},
+					{
+						"id": 3938175,
+						"episode_number": 3,
+						"name": "It's a Classic Virgin Tradition",
+						"air_date": "2021-09-17",
+						"runtime": 9
+					},
+					{
+						"id": 3938176,
+						"episode_number": 4,
+						"name": "We've Actually Met Before",
+						"air_date": "2021-10-01",
+						"runtime": 13
+					},
+					{
+						"id": 3938177,
+						"episode_number": 5,
+						"name": "Amy Vorpahl Simply Loses Her Mind",
+						"air_date": "2021-10-15",
+						"runtime": 9
+					},
+					{
+						"id": 3938178,
+						"episode_number": 6,
+						"name": "I'm Here Outside of Gene Hackman's Movie Trailer",
+						"air_date": "2021-10-29",
+						"runtime": 8
+					},
+					{
+						"id": 3938179,
+						"episode_number": 7,
+						"name": "Why Did You Give a Wedgie to Malala?",
+						"air_date": "2021-11-12",
+						"runtime": 7
+					},
+					{
+						"id": 3938180,
+						"episode_number": 8,
+						"name": "Honestly You Liking It Made Me Like It",
+						"air_date": "2021-11-26",
+						"runtime": 8
+					},
+					{
+						"id": 3938181,
+						"episode_number": 9,
+						"name": "True Facts about Grant Anthony O'Brien (Part 2)",
+						"air_date": "2021-12-10",
+						"runtime": 10
+					},
+					{
+						"id": 3938182,
+						"episode_number": 10,
+						"name": "Gengar Could Run a Train through Me",
+						"air_date": "2021-12-24",
+						"runtime": 11
+					},
+					{
+						"id": 3938183,
+						"episode_number": 11,
+						"name": "Gilchrest Savoy, the Wealthiest Man of 1906",
+						"air_date": "2022-01-07",
+						"runtime": 10
+					},
+					{
+						"id": 3938184,
+						"episode_number": 12,
+						"name": "I Don't Have Fingernails Because I Actually Know How to Finger a Woman",
+						"air_date": "2022-01-21",
+						"runtime": 10
+					},
+					{
+						"id": 3938185,
+						"episode_number": 13,
+						"name": "Mi Scusi",
+						"air_date": "2022-02-04",
+						"runtime": 8
+					},
+					{
+						"id": 3938186,
+						"episode_number": 14,
+						"name": "Cap'n Jim's Boating Tips",
+						"air_date": "2022-02-18",
+						"runtime": 10
+					},
+					{
+						"id": 3938189,
+						"episode_number": 15,
+						"name": "Fuck Austin Texas",
+						"air_date": "2022-03-04",
+						"runtime": 12
+					},
+					{
+						"id": 3938192,
+						"episode_number": 16,
+						"name": "Magic, Love, and Coldplay",
+						"air_date": "2022-03-18",
+						"runtime": 13
+					}
+				]
+			},
+			"203942/6": {
+				"episodes": [
+					{
+						"id": 4493117,
+						"episode_number": 1,
+						"name": "Dropout America 2",
+						"air_date": "2023-06-12",
+						"runtime": 8
+					},
+					{
+						"id": 4516227,
+						"episode_number": 2,
+						"name": "Who Is the Real Raphael Chestang?",
+						"air_date": "2023-06-26",
+						"runtime": 7
+					},
+					{
+						"id": 4551905,
+						"episode_number": 3,
+						"name": "You're Gonna Need a Quenelle-ing Spoon for That",
+						"air_date": "2023-07-10",
+						"runtime": 9
+					},
+					{
+						"id": 4551907,
+						"episode_number": 4,
+						"name": "The Unbreakable Katie Marovitch",
+						"air_date": "2023-07-24",
+						"runtime": 7
+					},
+					{
+						"id": 4599787,
+						"episode_number": 5,
+						"name": "Grant O'Brien Does the One Chip Challenge",
+						"air_date": "2023-08-07",
+						"runtime": 7
+					},
+					{
+						"id": 4631402,
+						"episode_number": 6,
+						"name": "Win Sam Reich's Money",
+						"air_date": "2023-08-21",
+						"runtime": 8
+					},
+					{
+						"id": 4670345,
+						"episode_number": 7,
+						"name": "Multigenerational Talent",
+						"air_date": "2023-09-04",
+						"runtime": 8
+					},
+					{
+						"id": 4741306,
+						"episode_number": 8,
+						"name": "Breaking News: The Musical",
+						"air_date": "2023-09-18",
+						"runtime": 9
+					},
+					{
+						"id": 4781403,
+						"episode_number": 9,
+						"name": "The Confrontation at Simone's House",
+						"air_date": "2023-10-02",
+						"runtime": 5
+					},
+					{
+						"id": 4822032,
+						"episode_number": 10,
+						"name": "This Episode Is Brought to You by Bing.com",
+						"air_date": "2023-10-16",
+						"runtime": 7
+					},
+					{
+						"id": 4874230,
+						"episode_number": 11,
+						"name": "The Rise of Count Dancula",
+						"air_date": "2023-10-30",
+						"runtime": 8
+					},
+					{
+						"id": 4919126,
+						"episode_number": 12,
+						"name": "No News Party",
+						"air_date": "2023-11-13",
+						"runtime": 5
+					},
+					{
+						"id": 4953257,
+						"episode_number": 13,
+						"name": "Make Katie Laugh",
+						"air_date": "2023-11-27",
+						"runtime": 7
+					},
+					{
+						"id": 4991670,
+						"episode_number": 14,
+						"name": "The Wealthiest Man of 1906 Returns",
+						"air_date": "2023-12-11",
+						"runtime": 6
+					},
+					{
+						"id": 5025033,
+						"episode_number": 15,
+						"name": "Puff, Puff, Pass",
+						"air_date": "2023-12-26",
+						"runtime": 8
+					},
+					{
+						"id": 5060759,
+						"episode_number": 16,
+						"name": "True Facts about Grant Anthony O'Brien (Part 3)",
+						"air_date": "2024-01-08",
+						"runtime": 7
+					},
+					{
+						"id": 5093402,
+						"episode_number": 17,
+						"name": "I Want to Play a Game",
+						"air_date": "2024-01-22",
+						"runtime": 8
+					}
+				]
+			},
+			"203942/7": {
+				"episodes": [
+					{
+						"id": 5221105,
+						"episode_number": 1,
+						"name": "Dropout America 3",
+						"air_date": "2024-04-02",
+						"runtime": 11
+					},
+					{
+						"id": 5221106,
+						"episode_number": 2,
+						"name": "Have You Seen My Pa?",
+						"air_date": "2024-04-16",
+						"runtime": 9
+					},
+					{
+						"id": 5221107,
+						"episode_number": 3,
+						"name": "You Can Be Kinky and Play Basketball",
+						"air_date": "2024-04-30",
+						"runtime": 9
+					},
+					{
+						"id": 5221295,
+						"episode_number": 4,
+						"name": "Smooth as a Dolphin's Dick",
+						"air_date": "2024-05-14",
+						"runtime": 8
+					},
+					{
+						"id": 5221296,
+						"episode_number": 5,
+						"name": "Daughters Love to Rustle and Tussle and Royal Rumble",
+						"air_date": "2024-05-28",
+						"runtime": 7
+					},
+					{
+						"id": 5221297,
+						"episode_number": 6,
+						"name": "Queen Elizabeth Get Outta Here It's Snowing You Old Hag",
+						"air_date": "2024-06-11",
+						"runtime": 9
+					},
+					{
+						"id": 5221298,
+						"episode_number": 7,
+						"name": "Sam Reich Launches Burning Sam",
+						"air_date": "2024-06-25",
+						"runtime": 9
+					},
+					{
+						"id": 5221299,
+						"episode_number": 8,
+						"name": "Grant O'Brien Explains Dungeons and Dragons",
+						"air_date": "2024-07-09",
+						"runtime": 9
+					},
+					{
+						"id": 5467926,
+						"episode_number": 9,
+						"name": "Celebrity Sleaze",
+						"air_date": "2024-07-23",
+						"runtime": 9
+					},
+					{
+						"id": 5488463,
+						"episode_number": 10,
+						"name": "You Look Like Patrick Stewart Getting Electrocuted",
+						"air_date": "2024-08-06",
+						"runtime": 10
+					},
+					{
+						"id": 5519344,
+						"episode_number": 11,
+						"name": "Newscast at Bernie's",
+						"air_date": "2024-08-20",
+						"runtime": 7
+					},
+					{
+						"id": 5540529,
+						"episode_number": 12,
+						"name": "One News to Break",
+						"air_date": "2024-09-03",
+						"runtime": 8
+					},
+					{
+						"id": 5575022,
+						"episode_number": 13,
+						"name": "The Swing of Things",
+						"air_date": "2024-09-17",
+						"runtime": 7
+					},
+					{
+						"id": 5605718,
+						"episode_number": 14,
+						"name": "I'm a Goldmember But for Diamonds",
+						"air_date": "2024-10-01",
+						"runtime": 8
+					},
+					{
+						"id": 5642908,
+						"episode_number": 15,
+						"name": "I Bow to You",
+						"air_date": "2024-10-15",
+						"runtime": 11
+					}
+				]
+			}
+		},
+		"episodeShow": {},
+		"seasonEpisodes": {}
+	},
+	"cases": [
+		{
+			"from": "production's PlacementMiss, 2026-11-17 (a sponsor's zurg): the release's name and IMDb id and the four files DMM left unplaced, as rebuilt from DMM's record, `parts` and `shows`",
+			"request": {
+				"name": "Cheers.S11.COMPLETE.720p.WEB-HD.x264-Pahe.in",
+				"hash": null,
+				"imdbId": "tt0083399",
+				"files": [
+					{
+						"path": "Cheers.S11E27.One.for.the.Road.2.720p WEB-HD x264 200MB-Pahe.in.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Cheers.S11E26.One.for.the.Road.1.720p WEB-HD x264 200MB-Pahe.in.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Cheers.S11E24.Rebecca.Gaines.Rebecca.Loses.2.720p WEB-HD x264 200MB-Pahe.in.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Cheers.S11E28.One.for.the.Road.3.720p WEB-HD x264 200MB-Pahe.in.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			}
+		},
+		{
+			"from": "production's PlacementMiss, 2026-12-04 (a sponsor's zurg): the release's name and IMDb id and the one file DMM left unplaced of its 77, as rebuilt from DMM's record, `parts` and `shows`",
+			"request": {
+				"name": "Breaking News (2018) - S01 to S05 Complete - Dropout [WEBDL-1080p][AAC 2.0][x264]-Tenesh",
+				"hash": null,
+				"imdbId": "tt10887470",
+				"files": [
+					{
+						"path": "Breaking News (2018) - S01E05 - The Don't Laugh Newsroom Challenge #5 [WEBDL-1080p][Opus 2.0][VP9]-Tenesh.webm",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			}
+		}
+	]
+}
