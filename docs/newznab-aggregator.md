@@ -93,6 +93,14 @@ them, so the table below is the only copy that can go stale.
 Keying on `shortId` rather than the key string means a gatekeeper key reset does not
 reset the budget, and one sponsor's whole \*arr farm shares one budget.
 
+`GET /api/newznab/usage` (sponsor token in `x-dmm-sponsor`, `newznabUsage` 10/min per IP)
+answers `{ grabs: { used, limit, windowSeconds, freesAt } }` for `newznabGrabDay`, read
+with `peekRateLimitFor`, which counts what `check` keeps and writes nothing. `/newznab`
+shows it as "N of 250 grabs used in the last 24 hours". The window rolls, so `freesAt`
+(when a full budget next admits a grab) comes from the member that has to age out, not
+from midnight. The bucket counts refused grabs too, so `used` can exceed `limit`; the
+page clamps it.
+
 ## Opaque release ids
 
 `src/services/newznab/opaqueId.ts`. A release id is `${prefix}\n${nativeId}` encrypted
