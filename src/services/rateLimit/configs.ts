@@ -180,6 +180,10 @@ export const RATE_LIMIT_CONFIGS = {
 	// needs a real fleet-wide counter, not a bigger per-key one.
 	newznabGrab: { name: 'newznabGrab', rateLimit: 15, windowSeconds: 60 },
 	newznabGrabDay: { name: 'newznabGrabDay', rateLimit: 250, windowSeconds: 86400 },
+	// The /newznab page's grab counter: one read per page load, so this only
+	// stops a script polling it. Its own bucket so it never eats into the
+	// sponsor-status refresh the same page may fire.
+	newznabUsage: { name: 'newznabUsage', rateLimit: 10, windowSeconds: 60 },
 	// The cheap pre-auth reject on the newznab endpoint, per IP. Wider than
 	// `default`'s 5/s because a Sonarr interactive season search bursts its
 	// queries faster than that from one IP - the per-key budgets above are the
@@ -190,10 +194,6 @@ export const RATE_LIMIT_CONFIGS = {
 	// it there would have turned a per-IP gate into the binding limit as soon as
 	// the per-key budgets above opened up; 25 keeps a margin over that peak
 	// without becoming a budget of its own.
-	// The /newznab page's grab counter: one read per page load, so this only
-	// stops a script polling it. Its own bucket so it never eats into the
-	// sponsor-status refresh the same page may fire.
-	newznabUsage: { name: 'newznabUsage', rateLimit: 10, windowSeconds: 60 },
 	newznabIp: { name: 'newznabIp', rateLimit: 25, windowSeconds: 10 },
 	// The Torznab indexer, sized for an *arr fleet behind one sponsor key rather
 	// than for a person clicking. It kept the original 20/min when Newznab's
