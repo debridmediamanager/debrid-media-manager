@@ -1,0 +1,604 @@
+{
+	"answers": {
+		"episodeShow": {},
+		"seasonEpisodes": {},
+		"show": {
+			"6046": {
+				"id": 6046,
+				"name": "El Tigre: The Adventures of Manny Rivera",
+				"original_name": "El Tigre: The Adventures of Manny Rivera",
+				"external_ids": {
+					"imdb_id": "tt0805837",
+					"tvdb_id": 256055
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 50,
+						"air_date": "2007-03-03"
+					}
+				]
+			}
+		},
+		"season": {
+			"6046/1": {
+				"episodes": [
+					{
+						"id": 369606,
+						"episode_number": 1,
+						"name": "Sole of a Hero",
+						"air_date": "2007-03-03",
+						"runtime": null
+					},
+					{
+						"id": 369607,
+						"episode_number": 2,
+						"name": "Night of the Living Guacamole",
+						"air_date": "2007-03-03",
+						"runtime": null
+					},
+					{
+						"id": 369608,
+						"episode_number": 3,
+						"name": "Enter the Cuervo",
+						"air_date": "2007-03-03",
+						"runtime": null
+					},
+					{
+						"id": 369609,
+						"episode_number": 4,
+						"name": "Fistful of Collars",
+						"air_date": "2007-03-03",
+						"runtime": null
+					},
+					{
+						"id": 369611,
+						"episode_number": 5,
+						"name": "Fool's Goal",
+						"air_date": "2007-03-10",
+						"runtime": null
+					},
+					{
+						"id": 369614,
+						"episode_number": 6,
+						"name": "El Tigre, El Jefe",
+						"air_date": "2007-03-10",
+						"runtime": null
+					},
+					{
+						"id": 369617,
+						"episode_number": 7,
+						"name": "Zebra Donkey",
+						"air_date": "2007-03-17",
+						"runtime": null
+					},
+					{
+						"id": 369621,
+						"episode_number": 8,
+						"name": "Adios Amigos",
+						"air_date": "2007-03-17",
+						"runtime": null
+					},
+					{
+						"id": 369622,
+						"episode_number": 9,
+						"name": "The Mother of All Tigres",
+						"air_date": "2007-04-07",
+						"runtime": null
+					},
+					{
+						"id": 369623,
+						"episode_number": 10,
+						"name": "Old Money",
+						"air_date": "2007-04-07",
+						"runtime": null
+					},
+					{
+						"id": 369624,
+						"episode_number": 11,
+						"name": "The Late Manny Rivera",
+						"air_date": "2007-04-21",
+						"runtime": null
+					},
+					{
+						"id": 369625,
+						"episode_number": 12,
+						"name": "Party Monsters",
+						"air_date": "2007-04-21",
+						"runtime": null
+					},
+					{
+						"id": 369626,
+						"episode_number": 13,
+						"name": "The Mustache Kid",
+						"air_date": "2007-05-05",
+						"runtime": null
+					},
+					{
+						"id": 369627,
+						"episode_number": 14,
+						"name": "Puma Licito",
+						"air_date": "2007-05-05",
+						"runtime": null
+					},
+					{
+						"id": 369628,
+						"episode_number": 15,
+						"name": "Miracle City Worker",
+						"air_date": "2007-05-12",
+						"runtime": null
+					},
+					{
+						"id": 369629,
+						"episode_number": 16,
+						"name": "Dia de los Malos",
+						"air_date": "2007-05-12",
+						"runtime": null
+					},
+					{
+						"id": 369630,
+						"episode_number": 17,
+						"name": "Yellow Pantera",
+						"air_date": "2007-06-16",
+						"runtime": null
+					},
+					{
+						"id": 369631,
+						"episode_number": 18,
+						"name": "Rising Son",
+						"air_date": "2007-06-16",
+						"runtime": null
+					},
+					{
+						"id": 3203480,
+						"episode_number": 19,
+						"name": "The Curse of the Albino Burrito",
+						"air_date": "2007-09-21",
+						"runtime": null
+					},
+					{
+						"id": 3203481,
+						"episode_number": 20,
+						"name": "La Tigresa",
+						"air_date": "2007-09-21",
+						"runtime": null
+					},
+					{
+						"id": 3203483,
+						"episode_number": 21,
+						"name": "Ballad of Frida Suarez",
+						"air_date": "2007-09-28",
+						"runtime": null
+					},
+					{
+						"id": 3203484,
+						"episode_number": 22,
+						"name": "Fool Speed Ahead",
+						"air_date": "2007-09-28",
+						"runtime": null
+					},
+					{
+						"id": 3203485,
+						"episode_number": 23,
+						"name": "Miracle City Undercover",
+						"air_date": "2007-10-05",
+						"runtime": null
+					},
+					{
+						"id": 3203486,
+						"episode_number": 24,
+						"name": "Bride of Puma Loco",
+						"air_date": "2007-10-05",
+						"runtime": null
+					},
+					{
+						"id": 3203487,
+						"episode_number": 25,
+						"name": "Eye Caramba",
+						"air_date": "2007-10-12",
+						"runtime": null
+					},
+					{
+						"id": 3203488,
+						"episode_number": 26,
+						"name": "Clash of the Titan",
+						"air_date": "2007-10-12",
+						"runtime": null
+					},
+					{
+						"id": 3203489,
+						"episode_number": 27,
+						"name": "The Grave Escape",
+						"air_date": "2007-10-19",
+						"runtime": null
+					},
+					{
+						"id": 3203490,
+						"episode_number": 28,
+						"name": "Burrito's Little Helper",
+						"air_date": "2007-11-02",
+						"runtime": null
+					},
+					{
+						"id": 3203491,
+						"episode_number": 29,
+						"name": "Crouching Tigre, Hidden Dragon",
+						"air_date": "2007-11-02",
+						"runtime": null
+					},
+					{
+						"id": 3203492,
+						"episode_number": 30,
+						"name": "The Cactus Kid",
+						"air_date": "2007-11-09",
+						"runtime": null
+					},
+					{
+						"id": 3203493,
+						"episode_number": 31,
+						"name": "A Mother's Glove",
+						"air_date": "2007-11-09",
+						"runtime": null
+					},
+					{
+						"id": 3203494,
+						"episode_number": 32,
+						"name": "The Good, the Bad, and the Tigre",
+						"air_date": "2008-01-25",
+						"runtime": null
+					},
+					{
+						"id": 3203495,
+						"episode_number": 33,
+						"name": "A Fistful of Nickels",
+						"air_date": "2008-06-16",
+						"runtime": null
+					},
+					{
+						"id": 3203496,
+						"episode_number": 34,
+						"name": "Animales",
+						"air_date": "2008-06-16",
+						"runtime": null
+					},
+					{
+						"id": 3203499,
+						"episode_number": 35,
+						"name": "Tigre + Cuervo Forever",
+						"air_date": "2008-06-17",
+						"runtime": null
+					},
+					{
+						"id": 3203502,
+						"episode_number": 36,
+						"name": "The Thing That Ate Frida's Brain",
+						"air_date": "2008-06-17",
+						"runtime": null
+					},
+					{
+						"id": 3203504,
+						"episode_number": 37,
+						"name": "Stinking Badges",
+						"air_date": "2008-06-18",
+						"runtime": null
+					},
+					{
+						"id": 3203505,
+						"episode_number": 38,
+						"name": "Mech Daddy",
+						"air_date": "2008-06-18",
+						"runtime": null
+					},
+					{
+						"id": 3203506,
+						"episode_number": 39,
+						"name": "The Return of Plata Peligrosa",
+						"air_date": "2008-06-19",
+						"runtime": null
+					},
+					{
+						"id": 3203507,
+						"episode_number": 40,
+						"name": "Chupacabros!",
+						"air_date": "2008-06-19",
+						"runtime": null
+					},
+					{
+						"id": 3203508,
+						"episode_number": 41,
+						"name": "Love and War",
+						"air_date": "2008-06-20",
+						"runtime": null
+					},
+					{
+						"id": 3203509,
+						"episode_number": 42,
+						"name": "Wrong and Dance",
+						"air_date": "2008-06-20",
+						"runtime": null
+					},
+					{
+						"id": 3203510,
+						"episode_number": 43,
+						"name": "Oso Solo Mio",
+						"air_date": "2008-08-07",
+						"runtime": null
+					},
+					{
+						"id": 3203511,
+						"episode_number": 44,
+						"name": "Silver Wolf",
+						"air_date": "2008-08-07",
+						"runtime": null
+					},
+					{
+						"id": 3203512,
+						"episode_number": 45,
+						"name": "The Cuervo Project",
+						"air_date": "2008-08-08",
+						"runtime": null
+					},
+					{
+						"id": 3203513,
+						"episode_number": 46,
+						"name": "The Golden Eagle Twins",
+						"air_date": "2008-08-08",
+						"runtime": null
+					},
+					{
+						"id": 3203514,
+						"episode_number": 47,
+						"name": "Dia de los Padres",
+						"air_date": "2008-09-13",
+						"runtime": null
+					},
+					{
+						"id": 3203515,
+						"episode_number": 48,
+						"name": "Mustache Love",
+						"air_date": "2008-09-13",
+						"runtime": null
+					},
+					{
+						"id": 3203516,
+						"episode_number": 49,
+						"name": "Back to Escuela",
+						"air_date": "2008-09-13",
+						"runtime": null
+					},
+					{
+						"id": 3203517,
+						"episode_number": 50,
+						"name": "No Boots, No Belt, No Brero",
+						"air_date": "2008-09-13",
+						"runtime": null
+					}
+				]
+			}
+		},
+		"searchTv": {
+			"El Tigre - The Adventures Of Manny Rivera": {
+				"results": [
+					{
+						"id": 6046,
+						"name": "El Tigre: The Adventures of Manny Rivera",
+						"original_name": "El Tigre: The Adventures of Manny Rivera",
+						"first_air_date": "2007-03-03"
+					}
+				]
+			}
+		},
+		"find": {}
+	},
+	"placed": [
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E01 - Sole of a Hero-Night of the Living Guacamole.mkv",
+			"S1E1"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E02 - Enter the Cuervo-A Fistful of Collars.mkv",
+			"S1E3-4"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E05 - The Mother of all Tigres-Old Money.mkv",
+			"S1E9-10"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E06 - The Late Manny Rivera-Party Monsters.mkv",
+			"S1E11-12"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E08 - Miracle City Worker-Dia de los Malos.mkv",
+			"S1E15-16"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E11 - The Ballad of Frida Suarez Fool Speed Ahead.mkv",
+			"S1E21-22"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E12 - Miracle City Undercover The Bride of Puma Loco.mkv",
+			"S1E23-24"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E13 - Eye Caramba-Clash of the Titan.mkv",
+			"S1E25-26"
+		],
+		["El Tigre - The Adventures of Manny Rivera S01E14 - The Grave Escape.mkv", "S1E27"],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E16 - Cactus Kid Mothers Glove.mkv",
+			"S1E30-31"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E17 - The Good, the Bad and the Tigre.mkv",
+			"S1E32"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E18 - A Fistful of Nickels-Animales.mkv",
+			"S1E33-34"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E19 - Tigre+Cuervo Forever-The Thing that Ate Frida's Brain.mkv",
+			"S1E35-36"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E20 - Stinking Badges-Mech Daddy.mkv",
+			"S1E37-38"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E21 - The Return of Plata Peligrosa-Chupacabros.mkv",
+			"S1E39-40"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E22 - Wrong and Dance-Love and War.mkv",
+			"S1E41-42"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E24 - The Cuervo Project-The Golden Eagle Twins.mkv",
+			"S1E45-46"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E03 - Fool's Goal-El Tigre, El Jefe.mkv",
+			"S1E5-6"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E04 - Zebra Donkey-Adios, Amigos.mkv",
+			"S1E7-8"
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E07 - The Moustache Kid-Puma Licito.mkv",
+			null
+		],
+		["El Tigre - The Adventures of Manny Rivera S01E09 - Yellow Pantera-Rising Sun.mkv", null],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E10 - Curse of the Albino Burrito-La Tigressa.mkv",
+			null
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E15 - Burrito's Little Helper Crouching Tigre, Hidden Dragon.mkv",
+			"S1E28-29"
+		],
+		["El Tigre - The Adventures of Manny Rivera S01E23 - Oso Sole Mio-Silverwolf.mkv", null],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E25 - Dia De Los Padres-Moustache Love.mkv",
+			null
+		],
+		[
+			"El Tigre - The Adventures of Manny Rivera S01E26 - Back To Escuela-No Belt, No Boots, No 'Brero.mkv",
+			null
+		]
+	],
+	"request": {
+		"name": "El Tigre - The Adventures Of Manny Rivera (2007 - 2008) COMPLETE HEVC 1080p AI Upscale.x265,aac.djd",
+		"hash": null,
+		"imdbId": null,
+		"files": [
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E01 - Sole of a Hero-Night of the Living Guacamole.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E02 - Enter the Cuervo-A Fistful of Collars.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E05 - The Mother of all Tigres-Old Money.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E06 - The Late Manny Rivera-Party Monsters.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E08 - Miracle City Worker-Dia de los Malos.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E11 - The Ballad of Frida Suarez Fool Speed Ahead.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E12 - Miracle City Undercover The Bride of Puma Loco.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E13 - Eye Caramba-Clash of the Titan.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E14 - The Grave Escape.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E16 - Cactus Kid Mothers Glove.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E17 - The Good, the Bad and the Tigre.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E18 - A Fistful of Nickels-Animales.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E19 - Tigre+Cuervo Forever-The Thing that Ate Frida's Brain.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E20 - Stinking Badges-Mech Daddy.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E21 - The Return of Plata Peligrosa-Chupacabros.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E22 - Wrong and Dance-Love and War.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E24 - The Cuervo Project-The Golden Eagle Twins.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E03 - Fool's Goal-El Tigre, El Jefe.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E04 - Zebra Donkey-Adios, Amigos.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E07 - The Moustache Kid-Puma Licito.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E09 - Yellow Pantera-Rising Sun.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E10 - Curse of the Albino Burrito-La Tigressa.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E15 - Burrito's Little Helper Crouching Tigre, Hidden Dragon.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E23 - Oso Sole Mio-Silverwolf.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E25 - Dia De Los Padres-Moustache Love.mkv",
+				"folder": ""
+			},
+			{
+				"path": "El Tigre - The Adventures of Manny Rivera S01E26 - Back To Escuela-No Belt, No Boots, No 'Brero.mkv",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "El Tigre - The Adventures Of Manny Rivera (2007 - 2008) COMPLETE HEVC 1080p AI Upscale.x265,aac.djd as zurg on fun asks it on 2026-12-04 (the release's name, its 26 videos, no IMDb id; hash left out); TMDB's search for its name, show 6046 and its season 1, from TMDB's own API the same day, cut to the fields placement reads. Live DMM left 9 of the 26 files unplaced. `placed` is each file's TMDB season and episodes"
+}

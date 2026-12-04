@@ -61,6 +61,7 @@ import seasonZeroSpecials from '@/test/fixtures/placement/season-zero-specials.j
 import secondChanceTvdb from '@/test/fixtures/placement/second-chance-tvdb-name.json';
 import segmentAbbreviations from '@/test/fixtures/placement/segment-abbreviations.json';
 import segmentLetters from '@/test/fixtures/placement/segment-letters.json';
+import segmentMarks from '@/test/fixtures/placement/segment-marks-in-titles.json';
 import segmentTitles from '@/test/fixtures/placement/segment-titles.json';
 import segmentsDaysApart from '@/test/fixtures/placement/segments-days-apart.json';
 import serialPack from '@/test/fixtures/placement/serial-in-show-pack.json';
@@ -501,6 +502,36 @@ describe("a half-hour's segments TMDB dates apart (Gumball S01 on fun, 2026-12-0
 					: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
 			])
 		).toEqual(segmentsDaysApart.placed);
+	});
+});
+
+describe('segment titles holding marks of their own (El Tigre on zurg on fun, 2026-12-04)', () => {
+	const placed = async () => {
+		const { releases } = await place(
+			[segmentMarks.request as PlaceRequest],
+			Infinity,
+			recordedSources(segmentMarks.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', tmdbId: 6046 });
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+		]);
+		expect(at).toEqual(segmentMarks.placed);
+		return (part: string) => at.find(([path]) => path!.includes(part))![1];
+	};
+
+	it('reads a comma inside a title as part of it', async () => {
+		const at = await placed();
+		// TMDB's S1E5 "Fool's Goal" and S1E6 "El Tigre, El Jefe": unplaced before, the comma
+		// parting `Fool's Goal-El Tigre` from `El Jefe`, neither a title
+		expect(at("Fool's Goal-El Tigre, El Jefe")).toBe('S1E5-6');
+		// S1E7 "Zebra Donkey" and S1E8 "Adios Amigos"
+		expect(at('Zebra Donkey-Adios, Amigos')).toBe('S1E7-8');
+		// S1E28 "Burrito's Little Helper" and S1E29 "Crouching Tigre, Hidden Dragon"
+		expect(at("Burrito's Little Helper Crouching Tigre, Hidden Dragon")).toBe('S1E28-29');
 	});
 });
 

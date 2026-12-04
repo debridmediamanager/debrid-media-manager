@@ -1615,9 +1615,12 @@ async function bySegments(
 		const part = titleText(raw)?.whole;
 		if (part) parts.push(part);
 	}
-	if (parts.length === 1) {
-		parts = glued(rest, candidates) ?? parts;
-		whole = parts.join(' ');
+	// or, where no mark parts a title of one episode, as one run of words: a mark can be a title's own,
+	// as the comma in El Tigre's `Fool's Goal-El Tigre, El Jefe` ("Fool's Goal", "El Tigre, El Jefe")
+	const named = parts.some((part) => titled({ whole: part, first: part }, candidates, [0, 2]));
+	if (parts.length === 1 || !named) {
+		const run = glued(rest, candidates);
+		if (run) [parts, whole] = [run, run.join(' ')];
 	}
 	if (parts.length < 2 || parts.join(' ') !== whole) return null;
 	// a title TMDB gives one episode is that one's, commas and all: Johnny Bravo's "Welcome Back, Bravo"
