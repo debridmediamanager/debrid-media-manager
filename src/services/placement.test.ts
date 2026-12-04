@@ -76,6 +76,7 @@ import secondChanceTvdb from '@/test/fixtures/placement/second-chance-tvdb-name.
 import segmentAbbreviations from '@/test/fixtures/placement/segment-abbreviations.json';
 import segmentLetters from '@/test/fixtures/placement/segment-letters.json';
 import segmentMarks from '@/test/fixtures/placement/segment-marks-in-titles.json';
+import segmentOfEpisode from '@/test/fixtures/placement/segment-of-tmdb-episode.json';
 import segmentTitles from '@/test/fixtures/placement/segment-titles.json';
 import segmentsDaysApart from '@/test/fixtures/placement/segments-days-apart.json';
 import joinedByAndSpelled from '@/test/fixtures/placement/segments-joined-by-and-spelled.json';
@@ -990,6 +991,57 @@ describe('segment titles joined by "and" or "&" (production\'s placement misses,
 		expect(at('Bubble.Trouble.&.The.Way.of.the.Sponge')).toBeNull();
 		// and `S08E21.Squiditis.&.Demolition.Doofus` onto S8E21, which `S08E08` holds with S8E20
 		expect(at('Squiditis.&.Demolition.Doofus')).toBeNull();
+	});
+});
+
+describe("one segment of an episode TMDB titles by its segments (production's placement misses, 2026-12-04)", () => {
+	const placed = async (name: string, parts = true) => {
+		const c = segmentOfEpisode.cases.find((c) => c.request.name.startsWith(name))!;
+		const { releases } = await place(
+			[{ ...(c.request as PlaceRequest), parts: parts || undefined }],
+			Infinity,
+			recordedSources(segmentOfEpisode.answers)
+		);
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+			f.part ?? null,
+		]);
+		if (parts) expect(at).toEqual(c.placed);
+		return (title: string) => at.find(([path]) => String(path).includes(title))!.slice(1);
+	};
+
+	it("places a file titled as one of an episode's segments as that part of it", async () => {
+		// TMDB's S1E11 "Occupation / Resistance", 88 minutes
+		const terra = await placed('Terra.Nova');
+		expect(terra('S01E11 - Occupation')).toEqual(['S1E11', 1]);
+		expect(terra('S01E12 - Resistance')).toEqual(['S1E11', 2]);
+		// every episode "A / B" (S1E6 "Mr. Flabby Dabby Wabby Jabby / Ice Ice Daddy"), the pack one file
+		// a segment: E12-E20 were unplaced and E2-E11 went by their numbers onto episodes they are not
+		const jelly = await placed('Jellystone');
+		expect(jelly('S01E02.Gorilla.in.Our.Midst')).toEqual(['S1E1', 2]);
+		expect(jelly('S01E11.Mr.Flabby.Dabby.Wabby.Jabby')).toEqual(['S1E6', 1]);
+		expect(jelly('S01E12.Ice.Ice.Daddy')).toEqual(['S1E6', 2]);
+		expect(jelly('S01E20.A.Town.Video.Welcome.to.Jellystone')).toEqual(['S1E10', 2]);
+	});
+
+	it('parts a title at a `;` or a bare `/` only of an episode as long as two', async () => {
+		// S7E22 "And Lots of Security...; Come on Over for Dinner", 86 minutes in a season of 43
+		const housewives = await placed('Desperate Housewives');
+		expect(housewives('S07E23 - Come On Over for Dinner')).toEqual(['S7E22', 2]);
+		expect(housewives('S08E23 - Finishing the Hat')).toEqual(['S8E22', 2]);
+		// S2E2 "Cold Blood, Warm Hearts/The Spider and the Flies" runs 22 minutes like every other: a
+		// `/` that may part two names of one title
+		const crypt = await placed('Tales from the Cryptkeeper');
+		expect(crypt('S02E03 The Spider and the Flies')).toEqual([null, null]);
+	});
+
+	it('places no later part for a caller that does not read parts', async () => {
+		const terra = await placed('Terra.Nova', false);
+		expect(terra('S01E11 - Occupation')).toEqual(['S1E11', null]);
+		expect(terra('S01E12 - Resistance')).toEqual([null, null]);
 	});
 });
 

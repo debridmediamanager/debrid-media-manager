@@ -1,0 +1,3346 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt1641349": null,
+			"tt11198220": null,
+			"tt0410975": null,
+			"tt0122837": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt1641349": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 32754
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt11198220": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 128071
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt0410975": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 693
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt0122837": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 13455
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"32754": {
+				"id": 32754,
+				"name": "Terra Nova",
+				"original_name": "Terra Nova",
+				"external_ids": {
+					"imdb_id": "tt1641349",
+					"tvdb_id": 164091
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 11,
+						"air_date": "2011-09-26"
+					}
+				]
+			},
+			"128071": {
+				"id": 128071,
+				"name": "Jellystone!",
+				"original_name": "Jellystone!",
+				"external_ids": {
+					"imdb_id": "tt11198220",
+					"tvdb_id": 390803
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 11,
+						"air_date": "2021-07-29"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 19,
+						"air_date": "2022-03-17"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 37,
+						"air_date": "2024-02-22"
+					}
+				]
+			},
+			"693": {
+				"id": 693,
+				"name": "Desperate Housewives",
+				"original_name": "Desperate Housewives",
+				"external_ids": {
+					"imdb_id": "tt0410975",
+					"tvdb_id": 73800
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 53,
+						"air_date": null
+					},
+					{
+						"season_number": 1,
+						"episode_count": 23,
+						"air_date": "2004-10-03"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 23,
+						"air_date": "2005-09-25"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 23,
+						"air_date": "2006-09-24"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 17,
+						"air_date": "2007-09-30"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 24,
+						"air_date": "2008-09-28"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 23,
+						"air_date": "2009-09-27"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 22,
+						"air_date": "2010-09-26"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 22,
+						"air_date": "2011-09-25"
+					}
+				]
+			},
+			"13455": {
+				"id": 13455,
+				"name": "Tales from the Cryptkeeper",
+				"original_name": "Tales from the Cryptkeeper",
+				"external_ids": {
+					"imdb_id": "tt0122837",
+					"tvdb_id": 73540
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "1993-09-18"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 13,
+						"air_date": "1994-09-10"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 13,
+						"air_date": "1999-09-09"
+					}
+				]
+			}
+		},
+		"season": {
+			"32754/1": {
+				"episodes": [
+					{
+						"id": 770126,
+						"episode_number": 1,
+						"name": "Genesis",
+						"air_date": "2011-09-26",
+						"runtime": 86
+					},
+					{
+						"id": 770127,
+						"episode_number": 2,
+						"name": "Instinct",
+						"air_date": "2011-10-03",
+						"runtime": 43
+					},
+					{
+						"id": 770128,
+						"episode_number": 3,
+						"name": "What Remains",
+						"air_date": "2011-10-10",
+						"runtime": 43
+					},
+					{
+						"id": 770129,
+						"episode_number": 4,
+						"name": "The Runaway",
+						"air_date": "2011-10-17",
+						"runtime": 44
+					},
+					{
+						"id": 770130,
+						"episode_number": 5,
+						"name": "Bylaw",
+						"air_date": "2011-10-31",
+						"runtime": 44
+					},
+					{
+						"id": 770131,
+						"episode_number": 6,
+						"name": "Nightfall",
+						"air_date": "2011-11-07",
+						"runtime": 44
+					},
+					{
+						"id": 770132,
+						"episode_number": 7,
+						"name": "Proof",
+						"air_date": "2011-11-14",
+						"runtime": 44
+					},
+					{
+						"id": 770133,
+						"episode_number": 8,
+						"name": "Vs.",
+						"air_date": "2011-11-21",
+						"runtime": 42
+					},
+					{
+						"id": 770134,
+						"episode_number": 9,
+						"name": "Now You See Me",
+						"air_date": "2011-11-28",
+						"runtime": 41
+					},
+					{
+						"id": 770135,
+						"episode_number": 10,
+						"name": "Within",
+						"air_date": "2011-12-12",
+						"runtime": 43
+					},
+					{
+						"id": 770136,
+						"episode_number": 11,
+						"name": "Occupation / Resistance",
+						"air_date": "2011-12-19",
+						"runtime": 88
+					}
+				]
+			},
+			"128071/1": {
+				"episodes": [
+					{
+						"id": 3042916,
+						"episode_number": 1,
+						"name": "Yogi's Tummy Troubles / Gorilla in Our Midst",
+						"air_date": "2021-07-29",
+						"runtime": 22
+					},
+					{
+						"id": 3097830,
+						"episode_number": 2,
+						"name": "Boo Boots / My Doggie Dave",
+						"air_date": "2021-07-29",
+						"runtime": 22
+					},
+					{
+						"id": 3097831,
+						"episode_number": 3,
+						"name": "A Coconut to Remember / Grocery Store",
+						"air_date": "2021-07-29",
+						"runtime": 22
+					},
+					{
+						"id": 3097832,
+						"episode_number": 4,
+						"name": "Must Be Jelly / Cats Do Dance",
+						"air_date": "2021-07-29",
+						"runtime": 22
+					},
+					{
+						"id": 3097833,
+						"episode_number": 5,
+						"name": "VIP Baby You Know Me / El Kabong's Kabong is Gone",
+						"air_date": "2021-07-29",
+						"runtime": 22
+					},
+					{
+						"id": 3097834,
+						"episode_number": 6,
+						"name": "Mr. Flabby Dabby Wabby Jabby / Ice Ice Daddy",
+						"air_date": "2021-07-29",
+						"runtime": 22
+					},
+					{
+						"id": 3097835,
+						"episode_number": 7,
+						"name": "DNA, A-OK! / Face of the Town!",
+						"air_date": "2021-07-29",
+						"runtime": 22
+					},
+					{
+						"id": 3097836,
+						"episode_number": 8,
+						"name": "Catanooga Cheese Explosion / Squish or Miss",
+						"air_date": "2021-07-29",
+						"runtime": 22
+					},
+					{
+						"id": 3097837,
+						"episode_number": 9,
+						"name": "Gotta Kiss Them All / Jelly Wrestle Rumble!",
+						"air_date": "2021-07-29",
+						"runtime": 22
+					},
+					{
+						"id": 3097838,
+						"episode_number": 10,
+						"name": "A Fish Sticky Situation / A Town Video: Welcome to Jellystone",
+						"air_date": "2021-07-29",
+						"runtime": 22
+					},
+					{
+						"id": 3299910,
+						"episode_number": 11,
+						"name": "Spell Book",
+						"air_date": "2021-10-21",
+						"runtime": 12
+					}
+				]
+			},
+			"128071/2": {
+				"episodes": [
+					{
+						"id": 3521889,
+						"episode_number": 1,
+						"name": "Lady Danjjer: Is It Wrong to Long for Kabong?",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601662,
+						"episode_number": 2,
+						"name": "Baby Shenanigans",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601663,
+						"episode_number": 3,
+						"name": "Bleep",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601664,
+						"episode_number": 4,
+						"name": "Yogi's Midlife Crisis",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601665,
+						"episode_number": 5,
+						"name": "Jellystone Moon Platoon",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601666,
+						"episode_number": 6,
+						"name": "The Sea Monster of Jellystone Cove",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601667,
+						"episode_number": 7,
+						"name": "Business",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601668,
+						"episode_number": 8,
+						"name": "Pants",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601669,
+						"episode_number": 9,
+						"name": "Uh Oh! It's a Burglar!",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601670,
+						"episode_number": 10,
+						"name": "It's a Mad Mad Mad Rat Race",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601671,
+						"episode_number": 11,
+						"name": "The Brave Little Daddy",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601672,
+						"episode_number": 12,
+						"name": "The Big Stink",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601673,
+						"episode_number": 13,
+						"name": "Boo-Boo and Benny: Little Buddy Trouble",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601674,
+						"episode_number": 14,
+						"name": "The Box Thief",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601675,
+						"episode_number": 15,
+						"name": "Jailcation",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601676,
+						"episode_number": 16,
+						"name": "Balloon Kids",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601677,
+						"episode_number": 17,
+						"name": "Augie's Baby",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601678,
+						"episode_number": 18,
+						"name": "Heroes and Capes",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					},
+					{
+						"id": 3601679,
+						"episode_number": 19,
+						"name": "Sweet Dreams",
+						"air_date": "2022-03-17",
+						"runtime": 11
+					}
+				]
+			},
+			"128071/3": {
+				"episodes": [
+					{
+						"id": 5096919,
+						"episode_number": 1,
+						"name": "Meet the Jetsons",
+						"air_date": "2024-02-22",
+						"runtime": 22
+					},
+					{
+						"id": 5161930,
+						"episode_number": 2,
+						"name": "Disco Fever",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161931,
+						"episode_number": 3,
+						"name": "Cindy vs Noodle Arms",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161934,
+						"episode_number": 4,
+						"name": "Hot Guys, Cold Turkey",
+						"air_date": "2024-02-22",
+						"runtime": null
+					},
+					{
+						"id": 5161937,
+						"episode_number": 5,
+						"name": "Lotions 11",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161941,
+						"episode_number": 6,
+						"name": "The LAFF Games",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161944,
+						"episode_number": 7,
+						"name": "Frankenhooky",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161946,
+						"episode_number": 8,
+						"name": "Girl, You My Friend!",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161948,
+						"episode_number": 9,
+						"name": "Jellystone Noir",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161951,
+						"episode_number": 10,
+						"name": "Vote Raspberry",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161957,
+						"episode_number": 11,
+						"name": "Collection Protection",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161959,
+						"episode_number": 12,
+						"name": "Mummy Knows Best",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161962,
+						"episode_number": 13,
+						"name": "Augie-mented Reality",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161964,
+						"episode_number": 14,
+						"name": "Space Con",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161966,
+						"episode_number": 15,
+						"name": "Sha-zogi",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161968,
+						"episode_number": 16,
+						"name": "Li'l Honk Honks",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5161969,
+						"episode_number": 17,
+						"name": "Epic Rager",
+						"air_date": "2024-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 5996113,
+						"episode_number": 18,
+						"name": "Snowdodio",
+						"air_date": "2025-03-06",
+						"runtime": 22
+					},
+					{
+						"id": 6027612,
+						"episode_number": 19,
+						"name": "Crisis on Infinite Mirths",
+						"air_date": "2025-03-06",
+						"runtime": 22
+					},
+					{
+						"id": 6027614,
+						"episode_number": 20,
+						"name": "Heavens to Murgatroyd",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027616,
+						"episode_number": 21,
+						"name": "Spy Thriller",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027618,
+						"episode_number": 22,
+						"name": "Chair Me Matey",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027619,
+						"episode_number": 23,
+						"name": "Choir Choir Pants on Fire",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027621,
+						"episode_number": 24,
+						"name": "Better Off Fred",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027622,
+						"episode_number": 25,
+						"name": "The Mountain Jumpers",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027623,
+						"episode_number": 26,
+						"name": "JELLYSTONE! THE BOARDGAME!",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027624,
+						"episode_number": 27,
+						"name": "The Floodgates of Love",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027625,
+						"episode_number": 28,
+						"name": "Jelly Robo Battle Royale",
+						"air_date": "2025-03-06",
+						"runtime": null
+					},
+					{
+						"id": 6027627,
+						"episode_number": 29,
+						"name": "Third Wheelie",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027629,
+						"episode_number": 30,
+						"name": "The Jellystone Crumpler",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027630,
+						"episode_number": 31,
+						"name": "Turn Your Head and Trough",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027632,
+						"episode_number": 32,
+						"name": "Kabong Along With Me",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027633,
+						"episode_number": 33,
+						"name": "Thundarr the Barber-barian",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027635,
+						"episode_number": 34,
+						"name": "Yogi Juice",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027637,
+						"episode_number": 35,
+						"name": "Dr. Kabong, Professional Therapist",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027639,
+						"episode_number": 36,
+						"name": "Theme Work Makes the Dream Work",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 6027640,
+						"episode_number": 37,
+						"name": "Marinara Madness",
+						"air_date": "2025-03-06",
+						"runtime": 12
+					}
+				]
+			},
+			"693/0": {
+				"episodes": [
+					{
+						"id": 163994,
+						"episode_number": 1,
+						"name": "Unaired Pilot",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 4892303,
+						"episode_number": 2,
+						"name": "Oprah Winfrey is the New Neighbor",
+						"air_date": "2005-02-03",
+						"runtime": null
+					},
+					{
+						"id": 162918,
+						"episode_number": 3,
+						"name": "Sorting Out the Dirty Laundry",
+						"air_date": "2005-04-24",
+						"runtime": 60
+					},
+					{
+						"id": 163995,
+						"episode_number": 4,
+						"name": "All the Juicy Details",
+						"air_date": "2005-09-04",
+						"runtime": 60
+					},
+					{
+						"id": 163996,
+						"episode_number": 5,
+						"name": "The More You Know, the Juicier it Gets",
+						"air_date": "2006-04-23",
+						"runtime": 60
+					},
+					{
+						"id": 163997,
+						"episode_number": 6,
+						"name": "Time to Come Clean",
+						"air_date": "2006-09-03",
+						"runtime": 60
+					},
+					{
+						"id": 163998,
+						"episode_number": 7,
+						"name": "The Juiciest Bites",
+						"air_date": "2007-04-01",
+						"runtime": 60
+					},
+					{
+						"id": 162920,
+						"episode_number": 8,
+						"name": "Secrets & Lies",
+						"air_date": "2007-09-23",
+						"runtime": 60
+					},
+					{
+						"id": 4892294,
+						"episode_number": 9,
+						"name": "Another Desperate Housewife (1)",
+						"air_date": "2009-10-01",
+						"runtime": 1
+					},
+					{
+						"id": 4892295,
+						"episode_number": 10,
+						"name": "Another Desperate Housewife (2)",
+						"air_date": "2009-10-08",
+						"runtime": 1
+					},
+					{
+						"id": 4892296,
+						"episode_number": 11,
+						"name": "Another Desperate Housewife (3)",
+						"air_date": "2009-10-12",
+						"runtime": 1
+					},
+					{
+						"id": 4892297,
+						"episode_number": 12,
+						"name": "Another Desperate Housewife (4)",
+						"air_date": "2009-10-20",
+						"runtime": 1
+					},
+					{
+						"id": 4892298,
+						"episode_number": 13,
+						"name": "Another Desperate Housewife (5)",
+						"air_date": "2009-10-26",
+						"runtime": 1
+					},
+					{
+						"id": 4892300,
+						"episode_number": 14,
+						"name": "Another Desperate Housewife (6)",
+						"air_date": "2009-11-03",
+						"runtime": 1
+					},
+					{
+						"id": 4892301,
+						"episode_number": 15,
+						"name": "Another Desperate Housewife (7)",
+						"air_date": "2009-11-09",
+						"runtime": 1
+					},
+					{
+						"id": 4892302,
+						"episode_number": 16,
+						"name": "Another Desperate Housewife (8)",
+						"air_date": "2009-11-16",
+						"runtime": 1
+					},
+					{
+						"id": 7372516,
+						"episode_number": 17,
+						"name": "A Stroll Down Wisteria Lane with Creator Marc Cherry",
+						"air_date": "2005-09-20",
+						"runtime": 8
+					},
+					{
+						"id": 7372522,
+						"episode_number": 18,
+						"name": "Behind the Scenes with The View's Meredith Vieira",
+						"air_date": "2005-09-20",
+						"runtime": 12
+					},
+					{
+						"id": 7372524,
+						"episode_number": 19,
+						"name": "Dressing Wisteria Lane",
+						"air_date": "2005-09-20",
+						"runtime": 13
+					},
+					{
+						"id": 7372527,
+						"episode_number": 20,
+						"name": "Season 1 Deleted Scenes",
+						"air_date": "2005-09-20",
+						"runtime": 32
+					},
+					{
+						"id": 7372528,
+						"episode_number": 21,
+						"name": "Season 1 Gag Reel",
+						"air_date": "2005-09-20",
+						"runtime": 5
+					},
+					{
+						"id": 7372530,
+						"episode_number": 22,
+						"name": "Secrets of Wisteria Lane",
+						"air_date": "2005-09-20",
+						"runtime": 11
+					},
+					{
+						"id": 7372532,
+						"episode_number": 23,
+						"name": "Marc & Mom",
+						"air_date": "2006-08-29",
+						"runtime": 9
+					},
+					{
+						"id": 7372534,
+						"episode_number": 24,
+						"name": "Directing Desperate Housewives",
+						"air_date": "2006-08-29",
+						"runtime": 17
+					},
+					{
+						"id": 7372536,
+						"episode_number": 25,
+						"name": "Desperate Role Models",
+						"air_date": "2006-08-29",
+						"runtime": 8
+					},
+					{
+						"id": 7372538,
+						"episode_number": 26,
+						"name": "Fashion and Couture",
+						"air_date": "2006-08-29",
+						"runtime": 11
+					},
+					{
+						"id": 7372540,
+						"episode_number": 27,
+						"name": "Juicy Bites",
+						"air_date": "2006-08-29",
+						"runtime": 3
+					},
+					{
+						"id": 7372542,
+						"episode_number": 28,
+						"name": "Season 2 Deleted Scenes",
+						"air_date": "2006-08-29",
+						"runtime": 42
+					},
+					{
+						"id": 7372543,
+						"episode_number": 29,
+						"name": "Unaired Story Lines",
+						"air_date": "2006-08-29",
+						"runtime": 15
+					},
+					{
+						"id": 7372545,
+						"episode_number": 30,
+						"name": "Season 3 Deleted Scenes",
+						"air_date": "2007-09-04",
+						"runtime": 6
+					},
+					{
+						"id": 7372548,
+						"episode_number": 31,
+						"name": "On Set with Eva",
+						"air_date": "2007-09-04",
+						"runtime": 6
+					},
+					{
+						"id": 7372550,
+						"episode_number": 32,
+						"name": "Here Comes the Bride",
+						"air_date": "2007-09-04",
+						"runtime": 8
+					},
+					{
+						"id": 7372552,
+						"episode_number": 33,
+						"name": "Desperate Moments Reflections on a Season",
+						"air_date": "2007-09-04",
+						"runtime": 8
+					},
+					{
+						"id": 7372554,
+						"episode_number": 34,
+						"name": "Cherry Picked: Creator Mark Cherry Favorite Scenes",
+						"air_date": "2007-09-04",
+						"runtime": 8
+					},
+					{
+						"id": 7372556,
+						"episode_number": 35,
+						"name": "Amas de Casa Deseperadas The Ladies Go Latin",
+						"air_date": "2007-09-04",
+						"runtime": 6
+					},
+					{
+						"id": 7372558,
+						"episode_number": 36,
+						"name": "Season 3 Gag Reel",
+						"air_date": "2007-09-04",
+						"runtime": 3
+					},
+					{
+						"id": 7372560,
+						"episode_number": 37,
+						"name": "Getting Desperate From Beginning to End",
+						"air_date": "2008-09-02",
+						"runtime": 27
+					},
+					{
+						"id": 7372561,
+						"episode_number": 38,
+						"name": "Spare Time Hanging with the Men of Wisteria Lane",
+						"air_date": "2008-09-02",
+						"runtime": 9
+					},
+					{
+						"id": 7372563,
+						"episode_number": 39,
+						"name": "Season 4 Gag Reel",
+						"air_date": "2008-09-02",
+						"runtime": 5
+					},
+					{
+						"id": 7372566,
+						"episode_number": 40,
+						"name": "What More Do? I Need A Very Good Read",
+						"air_date": "2009-09-01",
+						"runtime": 11
+					},
+					{
+						"id": 7372568,
+						"episode_number": 41,
+						"name": "I Know Things Now: Desperate Housewive Celebrates 100",
+						"air_date": "2009-09-01",
+						"runtime": 21
+					},
+					{
+						"id": 7372570,
+						"episode_number": 42,
+						"name": "So Very Teri",
+						"air_date": "2009-09-01",
+						"runtime": 8
+					},
+					{
+						"id": 7372572,
+						"episode_number": 43,
+						"name": "Season 5 Gag Reel",
+						"air_date": "2009-09-01",
+						"runtime": 6
+					},
+					{
+						"id": 7372574,
+						"episode_number": 44,
+						"name": "Miss Piggy Gets Desperate",
+						"air_date": "2010-09-21",
+						"runtime": 11
+					},
+					{
+						"id": 7372576,
+						"episode_number": 45,
+						"name": "Master Class",
+						"air_date": "2010-09-21",
+						"runtime": 13
+					},
+					{
+						"id": 7372578,
+						"episode_number": 46,
+						"name": "Season 6 Gag Reel",
+						"air_date": "2010-09-21",
+						"runtime": 4
+					},
+					{
+						"id": 7372579,
+						"episode_number": 47,
+						"name": "Desperate For Trivia",
+						"air_date": "2011-08-30",
+						"runtime": 5
+					},
+					{
+						"id": 7372581,
+						"episode_number": 48,
+						"name": "Growing Up on Wisteria Lane",
+						"air_date": "2011-08-30",
+						"runtime": 10
+					},
+					{
+						"id": 7372583,
+						"episode_number": 49,
+						"name": "Season 7 Gag Reel",
+						"air_date": "2011-08-30",
+						"runtime": 4
+					},
+					{
+						"id": 7372585,
+						"episode_number": 50,
+						"name": "I Guess This is Goodbye",
+						"air_date": "2012-09-25",
+						"runtime": 18
+					},
+					{
+						"id": 7372587,
+						"episode_number": 51,
+						"name": "Season 8 Gag Reel",
+						"air_date": "2012-09-25",
+						"runtime": 3
+					},
+					{
+						"id": 7372589,
+						"episode_number": 52,
+						"name": "Season 8 Deleted Scenes",
+						"air_date": "2012-09-25",
+						"runtime": 14
+					},
+					{
+						"id": 162943,
+						"episode_number": 53,
+						"name": "Season 8 Premiere Sneak Peek",
+						"air_date": "2012-09-25",
+						"runtime": 2
+					}
+				]
+			},
+			"693/1": {
+				"episodes": [
+					{
+						"id": 38362,
+						"episode_number": 1,
+						"name": "Pilot",
+						"air_date": "2004-10-03",
+						"runtime": 43
+					},
+					{
+						"id": 38363,
+						"episode_number": 2,
+						"name": "Ah, But Underneath",
+						"air_date": "2004-10-10",
+						"runtime": 43
+					},
+					{
+						"id": 38364,
+						"episode_number": 3,
+						"name": "Pretty Little Picture",
+						"air_date": "2004-10-17",
+						"runtime": 43
+					},
+					{
+						"id": 38365,
+						"episode_number": 4,
+						"name": "Who's That Woman?",
+						"air_date": "2004-10-24",
+						"runtime": 43
+					},
+					{
+						"id": 38366,
+						"episode_number": 5,
+						"name": "Come In, Stranger",
+						"air_date": "2004-10-31",
+						"runtime": 43
+					},
+					{
+						"id": 38367,
+						"episode_number": 6,
+						"name": "Running to Stand Still",
+						"air_date": "2004-11-07",
+						"runtime": 43
+					},
+					{
+						"id": 38368,
+						"episode_number": 7,
+						"name": "Anything You Can Do",
+						"air_date": "2004-11-21",
+						"runtime": 43
+					},
+					{
+						"id": 38369,
+						"episode_number": 8,
+						"name": "Guilty",
+						"air_date": "2004-11-28",
+						"runtime": 43
+					},
+					{
+						"id": 38370,
+						"episode_number": 9,
+						"name": "Suspicious Minds",
+						"air_date": "2004-12-12",
+						"runtime": 43
+					},
+					{
+						"id": 38371,
+						"episode_number": 10,
+						"name": "Come Back to Me",
+						"air_date": "2004-12-19",
+						"runtime": 43
+					},
+					{
+						"id": 38372,
+						"episode_number": 11,
+						"name": "Move On",
+						"air_date": "2005-01-09",
+						"runtime": 43
+					},
+					{
+						"id": 38373,
+						"episode_number": 12,
+						"name": "Every Day a Little Death",
+						"air_date": "2005-01-16",
+						"runtime": 43
+					},
+					{
+						"id": 38374,
+						"episode_number": 13,
+						"name": "Your Fault",
+						"air_date": "2005-01-23",
+						"runtime": 43
+					},
+					{
+						"id": 38375,
+						"episode_number": 14,
+						"name": "Love Is in the Air",
+						"air_date": "2005-02-13",
+						"runtime": 43
+					},
+					{
+						"id": 38376,
+						"episode_number": 15,
+						"name": "Impossible",
+						"air_date": "2005-02-20",
+						"runtime": 43
+					},
+					{
+						"id": 38377,
+						"episode_number": 16,
+						"name": "The Ladies Who Lunch",
+						"air_date": "2005-03-27",
+						"runtime": 43
+					},
+					{
+						"id": 38378,
+						"episode_number": 17,
+						"name": "There Won't Be Trumpets",
+						"air_date": "2005-04-03",
+						"runtime": 43
+					},
+					{
+						"id": 38379,
+						"episode_number": 18,
+						"name": "Children Will Listen",
+						"air_date": "2005-04-10",
+						"runtime": 43
+					},
+					{
+						"id": 38380,
+						"episode_number": 19,
+						"name": "Live Alone and Like It",
+						"air_date": "2005-04-17",
+						"runtime": 43
+					},
+					{
+						"id": 38381,
+						"episode_number": 20,
+						"name": "Fear No More",
+						"air_date": "2005-05-01",
+						"runtime": 43
+					},
+					{
+						"id": 38382,
+						"episode_number": 21,
+						"name": "Sunday in the Park with George",
+						"air_date": "2005-05-08",
+						"runtime": 43
+					},
+					{
+						"id": 38383,
+						"episode_number": 22,
+						"name": "Goodbye for Now",
+						"air_date": "2005-05-15",
+						"runtime": 43
+					},
+					{
+						"id": 38384,
+						"episode_number": 23,
+						"name": "One Wonderful Day",
+						"air_date": "2005-05-22",
+						"runtime": 43
+					}
+				]
+			},
+			"693/2": {
+				"episodes": [
+					{
+						"id": 38385,
+						"episode_number": 1,
+						"name": "Next",
+						"air_date": "2005-09-25",
+						"runtime": 44
+					},
+					{
+						"id": 38386,
+						"episode_number": 2,
+						"name": "You Could Drive a Person Crazy",
+						"air_date": "2005-10-02",
+						"runtime": 43
+					},
+					{
+						"id": 38387,
+						"episode_number": 3,
+						"name": "You'll Never Get Away from Me",
+						"air_date": "2005-10-09",
+						"runtime": 43
+					},
+					{
+						"id": 38388,
+						"episode_number": 4,
+						"name": "My Heart Belongs to Daddy",
+						"air_date": "2005-10-16",
+						"runtime": 43
+					},
+					{
+						"id": 38389,
+						"episode_number": 5,
+						"name": "They Asked Me Why I Believe in You",
+						"air_date": "2005-10-23",
+						"runtime": 43
+					},
+					{
+						"id": 38390,
+						"episode_number": 6,
+						"name": "I Wish I Could Forget You",
+						"air_date": "2005-11-06",
+						"runtime": 43
+					},
+					{
+						"id": 38391,
+						"episode_number": 7,
+						"name": "Color and Light",
+						"air_date": "2005-11-13",
+						"runtime": 42
+					},
+					{
+						"id": 38392,
+						"episode_number": 8,
+						"name": "The Sun Won't Set",
+						"air_date": "2005-11-20",
+						"runtime": 43
+					},
+					{
+						"id": 38393,
+						"episode_number": 9,
+						"name": "That's Good, That's Bad",
+						"air_date": "2005-11-27",
+						"runtime": 44
+					},
+					{
+						"id": 38394,
+						"episode_number": 10,
+						"name": "Coming Home",
+						"air_date": "2005-12-04",
+						"runtime": 44
+					},
+					{
+						"id": 38395,
+						"episode_number": 11,
+						"name": "One More Kiss",
+						"air_date": "2006-01-08",
+						"runtime": 43
+					},
+					{
+						"id": 38396,
+						"episode_number": 12,
+						"name": "We're Gonna Be All Right",
+						"air_date": "2006-01-15",
+						"runtime": 44
+					},
+					{
+						"id": 38397,
+						"episode_number": 13,
+						"name": "There's Something About a War",
+						"air_date": "2006-01-22",
+						"runtime": 43
+					},
+					{
+						"id": 38398,
+						"episode_number": 14,
+						"name": "Silly People",
+						"air_date": "2006-02-12",
+						"runtime": 43
+					},
+					{
+						"id": 38399,
+						"episode_number": 15,
+						"name": "Thank You So Much",
+						"air_date": "2006-02-19",
+						"runtime": 44
+					},
+					{
+						"id": 38400,
+						"episode_number": 16,
+						"name": "There Is No Other Way",
+						"air_date": "2006-03-12",
+						"runtime": 43
+					},
+					{
+						"id": 38401,
+						"episode_number": 17,
+						"name": "Could I Leave You?",
+						"air_date": "2006-03-26",
+						"runtime": 44
+					},
+					{
+						"id": 38402,
+						"episode_number": 18,
+						"name": "Everybody Says Don't",
+						"air_date": "2006-04-02",
+						"runtime": 43
+					},
+					{
+						"id": 38403,
+						"episode_number": 19,
+						"name": "Don't Look at Me",
+						"air_date": "2006-04-16",
+						"runtime": 43
+					},
+					{
+						"id": 38404,
+						"episode_number": 20,
+						"name": "It Wasn't Meant to Happen",
+						"air_date": "2006-04-30",
+						"runtime": 44
+					},
+					{
+						"id": 38406,
+						"episode_number": 21,
+						"name": "I Know Things Now",
+						"air_date": "2006-05-07",
+						"runtime": 44
+					},
+					{
+						"id": 38405,
+						"episode_number": 22,
+						"name": "No One Is Alone",
+						"air_date": "2006-05-14",
+						"runtime": 44
+					},
+					{
+						"id": 38407,
+						"episode_number": 23,
+						"name": "Remember",
+						"air_date": "2006-05-21",
+						"runtime": 88
+					}
+				]
+			},
+			"693/3": {
+				"episodes": [
+					{
+						"id": 38409,
+						"episode_number": 1,
+						"name": "Listen to the Rain on the Roof",
+						"air_date": "2006-09-24",
+						"runtime": 43
+					},
+					{
+						"id": 38410,
+						"episode_number": 2,
+						"name": "It Takes Two",
+						"air_date": "2006-10-01",
+						"runtime": 43
+					},
+					{
+						"id": 38411,
+						"episode_number": 3,
+						"name": "A Weekend in the Country",
+						"air_date": "2006-10-08",
+						"runtime": 43
+					},
+					{
+						"id": 38412,
+						"episode_number": 4,
+						"name": "Like It Was",
+						"air_date": "2006-10-15",
+						"runtime": 43
+					},
+					{
+						"id": 38413,
+						"episode_number": 5,
+						"name": "Nice She Ain't",
+						"air_date": "2006-10-22",
+						"runtime": 43
+					},
+					{
+						"id": 38414,
+						"episode_number": 6,
+						"name": "Sweetheart, I Have to Confess",
+						"air_date": "2006-10-29",
+						"runtime": 43
+					},
+					{
+						"id": 38415,
+						"episode_number": 7,
+						"name": "Bang",
+						"air_date": "2006-11-05",
+						"runtime": 43
+					},
+					{
+						"id": 38416,
+						"episode_number": 8,
+						"name": "Children and Art",
+						"air_date": "2006-11-12",
+						"runtime": 43
+					},
+					{
+						"id": 38417,
+						"episode_number": 9,
+						"name": "Beautiful Girls",
+						"air_date": "2006-11-19",
+						"runtime": 43
+					},
+					{
+						"id": 38418,
+						"episode_number": 10,
+						"name": "The Miracle Song",
+						"air_date": "2006-11-26",
+						"runtime": 43
+					},
+					{
+						"id": 38419,
+						"episode_number": 11,
+						"name": "No Fits, No Fights, No Feuds",
+						"air_date": "2007-01-07",
+						"runtime": 43
+					},
+					{
+						"id": 38420,
+						"episode_number": 12,
+						"name": "Not While I'm Around",
+						"air_date": "2007-01-14",
+						"runtime": 43
+					},
+					{
+						"id": 38421,
+						"episode_number": 13,
+						"name": "Come Play Wiz Me",
+						"air_date": "2007-01-21",
+						"runtime": 43
+					},
+					{
+						"id": 162947,
+						"episode_number": 14,
+						"name": "I Remember That",
+						"air_date": "2007-02-11",
+						"runtime": 43
+					},
+					{
+						"id": 162952,
+						"episode_number": 15,
+						"name": "The Little Things You Do Together",
+						"air_date": "2007-02-18",
+						"runtime": 45
+					},
+					{
+						"id": 162953,
+						"episode_number": 16,
+						"name": "My Husband, the Pig",
+						"air_date": "2007-03-04",
+						"runtime": 43
+					},
+					{
+						"id": 163583,
+						"episode_number": 17,
+						"name": "Dress Big",
+						"air_date": "2007-04-08",
+						"runtime": 43
+					},
+					{
+						"id": 955385,
+						"episode_number": 18,
+						"name": "Liaisons",
+						"air_date": "2007-04-15",
+						"runtime": 43
+					},
+					{
+						"id": 163599,
+						"episode_number": 19,
+						"name": "God, That's Good",
+						"air_date": "2007-04-22",
+						"runtime": 43
+					},
+					{
+						"id": 163612,
+						"episode_number": 20,
+						"name": "Gossip",
+						"air_date": "2007-04-29",
+						"runtime": 43
+					},
+					{
+						"id": 163611,
+						"episode_number": 21,
+						"name": "Into the Woods",
+						"air_date": "2007-05-06",
+						"runtime": 43
+					},
+					{
+						"id": 163616,
+						"episode_number": 22,
+						"name": "What Would We Do Without You?",
+						"air_date": "2007-05-13",
+						"runtime": 43
+					},
+					{
+						"id": 163622,
+						"episode_number": 23,
+						"name": "Getting Married Today",
+						"air_date": "2007-05-20",
+						"runtime": 43
+					}
+				]
+			},
+			"693/4": {
+				"episodes": [
+					{
+						"id": 163623,
+						"episode_number": 1,
+						"name": "Now You Know",
+						"air_date": "2007-09-30",
+						"runtime": 43
+					},
+					{
+						"id": 163624,
+						"episode_number": 2,
+						"name": "Smiles of a Summer Night",
+						"air_date": "2007-10-07",
+						"runtime": 43
+					},
+					{
+						"id": 163625,
+						"episode_number": 3,
+						"name": "The Game",
+						"air_date": "2007-10-14",
+						"runtime": 43
+					},
+					{
+						"id": 163628,
+						"episode_number": 4,
+						"name": "If There's Anything I Can't Stand",
+						"air_date": "2007-10-21",
+						"runtime": 43
+					},
+					{
+						"id": 163627,
+						"episode_number": 5,
+						"name": "Art Isn't Easy",
+						"air_date": "2007-10-28",
+						"runtime": 42
+					},
+					{
+						"id": 163629,
+						"episode_number": 6,
+						"name": "Now I Know, Don't Be Scared",
+						"air_date": "2007-11-04",
+						"runtime": 43
+					},
+					{
+						"id": 163630,
+						"episode_number": 7,
+						"name": "You Can't Judge a Book by Its Cover",
+						"air_date": "2007-11-11",
+						"runtime": 43
+					},
+					{
+						"id": 163631,
+						"episode_number": 8,
+						"name": "Distant Past",
+						"air_date": "2007-11-25",
+						"runtime": 43
+					},
+					{
+						"id": 163632,
+						"episode_number": 9,
+						"name": "Something's Coming",
+						"air_date": "2007-12-02",
+						"runtime": 43
+					},
+					{
+						"id": 163633,
+						"episode_number": 10,
+						"name": "Welcome to Kanagawa",
+						"air_date": "2008-01-06",
+						"runtime": 43
+					},
+					{
+						"id": 163634,
+						"episode_number": 11,
+						"name": "Sunday",
+						"air_date": "2008-04-13",
+						"runtime": 43
+					},
+					{
+						"id": 163626,
+						"episode_number": 12,
+						"name": "In Buddy's Eyes",
+						"air_date": "2008-04-20",
+						"runtime": 43
+					},
+					{
+						"id": 163635,
+						"episode_number": 13,
+						"name": "Hello, Little Girl",
+						"air_date": "2008-04-27",
+						"runtime": 43
+					},
+					{
+						"id": 163689,
+						"episode_number": 14,
+						"name": "Opening Doors",
+						"air_date": "2008-05-04",
+						"runtime": 43
+					},
+					{
+						"id": 163676,
+						"episode_number": 15,
+						"name": "Mother Said",
+						"air_date": "2008-05-11",
+						"runtime": 43
+					},
+					{
+						"id": 162878,
+						"episode_number": 16,
+						"name": "The Gun Song",
+						"air_date": "2008-05-18",
+						"runtime": 43
+					},
+					{
+						"id": 163690,
+						"episode_number": 17,
+						"name": "Free",
+						"air_date": "2008-05-18",
+						"runtime": 44
+					}
+				]
+			},
+			"693/5": {
+				"episodes": [
+					{
+						"id": 163694,
+						"episode_number": 1,
+						"name": "You're Gonna Love Tomorrow",
+						"air_date": "2008-09-28",
+						"runtime": 43
+					},
+					{
+						"id": 163691,
+						"episode_number": 2,
+						"name": "We're So Happy You're So Happy",
+						"air_date": "2008-10-05",
+						"runtime": 43
+					},
+					{
+						"id": 163692,
+						"episode_number": 3,
+						"name": "Kids Ain't Like Everybody Else",
+						"air_date": "2008-10-12",
+						"runtime": 43
+					},
+					{
+						"id": 163693,
+						"episode_number": 4,
+						"name": "Back in Business",
+						"air_date": "2008-10-19",
+						"runtime": 43
+					},
+					{
+						"id": 163697,
+						"episode_number": 5,
+						"name": "Mirror, Mirror",
+						"air_date": "2008-10-26",
+						"runtime": 43
+					},
+					{
+						"id": 163696,
+						"episode_number": 6,
+						"name": "There's Always a Woman",
+						"air_date": "2008-11-02",
+						"runtime": 43
+					},
+					{
+						"id": 163701,
+						"episode_number": 7,
+						"name": "What More Do I Need?",
+						"air_date": "2008-11-09",
+						"runtime": 42
+					},
+					{
+						"id": 163695,
+						"episode_number": 8,
+						"name": "City on Fire",
+						"air_date": "2008-11-16",
+						"runtime": 43
+					},
+					{
+						"id": 163712,
+						"episode_number": 9,
+						"name": "Me and My Town",
+						"air_date": "2008-11-30",
+						"runtime": 42
+					},
+					{
+						"id": 163707,
+						"episode_number": 10,
+						"name": "A Vision's Just a Vision",
+						"air_date": "2008-12-07",
+						"runtime": 43
+					},
+					{
+						"id": 163711,
+						"episode_number": 11,
+						"name": "Home Is the Place",
+						"air_date": "2009-01-04",
+						"runtime": 43
+					},
+					{
+						"id": 162881,
+						"episode_number": 12,
+						"name": "Connect! Connect!",
+						"air_date": "2009-01-11",
+						"runtime": 44
+					},
+					{
+						"id": 163717,
+						"episode_number": 13,
+						"name": "The Best Thing That Ever Could Have Happened",
+						"air_date": "2009-01-18",
+						"runtime": 43
+					},
+					{
+						"id": 163740,
+						"episode_number": 14,
+						"name": "Mama Spent Money When She Had None",
+						"air_date": "2009-02-08",
+						"runtime": 43
+					},
+					{
+						"id": 162891,
+						"episode_number": 15,
+						"name": "In a World Where the Kings are Employers",
+						"air_date": "2009-02-15",
+						"runtime": 43
+					},
+					{
+						"id": 163727,
+						"episode_number": 16,
+						"name": "Crime Doesn't Pay",
+						"air_date": "2009-03-08",
+						"runtime": 43
+					},
+					{
+						"id": 163767,
+						"episode_number": 17,
+						"name": "The Story of Lucy and Jessie",
+						"air_date": "2009-03-15",
+						"runtime": 43
+					},
+					{
+						"id": 163741,
+						"episode_number": 18,
+						"name": "A Spark. To Pierce the Dark.",
+						"air_date": "2009-03-22",
+						"runtime": 43
+					},
+					{
+						"id": 163742,
+						"episode_number": 19,
+						"name": "Look Into Their Eyes and You See What They Know",
+						"air_date": "2009-04-19",
+						"runtime": 43
+					},
+					{
+						"id": 162889,
+						"episode_number": 20,
+						"name": "Rose's Turn",
+						"air_date": "2009-04-26",
+						"runtime": 43
+					},
+					{
+						"id": 163790,
+						"episode_number": 21,
+						"name": "Bargaining",
+						"air_date": "2009-05-03",
+						"runtime": 43
+					},
+					{
+						"id": 163777,
+						"episode_number": 22,
+						"name": "Marry Me a Little",
+						"air_date": "2009-05-10",
+						"runtime": 43
+					},
+					{
+						"id": 1007301,
+						"episode_number": 23,
+						"name": "Everybody Says Don't",
+						"air_date": "2009-05-17",
+						"runtime": 43
+					},
+					{
+						"id": 163793,
+						"episode_number": 24,
+						"name": "If It's Only in Your Head",
+						"air_date": "2009-05-17",
+						"runtime": 43
+					}
+				]
+			},
+			"693/6": {
+				"episodes": [
+					{
+						"id": 162894,
+						"episode_number": 1,
+						"name": "Nice Is Different than Good",
+						"air_date": "2009-09-27",
+						"runtime": 43
+					},
+					{
+						"id": 163803,
+						"episode_number": 2,
+						"name": "Being Alive",
+						"air_date": "2009-10-04",
+						"runtime": 43
+					},
+					{
+						"id": 163810,
+						"episode_number": 3,
+						"name": "Never Judge a Lady by Her Lover",
+						"air_date": "2009-10-11",
+						"runtime": 42
+					},
+					{
+						"id": 163811,
+						"episode_number": 4,
+						"name": "The God-Why-Don't-You-Love-Me Blues",
+						"air_date": "2009-10-18",
+						"runtime": 43
+					},
+					{
+						"id": 163812,
+						"episode_number": 5,
+						"name": "Everybody Ought to Have a Maid",
+						"air_date": "2009-10-25",
+						"runtime": 43
+					},
+					{
+						"id": 163813,
+						"episode_number": 6,
+						"name": "Don't Walk on the Grass",
+						"air_date": "2009-11-01",
+						"runtime": 43
+					},
+					{
+						"id": 163814,
+						"episode_number": 7,
+						"name": "Careful the Things You Say",
+						"air_date": "2009-11-08",
+						"runtime": 43
+					},
+					{
+						"id": 163820,
+						"episode_number": 8,
+						"name": "The Coffee Cup",
+						"air_date": "2009-11-15",
+						"runtime": 43
+					},
+					{
+						"id": 163927,
+						"episode_number": 9,
+						"name": "Would I Think of Suicide?",
+						"air_date": "2009-11-29",
+						"runtime": 43
+					},
+					{
+						"id": 163834,
+						"episode_number": 10,
+						"name": "Boom Crunch",
+						"air_date": "2009-12-06",
+						"runtime": 43
+					},
+					{
+						"id": 163855,
+						"episode_number": 11,
+						"name": "If...",
+						"air_date": "2010-01-03",
+						"runtime": 43
+					},
+					{
+						"id": 163869,
+						"episode_number": 12,
+						"name": "You Gotta Get a Gimmick",
+						"air_date": "2010-01-10",
+						"runtime": 43
+					},
+					{
+						"id": 163888,
+						"episode_number": 13,
+						"name": "How About a Friendly Shrink?",
+						"air_date": "2010-01-17",
+						"runtime": 43
+					},
+					{
+						"id": 163897,
+						"episode_number": 14,
+						"name": "The Glamorous Life",
+						"air_date": "2010-01-31",
+						"runtime": 43
+					},
+					{
+						"id": 162907,
+						"episode_number": 15,
+						"name": "Lovely",
+						"air_date": "2010-02-21",
+						"runtime": 43
+					},
+					{
+						"id": 162898,
+						"episode_number": 16,
+						"name": "The Chase",
+						"air_date": "2010-02-28",
+						"runtime": 43
+					},
+					{
+						"id": 163903,
+						"episode_number": 17,
+						"name": "Chromolume No. 7",
+						"air_date": "2010-03-14",
+						"runtime": 43
+					},
+					{
+						"id": 163915,
+						"episode_number": 18,
+						"name": "My Two Young Men",
+						"air_date": "2010-03-21",
+						"runtime": 43
+					},
+					{
+						"id": 162905,
+						"episode_number": 19,
+						"name": "We All Deserve to Die",
+						"air_date": "2010-04-18",
+						"runtime": 43
+					},
+					{
+						"id": 162906,
+						"episode_number": 20,
+						"name": "Epiphany",
+						"air_date": "2010-04-25",
+						"runtime": 43
+					},
+					{
+						"id": 162902,
+						"episode_number": 21,
+						"name": "A Little Night Music",
+						"air_date": "2010-05-02",
+						"runtime": 43
+					},
+					{
+						"id": 162936,
+						"episode_number": 22,
+						"name": "The Ballad of Booth",
+						"air_date": "2010-05-09",
+						"runtime": 43
+					},
+					{
+						"id": 162904,
+						"episode_number": 23,
+						"name": "I Guess This Is Goodbye",
+						"air_date": "2010-05-16",
+						"runtime": 43
+					}
+				]
+			},
+			"693/7": {
+				"episodes": [
+					{
+						"id": 162903,
+						"episode_number": 1,
+						"name": "Remember Paul?",
+						"air_date": "2010-09-26",
+						"runtime": 43
+					},
+					{
+						"id": 162937,
+						"episode_number": 2,
+						"name": "You Must Meet My Wife",
+						"air_date": "2010-10-03",
+						"runtime": 43
+					},
+					{
+						"id": 163938,
+						"episode_number": 3,
+						"name": "Truly Content",
+						"air_date": "2010-10-10",
+						"runtime": 43
+					},
+					{
+						"id": 163941,
+						"episode_number": 4,
+						"name": "The Thing That Counts Is What's Inside",
+						"air_date": "2010-10-17",
+						"runtime": 43
+					},
+					{
+						"id": 163944,
+						"episode_number": 5,
+						"name": "Let Me Entertain You",
+						"air_date": "2010-10-24",
+						"runtime": 43
+					},
+					{
+						"id": 162911,
+						"episode_number": 6,
+						"name": "Excited and Scared",
+						"air_date": "2010-10-31",
+						"runtime": 43
+					},
+					{
+						"id": 162897,
+						"episode_number": 7,
+						"name": "A Humiliating Business",
+						"air_date": "2010-11-07",
+						"runtime": 43
+					},
+					{
+						"id": 162939,
+						"episode_number": 8,
+						"name": "Sorry Grateful",
+						"air_date": "2010-11-14",
+						"runtime": 43
+					},
+					{
+						"id": 162910,
+						"episode_number": 9,
+						"name": "Pleasant Little Kingdom",
+						"air_date": "2010-12-05",
+						"runtime": 43
+					},
+					{
+						"id": 162895,
+						"episode_number": 10,
+						"name": "Down the Block There's a Riot",
+						"air_date": "2010-12-12",
+						"runtime": 43
+					},
+					{
+						"id": 162913,
+						"episode_number": 11,
+						"name": "Assassins",
+						"air_date": "2011-01-02",
+						"runtime": 43
+					},
+					{
+						"id": 162938,
+						"episode_number": 12,
+						"name": "Where Do I Belong",
+						"air_date": "2011-01-09",
+						"runtime": 43
+					},
+					{
+						"id": 163947,
+						"episode_number": 13,
+						"name": "I'm Still Here",
+						"air_date": "2011-01-16",
+						"runtime": 43
+					},
+					{
+						"id": 162914,
+						"episode_number": 14,
+						"name": "Flashback",
+						"air_date": "2011-02-13",
+						"runtime": 43
+					},
+					{
+						"id": 162935,
+						"episode_number": 15,
+						"name": "Farewell Letter",
+						"air_date": "2011-02-20",
+						"runtime": 43
+					},
+					{
+						"id": 163950,
+						"episode_number": 16,
+						"name": "Searching",
+						"air_date": "2011-03-06",
+						"runtime": 43
+					},
+					{
+						"id": 162941,
+						"episode_number": 17,
+						"name": "Everything's Different, Nothing's Changed",
+						"air_date": "2011-04-03",
+						"runtime": 43
+					},
+					{
+						"id": 163948,
+						"episode_number": 18,
+						"name": "Moments in the Woods",
+						"air_date": "2011-04-17",
+						"runtime": 43
+					},
+					{
+						"id": 162940,
+						"episode_number": 19,
+						"name": "The Lies Ill-Concealed",
+						"air_date": "2011-04-24",
+						"runtime": 43
+					},
+					{
+						"id": 162912,
+						"episode_number": 20,
+						"name": "I'll Swallow Poison on Sunday",
+						"air_date": "2011-05-01",
+						"runtime": 42
+					},
+					{
+						"id": 162916,
+						"episode_number": 21,
+						"name": "Then I Really Got Scared",
+						"air_date": "2011-05-08",
+						"runtime": 43
+					},
+					{
+						"id": 163954,
+						"episode_number": 22,
+						"name": "And Lots of Security...; Come on Over for Dinner",
+						"air_date": "2011-05-15",
+						"runtime": 86
+					}
+				]
+			},
+			"693/8": {
+				"episodes": [
+					{
+						"id": 162917,
+						"episode_number": 1,
+						"name": "Secrets That I Never Want to Know",
+						"air_date": "2011-09-25",
+						"runtime": 43
+					},
+					{
+						"id": 162942,
+						"episode_number": 2,
+						"name": "Making the Connection",
+						"air_date": "2011-10-02",
+						"runtime": 43
+					},
+					{
+						"id": 162933,
+						"episode_number": 3,
+						"name": "Watch While I Revise the World",
+						"air_date": "2011-10-09",
+						"runtime": 42
+					},
+					{
+						"id": 162901,
+						"episode_number": 4,
+						"name": "School of Hard Knocks",
+						"air_date": "2011-10-16",
+						"runtime": 43
+					},
+					{
+						"id": 162931,
+						"episode_number": 5,
+						"name": "The Art of Making Art",
+						"air_date": "2011-10-23",
+						"runtime": 43
+					},
+					{
+						"id": 162900,
+						"episode_number": 6,
+						"name": "Witch's Lament",
+						"air_date": "2011-10-30",
+						"runtime": 42
+					},
+					{
+						"id": 163958,
+						"episode_number": 7,
+						"name": "Always in Control",
+						"air_date": "2011-11-06",
+						"runtime": 43
+					},
+					{
+						"id": 163960,
+						"episode_number": 8,
+						"name": "Suspicion Song",
+						"air_date": "2011-11-13",
+						"runtime": 43
+					},
+					{
+						"id": 162892,
+						"episode_number": 9,
+						"name": "Putting It Together",
+						"air_date": "2011-12-04",
+						"runtime": 43
+					},
+					{
+						"id": 162930,
+						"episode_number": 10,
+						"name": "What's to Discuss, Old Friend?",
+						"air_date": "2012-01-08",
+						"runtime": 43
+					},
+					{
+						"id": 163962,
+						"episode_number": 11,
+						"name": "Who Can Say What's True?",
+						"air_date": "2012-01-15",
+						"runtime": 43
+					},
+					{
+						"id": 162915,
+						"episode_number": 12,
+						"name": "What's the Good of Being Good?",
+						"air_date": "2012-01-22",
+						"runtime": 42
+					},
+					{
+						"id": 162929,
+						"episode_number": 13,
+						"name": "Is This What You Call Love?",
+						"air_date": "2012-02-12",
+						"runtime": 43
+					},
+					{
+						"id": 163967,
+						"episode_number": 14,
+						"name": "Get Out of My Life",
+						"air_date": "2012-02-19",
+						"runtime": 43
+					},
+					{
+						"id": 162880,
+						"episode_number": 15,
+						"name": "She Needs Me",
+						"air_date": "2012-03-04",
+						"runtime": 42
+					},
+					{
+						"id": 162908,
+						"episode_number": 16,
+						"name": "You Take for Granted",
+						"air_date": "2012-03-11",
+						"runtime": 43
+					},
+					{
+						"id": 163974,
+						"episode_number": 17,
+						"name": "Women and Death",
+						"air_date": "2012-03-18",
+						"runtime": 43
+					},
+					{
+						"id": 163976,
+						"episode_number": 18,
+						"name": "Any Moment",
+						"air_date": "2012-03-25",
+						"runtime": 43
+					},
+					{
+						"id": 163977,
+						"episode_number": 19,
+						"name": "With So Little to Be Sure of",
+						"air_date": "2012-04-01",
+						"runtime": 42
+					},
+					{
+						"id": 163980,
+						"episode_number": 20,
+						"name": "Lost My Power",
+						"air_date": "2012-04-29",
+						"runtime": 42
+					},
+					{
+						"id": 163981,
+						"episode_number": 21,
+						"name": "The People Will Hear",
+						"air_date": "2012-05-06",
+						"runtime": 43
+					},
+					{
+						"id": 163984,
+						"episode_number": 22,
+						"name": "Give Me the Blame; Finishing the Hat",
+						"air_date": "2012-05-13",
+						"runtime": 86
+					}
+				]
+			},
+			"13455/1": {
+				"episodes": [
+					{
+						"id": 498645,
+						"episode_number": 1,
+						"name": "While the Cat's Away",
+						"air_date": "1993-09-18",
+						"runtime": 22
+					},
+					{
+						"id": 498646,
+						"episode_number": 2,
+						"name": "Nature",
+						"air_date": "1993-09-25",
+						"runtime": 22
+					},
+					{
+						"id": 498647,
+						"episode_number": 3,
+						"name": "Pleasant Screams",
+						"air_date": "1993-10-02",
+						"runtime": 22
+					},
+					{
+						"id": 498648,
+						"episode_number": 4,
+						"name": "Gone Fishin'/A Little Body of Work",
+						"air_date": "1993-10-09",
+						"runtime": 22
+					},
+					{
+						"id": 498649,
+						"episode_number": 5,
+						"name": "The Works, in Wax",
+						"air_date": "1993-10-16",
+						"runtime": 22
+					},
+					{
+						"id": 498650,
+						"episode_number": 6,
+						"name": "The Sleeping Beauty",
+						"air_date": "1993-10-23",
+						"runtime": 22
+					},
+					{
+						"id": 498651,
+						"episode_number": 7,
+						"name": "Cave Man",
+						"air_date": "1993-10-30",
+						"runtime": 22
+					},
+					{
+						"id": 498652,
+						"episode_number": 8,
+						"name": "Hyde and Go Shriek",
+						"air_date": "1993-11-06",
+						"runtime": 22
+					},
+					{
+						"id": 498653,
+						"episode_number": 9,
+						"name": "Fare Tonight",
+						"air_date": "1993-11-13",
+						"runtime": 22
+					},
+					{
+						"id": 498654,
+						"episode_number": 10,
+						"name": "Gorilla's Paw",
+						"air_date": "1993-11-20",
+						"runtime": 22
+					},
+					{
+						"id": 498655,
+						"episode_number": 11,
+						"name": "This Wraps It Up",
+						"air_date": "1993-12-04",
+						"runtime": 22
+					},
+					{
+						"id": 498656,
+						"episode_number": 12,
+						"name": "Grounds for Horror",
+						"air_date": "1993-12-11",
+						"runtime": 22
+					},
+					{
+						"id": 498657,
+						"episode_number": 13,
+						"name": "Ghost Ship",
+						"air_date": "1993-12-18",
+						"runtime": 22
+					}
+				]
+			},
+			"13455/2": {
+				"episodes": [
+					{
+						"id": 498658,
+						"episode_number": 1,
+						"name": "Game Over",
+						"air_date": "1994-09-10",
+						"runtime": 22
+					},
+					{
+						"id": 498659,
+						"episode_number": 2,
+						"name": "Cold Blood, Warm Hearts/The Spider and the Flies",
+						"air_date": "1994-09-17",
+						"runtime": 22
+					},
+					{
+						"id": 498660,
+						"episode_number": 3,
+						"name": "The Avenging Phantom/Myth Conceptions",
+						"air_date": "1994-09-24",
+						"runtime": 22
+					},
+					{
+						"id": 498661,
+						"episode_number": 4,
+						"name": "All the Gory Details",
+						"air_date": "1994-10-01",
+						"runtime": 22
+					},
+					{
+						"id": 498662,
+						"episode_number": 5,
+						"name": "The Weeping Woman",
+						"air_date": "1994-10-08",
+						"runtime": 22
+					},
+					{
+						"id": 498663,
+						"episode_number": 6,
+						"name": "Dead Men Don't Jump",
+						"air_date": "1994-10-15",
+						"runtime": 22
+					},
+					{
+						"id": 498664,
+						"episode_number": 7,
+						"name": "The Haunted Mine",
+						"air_date": "1994-10-22",
+						"runtime": 22
+					},
+					{
+						"id": 498665,
+						"episode_number": 8,
+						"name": "Growing Pains",
+						"air_date": "1994-10-29",
+						"runtime": 22
+					},
+					{
+						"id": 498666,
+						"episode_number": 9,
+						"name": "The Brothers Gruff",
+						"air_date": "1994-11-05",
+						"runtime": 22
+					},
+					{
+						"id": 498667,
+						"episode_number": 10,
+						"name": "Uncle Harry's Horrible House of Horrors",
+						"air_date": "1994-11-12",
+						"runtime": 22
+					},
+					{
+						"id": 498668,
+						"episode_number": 11,
+						"name": "Hunted",
+						"air_date": "1994-11-19",
+						"runtime": 22
+					},
+					{
+						"id": 498669,
+						"episode_number": 12,
+						"name": "Chuck (and Melvin) and the Beanstalker",
+						"air_date": "1994-12-03",
+						"runtime": 22
+					},
+					{
+						"id": 498670,
+						"episode_number": 13,
+						"name": "Transylvania Express",
+						"air_date": "1994-12-10",
+						"runtime": 22
+					}
+				]
+			},
+			"13455/3": {
+				"episodes": [
+					{
+						"id": 498673,
+						"episode_number": 1,
+						"name": "Sharon Sharalike",
+						"air_date": "1999-09-09",
+						"runtime": 22
+					},
+					{
+						"id": 498674,
+						"episode_number": 2,
+						"name": "Imaginary Friend",
+						"air_date": "1999-09-16",
+						"runtime": 22
+					},
+					{
+						"id": 498675,
+						"episode_number": 3,
+						"name": "Waste Not, Haunt Not",
+						"air_date": "1999-09-23",
+						"runtime": 22
+					},
+					{
+						"id": 498676,
+						"episode_number": 4,
+						"name": "Unpopular Mechanics",
+						"air_date": "1999-09-30",
+						"runtime": 22
+					},
+					{
+						"id": 498677,
+						"episode_number": 5,
+						"name": "Competitive Spirit",
+						"air_date": "1999-10-07",
+						"runtime": 22
+					},
+					{
+						"id": 498678,
+						"episode_number": 6,
+						"name": "Trouble in Store",
+						"air_date": "1999-10-14",
+						"runtime": 22
+					},
+					{
+						"id": 498679,
+						"episode_number": 7,
+						"name": "So Very Attractive",
+						"air_date": "1999-10-21",
+						"runtime": 22
+					},
+					{
+						"id": 498680,
+						"episode_number": 8,
+						"name": "Drawn & Quartered",
+						"air_date": "1999-10-28",
+						"runtime": 22
+					},
+					{
+						"id": 498681,
+						"episode_number": 9,
+						"name": "All Booked Up",
+						"air_date": "1999-11-04",
+						"runtime": 22
+					},
+					{
+						"id": 498682,
+						"episode_number": 10,
+						"name": "Town Gathering",
+						"air_date": "1999-11-11",
+						"runtime": 22
+					},
+					{
+						"id": 498683,
+						"episode_number": 11,
+						"name": "It's for You",
+						"air_date": "1999-11-18",
+						"runtime": 22
+					},
+					{
+						"id": 498684,
+						"episode_number": 12,
+						"name": "Monsters Ate My Homework",
+						"air_date": "1999-11-25",
+						"runtime": 22
+					},
+					{
+						"id": 498685,
+						"episode_number": 13,
+						"name": "Too Cool for School",
+						"air_date": "1999-12-02",
+						"runtime": 22
+					}
+				]
+			}
+		},
+		"searchTv": {
+			"Tales from the Cryptkeeper": {
+				"results": [
+					{
+						"id": 13455,
+						"name": "Tales from the Cryptkeeper",
+						"original_name": "Tales from the Cryptkeeper",
+						"first_air_date": "1993-09-18"
+					}
+				]
+			}
+		}
+	},
+	"cases": [
+		{
+			"request": {
+				"name": "Terra.Nova.(2011).Season.1.S01.(1080p.AMZN.WEB-DL.x265.HEVC.10bi",
+				"hash": null,
+				"imdbId": "tt1641349",
+				"files": [
+					{
+						"path": "Terra Nova (2011) - S01E01 - Genesis (1080p AMZN WEB-DL x265 Panda).mkv",
+						"folder": ""
+					},
+					{
+						"path": "Terra Nova (2011) - S01E02 - Instinct (1080p AMZN WEB-DL x265 Panda).mkv",
+						"folder": ""
+					},
+					{
+						"path": "Terra Nova (2011) - S01E03 - What Remains (1080p AMZN WEB-DL x265 Panda).mkv",
+						"folder": ""
+					},
+					{
+						"path": "Terra Nova (2011) - S01E04 - The Runaway (1080p AMZN WEB-DL x265 Panda).mkv",
+						"folder": ""
+					},
+					{
+						"path": "Terra Nova (2011) - S01E05 - Bylaw (1080p AMZN WEB-DL x265 Panda).mkv",
+						"folder": ""
+					},
+					{
+						"path": "Terra Nova (2011) - S01E06 - Nightfall (1080p AMZN WEB-DL x265 Panda).mkv",
+						"folder": ""
+					},
+					{
+						"path": "Terra Nova (2011) - S01E07 - Proof (1080p AMZN WEB-DL x265 Panda).mkv",
+						"folder": ""
+					},
+					{
+						"path": "Terra Nova (2011) - S01E08 - Vs. (1080p AMZN WEB-DL x265 Panda).mkv",
+						"folder": ""
+					},
+					{
+						"path": "Terra Nova (2011) - S01E09 - Now You See Me (1080p AMZN WEB-DL x265 Panda).mkv",
+						"folder": ""
+					},
+					{
+						"path": "Terra Nova (2011) - S01E10 - Within (1080p AMZN WEB-DL x265 Panda).mkv",
+						"folder": ""
+					},
+					{
+						"path": "Terra Nova (2011) - S01E11 - Occupation (1080p AMZN WEB-DL x265 Panda).mkv",
+						"folder": ""
+					},
+					{
+						"path": "Terra Nova (2011) - S01E12 - Resistance (1080p AMZN WEB-DL x265 Panda).mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				[
+					"Terra Nova (2011) - S01E01 - Genesis (1080p AMZN WEB-DL x265 Panda).mkv",
+					"S1E1",
+					null
+				],
+				[
+					"Terra Nova (2011) - S01E02 - Instinct (1080p AMZN WEB-DL x265 Panda).mkv",
+					"S1E2",
+					null
+				],
+				[
+					"Terra Nova (2011) - S01E03 - What Remains (1080p AMZN WEB-DL x265 Panda).mkv",
+					"S1E3",
+					null
+				],
+				[
+					"Terra Nova (2011) - S01E04 - The Runaway (1080p AMZN WEB-DL x265 Panda).mkv",
+					"S1E4",
+					null
+				],
+				[
+					"Terra Nova (2011) - S01E05 - Bylaw (1080p AMZN WEB-DL x265 Panda).mkv",
+					"S1E5",
+					null
+				],
+				[
+					"Terra Nova (2011) - S01E06 - Nightfall (1080p AMZN WEB-DL x265 Panda).mkv",
+					"S1E6",
+					null
+				],
+				[
+					"Terra Nova (2011) - S01E07 - Proof (1080p AMZN WEB-DL x265 Panda).mkv",
+					"S1E7",
+					null
+				],
+				[
+					"Terra Nova (2011) - S01E08 - Vs. (1080p AMZN WEB-DL x265 Panda).mkv",
+					"S1E8",
+					null
+				],
+				[
+					"Terra Nova (2011) - S01E09 - Now You See Me (1080p AMZN WEB-DL x265 Panda).mkv",
+					"S1E9",
+					null
+				],
+				[
+					"Terra Nova (2011) - S01E10 - Within (1080p AMZN WEB-DL x265 Panda).mkv",
+					"S1E10",
+					null
+				],
+				[
+					"Terra Nova (2011) - S01E11 - Occupation (1080p AMZN WEB-DL x265 Panda).mkv",
+					"S1E11",
+					1
+				],
+				[
+					"Terra Nova (2011) - S01E12 - Resistance (1080p AMZN WEB-DL x265 Panda).mkv",
+					"S1E11",
+					2
+				]
+			]
+		},
+		{
+			"request": {
+				"name": "Jellystone.S01.1080p.HMAX.WEBRip.DD5.1.x264-TVSmash[rartv]",
+				"hash": null,
+				"imdbId": "tt11198220",
+				"files": [
+					{
+						"path": "Jellystone.S01E01.Yogis.Tummy.Troubles.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E02.Gorilla.in.Our.Midst.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E03.Boo.Boots.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E04.My.Doggie.Dave.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E05.A.Coconut.to.Remember.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E06.Grocery.Store.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E07.Must.Be.Jelly.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E08.Cats.Do.Dance.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E09.VIP.Baby.You.Know.Me.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E10.El.Kabongs.Kabong.is.Gone.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E11.Mr.Flabby.Dabby.Wabby.Jabby.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E12.Ice.Ice.Daddy.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E13.DNA.A-OK.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E14.Face.of.the.Town.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E15.Catanooga.Cheese.Explosion.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E16.Squish.or.Miss.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E17.Gotta.Kiss.Them.All.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E18.Jelly.Wrestle.Rumble.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E19.A.Fish.Sticky.Situation.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jellystone.S01E20.A.Town.Video.Welcome.to.Jellystone.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				[
+					"Jellystone.S01E01.Yogis.Tummy.Troubles.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E1",
+					1
+				],
+				[
+					"Jellystone.S01E02.Gorilla.in.Our.Midst.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E1",
+					2
+				],
+				[
+					"Jellystone.S01E03.Boo.Boots.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E2",
+					1
+				],
+				[
+					"Jellystone.S01E04.My.Doggie.Dave.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E2",
+					2
+				],
+				[
+					"Jellystone.S01E05.A.Coconut.to.Remember.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E3",
+					1
+				],
+				[
+					"Jellystone.S01E06.Grocery.Store.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E3",
+					2
+				],
+				[
+					"Jellystone.S01E07.Must.Be.Jelly.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E4",
+					1
+				],
+				[
+					"Jellystone.S01E08.Cats.Do.Dance.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E4",
+					2
+				],
+				[
+					"Jellystone.S01E09.VIP.Baby.You.Know.Me.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E5",
+					1
+				],
+				[
+					"Jellystone.S01E10.El.Kabongs.Kabong.is.Gone.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E5",
+					2
+				],
+				[
+					"Jellystone.S01E11.Mr.Flabby.Dabby.Wabby.Jabby.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E6",
+					1
+				],
+				[
+					"Jellystone.S01E12.Ice.Ice.Daddy.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E6",
+					2
+				],
+				["Jellystone.S01E13.DNA.A-OK.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv", "S1E7", 1],
+				[
+					"Jellystone.S01E14.Face.of.the.Town.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E7",
+					2
+				],
+				[
+					"Jellystone.S01E15.Catanooga.Cheese.Explosion.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E8",
+					1
+				],
+				[
+					"Jellystone.S01E16.Squish.or.Miss.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E8",
+					2
+				],
+				[
+					"Jellystone.S01E17.Gotta.Kiss.Them.All.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E9",
+					1
+				],
+				[
+					"Jellystone.S01E18.Jelly.Wrestle.Rumble.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E9",
+					2
+				],
+				[
+					"Jellystone.S01E19.A.Fish.Sticky.Situation.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E10",
+					1
+				],
+				[
+					"Jellystone.S01E20.A.Town.Video.Welcome.to.Jellystone.1080p.HMAX.WEB-DL.DD5.1.H.264-TVSmash.mkv",
+					"S1E10",
+					2
+				]
+			]
+		},
+		{
+			"request": {
+				"name": "Desperate Housewives Complete Season 1-8 (2004-2012) 720p.x264.aac.engsubs.djd",
+				"hash": null,
+				"imdbId": "tt0410975",
+				"files": [
+					{
+						"path": "Desperate Housewives S07E01 - Remember Paul.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E02 - You Must Meet My Wife.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E03 - Truly Content.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E04 - The Thing That Counts Is What's Inside.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E05 - Let Me Entertain You.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E06 - Excited and Scared.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E07 - A Humiliating Business.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E08 - Sorry Grateful.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E09 - Pleasant Little Kingdom.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E10 - Down The Block There's a Riot.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E11 - Assassins.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E12 - Where Do I Belong.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E13 - I'm Still Here.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E14 - Flashback.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E15 - Farewell Letter.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E16 - Searching.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E17 - Everything's Different, Nothing's Changed.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E18 - Moments in the Woods.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E19 - The Lies Ill-Concealed.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E20 - I'll Swallow Poison on Sunday.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E21 - Then I Really Got Scared.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E22 - And Lots of Security….mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S07E23 - Come On Over for Dinner.mkv",
+						"folder": "Desperate Housewives Season 7"
+					},
+					{
+						"path": "Desperate Housewives S08E01 - Secrets That I Never Want to Know.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E02 - Making the Connection.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E03 - Watch While I Revise the World.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E04 - School of Hard Knocks.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E05 - The Art of Making Art.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E06 - Witch's Lament.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E07 - Always in Control.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E08 - Suspicion Song.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E09 - Putting It Together.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E10 - What's to Discuss, Old Friend.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E11 - Who Can Say What's True.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E12 - What's the Good of Being Good.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E13 - Is This What You Call Love.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E14 - Get Out of My Life.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E15 - She Needs Me.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E16 - You Take for Granted.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E17 - Women and Death.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E18 - Any Moment.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E19 - With So Little to Be Sure Of.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E20 - Lost My Power.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E21 - The People Will Hear.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E22 - Give Me the Blame.mkv",
+						"folder": "Desperate Housewives Season 8"
+					},
+					{
+						"path": "Desperate Housewives S08E23 - Finishing the Hat.mkv",
+						"folder": "Desperate Housewives Season 8"
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				["Desperate Housewives S07E01 - Remember Paul.mkv", "S7E1", null],
+				["Desperate Housewives S07E02 - You Must Meet My Wife.mkv", "S7E2", null],
+				["Desperate Housewives S07E03 - Truly Content.mkv", "S7E3", null],
+				[
+					"Desperate Housewives S07E04 - The Thing That Counts Is What's Inside.mkv",
+					"S7E4",
+					null
+				],
+				["Desperate Housewives S07E05 - Let Me Entertain You.mkv", "S7E5", null],
+				["Desperate Housewives S07E06 - Excited and Scared.mkv", "S7E6", null],
+				["Desperate Housewives S07E07 - A Humiliating Business.mkv", "S7E7", null],
+				["Desperate Housewives S07E08 - Sorry Grateful.mkv", "S7E8", null],
+				["Desperate Housewives S07E09 - Pleasant Little Kingdom.mkv", "S7E9", null],
+				["Desperate Housewives S07E10 - Down The Block There's a Riot.mkv", "S7E10", null],
+				["Desperate Housewives S07E11 - Assassins.mkv", "S7E11", null],
+				["Desperate Housewives S07E12 - Where Do I Belong.mkv", "S7E12", null],
+				["Desperate Housewives S07E13 - I'm Still Here.mkv", "S7E13", null],
+				["Desperate Housewives S07E14 - Flashback.mkv", "S7E14", null],
+				["Desperate Housewives S07E15 - Farewell Letter.mkv", "S7E15", null],
+				["Desperate Housewives S07E16 - Searching.mkv", "S7E16", null],
+				[
+					"Desperate Housewives S07E17 - Everything's Different, Nothing's Changed.mkv",
+					"S7E17",
+					null
+				],
+				["Desperate Housewives S07E18 - Moments in the Woods.mkv", "S7E18", null],
+				["Desperate Housewives S07E19 - The Lies Ill-Concealed.mkv", "S7E19", null],
+				["Desperate Housewives S07E20 - I'll Swallow Poison on Sunday.mkv", "S7E20", null],
+				["Desperate Housewives S07E21 - Then I Really Got Scared.mkv", "S7E21", null],
+				["Desperate Housewives S07E22 - And Lots of Security….mkv", "S7E22", 1],
+				["Desperate Housewives S07E23 - Come On Over for Dinner.mkv", "S7E22", 2],
+				[
+					"Desperate Housewives S08E01 - Secrets That I Never Want to Know.mkv",
+					"S8E1",
+					null
+				],
+				["Desperate Housewives S08E02 - Making the Connection.mkv", "S8E2", null],
+				["Desperate Housewives S08E03 - Watch While I Revise the World.mkv", "S8E3", null],
+				["Desperate Housewives S08E04 - School of Hard Knocks.mkv", "S8E4", null],
+				["Desperate Housewives S08E05 - The Art of Making Art.mkv", "S8E5", null],
+				["Desperate Housewives S08E06 - Witch's Lament.mkv", "S8E6", null],
+				["Desperate Housewives S08E07 - Always in Control.mkv", "S8E7", null],
+				["Desperate Housewives S08E08 - Suspicion Song.mkv", "S8E8", null],
+				["Desperate Housewives S08E09 - Putting It Together.mkv", "S8E9", null],
+				["Desperate Housewives S08E10 - What's to Discuss, Old Friend.mkv", "S8E10", null],
+				["Desperate Housewives S08E11 - Who Can Say What's True.mkv", "S8E11", null],
+				["Desperate Housewives S08E12 - What's the Good of Being Good.mkv", "S8E12", null],
+				["Desperate Housewives S08E13 - Is This What You Call Love.mkv", "S8E13", null],
+				["Desperate Housewives S08E14 - Get Out of My Life.mkv", "S8E14", null],
+				["Desperate Housewives S08E15 - She Needs Me.mkv", "S8E15", null],
+				["Desperate Housewives S08E16 - You Take for Granted.mkv", "S8E16", null],
+				["Desperate Housewives S08E17 - Women and Death.mkv", "S8E17", null],
+				["Desperate Housewives S08E18 - Any Moment.mkv", "S8E18", null],
+				["Desperate Housewives S08E19 - With So Little to Be Sure Of.mkv", "S8E19", null],
+				["Desperate Housewives S08E20 - Lost My Power.mkv", "S8E20", null],
+				["Desperate Housewives S08E21 - The People Will Hear.mkv", "S8E21", null],
+				["Desperate Housewives S08E22 - Give Me the Blame.mkv", "S8E22", 1],
+				["Desperate Housewives S08E23 - Finishing the Hat.mkv", "S8E22", 2]
+			]
+		},
+		{
+			"request": {
+				"name": "Tales from the Cryptkeeper 1993 Season 2 Complete TVRip x264 [i_c]",
+				"hash": null,
+				"imdbId": "tt0122837",
+				"files": [
+					{
+						"path": "Tales From the Cryptkeeper S02E01 Game Over.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E02 Cold Blood, Warm Hearts.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E03 The Spider and the Flies.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E04 The Weeping Woman.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E05 All the Gory Details!.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E06 All the Gory Details!.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E07 The Weeping Woman.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E08 Dead Men Don't Jump!.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E09 The Haunted Mine.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E10 Growing Pains.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E11 The Brothers Gruff.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E12 Uncle Harry's Horrible House of Horrors.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E13 Hunted.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E14 Chuck (and Melvin) and the Beanstalker.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tales From the Cryptkeeper S02E15 Transylvania Express.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				["Tales From the Cryptkeeper S02E01 Game Over.mkv", "S2E1", null],
+				["Tales From the Cryptkeeper S02E02 Cold Blood, Warm Hearts.mkv", "S2E2", null],
+				["Tales From the Cryptkeeper S02E03 The Spider and the Flies.mkv", null, null],
+				["Tales From the Cryptkeeper S02E04 The Weeping Woman.mkv", "S2E5", null],
+				["Tales From the Cryptkeeper S02E05 All the Gory Details!.mkv", "S2E4", null],
+				["Tales From the Cryptkeeper S02E06 All the Gory Details!.mkv", "S2E4", null],
+				["Tales From the Cryptkeeper S02E07 The Weeping Woman.mkv", "S2E5", null],
+				["Tales From the Cryptkeeper S02E08 Dead Men Don't Jump!.mkv", "S2E6", null],
+				["Tales From the Cryptkeeper S02E09 The Haunted Mine.mkv", "S2E7", null],
+				["Tales From the Cryptkeeper S02E10 Growing Pains.mkv", "S2E8", null],
+				["Tales From the Cryptkeeper S02E11 The Brothers Gruff.mkv", "S2E9", null],
+				[
+					"Tales From the Cryptkeeper S02E12 Uncle Harry's Horrible House of Horrors.mkv",
+					"S2E10",
+					null
+				],
+				["Tales From the Cryptkeeper S02E13 Hunted.mkv", "S2E11", null],
+				[
+					"Tales From the Cryptkeeper S02E14 Chuck (and Melvin) and the Beanstalker.mkv",
+					"S2E12",
+					null
+				],
+				["Tales From the Cryptkeeper S02E15 Transylvania Express.mkv", "S2E13", null]
+			]
+		}
+	],
+	"source": "Four of production's recorded placement misses as DMM's file list for each release's hash holds them on 2026-12-04 (each release's name, its videos, no hash, its IMDb id, `parts` and `shows`): `Terra.Nova.(2011).Season.1.S01.(1080p.AMZN.WEB-DL.x265.HEVC.10bi` (12 videos), `Jellystone.S01.1080p.HMAX.WEBRip.DD5.1.x264-TVSmash[rartv]` (20), `Desperate Housewives Complete Season 1-8 (2004-2012) 720p.x264.aac.engsubs.djd` (its season 7 and 8 folders alone, 46 of 180) and `Tales from the Cryptkeeper 1993 Season 2 Complete TVRip x264 [i_c]` (15); TMDB's find for each IMDb id, the shows and the seasons placement read, and the searches for their names and the shows found, from TMDB's own API the same day, cut to the fields placement reads. `placed` is each file's TMDB season and episodes and its part"
+}

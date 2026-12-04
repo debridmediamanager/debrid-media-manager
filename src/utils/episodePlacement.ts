@@ -1888,6 +1888,27 @@ async function byName(
 			.replace(/ (?:part|pt)(?= \d{1,2}$)/, '');
 	const alike = (listed ?? []).filter((row) => spoken(row.name) === spoken(title.whole));
 	if (alike.length === 1) return [season!, alike[0].episode];
+	// a part of an episode TMDB titles by its segments, the file titled as one of them: Terra Nova's
+	// `S01E12 - Resistance` is the second half of TMDB's S1E11 "Occupation / Resistance". A `;` or
+	// a bare `/` parts two spellings of one title as well (Ghost in the Shell: SAC's "SA: Public
+	// Security Section 9; SECTION-9"), so it parts segments only of an episode as long as two
+	const times = (listed ?? []).flatMap((row) => (row.runtime ? [row.runtime] : []));
+	const usual = times.sort((a, b) => a - b)[times.length >> 1] ?? Infinity;
+	const halves = (listed ?? []).flatMap((row) => {
+		const spaced = row.name.split(' / ');
+		const parts =
+			spaced.length > 1
+				? spaced
+				: (row.runtime ?? 0) >= 1.5 * usual
+					? row.name.split(/\s*[;/]\s*/)
+					: [];
+		return parts.length > 1
+			? parts.map((name, n) => ({ name, episode: row.episode, part: n + 1 }))
+			: [];
+	});
+	const half =
+		numbers.end === null && titled({ whole: title.whole, first: title.whole }, halves, [0, 2]);
+	if (half) return [season!, half.episode, undefined, half.part];
 	// a count the file sets after a title TMDB leaves uncounted, in a numbered season: Blue's Clues'
 	// `S04E10.Making.Changes.5` (the fifth of an arc) is S4E9 "Making Changes"; never a part the
 	// file marks as one (`Pirates Special (2)`, `Part 2`), nor an episode that is itself a part,

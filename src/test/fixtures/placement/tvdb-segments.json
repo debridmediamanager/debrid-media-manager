@@ -4571,7 +4571,7 @@
 						"season": 1,
 						"episode": 1,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299670,
 						"part": 2
 					},
@@ -4580,7 +4580,7 @@
 						"season": 1,
 						"episode": 1,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299670,
 						"part": 3
 					},
@@ -4589,7 +4589,7 @@
 						"season": 1,
 						"episode": 2,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299668,
 						"part": 1
 					},
@@ -4598,7 +4598,7 @@
 						"season": 1,
 						"episode": 2,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299668,
 						"part": 2
 					},
@@ -4607,7 +4607,7 @@
 						"season": 1,
 						"episode": 2,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299668,
 						"part": 3
 					},
@@ -4616,7 +4616,7 @@
 						"season": 1,
 						"episode": 3,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299669,
 						"part": 1
 					},
@@ -4625,7 +4625,7 @@
 						"season": 1,
 						"episode": 3,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299669,
 						"part": 2
 					},
@@ -4634,7 +4634,7 @@
 						"season": 1,
 						"episode": 3,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299669,
 						"part": 3
 					},
@@ -4643,7 +4643,7 @@
 						"season": 1,
 						"episode": 3,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299669,
 						"part": 4
 					},
@@ -4652,7 +4652,7 @@
 						"season": 1,
 						"episode": 4,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299667,
 						"part": 1
 					},
@@ -4661,7 +4661,7 @@
 						"season": 1,
 						"episode": 4,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299667,
 						"part": 2
 					},
@@ -4679,7 +4679,7 @@
 						"season": 1,
 						"episode": 5,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 1027582,
 						"part": 1
 					},
@@ -4688,7 +4688,7 @@
 						"season": 1,
 						"episode": 5,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 1027582,
 						"part": 2
 					},
@@ -4697,7 +4697,7 @@
 						"season": 1,
 						"episode": 5,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 1027582,
 						"part": 3
 					},
@@ -4706,7 +4706,7 @@
 						"season": 1,
 						"episode": 5,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 1027582,
 						"part": 4
 					},
@@ -4715,7 +4715,7 @@
 						"season": 1,
 						"episode": 5,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 1027582,
 						"part": 5
 					},
@@ -4732,7 +4732,7 @@
 						"season": 1,
 						"episode": 7,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299679,
 						"part": 1
 					},
@@ -4741,7 +4741,7 @@
 						"season": 1,
 						"episode": 7,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299679,
 						"part": 2
 					},
@@ -4750,7 +4750,7 @@
 						"season": 1,
 						"episode": 8,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299685,
 						"part": 1
 					},
@@ -4759,7 +4759,7 @@
 						"season": 1,
 						"episode": 8,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299685,
 						"part": 2
 					},
@@ -4768,7 +4768,7 @@
 						"season": 1,
 						"episode": 9,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299689,
 						"part": 1
 					},
@@ -4777,7 +4777,7 @@
 						"season": 1,
 						"episode": 9,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299689,
 						"part": 2
 					},
@@ -4786,7 +4786,7 @@
 						"season": 1,
 						"episode": 9,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299689,
 						"part": 3
 					},
@@ -4795,7 +4795,7 @@
 						"season": 1,
 						"episode": 9,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299689,
 						"part": 4
 					},
@@ -4804,7 +4804,7 @@
 						"season": 1,
 						"episode": 10,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299690,
 						"part": 1
 					},
@@ -4813,7 +4813,7 @@
 						"season": 1,
 						"episode": 10,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299690,
 						"part": 2
 					},
@@ -4822,7 +4822,7 @@
 						"season": 1,
 						"episode": 11,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299691,
 						"part": 1
 					},
@@ -4831,7 +4831,7 @@
 						"season": 1,
 						"episode": 11,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299691,
 						"part": 2
 					},
@@ -4840,7 +4840,7 @@
 						"season": 1,
 						"episode": 12,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299674,
 						"part": 1
 					},
@@ -4849,7 +4849,7 @@
 						"season": 1,
 						"episode": 12,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299674,
 						"part": 2
 					},
@@ -4947,7 +4947,7 @@
 						"season": 2,
 						"episode": 10,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 299702,
 						"part": 2
 					},
