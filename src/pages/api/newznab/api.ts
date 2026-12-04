@@ -1,6 +1,7 @@
 import {
 	NEWZNAB_AUTH_MESSAGES,
 	newznabApiKey,
+	newznabBudgetId,
 	resolveNewznabSponsor,
 } from '@/services/newznab/auth';
 import { loadUpstreamIndexers } from '@/services/newznab/indexers';
@@ -91,9 +92,7 @@ async function handleSearch(req: NextApiRequest, res: NextApiResponse, t: string
 		return sendError(res, 200, auth.errorCode, NEWZNAB_AUTH_MESSAGES[auth.errorCode]);
 	}
 
-	// Keyed on the sponsorship, not on an IP: one sponsor's *arr fleet shares one
-	// budget wherever the boxes run from.
-	const identifier = `sponsor:${auth.sponsor.shortId}`;
+	const identifier = newznabBudgetId(auth.sponsor.shortId);
 	if (!(await checkRateLimitFor(identifier, RATE_LIMIT_CONFIGS.newznabSearch, res))) {
 		return sendRateLimited(res);
 	}
@@ -119,7 +118,7 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 	// Both budgets, in order: a grab spends a real download from the shared
 	// upstream account, so it carries a burst limit and a day-long one. The burst
 	// check runs first so a client hammering it does not also burn the day's.
-	const identifier = `sponsor:${auth.sponsor.shortId}`;
+	const identifier = newznabBudgetId(auth.sponsor.shortId);
 	if (!(await checkRateLimitFor(identifier, RATE_LIMIT_CONFIGS.newznabGrab, res))) {
 		return sendRateLimited(res);
 	}

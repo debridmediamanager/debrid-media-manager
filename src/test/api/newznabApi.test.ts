@@ -1,4 +1,5 @@
 import handler from '@/pages/api/newznab/api';
+import usageHandler from '@/pages/api/newznab/usage';
 import {
 	type CachedUsenetResult,
 	isFresh,
@@ -31,6 +32,7 @@ import recordedMarkers from '@/test/fixtures/transfers/failed-marker-polls-2026-
 import { createMockRequest, createMockResponse, MockResponse } from '@/test/utils/api';
 import { sanitizeNzb, withAlternatesMeta } from '@/utils/nzbSanitize';
 import { cleanUploadedNzb } from '@/utils/nzbUpload';
+import { signSponsorToken } from '@/utils/sponsorToken';
 import { readFileSync } from 'fs';
 import path from 'path';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -1091,6 +1093,64 @@ describe('GET /api/newznab/api grab', () => {
 		expect(res._getStatusCode()).toBe(429);
 		expect(body(res)).toContain('<error code="500"');
 		expect(Number(res._getHeaders()['Retry-After'])).toBeGreaterThan(0);
+	});
+
+	// What the /newznab page's counter shows: the day budget these grabs spend,
+	// read through the sponsor token the site holds rather than the API key.
+	it('counts each grab where /api/newznab/usage reads it, and reading spends none', async () => {
+		process.env.DMM_SPONSOR_SECRET = 'c'.repeat(64);
+		mockRepo.getSponsorByShortId = vi.fn().mockResolvedValue({
+			isSponsor: true,
+			sources: ['github'],
+			shortId,
+			githubUsername: 'someone',
+			keyVersion: 1,
+		});
+		const sponsorToken = signSponsorToken({
+			shortId,
+			githubUsername: 'someone',
+			sources: ['github'],
+			keyVersion: 1,
+			exp: Date.now() + 60_000,
+		});
+		const usage = async () => {
+			const res = createMockResponse();
+			await usageHandler(
+				createMockRequest({
+					method: 'GET',
+					headers: { 'x-real-ip': testIp, 'x-dmm-sponsor': sponsorToken },
+					url: '/api/newznab/usage',
+				}),
+				res as any
+			);
+			expect(res._getStatusCode()).toBe(200);
+			return (res._getData() as { grabs: Record<string, unknown> }).grabs;
+		};
+
+		expect(await usage()).toMatchObject({ used: 0, limit: 250 });
+		await run({ t: 'get', id: token(), apikey: SPONSOR_KEY });
+		await run({ t: 'get', id: token(), apikey: SPONSOR_KEY });
+
+		expect(await usage()).toEqual({
+			used: 2,
+			limit: RATE_LIMIT_CONFIGS.newznabGrabDay.rateLimit,
+			windowSeconds: 86400,
+			freesAt: null,
+		});
+		expect((await usage()).used).toBe(2);
+	});
+
+	it('answers the counter only to a sponsor token', async () => {
+		const res = createMockResponse();
+		await usageHandler(
+			createMockRequest({
+				method: 'GET',
+				headers: { 'x-real-ip': testIp },
+				url: '/api/newznab/usage',
+			}),
+			res as any
+		);
+		expect(res._getStatusCode()).toBe(401);
 	});
 
 	it('stops fetching from an upstream once its shared grab cap is spent', async () => {

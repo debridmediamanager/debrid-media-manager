@@ -253,6 +253,69 @@ describe.skipIf(!dockerAvailable)('Redis Rate Limiter Integration Tests', () => 
 		});
 	});
 
+	// The /newznab grab counter reads the budget the endpoint spends. A read that
+	// spent from it, or bumped its expiry, would move the limit it reports.
+	describe('RedisRateLimiter.peek', () => {
+		const config = { name: 'peekGrabDay', rateLimit: 3, windowSeconds: 86400 };
+
+		it('reports what check counted and spends nothing', async () => {
+			const limiter = new RedisRateLimiter(redis);
+			await limiter.check('peek-user1', config);
+			await limiter.check('peek-user1', config);
+			const key = 'ratelimit:peek-user1:peekGrabDay';
+			const ttl = await redis.ttl(key);
+
+			const first = await limiter.peek('peek-user1', config);
+			const second = await limiter.peek('peek-user1', config);
+
+			expect(first).toEqual({ used: 2, limit: 3, windowSeconds: 86400, freesAt: null });
+			expect(second).toEqual(first);
+			expect(await redis.zcard(key)).toBe(2);
+			expect(await redis.ttl(key)).toBeLessThanOrEqual(ttl);
+			// The third check is still let through: two peeks took no slot.
+			expect((await limiter.check('peek-user1', config)).success).toBe(true);
+		});
+
+		it('reads zero for an identifier that never spent', async () => {
+			const limiter = new RedisRateLimiter(redis);
+			expect(await limiter.peek('peek-nobody', config)).toEqual({
+				used: 0,
+				limit: 3,
+				windowSeconds: 86400,
+				freesAt: null,
+			});
+			expect(await redis.exists('ratelimit:peek-nobody:peekGrabDay')).toBe(0);
+		});
+
+		it('leaves out members check would trim, and names when the next request frees up', async () => {
+			const limiter = new RedisRateLimiter(redis);
+			const key = 'ratelimit:peek-user2:peekGrabDay';
+			const now = Math.floor(Date.now() / 1000);
+			const windowStart = now - config.windowSeconds;
+			// One at the window start exactly (check trims it), then four inside:
+			// a refused retry pushed the count past the limit of three.
+			await redis.zadd(
+				key,
+				windowStart,
+				'edge',
+				now - 5000,
+				'a',
+				now - 4000,
+				'b',
+				now - 3000,
+				'c',
+				now - 2000,
+				'd'
+			);
+
+			const usage = await limiter.peek('peek-user2', config);
+
+			expect(usage.used).toBe(4);
+			// Allowed again once two of the four have aged out: when `b` does.
+			expect(usage.freesAt).toBe((now - 4000 + config.windowSeconds) * 1000);
+		});
+	});
+
 	describe('Redis Sliding Window Behavior', () => {
 		it('should use sliding window algorithm', async () => {
 			const limiter = new RedisRateLimiter(redis);

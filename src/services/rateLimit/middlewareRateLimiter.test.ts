@@ -320,6 +320,41 @@ describe('middlewareRateLimiter', () => {
 		});
 	});
 
+	describe('InMemoryRateLimiter.peek', () => {
+		const config = { name: 'peekGrabDay', rateLimit: 2, windowSeconds: 60 };
+
+		it('reports what check counted and spends nothing', () => {
+			const limiter = new InMemoryRateLimiter();
+			limiter.check('user', config);
+
+			expect(limiter.peek('user', config)).toEqual({
+				used: 1,
+				limit: 2,
+				windowSeconds: 60,
+				freesAt: null,
+			});
+			expect(limiter.peek('user', config).used).toBe(1);
+			expect(limiter.check('user', config).success).toBe(true);
+		});
+
+		it('names when a spent budget frees up, and reads zero once it has', () => {
+			vi.useFakeTimers();
+			try {
+				const limiter = new InMemoryRateLimiter();
+				const start = Date.now();
+				limiter.check('user', config);
+				limiter.check('user', config);
+
+				expect(limiter.peek('user', config).freesAt).toBe(start + 60_000);
+
+				vi.advanceTimersByTime(60_001);
+				expect(limiter.peek('user', config)).toMatchObject({ used: 0, freesAt: null });
+			} finally {
+				vi.useRealTimers();
+			}
+		});
+	});
+
 	describe('Rate Limit Constants', () => {
 		it('should have correct stream config', () => {
 			expect(RATE_LIMIT_CONFIGS.stream.rateLimit).toBe(1);

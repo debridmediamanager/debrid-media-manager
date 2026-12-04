@@ -15,6 +15,19 @@ export interface RateLimitResult {
 	limit: number;
 }
 
+/**
+ * How much of a budget an identifier has spent, read without spending any.
+ *
+ * `freesAt` is when the next request would be let through again, in ms, or null
+ * while one would be let through now.
+ */
+export interface RateLimitUsage {
+	used: number;
+	limit: number;
+	windowSeconds: number;
+	freesAt: number | null;
+}
+
 export interface RateLimitConfig {
 	rateLimit: number;
 	windowSeconds: number;
@@ -146,6 +159,18 @@ export class InMemoryRateLimiter {
 		};
 	}
 
+	peek(identifier: string, config: RateLimitConfig): RateLimitUsage {
+		const entry = this.map.get(`${identifier}:${rateLimitBucket(config)}`);
+		const now = Date.now();
+		const used = entry && now <= entry.resetTime ? entry.count : 0;
+		return {
+			used,
+			limit: config.rateLimit,
+			windowSeconds: config.windowSeconds,
+			freesAt: used >= config.rateLimit ? entry!.resetTime : null,
+		};
+	}
+
 	cleanup(now: number = Date.now()): void {
 		for (const [key, value] of this.map.entries()) {
 			if (now > value.resetTime) {
@@ -203,6 +228,36 @@ export class RedisRateLimiter {
 		}
 
 		return { success, remaining, reset, limit: config.rateLimit };
+	}
+
+	/**
+	 * Reads what `check` would count, and writes nothing: no trim, no entry, no
+	 * expiry bump. `check` trims everything at or before the window start, so the
+	 * lower bound here is exclusive to count exactly the members it keeps.
+	 */
+	async peek(identifier: string, config: RateLimitConfig): Promise<RateLimitUsage> {
+		const key = `ratelimit:${identifier}:${rateLimitBucket(config)}`;
+		const windowStart = Math.floor(Date.now() / 1000) - config.windowSeconds;
+		const used = await this.client.zcount(key, `(${windowStart}`, '+inf');
+
+		// A budget that counts refusals can hold more than its limit. The next
+		// request goes through once all but `limit - 1` of the members have aged
+		// out, so the one that has to age out last is at offset `used - limit`.
+		let freesAt: number | null = null;
+		if (used >= config.rateLimit) {
+			const [, score] = await this.client.zrangebyscore(
+				key,
+				`(${windowStart}`,
+				'+inf',
+				'WITHSCORES',
+				'LIMIT',
+				used - config.rateLimit,
+				1
+			);
+			if (score !== undefined) freesAt = (Number(score) + config.windowSeconds) * 1000;
+		}
+
+		return { used, limit: config.rateLimit, windowSeconds: config.windowSeconds, freesAt };
 	}
 }
 
@@ -280,6 +335,21 @@ export class HybridRateLimiter {
 		}
 
 		return this.inMemoryRateLimiter.check(identifier, config);
+	}
+
+	/** `check` without spending: the same store answers, so the count is the one enforced. */
+	async peek(identifier: string, config: RateLimitConfig): Promise<RateLimitUsage> {
+		const client = this.initRedis();
+		if (client && this.redisRateLimiter && this.redisAvailable) {
+			try {
+				return await this.redisRateLimiter.peek(identifier, config);
+			} catch (error) {
+				console.error('[RateLimit] Redis error, falling back to in-memory:', error);
+				this.redisAvailable = false;
+				this.lastRedisCheck = Date.now();
+			}
+		}
+		return this.inMemoryRateLimiter.peek(identifier, config);
 	}
 
 	isRedisAvailable(): boolean {

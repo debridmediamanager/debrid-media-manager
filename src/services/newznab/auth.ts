@@ -68,3 +68,13 @@ export async function resolveNewznabSponsor(req: NextApiRequest): Promise<Newzna
 
 	return { sponsor };
 }
+
+/**
+ * The rate-limit identifier every Newznab budget of a sponsorship is counted
+ * under. Keyed on the sponsorship, not on an IP: one sponsor's *arr fleet shares
+ * one budget wherever the boxes run from. One spelling, because the usage page
+ * reads the same counters the endpoint spends.
+ */
+export function newznabBudgetId(shortId: string): string {
+	return `sponsor:${shortId}`;
+}

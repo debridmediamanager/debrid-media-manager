@@ -7,7 +7,7 @@ import {
 	SponsorStrip,
 	SupportLine,
 } from '@/components/IndexerSetup';
-import { useSponsor } from '@/hooks/useSponsor';
+import { sponsorHeaders, useSponsor } from '@/hooks/useSponsor';
 import { MAX_LIMIT } from '@/services/newznab/xml';
 import { RATE_LIMIT_CONFIGS } from '@/services/rateLimit/configs';
 import { toasterPosition } from '@/utils/toastOptions';
@@ -78,6 +78,62 @@ const SEARCH_MODES = [
 	},
 ];
 
+interface GrabUsage {
+	used: number;
+	limit: number;
+	freesAt: number | null;
+}
+
+/**
+ * How much of the day's grab budget this sponsorship has spent, from the counter
+ * the endpoint enforces. The window rolls, so a full budget says when the next
+ * grab frees up rather than pointing at midnight.
+ *
+ * Says nothing when the count cannot be read: it is a convenience on a setup
+ * guide, and an error box there would only suggest the indexer is broken.
+ */
+function GrabCounter() {
+	const [usage, setUsage] = useState<GrabUsage | null>(null);
+
+	useEffect(() => {
+		let cancelled = false;
+		fetch('/api/newznab/usage', { headers: sponsorHeaders() })
+			.then((res) => (res.ok ? res.json() : null))
+			.then((data) => {
+				if (!cancelled && data?.grabs) setUsage(data.grabs);
+			})
+			.catch(() => {});
+		return () => {
+			cancelled = true;
+		};
+	}, []);
+
+	if (!usage) return null;
+	// A budget that counts refused grabs can read over its limit; the overflow
+	// is retries, not downloads, so it is not shown as such.
+	const used = Math.min(usage.used, usage.limit);
+	return (
+		<p data-testid="grab-counter" className="mt-3 text-sm text-gray-200">
+			<strong>
+				{used} of {usage.limit}
+			</strong>{' '}
+			grabs used in the last 24 hours.
+			{usage.freesAt ? (
+				<span className="text-gray-400">
+					{' '}
+					The next one frees up at{' '}
+					{new Date(usage.freesAt).toLocaleString(undefined, {
+						weekday: 'short',
+						hour: '2-digit',
+						minute: '2-digit',
+					})}
+					.
+				</span>
+			) : null}
+		</p>
+	);
+}
+
 /**
  * `needsKeySource` is true only when this browser holds a sponsorship but no
  * key: the sponsor pitch is hidden then, so this note is the one place left to
@@ -88,10 +144,12 @@ function SetupGuide({
 	indexerUrl,
 	apiKey,
 	needsKeySource,
+	isSponsor,
 }: {
 	indexerUrl: string;
 	apiKey: string | null;
 	needsKeySource: boolean;
+	isSponsor: boolean;
 }) {
 	return (
 		<>
@@ -173,6 +231,7 @@ function SetupGuide({
 						</div>
 					))}
 				</div>
+				{isSponsor ? <GrabCounter /> : null}
 				<p className="mt-3 text-xs text-gray-400">
 					They are counted against your DMM API key, not your IP, so several *arr
 					instances behind one key share the same budget. A search storm is the usual way
@@ -263,6 +322,7 @@ export default function NewznabSetupPage() {
 					indexerUrl={indexerUrl}
 					apiKey={apiKey}
 					needsKeySource={isSponsor && !apiKey}
+					isSponsor={isSponsor}
 				/>
 				<SupportLine forum="dmm-support" />
 			</div>

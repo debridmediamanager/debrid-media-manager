@@ -7,6 +7,7 @@ import {
 	HybridRateLimiter,
 	RATE_LIMIT_CONFIGS,
 	RateLimitConfig,
+	RateLimitUsage,
 } from './middlewareRateLimiter';
 
 // Re-export for convenience
@@ -108,6 +109,17 @@ export async function checkRateLimitFor(
 	}
 
 	return applyRateLimit(identifier, config, res);
+}
+
+/**
+ * What an identifier has spent of a budget, without spending any of it: for a
+ * page that shows a caller how close it is to a limit.
+ */
+export function peekRateLimitFor(
+	identifier: string,
+	config: RateLimitConfig
+): Promise<RateLimitUsage> {
+	return getRateLimiter().peek(identifier, config);
 }
 
 /**

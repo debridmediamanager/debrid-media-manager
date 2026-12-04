@@ -10,6 +10,7 @@ const sponsorMock = vi.fn();
 vi.mock('@/hooks/useSponsor', () => ({
 	__esModule: true,
 	useSponsor: () => sponsorMock(),
+	sponsorHeaders: () => ({ 'x-dmm-sponsor': 'signed-token' }),
 }));
 
 vi.mock('@/components/Logo', () => ({
@@ -43,10 +44,16 @@ const asVisitor = () => sponsorMock.mockReturnValue({ isSponsor: false, apiKey: 
 const field = (label: string) => screen.getByTestId(`field-${label}`);
 
 const writeText = vi.fn().mockResolvedValue(undefined);
+const fetchMock = vi.fn();
+
+const answerUsage = (grabs: object) =>
+	fetchMock.mockResolvedValue({ ok: true, json: async () => ({ grabs }) });
 
 beforeEach(() => {
 	sponsorMock.mockReset();
 	writeText.mockClear();
+	fetchMock.mockReset().mockResolvedValue({ ok: false, json: async () => ({}) });
+	vi.stubGlobal('fetch', fetchMock);
 	Object.defineProperty(navigator, 'clipboard', {
 		value: { writeText },
 		configurable: true,
@@ -56,6 +63,7 @@ beforeEach(() => {
 
 afterEach(() => {
 	vi.useRealTimers();
+	vi.unstubAllGlobals();
 });
 
 describe('Newznab setup page, for a sponsor', () => {
@@ -241,6 +249,52 @@ describe('Newznab setup page, for a sponsor', () => {
 
 		expect(screen.queryByText(/Sponsor this project/)).toBeNull();
 		expect(screen.queryByTestId('sponsor-strip')).toBeNull();
+	});
+});
+
+// Asked for in #dmm-support on 2026-12-03: how many of the day's grabs a key
+// has left, without tripping the limit to find out.
+describe('Newznab setup page, grab counter', () => {
+	it("shows a sponsor how many of the day's grabs the key has spent", async () => {
+		asSponsor();
+		answerUsage({ used: 37, limit: 250, windowSeconds: 86400, freesAt: null });
+		render(<NewznabSetupPage />);
+
+		const counter = await screen.findByTestId('grab-counter');
+		expect(counter.textContent).toContain('37 of 250');
+		expect(counter.textContent).toContain('in the last 24 hours');
+		expect(counter.textContent).not.toContain('frees up');
+		expect(fetchMock).toHaveBeenCalledWith('/api/newznab/usage', {
+			headers: { 'x-dmm-sponsor': 'signed-token' },
+		});
+	});
+
+	it('says when the next grab frees up once the budget is spent, never over the limit', async () => {
+		asSponsor();
+		const freesAt = new Date(2026, 11, 4, 18, 30).getTime();
+		answerUsage({ used: 263, limit: 250, windowSeconds: 86400, freesAt });
+		render(<NewznabSetupPage />);
+
+		const counter = await screen.findByTestId('grab-counter');
+		expect(counter.textContent).toContain('250 of 250');
+		expect(counter.textContent).toContain('The next one frees up at');
+		expect(counter.textContent).toContain('30');
+	});
+
+	it('shows nothing when the count cannot be read', async () => {
+		asSponsor();
+		render(<NewznabSetupPage />);
+
+		await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+		expect(screen.queryByTestId('grab-counter')).toBeNull();
+	});
+
+	it('does not ask for a visitor', () => {
+		asVisitor();
+		render(<NewznabSetupPage />);
+
+		expect(fetchMock).not.toHaveBeenCalled();
+		expect(screen.queryByTestId('grab-counter')).toBeNull();
 	});
 });
 
