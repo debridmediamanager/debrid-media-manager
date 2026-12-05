@@ -4281,8 +4281,7 @@ describe("a file of another show in a show's release", () => {
 
 describe("a run a file's numbers stretch past the episode its title names (production's placements, 2026-12-05)", () => {
 	// `placed` records each release as placed today, not as TMDB titles it: the runs numbers stretch
-	// (`S14E03 - 16 Chefs Compete` on S14E3-16, `S06E04-E05.Niagara` on S6E4-5, Night Gallery's
-	// `S02E22-E25` on S2E8-11) are each one TMDB episode, and wrong
+	// (`S14E03 - 16 Chefs Compete` on S14E3-16) are each one TMDB episode, and wrong
 	const placed = async (
 		fixture: { request: unknown; answers: unknown; placed: unknown },
 		tmdbId: number
@@ -4317,6 +4316,10 @@ describe("a run a file's numbers stretch past the episode its title names (produ
 		expect(at('S04E03-E04.Dunder.Mifflin.Infinity')).toBe('S4E2');
 		expect(at('S06E06.Mafia')).toBe('S6E5');
 		expect(at('S07E13.Ultimatum')).toBe('S7E12');
+		// and the double its title names is that one episode, TVDB's halves both lying on it
+		expect(at('S04E01-E02.Fun.Run')).toBe('S4E1');
+		expect(at('S06E04-E05.Niagara')).toBe('S6E4');
+		expect(at('S07E11-E12.Classy.Christmas')).toBe('S7E11');
 	});
 
 	it('keeps a file of segments on the one episode TMDB titles by them', async () => {
@@ -4326,6 +4329,9 @@ describe("a run a file's numbers stretch past the episode its title names (produ
 		// Sorworth Place", beside `S02E22-E25` read as S2E8-11 and `S02E46-E48` as S2E16-18
 		expect(at('S02E26-E29.House.with.Ghost')).toBe('S2E9');
 		expect(at('S02E49-E50.The.Ghost.of.Sorworth.Place')).toBe('S2E17');
+		// and a file its title places is the one episode TMDB titles so, not the run its numbers stretch
+		expect(at('S02E22-E25.The.Diary')).toBe('S2E8');
+		expect(at('S02E46-E48.Lindemanns.Catch')).toBe('S2E16');
 	});
 });
 

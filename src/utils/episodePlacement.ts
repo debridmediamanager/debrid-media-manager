@@ -1096,9 +1096,24 @@ async function placeByRules(
 		)
 			return numbered;
 	}
+	// a double its numbers stretch over two episodes is the one its title names where TVDB's halves both
+	// lie on it: SiQ's `The.Office.S06E04-E05.Niagara` is TMDB's S6E4 alone, its S6E5 being "Mafia"
+	const halves =
+		named &&
+		named.episodeEnd &&
+		!titledAt[2] &&
+		show.aligned &&
+		season !== null &&
+		season < 1900
+			? await Promise.all([show.aligned(season, episode), show.aligned(season, numbers.end!)])
+			: [];
+	const merged =
+		halves.length > 0 &&
+		halves.every((half) => half?.season === named!.season && half.episode === named!.episode);
 	if (named)
 		return {
 			...named,
+			...(merged ? { episodeEnd: null } : {}),
 			...(titledAt[2] ? { episodeEnd: titledAt[2], titledRun: true as const } : {}),
 			...(part && show.parts ? { part } : {}),
 			titled: true,
