@@ -102,6 +102,7 @@ import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parenth
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
 import tvdbSegments from '@/test/fixtures/placement/tvdb-segments.json';
+import tvdbTitlesApart from '@/test/fixtures/placement/tvdb-titles-dated-apart.json';
 import twoPartRange from '@/test/fixtures/placement/two-part-title-range.json';
 import unmarkedFirstParts from '@/test/fixtures/placement/unmarked-first-parts.json';
 import wwe from '@/test/fixtures/placement/wwe-air-dates.json';
@@ -1135,6 +1136,48 @@ describe("one segment of an episode TMDB titles by its segments (production's pl
 		const terra = await placed('Terra.Nova', false);
 		expect(terra('S01E11 - Occupation')).toEqual(['S1E11', null]);
 		expect(terra('S01E12 - Resistance')).toEqual([null, null]);
+	});
+});
+
+/** Each recorded case's files as `[path, 'S3E22', part]`, placed by its fixture's answers alone. */
+const placedCases = async (fixture: {
+	answers: any;
+	cases: { request: unknown; placed: unknown }[];
+}) => {
+	const out: [string, string | null, number | null][][] = [];
+	for (const c of fixture.cases) {
+		const { releases } = await place(
+			[c.request as PlaceRequest],
+			Infinity,
+			recordedSources(fixture.answers)
+		);
+		out.push(
+			releases[0].files.map((f) => [
+				f.path,
+				f.season === null
+					? null
+					: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+				f.part ?? null,
+			])
+		);
+	}
+	expect(out).toEqual(fixture.cases.map((c) => c.placed));
+	return (title: string) =>
+		out
+			.flat()
+			.find(([path]) => path.includes(title))!
+			.slice(1);
+};
+
+describe("a title TVDB and TMDB date months apart in one season (production's placement misses, 2026-12-05)", () => {
+	it("places an untitled file on the episode TMDB titles as TVDB's at its number", async () => {
+		const at = await placedCases(tvdbTitlesApart);
+		// TVDB's S3E18 "Earshot", dated 1999-04-21 as scheduled, is TMDB's S3E22, dated 1999-09-21 as
+		// it aired; `S03E18` was left unplaced, its number another episode's on TMDB (S3E18 "Choices")
+		expect(at('Buffy.The.Vampire.Slayer.S03E18.')).toEqual(['S3E22', null]);
+		expect(at('Buffy.The.Vampire.Slayer.S03E19.')).toEqual(['S3E18', null]);
+		// TVDB's S2E22 "Up on a Roof" (1987-05-06) is TMDB's S2E20 (1987-02-27)
+		expect(at('Perfect.Strangers.S02E22.')).toEqual(['S2E20', null]);
 	});
 });
 

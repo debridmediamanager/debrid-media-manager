@@ -1,0 +1,6170 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0118276": null,
+			"tt0090501": null
+		},
+		"find": {
+			"tt0118276": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 95,
+						"name": "Buffy the Vampire Slayer",
+						"first_air_date": "1997-03-10"
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt0090501": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 1786,
+						"name": "Perfect Strangers",
+						"first_air_date": "1986-03-25"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"95": {
+				"id": 95,
+				"name": "Buffy the Vampire Slayer",
+				"original_name": "Buffy the Vampire Slayer",
+				"first_air_date": "1997-03-10",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 35
+					},
+					{
+						"id": 18
+					},
+					{
+						"id": 10765
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "monster"
+						},
+						{
+							"name": "anti hero"
+						},
+						{
+							"name": "magic"
+						},
+						{
+							"name": "vampire"
+						},
+						{
+							"name": "chosen one"
+						},
+						{
+							"name": "supernatural"
+						},
+						{
+							"name": "high school"
+						},
+						{
+							"name": "female protagonist"
+						},
+						{
+							"name": "apocalypse"
+						},
+						{
+							"name": "fighting supernatural"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt0118276",
+					"tvdb_id": 70327
+				},
+				"networks": [
+					{
+						"id": 21,
+						"name": "The WB"
+					},
+					{
+						"id": 40,
+						"name": "UPN"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "באפי קוטלת הערפדים"
+						},
+						{
+							"title": "バフィー 恋する十字架"
+						},
+						{
+							"title": "뱀파이어 해결사"
+						},
+						{
+							"title": "버피와 뱀파이어"
+						},
+						{
+							"title": "미녀와 뱀파이어"
+						},
+						{
+							"title": "뱀파이어 헌터 버피"
+						},
+						{
+							"title": "버피 더 뱀파이어 슬레이어"
+						},
+						{
+							"title": "Баффі — винищувачка вампірів"
+						},
+						{
+							"title": "BtVS"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Buffy - Caçadora de Vampiros"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy, cazavampiros"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy - Im Bann der Dämonen"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy contre les vampires"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy, a vámpírok réme"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy, spaima vampirilor"
+							}
+						},
+						{
+							"data": {
+								"name": "Баффи - истребительница вампиров"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy l'ammazzavampiri"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy: Postrach wampirów"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy: Vampyrernes skræk"
+							}
+						},
+						{
+							"data": {
+								"name": "Μπάφυ η Φονιάς των Βαμπίρ"
+							}
+						},
+						{
+							"data": {
+								"name": "Баффі — переможниця вампірів"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy: A Caça-Vampiros"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy, přemožitelka upírů "
+							}
+						},
+						{
+							"data": {
+								"name": "吸血鬼猎人巴菲"
+							}
+						},
+						{
+							"data": {
+								"name": "באפי ציידת הערפדים"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy, vampyyrintappaja"
+							}
+						},
+						{
+							"data": {
+								"name": "Бъфи, убийцата на вампири"
+							}
+						},
+						{
+							"data": {
+								"name": "Bafi vampyrų žudikė"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy, ubojica vampira"
+							}
+						},
+						{
+							"data": {
+								"name": "بافی قاتل خون آشام"
+							}
+						},
+						{
+							"data": {
+								"name": "미녀와 뱀파이어"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy, la cazavampiros"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy, premožiteľka upírov"
+							}
+						},
+						{
+							"data": {
+								"name": "魔法奇兵"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy och vampyrerna"
+							}
+						},
+						{
+							"data": {
+								"name": "バフィー ～恋する十字架～"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy contre les vampires"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy, izganjalka vampirjev"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy - vampyrenes skrekk"
+							}
+						},
+						{
+							"data": {
+								"name": "มือใหม่ปราบผี"
+							}
+						},
+						{
+							"data": {
+								"name": "Bafija pret vampīriem"
+							}
+						},
+						{
+							"data": {
+								"name": "Buffy - Im Bann der Dämonen"
+							}
+						},
+						{
+							"data": {
+								"name": "Vampiiritapja Buffy"
+							}
+						},
+						{
+							"data": {
+								"name": "魔法奇兵"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 49,
+						"air_date": null,
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 12,
+						"air_date": "1997-03-10",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 22,
+						"air_date": "1997-09-15",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 22,
+						"air_date": "1998-09-29",
+						"name": "Season 3"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 22,
+						"air_date": "1999-10-05",
+						"name": "Season 4"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 22,
+						"air_date": "2000-09-26",
+						"name": "Season 5"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 22,
+						"air_date": "2001-10-02",
+						"name": "Season 6"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 22,
+						"air_date": "2002-09-24",
+						"name": "Season 7"
+					}
+				]
+			},
+			"1786": {
+				"id": 1786,
+				"name": "Perfect Strangers",
+				"original_name": "Perfect Strangers",
+				"first_air_date": "1986-03-25",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 35
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "chicago, illinois"
+						},
+						{
+							"name": "newspaper"
+						},
+						{
+							"name": "roommates"
+						},
+						{
+							"name": "friendship"
+						},
+						{
+							"name": "cousin relationship"
+						},
+						{
+							"name": "sitcom"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt0090501",
+					"tvdb_id": 70570
+				},
+				"networks": [
+					{
+						"id": 2,
+						"name": "ABC"
+					}
+				],
+				"alternative_titles": {
+					"results": []
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Ein Grieche erobert Chicago"
+							}
+						},
+						{
+							"data": {
+								"name": "Perfect Strangers"
+							}
+						},
+						{
+							"data": {
+								"name": "Străini perfecți"
+							}
+						},
+						{
+							"data": {
+								"name": "Primos lejanos"
+							}
+						},
+						{
+							"data": {
+								"name": "Larry et Balki"
+							}
+						},
+						{
+							"data": {
+								"name": "Напълно непознати"
+							}
+						},
+						{
+							"data": {
+								"name": "Balki e Larry - Due perfetti americani"
+							}
+						},
+						{
+							"data": {
+								"name": "Balki & Larry"
+							}
+						},
+						{
+							"data": {
+								"name": "Primo Cruzado"
+							}
+						},
+						{
+							"data": {
+								"name": "活寶兄弟"
+							}
+						},
+						{
+							"data": {
+								"name": "活寶兄弟"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 1,
+						"air_date": null,
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 6,
+						"air_date": "1986-03-25",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 22,
+						"air_date": "1986-09-17",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 22,
+						"air_date": "1987-09-22",
+						"name": "Season 3"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 22,
+						"air_date": "1988-10-14",
+						"name": "Season 4"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 24,
+						"air_date": "1989-09-22",
+						"name": "Season 5"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 24,
+						"air_date": "1990-09-28",
+						"name": "Season 6"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 24,
+						"air_date": "1991-09-20",
+						"name": "Season 7"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 6,
+						"air_date": "1993-07-09",
+						"name": "Season 8"
+					}
+				]
+			},
+			"9163": {
+				"id": 9163,
+				"name": "Perfect Strangers",
+				"original_name": "Perfect Strangers",
+				"first_air_date": "2001-05-10",
+				"original_language": "en",
+				"origin_country": ["GB"],
+				"genres": [
+					{
+						"id": 18
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "london, england"
+						},
+						{
+							"name": "family secrets"
+						},
+						{
+							"name": "dysfunctional family"
+						},
+						{
+							"name": "family relationships"
+						},
+						{
+							"name": "miniseries"
+						},
+						{
+							"name": "family reunion"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt0256019",
+					"tvdb_id": 126511
+				},
+				"networks": [
+					{
+						"id": 332,
+						"name": "BBC Two"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "Almost Strangers"
+						}
+					]
+				},
+				"translations": {
+					"translations": []
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 3,
+						"air_date": "2001-05-10",
+						"name": "Miniseries"
+					}
+				]
+			}
+		},
+		"season": {
+			"95/0": {
+				"episodes": [
+					{
+						"id": 949557,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "Unaired Pilot",
+						"air_date": null,
+						"runtime": 43
+					},
+					{
+						"id": 1553256,
+						"season_number": 0,
+						"episode_number": 2,
+						"name": "Entertainment Weekly Cast Reunions",
+						"air_date": "2017-03-29",
+						"runtime": 43
+					},
+					{
+						"id": 2866618,
+						"season_number": 0,
+						"episode_number": 3,
+						"name": "Interview with Joss Whedon",
+						"air_date": null,
+						"runtime": 4
+					},
+					{
+						"id": 2866619,
+						"season_number": 0,
+						"episode_number": 4,
+						"name": "Interview with David Boreanaz",
+						"air_date": null,
+						"runtime": 43
+					},
+					{
+						"id": 2866621,
+						"season_number": 0,
+						"episode_number": 5,
+						"name": "Designing Buffy",
+						"air_date": null,
+						"runtime": 14
+					},
+					{
+						"id": 2866622,
+						"season_number": 0,
+						"episode_number": 6,
+						"name": "A Buffy Bestiary",
+						"air_date": null,
+						"runtime": 29
+					},
+					{
+						"id": 2866623,
+						"season_number": 0,
+						"episode_number": 7,
+						"name": "Beauty and the Beasts",
+						"air_date": null,
+						"runtime": 20
+					},
+					{
+						"id": 2866624,
+						"season_number": 0,
+						"episode_number": 8,
+						"name": "Buffy Speak",
+						"air_date": null,
+						"runtime": 6
+					},
+					{
+						"id": 2866625,
+						"season_number": 0,
+						"episode_number": 9,
+						"name": "Wardrobe",
+						"air_date": null,
+						"runtime": 7
+					},
+					{
+						"id": 2866626,
+						"season_number": 0,
+						"episode_number": 10,
+						"name": "Weapons",
+						"air_date": null,
+						"runtime": 5
+					},
+					{
+						"id": 2866627,
+						"season_number": 0,
+						"episode_number": 11,
+						"name": "Special Effects",
+						"air_date": null,
+						"runtime": 13
+					},
+					{
+						"id": 2866628,
+						"season_number": 0,
+						"episode_number": 12,
+						"name": "Season Three Overview",
+						"air_date": null,
+						"runtime": 21
+					},
+					{
+						"id": 2866629,
+						"season_number": 0,
+						"episode_number": 13,
+						"name": "Hush",
+						"air_date": null,
+						"runtime": 5
+					},
+					{
+						"id": 2866630,
+						"season_number": 0,
+						"episode_number": 14,
+						"name": "The Sets of Sunnydale with Carey Meyer",
+						"air_date": null,
+						"runtime": 9
+					},
+					{
+						"id": 2866631,
+						"season_number": 0,
+						"episode_number": 15,
+						"name": "Spike, Me",
+						"air_date": null,
+						"runtime": 11
+					},
+					{
+						"id": 3425164,
+						"season_number": 0,
+						"episode_number": 16,
+						"name": "Season Four Overview",
+						"air_date": null,
+						"runtime": 35
+					},
+					{
+						"id": 2866632,
+						"season_number": 0,
+						"episode_number": 17,
+						"name": "Buffy, Inside the Music",
+						"air_date": null,
+						"runtime": 14
+					},
+					{
+						"id": 2866633,
+						"season_number": 0,
+						"episode_number": 18,
+						"name": "Oz, Revelations of a Full Moon",
+						"air_date": null,
+						"runtime": 43
+					},
+					{
+						"id": 2866635,
+						"season_number": 0,
+						"episode_number": 19,
+						"name": "Buffy Abroad",
+						"air_date": null,
+						"runtime": 4
+					},
+					{
+						"id": 2866636,
+						"season_number": 0,
+						"episode_number": 20,
+						"name": "Casting Buffy",
+						"air_date": null,
+						"runtime": 7
+					},
+					{
+						"id": 2866637,
+						"season_number": 0,
+						"episode_number": 21,
+						"name": "Demonology - A Slayer's Guide",
+						"air_date": null,
+						"runtime": 11
+					},
+					{
+						"id": 2866638,
+						"season_number": 0,
+						"episode_number": 22,
+						"name": "Action Heroes! The Stunts of Buffy",
+						"air_date": null,
+						"runtime": 11
+					},
+					{
+						"id": 2866639,
+						"season_number": 0,
+						"episode_number": 23,
+						"name": "Natural Causes",
+						"air_date": null,
+						"runtime": 9
+					},
+					{
+						"id": 2866640,
+						"season_number": 0,
+						"episode_number": 24,
+						"name": "Spotlight on Dawn",
+						"air_date": null,
+						"runtime": 7
+					},
+					{
+						"id": 2866641,
+						"season_number": 0,
+						"episode_number": 25,
+						"name": "The Story of Season Five",
+						"air_date": null,
+						"runtime": 27
+					},
+					{
+						"id": 3446390,
+						"season_number": 0,
+						"episode_number": 26,
+						"name": "Behind the Scenes of: \"Once More with Feeling\"",
+						"air_date": null,
+						"runtime": 28
+					},
+					{
+						"id": 2866642,
+						"season_number": 0,
+						"episode_number": 27,
+						"name": "Buffy the Vampire Slayer: Television with Bite",
+						"air_date": null,
+						"runtime": 43
+					},
+					{
+						"id": 2866643,
+						"season_number": 0,
+						"episode_number": 28,
+						"name": "Buffy Goes to Work",
+						"air_date": null,
+						"runtime": 5
+					},
+					{
+						"id": 2866644,
+						"season_number": 0,
+						"episode_number": 29,
+						"name": "Life is the Big Bad - Season Six Overview",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 2866645,
+						"season_number": 0,
+						"episode_number": 30,
+						"name": "Season Seven Overview: Buffy: Full Circle",
+						"air_date": null,
+						"runtime": 36
+					},
+					{
+						"id": 2866646,
+						"season_number": 0,
+						"episode_number": 31,
+						"name": "Buffy 101: Studying the Slayer",
+						"air_date": null,
+						"runtime": 14
+					},
+					{
+						"id": 2866647,
+						"season_number": 0,
+						"episode_number": 32,
+						"name": "Generation S",
+						"air_date": null,
+						"runtime": 8
+					},
+					{
+						"id": 2866648,
+						"season_number": 0,
+						"episode_number": 33,
+						"name": "The Last Sundown",
+						"air_date": null,
+						"runtime": 9
+					},
+					{
+						"id": 2866649,
+						"season_number": 0,
+						"episode_number": 34,
+						"name": "It's Always Been About the Fans",
+						"air_date": null,
+						"runtime": 4
+					},
+					{
+						"id": 2866650,
+						"season_number": 0,
+						"episode_number": 35,
+						"name": "Buffy Wraps",
+						"air_date": null,
+						"runtime": 5
+					},
+					{
+						"id": 3606145,
+						"season_number": 0,
+						"episode_number": 36,
+						"name": "I'll Never Tell Karaoke",
+						"air_date": null,
+						"runtime": 4
+					},
+					{
+						"id": 3606146,
+						"season_number": 0,
+						"episode_number": 37,
+						"name": "Walk Through the Fire Karaoke",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 4123464,
+						"season_number": 0,
+						"episode_number": 38,
+						"name": "I've Got A Theory / Bunnies / We're Together Karaoke",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 4123466,
+						"season_number": 0,
+						"episode_number": 39,
+						"name": "Academy of Television Arts and Sciences Panel Discussion",
+						"air_date": null,
+						"runtime": 60
+					},
+					{
+						"id": 4676151,
+						"season_number": 0,
+						"episode_number": 40,
+						"name": "Season 3 Outtakes",
+						"air_date": null,
+						"runtime": 2
+					},
+					{
+						"id": 4676152,
+						"season_number": 0,
+						"episode_number": 41,
+						"name": "Season 6 Outtakes",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 4676155,
+						"season_number": 0,
+						"episode_number": 42,
+						"name": "Season 7 Outtakes",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 5058318,
+						"season_number": 0,
+						"episode_number": 43,
+						"name": "Hepburn - I Quit",
+						"air_date": null,
+						"runtime": 4
+					},
+					{
+						"id": 5524820,
+						"season_number": 0,
+						"episode_number": 44,
+						"name": "The Animated Series - Unaired Pilot",
+						"air_date": null,
+						"runtime": 4
+					},
+					{
+						"id": 5992398,
+						"season_number": 0,
+						"episode_number": 45,
+						"name": "Season 5 Outtakes",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 6649285,
+						"season_number": 0,
+						"episode_number": 46,
+						"name": "Spotlight on Faith",
+						"air_date": "2001-10-30",
+						"runtime": 6
+					},
+					{
+						"id": 6649291,
+						"season_number": 0,
+						"episode_number": 47,
+						"name": "Graduation Day",
+						"air_date": "2001-10-30",
+						"runtime": 4
+					},
+					{
+						"id": 6649292,
+						"season_number": 0,
+						"episode_number": 48,
+						"name": "Villains",
+						"air_date": "2001-10-30",
+						"runtime": 6
+					},
+					{
+						"id": 6649295,
+						"season_number": 0,
+						"episode_number": 49,
+						"name": "Making Monsters with John Vulich",
+						"air_date": "2001-10-30",
+						"runtime": 5
+					}
+				]
+			},
+			"95/1": {
+				"episodes": [
+					{
+						"id": 949413,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Welcome to the Hellmouth (1)",
+						"air_date": "1997-03-10",
+						"runtime": 42
+					},
+					{
+						"id": 949414,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "The Harvest (2)",
+						"air_date": "1997-03-10",
+						"runtime": 43
+					},
+					{
+						"id": 949415,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Witch",
+						"air_date": "1997-03-17",
+						"runtime": 43
+					},
+					{
+						"id": 949416,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Teacher's Pet",
+						"air_date": "1997-03-24",
+						"runtime": 43
+					},
+					{
+						"id": 949417,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Never Kill a Boy on the First Date",
+						"air_date": "1997-03-31",
+						"runtime": 43
+					},
+					{
+						"id": 949424,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "The Pack",
+						"air_date": "1997-04-07",
+						"runtime": 43
+					},
+					{
+						"id": 949418,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Angel",
+						"air_date": "1997-04-14",
+						"runtime": 43
+					},
+					{
+						"id": 949419,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "I, Robot... You, Jane",
+						"air_date": "1997-04-28",
+						"runtime": 43
+					},
+					{
+						"id": 949420,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "The Puppet Show",
+						"air_date": "1997-05-05",
+						"runtime": 43
+					},
+					{
+						"id": 949421,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "Nightmares",
+						"air_date": "1997-05-12",
+						"runtime": 43
+					},
+					{
+						"id": 949422,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "Out of Mind, Out of Sight",
+						"air_date": "1997-05-19",
+						"runtime": 43
+					},
+					{
+						"id": 949423,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "Prophecy Girl",
+						"air_date": "1997-06-02",
+						"runtime": 44
+					}
+				]
+			},
+			"95/2": {
+				"episodes": [
+					{
+						"id": 949425,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "When She Was Bad",
+						"air_date": "1997-09-15",
+						"runtime": 43
+					},
+					{
+						"id": 949426,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Some Assembly Required",
+						"air_date": "1997-09-22",
+						"runtime": 42
+					},
+					{
+						"id": 949427,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "School Hard",
+						"air_date": "1997-09-29",
+						"runtime": 43
+					},
+					{
+						"id": 949428,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "Inca Mummy Girl",
+						"air_date": "1997-10-06",
+						"runtime": 43
+					},
+					{
+						"id": 949429,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "Reptile Boy",
+						"air_date": "1997-10-13",
+						"runtime": 42
+					},
+					{
+						"id": 949430,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "Halloween",
+						"air_date": "1997-10-27",
+						"runtime": 42
+					},
+					{
+						"id": 949431,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "Lie to Me",
+						"air_date": "1997-11-03",
+						"runtime": 43
+					},
+					{
+						"id": 949432,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "The Dark Age",
+						"air_date": "1997-11-10",
+						"runtime": 43
+					},
+					{
+						"id": 949433,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "What's My Line? (1)",
+						"air_date": "1997-11-17",
+						"runtime": 42
+					},
+					{
+						"id": 949434,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "What's My Line? (2)",
+						"air_date": "1997-11-24",
+						"runtime": 41
+					},
+					{
+						"id": 949435,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "Ted",
+						"air_date": "1997-12-08",
+						"runtime": 43
+					},
+					{
+						"id": 949436,
+						"season_number": 2,
+						"episode_number": 12,
+						"name": "Bad Eggs",
+						"air_date": "1998-01-12",
+						"runtime": 43
+					},
+					{
+						"id": 949437,
+						"season_number": 2,
+						"episode_number": 13,
+						"name": "Surprise (1)",
+						"air_date": "1998-01-19",
+						"runtime": 43
+					},
+					{
+						"id": 949438,
+						"season_number": 2,
+						"episode_number": 14,
+						"name": "Innocence (2)",
+						"air_date": "1998-01-20",
+						"runtime": 42
+					},
+					{
+						"id": 949439,
+						"season_number": 2,
+						"episode_number": 15,
+						"name": "Phases",
+						"air_date": "1998-01-27",
+						"runtime": 42
+					},
+					{
+						"id": 949440,
+						"season_number": 2,
+						"episode_number": 16,
+						"name": "Bewitched, Bothered and Bewildered",
+						"air_date": "1998-02-10",
+						"runtime": 43
+					},
+					{
+						"id": 949441,
+						"season_number": 2,
+						"episode_number": 17,
+						"name": "Passion",
+						"air_date": "1998-02-24",
+						"runtime": 42
+					},
+					{
+						"id": 949442,
+						"season_number": 2,
+						"episode_number": 18,
+						"name": "Killed by Death",
+						"air_date": "1998-03-03",
+						"runtime": 41
+					},
+					{
+						"id": 949443,
+						"season_number": 2,
+						"episode_number": 19,
+						"name": "I Only Have Eyes for You",
+						"air_date": "1998-04-28",
+						"runtime": 43
+					},
+					{
+						"id": 949444,
+						"season_number": 2,
+						"episode_number": 20,
+						"name": "Go Fish",
+						"air_date": "1998-05-05",
+						"runtime": 41
+					},
+					{
+						"id": 949445,
+						"season_number": 2,
+						"episode_number": 21,
+						"name": "Becoming (1)",
+						"air_date": "1998-05-12",
+						"runtime": 43
+					},
+					{
+						"id": 949446,
+						"season_number": 2,
+						"episode_number": 22,
+						"name": "Becoming (2)",
+						"air_date": "1998-05-19",
+						"runtime": 42
+					}
+				]
+			},
+			"95/3": {
+				"episodes": [
+					{
+						"id": 949447,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "Anne",
+						"air_date": "1998-09-29",
+						"runtime": 43
+					},
+					{
+						"id": 949448,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "Dead Man's Party",
+						"air_date": "1998-10-06",
+						"runtime": 43
+					},
+					{
+						"id": 949449,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "Faith, Hope & Trick",
+						"air_date": "1998-10-13",
+						"runtime": 43
+					},
+					{
+						"id": 949450,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "Beauty and the Beasts",
+						"air_date": "1998-10-20",
+						"runtime": 43
+					},
+					{
+						"id": 949451,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "Homecoming",
+						"air_date": "1998-11-03",
+						"runtime": 43
+					},
+					{
+						"id": 949452,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "Band Candy",
+						"air_date": "1998-11-10",
+						"runtime": 43
+					},
+					{
+						"id": 949453,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "Revelations",
+						"air_date": "1998-11-17",
+						"runtime": 43
+					},
+					{
+						"id": 949454,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "Lovers Walk",
+						"air_date": "1998-11-24",
+						"runtime": 43
+					},
+					{
+						"id": 949455,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "The Wish",
+						"air_date": "1998-12-08",
+						"runtime": 43
+					},
+					{
+						"id": 949456,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "Amends",
+						"air_date": "1998-12-15",
+						"runtime": 44
+					},
+					{
+						"id": 949457,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "Gingerbread",
+						"air_date": "1999-01-12",
+						"runtime": 43
+					},
+					{
+						"id": 949458,
+						"season_number": 3,
+						"episode_number": 12,
+						"name": "Helpless",
+						"air_date": "1999-01-19",
+						"runtime": 43
+					},
+					{
+						"id": 949459,
+						"season_number": 3,
+						"episode_number": 13,
+						"name": "The Zeppo",
+						"air_date": "1999-01-26",
+						"runtime": 43
+					},
+					{
+						"id": 949460,
+						"season_number": 3,
+						"episode_number": 14,
+						"name": "Bad Girls",
+						"air_date": "1999-02-09",
+						"runtime": 43
+					},
+					{
+						"id": 949461,
+						"season_number": 3,
+						"episode_number": 15,
+						"name": "Consequences",
+						"air_date": "1999-02-16",
+						"runtime": 43
+					},
+					{
+						"id": 949462,
+						"season_number": 3,
+						"episode_number": 16,
+						"name": "Doppelgangland",
+						"air_date": "1999-02-23",
+						"runtime": 43
+					},
+					{
+						"id": 949463,
+						"season_number": 3,
+						"episode_number": 17,
+						"name": "Enemies",
+						"air_date": "1999-03-16",
+						"runtime": 43
+					},
+					{
+						"id": 949465,
+						"season_number": 3,
+						"episode_number": 18,
+						"name": "Choices",
+						"air_date": "1999-05-04",
+						"runtime": 42
+					},
+					{
+						"id": 949466,
+						"season_number": 3,
+						"episode_number": 19,
+						"name": "The Prom",
+						"air_date": "1999-05-11",
+						"runtime": 43
+					},
+					{
+						"id": 949467,
+						"season_number": 3,
+						"episode_number": 20,
+						"name": "Graduation Day (1)",
+						"air_date": "1999-05-18",
+						"runtime": 43
+					},
+					{
+						"id": 949468,
+						"season_number": 3,
+						"episode_number": 21,
+						"name": "Graduation Day (2)",
+						"air_date": "1999-07-13",
+						"runtime": 43
+					},
+					{
+						"id": 949464,
+						"season_number": 3,
+						"episode_number": 22,
+						"name": "Earshot",
+						"air_date": "1999-09-21",
+						"runtime": 43
+					}
+				]
+			},
+			"95/4": {
+				"episodes": [
+					{
+						"id": 949469,
+						"season_number": 4,
+						"episode_number": 1,
+						"name": "The Freshman",
+						"air_date": "1999-10-05",
+						"runtime": 45
+					},
+					{
+						"id": 949470,
+						"season_number": 4,
+						"episode_number": 2,
+						"name": "Living Conditions",
+						"air_date": "1999-10-12",
+						"runtime": 43
+					},
+					{
+						"id": 949471,
+						"season_number": 4,
+						"episode_number": 3,
+						"name": "The Harsh Light of Day",
+						"air_date": "1999-10-19",
+						"runtime": 44
+					},
+					{
+						"id": 949472,
+						"season_number": 4,
+						"episode_number": 4,
+						"name": "Fear, Itself",
+						"air_date": "1999-10-26",
+						"runtime": 43
+					},
+					{
+						"id": 949473,
+						"season_number": 4,
+						"episode_number": 5,
+						"name": "Beer Bad",
+						"air_date": "1999-11-02",
+						"runtime": 44
+					},
+					{
+						"id": 949474,
+						"season_number": 4,
+						"episode_number": 6,
+						"name": "Wild at Heart",
+						"air_date": "1999-11-09",
+						"runtime": 44
+					},
+					{
+						"id": 949475,
+						"season_number": 4,
+						"episode_number": 7,
+						"name": "The Initiative",
+						"air_date": "1999-11-16",
+						"runtime": 45
+					},
+					{
+						"id": 949476,
+						"season_number": 4,
+						"episode_number": 8,
+						"name": "Pangs",
+						"air_date": "1999-11-23",
+						"runtime": 45
+					},
+					{
+						"id": 949490,
+						"season_number": 4,
+						"episode_number": 9,
+						"name": "Something Blue",
+						"air_date": "1999-11-30",
+						"runtime": 45
+					},
+					{
+						"id": 949477,
+						"season_number": 4,
+						"episode_number": 10,
+						"name": "Hush",
+						"air_date": "1999-12-14",
+						"runtime": 45
+					},
+					{
+						"id": 949478,
+						"season_number": 4,
+						"episode_number": 11,
+						"name": "Doomed",
+						"air_date": "2000-01-18",
+						"runtime": 45
+					},
+					{
+						"id": 949479,
+						"season_number": 4,
+						"episode_number": 12,
+						"name": "A New Man",
+						"air_date": "2000-01-25",
+						"runtime": 43
+					},
+					{
+						"id": 949480,
+						"season_number": 4,
+						"episode_number": 13,
+						"name": "The I in Team",
+						"air_date": "2000-02-08",
+						"runtime": 43
+					},
+					{
+						"id": 949481,
+						"season_number": 4,
+						"episode_number": 14,
+						"name": "Goodbye Iowa",
+						"air_date": "2000-02-15",
+						"runtime": 43
+					},
+					{
+						"id": 949482,
+						"season_number": 4,
+						"episode_number": 15,
+						"name": "This Year's Girl (1)",
+						"air_date": "2000-02-22",
+						"runtime": 43
+					},
+					{
+						"id": 949483,
+						"season_number": 4,
+						"episode_number": 16,
+						"name": "Who Are You? (2)",
+						"air_date": "2000-02-29",
+						"runtime": 43
+					},
+					{
+						"id": 949484,
+						"season_number": 4,
+						"episode_number": 17,
+						"name": "Superstar",
+						"air_date": "2000-04-04",
+						"runtime": 43
+					},
+					{
+						"id": 949485,
+						"season_number": 4,
+						"episode_number": 18,
+						"name": "Where the Wild Things Are",
+						"air_date": "2000-04-25",
+						"runtime": 43
+					},
+					{
+						"id": 949486,
+						"season_number": 4,
+						"episode_number": 19,
+						"name": "New Moon Rising",
+						"air_date": "2000-05-02",
+						"runtime": 43
+					},
+					{
+						"id": 949487,
+						"season_number": 4,
+						"episode_number": 20,
+						"name": "The Yoko Factor (1)",
+						"air_date": "2000-05-09",
+						"runtime": 43
+					},
+					{
+						"id": 949488,
+						"season_number": 4,
+						"episode_number": 21,
+						"name": "Primeval (2)",
+						"air_date": "2000-05-16",
+						"runtime": 43
+					},
+					{
+						"id": 949489,
+						"season_number": 4,
+						"episode_number": 22,
+						"name": "Restless",
+						"air_date": "2000-05-23",
+						"runtime": 43
+					}
+				]
+			},
+			"95/5": {
+				"episodes": [
+					{
+						"id": 949491,
+						"season_number": 5,
+						"episode_number": 1,
+						"name": "Buffy vs. Dracula",
+						"air_date": "2000-09-26",
+						"runtime": 43
+					},
+					{
+						"id": 949492,
+						"season_number": 5,
+						"episode_number": 2,
+						"name": "Real Me",
+						"air_date": "2000-10-03",
+						"runtime": 43
+					},
+					{
+						"id": 949493,
+						"season_number": 5,
+						"episode_number": 3,
+						"name": "The Replacement",
+						"air_date": "2000-10-10",
+						"runtime": 43
+					},
+					{
+						"id": 949494,
+						"season_number": 5,
+						"episode_number": 4,
+						"name": "Out of My Mind",
+						"air_date": "2000-10-17",
+						"runtime": 43
+					},
+					{
+						"id": 949495,
+						"season_number": 5,
+						"episode_number": 5,
+						"name": "No Place Like Home",
+						"air_date": "2000-10-24",
+						"runtime": 43
+					},
+					{
+						"id": 949496,
+						"season_number": 5,
+						"episode_number": 6,
+						"name": "Family",
+						"air_date": "2000-11-07",
+						"runtime": 43
+					},
+					{
+						"id": 949497,
+						"season_number": 5,
+						"episode_number": 7,
+						"name": "Fool for Love",
+						"air_date": "2000-11-14",
+						"runtime": 43
+					},
+					{
+						"id": 949498,
+						"season_number": 5,
+						"episode_number": 8,
+						"name": "Shadow",
+						"air_date": "2000-11-21",
+						"runtime": 43
+					},
+					{
+						"id": 949499,
+						"season_number": 5,
+						"episode_number": 9,
+						"name": "Listening to Fear",
+						"air_date": "2000-11-28",
+						"runtime": 43
+					},
+					{
+						"id": 949500,
+						"season_number": 5,
+						"episode_number": 10,
+						"name": "Into the Woods",
+						"air_date": "2000-12-19",
+						"runtime": 43
+					},
+					{
+						"id": 949501,
+						"season_number": 5,
+						"episode_number": 11,
+						"name": "Triangle",
+						"air_date": "2001-01-09",
+						"runtime": 43
+					},
+					{
+						"id": 949502,
+						"season_number": 5,
+						"episode_number": 12,
+						"name": "Checkpoint",
+						"air_date": "2001-01-23",
+						"runtime": 43
+					},
+					{
+						"id": 949503,
+						"season_number": 5,
+						"episode_number": 13,
+						"name": "Blood Ties",
+						"air_date": "2001-02-06",
+						"runtime": 43
+					},
+					{
+						"id": 949504,
+						"season_number": 5,
+						"episode_number": 14,
+						"name": "Crush",
+						"air_date": "2001-02-13",
+						"runtime": 43
+					},
+					{
+						"id": 949505,
+						"season_number": 5,
+						"episode_number": 15,
+						"name": "I Was Made to Love You",
+						"air_date": "2001-02-20",
+						"runtime": 43
+					},
+					{
+						"id": 949506,
+						"season_number": 5,
+						"episode_number": 16,
+						"name": "The Body",
+						"air_date": "2001-02-27",
+						"runtime": 43
+					},
+					{
+						"id": 949507,
+						"season_number": 5,
+						"episode_number": 17,
+						"name": "Forever",
+						"air_date": "2001-04-17",
+						"runtime": 43
+					},
+					{
+						"id": 949508,
+						"season_number": 5,
+						"episode_number": 18,
+						"name": "Intervention",
+						"air_date": "2001-04-24",
+						"runtime": 43
+					},
+					{
+						"id": 949509,
+						"season_number": 5,
+						"episode_number": 19,
+						"name": "Tough Love",
+						"air_date": "2001-05-01",
+						"runtime": 43
+					},
+					{
+						"id": 949510,
+						"season_number": 5,
+						"episode_number": 20,
+						"name": "Spiral",
+						"air_date": "2001-05-08",
+						"runtime": 43
+					},
+					{
+						"id": 949511,
+						"season_number": 5,
+						"episode_number": 21,
+						"name": "The Weight of the World",
+						"air_date": "2001-05-15",
+						"runtime": 43
+					},
+					{
+						"id": 949512,
+						"season_number": 5,
+						"episode_number": 22,
+						"name": "The Gift",
+						"air_date": "2001-05-22",
+						"runtime": 43
+					}
+				]
+			},
+			"95/6": {
+				"episodes": [
+					{
+						"id": 949517,
+						"season_number": 6,
+						"episode_number": 1,
+						"name": "Bargaining (1)",
+						"air_date": "2001-10-02",
+						"runtime": 43
+					},
+					{
+						"id": 949516,
+						"season_number": 6,
+						"episode_number": 2,
+						"name": "Bargaining (2)",
+						"air_date": "2001-10-02",
+						"runtime": 43
+					},
+					{
+						"id": 949522,
+						"season_number": 6,
+						"episode_number": 3,
+						"name": "After Life",
+						"air_date": "2001-10-09",
+						"runtime": 43
+					},
+					{
+						"id": 949515,
+						"season_number": 6,
+						"episode_number": 4,
+						"name": "Flooded",
+						"air_date": "2001-10-16",
+						"runtime": 43
+					},
+					{
+						"id": 949524,
+						"season_number": 6,
+						"episode_number": 5,
+						"name": "Life Serial",
+						"air_date": "2001-10-23",
+						"runtime": 43
+					},
+					{
+						"id": 949521,
+						"season_number": 6,
+						"episode_number": 6,
+						"name": "All the Way",
+						"air_date": "2001-10-30",
+						"runtime": 43
+					},
+					{
+						"id": 949534,
+						"season_number": 6,
+						"episode_number": 7,
+						"name": "Once More, with Feeling",
+						"air_date": "2001-11-06",
+						"runtime": 50
+					},
+					{
+						"id": 949520,
+						"season_number": 6,
+						"episode_number": 8,
+						"name": "Tabula Rasa",
+						"air_date": "2001-11-13",
+						"runtime": 43
+					},
+					{
+						"id": 949526,
+						"season_number": 6,
+						"episode_number": 9,
+						"name": "Smashed",
+						"air_date": "2001-11-20",
+						"runtime": 43
+					},
+					{
+						"id": 949523,
+						"season_number": 6,
+						"episode_number": 10,
+						"name": "Wrecked",
+						"air_date": "2001-11-27",
+						"runtime": 43
+					},
+					{
+						"id": 949525,
+						"season_number": 6,
+						"episode_number": 11,
+						"name": "Gone",
+						"air_date": "2002-01-08",
+						"runtime": 43
+					},
+					{
+						"id": 949529,
+						"season_number": 6,
+						"episode_number": 12,
+						"name": "Doublemeat Palace",
+						"air_date": "2002-01-29",
+						"runtime": 43
+					},
+					{
+						"id": 949528,
+						"season_number": 6,
+						"episode_number": 13,
+						"name": "Dead Things",
+						"air_date": "2002-02-05",
+						"runtime": 43
+					},
+					{
+						"id": 949527,
+						"season_number": 6,
+						"episode_number": 14,
+						"name": "Older and Far Away",
+						"air_date": "2002-02-12",
+						"runtime": 43
+					},
+					{
+						"id": 949530,
+						"season_number": 6,
+						"episode_number": 15,
+						"name": "As You Were",
+						"air_date": "2002-02-26",
+						"runtime": 43
+					},
+					{
+						"id": 949531,
+						"season_number": 6,
+						"episode_number": 16,
+						"name": "Hell's Bells",
+						"air_date": "2002-03-05",
+						"runtime": 43
+					},
+					{
+						"id": 949533,
+						"season_number": 6,
+						"episode_number": 17,
+						"name": "Normal Again",
+						"air_date": "2002-03-12",
+						"runtime": 43
+					},
+					{
+						"id": 949532,
+						"season_number": 6,
+						"episode_number": 18,
+						"name": "Entropy",
+						"air_date": "2002-04-30",
+						"runtime": 43
+					},
+					{
+						"id": 949514,
+						"season_number": 6,
+						"episode_number": 19,
+						"name": "Seeing Red",
+						"air_date": "2002-05-07",
+						"runtime": 43
+					},
+					{
+						"id": 949513,
+						"season_number": 6,
+						"episode_number": 20,
+						"name": "Villains",
+						"air_date": "2002-05-14",
+						"runtime": 43
+					},
+					{
+						"id": 949519,
+						"season_number": 6,
+						"episode_number": 21,
+						"name": "Two to Go",
+						"air_date": "2002-05-21",
+						"runtime": 43
+					},
+					{
+						"id": 949518,
+						"season_number": 6,
+						"episode_number": 22,
+						"name": "Grave",
+						"air_date": "2002-05-21",
+						"runtime": 43
+					}
+				]
+			},
+			"95/7": {
+				"episodes": [
+					{
+						"id": 949535,
+						"season_number": 7,
+						"episode_number": 1,
+						"name": "Lessons",
+						"air_date": "2002-09-24",
+						"runtime": 43
+					},
+					{
+						"id": 949536,
+						"season_number": 7,
+						"episode_number": 2,
+						"name": "Beneath You",
+						"air_date": "2002-10-01",
+						"runtime": 43
+					},
+					{
+						"id": 949537,
+						"season_number": 7,
+						"episode_number": 3,
+						"name": "Same Time, Same Place",
+						"air_date": "2002-10-08",
+						"runtime": 43
+					},
+					{
+						"id": 949538,
+						"season_number": 7,
+						"episode_number": 4,
+						"name": "Help",
+						"air_date": "2002-10-15",
+						"runtime": 43
+					},
+					{
+						"id": 949539,
+						"season_number": 7,
+						"episode_number": 5,
+						"name": "Selfless",
+						"air_date": "2002-10-22",
+						"runtime": 43
+					},
+					{
+						"id": 949540,
+						"season_number": 7,
+						"episode_number": 6,
+						"name": "Him",
+						"air_date": "2002-11-05",
+						"runtime": 43
+					},
+					{
+						"id": 949541,
+						"season_number": 7,
+						"episode_number": 7,
+						"name": "Conversations with Dead People",
+						"air_date": "2002-11-12",
+						"runtime": 43
+					},
+					{
+						"id": 949542,
+						"season_number": 7,
+						"episode_number": 8,
+						"name": "Sleeper",
+						"air_date": "2002-11-19",
+						"runtime": 43
+					},
+					{
+						"id": 949543,
+						"season_number": 7,
+						"episode_number": 9,
+						"name": "Never Leave Me",
+						"air_date": "2002-11-26",
+						"runtime": 43
+					},
+					{
+						"id": 949544,
+						"season_number": 7,
+						"episode_number": 10,
+						"name": "Bring on the Night",
+						"air_date": "2002-12-17",
+						"runtime": 43
+					},
+					{
+						"id": 949545,
+						"season_number": 7,
+						"episode_number": 11,
+						"name": "Showtime",
+						"air_date": "2003-01-07",
+						"runtime": 43
+					},
+					{
+						"id": 949546,
+						"season_number": 7,
+						"episode_number": 12,
+						"name": "Potential",
+						"air_date": "2003-01-21",
+						"runtime": 43
+					},
+					{
+						"id": 949547,
+						"season_number": 7,
+						"episode_number": 13,
+						"name": "The Killer in Me",
+						"air_date": "2003-02-04",
+						"runtime": 43
+					},
+					{
+						"id": 949548,
+						"season_number": 7,
+						"episode_number": 14,
+						"name": "First Date",
+						"air_date": "2003-02-11",
+						"runtime": 43
+					},
+					{
+						"id": 949549,
+						"season_number": 7,
+						"episode_number": 15,
+						"name": "Get It Done",
+						"air_date": "2003-02-18",
+						"runtime": 43
+					},
+					{
+						"id": 949550,
+						"season_number": 7,
+						"episode_number": 16,
+						"name": "Storyteller",
+						"air_date": "2003-02-25",
+						"runtime": 43
+					},
+					{
+						"id": 949551,
+						"season_number": 7,
+						"episode_number": 17,
+						"name": "Lies My Parents Told Me",
+						"air_date": "2003-03-25",
+						"runtime": 43
+					},
+					{
+						"id": 949552,
+						"season_number": 7,
+						"episode_number": 18,
+						"name": "Dirty Girls",
+						"air_date": "2003-04-15",
+						"runtime": 43
+					},
+					{
+						"id": 949553,
+						"season_number": 7,
+						"episode_number": 19,
+						"name": "Empty Places",
+						"air_date": "2003-04-29",
+						"runtime": 43
+					},
+					{
+						"id": 949554,
+						"season_number": 7,
+						"episode_number": 20,
+						"name": "Touched",
+						"air_date": "2003-05-06",
+						"runtime": 43
+					},
+					{
+						"id": 949555,
+						"season_number": 7,
+						"episode_number": 21,
+						"name": "End of Days",
+						"air_date": "2003-05-13",
+						"runtime": 43
+					},
+					{
+						"id": 949556,
+						"season_number": 7,
+						"episode_number": 22,
+						"name": "Chosen",
+						"air_date": "2003-05-20",
+						"runtime": 43
+					}
+				]
+			},
+			"1786/0": {
+				"episodes": [
+					{
+						"id": 108465,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "Dance of Joy",
+						"air_date": null,
+						"runtime": 30
+					}
+				]
+			},
+			"1786/1": {
+				"episodes": [
+					{
+						"id": 108232,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Knock Knock, Who's There?",
+						"air_date": "1986-03-25",
+						"runtime": 25
+					},
+					{
+						"id": 108231,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Picture This",
+						"air_date": "1986-04-01",
+						"runtime": 24
+					},
+					{
+						"id": 108234,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "First Date",
+						"air_date": "1986-04-08",
+						"runtime": 24
+					},
+					{
+						"id": 108233,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Baby, You Can Drive My Car",
+						"air_date": "1986-04-15",
+						"runtime": 24
+					},
+					{
+						"id": 108236,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Check This",
+						"air_date": "1986-04-22",
+						"runtime": 24
+					},
+					{
+						"id": 108235,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "Happy Birthday, Baby",
+						"air_date": "1986-04-29",
+						"runtime": 24
+					}
+				]
+			},
+			"1786/2": {
+				"episodes": [
+					{
+						"id": 108262,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "Hello Baby",
+						"air_date": "1986-09-17",
+						"runtime": 24
+					},
+					{
+						"id": 108261,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Hunks Like Us",
+						"air_date": "1986-09-24",
+						"runtime": 24
+					},
+					{
+						"id": 108273,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "The Unnatural",
+						"air_date": "1986-10-01",
+						"runtime": 24
+					},
+					{
+						"id": 108264,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "Ladies and Germs",
+						"air_date": "1986-10-15",
+						"runtime": 24
+					},
+					{
+						"id": 108263,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "Lifesavers",
+						"air_date": "1986-10-22",
+						"runtime": 24
+					},
+					{
+						"id": 108266,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "Babes in Babylon",
+						"air_date": "1986-10-29",
+						"runtime": 24
+					},
+					{
+						"id": 954452,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "Falling in Love is...",
+						"air_date": "1986-11-12",
+						"runtime": 24
+					},
+					{
+						"id": 108268,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "Two Men and a Cradle",
+						"air_date": "1986-11-19",
+						"runtime": 24
+					},
+					{
+						"id": 108267,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "Can I Get a Witness",
+						"air_date": "1986-11-26",
+						"runtime": 24
+					},
+					{
+						"id": 108280,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "The Rent Strike",
+						"air_date": "1986-12-10",
+						"runtime": 24
+					},
+					{
+						"id": 108269,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "A Christmas Story",
+						"air_date": "1986-12-17",
+						"runtime": 24
+					},
+					{
+						"id": 108265,
+						"season_number": 2,
+						"episode_number": 12,
+						"name": "Dog Gone Blues",
+						"air_date": "1987-01-07",
+						"runtime": 24
+					},
+					{
+						"id": 108294,
+						"season_number": 2,
+						"episode_number": 13,
+						"name": "Since I Lost My Baby",
+						"air_date": "1987-01-14",
+						"runtime": 24
+					},
+					{
+						"id": 108292,
+						"season_number": 2,
+						"episode_number": 14,
+						"name": "Trouble in Paradise",
+						"air_date": "1987-01-21",
+						"runtime": 24
+					},
+					{
+						"id": 108289,
+						"season_number": 2,
+						"episode_number": 15,
+						"name": "Beautiful Dreamer",
+						"air_date": "1987-01-28",
+						"runtime": 24
+					},
+					{
+						"id": 108304,
+						"season_number": 2,
+						"episode_number": 16,
+						"name": "Tux for Two",
+						"air_date": "1987-02-04",
+						"runtime": 24
+					},
+					{
+						"id": 108305,
+						"season_number": 2,
+						"episode_number": 17,
+						"name": "Ten Speed and a Soft Touch",
+						"air_date": "1987-02-11",
+						"runtime": 24
+					},
+					{
+						"id": 108286,
+						"season_number": 2,
+						"episode_number": 18,
+						"name": "Snow Way to Treat a Lady (1)",
+						"air_date": "1987-02-18",
+						"runtime": 24
+					},
+					{
+						"id": 108296,
+						"season_number": 2,
+						"episode_number": 19,
+						"name": "Snow Way to Treat a Lady (2)",
+						"air_date": "1987-02-25",
+						"runtime": 24
+					},
+					{
+						"id": 108303,
+						"season_number": 2,
+						"episode_number": 20,
+						"name": "Up on a Roof",
+						"air_date": "1987-02-27",
+						"runtime": 24
+					},
+					{
+						"id": 108298,
+						"season_number": 2,
+						"episode_number": 21,
+						"name": "Get a Job",
+						"air_date": "1987-03-05",
+						"runtime": 24
+					},
+					{
+						"id": 108306,
+						"season_number": 2,
+						"episode_number": 22,
+						"name": "Hello, Elaine",
+						"air_date": "1987-04-01",
+						"runtime": 24
+					}
+				]
+			},
+			"1786/3": {
+				"episodes": [
+					{
+						"id": 108311,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "All News That Fits",
+						"air_date": "1987-09-22",
+						"runtime": 24
+					},
+					{
+						"id": 108307,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "Weigh to Go Buddy",
+						"air_date": "1987-09-29",
+						"runtime": 24
+					},
+					{
+						"id": 108308,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "Sexual Harrassment in Chicago",
+						"air_date": "1987-10-07",
+						"runtime": 24
+					},
+					{
+						"id": 108329,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "Taking Stock",
+						"air_date": "1987-10-14",
+						"runtime": 24
+					},
+					{
+						"id": 1895768,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "Better Shop Around",
+						"air_date": "1987-10-21",
+						"runtime": 24
+					},
+					{
+						"id": 108327,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "Your Cheatin' Heart",
+						"air_date": "1987-10-28",
+						"runtime": 24
+					},
+					{
+						"id": 108333,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "The Horn Blows at Midnight",
+						"air_date": "1987-11-04",
+						"runtime": 24
+					},
+					{
+						"id": 108328,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "Karate Kids",
+						"air_date": "1987-11-11",
+						"runtime": 24
+					},
+					{
+						"id": 108330,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "Night School Confidential",
+						"air_date": "1987-11-18",
+						"runtime": 24
+					},
+					{
+						"id": 108331,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "Future Shock",
+						"air_date": "1987-11-25",
+						"runtime": 24
+					},
+					{
+						"id": 108332,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "Couch Potato",
+						"air_date": "1987-12-02",
+						"runtime": 24
+					},
+					{
+						"id": 108322,
+						"season_number": 3,
+						"episode_number": 12,
+						"name": "The Break-In",
+						"air_date": "1987-12-09",
+						"runtime": 24
+					},
+					{
+						"id": 108321,
+						"season_number": 3,
+						"episode_number": 13,
+						"name": "To Be or Not to Be",
+						"air_date": "1988-01-06",
+						"runtime": 24
+					},
+					{
+						"id": 108338,
+						"season_number": 3,
+						"episode_number": 14,
+						"name": "My Lips Are Sealed",
+						"air_date": "1988-01-13",
+						"runtime": 24
+					},
+					{
+						"id": 108334,
+						"season_number": 3,
+						"episode_number": 15,
+						"name": "The Pen Pal",
+						"air_date": "1988-01-27",
+						"runtime": 24
+					},
+					{
+						"id": 108340,
+						"season_number": 3,
+						"episode_number": 16,
+						"name": "Just Desserts",
+						"air_date": "1988-02-03",
+						"runtime": 24
+					},
+					{
+						"id": 108336,
+						"season_number": 3,
+						"episode_number": 17,
+						"name": "Pipe Dreams",
+						"air_date": "1988-02-10",
+						"runtime": 24
+					},
+					{
+						"id": 108335,
+						"season_number": 3,
+						"episode_number": 18,
+						"name": "Bye Bye Biki",
+						"air_date": "1988-02-24",
+						"runtime": 24
+					},
+					{
+						"id": 108341,
+						"season_number": 3,
+						"episode_number": 19,
+						"name": "The Graduate",
+						"air_date": "1988-03-09",
+						"runtime": 24
+					},
+					{
+						"id": 108342,
+						"season_number": 3,
+						"episode_number": 20,
+						"name": "Defiant Guys",
+						"air_date": "1988-03-11",
+						"runtime": 24
+					},
+					{
+						"id": 108339,
+						"season_number": 3,
+						"episode_number": 21,
+						"name": "My Brother, Myself",
+						"air_date": "1988-03-18",
+						"runtime": 24
+					},
+					{
+						"id": 108337,
+						"season_number": 3,
+						"episode_number": 22,
+						"name": "You Gotta Have Friends",
+						"air_date": "1988-03-25",
+						"runtime": 24
+					}
+				]
+			},
+			"1786/4": {
+				"episodes": [
+					{
+						"id": 108343,
+						"season_number": 4,
+						"episode_number": 1,
+						"name": "The Lottery",
+						"air_date": "1988-10-14",
+						"runtime": 24
+					},
+					{
+						"id": 108344,
+						"season_number": 4,
+						"episode_number": 2,
+						"name": "Assertive Training",
+						"air_date": "1988-10-21",
+						"runtime": 24
+					},
+					{
+						"id": 108347,
+						"season_number": 4,
+						"episode_number": 3,
+						"name": "Aliens",
+						"air_date": "1988-10-28",
+						"runtime": 24
+					},
+					{
+						"id": 108345,
+						"season_number": 4,
+						"episode_number": 4,
+						"name": "Piano Movers",
+						"air_date": "1988-11-04",
+						"runtime": 24
+					},
+					{
+						"id": 108348,
+						"season_number": 4,
+						"episode_number": 5,
+						"name": "High Society",
+						"air_date": "1988-11-11",
+						"runtime": 24
+					},
+					{
+						"id": 108346,
+						"season_number": 4,
+						"episode_number": 6,
+						"name": "Up a Lazy River (1)",
+						"air_date": "1988-11-18",
+						"runtime": 24
+					},
+					{
+						"id": 108351,
+						"season_number": 4,
+						"episode_number": 7,
+						"name": "Up a Lazy River (2)",
+						"air_date": "1988-11-25",
+						"runtime": 24
+					},
+					{
+						"id": 108349,
+						"season_number": 4,
+						"episode_number": 8,
+						"name": "College Bound",
+						"air_date": "1988-12-09",
+						"runtime": 24
+					},
+					{
+						"id": 108350,
+						"season_number": 4,
+						"episode_number": 9,
+						"name": "The Gift of the Mypiot",
+						"air_date": "1988-12-16",
+						"runtime": 24
+					},
+					{
+						"id": 108355,
+						"season_number": 4,
+						"episode_number": 10,
+						"name": "Maid to Order",
+						"air_date": "1989-01-06",
+						"runtime": 24
+					},
+					{
+						"id": 108356,
+						"season_number": 4,
+						"episode_number": 11,
+						"name": "That Old Gang of Mine",
+						"air_date": "1989-01-13",
+						"runtime": 24
+					},
+					{
+						"id": 108353,
+						"season_number": 4,
+						"episode_number": 12,
+						"name": "Crimebusters",
+						"air_date": "1989-01-20",
+						"runtime": 24
+					},
+					{
+						"id": 108354,
+						"season_number": 4,
+						"episode_number": 13,
+						"name": "Games People Play",
+						"air_date": "1989-02-03",
+						"runtime": 24
+					},
+					{
+						"id": 108352,
+						"season_number": 4,
+						"episode_number": 14,
+						"name": "Come Fly with Me",
+						"air_date": "1989-02-10",
+						"runtime": 24
+					},
+					{
+						"id": 108360,
+						"season_number": 4,
+						"episode_number": 15,
+						"name": "Blind Alley",
+						"air_date": "1989-02-17",
+						"runtime": 24
+					},
+					{
+						"id": 108359,
+						"season_number": 4,
+						"episode_number": 16,
+						"name": "The 'King' and I",
+						"air_date": "1989-02-24",
+						"runtime": 24
+					},
+					{
+						"id": 108358,
+						"season_number": 4,
+						"episode_number": 17,
+						"name": "Prose and Cons",
+						"air_date": "1989-03-10",
+						"runtime": 24
+					},
+					{
+						"id": 108361,
+						"season_number": 4,
+						"episode_number": 18,
+						"name": "Car Wars",
+						"air_date": "1989-03-17",
+						"runtime": 24
+					},
+					{
+						"id": 108363,
+						"season_number": 4,
+						"episode_number": 19,
+						"name": "Just a Gigolo",
+						"air_date": "1989-03-31",
+						"runtime": 24
+					},
+					{
+						"id": 108362,
+						"season_number": 4,
+						"episode_number": 20,
+						"name": "Seven Card Studs",
+						"air_date": "1989-04-14",
+						"runtime": 24
+					},
+					{
+						"id": 108364,
+						"season_number": 4,
+						"episode_number": 21,
+						"name": "Teacher's Pest",
+						"air_date": "1989-04-28",
+						"runtime": 24
+					},
+					{
+						"id": 108357,
+						"season_number": 4,
+						"episode_number": 22,
+						"name": "Wedding Bell Blues",
+						"air_date": "1989-05-05",
+						"runtime": 24
+					}
+				]
+			},
+			"1786/5": {
+				"episodes": [
+					{
+						"id": 108237,
+						"season_number": 5,
+						"episode_number": 1,
+						"name": "Good Skates",
+						"air_date": "1989-09-22",
+						"runtime": 23
+					},
+					{
+						"id": 108240,
+						"season_number": 5,
+						"episode_number": 2,
+						"name": "Lie-Ability",
+						"air_date": "1989-09-29",
+						"runtime": 23
+					},
+					{
+						"id": 108244,
+						"season_number": 5,
+						"episode_number": 3,
+						"name": "The Newsletter",
+						"air_date": "1989-10-06",
+						"runtime": 23
+					},
+					{
+						"id": 108241,
+						"season_number": 5,
+						"episode_number": 4,
+						"name": "Tooth or Consequences",
+						"air_date": "1989-10-13",
+						"runtime": 23
+					},
+					{
+						"id": 108243,
+						"season_number": 5,
+						"episode_number": 5,
+						"name": "Dog Day Mid-Afternoon",
+						"air_date": "1989-10-20",
+						"runtime": 23
+					},
+					{
+						"id": 108245,
+						"season_number": 5,
+						"episode_number": 6,
+						"name": "Poetry in Motion",
+						"air_date": "1989-11-05",
+						"runtime": 23
+					},
+					{
+						"id": 108239,
+						"season_number": 5,
+						"episode_number": 7,
+						"name": "Father Knows Best (1)",
+						"air_date": "1989-11-10",
+						"runtime": 23
+					},
+					{
+						"id": 108242,
+						"season_number": 5,
+						"episode_number": 8,
+						"name": "Father Knows Best (2)",
+						"air_date": "1989-11-17",
+						"runtime": 23
+					},
+					{
+						"id": 108238,
+						"season_number": 5,
+						"episode_number": 9,
+						"name": "Hello Ball",
+						"air_date": "1989-11-24",
+						"runtime": 23
+					},
+					{
+						"id": 108246,
+						"season_number": 5,
+						"episode_number": 10,
+						"name": "Almost Live from Chicago",
+						"air_date": "1989-12-01",
+						"runtime": 23
+					},
+					{
+						"id": 108247,
+						"season_number": 5,
+						"episode_number": 11,
+						"name": "Home Movies",
+						"air_date": "1989-12-08",
+						"runtime": 23
+					},
+					{
+						"id": 108249,
+						"season_number": 5,
+						"episode_number": 12,
+						"name": "Everybody in the Pool",
+						"air_date": "1989-12-15",
+						"runtime": 23
+					},
+					{
+						"id": 108248,
+						"season_number": 5,
+						"episode_number": 13,
+						"name": "Because They're Cousins",
+						"air_date": "1990-01-05",
+						"runtime": 23
+					},
+					{
+						"id": 108253,
+						"season_number": 5,
+						"episode_number": 14,
+						"name": "Disorderly Orderlies",
+						"air_date": "1990-01-12",
+						"runtime": 23
+					},
+					{
+						"id": 108250,
+						"season_number": 5,
+						"episode_number": 15,
+						"name": "The Selling of Mypos",
+						"air_date": "1990-01-26",
+						"runtime": 23
+					},
+					{
+						"id": 108251,
+						"season_number": 5,
+						"episode_number": 16,
+						"name": "Nightmare Vacation",
+						"air_date": "1990-02-02",
+						"runtime": 23
+					},
+					{
+						"id": 108252,
+						"season_number": 5,
+						"episode_number": 17,
+						"name": "Three's a Crowd",
+						"air_date": "1990-02-09",
+						"runtime": 23
+					},
+					{
+						"id": 108259,
+						"season_number": 5,
+						"episode_number": 18,
+						"name": "Blast From the Past",
+						"air_date": "1990-02-16",
+						"runtime": 23
+					},
+					{
+						"id": 108256,
+						"season_number": 5,
+						"episode_number": 19,
+						"name": "He's the Boss",
+						"air_date": "1990-02-23",
+						"runtime": 23
+					},
+					{
+						"id": 108258,
+						"season_number": 5,
+						"episode_number": 20,
+						"name": "Here Comes the Judge",
+						"air_date": "1990-03-09",
+						"runtime": 23
+					},
+					{
+						"id": 108254,
+						"season_number": 5,
+						"episode_number": 21,
+						"name": "This Old House",
+						"air_date": "1990-03-30",
+						"runtime": 23
+					},
+					{
+						"id": 108255,
+						"season_number": 5,
+						"episode_number": 22,
+						"name": "Eyewitless Reports",
+						"air_date": "1990-04-11",
+						"runtime": 23
+					},
+					{
+						"id": 108260,
+						"season_number": 5,
+						"episode_number": 23,
+						"name": "Bye, Bye Birdie",
+						"air_date": "1990-04-13",
+						"runtime": 23
+					},
+					{
+						"id": 108257,
+						"season_number": 5,
+						"episode_number": 24,
+						"name": "Digging Up the News",
+						"air_date": "1990-04-27",
+						"runtime": 23
+					}
+				]
+			},
+			"1786/6": {
+				"episodes": [
+					{
+						"id": 108420,
+						"season_number": 6,
+						"episode_number": 1,
+						"name": "Safe at Home",
+						"air_date": "1990-09-28",
+						"runtime": 23
+					},
+					{
+						"id": 108396,
+						"season_number": 6,
+						"episode_number": 2,
+						"name": "New Kid on the Block",
+						"air_date": "1990-10-05",
+						"runtime": 23
+					},
+					{
+						"id": 108407,
+						"season_number": 6,
+						"episode_number": 3,
+						"name": "The Break Up",
+						"air_date": "1990-10-12",
+						"runtime": 23
+					},
+					{
+						"id": 108421,
+						"season_number": 6,
+						"episode_number": 4,
+						"name": "A Horse is a Horse",
+						"air_date": "1990-10-19",
+						"runtime": 23
+					},
+					{
+						"id": 108418,
+						"season_number": 6,
+						"episode_number": 5,
+						"name": "Family Feud",
+						"air_date": "1990-10-26",
+						"runtime": 23
+					},
+					{
+						"id": 108423,
+						"season_number": 6,
+						"episode_number": 6,
+						"name": "Call Me Indestructible",
+						"air_date": "1990-11-02",
+						"runtime": 23
+					},
+					{
+						"id": 108391,
+						"season_number": 6,
+						"episode_number": 7,
+						"name": "The Men Who Knew Too Much (1)",
+						"air_date": "1990-11-09",
+						"runtime": 23
+					},
+					{
+						"id": 108419,
+						"season_number": 6,
+						"episode_number": 8,
+						"name": "The Men Who Knew Too Much (2)",
+						"air_date": "1990-11-16",
+						"runtime": 23
+					},
+					{
+						"id": 108422,
+						"season_number": 6,
+						"episode_number": 9,
+						"name": "The Ring",
+						"air_date": "1990-11-23",
+						"runtime": 23
+					},
+					{
+						"id": 108415,
+						"season_number": 6,
+						"episode_number": 10,
+						"name": "Black Widow",
+						"air_date": "1990-11-30",
+						"runtime": 23
+					},
+					{
+						"id": 108425,
+						"season_number": 6,
+						"episode_number": 11,
+						"name": "Sunshine Boys",
+						"air_date": "1990-12-07",
+						"runtime": 23
+					},
+					{
+						"id": 108427,
+						"season_number": 6,
+						"episode_number": 12,
+						"name": "Hocus Pocus",
+						"air_date": "1990-12-28",
+						"runtime": 23
+					},
+					{
+						"id": 108426,
+						"season_number": 6,
+						"episode_number": 13,
+						"name": "Finders Keepers",
+						"air_date": "1991-01-04",
+						"runtime": 23
+					},
+					{
+						"id": 108428,
+						"season_number": 6,
+						"episode_number": 14,
+						"name": "Grandpa",
+						"air_date": "1991-01-11",
+						"runtime": 23
+					},
+					{
+						"id": 108424,
+						"season_number": 6,
+						"episode_number": 15,
+						"name": "Little Apartment of Horrors",
+						"air_date": "1991-01-18",
+						"runtime": 23
+					},
+					{
+						"id": 108436,
+						"season_number": 6,
+						"episode_number": 16,
+						"name": "I Saw This on TV",
+						"air_date": "1991-02-01",
+						"runtime": 23
+					},
+					{
+						"id": 108434,
+						"season_number": 6,
+						"episode_number": 17,
+						"name": "Speak Memory",
+						"air_date": "1991-02-08",
+						"runtime": 23
+					},
+					{
+						"id": 108432,
+						"season_number": 6,
+						"episode_number": 18,
+						"name": "Out of Sync",
+						"air_date": "1991-02-15",
+						"runtime": 23
+					},
+					{
+						"id": 108431,
+						"season_number": 6,
+						"episode_number": 19,
+						"name": "See How They Run",
+						"air_date": "1991-02-22",
+						"runtime": 23
+					},
+					{
+						"id": 108433,
+						"season_number": 6,
+						"episode_number": 20,
+						"name": "Climb Every Billboard",
+						"air_date": "1991-03-15",
+						"runtime": 23
+					},
+					{
+						"id": 108429,
+						"season_number": 6,
+						"episode_number": 21,
+						"name": "A Catered Affair",
+						"air_date": "1991-03-22",
+						"runtime": 23
+					},
+					{
+						"id": 108430,
+						"season_number": 6,
+						"episode_number": 22,
+						"name": "Duck Soup",
+						"air_date": "1991-04-05",
+						"runtime": 23
+					},
+					{
+						"id": 108437,
+						"season_number": 6,
+						"episode_number": 23,
+						"name": "Great Balls of Fire",
+						"air_date": "1991-04-26",
+						"runtime": 23
+					},
+					{
+						"id": 108435,
+						"season_number": 6,
+						"episode_number": 24,
+						"name": "See You in September",
+						"air_date": "1991-05-03",
+						"runtime": 23
+					}
+				]
+			},
+			"1786/7": {
+				"episodes": [
+					{
+						"id": 108370,
+						"season_number": 7,
+						"episode_number": 1,
+						"name": "Bachelor Party",
+						"air_date": "1991-09-20",
+						"runtime": 22
+					},
+					{
+						"id": 108366,
+						"season_number": 7,
+						"episode_number": 2,
+						"name": "The Wedding",
+						"air_date": "1991-09-27",
+						"runtime": 22
+					},
+					{
+						"id": 108371,
+						"season_number": 7,
+						"episode_number": 3,
+						"name": "This New House",
+						"air_date": "1991-10-04",
+						"runtime": 22
+					},
+					{
+						"id": 108367,
+						"season_number": 7,
+						"episode_number": 4,
+						"name": "Door to Door",
+						"air_date": "1991-10-11",
+						"runtime": 22
+					},
+					{
+						"id": 108369,
+						"season_number": 7,
+						"episode_number": 5,
+						"name": "Weekend at Ferdinand's",
+						"air_date": "1991-10-18",
+						"runtime": 22
+					},
+					{
+						"id": 108372,
+						"season_number": 7,
+						"episode_number": 6,
+						"name": "Fright Night",
+						"air_date": "1991-10-25",
+						"runtime": 22
+					},
+					{
+						"id": 108368,
+						"season_number": 7,
+						"episode_number": 7,
+						"name": "The Gazebo",
+						"air_date": "1991-11-01",
+						"runtime": 22
+					},
+					{
+						"id": 108365,
+						"season_number": 7,
+						"episode_number": 8,
+						"name": "Citizenship (1)",
+						"air_date": "1991-11-08",
+						"runtime": 22
+					},
+					{
+						"id": 108377,
+						"season_number": 7,
+						"episode_number": 9,
+						"name": "Citizenship (2)",
+						"air_date": "1991-11-15",
+						"runtime": 22
+					},
+					{
+						"id": 108374,
+						"season_number": 7,
+						"episode_number": 10,
+						"name": "Wild Turkey",
+						"air_date": "1991-11-22",
+						"runtime": 22
+					},
+					{
+						"id": 108373,
+						"season_number": 7,
+						"episode_number": 11,
+						"name": "Dimitri's World",
+						"air_date": "1991-11-29",
+						"runtime": 22
+					},
+					{
+						"id": 108375,
+						"season_number": 7,
+						"episode_number": 12,
+						"name": "Car Tunes",
+						"air_date": "1991-12-06",
+						"runtime": 22
+					},
+					{
+						"id": 108376,
+						"season_number": 7,
+						"episode_number": 13,
+						"name": "Two Angry Men",
+						"air_date": "1992-01-03",
+						"runtime": 22
+					},
+					{
+						"id": 108382,
+						"season_number": 7,
+						"episode_number": 14,
+						"name": "Missing",
+						"air_date": "1992-01-17",
+						"runtime": 22
+					},
+					{
+						"id": 108383,
+						"season_number": 7,
+						"episode_number": 15,
+						"name": "Going Once, Going Twice",
+						"air_date": "1992-02-01",
+						"runtime": 22
+					},
+					{
+						"id": 108384,
+						"season_number": 7,
+						"episode_number": 16,
+						"name": "Yes Sir, That's My Baby",
+						"air_date": "1992-02-08",
+						"runtime": 22
+					},
+					{
+						"id": 108381,
+						"season_number": 7,
+						"episode_number": 17,
+						"name": "Wayne Man",
+						"air_date": "1992-02-29",
+						"runtime": 22
+					},
+					{
+						"id": 108380,
+						"season_number": 7,
+						"episode_number": 18,
+						"name": "The Elevator",
+						"air_date": "1992-03-14",
+						"runtime": 22
+					},
+					{
+						"id": 108378,
+						"season_number": 7,
+						"episode_number": 19,
+						"name": "The Play's the Thing",
+						"air_date": "1992-03-21",
+						"runtime": 22
+					},
+					{
+						"id": 108379,
+						"season_number": 7,
+						"episode_number": 20,
+						"name": "Stress Test",
+						"air_date": "1992-03-28",
+						"runtime": 22
+					},
+					{
+						"id": 108385,
+						"season_number": 7,
+						"episode_number": 21,
+						"name": "...Or Get Off the Pot",
+						"air_date": "1992-04-04",
+						"runtime": 22
+					},
+					{
+						"id": 954453,
+						"season_number": 7,
+						"episode_number": 22,
+						"name": "Chicago Suite",
+						"air_date": "1992-04-11",
+						"runtime": 22
+					},
+					{
+						"id": 108386,
+						"season_number": 7,
+						"episode_number": 23,
+						"name": "It Had to be You",
+						"air_date": "1992-04-18",
+						"runtime": 22
+					},
+					{
+						"id": 108387,
+						"season_number": 7,
+						"episode_number": 24,
+						"name": "Get Me to the Dump on Time",
+						"air_date": "1992-04-18",
+						"runtime": 22
+					}
+				]
+			},
+			"1786/8": {
+				"episodes": [
+					{
+						"id": 954455,
+						"season_number": 8,
+						"episode_number": 1,
+						"name": "The Baby Shower",
+						"air_date": "1993-07-09",
+						"runtime": 22
+					},
+					{
+						"id": 954454,
+						"season_number": 8,
+						"episode_number": 2,
+						"name": "After Hours",
+						"air_date": "1993-07-16",
+						"runtime": 22
+					},
+					{
+						"id": 108464,
+						"season_number": 8,
+						"episode_number": 3,
+						"name": "Lethal Weapon",
+						"air_date": "1993-07-23",
+						"runtime": 22
+					},
+					{
+						"id": 108453,
+						"season_number": 8,
+						"episode_number": 4,
+						"name": "Baby Quiz",
+						"air_date": "1993-07-30",
+						"runtime": 22
+					},
+					{
+						"id": 108438,
+						"season_number": 8,
+						"episode_number": 5,
+						"name": "Up, Up and Away (1)",
+						"air_date": "1993-08-06",
+						"runtime": 22
+					},
+					{
+						"id": 108459,
+						"season_number": 8,
+						"episode_number": 6,
+						"name": "Up, Up and Away (2)",
+						"air_date": "1993-08-06",
+						"runtime": 22
+					}
+				]
+			},
+			"9163/1": {
+				"episodes": [
+					{
+						"id": 404656,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Part 1",
+						"air_date": "2001-05-10",
+						"runtime": 91
+					},
+					{
+						"id": 404657,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Part 2",
+						"air_date": "2001-05-17",
+						"runtime": 61
+					},
+					{
+						"id": 404658,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Part 3",
+						"air_date": "2001-05-24",
+						"runtime": 87
+					}
+				]
+			},
+			"9163/2": {
+				"episodes": []
+			}
+		},
+		"tvdbEpisodes": {
+			"70327": {
+				"data": {
+					"episodes": [
+						{
+							"id": 328099,
+							"name": "Unaired Pilot",
+							"aired": "1970-01-01",
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 25
+						},
+						{
+							"id": 2,
+							"name": "Welcome to the Hellmouth (1)",
+							"aired": "1997-03-10",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 43
+						},
+						{
+							"id": 3,
+							"name": "The Harvest (2)",
+							"aired": "1997-03-10",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 4,
+							"name": "Witch",
+							"aired": "1997-03-17",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5,
+							"name": "Teacher's Pet",
+							"aired": "1997-03-24",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 6,
+							"name": "Never Kill a Boy on the First Date",
+							"aired": "1997-03-31",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 7,
+							"name": "The Pack",
+							"aired": "1997-04-07",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 8,
+							"name": "Angel",
+							"aired": "1997-04-14",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 9,
+							"name": "I Robot, You Jane",
+							"aired": "1997-04-28",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 10,
+							"name": "The Puppet Show",
+							"aired": "1997-05-05",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 11,
+							"name": "Nightmares",
+							"aired": "1997-05-12",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 12,
+							"name": "Out of Mind, Out of Sight",
+							"aired": "1997-05-19",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 13,
+							"name": "Prophecy Girl",
+							"aired": "1997-06-02",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 14,
+							"name": "When She Was Bad",
+							"aired": "1997-09-15",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 15,
+							"name": "Some Assembly Required",
+							"aired": "1997-09-22",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 44
+						},
+						{
+							"id": 16,
+							"name": "School Hard",
+							"aired": "1997-09-29",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 17,
+							"name": "Inca Mummy Girl",
+							"aired": "1997-10-06",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 18,
+							"name": "Reptile Boy",
+							"aired": "1997-10-13",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 44
+						},
+						{
+							"id": 19,
+							"name": "Halloween",
+							"aired": "1997-10-27",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 44
+						},
+						{
+							"id": 20,
+							"name": "Lie to Me",
+							"aired": "1997-11-03",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 21,
+							"name": "The Dark Age",
+							"aired": "1997-11-10",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 22,
+							"name": "What's My Line? (1)",
+							"aired": "1997-11-17",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 44
+						},
+						{
+							"id": 23,
+							"name": "What's My Line? (2)",
+							"aired": "1997-11-24",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 44
+						},
+						{
+							"id": 24,
+							"name": "Ted",
+							"aired": "1997-12-08",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 25,
+							"name": "Bad Eggs",
+							"aired": "1998-01-12",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 44
+						},
+						{
+							"id": 26,
+							"name": "Surprise (1)",
+							"aired": "1998-01-19",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 44
+						},
+						{
+							"id": 27,
+							"name": "Innocence (2)",
+							"aired": "1998-01-20",
+							"number": 14,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 28,
+							"name": "Phases",
+							"aired": "1998-01-27",
+							"number": 15,
+							"seasonNumber": 2,
+							"runtime": 44
+						},
+						{
+							"id": 29,
+							"name": "Bewitched, Bothered and Bewildered",
+							"aired": "1998-02-10",
+							"number": 16,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 30,
+							"name": "Passion",
+							"aired": "1998-02-24",
+							"number": 17,
+							"seasonNumber": 2,
+							"runtime": 44
+						},
+						{
+							"id": 31,
+							"name": "Killed by Death",
+							"aired": "1998-03-03",
+							"number": 18,
+							"seasonNumber": 2,
+							"runtime": 44
+						},
+						{
+							"id": 32,
+							"name": "I Only Have Eyes for You",
+							"aired": "1998-04-28",
+							"number": 19,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 33,
+							"name": "Go Fish",
+							"aired": "1998-05-05",
+							"number": 20,
+							"seasonNumber": 2,
+							"runtime": 43
+						},
+						{
+							"id": 34,
+							"name": "Becoming (1)",
+							"aired": "1998-05-12",
+							"number": 21,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 35,
+							"name": "Becoming (2)",
+							"aired": "1998-05-19",
+							"number": 22,
+							"seasonNumber": 2,
+							"runtime": 44
+						},
+						{
+							"id": 36,
+							"name": "Anne",
+							"aired": "1998-09-29",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 37,
+							"name": "Dead Man's Party",
+							"aired": "1998-10-06",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 38,
+							"name": "Faith, Hope and Trick",
+							"aired": "1998-10-13",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 39,
+							"name": "Beauty and the Beasts",
+							"aired": "1998-10-20",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 40,
+							"name": "Homecoming",
+							"aired": "1998-11-03",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 41,
+							"name": "Band Candy",
+							"aired": "1998-11-10",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 44
+						},
+						{
+							"id": 42,
+							"name": "Revelations",
+							"aired": "1998-11-17",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 43,
+							"name": "Lover's Walk",
+							"aired": "1998-11-24",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 44,
+							"name": "The Wish",
+							"aired": "1998-12-08",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 45,
+							"name": "Amends",
+							"aired": "1998-12-15",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 46,
+							"name": "Gingerbread",
+							"aired": "1999-01-12",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 44
+						},
+						{
+							"id": 47,
+							"name": "Helpless",
+							"aired": "1999-01-19",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 48,
+							"name": "The Zeppo",
+							"aired": "1999-01-26",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 44
+						},
+						{
+							"id": 49,
+							"name": "Bad Girls",
+							"aired": "1999-02-09",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 50,
+							"name": "Consequences",
+							"aired": "1999-02-16",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 44
+						},
+						{
+							"id": 51,
+							"name": "Doppelgangland",
+							"aired": "1999-02-23",
+							"number": 16,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 52,
+							"name": "Enemies",
+							"aired": "1999-03-16",
+							"number": 17,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 53,
+							"name": "Earshot",
+							"aired": "1999-04-21",
+							"number": 18,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 54,
+							"name": "Choices",
+							"aired": "1999-05-04",
+							"number": 19,
+							"seasonNumber": 3,
+							"runtime": 44
+						},
+						{
+							"id": 55,
+							"name": "The Prom",
+							"aired": "1999-05-11",
+							"number": 20,
+							"seasonNumber": 3,
+							"runtime": 44
+						},
+						{
+							"id": 56,
+							"name": "Graduation Day (1)",
+							"aired": "1999-05-18",
+							"number": 21,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 57,
+							"name": "Graduation Day (2)",
+							"aired": "1999-07-13",
+							"number": 22,
+							"seasonNumber": 3,
+							"runtime": 44
+						},
+						{
+							"id": 58,
+							"name": "The Freshman",
+							"aired": "1999-10-05",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 44
+						},
+						{
+							"id": 59,
+							"name": "Living Conditions",
+							"aired": "1999-10-12",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 43
+						},
+						{
+							"id": 60,
+							"name": "The Harsh Light of Day",
+							"aired": "1999-10-19",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 44
+						},
+						{
+							"id": 61,
+							"name": "Fear, Itself",
+							"aired": "1999-10-26",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 43
+						},
+						{
+							"id": 62,
+							"name": "Beer Bad",
+							"aired": "1999-11-02",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 43
+						},
+						{
+							"id": 63,
+							"name": "Wild at Heart",
+							"aired": "1999-11-09",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 44
+						},
+						{
+							"id": 64,
+							"name": "The Initiative",
+							"aired": "1999-11-16",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 44
+						},
+						{
+							"id": 65,
+							"name": "Pangs",
+							"aired": "1999-11-23",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 66,
+							"name": "Something Blue",
+							"aired": "1999-11-30",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 44
+						},
+						{
+							"id": 67,
+							"name": "Hush",
+							"aired": "1999-12-14",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 44
+						},
+						{
+							"id": 68,
+							"name": "Doomed",
+							"aired": "2000-01-18",
+							"number": 11,
+							"seasonNumber": 4,
+							"runtime": 44
+						},
+						{
+							"id": 69,
+							"name": "A New Man",
+							"aired": "2000-01-25",
+							"number": 12,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 70,
+							"name": "The I In Team",
+							"aired": "2000-02-08",
+							"number": 13,
+							"seasonNumber": 4,
+							"runtime": 44
+						},
+						{
+							"id": 71,
+							"name": "Goodbye Iowa",
+							"aired": "2000-02-15",
+							"number": 14,
+							"seasonNumber": 4,
+							"runtime": 44
+						},
+						{
+							"id": 72,
+							"name": "This Year's Girl (1)",
+							"aired": "2000-02-22",
+							"number": 15,
+							"seasonNumber": 4,
+							"runtime": 44
+						},
+						{
+							"id": 73,
+							"name": "Who Are You? (2)",
+							"aired": "2000-02-29",
+							"number": 16,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 74,
+							"name": "Superstar",
+							"aired": "2000-04-04",
+							"number": 17,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 75,
+							"name": "Where the Wild Things Are",
+							"aired": "2000-04-25",
+							"number": 18,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 76,
+							"name": "New Moon Rising",
+							"aired": "2000-05-02",
+							"number": 19,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 77,
+							"name": "The Yoko Factor (1)",
+							"aired": "2000-05-09",
+							"number": 20,
+							"seasonNumber": 4,
+							"runtime": 44
+						},
+						{
+							"id": 78,
+							"name": "Primeval (2)",
+							"aired": "2000-05-16",
+							"number": 21,
+							"seasonNumber": 4,
+							"runtime": 44
+						},
+						{
+							"id": 79,
+							"name": "Restless",
+							"aired": "2000-05-23",
+							"number": 22,
+							"seasonNumber": 4,
+							"runtime": 44
+						},
+						{
+							"id": 80,
+							"name": "Buffy vs Dracula",
+							"aired": "2000-09-26",
+							"number": 1,
+							"seasonNumber": 5,
+							"runtime": 43
+						},
+						{
+							"id": 81,
+							"name": "Real Me",
+							"aired": "2000-10-03",
+							"number": 2,
+							"seasonNumber": 5,
+							"runtime": 43
+						},
+						{
+							"id": 82,
+							"name": "The Replacement",
+							"aired": "2000-10-10",
+							"number": 3,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 83,
+							"name": "Out of My Mind",
+							"aired": "2000-10-17",
+							"number": 4,
+							"seasonNumber": 5,
+							"runtime": 44
+						},
+						{
+							"id": 84,
+							"name": "No Place Like Home",
+							"aired": "2000-10-24",
+							"number": 5,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 85,
+							"name": "Family",
+							"aired": "2000-11-07",
+							"number": 6,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 86,
+							"name": "Fool for Love",
+							"aired": "2000-11-14",
+							"number": 7,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 87,
+							"name": "Shadow",
+							"aired": "2000-11-21",
+							"number": 8,
+							"seasonNumber": 5,
+							"runtime": 44
+						},
+						{
+							"id": 88,
+							"name": "Listening to Fear",
+							"aired": "2000-11-28",
+							"number": 9,
+							"seasonNumber": 5,
+							"runtime": 44
+						},
+						{
+							"id": 89,
+							"name": "Into the Woods",
+							"aired": "2000-12-19",
+							"number": 10,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 90,
+							"name": "Triangle",
+							"aired": "2001-01-09",
+							"number": 11,
+							"seasonNumber": 5,
+							"runtime": 44
+						},
+						{
+							"id": 91,
+							"name": "Checkpoint",
+							"aired": "2001-01-23",
+							"number": 12,
+							"seasonNumber": 5,
+							"runtime": 44
+						},
+						{
+							"id": 92,
+							"name": "Blood Ties",
+							"aired": "2001-02-06",
+							"number": 13,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 93,
+							"name": "Crush",
+							"aired": "2001-02-13",
+							"number": 14,
+							"seasonNumber": 5,
+							"runtime": 44
+						},
+						{
+							"id": 94,
+							"name": "I Was Made to Love You",
+							"aired": "2001-02-20",
+							"number": 15,
+							"seasonNumber": 5,
+							"runtime": 44
+						},
+						{
+							"id": 95,
+							"name": "The Body",
+							"aired": "2001-02-27",
+							"number": 16,
+							"seasonNumber": 5,
+							"runtime": 44
+						},
+						{
+							"id": 96,
+							"name": "Forever",
+							"aired": "2001-04-17",
+							"number": 17,
+							"seasonNumber": 5,
+							"runtime": 44
+						},
+						{
+							"id": 97,
+							"name": "Intervention",
+							"aired": "2001-04-24",
+							"number": 18,
+							"seasonNumber": 5,
+							"runtime": 44
+						},
+						{
+							"id": 98,
+							"name": "Tough Love",
+							"aired": "2001-05-01",
+							"number": 19,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 99,
+							"name": "Spiral",
+							"aired": "2001-05-08",
+							"number": 20,
+							"seasonNumber": 5,
+							"runtime": 44
+						},
+						{
+							"id": 100,
+							"name": "The Weight of the World",
+							"aired": "2001-05-15",
+							"number": 21,
+							"seasonNumber": 5,
+							"runtime": 44
+						},
+						{
+							"id": 101,
+							"name": "The Gift",
+							"aired": "2001-05-22",
+							"number": 22,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 102,
+							"name": "Bargaining (1)",
+							"aired": "2001-10-02",
+							"number": 1,
+							"seasonNumber": 6,
+							"runtime": 44
+						},
+						{
+							"id": 103,
+							"name": "Bargaining (2)",
+							"aired": "2001-10-02",
+							"number": 2,
+							"seasonNumber": 6,
+							"runtime": 44
+						},
+						{
+							"id": 104,
+							"name": "After Life",
+							"aired": "2001-10-09",
+							"number": 3,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 105,
+							"name": "Flooded",
+							"aired": "2001-10-16",
+							"number": 4,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 106,
+							"name": "Life Serial",
+							"aired": "2001-10-23",
+							"number": 5,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 107,
+							"name": "All the Way",
+							"aired": "2001-10-30",
+							"number": 6,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 108,
+							"name": "Once More, With Feeling",
+							"aired": "2001-11-06",
+							"number": 7,
+							"seasonNumber": 6,
+							"runtime": 51
+						},
+						{
+							"id": 109,
+							"name": "Tabula Rasa",
+							"aired": "2001-11-13",
+							"number": 8,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 110,
+							"name": "Smashed",
+							"aired": "2001-11-20",
+							"number": 9,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 111,
+							"name": "Wrecked",
+							"aired": "2001-11-27",
+							"number": 10,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 112,
+							"name": "Gone",
+							"aired": "2002-01-08",
+							"number": 11,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 113,
+							"name": "Doublemeat Palace",
+							"aired": "2002-01-29",
+							"number": 12,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 114,
+							"name": "Dead Things",
+							"aired": "2002-02-05",
+							"number": 13,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 115,
+							"name": "Older and Far Away",
+							"aired": "2002-02-12",
+							"number": 14,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 116,
+							"name": "As You Were",
+							"aired": "2002-02-26",
+							"number": 15,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 117,
+							"name": "Hell's Bells",
+							"aired": "2002-03-05",
+							"number": 16,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 118,
+							"name": "Normal Again",
+							"aired": "2002-03-12",
+							"number": 17,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 119,
+							"name": "Entropy",
+							"aired": "2002-04-30",
+							"number": 18,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 120,
+							"name": "Seeing Red",
+							"aired": "2002-05-07",
+							"number": 19,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 121,
+							"name": "Villains",
+							"aired": "2002-05-14",
+							"number": 20,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 122,
+							"name": "Two to Go (1)",
+							"aired": "2002-05-21",
+							"number": 21,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 123,
+							"name": "Grave (2)",
+							"aired": "2002-05-21",
+							"number": 22,
+							"seasonNumber": 6,
+							"runtime": 44
+						},
+						{
+							"id": 124,
+							"name": "Lessons",
+							"aired": "2002-09-24",
+							"number": 1,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 125,
+							"name": "Beneath You",
+							"aired": "2002-10-01",
+							"number": 2,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 126,
+							"name": "Same Time, Same Place",
+							"aired": "2002-10-08",
+							"number": 3,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 127,
+							"name": "Help",
+							"aired": "2002-10-15",
+							"number": 4,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 128,
+							"name": "Selfless",
+							"aired": "2002-10-22",
+							"number": 5,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 129,
+							"name": "Him",
+							"aired": "2002-11-05",
+							"number": 6,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 130,
+							"name": "Conversations with Dead People",
+							"aired": "2002-11-12",
+							"number": 7,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 131,
+							"name": "Sleeper",
+							"aired": "2002-11-19",
+							"number": 8,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 132,
+							"name": "Never Leave Me",
+							"aired": "2002-11-26",
+							"number": 9,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 133,
+							"name": "Bring on the Night",
+							"aired": "2002-12-17",
+							"number": 10,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 134,
+							"name": "Showtime",
+							"aired": "2003-01-07",
+							"number": 11,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 135,
+							"name": "Potential",
+							"aired": "2003-01-21",
+							"number": 12,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 136,
+							"name": "The Killer in Me",
+							"aired": "2003-02-04",
+							"number": 13,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 137,
+							"name": "First Date",
+							"aired": "2003-02-11",
+							"number": 14,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 138,
+							"name": "Get It Done",
+							"aired": "2003-02-18",
+							"number": 15,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 139,
+							"name": "Storyteller",
+							"aired": "2003-02-25",
+							"number": 16,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 140,
+							"name": "Lies My Parents Told Me",
+							"aired": "2003-03-25",
+							"number": 17,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 141,
+							"name": "Dirty Girls",
+							"aired": "2003-04-15",
+							"number": 18,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 142,
+							"name": "Empty Places",
+							"aired": "2003-04-29",
+							"number": 19,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 143,
+							"name": "Touched",
+							"aired": "2003-05-06",
+							"number": 20,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 144,
+							"name": "End of Days",
+							"aired": "2003-05-13",
+							"number": 21,
+							"seasonNumber": 7,
+							"runtime": 43
+						},
+						{
+							"id": 145,
+							"name": "Chosen",
+							"aired": "2003-05-20",
+							"number": 22,
+							"seasonNumber": 7,
+							"runtime": 44
+						}
+					]
+				}
+			},
+			"70570": {
+				"data": {
+					"episodes": [
+						{
+							"id": 2527161,
+							"name": "Dance of Joy",
+							"aired": null,
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 25
+						},
+						{
+							"id": 9545934,
+							"name": "Perfect Stranger Things",
+							"aired": "2017-11-06",
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 12622,
+							"name": "Knock, Knock, Who's There?",
+							"aired": "1986-03-25",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 12623,
+							"name": "Picture This",
+							"aired": "1986-04-01",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 12624,
+							"name": "First Date",
+							"aired": "1986-04-08",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 12625,
+							"name": "Baby, You Can Drive My Car",
+							"aired": "1986-04-15",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 12626,
+							"name": "Check This",
+							"aired": "1986-04-22",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 12627,
+							"name": "Happy Birthday, Baby",
+							"aired": "1986-04-29",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 12628,
+							"name": "Hello, Baby",
+							"aired": "1986-09-17",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12629,
+							"name": "Hunks Like Us",
+							"aired": "1986-09-24",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12630,
+							"name": "The Unnatural",
+							"aired": "1986-10-01",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12631,
+							"name": "Ladies and Germs",
+							"aired": "1986-10-15",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12632,
+							"name": "Lifesavers",
+							"aired": "1986-10-22",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12633,
+							"name": "Babes in Babylon",
+							"aired": "1986-10-29",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12634,
+							"name": "Falling in Love Is...",
+							"aired": "1986-11-12",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12635,
+							"name": "Two Men and a Cradle",
+							"aired": "1986-11-19",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12636,
+							"name": "Can I Get a Witness?",
+							"aired": "1986-11-26",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12637,
+							"name": "The Rent Strike",
+							"aired": "1986-12-10",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12638,
+							"name": "A Christmas Story",
+							"aired": "1986-12-17",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12639,
+							"name": "Dog Gone Blues",
+							"aired": "1987-01-07",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12640,
+							"name": "Since I Lost My Baby",
+							"aired": "1987-01-14",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12641,
+							"name": "Trouble in Paradise",
+							"aired": "1987-01-21",
+							"number": 14,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12642,
+							"name": "Beautiful Dreamer",
+							"aired": "1987-01-28",
+							"number": 15,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12643,
+							"name": "Tux for Two",
+							"aired": "1987-02-04",
+							"number": 16,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12644,
+							"name": "Ten Speed and a Soft Touch",
+							"aired": "1987-02-11",
+							"number": 17,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12645,
+							"name": "Snow Way to Treat a Lady (1)",
+							"aired": "1987-02-18",
+							"number": 18,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12646,
+							"name": "Snow Way to Treat a Lady (2)",
+							"aired": "1987-02-25",
+							"number": 19,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12648,
+							"name": "Get a Job",
+							"aired": "1987-03-05",
+							"number": 20,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12649,
+							"name": "Hello, Elaine",
+							"aired": "1987-04-01",
+							"number": 21,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12647,
+							"name": "Up on a Roof",
+							"aired": "1987-05-06",
+							"number": 22,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 12650,
+							"name": "All the News That Fits",
+							"aired": "1987-09-22",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12651,
+							"name": "Weigh to Go, Buddy",
+							"aired": "1987-09-29",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12652,
+							"name": "Sexual Harrassment in Chicago",
+							"aired": "1987-10-07",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12653,
+							"name": "Taking Stock",
+							"aired": "1987-10-14",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12654,
+							"name": "Better Shop Around",
+							"aired": "1987-10-21",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12655,
+							"name": "Your Cheatin' Heart",
+							"aired": "1987-10-28",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12656,
+							"name": "The Horn Blows at Midnight",
+							"aired": "1987-11-04",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12657,
+							"name": "The Karate Kids",
+							"aired": "1987-11-11",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12658,
+							"name": "Night School Confidential",
+							"aired": "1987-11-18",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12659,
+							"name": "Future Shock",
+							"aired": "1987-11-25",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12660,
+							"name": "Couch Potato",
+							"aired": "1987-12-02",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12661,
+							"name": "The Break-In",
+							"aired": "1987-12-09",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12662,
+							"name": "To Be or Not to Be",
+							"aired": "1988-01-06",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12663,
+							"name": "My Lips are Sealed",
+							"aired": "1988-01-13",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12664,
+							"name": "The Pen Pal",
+							"aired": "1988-01-27",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12665,
+							"name": "Just Desserts",
+							"aired": "1988-02-03",
+							"number": 16,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12666,
+							"name": "Pipe Dreams",
+							"aired": "1988-02-10",
+							"number": 17,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12667,
+							"name": "Bye Bye Biki",
+							"aired": "1988-02-24",
+							"number": 18,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12668,
+							"name": "The Graduate",
+							"aired": "1988-03-09",
+							"number": 19,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12669,
+							"name": "The Defiant Guys",
+							"aired": "1988-03-11",
+							"number": 20,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12670,
+							"name": "My Brother, Myself",
+							"aired": "1988-03-18",
+							"number": 21,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12671,
+							"name": "You Gotta Have Friends",
+							"aired": "1988-03-25",
+							"number": 22,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 12672,
+							"name": "The Lottery",
+							"aired": "1988-10-14",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12673,
+							"name": "Assertive Training",
+							"aired": "1988-10-21",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12674,
+							"name": "Aliens",
+							"aired": "1988-10-28",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12675,
+							"name": "Piano Movers",
+							"aired": "1988-11-04",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12676,
+							"name": "High Society",
+							"aired": "1988-11-11",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12677,
+							"name": "Up a Lazy River (1)",
+							"aired": "1988-11-18",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12678,
+							"name": "Up a Lazy River (2)",
+							"aired": "1988-11-25",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12679,
+							"name": "College Bound",
+							"aired": "1988-12-09",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12680,
+							"name": "The Gift of the Mypiot",
+							"aired": "1988-12-16",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12681,
+							"name": "Maid to Order",
+							"aired": "1989-01-06",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12682,
+							"name": "That Old Gang of Mine",
+							"aired": "1989-01-13",
+							"number": 11,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12683,
+							"name": "Crimebusters",
+							"aired": "1989-01-20",
+							"number": 12,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12684,
+							"name": "Games People Play",
+							"aired": "1989-02-03",
+							"number": 13,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12685,
+							"name": "Come Fly with Me",
+							"aired": "1989-02-10",
+							"number": 14,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12686,
+							"name": "Blind Alley",
+							"aired": "1989-02-17",
+							"number": 15,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12687,
+							"name": "The King and I",
+							"aired": "1989-02-24",
+							"number": 16,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12688,
+							"name": "Prose and Cons",
+							"aired": "1989-03-10",
+							"number": 17,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12689,
+							"name": "Car Wars",
+							"aired": "1989-03-17",
+							"number": 18,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12690,
+							"name": "Just a Gigolo",
+							"aired": "1989-03-31",
+							"number": 19,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12691,
+							"name": "Seven Card Studs",
+							"aired": "1989-04-14",
+							"number": 20,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12692,
+							"name": "Teacher's Pest",
+							"aired": "1989-04-28",
+							"number": 21,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12693,
+							"name": "Wedding Belle Blues",
+							"aired": "1989-05-05",
+							"number": 22,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 12694,
+							"name": "Good Skates",
+							"aired": "1989-09-22",
+							"number": 1,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12695,
+							"name": "Lie-Ability",
+							"aired": "1989-09-29",
+							"number": 2,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12696,
+							"name": "The Newsletter",
+							"aired": "1989-10-06",
+							"number": 3,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12697,
+							"name": "Tooth or Consequences",
+							"aired": "1989-10-13",
+							"number": 4,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12698,
+							"name": "Dog Day Mid-Afternoon",
+							"aired": "1989-10-20",
+							"number": 5,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12699,
+							"name": "Poetry in Motion",
+							"aired": "1989-11-05",
+							"number": 6,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12700,
+							"name": "Father Knows Best (1)",
+							"aired": "1989-11-10",
+							"number": 7,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12701,
+							"name": "Father Knows Best (2)",
+							"aired": "1989-11-17",
+							"number": 8,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12702,
+							"name": "Hello Ball",
+							"aired": "1989-11-24",
+							"number": 9,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12703,
+							"name": "Almost Live From Chicago",
+							"aired": "1989-12-01",
+							"number": 10,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12704,
+							"name": "Home Movies",
+							"aired": "1989-12-08",
+							"number": 11,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12705,
+							"name": "Everybody in the Pool",
+							"aired": "1989-12-15",
+							"number": 12,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12706,
+							"name": "Because They're Cousins",
+							"aired": "1990-01-05",
+							"number": 13,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12707,
+							"name": "Disorderly Orderlies",
+							"aired": "1990-01-12",
+							"number": 14,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12708,
+							"name": "The Selling of Mypos",
+							"aired": "1990-01-26",
+							"number": 15,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12709,
+							"name": "Nightmare Vacation",
+							"aired": "1990-02-02",
+							"number": 16,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12710,
+							"name": "Three's a Crowd",
+							"aired": "1990-02-09",
+							"number": 17,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12711,
+							"name": "Blast From the Past",
+							"aired": "1990-02-16",
+							"number": 18,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12712,
+							"name": "He's the Boss",
+							"aired": "1990-02-23",
+							"number": 19,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12713,
+							"name": "Here Comes the Judge",
+							"aired": "1990-03-09",
+							"number": 20,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12714,
+							"name": "This Old House",
+							"aired": "1990-03-30",
+							"number": 21,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12715,
+							"name": "Eyewitless Reports",
+							"aired": "1990-04-11",
+							"number": 22,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12716,
+							"name": "Bye, Bye Birdie",
+							"aired": "1990-04-13",
+							"number": 23,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12717,
+							"name": "Digging Up the News",
+							"aired": "1990-04-27",
+							"number": 24,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 12718,
+							"name": "Safe at Home",
+							"aired": "1990-09-28",
+							"number": 1,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12719,
+							"name": "New Kid on the Block",
+							"aired": "1990-10-05",
+							"number": 2,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12720,
+							"name": "The Breakup",
+							"aired": "1990-10-12",
+							"number": 3,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12721,
+							"name": "A Horse is a Horse",
+							"aired": "1990-10-19",
+							"number": 4,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12722,
+							"name": "Family Feud",
+							"aired": "1990-10-26",
+							"number": 5,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12723,
+							"name": "Call Me Indestructible",
+							"aired": "1990-11-02",
+							"number": 6,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12724,
+							"name": "The Men Who Knew Too Much (1)",
+							"aired": "1990-11-09",
+							"number": 7,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12725,
+							"name": "The Men Who Knew Too Much (2)",
+							"aired": "1990-11-16",
+							"number": 8,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12726,
+							"name": "The Ring",
+							"aired": "1990-11-23",
+							"number": 9,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12727,
+							"name": "Black Widow",
+							"aired": "1990-11-30",
+							"number": 10,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12728,
+							"name": "The Sunshine Boys",
+							"aired": "1990-12-07",
+							"number": 11,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12729,
+							"name": "Hocus Pocus",
+							"aired": "1990-12-28",
+							"number": 12,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12730,
+							"name": "Finders Keepers",
+							"aired": "1991-01-04",
+							"number": 13,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12731,
+							"name": "Grandpa",
+							"aired": "1991-01-11",
+							"number": 14,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12732,
+							"name": "Little Apartment of Horrors",
+							"aired": "1991-01-18",
+							"number": 15,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12733,
+							"name": "I Saw This on TV",
+							"aired": "1991-02-01",
+							"number": 16,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12734,
+							"name": "Speak, Memory",
+							"aired": "1991-02-08",
+							"number": 17,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12735,
+							"name": "Out of Sync",
+							"aired": "1991-02-15",
+							"number": 18,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12736,
+							"name": "See How They Run",
+							"aired": "1991-02-22",
+							"number": 19,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12737,
+							"name": "Climb Every Billboard",
+							"aired": "1991-03-15",
+							"number": 20,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12738,
+							"name": "A Catered Affair",
+							"aired": "1991-03-22",
+							"number": 21,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12739,
+							"name": "Duck Soup",
+							"aired": "1991-04-05",
+							"number": 22,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12740,
+							"name": "Great Balls of Fire",
+							"aired": "1991-04-26",
+							"number": 23,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12741,
+							"name": "See You in September",
+							"aired": "1991-05-03",
+							"number": 24,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 12742,
+							"name": "Bachelor Party",
+							"aired": "1991-09-20",
+							"number": 1,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12743,
+							"name": "The Wedding",
+							"aired": "1991-09-27",
+							"number": 2,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12744,
+							"name": "This New House",
+							"aired": "1991-10-04",
+							"number": 3,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12745,
+							"name": "Door to Door",
+							"aired": "1991-10-11",
+							"number": 4,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12746,
+							"name": "Weekend at Ferdinand's",
+							"aired": "1991-10-18",
+							"number": 5,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12747,
+							"name": "Fright Night",
+							"aired": "1991-10-25",
+							"number": 6,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12748,
+							"name": "The Gazebo",
+							"aired": "1991-11-01",
+							"number": 7,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12749,
+							"name": "Citizenship (1)",
+							"aired": "1991-11-08",
+							"number": 8,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12750,
+							"name": "Citizenship (2)",
+							"aired": "1991-11-15",
+							"number": 9,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12751,
+							"name": "Wild Turkey",
+							"aired": "1991-11-22",
+							"number": 10,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12752,
+							"name": "Dimitri's World",
+							"aired": "1991-11-29",
+							"number": 11,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12753,
+							"name": "Car Tunes",
+							"aired": "1991-12-06",
+							"number": 12,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12754,
+							"name": "Two Angry Men",
+							"aired": "1992-01-03",
+							"number": 13,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12755,
+							"name": "Missing",
+							"aired": "1992-01-17",
+							"number": 14,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12756,
+							"name": "Going Once, Going Twice",
+							"aired": "1992-02-01",
+							"number": 15,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12757,
+							"name": "Yes Sir, That's My Baby",
+							"aired": "1992-02-08",
+							"number": 16,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12758,
+							"name": "Wayne Man",
+							"aired": "1992-02-29",
+							"number": 17,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12759,
+							"name": "The Elevator",
+							"aired": "1992-03-14",
+							"number": 18,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12760,
+							"name": "The Play's the Thing",
+							"aired": "1992-03-21",
+							"number": 19,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12761,
+							"name": "Stress Test",
+							"aired": "1992-03-28",
+							"number": 20,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12762,
+							"name": "...Or Get Off the Pot (1)",
+							"aired": "1992-04-04",
+							"number": 21,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12763,
+							"name": "Chicago Suite (2)",
+							"aired": "1992-04-11",
+							"number": 22,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12764,
+							"name": "It Had to Be You (1)",
+							"aired": "1992-04-18",
+							"number": 23,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12765,
+							"name": "Get Me to the Dump on Time (2)",
+							"aired": "1992-04-18",
+							"number": 24,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 12766,
+							"name": "The Baby Shower",
+							"aired": "1993-07-09",
+							"number": 1,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 12767,
+							"name": "After Hours",
+							"aired": "1993-07-16",
+							"number": 2,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 12768,
+							"name": "Lethal Weapon",
+							"aired": "1993-07-23",
+							"number": 3,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 12769,
+							"name": "The Baby Quiz",
+							"aired": "1993-07-30",
+							"number": 4,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 12770,
+							"name": "Up, Up and Away (1)",
+							"aired": "1993-08-06",
+							"number": 5,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 12771,
+							"name": "Up, Up and Away (2)",
+							"aired": "1993-08-06",
+							"number": 6,
+							"seasonNumber": 8,
+							"runtime": 25
+						}
+					]
+				}
+			},
+			"126511": {
+				"data": {
+					"episodes": [
+						{
+							"id": 7512607,
+							"name": "Interviews with the cast and Poliakoff",
+							"aired": null,
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 11297597,
+							"name": "Stephen Poliakoff Remembers... Perfect Strangers",
+							"aired": "2025-08-20",
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 16
+						},
+						{
+							"id": 1354251,
+							"name": "Part 1",
+							"aired": "2001-05-10",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 90
+						},
+						{
+							"id": 1354261,
+							"name": "Part 2",
+							"aired": "2001-05-17",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 1354271,
+							"name": "Part 3",
+							"aired": "2001-05-24",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 90
+						}
+					]
+				}
+			}
+		},
+		"searchTv": {
+			"perfect strangers": {
+				"results": [
+					{
+						"id": 1786,
+						"name": "Perfect Strangers",
+						"original_name": "Perfect Strangers",
+						"first_air_date": "1986-03-25"
+					},
+					{
+						"id": 88989,
+						"name": "Nine Perfect Strangers",
+						"original_name": "Nine Perfect Strangers",
+						"first_air_date": "2021-08-18"
+					},
+					{
+						"id": 9163,
+						"name": "Perfect Strangers",
+						"original_name": "Perfect Strangers",
+						"first_air_date": "2001-05-10"
+					},
+					{
+						"id": 286980,
+						"name": "The Perfect Strangers",
+						"original_name": "The Perfect Strangers",
+						"first_air_date": "2024-04-26"
+					}
+				]
+			}
+		},
+		"episodeGroups": {
+			"9163": {
+				"results": []
+			}
+		},
+		"seasonEpisodes": {
+			"tt0256019/2": {}
+		}
+	},
+	"cases": [
+		{
+			"request": {
+				"name": "Buffy.The.Vampire.Slayer.S01-S07.COMPLETE.SERIES.1080p.WEBRip.x265-HiQVE",
+				"hash": null,
+				"imdbId": "tt0118276",
+				"files": [
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E01.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E02.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E03.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E04.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E05.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E06.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E07.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E08.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E09.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E10.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E11.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E12.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E13.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E14.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E15.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E16.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E17.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E18.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E19.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E20.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E21.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					},
+					{
+						"path": "Buffy.The.Vampire.Slayer.S03E22.1080p.WEBRip.x265-HiQVE.mkv",
+						"folder": "Buffy.The.Vampire.Slayer.S03.1080p.WEBRip.x265-HiQVE"
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				["Buffy.The.Vampire.Slayer.S03E01.1080p.WEBRip.x265-HiQVE.mkv", "S3E1", null],
+				["Buffy.The.Vampire.Slayer.S03E02.1080p.WEBRip.x265-HiQVE.mkv", "S3E2", null],
+				["Buffy.The.Vampire.Slayer.S03E03.1080p.WEBRip.x265-HiQVE.mkv", "S3E3", null],
+				["Buffy.The.Vampire.Slayer.S03E04.1080p.WEBRip.x265-HiQVE.mkv", "S3E4", null],
+				["Buffy.The.Vampire.Slayer.S03E05.1080p.WEBRip.x265-HiQVE.mkv", "S3E5", null],
+				["Buffy.The.Vampire.Slayer.S03E06.1080p.WEBRip.x265-HiQVE.mkv", "S3E6", null],
+				["Buffy.The.Vampire.Slayer.S03E07.1080p.WEBRip.x265-HiQVE.mkv", "S3E7", null],
+				["Buffy.The.Vampire.Slayer.S03E08.1080p.WEBRip.x265-HiQVE.mkv", "S3E8", null],
+				["Buffy.The.Vampire.Slayer.S03E09.1080p.WEBRip.x265-HiQVE.mkv", "S3E9", null],
+				["Buffy.The.Vampire.Slayer.S03E10.1080p.WEBRip.x265-HiQVE.mkv", "S3E10", null],
+				["Buffy.The.Vampire.Slayer.S03E11.1080p.WEBRip.x265-HiQVE.mkv", "S3E11", null],
+				["Buffy.The.Vampire.Slayer.S03E12.1080p.WEBRip.x265-HiQVE.mkv", "S3E12", null],
+				["Buffy.The.Vampire.Slayer.S03E13.1080p.WEBRip.x265-HiQVE.mkv", "S3E13", null],
+				["Buffy.The.Vampire.Slayer.S03E14.1080p.WEBRip.x265-HiQVE.mkv", "S3E14", null],
+				["Buffy.The.Vampire.Slayer.S03E15.1080p.WEBRip.x265-HiQVE.mkv", "S3E15", null],
+				["Buffy.The.Vampire.Slayer.S03E16.1080p.WEBRip.x265-HiQVE.mkv", "S3E16", null],
+				["Buffy.The.Vampire.Slayer.S03E17.1080p.WEBRip.x265-HiQVE.mkv", "S3E17", null],
+				["Buffy.The.Vampire.Slayer.S03E18.1080p.WEBRip.x265-HiQVE.mkv", "S3E22", null],
+				["Buffy.The.Vampire.Slayer.S03E19.1080p.WEBRip.x265-HiQVE.mkv", "S3E18", null],
+				["Buffy.The.Vampire.Slayer.S03E20.1080p.WEBRip.x265-HiQVE.mkv", "S3E19", null],
+				["Buffy.The.Vampire.Slayer.S03E21.1080p.WEBRip.x265-HiQVE.mkv", "S3E20", null],
+				["Buffy.The.Vampire.Slayer.S03E22.1080p.WEBRip.x265-HiQVE.mkv", "S3E21", null]
+			]
+		},
+		{
+			"request": {
+				"name": "Perfect.Strangers.S02.1080p.AMZN.WEBRip.DDP2.0.x264-QOQ[rartv]",
+				"hash": null,
+				"imdbId": "tt0090501",
+				"files": [
+					{
+						"path": "Perfect.Strangers.S02E01.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E02.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E03.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E04.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E05.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E06.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E07.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E08.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E09.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E10.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E11.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E12.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E13.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E14.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E15.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E16.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E17.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E18.Part1.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E19.Part2.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E20.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E21.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Perfect.Strangers.S02E22.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				["Perfect.Strangers.S02E01.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E1", null],
+				["Perfect.Strangers.S02E02.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E2", null],
+				["Perfect.Strangers.S02E03.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E3", null],
+				["Perfect.Strangers.S02E04.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E4", null],
+				["Perfect.Strangers.S02E05.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E5", null],
+				["Perfect.Strangers.S02E06.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E6", null],
+				["Perfect.Strangers.S02E07.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E7", null],
+				["Perfect.Strangers.S02E08.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E8", null],
+				["Perfect.Strangers.S02E09.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E9", null],
+				["Perfect.Strangers.S02E10.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E10", null],
+				["Perfect.Strangers.S02E11.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E11", null],
+				["Perfect.Strangers.S02E12.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E12", null],
+				["Perfect.Strangers.S02E13.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E13", null],
+				["Perfect.Strangers.S02E14.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E14", null],
+				["Perfect.Strangers.S02E15.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E15", null],
+				["Perfect.Strangers.S02E16.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E16", null],
+				["Perfect.Strangers.S02E17.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E17", null],
+				[
+					"Perfect.Strangers.S02E18.Part1.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+					"S2E18",
+					null
+				],
+				[
+					"Perfect.Strangers.S02E19.Part2.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv",
+					"S2E19",
+					null
+				],
+				["Perfect.Strangers.S02E20.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E21", null],
+				["Perfect.Strangers.S02E21.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E22", null],
+				["Perfect.Strangers.S02E22.1080p.AMZN.WEB-DL.DD2.0.H.264-QOQ.mkv", "S2E20", null]
+			]
+		}
+	]
+}

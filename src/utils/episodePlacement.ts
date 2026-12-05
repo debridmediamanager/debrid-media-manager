@@ -2707,12 +2707,22 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[]) {
 	for (let n = tails.at(-1) ?? -1; n >= 0; n = before[n]) anchors.unshift(titled[n]);
 	// a title out of both orders where it is long or aired within two months: TVDB lists the
 	// Berenstain Bears' segments in another order than TMDB, but LEGO Masters' "Finale" of 2020 is
-	// not its 2021 one
+	// not its 2021 one. Within one season both lists number, a title is that episode however far
+	// apart they date it: TVDB keeps Buffy's "Earshot" as S3E18, dated before Columbine held it back
+	// five months, TMDB as S3E22, dated as it aired
 	const chained = new Set(anchors);
 	for (const found of titled) {
 		const [p, q] = [dayOf(a[found[0]].airDate), dayOf(b[found[1]].airDate)];
 		const long = fold(a[found[0]].name).length >= 12;
-		if (chained.has(found) || long || p === null || q === null || Math.abs(p - q) <= 60)
+		const season = a[found[0]].season === b[found[1]].season;
+		if (
+			chained.has(found) ||
+			long ||
+			season ||
+			p === null ||
+			q === null ||
+			Math.abs(p - q) <= 60
+		)
 			pair(found[0], found[1]);
 	}
 	// an episode of two is long for its own season: TMDB gives every LEGO Masters episode 90 minutes
