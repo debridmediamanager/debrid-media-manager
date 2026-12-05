@@ -44,9 +44,12 @@ const dec1: StreamedTitle[] = castDec1.titles.map((t) => ({
 	userIds: t.users.map(String),
 }));
 
-// Every title streamed through the cast tables in a window, as above, with
-// each title's start year and IMDb votes on 2026-12-05; `searchable` is search's
-// condition with 2025 as its recent year, as it was then.
+// Every title streamed through the cast tables in a window, as above;
+// `searchable` is search's condition with 2025 as its recent year, as it was
+// then. Titles search missed keep their id, start year and IMDb votes on
+// 2026-12-05. The labelled ones keep only what `isMissByDesign` reads when the
+// check runs in 2026, so they cannot be looked up: TV films, videos and shorts
+// their votes as 0, 50 or 1000 and their year as 2024 or 2025, the rest neither.
 type CastFixture = {
 	titles: Array<{
 		imdbId: string;
