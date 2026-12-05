@@ -102,6 +102,7 @@ import joinedByAnd from '@/test/fixtures/placement/segments-joined-by-and.json';
 import joinedByCommas from '@/test/fixtures/placement/segments-joined-by-commas.json';
 import serialPack from '@/test/fixtures/placement/serial-in-show-pack.json';
 import shortFilmsSent from '@/test/fixtures/placement/short-films-sent-for-features.json';
+import sharedTitlePack from '@/test/fixtures/placement/shared-title-pack.json';
 import showNameFirst from '@/test/fixtures/placement/show-name-before-title.json';
 import showNamedTitles from '@/test/fixtures/placement/show-named-titles.json';
 import showsByTitle from '@/test/fixtures/placement/shows-named-by-title.json';
@@ -4544,5 +4545,21 @@ describe('a title that begins as the episode at its number, then names another (
 		expect(at('S02E08 - A Goddess')).toEqual([2, 7]);
 		expect(at('S02E09 - A Goddess')).toEqual([2, 8]);
 		expect(at('S02E07 - The War Cry')).toEqual([2, 6]);
+	});
+});
+
+describe('one title most files of a pack carry (Blue Planet II, rex on fun)', () => {
+	it('places those files by their numbers, not all on the episode the title names', async () => {
+		const { releases } = await place(
+			[sharedTitlePack.request as PlaceRequest],
+			Infinity,
+			recordedSources(sharedTitlePack.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', tmdbId: 74313 });
+		// EPSiLON titles each of `S01E01`-`S01E06` "Coasts", TMDB's S1E6: all six sat there. TMDB's
+		// S1E1-E5 are "One Ocean", "The Deep", "Coral Reefs", "Big Blue" and "Green Seas"
+		expect(releases[0].files.map((f) => [f.season, f.episode])).toEqual(
+			Array.from({ length: 7 }, (_, n) => [1, n + 1])
+		);
 	});
 });

@@ -2021,6 +2021,40 @@ async function placeFiles(
 						(await specialOf(placement, release.name, file.path)))
 		);
 	}
+	// one title most of a pack's titled files carry, three at least, numbered apart and all placed on the
+	// one episode it names, names none of them: EPSiLON's Blue Planet II titles each of `S01E01`-`S01E06`
+	// "Coasts", TMDB's S1E6, so their numbers place them
+	const shared = new Map<string, number[]>();
+	for (const [at, found] of placed.entries()) {
+		const path = titledAs(release.files[at].path);
+		const own = numbers[at];
+		const title = found?.titled && own && titleOf(path.split('/').pop() ?? path, own)?.whole;
+		if (title) shared.set(title, [...(shared.get(title) ?? []), at]);
+	}
+	const titledCount = placed.filter((found) => found?.titled).length;
+	for (const list of shared.values()) {
+		const own = new Set(list.map((at) => `${numbers[at]!.season}|${numbers[at]!.episode}`));
+		const on = new Set(list.map((at) => `${placed[at]!.season}|${placed[at]!.episode}`));
+		if (
+			list.length < 3 ||
+			own.size < list.length ||
+			on.size > 1 ||
+			list.length * 2 <= titledCount
+		)
+			continue;
+		for (const at of list) {
+			await slice();
+			placed[at] = await placeFile(
+				placement,
+				anime,
+				release.name,
+				titledAs(release.files[at].path),
+				numbers[at]!,
+				imdb,
+				false
+			);
+		}
+	}
 	const ordered = keepImdbOrder(numbers, placed);
 	// a second copy of an episode keeps it: Bob's Burgers' pack holds `Season 5/Bob's.Burgers.S05E01.Work.
 	// Hard.or.Die.Trying,.Girl` and NOMA's `Bobs.Burgers.S05E01.1080p.WEB`, both S5E1. A file named only

@@ -1,0 +1,601 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt6769208": null
+		},
+		"find": {
+			"tt6769208": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 74313,
+						"name": "Blue Planet II",
+						"first_air_date": "2017-10-29"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"74313": {
+				"id": 74313,
+				"name": "Blue Planet II",
+				"original_name": "Blue Planet II",
+				"first_air_date": "2017-10-29",
+				"original_language": "en",
+				"origin_country": ["GB"],
+				"genres": [
+					{
+						"id": 99
+					},
+					{
+						"id": 10751
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "ocean"
+						},
+						{
+							"name": "sea"
+						},
+						{
+							"name": "fish"
+						},
+						{
+							"name": "deep sea"
+						},
+						{
+							"name": "miniseries"
+						},
+						{
+							"name": "oceanic expedition"
+						},
+						{
+							"name": "oceanography"
+						},
+						{
+							"name": "scientific expedition"
+						},
+						{
+							"name": "underwater photography"
+						},
+						{
+							"name": "science and technology"
+						},
+						{
+							"name": "water planet"
+						},
+						{
+							"name": "nature documentary"
+						},
+						{
+							"name": "expert opinion"
+						},
+						{
+							"name": "underwater world"
+						},
+						{
+							"name": "deep-sea dive"
+						},
+						{
+							"name": "planet earth"
+						},
+						{
+							"name": "marine life"
+						},
+						{
+							"name": "oceans"
+						},
+						{
+							"name": "underwater facility"
+						},
+						{
+							"name": "deep blue"
+						},
+						{
+							"name": "animals & nature"
+						},
+						{
+							"name": "sea animals"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt6769208",
+					"tvdb_id": 330942
+				},
+				"networks": [
+					{
+						"id": 4,
+						"name": "BBC One"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "La planète bleue II"
+						},
+						{
+							"title": "蓝色星球 第 2 季"
+						},
+						{
+							"title": "Der blaue Planet"
+						},
+						{
+							"title": "Unser blauer Planet 2"
+						},
+						{
+							"title": "Den blå planet 2"
+						},
+						{
+							"title": "The Blue Planet II"
+						},
+						{
+							"title": "Blue Planet 2"
+						},
+						{
+							"title": "Kék Bolygó II."
+						},
+						{
+							"title": "Kék Bolygó 2."
+						},
+						{
+							"title": "아름다운 바다 2"
+						},
+						{
+							"title": "Mėlynoji Planeta 2"
+						},
+						{
+							"title": "ГОЛУБАЯ ПЛАНЕТА 2"
+						},
+						{
+							"title": "Blue Planet II"
+						},
+						{
+							"title": "Blue Planet 2"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "蓝色星球2"
+							}
+						},
+						{
+							"data": {
+								"name": "Блакитна планета 2"
+							}
+						},
+						{
+							"data": {
+								"name": "Planeta Azul 2"
+							}
+						},
+						{
+							"data": {
+								"name": "藍色星球2"
+							}
+						},
+						{
+							"data": {
+								"name": "Zilā planēta II"
+							}
+						},
+						{
+							"data": {
+								"name": "הכוכב הכחול 2"
+							}
+						},
+						{
+							"data": {
+								"name": "A kék bolygó II"
+							}
+						},
+						{
+							"data": {
+								"name": "Голубая планета 2"
+							}
+						},
+						{
+							"data": {
+								"name": "블루 플래닛 II"
+							}
+						},
+						{
+							"data": {
+								"name": "Planète bleue"
+							}
+						},
+						{
+							"data": {
+								"name": "Синята Планета II"
+							}
+						},
+						{
+							"data": {
+								"name": "Unser blauer Planet II"
+							}
+						},
+						{
+							"data": {
+								"name": "Modrá planeta II"
+							}
+						},
+						{
+							"data": {
+								"name": "Den blå planet II"
+							}
+						},
+						{
+							"data": {
+								"name": "Planeta Azul II"
+							}
+						},
+						{
+							"data": {
+								"name": "Blue Planet II"
+							}
+						},
+						{
+							"data": {
+								"name": "Błękitna planeta II"
+							}
+						},
+						{
+							"data": {
+								"name": "Hành Tinh Màu Xanh Dương 2"
+							}
+						},
+						{
+							"data": {
+								"name": "Modrá planéta II"
+							}
+						},
+						{
+							"data": {
+								"name": "Plavi planet II"
+							}
+						},
+						{
+							"data": {
+								"name": "BBC - 藍地球 2"
+							}
+						},
+						{
+							"data": {
+								"name": "Mėlynoji Planeta 2"
+							}
+						},
+						{
+							"data": {
+								"name": "Blue Planet II"
+							}
+						},
+						{
+							"data": {
+								"name": "سیاره آبی ۲"
+							}
+						},
+						{
+							"data": {
+								"name": "الكوكب الأزرق 2"
+							}
+						},
+						{
+							"data": {
+								"name": "Planeta Azul II"
+							}
+						},
+						{
+							"data": {
+								"name": "Sininen planeetta II"
+							}
+						},
+						{
+							"data": {
+								"name": "Planeta albastră II"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 2,
+						"air_date": "2017-09-27",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 7,
+						"air_date": "2017-10-29",
+						"name": "Season 1"
+					}
+				]
+			}
+		},
+		"season": {
+			"74313/0": {
+				"episodes": [
+					{
+						"id": 1375604,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "The Prequel",
+						"air_date": "2017-09-27",
+						"runtime": 5
+					},
+					{
+						"id": 2174123,
+						"season_number": 0,
+						"episode_number": 2,
+						"name": "Oceans of Wonder",
+						"air_date": "2018-01-01",
+						"runtime": 89
+					}
+				]
+			},
+			"74313/1": {
+				"episodes": [
+					{
+						"id": 1375588,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "One Ocean",
+						"air_date": "2017-10-29",
+						"runtime": 51
+					},
+					{
+						"id": 1385732,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "The Deep",
+						"air_date": "2017-11-05",
+						"runtime": 53
+					},
+					{
+						"id": 1388696,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Coral Reefs",
+						"air_date": "2017-11-12",
+						"runtime": 50
+					},
+					{
+						"id": 1388697,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Big Blue",
+						"air_date": "2017-11-19",
+						"runtime": 51
+					},
+					{
+						"id": 1388699,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Green Seas",
+						"air_date": "2017-11-26",
+						"runtime": 53
+					},
+					{
+						"id": 1388698,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "Coasts",
+						"air_date": "2017-12-03",
+						"runtime": 50
+					},
+					{
+						"id": 1388700,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Our Blue Planet",
+						"air_date": "2017-12-10",
+						"runtime": 60
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"330942": {
+				"data": {
+					"episodes": [
+						{
+							"id": 6336466,
+							"name": "The Prequel",
+							"aired": "2017-09-27",
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 5
+						},
+						{
+							"id": 6432856,
+							"name": "Blue Planet II Playlists: The Festival of Life, by Annie Mac",
+							"aired": "2017-11-26",
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 30
+						},
+						{
+							"id": 6432865,
+							"name": "Blue Planet II Playlists: Journey to the Poles, by Benji B",
+							"aired": "2017-11-26",
+							"number": 3,
+							"seasonNumber": 0,
+							"runtime": 30
+						},
+						{
+							"id": 6432867,
+							"name": "Blue Planet II Playlists: Onboard, by Mistajam",
+							"aired": "2017-11-26",
+							"number": 4,
+							"seasonNumber": 0,
+							"runtime": 30
+						},
+						{
+							"id": 6457406,
+							"name": "Oceans of Wonder",
+							"aired": "2018-01-01",
+							"number": 5,
+							"seasonNumber": 0,
+							"runtime": 88
+						},
+						{
+							"id": 6596613,
+							"name": "The Making of Blue Planet II",
+							"aired": "2018-03-10",
+							"number": 6,
+							"seasonNumber": 0,
+							"runtime": 81
+						},
+						{
+							"id": 7774915,
+							"name": "Revisited (1): A Shark's Tale",
+							"aired": "2020-03-29",
+							"number": 7,
+							"seasonNumber": 0,
+							"runtime": 59
+						},
+						{
+							"id": 7774918,
+							"name": "Revisited (2): Great Barrier Reef",
+							"aired": "2020-04-05",
+							"number": 8,
+							"seasonNumber": 0,
+							"runtime": 59
+						},
+						{
+							"id": 7932767,
+							"name": "Planet Earth: A Celebration",
+							"aired": "2020-08-30",
+							"number": 9,
+							"seasonNumber": 0,
+							"runtime": 58
+						},
+						{
+							"id": 6359665,
+							"name": "One Ocean",
+							"aired": "2017-10-29",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 58
+						},
+						{
+							"id": 6381361,
+							"name": "The Deep",
+							"aired": "2017-11-05",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 58
+						},
+						{
+							"id": 6386741,
+							"name": "Coral Reefs",
+							"aired": "2017-11-12",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 58
+						},
+						{
+							"id": 6386742,
+							"name": "Big Blue",
+							"aired": "2017-11-19",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 58
+						},
+						{
+							"id": 6386743,
+							"name": "Green Seas",
+							"aired": "2017-11-26",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 58
+						},
+						{
+							"id": 6386744,
+							"name": "Coasts",
+							"aired": "2017-12-03",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 58
+						},
+						{
+							"id": 6386745,
+							"name": "Our Blue Planet",
+							"aired": "2017-12-10",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 58
+						}
+					]
+				}
+			}
+		},
+		"searchTv": {
+			"blue planet ii": {
+				"results": [
+					{
+						"id": 74313,
+						"name": "Blue Planet II",
+						"original_name": "Blue Planet II",
+						"first_air_date": "2017-10-29"
+					},
+					{
+						"id": 208929,
+						"name": "Blue Planet III",
+						"original_name": "Blue Planet III",
+						"first_air_date": "2026-11-01"
+					}
+				]
+			}
+		}
+	},
+	"request": {
+		"name": "Blue.Planet.II.2017.2160p.UHD.BluRay.REMUX.HDR.HEVC.DTS-HD.MA.5.1-EPSiLON",
+		"imdbId": "tt6769208",
+		"files": [
+			{
+				"path": "Blue.Planet.II.S01E01.Coasts.2160p.UHD.BluRay.REMUX.HDR.HEVC.DTS-HD.MA.5.1-EPSiLON.mkv",
+				"folder": "",
+				"duration": 3075.94
+			},
+			{
+				"path": "Blue.Planet.II.S01E02.Coasts.2160p.UHD.BluRay.REMUX.HDR.HEVC.DTS-HD.MA.5.1-EPSiLON.mkv",
+				"folder": "",
+				"duration": 3211.49
+			},
+			{
+				"path": "Blue.Planet.II.S01E03.Coasts.2160p.UHD.BluRay.REMUX.HDR.HEVC.DTS-HD.MA.5.1-EPSiLON1.mkv",
+				"folder": "",
+				"duration": 3052.99
+			},
+			{
+				"path": "Blue.Planet.II.S01E04.Coasts.2160p.UHD.BluRay.REMUX.HDR.HEVC.DTS-HD.MA.5.1-EPSiLON.mkv",
+				"folder": "",
+				"duration": 3119.71
+			},
+			{
+				"path": "Blue.Planet.II.S01E05.Coasts.2160p.UHD.BluRay.REMUX.HDR.HEVC.DTS-HD.MA.5.1-EPSiLON.mkv",
+				"folder": "",
+				"duration": 3192.7
+			},
+			{
+				"path": "Blue.Planet.II.S01E06.Coasts.2160p.UHD.BluRay.REMUX.HDR.HEVC.DTS-HD.MA.5.1-EPSiLON.mkv",
+				"folder": "",
+				"duration": 3022.73
+			},
+			{
+				"path": "Blue.Planet.II.S01E07.Our.Blue.Planet.2160p.UHD.BluRay.REMUX.HDR.HEVC.DTS-HD.MA.5.1-EPSiLON (1).mkv",
+				"folder": "",
+				"duration": 3613.95
+			}
+		],
+		"parts": true,
+		"shows": true
+	}
+}
