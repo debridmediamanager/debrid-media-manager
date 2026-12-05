@@ -8,11 +8,16 @@
  * Reads only. Exits non-zero with a line starting `FAILED:` when a title with a
  * page that enough users streamed in the last N days (default 30) cannot be
  * found, or when search finds too small a share of what the average user
- * streamed.
+ * streamed, leaving out what search misses by design. The plain per-user share
+ * is logged beside it.
  */
 import { Prisma, PrismaClient } from '@prisma/client';
 import { searchableTitleSql } from '../src/services/database/searchableTitles';
-import { summarizeCoverage, type StreamedTitle } from '../src/services/searchCoverage';
+import {
+	DEFAULT_THRESHOLDS,
+	summarizeCoverage,
+	type StreamedTitle,
+} from '../src/services/searchCoverage';
 
 /** Every table a cast profile records streams in; each keys its titles by IMDb id. */
 const CAST_TABLES = [
@@ -55,10 +60,13 @@ async function main(prisma: PrismaClient) {
 			userId: string;
 			titleType: string | null;
 			isAdult: unknown;
+			startYear: unknown;
+			numVotes: unknown;
 			searchable: unknown;
 		}>
 	>(Prisma.sql`
 		SELECT s.id, s.userId, b.title_type AS titleType, b.is_adult AS isAdult,
+			b.start_year AS startYear, r.num_votes AS numVotes,
 			COALESCE(${searchableTitleSql()}, 0) AS searchable
 		FROM (${streams}) s
 		LEFT JOIN imdb_title_basics b ON b.tconst = s.id
@@ -73,6 +81,8 @@ async function main(prisma: PrismaClient) {
 			userIds: [],
 			titleType: row.titleType,
 			isAdult: Boolean(Number(row.isAdult)),
+			startYear: row.startYear === null ? null : Number(row.startYear),
+			numVotes: row.numVotes === null ? null : Number(row.numVotes),
 			searchable: Boolean(Number(row.searchable)) && !Number(row.isAdult),
 		};
 		title.userIds.push(row.userId);
@@ -82,7 +92,7 @@ async function main(prisma: PrismaClient) {
 	const report = summarizeCoverage([...byId.values()]);
 
 	log(
-		`Search coverage over the last ${days} days: ${(report.share * 100).toFixed(2)}% per user, ${(report.streamShare * 100).toFixed(2)}% of streams`
+		`Search coverage over the last ${days} days: ${(report.shareOutsideDesign * 100).toFixed(3)}% per user outside misses by design (alerts under ${+(DEFAULT_THRESHOLDS.minShare * 100).toFixed(2)}%), ${(report.share * 100).toFixed(2)}% per user, ${(report.streamShare * 100).toFixed(2)}% of streams`
 	);
 	for (const bucket of Object.keys(report.titles) as Array<keyof typeof report.titles>) {
 		log(
