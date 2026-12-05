@@ -98,6 +98,7 @@ import segmentMarks from '@/test/fixtures/placement/segment-marks-in-titles.json
 import segmentOfEpisode from '@/test/fixtures/placement/segment-of-tmdb-episode.json';
 import segmentRunAtNumber from '@/test/fixtures/placement/segment-run-at-own-number.json';
 import segmentTitled from '@/test/fixtures/placement/segment-titled-tvdb-episodes.json';
+import segmentInitials from '@/test/fixtures/placement/segment-title-initials.json';
 import segmentTitles from '@/test/fixtures/placement/segment-titles.json';
 import segmentsDaysApart from '@/test/fixtures/placement/segments-days-apart.json';
 import joinedByAndSpelled from '@/test/fixtures/placement/segments-joined-by-and-spelled.json';
@@ -4694,5 +4695,40 @@ describe("a segment the title does not name before the file's own episode (the c
 		expect(at('07x19 - ')).toBe('S7E19');
 		expect(at('07x20 - ')).toBe('S7E20');
 		expect(at('09x14 - ')).toBe('S9E14');
+	});
+});
+
+describe("a segment title with an initial's period (the code review's sweep of real packs, 2026-12-05)", () => {
+	// `placed` is each release's files' season and episodes, recorded with the fix
+	const placed = async (n: number, tmdbId: number) => {
+		const { releases } = await place(
+			[segmentInitials.requests[n] as PlaceRequest],
+			Infinity,
+			recordedSources(segmentInitials.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', tmdbId });
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+		]);
+		expect(at).toEqual(segmentInitials.placed[n]);
+		return (part: string) => at.find(([path]) => path!.includes(part))![1];
+	};
+
+	it('reads an abbreviation of initials as one title', async () => {
+		const at = await placed(0, 82);
+		// `H.M.S. Yakko` parted at `S. ` made four segments and the run S1E6-9, over S01E02's "Win Big"
+		expect(at('S01E02 ')).toBe('S1E4-6');
+		expect(at('S01E03 ')).toBe('S1E7-9');
+	});
+
+	it("reads a name's initial as part of it", async () => {
+		const at = await placed(1, 387);
+		// `Stanely S. Squarepants` parted at `S. ` made three segments and the run S5E32-34, over
+		// S05E17's S5E34 "20,000 Patties Under the Sea"
+		expect(at('S05E20 ')).toBe('S5E32-33');
+		expect(at('S05E17 ')).toBe('S5E34');
 	});
 });

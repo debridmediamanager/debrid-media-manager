@@ -1860,8 +1860,9 @@ function titleRest(file: string, numbers: FileNumbers): string {
 }
 
 // What separates the titles of the segments a file holds: `Tutoring Torvald + Gerald Comes Over`,
-// `Saftey First; Crime Sheen Investigation`, `Robin Brain, The Mummy`.
-const SEGMENTS = /\s+[-+]\s+|;|,\s|(?<!\b(?:vs|mrs?|ms|dr|no))\.\s|__|--/i;
+// `Saftey First; Crime Sheen Investigation`, `Robin Brain, The Mummy`; never an initial's period:
+// SpongeBob's `Stanely S. Squarepants`, Animaniacs' `H.M.S. Yakko` are one title each.
+const SEGMENTS = /\s+[-+]\s+|;|,\s|(?<!\b(?:vs|mrs?|ms|dr|no|[a-z]))\.\s|__|--/i;
 // A hyphen that can part them too, or join a title's words: `Zebra Donkey-Adios`, `Boo-Kini`.
 const HYPHENED = /(?<=\p{L})-(?=\p{Lu})/u;
 
