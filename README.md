@@ -14,7 +14,7 @@
 
 ## What is this?
 
-[Debrid Media Manager](https://debridmediamanager.com/) is a free open source web app for building a movie and TV library without filling a hard drive. It adds torrents to Real-Debrid and AllDebrid and TorBox and Premiumize and Offcloud and Debrid-Link, and to put.io. It also helps you keep the collection tidy.
+[Debrid Media Manager](https://debridmediamanager.com/) (DMM) is a free open source web app to search, add and manage your torrents on Real-Debrid and AllDebrid and TorBox and Premiumize and Offcloud and Debrid-Link, and on put.io. It builds a movie and TV library without filling a hard drive, shares libraries as hashlists, streams your library in Stremio, and gives sponsors Torznab and Newznab indexer feeds for Sonarr, Radarr and Prowlarr. It also helps you keep the collection tidy.
 
 Two sister projects take it further. [zurg](https://zurg.debridmediamanager.com/) puts every debrid account and Usenet in one folder that Plex and Jellyfin and Emby read like a normal drive. [rex](https://rex.debridmediamanager.com/) is a media server for the Plex apps that owns no files.
 
