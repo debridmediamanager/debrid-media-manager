@@ -2883,9 +2883,31 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[]) {
 	// apart they date it: TVDB keeps Buffy's "Earshot" as S3E18, dated before Columbine held it back
 	// five months, TMDB as S3E22, dated as it aired
 	const chained = new Set(anchors);
+	// never TMDB's episode that TVDB lists at its own numbers, aired the same day and titled alike: MasterChef
+	// Australia's S18E41 "Mystery Box Challenge: The Judge's Fridge" of 2026 is TVDB's S18E41 "Invention
+	// Test: The Judge's Fridge", not its S17E9 of 2025 titled as TMDB's. Alike, the words of one begin the
+	// other's ("Reunion", "Reunion, Part 1") or both end in the same three: Popeye's TMDB S2E36 "Seer-ring
+	// Is Believer-ring" is TVDB's S1E35, TVDB's S2E36 of that day "The Wiffle Bird's Revenge" another
+	const alike = (x: string, y: string) => {
+		const [p, q] = [words(x), words(y)];
+		const [short, long] = p.length <= q.length ? [p, q] : [q, p];
+		let tail = 0;
+		while (tail < short.length && p[p.length - 1 - tail] === q[q.length - 1 - tail]) tail++;
+		return (
+			(short.join('').length >= 4 && short.every((word, n) => long[n] === word)) || tail >= 3
+		);
+	};
+	const twin = (j: number) =>
+		a.some(
+			(row) =>
+				row.season === b[j].season &&
+				row.episode === b[j].episode &&
+				near(row, b[j]) &&
+				alike(row.name, b[j].name)
+		);
 	for (const found of titled) {
 		const [p, q] = [dayOf(a[found[0]].airDate), dayOf(b[found[1]].airDate)];
-		const long = fold(a[found[0]].name).length >= 12;
+		const long = fold(a[found[0]].name).length >= 12 && !twin(found[1]);
 		const season = a[found[0]].season === b[found[1]].season;
 		if (
 			chained.has(found) ||

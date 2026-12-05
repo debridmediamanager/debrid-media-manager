@@ -119,6 +119,7 @@ import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
 import tvdbSegments from '@/test/fixtures/placement/tvdb-segments.json';
 import tvdbSpecialParts from '@/test/fixtures/placement/tvdb-special-in-parts.json';
+import yearApart from '@/test/fixtures/placement/tvdb-title-a-year-apart.json';
 import tvdbTitlesApart from '@/test/fixtures/placement/tvdb-titles-dated-apart.json';
 import twoPartRange from '@/test/fixtures/placement/two-part-title-range.json';
 import unmarkedFirstParts from '@/test/fixtures/placement/unmarked-first-parts.json';
@@ -4357,5 +4358,32 @@ describe("TVDB's segments of an episode TMDB titles by them (2026-12-05)", () =>
 		// "Book Club" and S3E16 "Treasure Hunt" its S3E8
 		expect(of('Stillwater.S02E09E10')).toBe('S2E5');
 		expect(of('Stillwater.S03E15-E16')).toBe('S3E8');
+	});
+});
+
+describe("TVDB's title a year off, where TVDB lists TMDB's episode at its own number (2026-12-05)", () => {
+	it('keeps the episode on the number both list it at', async () => {
+		// TMDB's S18E41 "Mystery Box Challenge: The Judge's Fridge" (2026-06-29) is TVDB's S18E41
+		// "Invention Test: The Judge's Fridge" of that day, not TVDB's S17E9 of 2025 titled as TMDB's
+		const files = await placedFiles(yearApart);
+		expect(files).toEqual(yearApart.placed);
+		expect(
+			files
+				.slice(0, 2)
+				.flat()
+				.filter(([path]) => !path!.includes('sample'))
+				.sort()
+		).toEqual([
+			['masterchef.australia.s18e41.1080p.hdtv.h264-ferengi.mkv', 'S18E41'],
+			['masterchef.australia.s18e41.720p.hdtv.x264-orenji.mkv', 'S18E41'],
+		]);
+	});
+
+	it('pairs the title a year off where TVDB titles its episode at that number otherwise', async () => {
+		// TMDB's Popeye S2E36 "Seer-ring Is Believer-ring" (1961) is TVDB's S1E35 (1960): TVDB's S2E36
+		// of TMDB's day is "The Wiffle Bird's Revenge", another cartoon
+		const files = await placedFiles(yearApart);
+		const of = (part: string) => files[2].find(([path]) => path!.includes(part))![1];
+		expect(of('s01e35')).toBe('S2E36');
 	});
 });
