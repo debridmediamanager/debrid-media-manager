@@ -69,7 +69,7 @@ import { distance } from 'fastest-levenshtein';
  * releases they discarded). A caller that starts reading a field decides for itself whether to
  * ask again (zurg's placementReader). Deploys that place nothing differently keep it.
  */
-export const PLACEMENT_RULES = '2026-12-05.4';
+export const PLACEMENT_RULES = '2026-12-05.5';
 
 export interface PlaceRequest {
 	name: string;
