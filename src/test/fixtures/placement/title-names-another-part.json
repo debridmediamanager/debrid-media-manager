@@ -1,0 +1,2566 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0328739": null
+		},
+		"find": {
+			"tt0328739": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 39379,
+						"name": "Full Metal Panic!",
+						"first_air_date": "2002-01-08"
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt0832019": {
+				"movie_results": [],
+				"tv_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"39379": {
+				"id": 39379,
+				"name": "Full Metal Panic!",
+				"original_name": "フルメタル・パニック！",
+				"first_air_date": "2002-01-08",
+				"original_language": "ja",
+				"origin_country": ["JP"],
+				"genres": [
+					{
+						"id": 16
+					},
+					{
+						"id": 10765
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "high school"
+						},
+						{
+							"name": "slapstick comedy"
+						},
+						{
+							"name": "romance"
+						},
+						{
+							"name": "mecha"
+						},
+						{
+							"name": "giant robot"
+						},
+						{
+							"name": "piloted robot"
+						},
+						{
+							"name": "gunfight"
+						},
+						{
+							"name": "military"
+						},
+						{
+							"name": "school life"
+						},
+						{
+							"name": "seinen"
+						},
+						{
+							"name": "anime"
+						},
+						{
+							"name": "based on light novel"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt0328739",
+					"tvdb_id": 78914
+				},
+				"networks": [
+					{
+						"id": 1,
+						"name": "Fuji TV"
+					},
+					{
+						"id": 172,
+						"name": "WOWOW Prime"
+					},
+					{
+						"id": 173,
+						"name": "AT-X"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "全金属狂潮"
+						},
+						{
+							"title": "Full Metal Panic"
+						},
+						{
+							"title": "驚爆危機"
+						},
+						{
+							"title": "Furumetaru Panikku!"
+						},
+						{
+							"title": "フルメタル・パニック！ Invisible Victory"
+						},
+						{
+							"title": "フルメタル・パニック！ The Second Raid"
+						},
+						{
+							"title": "フルメタル・パニック？ ふもっふ"
+						},
+						{
+							"title": "Full Metal Panic! The Second Raid"
+						},
+						{
+							"title": "풀 메탈 패닉!"
+						},
+						{
+							"title": "풀 메탈 패닉! 4: 인비저블 빅토리"
+						},
+						{
+							"title": "풀 메탈 패닉! 후못후"
+						},
+						{
+							"title": "풀 메탈 패닉? 후못후"
+						},
+						{
+							"title": "풀 메탈 패닉!:  더 세컨드 레이드"
+						},
+						{
+							"title": "Full Metal Panic! Invisible Victory"
+						},
+						{
+							"title": "Full Metal Panic? Fumoffu"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Full Metal Panic!"
+							}
+						},
+						{
+							"data": {
+								"name": "Full Metal Panic!"
+							}
+						},
+						{
+							"data": {
+								"name": "Full Metal Panic!"
+							}
+						},
+						{
+							"data": {
+								"name": "Full Metal Panic!"
+							}
+						},
+						{
+							"data": {
+								"name": "Full Metal Panic!"
+							}
+						},
+						{
+							"data": {
+								"name": "Full Metal Panic"
+							}
+						},
+						{
+							"data": {
+								"name": "풀 메탈 패닉!"
+							}
+						},
+						{
+							"data": {
+								"name": "Стальная тревога"
+							}
+						},
+						{
+							"data": {
+								"name": "Full Metal Panic!"
+							}
+						},
+						{
+							"data": {
+								"name": "Full Metal Panic!"
+							}
+						},
+						{
+							"data": {
+								"name": "Full Metal Panic!"
+							}
+						},
+						{
+							"data": {
+								"name": "全金属狂潮！"
+							}
+						},
+						{
+							"data": {
+								"name": "Сталева тривога!"
+							}
+						},
+						{
+							"data": {
+								"name": "Full Metal Panic!"
+							}
+						},
+						{
+							"data": {
+								"name": "Full Metal Panic!"
+							}
+						},
+						{
+							"data": {
+								"name": "Μεταλλικός Πανικός"
+							}
+						},
+						{
+							"data": {
+								"name": "驚爆危機！"
+							}
+						},
+						{
+							"data": {
+								"name": "Full Metal Panic!"
+							}
+						},
+						{
+							"data": {
+								"name": "驚爆危機"
+							}
+						},
+						{
+							"data": {
+								"name": "Full Metal Panic!"
+							}
+						},
+						{
+							"data": {
+								"name": "ฟุล เมทัล พานิก!"
+							}
+						},
+						{
+							"data": {
+								"name": "פול מטאל פאניק!"
+							}
+						},
+						{
+							"data": {
+								"name": "Full Metal Panic!"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 6,
+						"air_date": "2003-11-27",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 24,
+						"air_date": "2002-01-07",
+						"name": "Full Metal Panic!"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 11,
+						"air_date": "2003-08-26",
+						"name": "Fumoffu"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 13,
+						"air_date": "2005-07-13",
+						"name": "The Second Raid"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 12,
+						"air_date": "2018-04-12",
+						"name": "Invisible Victory"
+					}
+				]
+			}
+		},
+		"episodeGroups": {
+			"39379": {
+				"results": [
+					{
+						"id": "660ad006c8a5ac016377c72a",
+						"name": "BD",
+						"type": 2
+					},
+					{
+						"id": "6596338ca698cf19f843a0ee",
+						"name": "DVD Order",
+						"type": 3
+					},
+					{
+						"id": "655c1fd60816c700e01c87b9",
+						"name": "全金属狂潮？校园篇",
+						"type": 5
+					},
+					{
+						"id": "67ec5e2d6b9788d3f7c75270",
+						"name": "TV",
+						"type": 7
+					}
+				]
+			}
+		},
+		"episodeGroup": {
+			"6596338ca698cf19f843a0ee": {
+				"name": "DVD Order",
+				"type": 3,
+				"groups": [
+					{
+						"name": "DVD Order",
+						"order": 1,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 0,
+								"episode_number": 1,
+								"name": "A Hostage with No Compromises"
+							},
+							{
+								"order": 1,
+								"season_number": 0,
+								"episode_number": 2,
+								"name": "Hostility Passing-By"
+							},
+							{
+								"order": 2,
+								"season_number": 0,
+								"episode_number": 3,
+								"name": "Full Metal Panic! The Second Raid Episode 00"
+							},
+							{
+								"order": 3,
+								"season_number": 0,
+								"episode_number": 4,
+								"name": "The Battlegroup Commander's Rather Quiet Day"
+							},
+							{
+								"order": 4,
+								"season_number": 0,
+								"episode_number": 5,
+								"name": "Full Metal Panic! Invisible Victory - Intermission"
+							},
+							{
+								"order": 5,
+								"season_number": 0,
+								"episode_number": 6,
+								"name": "Full Metal Panic! Invisible Victory - Intermission 2"
+							},
+							{
+								"order": 9,
+								"season_number": 1,
+								"episode_number": 1,
+								"name": "The Guy I Kinda Like is a Sergeant"
+							},
+							{
+								"order": 10,
+								"season_number": 1,
+								"episode_number": 2,
+								"name": "I Want to Protect You"
+							},
+							{
+								"order": 11,
+								"season_number": 1,
+								"episode_number": 3,
+								"name": "Lingerie Panic"
+							},
+							{
+								"order": 12,
+								"season_number": 1,
+								"episode_number": 4,
+								"name": "Kidnap"
+							},
+							{
+								"order": 13,
+								"season_number": 1,
+								"episode_number": 5,
+								"name": "Whispered - The Ones to be Whispered"
+							},
+							{
+								"order": 14,
+								"season_number": 1,
+								"episode_number": 6,
+								"name": "Still Alive"
+							},
+							{
+								"order": 15,
+								"season_number": 1,
+								"episode_number": 7,
+								"name": "Boy Meets Girl"
+							},
+							{
+								"order": 16,
+								"season_number": 1,
+								"episode_number": 8,
+								"name": "Part Time Steady"
+							},
+							{
+								"order": 17,
+								"season_number": 1,
+								"episode_number": 9,
+								"name": "Dangerous Safehouse"
+							},
+							{
+								"order": 18,
+								"season_number": 1,
+								"episode_number": 10,
+								"name": "Run, Run, Run"
+							},
+							{
+								"order": 19,
+								"season_number": 1,
+								"episode_number": 11,
+								"name": "Behemoth Awakening"
+							},
+							{
+								"order": 20,
+								"season_number": 1,
+								"episode_number": 12,
+								"name": "One Night Stand"
+							},
+							{
+								"order": 21,
+								"season_number": 1,
+								"episode_number": 13,
+								"name": "A Cat and a Kitten's Rock & Roll"
+							},
+							{
+								"order": 22,
+								"season_number": 1,
+								"episode_number": 14,
+								"name": "Is Narashino Burning?"
+							},
+							{
+								"order": 23,
+								"season_number": 1,
+								"episode_number": 15,
+								"name": "The Wind Blows at Home, Part 1"
+							},
+							{
+								"order": 24,
+								"season_number": 1,
+								"episode_number": 16,
+								"name": "The Wind Blows at Home, Part 2"
+							},
+							{
+								"order": 25,
+								"season_number": 1,
+								"episode_number": 17,
+								"name": "The Wind Blows at Home, Part 3"
+							},
+							{
+								"order": 26,
+								"season_number": 1,
+								"episode_number": 18,
+								"name": "Deep Sea Party"
+							},
+							{
+								"order": 27,
+								"season_number": 1,
+								"episode_number": 19,
+								"name": "Engaging Six and Seven"
+							},
+							{
+								"order": 28,
+								"season_number": 1,
+								"episode_number": 20,
+								"name": "Venom's Flame"
+							},
+							{
+								"order": 29,
+								"season_number": 1,
+								"episode_number": 21,
+								"name": "Deep Trap"
+							},
+							{
+								"order": 30,
+								"season_number": 1,
+								"episode_number": 22,
+								"name": "Jack in the Box"
+							},
+							{
+								"order": 31,
+								"season_number": 1,
+								"episode_number": 23,
+								"name": "Field of Giants"
+							},
+							{
+								"order": 32,
+								"season_number": 1,
+								"episode_number": 24,
+								"name": "Into the Blue"
+							},
+							{
+								"order": 33,
+								"season_number": 2,
+								"episode_number": 1,
+								"name": "The Man from the South / A Fruitless Lunchtime"
+							},
+							{
+								"order": 34,
+								"season_number": 2,
+								"episode_number": 2,
+								"name": "Summer Illusion of Steel"
+							},
+							{
+								"order": 35,
+								"season_number": 2,
+								"episode_number": 3,
+								"name": "The Hamburger Hill of Art / Single-Minded Stakeout"
+							},
+							{
+								"order": 36,
+								"season_number": 2,
+								"episode_number": 4,
+								"name": "The Hard Sell Fetish / The Patient of Darkness"
+							},
+							{
+								"order": 37,
+								"season_number": 2,
+								"episode_number": 5,
+								"name": "The Pure Yet Impure Grappler / Trespassing on Good Faith"
+							},
+							{
+								"order": 38,
+								"season_number": 2,
+								"episode_number": 6,
+								"name": "The Warcry of Excessiveness"
+							},
+							{
+								"order": 39,
+								"season_number": 2,
+								"episode_number": 7,
+								"name": "A Goddess Comes to Japan (Part 1: The Suffering)"
+							},
+							{
+								"order": 40,
+								"season_number": 2,
+								"episode_number": 8,
+								"name": "A Goddess Comes to Japan (Part 2: The Hot Spring)"
+							},
+							{
+								"order": 41,
+								"season_number": 2,
+								"episode_number": 9,
+								"name": "A Fancy Without Honor or Humanity"
+							},
+							{
+								"order": 42,
+								"season_number": 2,
+								"episode_number": 10,
+								"name": "Uncontrollable Bluebird"
+							},
+							{
+								"order": 43,
+								"season_number": 2,
+								"episode_number": 11,
+								"name": "5th Period Hot Spot"
+							},
+							{
+								"order": 44,
+								"season_number": 3,
+								"episode_number": 1,
+								"name": "The End of Day by Day"
+							},
+							{
+								"order": 45,
+								"season_number": 3,
+								"episode_number": 2,
+								"name": "The Scene Below the Water"
+							},
+							{
+								"order": 46,
+								"season_number": 3,
+								"episode_number": 3,
+								"name": "Labyrinth and Dragon"
+							},
+							{
+								"order": 47,
+								"season_number": 3,
+								"episode_number": 4,
+								"name": "Daylight"
+							},
+							{
+								"order": 48,
+								"season_number": 3,
+								"episode_number": 5,
+								"name": "Beautiful Sicily"
+							},
+							{
+								"order": 49,
+								"season_number": 3,
+								"episode_number": 6,
+								"name": "Edge of Heaven"
+							},
+							{
+								"order": 50,
+								"season_number": 3,
+								"episode_number": 7,
+								"name": "Left Behind"
+							},
+							{
+								"order": 51,
+								"season_number": 3,
+								"episode_number": 8,
+								"name": "Jungle Groove"
+							},
+							{
+								"order": 52,
+								"season_number": 3,
+								"episode_number": 9,
+								"name": "Her Problem"
+							},
+							{
+								"order": 53,
+								"season_number": 3,
+								"episode_number": 10,
+								"name": "Hong Kong in Two"
+							},
+							{
+								"order": 54,
+								"season_number": 3,
+								"episode_number": 11,
+								"name": "His Problem"
+							},
+							{
+								"order": 55,
+								"season_number": 3,
+								"episode_number": 12,
+								"name": "Burning Hong Kong"
+							},
+							{
+								"order": 56,
+								"season_number": 3,
+								"episode_number": 13,
+								"name": "The Continuing Day By Day"
+							},
+							{
+								"order": 57,
+								"season_number": 4,
+								"episode_number": 1,
+								"name": "Zero Hour"
+							},
+							{
+								"order": 58,
+								"season_number": 4,
+								"episode_number": 2,
+								"name": "Damage Control"
+							},
+							{
+								"order": 59,
+								"season_number": 4,
+								"episode_number": 3,
+								"name": "Big One Percent"
+							},
+							{
+								"order": 60,
+								"season_number": 4,
+								"episode_number": 4,
+								"name": "On My Own"
+							},
+							{
+								"order": 61,
+								"season_number": 4,
+								"episode_number": 5,
+								"name": "Welcome to the Jungle"
+							},
+							{
+								"order": 62,
+								"season_number": 4,
+								"episode_number": 6,
+								"name": "Rotten Repose"
+							},
+							{
+								"order": 63,
+								"season_number": 4,
+								"episode_number": 7,
+								"name": "Giant Killing"
+							},
+							{
+								"order": 64,
+								"season_number": 4,
+								"episode_number": 8,
+								"name": "One-Man Force"
+							},
+							{
+								"order": 65,
+								"season_number": 4,
+								"episode_number": 9,
+								"name": "The Fallen Witch"
+							},
+							{
+								"order": 66,
+								"season_number": 4,
+								"episode_number": 10,
+								"name": "Onward, Onward"
+							},
+							{
+								"order": 67,
+								"season_number": 4,
+								"episode_number": 11,
+								"name": "Stormy Night"
+							},
+							{
+								"order": 68,
+								"season_number": 4,
+								"episode_number": 12,
+								"name": "Make My Day"
+							}
+						]
+					}
+				]
+			},
+			"67ec5e2d6b9788d3f7c75270": {
+				"name": "TV",
+				"type": 7,
+				"groups": [
+					{
+						"name": "全金属狂潮",
+						"order": 1,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 1,
+								"episode_number": 1,
+								"name": "The Guy I Kinda Like is a Sergeant"
+							},
+							{
+								"order": 1,
+								"season_number": 1,
+								"episode_number": 2,
+								"name": "I Want to Protect You"
+							},
+							{
+								"order": 2,
+								"season_number": 1,
+								"episode_number": 3,
+								"name": "Lingerie Panic"
+							},
+							{
+								"order": 3,
+								"season_number": 1,
+								"episode_number": 4,
+								"name": "Kidnap"
+							},
+							{
+								"order": 4,
+								"season_number": 1,
+								"episode_number": 5,
+								"name": "Whispered - The Ones to be Whispered"
+							},
+							{
+								"order": 5,
+								"season_number": 1,
+								"episode_number": 6,
+								"name": "Still Alive"
+							},
+							{
+								"order": 6,
+								"season_number": 1,
+								"episode_number": 7,
+								"name": "Boy Meets Girl"
+							},
+							{
+								"order": 7,
+								"season_number": 1,
+								"episode_number": 8,
+								"name": "Part Time Steady"
+							},
+							{
+								"order": 8,
+								"season_number": 1,
+								"episode_number": 9,
+								"name": "Dangerous Safehouse"
+							},
+							{
+								"order": 9,
+								"season_number": 1,
+								"episode_number": 10,
+								"name": "Run, Run, Run"
+							},
+							{
+								"order": 10,
+								"season_number": 1,
+								"episode_number": 11,
+								"name": "Behemoth Awakening"
+							},
+							{
+								"order": 11,
+								"season_number": 1,
+								"episode_number": 12,
+								"name": "One Night Stand"
+							},
+							{
+								"order": 12,
+								"season_number": 1,
+								"episode_number": 13,
+								"name": "A Cat and a Kitten's Rock & Roll"
+							},
+							{
+								"order": 13,
+								"season_number": 1,
+								"episode_number": 14,
+								"name": "Is Narashino Burning?"
+							},
+							{
+								"order": 14,
+								"season_number": 1,
+								"episode_number": 15,
+								"name": "The Wind Blows at Home, Part 1"
+							},
+							{
+								"order": 15,
+								"season_number": 1,
+								"episode_number": 16,
+								"name": "The Wind Blows at Home, Part 2"
+							},
+							{
+								"order": 16,
+								"season_number": 1,
+								"episode_number": 17,
+								"name": "The Wind Blows at Home, Part 3"
+							},
+							{
+								"order": 17,
+								"season_number": 1,
+								"episode_number": 18,
+								"name": "Deep Sea Party"
+							},
+							{
+								"order": 18,
+								"season_number": 1,
+								"episode_number": 19,
+								"name": "Engaging Six and Seven"
+							},
+							{
+								"order": 19,
+								"season_number": 1,
+								"episode_number": 20,
+								"name": "Venom's Flame"
+							},
+							{
+								"order": 20,
+								"season_number": 1,
+								"episode_number": 21,
+								"name": "Deep Trap"
+							},
+							{
+								"order": 21,
+								"season_number": 1,
+								"episode_number": 22,
+								"name": "Jack in the Box"
+							},
+							{
+								"order": 22,
+								"season_number": 1,
+								"episode_number": 23,
+								"name": "Field of Giants"
+							},
+							{
+								"order": 23,
+								"season_number": 1,
+								"episode_number": 24,
+								"name": "Into the Blue"
+							}
+						]
+					},
+					{
+						"name": "全金属狂潮 fumoffu",
+						"order": 2,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 2,
+								"episode_number": 1,
+								"name": "The Man from the South / A Fruitless Lunchtime"
+							},
+							{
+								"order": 1,
+								"season_number": 0,
+								"episode_number": 2,
+								"name": "Hostility Passing-By"
+							},
+							{
+								"order": 2,
+								"season_number": 2,
+								"episode_number": 2,
+								"name": "Summer Illusion of Steel"
+							},
+							{
+								"order": 3,
+								"season_number": 2,
+								"episode_number": 3,
+								"name": "The Hamburger Hill of Art / Single-Minded Stakeout"
+							},
+							{
+								"order": 4,
+								"season_number": 2,
+								"episode_number": 4,
+								"name": "The Hard Sell Fetish / The Patient of Darkness"
+							},
+							{
+								"order": 5,
+								"season_number": 2,
+								"episode_number": 5,
+								"name": "The Pure Yet Impure Grappler / Trespassing on Good Faith"
+							},
+							{
+								"order": 6,
+								"season_number": 2,
+								"episode_number": 6,
+								"name": "The Warcry of Excessiveness"
+							},
+							{
+								"order": 7,
+								"season_number": 2,
+								"episode_number": 7,
+								"name": "A Goddess Comes to Japan (Part 1: The Suffering)"
+							},
+							{
+								"order": 8,
+								"season_number": 2,
+								"episode_number": 8,
+								"name": "A Goddess Comes to Japan (Part 2: The Hot Spring)"
+							},
+							{
+								"order": 9,
+								"season_number": 2,
+								"episode_number": 9,
+								"name": "A Fancy Without Honor or Humanity"
+							},
+							{
+								"order": 10,
+								"season_number": 2,
+								"episode_number": 10,
+								"name": "Uncontrollable Bluebird"
+							},
+							{
+								"order": 11,
+								"season_number": 2,
+								"episode_number": 11,
+								"name": "5th Period Hot Spot"
+							}
+						]
+					},
+					{
+						"name": "全金属狂潮 The Second Raid",
+						"order": 3,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 3,
+								"episode_number": 1,
+								"name": "The End of Day by Day"
+							},
+							{
+								"order": 1,
+								"season_number": 3,
+								"episode_number": 2,
+								"name": "The Scene Below the Water"
+							},
+							{
+								"order": 2,
+								"season_number": 3,
+								"episode_number": 3,
+								"name": "Labyrinth and Dragon"
+							},
+							{
+								"order": 3,
+								"season_number": 3,
+								"episode_number": 4,
+								"name": "Daylight"
+							},
+							{
+								"order": 4,
+								"season_number": 3,
+								"episode_number": 5,
+								"name": "Beautiful Sicily"
+							},
+							{
+								"order": 5,
+								"season_number": 3,
+								"episode_number": 6,
+								"name": "Edge of Heaven"
+							},
+							{
+								"order": 6,
+								"season_number": 3,
+								"episode_number": 7,
+								"name": "Left Behind"
+							},
+							{
+								"order": 7,
+								"season_number": 3,
+								"episode_number": 8,
+								"name": "Jungle Groove"
+							},
+							{
+								"order": 8,
+								"season_number": 3,
+								"episode_number": 9,
+								"name": "Her Problem"
+							},
+							{
+								"order": 9,
+								"season_number": 3,
+								"episode_number": 10,
+								"name": "Hong Kong in Two"
+							},
+							{
+								"order": 10,
+								"season_number": 3,
+								"episode_number": 11,
+								"name": "His Problem"
+							},
+							{
+								"order": 11,
+								"season_number": 3,
+								"episode_number": 12,
+								"name": "Burning Hong Kong"
+							},
+							{
+								"order": 12,
+								"season_number": 3,
+								"episode_number": 13,
+								"name": "The Continuing Day By Day"
+							}
+						]
+					},
+					{
+						"name": "全金属狂潮 Invisible Victory",
+						"order": 4,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 4,
+								"episode_number": 1,
+								"name": "Zero Hour"
+							},
+							{
+								"order": 1,
+								"season_number": 4,
+								"episode_number": 2,
+								"name": "Damage Control"
+							},
+							{
+								"order": 2,
+								"season_number": 4,
+								"episode_number": 3,
+								"name": "Big One Percent"
+							},
+							{
+								"order": 3,
+								"season_number": 4,
+								"episode_number": 4,
+								"name": "On My Own"
+							},
+							{
+								"order": 4,
+								"season_number": 4,
+								"episode_number": 5,
+								"name": "Welcome to the Jungle"
+							},
+							{
+								"order": 5,
+								"season_number": 4,
+								"episode_number": 6,
+								"name": "Rotten Repose"
+							},
+							{
+								"order": 6,
+								"season_number": 4,
+								"episode_number": 7,
+								"name": "Giant Killing"
+							},
+							{
+								"order": 7,
+								"season_number": 4,
+								"episode_number": 8,
+								"name": "One-Man Force"
+							},
+							{
+								"order": 8,
+								"season_number": 4,
+								"episode_number": 9,
+								"name": "The Fallen Witch"
+							},
+							{
+								"order": 9,
+								"season_number": 4,
+								"episode_number": 10,
+								"name": "Onward, Onward"
+							},
+							{
+								"order": 10,
+								"season_number": 4,
+								"episode_number": 11,
+								"name": "Stormy Night"
+							},
+							{
+								"order": 11,
+								"season_number": 4,
+								"episode_number": 12,
+								"name": "Make My Day"
+							}
+						]
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"78914": {
+				"data": {
+					"episodes": [
+						{
+							"id": 1784351,
+							"name": "特別版 わりとヒマな戦隊長の一日",
+							"aired": "2006-05-26",
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 30
+						},
+						{
+							"id": 4442547,
+							"name": "The Second Raid　Sceme 00",
+							"aired": "2003-06-26",
+							"number": 3,
+							"seasonNumber": 0,
+							"runtime": 6
+						},
+						{
+							"id": 6694316,
+							"name": "インターミッション",
+							"aired": "2018-05-11",
+							"number": 4,
+							"seasonNumber": 0,
+							"runtime": 25
+						},
+						{
+							"id": 6730086,
+							"name": "インターミッション2",
+							"aired": "2018-06-15",
+							"number": 5,
+							"seasonNumber": 0,
+							"runtime": 25
+						},
+						{
+							"id": 8802793,
+							"name": "ディレクターズカット版 第1部:「ボーイ・ミーツ・ガール」編",
+							"aired": "2017-11-25",
+							"number": 6,
+							"seasonNumber": 0,
+							"runtime": 120
+						},
+						{
+							"id": 9152205,
+							"name": "ディレクターズカット版 第２部：「ワン・ナイト・スタンド」編  ",
+							"aired": "2018-01-13",
+							"number": 7,
+							"seasonNumber": 0,
+							"runtime": 120
+						},
+						{
+							"id": 9152209,
+							"name": "ディレクターズカット版 第３部：「イントゥ・ザ・ブルー」編",
+							"aired": "2018-01-20",
+							"number": 8,
+							"seasonNumber": 0,
+							"runtime": 120
+						},
+						{
+							"id": 299027,
+							"name": "気になるあいつは軍曹",
+							"aired": "2002-01-08",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299028,
+							"name": "守ってあげたい",
+							"aired": "2002-01-15",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299029,
+							"name": "ランジェリー・パニック",
+							"aired": "2002-01-22",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299030,
+							"name": "キッド・ナップ",
+							"aired": "2002-01-29",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299031,
+							"name": "囁かれし者",
+							"aired": "2002-02-05",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299033,
+							"name": "STILL ALIVE",
+							"aired": "2002-02-19",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299032,
+							"name": "ボーイ・ミーツ・ガール",
+							"aired": "2002-02-12",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299034,
+							"name": "パートタイム・ステディ",
+							"aired": "2002-02-26",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299035,
+							"name": "あぶないセーフハウス",
+							"aired": "2002-03-05",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299036,
+							"name": "ラン・ランニング・ラン",
+							"aired": "2002-03-12",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299037,
+							"name": "ベヘモス覚醒",
+							"aired": "2002-03-19",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299038,
+							"name": "ワン・ナイト・スタンド",
+							"aired": "2002-03-26",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299039,
+							"name": "猫と仔猫のR＆R",
+							"aired": "2002-04-02",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299040,
+							"name": "習志野は燃えているか？",
+							"aired": "2002-04-09",
+							"number": 14,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299041,
+							"name": "故郷に舞う風・前編",
+							"aired": "2002-04-16",
+							"number": 15,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299042,
+							"name": "故郷に舞う風・中編",
+							"aired": "2002-04-23",
+							"number": 16,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299043,
+							"name": "故郷に舞う風・後編",
+							"aired": "2002-04-30",
+							"number": 17,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299044,
+							"name": "深海パーティー",
+							"aired": "2002-05-07",
+							"number": 18,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299045,
+							"name": "エンゲージ・シックス・セブン",
+							"aired": "2002-05-14",
+							"number": 19,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299046,
+							"name": "ヴェノムの火",
+							"aired": "2002-05-21",
+							"number": 20,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299047,
+							"name": "ディープ・トラップ",
+							"aired": "2002-05-28",
+							"number": 21,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299048,
+							"name": "ジャック・イン・ザ・ボックス",
+							"aired": "2002-06-04",
+							"number": 22,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299049,
+							"name": "巨人のフィールド",
+							"aired": "2002-06-11",
+							"number": 23,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 299050,
+							"name": "イントゥ・ザ・ブルー",
+							"aired": "2002-06-18",
+							"number": 24,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 430392,
+							"name": "南から来た男／妥協無用のホステージ",
+							"aired": "2003-08-26",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 430393,
+							"name": "すれ違いのホスティリティ／空回りのランチタイム",
+							"aired": "2003-08-26",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 430394,
+							"name": "鋼鉄のサマー・イリュージョン",
+							"aired": "2003-09-02",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 430395,
+							"name": "芸術のハンバーガー・ヒル／一途なステイク・アウト",
+							"aired": "2003-09-09",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 430396,
+							"name": "純で不純なグラップラー／善意のトレスパス",
+							"aired": "2003-10-07",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 430397,
+							"name": "押し売りのフェティッシュ／暗闇のペイシェント",
+							"aired": "2003-09-16",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 430398,
+							"name": "やりすぎのウォークライ",
+							"aired": "2003-10-14",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 430399,
+							"name": "女神の来日（受難編）",
+							"aired": "2003-10-21",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 430400,
+							"name": "女神の来日（温泉編）",
+							"aired": "2003-10-28",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 430401,
+							"name": "仁義なきファンシー",
+							"aired": "2003-11-04",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 430402,
+							"name": "ままならないブルーバード",
+							"aired": "2003-11-11",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 430403,
+							"name": "五時間目のホット・スポット",
+							"aired": "2003-11-18",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 430409,
+							"name": "終わる日々",
+							"aired": "2005-07-13",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 430410,
+							"name": "水面下の状景",
+							"aired": "2005-07-20",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 430411,
+							"name": "迷宮と竜",
+							"aired": "2005-07-27",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 430412,
+							"name": "デイライト",
+							"aired": "2005-08-03",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 430413,
+							"name": "うるわしきシチリア",
+							"aired": "2005-08-10",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 430414,
+							"name": "エッジ・オブ・ヘヴン",
+							"aired": "2005-08-17",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 430415,
+							"name": "とりのこされて",
+							"aired": "2005-08-24",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 430416,
+							"name": "ジャングル・グルーブ",
+							"aired": "2005-09-14",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 430417,
+							"name": "彼女の問題",
+							"aired": "2005-09-21",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 430418,
+							"name": "ふたつの香港",
+							"aired": "2005-09-28",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 430419,
+							"name": "彼の問題",
+							"aired": "2005-10-05",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 430420,
+							"name": "燃える香港",
+							"aired": "2005-10-12",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 430421,
+							"name": "つづく日々",
+							"aired": "2005-10-19",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5895913,
+							"name": "ゼロアワー",
+							"aired": "2018-04-14",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 6485466,
+							"name": "損害制御",
+							"aired": "2018-04-21",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 6657445,
+							"name": "BIG ONE PERCENT",
+							"aired": "2018-04-28",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 6660387,
+							"name": "オン・マイ・オウン",
+							"aired": "2018-05-05",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 6660388,
+							"name": "WELCOME TO THE JUNGLE",
+							"aired": "2018-05-19",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 6660389,
+							"name": "腐敗のまどろみ",
+							"aired": "2018-05-26",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 6660390,
+							"name": "ジャイアント・キリング",
+							"aired": "2018-06-02",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 6660391,
+							"name": "ワン・マン・フォース",
+							"aired": "2018-06-09",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 6660392,
+							"name": "堕ちた魔女",
+							"aired": "2018-06-23",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 6660393,
+							"name": "前へ、前へ",
+							"aired": "2018-06-30",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 6660394,
+							"name": "ストーミー・ナイト",
+							"aired": "2018-07-19",
+							"number": 11,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 6660395,
+							"name": "メイク・マイ・デイ",
+							"aired": "2018-07-19",
+							"number": 12,
+							"seasonNumber": 4,
+							"runtime": 25
+						}
+					]
+				}
+			}
+		},
+		"season": {
+			"39379/0": {
+				"episodes": [
+					{
+						"id": 1448064,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "A Hostage with No Compromises",
+						"air_date": "2003-11-27",
+						"runtime": null
+					},
+					{
+						"id": 1001025,
+						"season_number": 0,
+						"episode_number": 2,
+						"name": "Hostility Passing-By",
+						"air_date": "2003-11-27",
+						"runtime": null
+					},
+					{
+						"id": 1973095,
+						"season_number": 0,
+						"episode_number": 3,
+						"name": "Full Metal Panic! The Second Raid Episode 00",
+						"air_date": "2005-07-06",
+						"runtime": 6
+					},
+					{
+						"id": 1001026,
+						"season_number": 0,
+						"episode_number": 4,
+						"name": "The Battlegroup Commander's Rather Quiet Day",
+						"air_date": "2006-05-26",
+						"runtime": 30
+					},
+					{
+						"id": 1495412,
+						"season_number": 0,
+						"episode_number": 5,
+						"name": "Full Metal Panic! Invisible Victory - Intermission",
+						"air_date": "2018-05-11",
+						"runtime": 25
+					},
+					{
+						"id": 1968341,
+						"season_number": 0,
+						"episode_number": 6,
+						"name": "Full Metal Panic! Invisible Victory - Intermission 2",
+						"air_date": "2018-06-15",
+						"runtime": 25
+					}
+				]
+			},
+			"39379/1": {
+				"episodes": [
+					{
+						"id": 867750,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "The Guy I Kinda Like is a Sergeant",
+						"air_date": "2002-01-08",
+						"runtime": 25
+					},
+					{
+						"id": 867751,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "I Want to Protect You",
+						"air_date": "2002-01-15",
+						"runtime": 25
+					},
+					{
+						"id": 867752,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Lingerie Panic",
+						"air_date": "2002-01-22",
+						"runtime": 25
+					},
+					{
+						"id": 867753,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Kidnap",
+						"air_date": "2002-01-29",
+						"runtime": 25
+					},
+					{
+						"id": 867754,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Whispered - The Ones to be Whispered",
+						"air_date": "2002-02-05",
+						"runtime": 25
+					},
+					{
+						"id": 867756,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "Still Alive",
+						"air_date": "2002-02-12",
+						"runtime": 25
+					},
+					{
+						"id": 867755,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Boy Meets Girl",
+						"air_date": "2002-02-19",
+						"runtime": 25
+					},
+					{
+						"id": 867757,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "Part Time Steady",
+						"air_date": "2002-02-26",
+						"runtime": 25
+					},
+					{
+						"id": 867758,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Dangerous Safehouse",
+						"air_date": "2002-03-05",
+						"runtime": 25
+					},
+					{
+						"id": 867759,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "Run, Run, Run",
+						"air_date": "2002-03-12",
+						"runtime": 25
+					},
+					{
+						"id": 867760,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "Behemoth Awakening",
+						"air_date": "2002-03-19",
+						"runtime": 25
+					},
+					{
+						"id": 867761,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "One Night Stand",
+						"air_date": "2002-03-26",
+						"runtime": 25
+					},
+					{
+						"id": 867762,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "A Cat and a Kitten's Rock & Roll",
+						"air_date": "2002-04-02",
+						"runtime": 25
+					},
+					{
+						"id": 867763,
+						"season_number": 1,
+						"episode_number": 14,
+						"name": "Is Narashino Burning?",
+						"air_date": "2002-04-09",
+						"runtime": 25
+					},
+					{
+						"id": 867764,
+						"season_number": 1,
+						"episode_number": 15,
+						"name": "The Wind Blows at Home, Part 1",
+						"air_date": "2002-04-16",
+						"runtime": 25
+					},
+					{
+						"id": 867765,
+						"season_number": 1,
+						"episode_number": 16,
+						"name": "The Wind Blows at Home, Part 2",
+						"air_date": "2002-04-23",
+						"runtime": 25
+					},
+					{
+						"id": 867766,
+						"season_number": 1,
+						"episode_number": 17,
+						"name": "The Wind Blows at Home, Part 3",
+						"air_date": "2002-04-30",
+						"runtime": 25
+					},
+					{
+						"id": 867767,
+						"season_number": 1,
+						"episode_number": 18,
+						"name": "Deep Sea Party",
+						"air_date": "2002-05-07",
+						"runtime": 25
+					},
+					{
+						"id": 867768,
+						"season_number": 1,
+						"episode_number": 19,
+						"name": "Engaging Six and Seven",
+						"air_date": "2002-05-14",
+						"runtime": 25
+					},
+					{
+						"id": 867769,
+						"season_number": 1,
+						"episode_number": 20,
+						"name": "Venom's Flame",
+						"air_date": "2002-05-21",
+						"runtime": 25
+					},
+					{
+						"id": 867770,
+						"season_number": 1,
+						"episode_number": 21,
+						"name": "Deep Trap",
+						"air_date": "2002-05-28",
+						"runtime": 25
+					},
+					{
+						"id": 867771,
+						"season_number": 1,
+						"episode_number": 22,
+						"name": "Jack in the Box",
+						"air_date": "2002-06-04",
+						"runtime": 25
+					},
+					{
+						"id": 867772,
+						"season_number": 1,
+						"episode_number": 23,
+						"name": "Field of Giants",
+						"air_date": "2002-06-11",
+						"runtime": 25
+					},
+					{
+						"id": 867773,
+						"season_number": 1,
+						"episode_number": 24,
+						"name": "Into the Blue",
+						"air_date": "2002-06-18",
+						"runtime": 25
+					}
+				]
+			},
+			"39379/2": {
+				"episodes": [
+					{
+						"id": 1001024,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "The Man from the South / A Fruitless Lunchtime",
+						"air_date": "2003-08-26",
+						"runtime": 25
+					},
+					{
+						"id": 1001028,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Summer Illusion of Steel",
+						"air_date": "2003-09-02",
+						"runtime": 25
+					},
+					{
+						"id": 1001029,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "The Hamburger Hill of Art / Single-Minded Stakeout",
+						"air_date": "2003-09-09",
+						"runtime": 25
+					},
+					{
+						"id": 1001030,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "The Hard Sell Fetish / The Patient of Darkness",
+						"air_date": "2003-09-16",
+						"runtime": 25
+					},
+					{
+						"id": 1001031,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "The Pure Yet Impure Grappler / Trespassing on Good Faith",
+						"air_date": "2003-10-07",
+						"runtime": 25
+					},
+					{
+						"id": 1001032,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "The Warcry of Excessiveness",
+						"air_date": "2003-10-14",
+						"runtime": 25
+					},
+					{
+						"id": 1001033,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "A Goddess Comes to Japan (Part 1: The Suffering)",
+						"air_date": "2003-10-21",
+						"runtime": 25
+					},
+					{
+						"id": 1001034,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "A Goddess Comes to Japan (Part 2: The Hot Spring)",
+						"air_date": "2003-10-28",
+						"runtime": 25
+					},
+					{
+						"id": 1001035,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "A Fancy Without Honor or Humanity",
+						"air_date": "2003-11-04",
+						"runtime": 25
+					},
+					{
+						"id": 1001036,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "Uncontrollable Bluebird",
+						"air_date": "2003-11-11",
+						"runtime": 25
+					},
+					{
+						"id": 1001037,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "5th Period Hot Spot",
+						"air_date": "2003-11-18",
+						"runtime": 25
+					}
+				]
+			},
+			"39379/3": {
+				"episodes": [
+					{
+						"id": 1001052,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "The End of Day by Day",
+						"air_date": "2005-07-14",
+						"runtime": 25
+					},
+					{
+						"id": 1001040,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "The Scene Below the Water",
+						"air_date": "2005-07-21",
+						"runtime": 25
+					},
+					{
+						"id": 1001041,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "Labyrinth and Dragon",
+						"air_date": "2005-07-28",
+						"runtime": 25
+					},
+					{
+						"id": 1001042,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "Daylight",
+						"air_date": "2005-08-04",
+						"runtime": 25
+					},
+					{
+						"id": 1001043,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "Beautiful Sicily",
+						"air_date": "2005-08-11",
+						"runtime": 25
+					},
+					{
+						"id": 1001044,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "Edge of Heaven",
+						"air_date": "2005-08-18",
+						"runtime": 25
+					},
+					{
+						"id": 1001045,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "Left Behind",
+						"air_date": "2005-08-25",
+						"runtime": 25
+					},
+					{
+						"id": 1001046,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "Jungle Groove",
+						"air_date": "2005-09-15",
+						"runtime": 25
+					},
+					{
+						"id": 1001047,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "Her Problem",
+						"air_date": "2005-09-22",
+						"runtime": 25
+					},
+					{
+						"id": 1001048,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "Hong Kong in Two",
+						"air_date": "2005-09-29",
+						"runtime": 25
+					},
+					{
+						"id": 1001049,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "His Problem",
+						"air_date": "2005-10-06",
+						"runtime": 25
+					},
+					{
+						"id": 1001050,
+						"season_number": 3,
+						"episode_number": 12,
+						"name": "Burning Hong Kong",
+						"air_date": "2005-10-13",
+						"runtime": 25
+					},
+					{
+						"id": 1001053,
+						"season_number": 3,
+						"episode_number": 13,
+						"name": "The Continuing Day By Day",
+						"air_date": "2005-10-20",
+						"runtime": 25
+					}
+				]
+			},
+			"39379/4": {
+				"episodes": [
+					{
+						"id": 1355378,
+						"season_number": 4,
+						"episode_number": 1,
+						"name": "Zero Hour",
+						"air_date": "2018-04-13",
+						"runtime": 25
+					},
+					{
+						"id": 1495405,
+						"season_number": 4,
+						"episode_number": 2,
+						"name": "Damage Control",
+						"air_date": "2018-04-20",
+						"runtime": 25
+					},
+					{
+						"id": 1495406,
+						"season_number": 4,
+						"episode_number": 3,
+						"name": "Big One Percent",
+						"air_date": "2018-04-27",
+						"runtime": 25
+					},
+					{
+						"id": 1495407,
+						"season_number": 4,
+						"episode_number": 4,
+						"name": "On My Own",
+						"air_date": "2018-05-04",
+						"runtime": 25
+					},
+					{
+						"id": 1495409,
+						"season_number": 4,
+						"episode_number": 5,
+						"name": "Welcome to the Jungle",
+						"air_date": "2018-05-18",
+						"runtime": 25
+					},
+					{
+						"id": 1496628,
+						"season_number": 4,
+						"episode_number": 6,
+						"name": "Rotten Repose",
+						"air_date": "2018-05-25",
+						"runtime": 25
+					},
+					{
+						"id": 1501054,
+						"season_number": 4,
+						"episode_number": 7,
+						"name": "Giant Killing",
+						"air_date": "2018-06-01",
+						"runtime": 25
+					},
+					{
+						"id": 1501055,
+						"season_number": 4,
+						"episode_number": 8,
+						"name": "One-Man Force",
+						"air_date": "2018-06-08",
+						"runtime": 25
+					},
+					{
+						"id": 1501056,
+						"season_number": 4,
+						"episode_number": 9,
+						"name": "The Fallen Witch",
+						"air_date": "2018-06-22",
+						"runtime": 25
+					},
+					{
+						"id": 1501058,
+						"season_number": 4,
+						"episode_number": 10,
+						"name": "Onward, Onward",
+						"air_date": "2018-06-29",
+						"runtime": 25
+					},
+					{
+						"id": 1527324,
+						"season_number": 4,
+						"episode_number": 11,
+						"name": "Stormy Night",
+						"air_date": "2018-07-18",
+						"runtime": 25
+					},
+					{
+						"id": 1527325,
+						"season_number": 4,
+						"episode_number": 12,
+						"name": "Make My Day",
+						"air_date": "2018-07-18",
+						"runtime": 25
+					}
+				]
+			}
+		},
+		"seasonEpisodes": {
+			"tt0328739/2": {
+				"1": "tt0832028",
+				"2": "tt0832020",
+				"3": "tt0832024",
+				"4": "tt0832016",
+				"5": "tt0832018",
+				"6": "tt0832023",
+				"7": "tt0832022",
+				"8": "tt0832026",
+				"9": "tt0832025",
+				"10": "tt0832235",
+				"11": "tt0832029",
+				"12": "tt0832019",
+				"13": "tt0832027",
+				"14": "tt0832021"
+			}
+		}
+	},
+	"request": {
+		"name": "Full Metal Panic!",
+		"imdbId": "tt0328739",
+		"files": [
+			{
+				"path": "[Sav1or] Full Metal Panic! - S00E02 - A Relatively Leisurely Day in the Life of a Fleet Captain [BD][720p][AV1][OPUS][Dual Audio].mkv",
+				"folder": "",
+				"duration": 1766.79
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E01 - The Guy I Kinda Like is a Sergeant [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1369.99
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E02 - I Want to Protect You [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.02
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E03 - Lingerie Panic [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.06
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E04 - Kidnap [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.06
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E05 - Whispered - The Ones to be Whispered [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.06
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E06 - Still Alive [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.06
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E07 - Boy Meets Girl [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.06
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E08 - Part Time Steady [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1309.99
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E09 - Dangerous Safe House [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.06
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E10 - Run, Run, Run [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.06
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E11 - Behemoth Awakening [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.06
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E12 - One Night Stand [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.06
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E13 - A Cat and a Kitten's Rock & Roll [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.06
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E14v2 - Is Narashino Burning [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.06
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E15 - The Wind Blows at Home, Part 1 [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1367.14
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E16 - The Wind Blows at Home, Part 2 [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1369.13
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E17 - The Wind Blows at Home, Part 3 [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.06
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E18 - Deep Sea Party [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.09
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E19 - Engaging Six and Seven [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.09
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E20 - Venom's Flame [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.09
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E21 - Deep Trap [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.09
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E22 - Jack-in-the-Box [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.09
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E23 - Field of Giants [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.09
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S01E24 - Into the Blue [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1370.06
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S02E01 - The Man From The South  A Hostage With No Compromises [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1418.39
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S02E03 - Summer Illusion of Steel [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1418.39
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S02E04 - The Hamburger Hill of Art  Single-Minded Stakeout! [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1418.39
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S02E06 - The Hard Sell Fetish  The Patient of Darkness [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1418.39
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S02E05 - The Pure Yet Impure Grappler  Trespassing on Good Faith [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1418.39
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S02E07 - The War Cry of Excessiveness [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1418.39
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S02E08 - A Goddess Comes to Japan (Part 1 The Suffering) [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1418.39
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S02E09 - A Goddess Comes to Japan (Part 2 The Hot Spring) [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1418.39
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S02E10 - A Fancy Without Honor or Humanity [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1418.39
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S02E11 - Uncontrollable Bluebird [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1418.39
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S02E12 - 5th Period Hot Spot [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1387.31
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S03E01 - The Ending Day By Day [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1419.43
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S03E02 - The Situation Beneath the Surface [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1419.43
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S03E03 - The Labyrinth and the Dragon [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1419.43
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S03E04 - Daylight [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1419.43
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S03E05 - Beautiful Sicily [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1419.43
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S03E06 - Edge of Heaven [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1419.43
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S03E07 - Left Behind [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1419.43
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S03E08 - Jungle Groove [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1419.43
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S03E09 - Her Problem [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1419.43
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S03E10 - Two Hong Kongs [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1419.43
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S03E11 - His Problem [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1419.43
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S03E12 - Burning Hong Kong [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1419.43
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S03E13 - The Continuing Day by Day [BD][720p][AV1][OPUS][Multi Audio].mkv",
+				"folder": "",
+				"duration": 1793.79
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S04E01 - Zero Hour [BD][1080p][AV1][OPUS][Dual Audio].mkv",
+				"folder": "",
+				"duration": 1450.13
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S04E02 - Damage Control [BD][1080p][AV1][OPUS][Dual Audio].mkv",
+				"folder": "",
+				"duration": 1450.17
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S04E03 - Big One Percent [BD][1080p][AV1][OPUS][Dual Audio].mkv",
+				"folder": "",
+				"duration": 1451.38
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S04E04 - On My Own [BD][1080p][AV1][OPUS][Dual Audio].mkv",
+				"folder": "",
+				"duration": 1451.51
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S04E05 - Welcome to the Jungle [BD][1080p][AV1][OPUS][Dual Audio].mkv",
+				"folder": "",
+				"duration": 1450.0
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S04E06 - Rotten Repose [BD][1080p][AV1][OPUS][Dual Audio].mkv",
+				"folder": "",
+				"duration": 1450.04
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S04E07 - Giant Killing [BD][1080p][AV1][OPUS][Dual Audio].mkv",
+				"folder": "",
+				"duration": 1450.08
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S04E08 - One-Man Force [BD][1080p][AV1][OPUS][Dual Audio].mkv",
+				"folder": "",
+				"duration": 1443.12
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S04E09 - The Fallen Witch [BD][1080p][AV1][OPUS][Dual Audio].mkv",
+				"folder": "",
+				"duration": 1450.04
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S04E10 - Onward, Onward [BD][1080p][AV1][OPUS][Dual Audio].mkv",
+				"folder": "",
+				"duration": 1450.04
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S04E11 - Stormy Night [BD][1080p][AV1][OPUS][Dual Audio].mkv",
+				"folder": "",
+				"duration": 1450.04
+			},
+			{
+				"path": "[Sav1or] Full Metal Panic! - S04E12 - Make My Day [BD][1080p][AV1][OPUS][Dual Audio].mkv",
+				"folder": "",
+				"duration": 1450.04
+			}
+		],
+		"parts": true,
+		"shows": true
+	}
+}

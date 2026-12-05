@@ -2075,6 +2075,14 @@ async function byName(
 	const at = listed?.find((row) => row.episode === episode);
 	const agreed = Boolean(at && agrees(title, at.name));
 	if (agreed && title.whole === words(at!.name).join(' ')) return [season!, episode];
+	// a title that only begins as the episode at its number does, then names another word for word:
+	// Sav1or's `S02E08 - A Goddess Comes to Japan (Part 1 The Suffering)` is Full Metal Panic!'s S2E7
+	// "…(Part 1: The Suffering)", not S2E8 "…(Part 2: The Hot Spring)"
+	const exact =
+		agreed && !words(at!.name).join(' ').startsWith(title.whole)
+			? listed!.filter((row) => words(row.name).join(' ') === title.whole)
+			: [];
+	if (exact.length === 1) return [season!, exact[0].episode];
 	const run =
 		listed &&
 		(await bySegments(

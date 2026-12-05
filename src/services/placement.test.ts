@@ -116,6 +116,7 @@ import tagWordsInTitles from '@/test/fixtures/placement/tag-words-in-titles.json
 import tagsBeforeTitles from '@/test/fixtures/placement/tags-before-titles.json';
 import titleChecks from '@/test/fixtures/placement/title-checks.json';
 import titleEpisodes from '@/test/fixtures/placement/title-episode-numbers.json';
+import titleNamesAnotherPart from '@/test/fixtures/placement/title-names-another-part.json';
 import titleParts from '@/test/fixtures/placement/title-parts.json';
 import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parentheses.json';
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
@@ -4522,5 +4523,26 @@ describe('a release word between a title and its tags (Blippi Wonders, zurg-usen
 			[155063, 1, 14],
 			[155063, 2, 3],
 		]);
+	});
+});
+
+describe('a title that begins as the episode at its number, then names another (Full Metal Panic!, rex on fun)', () => {
+	it('places the file on the episode TMDB titles word for word', async () => {
+		const { releases } = await place(
+			[titleNamesAnotherPart.request as PlaceRequest],
+			Infinity,
+			recordedSources(titleNamesAnotherPart.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', tmdbId: 39379 });
+		const at = (part: string) => {
+			const f = releases[0].files.find((f) => f.path.includes(part))!;
+			return [f.season, f.episode];
+		};
+		// Sav1or numbers Fumoffu as TVDB does, one ahead of TMDB from `S02E03` on: its `S02E08 - A Goddess
+		// Comes to Japan (Part 1 The Suffering)` is TMDB's S2E7 "…(Part 1: The Suffering)", and was on
+		// S2E8 "…(Part 2: The Hot Spring)" beside `S02E09`, which is
+		expect(at('S02E08 - A Goddess')).toEqual([2, 7]);
+		expect(at('S02E09 - A Goddess')).toEqual([2, 8]);
+		expect(at('S02E07 - The War Cry')).toEqual([2, 6]);
 	});
 });
