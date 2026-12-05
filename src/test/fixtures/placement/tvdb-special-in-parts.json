@@ -1,0 +1,3572 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt2930604": null
+		},
+		"find": {
+			"tt2930604": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 60554,
+						"name": "Star Wars Rebels",
+						"first_air_date": "2014-10-13"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"60554": {
+				"id": 60554,
+				"name": "Star Wars Rebels",
+				"original_name": "Star Wars Rebels",
+				"first_air_date": "2014-10-13",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 10759
+					},
+					{
+						"id": 16
+					},
+					{
+						"id": 10765
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "space opera"
+						},
+						{
+							"name": "3d animation"
+						},
+						{
+							"name": "excited"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt2930604",
+					"tvdb_id": 283468
+				},
+				"networks": [
+					{
+						"id": 44,
+						"name": "Disney XD"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "星球大战：义军崛起"
+						},
+						{
+							"title": "Star Wars: Povstalci"
+						},
+						{
+							"title": "Star Wars : Rebels"
+						},
+						{
+							"title": "Star Wars: Rebels"
+						},
+						{
+							"title": "Ο Πόλεμος των Άστρων: Οι Επαναστάτες"
+						},
+						{
+							"title": "星球大战：反抗军起义"
+						},
+						{
+							"title": "Zvjezdani ratovi: Pobunjenici"
+						},
+						{
+							"title": "סטאר וורס: מורדים"
+						},
+						{
+							"title": "Gwiezdne Wojny: Rebelianci"
+						},
+						{
+							"title": "Звёздные войны: Повстанцы"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "星球大战：义军崛起"
+							}
+						},
+						{
+							"data": {
+								"name": "Star Wars Rebels"
+							}
+						},
+						{
+							"data": {
+								"name": "Star Wars Rebels"
+							}
+						},
+						{
+							"data": {
+								"name": "Star Wars: Lázadók"
+							}
+						},
+						{
+							"data": {
+								"name": "Звёздные Войны: Повстанцы"
+							}
+						},
+						{
+							"data": {
+								"name": "Star Wars: Povstalci"
+							}
+						},
+						{
+							"data": {
+								"name": "Star Wars: Οι Επαναστάτες"
+							}
+						},
+						{
+							"data": {
+								"name": "Războiul stelelor: Rebelii"
+							}
+						},
+						{
+							"data": {
+								"name": "Star Wars: Rebelianci"
+							}
+						},
+						{
+							"data": {
+								"name": "star wars Pemberontak"
+							}
+						},
+						{
+							"data": {
+								"name": "Star Wars: Rebels"
+							}
+						},
+						{
+							"data": {
+								"name": "Зоряні війни: Повстанці"
+							}
+						},
+						{
+							"data": {
+								"name": "Star Wars: Rebels"
+							}
+						},
+						{
+							"data": {
+								"name": "Междузвездни войни: Бунтовници"
+							}
+						},
+						{
+							"data": {
+								"name": "스타워즈 반란군"
+							}
+						},
+						{
+							"data": {
+								"name": "מלחמת הכוכבים: המורדים"
+							}
+						},
+						{
+							"data": {
+								"name": "Star Wars Rebeli"
+							}
+						},
+						{
+							"data": {
+								"name": "星際大戰：反抗軍起義"
+							}
+						},
+						{
+							"data": {
+								"name": "スター・ウォーズ 反乱者たち"
+							}
+						},
+						{
+							"data": {
+								"name": "สตาร์ วอร์ส รีเบลส์"
+							}
+						},
+						{
+							"data": {
+								"name": "ვარსკვლავური ომები აჯანყებულები"
+							}
+						},
+						{
+							"data": {
+								"name": "Žvaigždžių karai: Sukilėliai"
+							}
+						},
+						{
+							"data": {
+								"name": "星球大戰：反抗軍起義"
+							}
+						},
+						{
+							"data": {
+								"name": "متمردو حرب النجوم"
+							}
+						},
+						{
+							"data": {
+								"name": "Star Wars: Rebels"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 6,
+						"air_date": "2014-08-11",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "2014-10-13",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 19,
+						"air_date": "2015-10-14",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 21,
+						"air_date": "2016-09-24",
+						"name": "Season 3"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 16,
+						"air_date": "2017-10-16",
+						"name": "Season 4"
+					}
+				]
+			}
+		},
+		"episodeGroups": {
+			"60554": {
+				"results": [
+					{
+						"id": "5ff25f9cfab3fa003a75a89c",
+						"name": "Alternate order",
+						"type": 2
+					},
+					{
+						"id": "5b57d247c3a3685c85041004",
+						"name": "Blu-ray Order",
+						"type": 3
+					},
+					{
+						"id": "6887503d5acf69a81f52b42a",
+						"name": "DVD Release",
+						"type": 3
+					},
+					{
+						"id": "69fba997dc1e08bd5bc47e80",
+						"name": "DVD",
+						"type": 3
+					},
+					{
+						"id": "62fe123974d6c0009ec28d49",
+						"name": "Disney+",
+						"type": 4
+					},
+					{
+						"id": "675758059bc20eaa4968145b",
+						"name": "Disney+ (2024)",
+						"type": 4
+					}
+				]
+			}
+		},
+		"episodeGroup": {
+			"5b57d247c3a3685c85041004": {
+				"name": "Blu-ray Order",
+				"type": 3,
+				"groups": [
+					{
+						"name": "Season 1",
+						"order": 1,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 0,
+								"episode_number": 5,
+								"name": "Spark of Rebellion"
+							},
+							{
+								"order": 1,
+								"season_number": 1,
+								"episode_number": 1,
+								"name": "Droids in Distress"
+							},
+							{
+								"order": 2,
+								"season_number": 1,
+								"episode_number": 2,
+								"name": "Fighter Flight"
+							},
+							{
+								"order": 3,
+								"season_number": 1,
+								"episode_number": 3,
+								"name": "Rise of the Old Masters"
+							},
+							{
+								"order": 4,
+								"season_number": 1,
+								"episode_number": 4,
+								"name": "Breaking Ranks"
+							},
+							{
+								"order": 5,
+								"season_number": 1,
+								"episode_number": 5,
+								"name": "Out of Darkness"
+							},
+							{
+								"order": 6,
+								"season_number": 1,
+								"episode_number": 6,
+								"name": "Empire Day"
+							},
+							{
+								"order": 7,
+								"season_number": 1,
+								"episode_number": 7,
+								"name": "Gathering Forces"
+							},
+							{
+								"order": 8,
+								"season_number": 1,
+								"episode_number": 8,
+								"name": "Path of the Jedi"
+							},
+							{
+								"order": 9,
+								"season_number": 1,
+								"episode_number": 9,
+								"name": "Idiot's Array"
+							},
+							{
+								"order": 10,
+								"season_number": 1,
+								"episode_number": 10,
+								"name": "Vision of Hope"
+							},
+							{
+								"order": 11,
+								"season_number": 1,
+								"episode_number": 11,
+								"name": "Call to Action"
+							},
+							{
+								"order": 12,
+								"season_number": 1,
+								"episode_number": 12,
+								"name": "Rebel Resolve"
+							},
+							{
+								"order": 13,
+								"season_number": 1,
+								"episode_number": 13,
+								"name": "Fire Across the Galaxy"
+							}
+						]
+					},
+					{
+						"name": "Season 2",
+						"order": 2,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 0,
+								"episode_number": 6,
+								"name": "The Siege of Lothal"
+							},
+							{
+								"order": 1,
+								"season_number": 2,
+								"episode_number": 1,
+								"name": "The Lost Commanders"
+							},
+							{
+								"order": 2,
+								"season_number": 2,
+								"episode_number": 2,
+								"name": "Relics of the Old Republic"
+							},
+							{
+								"order": 3,
+								"season_number": 2,
+								"episode_number": 3,
+								"name": "Always Two There Are"
+							},
+							{
+								"order": 4,
+								"season_number": 2,
+								"episode_number": 4,
+								"name": "Brothers of the Broken Horn"
+							},
+							{
+								"order": 5,
+								"season_number": 2,
+								"episode_number": 5,
+								"name": "Wings of the Master"
+							},
+							{
+								"order": 6,
+								"season_number": 2,
+								"episode_number": 6,
+								"name": "Blood Sisters"
+							},
+							{
+								"order": 7,
+								"season_number": 2,
+								"episode_number": 7,
+								"name": "Stealth Strike"
+							},
+							{
+								"order": 8,
+								"season_number": 2,
+								"episode_number": 8,
+								"name": "The Future of the Force"
+							},
+							{
+								"order": 9,
+								"season_number": 2,
+								"episode_number": 9,
+								"name": "Legacy"
+							},
+							{
+								"order": 10,
+								"season_number": 2,
+								"episode_number": 10,
+								"name": "A Princess on Lothal"
+							},
+							{
+								"order": 11,
+								"season_number": 2,
+								"episode_number": 11,
+								"name": "The Protector of Concord Dawn"
+							},
+							{
+								"order": 12,
+								"season_number": 2,
+								"episode_number": 12,
+								"name": "Legends of the Lasat"
+							},
+							{
+								"order": 13,
+								"season_number": 2,
+								"episode_number": 13,
+								"name": "The Call"
+							},
+							{
+								"order": 14,
+								"season_number": 2,
+								"episode_number": 14,
+								"name": "Homecoming"
+							},
+							{
+								"order": 15,
+								"season_number": 2,
+								"episode_number": 15,
+								"name": "The Honorable Ones"
+							},
+							{
+								"order": 16,
+								"season_number": 2,
+								"episode_number": 16,
+								"name": "Shroud of Darkness"
+							},
+							{
+								"order": 17,
+								"season_number": 2,
+								"episode_number": 17,
+								"name": "The Forgotten Droid"
+							},
+							{
+								"order": 18,
+								"season_number": 2,
+								"episode_number": 18,
+								"name": "The Mystery of Chopper Base"
+							},
+							{
+								"order": 19,
+								"season_number": 2,
+								"episode_number": 19,
+								"name": "Twilight of the Apprentice"
+							}
+						]
+					},
+					{
+						"name": "Season 3",
+						"order": 3,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 3,
+								"episode_number": 1,
+								"name": "Steps Into Shadow"
+							},
+							{
+								"order": 1,
+								"season_number": 3,
+								"episode_number": 2,
+								"name": "The Holocrons of Fate"
+							},
+							{
+								"order": 2,
+								"season_number": 3,
+								"episode_number": 3,
+								"name": "The Antilles Extraction"
+							},
+							{
+								"order": 3,
+								"season_number": 3,
+								"episode_number": 4,
+								"name": "Hera's Heroes"
+							},
+							{
+								"order": 4,
+								"season_number": 3,
+								"episode_number": 5,
+								"name": "The Last Battle"
+							},
+							{
+								"order": 5,
+								"season_number": 3,
+								"episode_number": 6,
+								"name": "Imperial Supercommandos"
+							},
+							{
+								"order": 6,
+								"season_number": 3,
+								"episode_number": 7,
+								"name": "Iron Squadron"
+							},
+							{
+								"order": 7,
+								"season_number": 3,
+								"episode_number": 8,
+								"name": "The Wynkahthu Job"
+							},
+							{
+								"order": 8,
+								"season_number": 3,
+								"episode_number": 9,
+								"name": "An Inside Man"
+							},
+							{
+								"order": 9,
+								"season_number": 3,
+								"episode_number": 10,
+								"name": "Visions and Voices"
+							},
+							{
+								"order": 10,
+								"season_number": 3,
+								"episode_number": 11,
+								"name": "Ghosts of Geonosis (1)"
+							},
+							{
+								"order": 11,
+								"season_number": 3,
+								"episode_number": 12,
+								"name": "Ghosts of Geonosis (2)"
+							},
+							{
+								"order": 12,
+								"season_number": 3,
+								"episode_number": 13,
+								"name": "Warhead"
+							},
+							{
+								"order": 13,
+								"season_number": 3,
+								"episode_number": 14,
+								"name": "Trials of the Darksaber"
+							},
+							{
+								"order": 14,
+								"season_number": 3,
+								"episode_number": 15,
+								"name": "Legacy of Mandalore"
+							},
+							{
+								"order": 15,
+								"season_number": 3,
+								"episode_number": 16,
+								"name": "Through Imperial Eyes"
+							},
+							{
+								"order": 16,
+								"season_number": 3,
+								"episode_number": 17,
+								"name": "Secret Cargo"
+							},
+							{
+								"order": 17,
+								"season_number": 3,
+								"episode_number": 18,
+								"name": "Double Agent Droid"
+							},
+							{
+								"order": 18,
+								"season_number": 3,
+								"episode_number": 19,
+								"name": "Twin Suns"
+							},
+							{
+								"order": 19,
+								"season_number": 3,
+								"episode_number": 20,
+								"name": "Zero Hour (1)"
+							},
+							{
+								"order": 20,
+								"season_number": 3,
+								"episode_number": 21,
+								"name": "Zero Hour (2)"
+							}
+						]
+					},
+					{
+						"name": "Season 4",
+						"order": 4,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 4,
+								"episode_number": 1,
+								"name": "Heroes of Mandalore (1)"
+							},
+							{
+								"order": 1,
+								"season_number": 4,
+								"episode_number": 2,
+								"name": "Heroes of Mandalore (2)"
+							},
+							{
+								"order": 2,
+								"season_number": 4,
+								"episode_number": 3,
+								"name": "In the Name of the Rebellion (1)"
+							},
+							{
+								"order": 3,
+								"season_number": 4,
+								"episode_number": 4,
+								"name": "In the Name of the Rebellion (2)"
+							},
+							{
+								"order": 4,
+								"season_number": 4,
+								"episode_number": 5,
+								"name": "The Occupation"
+							},
+							{
+								"order": 5,
+								"season_number": 4,
+								"episode_number": 6,
+								"name": "Flight of the Defender"
+							},
+							{
+								"order": 6,
+								"season_number": 4,
+								"episode_number": 7,
+								"name": "Kindred"
+							},
+							{
+								"order": 7,
+								"season_number": 4,
+								"episode_number": 8,
+								"name": "Crawler Commandeers"
+							},
+							{
+								"order": 8,
+								"season_number": 4,
+								"episode_number": 9,
+								"name": "Rebel Assault"
+							},
+							{
+								"order": 9,
+								"season_number": 4,
+								"episode_number": 10,
+								"name": "Jedi Night"
+							},
+							{
+								"order": 10,
+								"season_number": 4,
+								"episode_number": 11,
+								"name": "DUME"
+							},
+							{
+								"order": 11,
+								"season_number": 4,
+								"episode_number": 12,
+								"name": "Wolves and a Door"
+							},
+							{
+								"order": 12,
+								"season_number": 4,
+								"episode_number": 13,
+								"name": "A World Between Worlds"
+							},
+							{
+								"order": 13,
+								"season_number": 4,
+								"episode_number": 14,
+								"name": "A Fool's Hope"
+							},
+							{
+								"order": 14,
+								"season_number": 4,
+								"episode_number": 15,
+								"name": "Family Reunion - and Farewell (1)"
+							}
+						]
+					}
+				]
+			},
+			"6887503d5acf69a81f52b42a": {
+				"name": "DVD Release",
+				"type": 3,
+				"groups": [
+					{
+						"name": "Season 1",
+						"order": 1,
+						"episodes": []
+					},
+					{
+						"name": "Season 2",
+						"order": 2,
+						"episodes": []
+					},
+					{
+						"name": "Season 3",
+						"order": 3,
+						"episodes": []
+					},
+					{
+						"name": "Season 4",
+						"order": 4,
+						"episodes": []
+					}
+				]
+			},
+			"69fba997dc1e08bd5bc47e80": {
+				"name": "DVD",
+				"type": 3,
+				"groups": [
+					{
+						"name": "Season 01",
+						"order": 1,
+						"episodes": []
+					}
+				]
+			},
+			"62fe123974d6c0009ec28d49": {
+				"name": "Disney+",
+				"type": 4,
+				"groups": [
+					{
+						"name": "Season 1",
+						"order": 1,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 0,
+								"episode_number": 5,
+								"name": "Spark of Rebellion"
+							},
+							{
+								"order": 1,
+								"season_number": 1,
+								"episode_number": 1,
+								"name": "Droids in Distress"
+							},
+							{
+								"order": 2,
+								"season_number": 1,
+								"episode_number": 2,
+								"name": "Fighter Flight"
+							},
+							{
+								"order": 3,
+								"season_number": 1,
+								"episode_number": 3,
+								"name": "Rise of the Old Masters"
+							},
+							{
+								"order": 4,
+								"season_number": 1,
+								"episode_number": 4,
+								"name": "Breaking Ranks"
+							},
+							{
+								"order": 5,
+								"season_number": 1,
+								"episode_number": 5,
+								"name": "Out of Darkness"
+							},
+							{
+								"order": 6,
+								"season_number": 1,
+								"episode_number": 6,
+								"name": "Empire Day"
+							},
+							{
+								"order": 7,
+								"season_number": 1,
+								"episode_number": 7,
+								"name": "Gathering Forces"
+							},
+							{
+								"order": 8,
+								"season_number": 1,
+								"episode_number": 8,
+								"name": "Path of the Jedi"
+							},
+							{
+								"order": 9,
+								"season_number": 1,
+								"episode_number": 9,
+								"name": "Idiot's Array"
+							},
+							{
+								"order": 10,
+								"season_number": 1,
+								"episode_number": 10,
+								"name": "Vision of Hope"
+							},
+							{
+								"order": 11,
+								"season_number": 1,
+								"episode_number": 11,
+								"name": "Call to Action"
+							},
+							{
+								"order": 12,
+								"season_number": 1,
+								"episode_number": 12,
+								"name": "Rebel Resolve"
+							},
+							{
+								"order": 13,
+								"season_number": 1,
+								"episode_number": 13,
+								"name": "Fire Across the Galaxy"
+							}
+						]
+					},
+					{
+						"name": "Season 2",
+						"order": 2,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 0,
+								"episode_number": 6,
+								"name": "The Siege of Lothal"
+							},
+							{
+								"order": 1,
+								"season_number": 2,
+								"episode_number": 1,
+								"name": "The Lost Commanders"
+							},
+							{
+								"order": 2,
+								"season_number": 2,
+								"episode_number": 2,
+								"name": "Relics of the Old Republic"
+							},
+							{
+								"order": 3,
+								"season_number": 2,
+								"episode_number": 3,
+								"name": "Always Two There Are"
+							},
+							{
+								"order": 4,
+								"season_number": 2,
+								"episode_number": 4,
+								"name": "Brothers of the Broken Horn"
+							},
+							{
+								"order": 5,
+								"season_number": 2,
+								"episode_number": 5,
+								"name": "Wings of the Master"
+							},
+							{
+								"order": 6,
+								"season_number": 2,
+								"episode_number": 6,
+								"name": "Blood Sisters"
+							},
+							{
+								"order": 7,
+								"season_number": 2,
+								"episode_number": 7,
+								"name": "Stealth Strike"
+							},
+							{
+								"order": 8,
+								"season_number": 2,
+								"episode_number": 8,
+								"name": "The Future of the Force"
+							},
+							{
+								"order": 9,
+								"season_number": 2,
+								"episode_number": 9,
+								"name": "Legacy"
+							},
+							{
+								"order": 10,
+								"season_number": 2,
+								"episode_number": 10,
+								"name": "A Princess on Lothal"
+							},
+							{
+								"order": 11,
+								"season_number": 2,
+								"episode_number": 11,
+								"name": "The Protector of Concord Dawn"
+							},
+							{
+								"order": 12,
+								"season_number": 2,
+								"episode_number": 12,
+								"name": "Legends of the Lasat"
+							},
+							{
+								"order": 13,
+								"season_number": 2,
+								"episode_number": 13,
+								"name": "The Call"
+							},
+							{
+								"order": 14,
+								"season_number": 2,
+								"episode_number": 14,
+								"name": "Homecoming"
+							},
+							{
+								"order": 15,
+								"season_number": 2,
+								"episode_number": 15,
+								"name": "The Honorable Ones"
+							},
+							{
+								"order": 16,
+								"season_number": 2,
+								"episode_number": 16,
+								"name": "Shroud of Darkness"
+							},
+							{
+								"order": 17,
+								"season_number": 2,
+								"episode_number": 17,
+								"name": "The Forgotten Droid"
+							},
+							{
+								"order": 18,
+								"season_number": 2,
+								"episode_number": 18,
+								"name": "The Mystery of Chopper Base"
+							},
+							{
+								"order": 19,
+								"season_number": 2,
+								"episode_number": 19,
+								"name": "Twilight of the Apprentice"
+							}
+						]
+					},
+					{
+						"name": "Season 3",
+						"order": 3,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 3,
+								"episode_number": 1,
+								"name": "Steps Into Shadow"
+							},
+							{
+								"order": 1,
+								"season_number": 3,
+								"episode_number": 2,
+								"name": "The Holocrons of Fate"
+							},
+							{
+								"order": 2,
+								"season_number": 3,
+								"episode_number": 3,
+								"name": "The Antilles Extraction"
+							},
+							{
+								"order": 3,
+								"season_number": 3,
+								"episode_number": 4,
+								"name": "Hera's Heroes"
+							},
+							{
+								"order": 4,
+								"season_number": 3,
+								"episode_number": 5,
+								"name": "The Last Battle"
+							},
+							{
+								"order": 5,
+								"season_number": 3,
+								"episode_number": 6,
+								"name": "Imperial Supercommandos"
+							},
+							{
+								"order": 6,
+								"season_number": 3,
+								"episode_number": 7,
+								"name": "Iron Squadron"
+							},
+							{
+								"order": 7,
+								"season_number": 3,
+								"episode_number": 8,
+								"name": "The Wynkahthu Job"
+							},
+							{
+								"order": 8,
+								"season_number": 3,
+								"episode_number": 9,
+								"name": "An Inside Man"
+							},
+							{
+								"order": 9,
+								"season_number": 3,
+								"episode_number": 10,
+								"name": "Visions and Voices"
+							},
+							{
+								"order": 10,
+								"season_number": 3,
+								"episode_number": 11,
+								"name": "Ghosts of Geonosis (1)"
+							},
+							{
+								"order": 11,
+								"season_number": 3,
+								"episode_number": 12,
+								"name": "Ghosts of Geonosis (2)"
+							},
+							{
+								"order": 12,
+								"season_number": 3,
+								"episode_number": 13,
+								"name": "Warhead"
+							},
+							{
+								"order": 13,
+								"season_number": 3,
+								"episode_number": 14,
+								"name": "Trials of the Darksaber"
+							},
+							{
+								"order": 14,
+								"season_number": 3,
+								"episode_number": 15,
+								"name": "Legacy of Mandalore"
+							},
+							{
+								"order": 15,
+								"season_number": 3,
+								"episode_number": 16,
+								"name": "Through Imperial Eyes"
+							},
+							{
+								"order": 16,
+								"season_number": 3,
+								"episode_number": 17,
+								"name": "Secret Cargo"
+							},
+							{
+								"order": 17,
+								"season_number": 3,
+								"episode_number": 18,
+								"name": "Double Agent Droid"
+							},
+							{
+								"order": 18,
+								"season_number": 3,
+								"episode_number": 19,
+								"name": "Twin Suns"
+							},
+							{
+								"order": 19,
+								"season_number": 3,
+								"episode_number": 20,
+								"name": "Zero Hour (1)"
+							},
+							{
+								"order": 20,
+								"season_number": 3,
+								"episode_number": 21,
+								"name": "Zero Hour (2)"
+							}
+						]
+					},
+					{
+						"name": "Season 4",
+						"order": 4,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 4,
+								"episode_number": 1,
+								"name": "Heroes of Mandalore (1)"
+							},
+							{
+								"order": 1,
+								"season_number": 4,
+								"episode_number": 2,
+								"name": "Heroes of Mandalore (2)"
+							},
+							{
+								"order": 2,
+								"season_number": 4,
+								"episode_number": 3,
+								"name": "In the Name of the Rebellion (1)"
+							},
+							{
+								"order": 3,
+								"season_number": 4,
+								"episode_number": 4,
+								"name": "In the Name of the Rebellion (2)"
+							},
+							{
+								"order": 4,
+								"season_number": 4,
+								"episode_number": 5,
+								"name": "The Occupation"
+							},
+							{
+								"order": 5,
+								"season_number": 4,
+								"episode_number": 6,
+								"name": "Flight of the Defender"
+							},
+							{
+								"order": 6,
+								"season_number": 4,
+								"episode_number": 7,
+								"name": "Kindred"
+							},
+							{
+								"order": 7,
+								"season_number": 4,
+								"episode_number": 8,
+								"name": "Crawler Commandeers"
+							},
+							{
+								"order": 8,
+								"season_number": 4,
+								"episode_number": 9,
+								"name": "Rebel Assault"
+							},
+							{
+								"order": 9,
+								"season_number": 4,
+								"episode_number": 10,
+								"name": "Jedi Night"
+							},
+							{
+								"order": 10,
+								"season_number": 4,
+								"episode_number": 11,
+								"name": "DUME"
+							},
+							{
+								"order": 11,
+								"season_number": 4,
+								"episode_number": 12,
+								"name": "Wolves and a Door"
+							},
+							{
+								"order": 12,
+								"season_number": 4,
+								"episode_number": 13,
+								"name": "A World Between Worlds"
+							},
+							{
+								"order": 13,
+								"season_number": 4,
+								"episode_number": 14,
+								"name": "A Fool's Hope"
+							},
+							{
+								"order": 14,
+								"season_number": 4,
+								"episode_number": 15,
+								"name": "Family Reunion - and Farewell (1)"
+							},
+							{
+								"order": 15,
+								"season_number": 4,
+								"episode_number": 16,
+								"name": "Family Reunion - and Farewell (2)"
+							}
+						]
+					}
+				]
+			},
+			"675758059bc20eaa4968145b": {
+				"name": "Disney+ (2024)",
+				"type": 4,
+				"groups": [
+					{
+						"name": "Season 1",
+						"order": 1,
+						"episodes": []
+					},
+					{
+						"name": "Season 2",
+						"order": 2,
+						"episodes": []
+					},
+					{
+						"name": "Season 3",
+						"order": 3,
+						"episodes": []
+					},
+					{
+						"name": "Season 4",
+						"order": 4,
+						"episodes": []
+					}
+				]
+			}
+		},
+		"season": {
+			"60554/0": {
+				"episodes": [
+					{
+						"id": 1010974,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "The Machine in the Ghost",
+						"air_date": "2014-08-11",
+						"runtime": 4
+					},
+					{
+						"id": 1010975,
+						"season_number": 0,
+						"episode_number": 2,
+						"name": "Art Attack",
+						"air_date": "2014-08-18",
+						"runtime": 4
+					},
+					{
+						"id": 1010976,
+						"season_number": 0,
+						"episode_number": 3,
+						"name": "Entanglement",
+						"air_date": "2014-08-25",
+						"runtime": 4
+					},
+					{
+						"id": 1010977,
+						"season_number": 0,
+						"episode_number": 4,
+						"name": "Property of Ezra Bridger",
+						"air_date": "2014-09-01",
+						"runtime": 4
+					},
+					{
+						"id": 1152428,
+						"season_number": 0,
+						"episode_number": 5,
+						"name": "Spark of Rebellion",
+						"air_date": "2014-10-03",
+						"runtime": 45
+					},
+					{
+						"id": 1164102,
+						"season_number": 0,
+						"episode_number": 6,
+						"name": "The Siege of Lothal",
+						"air_date": "2015-06-20",
+						"runtime": 44
+					}
+				]
+			},
+			"60554/1": {
+				"episodes": [
+					{
+						"id": 1053815,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Droids in Distress",
+						"air_date": "2014-10-13",
+						"runtime": 24
+					},
+					{
+						"id": 1053814,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Fighter Flight",
+						"air_date": "2014-10-20",
+						"runtime": 24
+					},
+					{
+						"id": 1010972,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Rise of the Old Masters",
+						"air_date": "2014-10-27",
+						"runtime": 24
+					},
+					{
+						"id": 1014544,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Breaking Ranks",
+						"air_date": "2014-11-03",
+						"runtime": 24
+					},
+					{
+						"id": 1014545,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Out of Darkness",
+						"air_date": "2014-11-10",
+						"runtime": 24
+					},
+					{
+						"id": 1014546,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "Empire Day",
+						"air_date": "2014-11-17",
+						"runtime": 24
+					},
+					{
+						"id": 1014547,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Gathering Forces",
+						"air_date": "2014-11-24",
+						"runtime": 24
+					},
+					{
+						"id": 1033050,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "Path of the Jedi",
+						"air_date": "2015-01-05",
+						"runtime": 24
+					},
+					{
+						"id": 1034914,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Idiot's Array",
+						"air_date": "2015-01-19",
+						"runtime": 24
+					},
+					{
+						"id": 1041354,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "Vision of Hope",
+						"air_date": "2015-02-02",
+						"runtime": 24
+					},
+					{
+						"id": 1041355,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "Call to Action",
+						"air_date": "2015-02-09",
+						"runtime": 24
+					},
+					{
+						"id": 1044679,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "Rebel Resolve",
+						"air_date": "2015-02-23",
+						"runtime": 24
+					},
+					{
+						"id": 1044678,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "Fire Across the Galaxy",
+						"air_date": "2015-03-02",
+						"runtime": 24
+					}
+				]
+			},
+			"60554/2": {
+				"episodes": [
+					{
+						"id": 1117686,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "The Lost Commanders",
+						"air_date": "2015-10-14",
+						"runtime": 24
+					},
+					{
+						"id": 1131589,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Relics of the Old Republic",
+						"air_date": "2015-10-21",
+						"runtime": 24
+					},
+					{
+						"id": 1132041,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "Always Two There Are",
+						"air_date": "2015-10-28",
+						"runtime": 24
+					},
+					{
+						"id": 1134614,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "Brothers of the Broken Horn",
+						"air_date": "2015-11-04",
+						"runtime": 24
+					},
+					{
+						"id": 1135846,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "Wings of the Master",
+						"air_date": "2015-11-11",
+						"runtime": 24
+					},
+					{
+						"id": 1135847,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "Blood Sisters",
+						"air_date": "2015-11-18",
+						"runtime": 24
+					},
+					{
+						"id": 1135848,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "Stealth Strike",
+						"air_date": "2015-11-25",
+						"runtime": 24
+					},
+					{
+						"id": 1142189,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "The Future of the Force",
+						"air_date": "2015-12-02",
+						"runtime": 24
+					},
+					{
+						"id": 1145354,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "Legacy",
+						"air_date": "2015-12-09",
+						"runtime": 24
+					},
+					{
+						"id": 1158129,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "A Princess on Lothal",
+						"air_date": "2016-01-20",
+						"runtime": 24
+					},
+					{
+						"id": 1161488,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "The Protector of Concord Dawn",
+						"air_date": "2016-01-27",
+						"runtime": 24
+					},
+					{
+						"id": 1162960,
+						"season_number": 2,
+						"episode_number": 12,
+						"name": "Legends of the Lasat",
+						"air_date": "2016-02-03",
+						"runtime": 24
+					},
+					{
+						"id": 1164926,
+						"season_number": 2,
+						"episode_number": 13,
+						"name": "The Call",
+						"air_date": "2016-02-10",
+						"runtime": 24
+					},
+					{
+						"id": 1166342,
+						"season_number": 2,
+						"episode_number": 14,
+						"name": "Homecoming",
+						"air_date": "2016-02-17",
+						"runtime": 24
+					},
+					{
+						"id": 1167094,
+						"season_number": 2,
+						"episode_number": 15,
+						"name": "The Honorable Ones",
+						"air_date": "2016-02-24",
+						"runtime": 24
+					},
+					{
+						"id": 1173281,
+						"season_number": 2,
+						"episode_number": 16,
+						"name": "Shroud of Darkness",
+						"air_date": "2016-03-02",
+						"runtime": 24
+					},
+					{
+						"id": 1174483,
+						"season_number": 2,
+						"episode_number": 17,
+						"name": "The Forgotten Droid",
+						"air_date": "2016-03-16",
+						"runtime": 24
+					},
+					{
+						"id": 1174484,
+						"season_number": 2,
+						"episode_number": 18,
+						"name": "The Mystery of Chopper Base",
+						"air_date": "2016-03-23",
+						"runtime": 24
+					},
+					{
+						"id": 1183161,
+						"season_number": 2,
+						"episode_number": 19,
+						"name": "Twilight of the Apprentice",
+						"air_date": "2016-03-30",
+						"runtime": 44
+					}
+				]
+			},
+			"60554/3": {
+				"episodes": [
+					{
+						"id": 1224349,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "Steps Into Shadow",
+						"air_date": "2016-09-24",
+						"runtime": 44
+					},
+					{
+						"id": 1228085,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "The Holocrons of Fate",
+						"air_date": "2016-10-01",
+						"runtime": 24
+					},
+					{
+						"id": 1231820,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "The Antilles Extraction",
+						"air_date": "2016-10-08",
+						"runtime": 24
+					},
+					{
+						"id": 1228438,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "Hera's Heroes",
+						"air_date": "2016-10-15",
+						"runtime": 24
+					},
+					{
+						"id": 1233356,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "The Last Battle",
+						"air_date": "2016-10-22",
+						"runtime": 24
+					},
+					{
+						"id": 1236897,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "Imperial Supercommandos",
+						"air_date": "2016-11-05",
+						"runtime": 24
+					},
+					{
+						"id": 1241553,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "Iron Squadron",
+						"air_date": "2016-11-19",
+						"runtime": 24
+					},
+					{
+						"id": 1236945,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "The Wynkahthu Job",
+						"air_date": "2016-11-26",
+						"runtime": 24
+					},
+					{
+						"id": 1240560,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "An Inside Man",
+						"air_date": "2016-12-03",
+						"runtime": 24
+					},
+					{
+						"id": 1244907,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "Visions and Voices",
+						"air_date": "2016-12-10",
+						"runtime": 24
+					},
+					{
+						"id": 1248327,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "Ghosts of Geonosis (1)",
+						"air_date": "2017-01-07",
+						"runtime": 24
+					},
+					{
+						"id": 1253948,
+						"season_number": 3,
+						"episode_number": 12,
+						"name": "Ghosts of Geonosis (2)",
+						"air_date": "2017-01-07",
+						"runtime": 24
+					},
+					{
+						"id": 1253953,
+						"season_number": 3,
+						"episode_number": 13,
+						"name": "Warhead",
+						"air_date": "2017-01-14",
+						"runtime": 24
+					},
+					{
+						"id": 1256394,
+						"season_number": 3,
+						"episode_number": 14,
+						"name": "Trials of the Darksaber",
+						"air_date": "2017-01-21",
+						"runtime": 24
+					},
+					{
+						"id": 1258930,
+						"season_number": 3,
+						"episode_number": 15,
+						"name": "Legacy of Mandalore",
+						"air_date": "2017-02-18",
+						"runtime": 24
+					},
+					{
+						"id": 1263034,
+						"season_number": 3,
+						"episode_number": 16,
+						"name": "Through Imperial Eyes",
+						"air_date": "2017-02-25",
+						"runtime": 24
+					},
+					{
+						"id": 1275774,
+						"season_number": 3,
+						"episode_number": 17,
+						"name": "Secret Cargo",
+						"air_date": "2017-03-04",
+						"runtime": 24
+					},
+					{
+						"id": 1275775,
+						"season_number": 3,
+						"episode_number": 18,
+						"name": "Double Agent Droid",
+						"air_date": "2017-03-11",
+						"runtime": 24
+					},
+					{
+						"id": 1275776,
+						"season_number": 3,
+						"episode_number": 19,
+						"name": "Twin Suns",
+						"air_date": "2017-03-18",
+						"runtime": 24
+					},
+					{
+						"id": 1275777,
+						"season_number": 3,
+						"episode_number": 20,
+						"name": "Zero Hour (1)",
+						"air_date": "2017-03-25",
+						"runtime": 24
+					},
+					{
+						"id": 1275778,
+						"season_number": 3,
+						"episode_number": 21,
+						"name": "Zero Hour (2)",
+						"air_date": "2017-03-25",
+						"runtime": 24
+					}
+				]
+			},
+			"60554/4": {
+				"episodes": [
+					{
+						"id": 1380327,
+						"season_number": 4,
+						"episode_number": 1,
+						"name": "Heroes of Mandalore (1)",
+						"air_date": "2017-10-16",
+						"runtime": 24
+					},
+					{
+						"id": 1380328,
+						"season_number": 4,
+						"episode_number": 2,
+						"name": "Heroes of Mandalore (2)",
+						"air_date": "2017-10-16",
+						"runtime": 24
+					},
+					{
+						"id": 1382170,
+						"season_number": 4,
+						"episode_number": 3,
+						"name": "In the Name of the Rebellion (1)",
+						"air_date": "2017-10-23",
+						"runtime": 24
+					},
+					{
+						"id": 1382171,
+						"season_number": 4,
+						"episode_number": 4,
+						"name": "In the Name of the Rebellion (2)",
+						"air_date": "2017-10-23",
+						"runtime": 24
+					},
+					{
+						"id": 1382172,
+						"season_number": 4,
+						"episode_number": 5,
+						"name": "The Occupation",
+						"air_date": "2017-10-30",
+						"runtime": 24
+					},
+					{
+						"id": 1382173,
+						"season_number": 4,
+						"episode_number": 6,
+						"name": "Flight of the Defender",
+						"air_date": "2017-10-30",
+						"runtime": 24
+					},
+					{
+						"id": 1382174,
+						"season_number": 4,
+						"episode_number": 7,
+						"name": "Kindred",
+						"air_date": "2017-11-06",
+						"runtime": 24
+					},
+					{
+						"id": 1382175,
+						"season_number": 4,
+						"episode_number": 8,
+						"name": "Crawler Commandeers",
+						"air_date": "2017-11-06",
+						"runtime": 24
+					},
+					{
+						"id": 1382176,
+						"season_number": 4,
+						"episode_number": 9,
+						"name": "Rebel Assault",
+						"air_date": "2017-11-13",
+						"runtime": 24
+					},
+					{
+						"id": 1435272,
+						"season_number": 4,
+						"episode_number": 10,
+						"name": "Jedi Night",
+						"air_date": "2018-02-19",
+						"runtime": 24
+					},
+					{
+						"id": 1435378,
+						"season_number": 4,
+						"episode_number": 11,
+						"name": "DUME",
+						"air_date": "2018-02-19",
+						"runtime": 24
+					},
+					{
+						"id": 1439924,
+						"season_number": 4,
+						"episode_number": 12,
+						"name": "Wolves and a Door",
+						"air_date": "2018-02-26",
+						"runtime": 24
+					},
+					{
+						"id": 1442879,
+						"season_number": 4,
+						"episode_number": 13,
+						"name": "A World Between Worlds",
+						"air_date": "2018-02-26",
+						"runtime": 24
+					},
+					{
+						"id": 1447560,
+						"season_number": 4,
+						"episode_number": 14,
+						"name": "A Fool's Hope",
+						"air_date": "2018-03-05",
+						"runtime": 24
+					},
+					{
+						"id": 1447561,
+						"season_number": 4,
+						"episode_number": 15,
+						"name": "Family Reunion - and Farewell (1)",
+						"air_date": "2018-03-05",
+						"runtime": 24
+					},
+					{
+						"id": 1952809,
+						"season_number": 4,
+						"episode_number": 16,
+						"name": "Family Reunion - and Farewell (2)",
+						"air_date": "2018-03-05",
+						"runtime": 24
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"283468": {
+				"data": {
+					"episodes": [
+						{
+							"id": 4961226,
+							"name": "The Machine in the Ghost",
+							"aired": "2014-08-11",
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 4961227,
+							"name": "Art Attack",
+							"aired": "2014-08-18",
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 4961229,
+							"name": "Entanglement",
+							"aired": "2014-08-25",
+							"number": 3,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 4961228,
+							"name": "Property of Ezra Bridger",
+							"aired": "2014-09-01",
+							"number": 4,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 7460333,
+							"name": "Spark of Rebellion (1)",
+							"aired": "2014-10-03",
+							"number": 5,
+							"seasonNumber": 0,
+							"runtime": 23
+						},
+						{
+							"id": 7460334,
+							"name": "Spark of Rebellion (2)",
+							"aired": "2014-10-03",
+							"number": 6,
+							"seasonNumber": 0,
+							"runtime": 22
+						},
+						{
+							"id": 7460328,
+							"name": "The Siege of Lothal (1)",
+							"aired": "2015-06-20",
+							"number": 7,
+							"seasonNumber": 0,
+							"runtime": 22
+						},
+						{
+							"id": 7460329,
+							"name": "The Siege of Lothal (2)",
+							"aired": "2015-06-20",
+							"number": 8,
+							"seasonNumber": 0,
+							"runtime": 22
+						},
+						{
+							"id": 7563238,
+							"name": "HoloNet News Report: Imperial Registration Program",
+							"aired": "2014-07-23",
+							"number": 11,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563241,
+							"name": "HoloNet News Report: Wookiee Revolt Quelled on Kashyyyk",
+							"aired": "2014-07-23",
+							"number": 12,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563246,
+							"name": "HoloNet News Special Report: Lothal Jobless Rates Hit All-Time Low",
+							"aired": "2014-07-23",
+							"number": 13,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563248,
+							"name": "HoloNet News Special Report: Controversial Statue Finally Destroyed",
+							"aired": "2014-09-05",
+							"number": 14,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563250,
+							"name": "HoloNet News Special Report: Rise in Citizen Reporting Results in Captured Criminals",
+							"aired": "2014-09-11",
+							"number": 15,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563255,
+							"name": "HoloNet News Special Report: Empire Ensures New Affordable Housing on Lothal",
+							"aired": "2014-09-12",
+							"number": 16,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563256,
+							"name": "HoloNet News Special Report: Famed Imperial Pilot Moves to Lothal",
+							"aired": "2014-09-19",
+							"number": 17,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563257,
+							"name": "HoloNet News Special Report: Journalists Across Galaxy Join Press Corps",
+							"aired": "2014-09-22",
+							"number": 18,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563258,
+							"name": "HoloNet Breaking News: Unauthorized Mining Operation Halted",
+							"aired": "2014-09-24",
+							"number": 19,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563264,
+							"name": "HoloNet News Special Report: Community Leaders Discuss Capital City Improvements",
+							"aired": "2014-09-26",
+							"number": 20,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563265,
+							"name": "HoloNet News Exclusive: Mas Amedda Receives Governor Arihnda Pryce for Lothal Report",
+							"aired": "2014-10-01",
+							"number": 21,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 4925601,
+							"name": "Droids in Distress",
+							"aired": "2014-10-13",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 4925602,
+							"name": "Fighter Flight",
+							"aired": "2014-10-20",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 4961295,
+							"name": "Rise of the Old Masters",
+							"aired": "2014-10-27",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5012845,
+							"name": "Breaking Ranks",
+							"aired": "2014-11-03",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5017575,
+							"name": "Out of Darkness",
+							"aired": "2014-11-10",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5017576,
+							"name": "Empire Day (1)",
+							"aired": "2014-11-17",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5019505,
+							"name": "Gathering Forces (2)",
+							"aired": "2014-11-24",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5034448,
+							"name": "Path of the Jedi",
+							"aired": "2015-01-05",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5027371,
+							"name": "Idiot's Array",
+							"aired": "2015-01-19",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5025351,
+							"name": "Vision of Hope",
+							"aired": "2015-02-02",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5100894,
+							"name": "Call to Action",
+							"aired": "2015-02-09",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5054037,
+							"name": "Rebel Resolve (1)",
+							"aired": "2015-02-23",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5128570,
+							"name": "Fire Across the Galaxy (2)",
+							"aired": "2015-03-02",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5318870,
+							"name": "The Lost Commanders (1)",
+							"aired": "2015-10-14",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5369302,
+							"name": "Relics of the Old Republic (2)",
+							"aired": "2015-10-21",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5369303,
+							"name": "Always Two There Are",
+							"aired": "2015-10-28",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5392176,
+							"name": "Brothers of the Broken Horn",
+							"aired": "2015-11-04",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5392177,
+							"name": "Wings of the Master",
+							"aired": "2015-11-11",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5392178,
+							"name": "Blood Sisters",
+							"aired": "2015-11-18",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5392179,
+							"name": "Stealth Strike",
+							"aired": "2015-11-25",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5420833,
+							"name": "The Future of the Force",
+							"aired": "2015-12-02",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5420834,
+							"name": "Legacy",
+							"aired": "2015-12-09",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5482707,
+							"name": "A Princess on Lothal",
+							"aired": "2016-01-20",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5482708,
+							"name": "The Protector of Concord Dawn",
+							"aired": "2016-01-27",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5482710,
+							"name": "Legends of the Lasat",
+							"aired": "2016-02-03",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5482711,
+							"name": "The Call",
+							"aired": "2016-02-10",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5482712,
+							"name": "Homecoming",
+							"aired": "2016-02-17",
+							"number": 14,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5482713,
+							"name": "The Honorable Ones",
+							"aired": "2016-02-24",
+							"number": 15,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5509606,
+							"name": "Shroud of Darkness",
+							"aired": "2016-03-02",
+							"number": 16,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5510070,
+							"name": "The Forgotten Droid",
+							"aired": "2016-03-16",
+							"number": 17,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5510068,
+							"name": "The Mystery of Chopper Base",
+							"aired": "2016-03-23",
+							"number": 18,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5510071,
+							"name": "Twilight of the Apprentice  (1)",
+							"aired": "2016-03-30",
+							"number": 19,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5510069,
+							"name": "Twilight of the Apprentice (2)",
+							"aired": "2016-03-30",
+							"number": 20,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5686002,
+							"name": "Steps Into Shadow",
+							"aired": "2016-09-24",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 44
+						},
+						{
+							"id": 5744513,
+							"name": "The Holocrons of Fate",
+							"aired": "2016-10-01",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5744515,
+							"name": "The Antilles Extraction",
+							"aired": "2016-10-08",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5744766,
+							"name": "Hera's Heroes",
+							"aired": "2016-10-15",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5744767,
+							"name": "The Last Battle",
+							"aired": "2016-10-22",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5760944,
+							"name": "Imperial Supercommandos",
+							"aired": "2016-11-05",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5791335,
+							"name": "Iron Squadron",
+							"aired": "2016-11-19",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5791336,
+							"name": "The Wynkahthu Job",
+							"aired": "2016-11-26",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5831492,
+							"name": "An Inside Man",
+							"aired": "2016-12-03",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5831493,
+							"name": "Visions and Voices",
+							"aired": "2016-12-10",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5865652,
+							"name": "Ghosts of Geonosis (1)",
+							"aired": "2017-01-07",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5865653,
+							"name": "Ghosts of Geonosis (2)",
+							"aired": "2017-01-07",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5878490,
+							"name": "Warhead",
+							"aired": "2017-01-14",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5878491,
+							"name": "Trials of the Darksaber",
+							"aired": "2017-01-21",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5911073,
+							"name": "Legacy of Mandalore",
+							"aired": "2017-02-18",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5911074,
+							"name": "Through Imperial Eyes",
+							"aired": "2017-02-25",
+							"number": 16,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5963053,
+							"name": "Secret Cargo",
+							"aired": "2017-03-04",
+							"number": 17,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5963056,
+							"name": "Double Agent Droid",
+							"aired": "2017-03-11",
+							"number": 18,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5963058,
+							"name": "Twin Suns",
+							"aired": "2017-03-18",
+							"number": 19,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5963059,
+							"name": "Zero Hour (1)",
+							"aired": "2017-03-25",
+							"number": 20,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5963060,
+							"name": "Zero Hour (2)",
+							"aired": "2017-03-25",
+							"number": 21,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 6292285,
+							"name": "Heroes of Mandalore (1)",
+							"aired": "2017-10-16",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6292286,
+							"name": "Heroes of Mandalore (2)",
+							"aired": "2017-10-16",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6310591,
+							"name": "In the Name of the Rebellion (1)",
+							"aired": "2017-10-23",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6310592,
+							"name": "In the Name of the Rebellion (2)",
+							"aired": "2017-10-23",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6310593,
+							"name": "The Occupation",
+							"aired": "2017-10-30",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6310594,
+							"name": "Flight of the Defender",
+							"aired": "2017-10-30",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6324326,
+							"name": "Kindred",
+							"aired": "2017-11-06",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6324327,
+							"name": "Crawler Commandeers",
+							"aired": "2017-11-06",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6324328,
+							"name": "Rebel Assault",
+							"aired": "2017-11-13",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6392856,
+							"name": "Jedi Night",
+							"aired": "2018-02-19",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 23
+						},
+						{
+							"id": 6392858,
+							"name": "DUME",
+							"aired": "2018-02-19",
+							"number": 11,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6400940,
+							"name": "Wolves and a Door",
+							"aired": "2018-02-26",
+							"number": 12,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6511779,
+							"name": "A World Between Worlds",
+							"aired": "2018-02-26",
+							"number": 13,
+							"seasonNumber": 4,
+							"runtime": 23
+						},
+						{
+							"id": 6513870,
+							"name": "A Fool's Hope",
+							"aired": "2018-03-05",
+							"number": 14,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6513871,
+							"name": "Family Reunion – and Farewell (1)",
+							"aired": "2018-03-05",
+							"number": 15,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 6514635,
+							"name": "Family Reunion – and Farewell (2)",
+							"aired": "2018-03-05",
+							"number": 16,
+							"seasonNumber": 4,
+							"runtime": 25
+						}
+					]
+				}
+			},
+			"283468/dvd": {
+				"data": {
+					"episodes": [
+						{
+							"id": 4961226,
+							"name": "The Machine in the Ghost",
+							"aired": "2014-08-11",
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 4961227,
+							"name": "Art Attack",
+							"aired": "2014-08-18",
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 4961229,
+							"name": "Entanglement",
+							"aired": "2014-08-25",
+							"number": 3,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 4961228,
+							"name": "Property of Ezra Bridger",
+							"aired": "2014-09-01",
+							"number": 4,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 7563238,
+							"name": "HoloNet News Report: Imperial Registration Program",
+							"aired": "2014-07-23",
+							"number": 11,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563241,
+							"name": "HoloNet News Report: Wookiee Revolt Quelled on Kashyyyk",
+							"aired": "2014-07-23",
+							"number": 12,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563246,
+							"name": "HoloNet News Special Report: Lothal Jobless Rates Hit All-Time Low",
+							"aired": "2014-07-23",
+							"number": 13,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563248,
+							"name": "HoloNet News Special Report: Controversial Statue Finally Destroyed",
+							"aired": "2014-09-05",
+							"number": 14,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563250,
+							"name": "HoloNet News Special Report: Rise in Citizen Reporting Results in Captured Criminals",
+							"aired": "2014-09-11",
+							"number": 15,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563255,
+							"name": "HoloNet News Special Report: Empire Ensures New Affordable Housing on Lothal",
+							"aired": "2014-09-12",
+							"number": 16,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563256,
+							"name": "HoloNet News Special Report: Famed Imperial Pilot Moves to Lothal",
+							"aired": "2014-09-19",
+							"number": 17,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 5686002,
+							"name": "Steps Into Shadow",
+							"aired": "2016-09-24",
+							"number": 18,
+							"seasonNumber": 0,
+							"runtime": 44
+						},
+						{
+							"id": 7563258,
+							"name": "HoloNet Breaking News: Unauthorized Mining Operation Halted",
+							"aired": "2014-09-24",
+							"number": 19,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563264,
+							"name": "HoloNet News Special Report: Community Leaders Discuss Capital City Improvements",
+							"aired": "2014-09-26",
+							"number": 20,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563265,
+							"name": "HoloNet News Exclusive: Mas Amedda Receives Governor Arihnda Pryce for Lothal Report",
+							"aired": "2014-10-01",
+							"number": 21,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7563257,
+							"name": "HoloNet News Special Report: Journalists Across Galaxy Join Press Corps",
+							"aired": "2014-09-22",
+							"number": 22,
+							"seasonNumber": 0,
+							"runtime": null
+						},
+						{
+							"id": 7460333,
+							"name": "Spark of Rebellion (1)",
+							"aired": "2014-10-03",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 23
+						},
+						{
+							"id": 7460334,
+							"name": "Spark of Rebellion (2)",
+							"aired": "2014-10-03",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 4925601,
+							"name": "Droids in Distress",
+							"aired": "2014-10-13",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 4925602,
+							"name": "Fighter Flight",
+							"aired": "2014-10-20",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 4961295,
+							"name": "Rise of the Old Masters",
+							"aired": "2014-10-27",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5012845,
+							"name": "Breaking Ranks",
+							"aired": "2014-11-03",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5017575,
+							"name": "Out of Darkness",
+							"aired": "2014-11-10",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5017576,
+							"name": "Empire Day (1)",
+							"aired": "2014-11-17",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5019505,
+							"name": "Gathering Forces (2)",
+							"aired": "2014-11-24",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5034448,
+							"name": "Path of the Jedi",
+							"aired": "2015-01-05",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5027371,
+							"name": "Idiot's Array",
+							"aired": "2015-01-19",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5025351,
+							"name": "Vision of Hope",
+							"aired": "2015-02-02",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5100894,
+							"name": "Call to Action",
+							"aired": "2015-02-09",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5054037,
+							"name": "Rebel Resolve (1)",
+							"aired": "2015-02-23",
+							"number": 14,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5128570,
+							"name": "Fire Across the Galaxy (2)",
+							"aired": "2015-03-02",
+							"number": 15,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 7460328,
+							"name": "The Siege of Lothal (1)",
+							"aired": "2015-06-20",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 7460329,
+							"name": "The Siege of Lothal (2)",
+							"aired": "2015-06-20",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5318870,
+							"name": "The Lost Commanders (1)",
+							"aired": "2015-10-14",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5369302,
+							"name": "Relics of the Old Republic (2)",
+							"aired": "2015-10-21",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5369303,
+							"name": "Always Two There Are",
+							"aired": "2015-10-28",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5392176,
+							"name": "Brothers of the Broken Horn",
+							"aired": "2015-11-04",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5392177,
+							"name": "Wings of the Master",
+							"aired": "2015-11-11",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5392178,
+							"name": "Blood Sisters",
+							"aired": "2015-11-18",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5392179,
+							"name": "Stealth Strike",
+							"aired": "2015-11-25",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5420833,
+							"name": "The Future of the Force",
+							"aired": "2015-12-02",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5420834,
+							"name": "Legacy",
+							"aired": "2015-12-09",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5482707,
+							"name": "A Princess on Lothal",
+							"aired": "2016-01-20",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5482708,
+							"name": "The Protector of Concord Dawn",
+							"aired": "2016-01-27",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5482710,
+							"name": "Legends of the Lasat",
+							"aired": "2016-02-03",
+							"number": 14,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5482711,
+							"name": "The Call",
+							"aired": "2016-02-10",
+							"number": 15,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5482712,
+							"name": "Homecoming",
+							"aired": "2016-02-17",
+							"number": 16,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5482713,
+							"name": "The Honorable Ones",
+							"aired": "2016-02-24",
+							"number": 17,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5509606,
+							"name": "Shroud of Darkness",
+							"aired": "2016-03-02",
+							"number": 18,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5510070,
+							"name": "The Forgotten Droid",
+							"aired": "2016-03-16",
+							"number": 19,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5510068,
+							"name": "The Mystery of Chopper Base",
+							"aired": "2016-03-23",
+							"number": 20,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5510071,
+							"name": "Twilight of the Apprentice  (1)",
+							"aired": "2016-03-30",
+							"number": 21,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5510069,
+							"name": "Twilight of the Apprentice (2)",
+							"aired": "2016-03-30",
+							"number": 22,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 7460332,
+							"name": "Steps Into Shadow (1)",
+							"aired": "2016-09-24",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 7460330,
+							"name": "Steps Into Shadow (2)",
+							"aired": "2016-09-24",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5744513,
+							"name": "The Holocrons of Fate",
+							"aired": "2016-10-01",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5744515,
+							"name": "The Antilles Extraction",
+							"aired": "2016-10-08",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5744766,
+							"name": "Hera's Heroes",
+							"aired": "2016-10-15",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5744767,
+							"name": "The Last Battle",
+							"aired": "2016-10-22",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5760944,
+							"name": "Imperial Supercommandos",
+							"aired": "2016-11-05",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5791335,
+							"name": "Iron Squadron",
+							"aired": "2016-11-19",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5791336,
+							"name": "The Wynkahthu Job",
+							"aired": "2016-11-26",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5831492,
+							"name": "An Inside Man",
+							"aired": "2016-12-03",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5831493,
+							"name": "Visions and Voices",
+							"aired": "2016-12-10",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5865652,
+							"name": "Ghosts of Geonosis (1)",
+							"aired": "2017-01-07",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5865653,
+							"name": "Ghosts of Geonosis (2)",
+							"aired": "2017-01-07",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5878490,
+							"name": "Warhead",
+							"aired": "2017-01-14",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5878491,
+							"name": "Trials of the Darksaber",
+							"aired": "2017-01-21",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5911073,
+							"name": "Legacy of Mandalore",
+							"aired": "2017-02-18",
+							"number": 16,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5911074,
+							"name": "Through Imperial Eyes",
+							"aired": "2017-02-25",
+							"number": 17,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5963053,
+							"name": "Secret Cargo",
+							"aired": "2017-03-04",
+							"number": 18,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5963056,
+							"name": "Double Agent Droid",
+							"aired": "2017-03-11",
+							"number": 19,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5963058,
+							"name": "Twin Suns",
+							"aired": "2017-03-18",
+							"number": 20,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5963059,
+							"name": "Zero Hour (1)",
+							"aired": "2017-03-25",
+							"number": 21,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 5963060,
+							"name": "Zero Hour (2)",
+							"aired": "2017-03-25",
+							"number": 22,
+							"seasonNumber": 3,
+							"runtime": 22
+						},
+						{
+							"id": 6292285,
+							"name": "Heroes of Mandalore (1)",
+							"aired": "2017-10-16",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6292286,
+							"name": "Heroes of Mandalore (2)",
+							"aired": "2017-10-16",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6310591,
+							"name": "In the Name of the Rebellion (1)",
+							"aired": "2017-10-23",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6310592,
+							"name": "In the Name of the Rebellion (2)",
+							"aired": "2017-10-23",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6310593,
+							"name": "The Occupation",
+							"aired": "2017-10-30",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6310594,
+							"name": "Flight of the Defender",
+							"aired": "2017-10-30",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6324326,
+							"name": "Kindred",
+							"aired": "2017-11-06",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6324327,
+							"name": "Crawler Commandeers",
+							"aired": "2017-11-06",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6324328,
+							"name": "Rebel Assault",
+							"aired": "2017-11-13",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6392856,
+							"name": "Jedi Night",
+							"aired": "2018-02-19",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 23
+						},
+						{
+							"id": 6392858,
+							"name": "DUME",
+							"aired": "2018-02-19",
+							"number": 11,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6400940,
+							"name": "Wolves and a Door",
+							"aired": "2018-02-26",
+							"number": 12,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6511779,
+							"name": "A World Between Worlds",
+							"aired": "2018-02-26",
+							"number": 13,
+							"seasonNumber": 4,
+							"runtime": 23
+						},
+						{
+							"id": 6513870,
+							"name": "A Fool's Hope",
+							"aired": "2018-03-05",
+							"number": 14,
+							"seasonNumber": 4,
+							"runtime": 22
+						},
+						{
+							"id": 6513871,
+							"name": "Family Reunion – and Farewell (1)",
+							"aired": "2018-03-05",
+							"number": 15,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 6514635,
+							"name": "Family Reunion – and Farewell (2)",
+							"aired": "2018-03-05",
+							"number": 16,
+							"seasonNumber": 4,
+							"runtime": 25
+						}
+					]
+				}
+			}
+		}
+	},
+	"cases": [
+		{
+			"request": {
+				"name": "Star Wars Rebels S01e01-15 (1080p Ita Eng Spa h265 10bit SubS) REPACK byMe7alh",
+				"hash": null,
+				"imdbId": "tt2930604",
+				"files": [
+					{
+						"path": "Star.Wars.Rebels.S01e01.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e02.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e03.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e04.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e05.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e06.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e07.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e08.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e09.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e10.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e11.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e12.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e13.Ita.Eng.Spa.1080p.h265.10bit.SubS.REPACK-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e14.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01e15.Ita.Eng.Spa.1080p.h265.10bit.SubS.REPACK-Me7alh.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				["Star.Wars.Rebels.S01e01.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv", "S0E5", 1],
+				["Star.Wars.Rebels.S01e02.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv", "S0E5", 2],
+				[
+					"Star.Wars.Rebels.S01e03.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+					"S1E1",
+					null
+				],
+				[
+					"Star.Wars.Rebels.S01e04.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+					"S1E2",
+					null
+				],
+				[
+					"Star.Wars.Rebels.S01e05.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+					"S1E3",
+					null
+				],
+				[
+					"Star.Wars.Rebels.S01e06.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+					"S1E4",
+					null
+				],
+				[
+					"Star.Wars.Rebels.S01e07.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+					"S1E5",
+					null
+				],
+				[
+					"Star.Wars.Rebels.S01e08.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+					"S1E6",
+					null
+				],
+				[
+					"Star.Wars.Rebels.S01e09.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+					"S1E7",
+					null
+				],
+				[
+					"Star.Wars.Rebels.S01e10.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+					"S1E8",
+					null
+				],
+				[
+					"Star.Wars.Rebels.S01e11.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+					"S1E9",
+					null
+				],
+				[
+					"Star.Wars.Rebels.S01e12.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+					"S1E10",
+					null
+				],
+				[
+					"Star.Wars.Rebels.S01e13.Ita.Eng.Spa.1080p.h265.10bit.SubS.REPACK-Me7alh.mkv",
+					"S1E11",
+					null
+				],
+				[
+					"Star.Wars.Rebels.S01e14.Ita.Eng.Spa.1080p.h265.10bit.SubS-Me7alh.mkv",
+					"S1E12",
+					null
+				],
+				[
+					"Star.Wars.Rebels.S01e15.Ita.Eng.Spa.1080p.h265.10bit.SubS.REPACK-Me7alh.mkv",
+					"S1E13",
+					null
+				]
+			]
+		},
+		{
+			"request": {
+				"name": "Star.Wars.Rebels.S01.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP[rartv]",
+				"hash": null,
+				"imdbId": "tt2930604",
+				"files": [
+					{
+						"path": "Star.Wars.Rebels.S01E01.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E02.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E03.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E04.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E05.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E06.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E07.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E08.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E09.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E10.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E11.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E12.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E13.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E14.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Star.Wars.Rebels.S01E15.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				["Star.Wars.Rebels.S01E01.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S0E5", 1],
+				["Star.Wars.Rebels.S01E02.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S0E5", 2],
+				["Star.Wars.Rebels.S01E03.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S1E1", null],
+				["Star.Wars.Rebels.S01E04.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S1E2", null],
+				["Star.Wars.Rebels.S01E05.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S1E3", null],
+				["Star.Wars.Rebels.S01E06.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S1E4", null],
+				["Star.Wars.Rebels.S01E07.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S1E5", null],
+				["Star.Wars.Rebels.S01E08.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S1E6", null],
+				["Star.Wars.Rebels.S01E09.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S1E7", null],
+				["Star.Wars.Rebels.S01E10.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S1E8", null],
+				["Star.Wars.Rebels.S01E11.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S1E9", null],
+				["Star.Wars.Rebels.S01E12.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S1E10", null],
+				["Star.Wars.Rebels.S01E13.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S1E11", null],
+				["Star.Wars.Rebels.S01E14.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S1E12", null],
+				["Star.Wars.Rebels.S01E15.1080p.BluRay.REMUX.AVC.DD5.1-NOGRP.mkv", "S1E13", null]
+			]
+		}
+	]
+}

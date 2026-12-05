@@ -2871,6 +2871,25 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[]) {
 		const other = !pairs.has(i) && onTmdb(row);
 		if (other) to.set(key(row), one(other));
 	});
+	// leftover episodes TVDB numbers "(1)" and "(2)" of a special TMDB lists whole, titled so within a
+	// day, are its parts: TVDB's DVD order opens Star Wars Rebels with "Spark of Rebellion (1)" and
+	// "(2)", TMDB's S0E5 "Spark of Rebellion"
+	const halves = new Map<string, { row: ListedEpisode; part: number }[]>();
+	for (const [i, row] of a.entries()) {
+		const marked = /^(.*\S)\s*\((\d)\)$/.exec(row.name);
+		if (!marked || pairs.has(i) || to.has(key(row))) continue;
+		halves.set(fold(marked[1]), [
+			...(halves.get(fold(marked[1])) ?? []),
+			{ row, part: Number(marked[2]) },
+		]);
+	}
+	for (const rows of halves.values()) {
+		const whole = rows.map(({ row }) =>
+			onTmdb({ ...row, name: row.name.replace(/\s*\(\d\)$/, '') })
+		);
+		if (rows.length < 2 || !whole[0] || whole.some((other) => other !== whole[0])) continue;
+		rows.forEach(({ row, part }) => to.set(key(row), one(whole[0]!, { part })));
+	}
 	b.forEach((row, j) => {
 		const other = !taken.has(j) && onTvdb(row);
 		if (other && !to.has(key(other))) to.set(key(other), one(row));

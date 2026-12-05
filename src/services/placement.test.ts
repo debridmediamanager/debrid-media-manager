@@ -103,6 +103,7 @@ import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parenth
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
 import tvdbSegments from '@/test/fixtures/placement/tvdb-segments.json';
+import tvdbSpecialParts from '@/test/fixtures/placement/tvdb-special-in-parts.json';
 import tvdbTitlesApart from '@/test/fixtures/placement/tvdb-titles-dated-apart.json';
 import twoPartRange from '@/test/fixtures/placement/two-part-title-range.json';
 import unmarkedFirstParts from '@/test/fixtures/placement/unmarked-first-parts.json';
@@ -1193,6 +1194,18 @@ describe("two copies of an episode in one release (production's placement misses
 		// a copy named as another show still yields: House Calls is no Ghost Adventures episode
 		expect(at('Ghost Adventures S01E01 ')).toEqual(['S1E1', null]);
 		expect(at('Ghost.Adventures.House.Calls.S01E01')).toEqual([null, null]);
+	});
+});
+
+describe("a special TVDB's DVD order numbers in two parts (Star Wars Rebels S01, production's placement misses, 2026-12-05)", () => {
+	it('places the two files as the parts of the special TMDB lists whole', async () => {
+		const at = await placedCases(tvdbSpecialParts);
+		// the BluRay's 15 files are TVDB's DVD order, which opens with "Spark of Rebellion (1)" and "(2)",
+		// TMDB's S0E5 "Spark of Rebellion" (45 minutes); both were left unplaced
+		expect(at('Star.Wars.Rebels.S01E01.1080p')).toEqual(['S0E5', 1]);
+		expect(at('Star.Wars.Rebels.S01E02.1080p')).toEqual(['S0E5', 2]);
+		expect(at('Star.Wars.Rebels.S01E03.1080p')).toEqual(['S1E1', null]);
+		expect(at('Star.Wars.Rebels.S01E15.1080p')).toEqual(['S1E13', null]);
 	});
 });
 
