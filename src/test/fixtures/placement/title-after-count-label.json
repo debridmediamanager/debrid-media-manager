@@ -1,0 +1,1923 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt1118804": null
+		},
+		"find": {
+			"tt1118804": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 24835,
+						"name": "Clannad",
+						"first_air_date": "2007-10-05"
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt1395362": {
+				"movie_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"id": 2006521,
+						"show_id": 24835,
+						"season_number": 0,
+						"episode_number": 3,
+						"name": "The Event from One Year Before"
+					}
+				]
+			},
+			"tt1400607": {
+				"movie_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"id": 2006522,
+						"show_id": 24835,
+						"season_number": 0,
+						"episode_number": 4,
+						"name": "Under the Green Tree"
+					}
+				]
+			}
+		},
+		"show": {
+			"24835": {
+				"id": 24835,
+				"name": "Clannad",
+				"original_name": "CLANNAD",
+				"first_air_date": "2007-10-05",
+				"original_language": "ja",
+				"origin_country": ["JP"],
+				"genres": [
+					{
+						"id": 16
+					},
+					{
+						"id": 35
+					},
+					{
+						"id": 18
+					},
+					{
+						"id": 10765
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "adolescence"
+						},
+						{
+							"name": "supernatural"
+						},
+						{
+							"name": "harem"
+						},
+						{
+							"name": "romance"
+						},
+						{
+							"name": "slice of life"
+						},
+						{
+							"name": "coming of age"
+						},
+						{
+							"name": "school"
+						},
+						{
+							"name": "anime"
+						},
+						{
+							"name": "school club"
+						},
+						{
+							"name": "based on visual novel"
+						},
+						{
+							"name": "family life"
+						},
+						{
+							"name": "japanese high school"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt1118804",
+					"tvdb_id": 80644
+				},
+				"networks": [
+					{
+						"id": 160,
+						"name": "TBS"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "团子大家族"
+						},
+						{
+							"title": "小镇家族"
+						},
+						{
+							"title": "光守望的坡道"
+						},
+						{
+							"title": "家族"
+						},
+						{
+							"title": "CLANNAD AFTER STORY"
+						},
+						{
+							"title": "Kuranado"
+						},
+						{
+							"title": "クラナド アフターストーリー"
+						},
+						{
+							"title": "Kuranado Afutā Sutōrī"
+						},
+						{
+							"title": "CLANNAD ~AFTER STORY~"
+						},
+						{
+							"title": "クラナド"
+						},
+						{
+							"title": "CLANNAD ～AFTER STORY～"
+						},
+						{
+							"title": "แคลนนาด อาฟเตอร์ สตอรี่"
+						},
+						{
+							"title": "小鎮家族"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Clannad"
+							}
+						},
+						{
+							"data": {
+								"name": "Clannad"
+							}
+						},
+						{
+							"data": {
+								"name": "Clannad"
+							}
+						},
+						{
+							"data": {
+								"name": "Clannad"
+							}
+						},
+						{
+							"data": {
+								"name": "Clannad"
+							}
+						},
+						{
+							"data": {
+								"name": "Кланнад"
+							}
+						},
+						{
+							"data": {
+								"name": "Clannad"
+							}
+						},
+						{
+							"data": {
+								"name": "Clannad"
+							}
+						},
+						{
+							"data": {
+								"name": "קלאנאד"
+							}
+						},
+						{
+							"data": {
+								"name": "클라나드"
+							}
+						},
+						{
+							"data": {
+								"name": "كلاناد"
+							}
+						},
+						{
+							"data": {
+								"name": "Кланнад"
+							}
+						},
+						{
+							"data": {
+								"name": "Clannad"
+							}
+						},
+						{
+							"data": {
+								"name": "แคลนนาด"
+							}
+						},
+						{
+							"data": {
+								"name": "CLANNAD"
+							}
+						},
+						{
+							"data": {
+								"name": "Clannad"
+							}
+						},
+						{
+							"data": {
+								"name": "CLANNAD"
+							}
+						},
+						{
+							"data": {
+								"name": "Clannad"
+							}
+						},
+						{
+							"data": {
+								"name": "CLANNAD"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 5,
+						"air_date": "2008-03-28",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 22,
+						"air_date": "2007-10-05",
+						"name": "Clannad"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 22,
+						"air_date": "2008-10-03",
+						"name": "Clannad: After Story"
+					}
+				]
+			}
+		},
+		"episodeGroups": {
+			"24835": {
+				"results": [
+					{
+						"id": "6b052802ab1b342d070d60b6",
+						"name": "TVDB Order",
+						"type": 1
+					},
+					{
+						"id": "5de8c6bda313b80012935f55",
+						"name": "Clannad After Story (Netflix)",
+						"type": 4
+					},
+					{
+						"id": "5de8c6127646fd00139b883d",
+						"name": "Clannad (Netflix)",
+						"type": 4
+					}
+				]
+			}
+		},
+		"episodeGroup": {
+			"6b052802ab1b342d070d60b6": {
+				"name": "TVDB Order",
+				"type": 1,
+				"groups": [
+					{
+						"name": "Specials",
+						"order": 0,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 0,
+								"episode_number": 1,
+								"name": "The Events of Summer Holidays"
+							},
+							{
+								"order": 1,
+								"season_number": 0,
+								"episode_number": 2,
+								"name": "Another World: Tomoyo Chapter"
+							},
+							{
+								"order": 2,
+								"season_number": 0,
+								"episode_number": 5,
+								"name": "Another World: Kyou Chapter"
+							}
+						]
+					},
+					{
+						"name": "Season 1",
+						"order": 1,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 1,
+								"episode_number": 1,
+								"name": "On the Hillside Path Where the Cherry Blossoms Flutter"
+							},
+							{
+								"order": 1,
+								"season_number": 1,
+								"episode_number": 2,
+								"name": "The First Step"
+							},
+							{
+								"order": 2,
+								"season_number": 1,
+								"episode_number": 3,
+								"name": "Once Again After Crying"
+							},
+							{
+								"order": 3,
+								"season_number": 1,
+								"episode_number": 4,
+								"name": "Let's Find Friends"
+							},
+							{
+								"order": 4,
+								"season_number": 1,
+								"episode_number": 5,
+								"name": "The Scenery with a Carving"
+							},
+							{
+								"order": 5,
+								"season_number": 1,
+								"episode_number": 6,
+								"name": "The Older and Younger Sister's Founder's Festival"
+							},
+							{
+								"order": 6,
+								"season_number": 1,
+								"episode_number": 7,
+								"name": "Star-Shaped Feelings"
+							},
+							{
+								"order": 7,
+								"season_number": 1,
+								"episode_number": 8,
+								"name": "The Wind That Vanishes Into Dusk"
+							},
+							{
+								"order": 8,
+								"season_number": 1,
+								"episode_number": 9,
+								"name": "Until the End of the Dream"
+							},
+							{
+								"order": 9,
+								"season_number": 1,
+								"episode_number": 10,
+								"name": "The Girl Genius' Challenge"
+							},
+							{
+								"order": 10,
+								"season_number": 1,
+								"episode_number": 11,
+								"name": "The After School Rhapsody"
+							},
+							{
+								"order": 11,
+								"season_number": 1,
+								"episode_number": 12,
+								"name": "Hidden World"
+							},
+							{
+								"order": 12,
+								"season_number": 1,
+								"episode_number": 13,
+								"name": "Garden of Memories"
+							},
+							{
+								"order": 13,
+								"season_number": 1,
+								"episode_number": 14,
+								"name": "Theory of Everything"
+							},
+							{
+								"order": 14,
+								"season_number": 1,
+								"episode_number": 15,
+								"name": "Stuck Problem"
+							},
+							{
+								"order": 15,
+								"season_number": 1,
+								"episode_number": 16,
+								"name": "3 on 3"
+							},
+							{
+								"order": 16,
+								"season_number": 1,
+								"episode_number": 17,
+								"name": "A Room Without Anyone"
+							},
+							{
+								"order": 17,
+								"season_number": 1,
+								"episode_number": 18,
+								"name": "Counter Measures"
+							},
+							{
+								"order": 18,
+								"season_number": 1,
+								"episode_number": 19,
+								"name": "A New Life"
+							},
+							{
+								"order": 19,
+								"season_number": 1,
+								"episode_number": 20,
+								"name": "A Hidden Past"
+							},
+							{
+								"order": 20,
+								"season_number": 1,
+								"episode_number": 21,
+								"name": "Face Toward the School Festival"
+							},
+							{
+								"order": 21,
+								"season_number": 1,
+								"episode_number": 22,
+								"name": "Two Shadows"
+							}
+						]
+					},
+					{
+						"name": "After Story",
+						"order": 2,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 2,
+								"episode_number": 1,
+								"name": "A Farewell to the End of Summer"
+							},
+							{
+								"order": 1,
+								"season_number": 2,
+								"episode_number": 2,
+								"name": "In Search of False Love"
+							},
+							{
+								"order": 2,
+								"season_number": 2,
+								"episode_number": 3,
+								"name": "Hearts Out of Synch"
+							},
+							{
+								"order": 3,
+								"season_number": 2,
+								"episode_number": 4,
+								"name": "With the Same Smile as That Day"
+							},
+							{
+								"order": 4,
+								"season_number": 2,
+								"episode_number": 5,
+								"name": "The Season You Were There"
+							},
+							{
+								"order": 5,
+								"season_number": 2,
+								"episode_number": 6,
+								"name": "Forever by Your Side"
+							},
+							{
+								"order": 6,
+								"season_number": 2,
+								"episode_number": 7,
+								"name": "Where She Belongs"
+							},
+							{
+								"order": 7,
+								"season_number": 2,
+								"episode_number": 8,
+								"name": "A Courageous Battle"
+							},
+							{
+								"order": 8,
+								"season_number": 2,
+								"episode_number": 9,
+								"name": "Along the Path"
+							},
+							{
+								"order": 9,
+								"season_number": 2,
+								"episode_number": 10,
+								"name": "A Season of Beginnings"
+							},
+							{
+								"order": 10,
+								"season_number": 2,
+								"episode_number": 11,
+								"name": "The Founder's Day Festival Promise"
+							},
+							{
+								"order": 11,
+								"season_number": 2,
+								"episode_number": 12,
+								"name": "A Sudden Happening"
+							},
+							{
+								"order": 12,
+								"season_number": 2,
+								"episode_number": 13,
+								"name": "Graduation"
+							},
+							{
+								"order": 13,
+								"season_number": 2,
+								"episode_number": 14,
+								"name": "A New Family"
+							},
+							{
+								"order": 14,
+								"season_number": 2,
+								"episode_number": 15,
+								"name": "In the Remains of Summer"
+							},
+							{
+								"order": 15,
+								"season_number": 2,
+								"episode_number": 16,
+								"name": "White Darkness"
+							},
+							{
+								"order": 16,
+								"season_number": 2,
+								"episode_number": 17,
+								"name": "Summertime"
+							},
+							{
+								"order": 17,
+								"season_number": 2,
+								"episode_number": 18,
+								"name": "The Ends of the Earth"
+							},
+							{
+								"order": 18,
+								"season_number": 2,
+								"episode_number": 19,
+								"name": "The Road Home"
+							},
+							{
+								"order": 19,
+								"season_number": 2,
+								"episode_number": 20,
+								"name": "The Tidal Breeze's Mischief"
+							},
+							{
+								"order": 20,
+								"season_number": 2,
+								"episode_number": 21,
+								"name": "The End of the World"
+							},
+							{
+								"order": 21,
+								"season_number": 2,
+								"episode_number": 22,
+								"name": "Small Palms"
+							},
+							{
+								"order": 22,
+								"season_number": 0,
+								"episode_number": 3,
+								"name": "The Event from One Year Before"
+							},
+							{
+								"order": 23,
+								"season_number": 0,
+								"episode_number": 4,
+								"name": "Under the Green Tree"
+							}
+						]
+					}
+				]
+			},
+			"5de8c6bda313b80012935f55": {
+				"name": "Clannad After Story (Netflix)",
+				"type": 4,
+				"groups": [
+					{
+						"name": "Season 1",
+						"order": 1,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 2,
+								"episode_number": 1,
+								"name": "A Farewell to the End of Summer"
+							},
+							{
+								"order": 1,
+								"season_number": 2,
+								"episode_number": 2,
+								"name": "In Search of False Love"
+							},
+							{
+								"order": 2,
+								"season_number": 2,
+								"episode_number": 3,
+								"name": "Hearts Out of Synch"
+							},
+							{
+								"order": 3,
+								"season_number": 2,
+								"episode_number": 4,
+								"name": "With the Same Smile as That Day"
+							},
+							{
+								"order": 4,
+								"season_number": 2,
+								"episode_number": 5,
+								"name": "The Season You Were There"
+							},
+							{
+								"order": 5,
+								"season_number": 2,
+								"episode_number": 6,
+								"name": "Forever by Your Side"
+							},
+							{
+								"order": 6,
+								"season_number": 2,
+								"episode_number": 7,
+								"name": "Where She Belongs"
+							},
+							{
+								"order": 7,
+								"season_number": 2,
+								"episode_number": 8,
+								"name": "A Courageous Battle"
+							},
+							{
+								"order": 8,
+								"season_number": 2,
+								"episode_number": 9,
+								"name": "Along the Path"
+							},
+							{
+								"order": 9,
+								"season_number": 2,
+								"episode_number": 10,
+								"name": "A Season of Beginnings"
+							},
+							{
+								"order": 10,
+								"season_number": 2,
+								"episode_number": 11,
+								"name": "The Founder's Day Festival Promise"
+							},
+							{
+								"order": 11,
+								"season_number": 2,
+								"episode_number": 12,
+								"name": "A Sudden Happening"
+							},
+							{
+								"order": 12,
+								"season_number": 2,
+								"episode_number": 13,
+								"name": "Graduation"
+							},
+							{
+								"order": 13,
+								"season_number": 2,
+								"episode_number": 14,
+								"name": "A New Family"
+							},
+							{
+								"order": 14,
+								"season_number": 2,
+								"episode_number": 15,
+								"name": "In the Remains of Summer"
+							},
+							{
+								"order": 15,
+								"season_number": 2,
+								"episode_number": 16,
+								"name": "White Darkness"
+							},
+							{
+								"order": 16,
+								"season_number": 2,
+								"episode_number": 17,
+								"name": "Summertime"
+							},
+							{
+								"order": 17,
+								"season_number": 2,
+								"episode_number": 18,
+								"name": "The Ends of the Earth"
+							},
+							{
+								"order": 18,
+								"season_number": 2,
+								"episode_number": 19,
+								"name": "The Road Home"
+							},
+							{
+								"order": 19,
+								"season_number": 2,
+								"episode_number": 20,
+								"name": "The Tidal Breeze's Mischief"
+							},
+							{
+								"order": 20,
+								"season_number": 2,
+								"episode_number": 21,
+								"name": "The End of the World"
+							},
+							{
+								"order": 21,
+								"season_number": 2,
+								"episode_number": 22,
+								"name": "Small Palms"
+							},
+							{
+								"order": 22,
+								"season_number": 0,
+								"episode_number": 3,
+								"name": "The Event from One Year Before"
+							},
+							{
+								"order": 23,
+								"season_number": 0,
+								"episode_number": 5,
+								"name": "Another World: Kyou Chapter"
+							},
+							{
+								"order": 24,
+								"season_number": 0,
+								"episode_number": 4,
+								"name": "Under the Green Tree"
+							}
+						]
+					}
+				]
+			},
+			"5de8c6127646fd00139b883d": {
+				"name": "Clannad (Netflix)",
+				"type": 4,
+				"groups": [
+					{
+						"name": "Vol. 1",
+						"order": 1,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 1,
+								"episode_number": 1,
+								"name": "On the Hillside Path Where the Cherry Blossoms Flutter"
+							},
+							{
+								"order": 1,
+								"season_number": 1,
+								"episode_number": 2,
+								"name": "The First Step"
+							},
+							{
+								"order": 2,
+								"season_number": 1,
+								"episode_number": 3,
+								"name": "Once Again After Crying"
+							},
+							{
+								"order": 3,
+								"season_number": 1,
+								"episode_number": 4,
+								"name": "Let's Find Friends"
+							},
+							{
+								"order": 4,
+								"season_number": 1,
+								"episode_number": 5,
+								"name": "The Scenery with a Carving"
+							},
+							{
+								"order": 5,
+								"season_number": 1,
+								"episode_number": 6,
+								"name": "The Older and Younger Sister's Founder's Festival"
+							},
+							{
+								"order": 6,
+								"season_number": 1,
+								"episode_number": 7,
+								"name": "Star-Shaped Feelings"
+							},
+							{
+								"order": 7,
+								"season_number": 1,
+								"episode_number": 8,
+								"name": "The Wind That Vanishes Into Dusk"
+							},
+							{
+								"order": 8,
+								"season_number": 1,
+								"episode_number": 9,
+								"name": "Until the End of the Dream"
+							},
+							{
+								"order": 9,
+								"season_number": 1,
+								"episode_number": 10,
+								"name": "The Girl Genius' Challenge"
+							},
+							{
+								"order": 10,
+								"season_number": 1,
+								"episode_number": 11,
+								"name": "The After School Rhapsody"
+							},
+							{
+								"order": 11,
+								"season_number": 1,
+								"episode_number": 12,
+								"name": "Hidden World"
+							}
+						]
+					},
+					{
+						"name": "Vol. 2",
+						"order": 2,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 1,
+								"episode_number": 13,
+								"name": "Garden of Memories"
+							},
+							{
+								"order": 1,
+								"season_number": 1,
+								"episode_number": 14,
+								"name": "Theory of Everything"
+							},
+							{
+								"order": 2,
+								"season_number": 1,
+								"episode_number": 15,
+								"name": "Stuck Problem"
+							},
+							{
+								"order": 3,
+								"season_number": 1,
+								"episode_number": 16,
+								"name": "3 on 3"
+							},
+							{
+								"order": 4,
+								"season_number": 1,
+								"episode_number": 17,
+								"name": "A Room Without Anyone"
+							},
+							{
+								"order": 5,
+								"season_number": 1,
+								"episode_number": 18,
+								"name": "Counter Measures"
+							},
+							{
+								"order": 6,
+								"season_number": 1,
+								"episode_number": 19,
+								"name": "A New Life"
+							},
+							{
+								"order": 7,
+								"season_number": 1,
+								"episode_number": 20,
+								"name": "A Hidden Past"
+							},
+							{
+								"order": 8,
+								"season_number": 1,
+								"episode_number": 21,
+								"name": "Face Toward the School Festival"
+							},
+							{
+								"order": 9,
+								"season_number": 1,
+								"episode_number": 22,
+								"name": "Two Shadows"
+							},
+							{
+								"order": 10,
+								"season_number": 0,
+								"episode_number": 1,
+								"name": "The Events of Summer Holidays"
+							},
+							{
+								"order": 11,
+								"season_number": 0,
+								"episode_number": 2,
+								"name": "Another World: Tomoyo Chapter"
+							}
+						]
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"80644": {
+				"data": {
+					"episodes": [
+						{
+							"id": 368899,
+							"name": "夏休みの出来事",
+							"aired": "2008-03-28",
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 25
+						},
+						{
+							"id": 376850,
+							"name": "もうひとつの世界 智代編",
+							"aired": "2008-07-16",
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 25
+						},
+						{
+							"id": 829741,
+							"name": "CLANNAD ～AFTER STORY～ 番外編2「もうひとつの世界 杏編」",
+							"aired": "2009-07-01",
+							"number": 3,
+							"seasonNumber": 0,
+							"runtime": 25
+						},
+						{
+							"id": 376965,
+							"name": "劇場版 CLANNAD",
+							"aired": "2007-09-15",
+							"number": 4,
+							"seasonNumber": 0,
+							"runtime": 95
+						},
+						{
+							"id": 337494,
+							"name": "桜舞い散る坂道で",
+							"aired": "2007-10-05",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 337495,
+							"name": "最初の一歩",
+							"aired": "2007-10-12",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 338365,
+							"name": "涙のあとにもう一度",
+							"aired": "2007-10-19",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 338965,
+							"name": "仲間をさがそう",
+							"aired": "2007-10-26",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 340338,
+							"name": "彫刻のある風景",
+							"aired": "2007-11-02",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 340339,
+							"name": "姉と妹の創立者祭",
+							"aired": "2007-11-09",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 341666,
+							"name": "星形の気持ち",
+							"aired": "2007-11-16",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 341667,
+							"name": "黄昏に消える風",
+							"aired": "2007-11-23",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 341668,
+							"name": "夢の最後まで",
+							"aired": "2007-11-30",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 344797,
+							"name": "天才少女の挑戦",
+							"aired": "2007-12-07",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 344798,
+							"name": "放課後の狂想曲",
+							"aired": "2007-12-14",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 348915,
+							"name": "かくされた世界",
+							"aired": "2007-12-21",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 348916,
+							"name": "思い出の庭を",
+							"aired": "2008-01-11",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 348917,
+							"name": "Theory of Everything",
+							"aired": "2008-01-18",
+							"number": 14,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 348918,
+							"name": "困った問題",
+							"aired": "2008-01-25",
+							"number": 15,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 348919,
+							"name": "3 on 3",
+							"aired": "2008-02-01",
+							"number": 16,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 348920,
+							"name": "不在の空間",
+							"aired": "2008-02-08",
+							"number": 17,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 354678,
+							"name": "逆転の秘策",
+							"aired": "2008-02-15",
+							"number": 18,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 354679,
+							"name": "新しい生活",
+							"aired": "2008-02-29",
+							"number": 19,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 354680,
+							"name": "秘められた過去",
+							"aired": "2008-03-07",
+							"number": 20,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 354681,
+							"name": "学園祭にむけて",
+							"aired": "2008-03-14",
+							"number": 21,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 354682,
+							"name": "影二つ",
+							"aired": "2008-03-21",
+							"number": 22,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 393365,
+							"name": "夏の終わりのサヨナラ",
+							"aired": "2008-10-03",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 394794,
+							"name": "いつわりの愛をさがして",
+							"aired": "2008-10-10",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 394795,
+							"name": "すれちがう心",
+							"aired": "2008-10-17",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 394796,
+							"name": "あの日と同じ笑顔で",
+							"aired": "2008-10-24",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 402338,
+							"name": "君のいた季節",
+							"aired": "2008-10-31",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 403689,
+							"name": "ずっとあなたのそばに",
+							"aired": "2008-11-07",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 403690,
+							"name": "彼女の居場所",
+							"aired": "2008-11-14",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 403691,
+							"name": "勇気ある闘い",
+							"aired": "2008-11-21",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 403692,
+							"name": "坂道の途中",
+							"aired": "2008-11-28",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 414808,
+							"name": "始まりの季節",
+							"aired": "2008-12-05",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 416357,
+							"name": "約束の創立者祭",
+							"aired": "2008-12-12",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 417813,
+							"name": "突然の出来事",
+							"aired": "2008-12-19",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 422968,
+							"name": "卒業",
+							"aired": "2009-01-09",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 427545,
+							"name": "新しい家族",
+							"aired": "2009-01-16",
+							"number": 14,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 428467,
+							"name": "夏の名残りに",
+							"aired": "2009-01-23",
+							"number": 15,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 430965,
+							"name": "白い闇",
+							"aired": "2009-01-30",
+							"number": 16,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 432998,
+							"name": "夏時間",
+							"aired": "2009-02-06",
+							"number": 17,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 435862,
+							"name": "大地の果て",
+							"aired": "2009-02-13",
+							"number": 18,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 438642,
+							"name": "家路",
+							"aired": "2009-02-20",
+							"number": 19,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 441346,
+							"name": "汐風の戯れ",
+							"aired": "2009-02-27",
+							"number": 20,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 442625,
+							"name": "世界の終わり",
+							"aired": "2009-03-06",
+							"number": 21,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 444779,
+							"name": "小さな手のひら",
+							"aired": "2009-03-13",
+							"number": 22,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 1873841,
+							"name": "一年前の出来事",
+							"aired": "2009-03-20",
+							"number": 23,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 1873851,
+							"name": "緑の樹の下で",
+							"aired": "2009-03-27",
+							"number": 24,
+							"seasonNumber": 2,
+							"runtime": 25
+						}
+					]
+				}
+			}
+		},
+		"season": {
+			"24835/0": {
+				"episodes": [
+					{
+						"id": 2006508,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "The Events of Summer Holidays",
+						"air_date": "2008-03-28",
+						"runtime": 24
+					},
+					{
+						"id": 647145,
+						"season_number": 0,
+						"episode_number": 2,
+						"name": "Another World: Tomoyo Chapter",
+						"air_date": "2008-07-16",
+						"runtime": 24
+					},
+					{
+						"id": 2006521,
+						"season_number": 0,
+						"episode_number": 3,
+						"name": "The Event from One Year Before",
+						"air_date": "2009-03-19",
+						"runtime": 24
+					},
+					{
+						"id": 2006522,
+						"season_number": 0,
+						"episode_number": 4,
+						"name": "Under the Green Tree",
+						"air_date": "2009-03-26",
+						"runtime": 24
+					},
+					{
+						"id": 647147,
+						"season_number": 0,
+						"episode_number": 5,
+						"name": "Another World: Kyou Chapter",
+						"air_date": "2009-07-01",
+						"runtime": 24
+					}
+				]
+			},
+			"24835/1": {
+				"episodes": [
+					{
+						"id": 647098,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "On the Hillside Path Where the Cherry Blossoms Flutter",
+						"air_date": "2007-10-05",
+						"runtime": 24
+					},
+					{
+						"id": 647099,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "The First Step",
+						"air_date": "2007-10-12",
+						"runtime": 24
+					},
+					{
+						"id": 647100,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Once Again After Crying",
+						"air_date": "2007-10-19",
+						"runtime": 24
+					},
+					{
+						"id": 647101,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Let's Find Friends",
+						"air_date": "2007-10-26",
+						"runtime": 24
+					},
+					{
+						"id": 647102,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "The Scenery with a Carving",
+						"air_date": "2007-11-02",
+						"runtime": 24
+					},
+					{
+						"id": 647103,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "The Older and Younger Sister's Founder's Festival",
+						"air_date": "2007-11-09",
+						"runtime": 24
+					},
+					{
+						"id": 647104,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Star-Shaped Feelings",
+						"air_date": "2007-11-16",
+						"runtime": 24
+					},
+					{
+						"id": 647105,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "The Wind That Vanishes Into Dusk",
+						"air_date": "2007-11-23",
+						"runtime": 24
+					},
+					{
+						"id": 647106,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Until the End of the Dream",
+						"air_date": "2007-11-30",
+						"runtime": 24
+					},
+					{
+						"id": 647107,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "The Girl Genius' Challenge",
+						"air_date": "2007-12-07",
+						"runtime": 24
+					},
+					{
+						"id": 647108,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "The After School Rhapsody",
+						"air_date": "2007-12-14",
+						"runtime": 24
+					},
+					{
+						"id": 647109,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "Hidden World",
+						"air_date": "2007-12-21",
+						"runtime": 24
+					},
+					{
+						"id": 647110,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "Garden of Memories",
+						"air_date": "2008-01-11",
+						"runtime": 24
+					},
+					{
+						"id": 647111,
+						"season_number": 1,
+						"episode_number": 14,
+						"name": "Theory of Everything",
+						"air_date": "2008-01-18",
+						"runtime": 24
+					},
+					{
+						"id": 647112,
+						"season_number": 1,
+						"episode_number": 15,
+						"name": "Stuck Problem",
+						"air_date": "2008-01-25",
+						"runtime": 24
+					},
+					{
+						"id": 647113,
+						"season_number": 1,
+						"episode_number": 16,
+						"name": "3 on 3",
+						"air_date": "2008-02-01",
+						"runtime": 24
+					},
+					{
+						"id": 647114,
+						"season_number": 1,
+						"episode_number": 17,
+						"name": "A Room Without Anyone",
+						"air_date": "2008-02-08",
+						"runtime": 24
+					},
+					{
+						"id": 647115,
+						"season_number": 1,
+						"episode_number": 18,
+						"name": "Counter Measures",
+						"air_date": "2008-02-15",
+						"runtime": 24
+					},
+					{
+						"id": 647116,
+						"season_number": 1,
+						"episode_number": 19,
+						"name": "A New Life",
+						"air_date": "2008-02-29",
+						"runtime": 24
+					},
+					{
+						"id": 647117,
+						"season_number": 1,
+						"episode_number": 20,
+						"name": "A Hidden Past",
+						"air_date": "2008-03-07",
+						"runtime": 24
+					},
+					{
+						"id": 647118,
+						"season_number": 1,
+						"episode_number": 21,
+						"name": "Face Toward the School Festival",
+						"air_date": "2008-03-14",
+						"runtime": 24
+					},
+					{
+						"id": 647119,
+						"season_number": 1,
+						"episode_number": 22,
+						"name": "Two Shadows",
+						"air_date": "2008-03-21",
+						"runtime": 24
+					}
+				]
+			},
+			"24835/2": {
+				"episodes": [
+					{
+						"id": 647121,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "A Farewell to the End of Summer",
+						"air_date": "2008-10-03",
+						"runtime": 24
+					},
+					{
+						"id": 647122,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "In Search of False Love",
+						"air_date": "2008-10-10",
+						"runtime": 24
+					},
+					{
+						"id": 647123,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "Hearts Out of Synch",
+						"air_date": "2008-10-17",
+						"runtime": 24
+					},
+					{
+						"id": 647124,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "With the Same Smile as That Day",
+						"air_date": "2008-10-24",
+						"runtime": 24
+					},
+					{
+						"id": 647125,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "The Season You Were There",
+						"air_date": "2008-10-31",
+						"runtime": 24
+					},
+					{
+						"id": 647126,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "Forever by Your Side",
+						"air_date": "2008-11-07",
+						"runtime": 24
+					},
+					{
+						"id": 647127,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "Where She Belongs",
+						"air_date": "2008-11-14",
+						"runtime": 24
+					},
+					{
+						"id": 647128,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "A Courageous Battle",
+						"air_date": "2008-11-21",
+						"runtime": 24
+					},
+					{
+						"id": 647129,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "Along the Path",
+						"air_date": "2008-11-28",
+						"runtime": 24
+					},
+					{
+						"id": 647130,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "A Season of Beginnings",
+						"air_date": "2008-12-05",
+						"runtime": 24
+					},
+					{
+						"id": 647131,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "The Founder's Day Festival Promise",
+						"air_date": "2008-12-12",
+						"runtime": 24
+					},
+					{
+						"id": 647132,
+						"season_number": 2,
+						"episode_number": 12,
+						"name": "A Sudden Happening",
+						"air_date": "2008-12-19",
+						"runtime": 24
+					},
+					{
+						"id": 647133,
+						"season_number": 2,
+						"episode_number": 13,
+						"name": "Graduation",
+						"air_date": "2009-01-09",
+						"runtime": 24
+					},
+					{
+						"id": 647134,
+						"season_number": 2,
+						"episode_number": 14,
+						"name": "A New Family",
+						"air_date": "2009-01-16",
+						"runtime": 24
+					},
+					{
+						"id": 647135,
+						"season_number": 2,
+						"episode_number": 15,
+						"name": "In the Remains of Summer",
+						"air_date": "2009-01-23",
+						"runtime": 24
+					},
+					{
+						"id": 647136,
+						"season_number": 2,
+						"episode_number": 16,
+						"name": "White Darkness",
+						"air_date": "2009-01-30",
+						"runtime": 24
+					},
+					{
+						"id": 647137,
+						"season_number": 2,
+						"episode_number": 17,
+						"name": "Summertime",
+						"air_date": "2009-02-06",
+						"runtime": 24
+					},
+					{
+						"id": 647138,
+						"season_number": 2,
+						"episode_number": 18,
+						"name": "The Ends of the Earth",
+						"air_date": "2009-02-13",
+						"runtime": 24
+					},
+					{
+						"id": 647139,
+						"season_number": 2,
+						"episode_number": 19,
+						"name": "The Road Home",
+						"air_date": "2009-02-20",
+						"runtime": 24
+					},
+					{
+						"id": 647140,
+						"season_number": 2,
+						"episode_number": 20,
+						"name": "The Tidal Breeze's Mischief",
+						"air_date": "2009-02-27",
+						"runtime": 24
+					},
+					{
+						"id": 647141,
+						"season_number": 2,
+						"episode_number": 21,
+						"name": "The End of the World",
+						"air_date": "2009-03-06",
+						"runtime": 24
+					},
+					{
+						"id": 647142,
+						"season_number": 2,
+						"episode_number": 22,
+						"name": "Small Palms",
+						"air_date": "2009-03-13",
+						"runtime": 24
+					}
+				]
+			}
+		},
+		"seasonEpisodes": {
+			"tt1118804/2": {
+				"1": "tt1301406",
+				"2": "tt1301407",
+				"3": "tt1303301",
+				"4": "tt1303302",
+				"5": "tt1303303",
+				"6": "tt1303304",
+				"7": "tt1303305",
+				"8": "tt1303306",
+				"9": "tt1303307",
+				"10": "tt1303297",
+				"11": "tt1303298",
+				"12": "tt1303299",
+				"13": "tt1303300",
+				"14": "tt1352019",
+				"15": "tt1352018",
+				"16": "tt1356429",
+				"17": "tt1365150",
+				"18": "tt1371772",
+				"19": "tt1376482",
+				"20": "tt1381146",
+				"21": "tt1385071",
+				"22": "tt1390604",
+				"23": "tt1395362",
+				"24": "tt1400607",
+				"25": "tt1468303"
+			}
+		}
+	},
+	"request": {
+		"name": "Clannad.2007.S02.1080p.BluRay.Opus2.0.H.265-ChucksMux",
+		"imdbId": "tt1118804",
+		"files": [
+			{
+				"path": "Clannad.2007.S00E03.Episode.49.OVA2.Another.World.Kyou.Chapter.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1421.43
+			},
+			{
+				"path": "Clannad.2007.S02E23.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1420.84
+			},
+			{
+				"path": "Clannad.2007.S02E24.1080p.BluRay.Opus2.0.H.264-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1421.43
+			},
+			{
+				"path": "Clannad.2007.S02E01.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1454.71
+			},
+			{
+				"path": "Clannad.2007.S02E02.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.46
+			},
+			{
+				"path": "Clannad.2007.S02E03.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.46
+			},
+			{
+				"path": "Clannad.2007.S02E04.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.46
+			},
+			{
+				"path": "Clannad.2007.S02E05.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.46
+			},
+			{
+				"path": "Clannad.2007.S02E06.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1453.52
+			},
+			{
+				"path": "Clannad.2007.S02E07.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1452.92
+			},
+			{
+				"path": "Clannad.2007.S02E08.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.6
+			},
+			{
+				"path": "Clannad.2007.S02E09.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.46
+			},
+			{
+				"path": "Clannad.2007.S02E10.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1455.02
+			},
+			{
+				"path": "Clannad.2007.S02E11.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.46
+			},
+			{
+				"path": "Clannad.2007.S02E12.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.46
+			},
+			{
+				"path": "Clannad.2007.S02E13.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.46
+			},
+			{
+				"path": "Clannad.2007.S02E14.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.46
+			},
+			{
+				"path": "Clannad.2007.S02E15.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.67
+			},
+			{
+				"path": "Clannad.2007.S02E16.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1452.7
+			},
+			{
+				"path": "Clannad.2007.S02E17.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.96
+			},
+			{
+				"path": "Clannad.2007.S02E18.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1452.02
+			},
+			{
+				"path": "Clannad.2007.S02E19.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.46
+			},
+			{
+				"path": "Clannad.2007.S02E20.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.46
+			},
+			{
+				"path": "Clannad.2007.S02E21.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1451.73
+			},
+			{
+				"path": "Clannad.2007.S02E22.1080p.BluRay.Opus2.0.H.265-ChucksMux.mkv",
+				"folder": "",
+				"duration": 1453.4
+			}
+		],
+		"parts": true,
+		"shows": true
+	}
+}

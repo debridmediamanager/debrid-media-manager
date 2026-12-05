@@ -116,6 +116,7 @@ import splitShowGenericTitles from '@/test/fixtures/placement/split-show-generic
 import subtitledSpecials from '@/test/fixtures/placement/subtitled-specials.json';
 import tagWordsInTitles from '@/test/fixtures/placement/tag-words-in-titles.json';
 import tagsBeforeTitles from '@/test/fixtures/placement/tags-before-titles.json';
+import titleAfterCountLabel from '@/test/fixtures/placement/title-after-count-label.json';
 import titleChecks from '@/test/fixtures/placement/title-checks.json';
 import titleEpisodes from '@/test/fixtures/placement/title-episode-numbers.json';
 import titleNamesAnotherPart from '@/test/fixtures/placement/title-names-another-part.json';
@@ -4589,5 +4590,26 @@ describe("two files each titled, misspelled, as the other's episode (History's G
 		expect(at('S04E05 The Pheonix Lights')).toEqual([4, 5]);
 		expect(at('S04E17 The Search for Eldorado')).toEqual([4, 17]);
 		expect(at('S04E25 The Gardner Museum')).toEqual([4, 25]);
+	});
+});
+
+describe("a title after the file's count and a label (Clannad S02, rex on fun)", () => {
+	it('places the file on the special TMDB titles so, not on the one its number gives', async () => {
+		const { releases } = await place(
+			[titleAfterCountLabel.request as PlaceRequest],
+			Infinity,
+			recordedSources(titleAfterCountLabel.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', tmdbId: 24835 });
+		const at = (part: string) => {
+			const f = releases[0].files.find((f) => f.path.includes(part))!;
+			return [f.season, f.episode];
+		};
+		// ChucksMux's `S00E03.Episode.49.OVA2.Another.World.Kyou.Chapter` is TMDB's S0E5 "Another World:
+		// Kyou Chapter"; it sat on S0E3 "The Event from One Year Before" beside `S02E23`, which IMDb's
+		// numbers place there
+		expect(at('S00E03.Episode.49')).toEqual([0, 5]);
+		expect(at('S02E23')).toEqual([0, 3]);
+		expect(at('S02E01')).toEqual([2, 1]);
 	});
 });

@@ -2132,6 +2132,19 @@ async function byName(
 	// a special by the title before its subtitle too, within the specials alone
 	const inSeason = listed && titled(title, listed, season === 0 ? [0, 1, 2, 3] : undefined);
 	if (inSeason) return [season!, inSeason.episode];
+	// or the one title of three words or more its own ends with after a count or a label alone: ChucksMux's
+	// Clannad `S00E03.Episode.49.OVA2.Another.World.Kyou.Chapter` is S0E5 "Another World: Kyou Chapter",
+	// not S0E3 "The Event from One Year Before"
+	const ending = (listed ?? []).filter((row) => {
+		const name = words(row.name).join(' ');
+		const lead = title.whole.endsWith(` ${name}`) ? title.whole.slice(0, -name.length - 1) : '';
+		return (
+			name.split(' ').length >= 3 &&
+			lead !== '' &&
+			lead.split(' ').every((word) => /^(?:episode|ep|ova|oad|special|sp)?\d*$/.test(word))
+		);
+	});
+	if (ending.length === 1) return [season!, ending[0].episode];
 	// or spelled alike in it: Married... with Children's `S02E07 - Girls Just Wanna Have Fun (2)` is
 	// TMDB's S2E6 "Girls Just Want to Have Fun (2)", its part written out or not (`Girls.Just.Wanna.Have.
 	// Fun.Part.1` is S2E5 "…(1)", not S2E6 "…(2)" at its number)
