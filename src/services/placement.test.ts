@@ -93,6 +93,7 @@ import joinedByAndSpelled from '@/test/fixtures/placement/segments-joined-by-and
 import joinedByAnd from '@/test/fixtures/placement/segments-joined-by-and.json';
 import joinedByCommas from '@/test/fixtures/placement/segments-joined-by-commas.json';
 import serialPack from '@/test/fixtures/placement/serial-in-show-pack.json';
+import shortFilmsSent from '@/test/fixtures/placement/short-films-sent-for-features.json';
 import showNameFirst from '@/test/fixtures/placement/show-name-before-title.json';
 import showNamedTitles from '@/test/fixtures/placement/show-named-titles.json';
 import showsByTitle from '@/test/fixtures/placement/shows-named-by-title.json';
@@ -184,6 +185,7 @@ const recordedSources = (r: any): PlacementSources => ({
 	identifier: async (names) => answered(r, names),
 	searchTv: async (query) => r.searchTv?.[query] ?? null,
 	searchMovie: async (query, year) => r.searchMovie?.[`${query}|${year}`] ?? null,
+	movie: async (id) => r.movie?.[id] ?? null,
 	movieIds: async (id) => r.movieIds?.[id] ?? null,
 	movieTitles: async (id) => r.movieTitles?.[id] ?? null,
 	imdbSeries: async (id) => r.imdbSeries?.[id] ?? null,
@@ -2423,6 +2425,26 @@ describe('an episode named by its bare E number, sent with a film id', () => {
 			const placed = await ask(c);
 			if (c.expect.kind === null) expect(placed.kind).toBeNull();
 			expect(placed).toEqual(c.expect);
+		}
+	);
+});
+
+describe('a short film sent for videos that run more than twice as long', () => {
+	// fun's film library (2026-12-05): zurg sent the 10-minute Yuki's Revenge for Kill Bill: The
+	// Whole Bloody Affair (242 minutes), the 2-minute King John of 1899 for the 2015 one (152), a
+	// 3-minute A Silent Voice for the 2016 film (130) and a 27-minute Ninninger film for Ninja Scroll
+	// (92): each is named by its name instead, or left unnamed; shorts that run as long as TMDB
+	// lists them stay (see the fixtures README)
+	it.each(shortFilmsSent.cases.map((c) => [c.request.name, c] as const))(
+		'answers %s',
+		async (_, c) => {
+			const { releases } = await place(
+				[c.request as PlaceRequest],
+				Infinity,
+				recordedSources(shortFilmsSent.answers),
+				async (list) => list.map(() => null)
+			);
+			expect(releases[0]).toEqual(c.expect);
 		}
 	);
 });

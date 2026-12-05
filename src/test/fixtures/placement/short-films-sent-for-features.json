@@ -1,0 +1,417 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt39075285": null,
+			"tt6019206": null,
+			"tt4927078": null,
+			"tt0000247": null,
+			"tt8207132": null,
+			"tt5323662": null,
+			"tt0019422": null,
+			"tt1254207": null,
+			"tt0008133": null
+		},
+		"find": {
+			"tt39075285": {
+				"movie_results": [
+					{
+						"id": 1588237,
+						"title": "The Lost Chapter: Yuki's Revenge",
+						"original_title": "The Lost Chapter: Yuki's Revenge",
+						"release_date": "2025-12-05"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt6019206": {
+				"movie_results": [
+					{
+						"id": 414419,
+						"title": "Kill Bill: The Whole Bloody Affair",
+						"original_title": "Kill Bill: The Whole Bloody Affair",
+						"release_date": "2011-03-27"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt4927078": {
+				"movie_results": [
+					{
+						"id": 376700,
+						"title": "Shuriken Sentai Ninninger The Movie: The Dinosaur Lord's Splendid Ninja Scroll!",
+						"original_title": "手裏剣戦隊ニンニンジャー THE MOVIE 恐竜殿さまアッパレ忍法帖！",
+						"release_date": "2015-08-08"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0000247": {
+				"movie_results": [
+					{
+						"id": 195304,
+						"title": "King John",
+						"original_title": "King John",
+						"release_date": "1899-09-20"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt8207132": {
+				"movie_results": [
+					{
+						"id": 1171702,
+						"title": "A Silent Voice",
+						"original_title": "A Silent Voice",
+						"release_date": "2017-01-01"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt5323662": {
+				"movie_results": [
+					{
+						"id": 378064,
+						"title": "A Silent Voice: The Movie",
+						"original_title": "映画 聲の形",
+						"release_date": "2016-09-17"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0019422": {
+				"movie_results": [
+					{
+						"id": 53565,
+						"title": "Steamboat Willie",
+						"original_title": "Steamboat Willie",
+						"release_date": "1928-11-18"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt1254207": {
+				"movie_results": [
+					{
+						"id": 10378,
+						"title": "Big Buck Bunny",
+						"original_title": "Big Buck Bunny",
+						"release_date": "2008-04-10"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0008133": {
+				"movie_results": [
+					{
+						"id": 47653,
+						"title": "The Immigrant",
+						"original_title": "The Immigrant",
+						"release_date": "1917-06-17"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"movie": {
+			"1588237": {
+				"id": 1588237,
+				"runtime": 10
+			},
+			"376700": {
+				"id": 376700,
+				"runtime": 27
+			},
+			"195304": {
+				"id": 195304,
+				"runtime": 2
+			},
+			"1171702": {
+				"id": 1171702,
+				"runtime": 3
+			},
+			"53565": {
+				"id": 53565,
+				"runtime": 8
+			},
+			"10378": {
+				"id": 10378,
+				"runtime": 8
+			},
+			"47653": {
+				"id": 47653,
+				"runtime": 24
+			}
+		},
+		"searchMovie": {
+			"Kill Bill The Whole Bloody Affair|2011": {
+				"results": [
+					{
+						"id": 414419,
+						"title": "Kill Bill: The Whole Bloody Affair",
+						"original_title": "Kill Bill: The Whole Bloody Affair",
+						"release_date": "2011-03-27"
+					}
+				]
+			},
+			"King John|2015": {
+				"results": [
+					{
+						"id": 371359,
+						"title": "Stratford Festival: King John",
+						"original_title": "Stratford Festival: King John",
+						"release_date": "2015-04-09"
+					}
+				]
+			},
+			"A Silent Voice|2016": {
+				"results": [
+					{
+						"id": 378064,
+						"title": "A Silent Voice: The Movie",
+						"original_title": "映画 聲の形",
+						"release_date": "2016-09-17"
+					}
+				]
+			}
+		},
+		"movieIds": {
+			"414419": {
+				"imdb_id": "tt6019206"
+			},
+			"378064": {
+				"imdb_id": "tt5323662"
+			}
+		},
+		"searchTvdb": {
+			"King John|2015": []
+		}
+	},
+	"cases": [
+		{
+			"request": {
+				"name": "Kill.Bill.The.Whole.Bloody.Affair.2011.2160p.BluRay.HDR.ENG.LATINO.GERMAN.DTS.5.1.H265.A.I.UPSCALE-BEN.THE.MEN",
+				"hash": null,
+				"imdbId": "tt39075285",
+				"files": [
+					{
+						"path": "Kill.Bill.The.Whole.Bloody.Affair.2011.2160p.BluRay.HDR.ENG.LATINO.GERMAN.DTS.5.1.H265.A.I.UPSCALE-BEN.THE.MEN.mkv",
+						"folder": "",
+						"duration": 14520
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": "movie",
+				"imdbId": "tt6019206",
+				"tmdbId": 414419,
+				"files": [
+					{
+						"path": "Kill.Bill.The.Whole.Bloody.Affair.2011.2160p.BluRay.HDR.ENG.LATINO.GERMAN.DTS.5.1.H265.A.I.UPSCALE-BEN.THE.MEN.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "Ninja Scroll Movie 1080p Dual Audio BD Remux-TTGA",
+				"hash": null,
+				"imdbId": "tt4927078",
+				"files": [
+					{
+						"path": "Ninja.Scroll.Movie.1080p.Dual.Audio.BD.Remux-TTGA.mkv",
+						"folder": "",
+						"duration": 5497
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": null,
+				"imdbId": null,
+				"tmdbId": null,
+				"files": [
+					{
+						"path": "Ninja.Scroll.Movie.1080p.Dual.Audio.BD.Remux-TTGA.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "King.John.(2015).(720p).(WEBRip).(YTS)",
+				"hash": null,
+				"imdbId": "tt0000247",
+				"files": [
+					{
+						"path": "King.John.2015.720p.WEBRip.x264.AAC-[YTS.MX].mp4",
+						"folder": "",
+						"duration": 9129
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": null,
+				"imdbId": null,
+				"tmdbId": null,
+				"files": [
+					{
+						"path": "King.John.2015.720p.WEBRip.x264.AAC-[YTS.MX].mp4",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "A_Silent_Voice__2016__MULTi_1080p_10bits_BluRay_x265_AAC_5.1_v2_-Punisher694",
+				"hash": null,
+				"imdbId": "tt8207132",
+				"files": [
+					{
+						"path": "A Silent Voice (2016) MULTi 1080p 10bits BluRay x265 AAC 5.1 v2 -Punisher694.mkv",
+						"folder": "A Silent Voice (2016) MULTi 1080p 10bits BluRay x265 AAC 5.1 v2 -Punisher694.part001.rar",
+						"duration": 7804
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": "movie",
+				"imdbId": "tt5323662",
+				"tmdbId": 378064,
+				"files": [
+					{
+						"path": "A Silent Voice (2016) MULTi 1080p 10bits BluRay x265 AAC 5.1 v2 -Punisher694.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "steamboat-willie-1928-1080p-h-264-2.0ch-ac-3",
+				"hash": null,
+				"imdbId": "tt0019422",
+				"files": [
+					{
+						"path": "Steamboat Willie (1928) - 1080p h264 - 2.0ch AC3.mp4",
+						"folder": "",
+						"duration": 467
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": "movie",
+				"imdbId": "tt0019422",
+				"tmdbId": 53565,
+				"files": [
+					{
+						"path": "Steamboat Willie (1928) - 1080p h264 - 2.0ch AC3.mp4",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "Big Buck Bunny",
+				"hash": null,
+				"imdbId": "tt1254207",
+				"files": [
+					{
+						"path": "Big Buck Bunny.mp4",
+						"folder": "",
+						"duration": 635
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": "movie",
+				"imdbId": "tt1254207",
+				"tmdbId": 10378,
+				"files": [
+					{
+						"path": "Big Buck Bunny.mp4",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "The.Immigrant.1917.1080p.Bluray.AC3.x264-GCJM.mkv",
+				"hash": null,
+				"imdbId": "tt0008133",
+				"files": [
+					{
+						"path": "The.Immigrant.1917.1080p.Bluray.AC3.x264-GCJM.mkv",
+						"folder": "",
+						"duration": 1501
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": "movie",
+				"imdbId": "tt0008133",
+				"tmdbId": 47653,
+				"files": [
+					{
+						"path": "The.Immigrant.1917.1080p.Bluray.AC3.x264-GCJM.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		}
+	]
+}

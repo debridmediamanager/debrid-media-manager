@@ -207,6 +207,8 @@ export interface PlacementSources {
 	searchTv(query: string): Promise<any | null>;
 	/** TMDB's movie search for a title in a year (`search/movie`); absent or null where it cannot be asked. */
 	searchMovie?(query: string, year?: number): Promise<any | null>;
+	/** TMDB's details of a movie (`movie/{id}`), read for its `runtime`; absent or null where it cannot be asked. */
+	movie?(tmdbId: number): Promise<any | null>;
 	/** TMDB's external ids of a movie (`movie/{id}/external_ids`); absent or null where it cannot be asked. */
 	movieIds?(tmdbId: number): Promise<any | null>;
 	/** TMDB's other titles of a movie (`movie/{id}/alternative_titles`); absent or null where it cannot be asked. */
@@ -274,10 +276,13 @@ export async function placeReleases(
 	// One Pace is numbered by its own list alone: the id zurg holds for it (One Piece's) and its
 	// name would place its files on One Piece's episodes
 	const onePace = releases.map(isOnePace);
+	// a film the release's videos all outrun is no id at all: the release is named by its name
 	const titles: (Title | null | undefined)[] = await Promise.all(
-		releases.map((release, at) =>
-			release.imdbId && !onePace[at] ? resolve(release.imdbId, null, release, sources) : null
-		)
+		releases.map(async (release, at) => {
+			if (!release.imdbId || onePace[at]) return null;
+			const title = await resolve(release.imdbId, null, release, sources);
+			return (await outruns(release, title, sources)) ? null : title;
+		})
 	);
 	// a series IMDb numbers is the id sent, numbered there, never one its name reads as: the
 	// identifier reads `Digimon.Adventure.02.E03` as TMDB's Digimon: Digital Monsters, whose
@@ -338,6 +343,29 @@ export async function placeReleases(
 	};
 	await Promise.all(Array.from({ length: CONCURRENCY }, worker));
 	return { releases: out, complete: out.every((release) => !release.skipped) };
+}
+
+// The Academy's longest short film, in minutes
+const SHORT_FILM = 40;
+
+/**
+ * Whether every video of a release runs more than twice as long as the short film its id names:
+ * zurg sent tt39075285, the 10-minute The Lost Chapter: Yuki's Revenge, with the 242 minutes of
+ * `Kill.Bill.The.Whole.Bloody.Affair.2011`, the 2-minute King John of 1899 with `King.John.(2015)`'s
+ * 152, and the 3-minute A Silent Voice of 2017 with the 2016 film's 130; the six such in rex-fun's
+ * 4,550 films were all another film (2026-12-05). A video not probed, or a film TMDB lists no
+ * runtime of, rules out nothing; nor a feature, whose cuts may run long.
+ */
+async function outruns(
+	release: PlaceRequest,
+	title: Title | undefined,
+	sources: PlacementSources
+): Promise<boolean> {
+	if (title?.kind !== 'movie' || title.tmdbId === null || !sources.movie) return false;
+	const seconds = release.files.map((file) => file.duration ?? 0);
+	if (!seconds.length || seconds.some((s) => !(s > 0))) return false;
+	const minutes = Number((await sources.movie(title.tmdbId))?.runtime);
+	return minutes > 0 && minutes <= SHORT_FILM && seconds.every((s) => s > 2 * 60 * minutes);
 }
 
 /**
@@ -2731,6 +2759,10 @@ export const cachedSources: PlacementSources = {
 	searchMovie: (query, year) =>
 		getTmdbAuth()
 			? settle(() => getMetadataCache().searchTmdbTitles('movie', query, year))
+			: Promise.resolve(null),
+	movie: (tmdbId) =>
+		getTmdbAuth()
+			? settle(() => getMetadataCache().getTmdbMovieInfo(tmdbId))
 			: Promise.resolve(null),
 	movieIds: (tmdbId) =>
 		getTmdbAuth()
