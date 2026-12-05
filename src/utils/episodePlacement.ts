@@ -1842,12 +1842,8 @@ async function byName(
 	const { season, episode } = numbers;
 	const listed = season === null ? null : await show.episodes(season);
 	const at = listed?.find((row) => row.episode === episode);
-	if (at && agrees(title, at.name)) return [season!, episode];
-	// or the title after the release's tags in parentheses, where it names the episode at the file's
-	// number: `Star.Wars.The.Clone.Wars.-.S01E01.-.PGor.-.(BD-Rip.1080p…AC3-5.1).Ambush` is S1E1 "Ambush"
-	const after = /\(([^()]*)\)[\s._-]*([^()]+)$/.exec(file.replace(EXTENSION, ''));
-	const tail = after && !titleText(after[1]) ? titleText(after[2]) : null;
-	if (at && tail && agrees(tail, at.name)) return [season!, episode];
+	const agreed = Boolean(at && agrees(title, at.name));
+	if (agreed && title.whole === words(at!.name).join(' ')) return [season!, episode];
 	const run =
 		listed &&
 		(await bySegments(
@@ -1856,6 +1852,17 @@ async function byName(
 			file,
 			listed.map((row) => ({ ...row, season: season! }))
 		));
+	// the whole run its segments name, where the episode at its number is one of them: Doc McStuffins'
+	// `S04E03.First.Day.of.Med.School.&.Stuffy.Gets.His.Scrubs` is S4E2-E3, not S4E3 alone
+	if (agreed)
+		return Array.isArray(run) && run[1] <= episode && episode <= run[2]
+			? run
+			: [season!, episode];
+	// or the title after the release's tags in parentheses, where it names the episode at the file's
+	// number: `Star.Wars.The.Clone.Wars.-.S01E01.-.PGor.-.(BD-Rip.1080p…AC3-5.1).Ambush` is S1E1 "Ambush"
+	const after = /\(([^()]*)\)[\s._-]*([^()]+)$/.exec(file.replace(EXTENSION, ''));
+	const tail = after && !titleText(after[1]) ? titleText(after[2]) : null;
+	if (at && tail && agrees(tail, at.name)) return [season!, episode];
 	if (Array.isArray(run)) return run;
 	// a file of several episodes titled as TMDB titles each of them but for its part, when they are
 	// that many parts from the first, in a row and aired within a day: Hey Arnold's `S05E19-20_The

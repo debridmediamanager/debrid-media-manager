@@ -91931,7 +91931,7 @@
 						"path": "Hey Arnold! - S01E01 - Downtown as Fruits + Eugene's Bike.mkv",
 						"season": 1,
 						"episode": 1,
-						"episodeEnd": null,
+						"episodeEnd": 2,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30156
 					},
@@ -92091,7 +92091,7 @@
 						"path": "Hey Arnold! - S02E01 - Save The Tree + New Teacher.mkv",
 						"season": 2,
 						"episode": 1,
-						"episodeEnd": null,
+						"episodeEnd": 2,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30108
 					},
@@ -92243,7 +92243,7 @@
 						"path": "Hey Arnold! - S03E01 - Helga Blabs It All + Harold the Butcher.mkv",
 						"season": 3,
 						"episode": 1,
-						"episodeEnd": null,
+						"episodeEnd": 2,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30175
 					},
@@ -92403,7 +92403,7 @@
 						"path": "Hey Arnold! - S04E01 - Full Moon + Student Teacher.mkv",
 						"season": 4,
 						"episode": 1,
-						"episodeEnd": null,
+						"episodeEnd": 2,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30126
 					},
@@ -92539,7 +92539,7 @@
 						"path": "Hey Arnold! - S05E01 - Monkeyman! + Buses, Bikes and Subways.mkv",
 						"season": 5,
 						"episode": 1,
-						"episodeEnd": null,
+						"episodeEnd": 2,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30197
 					},
@@ -94866,7 +94866,7 @@
 						"path": "Jimmy Neutron - S01E02 - Normal Boy; Birth of a Salesman.mkv",
 						"season": 1,
 						"episode": 2,
-						"episodeEnd": null,
+						"episodeEnd": 3,
 						"how": "tmdb",
 						"tmdbEpisodeId": 149593
 					},
@@ -95026,7 +95026,7 @@
 						"path": "Jimmy Neutron - S02E02 - The Retroville 9; Grumpy Young Men.mkv",
 						"season": 2,
 						"episode": 2,
-						"episodeEnd": null,
+						"episodeEnd": 3,
 						"how": "tmdb",
 						"tmdbEpisodeId": 149625
 					},
@@ -95098,7 +95098,7 @@
 						"path": "Jimmy Neutron - S02E11 - MaternoTron Knows Best; Send in the Clones.mkv",
 						"season": 2,
 						"episode": 11,
-						"episodeEnd": null,
+						"episodeEnd": 12,
 						"how": "tmdb",
 						"tmdbEpisodeId": 149632
 					},
@@ -95314,7 +95314,7 @@
 						"path": "Jimmy Neutron - S03E19 - How to Sink a Sub; Lady Sings the News.mkv",
 						"season": 3,
 						"episode": 19,
-						"episodeEnd": null,
+						"episodeEnd": 20,
 						"how": "tmdb",
 						"tmdbEpisodeId": 149586
 					},
@@ -96288,7 +96288,7 @@
 						"path": "202a-b - Interview With a Platypus; Tip of the Day.mkv",
 						"season": 2,
 						"episode": 2,
-						"episodeEnd": null,
+						"episodeEnd": 3,
 						"how": "tmdb",
 						"tmdbEpisodeId": 115001
 					},
@@ -103968,7 +103968,7 @@
 						"path": "Beavis and Butt-head S08E01 Werewolves of Highland, Crying.mp4",
 						"season": 8,
 						"episode": 1,
-						"episodeEnd": null,
+						"episodeEnd": 2,
 						"how": "tmdb",
 						"tmdbEpisodeId": 510303
 					},
@@ -106718,7 +106718,7 @@
 						"path": "01. Pups and the Kitty-tastrophe + Pups Save A Train.HD.rus.eng.mkv",
 						"season": 1,
 						"episode": 1,
-						"episodeEnd": null,
+						"episodeEnd": 2,
 						"how": "tmdb",
 						"tmdbEpisodeId": 943007
 					},

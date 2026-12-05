@@ -15865,7 +15865,7 @@
 						"path": "Jimmy Neutron - S01E02 - Normal Boy; Birth of a Salesman.mkv",
 						"season": 1,
 						"episode": 2,
-						"episodeEnd": null,
+						"episodeEnd": 3,
 						"how": "tmdb",
 						"tmdbEpisodeId": 149593
 					},
@@ -16025,7 +16025,7 @@
 						"path": "Jimmy Neutron - S02E02 - The Retroville 9; Grumpy Young Men.mkv",
 						"season": 2,
 						"episode": 2,
-						"episodeEnd": null,
+						"episodeEnd": 3,
 						"how": "tmdb",
 						"tmdbEpisodeId": 149625
 					},
@@ -16097,7 +16097,7 @@
 						"path": "Jimmy Neutron - S02E11 - MaternoTron Knows Best; Send in the Clones.mkv",
 						"season": 2,
 						"episode": 11,
-						"episodeEnd": null,
+						"episodeEnd": 12,
 						"how": "tmdb",
 						"tmdbEpisodeId": 149632
 					},
@@ -16305,7 +16305,7 @@
 						"path": "Jimmy Neutron - S03E19 - How to Sink a Sub; Lady Sings the News.mkv",
 						"season": 3,
 						"episode": 19,
-						"episodeEnd": null,
+						"episodeEnd": 20,
 						"how": "tmdb",
 						"tmdbEpisodeId": 149586
 					},

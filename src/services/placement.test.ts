@@ -77,6 +77,7 @@ import segmentAbbreviations from '@/test/fixtures/placement/segment-abbreviation
 import segmentLetters from '@/test/fixtures/placement/segment-letters.json';
 import segmentMarks from '@/test/fixtures/placement/segment-marks-in-titles.json';
 import segmentOfEpisode from '@/test/fixtures/placement/segment-of-tmdb-episode.json';
+import segmentRunAtNumber from '@/test/fixtures/placement/segment-run-at-own-number.json';
 import segmentTitles from '@/test/fixtures/placement/segment-titles.json';
 import segmentsDaysApart from '@/test/fixtures/placement/segments-days-apart.json';
 import joinedByAndSpelled from '@/test/fixtures/placement/segments-joined-by-and-spelled.json';
@@ -986,6 +987,31 @@ describe('segment titles joined by "and" or "&" (production\'s placement misses,
 		expect(at('S03E03 - Deduces Wild, Rest in Pieces & U.N. Me')).toBe('S3E1-3');
 		// S1E87, S1E132 and S1E133 are no run: on S1E87-88 before, which `S01E35` holds
 		expect(at('S01E49 - Very Special Opening, A Christmas Plotz')).toBeNull();
+	});
+});
+
+describe("segment titles naming a run that holds the file's own number (production's placement misses, 2026-12-04)", () => {
+	it('places the file on the whole run, not the one episode at its number', async () => {
+		const [c] = segmentRunAtNumber.cases;
+		const { releases } = await place(
+			[c.request as PlaceRequest],
+			Infinity,
+			recordedSources(segmentRunAtNumber.answers)
+		);
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+			f.part ?? null,
+		]);
+		expect(at).toEqual(c.placed);
+		const of = (title: string) => at.find(([path]) => String(path).includes(title))![1];
+		// TMDB's S4E2 "First Day of Med School" and S4E3 "Stuffy Gets His Scrubs": on S4E3 alone before,
+		// the title agreeing with the episode at its number
+		expect(of('S04E03.First.Day.of.Med.School')).toBe('S4E2-3');
+		// S4E4 "Night Shift" and S4E5 "Check-Up Chilly"
+		expect(of('S04E04.Night.Shift')).toBe('S4E4-5');
 	});
 });
 

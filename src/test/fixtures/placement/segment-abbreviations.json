@@ -4999,7 +4999,7 @@
 						"path": "[M-KV2501] Mickey Mouse Works 1x01 (01) Train Tracks; How To Be A Waiter; William Tell Overture; Donald's Failed Fourth; Roller Coaster Painters [VHSRip].mkv",
 						"season": 1,
 						"episode": 1,
-						"episodeEnd": null,
+						"episodeEnd": 5,
 						"how": "tmdb",
 						"tmdbEpisodeId": 170811
 					},
@@ -5596,7 +5596,7 @@
 						"path": "Hey Arnold!_S01E01_Downtown as Fruits - Eugene's Bike.mkv",
 						"season": 1,
 						"episode": 1,
-						"episodeEnd": null,
+						"episodeEnd": 2,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30156
 					},
@@ -5852,7 +5852,7 @@
 						"path": "Hey Arnold!_S02E07_The Longest Monday - Eugene's Pet.mkv",
 						"season": 2,
 						"episode": 7,
-						"episodeEnd": null,
+						"episodeEnd": 8,
 						"how": "tmdb",
 						"tmdbEpisodeId": 30113
 					},

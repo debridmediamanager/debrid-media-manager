@@ -1,0 +1,2097 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt1710295": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt1710295": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 46262
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"46262": {
+				"id": 46262,
+				"name": "Doc McStuffins",
+				"original_name": "Doc McStuffins",
+				"external_ids": {
+					"imdb_id": "tt1710295",
+					"tvdb_id": 258111
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 52,
+						"air_date": "2012-03-23"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 72,
+						"air_date": "2013-09-06"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 56,
+						"air_date": "2015-07-02"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 48,
+						"air_date": "2016-07-29"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 14,
+						"air_date": "2018-10-26"
+					}
+				]
+			},
+			"229011": {
+				"id": 229011,
+				"name": "Doc McStuffins: The Doc and Bella Are In!",
+				"original_name": "Doc McStuffins: The Doc and Bella Are In!",
+				"external_ids": {
+					"imdb_id": "tt29169969",
+					"tvdb_id": 439223
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 10,
+						"air_date": "2023-09-06"
+					}
+				]
+			},
+			"113273": {
+				"id": 113273,
+				"name": "The Doc Files",
+				"original_name": "The Doc Files",
+				"external_ids": {
+					"imdb_id": "tt3074034",
+					"tvdb_id": 305472
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 10,
+						"air_date": "2013-07-22"
+					}
+				]
+			}
+		},
+		"season": {
+			"46262/1": {
+				"episodes": [
+					{
+						"id": 1056073,
+						"episode_number": 1,
+						"name": "Knight Time",
+						"air_date": "2012-03-23",
+						"runtime": 13
+					},
+					{
+						"id": 1056074,
+						"episode_number": 2,
+						"name": "A Bad Case of the Pricklethorns",
+						"air_date": "2012-03-23",
+						"runtime": 13
+					},
+					{
+						"id": 1056075,
+						"episode_number": 3,
+						"name": "Out of the Box",
+						"air_date": "2012-03-23",
+						"runtime": 13
+					},
+					{
+						"id": 1056076,
+						"episode_number": 4,
+						"name": "Run Down Race Car",
+						"air_date": "2012-03-23",
+						"runtime": 13
+					},
+					{
+						"id": 1056077,
+						"episode_number": 5,
+						"name": "Tea Party Tantrum",
+						"air_date": "2012-03-26",
+						"runtime": 13
+					},
+					{
+						"id": 1056078,
+						"episode_number": 6,
+						"name": "Blast Off!",
+						"air_date": "2012-03-26",
+						"runtime": 13
+					},
+					{
+						"id": 1056079,
+						"episode_number": 7,
+						"name": "Engine Nine, Feelin' Fine!",
+						"air_date": "2012-03-27",
+						"runtime": 13
+					},
+					{
+						"id": 1056080,
+						"episode_number": 8,
+						"name": "The Right Stuff",
+						"air_date": "2012-03-27",
+						"runtime": 13
+					},
+					{
+						"id": 1056081,
+						"episode_number": 9,
+						"name": "Gulpy, Gulpy Gators!",
+						"air_date": "2012-03-28",
+						"runtime": 13
+					},
+					{
+						"id": 1056082,
+						"episode_number": 10,
+						"name": "One Note Wonder",
+						"air_date": "2012-03-28",
+						"runtime": 13
+					},
+					{
+						"id": 1056083,
+						"episode_number": 11,
+						"name": "Arcade Escapade",
+						"air_date": "2012-03-29",
+						"runtime": 13
+					},
+					{
+						"id": 1056084,
+						"episode_number": 12,
+						"name": "Starry, Starry Night",
+						"air_date": "2012-03-29",
+						"runtime": 13
+					},
+					{
+						"id": 1056085,
+						"episode_number": 13,
+						"name": "Ben/Anna Split",
+						"air_date": "2012-03-30",
+						"runtime": 13
+					},
+					{
+						"id": 1056086,
+						"episode_number": 14,
+						"name": "That's Just Claw-ful",
+						"air_date": "2012-03-30",
+						"runtime": 13
+					},
+					{
+						"id": 1056087,
+						"episode_number": 15,
+						"name": "A Good Case of the Hiccups",
+						"air_date": "2012-04-02",
+						"runtime": 13
+					},
+					{
+						"id": 1056088,
+						"episode_number": 16,
+						"name": "Stuck Up",
+						"air_date": "2012-04-02",
+						"runtime": 13
+					},
+					{
+						"id": 1056089,
+						"episode_number": 17,
+						"name": "Rescue Ronda, Ready for Take-off",
+						"air_date": "2012-04-03",
+						"runtime": 13
+					},
+					{
+						"id": 1056090,
+						"episode_number": 18,
+						"name": "All Washed Up",
+						"air_date": "2012-04-03",
+						"runtime": 13
+					},
+					{
+						"id": 1056091,
+						"episode_number": 19,
+						"name": "The New Girl",
+						"air_date": "2012-04-04",
+						"runtime": 13
+					},
+					{
+						"id": 1056092,
+						"episode_number": 20,
+						"name": "Wrap it Up",
+						"air_date": "2012-04-04",
+						"runtime": 13
+					},
+					{
+						"id": 1056093,
+						"episode_number": 21,
+						"name": "Rest Your Rotors, Ronda!",
+						"air_date": "2012-04-05",
+						"runtime": 13
+					},
+					{
+						"id": 1056094,
+						"episode_number": 22,
+						"name": "Keep on Truckin'",
+						"air_date": "2012-04-05",
+						"runtime": 13
+					},
+					{
+						"id": 1056095,
+						"episode_number": 23,
+						"name": "Blame it on the Rain",
+						"air_date": "2012-04-06",
+						"runtime": 13
+					},
+					{
+						"id": 1056096,
+						"episode_number": 24,
+						"name": "Busted Boomer",
+						"air_date": "2012-04-06",
+						"runtime": 13
+					},
+					{
+						"id": 1056097,
+						"episode_number": 25,
+						"name": "Dark Knight",
+						"air_date": "2012-04-09",
+						"runtime": 13
+					},
+					{
+						"id": 1056098,
+						"episode_number": 26,
+						"name": "Hallie Gets an Earful",
+						"air_date": "2012-04-09",
+						"runtime": 13
+					},
+					{
+						"id": 1101693,
+						"episode_number": 27,
+						"name": "Break Dancer",
+						"air_date": "2012-04-11",
+						"runtime": 13
+					},
+					{
+						"id": 1101694,
+						"episode_number": 28,
+						"name": "Bubble Monkey",
+						"air_date": "2012-04-11",
+						"runtime": 13
+					},
+					{
+						"id": 1141618,
+						"episode_number": 29,
+						"name": "Out in the Wild",
+						"air_date": "2012-04-13",
+						"runtime": 13
+					},
+					{
+						"id": 1141619,
+						"episode_number": 30,
+						"name": "A Whale of a Time",
+						"air_date": "2012-04-13",
+						"runtime": 13
+					},
+					{
+						"id": 1141649,
+						"episode_number": 31,
+						"name": "The Rip Heard Round the World",
+						"air_date": "2012-04-20",
+						"runtime": 13
+					},
+					{
+						"id": 1141650,
+						"episode_number": 32,
+						"name": "Walkie-Talkie Time",
+						"air_date": "2012-04-20",
+						"runtime": 13
+					},
+					{
+						"id": 1101695,
+						"episode_number": 33,
+						"name": "Un-Bur-Able",
+						"air_date": "2012-05-03",
+						"runtime": 13
+					},
+					{
+						"id": 1101696,
+						"episode_number": 34,
+						"name": "Righty-on-Lefty",
+						"air_date": "2012-05-03",
+						"runtime": 13
+					},
+					{
+						"id": 1141653,
+						"episode_number": 35,
+						"name": "Hallie's Happy BIrthday",
+						"air_date": "2012-05-18",
+						"runtime": 13
+					},
+					{
+						"id": 1141654,
+						"episode_number": 36,
+						"name": "Shark-Style Toothache",
+						"air_date": "2012-05-18",
+						"runtime": 13
+					},
+					{
+						"id": 1141655,
+						"episode_number": 37,
+						"name": "Awesome Possums",
+						"air_date": "2012-06-01",
+						"runtime": 13
+					},
+					{
+						"id": 1141656,
+						"episode_number": 38,
+						"name": "The Bunny Blues",
+						"air_date": "2012-06-01",
+						"runtime": 13
+					},
+					{
+						"id": 1141657,
+						"episode_number": 39,
+						"name": "Get Set to Get Wet",
+						"air_date": "2012-06-22",
+						"runtime": 13
+					},
+					{
+						"id": 1141658,
+						"episode_number": 40,
+						"name": "Loud Louie",
+						"air_date": "2012-06-22",
+						"runtime": 13
+					},
+					{
+						"id": 1141659,
+						"episode_number": 41,
+						"name": "Caught Blue-Handed",
+						"air_date": "2012-07-20",
+						"runtime": 13
+					},
+					{
+						"id": 1141660,
+						"episode_number": 42,
+						"name": "To Squeak, or Not to Squeak",
+						"air_date": "2012-07-20",
+						"runtime": 13
+					},
+					{
+						"id": 1141661,
+						"episode_number": 43,
+						"name": "Doctoring the Doc",
+						"air_date": "2012-08-17",
+						"runtime": 13
+					},
+					{
+						"id": 1141662,
+						"episode_number": 44,
+						"name": "Hot Pursuit",
+						"air_date": "2012-08-17",
+						"runtime": 13
+					},
+					{
+						"id": 1141663,
+						"episode_number": 45,
+						"name": "Boo-Hoo to You!",
+						"air_date": "2012-10-05",
+						"runtime": 13
+					},
+					{
+						"id": 1141664,
+						"episode_number": 46,
+						"name": "It's Glow Time",
+						"air_date": "2012-10-05",
+						"runtime": 13
+					},
+					{
+						"id": 1141665,
+						"episode_number": 47,
+						"name": "Chilly Gets Chilly",
+						"air_date": "2012-12-07",
+						"runtime": 13
+					},
+					{
+						"id": 1141666,
+						"episode_number": 48,
+						"name": "Through the Reading Glasses",
+						"air_date": "2012-12-07",
+						"runtime": 13
+					},
+					{
+						"id": 1141667,
+						"episode_number": 49,
+						"name": "My Huggy Valentine",
+						"air_date": "2013-02-01",
+						"runtime": 13
+					},
+					{
+						"id": 1141668,
+						"episode_number": 50,
+						"name": "Dusty Bear",
+						"air_date": "2013-02-01",
+						"runtime": 13
+					},
+					{
+						"id": 1141669,
+						"episode_number": 51,
+						"name": "Bronto Boo-Boos",
+						"air_date": "2013-05-03",
+						"runtime": 13
+					},
+					{
+						"id": 1141670,
+						"episode_number": 52,
+						"name": "Brontosaurus Breath",
+						"air_date": "2013-05-03",
+						"runtime": 13
+					}
+				]
+			},
+			"46262/2": {
+				"episodes": [
+					{
+						"id": 908356,
+						"episode_number": 1,
+						"name": "Doc McStuffins Goes McMobile",
+						"air_date": "2013-09-06",
+						"runtime": 13
+					},
+					{
+						"id": 908357,
+						"episode_number": 2,
+						"name": "Chip Off the Ol' Box",
+						"air_date": "2013-09-06",
+						"runtime": 13
+					},
+					{
+						"id": 908358,
+						"episode_number": 3,
+						"name": "Awesome Guy's Awesome Arm",
+						"air_date": "2013-09-13",
+						"runtime": 13
+					},
+					{
+						"id": 908359,
+						"episode_number": 4,
+						"name": "Lamb in a Jam",
+						"air_date": "2013-09-13",
+						"runtime": 13
+					},
+					{
+						"id": 908360,
+						"episode_number": 5,
+						"name": "Diagnosis Not Even Close-Is",
+						"air_date": "2013-09-20",
+						"runtime": 13
+					},
+					{
+						"id": 908361,
+						"episode_number": 6,
+						"name": "Bronty's Twisted Tail",
+						"air_date": "2013-09-20",
+						"runtime": 13
+					},
+					{
+						"id": 908362,
+						"episode_number": 7,
+						"name": "Frida Fairy Flies Again",
+						"air_date": "2013-09-27",
+						"runtime": 13
+					},
+					{
+						"id": 908363,
+						"episode_number": 8,
+						"name": "A Tale of Two Dragons",
+						"air_date": "2013-09-27",
+						"runtime": 13
+					},
+					{
+						"id": 908364,
+						"episode_number": 9,
+						"name": "Think Pink",
+						"air_date": "2013-10-03",
+						"runtime": 13
+					},
+					{
+						"id": 908365,
+						"episode_number": 10,
+						"name": "You Foose, You Lose",
+						"air_date": "2013-10-03",
+						"runtime": 13
+					},
+					{
+						"id": 978544,
+						"episode_number": 11,
+						"name": "Leilani's Luau",
+						"air_date": "2013-10-17",
+						"runtime": 13
+					},
+					{
+						"id": 978545,
+						"episode_number": 12,
+						"name": "Karate Kangaroos",
+						"air_date": "2013-10-17",
+						"runtime": 13
+					},
+					{
+						"id": 978546,
+						"episode_number": 13,
+						"name": "Doc to the Rescue",
+						"air_date": "2013-10-24",
+						"runtime": 13
+					},
+					{
+						"id": 978547,
+						"episode_number": 14,
+						"name": "Don't Knock the Noggin",
+						"air_date": "2013-10-24",
+						"runtime": 13
+					},
+					{
+						"id": 978548,
+						"episode_number": 15,
+						"name": "Disco Dress Up Daisy",
+						"air_date": "2013-11-08",
+						"runtime": 13
+					},
+					{
+						"id": 978549,
+						"episode_number": 16,
+						"name": "The Glider Brothers",
+						"air_date": "2013-11-08",
+						"runtime": 13
+					},
+					{
+						"id": 978550,
+						"episode_number": 17,
+						"name": "Kirby and the King",
+						"air_date": "2013-11-15",
+						"runtime": 13
+					},
+					{
+						"id": 978551,
+						"episode_number": 18,
+						"name": "Bubble Monkey, Blow Your Nose!",
+						"air_date": "2013-11-15",
+						"runtime": 13
+					},
+					{
+						"id": 978552,
+						"episode_number": 19,
+						"name": "Professor Pancake",
+						"air_date": "2013-11-22",
+						"runtime": 13
+					},
+					{
+						"id": 978553,
+						"episode_number": 20,
+						"name": "You Crack Me Up",
+						"air_date": "2013-11-22",
+						"runtime": 13
+					},
+					{
+						"id": 978554,
+						"episode_number": 21,
+						"name": "A Very McStuffins Christmas",
+						"air_date": "2013-12-01",
+						"runtime": 26
+					},
+					{
+						"id": 978555,
+						"episode_number": 22,
+						"name": "The Doctor Will See You Now",
+						"air_date": "2013-12-12",
+						"runtime": 13
+					},
+					{
+						"id": 978556,
+						"episode_number": 23,
+						"name": "L'il Egghead Feels the Heat",
+						"air_date": "2013-12-12",
+						"runtime": 13
+					},
+					{
+						"id": 978557,
+						"episode_number": 24,
+						"name": "The Big Sleepover",
+						"air_date": "2014-01-10",
+						"runtime": 13
+					},
+					{
+						"id": 1141699,
+						"episode_number": 25,
+						"name": "No Sweetah Cheetah",
+						"air_date": "2014-01-10",
+						"runtime": 13
+					},
+					{
+						"id": 1141700,
+						"episode_number": 26,
+						"name": "Big Head Hallie",
+						"air_date": "2014-01-31",
+						"runtime": 13
+					},
+					{
+						"id": 978558,
+						"episode_number": 27,
+						"name": "Peaches Pie, Take a Bath!",
+						"air_date": "2014-01-31",
+						"runtime": 13
+					},
+					{
+						"id": 978559,
+						"episode_number": 28,
+						"name": "Celestial Celeste",
+						"air_date": "2014-02-14",
+						"runtime": 13
+					},
+					{
+						"id": 978560,
+						"episode_number": 29,
+						"name": "Run Doc Run!",
+						"air_date": "2014-02-14",
+						"runtime": 13
+					},
+					{
+						"id": 978561,
+						"episode_number": 30,
+						"name": "A Fairy Big Knot",
+						"air_date": "2014-04-04",
+						"runtime": 13
+					},
+					{
+						"id": 978562,
+						"episode_number": 31,
+						"name": "Rosie the Rescuer",
+						"air_date": "2014-04-04",
+						"runtime": 13
+					},
+					{
+						"id": 978563,
+						"episode_number": 32,
+						"name": "Crikey! It's Wildlife Will",
+						"air_date": "2014-04-08",
+						"runtime": 13
+					},
+					{
+						"id": 978564,
+						"episode_number": 33,
+						"name": "Rootin' Tootin' Southwest Sal",
+						"air_date": "2014-04-08",
+						"runtime": 13
+					},
+					{
+						"id": 978565,
+						"episode_number": 34,
+						"name": "Take Your Doc To Work Day",
+						"air_date": "2014-04-24",
+						"runtime": 13
+					},
+					{
+						"id": 978566,
+						"episode_number": 35,
+						"name": "Blazer's Bike",
+						"air_date": "2014-04-24",
+						"runtime": 13
+					},
+					{
+						"id": 1141701,
+						"episode_number": 36,
+						"name": "The Big Storm",
+						"air_date": "2014-05-16",
+						"runtime": 13
+					},
+					{
+						"id": 1141702,
+						"episode_number": 37,
+						"name": "Spritzy Mitzi",
+						"air_date": "2014-05-16",
+						"runtime": 13
+					},
+					{
+						"id": 993025,
+						"episode_number": 38,
+						"name": "Dad's Favorite Toy",
+						"air_date": "2014-06-13",
+						"runtime": 13
+					},
+					{
+						"id": 993026,
+						"episode_number": 39,
+						"name": "Chilly and the Dude",
+						"air_date": "2014-06-13",
+						"runtime": 13
+					},
+					{
+						"id": 993027,
+						"episode_number": 40,
+						"name": "Serpent Sam Makes a Splash",
+						"air_date": "2014-06-21",
+						"runtime": 13
+					},
+					{
+						"id": 1141704,
+						"episode_number": 41,
+						"name": "Sir Kirby and the Plucky Princess",
+						"air_date": "2014-06-21",
+						"runtime": 13
+					},
+					{
+						"id": 1141705,
+						"episode_number": 42,
+						"name": "The Wicked King and the Mean Queen",
+						"air_date": "2015-07-25",
+						"runtime": 13
+					},
+					{
+						"id": 1141706,
+						"episode_number": 43,
+						"name": "Take a Stroll!",
+						"air_date": "2014-07-25",
+						"runtime": 13
+					},
+					{
+						"id": 1141707,
+						"episode_number": 44,
+						"name": "Ooey Gablooey Springs a Leak",
+						"air_date": "2014-08-22",
+						"runtime": 13
+					},
+					{
+						"id": 1141708,
+						"episode_number": 45,
+						"name": "There's a King in Your Tummy!",
+						"air_date": "2014-08-22",
+						"runtime": 13
+					},
+					{
+						"id": 1141726,
+						"episode_number": 46,
+						"name": "Doc's Busy Day",
+						"air_date": "2014-09-26",
+						"runtime": 13
+					},
+					{
+						"id": 1141727,
+						"episode_number": 47,
+						"name": "Wrong Side of the Law",
+						"air_date": "2014-09-26",
+						"runtime": 13
+					},
+					{
+						"id": 1141728,
+						"episode_number": 48,
+						"name": "Mirror, Mirror on My Penguin",
+						"air_date": "2014-10-03",
+						"runtime": 13
+					},
+					{
+						"id": 1141729,
+						"episode_number": 49,
+						"name": "Hide and Eek!",
+						"air_date": "2014-10-03",
+						"runtime": 13
+					},
+					{
+						"id": 1084730,
+						"episode_number": 50,
+						"name": "McStuffins School of Medicine",
+						"air_date": "2014-10-13",
+						"runtime": 13
+					},
+					{
+						"id": 1141730,
+						"episode_number": 51,
+						"name": "The Super Amazing Ultra Hoppers",
+						"air_date": "2014-10-13",
+						"runtime": 13
+					},
+					{
+						"id": 1033407,
+						"episode_number": 52,
+						"name": "Let the Nightingale Sing",
+						"air_date": "2014-11-02",
+						"runtime": 26
+					},
+					{
+						"id": 1141731,
+						"episode_number": 53,
+						"name": "Hazel Has a Sleepover",
+						"air_date": "2014-11-07",
+						"runtime": 13
+					},
+					{
+						"id": 1141732,
+						"episode_number": 54,
+						"name": "My Breakfast with Bronty",
+						"air_date": "2014-11-07",
+						"runtime": 13
+					},
+					{
+						"id": 1033408,
+						"episode_number": 55,
+						"name": "Training Army Al",
+						"air_date": "2014-11-11",
+						"runtime": 13
+					},
+					{
+						"id": 1033409,
+						"episode_number": 56,
+						"name": "Sproingo Boingo Takes the Leap",
+						"air_date": "2014-11-11",
+						"runtime": 13
+					},
+					{
+						"id": 1141733,
+						"episode_number": 57,
+						"name": "Shell Shy",
+						"air_date": "2014-11-21",
+						"runtime": 13
+					},
+					{
+						"id": 1141735,
+						"episode_number": 58,
+						"name": "Commander No",
+						"air_date": "2014-11-21",
+						"runtime": 13
+					},
+					{
+						"id": 1141736,
+						"episode_number": 59,
+						"name": "The Flimsy Grumpy Bat",
+						"air_date": "2014-12-05",
+						"runtime": 13
+					},
+					{
+						"id": 1141737,
+						"episode_number": 60,
+						"name": "Rockstar Ruby and the Toys",
+						"air_date": "2014-12-05",
+						"runtime": 13
+					},
+					{
+						"id": 1141738,
+						"episode_number": 61,
+						"name": "A Day Without Cuddles!",
+						"air_date": "2015-02-13",
+						"runtime": 13
+					},
+					{
+						"id": 1141739,
+						"episode_number": 62,
+						"name": "Collide-O-Scope",
+						"air_date": "2015-02-13",
+						"runtime": 13
+					},
+					{
+						"id": 1047214,
+						"episode_number": 63,
+						"name": "Crash Course",
+						"air_date": "2015-03-13",
+						"runtime": 13
+					},
+					{
+						"id": 1047215,
+						"episode_number": 64,
+						"name": "Luna on the Moon-a",
+						"air_date": "2015-03-13",
+						"runtime": 13
+					},
+					{
+						"id": 1047216,
+						"episode_number": 65,
+						"name": "Fully in Focus",
+						"air_date": "2015-03-13",
+						"runtime": 13
+					},
+					{
+						"id": 1047217,
+						"episode_number": 66,
+						"name": "Picky Nikki",
+						"air_date": "2015-03-13",
+						"runtime": 13
+					},
+					{
+						"id": 1047218,
+						"episode_number": 67,
+						"name": "Getting to the Heart of Things",
+						"air_date": "2015-03-13",
+						"runtime": 13
+					},
+					{
+						"id": 1047219,
+						"episode_number": 68,
+						"name": "Toy in the Sun",
+						"air_date": "2015-03-13",
+						"runtime": 13
+					},
+					{
+						"id": 2551999,
+						"episode_number": 69,
+						"name": "Three Goats A' Cuddlin'",
+						"air_date": "2015-08-14",
+						"runtime": 13
+					},
+					{
+						"id": 2552000,
+						"episode_number": 70,
+						"name": "Swimmer's Belly",
+						"air_date": "2015-08-14",
+						"runtime": 13
+					},
+					{
+						"id": 2552001,
+						"episode_number": 71,
+						"name": "Fetchin' Findo",
+						"air_date": "2015-09-12",
+						"runtime": 13
+					},
+					{
+						"id": 2552002,
+						"episode_number": 72,
+						"name": "Twin Tweaks",
+						"air_date": "2015-09-12",
+						"runtime": 13
+					}
+				]
+			},
+			"46262/3": {
+				"episodes": [
+					{
+						"id": 1097759,
+						"episode_number": 1,
+						"name": "Slip 'N Slide",
+						"air_date": "2015-07-02",
+						"runtime": 13
+					},
+					{
+						"id": 1097760,
+						"episode_number": 2,
+						"name": "A Big Pain in Teddy's Tummy",
+						"air_date": "2015-07-09",
+						"runtime": 13
+					},
+					{
+						"id": 1097761,
+						"episode_number": 3,
+						"name": "Boxed In",
+						"air_date": "2015-07-16",
+						"runtime": 13
+					},
+					{
+						"id": 1097762,
+						"episode_number": 4,
+						"name": "Itty Bitty Bess Takes Flight",
+						"air_date": "2015-07-23",
+						"runtime": 13
+					},
+					{
+						"id": 1097763,
+						"episode_number": 5,
+						"name": "Top Lamb",
+						"air_date": "2015-07-29",
+						"runtime": 13
+					},
+					{
+						"id": 1097764,
+						"episode_number": 6,
+						"name": "Molly Molly Mouthful",
+						"air_date": "2015-07-30",
+						"runtime": 13
+					},
+					{
+						"id": 1097765,
+						"episode_number": 7,
+						"name": "Filling Chilly",
+						"air_date": "2015-08-04",
+						"runtime": 13
+					},
+					{
+						"id": 1097766,
+						"episode_number": 8,
+						"name": "Doc's Dream Team",
+						"air_date": "2015-08-06",
+						"runtime": 13
+					},
+					{
+						"id": 1097735,
+						"episode_number": 9,
+						"name": "A Dragon's Best Friend",
+						"air_date": "2015-08-14",
+						"runtime": 26
+					},
+					{
+						"id": 1097736,
+						"episode_number": 10,
+						"name": "Take Your Pet to the Vet",
+						"air_date": "2015-08-14",
+						"runtime": 13
+					},
+					{
+						"id": 1097737,
+						"episode_number": 11,
+						"name": "Master and Commander",
+						"air_date": "2015-08-14",
+						"runtime": 13
+					},
+					{
+						"id": 1097738,
+						"episode_number": 12,
+						"name": "Stuffy and Squibbles",
+						"air_date": "2015-08-21",
+						"runtime": 13
+					},
+					{
+						"id": 1097767,
+						"episode_number": 13,
+						"name": "Queen of Thrones",
+						"air_date": "2015-08-21",
+						"runtime": 13
+					},
+					{
+						"id": 1097768,
+						"episode_number": 14,
+						"name": "Huggable Hallie",
+						"air_date": "2015-08-28",
+						"runtime": 13
+					},
+					{
+						"id": 1097769,
+						"episode_number": 15,
+						"name": "Pop-Up Paulo",
+						"air_date": "2015-08-28",
+						"runtime": 13
+					},
+					{
+						"id": 1097770,
+						"episode_number": 16,
+						"name": "Nurse's Office",
+						"air_date": "2015-09-18",
+						"runtime": 13
+					},
+					{
+						"id": 1097771,
+						"episode_number": 17,
+						"name": "A Case of the Glitters",
+						"air_date": "2015-09-18",
+						"runtime": 13
+					},
+					{
+						"id": 1456612,
+						"episode_number": 18,
+						"name": "Doc McStuffins Goes to Washington",
+						"air_date": "2015-10-05",
+						"runtime": 13
+					},
+					{
+						"id": 1456613,
+						"episode_number": 19,
+						"name": "Winded Winnie",
+						"air_date": "2015-10-05",
+						"runtime": 13
+					},
+					{
+						"id": 1456614,
+						"episode_number": 20,
+						"name": "Hallie Halloween",
+						"air_date": "2015-09-12",
+						"runtime": 13
+					},
+					{
+						"id": 1454520,
+						"episode_number": 21,
+						"name": "Don't Fence Me In",
+						"air_date": "2015-10-09",
+						"runtime": 13
+					},
+					{
+						"id": 1454521,
+						"episode_number": 22,
+						"name": "Dmitri the Dazzling!",
+						"air_date": "2015-11-02",
+						"runtime": 13
+					},
+					{
+						"id": 1456618,
+						"episode_number": 23,
+						"name": "Smitten With a Kitten",
+						"air_date": "2015-11-02",
+						"runtime": 13
+					},
+					{
+						"id": 1456619,
+						"episode_number": 24,
+						"name": "The Search for Squibbles",
+						"air_date": "2015-11-02",
+						"runtime": 13
+					},
+					{
+						"id": 1456620,
+						"episode_number": 25,
+						"name": "Factory Fabulous",
+						"air_date": "2015-11-02",
+						"runtime": 13
+					},
+					{
+						"id": 1456621,
+						"episode_number": 26,
+						"name": "Lambie Gets the Linties",
+						"air_date": "2015-11-06",
+						"runtime": 13
+					},
+					{
+						"id": 1641026,
+						"episode_number": 27,
+						"name": "Moo-Moo's Tutu Boo Boo",
+						"air_date": "2015-11-06",
+						"runtime": 13
+					},
+					{
+						"id": 1456622,
+						"episode_number": 28,
+						"name": "The New Nurse",
+						"air_date": "2015-11-13",
+						"runtime": 13
+					},
+					{
+						"id": 1456623,
+						"episode_number": 29,
+						"name": "Chilly's Loose Button",
+						"air_date": "2015-11-13",
+						"runtime": 13
+					},
+					{
+						"id": 1456624,
+						"episode_number": 30,
+						"name": "Say It Again, Sadie",
+						"air_date": "2015-11-20",
+						"runtime": 13
+					},
+					{
+						"id": 1456625,
+						"episode_number": 31,
+						"name": "Mind Over Matter",
+						"air_date": "2015-11-20",
+						"runtime": 13
+					},
+					{
+						"id": 1456626,
+						"episode_number": 32,
+						"name": "Snowy Gablooey",
+						"air_date": "2015-12-04",
+						"runtime": 13
+					},
+					{
+						"id": 1456627,
+						"episode_number": 33,
+						"name": "Goooooal!",
+						"air_date": "2015-12-04",
+						"runtime": 13
+					},
+					{
+						"id": 1456628,
+						"episode_number": 34,
+						"name": "Space Buddies Forever!",
+						"air_date": "2015-12-11",
+						"runtime": 13
+					},
+					{
+						"id": 1376018,
+						"episode_number": 35,
+						"name": "Liv Long and Pawsper",
+						"air_date": "2015-12-11",
+						"runtime": 13
+					},
+					{
+						"id": 1457763,
+						"episode_number": 36,
+						"name": "Kirby's Derby",
+						"air_date": "2016-01-02",
+						"runtime": 13
+					},
+					{
+						"id": 1457764,
+						"episode_number": 37,
+						"name": "Ticklish Truck",
+						"air_date": "2016-01-02",
+						"runtime": 13
+					},
+					{
+						"id": 1376019,
+						"episode_number": 38,
+						"name": "Blast Off to the Unknown!",
+						"air_date": "2016-01-09",
+						"runtime": 13
+					},
+					{
+						"id": 1376020,
+						"episode_number": 39,
+						"name": "Bust a Move",
+						"air_date": "2016-01-09",
+						"runtime": 13
+					},
+					{
+						"id": 1375585,
+						"episode_number": 40,
+						"name": "Baby McStuffins",
+						"air_date": "2016-03-04",
+						"runtime": 13
+					},
+					{
+						"id": 1375584,
+						"episode_number": 41,
+						"name": "Selfless Snowman",
+						"air_date": "2016-03-04",
+						"runtime": 13
+					},
+					{
+						"id": 1641029,
+						"episode_number": 42,
+						"name": "St. Patrick's Day Dilemma",
+						"air_date": "2016-03-09",
+						"runtime": 13
+					},
+					{
+						"id": 1641031,
+						"episode_number": 43,
+						"name": "A Giant Save",
+						"air_date": "2016-03-09",
+						"runtime": 13
+					},
+					{
+						"id": 1641033,
+						"episode_number": 44,
+						"name": "Runaway Love",
+						"air_date": "2016-03-11",
+						"runtime": 13
+					},
+					{
+						"id": 1641034,
+						"episode_number": 45,
+						"name": "Tour De McStuffins",
+						"air_date": "2016-03-11",
+						"runtime": 13
+					},
+					{
+						"id": 1641035,
+						"episode_number": 46,
+						"name": "Hooty's Duty",
+						"air_date": "2016-03-19",
+						"runtime": 13
+					},
+					{
+						"id": 1641036,
+						"episode_number": 47,
+						"name": "A Cure For a King",
+						"air_date": "2016-03-19",
+						"runtime": 13
+					},
+					{
+						"id": 1641037,
+						"episode_number": 48,
+						"name": "Bringing Home Baby",
+						"air_date": "2016-03-25",
+						"runtime": 26
+					},
+					{
+						"id": 1641038,
+						"episode_number": 49,
+						"name": "Baby Names",
+						"air_date": "2016-04-01",
+						"runtime": 13
+					},
+					{
+						"id": 1641039,
+						"episode_number": 50,
+						"name": "Night Night, Lala",
+						"air_date": "2016-04-01",
+						"runtime": 13
+					},
+					{
+						"id": 1641040,
+						"episode_number": 51,
+						"name": "The Lady in the Lake",
+						"air_date": "2016-04-04",
+						"runtime": 13
+					},
+					{
+						"id": 1641041,
+						"episode_number": 52,
+						"name": "Black Belt Kangaroos",
+						"air_date": "2016-04-04",
+						"runtime": 13
+					},
+					{
+						"id": 1641042,
+						"episode_number": 53,
+						"name": "Joni the Pony",
+						"air_date": "2016-04-18",
+						"runtime": 13
+					},
+					{
+						"id": 1641043,
+						"episode_number": 54,
+						"name": "Sleepless in Stuffyland",
+						"air_date": "2016-04-18",
+						"runtime": 13
+					},
+					{
+						"id": 1641044,
+						"episode_number": 55,
+						"name": "The Scrapiest Dragon",
+						"air_date": "2016-04-25",
+						"runtime": 13
+					},
+					{
+						"id": 1641045,
+						"episode_number": 56,
+						"name": "Going for Broke",
+						"air_date": "2016-04-25",
+						"runtime": 13
+					}
+				]
+			},
+			"46262/4": {
+				"episodes": [
+					{
+						"id": 1376022,
+						"episode_number": 1,
+						"name": "Welcome to McStuffinsville",
+						"air_date": "2016-07-29",
+						"runtime": 46
+					},
+					{
+						"id": 1376023,
+						"episode_number": 2,
+						"name": "First Day of Med School",
+						"air_date": "2016-08-05",
+						"runtime": 13
+					},
+					{
+						"id": 1376024,
+						"episode_number": 3,
+						"name": "Stuffy Gets His Scrubs",
+						"air_date": "2016-08-05",
+						"runtime": 13
+					},
+					{
+						"id": 1376025,
+						"episode_number": 4,
+						"name": "Night Shift",
+						"air_date": "2016-08-12",
+						"runtime": 13
+					},
+					{
+						"id": 5347447,
+						"episode_number": 5,
+						"name": "Check-Up Chilly",
+						"air_date": "2016-08-12",
+						"runtime": 13
+					},
+					{
+						"id": 1456630,
+						"episode_number": 6,
+						"name": "Project Nursery Makeover",
+						"air_date": "2016-08-19",
+						"runtime": 13
+					},
+					{
+						"id": 5347446,
+						"episode_number": 7,
+						"name": "Stuffy's Ambulance Ride",
+						"air_date": "2016-08-19",
+						"runtime": 13
+					},
+					{
+						"id": 1456632,
+						"episode_number": 8,
+						"name": "Made to Be a Nurse",
+						"air_date": "2016-08-26",
+						"runtime": 13
+					},
+					{
+						"id": 5347445,
+						"episode_number": 9,
+						"name": "Rescue at the Ranch",
+						"air_date": "2016-08-26",
+						"runtime": 13
+					},
+					{
+						"id": 1456634,
+						"episode_number": 10,
+						"name": "CeCe's First Bath",
+						"air_date": "2016-09-16",
+						"runtime": 13
+					},
+					{
+						"id": 1456635,
+						"episode_number": 11,
+						"name": "The Most Impatient Patient",
+						"air_date": "2016-09-16",
+						"runtime": 13
+					},
+					{
+						"id": 1456636,
+						"episode_number": 12,
+						"name": "Chilly's Snow Globe Shakeup",
+						"air_date": "2016-09-23",
+						"runtime": 13
+					},
+					{
+						"id": 1456637,
+						"episode_number": 13,
+						"name": "Hoarse Hallie",
+						"air_date": "2016-09-23",
+						"runtime": 13
+					},
+					{
+						"id": 1456638,
+						"episode_number": 14,
+						"name": "A Lesson in Diagnosis",
+						"air_date": "2016-09-30",
+						"runtime": 13
+					},
+					{
+						"id": 1456639,
+						"episode_number": 15,
+						"name": "Karaoke Katie's Opening Night",
+						"air_date": "2016-09-30",
+						"runtime": 13
+					},
+					{
+						"id": 1456640,
+						"episode_number": 16,
+						"name": "Nikki's Night in the E.R.",
+						"air_date": "2016-10-07",
+						"runtime": 13
+					},
+					{
+						"id": 1456641,
+						"episode_number": 17,
+						"name": "Royal Buddies",
+						"air_date": "2016-10-07",
+						"runtime": 13
+					},
+					{
+						"id": 1456642,
+						"episode_number": 18,
+						"name": "Bouncy House Boo Boos",
+						"air_date": "2016-11-05",
+						"runtime": 13
+					},
+					{
+						"id": 1456643,
+						"episode_number": 19,
+						"name": "The Best Therapy Pet Yet",
+						"air_date": "2016-11-05",
+						"runtime": 13
+					},
+					{
+						"id": 1456644,
+						"episode_number": 20,
+						"name": "The Mayor's Speech",
+						"air_date": "2016-11-12",
+						"runtime": 13
+					},
+					{
+						"id": 1456645,
+						"episode_number": 21,
+						"name": "The Lake Monster",
+						"air_date": "2016-11-12",
+						"runtime": 13
+					},
+					{
+						"id": 1456646,
+						"episode_number": 22,
+						"name": "Chuck Learns to Look!",
+						"air_date": "2016-11-19",
+						"runtime": 13
+					},
+					{
+						"id": 1456647,
+						"episode_number": 23,
+						"name": "Birthday Party Emergency",
+						"air_date": "2016-11-19",
+						"runtime": 13
+					},
+					{
+						"id": 1456648,
+						"episode_number": 24,
+						"name": "Camille Gets Over the Hump",
+						"air_date": "2017-01-14",
+						"runtime": 13
+					},
+					{
+						"id": 1456649,
+						"episode_number": 25,
+						"name": "Willow's Wonky Whiskers",
+						"air_date": "2017-01-14",
+						"runtime": 13
+					},
+					{
+						"id": 1456650,
+						"episode_number": 26,
+						"name": "Into the Hundred Acre Wood",
+						"air_date": "2017-01-18",
+						"runtime": 26
+					},
+					{
+						"id": 1639180,
+						"episode_number": 27,
+						"name": "Mole Money, Mole Problems",
+						"air_date": "2017-02-04",
+						"runtime": 13
+					},
+					{
+						"id": 1639181,
+						"episode_number": 28,
+						"name": "Yip, Yip, Boom",
+						"air_date": "2017-02-04",
+						"runtime": 13
+					},
+					{
+						"id": 1639182,
+						"episode_number": 29,
+						"name": "Get-Well Gus Gets Well",
+						"air_date": "2017-04-07",
+						"runtime": 13
+					},
+					{
+						"id": 1639183,
+						"episode_number": 30,
+						"name": "Triceratops Trouble",
+						"air_date": "2017-04-07",
+						"runtime": 13
+					},
+					{
+						"id": 1639184,
+						"episode_number": 31,
+						"name": "Hannah the Brave",
+						"air_date": "2017-06-04",
+						"runtime": 13
+					},
+					{
+						"id": 1639185,
+						"episode_number": 32,
+						"name": "Waddly's Huggy Overload",
+						"air_date": "2017-06-04",
+						"runtime": 13
+					},
+					{
+						"id": 1639186,
+						"episode_number": 33,
+						"name": "Lambie Stuffy Switcharoo",
+						"air_date": "2017-06-17",
+						"runtime": 13
+					},
+					{
+						"id": 1639187,
+						"episode_number": 34,
+						"name": "The Sleepwalking King",
+						"air_date": "2017-06-17",
+						"runtime": 13
+					},
+					{
+						"id": 1639188,
+						"episode_number": 35,
+						"name": "Count Clarence's Daytime Adventure",
+						"air_date": "2017-07-01",
+						"runtime": 13
+					},
+					{
+						"id": 1639189,
+						"episode_number": 36,
+						"name": "Dixie Gets Glued",
+						"air_date": "2017-07-01",
+						"runtime": 13
+					},
+					{
+						"id": 1639190,
+						"episode_number": 37,
+						"name": "Lambie and the McStuffins Babies",
+						"air_date": "2017-07-15",
+						"runtime": 26
+					},
+					{
+						"id": 1639191,
+						"episode_number": 38,
+						"name": "The Emergency Plan",
+						"air_date": "2017-08-05",
+						"runtime": 13
+					},
+					{
+						"id": 1639192,
+						"episode_number": 39,
+						"name": "What a Quack",
+						"air_date": "2017-08-05",
+						"runtime": 13
+					},
+					{
+						"id": 1641049,
+						"episode_number": 40,
+						"name": "First Responders to the Rescue",
+						"air_date": "2017-09-23",
+						"runtime": 51
+					},
+					{
+						"id": 1641051,
+						"episode_number": 41,
+						"name": "Mermaid in the Midfield",
+						"air_date": "2017-10-21",
+						"runtime": 13
+					},
+					{
+						"id": 1641052,
+						"episode_number": 42,
+						"name": "Whole Lotta Hula",
+						"air_date": "2017-10-21",
+						"runtime": 13
+					},
+					{
+						"id": 1641053,
+						"episode_number": 43,
+						"name": "Daisy Makes the Call",
+						"air_date": "2017-11-04",
+						"runtime": 13
+					},
+					{
+						"id": 1641054,
+						"episode_number": 44,
+						"name": "Visiting Hours",
+						"air_date": "2017-11-04",
+						"runtime": 13
+					},
+					{
+						"id": 1641060,
+						"episode_number": 45,
+						"name": "On a Roll!",
+						"air_date": "2018-03-02",
+						"runtime": 13
+					},
+					{
+						"id": 1641061,
+						"episode_number": 46,
+						"name": "Home Is Where the Fruit Is",
+						"air_date": "2018-03-02",
+						"runtime": 13
+					},
+					{
+						"id": 1641057,
+						"episode_number": 47,
+						"name": "Stuffy's Wild Pet",
+						"air_date": "2018-01-12",
+						"runtime": 13
+					},
+					{
+						"id": 1641059,
+						"episode_number": 48,
+						"name": "On Call Ball",
+						"air_date": "2018-01-12",
+						"runtime": 13
+					}
+				]
+			},
+			"46262/5": {
+				"episodes": [
+					{
+						"id": 1641067,
+						"episode_number": 1,
+						"name": "The Pet Rescue Team",
+						"air_date": "2018-10-26",
+						"runtime": 24
+					},
+					{
+						"id": 1641069,
+						"episode_number": 2,
+						"name": "A Pet for Everyone",
+						"air_date": "2018-11-23",
+						"runtime": 24
+					},
+					{
+						"id": 1641072,
+						"episode_number": 3,
+						"name": "The Doc McStuffins Christmas Special",
+						"air_date": "2018-12-02",
+						"runtime": 24
+					},
+					{
+						"id": 2408807,
+						"episode_number": 4,
+						"name": "Toys in Space",
+						"air_date": "2019-01-04",
+						"runtime": 24
+					},
+					{
+						"id": 2048007,
+						"episode_number": 5,
+						"name": "Adventures in Baby Land",
+						"air_date": "2019-03-01",
+						"runtime": 24
+					},
+					{
+						"id": 1942139,
+						"episode_number": 6,
+						"name": "Stuffy's Safari",
+						"air_date": "2019-06-22",
+						"runtime": 24
+					},
+					{
+						"id": 2048008,
+						"episode_number": 7,
+						"name": "Jungle Jumble",
+						"air_date": "2019-11-03",
+						"runtime": 24
+					},
+					{
+						"id": 2048011,
+						"episode_number": 8,
+						"name": "Arctic Exposure",
+						"air_date": "2019-11-30",
+						"runtime": 24
+					},
+					{
+						"id": 2048012,
+						"episode_number": 9,
+						"name": "Jumbo Mumbo",
+						"air_date": "2020-01-04",
+						"runtime": 24
+					},
+					{
+						"id": 2048013,
+						"episode_number": 10,
+						"name": "The Hallie Trap",
+						"air_date": "2020-01-25",
+						"runtime": 24
+					},
+					{
+						"id": 2048014,
+						"episode_number": 11,
+						"name": "Lost & Found",
+						"air_date": "2020-02-08",
+						"runtime": 24
+					},
+					{
+						"id": 2699189,
+						"episode_number": 12,
+						"name": "Bedazzled!",
+						"air_date": "2020-02-22",
+						"runtime": 48
+					},
+					{
+						"id": 2699191,
+						"episode_number": 13,
+						"name": "The Great McStuffins Meltdown",
+						"air_date": "2020-03-07",
+						"runtime": 48
+					},
+					{
+						"id": 2699192,
+						"episode_number": 14,
+						"name": "It's a Hard Doc Life",
+						"air_date": "2020-04-18",
+						"runtime": 24
+					}
+				]
+			}
+		},
+		"searchTv": {
+			"Doc McStuffins": {
+				"results": [
+					{
+						"id": 46262,
+						"name": "Doc McStuffins",
+						"original_name": "Doc McStuffins",
+						"first_air_date": "2012-03-23"
+					},
+					{
+						"id": 229011,
+						"name": "Doc McStuffins: The Doc and Bella Are In!",
+						"original_name": "Doc McStuffins: The Doc and Bella Are In!",
+						"first_air_date": "2023-09-06"
+					},
+					{
+						"id": 113273,
+						"name": "The Doc Files",
+						"original_name": "The Doc Files",
+						"first_air_date": "2013-07-22"
+					}
+				]
+			}
+		}
+	},
+	"cases": [
+		{
+			"request": {
+				"name": "Doc.McStuffins.S04.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh {imdb-tt1710295}",
+				"hash": null,
+				"imdbId": "tt1710295",
+				"files": [
+					{
+						"path": "Doc.McStuffins.S04E01.Welcome.to.McStuffinsville.Part.1.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E02.Welcome.to.McStuffinsville.Part.2.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E03.First.Day.of.Med.School.&.Stuffy.Gets.His.Scrubs.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E04.Night.Shift.&.Check-Up.Chilly.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E05.Project.Nursery.Makeover.&.Stuffy's.Ambulance.Ride.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E06.Made.to.Be.a.Nurse.&.Rescue.at.the.Ranch.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E07.CeCe's.First.Bath.&.The.Most.Impatient.Patient.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E08.Chilly's.Snow.Globe.Shakeup.&.Hoarse.Hallie.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E09.A.Lesson.in.Diagnosis.&.Karaoke.Katie's.Opening.Night.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E10.Nikki's.Night.in.the.E.R.&.Royal.Buddies.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E11.Bouncy.House.Boo-Boos.&.The.Best.Therapy.Pet.Yet.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E12.The.Mayor's.Speech.&.The.Lake.Monster.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E13.Chuck.Learns.to.Look.&.Birthday.Party.Emergency.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E14.Camille.Gets.Over.the.Hump.&.Willow's.Wonky.Whiskers.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E15.Into.the.Hundred.Acre.Wood.1080p.DSNP.WEB.DL.English.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E16.Mole.Money.Mole.Problems.&.Yip.Yip.Boom.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E17.Get-Well.Gus.Gets.Well.&.Triceratops.Trouble.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E18.Hannah.the.Brave.&.Waddly's.Huggy.Overload.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E19.Lambie.Stuffy.Switcheroo.&.The.Sleepwalking.King.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E20.Count.Clarence's.Daytime.Adventure.&.Dixie.Gets.Glued.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E21.Lambie.and.the.McStuffins.Babies.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E22.The.Emergency.Plan.&.What.a.Quack.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E23.Stuffy's.Wild.Pet.&.On.Call.Ball.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E24.Daisy.Makes.the.Call.&.Visiting.Hours.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E25.Mermaid.in.the.Midfield.&.Whole.Lotta.Hula.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E26.On.a.Roll.&.Home.is.Where.the.Fruit.Is.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E27.First.Responders.to.the.Rescue.Part.1.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Doc.McStuffins.S04E28.First.Responders.to.the.Rescue.Part.2.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				[
+					"Doc.McStuffins.S04E01.Welcome.to.McStuffinsville.Part.1.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E1",
+					1
+				],
+				[
+					"Doc.McStuffins.S04E02.Welcome.to.McStuffinsville.Part.2.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E1",
+					2
+				],
+				[
+					"Doc.McStuffins.S04E03.First.Day.of.Med.School.&.Stuffy.Gets.His.Scrubs.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E2-3",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E04.Night.Shift.&.Check-Up.Chilly.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E4-5",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E05.Project.Nursery.Makeover.&.Stuffy's.Ambulance.Ride.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E6-7",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E06.Made.to.Be.a.Nurse.&.Rescue.at.the.Ranch.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E8-9",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E07.CeCe's.First.Bath.&.The.Most.Impatient.Patient.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E10-11",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E08.Chilly's.Snow.Globe.Shakeup.&.Hoarse.Hallie.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E12-13",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E09.A.Lesson.in.Diagnosis.&.Karaoke.Katie's.Opening.Night.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E14-15",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E10.Nikki's.Night.in.the.E.R.&.Royal.Buddies.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E16-17",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E11.Bouncy.House.Boo-Boos.&.The.Best.Therapy.Pet.Yet.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E18-19",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E12.The.Mayor's.Speech.&.The.Lake.Monster.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E20-21",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E13.Chuck.Learns.to.Look.&.Birthday.Party.Emergency.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E22-23",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E14.Camille.Gets.Over.the.Hump.&.Willow's.Wonky.Whiskers.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E24-25",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E15.Into.the.Hundred.Acre.Wood.1080p.DSNP.WEB.DL.English.DDP5.1.H.264-L1avZh.mkv",
+					"S4E26",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E16.Mole.Money.Mole.Problems.&.Yip.Yip.Boom.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E27-28",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E17.Get-Well.Gus.Gets.Well.&.Triceratops.Trouble.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E29-30",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E18.Hannah.the.Brave.&.Waddly's.Huggy.Overload.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E31-32",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E19.Lambie.Stuffy.Switcheroo.&.The.Sleepwalking.King.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					null,
+					null
+				],
+				[
+					"Doc.McStuffins.S04E20.Count.Clarence's.Daytime.Adventure.&.Dixie.Gets.Glued.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E35-36",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E21.Lambie.and.the.McStuffins.Babies.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E37",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E22.The.Emergency.Plan.&.What.a.Quack.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E38-39",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E23.Stuffy's.Wild.Pet.&.On.Call.Ball.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E47-48",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E24.Daisy.Makes.the.Call.&.Visiting.Hours.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E43-44",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E25.Mermaid.in.the.Midfield.&.Whole.Lotta.Hula.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E41-42",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E26.On.a.Roll.&.Home.is.Where.the.Fruit.Is.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E45-46",
+					null
+				],
+				[
+					"Doc.McStuffins.S04E27.First.Responders.to.the.Rescue.Part.1.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E40",
+					1
+				],
+				[
+					"Doc.McStuffins.S04E28.First.Responders.to.the.Rescue.Part.2.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh.mkv",
+					"S4E40",
+					2
+				]
+			]
+		}
+	],
+	"source": "One of production's recorded placement misses as DMM's file list for the release's hash holds it on 2026-12-04 (the release's name, its videos, no hash, its IMDb id, `parts` and `shows`): `Doc.McStuffins.S04.1080p.DSNP.WEB.DL.HebDub.DDP5.1.H.264-L1avZh {imdb-tt1710295}` (28 videos); TMDB's find for its IMDb id, the show and the seasons placement read, and the search for its name and the shows found, from TMDB's own API on 2026-12-05, cut to the fields placement reads. `placed` is each file's TMDB season and episodes and its part"
+}
