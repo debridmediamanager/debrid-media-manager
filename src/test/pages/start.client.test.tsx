@@ -118,7 +118,7 @@ describe('StartPage', () => {
 		// For DMM itself, "Create account" means sponsoring, on gatekeeper.
 		expect(
 			screen.getByRole('link', { name: 'Become a sponsor on gatekeeper' })
-		).toHaveAttribute('href', 'https://gatekeeper.debridmediamanager.com');
+		).toHaveAttribute('href', 'https://gatekeeper.debridmediamanager.com/?ref=dmm/start');
 		expect(
 			screen.getByRole('link', { name: 'Create an account with RealDebrid' })
 		).toBeInTheDocument();

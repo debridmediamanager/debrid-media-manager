@@ -7,13 +7,12 @@ import {
 	type LeaderboardEntry,
 	type SendAttempt,
 } from '@/utils/contentRequestsApi';
+import { sponsorUrl } from '@/utils/gatekeeper';
 import { timeAgo } from '@/utils/timeAgo';
 import { Gift, Heart, Loader2, Trophy } from 'lucide-react';
 import Link from 'next/link';
 import { FormEvent, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-
-const GATEKEEPER_URL = 'https://gatekeeper.debridmediamanager.com';
 
 /**
  * A fulfiller's own sends, the thanks they got, and progress toward sponsor
@@ -156,7 +155,7 @@ export function FulfillerPanel({ rdKey, tbKey }: { rdKey: string | null; tbKey: 
 						{stats.linked ? 'Link again' : 'To collect, paste your DMM API key'}. No
 						sponsorship needed: sign in at{' '}
 						<a
-							href={GATEKEEPER_URL}
+							href={sponsorUrl('requests')}
 							target="_blank"
 							rel="noreferrer"
 							className="text-pink-300 underline hover:text-pink-200"

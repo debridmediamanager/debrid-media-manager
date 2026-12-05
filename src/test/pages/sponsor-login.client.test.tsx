@@ -83,6 +83,9 @@ describe('SponsorLoginPage', () => {
 		render(<SponsorLoginPage />);
 		expect(
 			screen.getByRole('link', { name: 'Get a key by sponsoring on gatekeeper' })
-		).toHaveAttribute('href', 'https://gatekeeper.debridmediamanager.com');
+		).toHaveAttribute(
+			'href',
+			'https://gatekeeper.debridmediamanager.com/?ref=dmm/sponsor-login'
+		);
 	});
 });

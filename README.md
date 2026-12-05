@@ -9,7 +9,7 @@
   <a href="https://notes.debridmediamanager.com/dmm/">Docs</a> ·
   <a href="https://discord.com/invite/7u4YjMThXP">Discord</a> ·
   <a href="https://www.reddit.com/r/debridmediamanager/">Reddit</a> ·
-  <a href="https://gatekeeper.debridmediamanager.com/">Sponsor</a>
+  <a href="https://gatekeeper.debridmediamanager.com/?ref=dmm/readme">Sponsor</a>
 </p>
 
 ## What is this?
@@ -67,7 +67,7 @@ Share your whole collection or selected items. Browse other public lists in
 
 ### Sponsor features
 
-DMM is free and stays free. Sponsorship through [gatekeeper](https://gatekeeper.debridmediamanager.com/) pays for
+DMM is free and stays free. Sponsorship through [gatekeeper](https://gatekeeper.debridmediamanager.com/?ref=dmm/readme) pays for
 hosting and unlocks:
 
 - A wanted list for zurg, Seerr and Kodi, and one-click Easynews handoff.
@@ -193,4 +193,4 @@ This project is licensed under the [AGPL-3.0](LICENSE).
 
 ---
 
-**More from DMM:** [Debrid Media Manager](https://debridmediamanager.com/) · [zurg](https://zurg.debridmediamanager.com/) · [rex](https://rex.debridmediamanager.com/) · [Docs](https://notes.debridmediamanager.com/) · [Sponsor](https://gatekeeper.debridmediamanager.com/) · [Discord](https://discord.com/invite/7u4YjMThXP) · [Reddit](https://www.reddit.com/r/debridmediamanager/)
+**More from DMM:** [Debrid Media Manager](https://debridmediamanager.com/) · [zurg](https://zurg.debridmediamanager.com/) · [rex](https://rex.debridmediamanager.com/) · [Docs](https://notes.debridmediamanager.com/) · [Sponsor](https://gatekeeper.debridmediamanager.com/?ref=dmm/readme) · [Discord](https://discord.com/invite/7u4YjMThXP) · [Reddit](https://www.reddit.com/r/debridmediamanager/)

@@ -51,7 +51,7 @@ describe('/wanted', () => {
 		// where a key comes from, not only where it goes.
 		expect(screen.getByRole('link', { name: 'Sponsor on gatekeeper' })).toHaveAttribute(
 			'href',
-			'https://gatekeeper.debridmediamanager.com'
+			'https://gatekeeper.debridmediamanager.com/?ref=dmm/wanted'
 		);
 		expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
 		expect(global.fetch).not.toHaveBeenCalled();

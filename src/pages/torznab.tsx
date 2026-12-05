@@ -139,7 +139,7 @@ function SetupGuide({
 				<div className="rounded bg-gray-900/60 px-3 py-1">
 					<Field label="URL" value={indexerUrl} hint="this DMM instance" />
 					<Field label="API Path" value={API_PATH} hint="appended to the URL above" />
-					<ApiKeyField apiKey={apiKey} />
+					<ApiKeyField apiKey={apiKey} sponsorRef="torznab" />
 				</div>
 				{/* A visitor has no key yet: the strip above already says where one comes from */}
 				{apiKey || needsKeySource ? (
@@ -147,7 +147,7 @@ function SetupGuide({
 						<KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-yellow-400" />
 						<span>
 							The same 64-character DMM API key works for the Usenet indexer too.{' '}
-							{needsKeySource ? <GetKeySteps /> : null}
+							{needsKeySource ? <GetKeySteps sponsorRef="torznab" /> : null}
 						</span>
 					</div>
 				) : null}
@@ -363,7 +363,7 @@ export default function TorznabSetupPage() {
 					</p>
 				</header>
 
-				{isSponsor ? null : <SponsorStrip />}
+				{isSponsor ? null : <SponsorStrip sponsorRef="torznab" />}
 				<SetupGuide
 					indexerUrl={indexerUrl}
 					apiKey={apiKey}

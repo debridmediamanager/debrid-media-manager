@@ -128,7 +128,7 @@ and `getMetadataBundle` in `src/services/metadata/index.ts`.
 ## DMM's provider
 
 `https://debridmediamanager.com`, for sponsors: send the 64-character DMM API key from
-[gatekeeper](https://gatekeeper.debridmediamanager.com) as `x-api-key`. It stops
+[gatekeeper](https://gatekeeper.debridmediamanager.com/?ref=dmm/docs) as `x-api-key`. It stops
 working the moment the sponsorship lapses (401 `Sponsorship is no longer active`).
 
 - **Limit:** 300 calls a minute per sponsorship, `/api/metadata/<id>` and `/search` together,

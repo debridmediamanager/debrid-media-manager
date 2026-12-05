@@ -1,6 +1,6 @@
 import { RATE_LIMIT_CONFIGS } from '@/services/rateLimit/configs';
 import { SAB_DAILY } from '@/services/sabnzbdProxy';
-import { GATEKEEPER_URL } from '@/utils/gatekeeper';
+import { sponsorUrl } from '@/utils/gatekeeper';
 
 // The OpenAPI 3.1 document /api-docs renders and /api/openapi.json serves: every
 // DMM endpoint meant for another program to call. The routes the site calls for
@@ -86,7 +86,7 @@ export const openApiDocument = {
 		description: [
 			'Endpoints your own apps and tools can call. This document is at [/api/openapi.json](/api/openapi.json) for code generators and API clients.',
 			'',
-			`Operations tagged **Sponsors** take the 64-character DMM API key you get by connecting your GitHub account on [gatekeeper](${GATEKEEPER_URL}). The key stops working the moment the sponsorship lapses (401 \`Sponsorship is no longer active\`).`,
+			`Operations tagged **Sponsors** take the 64-character DMM API key you get by connecting your GitHub account on [gatekeeper](${sponsorUrl('api-docs')}). The key stops working the moment the sponsorship lapses (401 \`Sponsorship is no longer active\`).`,
 			'',
 			'Limits count per address unless an operation says per key, and a refused call answers 429 with `Retry-After`. Errors answer `{"error": "..."}` except on the Torznab, Newznab and SABnzbd routes, which answer in their own protocol.',
 		].join('\n'),
@@ -96,7 +96,7 @@ export const openApiDocument = {
 	tags: [
 		{
 			name: 'Sponsors',
-			description: `Need an active sponsorship's DMM API key from [gatekeeper](${GATEKEEPER_URL}).`,
+			description: `Need an active sponsorship's DMM API key from [gatekeeper](${sponsorUrl('api-docs')}).`,
 		},
 		{
 			name: 'Metadata',
@@ -1832,7 +1832,7 @@ export const openApiDocument = {
 				type: 'apiKey',
 				in: 'header',
 				name: 'x-api-key',
-				description: `Your 64-character DMM API key from [gatekeeper](${GATEKEEPER_URL})`,
+				description: `Your 64-character DMM API key from [gatekeeper](${sponsorUrl('api-docs')})`,
 			},
 			apikeyQuery: {
 				type: 'apiKey',

@@ -100,7 +100,7 @@ for (const { name, path, indexerUrl } of [
 			cy.contains('a', 'gatekeeper').should(
 				'have.attr',
 				'href',
-				'https://gatekeeper.debridmediamanager.com'
+				`https://gatekeeper.debridmediamanager.com/?ref=dmm${path}`
 			);
 		});
 	});

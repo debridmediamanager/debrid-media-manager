@@ -101,7 +101,7 @@ describe('Newznab setup page, for a sponsor', () => {
 		).toBeTruthy();
 		expect(within(field('API Key')).getByRole('link', { name: 'Get it' })).toHaveAttribute(
 			'href',
-			'https://gatekeeper.debridmediamanager.com'
+			'https://gatekeeper.debridmediamanager.com/?ref=dmm/newznab'
 		);
 		expect(screen.queryByLabelText('Copy API Key')).toBeNull();
 		expect(screen.queryByLabelText('Reveal API key')).toBeNull();
@@ -149,7 +149,7 @@ describe('Newznab setup page, for a sponsor', () => {
 
 		expect(screen.getByRole('link', { name: 'gatekeeper' })).toHaveAttribute(
 			'href',
-			'https://gatekeeper.debridmediamanager.com'
+			'https://gatekeeper.debridmediamanager.com/?ref=dmm/newznab'
 		);
 	});
 
@@ -332,7 +332,7 @@ describe('Newznab setup page, for everyone else', () => {
 		).toBeTruthy();
 		expect(within(field('API Key')).getByRole('link', { name: 'Get it' })).toHaveAttribute(
 			'href',
-			'https://gatekeeper.debridmediamanager.com'
+			'https://gatekeeper.debridmediamanager.com/?ref=dmm/newznab'
 		);
 		expect(screen.queryByLabelText('Reveal API key')).toBeNull();
 		expect(screen.getByTestId('sponsor-strip')).toHaveTextContent(
@@ -353,7 +353,7 @@ describe('Newznab setup page, for everyone else', () => {
 		// instruction twice on one page.
 		expect(screen.getAllByRole('link', { name: 'gatekeeper' })).toHaveLength(1);
 		expect(screen.getByRole('link', { name: 'gatekeeper' }).getAttribute('href')).toBe(
-			'https://gatekeeper.debridmediamanager.com'
+			'https://gatekeeper.debridmediamanager.com/?ref=dmm/newznab'
 		);
 		for (const link of screen.getAllByRole('link')) {
 			expect(link.getAttribute('href')).not.toMatch(
@@ -372,7 +372,9 @@ describe('Newznab setup page, for everyone else', () => {
 			'/settings'
 		);
 		for (const link of screen.getAllByRole('link', { name: 'gatekeeper' })) {
-			expect(link.getAttribute('href')).toBe('https://gatekeeper.debridmediamanager.com');
+			expect(link.getAttribute('href')).toBe(
+				'https://gatekeeper.debridmediamanager.com/?ref=dmm/newznab'
+			);
 		}
 	});
 });

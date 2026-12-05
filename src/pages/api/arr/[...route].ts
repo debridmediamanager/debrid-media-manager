@@ -9,7 +9,7 @@ import {
 	wantedSeasons,
 } from '@/services/arr';
 import { MAX_WANTED_ITEMS } from '@/services/database/wantedItems';
-import { NEWZNAB_AUTH_MESSAGES, resolveNewznabSponsor } from '@/services/newznab/auth';
+import { newznabAuthMessage, resolveNewznabSponsor } from '@/services/newznab/auth';
 import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
 import type { NextApiRequest, NextApiResponse } from 'next';
@@ -44,7 +44,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	}
 	const auth = await resolveNewznabSponsor(req);
 	if ('errorCode' in auth) {
-		return res.status(401).json({ message: NEWZNAB_AUTH_MESSAGES[auth.errorCode] });
+		return res.status(401).json({ message: newznabAuthMessage(auth.errorCode, 'arr') });
 	}
 	const { shortId } = auth.sponsor;
 	if (!(await checkRateLimitFor(`arr:${shortId}`, RATE_LIMIT_CONFIGS.arr, res))) {

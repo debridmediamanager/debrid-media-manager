@@ -7,7 +7,7 @@ import {
 	SupportLine,
 } from '@/components/IndexerSetup';
 import { useSponsor } from '@/hooks/useSponsor';
-import { GATEKEEPER_URL } from '@/utils/gatekeeper';
+import { sponsorUrl } from '@/utils/gatekeeper';
 import { ALLDEBRID_APIKEYS_URL } from '@/utils/referrals';
 import { toasterPosition } from '@/utils/toastOptions';
 import { ArrowRight, Download, KeyRound, Loader2, ShieldCheck } from 'lucide-react';
@@ -281,7 +281,7 @@ function SetupGuide({
 							<>
 								Get it by connecting your GitHub account on{' '}
 								<a
-									href={GATEKEEPER_URL}
+									href={sponsorUrl('emby')}
 									target="_blank"
 									rel="noopener noreferrer"
 									className="underline decoration-dotted"
@@ -309,7 +309,7 @@ function SetupGuide({
 						any log. Swap the file name for the plugin you want.
 					</p>
 					<div className="mt-2 rounded bg-gray-900/60 px-1">
-						<ApiKeyField apiKey={apiKey} />
+						<ApiKeyField apiKey={apiKey} sponsorRef="emby" />
 					</div>
 					<div className="mt-2 flex flex-col gap-2">
 						<Command
@@ -527,7 +527,7 @@ export default function EmbySetupPage() {
 					</Link>
 				</header>
 
-				{isSponsor ? null : <SponsorStrip />}
+				{isSponsor ? null : <SponsorStrip sponsorRef="emby" />}
 				<SetupGuide
 					origin={origin}
 					apiKey={apiKey}

@@ -5,7 +5,7 @@ import { sponsorHeaders, useSponsor } from '@/hooks/useSponsor';
 import type { WantedItemResponse } from '@/pages/api/wanted';
 import type { WantedImportResponse } from '@/pages/api/wanted/import';
 import type { WantedListResponse } from '@/pages/api/wanted/lists';
-import { GATEKEEPER_URL } from '@/utils/gatekeeper';
+import { sponsorUrl } from '@/utils/gatekeeper';
 import { shortDate, timeAgo } from '@/utils/timeAgo';
 import { toasterPosition } from '@/utils/toastOptions';
 import { progressLabel } from '@/utils/wantedProgress';
@@ -345,7 +345,7 @@ export default function WantedPage() {
 					<div className="rounded border-2 border-rose-700 bg-rose-900/20 p-3 text-sm text-rose-100">
 						The wanted list is for sponsors.{' '}
 						<a
-							href={GATEKEEPER_URL}
+							href={sponsorUrl('wanted')}
 							target="_blank"
 							rel="noopener noreferrer"
 							className="underline"

@@ -52,7 +52,7 @@ describe('SponsorPanel', () => {
 		expect(screen.getByPlaceholderText('64-character DMM API key')).toBeInTheDocument();
 		expect(screen.getByRole('link', { name: 'gatekeeper' })).toHaveAttribute(
 			'href',
-			'https://gatekeeper.debridmediamanager.com'
+			'https://gatekeeper.debridmediamanager.com/?ref=dmm/settings'
 		);
 	});
 

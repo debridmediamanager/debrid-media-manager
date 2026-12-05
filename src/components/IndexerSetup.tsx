@@ -1,5 +1,5 @@
 import { Logo } from '@/components/Logo';
-import { GATEKEEPER_URL } from '@/utils/gatekeeper';
+import { sponsorUrl } from '@/utils/gatekeeper';
 import { ArrowLeft, Check, Copy, ExternalLink, Eye, EyeOff, Handshake } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -94,7 +94,14 @@ export function maskApiKey(apiKey: string): string {
  * whole key without ever putting it on screen — so revealing it is a choice
  * rather than the price of using the page.
  */
-export function ApiKeyField({ apiKey }: { apiKey: string | null }) {
+export function ApiKeyField({
+	apiKey,
+	sponsorRef,
+}: {
+	apiKey: string | null;
+	/** The page, for `sponsorUrl`: which setup page sent a visitor to gatekeeper. */
+	sponsorRef: string;
+}) {
 	const [revealed, setRevealed] = useState(false);
 
 	// A browser that linked its sponsorship before this page could store the key,
@@ -109,7 +116,7 @@ export function ApiKeyField({ apiKey }: { apiKey: string | null }) {
 				hint="from gatekeeper, not a zurg or Prowlarr key"
 				extra={
 					<a
-						href={GATEKEEPER_URL}
+						href={sponsorUrl(sponsorRef)}
 						target="_blank"
 						rel="noopener noreferrer"
 						className="inline-flex shrink-0 items-center gap-1 rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
@@ -155,13 +162,13 @@ export function Card({ title, children }: { title: string; children: ReactNode }
  * Where a DMM API key comes from, step by step. gatekeeper signs everyone in
  * with GitHub first, Patreon sponsors included, which is the step people miss.
  */
-export function GetKeySteps() {
+export function GetKeySteps({ sponsorRef }: { sponsorRef: string }) {
 	return (
 		<>
 			Get it on{' '}
 			<a
 				className="text-blue-300 underline hover:text-blue-200"
-				href={GATEKEEPER_URL}
+				href={sponsorUrl(sponsorRef)}
 				target="_blank"
 				rel="noopener noreferrer"
 			>
@@ -181,7 +188,7 @@ export function GetKeySteps() {
  * The one line a visitor without a key needs: where the key comes from. Shared
  * by every setup page that asks for a DMM API key.
  */
-export function SponsorStrip() {
+export function SponsorStrip({ sponsorRef }: { sponsorRef: string }) {
 	return (
 		<p
 			data-testid="sponsor-strip"
@@ -189,8 +196,9 @@ export function SponsorStrip() {
 		>
 			<Handshake className="mt-0.5 h-4 w-4 shrink-0 text-pink-400" />
 			<span>
-				Needs a DMM API key, which comes with a sponsorship. <GetKeySteps /> Already
-				sponsoring on another machine? Same key.
+				Needs a DMM API key, which comes with a sponsorship.{' '}
+				<GetKeySteps sponsorRef={sponsorRef} /> Already sponsoring on another machine? Same
+				key.
 			</span>
 		</p>
 	);

@@ -1,5 +1,5 @@
 import { sponsorHeaders, useSponsor } from '@/hooks/useSponsor';
-import { GATEKEEPER_URL } from '@/utils/gatekeeper';
+import { sponsorUrl } from '@/utils/gatekeeper';
 import {
 	SPONSOR_MAX_OTHER_STREAMS_LIMIT,
 	otherStreamsLimitChoices,
@@ -381,7 +381,7 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 							Sponsors can raise this to {SPONSOR_MAX_OTHER_STREAMS_LIMIT}. Get your
 							DMM API key on{' '}
 							<a
-								href={GATEKEEPER_URL}
+								href={sponsorUrl(`cast-${service}`)}
 								target="_blank"
 								rel="noopener noreferrer"
 								className="text-blue-300 underline hover:text-blue-200"

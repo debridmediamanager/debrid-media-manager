@@ -1,5 +1,5 @@
 import { useSponsor } from '@/hooks/useSponsor';
-import { GATEKEEPER_URL } from '@/utils/gatekeeper';
+import { sponsorUrl } from '@/utils/gatekeeper';
 import { enableGuestMode } from '@/utils/guestMode';
 import { getSafeRedirectPath } from '@/utils/router';
 import Head from 'next/head';
@@ -72,7 +72,7 @@ export default function SponsorLoginPage() {
 							{busy ? 'Checking...' : 'Save API Key'}
 						</button>
 						<a
-							href={GATEKEEPER_URL}
+							href={sponsorUrl('sponsor-login')}
 							target="_blank"
 							rel="noopener noreferrer"
 							className="rounded bg-green-700 px-4 py-2 text-center text-white hover:bg-green-800"

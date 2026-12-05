@@ -9,7 +9,7 @@
 
 import type { SponsorLookup } from '@/services/database';
 import { repository as db } from '@/services/repository';
-import { GATEKEEPER_URL } from '@/utils/gatekeeper';
+import { sponsorUrl } from '@/utils/gatekeeper';
 import type { NextApiRequest } from 'next';
 
 /**
@@ -22,11 +22,22 @@ import type { NextApiRequest } from 'next';
 export const NEWZNAB_BAD_CREDENTIALS = 100;
 export const NEWZNAB_LAPSED_SPONSORSHIP = 101;
 
-export const NEWZNAB_AUTH_MESSAGES: Record<100 | 101, string> = {
-	// Prowlarr and the *arrs log the description, so each says where the fix is.
-	100: `Incorrect user credentials. Your DMM API key is on ${GATEKEEPER_URL}`,
-	101: `Your sponsorship is no longer active. Renew it on ${GATEKEEPER_URL}`,
-};
+/**
+ * The `<error description>` (or JSON message) for a credential code.
+ *
+ * Prowlarr and the *arrs log the description, so each says where the fix is.
+ * The gatekeeper link carries `?ref=dmm/<endpoint>-<code>`, so a sponsorship
+ * bought from it says which endpoint's error sent the buyer.
+ */
+export function newznabAuthMessage(
+	code: 100 | 101,
+	endpoint: 'torznab' | 'newznab' | 'arr'
+): string {
+	const url = sponsorUrl(`${endpoint}-${code}`);
+	return code === NEWZNAB_BAD_CREDENTIALS
+		? `Incorrect user credentials. Your DMM API key is on ${url}`
+		: `Your sponsorship is no longer active. Renew it on ${url}`;
+}
 
 export type NewznabAuthResult = { sponsor: SponsorLookup } | { errorCode: 100 | 101 };
 

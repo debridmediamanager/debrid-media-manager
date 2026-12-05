@@ -1,6 +1,6 @@
 import { SPONSOR_TOKEN_KEY, useSponsor } from '@/hooks/useSponsor';
 import { DAYS_PER_BLOCK, SENDS_PER_BLOCK } from '@/utils/fulfillerRewards';
-import { GATEKEEPER_URL } from '@/utils/gatekeeper';
+import { sponsorUrl } from '@/utils/gatekeeper';
 import { enableGuestMode } from '@/utils/guestMode';
 import { takeSponsorHandoffKey } from '@/utils/sponsorHandoff';
 import { Heart, LogOut } from 'lucide-react';
@@ -310,7 +310,7 @@ export const SponsorPanel: FC = () => {
 					<p className="text-center text-xs text-gray-400">
 						Get your key by connecting your GitHub account on{' '}
 						<a
-							href={GATEKEEPER_URL}
+							href={sponsorUrl('settings')}
 							target="_blank"
 							rel="noopener"
 							className="text-blue-400 hover:underline"

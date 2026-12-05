@@ -206,7 +206,7 @@ describe('CastSettingsPanel', () => {
 		render(<CastSettingsPanel service="rd" accentColor="green" />);
 		expect(screen.getByRole('link', { name: 'gatekeeper' })).toHaveAttribute(
 			'href',
-			'https://gatekeeper.debridmediamanager.com'
+			'https://gatekeeper.debridmediamanager.com/?ref=dmm/cast-rd'
 		);
 	});
 

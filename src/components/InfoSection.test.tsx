@@ -32,7 +32,7 @@ describe('InfoSection', () => {
 
 		expect(screen.getByRole('link', { name: 'gatekeeper' })).toHaveAttribute(
 			'href',
-			'https://gatekeeper.debridmediamanager.com'
+			'https://gatekeeper.debridmediamanager.com/?ref=dmm/home'
 		);
 		expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
 	});
@@ -50,7 +50,7 @@ describe('InfoSection', () => {
 			'reddit.com'
 		);
 		expect(screen.getByRole('link', { name: 'gatekeeper' }).getAttribute('href')).toBe(
-			'https://gatekeeper.debridmediamanager.com'
+			'https://gatekeeper.debridmediamanager.com/?ref=dmm/home'
 		);
 		for (const link of screen.getAllByRole('link')) {
 			expect(link.getAttribute('href')).not.toMatch(

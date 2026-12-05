@@ -451,7 +451,7 @@ describe('IndexPage', () => {
 		// site for their API key, so the row of sites carries it for everyone.
 		expect(within(nav).getByRole('link', { name: 'Gatekeeper' })).toHaveAttribute(
 			'href',
-			'https://gatekeeper.debridmediamanager.com/'
+			'https://gatekeeper.debridmediamanager.com/?ref=dmm/nav'
 		);
 	});
 

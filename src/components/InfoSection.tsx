@@ -1,5 +1,5 @@
 import { useSponsor } from '@/hooks/useSponsor';
-import { GATEKEEPER_URL } from '@/utils/gatekeeper';
+import { sponsorUrl } from '@/utils/gatekeeper';
 import { Handshake } from 'lucide-react';
 import Link from 'next/link';
 import { SponsorBadge } from './SponsorBadge';
@@ -79,7 +79,7 @@ export function InfoSection() {
 					Sponsor this project&apos;s development on{' '}
 					<a
 						className={linkClass}
-						href={GATEKEEPER_URL}
+						href={sponsorUrl('home')}
 						target="_blank"
 						rel="noopener noreferrer"
 					>

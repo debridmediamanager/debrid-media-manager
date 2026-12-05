@@ -1,3 +1,5 @@
+import { sponsorUrl } from '@/utils/gatekeeper';
+
 // The other sites in the family, so each can be reached from DMM. gatekeeper is
 // listed as a site, not as an offer: sponsors get their API key there too, and the
 // info card hides its own gatekeeper link from sponsors.
@@ -8,7 +10,7 @@ export const SITE_LINKS = [
 	{ label: 'rex', href: 'https://rex.debridmediamanager.com/' },
 	{ label: 'Docs', href: 'https://notes.debridmediamanager.com/' },
 	{ label: 'Choose your setup', href: '/choose-your-setup' },
-	{ label: 'Gatekeeper', href: 'https://gatekeeper.debridmediamanager.com/' },
+	{ label: 'Gatekeeper', href: sponsorUrl('nav') },
 ];
 
 export function SiteLinks({ children }: { children?: React.ReactNode }) {

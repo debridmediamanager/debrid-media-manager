@@ -1,4 +1,4 @@
-import { NEWZNAB_AUTH_MESSAGES, resolveNewznabSponsor } from '@/services/newznab/auth';
+import { newznabAuthMessage, resolveNewznabSponsor } from '@/services/newznab/auth';
 import { getClientIp } from '@/services/rateLimit/middlewareRateLimiter';
 import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/withRateLimit';
 import { getSiteSetting } from '@/services/siteSettings';
@@ -123,7 +123,12 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		// that was never the problem.
 		const auth = await resolveNewznabSponsor(req);
 		if ('errorCode' in auth) {
-			return sendError(res, 200, auth.errorCode, NEWZNAB_AUTH_MESSAGES[auth.errorCode]);
+			return sendError(
+				res,
+				200,
+				auth.errorCode,
+				newznabAuthMessage(auth.errorCode, 'torznab')
+			);
 		}
 
 		// Keyed on the sponsorship rather than an IP: one sponsor's *arr fleet

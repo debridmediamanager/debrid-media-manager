@@ -1,6 +1,6 @@
 import {
-	NEWZNAB_AUTH_MESSAGES,
 	newznabApiKey,
+	newznabAuthMessage,
 	newznabBudgetId,
 	resolveNewznabSponsor,
 } from '@/services/newznab/auth';
@@ -89,7 +89,7 @@ function sendRateLimited(res: NextApiResponse) {
 async function handleSearch(req: NextApiRequest, res: NextApiResponse, t: string) {
 	const auth = await resolveNewznabSponsor(req);
 	if ('errorCode' in auth) {
-		return sendError(res, 200, auth.errorCode, NEWZNAB_AUTH_MESSAGES[auth.errorCode]);
+		return sendError(res, 200, auth.errorCode, newznabAuthMessage(auth.errorCode, 'newznab'));
 	}
 
 	const identifier = newznabBudgetId(auth.sponsor.shortId);
@@ -112,7 +112,7 @@ async function handleSearch(req: NextApiRequest, res: NextApiResponse, t: string
 async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 	const auth = await resolveNewznabSponsor(req);
 	if ('errorCode' in auth) {
-		return sendError(res, 200, auth.errorCode, NEWZNAB_AUTH_MESSAGES[auth.errorCode]);
+		return sendError(res, 200, auth.errorCode, newznabAuthMessage(auth.errorCode, 'newznab'));
 	}
 
 	// Both budgets, in order: a grab spends a real download from the shared

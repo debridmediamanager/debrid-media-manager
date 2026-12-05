@@ -1,6 +1,6 @@
 import { Logo } from '@/components/Logo';
 import { useSponsor } from '@/hooks/useSponsor';
-import { GATEKEEPER_URL } from '@/utils/gatekeeper';
+import { sponsorUrl } from '@/utils/gatekeeper';
 import {
 	HOST_OPTIONS,
 	hostChoiceReason,
@@ -485,7 +485,7 @@ function SponsorBenefits({
 			{isSponsor ? null : (
 				<>
 					<a
-						href={GATEKEEPER_URL}
+						href={sponsorUrl('choose-your-setup')}
 						target="_blank"
 						rel="noopener noreferrer"
 						data-testid="sponsor-primary-cta"

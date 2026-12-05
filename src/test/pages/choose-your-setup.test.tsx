@@ -66,7 +66,7 @@ describe('choose your setup page', () => {
 		).toHaveAttribute('href', '/settings');
 		expect(screen.getByRole('link', { name: 'Sponsor DMM' })).toHaveAttribute(
 			'href',
-			'https://gatekeeper.debridmediamanager.com'
+			'https://gatekeeper.debridmediamanager.com/?ref=dmm/choose-your-setup'
 		);
 		expect(
 			screen.getByText(
@@ -1180,7 +1180,7 @@ describe('choose your setup page for a linked sponsor', () => {
 
 		expect(within(section).getByRole('link', { name: 'Sponsor DMM' })).toHaveAttribute(
 			'href',
-			'https://gatekeeper.debridmediamanager.com'
+			'https://gatekeeper.debridmediamanager.com/?ref=dmm/choose-your-setup'
 		);
 		expect(
 			within(section).getByText(

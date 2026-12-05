@@ -11,7 +11,7 @@ import {
 	useRealDebridAccessToken,
 	useTorBoxAccessToken,
 } from '@/hooks/auth';
-import { GATEKEEPER_URL } from '@/utils/gatekeeper';
+import { sponsorUrl } from '@/utils/gatekeeper';
 import {
 	ALLDEBRID_REFERRAL_URL,
 	DEBRID_LINK_REFERRAL_URL,
@@ -109,7 +109,7 @@ export default function StartPage() {
 					</Link>
 					<a
 						className="flex items-center justify-center rounded bg-green-700 px-2 py-2 text-center text-sm text-white hover:bg-green-800 sm:px-3 sm:text-base"
-						href={GATEKEEPER_URL}
+						href={sponsorUrl('start')}
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label="Become a sponsor on gatekeeper"

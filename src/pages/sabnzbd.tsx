@@ -6,7 +6,7 @@ import {
 	SAB_KEY_SEPARATOR,
 	sabUrlBase,
 } from '@/services/sabnzbdProxy';
-import { GATEKEEPER_URL } from '@/utils/gatekeeper';
+import { sponsorUrl } from '@/utils/gatekeeper';
 import { toasterPosition } from '@/utils/toastOptions';
 import { AlertTriangle, Check, Copy, Eye, EyeOff, Loader2 } from 'lucide-react';
 import Head from 'next/head';
@@ -455,7 +455,7 @@ export default function SabnzbdSetupPage() {
 								</a>{' '}
 								— the repo is private; access comes with a{' '}
 								<a
-									href={GATEKEEPER_URL}
+									href={sponsorUrl('sabnzbd')}
 									target="_blank"
 									rel="noopener noreferrer"
 									className="underline decoration-dotted"

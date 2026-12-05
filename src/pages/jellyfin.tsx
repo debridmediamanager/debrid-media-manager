@@ -7,7 +7,7 @@ import {
 	SupportLine,
 } from '@/components/IndexerSetup';
 import { useSponsor } from '@/hooks/useSponsor';
-import { GATEKEEPER_URL } from '@/utils/gatekeeper';
+import { sponsorUrl } from '@/utils/gatekeeper';
 import { toasterPosition } from '@/utils/toastOptions';
 import { ArrowRight, Eye, EyeOff, KeyRound, ShieldCheck } from 'lucide-react';
 import Head from 'next/head';
@@ -160,7 +160,7 @@ function SetupGuide({
 							<>
 								Get it by connecting your GitHub account on{' '}
 								<a
-									href={GATEKEEPER_URL}
+									href={sponsorUrl('jellyfin')}
 									target="_blank"
 									rel="noopener noreferrer"
 									className="underline decoration-dotted"
@@ -301,7 +301,7 @@ export default function JellyfinSetupPage() {
 					</Link>
 				</header>
 
-				{isSponsor ? null : <SponsorStrip />}
+				{isSponsor ? null : <SponsorStrip sponsorRef="jellyfin" />}
 				<SetupGuide origin={origin} apiKey={apiKey} needsKeySource={isSponsor && !apiKey} />
 				<SupportLine forum="zurg-support" />
 			</div>
