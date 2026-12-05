@@ -111,6 +111,21 @@ export async function createNzb2rdJob(params: {
 	return parseJsonResponse(response);
 }
 
+/** Send an NZB file from the user's own disk to their Real-Debrid account. */
+export async function uploadNzbToRd(params: {
+	nzbText: string;
+	name: string;
+	rdKey: string;
+	oauth?: { clientId: string; clientSecret: string; refreshToken: string } | null;
+}): Promise<Nzb2rdJob> {
+	const response = await fetch('/api/nzb2rd/upload', {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json', ...sponsorHeaders() },
+		body: JSON.stringify(params),
+	});
+	return parseJsonResponse(response);
+}
+
 function jobQuery(context?: TransferContext, releaseId?: string): string {
 	const params = new URLSearchParams();
 	if (context) {

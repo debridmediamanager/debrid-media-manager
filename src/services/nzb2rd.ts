@@ -787,7 +787,8 @@ export function isCompleteOAuth(value: unknown): value is RdOAuthCredentials {
 export async function submitNzb(args: {
 	nzbText: string;
 	nzbName: string;
-	imdbId: string;
+	/** Absent for an NZB the user uploaded: nzb2rd names it by its filename. */
+	imdbId?: string;
 	rdKey: string;
 	oauth?: RdOAuthCredentials | null;
 	/**
@@ -819,7 +820,7 @@ export async function submitNzb(args: {
 }): Promise<{ status: number; data: any }> {
 	const form = new FormData();
 	form.append('nzb', new Blob([args.nzbText], { type: 'application/x-nzb' }), args.nzbName);
-	form.append('imdb_id', args.imdbId);
+	if (args.imdbId) form.append('imdb_id', args.imdbId);
 	form.append('rd_api_key', args.rdKey);
 	if (args.sponsor) {
 		form.append('priority', '1');

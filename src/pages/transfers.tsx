@@ -6,7 +6,8 @@ import {
 	needsRdHandoff,
 	runDebridTransferToRd,
 } from '@/utils/debridUploader';
-import { deleteNzb2rdJob } from '@/utils/nzb2rd';
+import { deleteNzb2rdJob, uploadNzbToRd } from '@/utils/nzb2rd';
+import { readRdOAuthCredentials } from '@/utils/rdTokenStorage';
 import { toasterPosition } from '@/utils/toastOptions';
 import { describeTransfer, PHASE_STYLES } from '@/utils/transferPhase';
 import {
@@ -30,6 +31,7 @@ import {
 	RotateCcw,
 	Send,
 	Trash2,
+	Upload,
 	XCircle,
 } from 'lucide-react';
 import Head from 'next/head';
@@ -60,6 +62,7 @@ export default function TransfersPage() {
 	const [errorText, setErrorText] = useState<string | null>(null);
 	const [loaded, setLoaded] = useState(false);
 	const [isRefreshing, setIsRefreshing] = useState(false);
+	const [isUploading, setIsUploading] = useState(false);
 	const [rdKey] = useRealDebridAccessToken();
 	const tbKey = useTorBoxAccessToken();
 	// The pages turned through so far, newest first; the last is the one shown.
@@ -220,6 +223,28 @@ export default function TransfersPage() {
 		}
 	};
 
+	// An NZB from the user's own disk, for a release DMM's search did not find.
+	const handleNzbPicked = async (e: React.ChangeEvent<HTMLInputElement>) => {
+		const file = e.target.files?.[0];
+		e.target.value = ''; // so picking the same file again fires a change
+		if (!file || !rdKey || isUploading) return;
+		setIsUploading(true);
+		try {
+			await uploadNzbToRd({
+				nzbText: await file.text(),
+				name: file.name,
+				rdKey,
+				oauth: readRdOAuthCredentials(),
+			});
+			toast.success(`Sent ${file.name} to Real-Debrid`);
+			await refresh();
+		} catch (error) {
+			toast.error(error instanceof Error ? error.message : 'Upload failed');
+		} finally {
+			setIsUploading(false);
+		}
+	};
+
 	// Deleting is the only way a row leaves the list. There is deliberately no
 	// "remove from list": the list is the account's, so a row hidden here would
 	// reappear on the next 5s poll.
@@ -309,6 +334,24 @@ export default function TransfersPage() {
 						Transfers
 					</h1>
 					<div className="flex items-center gap-2">
+						<label
+							className={`haptic-sm rounded border-2 border-amber-500 bg-amber-900/30 p-2 text-amber-100 transition-colors focus-within:ring-2 focus-within:ring-amber-300 hover:bg-amber-800/50 ${isUploading || !loaded || !rdKey ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
+							title="Send an NZB file to Real-Debrid"
+						>
+							<span className="sr-only">Send an NZB file to Real-Debrid</span>
+							<input
+								type="file"
+								accept=".nzb,application/x-nzb"
+								className="sr-only"
+								disabled={isUploading || !loaded || !rdKey}
+								onChange={handleNzbPicked}
+							/>
+							{isUploading ? (
+								<Loader2 className="h-4 w-4 animate-spin" />
+							) : (
+								<Upload className="h-4 w-4" />
+							)}
+						</label>
 						<button
 							onClick={handleRefreshAll}
 							disabled={isRefreshing || !loaded || !rdKey}
@@ -343,8 +386,9 @@ export default function TransfersPage() {
 						where its bytes came from — a TorBox transfer shows{' '}
 						<span className="text-slate-300">Cache</span> until the service records its
 						source. Every transfer on your Real-Debrid account is listed here, newest
-						first, whichever device started it. Active jobs refresh every{' '}
-						{POLL_MS / 1000}s.
+						first, whichever device started it. Have an NZB of your own? The upload
+						button above sends it to Real-Debrid through DMM&apos;s Usenet. Active jobs
+						refresh every {POLL_MS / 1000}s.
 					</p>
 				</details>
 
