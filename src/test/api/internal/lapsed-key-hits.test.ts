@@ -8,8 +8,10 @@ import {
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-// The real secret contains a quote; the comparison must take it as it is.
-const SECRET = 's3"cret';
+const SECRET = 'lapsed-hits-s3cret';
+// DMM's shared internal secret: gatekeeper must not be able to reach this
+// endpoint with it, nor need it.
+const METADATA_SECRET = 'metadata"s3cret';
 
 const HIT: LapsedKeyHit = {
 	sponsorshipId: 'ZP1M',
@@ -37,16 +39,20 @@ const call = async (
 };
 
 describe('/api/internal/lapsed-key-hits', () => {
-	const original = process.env.METADATA_API_SECRET;
+	const original = process.env.LAPSED_KEY_HITS_SECRET;
+	const originalMetadata = process.env.METADATA_API_SECRET;
 	beforeEach(() => {
 		list.mockClear();
-		process.env.METADATA_API_SECRET = SECRET;
+		process.env.LAPSED_KEY_HITS_SECRET = SECRET;
+		process.env.METADATA_API_SECRET = METADATA_SECRET;
 		setLapsedKeyHitStoreForTests({ list } as unknown as LapsedKeyHitStore);
 	});
 	afterEach(() => {
 		setLapsedKeyHitStoreForTests(null);
-		if (original === undefined) delete process.env.METADATA_API_SECRET;
-		else process.env.METADATA_API_SECRET = original;
+		if (original === undefined) delete process.env.LAPSED_KEY_HITS_SECRET;
+		else process.env.LAPSED_KEY_HITS_SECRET = original;
+		if (originalMetadata === undefined) delete process.env.METADATA_API_SECRET;
+		else process.env.METADATA_API_SECRET = originalMetadata;
 	});
 
 	it('answers each lapsed sponsorship with its surfaces, last hit and daily hits', async () => {
@@ -62,7 +68,7 @@ describe('/api/internal/lapsed-key-hits', () => {
 	it.each([
 		['no header', null],
 		['a wrong secret', 'Bearer nope'],
-		['the secret with its quote stripped', 'Bearer s3cret'],
+		['the metadata API secret', `Bearer ${METADATA_SECRET}`],
 		['the secret without the Bearer scheme', SECRET],
 	])('refuses %s', async (_label, authorization) => {
 		const res = await call({}, authorization);
@@ -71,7 +77,8 @@ describe('/api/internal/lapsed-key-hits', () => {
 	});
 
 	it('refuses everyone when the secret is not configured', async () => {
-		delete process.env.METADATA_API_SECRET;
+		delete process.env.LAPSED_KEY_HITS_SECRET;
+		expect((await call({}, `Bearer ${METADATA_SECRET}`))._getStatusCode()).toBe(401);
 		expect((await call({}, 'Bearer '))._getStatusCode()).toBe(401);
 	});
 

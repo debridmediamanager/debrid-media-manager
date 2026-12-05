@@ -10,8 +10,9 @@ import type { NextApiRequest, NextApiResponse } from 'next';
  * Sponsorship ID, GitHub login, first and last hit, hits per UTC day and the
  * last hit per surface. No key and no email: nothing gatekeeper does not hold.
  *
- * Authenticated with `METADATA_API_SECRET` as `Authorization: Bearer <secret>`,
- * the secret DMM's other internal callers already share. A Redis failure
+ * Authenticated with `LAPSED_KEY_HITS_SECRET` as `Authorization: Bearer <secret>`,
+ * a secret of its own so that gatekeeper, the one caller, gains nothing else:
+ * not the metadata API, not nzb2rd's sponsor check. A Redis failure
  * answers 503, never an empty list that would read as "nobody".
  */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -19,7 +20,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		res.setHeader('Allow', 'GET');
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
-	if (!hasInternalSecret(req, process.env.METADATA_API_SECRET)) {
+	if (!hasInternalSecret(req, process.env.LAPSED_KEY_HITS_SECRET)) {
 		return res.status(401).json({ error: 'Unauthorized' });
 	}
 
