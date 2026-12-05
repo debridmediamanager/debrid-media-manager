@@ -340,6 +340,7 @@ export async function placeReleases(
 			if (!waits) out[at] = await filmLook(release, out[at], sources);
 			if (!waits) out[at] = await tvdbLook(out[at], sources);
 			if (!waits) out[at] = await revivalLook(release, out[at], sources);
+			if (!waits) out[at] = await ownSeriesLook(release, out[at], sources);
 			if (!waits) out[at] = await spellingLook(release, out[at], sources);
 			if (!waits) out[at] = await otherShowLook(release, out[at], sources, anime);
 			if (!waits) out[at] = await taggedFilms(release, out[at], sources);
@@ -647,6 +648,84 @@ async function revivalLook(
 		tvdbId,
 		files,
 	};
+}
+
+/**
+ * A release numbered as TVDB numbers the series a show TMDB records no TVDB id for is a season of:
+ * TVDB, and Plex with it, keeps Whose Line Is It Anyway?'s 2013 revival (TMDB 64978) as seasons 9 on
+ * of the 1998 series (76808), so MUXED's `S14` pack named a season TMDB lacks, and its `S10` pack's
+ * 24 episodes, TMDB's S2, ran past the ten of TMDB's S10. A release naming a season TMDB lacks, or
+ * numbering one past TMDB's list, numbers as TVDB does: each of its files is the episode TMDB's find
+ * names for TVDB's at those numbers, answered as `tvdbSeries` with TVDB's numbers and TMDB's episode
+ * id where that is this show's, and unplaced where it is another show's. The series is the one TVDB
+ * lists for the show's IMDb id, alone. A release with a file TMDB's find names nothing for, or a
+ * placed file of no such numbers, stays as it was: the S01-S19 pack's 1998 seasons are no TMDB find's.
+ */
+async function ownSeriesLook(
+	release: PlaceRequest,
+	placed: PlacedRelease,
+	sources: PlacementSources
+): Promise<PlacedRelease> {
+	if (
+		placed.skipped ||
+		placed.kind !== 'tv' ||
+		placed.tmdbId === null ||
+		!placed.imdbId ||
+		!sources.tvdbEpisodes ||
+		!sources.findTvdbEpisode ||
+		!sources.tvdbSeriesOf
+	)
+		return placed;
+	const numbered = releaseNumbers(release).flatMap((numbers, at) =>
+		numbers?.season && numbers.season > 0 && numbers.end === null ? [{ numbers, at }] : []
+	);
+	const last = new Map<number, number>();
+	for (const { numbers: n } of numbered)
+		last.set(n.season!, Math.max(last.get(n.season!) ?? 0, n.episode));
+	const show = await sources.show(placed.tmdbId);
+	if (!Array.isArray(show?.seasons) || show.external_ids?.tvdb_id) return placed;
+	const listed = new Map<number, number>(
+		(show.seasons as any[]).map((row) => [row?.season_number, row?.episode_count])
+	);
+	if (![...last].some(([season, episode]) => (listed.get(season) ?? 0) < episode)) return placed;
+	const series = (await sources.tvdbSeriesOf(placed.imdbId)) ?? [];
+	if (series.length !== 1) return placed;
+	const episodes: any[] = (await sources.tvdbEpisodes(series[0])) ?? [];
+	const hits = await Promise.all(
+		numbered.map(async ({ numbers: n }) => {
+			const tvdb = episodes.find(
+				(row) => row?.seasonNumber === n.season && row?.number === n.episode
+			);
+			const hit = Number.isInteger(tvdb?.id)
+				? (await sources.findTvdbEpisode!(tvdb.id))?.tv_episode_results?.[0]
+				: null;
+			return Number.isInteger(hit?.show_id) && Number.isInteger(hit?.id) ? hit : null;
+		})
+	);
+	// every file TVDB numbers found, and no other placed: the release is answered in one numbering
+	const ours = new Set(numbered.map(({ at }) => at));
+	if (
+		hits.some((hit) => !hit) ||
+		placed.files.some((f, at) => f.season !== null && !ours.has(at))
+	)
+		return placed;
+	const files = [...placed.files];
+	numbered.forEach(({ numbers: n, at }, k) => {
+		files[at] =
+			hits[k].show_id === placed.tmdbId
+				? {
+						...files[at],
+						season: n.season,
+						episode: n.episode,
+						episodeEnd: null,
+						how: 'tvdbSeries',
+						tmdbEpisodeId: hits[k].id,
+					}
+				: unplaced(files[at].path);
+	});
+	return files.some((file) => file.how === 'tvdbSeries')
+		? { ...placed, tvdbId: series[0], files }
+		: placed;
 }
 
 /**

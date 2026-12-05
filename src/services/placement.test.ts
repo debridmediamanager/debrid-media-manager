@@ -118,6 +118,7 @@ import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parenth
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
 import tvdbPartsPastTmdb from '@/test/fixtures/placement/tvdb-parts-past-tmdb.json';
+import tvdbRevivalSeasons from '@/test/fixtures/placement/tvdb-revival-seasons.json';
 import tvdbSegments from '@/test/fixtures/placement/tvdb-segments.json';
 import tvdbSpecialParts from '@/test/fixtures/placement/tvdb-special-in-parts.json';
 import yearApart from '@/test/fixtures/placement/tvdb-title-a-year-apart.json';
@@ -1280,6 +1281,31 @@ describe("TVDB's segments of TMDB's half-hours, numbered past TMDB's season (pro
 		// but never another segment than the file's title names: TVDB's S4E6 is "The Ends of the
 		// Earth", part 2 of S4E3, and this file is titled as its part 1, "The Snowman Cometh"
 		expect(at('S04E06 - The Snowman Cometh')).toEqual([null, null]);
+	});
+});
+
+describe("a revival TVDB numbers on as its series' later seasons, a show of its own on TMDB (production's placement misses, 2026-12-05)", () => {
+	it("answers each file as TVDB's episode at its numbers, with the TMDB episode TMDB's find names for it", async () => {
+		const at = await placedCases(tvdbRevivalSeasons);
+		// TVDB keeps Whose Line Is It Anyway?'s 2013 revival (TMDB 64978, no TVDB id) as seasons 9 on of
+		// the 1998 series (76808). MUXED's `S10` pack holds TVDB's 24 episodes of 2014, TMDB's S2:
+		// E01-E10 went onto TMDB's S10 (2021) and were answered as TVDB's S18, E11-E24 were unplaced
+		expect(at('US.S10E01.')).toEqual(['S10E1', null]);
+		expect(at('US.S10E24.')).toEqual(['S10E24', null]);
+		// and its `S14` pack named a season TMDB lacks (TVDB's S14 is TMDB's S6)
+		expect(at('US.S14E12.')).toEqual(['S14E12', null]);
+		const { releases } = await place(
+			[tvdbRevivalSeasons.cases[1].request as PlaceRequest],
+			Infinity,
+			recordedSources(tvdbRevivalSeasons.answers)
+		);
+		expect(releases[0].tvdbId).toBe(76808);
+		// TVDB's S10E1 "Kat Graham" (2014-03-21) is TMDB's S2E1
+		const ids = recordedSources(tvdbRevivalSeasons.answers);
+		const s2 = await ids.season(64978, 2);
+		const first = releases[0].files.find((f) => f.path.includes('US.S10E01.'))!;
+		expect(first.how).toBe('tvdbSeries');
+		expect(first.tmdbEpisodeId).toBe(s2.episodes.find((e: any) => e.episode_number === 1).id);
 	});
 });
 
