@@ -113,6 +113,8 @@ export interface Placement {
 	part?: number;
 	/** The file's own title named this episode (not part of the API's answer). */
 	titled?: true;
+	/** Its title named every episode of the run, not its numbers alone (not part of the API's answer). */
+	titledRun?: true;
 }
 
 /** TMDB's season and episode for IMDb's episode of the show by these numbers, if TMDB files it under that show. */
@@ -989,7 +991,7 @@ async function placeByRules(
 	if (named)
 		return {
 			...named,
-			...(titledAt[2] ? { episodeEnd: titledAt[2] } : {}),
+			...(titledAt[2] ? { episodeEnd: titledAt[2], titledRun: true as const } : {}),
 			...(part && show.parts ? { part } : {}),
 			titled: true,
 		};
@@ -2460,12 +2462,15 @@ export function yieldToTitles(placements: (Placement | null)[]): (Placement | nu
 	const key = (p: Placement) => `${p.season}|${p.episode}|${p.part ?? ''}`;
 	// and to every episode of a titled run: SpongeBob's `S08E12.Barnacle.Face.&.Pet.Sitter.Pat` holds
 	// S8E13-E14, so `S08E14.Bubble.Trouble.&.The.Way.of.the.Sponge`, its title placing it nowhere, is
-	// no S8E14
+	// no S8E14. Never a run its numbers alone stretch past the episode its title names: The Office's
+	// `S06E04-E05.Niagara` is TMDB's S6E4 alone, and `S06E06.Mafia` its S6E5
 	const run = (p: Placement) =>
 		Array.from({ length: (p.episodeEnd ?? p.episode) - p.episode + 1 }, (_, n) =>
 			key({ ...p, episode: p.episode + n })
 		);
-	const named = new Set(placements.flatMap((p) => (p?.titled ? run(p) : [])));
+	const named = new Set(
+		placements.flatMap((p) => (p?.titled ? (p.titledRun ? run(p) : [key(p)]) : []))
+	);
 	return placements.map((p) => (p && !p.titled && named.has(key(p)) ? null : p));
 }
 

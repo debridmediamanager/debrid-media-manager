@@ -1,0 +1,1778 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0065327": null
+		},
+		"find": {
+			"tt0065327": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 4318,
+						"name": "Night Gallery",
+						"first_air_date": "1970-12-16"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"4318": {
+				"id": 4318,
+				"name": "Night Gallery",
+				"original_name": "Night Gallery",
+				"first_air_date": "1970-12-16",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 10765
+					},
+					{
+						"id": 9648
+					},
+					{
+						"id": 18
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "halloween"
+						},
+						{
+							"name": "anthology"
+						},
+						{
+							"name": "art gallery"
+						},
+						{
+							"name": "psychotronic"
+						},
+						{
+							"name": "horror anthology"
+						},
+						{
+							"name": "supernatural horror"
+						},
+						{
+							"name": "psychological horror"
+						},
+						{
+							"name": "horror host"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt0065327",
+					"tvdb_id": 70382
+				},
+				"networks": [
+					{
+						"id": 6,
+						"name": "NBC"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "Wo alle Wege enden"
+						},
+						{
+							"title": "Rod Serling's Night Gallery"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Night Gallery"
+							}
+						},
+						{
+							"data": {
+								"name": "Ночная галерея "
+							}
+						},
+						{
+							"data": {
+								"name": "Galeria do Terror"
+							}
+						},
+						{
+							"data": {
+								"name": "Galeria do Terror"
+							}
+						},
+						{
+							"data": {
+								"name": "Нощна галерия"
+							}
+						},
+						{
+							"data": {
+								"name": "Galería nocturna (Night Gallery)"
+							}
+						},
+						{
+							"data": {
+								"name": "Mistero in galleria"
+							}
+						},
+						{
+							"data": {
+								"name": "La Galería Nocturna"
+							}
+						},
+						{
+							"data": {
+								"name": "夜间画廊"
+							}
+						},
+						{
+							"data": {
+								"name": "夜間畫廊"
+							}
+						},
+						{
+							"data": {
+								"name": "Yöjuttu"
+							}
+						},
+						{
+							"data": {
+								"name": "Nakts galerija"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 11,
+						"air_date": "1969-11-08",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 6,
+						"air_date": "1970-12-16",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 22,
+						"air_date": "1971-09-15",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 15,
+						"air_date": "1972-09-24",
+						"name": "Season 3"
+					}
+				]
+			}
+		},
+		"episodeGroups": {
+			"4318": {
+				"results": []
+			}
+		},
+		"tvdbEpisodes": {
+			"70382": {
+				"data": {
+					"episodes": [
+						{
+							"id": 4310396,
+							"name": "Die Now, Pay Later",
+							"aired": null,
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 25
+						},
+						{
+							"id": 4313390,
+							"name": "Room for One Less",
+							"aired": null,
+							"number": 3,
+							"seasonNumber": 0,
+							"runtime": 25
+						},
+						{
+							"id": 5882,
+							"name": "Satisfaction Guaranteed",
+							"aired": "1972-03-22",
+							"number": 4,
+							"seasonNumber": 0,
+							"runtime": 25
+						},
+						{
+							"id": 5861,
+							"name": "The Cemetery",
+							"aired": "1969-11-08",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5863,
+							"name": "Eyes",
+							"aired": "1969-11-08",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5862,
+							"name": "The Escape Route",
+							"aired": "1969-11-08",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5864,
+							"name": "The Dead Man",
+							"aired": "1970-12-16",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5865,
+							"name": "The Housekeeper",
+							"aired": "1970-12-16",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5866,
+							"name": "Room with a View",
+							"aired": "1970-12-23",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5868,
+							"name": "The Little Black Bag",
+							"aired": "1970-12-23",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5867,
+							"name": "The Nature of the Enemy",
+							"aired": "1970-12-23",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5870,
+							"name": "The House",
+							"aired": "1970-12-30",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5869,
+							"name": "Certain Shadows on the Wall",
+							"aired": "1970-12-30",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5871,
+							"name": "Make Me Laugh",
+							"aired": "1971-01-06",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5872,
+							"name": "Clean Kills and Other Trophies",
+							"aired": "1971-01-06",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5873,
+							"name": "Pamela's Voice",
+							"aired": "1971-01-13",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5874,
+							"name": "Lone Survivor",
+							"aired": "1971-01-13",
+							"number": 14,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5875,
+							"name": "The Doll",
+							"aired": "1971-01-13",
+							"number": 15,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5876,
+							"name": "They're Tearing Down Tim Riley's Bar",
+							"aired": "1971-01-20",
+							"number": 16,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5877,
+							"name": "The Last Laurel",
+							"aired": "1971-01-20",
+							"number": 17,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5878,
+							"name": "The Boy Who Predicted Earthquakes",
+							"aired": "1971-09-15",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5879,
+							"name": "Miss Lovecraft Sent Me",
+							"aired": "1971-09-15",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5881,
+							"name": "The Hand of Borgus Weems",
+							"aired": "1971-09-15",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5880,
+							"name": "Phantom of What Opera?",
+							"aired": "1971-09-15",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5883,
+							"name": "A Death in the Family",
+							"aired": "1971-09-22",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5886,
+							"name": "The Merciful",
+							"aired": "1971-09-22",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5885,
+							"name": "Class of '99",
+							"aired": "1971-09-22",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5884,
+							"name": "Witches' Feast",
+							"aired": "1971-09-22",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5887,
+							"name": "Since Aunt Ada Came to Stay",
+							"aired": "1971-09-29",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5889,
+							"name": "With Apologies to Mr. Hyde",
+							"aired": "1971-09-29",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5888,
+							"name": "The Flip-Side of Satan",
+							"aired": "1971-09-29",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5893,
+							"name": "A Fear of Spiders",
+							"aired": "1971-10-06",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5891,
+							"name": "Junior",
+							"aired": "1971-10-06",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5890,
+							"name": "Marmalade Wine",
+							"aired": "1971-10-06",
+							"number": 14,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5892,
+							"name": "The Academy",
+							"aired": "1971-10-06",
+							"number": 15,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5894,
+							"name": "The Phantom Farmhouse",
+							"aired": "1971-10-20",
+							"number": 16,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5895,
+							"name": "Silent Snow, Secret Snow",
+							"aired": "1971-10-20",
+							"number": 17,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5897,
+							"name": "A Question of Fear",
+							"aired": "1971-10-27",
+							"number": 18,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5896,
+							"name": "The Devil Is Not Mocked",
+							"aired": "1971-10-27",
+							"number": 19,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5898,
+							"name": "Midnight Never Ends",
+							"aired": "1971-11-03",
+							"number": 20,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5899,
+							"name": "Brenda",
+							"aired": "1971-11-03",
+							"number": 21,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5903,
+							"name": "The Diary",
+							"aired": "1971-11-10",
+							"number": 22,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5902,
+							"name": "A Matter of Semantics",
+							"aired": "1971-11-10",
+							"number": 23,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5900,
+							"name": "Big Surprise",
+							"aired": "1971-11-10",
+							"number": 24,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5901,
+							"name": "Professor Peabody's Last Lecture",
+							"aired": "1971-11-10",
+							"number": 25,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5907,
+							"name": "House - with Ghost",
+							"aired": "1971-11-17",
+							"number": 26,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5905,
+							"name": "Dr. Stringfellow's Rejuvenator",
+							"aired": "1971-11-17",
+							"number": 27,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5906,
+							"name": "A Midnight Visit to the Neighborhood Blood Bank",
+							"aired": "1971-11-17",
+							"number": 28,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5904,
+							"name": "Hell's Bells",
+							"aired": "1971-11-17",
+							"number": 29,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5909,
+							"name": "The Dark Boy",
+							"aired": "1971-11-24",
+							"number": 30,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5908,
+							"name": "Keep in Touch - We'll Think of Something",
+							"aired": "1971-11-24",
+							"number": 31,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5910,
+							"name": "Pickman's Model",
+							"aired": "1971-12-01",
+							"number": 32,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5911,
+							"name": "The Dear Departed",
+							"aired": "1971-12-01",
+							"number": 33,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5912,
+							"name": "An Act of Chivalry",
+							"aired": "1971-12-01",
+							"number": 34,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5913,
+							"name": "Cool Air",
+							"aired": "1971-12-08",
+							"number": 35,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5914,
+							"name": "Camera Obscura",
+							"aired": "1971-12-08",
+							"number": 36,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5915,
+							"name": "Quoth the Raven",
+							"aired": "1971-12-08",
+							"number": 37,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5916,
+							"name": "The Messiah on Mott Street",
+							"aired": "1971-12-15",
+							"number": 38,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5917,
+							"name": "The Painted Mirror",
+							"aired": "1971-12-15",
+							"number": 39,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5920,
+							"name": "The Different Ones",
+							"aired": "1971-12-29",
+							"number": 40,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5918,
+							"name": "Tell David...",
+							"aired": "1971-12-29",
+							"number": 41,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5919,
+							"name": "Logoda's Heads",
+							"aired": "1971-12-29",
+							"number": 42,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5921,
+							"name": "Green Fingers",
+							"aired": "1972-01-05",
+							"number": 43,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5923,
+							"name": "The Funeral",
+							"aired": "1972-01-05",
+							"number": 44,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5922,
+							"name": "The Tune in Dan's Cafe",
+							"aired": "1972-01-05",
+							"number": 45,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5925,
+							"name": "Lindemann's Catch",
+							"aired": "1972-01-12",
+							"number": 46,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5924,
+							"name": "The Late Mr. Peddington",
+							"aired": "1972-01-12",
+							"number": 47,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5926,
+							"name": "A Feast of Blood",
+							"aired": "1972-01-12",
+							"number": 48,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5927,
+							"name": "The Ghost of Sorworth Place",
+							"aired": "1972-01-19",
+							"number": 49,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5928,
+							"name": "The Miracle at Camafeo",
+							"aired": "1972-01-19",
+							"number": 50,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5930,
+							"name": "The Waiting Room",
+							"aired": "1972-01-26",
+							"number": 51,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5929,
+							"name": "Last Rites for a Dead Druid",
+							"aired": "1972-01-26",
+							"number": 52,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5933,
+							"name": "Deliveries in the Rear",
+							"aired": "1972-02-09",
+							"number": 53,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5931,
+							"name": "Stop Killing Me",
+							"aired": "1972-02-09",
+							"number": 54,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5932,
+							"name": "Dead Weight",
+							"aired": "1972-02-09",
+							"number": 55,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5934,
+							"name": "I'll Never Leave You - Ever",
+							"aired": "1972-02-16",
+							"number": 56,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5935,
+							"name": "There Aren't Any More MacBanes",
+							"aired": "1972-02-16",
+							"number": 57,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5936,
+							"name": "The Sins of the Fathers",
+							"aired": "1972-02-23",
+							"number": 58,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5937,
+							"name": "You Can't Get Help like That Anymore",
+							"aired": "1972-02-23",
+							"number": 59,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5939,
+							"name": "The Caterpillar",
+							"aired": "1972-03-01",
+							"number": 60,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5938,
+							"name": "Little Girl Lost",
+							"aired": "1972-03-01",
+							"number": 61,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 5940,
+							"name": "The Return of the Sorcerer",
+							"aired": "1972-09-24",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5941,
+							"name": "The Girl with the Hungry Eyes",
+							"aired": "1972-10-01",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5942,
+							"name": "Rare Objects",
+							"aired": "1972-10-22",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5943,
+							"name": "Spectre in Tap-Shoes",
+							"aired": "1972-10-29",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5944,
+							"name": "You Can Come Up Now, Mrs. Millikan",
+							"aired": "1972-11-12",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5945,
+							"name": "Smile, Please",
+							"aired": "1972-11-12",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5946,
+							"name": "The Other Way Out",
+							"aired": "1972-11-19",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5947,
+							"name": "Fright Night",
+							"aired": "1972-12-10",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5948,
+							"name": "Finnegan's Flight",
+							"aired": "1972-12-17",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5949,
+							"name": "She'll Be Company for You",
+							"aired": "1972-12-24",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5950,
+							"name": "The Ring with the Red Velvet Ropes",
+							"aired": "1973-01-07",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5951,
+							"name": "Something in the Woodwork",
+							"aired": "1973-01-14",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5952,
+							"name": "Death on a Barge",
+							"aired": "1973-03-04",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5953,
+							"name": "Whisper",
+							"aired": "1973-05-13",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5954,
+							"name": "The Doll of Death",
+							"aired": "1973-05-20",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5955,
+							"name": "Hatred unto Death",
+							"aired": "1973-05-27",
+							"number": 16,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 5956,
+							"name": "How to Cure the Common Vampire",
+							"aired": "1973-05-27",
+							"number": 17,
+							"seasonNumber": 3,
+							"runtime": 25
+						}
+					]
+				}
+			}
+		},
+		"season": {
+			"4318/0": {
+				"episodes": [
+					{
+						"id": 297879,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "The Cemetary / Eyes / Escape Route",
+						"air_date": "1969-11-08",
+						"runtime": 99
+					},
+					{
+						"id": 297880,
+						"season_number": 0,
+						"episode_number": 2,
+						"name": "Die Now, Pay Later",
+						"air_date": "1972-03-16",
+						"runtime": 14
+					},
+					{
+						"id": 297881,
+						"season_number": 0,
+						"episode_number": 3,
+						"name": "Room for One Less",
+						"air_date": "1972-03-19",
+						"runtime": 1
+					},
+					{
+						"id": 1849022,
+						"season_number": 0,
+						"episode_number": 4,
+						"name": "Satisfaction Guaranteed",
+						"air_date": "1972-03-22",
+						"runtime": 6
+					},
+					{
+						"id": 3322641,
+						"season_number": 0,
+						"episode_number": 5,
+						"name": "Revisiting the Gallery: A Look Back",
+						"air_date": "1972-03-25",
+						"runtime": 30
+					},
+					{
+						"id": 3322642,
+						"season_number": 0,
+						"episode_number": 6,
+						"name": "NBC Night Gallery TV Promos",
+						"air_date": "1972-03-29",
+						"runtime": 13
+					},
+					{
+						"id": 3322643,
+						"season_number": 0,
+						"episode_number": 7,
+						"name": "Art Gallery: The Paintings in Rod Serling's Night Gallery",
+						"air_date": "1972-04-01",
+						"runtime": 3
+					},
+					{
+						"id": 3783135,
+						"season_number": 0,
+						"episode_number": 8,
+						"name": "The Syndication Conundrum: Night Gallery's Horrific Second Life in Reruns - Part 1: The First Season",
+						"air_date": "2021-11-23",
+						"runtime": 58
+					},
+					{
+						"id": 3850065,
+						"season_number": 0,
+						"episode_number": 9,
+						"name": "The Syndication Conundrum: Night Gallery's Horrific Second Life in Reruns - Part 2: The Second Season",
+						"air_date": "2022-07-26",
+						"runtime": 66
+					},
+					{
+						"id": 4071730,
+						"season_number": 0,
+						"episode_number": 10,
+						"name": "The Syndication Conundrum: Night Gallery's Horrific Second Life in Reruns - Part 3: The Third Season",
+						"air_date": "2022-11-22",
+						"runtime": 55
+					},
+					{
+						"id": 4214218,
+						"season_number": 0,
+						"episode_number": 11,
+						"name": "Die Now, Pay Later / Room for One Less / Witches Feast / Little Girl Lost",
+						"air_date": "1971-09-22",
+						"runtime": 43
+					}
+				]
+			},
+			"4318/1": {
+				"episodes": [
+					{
+						"id": 1010954,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "The Dead Man / The House Keeper",
+						"air_date": "1970-12-16",
+						"runtime": 51
+					},
+					{
+						"id": 1010955,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Room with a View / The Little Black Bag / The Nature of the Enemy",
+						"air_date": "1970-12-23",
+						"runtime": 51
+					},
+					{
+						"id": 1010956,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "The House / Certain Shadows on the Wall",
+						"air_date": "1970-12-30",
+						"runtime": 51
+					},
+					{
+						"id": 1010957,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Make Me Laugh / Clean Kills and Other Trophies",
+						"air_date": "1971-01-06",
+						"runtime": 51
+					},
+					{
+						"id": 1010958,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Pamela's Voice / Lone Survivor / The Doll",
+						"air_date": "1971-01-13",
+						"runtime": 51
+					},
+					{
+						"id": 1010959,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "They're Tearing Down Tim Riley's Bar / The Last Laurel",
+						"air_date": "1971-01-20",
+						"runtime": 51
+					}
+				]
+			},
+			"4318/2": {
+				"episodes": [
+					{
+						"id": 297782,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "The Boy Who Predicted Earthquakes / Miss Lovecraft Sent Me / The Hand of Borgus Weems / Phantom of What Opera?",
+						"air_date": "1971-09-15",
+						"runtime": 51
+					},
+					{
+						"id": 297790,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "A Death in the Family / The Merciful / Class of '99 / Witches' Feast",
+						"air_date": "1971-09-22",
+						"runtime": 51
+					},
+					{
+						"id": 297793,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "Since Aunt Ada Came to Stay / With Apologies to Mr. Hyde / The Flip-Side of Satan",
+						"air_date": "1971-09-29",
+						"runtime": 51
+					},
+					{
+						"id": 297797,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "A Fear of Spiders / Junior / Marmalade Wine / The Academy",
+						"air_date": "1971-10-06",
+						"runtime": 51
+					},
+					{
+						"id": 297798,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "The Phantom Farmhouse / Silent Snow, Secret Snow",
+						"air_date": "1971-10-20",
+						"runtime": 51
+					},
+					{
+						"id": 297801,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "A Question of Fear / The Devil Is Not Mocked",
+						"air_date": "1971-10-27",
+						"runtime": 51
+					},
+					{
+						"id": 297802,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "Midnight Never Ends / Brenda",
+						"air_date": "1971-11-03",
+						"runtime": 51
+					},
+					{
+						"id": 297807,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "The Diary / A Matter of Semantics / Big Surprise / Professor Peabody's Last Lecture",
+						"air_date": "1971-11-10",
+						"runtime": 51
+					},
+					{
+						"id": 297810,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "House, with Ghost / A Midnight Visit to the Neighborhood Blood Bank / Dr. Stringfellow's Rejuvenator / Hell's Bells",
+						"air_date": "1971-11-17",
+						"runtime": 51
+					},
+					{
+						"id": 297813,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "The Dark Boy / Keep in Touch, We'll Think of Something",
+						"air_date": "1971-11-24",
+						"runtime": 51
+					},
+					{
+						"id": 297815,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "Pickman's Model / The Dear Departed / An Act of Chivalry",
+						"air_date": "1971-12-01",
+						"runtime": 51
+					},
+					{
+						"id": 297818,
+						"season_number": 2,
+						"episode_number": 12,
+						"name": "Cool Air / Camera Obscura / Quoth the Raven",
+						"air_date": "1971-12-08",
+						"runtime": 51
+					},
+					{
+						"id": 297820,
+						"season_number": 2,
+						"episode_number": 13,
+						"name": "The Messiah on Mott Street / The Painted Mirror",
+						"air_date": "1971-12-15",
+						"runtime": 51
+					},
+					{
+						"id": 297823,
+						"season_number": 2,
+						"episode_number": 14,
+						"name": "The Different Ones / Tell David... / Logoda's Heads",
+						"air_date": "1971-12-29",
+						"runtime": 51
+					},
+					{
+						"id": 297826,
+						"season_number": 2,
+						"episode_number": 15,
+						"name": "Green Fingers / The Funeral / The Tune in Dan's Cafe",
+						"air_date": "1972-01-05",
+						"runtime": 51
+					},
+					{
+						"id": 297829,
+						"season_number": 2,
+						"episode_number": 16,
+						"name": "Lindemann's Catch / The Late Mr. Peddington / A Feast of Blood",
+						"air_date": "1972-01-12",
+						"runtime": 51
+					},
+					{
+						"id": 297832,
+						"season_number": 2,
+						"episode_number": 17,
+						"name": "The Miracle at Camafeo / The Ghost of Sorworth Place",
+						"air_date": "1972-01-19",
+						"runtime": 51
+					},
+					{
+						"id": 297833,
+						"season_number": 2,
+						"episode_number": 18,
+						"name": "The Waiting Room / Last Rites for a Dead Druid",
+						"air_date": "1972-01-26",
+						"runtime": 51
+					},
+					{
+						"id": 297837,
+						"season_number": 2,
+						"episode_number": 19,
+						"name": "Deliveries in the Rear / Stop Killing Me / Dead Weight",
+						"air_date": "1972-02-09",
+						"runtime": 51
+					},
+					{
+						"id": 297839,
+						"season_number": 2,
+						"episode_number": 20,
+						"name": "I'll Never Leave You - Ever / There Aren't Any More MacBanes",
+						"air_date": "1972-02-16",
+						"runtime": 51
+					},
+					{
+						"id": 297840,
+						"season_number": 2,
+						"episode_number": 21,
+						"name": "The Sins of the Fathers / You Can't Get Help Like That Anymore",
+						"air_date": "1972-02-23",
+						"runtime": 51
+					},
+					{
+						"id": 297842,
+						"season_number": 2,
+						"episode_number": 22,
+						"name": "The Caterpillar / Little Girl Lost",
+						"air_date": "1972-03-01",
+						"runtime": 51
+					}
+				]
+			},
+			"4318/3": {
+				"episodes": [
+					{
+						"id": 297862,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "The Return of the Sorcerer",
+						"air_date": "1972-09-24",
+						"runtime": 26
+					},
+					{
+						"id": 297863,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "The Girl with the Hungry Eyes",
+						"air_date": "1972-10-01",
+						"runtime": 26
+					},
+					{
+						"id": 297864,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "Rare Objects",
+						"air_date": "1972-10-22",
+						"runtime": 26
+					},
+					{
+						"id": 297865,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "Spectre in Tap-Shoes",
+						"air_date": "1972-10-29",
+						"runtime": 26
+					},
+					{
+						"id": 297866,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "You Can Come Up Now, Mrs. Millikan / Smile Please",
+						"air_date": "1972-11-12",
+						"runtime": 26
+					},
+					{
+						"id": 297868,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "The Other Way Out",
+						"air_date": "1972-11-19",
+						"runtime": 26
+					},
+					{
+						"id": 297869,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "Fright Night",
+						"air_date": "1972-12-10",
+						"runtime": 26
+					},
+					{
+						"id": 297870,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "Finnegan's Flight",
+						"air_date": "1972-12-17",
+						"runtime": 26
+					},
+					{
+						"id": 297871,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "She'll Be Company for You",
+						"air_date": "1972-12-24",
+						"runtime": 26
+					},
+					{
+						"id": 297872,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "The Ring with the Red Velvet Ropes",
+						"air_date": "1973-01-07",
+						"runtime": 26
+					},
+					{
+						"id": 297873,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "Something in the Woodwork",
+						"air_date": "1973-01-14",
+						"runtime": 26
+					},
+					{
+						"id": 297874,
+						"season_number": 3,
+						"episode_number": 12,
+						"name": "Death on a Barge",
+						"air_date": "1973-03-04",
+						"runtime": 26
+					},
+					{
+						"id": 297875,
+						"season_number": 3,
+						"episode_number": 13,
+						"name": "Whisper",
+						"air_date": "1973-05-13",
+						"runtime": 26
+					},
+					{
+						"id": 297876,
+						"season_number": 3,
+						"episode_number": 14,
+						"name": "The Doll of Death",
+						"air_date": "1973-05-20",
+						"runtime": 26
+					},
+					{
+						"id": 297878,
+						"season_number": 3,
+						"episode_number": 15,
+						"name": "Hatred unto Death / How to Cure the Common Vampire",
+						"air_date": "1973-05-27",
+						"runtime": 26
+					}
+				]
+			}
+		},
+		"searchTv": {
+			"NIght Gallery": {
+				"results": [
+					{
+						"id": 4318,
+						"name": "Night Gallery",
+						"original_name": "Night Gallery",
+						"first_air_date": "1970-12-16"
+					}
+				]
+			}
+		}
+	},
+	"placed": [
+		[
+			"Night.Gallery.S02E01-E04.The.Boy.Who.Predicted.Earthquakes-Miss.Lovecraft.Sent.Me-The.Hand.of.Borgus.Weems-Phantom.of.What.Opera.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E1-4"
+		],
+		[
+			"Night.Gallery.S02E05-E08.A.Death.in.the.Family-The.Merciful-Class.of.99-Witches.Feast.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E2-5"
+		],
+		[
+			"Night.Gallery.S02E09-E11.Since.Aunt.Ada.Came.to.Stay-With.Apologies.to.Mr.Hyde-The.Flip.Side.of.Satan.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E3-5"
+		],
+		[
+			"Night.Gallery.S02E12-E15.A.Fear.of.Spiders-Junior-Marmalade.Wine-The.Academy.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E4-7"
+		],
+		[
+			"Night.Gallery.S02E16-E17.The.Phantom.Farmhouse-Silent.Snow.Secret.Snow.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E5-6"
+		],
+		[
+			"Night.Gallery.S02E18-E19.A.Question.of.Fear-The.Devil.Is.Not.Mocked.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E6-7"
+		],
+		[
+			"Night.Gallery.S02E20-E21.Midnight.Never.Ends-Brenda.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E7-8"
+		],
+		[
+			"Night.Gallery.S02E22-E25.The.Diary-A.Matter.of.Semantics-Big.Surprise-Professor.Peabodys.Last.Lecture.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E8-11"
+		],
+		[
+			"Night.Gallery.S02E26-E29.House.with.Ghost-Dr.Stringfellows.Rejuvenator-A.Midnight.Visit.to.the.Neighborhood.Blood.Bank-Hells.Bells.1080p.BluRay10Bit.DD2.0.H265-d3g.mkv",
+			"S2E9"
+		],
+		[
+			"Night.Gallery.S02E30-E31.The.Dark.Boy-Keep.in.Touch.Well.Think.of.Something.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E10-11"
+		],
+		[
+			"Night.Gallery.S02E32-E34.Pickmans.Model-The.Dear.Departed-An.Act.of.Chivalry.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E11-13"
+		],
+		[
+			"Night.Gallery.S02E35-E37.Cool.Air-Camera.Obscura-Quoth.the.Raven.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E12-14"
+		],
+		[
+			"Night.Gallery.S02E38-E39.The.Messiah.on.Mott.Street-The.Painted.Mirror.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E13-14"
+		],
+		[
+			"Night.Gallery.S02E40-E42.The.Different.Ones-Tell.David.-Logodas.Heads.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E14-16"
+		],
+		[
+			"Night.Gallery.S02E43-E45.Green.Fingers-The.Funeral-The.Tune.in.Dans.Cafe.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E15-17"
+		],
+		[
+			"Night.Gallery.S02E46-E48.Lindemanns.Catch-The.Late.Mr.Peddington-A.Feast.of.Blood.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E16-18"
+		],
+		[
+			"Night.Gallery.S02E49-E50.The.Ghost.of.Sorworth.Place-The.Miracle.at.Camafeo.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E17"
+		],
+		[
+			"Night.Gallery.S02E51-E52.The.Waiting.Room-Last.Rites.for.a.Dead.Druid.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E18-19"
+		],
+		[
+			"Night.Gallery.S02E53-E55.Deliveries.in.the.Rear-Stop.Killing.Me-Dead.Weight.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E19-21"
+		],
+		[
+			"Night.Gallery.S02E56-E57.Ill.Never.Leave.You.Ever-There.Arent.Any.More.MacBanes.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E20-21"
+		],
+		[
+			"Night.Gallery.S02E58-E59.The.Sins.of.the.Fathers-You.Cant.Get.Help.like.That.Anymore.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E21-22"
+		],
+		[
+			"Night.Gallery.S02E60-E61.The.Caterpillar-Little.Girl.Lost.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S2E22"
+		],
+		[
+			"Night.Gallery.S01E01-E03.The.Cemetery-Eyes-The.Escape.Route.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			null
+		],
+		[
+			"Night.Gallery.S01E04-E05.The.Dead.Man-The.Housekeeper.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S1E1-2"
+		],
+		[
+			"Night.Gallery.S01E06-E08.Room.with.a.View-The.Little.Black.Bag-The.Nature.of.the.Enemy.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S1E2-4"
+		],
+		[
+			"Night.Gallery.S01E09-E10.The.House-Certain.Shadows.on.the.Wall.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S1E3-4"
+		],
+		[
+			"Night.Gallery.S01E11-E12.Make.Me.Laugh-Clean.Kills.and.Other.Trophies.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S1E4-5"
+		],
+		[
+			"Night.Gallery.S01E13-E15.Pamelas.Voice-Lone.Survivor-The.Doll.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S1E5"
+		],
+		[
+			"Night.Gallery.S01E16-E17.Theyre.Tearing.Down.Tim.Rileys.Bar-The.Last.Laurel.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S1E6"
+		],
+		[
+			"Night.Gallery.S03E01.The.Return.of.the.Sorcerer.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S3E1"
+		],
+		[
+			"Night.Gallery.S03E02.The.Girl.with.the.Hungry.Eyes.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S3E2"
+		],
+		["Night.Gallery.S03E03.Rare.Objects.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv", "S3E3"],
+		["Night.Gallery.S03E04.Spectre.in.Tap.Shoes.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv", "S3E4"],
+		[
+			"Night.Gallery.S03E05-E06.You.Can.Come.Up.Now.Mrs.Millikan-Smile.Please.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S3E5-6"
+		],
+		["Night.Gallery.S03E07.The.Other.Way.Out.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv", "S3E6"],
+		["Night.Gallery.S03E08.Fright.Night.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv", "S3E7"],
+		["Night.Gallery.S03E09.Finnegans.Flight.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv", "S3E8"],
+		[
+			"Night.Gallery.S03E10.Shell.Be.Company.for.You.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S3E9"
+		],
+		[
+			"Night.Gallery.S03E11.The.Ring.with.the.Red.Velvet.Ropes.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S3E10"
+		],
+		[
+			"Night.Gallery.S03E12.Something.in.the.Woodwork.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S3E11"
+		],
+		["Night.Gallery.S03E13.Death.on.a.Barge.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv", "S3E12"],
+		["Night.Gallery.S03E14.Whisper.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv", "S3E13"],
+		["Night.Gallery.S03E15.The.Doll.of.Death.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv", "S3E14"],
+		[
+			"Night.Gallery.S03E16-E17.Hatred.unto.Death-How.to.Cure.the.Common.Vampire.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+			"S3E15"
+		]
+	],
+	"request": {
+		"name": "NIght Gallery S01-S03 br 10bit dd2 hevc-d3g",
+		"hash": null,
+		"imdbId": "tt0065327",
+		"files": [
+			{
+				"path": "Night.Gallery.S02E01-E04.The.Boy.Who.Predicted.Earthquakes-Miss.Lovecraft.Sent.Me-The.Hand.of.Borgus.Weems-Phantom.of.What.Opera.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E05-E08.A.Death.in.the.Family-The.Merciful-Class.of.99-Witches.Feast.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E09-E11.Since.Aunt.Ada.Came.to.Stay-With.Apologies.to.Mr.Hyde-The.Flip.Side.of.Satan.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E12-E15.A.Fear.of.Spiders-Junior-Marmalade.Wine-The.Academy.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E16-E17.The.Phantom.Farmhouse-Silent.Snow.Secret.Snow.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E18-E19.A.Question.of.Fear-The.Devil.Is.Not.Mocked.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E20-E21.Midnight.Never.Ends-Brenda.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E22-E25.The.Diary-A.Matter.of.Semantics-Big.Surprise-Professor.Peabodys.Last.Lecture.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E26-E29.House.with.Ghost-Dr.Stringfellows.Rejuvenator-A.Midnight.Visit.to.the.Neighborhood.Blood.Bank-Hells.Bells.1080p.BluRay10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E30-E31.The.Dark.Boy-Keep.in.Touch.Well.Think.of.Something.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E32-E34.Pickmans.Model-The.Dear.Departed-An.Act.of.Chivalry.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E35-E37.Cool.Air-Camera.Obscura-Quoth.the.Raven.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E38-E39.The.Messiah.on.Mott.Street-The.Painted.Mirror.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E40-E42.The.Different.Ones-Tell.David.-Logodas.Heads.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E43-E45.Green.Fingers-The.Funeral-The.Tune.in.Dans.Cafe.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E46-E48.Lindemanns.Catch-The.Late.Mr.Peddington-A.Feast.of.Blood.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E49-E50.The.Ghost.of.Sorworth.Place-The.Miracle.at.Camafeo.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E51-E52.The.Waiting.Room-Last.Rites.for.a.Dead.Druid.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E53-E55.Deliveries.in.the.Rear-Stop.Killing.Me-Dead.Weight.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E56-E57.Ill.Never.Leave.You.Ever-There.Arent.Any.More.MacBanes.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E58-E59.The.Sins.of.the.Fathers-You.Cant.Get.Help.like.That.Anymore.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S02E60-E61.The.Caterpillar-Little.Girl.Lost.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "NIght Gallery S02 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S01E01-E03.The.Cemetery-Eyes-The.Escape.Route.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S01 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S01E04-E05.The.Dead.Man-The.Housekeeper.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S01 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S01E06-E08.Room.with.a.View-The.Little.Black.Bag-The.Nature.of.the.Enemy.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S01 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S01E09-E10.The.House-Certain.Shadows.on.the.Wall.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S01 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S01E11-E12.Make.Me.Laugh-Clean.Kills.and.Other.Trophies.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S01 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S01E13-E15.Pamelas.Voice-Lone.Survivor-The.Doll.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S01 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S01E16-E17.Theyre.Tearing.Down.Tim.Rileys.Bar-The.Last.Laurel.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S01 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E01.The.Return.of.the.Sorcerer.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E02.The.Girl.with.the.Hungry.Eyes.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E03.Rare.Objects.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E04.Spectre.in.Tap.Shoes.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E05-E06.You.Can.Come.Up.Now.Mrs.Millikan-Smile.Please.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E07.The.Other.Way.Out.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E08.Fright.Night.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E09.Finnegans.Flight.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E10.Shell.Be.Company.for.You.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E11.The.Ring.with.the.Red.Velvet.Ropes.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E12.Something.in.the.Woodwork.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E13.Death.on.a.Barge.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E14.Whisper.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E15.The.Doll.of.Death.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			},
+			{
+				"path": "Night.Gallery.S03E16-E17.Hatred.unto.Death-How.to.Cure.the.Common.Vampire.1080p.BluRay.10Bit.DD2.0.H265-d3g.mkv",
+				"folder": "Night Gallery S03 br 10bit dd hevc-d3g"
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "`NIght Gallery S01-S03 br 10bit dd2 hevc-d3g` from production's placements of 2026-12-04 and 12-05: the release's name and its 44 videos and folders as DMM's AvailableFile list holds them for its hash (Real-Debrid's layout), tt0065327, `parts` and `shows`; the hash left out. TMDB's find, show 4318, its episode groups, the seasons placement read and the search for its name, and TheTVDB's episode list of series 70382, from their own APIs on 2026-12-05, cut to the fields placement reads. Its files number each segment (`S02E22-E25.The.Diary-A.Matter.of.Semantics-…`), where TMDB lists the segments of a broadcast as one episode (\"The Diary / A Matter of Semantics / …\"); live DMM left two of them unplaced after 2026-12-04."
+}

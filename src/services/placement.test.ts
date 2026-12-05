@@ -67,6 +67,9 @@ import fun1023 from '@/test/fixtures/placement/rex-fun-2026-10-23.json';
 import fun1024 from '@/test/fixtures/placement/rex-fun-2026-10-24.json';
 import fun1025 from '@/test/fixtures/placement/rex-fun-2026-10-25.json';
 import fun1101 from '@/test/fixtures/placement/rex-fun-2026-11-01.json';
+import runByNumbersDoubles from '@/test/fixtures/placement/run-by-numbers-double-episodes.json';
+import runByNumbersFinale from '@/test/fixtures/placement/run-by-numbers-generic-title.json';
+import runByNumbersSegments from '@/test/fixtures/placement/run-by-numbers-segment-episodes.json';
 import runTogether from '@/test/fixtures/placement/run-together-segments.json';
 import runningBeforeTitle from '@/test/fixtures/placement/running-number-before-title.json';
 import sBeforeNxm from '@/test/fixtures/placement/s-before-nxm.json';
@@ -3968,5 +3971,55 @@ describe("a file of another show in a show's release", () => {
 	it('leaves such a file unplaced for a caller that does not read it', async () => {
 		const pack = await placed('BATMAN The Animated Series (1992-1999)', false);
 		expect(pack('Holiday Knights')).toEqual([null, 2098, null, null, null]);
+	});
+});
+
+describe("a run a file's numbers stretch past the episode its title names (production's placements, 2026-12-05)", () => {
+	// `placed` records each release as placed today, not as TMDB titles it: the runs numbers stretch
+	// (`S14E03 - 16 Chefs Compete` on S14E3-16, `S06E04-E05.Niagara` on S6E4-5, Night Gallery's
+	// `S02E22-E25` on S2E8-11) are each one TMDB episode, and wrong
+	const placed = async (
+		fixture: { request: unknown; answers: unknown; placed: unknown },
+		tmdbId: number
+	) => {
+		const { releases } = await place(
+			[fixture.request as PlaceRequest],
+			Infinity,
+			recordedSources(fixture.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', tmdbId });
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+		]);
+		expect(at).toEqual(fixture.placed);
+		return (part: string) => at.find(([path]) => path!.includes(part))![1];
+	};
+
+	it('keeps a file with a title TMDB lacks on its number', async () => {
+		const at = await placed(runByNumbersFinale, 2370);
+		// `S14E03 - 16 Chefs Compete` reads as the run S14E3-16 by its numbers, its title naming S14E3
+		// alone; `S14E16 - Finale`, TMDB's S14E16 "Winner Chosen", is no episode its title holds
+		expect(at('S14E16 - Finale')).toBe('S14E16');
+	});
+
+	it('keeps the file after a double episode on the episode TMDB titles as it', async () => {
+		const at = await placed(runByNumbersDoubles, 2316);
+		// TMDB lists each double once: S4E1 "Fun Run", S4E2 "Dunder Mifflin Infinity", S6E4 "Niagara",
+		// S6E5 "Mafia", S7E11 "Classy Christmas", S7E12 "Ultimatum"
+		expect(at('S04E03-E04.Dunder.Mifflin.Infinity')).toBe('S4E2');
+		expect(at('S06E06.Mafia')).toBe('S6E5');
+		expect(at('S07E13.Ultimatum')).toBe('S7E12');
+	});
+
+	it('keeps a file of segments on the one episode TMDB titles by them', async () => {
+		const at = await placed(runByNumbersSegments, 4318);
+		// TMDB's S2E9 "House, with Ghost / A Midnight Visit to the Neighborhood Blood Bank / Dr.
+		// Stringfellow's Rejuvenator / Hell's Bells" and S2E17 "The Miracle at Camafeo / The Ghost of
+		// Sorworth Place", beside `S02E22-E25` read as S2E8-11 and `S02E46-E48` as S2E16-18
+		expect(at('S02E26-E29.House.with.Ghost')).toBe('S2E9');
+		expect(at('S02E49-E50.The.Ghost.of.Sorworth.Place')).toBe('S2E17');
 	});
 });
