@@ -1,5 +1,10 @@
 import { identifyItems } from '@/pages/api/library/identify';
-import handler, { MAX_FILES, MAX_RELEASES } from '@/pages/api/sponsor/place';
+import handler, {
+	BUSY_RETRY_SECONDS,
+	MAX_FILES,
+	MAX_PLACING,
+	MAX_RELEASES,
+} from '@/pages/api/sponsor/place';
 import { cachedSources, placeReleases, titled } from '@/services/placement';
 import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/withRateLimit';
 import { repository } from '@/services/repository';
@@ -290,6 +295,52 @@ describe('/api/sponsor/place', () => {
 		// 100 releases a call: a 10,000-release library backfills in under two minutes
 		expect(RATE_LIMIT_CONFIGS.sponsorPlace).toMatchObject({ rateLimit: 60, windowSeconds: 60 });
 		expect(mockPlace).not.toHaveBeenCalled();
+	});
+
+	it('answers 429 with a spread Retry-After while a replica already places its most', async () => {
+		// a rules bump on 2026-12-05 had every zurg re-place its library at once and held p99 near 25 s
+		const held: Array<() => void> = [];
+		mockPlace.mockImplementation(
+			() =>
+				new Promise((resolve) => {
+					held.push(() => resolve({ releases: [], complete: true }));
+				})
+		);
+		const running = Array.from({ length: MAX_PLACING }, () =>
+			handler(post({ releases: [CONAN] }), createMockResponse())
+		);
+		await vi.waitFor(() => expect(held).toHaveLength(MAX_PLACING));
+
+		const busy = createMockResponse();
+		await handler(post({ releases: [CONAN] }), busy);
+		expect(busy.status).toHaveBeenCalledWith(429);
+		const retry = Number(
+			vi.mocked(busy.setHeader).mock.calls.find(([h]) => h === 'Retry-After')?.[1]
+		);
+		expect(retry).toBeGreaterThanOrEqual(BUSY_RETRY_SECONDS[0]);
+		expect(retry).toBeLessThanOrEqual(BUSY_RETRY_SECONDS[1]);
+		expect(mockPlace).toHaveBeenCalledTimes(MAX_PLACING);
+
+		held.forEach((release) => release());
+		await Promise.all(running);
+		const after = createMockResponse();
+		mockPlace.mockResolvedValueOnce({ releases: [], complete: true });
+		await handler(post({ releases: [CONAN] }), after);
+		expect(after.status).toHaveBeenCalledWith(200);
+	});
+
+	it('frees its place when placing throws', async () => {
+		mockPlace.mockRejectedValue(new Error('boom'));
+		for (let i = 0; i < MAX_PLACING + 1; i++) {
+			const res = createMockResponse();
+			await handler(post({ releases: [CONAN] }), res);
+			expect(res.status).toHaveBeenCalledWith(500);
+		}
+		mockPlace.mockReset();
+		mockPlace.mockResolvedValueOnce({ releases: [], complete: true });
+		const res = createMockResponse();
+		await handler(post({ releases: [CONAN] }), res);
+		expect(res.status).toHaveBeenCalledWith(200);
 	});
 
 	it('requires a DMM API key', async () => {

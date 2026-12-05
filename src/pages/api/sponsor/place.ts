@@ -16,6 +16,16 @@ export const MAX_RELEASES = 100;
 export const MAX_FILES = 2000;
 /** Releases still waiting past this are answered `skipped`, for zurg to ask again. */
 const BUDGET_MS = 25_000;
+/**
+ * Placements one replica works on at once. A rules bump makes every sponsor's zurg ask again
+ * about its whole library, and placing is CPU work on the same event loop as every other route:
+ * on 2026-12-05 about four at once per replica held DMM's p99 near 25 s. A call over the cap is
+ * answered 429, which zurg waits out by Retry-After, keeping the placement it already has.
+ */
+export const MAX_PLACING = 2;
+/** Retry-After for a call over the cap, spread so shed zurgs do not come back together. */
+export const BUSY_RETRY_SECONDS = [30, 90] as const;
+let placing = 0;
 const IMDB_ID = /^tt\d{7,}$/;
 const misses = new PlacementMissService();
 
@@ -102,6 +112,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		});
 	}
 
+	if (placing >= MAX_PLACING) {
+		const [low, high] = BUSY_RETRY_SECONDS;
+		res.setHeader('Retry-After', String(low + Math.floor(Math.random() * (high - low + 1))));
+		return res.status(429).json({ error: 'Placement is busy, ask again later' });
+	}
+	placing++;
 	try {
 		const deadline = Date.now() + BUDGET_MS;
 		const identify: Identify = async (unknown) => {
@@ -132,5 +148,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	} catch (error) {
 		console.error('Failed to place sponsor releases', error);
 		return res.status(500).json({ error: 'Internal server error' });
+	} finally {
+		placing--;
 	}
 }
