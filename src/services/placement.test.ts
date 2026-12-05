@@ -30,6 +30,7 @@ import dubStudio from '@/test/fixtures/placement/dub-studio-season.json';
 import e00Parts from '@/test/fixtures/placement/e00-parts-in-parentheses.json';
 import e00Pilot from '@/test/fixtures/placement/e00-pilot.json';
 import episodeCopies from '@/test/fixtures/placement/episode-copies-in-one-release.json';
+import tokensOtherwise from '@/test/fixtures/placement/episode-tokens-written-otherwise.json';
 import betweenPairs from '@/test/fixtures/placement/episodes-between-aligned-pairs.json';
 import episodesSentFilmIds from '@/test/fixtures/placement/episodes-sent-film-ids.json';
 import fairyTail from '@/test/fixtures/placement/fairy-tail-ovas.json';
@@ -4280,5 +4281,37 @@ describe('a daily show named by its year, running number, day and month (2026-12
 		expect(of('WWE.Raw.2001.404.19.02')).toBe('S9E8');
 		expect(of('WWE.Raw.2001.422.25.06')).toBe('S9E26');
 		expect(files.every(([[, at]]) => at !== null)).toBe(true);
+	});
+});
+
+describe('an episode token written another way (2026-12-05)', () => {
+	it('reads look-alike letters, a token run into the name, `T01E02` and a season in halves', async () => {
+		const files = await placedFiles(tokensOtherwise);
+		expect(files).toEqual(tokensOtherwise.placed);
+		const of = (part: string) => files.flat().find(([path]) => path!.includes(part))![1];
+		// Scrubs' Cyrillic `3х05`, listed by Real-Debrid as `3õ05`: TMDB's S3E5 "My Brother, Where Art Thou?"
+		expect(of('3õ05 My Brother')).toBe('S3E5');
+		expect(of('3õ18 His Story II')).toBe('S3E18');
+		expect(of('StrangerThingsS03x03')).toBe('S3E3');
+		// The Eternaut's Cyrillic `Е`: S1E6 "Cold Tomato Juice"
+		expect(of('S01Е06')).toBe('S1E6');
+		// Silicon Valley's `T01E03 - Contrato social`: S1E3 "Articles of Incorporation"
+		expect(of('T01E03 - Contrato social')).toBe('S1E3');
+		// Vikings' second half by its titles: S6E15 "All at Sea", S6E20 "The Last Act"
+		expect(of('S06P01E09.Resurrection')).toBe('S6E9');
+		expect(of('S06P02E05.All.At.Sea')).toBe('S6E15');
+		expect(of('S06P02E10.The.Last.Act')).toBe('S6E20');
+	});
+
+	it("never places a half's file by its own count alone", async () => {
+		// untitled, `S06P02E05` is no S6E5, which is the first half's "The Key"
+		const request = {
+			...tokensOtherwise.requests[4],
+			files: [
+				{ path: 'Vikings.S06P02E05.1080p.AMZN.WEB-DL.DDP5.1.H.264-WADU.mkv', folder: '' },
+			],
+		};
+		const [[[, at]]] = await placedFiles({ request, answers: tokensOtherwise.answers });
+		expect(at).toBeNull();
 	});
 });

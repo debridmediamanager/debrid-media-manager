@@ -1990,7 +1990,8 @@ async function placeFiles(
 	// microtasks, and a hand-back in one let the rest run on
 	const movedBy: boolean[] = [];
 	for (const [at, found] of yielded.entries()) {
-		if (!found?.titled || !numbers[at]) {
+		// a half's file (`S06P02E05`) has no numbers of its own to be moved off
+		if (!found?.titled || !numbers[at] || numbers[at]!.titledOnly) {
 			movedBy.push(false);
 			continue;
 		}
@@ -2063,7 +2064,8 @@ async function placeFiles(
 	numbers.forEach((n, i) => {
 		const found = dropped[i];
 		const key = `${n?.season}|${n?.episode}`;
-		if (n && n.end === null && found?.titled && !titledAt.has(key)) titledAt.set(key, found);
+		if (n && n.end === null && !n.titledOnly && found?.titled && !titledAt.has(key))
+			titledAt.set(key, found);
 	});
 	// ponytail: a gap of up to a cour's episodes; widen it when a longer one turns up
 	const nearest = (season: number | null, episode: number, step: 1 | -1) => {
@@ -2077,7 +2079,8 @@ async function placeFiles(
 	for (const [at, found] of dropped.entries()) {
 		const own = numbers[at];
 		const [before, after] =
-			found || !own || own.end !== null || earlier(at)
+			// nor a file only its title may place (`S06P02E05`): the numbers it shares are another half's
+			found || !own || own.end !== null || own.titledOnly || earlier(at)
 				? [null, null]
 				: [nearest(own.season, own.episode, -1), nearest(own.season, own.episode, 1)];
 		const between = before &&

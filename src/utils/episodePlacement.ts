@@ -54,6 +54,8 @@ export interface FileNumbers {
 	running?: number;
 	/** A part Plex stacks the file as, named right after its episode (`S01E24.Part.2`, `S04E13 - pt1`). */
 	part?: number;
+	/** The numbers count only where the file's title names the episode (`S06P02E05`, a half's own count). */
+	titledOnly?: true;
 }
 
 export interface TmdbSeason {
@@ -319,6 +321,22 @@ const NXM_TOKEN = /(?<![a-z\d])\d{1,2}x\d{1,3}(?![a-z\d])/gi;
 // Spanish scene's chapter, its season before its episode: `The Boys [4k 2160p][Cap.507]` is S5E7, `Los
 // Simpson - Temporada 23 [HDTV][Cap 2302]` S23E2; never a pack's range (`[Cap. 101_113]`)
 const CHAPTER = /\[cap[.\s]?(\d{1,2})(\d{2})\]/i;
+// An episode token written another way: with a Cyrillic look-alike, The Eternaut's `S01Е06` (an `Е`)
+// and Scrubs' `3х10` (an `х`, which Real-Debrid lists as `3õ10`); run into the show's name,
+// `StrangerThingsS03x03`; Portuguese, `T01E02` (temporada). Two digits after the `х`: a dub
+// studio's `2х2` is none
+const LOOKALIKE_E = /(?<![\p{L}\d])([Ss]\d{1,2})[Ее](?=\d{1,3}(?!\d))/gu;
+const LOOKALIKE_X = /(?<![\p{L}\d])(\d{1,2})[хХõ](?=\d{2,3}(?!\d))/gu;
+const RUN_INTO_NAME = /(?<=\p{Ll})(?=S\d{1,2}[xE]\d{1,3}(?!\d))/gu;
+const TEMPORADA = /(?<![\p{L}\d])T(?=\d{1,2}E\d{1,3}(?!\d))/gu;
+// A season aired in halves, each numbered from 1: Vikings' `S06P02E05.All.At.Sea` is TMDB's S6E15
+const HALF_SEASON = /(?:^|[^a-z0-9])s(\d{1,2})p\d{1,2}e(\d{1,3})(?![0-9])/i;
+const tokened = (stem: string) =>
+	stem
+		.replace(LOOKALIKE_E, '$1E')
+		.replace(LOOKALIKE_X, '$1x')
+		.replace(RUN_INTO_NAME, ' ')
+		.replace(TEMPORADA, 'S');
 
 // A daily show's air date: `WWE.RAW.2026.10.05`, `RAW 2026.09.14 1080`, `Saturday Night Live 2018 12.04`.
 const AIR_DATE = /(?<!\d)((?:19|20)\d{2})[\s._-](0[1-9]|1[0-2])[\s._-](0[1-9]|[12]\d|3[01])(?!\d)/;
@@ -542,7 +560,7 @@ export function fileNumbers(
 	single: boolean
 ): FileNumbers | null {
 	const file = path.split('/').pop() ?? path;
-	const named = unbracketed(file.replace(EXTENSION, ''));
+	const named = unbracketed(tokened(file.replace(EXTENSION, '')));
 	const stem = OVA_NUMBER.test(named) ? named.replace(ZURG_EXTRA, '') : named;
 	if (SAMPLE.test(stem) || EXTRA_SUFFIX.test(stem)) return null;
 	const below = (folder?.split('/').pop() ?? '').trim();
@@ -582,6 +600,11 @@ export function fileNumbers(
 	if (folder?.split('/').some((part) => EXTRAS_FOLDER.test(part.trim()))) return null;
 	const chaptered = chapter(unchecked);
 	if (chaptered) return chaptered;
+	// how far the halves before it run is TMDB's to say, so only its title places it
+	const half = HALF_SEASON.exec(unchecked);
+	if (half && positive(half[1]) && positive(half[2])) {
+		return { season: Number(half[1]), episode: Number(half[2]), end: null, titledOnly: true };
+	}
 
 	if (folderSeason !== null) {
 		const code = SEASON_LEADING.exec(stem);
@@ -1074,6 +1097,7 @@ async function placeByRules(
 			...(part && show.parts ? { part } : {}),
 			titled: true,
 		};
+	if (numbers.titledOnly) return null;
 
 	// the show's name and the episode's own number where a title would be: the show's running
 	// number under another numbering's season. Hulu's `BLEACH.S02E22.Sub.Bleach.22` is Bleach's
@@ -1732,7 +1756,7 @@ const SHOW_CODE_LEAD = /^\D*?\S\s+-\s+(?=[1-9]\d{2}[ab]\s+-\s)/i;
 const TITLE_LEAD = /^-?\d+(?:\.\d+)?(?:[a-z](?:-[a-z])?|-\d{1,2})?\.?\s*(?:-\s+)?/;
 // The episode token of a scene name, and further episodes of a multi-episode file after it.
 const SCENE_TOKEN =
-	/(?:^|[^a-z0-9])(?:s\d{1,2}[\s._-]*e\d{1,3}|s?\d{1,2}x\d{1,3}|s?(?:19|20)\d{2}[xe]\d{2})(?![0-9])/i;
+	/(?:^|[^a-z0-9])(?:s\d{1,2}(?:p\d{1,2})?[\s._-]*e\d{1,3}|s?\d{1,2}x\d{1,3}|s?(?:19|20)\d{2}[xe]\d{2})(?![0-9])/i;
 const MORE_EPISODES = /^(?:[\s._-]*-?[\s._-]*e\d{1,3}(?![0-9]))*/i;
 // A half-hour's segment letter joined to its number: `SpongeBob SquarePants S01E01B Reef Blower`.
 const SEGMENT_LETTER = /^[a-d](?=[\s._-]|$)/i;
@@ -1748,7 +1772,7 @@ export function titleOf(
 
 /** What follows a file's episode token, its code or its number, where its title is. */
 function titleRest(file: string, numbers: FileNumbers): string {
-	const stem = unbracketed(file.replace(EXTENSION, ''));
+	const stem = unbracketed(tokened(file.replace(EXTENSION, '')));
 	// a group's bracket is no episode token (`[0x539]`); it can be the number (`[Episode 19] …`)
 	const grouped = stem.match(LEADING_GROUPS)?.[0].length ?? 0;
 	const token = SCENE_TOKEN.exec(stem.slice(grouped));
