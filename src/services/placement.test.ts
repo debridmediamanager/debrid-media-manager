@@ -37,6 +37,7 @@ import filmNumbered from '@/test/fixtures/placement/film-numbered-specials.json'
 import filmsBeforeShows from '@/test/fixtures/placement/films-before-shows.json';
 import filmsByTitle from '@/test/fixtures/placement/films-by-title.json';
 import filmsInShows from '@/test/fixtures/placement/films-in-show-releases.json';
+import filmsByIdInFile from '@/test/fixtures/placement/films-named-by-id-in-file.json';
 import filmsOfEpisodes from '@/test/fixtures/placement/films-of-imdb-episodes.json';
 import filmsOfSentEpisodeIds from '@/test/fixtures/placement/films-of-sent-episode-ids.json';
 import filmsTitledApart from '@/test/fixtures/placement/films-titled-apart.json';
@@ -2447,6 +2448,38 @@ describe('a short film sent for videos that run more than twice as long', () => 
 			expect(releases[0]).toEqual(c.expect);
 		}
 	);
+});
+
+describe('a film its own file name gives the id of', () => {
+	// fun's film library and production's placement misses (2026-12-05): the 36 Radarr-named films
+	// of a Marvel box set the identifier names nothing, 82 Jellyfin-named films of the Eclipse Series
+	// and Blade Runner's Final Cut in a pack sent with Blade Runner: Black Lotus' id, all left
+	// unplaced; a show's id in a file name names no film (see the fixtures README)
+	const from = recordedSources(filmsByIdInFile.answers);
+	const ask = (c: (typeof filmsByIdInFile.cases)[number]) =>
+		place([c.request as PlaceRequest], Infinity, from, async (list) =>
+			list.map(() => null)
+		).then(({ releases }) => releases[0]);
+
+	it.each(filmsByIdInFile.cases.map((c) => [c.request.name, c] as const))(
+		'answers %s',
+		async (_, c) => {
+			expect(await ask(c)).toEqual(c.expect);
+		}
+	);
+
+	it("titles each film of a release named nothing, as zurg names the film's folder", async () => {
+		const box = filmsByIdInFile.cases.find((c) => c.request.name.startsWith('Marvel'))!;
+		const placed = await titled(await ask(box), from);
+		expect(placed.kind).toBeNull();
+		expect(placed.files.filter((file) => file.kind === 'movie' && file.year)).toHaveLength(36);
+		expect(placed.files[0]).toMatchObject({
+			kind: 'movie',
+			imdbId: 'tt0478970',
+			title: 'Ant-Man',
+			year: 2015,
+		});
+	});
 });
 
 describe('a fansub name written all in brackets', () => {

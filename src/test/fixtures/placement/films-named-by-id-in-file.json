@@ -1,0 +1,4390 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt2085059": null,
+			"tt9359796": null,
+			"tt0222549": null
+		},
+		"find": {
+			"tt2085059": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 42009,
+						"name": "Black Mirror",
+						"first_air_date": "2011-12-04"
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt9359796": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 84553,
+						"name": "Blade Runner: Black Lotus",
+						"first_air_date": "2021-11-14"
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt0083658": {
+				"movie_results": [
+					{
+						"id": 78,
+						"title": "Blade Runner",
+						"original_title": "Blade Runner",
+						"release_date": "1982-06-25"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0222549": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 317113,
+						"name": "Eclipse",
+						"first_air_date": "1984-04-30"
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt0042958": {
+				"movie_results": [
+					{
+						"id": 32690,
+						"title": "Scandal",
+						"original_title": "醜聞",
+						"release_date": "1950-04-26"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0105574": {
+				"movie_results": [],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0027307": {
+				"movie_results": [
+					{
+						"id": 100033,
+						"title": "Mr. Thank You",
+						"original_title": "有りがたうさん",
+						"release_date": "1936-02-27"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0035823": {
+				"movie_results": [
+					{
+						"id": 63771,
+						"title": "Douce",
+						"original_title": "Douce",
+						"release_date": "1943-11-09"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0085297": {
+				"movie_results": [
+					{
+						"id": 42106,
+						"title": "Carmen",
+						"original_title": "Carmen",
+						"release_date": "1983-05-06"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0075404": {
+				"movie_results": [
+					{
+						"id": 50183,
+						"title": "The Ascent",
+						"original_title": "Восхождение",
+						"release_date": "1977-04-02"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0027672": {
+				"movie_results": [
+					{
+						"id": 74581,
+						"title": "Sisters of the Gion",
+						"original_title": "祇園の姉妹",
+						"release_date": "1936-10-15"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0034928": {
+				"movie_results": [
+					{
+						"id": 23033,
+						"title": "Jungle Book",
+						"original_title": "Jungle Book",
+						"release_date": "1942-04-03"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0040980": {
+				"movie_results": [
+					{
+						"id": 85844,
+						"title": "Women of the Night",
+						"original_title": "夜の女たち",
+						"release_date": "1948-05-26"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0781599": {
+				"movie_results": [
+					{
+						"id": 111304,
+						"title": "Black Sun",
+						"original_title": "黒い太陽",
+						"release_date": "1964-04-24"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0150430": {
+				"movie_results": [
+					{
+						"id": 76702,
+						"title": "Désiré",
+						"original_title": "Désiré",
+						"release_date": "1937-12-03"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0041998": {
+				"movie_results": [
+					{
+						"id": 51143,
+						"title": "Thirst",
+						"original_title": "Törst",
+						"release_date": "1949-10-17"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0035001": {
+				"movie_results": [
+					{
+						"id": 63981,
+						"title": "Summer Light",
+						"original_title": "Lumière d'été",
+						"release_date": "1943-03-26"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0034093": {
+				"movie_results": [
+					{
+						"id": 64897,
+						"title": "Stormy Waters",
+						"original_title": "Remorques",
+						"release_date": "1941-11-27"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0032655": {
+				"movie_results": [
+					{
+						"id": 64926,
+						"title": "June Night",
+						"original_title": "Juninatten",
+						"release_date": "1940-04-03"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0048933": {
+				"movie_results": [
+					{
+						"id": 43255,
+						"title": "Street of Shame",
+						"original_title": "赤線地帯",
+						"release_date": "1956-03-18"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0048198": {
+				"movie_results": [
+					{
+						"id": 21490,
+						"title": "I Live in Fear",
+						"original_title": "生きものの記録",
+						"release_date": "1955-11-22"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0024710": {
+				"movie_results": [
+					{
+						"id": 84248,
+						"title": "A Man's Head",
+						"original_title": "La Tête d'un homme",
+						"release_date": "1933-02-18"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0023303": {
+				"movie_results": [
+					{
+						"id": 43145,
+						"title": "One Hour with You",
+						"original_title": "One Hour with You",
+						"release_date": "1932-03-23"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0092561": {
+				"movie_results": [
+					{
+						"id": 114033,
+						"title": "… And the Pursuit of Happiness",
+						"original_title": "… And the Pursuit of Happiness",
+						"release_date": "1986-06-27"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0030337": {
+				"movie_results": [
+					{
+						"id": 76848,
+						"title": "A Woman's Face",
+						"original_title": "En kvinnas ansikte",
+						"release_date": "1938-10-31"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0055597": {
+				"movie_results": [
+					{
+						"id": 43028,
+						"title": "Victim",
+						"original_title": "Victim",
+						"release_date": "1961-08-01"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0041232": {
+				"movie_results": [
+					{
+						"id": 132122,
+						"title": "Chains",
+						"original_title": "Catene",
+						"release_date": "1949-10-29"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0105580": {
+				"movie_results": [],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0063371": {
+				"movie_results": [
+					{
+						"id": 105348,
+						"title": "The Party and the Guests",
+						"original_title": "O slavnosti a hostech",
+						"release_date": "1966-12-30"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0062474": {
+				"movie_results": [
+					{
+						"id": 86750,
+						"title": "Warrendale",
+						"original_title": "Warrendale",
+						"release_date": "1967-06-07"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0023345": {
+				"movie_results": [
+					{
+						"id": 92413,
+						"title": "The Red Head",
+						"original_title": "Poil de carotte",
+						"release_date": "1932-11-04"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0062773": {
+				"movie_results": [
+					{
+						"id": 112630,
+						"title": "Calcutta",
+						"original_title": "Calcutta",
+						"release_date": "1969-04-16"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0061196": {
+				"movie_results": [
+					{
+						"id": 50013,
+						"title": "Wings",
+						"original_title": "Крылья",
+						"release_date": "1966-11-10"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0090636": {
+				"movie_results": [
+					{
+						"id": 42020,
+						"title": "El amor brujo",
+						"original_title": "El amor brujo",
+						"release_date": "1986-03-23"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0028201": {
+				"movie_results": [
+					{
+						"id": 65642,
+						"title": "The Story of a Cheat",
+						"original_title": "Le Roman d'un tricheur",
+						"release_date": "1936-10-02"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0060082": {
+				"movie_results": [
+					{
+						"id": 95503,
+						"title": "Thirst for Love",
+						"original_title": "愛の渇き",
+						"release_date": "1967-02-18"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt1248984": {
+				"movie_results": [
+					{
+						"id": 71719,
+						"title": "I Am Waiting",
+						"original_title": "俺は待ってるぜ",
+						"release_date": "1957-10-22"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0063195": {
+				"movie_results": [
+					{
+						"id": 124597,
+						"title": "Genocide",
+						"original_title": "昆虫大戦争",
+						"release_date": "1968-11-09"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0078152": {
+				"movie_results": [
+					{
+						"id": 93669,
+						"title": "The Meetings of Anna",
+						"original_title": "Les Rendez-vous d'Anna",
+						"release_date": "1978-11-08"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0064591": {
+				"movie_results": [
+					{
+						"id": 63320,
+						"title": "Lions Love",
+						"original_title": "Lions Love",
+						"release_date": "1969-10-12"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0038146": {
+				"movie_results": [
+					{
+						"id": 43486,
+						"title": "Sylvia and the Ghost",
+						"original_title": "Sylvie et le fantôme",
+						"release_date": "1946-02-06"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt2017464": {
+				"movie_results": [
+					{
+						"id": 86823,
+						"title": "Intimidation",
+						"original_title": "ある脅迫",
+						"release_date": "1960-03-23"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0091125": {
+				"movie_results": [
+					{
+						"id": 79179,
+						"title": "God's Country",
+						"original_title": "God's Country",
+						"release_date": "1985-11-27"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0062042": {
+				"movie_results": [
+					{
+						"id": 77124,
+						"title": "Sing a Song of Sex",
+						"original_title": "日本春歌考",
+						"release_date": "1967-02-23"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0094143": {
+				"movie_results": [],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0023634": {
+				"movie_results": [
+					{
+						"id": 28268,
+						"title": "I Was Born, But...",
+						"original_title": "大人の見る繪本 生れてはみたけれど",
+						"release_date": "1932-06-03"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0059063": {
+				"movie_results": [
+					{
+						"id": 71725,
+						"title": "Man Is Not a Bird",
+						"original_title": "Čovek nije tica",
+						"release_date": "1965-03-06"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0060959": {
+				"movie_results": [
+					{
+						"id": 46919,
+						"title": "Daisies",
+						"original_title": "Sedmikrásky",
+						"release_date": "1966-12-30"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0154767": {
+				"movie_results": [
+					{
+						"id": 265984,
+						"title": "Love Letters",
+						"original_title": "Lettres d'amour",
+						"release_date": "1942-12-23"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0047832": {
+				"movie_results": [
+					{
+						"id": 66893,
+						"title": "The White Angel",
+						"original_title": "L'angelo bianco",
+						"release_date": "1955-04-06"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0037227": {
+				"movie_results": [
+					{
+						"id": 168994,
+						"title": "Army",
+						"original_title": "陸軍",
+						"release_date": "1944-12-07"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0169606": {
+				"movie_results": [
+					{
+						"id": 117426,
+						"title": "Beyond the Law",
+						"original_title": "Beyond the Law",
+						"release_date": "1968-04-02"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0038675": {
+				"movie_results": [
+					{
+						"id": 30734,
+						"title": "Crisis",
+						"original_title": "Kris",
+						"release_date": "1946-02-25"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0094675": {
+				"movie_results": [
+					{
+						"id": 2,
+						"title": "Ariel",
+						"original_title": "Ariel",
+						"release_date": "1988-10-21"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0054614": {
+				"movie_results": [
+					{
+						"id": 37038,
+						"title": "All Night Long",
+						"original_title": "All Night Long",
+						"release_date": "1962-02-06"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0036135": {
+				"movie_results": [
+					{
+						"id": 41996,
+						"title": "The Man in Grey",
+						"original_title": "The Man in Grey",
+						"release_date": "1943-08-06"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0023937": {
+				"movie_results": [
+					{
+						"id": 117412,
+						"title": "Passing Fancy",
+						"original_title": "出来ごころ",
+						"release_date": "1933-09-07"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0029706": {
+				"movie_results": [
+					{
+						"id": 92257,
+						"title": "Life Dances On",
+						"original_title": "Un carnet de bal",
+						"release_date": "1937-09-09"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0040418": {
+				"movie_results": [
+					{
+						"id": 51141,
+						"title": "Port of Call",
+						"original_title": "Hamnstad",
+						"release_date": "1948-10-11"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0065241": {
+				"movie_results": [
+					{
+						"id": 105627,
+						"title": "The Joke",
+						"original_title": "Žert",
+						"release_date": "1969-02-28"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0035039": {
+				"movie_results": [
+					{
+						"id": 265990,
+						"title": "The Marriage of Chiffon",
+						"original_title": "Le Mariage de Chiffon",
+						"release_date": "1942-08-06"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0030082": {
+				"movie_results": [
+					{
+						"id": 43852,
+						"title": "The Drum",
+						"original_title": "The Drum",
+						"release_date": "1938-04-07"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0046447": {
+				"movie_results": [
+					{
+						"id": 149190,
+						"title": "Tormento",
+						"original_title": "Tormento",
+						"release_date": "1950-02-11"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0020112": {
+				"movie_results": [
+					{
+						"id": 51759,
+						"title": "The Love Parade",
+						"original_title": "The Love Parade",
+						"release_date": "1929-11-19"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt5207892": {
+				"movie_results": [],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0101279": {
+				"movie_results": [
+					{
+						"id": 41781,
+						"title": "The Stranger",
+						"original_title": "আগন্তুক",
+						"release_date": "1991-05-07"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0071635": {
+				"movie_results": [
+					{
+						"id": 112451,
+						"title": "A Human Condition",
+						"original_title": "Humain, trop humain",
+						"release_date": "1974-04-03"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0071690": {
+				"movie_results": [
+					{
+						"id": 93934,
+						"title": "Je Tu Il Elle",
+						"original_title": "Je, tu, il, elle",
+						"release_date": "1974-11-19"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0057238": {
+				"movie_results": [
+					{
+						"id": 95508,
+						"title": "The Warped Ones",
+						"original_title": "狂熱の季節",
+						"release_date": "1960-09-03"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0134771": {
+				"movie_results": [
+					{
+						"id": 101929,
+						"title": "Black River",
+						"original_title": "黒い河",
+						"release_date": "1957-10-23"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0043048": {
+				"movie_results": [
+					{
+						"id": 39284,
+						"title": "To Joy",
+						"original_title": "Till glädje",
+						"release_date": "1950-02-20"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0055052": {
+				"movie_results": [
+					{
+						"id": 28273,
+						"title": "The End of Summer",
+						"original_title": "小早川家の秋",
+						"release_date": "1961-10-29"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0030066": {
+				"movie_results": [
+					{
+						"id": 148824,
+						"title": "Dollar",
+						"original_title": "Dollar",
+						"release_date": "1938-09-05"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0056662": {
+				"movie_results": [
+					{
+						"id": 63893,
+						"title": "Vive Le Tour",
+						"original_title": "Vive Le Tour",
+						"release_date": "1962-10-01"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0064625": {
+				"movie_results": [
+					{
+						"id": 117424,
+						"title": "Maidstone",
+						"original_title": "Maidstone",
+						"release_date": "1971-03-09"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0064674": {
+				"movie_results": [
+					{
+						"id": 27146,
+						"title": "Mr. Freedom",
+						"original_title": "Mr. Freedom",
+						"release_date": "1969-01-08"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0024214": {
+				"movie_results": [
+					{
+						"id": 91150,
+						"title": "Apart from You",
+						"original_title": "君と別れて",
+						"release_date": "1933-04-01"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0063206": {
+				"movie_results": [
+					{
+						"id": 42628,
+						"title": "Goké, Body Snatcher from Hell",
+						"original_title": "吸血鬼ゴケミドロ",
+						"release_date": "1968-08-14"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0056135": {
+				"movie_results": [
+					{
+						"id": 159414,
+						"title": "The Inheritance",
+						"original_title": "からみ合い",
+						"release_date": "1962-02-16"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0049784": {
+				"movie_results": [
+					{
+						"id": 20531,
+						"title": "Early Spring",
+						"original_title": "早春",
+						"release_date": "1956-01-29"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0360839": {
+				"movie_results": [
+					{
+						"id": 95506,
+						"title": "I Hate But Love",
+						"original_title": "憎いあンちくしょう",
+						"release_date": "1962-07-09"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0028167": {
+				"movie_results": [
+					{
+						"id": 50031,
+						"title": "Rembrandt",
+						"original_title": "Rembrandt",
+						"release_date": "1936-11-06"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0043614": {
+				"movie_results": [
+					{
+						"id": 24774,
+						"title": "The Idiot",
+						"original_title": "白痴",
+						"release_date": "1951-05-23"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0081204": {
+				"movie_results": [
+					{
+						"id": 230048,
+						"title": "Mur Murs",
+						"original_title": "Mur murs",
+						"release_date": "1982-01-20"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0030642": {
+				"movie_results": [
+					{
+						"id": 76703,
+						"title": "Quadrille",
+						"original_title": "Quadrille",
+						"release_date": "1938-01-29"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0036914": {
+				"movie_results": [
+					{
+						"id": 51144,
+						"title": "Torment",
+						"original_title": "Hets",
+						"release_date": "1944-10-02"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0478970": {
+				"movie_results": [
+					{
+						"id": 102899,
+						"title": "Ant-Man",
+						"original_title": "Ant-Man",
+						"release_date": "2015-07-14"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt5095030": {
+				"movie_results": [
+					{
+						"id": 363088,
+						"title": "Ant-Man and the Wasp",
+						"original_title": "Ant-Man and the Wasp",
+						"release_date": "2018-07-04"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt10954600": {
+				"movie_results": [
+					{
+						"id": 640146,
+						"title": "Ant-Man and the Wasp: Quantumania",
+						"original_title": "Ant-Man and the Wasp: Quantumania",
+						"release_date": "2023-02-15"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt2395427": {
+				"movie_results": [
+					{
+						"id": 99861,
+						"title": "Avengers: Age of Ultron",
+						"original_title": "Avengers: Age of Ultron",
+						"release_date": "2015-04-22"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt4154796": {
+				"movie_results": [
+					{
+						"id": 299534,
+						"title": "Avengers: Endgame",
+						"original_title": "Avengers: Endgame",
+						"release_date": "2019-04-24"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt4154756": {
+				"movie_results": [
+					{
+						"id": 299536,
+						"title": "Avengers: Infinity War",
+						"original_title": "Avengers: Infinity War",
+						"release_date": "2018-04-25"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt1825683": {
+				"movie_results": [
+					{
+						"id": 284054,
+						"title": "Black Panther",
+						"original_title": "Black Panther",
+						"release_date": "2018-02-13"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt9114286": {
+				"movie_results": [
+					{
+						"id": 505642,
+						"title": "Black Panther: Wakanda Forever",
+						"original_title": "Black Panther: Wakanda Forever",
+						"release_date": "2022-11-09"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt3480822": {
+				"movie_results": [
+					{
+						"id": 497698,
+						"title": "Black Widow",
+						"original_title": "Black Widow",
+						"release_date": "2021-07-07"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt3498820": {
+				"movie_results": [
+					{
+						"id": 271110,
+						"title": "Captain America: Civil War",
+						"original_title": "Captain America: Civil War",
+						"release_date": "2016-04-27"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0458339": {
+				"movie_results": [
+					{
+						"id": 1771,
+						"title": "Captain America: The First Avenger",
+						"original_title": "Captain America: The First Avenger",
+						"release_date": "2011-07-22"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt1843866": {
+				"movie_results": [
+					{
+						"id": 100402,
+						"title": "Captain America: The Winter Soldier",
+						"original_title": "Captain America: The Winter Soldier",
+						"release_date": "2014-03-20"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt4154664": {
+				"movie_results": [
+					{
+						"id": 299537,
+						"title": "Captain Marvel",
+						"original_title": "Captain Marvel",
+						"release_date": "2019-03-06"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt6263850": {
+				"movie_results": [
+					{
+						"id": 533535,
+						"title": "Deadpool & Wolverine",
+						"original_title": "Deadpool & Wolverine",
+						"release_date": "2024-07-24"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt1211837": {
+				"movie_results": [
+					{
+						"id": 284052,
+						"title": "Doctor Strange",
+						"original_title": "Doctor Strange",
+						"release_date": "2016-10-25"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt9419884": {
+				"movie_results": [
+					{
+						"id": 453395,
+						"title": "Doctor Strange in the Multiverse of Madness",
+						"original_title": "Doctor Strange in the Multiverse of Madness",
+						"release_date": "2022-05-04"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt9032400": {
+				"movie_results": [
+					{
+						"id": 524434,
+						"title": "Eternals",
+						"original_title": "Eternals",
+						"release_date": "2021-11-03"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt2015381": {
+				"movie_results": [
+					{
+						"id": 118340,
+						"title": "Guardians of the Galaxy",
+						"original_title": "Guardians of the Galaxy",
+						"release_date": "2014-07-30"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt3896198": {
+				"movie_results": [
+					{
+						"id": 283995,
+						"title": "Guardians of the Galaxy Vol. 2",
+						"original_title": "Guardians of the Galaxy Vol. 2",
+						"release_date": "2017-04-25"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt6791350": {
+				"movie_results": [
+					{
+						"id": 447365,
+						"title": "Guardians of the Galaxy Vol. 3",
+						"original_title": "Guardians of the Galaxy Vol. 3",
+						"release_date": "2023-05-03"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0371746": {
+				"movie_results": [
+					{
+						"id": 1726,
+						"title": "Iron Man",
+						"original_title": "Iron Man",
+						"release_date": "2008-04-30"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt1228705": {
+				"movie_results": [
+					{
+						"id": 10138,
+						"title": "Iron Man 2",
+						"original_title": "Iron Man 2",
+						"release_date": "2010-04-28"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt1300854": {
+				"movie_results": [
+					{
+						"id": 68721,
+						"title": "Iron Man 3",
+						"original_title": "Iron Man 3",
+						"release_date": "2013-04-18"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt9376612": {
+				"movie_results": [
+					{
+						"id": 566525,
+						"title": "Shang-Chi and the Legend of the Ten Rings",
+						"original_title": "Shang-Chi and the Legend of the Ten Rings",
+						"release_date": "2021-09-01"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt6320628": {
+				"movie_results": [
+					{
+						"id": 429617,
+						"title": "Spider-Man: Far From Home",
+						"original_title": "Spider-Man: Far From Home",
+						"release_date": "2019-06-28"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt2250912": {
+				"movie_results": [
+					{
+						"id": 315635,
+						"title": "Spider-Man: Homecoming",
+						"original_title": "Spider-Man: Homecoming",
+						"release_date": "2017-07-05"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt10872600": {
+				"movie_results": [
+					{
+						"id": 634649,
+						"title": "Spider-Man: No Way Home",
+						"original_title": "Spider-Man: No Way Home",
+						"release_date": "2021-12-15"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0848228": {
+				"movie_results": [
+					{
+						"id": 24428,
+						"title": "The Avengers",
+						"original_title": "The Avengers",
+						"release_date": "2012-04-25"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt13623136": {
+				"movie_results": [
+					{
+						"id": 774752,
+						"title": "The Guardians of the Galaxy Holiday Special",
+						"original_title": "The Guardians of the Galaxy Holiday Special",
+						"release_date": "2022-11-24"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0800080": {
+				"movie_results": [
+					{
+						"id": 1724,
+						"title": "The Incredible Hulk",
+						"original_title": "The Incredible Hulk",
+						"release_date": "2008-06-12"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt10676048": {
+				"movie_results": [
+					{
+						"id": 609681,
+						"title": "The Marvels",
+						"original_title": "The Marvels",
+						"release_date": "2023-11-08"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0800369": {
+				"movie_results": [
+					{
+						"id": 10195,
+						"title": "Thor",
+						"original_title": "Thor",
+						"release_date": "2011-04-27"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt10648342": {
+				"movie_results": [
+					{
+						"id": 616037,
+						"title": "Thor: Love and Thunder",
+						"original_title": "Thor: Love and Thunder",
+						"release_date": "2022-07-06"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt3501632": {
+				"movie_results": [
+					{
+						"id": 284053,
+						"title": "Thor: Ragnarok",
+						"original_title": "Thor: Ragnarok",
+						"release_date": "2017-10-24"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt1981115": {
+				"movie_results": [
+					{
+						"id": 76338,
+						"title": "Thor: The Dark World",
+						"original_title": "Thor: The Dark World",
+						"release_date": "2013-10-30"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt15318872": {
+				"movie_results": [
+					{
+						"id": 894205,
+						"title": "Werewolf by Night",
+						"original_title": "Werewolf by Night",
+						"release_date": "2022-09-25"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"42009": {
+				"id": 42009,
+				"name": "Black Mirror",
+				"original_name": "Black Mirror",
+				"first_air_date": "2011-12-04",
+				"original_language": "en",
+				"origin_country": ["GB"],
+				"genres": [
+					{
+						"id": 10765
+					},
+					{
+						"id": 18
+					},
+					{
+						"id": 9648
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "technology"
+						},
+						{
+							"name": "dystopia"
+						},
+						{
+							"name": "satire"
+						},
+						{
+							"name": "anthology"
+						},
+						{
+							"name": "dark comedy"
+						},
+						{
+							"name": "punishment"
+						},
+						{
+							"name": "social satire"
+						},
+						{
+							"name": "alternative reality"
+						},
+						{
+							"name": "humanity"
+						},
+						{
+							"name": "cyber thriller"
+						},
+						{
+							"name": "near future"
+						},
+						{
+							"name": "inspirational"
+						},
+						{
+							"name": "social sci-fi"
+						},
+						{
+							"name": "critical"
+						},
+						{
+							"name": "horror"
+						},
+						{
+							"name": "crime"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt2085059",
+					"tvdb_id": 253463
+				},
+				"networks": [
+					{
+						"id": 26,
+						"name": "Channel 4"
+					},
+					{
+						"id": 213,
+						"name": "Netflix"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "بلاك ميرور"
+						},
+						{
+							"title": "Qara güzgü"
+						},
+						{
+							"title": "Черното огледало"
+						},
+						{
+							"title": "Чорнае люстэрка"
+						},
+						{
+							"title": "黑鏡"
+						},
+						{
+							"title": "Ispilu Beltza"
+						},
+						{
+							"title": "Espejo negro"
+						},
+						{
+							"title": "Miroir noir"
+						},
+						{
+							"title": "შავი სარკე"
+						},
+						{
+							"title": "מראה שחורה"
+						},
+						{
+							"title": "ブラック・ミラー"
+						},
+						{
+							"title": "블랙 미러"
+						},
+						{
+							"title": "Juodasis veidrodis"
+						},
+						{
+							"title": "Црно огледало"
+						},
+						{
+							"title": "Czarne lustro"
+						},
+						{
+							"title": "Црно Огледало"
+						},
+						{
+							"title": "Чёрное зеркало"
+						},
+						{
+							"title": "بلاك ميرور"
+						},
+						{
+							"title": "Neynika Reş"
+						},
+						{
+							"title": "Kara Ayna"
+						},
+						{
+							"title": "Чорне дзеркало"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "黑镜"
+							}
+						},
+						{
+							"data": {
+								"name": "Černé zrcadlo"
+							}
+						},
+						{
+							"data": {
+								"name": "Fekete tükör"
+							}
+						},
+						{
+							"data": {
+								"name": "Black Mirror"
+							}
+						},
+						{
+							"data": {
+								"name": "Черное зеркало"
+							}
+						},
+						{
+							"data": {
+								"name": "Μαύρος Καθρέφτης"
+							}
+						},
+						{
+							"data": {
+								"name": "מראה שחורה"
+							}
+						},
+						{
+							"data": {
+								"name": "Oglinda neagră"
+							}
+						},
+						{
+							"data": {
+								"name": "Czarne lustro"
+							}
+						},
+						{
+							"data": {
+								"name": "黑鏡"
+							}
+						},
+						{
+							"data": {
+								"name": "Чорне дзеркало"
+							}
+						},
+						{
+							"data": {
+								"name": "블랙 미러"
+							}
+						},
+						{
+							"data": {
+								"name": "Црно огледало"
+							}
+						},
+						{
+							"data": {
+								"name": "Черно огледало"
+							}
+						},
+						{
+							"data": {
+								"name": "Juodasis Veidrodis"
+							}
+						},
+						{
+							"data": {
+								"name": "آینه سیاه"
+							}
+						},
+						{
+							"data": {
+								"name": "黑鏡"
+							}
+						},
+						{
+							"data": {
+								"name": "შავი სარკე"
+							}
+						},
+						{
+							"data": {
+								"name": "แบล็ก มิร์เรอร์"
+							}
+						},
+						{
+							"data": {
+								"name": "ブラック・ミラー"
+							}
+						},
+						{
+							"data": {
+								"name": "Gương đen"
+							}
+						},
+						{
+							"data": {
+								"name": "Crno zrcalo"
+							}
+						},
+						{
+							"data": {
+								"name": "黑镜"
+							}
+						},
+						{
+							"data": {
+								"name": "Črno ogledalo"
+							}
+						},
+						{
+							"data": {
+								"name": "المرآة السوداء"
+							}
+						},
+						{
+							"data": {
+								"name": "Tume peegeldus"
+							}
+						},
+						{
+							"data": {
+								"name": "Melnais spogulis"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 3,
+						"air_date": "2011-12-04",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 4,
+						"air_date": "2013-02-11",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 6,
+						"air_date": "2016-10-21",
+						"name": "Season 3"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 6,
+						"air_date": "2017-12-29",
+						"name": "Season 4"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 3,
+						"air_date": "2019-06-05",
+						"name": "Season 5"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 5,
+						"air_date": "2023-06-15",
+						"name": "Season 6"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 6,
+						"air_date": "2025-04-10",
+						"name": "Season 7"
+					}
+				]
+			},
+			"84553": {
+				"id": 84553,
+				"name": "Blade Runner: Black Lotus",
+				"original_name": "Blade Runner: Black Lotus",
+				"first_air_date": "2021-11-14",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 16
+					},
+					{
+						"id": 10765
+					},
+					{
+						"id": 10759
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "artificial intelligence (a.i.)"
+						},
+						{
+							"name": "future"
+						},
+						{
+							"name": "revenge"
+						},
+						{
+							"name": "cyberpunk"
+						},
+						{
+							"name": "anime inspired"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt9359796",
+					"tvdb_id": 356155
+				},
+				"networks": [
+					{
+						"id": 80,
+						"name": "Adult Swim"
+					},
+					{
+						"id": 1112,
+						"name": "Crunchyroll"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "银翼杀手2032：黑莲花"
+						},
+						{
+							"title": "ブレードランナー ブラックロータス"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Blade Runner: Black Lotus"
+							}
+						},
+						{
+							"data": {
+								"name": "Бегущий по лезвию: Чёрный лотос"
+							}
+						},
+						{
+							"data": {
+								"name": "Blade Runner: El Loto Negro"
+							}
+						},
+						{
+							"data": {
+								"name": "Blade Runner: Black Lotus"
+							}
+						},
+						{
+							"data": {
+								"name": "Той, хто біжить по лезу: Чорний лотос"
+							}
+						},
+						{
+							"data": {
+								"name": "Blade Runner: Black Lotus"
+							}
+						},
+						{
+							"data": {
+								"name": "银翼杀手：黑莲花"
+							}
+						},
+						{
+							"data": {
+								"name": "בלייד ראנר: הלוטוס השחור"
+							}
+						},
+						{
+							"data": {
+								"name": "銀翼殺手：黑蓮花"
+							}
+						},
+						{
+							"data": {
+								"name": "Blade Runner: Czarny Lotos"
+							}
+						},
+						{
+							"data": {
+								"name": "Blade Runner - Lótus Preto"
+							}
+						},
+						{
+							"data": {
+								"name": "블레이드 러너: 블랙 로터스"
+							}
+						},
+						{
+							"data": {
+								"name": "بليد رنار: اللوتس الأسود"
+							}
+						},
+						{
+							"data": {
+								"name": "Tội Phạm Nhân Bản: Hoa Sen Màu Đen"
+							}
+						},
+						{
+							"data": {
+								"name": "ブレードランナー：ブラックロータス"
+							}
+						},
+						{
+							"data": {
+								"name": "銀翼殺手：黑蓮花"
+							}
+						},
+						{
+							"data": {
+								"name": "بلید رانر : نیلوفر سیاه"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 1,
+						"air_date": "2021-11-06",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "2021-11-14",
+						"name": "Season 1"
+					}
+				]
+			},
+			"317113": {
+				"id": 317113,
+				"name": "Eclipse",
+				"original_name": "Eclipse",
+				"first_air_date": "1984-04-30",
+				"original_language": "es",
+				"origin_country": ["MX"],
+				"genres": [
+					{
+						"id": 10766
+					},
+					{
+						"id": 18
+					}
+				],
+				"keywords": {
+					"results": []
+				},
+				"external_ids": {
+					"imdb_id": "tt0222549",
+					"tvdb_id": null
+				},
+				"networks": [
+					{
+						"id": 487,
+						"name": "Las Estrellas"
+					}
+				],
+				"alternative_titles": {
+					"results": []
+				},
+				"translations": {
+					"translations": []
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 125,
+						"air_date": "1984-04-30",
+						"name": "Season 1"
+					}
+				]
+			}
+		},
+		"searchMovie": {
+			"Black Mirror s02 special white christmas|": {
+				"results": []
+			},
+			"Blade Runner: Black Lotus imdb tt0083658 edition final cut framestor|1982": {
+				"results": []
+			},
+			"Eclipse scandal|1950": {
+				"results": []
+			},
+			"Eclipse leningrad cowboys these boots|1993": {
+				"results": []
+			},
+			"Eclipse mr thank you|1936": {
+				"results": []
+			},
+			"Eclipse douce|1943": {
+				"results": []
+			},
+			"Eclipse carmen|1983": {
+				"results": []
+			},
+			"Eclipse ascent|1977": {
+				"results": []
+			},
+			"Eclipse sisters of gion|1936": {
+				"results": []
+			},
+			"Eclipse jungle book|1942": {
+				"results": []
+			},
+			"Eclipse women of night|1948": {
+				"results": []
+			},
+			"Eclipse black sun|1964": {
+				"results": []
+			},
+			"Eclipse desire|1937": {
+				"results": []
+			},
+			"Eclipse thirst|1949": {
+				"results": []
+			},
+			"Eclipse summer light|1943": {
+				"results": []
+			},
+			"Eclipse stormy waters|1941": {
+				"results": []
+			},
+			"Eclipse june night|1940": {
+				"results": []
+			},
+			"Eclipse street of shame|1956": {
+				"results": []
+			},
+			"Eclipse i live in fear|1955": {
+				"results": []
+			},
+			"Eclipse mans head|1933": {
+				"results": []
+			},
+			"Eclipse one hour with you|1932": {
+				"results": []
+			},
+			"Eclipse and pursuit of happiness|1986": {
+				"results": []
+			},
+			"Eclipse womans face|1938": {
+				"results": []
+			},
+			"Eclipse victim|1961": {
+				"results": []
+			},
+			"Eclipse chains|1949": {
+				"results": []
+			},
+			"Eclipse leningrad cowboys those were days|1992": {
+				"results": []
+			},
+			"Eclipse party and guests|1966": {
+				"results": []
+			},
+			"Eclipse warrendale|1967": {
+				"results": []
+			},
+			"Eclipse red head|1932": {
+				"results": []
+			},
+			"Eclipse calcutta|1969": {
+				"results": []
+			},
+			"Eclipse wings|1966": {
+				"results": []
+			},
+			"Eclipse el amor brujo|1986": {
+				"results": []
+			},
+			"Eclipse story of cheat|1936": {
+				"results": []
+			},
+			"Eclipse thirst for love|1966": {
+				"results": []
+			},
+			"Eclipse i am waiting|1957": {
+				"results": []
+			},
+			"Eclipse genocide|1968": {
+				"results": []
+			},
+			"Eclipse meetings of anna|1978": {
+				"results": []
+			},
+			"Eclipse lions love|1969": {
+				"results": []
+			},
+			"Eclipse sylvia and ghost|1946": {
+				"results": []
+			},
+			"Eclipse intimidation|1960": {
+				"results": []
+			},
+			"Eclipse gods country|1985": {
+				"results": []
+			},
+			"Eclipse sing song of sex|1967": {
+				"results": []
+			},
+			"Eclipse leningrad cowboys thru wire|1987": {
+				"results": []
+			},
+			"Eclipse i was born but|1932": {
+				"results": []
+			},
+			"Eclipse man is not bird|1965": {
+				"results": []
+			},
+			"Eclipse daisies|1966": {
+				"results": []
+			},
+			"Eclipse love letters|1942": {
+				"results": []
+			},
+			"Eclipse white angel|1955": {
+				"results": []
+			},
+			"Eclipse army|1944": {
+				"results": []
+			},
+			"Eclipse beyond law|1968": {
+				"results": []
+			},
+			"Eclipse crisis|1946": {
+				"results": []
+			},
+			"Eclipse ariel|1988": {
+				"results": []
+			},
+			"Eclipse all night long|1962": {
+				"results": []
+			},
+			"Eclipse man in grey|1943": {
+				"results": []
+			},
+			"Eclipse passing fancy|1933": {
+				"results": []
+			},
+			"Eclipse life dances on|1937": {
+				"results": []
+			},
+			"Eclipse port of call|1948": {
+				"results": []
+			},
+			"Eclipse joke|1969": {
+				"results": []
+			},
+			"Eclipse marriage of chiffon|1942": {
+				"results": []
+			},
+			"Eclipse drum|1938": {
+				"results": []
+			},
+			"Eclipse tormento|1950": {
+				"results": []
+			},
+			"Eclipse love parade|1929": {
+				"results": []
+			},
+			"Eclipse leningrad cowboys l woman|1987": {
+				"results": []
+			},
+			"Eclipse stranger|1991": {
+				"results": []
+			},
+			"Eclipse human too human|1974": {
+				"results": []
+			},
+			"Eclipse je tu il elle|1974": {
+				"results": []
+			},
+			"Eclipse warped ones|1960": {
+				"results": []
+			},
+			"Eclipse black river|1957": {
+				"results": []
+			},
+			"Eclipse to joy|1950": {
+				"results": []
+			},
+			"Eclipse end of summer|1961": {
+				"results": []
+			},
+			"Eclipse dollar|1938": {
+				"results": []
+			},
+			"Eclipse vive le tour|1962": {
+				"results": []
+			},
+			"Eclipse maidstone|1970": {
+				"results": []
+			},
+			"Eclipse mr freedom|1968": {
+				"results": []
+			},
+			"Eclipse apart from you|1933": {
+				"results": []
+			},
+			"Eclipse goke body snatcher from hell|1968": {
+				"results": []
+			},
+			"Eclipse inheritance|1962": {
+				"results": []
+			},
+			"Eclipse early spring|1956": {
+				"results": []
+			},
+			"Eclipse i hate but love|1962": {
+				"results": []
+			},
+			"Eclipse rembrandt|1936": {
+				"results": []
+			},
+			"Eclipse idiot|1951": {
+				"results": []
+			},
+			"Eclipse mur murs|1981": {
+				"results": []
+			},
+			"Eclipse quadrille|1938": {
+				"results": []
+			},
+			"Eclipse torment|1944": {
+				"results": []
+			}
+		},
+		"season": {
+			"84553/0": {
+				"episodes": [
+					{
+						"id": 3318069,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "Benefit or Hazard",
+						"air_date": "2021-11-07",
+						"runtime": 7
+					}
+				]
+			}
+		},
+		"movieIds": {
+			"32690": {
+				"imdb_id": "tt0042958"
+			},
+			"100033": {
+				"imdb_id": "tt0027307"
+			},
+			"63771": {
+				"imdb_id": "tt0035823"
+			},
+			"42106": {
+				"imdb_id": "tt0085297"
+			},
+			"50183": {
+				"imdb_id": "tt0075404"
+			},
+			"74581": {
+				"imdb_id": "tt0027672"
+			},
+			"23033": {
+				"imdb_id": "tt0034928"
+			},
+			"85844": {
+				"imdb_id": "tt0040980"
+			},
+			"111304": {
+				"imdb_id": "tt0781599"
+			},
+			"76702": {
+				"imdb_id": "tt0150430"
+			},
+			"51143": {
+				"imdb_id": "tt0041998"
+			},
+			"63981": {
+				"imdb_id": "tt0035001"
+			},
+			"64897": {
+				"imdb_id": "tt0034093"
+			},
+			"64926": {
+				"imdb_id": "tt0032655"
+			},
+			"43255": {
+				"imdb_id": "tt0048933"
+			},
+			"21490": {
+				"imdb_id": "tt0048198"
+			},
+			"84248": {
+				"imdb_id": "tt0024710"
+			},
+			"43145": {
+				"imdb_id": "tt0023303"
+			},
+			"114033": {
+				"imdb_id": "tt0092561"
+			},
+			"76848": {
+				"imdb_id": "tt0030337"
+			},
+			"43028": {
+				"imdb_id": "tt0055597"
+			},
+			"132122": {
+				"imdb_id": "tt0041232"
+			},
+			"105348": {
+				"imdb_id": "tt0063371"
+			},
+			"86750": {
+				"imdb_id": "tt0062474"
+			},
+			"92413": {
+				"imdb_id": "tt0023345"
+			},
+			"112630": {
+				"imdb_id": "tt0062773"
+			},
+			"50013": {
+				"imdb_id": "tt0061196"
+			},
+			"42020": {
+				"imdb_id": "tt0090636"
+			},
+			"65642": {
+				"imdb_id": "tt0028201"
+			},
+			"95503": {
+				"imdb_id": "tt0060082"
+			},
+			"71719": {
+				"imdb_id": "tt1248984"
+			},
+			"124597": {
+				"imdb_id": "tt0063195"
+			},
+			"93669": {
+				"imdb_id": "tt0078152"
+			},
+			"63320": {
+				"imdb_id": "tt0064591"
+			},
+			"43486": {
+				"imdb_id": "tt0038146"
+			},
+			"86823": {
+				"imdb_id": "tt2017464"
+			},
+			"79179": {
+				"imdb_id": "tt0091125"
+			},
+			"77124": {
+				"imdb_id": "tt0062042"
+			},
+			"28268": {
+				"imdb_id": "tt0023634"
+			},
+			"71725": {
+				"imdb_id": "tt0059063"
+			},
+			"46919": {
+				"imdb_id": "tt0060959"
+			},
+			"265984": {
+				"imdb_id": "tt0154767"
+			},
+			"66893": {
+				"imdb_id": "tt0047832"
+			},
+			"168994": {
+				"imdb_id": "tt0037227"
+			},
+			"117426": {
+				"imdb_id": "tt0169606"
+			},
+			"30734": {
+				"imdb_id": "tt0038675"
+			},
+			"2": {
+				"imdb_id": "tt0094675"
+			},
+			"37038": {
+				"imdb_id": "tt0054614"
+			},
+			"41996": {
+				"imdb_id": "tt0036135"
+			},
+			"117412": {
+				"imdb_id": "tt0023937"
+			},
+			"92257": {
+				"imdb_id": "tt0029706"
+			},
+			"51141": {
+				"imdb_id": "tt0040418"
+			},
+			"105627": {
+				"imdb_id": "tt0065241"
+			},
+			"265990": {
+				"imdb_id": "tt0035039"
+			},
+			"43852": {
+				"imdb_id": "tt0030082"
+			},
+			"149190": {
+				"imdb_id": "tt0046447"
+			},
+			"51759": {
+				"imdb_id": "tt0020112"
+			},
+			"41781": {
+				"imdb_id": "tt0101279"
+			},
+			"93934": {
+				"imdb_id": "tt0071690"
+			},
+			"95508": {
+				"imdb_id": "tt0057238"
+			},
+			"101929": {
+				"imdb_id": "tt0134771"
+			},
+			"39284": {
+				"imdb_id": "tt0043048"
+			},
+			"28273": {
+				"imdb_id": "tt0055052"
+			},
+			"148824": {
+				"imdb_id": "tt0030066"
+			},
+			"63893": {
+				"imdb_id": "tt0056662"
+			},
+			"117424": {
+				"imdb_id": "tt0064625"
+			},
+			"27146": {
+				"imdb_id": "tt0064674"
+			},
+			"91150": {
+				"imdb_id": "tt0024214"
+			},
+			"42628": {
+				"imdb_id": "tt0063206"
+			},
+			"159414": {
+				"imdb_id": "tt0056135"
+			},
+			"20531": {
+				"imdb_id": "tt0049784"
+			},
+			"95506": {
+				"imdb_id": "tt0360839"
+			},
+			"50031": {
+				"imdb_id": "tt0028167"
+			},
+			"24774": {
+				"imdb_id": "tt0043614"
+			},
+			"230048": {
+				"imdb_id": "tt0081204"
+			},
+			"76703": {
+				"imdb_id": "tt0030642"
+			},
+			"51144": {
+				"imdb_id": "tt0036914"
+			}
+		},
+		"searchTv": {
+			"Marvel Cinematic Universe Collection": {
+				"results": []
+			}
+		}
+	},
+	"cases": [
+		{
+			"request": {
+				"name": "Black.Mirror.S02.Special.White.Christmas.1080p.WEB.DL.DD2.0.HEVC {imdb-tt2085059}.mkv",
+				"hash": null,
+				"imdbId": "tt2085059",
+				"files": [
+					{
+						"path": "Black.Mirror.S02.Special.White.Christmas.1080p.WEB.DL.DD2.0.HEVC {imdb-tt2085059}.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": "tv",
+				"imdbId": "tt2085059",
+				"tmdbId": 42009,
+				"files": [
+					{
+						"path": "Black.Mirror.S02.Special.White.Christmas.1080p.WEB.DL.DD2.0.HEVC {imdb-tt2085059}.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "The Blade Runner Collection",
+				"hash": null,
+				"imdbId": "tt9359796",
+				"files": [
+					{
+						"path": "Blade Runner (1982) {imdb-tt0083658} {edition-Final Cut} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": "tv",
+				"imdbId": "tt9359796",
+				"tmdbId": 84553,
+				"files": [
+					{
+						"path": "Blade Runner (1982) {imdb-tt0083658} {edition-Final Cut} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0083658",
+						"tmdbId": 78
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "Eclipse Series from The Criterion Collection",
+				"hash": null,
+				"imdbId": "tt0222549",
+				"files": [
+					{
+						"path": "Scandal (1950) [tmdbid-32690].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Leningrad Cowboys - These Boots (1993) [imdbid-tt0105574].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Mr. Thank You (1936) [tmdbid-100033].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Douce (1943) [tmdbid-63771].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Carmen (1983) [tmdbid-42106].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Ascent (1977) [tmdbid-50183].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Sisters of the Gion (1936) [tmdbid-74581].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Jungle Book (1942) [tmdbid-23033].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Women of the Night (1948) [tmdbid-85844].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Black Sun (1964) [tmdbid-111304].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Désiré (1937) [tmdbid-76702].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Thirst (1949) [tmdbid-51143].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Summer Light (1943) [tmdbid-63981].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Stormy Waters (1941) [tmdbid-64897].mkv",
+						"folder": ""
+					},
+					{
+						"path": "June Night (1940) [tmdbid-64926].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Street of Shame (1956) [tmdbid-43255].mkv",
+						"folder": ""
+					},
+					{
+						"path": "I Live in Fear (1955) [tmdbid-21490].mkv",
+						"folder": ""
+					},
+					{
+						"path": "A Man's Head (1933) [tmdbid-84248].mkv",
+						"folder": ""
+					},
+					{
+						"path": "One Hour with You (1932) [tmdbid-43145].mkv",
+						"folder": ""
+					},
+					{
+						"path": "And the Pursuit of Happiness (1986) [tmdbid-114033].mkv",
+						"folder": ""
+					},
+					{
+						"path": "A Woman's Face (1938) [tmdbid-76848].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Victim (1961) [tmdbid-43028].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Chains (1949) [tmdbid-132122].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Leningrad Cowboys - Those Were the Days (1992) [imdbid-tt0105580].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Party and the Guests (1966) [tmdbid-105348].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Warrendale (1967) [tmdbid-86750].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Red Head (1932) [tmdbid-92413].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Calcutta (1969) [tmdbid-112630].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Wings (1966) [tmdbid-50013].mkv",
+						"folder": ""
+					},
+					{
+						"path": "El amor brujo (1986) [tmdbid-42020].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Story of a Cheat (1936) [tmdbid-65642].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Thirst for Love (1966) [tmdbid-95503].mkv",
+						"folder": ""
+					},
+					{
+						"path": "I Am Waiting (1957) [tmdbid-71719].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Genocide (1968) [tmdbid-124597].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Meetings of Anna (1978) [tmdbid-93669] - DVD Eclipse.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Lions Love (1969) [tmdbid-63320].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Sylvia and the Ghost (1946) [tmdbid-43486].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Intimidation (1960) [tmdbid-86823].mkv",
+						"folder": ""
+					},
+					{
+						"path": "God's Country (1985) [tmdbid-79179].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Sing a Song of Sex (1967) [tmdbid-77124].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Leningrad Cowboys - Thru the Wire (1987) [imdbid-tt0094143].mkv",
+						"folder": ""
+					},
+					{
+						"path": "I Was Born, But... (1932) [tmdbid-28268].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Man Is Not a Bird (1965) [tmdbid-71725].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Daisies (1966) [tmdbid-46919].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Love Letters (1942) [tmdbid-265984].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The White Angel (1955) [tmdbid-66893].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Army (1944) [tmdbid-168994].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Beyond the Law (1968) [tmdbid-117426].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Crisis (1946) [tmdbid-30734].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Ariel (1988) [tmdbid-2].mkv",
+						"folder": ""
+					},
+					{
+						"path": "All Night Long (1962) [tmdbid-37038].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Man in Grey (1943) [tmdbid-41996].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Passing Fancy (1933) [tmdbid-117412].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Life Dances On (1937) [tmdbid-92257].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Port of Call (1948) [tmdbid-51141].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Joke (1969) [tmdbid-105627].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Marriage of Chiffon (1942) [tmdbid-265990].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Drum (1938) [tmdbid-43852].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Tormento (1950) [tmdbid-149190].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Love Parade (1929) [tmdbid-51759].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Leningrad Cowboys - L.A. Woman (1987) [imdbid-tt5207892].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Stranger (1991) [tmdbid-41781].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Human, Too Human (1974) [imdbid-tt0071635].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Je Tu Il Elle (1974) [tmdbid-93934] - DVD Eclipse.mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Warped Ones (1960) [tmdbid-95508].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Black River (1957) [tmdbid-101929].mkv",
+						"folder": ""
+					},
+					{
+						"path": "To Joy (1950) [tmdbid-39284].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The End of Summer (1961) [tmdbid-28273].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Dollar (1938) [tmdbid-148824].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Vive Le Tour (1962) [tmdbid-63893].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Maidstone (1970) [tmdbid-117424].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Mr. Freedom (1968) [tmdbid-27146].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Apart from You (1933) [tmdbid-91150].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Goké, Body Snatcher from Hell (1968) [tmdbid-42628].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Inheritance (1962) [tmdbid-159414].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Early Spring (1956) [tmdbid-20531].mkv",
+						"folder": ""
+					},
+					{
+						"path": "I Hate But Love (1962) [tmdbid-95506].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Rembrandt (1936) [tmdbid-50031].mkv",
+						"folder": ""
+					},
+					{
+						"path": "The Idiot (1951) [tmdbid-24774].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Mur Murs (1981) [tmdbid-230048].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Quadrille (1938) [tmdbid-76703].mkv",
+						"folder": ""
+					},
+					{
+						"path": "Torment (1944) [tmdbid-51144].mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": "tv",
+				"imdbId": "tt0222549",
+				"tmdbId": 317113,
+				"files": [
+					{
+						"path": "Scandal (1950) [tmdbid-32690].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0042958",
+						"tmdbId": 32690
+					},
+					{
+						"path": "Leningrad Cowboys - These Boots (1993) [imdbid-tt0105574].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					},
+					{
+						"path": "Mr. Thank You (1936) [tmdbid-100033].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0027307",
+						"tmdbId": 100033
+					},
+					{
+						"path": "Douce (1943) [tmdbid-63771].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0035823",
+						"tmdbId": 63771
+					},
+					{
+						"path": "Carmen (1983) [tmdbid-42106].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0085297",
+						"tmdbId": 42106
+					},
+					{
+						"path": "The Ascent (1977) [tmdbid-50183].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0075404",
+						"tmdbId": 50183
+					},
+					{
+						"path": "Sisters of the Gion (1936) [tmdbid-74581].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0027672",
+						"tmdbId": 74581
+					},
+					{
+						"path": "Jungle Book (1942) [tmdbid-23033].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0034928",
+						"tmdbId": 23033
+					},
+					{
+						"path": "Women of the Night (1948) [tmdbid-85844].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0040980",
+						"tmdbId": 85844
+					},
+					{
+						"path": "Black Sun (1964) [tmdbid-111304].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0781599",
+						"tmdbId": 111304
+					},
+					{
+						"path": "Désiré (1937) [tmdbid-76702].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0150430",
+						"tmdbId": 76702
+					},
+					{
+						"path": "Thirst (1949) [tmdbid-51143].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0041998",
+						"tmdbId": 51143
+					},
+					{
+						"path": "Summer Light (1943) [tmdbid-63981].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0035001",
+						"tmdbId": 63981
+					},
+					{
+						"path": "Stormy Waters (1941) [tmdbid-64897].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0034093",
+						"tmdbId": 64897
+					},
+					{
+						"path": "June Night (1940) [tmdbid-64926].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0032655",
+						"tmdbId": 64926
+					},
+					{
+						"path": "Street of Shame (1956) [tmdbid-43255].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0048933",
+						"tmdbId": 43255
+					},
+					{
+						"path": "I Live in Fear (1955) [tmdbid-21490].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0048198",
+						"tmdbId": 21490
+					},
+					{
+						"path": "A Man's Head (1933) [tmdbid-84248].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0024710",
+						"tmdbId": 84248
+					},
+					{
+						"path": "One Hour with You (1932) [tmdbid-43145].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0023303",
+						"tmdbId": 43145
+					},
+					{
+						"path": "And the Pursuit of Happiness (1986) [tmdbid-114033].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0092561",
+						"tmdbId": 114033
+					},
+					{
+						"path": "A Woman's Face (1938) [tmdbid-76848].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0030337",
+						"tmdbId": 76848
+					},
+					{
+						"path": "Victim (1961) [tmdbid-43028].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0055597",
+						"tmdbId": 43028
+					},
+					{
+						"path": "Chains (1949) [tmdbid-132122].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0041232",
+						"tmdbId": 132122
+					},
+					{
+						"path": "Leningrad Cowboys - Those Were the Days (1992) [imdbid-tt0105580].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					},
+					{
+						"path": "The Party and the Guests (1966) [tmdbid-105348].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0063371",
+						"tmdbId": 105348
+					},
+					{
+						"path": "Warrendale (1967) [tmdbid-86750].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0062474",
+						"tmdbId": 86750
+					},
+					{
+						"path": "The Red Head (1932) [tmdbid-92413].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0023345",
+						"tmdbId": 92413
+					},
+					{
+						"path": "Calcutta (1969) [tmdbid-112630].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0062773",
+						"tmdbId": 112630
+					},
+					{
+						"path": "Wings (1966) [tmdbid-50013].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0061196",
+						"tmdbId": 50013
+					},
+					{
+						"path": "El amor brujo (1986) [tmdbid-42020].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0090636",
+						"tmdbId": 42020
+					},
+					{
+						"path": "The Story of a Cheat (1936) [tmdbid-65642].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0028201",
+						"tmdbId": 65642
+					},
+					{
+						"path": "Thirst for Love (1966) [tmdbid-95503].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0060082",
+						"tmdbId": 95503
+					},
+					{
+						"path": "I Am Waiting (1957) [tmdbid-71719].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt1248984",
+						"tmdbId": 71719
+					},
+					{
+						"path": "Genocide (1968) [tmdbid-124597].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0063195",
+						"tmdbId": 124597
+					},
+					{
+						"path": "The Meetings of Anna (1978) [tmdbid-93669] - DVD Eclipse.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0078152",
+						"tmdbId": 93669
+					},
+					{
+						"path": "Lions Love (1969) [tmdbid-63320].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0064591",
+						"tmdbId": 63320
+					},
+					{
+						"path": "Sylvia and the Ghost (1946) [tmdbid-43486].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0038146",
+						"tmdbId": 43486
+					},
+					{
+						"path": "Intimidation (1960) [tmdbid-86823].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt2017464",
+						"tmdbId": 86823
+					},
+					{
+						"path": "God's Country (1985) [tmdbid-79179].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0091125",
+						"tmdbId": 79179
+					},
+					{
+						"path": "Sing a Song of Sex (1967) [tmdbid-77124].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0062042",
+						"tmdbId": 77124
+					},
+					{
+						"path": "Leningrad Cowboys - Thru the Wire (1987) [imdbid-tt0094143].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					},
+					{
+						"path": "I Was Born, But... (1932) [tmdbid-28268].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0023634",
+						"tmdbId": 28268
+					},
+					{
+						"path": "Man Is Not a Bird (1965) [tmdbid-71725].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0059063",
+						"tmdbId": 71725
+					},
+					{
+						"path": "Daisies (1966) [tmdbid-46919].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0060959",
+						"tmdbId": 46919
+					},
+					{
+						"path": "Love Letters (1942) [tmdbid-265984].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0154767",
+						"tmdbId": 265984
+					},
+					{
+						"path": "The White Angel (1955) [tmdbid-66893].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0047832",
+						"tmdbId": 66893
+					},
+					{
+						"path": "Army (1944) [tmdbid-168994].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0037227",
+						"tmdbId": 168994
+					},
+					{
+						"path": "Beyond the Law (1968) [tmdbid-117426].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0169606",
+						"tmdbId": 117426
+					},
+					{
+						"path": "Crisis (1946) [tmdbid-30734].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0038675",
+						"tmdbId": 30734
+					},
+					{
+						"path": "Ariel (1988) [tmdbid-2].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0094675",
+						"tmdbId": 2
+					},
+					{
+						"path": "All Night Long (1962) [tmdbid-37038].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0054614",
+						"tmdbId": 37038
+					},
+					{
+						"path": "The Man in Grey (1943) [tmdbid-41996].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0036135",
+						"tmdbId": 41996
+					},
+					{
+						"path": "Passing Fancy (1933) [tmdbid-117412].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0023937",
+						"tmdbId": 117412
+					},
+					{
+						"path": "Life Dances On (1937) [tmdbid-92257].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0029706",
+						"tmdbId": 92257
+					},
+					{
+						"path": "Port of Call (1948) [tmdbid-51141].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0040418",
+						"tmdbId": 51141
+					},
+					{
+						"path": "The Joke (1969) [tmdbid-105627].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0065241",
+						"tmdbId": 105627
+					},
+					{
+						"path": "The Marriage of Chiffon (1942) [tmdbid-265990].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0035039",
+						"tmdbId": 265990
+					},
+					{
+						"path": "The Drum (1938) [tmdbid-43852].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0030082",
+						"tmdbId": 43852
+					},
+					{
+						"path": "Tormento (1950) [tmdbid-149190].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0046447",
+						"tmdbId": 149190
+					},
+					{
+						"path": "The Love Parade (1929) [tmdbid-51759].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0020112",
+						"tmdbId": 51759
+					},
+					{
+						"path": "Leningrad Cowboys - L.A. Woman (1987) [imdbid-tt5207892].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					},
+					{
+						"path": "The Stranger (1991) [tmdbid-41781].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0101279",
+						"tmdbId": 41781
+					},
+					{
+						"path": "Human, Too Human (1974) [imdbid-tt0071635].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0071635",
+						"tmdbId": 112451
+					},
+					{
+						"path": "Je Tu Il Elle (1974) [tmdbid-93934] - DVD Eclipse.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0071690",
+						"tmdbId": 93934
+					},
+					{
+						"path": "The Warped Ones (1960) [tmdbid-95508].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0057238",
+						"tmdbId": 95508
+					},
+					{
+						"path": "Black River (1957) [tmdbid-101929].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0134771",
+						"tmdbId": 101929
+					},
+					{
+						"path": "To Joy (1950) [tmdbid-39284].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0043048",
+						"tmdbId": 39284
+					},
+					{
+						"path": "The End of Summer (1961) [tmdbid-28273].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0055052",
+						"tmdbId": 28273
+					},
+					{
+						"path": "Dollar (1938) [tmdbid-148824].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0030066",
+						"tmdbId": 148824
+					},
+					{
+						"path": "Vive Le Tour (1962) [tmdbid-63893].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0056662",
+						"tmdbId": 63893
+					},
+					{
+						"path": "Maidstone (1970) [tmdbid-117424].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0064625",
+						"tmdbId": 117424
+					},
+					{
+						"path": "Mr. Freedom (1968) [tmdbid-27146].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0064674",
+						"tmdbId": 27146
+					},
+					{
+						"path": "Apart from You (1933) [tmdbid-91150].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0024214",
+						"tmdbId": 91150
+					},
+					{
+						"path": "Goké, Body Snatcher from Hell (1968) [tmdbid-42628].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0063206",
+						"tmdbId": 42628
+					},
+					{
+						"path": "The Inheritance (1962) [tmdbid-159414].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0056135",
+						"tmdbId": 159414
+					},
+					{
+						"path": "Early Spring (1956) [tmdbid-20531].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0049784",
+						"tmdbId": 20531
+					},
+					{
+						"path": "I Hate But Love (1962) [tmdbid-95506].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0360839",
+						"tmdbId": 95506
+					},
+					{
+						"path": "Rembrandt (1936) [tmdbid-50031].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0028167",
+						"tmdbId": 50031
+					},
+					{
+						"path": "The Idiot (1951) [tmdbid-24774].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0043614",
+						"tmdbId": 24774
+					},
+					{
+						"path": "Mur Murs (1981) [tmdbid-230048].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0081204",
+						"tmdbId": 230048
+					},
+					{
+						"path": "Quadrille (1938) [tmdbid-76703].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0030642",
+						"tmdbId": 76703
+					},
+					{
+						"path": "Torment (1944) [tmdbid-51144].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0036914",
+						"tmdbId": 51144
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "Marvel Cinematic Universe Collection 4K Remux",
+				"hash": null,
+				"imdbId": null,
+				"files": [
+					{
+						"path": "Ant-Man (2015) {imdb-tt0478970} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7026
+					},
+					{
+						"path": "Ant-Man and the Wasp (2018) {imdb-tt5095030} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7090
+					},
+					{
+						"path": "Ant-Man and the Wasp Quantumania (2023) {imdb-tt10954600} [Remux-2160p Proper][HDR10][TrueHD Atmos 7.1][HEVC]-TRiToN.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7469
+					},
+					{
+						"path": "Avengers Age of Ultron (2015) {imdb-tt2395427} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 8478
+					},
+					{
+						"path": "Avengers Endgame (2019) {imdb-tt4154796} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 10872
+					},
+					{
+						"path": "Avengers Infinity War (2018) {imdb-tt4154756} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 8962
+					},
+					{
+						"path": "Black Panther (2018) {imdb-tt1825683} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 8074
+					},
+					{
+						"path": "Black Panther Wakanda Forever (2022) {imdb-tt9114286} [Hybrid][Remux-2160p Proper][DV HDR10][TrueHD Atmos 7.1][HEVC]-playBD.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 9679
+					},
+					{
+						"path": "Black Widow (2021) {imdb-tt3480822} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 8027
+					},
+					{
+						"path": "Captain America Civil War (2016) {imdb-tt3498820} [Remux-2160p Proper][HDR10][TrueHD Atmos 7.1][HEVC]-EPSiLON.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 8862
+					},
+					{
+						"path": "Captain America The First Avenger (2011) {imdb-tt0458339} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7450
+					},
+					{
+						"path": "Captain America The Winter Soldier (2014) {imdb-tt1843866} [Hybrid][Remux-2160p Proper][DV HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 8154
+					},
+					{
+						"path": "Captain Marvel (2019) {imdb-tt4154664} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7422
+					},
+					{
+						"path": "Deadpool and Wolverine (2024) {imdb-tt6263850} [Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7675
+					},
+					{
+						"path": "Doctor Strange (2016) {imdb-tt1211837} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 6899
+					},
+					{
+						"path": "Doctor Strange in the Multiverse of Madness (2022) {imdb-tt9419884} [Hybrid][Remux-2160p Proper][DV HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7591
+					},
+					{
+						"path": "Eternals (2021) {imdb-tt9032400} [Hybrid][Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 9350
+					},
+					{
+						"path": "Guardians of the Galaxy (2014) {imdb-tt2015381} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7251
+					},
+					{
+						"path": "Guardians of the Galaxy Vol. 2 (2017) {imdb-tt3896198} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 8146
+					},
+					{
+						"path": "Guardians of the Galaxy Vol. 3 (2023) {imdb-tt6791350} [Hybrid][Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-CiNEPHiLES.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 9002
+					},
+					{
+						"path": "Iron Man (2008) {imdb-tt0371746} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7560
+					},
+					{
+						"path": "Iron Man 2 (2010) {imdb-tt1228705} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7475
+					},
+					{
+						"path": "Iron Man 3 (2013) {imdb-tt1300854} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7832
+					},
+					{
+						"path": "Shang-Chi and the Legend of the Ten Rings (2021) {imdb-tt9376612} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7941
+					},
+					{
+						"path": "Spider-Man Far From Home (2019) {imdb-tt6320628} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7764
+					},
+					{
+						"path": "Spider-Man Homecoming (2017) {imdb-tt2250912} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 8008
+					},
+					{
+						"path": "Spider-Man No Way Home (2021) {imdb-tt10872600} [Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 8890
+					},
+					{
+						"path": "The Avengers (2012) {imdb-tt0848228} [Remux-2160p Proper][HDR10][TrueHD Atmos 7.1][HEVC]-EPSiLON.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 8576
+					},
+					{
+						"path": "The Guardians of the Galaxy Holiday Special (2022) {imdb-tt13623136} [DSNP][WEBDL-2160p][DV HDR10][EAC3 Atmos 5.1][h265]-HONE.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 2516
+					},
+					{
+						"path": "The Incredible Hulk (2008) {imdb-tt0800080} [Remux-2160p][HDR10][DTS-X 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 6732
+					},
+					{
+						"path": "The Marvels (2023) {imdb-tt10676048} [Hybrid][Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-CiNEPHiLES.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 6285
+					},
+					{
+						"path": "Thor (2011) {imdb-tt0800369} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 6889
+					},
+					{
+						"path": "Thor Love and Thunder (2022) {imdb-tt10648342} [Hybrid][Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7125
+					},
+					{
+						"path": "Thor Ragnarok (2017) {imdb-tt3501632} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 7831
+					},
+					{
+						"path": "Thor The Dark World (2013) {imdb-tt1981115} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 6723
+					},
+					{
+						"path": "Werewolf by Night (2022) {imdb-tt15318872} [DSNP][WEBDL-2160p][DV HDR10][EAC3 Atmos 5.1][h265]-CRFW.mkv",
+						"folder": "Marvel Cinematic Universe",
+						"duration": 3158
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": null,
+				"imdbId": null,
+				"tmdbId": null,
+				"files": [
+					{
+						"path": "Ant-Man (2015) {imdb-tt0478970} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0478970",
+						"tmdbId": 102899
+					},
+					{
+						"path": "Ant-Man and the Wasp (2018) {imdb-tt5095030} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt5095030",
+						"tmdbId": 363088
+					},
+					{
+						"path": "Ant-Man and the Wasp Quantumania (2023) {imdb-tt10954600} [Remux-2160p Proper][HDR10][TrueHD Atmos 7.1][HEVC]-TRiToN.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt10954600",
+						"tmdbId": 640146
+					},
+					{
+						"path": "Avengers Age of Ultron (2015) {imdb-tt2395427} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt2395427",
+						"tmdbId": 99861
+					},
+					{
+						"path": "Avengers Endgame (2019) {imdb-tt4154796} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt4154796",
+						"tmdbId": 299534
+					},
+					{
+						"path": "Avengers Infinity War (2018) {imdb-tt4154756} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt4154756",
+						"tmdbId": 299536
+					},
+					{
+						"path": "Black Panther (2018) {imdb-tt1825683} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt1825683",
+						"tmdbId": 284054
+					},
+					{
+						"path": "Black Panther Wakanda Forever (2022) {imdb-tt9114286} [Hybrid][Remux-2160p Proper][DV HDR10][TrueHD Atmos 7.1][HEVC]-playBD.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt9114286",
+						"tmdbId": 505642
+					},
+					{
+						"path": "Black Widow (2021) {imdb-tt3480822} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt3480822",
+						"tmdbId": 497698
+					},
+					{
+						"path": "Captain America Civil War (2016) {imdb-tt3498820} [Remux-2160p Proper][HDR10][TrueHD Atmos 7.1][HEVC]-EPSiLON.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt3498820",
+						"tmdbId": 271110
+					},
+					{
+						"path": "Captain America The First Avenger (2011) {imdb-tt0458339} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0458339",
+						"tmdbId": 1771
+					},
+					{
+						"path": "Captain America The Winter Soldier (2014) {imdb-tt1843866} [Hybrid][Remux-2160p Proper][DV HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt1843866",
+						"tmdbId": 100402
+					},
+					{
+						"path": "Captain Marvel (2019) {imdb-tt4154664} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt4154664",
+						"tmdbId": 299537
+					},
+					{
+						"path": "Deadpool and Wolverine (2024) {imdb-tt6263850} [Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt6263850",
+						"tmdbId": 533535
+					},
+					{
+						"path": "Doctor Strange (2016) {imdb-tt1211837} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt1211837",
+						"tmdbId": 284052
+					},
+					{
+						"path": "Doctor Strange in the Multiverse of Madness (2022) {imdb-tt9419884} [Hybrid][Remux-2160p Proper][DV HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt9419884",
+						"tmdbId": 453395
+					},
+					{
+						"path": "Eternals (2021) {imdb-tt9032400} [Hybrid][Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt9032400",
+						"tmdbId": 524434
+					},
+					{
+						"path": "Guardians of the Galaxy (2014) {imdb-tt2015381} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt2015381",
+						"tmdbId": 118340
+					},
+					{
+						"path": "Guardians of the Galaxy Vol. 2 (2017) {imdb-tt3896198} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt3896198",
+						"tmdbId": 283995
+					},
+					{
+						"path": "Guardians of the Galaxy Vol. 3 (2023) {imdb-tt6791350} [Hybrid][Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-CiNEPHiLES.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt6791350",
+						"tmdbId": 447365
+					},
+					{
+						"path": "Iron Man (2008) {imdb-tt0371746} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0371746",
+						"tmdbId": 1726
+					},
+					{
+						"path": "Iron Man 2 (2010) {imdb-tt1228705} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt1228705",
+						"tmdbId": 10138
+					},
+					{
+						"path": "Iron Man 3 (2013) {imdb-tt1300854} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt1300854",
+						"tmdbId": 68721
+					},
+					{
+						"path": "Shang-Chi and the Legend of the Ten Rings (2021) {imdb-tt9376612} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt9376612",
+						"tmdbId": 566525
+					},
+					{
+						"path": "Spider-Man Far From Home (2019) {imdb-tt6320628} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt6320628",
+						"tmdbId": 429617
+					},
+					{
+						"path": "Spider-Man Homecoming (2017) {imdb-tt2250912} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt2250912",
+						"tmdbId": 315635
+					},
+					{
+						"path": "Spider-Man No Way Home (2021) {imdb-tt10872600} [Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt10872600",
+						"tmdbId": 634649
+					},
+					{
+						"path": "The Avengers (2012) {imdb-tt0848228} [Remux-2160p Proper][HDR10][TrueHD Atmos 7.1][HEVC]-EPSiLON.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0848228",
+						"tmdbId": 24428
+					},
+					{
+						"path": "The Guardians of the Galaxy Holiday Special (2022) {imdb-tt13623136} [DSNP][WEBDL-2160p][DV HDR10][EAC3 Atmos 5.1][h265]-HONE.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt13623136",
+						"tmdbId": 774752
+					},
+					{
+						"path": "The Incredible Hulk (2008) {imdb-tt0800080} [Remux-2160p][HDR10][DTS-X 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0800080",
+						"tmdbId": 1724
+					},
+					{
+						"path": "The Marvels (2023) {imdb-tt10676048} [Hybrid][Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-CiNEPHiLES.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt10676048",
+						"tmdbId": 609681
+					},
+					{
+						"path": "Thor (2011) {imdb-tt0800369} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt0800369",
+						"tmdbId": 10195
+					},
+					{
+						"path": "Thor Love and Thunder (2022) {imdb-tt10648342} [Hybrid][Remux-2160p][DV HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt10648342",
+						"tmdbId": 616037
+					},
+					{
+						"path": "Thor Ragnarok (2017) {imdb-tt3501632} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt3501632",
+						"tmdbId": 284053
+					},
+					{
+						"path": "Thor The Dark World (2013) {imdb-tt1981115} [Remux-2160p][HDR10][TrueHD Atmos 7.1][HEVC]-FraMeSToR.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt1981115",
+						"tmdbId": 76338
+					},
+					{
+						"path": "Werewolf by Night (2022) {imdb-tt15318872} [DSNP][WEBDL-2160p][DV HDR10][EAC3 Atmos 5.1][h265]-CRFW.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null,
+						"kind": "movie",
+						"imdbId": "tt15318872",
+						"tmdbId": 894205
+					}
+				]
+			}
+		}
+	]
+}

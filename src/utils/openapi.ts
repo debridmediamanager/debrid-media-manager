@@ -969,7 +969,7 @@ export const openApiDocument = {
 														kind: {
 															enum: ['movie'],
 															description:
-																"Only on a film inside a show's release, named on its own (with imdbId and tmdbId, the film's)",
+																"Only on a film inside a show's release, named on its own, or, with shows, on a file whose name gives a film's id ({imdb-tt…}, [imdbid-tt…], [tmdbid-…]) in a release not placed as one film (with imdbId and tmdbId, the film's)",
 														},
 														imdbId: {
 															type: 'string',

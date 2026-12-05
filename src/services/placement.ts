@@ -105,7 +105,9 @@ export interface PlacedFile {
 	part?: number | null;
 	/**
 	 * A film inside a show's release, named on its own (`[Movie 02] Heroes Rising` in a My Hero
-	 * Academia pack): `kind` `movie` with the film's ids, present only on such files. Or, for a
+	 * Academia pack), or, for a request that sends `shows`, one its file name gives the id of in a
+	 * release not placed as one film (`Ant-Man (2015) {imdb-tt0478970}` in a Marvel box set): `kind`
+	 * `movie` with the film's ids, present only on such files. Or, for a
 	 * request that sends `shows`, an episode of another show than the release's (`The New Batman
 	 * Adventures - S01 E01 - Holiday Knights` in a Batman: The Animated Series pack): `kind` `tv`
 	 * with that show's ids, the file's numbers being on it.
@@ -339,6 +341,7 @@ export async function placeReleases(
 			if (!waits) out[at] = await revivalLook(release, out[at], sources);
 			if (!waits) out[at] = await spellingLook(release, out[at], sources);
 			if (!waits) out[at] = await otherShowLook(release, out[at], sources, anime);
+			if (!waits) out[at] = await taggedFilms(release, out[at], sources);
 		}
 	};
 	await Promise.all(Array.from({ length: CONCURRENCY }, worker));
@@ -424,8 +427,12 @@ export async function titled(
 	placed: PlacedRelease,
 	sources: PlacementSources
 ): Promise<PlacedRelease> {
-	if (placed.skipped || !placed.kind || placed.tmdbId === null) return placed;
-	const own = await tmdbTitle(placed.kind, placed.imdbId, placed.tmdbId, sources);
+	if (placed.skipped) return placed;
+	// a release named nothing may still hold films its files name (`taggedFilms`)
+	const own =
+		!placed.kind || placed.tmdbId === null
+			? {}
+			: await tmdbTitle(placed.kind, placed.imdbId, placed.tmdbId, sources);
 	const files = await Promise.all(
 		placed.files.map(async (file) =>
 			file.kind && file.tmdbId
@@ -439,6 +446,53 @@ export async function titled(
 const letters = (text = '') => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const unarticled = (text = '') => letters(text.replace(/^\s*(?:the|an?)\s+/i, ''));
 const placesFiles = (answer: PlacedRelease) => answer.files.some((file) => file.season !== null);
+
+// An id a file's own name gives: Radarr's `{imdb-tt0478970}`, Jellyfin's `[imdbid-tt0105574]` and
+// `[tmdbid-24774]`, written so for a film; `{tmdb-42009}` and `[tmdb-94605]` name shows' folders
+const IMDB_TAG = /\bimdb(?:id)?[-_ ]?(tt\d{7,})\b/i;
+const TMDB_TAG = /\[tmdbid-(\d+)\]/i;
+
+/**
+ * The film a file's own name gives the id of, for a file no rule placed in a release not placed as
+ * one film, where the caller reads a file's own answer (`shows`): Radarr names each of the 36 films
+ * of `Marvel Cinematic Universe Collection 4K Remux` as `Ant-Man (2015) {imdb-tt0478970} […]`, and
+ * the Eclipse Series from The Criterion Collection holds `Leningrad Cowboys - These Boots (1993)
+ * [imdbid-tt0105574]` and `Mur Murs (1981) [tmdbid-230048]`, all left unplaced (2026-12-05). An IMDb
+ * id names a film where TMDB's find knows it as one; a TMDB id may be a show's as well, so it names
+ * its film only where that film is titled as the name and dated a year or less from it.
+ */
+async function taggedFilms(
+	release: PlaceRequest,
+	placed: PlacedRelease,
+	sources: PlacementSources
+): Promise<PlacedRelease> {
+	if (placed.skipped || placed.kind === 'movie' || !release.shows) return placed;
+	const files = [...placed.files];
+	for (const [at, file] of files.entries()) {
+		if (file.season !== null || file.kind) continue;
+		const name = release.files[at].path.split('/').pop() ?? '';
+		const tmdbId = Number(TMDB_TAG.exec(name)?.[1] ?? 0);
+		let imdbId = IMDB_TAG.exec(name)?.[1];
+		if (!imdbId && tmdbId > 0 && sources.movieIds) {
+			const external = (await sources.movieIds(tmdbId))?.imdb_id;
+			if (typeof external === 'string' && /^tt\d{7,}$/.test(external)) imdbId = external;
+		}
+		if (!imdbId) continue;
+		const rows: any[] = (await sources.find(imdbId))?.movie_results ?? [];
+		const film = tmdbId > 0 ? rows.find((row) => row?.id === tmdbId) : rows[0];
+		if (typeof film?.id !== 'number') continue;
+		if (tmdbId > 0) {
+			const { year } = parseName(name);
+			const dated = Number(String(film.release_date ?? '').slice(0, 4));
+			const titled = [film.title, film.original_title].some(
+				(text) => letters(text).length > 0 && letters(name).includes(letters(text))
+			);
+			if (!year || !dated || Math.abs(dated - year) > 1 || !titled) continue;
+		}
+		files[at] = { ...file, kind: 'movie', imdbId, tmdbId: film.id };
+	}
+	return { ...placed, files };
+}
 
 /**
  * Plex's numbers for a show TMDB lists apart from the series TVDB files it under: TMDB keeps the
