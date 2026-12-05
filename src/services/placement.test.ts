@@ -56,6 +56,7 @@ import partSpokenWrittenOut from '@/test/fixtures/placement/part-spoken-written-
 import partTitlesSpoken from '@/test/fixtures/placement/part-titles-spoken.json';
 import partsByNumber from '@/test/fixtures/placement/parts-by-number.json';
 import partsInOwnSeason from '@/test/fixtures/placement/parts-in-own-season.json';
+import partsNamedTogether from '@/test/fixtures/placement/parts-named-together.json';
 import qiNumberedSpecials from '@/test/fixtures/placement/qi-numbered-specials.json';
 import releaseTags from '@/test/fixtures/placement/release-tags.json';
 import cases from '@/test/fixtures/placement/releases.json';
@@ -529,6 +530,27 @@ describe("a part whose title TMDB spells otherwise (Family Ties, production's Pl
 	])('places %s on its own part', async (name, expected) => {
 		const file = (await placed()).find((f) => f.path.includes(name))!;
 		expect([file.season, file.episode, file.part ?? null]).toEqual(expected);
+	});
+});
+
+describe("a file of both parts titled with both (production's placements, 2026-12-05)", () => {
+	// `S07E14E15.The.Cadillac.Part.1.and.Part.2` named part 2 last and was kept off S7E14 "The
+	// Cadillac (1)" as another part; it holds both, as old placement had it
+	it.each([
+		[0, 'Seinfeld.S07E14E15.The.Cadillac.Part.1.and.Part.2.', [7, 14, 15]],
+		[0, 'Seinfeld.S07E21E22.The.Bottle.Deposit.Part.1.and.Part.2.', [7, 21, 22]],
+		[1, 'The.Simpsons.S33E06E07.A.Serious.Flanders.Part.I.and.Part.II.', [33, 6, 7]],
+		[2, 'Mad Men S05E01+E02 A Little Kiss Pt 1 + Pt 2', [5, 1, null]],
+		[3, 'E_L_Raymond S05E01 (Italy - Pt1, Pt2)', [5, 1, null]],
+	])('places %s: %s', async (at, name, expected) => {
+		const { releases } = await place(
+			[partsNamedTogether.cases[at].request as PlaceRequest],
+			Infinity,
+			recordedSources(partsNamedTogether.answers),
+			async () => [null]
+		);
+		const file = releases[0].files.find((f) => f.path.includes(name))!;
+		expect([file.season, file.episode, file.episodeEnd ?? null]).toEqual(expected);
 	});
 });
 

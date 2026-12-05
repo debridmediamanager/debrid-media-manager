@@ -1116,16 +1116,21 @@ async function placeByRules(
 			}
 		}
 		// never onto another part than the one the file's title names: Family Ties' `S05E13 (Oh, Brother -
-		// Pt2)` is not S5E13 "O'Brother (1)"
-		const own =
-			byTitle && / (?:part|pt) (\d{1,2})$/.exec(titleOf(file, numbers)?.whole ?? '')?.[1];
+		// Pt2)` is not S5E13 "O'Brother (1)"; a file of several parts names them all (Seinfeld's
+		// `S07E14E15.The.Cadillac.Part.1.and.Part.2` is S7E14 "The Cadillac (1)" on)
+		const whole = (byTitle && titleOf(file, numbers)?.whole) || '';
+		const own = / (?:part|pt) (\d{1,2})$/.test(whole)
+			? [...whole.matchAll(/ (?:part|pt) (\d{1,2})(?= |$)/g)].map((m) => m[1])
+			: [];
 		const there =
-			own && (await show.episodes(season))?.find((row) => row.episode === episode)?.name;
+			own.length > 0 &&
+			(await show.episodes(season))?.find((row) => row.episode === episode)?.name;
 		const theirs =
 			there &&
 			(/\((\d{1,2})\)\s*$/.exec(there)?.[1] ??
 				/ part (\d{1,2})$/.exec(words(there).join(' '))?.[1]);
-		const named = theirs && theirs !== own ? null : await placed([season, episode], 'tmdb');
+		const named =
+			theirs && !own.includes(theirs) ? null : await placed([season, episode], 'tmdb');
 		if (named) return named;
 		if (season >= 1900) {
 			const year = await ofYear(show, season, file);
