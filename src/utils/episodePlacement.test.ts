@@ -246,6 +246,21 @@ describe('titleText', () => {
 		// Latin-1 that is no UTF-8 stays as it is, its accent aside
 		expect(titleText(' Pokémon Fan Club.mkv')?.whole).toBe('pokemon fan club');
 	});
+	it("reads a tag's word as a title's where an episode it may be holds it beside its neighbour", () => {
+		// PAW Patrol's S10E36 "Pups Save the Elephant Spa", not a Spanish dub of "…the Elephant"
+		const paw = '.Pups.Save.the.Elephant.Spa - Pups.Save.an.Underwater.Otis.WEB-DLRip.x264.mp4';
+		expect(titleText(paw)?.whole).toBe('pups save the elephant');
+		expect(titleText(paw, ['Pups Save the Elephant Spa'])?.whole).toBe(
+			'pups save the elephant spa pups save an underwater otis'
+		);
+		// Diners' S2E6 "Real Deal BBQ", no REAL release before a title
+		expect(titleText(' Real Deal BBQ (TVRip).avi', ['Real Deal BBQ'])?.first).toBe(
+			'real deal bbq'
+		);
+		// a title of tags alone stays none, and the tags after a title stay tags
+		expect(titleText('.Spa.DVD.mkv', ['Spa'])).toBeNull();
+		expect(titleText('.The.DVD.720p.WEB-DL.mkv', ['The DVD'])?.whole).toBe('the dvd');
+	});
 });
 
 // zurg#281: moviesbyrizzo's Seinfeld complete series names its files `Seinfeld  (S01EP02)  The

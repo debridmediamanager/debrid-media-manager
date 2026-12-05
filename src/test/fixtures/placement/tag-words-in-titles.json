@@ -1,0 +1,4657 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt3121722": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt3121722": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 57532
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"57532": {
+				"id": 57532,
+				"name": "PAW Patrol",
+				"original_name": "PAW Patrol",
+				"external_ids": {
+					"imdb_id": "tt3121722",
+					"tvdb_id": 272472
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 29,
+						"air_date": "2018-11-12"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 47,
+						"air_date": "2013-08-12"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 47,
+						"air_date": "2014-08-13"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 50,
+						"air_date": "2015-11-20"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 45,
+						"air_date": "2017-02-06"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 49,
+						"air_date": "2018-02-06"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 47,
+						"air_date": "2019-02-22"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 47,
+						"air_date": "2020-03-27"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 47,
+						"air_date": "2021-05-28"
+					},
+					{
+						"season_number": 9,
+						"episode_count": 42,
+						"air_date": "2022-09-09"
+					},
+					{
+						"season_number": 10,
+						"episode_count": 49,
+						"air_date": "2023-07-10"
+					},
+					{
+						"season_number": 11,
+						"episode_count": 50,
+						"air_date": "2024-09-18"
+					},
+					{
+						"season_number": 12,
+						"episode_count": 20,
+						"air_date": "2025-10-17"
+					},
+					{
+						"season_number": 13,
+						"episode_count": 19,
+						"air_date": "2026-03-09"
+					},
+					{
+						"season_number": 14,
+						"episode_count": 19,
+						"air_date": "2026-07-31"
+					}
+				]
+			},
+			"324886": {
+				"id": 324886,
+				"name": "Skye's Music Party",
+				"original_name": "Skye's Music Party",
+				"external_ids": {
+					"imdb_id": "tt32874866",
+					"tvdb_id": null
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 28,
+						"air_date": "2024-06-08"
+					}
+				]
+			}
+		},
+		"season": {
+			"57532/0": {
+				"episodes": [
+					{
+						"id": 4853781,
+						"episode_number": 1,
+						"name": "Mighty Pups",
+						"air_date": "2018-11-12",
+						"runtime": 41
+					},
+					{
+						"id": 3021368,
+						"episode_number": 2,
+						"name": "Marshall's Rusty Makeover",
+						"air_date": "2019-09-30",
+						"runtime": 12
+					},
+					{
+						"id": 1973334,
+						"episode_number": 3,
+						"name": "Ready, Race, Rescue",
+						"air_date": "2019-11-11",
+						"runtime": 42
+					},
+					{
+						"id": 3021372,
+						"episode_number": 4,
+						"name": "Charged Up: Pups vs. the Super Sonic Sound System",
+						"air_date": "2020-03-23",
+						"runtime": 5
+					},
+					{
+						"id": 3021373,
+						"episode_number": 5,
+						"name": "Charged Up: Pups vs. a Copy Cat Marshall",
+						"air_date": "2020-04-03",
+						"runtime": 5
+					},
+					{
+						"id": 3021374,
+						"episode_number": 6,
+						"name": "Charged Up: Pups vs. the Teenybots",
+						"air_date": "2020-04-10",
+						"runtime": 5
+					},
+					{
+						"id": 3021376,
+						"episode_number": 7,
+						"name": "Charged Up: Pups vs. a Super Meow Meow",
+						"air_date": "2020-04-10",
+						"runtime": 5
+					},
+					{
+						"id": 3021378,
+						"episode_number": 8,
+						"name": "Charged Up: Pups vs. a Teleporting Copy Cat",
+						"air_date": "2020-04-24",
+						"runtime": 5
+					},
+					{
+						"id": 3021379,
+						"episode_number": 9,
+						"name": "Charged Up: Pups Save a Super-Powered Puplantis",
+						"air_date": "2020-04-24",
+						"runtime": 5
+					},
+					{
+						"id": 3151521,
+						"episode_number": 10,
+						"name": "Dino Rescue: Pups Save a Tromping Triceratops",
+						"air_date": "2020-08-21",
+						"runtime": 5
+					},
+					{
+						"id": 3151522,
+						"episode_number": 11,
+						"name": "Dino Rescue: Pups Save a Baby Stegosaurus",
+						"air_date": "2020-08-22",
+						"runtime": 5
+					},
+					{
+						"id": 3344764,
+						"episode_number": 12,
+						"name": "Jet to the Rescue",
+						"air_date": "2020-10-30",
+						"runtime": 45
+					},
+					{
+						"id": 3151523,
+						"episode_number": 13,
+						"name": "Dino Rescue: Pups Save a Pterodactyl Egg",
+						"air_date": "2020-11-13",
+						"runtime": 5
+					},
+					{
+						"id": 3151524,
+						"episode_number": 14,
+						"name": "Dino Rescue: Pups Save a Dino Christmas",
+						"air_date": "2020-11-14",
+						"runtime": 5
+					},
+					{
+						"id": 3151525,
+						"episode_number": 15,
+						"name": "Dino Rescue: Pups Save the Baby Raptors",
+						"air_date": "2020-12-18",
+						"runtime": 5
+					},
+					{
+						"id": 3151526,
+						"episode_number": 16,
+						"name": "Dino Rescue: Pups Save a Tyrannosaurus' Birthday",
+						"air_date": "2020-12-19",
+						"runtime": 5
+					},
+					{
+						"id": 4147408,
+						"episode_number": 17,
+						"name": "Cat Pack - Rubble and Wild and Yarn Ball",
+						"air_date": "2022-07-08",
+						"runtime": 5
+					},
+					{
+						"id": 4147413,
+						"episode_number": 18,
+						"name": "Cat Pack - Skye and Rory Flip It",
+						"air_date": "2022-07-15",
+						"runtime": 5
+					},
+					{
+						"id": 4147417,
+						"episode_number": 19,
+						"name": "Cat Pack - Marshall, Leo and a Ferris Wheel",
+						"air_date": "2022-07-22",
+						"runtime": 5
+					},
+					{
+						"id": 4147421,
+						"episode_number": 20,
+						"name": "Cat Pack - Everest, Shade and the Mountain Goat",
+						"air_date": "2022-07-29",
+						"runtime": 5
+					},
+					{
+						"id": 4147530,
+						"episode_number": 21,
+						"name": "Pups Stop a Big Leak",
+						"air_date": "2022-10-09",
+						"runtime": null
+					},
+					{
+						"id": 4147534,
+						"episode_number": 22,
+						"name": "Pups Save a Baby Anteater",
+						"air_date": "2022-10-09",
+						"runtime": null
+					},
+					{
+						"id": 4147538,
+						"episode_number": 23,
+						"name": "Pups Save a Hatch Day",
+						"air_date": "2022-10-09",
+						"runtime": null
+					},
+					{
+						"id": 4147543,
+						"episode_number": 24,
+						"name": "Pups Save the Munchie Mobile",
+						"air_date": "2022-10-09",
+						"runtime": null
+					},
+					{
+						"id": 6636703,
+						"episode_number": 25,
+						"name": "Valiente: A Tracker Story",
+						"air_date": "2025-10-03",
+						"runtime": 44
+					},
+					{
+						"id": 6717108,
+						"episode_number": 26,
+						"name": "A PAW Patrol Christmas",
+						"air_date": "2025-11-17",
+						"runtime": 44
+					},
+					{
+						"id": 6922872,
+						"episode_number": 27,
+						"name": "Rocky's Cat-astrophe",
+						"air_date": "2026-01-30",
+						"runtime": 44
+					},
+					{
+						"id": 7488167,
+						"episode_number": 28,
+						"name": "Everest and the Big Chill",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 8040649,
+						"episode_number": 29,
+						"name": "A Zuma Pirate Adventure",
+						"air_date": "2026-10-30",
+						"runtime": 44
+					}
+				]
+			},
+			"57532/1": {
+				"episodes": [
+					{
+						"id": 943007,
+						"episode_number": 1,
+						"name": "Pups and the Kitty-tastrophe",
+						"air_date": "2013-08-12",
+						"runtime": 12
+					},
+					{
+						"id": 1532336,
+						"episode_number": 2,
+						"name": "Pups Save a Train",
+						"air_date": "2013-08-12",
+						"runtime": 12
+					},
+					{
+						"id": 943006,
+						"episode_number": 3,
+						"name": "Pup Pup Boogie",
+						"air_date": "2013-08-19",
+						"runtime": 12
+					},
+					{
+						"id": 1532338,
+						"episode_number": 4,
+						"name": "Pups in a Fog",
+						"air_date": "2013-08-19",
+						"runtime": 12
+					},
+					{
+						"id": 943005,
+						"episode_number": 5,
+						"name": "Pups Save the Sea Turtles",
+						"air_date": "2013-08-20",
+						"runtime": 12
+					},
+					{
+						"id": 1532335,
+						"episode_number": 6,
+						"name": "Pups and the Very Big Baby",
+						"air_date": "2013-08-20",
+						"runtime": 12
+					},
+					{
+						"id": 943004,
+						"episode_number": 7,
+						"name": "Pups Save the Circus",
+						"air_date": "2013-08-21",
+						"runtime": 12
+					},
+					{
+						"id": 1532341,
+						"episode_number": 8,
+						"name": "Pup a Doodle Do",
+						"air_date": "2013-08-21",
+						"runtime": 12
+					},
+					{
+						"id": 943003,
+						"episode_number": 9,
+						"name": "Pup Pup Goose",
+						"air_date": "2013-08-22",
+						"runtime": 12
+					},
+					{
+						"id": 1532339,
+						"episode_number": 10,
+						"name": "Pup Pup and Away",
+						"air_date": "2013-08-22",
+						"runtime": 12
+					},
+					{
+						"id": 943002,
+						"episode_number": 11,
+						"name": "Pups Pit Crew",
+						"air_date": "2013-08-26",
+						"runtime": 12
+					},
+					{
+						"id": 1532342,
+						"episode_number": 12,
+						"name": "Pups Fight Fire",
+						"air_date": "2013-08-26",
+						"runtime": 12
+					},
+					{
+						"id": 943001,
+						"episode_number": 13,
+						"name": "Pups Save the Bunnies",
+						"air_date": "2013-08-28",
+						"runtime": 12
+					},
+					{
+						"id": 1532345,
+						"episode_number": 14,
+						"name": "Pup-Tacular",
+						"air_date": "2013-08-28",
+						"runtime": 12
+					},
+					{
+						"id": 1019779,
+						"episode_number": 15,
+						"name": "Pups Save the Bay",
+						"air_date": "2013-09-16",
+						"runtime": 12
+					},
+					{
+						"id": 1532346,
+						"episode_number": 16,
+						"name": "Pups Save a Goodway",
+						"air_date": "2013-09-16",
+						"runtime": 12
+					},
+					{
+						"id": 1019790,
+						"episode_number": 17,
+						"name": "Pups Get a Rubble",
+						"air_date": "2013-09-18",
+						"runtime": 12
+					},
+					{
+						"id": 1532344,
+						"episode_number": 18,
+						"name": "Pups Save a Walrus",
+						"air_date": "2013-09-18",
+						"runtime": 12
+					},
+					{
+						"id": 1019791,
+						"episode_number": 19,
+						"name": "Pups Save the Treats",
+						"air_date": "2013-09-30",
+						"runtime": 12
+					},
+					{
+						"id": 1532343,
+						"episode_number": 20,
+						"name": "Pups Get a Lift",
+						"air_date": "2013-09-30",
+						"runtime": 12
+					},
+					{
+						"id": 1019792,
+						"episode_number": 21,
+						"name": "Pups Save a Hoedown",
+						"air_date": "2013-10-02",
+						"runtime": 12
+					},
+					{
+						"id": 1532347,
+						"episode_number": 22,
+						"name": "Pups Save Alex",
+						"air_date": "2013-10-02",
+						"runtime": 12
+					},
+					{
+						"id": 1019793,
+						"episode_number": 23,
+						"name": "Pups and the Ghost Pirate",
+						"air_date": "2013-10-23",
+						"runtime": 22
+					},
+					{
+						"id": 1019794,
+						"episode_number": 24,
+						"name": "Pups Save a School Day",
+						"air_date": "2013-11-12",
+						"runtime": 12
+					},
+					{
+						"id": 1532348,
+						"episode_number": 25,
+						"name": "Pups Turn On the Lights",
+						"air_date": "2013-11-12",
+						"runtime": 12
+					},
+					{
+						"id": 1019795,
+						"episode_number": 26,
+						"name": "Pups Save a Pool Day",
+						"air_date": "2013-11-13",
+						"runtime": 12
+					},
+					{
+						"id": 1532350,
+						"episode_number": 27,
+						"name": "Circus Pup-formers",
+						"air_date": "2013-11-13",
+						"runtime": 12
+					},
+					{
+						"id": 943011,
+						"episode_number": 28,
+						"name": "Pups Make a Splash",
+						"air_date": "2013-11-14",
+						"runtime": 12
+					},
+					{
+						"id": 1532334,
+						"episode_number": 29,
+						"name": "Pups Fall Festival",
+						"air_date": "2013-11-14",
+						"runtime": 12
+					},
+					{
+						"id": 943010,
+						"episode_number": 30,
+						"name": "Pups Save Christmas",
+						"air_date": "2013-12-12",
+						"runtime": 22
+					},
+					{
+						"id": 943009,
+						"episode_number": 31,
+						"name": "Pups On Ice",
+						"air_date": "2014-01-08",
+						"runtime": 12
+					},
+					{
+						"id": 1532340,
+						"episode_number": 32,
+						"name": "Pups and the Snow Monster",
+						"air_date": "2014-01-08",
+						"runtime": 12
+					},
+					{
+						"id": 943008,
+						"episode_number": 33,
+						"name": "Pups Save a Super Pup",
+						"air_date": "2014-01-10",
+						"runtime": 12
+					},
+					{
+						"id": 1532357,
+						"episode_number": 34,
+						"name": "Pups Save Ryder's Robot",
+						"air_date": "2014-01-10",
+						"runtime": 12
+					},
+					{
+						"id": 943013,
+						"episode_number": 35,
+						"name": "Pups Go All Monkey",
+						"air_date": "2014-03-05",
+						"runtime": 12
+					},
+					{
+						"id": 1532351,
+						"episode_number": 36,
+						"name": "Pups Save a Hoot",
+						"air_date": "2014-03-05",
+						"runtime": 12
+					},
+					{
+						"id": 943012,
+						"episode_number": 37,
+						"name": "Pups Save a Bat",
+						"air_date": "2014-03-07",
+						"runtime": 12
+					},
+					{
+						"id": 1532352,
+						"episode_number": 38,
+						"name": "Pups Save a Toof",
+						"air_date": "2014-03-07",
+						"runtime": 12
+					},
+					{
+						"id": 943015,
+						"episode_number": 39,
+						"name": "Pups Save the Easter Egg Hunt",
+						"air_date": "2014-04-14",
+						"runtime": 22
+					},
+					{
+						"id": 943014,
+						"episode_number": 40,
+						"name": "Pups and the Lighthouse Boogie",
+						"air_date": "2014-05-06",
+						"runtime": 12
+					},
+					{
+						"id": 1532355,
+						"episode_number": 41,
+						"name": "Pups Save Ryder",
+						"air_date": "2014-05-06",
+						"runtime": 12
+					},
+					{
+						"id": 1019797,
+						"episode_number": 42,
+						"name": "Pups Great Race",
+						"air_date": "2014-05-08",
+						"runtime": 12
+					},
+					{
+						"id": 1532356,
+						"episode_number": 43,
+						"name": "Pups Take the Cake",
+						"air_date": "2014-05-08",
+						"runtime": 12
+					},
+					{
+						"id": 1019798,
+						"episode_number": 44,
+						"name": "Pups and the Beanstalk",
+						"air_date": "2014-05-20",
+						"runtime": 12
+					},
+					{
+						"id": 1532354,
+						"episode_number": 45,
+						"name": "Pups Save the Turbots",
+						"air_date": "2014-05-20",
+						"runtime": 12
+					},
+					{
+						"id": 1019799,
+						"episode_number": 46,
+						"name": "Pups Save the Camping Trip",
+						"air_date": "2014-05-22",
+						"runtime": 12
+					},
+					{
+						"id": 1532353,
+						"episode_number": 47,
+						"name": "Pups and the Trouble with Turtles",
+						"air_date": "2014-05-22",
+						"runtime": 12
+					}
+				]
+			},
+			"57532/2": {
+				"episodes": [
+					{
+						"id": 1019803,
+						"episode_number": 1,
+						"name": "Pups Save the Space Alien",
+						"air_date": "2014-08-13",
+						"runtime": 12
+					},
+					{
+						"id": 1532722,
+						"episode_number": 2,
+						"name": "Pups Save a Flying Frog",
+						"air_date": "2014-08-13",
+						"runtime": 12
+					},
+					{
+						"id": 1532724,
+						"episode_number": 3,
+						"name": "Pups and the Pirate Treasure",
+						"air_date": "2014-08-18",
+						"runtime": 23
+					},
+					{
+						"id": 1019804,
+						"episode_number": 4,
+						"name": "Pups Save the Penguins",
+						"air_date": "2014-08-22",
+						"runtime": 12
+					},
+					{
+						"id": 1532726,
+						"episode_number": 5,
+						"name": "Pups Save a Dolphin Pup",
+						"air_date": "2014-08-22",
+						"runtime": 12
+					},
+					{
+						"id": 1019805,
+						"episode_number": 6,
+						"name": "Pups Save Jake",
+						"air_date": "2014-09-16",
+						"runtime": 12
+					},
+					{
+						"id": 1532727,
+						"episode_number": 7,
+						"name": "Pups Save the Parade",
+						"air_date": "2014-09-16",
+						"runtime": 12
+					},
+					{
+						"id": 1019806,
+						"episode_number": 8,
+						"name": "Pups Save the Diving Bell",
+						"air_date": "2014-09-17",
+						"runtime": 12
+					},
+					{
+						"id": 1532728,
+						"episode_number": 9,
+						"name": "Pups Save the Beavers",
+						"air_date": "2014-09-17",
+						"runtime": 12
+					},
+					{
+						"id": 1019807,
+						"episode_number": 10,
+						"name": "Pups Save a Ghost",
+						"air_date": "2014-10-20",
+						"runtime": 12
+					},
+					{
+						"id": 1532729,
+						"episode_number": 11,
+						"name": "Pups Save a Show",
+						"air_date": "2014-10-20",
+						"runtime": 12
+					},
+					{
+						"id": 1019820,
+						"episode_number": 12,
+						"name": "Pups Save an Ace",
+						"air_date": "2014-10-22",
+						"runtime": 12
+					},
+					{
+						"id": 1532730,
+						"episode_number": 13,
+						"name": "Pups Save a Wedding",
+						"air_date": "2014-10-22",
+						"runtime": 12
+					},
+					{
+						"id": 1020701,
+						"episode_number": 14,
+						"name": "The New Pup",
+						"air_date": "2014-11-14",
+						"runtime": 23
+					},
+					{
+						"id": 1020702,
+						"episode_number": 15,
+						"name": "Pups Jungle Trouble",
+						"air_date": "2014-11-18",
+						"runtime": 12
+					},
+					{
+						"id": 1532731,
+						"episode_number": 16,
+						"name": "Pups Save a Herd",
+						"air_date": "2014-11-18",
+						"runtime": 12
+					},
+					{
+						"id": 1020703,
+						"episode_number": 17,
+						"name": "Pups and the Big Freeze",
+						"air_date": "2014-11-20",
+						"runtime": 12
+					},
+					{
+						"id": 1532732,
+						"episode_number": 18,
+						"name": "Pups Save a Basketball Game",
+						"air_date": "2014-11-20",
+						"runtime": 12
+					},
+					{
+						"id": 1020704,
+						"episode_number": 19,
+						"name": "Pups Save a Talent Show",
+						"air_date": "2015-01-06",
+						"runtime": 12
+					},
+					{
+						"id": 1532733,
+						"episode_number": 20,
+						"name": "Pups Save the Corn Roast",
+						"air_date": "2015-01-06",
+						"runtime": 12
+					},
+					{
+						"id": 1020705,
+						"episode_number": 21,
+						"name": "Pups Leave Marshall Home Alone",
+						"air_date": "2015-01-08",
+						"runtime": 12
+					},
+					{
+						"id": 1532734,
+						"episode_number": 22,
+						"name": "Pups Save the Deer",
+						"air_date": "2015-01-08",
+						"runtime": 12
+					},
+					{
+						"id": 1047210,
+						"episode_number": 23,
+						"name": "Pups Save a Friend",
+						"air_date": "2015-02-13",
+						"runtime": 12
+					},
+					{
+						"id": 1532735,
+						"episode_number": 24,
+						"name": "Pups Save a Stowaway",
+						"air_date": "2015-02-13",
+						"runtime": 12
+					},
+					{
+						"id": 1020706,
+						"episode_number": 25,
+						"name": "Pups Save the Parrot",
+						"air_date": "2015-03-02",
+						"runtime": 12
+					},
+					{
+						"id": 1532737,
+						"episode_number": 26,
+						"name": "Pups Save the Queen Bee",
+						"air_date": "2015-03-02",
+						"runtime": 12
+					},
+					{
+						"id": 1033385,
+						"episode_number": 27,
+						"name": "Pups' Adventures in Babysitting",
+						"air_date": "2015-03-04",
+						"runtime": 12
+					},
+					{
+						"id": 1532739,
+						"episode_number": 28,
+						"name": "Pups Save the Fireworks",
+						"air_date": "2015-03-04",
+						"runtime": 12
+					},
+					{
+						"id": 1033386,
+						"episode_number": 29,
+						"name": "Pups Save an Elephant Family",
+						"air_date": "2015-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 1532740,
+						"episode_number": 30,
+						"name": "Pups and the Mischievous Kittens",
+						"air_date": "2015-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 1033387,
+						"episode_number": 31,
+						"name": "Pups Save a Mer-Pup",
+						"air_date": "2015-03-20",
+						"runtime": 23
+					},
+					{
+						"id": 1033388,
+						"episode_number": 32,
+						"name": "Pups Save a Sniffle",
+						"air_date": "2015-04-07",
+						"runtime": 12
+					},
+					{
+						"id": 1532743,
+						"episode_number": 33,
+						"name": "Pups and the Ghost Cabin",
+						"air_date": "2015-04-07",
+						"runtime": 12
+					},
+					{
+						"id": 1033389,
+						"episode_number": 34,
+						"name": "Pups Save an Adventure",
+						"air_date": "2015-04-09",
+						"runtime": 12
+					},
+					{
+						"id": 1532745,
+						"episode_number": 35,
+						"name": "Pups Save a Surprise",
+						"air_date": "2015-04-09",
+						"runtime": 12
+					},
+					{
+						"id": 1062582,
+						"episode_number": 36,
+						"name": "Pups Save the Mayor's Race",
+						"air_date": "2015-05-12",
+						"runtime": 12
+					},
+					{
+						"id": 1532747,
+						"episode_number": 37,
+						"name": "Pups Save an Outlaw's Loot",
+						"air_date": "2015-05-12",
+						"runtime": 12
+					},
+					{
+						"id": 1131236,
+						"episode_number": 38,
+						"name": "Pups Save Walinda",
+						"air_date": "2015-05-14",
+						"runtime": 12
+					},
+					{
+						"id": 1532749,
+						"episode_number": 39,
+						"name": "Pups Save a Big Bone",
+						"air_date": "2015-05-14",
+						"runtime": 12
+					},
+					{
+						"id": 1131237,
+						"episode_number": 40,
+						"name": "Pups Save a Floundering Francois",
+						"air_date": "2015-05-29",
+						"runtime": 12
+					},
+					{
+						"id": 1532753,
+						"episode_number": 41,
+						"name": "Pups Save the Pop-Up Penguins",
+						"air_date": "2015-05-29",
+						"runtime": 12
+					},
+					{
+						"id": 1131239,
+						"episode_number": 42,
+						"name": "Pups Save a Pizza",
+						"air_date": "2015-08-24",
+						"runtime": 12
+					},
+					{
+						"id": 1532755,
+						"episode_number": 43,
+						"name": "Pups Save Skye",
+						"air_date": "2015-08-24",
+						"runtime": 12
+					},
+					{
+						"id": 1131240,
+						"episode_number": 44,
+						"name": "Pups Save the Woof and Roll Show",
+						"air_date": "2015-09-18",
+						"runtime": 12
+					},
+					{
+						"id": 1532759,
+						"episode_number": 45,
+						"name": "Pups Save an Eagle",
+						"air_date": "2015-09-18",
+						"runtime": 12
+					},
+					{
+						"id": 1152474,
+						"episode_number": 46,
+						"name": "Pups Bark with Dinosaurs",
+						"air_date": "2015-10-02",
+						"runtime": 23
+					},
+					{
+						"id": 1131238,
+						"episode_number": 47,
+						"name": "Pup-Fu!",
+						"air_date": "2015-10-16",
+						"runtime": 23
+					}
+				]
+			},
+			"57532/3": {
+				"episodes": [
+					{
+						"id": 1155642,
+						"episode_number": 1,
+						"name": "Pups Find a Genie",
+						"air_date": "2015-11-20",
+						"runtime": 12
+					},
+					{
+						"id": 1532905,
+						"episode_number": 2,
+						"name": "Pups Save a Tightrope Walker",
+						"air_date": "2015-11-20",
+						"runtime": 12
+					},
+					{
+						"id": 1532906,
+						"episode_number": 3,
+						"name": "Pups Save a Snowboard Competition",
+						"air_date": "2015-12-04",
+						"runtime": 12
+					},
+					{
+						"id": 1532907,
+						"episode_number": 4,
+						"name": "Pups Save a Chicken of the Sea",
+						"air_date": "2015-12-04",
+						"runtime": 12
+					},
+					{
+						"id": 1155643,
+						"episode_number": 5,
+						"name": "Pups Save the Soccer Game",
+						"air_date": "2016-01-22",
+						"runtime": 12
+					},
+					{
+						"id": 1532908,
+						"episode_number": 6,
+						"name": "Pups Save a Lucky Collar",
+						"air_date": "2016-01-22",
+						"runtime": 12
+					},
+					{
+						"id": 1155645,
+						"episode_number": 7,
+						"name": "Air Pups",
+						"air_date": "2016-01-29",
+						"runtime": 23
+					},
+					{
+						"id": 1164751,
+						"episode_number": 8,
+						"name": "The Pups Save Friendship Day",
+						"air_date": "2016-02-12",
+						"runtime": 23
+					},
+					{
+						"id": 1164748,
+						"episode_number": 9,
+						"name": "Pups Save Alex's Mini-Patrol",
+						"air_date": "2016-03-22",
+						"runtime": 12
+					},
+					{
+						"id": 1532909,
+						"episode_number": 10,
+						"name": "Pups Save a Lost Tooth",
+						"air_date": "2016-03-22",
+						"runtime": 12
+					},
+					{
+						"id": 1207640,
+						"episode_number": 11,
+						"name": "Pups Save Daring Danny X",
+						"air_date": "2016-03-24",
+						"runtime": 12
+					},
+					{
+						"id": 1532910,
+						"episode_number": 12,
+						"name": "Pups in a Fix",
+						"air_date": "2016-03-24",
+						"runtime": 12
+					},
+					{
+						"id": 1207642,
+						"episode_number": 13,
+						"name": "Pups Save a Dragon",
+						"air_date": "2016-04-19",
+						"runtime": 12
+					},
+					{
+						"id": 1532911,
+						"episode_number": 14,
+						"name": "Pups Save Three Little Pigs",
+						"air_date": "2016-04-19",
+						"runtime": 12
+					},
+					{
+						"id": 1155644,
+						"episode_number": 15,
+						"name": "Pups Save a Goldrush",
+						"air_date": "2016-04-21",
+						"runtime": 12
+					},
+					{
+						"id": 1532912,
+						"episode_number": 16,
+						"name": "Pups Save the Paw Patroller",
+						"air_date": "2016-04-21",
+						"runtime": 12
+					},
+					{
+						"id": 1207638,
+						"episode_number": 17,
+						"name": "Pups Save Apollo",
+						"air_date": "2016-05-03",
+						"runtime": 12
+					},
+					{
+						"id": 1532913,
+						"episode_number": 18,
+						"name": "Pups Save the Hippos",
+						"air_date": "2016-05-03",
+						"runtime": 12
+					},
+					{
+						"id": 1207645,
+						"episode_number": 19,
+						"name": "Pups Save the Polar Bears",
+						"air_date": "2016-05-05",
+						"runtime": 12
+					},
+					{
+						"id": 1532914,
+						"episode_number": 20,
+						"name": "A Pup in Sheep's Clothing",
+						"air_date": "2016-05-05",
+						"runtime": 12
+					},
+					{
+						"id": 1207646,
+						"episode_number": 21,
+						"name": "Pups Save a School Bus",
+						"air_date": "2016-05-24",
+						"runtime": 12
+					},
+					{
+						"id": 1532915,
+						"episode_number": 22,
+						"name": "Pups Save the Songbirds",
+						"air_date": "2016-05-24",
+						"runtime": 12
+					},
+					{
+						"id": 1207647,
+						"episode_number": 23,
+						"name": "Pups Save Old Trusty",
+						"air_date": "2016-05-26",
+						"runtime": 12
+					},
+					{
+						"id": 1532916,
+						"episode_number": 24,
+						"name": "Pups Save a Pony",
+						"air_date": "2016-05-26",
+						"runtime": 12
+					},
+					{
+						"id": 1207649,
+						"episode_number": 25,
+						"name": "All Star Pups!",
+						"air_date": "2016-08-22",
+						"runtime": 12
+					},
+					{
+						"id": 1532917,
+						"episode_number": 26,
+						"name": "Pups Save Sports Day",
+						"air_date": "2016-08-22",
+						"runtime": 12
+					},
+					{
+						"id": 1217589,
+						"episode_number": 27,
+						"name": "Tracker Joins the Pups!",
+						"air_date": "2016-09-16",
+						"runtime": 23
+					},
+					{
+						"id": 1218000,
+						"episode_number": 28,
+						"name": "Parroting Pups",
+						"air_date": "2016-09-16",
+						"runtime": 12
+					},
+					{
+						"id": 1532918,
+						"episode_number": 29,
+						"name": "Merpups Save the Turbots",
+						"air_date": "2016-09-16",
+						"runtime": 12
+					},
+					{
+						"id": 1217988,
+						"episode_number": 30,
+						"name": "Pups Save a Robo-Saurus",
+						"air_date": "2016-10-10",
+						"runtime": 12
+					},
+					{
+						"id": 1532919,
+						"episode_number": 31,
+						"name": "Pups Save a Film Festival",
+						"air_date": "2016-10-10",
+						"runtime": 12
+					},
+					{
+						"id": 1207643,
+						"episode_number": 32,
+						"name": "Pups Save a Stinky Flower",
+						"air_date": "2016-10-18",
+						"runtime": 12
+					},
+					{
+						"id": 1532920,
+						"episode_number": 33,
+						"name": "Pups Save a Monkey-naut",
+						"air_date": "2016-10-18",
+						"runtime": 12
+					},
+					{
+						"id": 1217991,
+						"episode_number": 34,
+						"name": "Pups Bear-ly Save Danny",
+						"air_date": "2016-10-20",
+						"runtime": 12
+					},
+					{
+						"id": 1532921,
+						"episode_number": 35,
+						"name": "Pups Save the Mayor's Tulips",
+						"air_date": "2016-10-20",
+						"runtime": 12
+					},
+					{
+						"id": 1217994,
+						"episode_number": 36,
+						"name": "Pups Get Growing",
+						"air_date": "2016-11-08",
+						"runtime": 12
+					},
+					{
+						"id": 1532922,
+						"episode_number": 37,
+						"name": "Pups Save a Space Toy",
+						"air_date": "2016-11-08",
+						"runtime": 12
+					},
+					{
+						"id": 1217993,
+						"episode_number": 38,
+						"name": "Pups in a Jam",
+						"air_date": "2016-11-11",
+						"runtime": 12
+					},
+					{
+						"id": 1532923,
+						"episode_number": 39,
+						"name": "Pups Save a Windsurfing Pig",
+						"air_date": "2016-11-11",
+						"runtime": 12
+					},
+					{
+						"id": 1244973,
+						"episode_number": 40,
+						"name": "Pups Save the Gliding Turbots",
+						"air_date": "2016-11-29",
+						"runtime": 12
+					},
+					{
+						"id": 1532924,
+						"episode_number": 41,
+						"name": "Pups Save a Plane",
+						"air_date": "2016-11-29",
+						"runtime": 12
+					},
+					{
+						"id": 1217995,
+						"episode_number": 42,
+						"name": "Pups Get Skunked",
+						"air_date": "2016-12-01",
+						"runtime": 12
+					},
+					{
+						"id": 1532925,
+						"episode_number": 43,
+						"name": "Pups and a Whale of a Tale",
+						"air_date": "2016-12-01",
+						"runtime": 12
+					},
+					{
+						"id": 1244972,
+						"episode_number": 44,
+						"name": "The Pups' Winter Wonder Show",
+						"air_date": "2016-12-02",
+						"runtime": 23
+					},
+					{
+						"id": 1252783,
+						"episode_number": 45,
+						"name": "Pups Save a Giant Plant",
+						"air_date": "2017-01-20",
+						"runtime": 12
+					},
+					{
+						"id": 1532926,
+						"episode_number": 46,
+						"name": "Pups Get Stuck",
+						"air_date": "2017-01-20",
+						"runtime": 12
+					},
+					{
+						"id": 1252784,
+						"episode_number": 47,
+						"name": "Pups Raise the PAW Patroller",
+						"air_date": "2017-01-24",
+						"runtime": 12
+					},
+					{
+						"id": 1532927,
+						"episode_number": 48,
+						"name": "Pups Save the Crows",
+						"air_date": "2017-01-24",
+						"runtime": 12
+					},
+					{
+						"id": 1252785,
+						"episode_number": 49,
+						"name": "Pups Save Their Floating Friends",
+						"air_date": "2017-01-26",
+						"runtime": 12
+					},
+					{
+						"id": 1532928,
+						"episode_number": 50,
+						"name": "Pups Save a Satellite",
+						"air_date": "2017-01-26",
+						"runtime": 12
+					}
+				]
+			},
+			"57532/4": {
+				"episodes": [
+					{
+						"id": 1276179,
+						"episode_number": 1,
+						"name": "Pups Save a Blimp",
+						"air_date": "2017-02-06",
+						"runtime": 12
+					},
+					{
+						"id": 1532947,
+						"episode_number": 2,
+						"name": "Pups Save a Chili Cook-Off",
+						"air_date": "2017-02-06",
+						"runtime": 12
+					},
+					{
+						"id": 1276180,
+						"episode_number": 3,
+						"name": "Pups Save a Teeny Penguin",
+						"air_date": "2017-02-08",
+						"runtime": 12
+					},
+					{
+						"id": 1532948,
+						"episode_number": 4,
+						"name": "Pups Save the Cat Show",
+						"air_date": "2017-02-08",
+						"runtime": 12
+					},
+					{
+						"id": 1302618,
+						"episode_number": 5,
+						"name": "Mission PAW: Quest for the Crown",
+						"air_date": "2017-03-24",
+						"runtime": 22
+					},
+					{
+						"id": 1301515,
+						"episode_number": 6,
+						"name": "Pups Save a Playful Dragon",
+						"air_date": "2017-04-07",
+						"runtime": 12
+					},
+					{
+						"id": 1532949,
+						"episode_number": 7,
+						"name": "Pups Save the Critters",
+						"air_date": "2017-04-07",
+						"runtime": 12
+					},
+					{
+						"id": 1308284,
+						"episode_number": 8,
+						"name": "Mission PAW: Royally Spooked!",
+						"air_date": "2017-04-14",
+						"runtime": 12
+					},
+					{
+						"id": 1532950,
+						"episode_number": 9,
+						"name": "Pups Save Monkey-Dinger",
+						"air_date": "2017-04-14",
+						"runtime": 12
+					},
+					{
+						"id": 1308283,
+						"episode_number": 10,
+						"name": "Pups Save Jake's Cake",
+						"air_date": "2017-04-21",
+						"runtime": 12
+					},
+					{
+						"id": 1532951,
+						"episode_number": 11,
+						"name": "Pups Save a Wild Ride",
+						"air_date": "2017-04-21",
+						"runtime": 12
+					},
+					{
+						"id": 1308282,
+						"episode_number": 12,
+						"name": "Pups Save a Sleepover",
+						"air_date": "2017-04-28",
+						"runtime": 12
+					},
+					{
+						"id": 1532954,
+						"episode_number": 13,
+						"name": "Pups Save the Carnival",
+						"air_date": "2017-04-28",
+						"runtime": 12
+					},
+					{
+						"id": 1308285,
+						"episode_number": 14,
+						"name": "Pups Save the Flying Food",
+						"air_date": "2017-05-12",
+						"runtime": 12
+					},
+					{
+						"id": 1532955,
+						"episode_number": 15,
+						"name": "Pups Save a Ferris Wheel",
+						"air_date": "2017-05-12",
+						"runtime": 12
+					},
+					{
+						"id": 1308286,
+						"episode_number": 16,
+						"name": "Mission PAW: Pups Save the Royal Throne",
+						"air_date": "2017-05-26",
+						"runtime": 22
+					},
+					{
+						"id": 1336170,
+						"episode_number": 17,
+						"name": "Sea Patrol: Pups Save a Baby Octopus",
+						"air_date": "2017-07-07",
+						"runtime": 22
+					},
+					{
+						"id": 1337123,
+						"episode_number": 18,
+						"name": "Pups Save the Runaway Kitties",
+						"air_date": "2017-08-21",
+						"runtime": 12
+					},
+					{
+						"id": 1532957,
+						"episode_number": 19,
+						"name": "Pups Save Tiny Marshall",
+						"air_date": "2017-08-21",
+						"runtime": 12
+					},
+					{
+						"id": 1348397,
+						"episode_number": 20,
+						"name": "Pups Chill Out",
+						"air_date": "2017-08-23",
+						"runtime": 12
+					},
+					{
+						"id": 1532958,
+						"episode_number": 21,
+						"name": "Pups Save Farmer Alex",
+						"air_date": "2017-08-23",
+						"runtime": 12
+					},
+					{
+						"id": 1350059,
+						"episode_number": 22,
+						"name": "Pups Save Big Hairy",
+						"air_date": "2017-08-25",
+						"runtime": 12
+					},
+					{
+						"id": 1532959,
+						"episode_number": 23,
+						"name": "Pups Save a Flying Kitty",
+						"air_date": "2017-08-25",
+						"runtime": 12
+					},
+					{
+						"id": 1369186,
+						"episode_number": 24,
+						"name": "Sea Patrol: Pups Save a Shark",
+						"air_date": "2017-09-08",
+						"runtime": 12
+					},
+					{
+						"id": 1532960,
+						"episode_number": 25,
+						"name": "Sea Patrol: Pups Save the Pier",
+						"air_date": "2017-09-08",
+						"runtime": 12
+					},
+					{
+						"id": 1369188,
+						"episode_number": 26,
+						"name": "Pups Save a Space Rock",
+						"air_date": "2017-09-19",
+						"runtime": 12
+					},
+					{
+						"id": 1532961,
+						"episode_number": 27,
+						"name": "Pups Save a Good Mayor",
+						"air_date": "2017-09-19",
+						"runtime": 12
+					},
+					{
+						"id": 1369190,
+						"episode_number": 28,
+						"name": "Pups Save a City Kitty",
+						"air_date": "2017-09-21",
+						"runtime": 12
+					},
+					{
+						"id": 1532962,
+						"episode_number": 29,
+						"name": "Pups Save a Cloud Surfer",
+						"air_date": "2017-09-21",
+						"runtime": 12
+					},
+					{
+						"id": 1326001,
+						"episode_number": 30,
+						"name": "Pups Save a Sleepwalking Bear",
+						"air_date": "2017-10-06",
+						"runtime": 12
+					},
+					{
+						"id": 1532963,
+						"episode_number": 31,
+						"name": "Pups Save Dude Ranch Danny",
+						"air_date": "2017-10-06",
+						"runtime": 12
+					},
+					{
+						"id": 1382138,
+						"episode_number": 32,
+						"name": "Sea Patrol: Pirate Pups to the Rescue",
+						"air_date": "2017-10-20",
+						"runtime": 22
+					},
+					{
+						"id": 1390258,
+						"episode_number": 33,
+						"name": "Pups Save the Mail",
+						"air_date": "2017-10-27",
+						"runtime": 12
+					},
+					{
+						"id": 1532964,
+						"episode_number": 34,
+						"name": "Pups Save a Frog Mayor",
+						"air_date": "2017-10-27",
+						"runtime": 12
+					},
+					{
+						"id": 1390263,
+						"episode_number": 35,
+						"name": "Sea Patrol: Pups Save a Frozen Flounder",
+						"air_date": "2017-11-06",
+						"runtime": 12
+					},
+					{
+						"id": 1532965,
+						"episode_number": 36,
+						"name": "Sea Patrol: Pups Save a Narwhal",
+						"air_date": "2017-11-06",
+						"runtime": 12
+					},
+					{
+						"id": 1391112,
+						"episode_number": 37,
+						"name": "Pups Save the Runaway Turtles",
+						"air_date": "2017-11-07",
+						"runtime": 12
+					},
+					{
+						"id": 1532966,
+						"episode_number": 38,
+						"name": "Pups Save the Shivering Sheep",
+						"air_date": "2017-11-07",
+						"runtime": 12
+					},
+					{
+						"id": 1337124,
+						"episode_number": 39,
+						"name": "Pups Party with Bats",
+						"air_date": "2017-11-10",
+						"runtime": 12
+					},
+					{
+						"id": 1532967,
+						"episode_number": 40,
+						"name": "Pups Save Sensei Yumi",
+						"air_date": "2017-11-10",
+						"runtime": 12
+					},
+					{
+						"id": 1421078,
+						"episode_number": 41,
+						"name": "Sea Patrol: Pups Save Puplantis",
+						"air_date": "2018-01-15",
+						"runtime": 22
+					},
+					{
+						"id": 1431930,
+						"episode_number": 42,
+						"name": "Pups Save Francois the Penguin",
+						"air_date": "2018-01-30",
+						"runtime": 12
+					},
+					{
+						"id": 1532968,
+						"episode_number": 43,
+						"name": "Pups Save Daring Danny's Hippo",
+						"air_date": "2018-01-30",
+						"runtime": 12
+					},
+					{
+						"id": 1431931,
+						"episode_number": 44,
+						"name": "Pups Save Baby Humdinger",
+						"air_date": "2018-02-01",
+						"runtime": 12
+					},
+					{
+						"id": 1532969,
+						"episode_number": 45,
+						"name": "Pups Save a Piñata",
+						"air_date": "2018-02-01",
+						"runtime": 12
+					}
+				]
+			},
+			"57532/5": {
+				"episodes": [
+					{
+						"id": 1429564,
+						"episode_number": 1,
+						"name": "Pups Save the Kitty Rescue Crew",
+						"air_date": "2018-02-06",
+						"runtime": 12
+					},
+					{
+						"id": 1532989,
+						"episode_number": 2,
+						"name": "Pups Save an Ostrich",
+						"air_date": "2018-02-06",
+						"runtime": 12
+					},
+					{
+						"id": 1438939,
+						"episode_number": 3,
+						"name": "Pups Save Big Paw",
+						"air_date": "2018-02-08",
+						"runtime": 12
+					},
+					{
+						"id": 1532990,
+						"episode_number": 4,
+						"name": "Pups Save the Hum-Mover",
+						"air_date": "2018-02-08",
+						"runtime": 12
+					},
+					{
+						"id": 1438940,
+						"episode_number": 5,
+						"name": "Sea Patrol: Pups Save a Sunken Sloop",
+						"air_date": "2018-02-19",
+						"runtime": 12
+					},
+					{
+						"id": 1532991,
+						"episode_number": 6,
+						"name": "Sea Patrol: Pups Save a Wiggly Whale",
+						"air_date": "2018-02-19",
+						"runtime": 12
+					},
+					{
+						"id": 1532992,
+						"episode_number": 7,
+						"name": "Pups Save Luke Stars",
+						"air_date": "2018-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 1532993,
+						"episode_number": 8,
+						"name": "Pups Save Chicken Day",
+						"air_date": "2018-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 1458981,
+						"episode_number": 9,
+						"name": "Pups Save a High-Flying Skye",
+						"air_date": "2018-03-08",
+						"runtime": 12
+					},
+					{
+						"id": 1532994,
+						"episode_number": 10,
+						"name": "Pups Go for the Gold",
+						"air_date": "2018-03-08",
+						"runtime": 12
+					},
+					{
+						"id": 1468371,
+						"episode_number": 11,
+						"name": "Pups Save an Extreme Lunch",
+						"air_date": "2018-03-30",
+						"runtime": 12
+					},
+					{
+						"id": 1532995,
+						"episode_number": 12,
+						"name": "Pups Save a Cat Burglar",
+						"air_date": "2018-03-30",
+						"runtime": 12
+					},
+					{
+						"id": 1476952,
+						"episode_number": 13,
+						"name": "Sea Patrol: Pups Save the Flying Diving Bell",
+						"air_date": "2018-04-20",
+						"runtime": 12
+					},
+					{
+						"id": 1532996,
+						"episode_number": 14,
+						"name": "Sea Patrol: Pups Save a Soggy Farm",
+						"air_date": "2018-04-20",
+						"runtime": 12
+					},
+					{
+						"id": 1481838,
+						"episode_number": 15,
+						"name": "Pups Save a Bookmobile",
+						"air_date": "2018-05-01",
+						"runtime": 12
+					},
+					{
+						"id": 1532997,
+						"episode_number": 16,
+						"name": "Pups Save Heady Humdinger",
+						"air_date": "2018-05-01",
+						"runtime": 12
+					},
+					{
+						"id": 1481839,
+						"episode_number": 17,
+						"name": "Pups Save the Butterflies",
+						"air_date": "2018-05-03",
+						"runtime": 12
+					},
+					{
+						"id": 1532998,
+						"episode_number": 18,
+						"name": "Pups Save an Underground Chicken",
+						"air_date": "2018-05-03",
+						"runtime": 12
+					},
+					{
+						"id": 1485208,
+						"episode_number": 19,
+						"name": "Sea Patrol: Pups Save their Pirated Sea Patroller",
+						"air_date": "2018-05-25",
+						"runtime": 23
+					},
+					{
+						"id": 1510373,
+						"episode_number": 20,
+						"name": "Ultimate Rescue: Pups Save the Royal Kitties",
+						"air_date": "2018-06-22",
+						"runtime": 23
+					},
+					{
+						"id": 1512737,
+						"episode_number": 21,
+						"name": "Pups Save the PawPaws",
+						"air_date": "2018-06-28",
+						"runtime": 12
+					},
+					{
+						"id": 1532999,
+						"episode_number": 22,
+						"name": "Pups Save a Popped Top",
+						"air_date": "2018-06-28",
+						"runtime": 12
+					},
+					{
+						"id": 1525071,
+						"episode_number": 23,
+						"name": "Pups Save the Snowshoeing Goodways",
+						"air_date": "2018-07-17",
+						"runtime": 12
+					},
+					{
+						"id": 1533000,
+						"episode_number": 24,
+						"name": "Pups Save a Duck Pond",
+						"air_date": "2018-07-17",
+						"runtime": 12
+					},
+					{
+						"id": 1525073,
+						"episode_number": 25,
+						"name": "Sea Patrol: Pups Save Tilly Turbot",
+						"air_date": "2018-07-19",
+						"runtime": 12
+					},
+					{
+						"id": 1533002,
+						"episode_number": 26,
+						"name": "Pups Save an Upset Elephant",
+						"air_date": "2018-07-19",
+						"runtime": 12
+					},
+					{
+						"id": 1566138,
+						"episode_number": 27,
+						"name": "Ultimate Rescue: Pups Save the Tigers",
+						"air_date": "2018-08-11",
+						"runtime": 23
+					},
+					{
+						"id": 1566139,
+						"episode_number": 28,
+						"name": "Rocky Saves Himself",
+						"air_date": "2018-09-03",
+						"runtime": 12
+					},
+					{
+						"id": 1566140,
+						"episode_number": 29,
+						"name": "Pups and the Mystery of the Driverless Snow Cat",
+						"air_date": "2018-09-03",
+						"runtime": 12
+					},
+					{
+						"id": 1593143,
+						"episode_number": 30,
+						"name": "Ultimate Rescue: Pups Save the Movie Monster!",
+						"air_date": "2018-09-21",
+						"runtime": 22
+					},
+					{
+						"id": 1593144,
+						"episode_number": 31,
+						"name": "Save the Trick-or-Treaters",
+						"air_date": "2018-10-08",
+						"runtime": 12
+					},
+					{
+						"id": 1593145,
+						"episode_number": 32,
+						"name": "Pups Save an Out of Control Mini Patrol",
+						"air_date": "2018-10-08",
+						"runtime": 12
+					},
+					{
+						"id": 1593146,
+						"episode_number": 33,
+						"name": "Pups and the Werepuppy!",
+						"air_date": "2018-10-12",
+						"runtime": 12
+					},
+					{
+						"id": 1593147,
+						"episode_number": 34,
+						"name": "Pups Save a Sleepwalking Mayor",
+						"air_date": "2018-10-12",
+						"runtime": 12
+					},
+					{
+						"id": 1644711,
+						"episode_number": 35,
+						"name": "Mission PAW: Pups Save a Royal Concert",
+						"air_date": "2018-10-26",
+						"runtime": 12
+					},
+					{
+						"id": 1644712,
+						"episode_number": 36,
+						"name": "Mission PAW: Pups Save the Princess' Pals",
+						"air_date": "2018-10-26",
+						"runtime": 12
+					},
+					{
+						"id": 1644716,
+						"episode_number": 37,
+						"name": "Pups Save a Cuckoo Clock",
+						"air_date": "2018-11-16",
+						"runtime": 12
+					},
+					{
+						"id": 1644720,
+						"episode_number": 38,
+						"name": "Pups Save Ms. Marjorie's House",
+						"air_date": "2018-11-16",
+						"runtime": 12
+					},
+					{
+						"id": 1644722,
+						"episode_number": 39,
+						"name": "Pups Save Thanksgiving",
+						"air_date": "2018-11-21",
+						"runtime": 12
+					},
+					{
+						"id": 1644723,
+						"episode_number": 40,
+						"name": "Pups Save a Windy Bay",
+						"air_date": "2018-11-21",
+						"runtime": 12
+					},
+					{
+						"id": 1644725,
+						"episode_number": 41,
+						"name": "Ultimate Rescue: Pups Save a Swamp Monster",
+						"air_date": "2018-11-30",
+						"runtime": 12
+					},
+					{
+						"id": 1644726,
+						"episode_number": 42,
+						"name": "Ultimate Rescue: Pups and the Hidden Golden Bones",
+						"air_date": "2018-11-30",
+						"runtime": 12
+					},
+					{
+						"id": 1644702,
+						"episode_number": 43,
+						"name": "Pups Save a Frozen Camp-Out",
+						"air_date": "2018-12-14",
+						"runtime": 12
+					},
+					{
+						"id": 1644704,
+						"episode_number": 44,
+						"name": "Pups Save the Fizzy Pickles",
+						"air_date": "2018-12-14",
+						"runtime": 12
+					},
+					{
+						"id": 1660343,
+						"episode_number": 45,
+						"name": "Pups Save a Pluck-o-matic",
+						"air_date": "2018-12-31",
+						"runtime": 12
+					},
+					{
+						"id": 1660344,
+						"episode_number": 46,
+						"name": "Pups Save a Mascot",
+						"air_date": "2018-12-31",
+						"runtime": 12
+					},
+					{
+						"id": 1679815,
+						"episode_number": 47,
+						"name": "Ultimate Rescue: Pups Save a Runaway Stargazer",
+						"air_date": "2019-01-21",
+						"runtime": 23
+					},
+					{
+						"id": 1683380,
+						"episode_number": 48,
+						"name": "Pups Save Ace's Birthday",
+						"air_date": "2019-01-25",
+						"runtime": 12
+					},
+					{
+						"id": 1683381,
+						"episode_number": 49,
+						"name": "Pups Save a Tower of Pizza",
+						"air_date": "2019-01-25",
+						"runtime": 12
+					}
+				]
+			},
+			"57532/6": {
+				"episodes": [
+					{
+						"id": 1713217,
+						"episode_number": 1,
+						"name": "Pups Save the Jungle Penguins",
+						"air_date": "2019-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 1713218,
+						"episode_number": 2,
+						"name": "Pups Save a Freighter",
+						"air_date": "2019-02-22",
+						"runtime": 12
+					},
+					{
+						"id": 1742024,
+						"episode_number": 3,
+						"name": "Ultimate Rescue: Pups Stop a Meltdown",
+						"air_date": "2019-03-04",
+						"runtime": 12
+					},
+					{
+						"id": 1742025,
+						"episode_number": 4,
+						"name": "Ultimate Rescue: Pups and the Mystery of the Missing Cell Phones",
+						"air_date": "2019-03-04",
+						"runtime": 12
+					},
+					{
+						"id": 1742026,
+						"episode_number": 5,
+						"name": "Pups Save a Melon Festival",
+						"air_date": "2019-03-15",
+						"runtime": 12
+					},
+					{
+						"id": 1742029,
+						"episode_number": 6,
+						"name": "Pups Save a Cow",
+						"air_date": "2019-03-15",
+						"runtime": 12
+					},
+					{
+						"id": 1793337,
+						"episode_number": 7,
+						"name": "Ultimate Rescue: Pups Save the Mountain Climbers",
+						"air_date": "2019-04-19",
+						"runtime": 12
+					},
+					{
+						"id": 1793338,
+						"episode_number": 8,
+						"name": "Ultimate Rescue: Pups Save Captain Gordy",
+						"air_date": "2019-04-19",
+						"runtime": 12
+					},
+					{
+						"id": 1793332,
+						"episode_number": 9,
+						"name": "Pups Save the Honey",
+						"air_date": "2019-04-26",
+						"runtime": 12
+					},
+					{
+						"id": 1793335,
+						"episode_number": 10,
+						"name": "Pups Save Mayor Goodway's Purse",
+						"air_date": "2019-04-26",
+						"runtime": 12
+					},
+					{
+						"id": 1793356,
+						"episode_number": 11,
+						"name": "Pups and the Stinky Bubble Trouble",
+						"air_date": "2019-05-03",
+						"runtime": 12
+					},
+					{
+						"id": 1793357,
+						"episode_number": 12,
+						"name": "Pups Save the Baby Ostriches",
+						"air_date": "2019-05-03",
+						"runtime": 12
+					},
+					{
+						"id": 1799650,
+						"episode_number": 13,
+						"name": "Pups Save Gustavo's Guitar",
+						"air_date": "2019-05-27",
+						"runtime": 12
+					},
+					{
+						"id": 1799651,
+						"episode_number": 14,
+						"name": "Pups Save the Yoga Goats",
+						"air_date": "2019-05-27",
+						"runtime": 12
+					},
+					{
+						"id": 1800953,
+						"episode_number": 15,
+						"name": "Mighty Pups, Super Paws: When Super Kitties Attack",
+						"air_date": "2019-06-28",
+						"runtime": 23
+					},
+					{
+						"id": 1838739,
+						"episode_number": 16,
+						"name": "Mighty Pups, Super Paws: Pups Meet the Mighty Twins",
+						"air_date": "2019-07-26",
+						"runtime": 23
+					},
+					{
+						"id": 1897761,
+						"episode_number": 17,
+						"name": "Mighty Pups, Super Paws: Pups Save a Giant Chicken",
+						"air_date": "2019-09-02",
+						"runtime": 12
+					},
+					{
+						"id": 1897762,
+						"episode_number": 18,
+						"name": "Mighty Pups, Super Paws: Pups Stop Harold's Deep Freeze",
+						"air_date": "2019-09-02",
+						"runtime": 12
+					},
+					{
+						"id": 1897763,
+						"episode_number": 19,
+						"name": "Pups Save Bedtime",
+						"air_date": "2019-09-03",
+						"runtime": 12
+					},
+					{
+						"id": 1897764,
+						"episode_number": 20,
+						"name": "Pups Save Chickaletta's Egg",
+						"air_date": "2019-09-03",
+						"runtime": 12
+					},
+					{
+						"id": 1897765,
+						"episode_number": 21,
+						"name": "Pups Save a Manatee",
+						"air_date": "2019-09-04",
+						"runtime": 12
+					},
+					{
+						"id": 1897766,
+						"episode_number": 22,
+						"name": "Pups Save Breakfast",
+						"air_date": "2019-09-04",
+						"runtime": 12
+					},
+					{
+						"id": 1897767,
+						"episode_number": 23,
+						"name": "Pups Save the Land Pirates",
+						"air_date": "2019-09-05",
+						"runtime": 12
+					},
+					{
+						"id": 1897768,
+						"episode_number": 24,
+						"name": "Pups Save the Birdwatching Turbots",
+						"air_date": "2019-09-05",
+						"runtime": 12
+					},
+					{
+						"id": 1935029,
+						"episode_number": 25,
+						"name": "Pups Save a Bat Family",
+						"air_date": "2019-10-04",
+						"runtime": 12
+					},
+					{
+						"id": 1935030,
+						"episode_number": 26,
+						"name": "Pups Save a Mud Monster",
+						"air_date": "2019-10-04",
+						"runtime": 12
+					},
+					{
+						"id": 1945071,
+						"episode_number": 27,
+						"name": "Mighty Pups, Super Paws: Pups and the Big Twin Trick",
+						"air_date": "2019-10-11",
+						"runtime": 12
+					},
+					{
+						"id": 1945072,
+						"episode_number": 28,
+						"name": "Mighty Pups, Super Paws: Pups Save a Mega Mayor",
+						"air_date": "2019-10-11",
+						"runtime": 12
+					},
+					{
+						"id": 1977909,
+						"episode_number": 29,
+						"name": "Pups Save a Freaky Pup-Day",
+						"air_date": "2019-11-12",
+						"runtime": 12
+					},
+					{
+						"id": 1977910,
+						"episode_number": 30,
+						"name": "Pups Save a Runaway Mayor",
+						"air_date": "2019-11-12",
+						"runtime": 12
+					},
+					{
+						"id": 1977911,
+						"episode_number": 31,
+						"name": "Pups Save the Bears",
+						"air_date": "2019-11-13",
+						"runtime": 12
+					},
+					{
+						"id": 1977912,
+						"episode_number": 32,
+						"name": "Pups Save a Farmerless Farm",
+						"air_date": "2019-11-13",
+						"runtime": 12
+					},
+					{
+						"id": 1977913,
+						"episode_number": 33,
+						"name": "Pups Save the Squirrels",
+						"air_date": "2019-11-14",
+						"runtime": 12
+					},
+					{
+						"id": 1977915,
+						"episode_number": 34,
+						"name": "Pups Save a Roo",
+						"air_date": "2019-11-14",
+						"runtime": 12
+					},
+					{
+						"id": 1988238,
+						"episode_number": 35,
+						"name": "Pups Save the Balloon Pups",
+						"air_date": "2019-11-27",
+						"runtime": 12
+					},
+					{
+						"id": 1988239,
+						"episode_number": 36,
+						"name": "Pups Save the Spider Spies",
+						"air_date": "2019-11-27",
+						"runtime": 12
+					},
+					{
+						"id": 1992244,
+						"episode_number": 37,
+						"name": "Pups Save a White Wolf",
+						"air_date": "2019-12-20",
+						"runtime": 12
+					},
+					{
+						"id": 1992245,
+						"episode_number": 38,
+						"name": "Pups Save a Wrong Way Explorer",
+						"air_date": "2019-12-20",
+						"runtime": 12
+					},
+					{
+						"id": 2041717,
+						"episode_number": 39,
+						"name": "Mighty Pups, Charged Up: Mighty Pups vs. the Copycat",
+						"air_date": "2020-01-20",
+						"runtime": 23
+					},
+					{
+						"id": 2041718,
+						"episode_number": 40,
+						"name": "Pups Save a Humsquatch",
+						"air_date": "2020-01-27",
+						"runtime": 12
+					},
+					{
+						"id": 2041719,
+						"episode_number": 41,
+						"name": "Pups Stop a Far Flung Flying Disc",
+						"air_date": "2020-01-27",
+						"runtime": 12
+					},
+					{
+						"id": 2061333,
+						"episode_number": 42,
+						"name": "Mighty Pups, Charged Up: Pups Stop a Big Bad Bot",
+						"air_date": "2020-02-17",
+						"runtime": 12
+					},
+					{
+						"id": 2061335,
+						"episode_number": 43,
+						"name": "Mighty Pups, Charged Up: Pups vs. the Dome",
+						"air_date": "2020-02-17",
+						"runtime": 12
+					},
+					{
+						"id": 2060912,
+						"episode_number": 44,
+						"name": "Pups Rescue a Rescuer",
+						"air_date": "2020-02-28",
+						"runtime": 12
+					},
+					{
+						"id": 2060913,
+						"episode_number": 45,
+						"name": "Pups Save the Phantom of the Frog Pond",
+						"air_date": "2020-02-28",
+						"runtime": 12
+					},
+					{
+						"id": 2189561,
+						"episode_number": 46,
+						"name": "Pups Save a Tour Bus",
+						"air_date": "2020-03-13",
+						"runtime": 12
+					},
+					{
+						"id": 2189562,
+						"episode_number": 47,
+						"name": "Pups Save Midnight at the Museum",
+						"air_date": "2020-03-13",
+						"runtime": 12
+					}
+				]
+			},
+			"57532/7": {
+				"episodes": [
+					{
+						"id": 2401971,
+						"episode_number": 1,
+						"name": "Mighty Pups, Charged Up: Pups Stop a Humdinger Horde",
+						"air_date": "2020-03-27",
+						"runtime": 12
+					},
+					{
+						"id": 2401972,
+						"episode_number": 2,
+						"name": "Mighty Pups, Charged Up: Pups Save a Mighty Lighthouse",
+						"air_date": "2020-03-27",
+						"runtime": 12
+					},
+					{
+						"id": 2402101,
+						"episode_number": 3,
+						"name": "Mighty Pups Charged Up: Pups vs. Three Super Baddies",
+						"air_date": "2020-04-17",
+						"runtime": 23
+					},
+					{
+						"id": 2402102,
+						"episode_number": 4,
+						"name": "Pups Save an Antarctic Martian",
+						"air_date": "2020-05-08",
+						"runtime": 12
+					},
+					{
+						"id": 2402103,
+						"episode_number": 5,
+						"name": "Pups Save the Maze Explorers",
+						"air_date": "2020-05-08",
+						"runtime": 12
+					},
+					{
+						"id": 2402104,
+						"episode_number": 6,
+						"name": "Pups Save a Waiter Bot",
+						"air_date": "2020-06-05",
+						"runtime": 12
+					},
+					{
+						"id": 2402105,
+						"episode_number": 7,
+						"name": "Pups Stop a Pie-Clone",
+						"air_date": "2020-06-05",
+						"runtime": 12
+					},
+					{
+						"id": 2402106,
+						"episode_number": 8,
+						"name": "Dino Rescue: Pups and the Lost Dino Eggs",
+						"air_date": "2020-06-26",
+						"runtime": 23
+					},
+					{
+						"id": 2402107,
+						"episode_number": 9,
+						"name": "Pups Save a Big Bad Bird Crew",
+						"air_date": "2020-07-10",
+						"runtime": 12
+					},
+					{
+						"id": 2402108,
+						"episode_number": 10,
+						"name": "Pups Save a Soapbox Derby",
+						"air_date": "2020-07-10",
+						"runtime": 12
+					},
+					{
+						"id": 2402109,
+						"episode_number": 11,
+						"name": "Dino Rescue: Pups Save a Pterodactyl",
+						"air_date": "2020-07-24",
+						"runtime": 12
+					},
+					{
+						"id": 2402110,
+						"episode_number": 12,
+						"name": "Dino Rescue: Pups and the Big Rumble",
+						"air_date": "2020-08-07",
+						"runtime": 12
+					},
+					{
+						"id": 2402111,
+						"episode_number": 13,
+						"name": "Pups Save the Skydivers",
+						"air_date": "2020-08-21",
+						"runtime": 12
+					},
+					{
+						"id": 2402112,
+						"episode_number": 14,
+						"name": "Pups Save the Cupcakes",
+						"air_date": "2020-08-21",
+						"runtime": 12
+					},
+					{
+						"id": 2453542,
+						"episode_number": 15,
+						"name": "Dino Rescue: Pups Save a Hum-Dino",
+						"air_date": "2020-09-07",
+						"runtime": 23
+					},
+					{
+						"id": 2476487,
+						"episode_number": 16,
+						"name": "Ultimate Rescue: Pups Save the Pupmobiles",
+						"air_date": "2020-10-09",
+						"runtime": 23
+					},
+					{
+						"id": 2476488,
+						"episode_number": 17,
+						"name": "Pups Save a Lost Gold Miner",
+						"air_date": "2020-10-16",
+						"runtime": 12
+					},
+					{
+						"id": 2476489,
+						"episode_number": 18,
+						"name": "Pups Save Uncle Otis from His Cabin",
+						"air_date": "2020-10-16",
+						"runtime": 12
+					},
+					{
+						"id": 2480415,
+						"episode_number": 19,
+						"name": "Pups Save a Rocket Roller Skater",
+						"air_date": "2020-10-23",
+						"runtime": 12
+					},
+					{
+						"id": 2476490,
+						"episode_number": 20,
+						"name": "Pups Save Ryder's Surprise",
+						"air_date": "2020-10-23",
+						"runtime": 12
+					},
+					{
+						"id": 2476491,
+						"episode_number": 21,
+						"name": "Pups Save Election Day",
+						"air_date": "2020-10-30",
+						"runtime": 12
+					},
+					{
+						"id": 2503109,
+						"episode_number": 22,
+						"name": "Pups Save the Bubble Monkeys",
+						"air_date": "2020-10-30",
+						"runtime": 12
+					},
+					{
+						"id": 2526666,
+						"episode_number": 23,
+						"name": "Pups Saves the Chalk Art",
+						"air_date": "2020-11-06",
+						"runtime": 12
+					},
+					{
+						"id": 2526670,
+						"episode_number": 24,
+						"name": "Pups Save the Hot Potato",
+						"air_date": "2020-11-06",
+						"runtime": 12
+					},
+					{
+						"id": 2515786,
+						"episode_number": 25,
+						"name": "Dino Rescue: Pups Save a Sore Dino",
+						"air_date": "2020-11-13",
+						"runtime": 12
+					},
+					{
+						"id": 2515790,
+						"episode_number": 26,
+						"name": "Dino Rescue: Pups Save the Triceratops Tag-Alongs",
+						"air_date": "2020-11-13",
+						"runtime": 12
+					},
+					{
+						"id": 2555647,
+						"episode_number": 27,
+						"name": "Pups Save a Bah Humdinger",
+						"air_date": "2020-11-20",
+						"runtime": 23
+					},
+					{
+						"id": 2555652,
+						"episode_number": 28,
+						"name": "Pups Save the Marooned Mayors",
+						"air_date": "2020-12-11",
+						"runtime": 12
+					},
+					{
+						"id": 2555653,
+						"episode_number": 29,
+						"name": "Pups Save the Game Show",
+						"air_date": "2020-12-11",
+						"runtime": 12
+					},
+					{
+						"id": 2787450,
+						"episode_number": 30,
+						"name": "Moto Pups: Pups vs. the Ruff-Ruff Pack",
+						"air_date": "2021-01-15",
+						"runtime": 23
+					},
+					{
+						"id": 2787458,
+						"episode_number": 31,
+						"name": "Pups Save a Trash-Dinger",
+						"air_date": "2021-02-05",
+						"runtime": 12
+					},
+					{
+						"id": 2787461,
+						"episode_number": 32,
+						"name": "Pups Save the Royal Armor",
+						"air_date": "2021-02-05",
+						"runtime": 12
+					},
+					{
+						"id": 2787466,
+						"episode_number": 33,
+						"name": "Moto Pups: Pups Save the Donuts",
+						"air_date": "2021-02-19",
+						"runtime": 12
+					},
+					{
+						"id": 2787471,
+						"episode_number": 34,
+						"name": "Moto Pups: Pups Save the Kitties",
+						"air_date": "2021-02-19",
+						"runtime": 12
+					},
+					{
+						"id": 2787983,
+						"episode_number": 35,
+						"name": "Ultimate Rescue: Pups Stop a Junk-Monster",
+						"air_date": "2021-02-26",
+						"runtime": 12
+					},
+					{
+						"id": 2787988,
+						"episode_number": 36,
+						"name": "Pups Save the Whale Pod",
+						"air_date": "2021-02-26",
+						"runtime": 12
+					},
+					{
+						"id": 2807655,
+						"episode_number": 37,
+						"name": "Pups Save Queen Cluck-Cluck",
+						"air_date": "2021-03-12",
+						"runtime": 12
+					},
+					{
+						"id": 2807659,
+						"episode_number": 38,
+						"name": "Pups Save a Desert Flounder",
+						"air_date": "2021-03-12",
+						"runtime": 12
+					},
+					{
+						"id": 2807701,
+						"episode_number": 39,
+						"name": "Moto Pups: Pups Save a Moto Mayor",
+						"air_date": "2021-03-19",
+						"runtime": 23
+					},
+					{
+						"id": 2893784,
+						"episode_number": 40,
+						"name": "Pups Save a Sweet Mayor",
+						"air_date": "2021-04-02",
+						"runtime": 12
+					},
+					{
+						"id": 2893785,
+						"episode_number": 41,
+						"name": "Pups Save a Magic Trick",
+						"air_date": "2021-04-02",
+						"runtime": 12
+					},
+					{
+						"id": 2887536,
+						"episode_number": 42,
+						"name": "Moto Pup: Pup Save a Sneezy Chase",
+						"air_date": "2021-04-16",
+						"runtime": 12
+					},
+					{
+						"id": 2887537,
+						"episode_number": 43,
+						"name": "Moto Pups: Rescue at Twisty Top Mesa",
+						"air_date": "2021-04-16",
+						"runtime": 12
+					},
+					{
+						"id": 2555648,
+						"episode_number": 44,
+						"name": "Pups Save Little Hairy",
+						"air_date": "2021-04-23",
+						"runtime": 12
+					},
+					{
+						"id": 2555649,
+						"episode_number": 45,
+						"name": "Pups Save a Kooky Climber",
+						"air_date": "2021-04-23",
+						"runtime": 12
+					},
+					{
+						"id": 2939667,
+						"episode_number": 46,
+						"name": "Pups Save Thundermouth",
+						"air_date": "2021-05-07",
+						"runtime": 12
+					},
+					{
+						"id": 2939668,
+						"episode_number": 47,
+						"name": "Pups Save a Class Pet",
+						"air_date": "2021-05-07",
+						"runtime": 12
+					}
+				]
+			},
+			"57532/8": {
+				"episodes": [
+					{
+						"id": 2945703,
+						"episode_number": 1,
+						"name": "Pups Save a Runaway Rooster",
+						"air_date": "2021-05-28",
+						"runtime": 12
+					},
+					{
+						"id": 2945704,
+						"episode_number": 2,
+						"name": "Pups Save a Snowbound Cow",
+						"air_date": "2021-05-28",
+						"runtime": 12
+					},
+					{
+						"id": 3040160,
+						"episode_number": 3,
+						"name": "Sea Patrol: Pups Save a Water Walker",
+						"air_date": "2021-06-18",
+						"runtime": 12
+					},
+					{
+						"id": 3040162,
+						"episode_number": 4,
+						"name": "Sea Patrol: Pups Save a Windsurfer",
+						"air_date": "2021-06-18",
+						"runtime": 12
+					},
+					{
+						"id": 2945707,
+						"episode_number": 5,
+						"name": "Pups Save a Rubble-Double",
+						"air_date": "2021-06-25",
+						"runtime": 12
+					},
+					{
+						"id": 2945708,
+						"episode_number": 6,
+						"name": "Pups Save a Clown",
+						"air_date": "2021-06-25",
+						"runtime": 12
+					},
+					{
+						"id": 3153810,
+						"episode_number": 7,
+						"name": "Ultimate Rescue: Pups Save the Opening Ceremonies",
+						"air_date": "2021-07-23",
+						"runtime": 12
+					},
+					{
+						"id": 3110843,
+						"episode_number": 8,
+						"name": "Ultimate Rescue: Pups Save the Adventure Bay Games",
+						"air_date": "2021-07-23",
+						"runtime": 12
+					},
+					{
+						"id": 3110844,
+						"episode_number": 9,
+						"name": "Pups Save the Mustache",
+						"air_date": "2021-07-30",
+						"runtime": 12
+					},
+					{
+						"id": 3110845,
+						"episode_number": 10,
+						"name": "Pups Save the Funhouse",
+						"air_date": "2021-07-30",
+						"runtime": 12
+					},
+					{
+						"id": 3110846,
+						"episode_number": 11,
+						"name": "Pups vs. a Neon Humdinger",
+						"air_date": "2021-08-06",
+						"runtime": 12
+					},
+					{
+						"id": 3110847,
+						"episode_number": 12,
+						"name": "Pups Save a Royal Painting",
+						"air_date": "2021-08-06",
+						"runtime": 12
+					},
+					{
+						"id": 3110849,
+						"episode_number": 13,
+						"name": "Pups and Katie Stop the Barking Kitty Crew",
+						"air_date": "2021-08-13",
+						"runtime": 12
+					},
+					{
+						"id": 3110850,
+						"episode_number": 14,
+						"name": "Pups Save the Glasses",
+						"air_date": "2021-08-13",
+						"runtime": 12
+					},
+					{
+						"id": 2945709,
+						"episode_number": 15,
+						"name": "Pups Stop the Cheetah",
+						"air_date": "2021-09-10",
+						"runtime": 23
+					},
+					{
+						"id": 3358218,
+						"episode_number": 16,
+						"name": "Pups Save a Show Jumper",
+						"air_date": "2021-09-24",
+						"runtime": 12
+					},
+					{
+						"id": 3358219,
+						"episode_number": 17,
+						"name": "Pups Save the Salmon",
+						"air_date": "2021-09-24",
+						"runtime": 12
+					},
+					{
+						"id": 3358220,
+						"episode_number": 18,
+						"name": "Pups Save the Hiding Elephants",
+						"air_date": "2021-10-15",
+						"runtime": 12
+					},
+					{
+						"id": 3358221,
+						"episode_number": 19,
+						"name": "Pups Save a Yodeler",
+						"air_date": "2021-10-15",
+						"runtime": 12
+					},
+					{
+						"id": 3358222,
+						"episode_number": 20,
+						"name": "Pups vs. Ouchy Paws",
+						"air_date": "2021-10-22",
+						"runtime": 12
+					},
+					{
+						"id": 3358224,
+						"episode_number": 21,
+						"name": "Pups Save a Glow-in-the-Dark Party",
+						"air_date": "2021-10-22",
+						"runtime": 12
+					},
+					{
+						"id": 3358225,
+						"episode_number": 22,
+						"name": "Pups Stop a Super Shaker",
+						"air_date": "2021-11-05",
+						"runtime": 12
+					},
+					{
+						"id": 3358226,
+						"episode_number": 23,
+						"name": "Pups Save a Flying Farmhouse",
+						"air_date": "2021-11-05",
+						"runtime": 12
+					},
+					{
+						"id": 3358227,
+						"episode_number": 24,
+						"name": "Pups Save the Dizzy Dust Express",
+						"air_date": "2021-11-19",
+						"runtime": 12
+					},
+					{
+						"id": 3358228,
+						"episode_number": 25,
+						"name": "Pups Save the Treetop Trekkers",
+						"air_date": "2021-11-19",
+						"runtime": 12
+					},
+					{
+						"id": 3358229,
+						"episode_number": 26,
+						"name": "Pups Save the Treasure Cruise",
+						"air_date": "2021-12-03",
+						"runtime": 12
+					},
+					{
+						"id": 3358230,
+						"episode_number": 27,
+						"name": "Pups Save Rocket Ryder",
+						"air_date": "2021-12-03",
+						"runtime": 12
+					},
+					{
+						"id": 3466291,
+						"episode_number": 28,
+						"name": "Rescue Knights: Quest for Dragon's Tooth",
+						"air_date": "2022-01-21",
+						"runtime": 23
+					},
+					{
+						"id": 3484659,
+						"episode_number": 29,
+						"name": "Rescue Knights: Pups Break the Ice",
+						"air_date": "2022-02-04",
+						"runtime": 12
+					},
+					{
+						"id": 3484660,
+						"episode_number": 30,
+						"name": "Rescue Knights: Pups Save Excalibark",
+						"air_date": "2022-02-04",
+						"runtime": 12
+					},
+					{
+						"id": 3484662,
+						"episode_number": 31,
+						"name": "Pups Save a Chicken Tulip",
+						"air_date": "2022-02-11",
+						"runtime": 12
+					},
+					{
+						"id": 3484663,
+						"episode_number": 32,
+						"name": "Pups Stop an Xtreme Shark",
+						"air_date": "2022-02-11",
+						"runtime": 12
+					},
+					{
+						"id": 3484665,
+						"episode_number": 33,
+						"name": "Rescue Knights: Pups Save a Tournament",
+						"air_date": "2022-03-04",
+						"runtime": 12
+					},
+					{
+						"id": 3566193,
+						"episode_number": 34,
+						"name": "Rescue Knights: Pups Save the Baby Dragons",
+						"air_date": "2022-03-04",
+						"runtime": 12
+					},
+					{
+						"id": 3674354,
+						"episode_number": 35,
+						"name": "Liberty Makes a New Friend",
+						"air_date": "2022-03-25",
+						"runtime": 12
+					},
+					{
+						"id": 3674355,
+						"episode_number": 36,
+						"name": "Pups Save the Pup Pup Boogie Contest",
+						"air_date": "2022-03-25",
+						"runtime": 12
+					},
+					{
+						"id": 3712819,
+						"episode_number": 37,
+						"name": "Rescue Knights: Pups Save a Dozing Dragon",
+						"air_date": "2022-04-08",
+						"runtime": 23
+					},
+					{
+						"id": 3674356,
+						"episode_number": 38,
+						"name": "Dancing with Luke Stars",
+						"air_date": "2022-04-15",
+						"runtime": 12
+					},
+					{
+						"id": 3674357,
+						"episode_number": 39,
+						"name": "Pups Save a Mischievous Octopus",
+						"air_date": "2022-04-15",
+						"runtime": 12
+					},
+					{
+						"id": 3674358,
+						"episode_number": 40,
+						"name": "Pups Save a Lonesome Walrus",
+						"air_date": "2022-05-06",
+						"runtime": 12
+					},
+					{
+						"id": 3674359,
+						"episode_number": 41,
+						"name": "Pups Save the Hummy Gummies",
+						"air_date": "2022-05-06",
+						"runtime": 12
+					},
+					{
+						"id": 3744856,
+						"episode_number": 42,
+						"name": "Pups Save the Kitties and the Kiddies",
+						"air_date": "2022-05-13",
+						"runtime": 12
+					},
+					{
+						"id": 3744857,
+						"episode_number": 43,
+						"name": "Pups Save a Greenhouse",
+						"air_date": "2022-05-20",
+						"runtime": 12
+					},
+					{
+						"id": 3744858,
+						"episode_number": 44,
+						"name": "Pups Save a Box Fort",
+						"air_date": "2022-05-20",
+						"runtime": 12
+					},
+					{
+						"id": 3744859,
+						"episode_number": 45,
+						"name": "Pups Save Travelin' Travis from Really Big Bill!",
+						"air_date": "2022-05-20",
+						"runtime": 12
+					},
+					{
+						"id": 3744860,
+						"episode_number": 46,
+						"name": "Pups Save the Floating Goodways",
+						"air_date": "2022-05-27",
+						"runtime": 12
+					},
+					{
+						"id": 3744862,
+						"episode_number": 47,
+						"name": "Pups Save the Portable Pet Wash",
+						"air_date": "2022-06-03",
+						"runtime": 12
+					}
+				]
+			},
+			"57532/9": {
+				"episodes": [
+					{
+						"id": 3955294,
+						"episode_number": 1,
+						"name": "Big Truck Pups: Pups Stop a Flood",
+						"air_date": "2022-09-09",
+						"runtime": 23
+					},
+					{
+						"id": 3986589,
+						"episode_number": 2,
+						"name": "Pups Save a Humdinger Doll",
+						"air_date": "2022-09-23",
+						"runtime": 12
+					},
+					{
+						"id": 3986604,
+						"episode_number": 3,
+						"name": "Pups Save a Sand Sculpture Contest",
+						"air_date": "2022-09-23",
+						"runtime": 12
+					},
+					{
+						"id": 3999326,
+						"episode_number": 4,
+						"name": "Big Truck Pups: Pups Save the Swiped Speakers",
+						"air_date": "2022-10-07",
+						"runtime": 12
+					},
+					{
+						"id": 3999327,
+						"episode_number": 5,
+						"name": "Big Truck Pups: Pups Save the Big Big Pipes",
+						"air_date": "2022-10-07",
+						"runtime": 12
+					},
+					{
+						"id": 4041611,
+						"episode_number": 6,
+						"name": "Pups Stop the Return of Humsquatch",
+						"air_date": "2022-10-21",
+						"runtime": 12
+					},
+					{
+						"id": 4041612,
+						"episode_number": 7,
+						"name": "Pups Save a Lonely Ghost",
+						"air_date": "2022-10-21",
+						"runtime": 12
+					},
+					{
+						"id": 4041613,
+						"episode_number": 8,
+						"name": "Big Truck Pups:  Pups Save a Sliding Chalet",
+						"air_date": "2022-10-28",
+						"runtime": 12
+					},
+					{
+						"id": 4041614,
+						"episode_number": 9,
+						"name": "Big Truck Pups: Pups Save a Really Big Dish",
+						"air_date": "2022-10-28",
+						"runtime": 12
+					},
+					{
+						"id": 4041615,
+						"episode_number": 10,
+						"name": "Pups Save the Tooth Fairy",
+						"air_date": "2022-11-04",
+						"runtime": 12
+					},
+					{
+						"id": 4041616,
+						"episode_number": 11,
+						"name": "Pups Solve the Mystery of the Missing Art",
+						"air_date": "2022-11-04",
+						"runtime": 12
+					},
+					{
+						"id": 4057191,
+						"episode_number": 12,
+						"name": "Big Truck Pups: Pups Save the Bridge",
+						"air_date": "2022-11-21",
+						"runtime": 23
+					},
+					{
+						"id": 3794728,
+						"episode_number": 13,
+						"name": "Pups Meet the Cat Pack",
+						"air_date": "2022-11-25",
+						"runtime": 23
+					},
+					{
+						"id": 3810170,
+						"episode_number": 14,
+						"name": "Cat Pack: Rocket Rescuers",
+						"air_date": "2022-11-25",
+						"runtime": 12
+					},
+					{
+						"id": 3810176,
+						"episode_number": 15,
+						"name": "Cat Pack: The Golden Lion Mask",
+						"air_date": "2022-11-25",
+						"runtime": 12
+					},
+					{
+						"id": 3810180,
+						"episode_number": 16,
+						"name": "Cat Pack: The Cat That Roared",
+						"air_date": "2022-11-25",
+						"runtime": 12
+					},
+					{
+						"id": 3810181,
+						"episode_number": 17,
+						"name": "Cat Pack: Saving the Safe",
+						"air_date": "2022-11-25",
+						"runtime": 12
+					},
+					{
+						"id": 4075939,
+						"episode_number": 18,
+						"name": "Mighty Pups, Super Paws: Pups Stop a Mighty Eel",
+						"air_date": "2022-12-26",
+						"runtime": 12
+					},
+					{
+						"id": 4075940,
+						"episode_number": 19,
+						"name": "Mission PAW: Pups Save a Floating Royal Carriage",
+						"air_date": "2022-12-27",
+						"runtime": 12
+					},
+					{
+						"id": 4075942,
+						"episode_number": 20,
+						"name": "Pups Save a T-Rex Tyke",
+						"air_date": "2022-12-28",
+						"runtime": 12
+					},
+					{
+						"id": 4075943,
+						"episode_number": 21,
+						"name": "Pups Save a Playful Elephant Calf",
+						"air_date": "2022-12-29",
+						"runtime": 12
+					},
+					{
+						"id": 4075941,
+						"episode_number": 22,
+						"name": "Aqua Pups: Pups Save a Floating Castle",
+						"air_date": "2023-01-06",
+						"runtime": 23
+					},
+					{
+						"id": 4115537,
+						"episode_number": 23,
+						"name": "Aqua Pups: Pups Save a Merdinger",
+						"air_date": "2023-01-13",
+						"runtime": 12
+					},
+					{
+						"id": 4115540,
+						"episode_number": 24,
+						"name": "Aqua Pups: Pups Save the Whale Patroller",
+						"air_date": "2023-01-13",
+						"runtime": 12
+					},
+					{
+						"id": 4075947,
+						"episode_number": 25,
+						"name": "Aqua Pups: Pups Save a Mer-Race",
+						"air_date": "2023-01-20",
+						"runtime": 23
+					},
+					{
+						"id": 4075944,
+						"episode_number": 26,
+						"name": "Aqua Pups: Pups Save the Reef",
+						"air_date": "2023-01-23",
+						"runtime": 12
+					},
+					{
+						"id": 4075945,
+						"episode_number": 27,
+						"name": "Aqua Pups: Pups Stop a Giant Squid",
+						"air_date": "2023-01-27",
+						"runtime": 12
+					},
+					{
+						"id": 4075946,
+						"episode_number": 28,
+						"name": "Pups Save the Wind Trekkers",
+						"air_date": "2023-02-03",
+						"runtime": 12
+					},
+					{
+						"id": 4104757,
+						"episode_number": 29,
+						"name": "Pups Save a Trophy",
+						"air_date": "2023-02-03",
+						"runtime": 12
+					},
+					{
+						"id": 4104758,
+						"episode_number": 30,
+						"name": "Pups Save Alex's Feathery Friends",
+						"air_date": "2023-02-10",
+						"runtime": 12
+					},
+					{
+						"id": 4241249,
+						"episode_number": 31,
+						"name": "Pups Save a Puffy Mayor",
+						"air_date": "2023-02-10",
+						"runtime": 12
+					},
+					{
+						"id": 4242410,
+						"episode_number": 32,
+						"name": "Pups Save Katie and Some Kitties",
+						"air_date": "2023-02-17",
+						"runtime": 12
+					},
+					{
+						"id": 4242412,
+						"episode_number": 33,
+						"name": "Pups Save a Helo Humdinger",
+						"air_date": "2023-02-17",
+						"runtime": 12
+					},
+					{
+						"id": 4261716,
+						"episode_number": 34,
+						"name": "Pups Save a Jukebox",
+						"air_date": "2023-02-24",
+						"runtime": 12
+					},
+					{
+						"id": 4295645,
+						"episode_number": 35,
+						"name": "Pups Save a Mayor on a Wire",
+						"air_date": "2023-02-24",
+						"runtime": 12
+					},
+					{
+						"id": 4295646,
+						"episode_number": 36,
+						"name": "Pups Save the Baby Space Rocks",
+						"air_date": "2023-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 4295647,
+						"episode_number": 37,
+						"name": "Pups Save the Eddies and Emmys",
+						"air_date": "2023-03-06",
+						"runtime": 12
+					},
+					{
+						"id": 4357570,
+						"episode_number": 38,
+						"name": "Pups Save the Hatchlings",
+						"air_date": "2023-04-07",
+						"runtime": 12
+					},
+					{
+						"id": 4357571,
+						"episode_number": 39,
+						"name": "Pups Save a Wrongway Farmhand",
+						"air_date": "2023-04-07",
+						"runtime": 12
+					},
+					{
+						"id": 4366375,
+						"episode_number": 40,
+						"name": "Pups Save a Flamingo Dancer",
+						"air_date": "2023-04-14",
+						"runtime": 12
+					},
+					{
+						"id": 4366376,
+						"episode_number": 41,
+						"name": "Pups Save a Mayor and Her Mini",
+						"air_date": "2023-04-14",
+						"runtime": 12
+					},
+					{
+						"id": 4360627,
+						"episode_number": 42,
+						"name": "All Paws on Deck",
+						"air_date": "2023-04-24",
+						"runtime": 23
+					}
+				]
+			},
+			"57532/10": {
+				"episodes": [
+					{
+						"id": 4576897,
+						"episode_number": 1,
+						"name": "Pups Save the Wacky Water Skiers",
+						"air_date": "2023-07-10",
+						"runtime": 12
+					},
+					{
+						"id": 4576898,
+						"episode_number": 2,
+						"name": "Pups Save the Mayor's Assistant",
+						"air_date": "2023-07-10",
+						"runtime": 12
+					},
+					{
+						"id": 4585945,
+						"episode_number": 3,
+						"name": "Pups Save Their Digi Tal Friends",
+						"air_date": "2023-07-17",
+						"runtime": 12
+					},
+					{
+						"id": 4585946,
+						"episode_number": 4,
+						"name": "Pups Save the Rainbow",
+						"air_date": "2023-07-17",
+						"runtime": 12
+					},
+					{
+						"id": 4585947,
+						"episode_number": 5,
+						"name": "Pups Save a High-Flying Hen",
+						"air_date": "2023-07-24",
+						"runtime": 12
+					},
+					{
+						"id": 4585948,
+						"episode_number": 6,
+						"name": "Pups Save a Sloth",
+						"air_date": "2023-07-24",
+						"runtime": 12
+					},
+					{
+						"id": 4585949,
+						"episode_number": 7,
+						"name": "Charger Visits the Pups",
+						"air_date": "2023-07-31",
+						"runtime": 12
+					},
+					{
+						"id": 4585950,
+						"episode_number": 8,
+						"name": "Pups Save a Shiny Ride",
+						"air_date": "2023-07-31",
+						"runtime": 12
+					},
+					{
+						"id": 4883008,
+						"episode_number": 9,
+						"name": "Mighty Pups vs. the Mayor of the Universe",
+						"air_date": "2023-10-30",
+						"runtime": 23
+					},
+					{
+						"id": 4681250,
+						"episode_number": 10,
+						"name": "Pups Stop a Gold Finding Machine",
+						"air_date": "2023-10-31",
+						"runtime": 12
+					},
+					{
+						"id": 4681251,
+						"episode_number": 11,
+						"name": "Pups Help Mayor Humdinger Out of a Jam",
+						"air_date": "2023-11-01",
+						"runtime": 12
+					},
+					{
+						"id": 4691087,
+						"episode_number": 12,
+						"name": "Liberty's Mountain Rescue",
+						"air_date": "2023-11-02",
+						"runtime": 12
+					},
+					{
+						"id": 4691088,
+						"episode_number": 13,
+						"name": "Pups Save a Flying Farmer Yumi",
+						"air_date": "2023-11-02",
+						"runtime": 12
+					},
+					{
+						"id": 4883004,
+						"episode_number": 14,
+						"name": "Mighty Pups vs. the Big Chill",
+						"air_date": "2023-11-06",
+						"runtime": 12
+					},
+					{
+						"id": 4883005,
+						"episode_number": 15,
+						"name": "Mighty Pups vs. the Mighty Cheetah",
+						"air_date": "2023-11-07",
+						"runtime": 12
+					},
+					{
+						"id": 4707082,
+						"episode_number": 16,
+						"name": "Pups Stop the Falling Space Junk",
+						"air_date": "2023-11-08",
+						"runtime": 12
+					},
+					{
+						"id": 4707085,
+						"episode_number": 17,
+						"name": "Pups Stop the Giant Cucko",
+						"air_date": "2023-11-09",
+						"runtime": 12
+					},
+					{
+						"id": 4883028,
+						"episode_number": 18,
+						"name": "Mighty Pups Stop the Mighty Queen",
+						"air_date": "2023-11-13",
+						"runtime": 12
+					},
+					{
+						"id": 4883029,
+						"episode_number": 19,
+						"name": "Mighty Pups Stop the Hiccups",
+						"air_date": "2023-11-14",
+						"runtime": 12
+					},
+					{
+						"id": 4868666,
+						"episode_number": 20,
+						"name": "Pups Save a Hum-ñata",
+						"air_date": "2023-11-15",
+						"runtime": 12
+					},
+					{
+						"id": 4868667,
+						"episode_number": 21,
+						"name": "Pups Stop the Foggy Skies",
+						"air_date": "2023-11-16",
+						"runtime": 12
+					},
+					{
+						"id": 4951537,
+						"episode_number": 22,
+						"name": "Charger's Christmas Adventure",
+						"air_date": "2023-11-27",
+						"runtime": 12
+					},
+					{
+						"id": 4951538,
+						"episode_number": 23,
+						"name": "Pups Save Great Uncle Smiley's Cup",
+						"air_date": "2023-11-28",
+						"runtime": 12
+					},
+					{
+						"id": 4611034,
+						"episode_number": 24,
+						"name": "Jungle Pups: Pups Find a Hidden Jungle",
+						"air_date": "2024-01-08",
+						"runtime": 23
+					},
+					{
+						"id": 4611037,
+						"episode_number": 25,
+						"name": "Jungle Pups: Pups Save the Big, Big Animals",
+						"air_date": "2024-01-09",
+						"runtime": 23
+					},
+					{
+						"id": 4611039,
+						"episode_number": 26,
+						"name": "Jungle Pups: Pups Save the Meerkat Pirates",
+						"air_date": "2024-01-10",
+						"runtime": 12
+					},
+					{
+						"id": 4611040,
+						"episode_number": 27,
+						"name": "Jungle Pups: Pups Save a Hum-Hippo",
+						"air_date": "2024-01-10",
+						"runtime": 12
+					},
+					{
+						"id": 4666754,
+						"episode_number": 28,
+						"name": "Jungle Pups: Pups Save a Golden Sweetie",
+						"air_date": "2024-01-11",
+						"runtime": 12
+					},
+					{
+						"id": 4666755,
+						"episode_number": 29,
+						"name": "Jungle Pups: Pups Save the Giant Ants",
+						"air_date": "2024-01-11",
+						"runtime": 12
+					},
+					{
+						"id": 4611028,
+						"episode_number": 30,
+						"name": "Pups Save a Windswept Polar Bear Cub",
+						"air_date": "2024-01-15",
+						"runtime": 12
+					},
+					{
+						"id": 4611030,
+						"episode_number": 31,
+						"name": "Pups Save a Drive-In",
+						"air_date": "2024-01-16",
+						"runtime": 12
+					},
+					{
+						"id": 4986282,
+						"episode_number": 32,
+						"name": "Pups Save a Baby Caribou",
+						"air_date": "2024-01-17",
+						"runtime": 12
+					},
+					{
+						"id": 4986283,
+						"episode_number": 33,
+						"name": "Pups Save Luke and His Luke-Alike",
+						"air_date": "2024-01-18",
+						"runtime": 12
+					},
+					{
+						"id": 5066349,
+						"episode_number": 34,
+						"name": "Pups Save a Disappearing Flounder",
+						"air_date": "2024-01-22",
+						"runtime": 12
+					},
+					{
+						"id": 5066350,
+						"episode_number": 35,
+						"name": "Pups Save Little Grandpa and Mr. Alex",
+						"air_date": "2024-01-23",
+						"runtime": 12
+					},
+					{
+						"id": 5066351,
+						"episode_number": 36,
+						"name": "Pups Save the Elephant Spa",
+						"air_date": "2024-01-24",
+						"runtime": 12
+					},
+					{
+						"id": 5066352,
+						"episode_number": 37,
+						"name": "Pups Save an Underwater Otis",
+						"air_date": "2024-01-25",
+						"runtime": 12
+					},
+					{
+						"id": 5268625,
+						"episode_number": 38,
+						"name": "Pups and Cats Save HumCatDingerMan",
+						"air_date": "2024-04-08",
+						"runtime": 12
+					},
+					{
+						"id": 5268631,
+						"episode_number": 39,
+						"name": "Pups Save a Turbot Tournament",
+						"air_date": "2024-04-08",
+						"runtime": 12
+					},
+					{
+						"id": 5328762,
+						"episode_number": 40,
+						"name": "Pups Save a Runaway Robo-Chicken Purse",
+						"air_date": "2024-05-06",
+						"runtime": 12
+					},
+					{
+						"id": 5328764,
+						"episode_number": 41,
+						"name": "Pups Save the Buggy Trekkers",
+						"air_date": "2024-05-06",
+						"runtime": 12
+					},
+					{
+						"id": 5344634,
+						"episode_number": 42,
+						"name": "Pups vs. the Hum-flectors",
+						"air_date": "2024-05-08",
+						"runtime": 12
+					},
+					{
+						"id": 5344636,
+						"episode_number": 43,
+						"name": "Pups Save a Capybara",
+						"air_date": "2024-05-08",
+						"runtime": 12
+					},
+					{
+						"id": 5346777,
+						"episode_number": 44,
+						"name": "Pups Take in a Runaway Kitty!",
+						"air_date": "2024-05-13",
+						"runtime": 12
+					},
+					{
+						"id": 5346778,
+						"episode_number": 45,
+						"name": "Pups Save the Cheese Goat",
+						"air_date": "2024-05-13",
+						"runtime": 12
+					},
+					{
+						"id": 5347123,
+						"episode_number": 46,
+						"name": "Pups Save a Talkative Mini Patrol",
+						"air_date": "2024-05-14",
+						"runtime": 12
+					},
+					{
+						"id": 5347128,
+						"episode_number": 47,
+						"name": "Pups Save the History of Adventure Bay",
+						"air_date": "2024-05-15",
+						"runtime": 12
+					},
+					{
+						"id": 5368732,
+						"episode_number": 48,
+						"name": "Rescue Wheels: Pups Save Adventure Bay!",
+						"air_date": "2024-09-15",
+						"runtime": 23
+					},
+					{
+						"id": 5368733,
+						"episode_number": 49,
+						"name": "Rescue Wheels: Pups vs. the Monster Mayor",
+						"air_date": "2024-09-16",
+						"runtime": 23
+					}
+				]
+			},
+			"57532/11": {
+				"episodes": [
+					{
+						"id": 5413063,
+						"episode_number": 1,
+						"name": "Rescue Wheels: Pups Save the Teetering Tower",
+						"air_date": "2024-09-18",
+						"runtime": 11
+					},
+					{
+						"id": 5413064,
+						"episode_number": 2,
+						"name": "Rescue Wheels: Pups Save the Spelunkers",
+						"air_date": "2024-09-18",
+						"runtime": 11
+					},
+					{
+						"id": 5413069,
+						"episode_number": 3,
+						"name": "Rescue Wheels: Pups Save the Risky Race",
+						"air_date": "2024-09-19",
+						"runtime": 11
+					},
+					{
+						"id": 5413071,
+						"episode_number": 4,
+						"name": "Rescue Wheels: Pups Save the Runaway Truck",
+						"air_date": "2024-09-19",
+						"runtime": 11
+					},
+					{
+						"id": 5549352,
+						"episode_number": 5,
+						"name": "Pups Get Your Goat",
+						"air_date": "2024-09-23",
+						"runtime": 11
+					},
+					{
+						"id": 5549358,
+						"episode_number": 6,
+						"name": "Pups Save the Crop Circles",
+						"air_date": "2024-09-24",
+						"runtime": 11
+					},
+					{
+						"id": 5500844,
+						"episode_number": 7,
+						"name": "Pups Plus a Plucky Chicken",
+						"air_date": "2024-09-25",
+						"runtime": 11
+					},
+					{
+						"id": 5500846,
+						"episode_number": 8,
+						"name": "Pups Save a Pet Show",
+						"air_date": "2024-09-26",
+						"runtime": 11
+					},
+					{
+						"id": 5500847,
+						"episode_number": 9,
+						"name": "Pups Save Helga & the Humsquatch",
+						"air_date": "2024-09-30",
+						"runtime": 11
+					},
+					{
+						"id": 5500848,
+						"episode_number": 10,
+						"name": "Pups Save the Missing Bone-Stone",
+						"air_date": "2024-10-01",
+						"runtime": 11
+					},
+					{
+						"id": 5514307,
+						"episode_number": 11,
+						"name": "Pups Save the Director",
+						"air_date": "2024-10-02",
+						"runtime": 11
+					},
+					{
+						"id": 5514308,
+						"episode_number": 12,
+						"name": "Pups Save the Super Cows",
+						"air_date": "2024-10-03",
+						"runtime": 11
+					},
+					{
+						"id": 5535654,
+						"episode_number": 13,
+						"name": "Pups Save the Mountain Surfers",
+						"air_date": "2024-11-04",
+						"runtime": 11
+					},
+					{
+						"id": 5535656,
+						"episode_number": 14,
+						"name": "Pups Save Humdinger's Home Away from Home",
+						"air_date": "2024-11-04",
+						"runtime": 11
+					},
+					{
+						"id": 5651078,
+						"episode_number": 15,
+						"name": "Pups Save the Baddies",
+						"air_date": "2024-11-06",
+						"runtime": 11
+					},
+					{
+						"id": 5651079,
+						"episode_number": 16,
+						"name": "Pups Save the Yumi Bee",
+						"air_date": "2024-11-07",
+						"runtime": 11
+					},
+					{
+						"id": 5651083,
+						"episode_number": 17,
+						"name": "A Jr. Patrollers' Christmas",
+						"air_date": "2024-12-02",
+						"runtime": 23
+					},
+					{
+						"id": 5651081,
+						"episode_number": 18,
+						"name": "Pups Save the Big Book Delivery",
+						"air_date": "2024-12-03",
+						"runtime": 11
+					},
+					{
+						"id": 5651082,
+						"episode_number": 19,
+						"name": "Pups Save the Puppets",
+						"air_date": "2024-12-04",
+						"runtime": 11
+					},
+					{
+						"id": 5678304,
+						"episode_number": 20,
+						"name": "Pups vs. The Robo-Ducky",
+						"air_date": "2024-12-05",
+						"runtime": 11
+					},
+					{
+						"id": 5678305,
+						"episode_number": 21,
+						"name": "Pups Save the Lost Penguin",
+						"air_date": "2024-12-06",
+						"runtime": 11
+					},
+					{
+						"id": 5867259,
+						"episode_number": 22,
+						"name": "Pups Save the Chicken Conductor!",
+						"air_date": "2024-12-13",
+						"runtime": 11
+					},
+					{
+						"id": 5845318,
+						"episode_number": 23,
+						"name": "Pups Save the Digi-Tal Stylists",
+						"air_date": "2024-12-16",
+						"runtime": 11
+					},
+					{
+						"id": 5845320,
+						"episode_number": 24,
+						"name": "Pups Save the Stage Actor",
+						"air_date": "2024-12-17",
+						"runtime": 11
+					},
+					{
+						"id": 5845323,
+						"episode_number": 25,
+						"name": "Pups Save Fogstock",
+						"air_date": "2024-12-18",
+						"runtime": 11
+					},
+					{
+						"id": 5860448,
+						"episode_number": 26,
+						"name": "Hum-Patrol to the Rescue",
+						"air_date": "2024-12-23",
+						"runtime": 11
+					},
+					{
+						"id": 5860450,
+						"episode_number": 27,
+						"name": "Pups Save Morning Mountain Yoga",
+						"air_date": "2024-12-24",
+						"runtime": 11
+					},
+					{
+						"id": 5528133,
+						"episode_number": 28,
+						"name": "Air Rescue: Pups Save the Airport Opening",
+						"air_date": "2025-02-17",
+						"runtime": 22
+					},
+					{
+						"id": 5651074,
+						"episode_number": 29,
+						"name": "Air Rescue: Pups Stop a Rocket-Powered Pogo Stick",
+						"air_date": "2025-02-19",
+						"runtime": 11
+					},
+					{
+						"id": 5651075,
+						"episode_number": 30,
+						"name": "Air Rescue: Pups Save the Sky-High Stunt Show",
+						"air_date": "2025-02-19",
+						"runtime": 11
+					},
+					{
+						"id": 5651076,
+						"episode_number": 31,
+						"name": "Air Rescue: Pups vs. the Hum-Cloud",
+						"air_date": "2025-02-20",
+						"runtime": 11
+					},
+					{
+						"id": 5651073,
+						"episode_number": 32,
+						"name": "Air Rescue: Pups Save a Hum-stronaut",
+						"air_date": "2025-02-24",
+						"runtime": 22
+					},
+					{
+						"id": 5651077,
+						"episode_number": 33,
+						"name": "Air Rescue: Pups Stop the Mid-Air Magnet",
+						"air_date": "2025-02-25",
+						"runtime": 11
+					},
+					{
+						"id": 5994159,
+						"episode_number": 34,
+						"name": "Pups and the Power of Flowers",
+						"air_date": "2025-02-26",
+						"runtime": 11
+					},
+					{
+						"id": 5994160,
+						"episode_number": 35,
+						"name": "Pups Save the Alien Egg Hunt",
+						"air_date": "2025-03-31",
+						"runtime": 11
+					},
+					{
+						"id": 6305649,
+						"episode_number": 36,
+						"name": "Fire Rescue: Pups Save the Big BBQ",
+						"air_date": "2025-06-02",
+						"runtime": 22
+					},
+					{
+						"id": 6305650,
+						"episode_number": 37,
+						"name": "Fire Rescue: Pups Save Lizzy's Lemonade Blaze",
+						"air_date": "2025-06-03",
+						"runtime": 22
+					},
+					{
+						"id": 6292439,
+						"episode_number": 38,
+						"name": "Fire Rescue: Pups Save a Baby Goat Birthday",
+						"air_date": "2025-06-04",
+						"runtime": 12
+					},
+					{
+						"id": 6292440,
+						"episode_number": 39,
+						"name": "Fire Rescue: Pups Save a S'more-Mergency",
+						"air_date": "2025-06-05",
+						"runtime": 12
+					},
+					{
+						"id": 6534700,
+						"episode_number": 40,
+						"name": "Skye's Road Trip Rescue",
+						"air_date": "2025-07-11",
+						"runtime": 22
+					},
+					{
+						"id": 6534706,
+						"episode_number": 41,
+						"name": "Pups Save a Pop Star",
+						"air_date": "2025-07-18",
+						"runtime": 12
+					},
+					{
+						"id": 6534707,
+						"episode_number": 42,
+						"name": "Pups Save the Meditation Dome",
+						"air_date": "2025-07-18",
+						"runtime": 12
+					},
+					{
+						"id": 6534701,
+						"episode_number": 43,
+						"name": "Pups Save Captain Crinkle-cut",
+						"air_date": "2025-07-25",
+						"runtime": 12
+					},
+					{
+						"id": 6534702,
+						"episode_number": 44,
+						"name": "Pups Save the Big Nightlight",
+						"air_date": "2025-07-25",
+						"runtime": 12
+					},
+					{
+						"id": 6534704,
+						"episode_number": 45,
+						"name": "Pups Save the Space Kitty",
+						"air_date": "2025-08-01",
+						"runtime": 12
+					},
+					{
+						"id": 6534705,
+						"episode_number": 46,
+						"name": "Pups Save the Sea Sponges",
+						"air_date": "2025-08-01",
+						"runtime": 12
+					},
+					{
+						"id": 6534710,
+						"episode_number": 47,
+						"name": "Pups Stop a Coconut Catapult",
+						"air_date": "2025-08-08",
+						"runtime": 12
+					},
+					{
+						"id": 6534711,
+						"episode_number": 48,
+						"name": "Pups Save Humdinger's Goose!",
+						"air_date": "2025-08-08",
+						"runtime": 12
+					},
+					{
+						"id": 6534712,
+						"episode_number": 49,
+						"name": "Fire Rescue: Pups Save the Flaming Flounder",
+						"air_date": "2025-08-15",
+						"runtime": 12
+					},
+					{
+						"id": 6534713,
+						"episode_number": 50,
+						"name": "Fire Rescue: Pups Make the News",
+						"air_date": "2025-08-15",
+						"runtime": 12
+					}
+				]
+			},
+			"57532/12": {
+				"episodes": [
+					{
+						"id": 6594651,
+						"episode_number": 1,
+						"name": "Pups Save a Haunted Farm",
+						"air_date": "2025-10-17",
+						"runtime": 11
+					},
+					{
+						"id": 6594653,
+						"episode_number": 2,
+						"name": "Pups Save the Adventure Bay Boogie",
+						"air_date": "2025-10-24",
+						"runtime": 11
+					},
+					{
+						"id": 6740141,
+						"episode_number": 3,
+						"name": "Katie's Arctic Road Trip",
+						"air_date": "2025-12-02",
+						"runtime": 11
+					},
+					{
+						"id": 6740142,
+						"episode_number": 4,
+						"name": "Pups Save a Magical Mishap",
+						"air_date": "2025-12-04",
+						"runtime": 11
+					},
+					{
+						"id": 6740143,
+						"episode_number": 5,
+						"name": "Pups Save Hummy Mummy's New Home",
+						"air_date": "2025-12-08",
+						"runtime": 11
+					},
+					{
+						"id": 6740144,
+						"episode_number": 6,
+						"name": "Pups Save Adventure Bakes",
+						"air_date": "2025-12-10",
+						"runtime": 11
+					},
+					{
+						"id": 6740145,
+						"episode_number": 7,
+						"name": "Pups Save a Topiary Tal",
+						"air_date": "2025-12-15",
+						"runtime": 11
+					},
+					{
+						"id": 6740146,
+						"episode_number": 8,
+						"name": "Pups Save a Hum-Ball",
+						"air_date": "2025-12-17",
+						"runtime": 11
+					},
+					{
+						"id": 6740147,
+						"episode_number": 9,
+						"name": "Pups Save a Big Brother",
+						"air_date": "2025-12-19",
+						"runtime": 11
+					},
+					{
+						"id": 6740148,
+						"episode_number": 10,
+						"name": "Pups Save a Giant Baby",
+						"air_date": "2025-12-22",
+						"runtime": 11
+					},
+					{
+						"id": 6740169,
+						"episode_number": 11,
+						"name": "Search & Rescue: Pups Save the Bike Race",
+						"air_date": "2026-02-24",
+						"runtime": 23
+					},
+					{
+						"id": 6740172,
+						"episode_number": 12,
+						"name": "Search & Rescue: Pups Save a Snack Snatcher",
+						"air_date": "2026-02-25",
+						"runtime": 23
+					},
+					{
+						"id": 6740175,
+						"episode_number": 13,
+						"name": "Search & Rescue: Pups Save a Swept-Away Sweetheart",
+						"air_date": "2026-02-26",
+						"runtime": 11
+					},
+					{
+						"id": 6740177,
+						"episode_number": 14,
+						"name": "Search & Rescue: the Mystery of the Missing Kitties",
+						"air_date": "2026-02-26",
+						"runtime": 11
+					},
+					{
+						"id": 6740179,
+						"episode_number": 15,
+						"name": "Search and Rescue: Pups Help the Chickens Cross the Road",
+						"air_date": "2026-02-27",
+						"runtime": 11
+					},
+					{
+						"id": 6740180,
+						"episode_number": 16,
+						"name": "Search and Rescue: Pups Save a Lost Ryder",
+						"air_date": "2026-02-27",
+						"runtime": 11
+					},
+					{
+						"id": 6740181,
+						"episode_number": 17,
+						"name": "Pups Save the Goldfish",
+						"air_date": "2026-03-04",
+						"runtime": 11
+					},
+					{
+						"id": 6740183,
+						"episode_number": 18,
+						"name": "Pups Save a Flying Florist",
+						"air_date": "2026-03-04",
+						"runtime": 11
+					},
+					{
+						"id": 6740186,
+						"episode_number": 19,
+						"name": "Pups Save the Hum-Sprayer",
+						"air_date": "2026-03-04",
+						"runtime": 11
+					},
+					{
+						"id": 6740187,
+						"episode_number": 20,
+						"name": "Pups Save the Hot Springs",
+						"air_date": "2026-03-05",
+						"runtime": 11
+					}
+				]
+			},
+			"57532/13": {
+				"episodes": [
+					{
+						"id": 6921327,
+						"episode_number": 1,
+						"name": "Pups Solve a Snap-N-Wrap Problem",
+						"air_date": "2026-03-09",
+						"runtime": 12
+					},
+					{
+						"id": 6921328,
+						"episode_number": 2,
+						"name": "Pups Save Helga and the Dingers",
+						"air_date": "2026-03-10",
+						"runtime": 12
+					},
+					{
+						"id": 6921329,
+						"episode_number": 3,
+						"name": "Pups Save the Orienteers",
+						"air_date": "2026-03-11",
+						"runtime": 12
+					},
+					{
+						"id": 6921330,
+						"episode_number": 4,
+						"name": "Pups Save Teatime",
+						"air_date": "2026-03-12",
+						"runtime": 12
+					},
+					{
+						"id": 6921331,
+						"episode_number": 5,
+						"name": "Pups and the Alien Grandpa",
+						"air_date": "2026-06-05",
+						"runtime": 12
+					},
+					{
+						"id": 6921332,
+						"episode_number": 6,
+						"name": "Pups Save a Lemon-Loving Duckling",
+						"air_date": "2026-06-05",
+						"runtime": 12
+					},
+					{
+						"id": 6921333,
+						"episode_number": 7,
+						"name": "Pups Save a Hum-Kicker",
+						"air_date": "2026-06-12",
+						"runtime": 12
+					},
+					{
+						"id": 6921335,
+						"episode_number": 8,
+						"name": "Pups Save the One-Man Band",
+						"air_date": "2026-06-12",
+						"runtime": 12
+					},
+					{
+						"id": 7090182,
+						"episode_number": 9,
+						"name": "Air Rescue: Pups Save the Mother Tree",
+						"air_date": "2026-06-19",
+						"runtime": 12
+					},
+					{
+						"id": 7090183,
+						"episode_number": 10,
+						"name": "Pups Save the Ice Cream Truck",
+						"air_date": "2026-06-19",
+						"runtime": 12
+					},
+					{
+						"id": 7090184,
+						"episode_number": 11,
+						"name": "Pups Save a Woodland Walrus",
+						"air_date": "2026-06-26",
+						"runtime": 12
+					},
+					{
+						"id": 7090185,
+						"episode_number": 12,
+						"name": "Pups Save a DJ in a Jam",
+						"air_date": "2026-06-26",
+						"runtime": 12
+					},
+					{
+						"id": 7488151,
+						"episode_number": 13,
+						"name": "Pups and the Digi Tal Safety Suit",
+						"air_date": "2026-07-10",
+						"runtime": 12
+					},
+					{
+						"id": 7488153,
+						"episode_number": 14,
+						"name": "Pups Put a Mouse on the Move",
+						"air_date": "2026-07-10",
+						"runtime": 12
+					},
+					{
+						"id": 7488155,
+						"episode_number": 15,
+						"name": "Pups Save a Solar System",
+						"air_date": "2026-07-17",
+						"runtime": 12
+					},
+					{
+						"id": 7488157,
+						"episode_number": 16,
+						"name": "Pups Save the Suitcase",
+						"air_date": "2026-07-17",
+						"runtime": 12
+					},
+					{
+						"id": 7488160,
+						"episode_number": 17,
+						"name": "Fire Rescue: Pups and the Missing Water Mystery",
+						"air_date": "2026-07-24",
+						"runtime": 12
+					},
+					{
+						"id": 7488161,
+						"episode_number": 18,
+						"name": "Pups Save a Squirrely Cabin",
+						"air_date": "2026-07-24",
+						"runtime": 12
+					},
+					{
+						"id": 6960513,
+						"episode_number": 19,
+						"name": "Pups Save the Dino Chicken",
+						"air_date": "2026-09-07",
+						"runtime": 24
+					}
+				]
+			},
+			"57532/14": {
+				"episodes": [
+					{
+						"id": 7590712,
+						"episode_number": 1,
+						"name": "Pups Stop the Garboni",
+						"air_date": "2026-07-31",
+						"runtime": 12
+					},
+					{
+						"id": 7590717,
+						"episode_number": 2,
+						"name": "Pups Save the Porcupine",
+						"air_date": "2026-07-31",
+						"runtime": 12
+					},
+					{
+						"id": 7548679,
+						"episode_number": 3,
+						"name": "Pups and the Ace of the Skies",
+						"air_date": "2026-08-07",
+						"runtime": 12
+					},
+					{
+						"id": 7548682,
+						"episode_number": 4,
+						"name": "Pups Save the Babysitter",
+						"air_date": "2026-08-07",
+						"runtime": 12
+					},
+					{
+						"id": 7645500,
+						"episode_number": 5,
+						"name": "Pups Save a Splashy Bottom",
+						"air_date": "2026-08-14",
+						"runtime": 12
+					},
+					{
+						"id": 7645501,
+						"episode_number": 6,
+						"name": "Pups Save a Daring Tour Guide",
+						"air_date": "2026-08-14",
+						"runtime": 12
+					},
+					{
+						"id": 7688900,
+						"episode_number": 7,
+						"name": "Pups Save the Farm Festival",
+						"air_date": "2026-08-21",
+						"runtime": 12
+					},
+					{
+						"id": 7688901,
+						"episode_number": 8,
+						"name": "Pups and the Bubble Bath Bay!",
+						"air_date": "2026-08-21",
+						"runtime": 12
+					},
+					{
+						"id": 7796078,
+						"episode_number": 9,
+						"name": "Pups vs. the Dino Doubles",
+						"air_date": "2026-09-04",
+						"runtime": 23
+					},
+					{
+						"id": 7796080,
+						"episode_number": 10,
+						"name": "Pups Save Dino Digi and Tal",
+						"air_date": "2026-09-11",
+						"runtime": 12
+					},
+					{
+						"id": 7796079,
+						"episode_number": 11,
+						"name": "Pups Save a Dino Daredevil",
+						"air_date": "2026-09-11",
+						"runtime": 12
+					},
+					{
+						"id": 7796082,
+						"episode_number": 12,
+						"name": "Pups Save a Dino Documentary",
+						"air_date": "2026-09-18",
+						"runtime": 12
+					},
+					{
+						"id": 7796083,
+						"episode_number": 13,
+						"name": "Pups Save a Grump-a-saurus",
+						"air_date": "2026-09-18",
+						"runtime": 12
+					},
+					{
+						"id": 7848084,
+						"episode_number": 14,
+						"name": "Pups vs The Velociraptors!",
+						"air_date": "2026-09-23",
+						"runtime": 12
+					},
+					{
+						"id": 7848085,
+						"episode_number": 15,
+						"name": "Pups Save a T-Rex in Trouble",
+						"air_date": "2026-09-23",
+						"runtime": 12
+					},
+					{
+						"id": 7896052,
+						"episode_number": 16,
+						"name": "Pups and the Clumsy Heroes!",
+						"air_date": "2026-09-28",
+						"runtime": 22
+					},
+					{
+						"id": 7898222,
+						"episode_number": 17,
+						"name": "Pups Save the Baby Brachiosaurus!",
+						"air_date": "2026-09-30",
+						"runtime": 12
+					},
+					{
+						"id": 7898228,
+						"episode_number": 18,
+						"name": "Pups and the Dino Racers",
+						"air_date": "2026-09-30",
+						"runtime": 12
+					},
+					{
+						"id": 7911293,
+						"episode_number": 19,
+						"name": "Pups Save the Dinosaur Pirates",
+						"air_date": "2026-10-02",
+						"runtime": 23
+					}
+				]
+			}
+		},
+		"searchTv": {
+			"PAW Patrol": {
+				"results": [
+					{
+						"id": 57532,
+						"name": "PAW Patrol",
+						"original_name": "PAW Patrol",
+						"first_air_date": "2013-08-12"
+					},
+					{
+						"id": 324886,
+						"name": "Skye's Music Party",
+						"original_name": "Skye's Music Party",
+						"first_air_date": "2024-06-08"
+					}
+				]
+			}
+		}
+	},
+	"cases": [
+		{
+			"request": {
+				"name": "PAW.Patrol.S10E06.Jungle.Pups.Pups.Save.the.Big.Big.Animals.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+				"hash": null,
+				"imdbId": "tt3121722",
+				"files": [
+					{
+						"path": "PAW.Patrol.S10E01.Pups.Save.the.Wacky.Water.Skiers - Pups.Save.the.Mayor's.Assistant.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E02.Pups.Save.a.High-Flying.Hen - Pups.Save.a.Sloth.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E03.Jungle.Pups.Pups.Find.a.Hidden.Jungle.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E04.Pups.Save.a.Windswept.Polar.Bear.Cub - Pups.Save.a.Drive-in.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E05.Pups.Save.Their.Digi-Tal.Friends - Pups.Save.the.Rainbow.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E06.Jungle.Pups.Pups.Save.the.Big.Big.Animals.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E07.Jungle.Pups.Pups.Save.the.Meerkat - Jungle.Pups.Save.a.Hum-Hippo.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E08.Jungle.Pups.Pups.Save.a.Golden.Sweetie - Jungle.Pups.Pups.Save.the.Giant.Ants.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E09.Pups.Stop.a.Gold.Finding.Machine - Pups.Help.Mayor.Humdinger.Out.of.a.Jam.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E10.Liberty's.Mountain.Rescue - Pups.Save.a.Flying.Farmer.Yumi.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E11.Pups.Stop.the.Falling.Space.Junk - Pups.Stop.the.Giant.Cuckoo.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E12.Pups.Save.a.Hum-nata - Pups.Stop.the.Foggy.Skies.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E13.Mighty.Pups.vs.The.Mayor.of.the.Universe.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E15.Pups.Save.a.Baby.Caribou - Pups.Save.Luke.and.His.Luke-Alike.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E16.Mighty.Pups.vs.The.Big.Chill - Mighty.Pups.vs.The.Mighty.Cheetah.WEB-DLRip.x264.960x(semen.52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E17.Mighty.Pups.Stop.the.Mighty.Queen - Mighty.Pups.Stop.the.Hiccups.WEB-DLRip.x264.960x(semen.52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E18.Pups.Save.a.Disappearing.Flounder - Pups.Save.Little.Grandpa.&.Mr.Alex.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E19.Pups.Save.the.Elephant.Spa - Pups.Save.an.Underwater.Otis.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E20.Pups.vs.The.Hum-Flectors - Pups.Save.a.Capybara.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E21.Pups.&.Cats.Save.HumCatDingerMan - Pups.Save.a.Turbot.Tournament.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					},
+					{
+						"path": "PAW.Patrol.S10E22.Pups.Save.a.Talkative.Mini.Patrol - Pups.Save.the.History.of.Adventure.Bay.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				[
+					"PAW.Patrol.S10E01.Pups.Save.the.Wacky.Water.Skiers - Pups.Save.the.Mayor's.Assistant.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E1-2",
+					null
+				],
+				[
+					"PAW.Patrol.S10E02.Pups.Save.a.High-Flying.Hen - Pups.Save.a.Sloth.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E5-6",
+					null
+				],
+				[
+					"PAW.Patrol.S10E03.Jungle.Pups.Pups.Find.a.Hidden.Jungle.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E24",
+					null
+				],
+				[
+					"PAW.Patrol.S10E04.Pups.Save.a.Windswept.Polar.Bear.Cub - Pups.Save.a.Drive-in.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E30-31",
+					null
+				],
+				[
+					"PAW.Patrol.S10E05.Pups.Save.Their.Digi-Tal.Friends - Pups.Save.the.Rainbow.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E3-4",
+					null
+				],
+				[
+					"PAW.Patrol.S10E06.Jungle.Pups.Pups.Save.the.Big.Big.Animals.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E25",
+					null
+				],
+				[
+					"PAW.Patrol.S10E07.Jungle.Pups.Pups.Save.the.Meerkat - Jungle.Pups.Save.a.Hum-Hippo.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					null,
+					null
+				],
+				[
+					"PAW.Patrol.S10E08.Jungle.Pups.Pups.Save.a.Golden.Sweetie - Jungle.Pups.Pups.Save.the.Giant.Ants.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E28-29",
+					null
+				],
+				[
+					"PAW.Patrol.S10E09.Pups.Stop.a.Gold.Finding.Machine - Pups.Help.Mayor.Humdinger.Out.of.a.Jam.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E10-11",
+					null
+				],
+				[
+					"PAW.Patrol.S10E10.Liberty's.Mountain.Rescue - Pups.Save.a.Flying.Farmer.Yumi.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E12-13",
+					null
+				],
+				[
+					"PAW.Patrol.S10E11.Pups.Stop.the.Falling.Space.Junk - Pups.Stop.the.Giant.Cuckoo.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E16-17",
+					null
+				],
+				[
+					"PAW.Patrol.S10E12.Pups.Save.a.Hum-nata - Pups.Stop.the.Foggy.Skies.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E20-21",
+					null
+				],
+				[
+					"PAW.Patrol.S10E13.Mighty.Pups.vs.The.Mayor.of.the.Universe.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E9",
+					null
+				],
+				[
+					"PAW.Patrol.S10E15.Pups.Save.a.Baby.Caribou - Pups.Save.Luke.and.His.Luke-Alike.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E32-33",
+					null
+				],
+				[
+					"PAW.Patrol.S10E16.Mighty.Pups.vs.The.Big.Chill - Mighty.Pups.vs.The.Mighty.Cheetah.WEB-DLRip.x264.960x(semen.52-TNC).mp4",
+					"S10E14-15",
+					null
+				],
+				[
+					"PAW.Patrol.S10E17.Mighty.Pups.Stop.the.Mighty.Queen - Mighty.Pups.Stop.the.Hiccups.WEB-DLRip.x264.960x(semen.52-TNC).mp4",
+					"S10E18-19",
+					null
+				],
+				[
+					"PAW.Patrol.S10E18.Pups.Save.a.Disappearing.Flounder - Pups.Save.Little.Grandpa.&.Mr.Alex.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E34-35",
+					null
+				],
+				[
+					"PAW.Patrol.S10E19.Pups.Save.the.Elephant.Spa - Pups.Save.an.Underwater.Otis.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E36-37",
+					null
+				],
+				[
+					"PAW.Patrol.S10E20.Pups.vs.The.Hum-Flectors - Pups.Save.a.Capybara.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E42-43",
+					null
+				],
+				[
+					"PAW.Patrol.S10E21.Pups.&.Cats.Save.HumCatDingerMan - Pups.Save.a.Turbot.Tournament.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E38-39",
+					null
+				],
+				[
+					"PAW.Patrol.S10E22.Pups.Save.a.Talkative.Mini.Patrol - Pups.Save.the.History.of.Adventure.Bay.WEB-DLRip.x264.960x(semen_52-TNC).mp4",
+					"S10E46-47",
+					null
+				]
+			]
+		}
+	],
+	"source": "One of production's recorded placement misses as DMM's file list for the release's hash holds it on 2026-12-04 (the release's name, its videos, no hash, its IMDb id, `parts` and `shows`): `PAW.Patrol.S10E06.Jungle.Pups.Pups.Save.the.Big.Big.Animals.WEB-DLRip.x264.960x(semen_52-TNC)` (21 videos); TMDB's find for its IMDb id, the show and the seasons placement read, and the search for its name and the shows found, from TMDB's own API on 2026-12-05, cut to the fields placement reads. `placed` is each file's TMDB season and episodes and its part"
+}

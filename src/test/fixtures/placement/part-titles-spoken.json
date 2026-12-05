@@ -12326,19 +12326,19 @@
 					},
 					{
 						"path": "S00E08 - Biography Channel Documentary.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					},
+					{
+						"path": "S00E10 - Married with Children 2012 Reunion.mkv",
 						"season": 0,
 						"episode": 8,
 						"episodeEnd": null,
 						"how": "tmdb",
 						"tmdbEpisodeId": 289585
-					},
-					{
-						"path": "S00E10 - Married with Children 2012 Reunion.mkv",
-						"season": 0,
-						"episode": 10,
-						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 3863516
 					}
 				]
 			}

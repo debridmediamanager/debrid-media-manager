@@ -20333,7 +20333,7 @@
 						"season": 2,
 						"episode": 6,
 						"episodeEnd": null,
-						"how": "aligned",
+						"how": "tmdb",
 						"tmdbEpisodeId": 283783
 					},
 					{

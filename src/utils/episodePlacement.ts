@@ -966,7 +966,7 @@ async function placeByRules(
 	// - Pt2)` is the second part of S5E19 "Battle of the Sexes"
 	const marked =
 		titledAt && !titledAt[2]
-			? / (?:part|pt) (\d{1,2})$/.exec(titleOf(file, numbers)!.whole)
+			? / (?:part|pt) (\d{1,2})$/.exec(titleOf(file, numbers)?.whole ?? '')
 			: null;
 	const list = marked ? ((await show.episodes(titledAt![0])) ?? []) : [];
 	const whole = list.find((row) => row.episode === titledAt![1]);
@@ -1345,16 +1345,40 @@ function utf8(text: string): string {
 	return text;
 }
 
+const spacedCache = new Map<string, string>();
+const spacedWords = (name: string) => {
+	let found = spacedCache.get(name);
+	if (found === undefined) {
+		if (spacedCache.size >= 100_000) spacedCache.clear();
+		spacedCache.set(name, (found = ` ${words(name).join(' ')} `));
+	}
+	return found;
+};
+
 /**
  * A title as a file names it, the whole and its first segment, each cut where the release's
  * tags begin (`Serenity.1080p.BRRip` is "serenity"); null when what follows the number is
- * tags alone (`S01E05.1080p.WEB.H264-GRP`).
+ * tags alone (`S01E05.1080p.WEB.H264-GRP`). Given the titles of the episodes it may be, a tag's
+ * or a release's word is a title's where one of them holds it beside the word next to it: PAW
+ * Patrol's `Pups.Save.the.Elephant.Spa` is S10E36 "Pups Save the Elephant Spa", not a Spanish
+ * dub's "Pups Save the Elephant", Diners' `S02E05 Real Deal BBQ` S2E6 "Real Deal BBQ".
  */
-export function titleText(raw: string): { whole: string; first: string } | null {
+export function titleText(
+	raw: string,
+	names: string[] = []
+): { whole: string; first: string } | null {
+	// read only once a tag is met, which most titles never reach
+	let spaced: string[] | undefined;
+	const held = (...pair: (string | undefined)[]) =>
+		pair.every(Boolean) &&
+		(spaced ??= names.map(spacedWords)).some((name) => name.includes(` ${pair.join(' ')} `));
 	const cut = (text: string) => {
 		const list = words(text);
-		while (list.length && RELEASE_WORDS.test(list[0])) list.shift();
-		const end = list.findIndex((word) => TAGS.test(word));
+		while (list.length && RELEASE_WORDS.test(list[0]) && !held(list[0], list[1])) list.shift();
+		const end = list.findIndex(
+			(word, n) =>
+				TAGS.test(word) && !(n && held(list[n - 1], word)) && !held(word, list[n + 1])
+		);
 		const title = end < 0 ? list : list.slice(0, end);
 		// and a scene word between the title and the tags: `S10E24.Kenny.the.Cat.REPACK.1080p`
 		// (never `end` or `final`, which end titles: Gumball's "The End")
@@ -1584,9 +1608,10 @@ const SEGMENT_LETTER = /^[a-d](?=[\s._-]|$)/i;
 /** The title a file's name carries after its episode token, its code or its number. */
 export function titleOf(
 	file: string,
-	numbers: FileNumbers
+	numbers: FileNumbers,
+	names?: string[]
 ): { whole: string; first: string } | null {
-	return titleText(titleRest(file, numbers));
+	return titleText(titleRest(file, numbers), names);
 }
 
 /** What follows a file's episode token, its code or its number, where its title is. */
@@ -1644,7 +1669,8 @@ function glued(rest: string, candidates: { name: string }[]): string[] | null {
 	// `Appointment.TVKarens.Virus` is "Appointment TV" and "Karen's Virus"
 	const list =
 		titleText(
-			rest.replace(/(\p{Ll})(\p{Lu})|(\p{Lu})(\p{Lu}\p{Ll})/gu, '$1$3 $2$4')
+			rest.replace(/(\p{Ll})(\p{Lu})|(\p{Lu})(\p{Lu}\p{Ll})/gu, '$1$3 $2$4'),
+			candidates.map((item) => item.name)
 		)?.whole.split(' ') ?? [];
 	// every candidate's title as titled() compares it, to try only the runs of words that name one
 	const keys = new Set(
@@ -1692,14 +1718,15 @@ async function bySegments(
 ): Promise<[number, number, number] | 'apart' | null> {
 	// what a title says in parentheses is no segment of its own: `Идеально (англ. Perfect)`
 	const rest = titleRest(file, numbers).replace(/\([^()]*\)/g, ' ');
-	let whole = titleText(rest)?.whole;
+	const names = candidates.map((item) => item.name);
+	let whole = titleText(rest, names)?.whole;
 	if (!whole) return null;
 	// the segments before the release's tags
 	const cut = (marks: RegExp) => {
 		const list: string[] = [];
 		for (const raw of rest.split(marks)) {
 			if (list.join(' ') === whole) break;
-			const part = titleText(raw)?.whole;
+			const part = titleText(raw, names)?.whole;
 			if (part) list.push(part);
 		}
 		return list;
@@ -1837,10 +1864,14 @@ async function byName(
 	file: string,
 	release = ''
 ): Promise<[number, number, number?, number?] | null> {
-	const title = titleOf(file, numbers);
-	if (!title) return null;
 	const { season, episode } = numbers;
 	const listed = season === null ? null : await show.episodes(season);
+	const title = titleOf(
+		file,
+		numbers,
+		listed?.map((row) => row.name)
+	);
+	if (!title) return null;
 	const at = listed?.find((row) => row.episode === episode);
 	const agreed = Boolean(at && agrees(title, at.name));
 	if (agreed && title.whole === words(at!.name).join(' ')) return [season!, episode];

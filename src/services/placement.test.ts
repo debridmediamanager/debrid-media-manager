@@ -93,6 +93,7 @@ import specialsByTitle from '@/test/fixtures/placement/specials-by-title.json';
 import spellingVariants from '@/test/fixtures/placement/spelling-variants.json';
 import splitShowGenericTitles from '@/test/fixtures/placement/split-show-generic-titles.json';
 import subtitledSpecials from '@/test/fixtures/placement/subtitled-specials.json';
+import tagWordsInTitles from '@/test/fixtures/placement/tag-words-in-titles.json';
 import tagsBeforeTitles from '@/test/fixtures/placement/tags-before-titles.json';
 import titleChecks from '@/test/fixtures/placement/title-checks.json';
 import titleEpisodes from '@/test/fixtures/placement/title-episode-numbers.json';
@@ -1012,6 +1013,28 @@ describe("segment titles naming a run that holds the file's own number (producti
 		expect(of('S04E03.First.Day.of.Med.School')).toBe('S4E2-3');
 		// S4E4 "Night Shift" and S4E5 "Check-Up Chilly"
 		expect(of('S04E04.Night.Shift')).toBe('S4E4-5');
+	});
+});
+
+describe("a title's word that is also a release's tag (production's placement misses, 2026-12-04)", () => {
+	it("reads the word as the title's where an episode of the season holds it beside its neighbour", async () => {
+		const [c] = tagWordsInTitles.cases;
+		const { releases } = await place(
+			[c.request as PlaceRequest],
+			Infinity,
+			recordedSources(tagWordsInTitles.answers)
+		);
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+			f.part ?? null,
+		]);
+		expect(at).toEqual(c.placed);
+		// TMDB's S10E36 "Pups Save the Elephant Spa" and S10E37 "Pups Save an Underwater Otis": unplaced
+		// before, `Spa` read as a Spanish dub's tag and the title cut before it
+		expect(at.find(([path]) => String(path).includes('Elephant.Spa'))![1]).toBe('S10E36-37');
 	});
 });
 

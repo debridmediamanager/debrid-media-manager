@@ -12972,11 +12972,11 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E03.Something.Narwhal.This.Way.Comes.C.H.U.M.S.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"season": 13,
+						"episode": 15,
+						"episodeEnd": 16,
+						"how": "tmdb",
+						"tmdbEpisodeId": 3358400
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E04.SpongeBobs.Road.to.Christmas.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
