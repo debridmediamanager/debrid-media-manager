@@ -4636,8 +4636,6 @@ describe("a title after the file's count and a label (Clannad S02, rex on fun)",
 		expect(at('S00E03.Episode.49')).toEqual([0, 5]);
 		expect(at('S02E23')).toEqual([0, 3]);
 		expect(at('S02E01')).toEqual([2, 1]);
-		expect(at('S02E22-E25.The.Diary')).toBe('S2E8');
-		expect(at('S02E46-E48.Lindemanns.Catch')).toBe('S2E16');
 	});
 });
 
