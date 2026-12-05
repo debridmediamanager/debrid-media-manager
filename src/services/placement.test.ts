@@ -20,6 +20,7 @@ import arcCountParts from '@/test/fixtures/placement/arc-count-parts.json';
 import arcTitles from '@/test/fixtures/placement/arc-numbered-titles.json';
 import articleShows from '@/test/fixtures/placement/article-shows.json';
 import betweenTitled from '@/test/fixtures/placement/between-titled-files.json';
+import bleachSlots from '@/test/fixtures/placement/bleach-series-slots.json';
 import bracketedNumber from '@/test/fixtures/placement/bracketed-number.json';
 import bracketedNxm from '@/test/fixtures/placement/bracketed-nxm.json';
 import bracketed from '@/test/fixtures/placement/bracketed-titles.json';
@@ -991,9 +992,8 @@ describe("a running number between a file's episode and its title (Thomas & Frie
 				? null
 				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
 		]);
-		// `placed` records the release as placed today, not as TMDB titles it: `S06E05 - 114 -
-		// Reunion Ichigo and Rukia`, on S1E41 by the title TMDB gives S1E41, is S1E114 "Reunion,
-		// Ichigo and Rukia and Soul Reapers"
+		// `S06E05 - 114 - Reunion Ichigo and Rukia` is S1E114 "Reunion, Ichigo and Rukia and Soul
+		// Reapers" by its running number, not S1E41, which TMDB titles as the file's title alone
 		expect(at).toEqual(runningBeforeNumbered.placed);
 		const of = (part: string) => at.find(([path]) => path!.includes(part))![1];
 		// `S11E02 - 207 - 12th Divisions New Captain` read as S1E207-217 and `S16E01 - 343 - 3rd Year
@@ -1277,6 +1277,108 @@ describe("a special TVDB's DVD order numbers in two parts (Star Wars Rebels S01,
 		expect(at('Star.Wars.Rebels.S01E02.1080p')).toEqual(['S0E5', 2]);
 		expect(at('Star.Wars.Rebels.S01E03.1080p')).toEqual(['S1E1', null]);
 		expect(at('Star.Wars.Rebels.S01E15.1080p')).toEqual(['S1E13', null]);
+	});
+});
+
+describe("a show's files numbered in another of its series, or another numbering", () => {
+	// rex on fun (2026-12-05): 50 Bleach files sat in the wrong series, Thousand-Year Blood War
+	// (TMDB's season 2, TVDB's 17) among the 2004 run's episodes and the reverse (see the fixtures README)
+	const ask = async (name: string) => {
+		const c = bleachSlots.cases.find((c) => c.request.name.startsWith(name))!;
+		const { releases } = await place(
+			[c.request as PlaceRequest],
+			Infinity,
+			{
+				...recordedSources(bleachSlots.answers),
+				// content-identifier could not be asked when these were recorded
+				identifier: async () => null,
+				anime: async () =>
+					buildAnimeIndex(
+						{
+							byAnidb: new Map(
+								bleachSlots.answers.anime.entries.map((e) => [e.anidbId, e])
+							),
+						} as never,
+						bleachSlots.answers.anime.titles
+					),
+			},
+			async (unknown) => unknown.map(() => null)
+		);
+		expect(releases[0]).toEqual(c.expect);
+		return { before: c.before, files: releases[0].files };
+	};
+	const at = (files: { season: number | null; episode: number | null }[]) =>
+		files.map((f) => [f.season, f.episode]);
+
+	it("keeps a pack named for TVDB's season on the season TMDB numbers its files in", async () => {
+		// `Season 17`'s `Bleach (2004) - s02e01 - [Almighty BD]`: TMDB's S2E1, not TVDB's S2E1 (TMDB's S1E21)
+		const { before, files } = await ask('Season 17');
+		const episodes = files.filter((f) => f.path.includes('[Almighty BD]'));
+		expect(before.slice(0, 21)).toEqual(Array.from({ length: 21 }, (_, n) => [1, n + 21]));
+		expect(at(episodes)).toEqual(Array.from({ length: 26 }, (_, n) => [2, n + 1]));
+	});
+
+	it("counts a file titled the show's name and its own number through the show", async () => {
+		// Hulu's `BLEACH.S02E22.Sub.Bleach.22` and `S02E23.Dub.Bleach.23`: TVDB's season 2, the 22nd and 23rd
+		expect(at((await ask('BLEACH.S02E22.Sub')).files)).toEqual([[1, 22]]);
+		expect(at((await ask('BLEACH.S02E23.Dub')).files)).toEqual([[1, 23]]);
+	});
+
+	it("numbers a scene name that titles one of the show's series in that series", async () => {
+		expect(at((await ask('Bleach.Thousand.Year.Blood.War.S01E43')).files)).toEqual([[2, 43]]);
+		expect(at((await ask('Bleach - Thousand-Year Blood War - S01E01')).files)).toEqual([
+			[2, 1],
+		]);
+		// a group hyphened before the show's name
+		expect(at((await ask('Feibanyama-Bleach Thousand Year Blood War S01E44')).files)).toEqual([
+			[2, 44],
+		]);
+	});
+
+	it("reads a one-letter title at the file's number in the other season titled so", async () => {
+		// TMDB's S2E27 is "A"; S1E27 is "Release the Death Blow!"
+		expect(at((await ask('BLEACH.S01E27.A.')).files)).toEqual([[2, 27]]);
+		expect(at((await ask('BLEACH.S01E41.GOD.OF.THUNDER')).files)).toEqual([[2, 41]]);
+	});
+
+	it('keeps a file on the running number its code agrees with, whatever its title names', async () => {
+		// `S06E05 - 114 - Reunion Ichigo and Rukia`: S1E114 "Reunion, Ichigo and Rukia and Soul
+		// Reapers", not S1E41 "Reunion, Ichigo and Rukia"
+		const { before, files } = await ask('Bleach (2004)');
+		const n = files.findIndex((f) => f.path.includes(' - 114 - '));
+		expect(before[n]).toEqual([1, 41]);
+		expect(at([files[n]])).toEqual([[1, 114]]);
+		// nor is a number its title begins with a range's end, once the running number is read: `S11E02 -
+		// 207 - 12th Divisions…` was S1E207-217 and kept `- 208 -` off its episode, `S16E01 - 343 - 3rd
+		// Year…` S1E343-345 and kept `- 344 -` and `- 345 -` off theirs
+		const fixed = [207, 208, 343, 344, 345].map((count) =>
+			files.findIndex((f) => f.path.includes(` - ${count} - `))
+		);
+		expect(fixed.map((m) => [files[m].season, files[m].episode, files[m].episodeEnd])).toEqual([
+			[1, 207, null],
+			[1, 208, null],
+			[1, 343, null],
+			[1, 344, null],
+			[1, 345, null],
+		]);
+		// and no other file of the pack moves
+		const others = (_: unknown, m: number) => m !== n && !fixed.includes(m);
+		expect(at(files).filter(others)).toEqual(before.filter(others));
+	});
+
+	it('still places a file by a title that names another episode outright, running number or not', async () => {
+		// Firefly's DVD-ordered `S01E01.Serenity` is TMDB's S1E11; a `- 001 -` before the title changes nothing
+		const { releases } = await place(
+			[
+				{
+					...(firefly.request as PlaceRequest),
+					files: [{ path: 'Firefly - S01E01 - 001 - Serenity.mkv', folder: '' }],
+				},
+			],
+			Infinity,
+			recordedSources(firefly.answers)
+		);
+		expect(at(releases[0].files)).toEqual([[1, 11]]);
 	});
 });
 

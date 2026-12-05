@@ -878,6 +878,38 @@ function namesASubtitle(release: string, show: PlacementShow): boolean {
 	});
 }
 
+const SEASON_EPISODE = /s\d{1,2}[\s._-]*e\d{1,3}/i;
+/** Whether a file is titled the show's name and then its own episode number (`S02E22.Sub.Bleach.22`). */
+function countsTheShow(file: string, show: PlacementShow, episode: number): boolean {
+	const code = SEASON_EPISODE.exec(file);
+	if (!code) return false;
+	const rest = words(file.slice(code.index + code[0].length));
+	if (rest[0] === 'sub' || rest[0] === 'dub') rest.shift();
+	return show.names.some((name) => {
+		const named = words(name);
+		const count = rest[named.length] ?? '';
+		return (
+			named.length > 0 &&
+			named.every((word, n) => rest[n] === word) &&
+			/^\d+$/.test(count) &&
+			Number(count) === episode
+		);
+	});
+}
+
+/** A name without the group hyphened before the show's own: `Feibanyama-Bleach_Thousand_Year_Blood_War_S01E44` is Bleach's. */
+function ungrouped(name: string, show: PlacementShow): string {
+	const rest = /^[^\s._\-[(]+-(?=\S)/.exec(name) ? name.slice(name.indexOf('-') + 1) : null;
+	if (!rest) return name;
+	const title = normalizeTitle(parseName(rest).title);
+	return show.names.some((n) => {
+		const named = normalizeTitle(n);
+		return named !== '' && (title === named || title.startsWith(`${named} `));
+	})
+		? rest
+		: name;
+}
+
 /**
  * Where a show's file goes on TMDB, by the first rule that lands on an episode TMDB lists,
  * or null. `anime` is null when the index could not be loaded; `imdb` when the show has no
@@ -937,6 +969,11 @@ async function placeCounted(
 	// a number TMDB titles the episode with is its title, not a running count: Earth's Mightiest
 	// Heroes' `S01 E15 - 459` is TMDB's S1E15 "459", Family Guy's `S07E12 - 420` its S7E12 "420"
 	if (!found || numbers.running === undefined || found.season < 1 || found.titled) return found;
+	return (await countOf(show, found)) === numbers.running ? found : null;
+}
+
+/** An episode's place in the show's run, counted through TMDB's numbered seasons. */
+async function countOf(show: PlacementShow, found: Placement): Promise<number> {
 	const before = show.seasons
 		.filter((row) => row.season > 0 && row.season < found.season)
 		.reduce((sum, row) => sum + row.episodes, 0);
@@ -944,7 +981,7 @@ async function placeCounted(
 	const nth = listed
 		? listed.findIndex((row) => row.episode === found.episode) + 1
 		: found.episode;
-	return before + nth === numbers.running ? found : null;
+	return before + nth;
 }
 
 async function placeByRules(
@@ -992,6 +1029,26 @@ async function placeByRules(
 		titledAt?.[3] ?? (marked && Number(marked[1]) <= held ? Number(marked[1]) : undefined);
 	if (part && part > 1 && !show.parts) return null;
 	const named = titledAt && (await placed([titledAt[0], titledAt[1]], 'tmdb'));
+	// the show's running number between the code and the title, where the file's numbers land on
+	// that very count and on an episode whose title the file's begins: `S06E05 - 114 - Reunion Ichigo
+	// and Rukia` is Bleach's 114th, "Reunion, Ichigo and Rukia and Soul Reapers", not S1E41 "Reunion,
+	// Ichigo and Rukia". A title that names another episode outright still outranks the numbers
+	const between = named ? Number(/\d{3}/.exec(TITLED_RUNNING.exec(file)?.[0] ?? '')?.[0]) : 0;
+	if (named && between > 0 && (await countOf(show, named)) !== between) {
+		const numbered = await placeByRules(show, anime, release, path, numbers, imdb, false);
+		const there =
+			numbered &&
+			(await show.episodes(numbered.season))?.find((row) => row.episode === numbered.episode);
+		const begun = titleOf(file, numbers)?.whole;
+		if (
+			numbered &&
+			there &&
+			begun &&
+			words(there.name).join(' ').startsWith(`${begun} `) &&
+			(await countOf(show, numbered)) === between
+		)
+			return numbered;
+	}
 	if (named)
 		return {
 			...named,
@@ -999,6 +1056,19 @@ async function placeByRules(
 			...(part && show.parts ? { part } : {}),
 			titled: true,
 		};
+
+	// the show's name and the episode's own number where a title would be: the show's running
+	// number under another numbering's season. Hulu's `BLEACH.S02E22.Sub.Bleach.22` is Bleach's
+	// 22nd episode, TVDB's season 2, and not TMDB's S2E22
+	if (
+		season !== null &&
+		season > 1 &&
+		numbers.end === null &&
+		countsTheShow(file, show, episode)
+	) {
+		const found = await absolute(show, null, episode, Boolean(mapped), placed);
+		if (found) return found;
+	}
 
 	// a dub's own seasons are TMDB's only through its Dub Order: Medabots' English dub season 3
 	// is TMDB's season 2 (Damashii), its season 2 episodes TMDB files out of order in season 1
@@ -1025,8 +1095,14 @@ async function placeByRules(
 	let scene = true;
 	// whether the number may be counted through the show's seasons (`absolute`)
 	let counted = true;
-	if (mapped && (fansubShaped(release) || fansubShaped(file))) {
-		const hit = lookupAnime(mapped, release, file);
+	// or a scene name that titles the show and then one of its series, which the index knows as
+	// a cour: `Bleach.Thousand.Year.Blood.War.S01E43` is that series' 43rd, TMDB's S2E43
+	const [ownRelease, ownFile] = [ungrouped(release, show), ungrouped(file, show)];
+	if (
+		mapped &&
+		(fansubShaped(release) || fansubShaped(file) || namesASubtitle(ownRelease, show))
+	) {
+		const hit = lookupAnime(mapped, ownRelease, ownFile);
 		// A fansub cour whose numbers TMDB does not list is not counted through the show when
 		// its title found a special or a later cour: `[Holomux] Gintama° Love Potion Arc 01` is
 		// an OVA the dataset files as a special TMDB no longer lists, not Gintama's first episode.
@@ -1056,6 +1132,18 @@ async function placeByRules(
 			const found = await placed(animeNumbers(hit.target, season, episode), 'anime');
 			if (found) return found;
 		}
+	}
+	// a pack named for TVDB's season whose files number the season TMDB keeps it as: `Season 17`'s
+	// `Bleach (2004) - s02e01` is TMDB's S2E1, which is TVDB's S17E1, and not TVDB's S2E1
+	if (mapped && season !== null && season > 0 && !numbers.borrowed) {
+		const pack = releaseSeason(release);
+		const there =
+			pack !== null && pack !== season
+				? tvdbToTmdb(mapped, show.tmdbId, pack, episode)
+				: null;
+		const found =
+			there?.[0] === season && there[1] === episode && (await placed(there, 'tmdb'));
+		if (found) return found;
 	}
 	if (mapped && scene && season !== null && season > 0) {
 		const tvdb =
@@ -2061,6 +2149,14 @@ async function byName(
 	// is the first part of S1E7 "Top 6 Compete", not S3E14 "Top 6 Compete, Pt. 1"
 	const ownPart = partOf(listed ?? []);
 	if (ownPart) return [season!, ownPart.episode, undefined, Number(parted![2])];
+	// a title too short to search the show by, at the file's own number in the one other season
+	// that titles it so: VARYG's `BLEACH.S01E27.A` is TMDB's S2E27 "A", not S1E27
+	if (title.whole.replace(/ /g, '').length < 3 && numbers.end === null) {
+		const short = others
+			.flat()
+			.filter((row) => row.episode === episode && words(row.name).join(' ') === title.whole);
+		if (short.length === 1) return [short[0].season, short[0].episode];
+	}
 	const anywhere = titled(title, others.flat());
 	if (anywhere) return [anywhere.season, anywhere.episode];
 	// or the run in another season, named by two of its segments at least: Mickey Mouse Works'
