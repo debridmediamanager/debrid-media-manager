@@ -248,5 +248,9 @@ export const RATE_LIMIT_CONFIGS = {
 	// 97, and two scripts 121-133. 90 leaves zurg's pace alone and caps those; a refused zurg
 	// ends its pass and carries on in the next.
 	titleSearch: { name: 'titleSearch', rateLimit: 90, windowSeconds: 60 },
+	// The support bot's per-reporter Usenet lookup (/api/support/usenet), one call per
+	// thread it answers; 120 in 15 minutes is far above that and stops a leaked key
+	// from walking every Discord id.
+	supportLookup: { name: 'supportLookup', rateLimit: 120, windowSeconds: 900 },
 	default: { name: 'default', rateLimit: 5, windowSeconds: 1 }, // 5 requests per second for other endpoints
 } as const;

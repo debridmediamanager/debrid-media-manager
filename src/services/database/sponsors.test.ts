@@ -59,6 +59,23 @@ describe('SponsorsService', () => {
 		});
 	});
 
+	describe('getByDiscordUserId', () => {
+		// The support bot's lookup of a thread's opener: a Discord snowflake only.
+		it('rejects anything but a Discord id without querying', async () => {
+			expect(await service.getByDiscordUserId('12; DROP')).toBeNull();
+			expect(prismaMock.sponsors.findUnique).not.toHaveBeenCalled();
+		});
+
+		it('looks the sponsor up by the Discord account gatekeeper linked', async () => {
+			(prismaMock.sponsors.findUnique as Mock).mockResolvedValue(LAPSED);
+			const found = await service.getByDiscordUserId('136543011268984833');
+			expect(prismaMock.sponsors.findUnique).toHaveBeenCalledWith(
+				expect.objectContaining({ where: { discordUserId: '136543011268984833' } })
+			);
+			expect(found).toMatchObject({ shortId: 'ZP1M', isSponsor: false });
+		});
+	});
+
 	describe('getByDmmApiKey', () => {
 		// The column holds a 64-char sha256 digest, so anything else cannot match
 		// and must not reach the index.

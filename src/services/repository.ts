@@ -1821,6 +1821,10 @@ export class Repository {
 		return this.sponsorsService.getByShortId(shortId);
 	}
 
+	public getSponsorByDiscordUserId(discordUserId: string) {
+		return this.sponsorsService.getByDiscordUserId(discordUserId);
+	}
+
 	public rexDirectGetOrAssignHash(machineIdentifier: string, owner: RexDirectOwner) {
 		return this.rexDirectService.getOrAssignHash(machineIdentifier, owner);
 	}

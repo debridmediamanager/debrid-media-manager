@@ -149,6 +149,21 @@ export class SponsorsService extends DatabaseClient {
 	}
 
 	/**
+	 * The sponsorship gatekeeper linked to a Discord account, for the support bot's
+	 * lookup of the person who opened a support thread.
+	 */
+	public async getByDiscordUserId(discordUserId: string): Promise<SponsorLookup | null> {
+		if (!/^\d{17,20}$/.test(discordUserId)) return null;
+
+		const sponsor = await this.prisma.sponsors.findUnique({
+			where: { discordUserId },
+			select: SELECT,
+		});
+
+		return sponsor ? this.withEarned(sponsor) : null;
+	}
+
+	/**
 	 * The Sponsorship ID that let a cast profile store an "other streams" limit
 	 * above the standard one. Unlike `Sponsors`, `CastSponsorGrant` is dmm's own.
 	 */
