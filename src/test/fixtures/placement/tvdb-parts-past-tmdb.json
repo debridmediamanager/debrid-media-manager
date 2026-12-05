@@ -1,0 +1,3393 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0144065": null,
+			"tt36064406": null
+		},
+		"find": {
+			"tt0144065": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 3026,
+						"name": "Richie Rich",
+						"first_air_date": "1980-11-08"
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt36064406": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 298505,
+						"name": "Coven Academy",
+						"first_air_date": "2026-10-01"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"3026": {
+				"id": 3026,
+				"name": "Richie Rich",
+				"original_name": "Richie Rich",
+				"first_air_date": "1980-11-08",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 16
+					},
+					{
+						"id": 10751
+					}
+				],
+				"keywords": {
+					"results": []
+				},
+				"external_ids": {
+					"imdb_id": "tt0144065",
+					"tvdb_id": 75609
+				},
+				"networks": [
+					{
+						"id": 2,
+						"name": "ABC"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "Ρίτσι Ριτς"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Riquinho"
+							}
+						},
+						{
+							"data": {
+								"name": "Riquinho"
+							}
+						},
+						{
+							"data": {
+								"name": "Las aventuras de Ricky Ricón"
+							}
+						},
+						{
+							"data": {
+								"name": "Richie Milioner"
+							}
+						},
+						{
+							"data": {
+								"name": "Las aventuras de Ricky Ricón, el pobre niño rico"
+							}
+						},
+						{
+							"data": {
+								"name": "Το πλουσιόπαιδο"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 1,
+						"air_date": null,
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "1980-11-08",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 8,
+						"air_date": "1981-09-19",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 15,
+						"air_date": null,
+						"name": "Season 3"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 5,
+						"air_date": null,
+						"name": "Season 4"
+					}
+				]
+			},
+			"62626": {
+				"id": 62626,
+				"name": "Richie Rich",
+				"original_name": "Richie Rich",
+				"first_air_date": "2015-02-20",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 10751
+					},
+					{
+						"id": 35
+					},
+					{
+						"id": 10762
+					},
+					{
+						"id": 18
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "money"
+						},
+						{
+							"name": "wealthy"
+						},
+						{
+							"name": "trillionaire"
+						},
+						{
+							"name": "rich child"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt4160920",
+					"tvdb_id": 292506
+				},
+				"networks": [
+					{
+						"id": 213,
+						"name": "Netflix"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "小富翁里奇"
+						},
+						{
+							"title": "Το Πλουσιόπαιδο"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Riquinho"
+							}
+						},
+						{
+							"data": {
+								"name": "Το Πλουσιόπαιδο"
+							}
+						},
+						{
+							"data": {
+								"name": "ריצ׳י ריץ׳"
+							}
+						},
+						{
+							"data": {
+								"name": "Riquinho"
+							}
+						},
+						{
+							"data": {
+								"name": "리치 리치"
+							}
+						},
+						{
+							"data": {
+								"name": "Richie Rich"
+							}
+						},
+						{
+							"data": {
+								"name": "リッチー・リッチ"
+							}
+						},
+						{
+							"data": {
+								"name": "ริชชี ริช"
+							}
+						},
+						{
+							"data": {
+								"name": "Chú bé tỷ phú"
+							}
+						},
+						{
+							"data": {
+								"name": "Riku Rikas"
+							}
+						},
+						{
+							"data": {
+								"name": "小富豪瑞奇"
+							}
+						},
+						{
+							"data": {
+								"name": "小富豪瑞奇"
+							}
+						},
+						{
+							"data": {
+								"name": "Ricky Ricón"
+							}
+						},
+						{
+							"data": {
+								"name": "ريتشي ريتش"
+							}
+						},
+						{
+							"data": {
+								"name": "ريتشي ريتش"
+							}
+						},
+						{
+							"data": {
+								"name": "小富翁里奇"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 10,
+						"air_date": "2015-02-20",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 11,
+						"air_date": "2015-05-22",
+						"name": "Season 2"
+					}
+				]
+			},
+			"4460": {
+				"id": 4460,
+				"name": "Richie Rich",
+				"original_name": "Richie Rich",
+				"first_air_date": "1996-09-14",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 16
+					}
+				],
+				"keywords": {
+					"results": []
+				},
+				"external_ids": {
+					"imdb_id": "tt0360307",
+					"tvdb_id": 300086
+				},
+				"networks": [],
+				"alternative_titles": {
+					"results": []
+				},
+				"translations": {
+					"translations": []
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "1996-09-14",
+						"name": "Season 1"
+					}
+				]
+			},
+			"1071": {
+				"id": 1071,
+				"name": "The Richie Rich/Scooby-Doo Show and Scrappy Too!",
+				"original_name": "The Richie Rich/Scooby-Doo Show and Scrappy Too!",
+				"first_air_date": "1980-11-08",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 16
+					},
+					{
+						"id": 10751
+					},
+					{
+						"id": 10762
+					},
+					{
+						"id": 9648
+					},
+					{
+						"id": 35
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "surrealism"
+						},
+						{
+							"name": "criminal investigation"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt0080266",
+					"tvdb_id": 276365
+				},
+				"networks": [
+					{
+						"id": 2,
+						"name": "ABC"
+					}
+				],
+				"alternative_titles": {
+					"results": []
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Шоу Скуби-ду и Ричи Рича"
+							}
+						},
+						{
+							"data": {
+								"name": "Le allegre avventure di Scooby-Doo e i suoi amici"
+							}
+						},
+						{
+							"data": {
+								"name": "המופע של ריצ'י ריץ' וסקובי-דו"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "1980-11-08",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 8,
+						"air_date": "1981-09-19",
+						"name": "Season 2"
+					}
+				]
+			},
+			"11073": {
+				"id": 11073,
+				"name": "The Pac-Man/Little Rascals/Richie Rich Show",
+				"original_name": "The Pac-Man/Little Rascals/Richie Rich Show",
+				"first_air_date": "1982-09-25",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 16
+					},
+					{
+						"id": 10751
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "cartoon"
+						},
+						{
+							"name": "based on video game"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": null,
+					"tvdb_id": null
+				},
+				"networks": [
+					{
+						"id": 2,
+						"name": "ABC"
+					}
+				],
+				"alternative_titles": {
+					"results": []
+				},
+				"translations": {
+					"translations": []
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 33,
+						"air_date": "1982-09-25",
+						"name": "Season 1"
+					}
+				]
+			},
+			"23757": {
+				"id": 23757,
+				"name": "Richie Brockelman, Private Eye",
+				"original_name": "Richie Brockelman, Private Eye",
+				"first_air_date": "1978-03-17",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 18
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "private investigator"
+						},
+						{
+							"name": "los angeles, california"
+						},
+						{
+							"name": "detective agency"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt0077070",
+					"tvdb_id": 71736
+				},
+				"networks": [
+					{
+						"id": 6,
+						"name": "NBC"
+					}
+				],
+				"alternative_titles": {
+					"results": []
+				},
+				"translations": {
+					"translations": []
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 6,
+						"air_date": "1978-03-17",
+						"name": "Season 1"
+					}
+				]
+			},
+			"82457": {
+				"id": 82457,
+				"name": "Richie's Musicalwelt",
+				"original_name": "Richie's Musicalwelt",
+				"first_air_date": "2017-11-20",
+				"original_language": "en",
+				"origin_country": [],
+				"genres": [],
+				"keywords": {
+					"results": [
+						{
+							"name": "musical"
+						},
+						{
+							"name": "backstage"
+						},
+						{
+							"name": "behind the scenes"
+						},
+						{
+							"name": "broadway"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": null,
+					"tvdb_id": null
+				},
+				"networks": [],
+				"alternative_titles": {
+					"results": []
+				},
+				"translations": {
+					"translations": []
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 6,
+						"air_date": "2017-11-20",
+						"name": "Season 1"
+					}
+				]
+			},
+			"330567": {
+				"id": 330567,
+				"name": "Tio Richie El pastelero",
+				"original_name": "Tio Richie El pastelero",
+				"first_air_date": "2023-09-21",
+				"original_language": "es",
+				"origin_country": ["VE"],
+				"genres": [],
+				"keywords": {
+					"results": [
+						{
+							"name": "venezuela"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": null,
+					"tvdb_id": null
+				},
+				"networks": [],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "Tio Richie"
+						},
+						{
+							"title": "Richie Tortas"
+						}
+					]
+				},
+				"translations": {
+					"translations": []
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 3,
+						"air_date": "2023-12-29",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 10,
+						"air_date": "2023-09-21",
+						"name": "Season 1"
+					}
+				]
+			},
+			"94875": {
+				"id": 94875,
+				"name": "Caravanning with Shane Richie",
+				"original_name": "Caravanning with Shane Richie",
+				"first_air_date": "2019-10-18",
+				"original_language": "en",
+				"origin_country": [],
+				"genres": [
+					{
+						"id": 99
+					}
+				],
+				"keywords": {
+					"results": []
+				},
+				"external_ids": {
+					"imdb_id": null,
+					"tvdb_id": null
+				},
+				"networks": [
+					{
+						"id": 99,
+						"name": "5"
+					}
+				],
+				"alternative_titles": {
+					"results": []
+				},
+				"translations": {
+					"translations": []
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 2,
+						"air_date": "2019-10-18",
+						"name": "Season 1"
+					}
+				]
+			},
+			"298505": {
+				"id": 298505,
+				"name": "Coven Academy",
+				"original_name": "Coven Academy",
+				"first_air_date": "2026-10-01",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 9648
+					},
+					{
+						"id": 18
+					},
+					{
+						"id": 10765
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "witch"
+						},
+						{
+							"name": "new orleans, louisiana"
+						},
+						{
+							"name": "supernatural"
+						},
+						{
+							"name": "dramedy"
+						},
+						{
+							"name": "teenager"
+						},
+						{
+							"name": "suspenseful"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt36064406",
+					"tvdb_id": 461356
+				},
+				"networks": [
+					{
+						"id": 1267,
+						"name": "Freeform"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "女巫团学院"
+						},
+						{
+							"title": "آکادمی جادوگران"
+						},
+						{
+							"title": "آکادمی کاون"
+						},
+						{
+							"title": "Gölge Akademisi"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Coven Academy: El hechizo de las brujas"
+							}
+						},
+						{
+							"data": {
+								"name": "אקדמיית המכשפות"
+							}
+						},
+						{
+							"data": {
+								"name": "Akademija magije"
+							}
+						},
+						{
+							"data": {
+								"name": "Sorcières Academy"
+							}
+						},
+						{
+							"data": {
+								"name": "Coven Academy: O Feitiço Das Bruxas"
+							}
+						},
+						{
+							"data": {
+								"name": "Coven Academy: l’Accademia delle Streghe"
+							}
+						},
+						{
+							"data": {
+								"name": "Coven Academy: El Secreto de las Brujas"
+							}
+						},
+						{
+							"data": {
+								"name": "أكاديمية كوفن"
+							}
+						},
+						{
+							"data": {
+								"name": "Академия ведьм"
+							}
+						},
+						{
+							"data": {
+								"name": "乌鸦学园"
+							}
+						},
+						{
+							"data": {
+								"name": "Академия на вещиците"
+							}
+						},
+						{
+							"data": {
+								"name": "Gölge Akademisi"
+							}
+						},
+						{
+							"data": {
+								"name": "烏鴉學園"
+							}
+						},
+						{
+							"data": {
+								"name": "マジ魔女魔術!? カヴェン・アカデミー"
+							}
+						},
+						{
+							"data": {
+								"name": "Akademia magii"
+							}
+						},
+						{
+							"data": {
+								"name": "Coven Academy"
+							}
+						},
+						{
+							"data": {
+								"name": "코븐 아카데미"
+							}
+						},
+						{
+							"data": {
+								"name": "烏鴉學園"
+							}
+						},
+						{
+							"data": {
+								"name": "آکادمی جادوگران"
+							}
+						},
+						{
+							"data": {
+								"name": "Boszorkánysuli"
+							}
+						},
+						{
+							"data": {
+								"name": "Academia de vrăjitori"
+							}
+						},
+						{
+							"data": {
+								"name": "Raganų akademija"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 10,
+						"air_date": "2026-10-01",
+						"name": "Season 1"
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"75609": {
+				"data": {
+					"episodes": [
+						{
+							"id": 6516721,
+							"name": "Piggy Bank Prank [Riches]",
+							"aired": "1980-11-08",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 7
+						},
+						{
+							"id": 8975680,
+							"name": "Reggie's Pet Monkey [Gems]",
+							"aired": "1980-11-08",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516722,
+							"name": "Muscle Beach [Treasure Chest]",
+							"aired": "1980-11-08",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 4
+						},
+						{
+							"id": 8975681,
+							"name": "Dollar's Itch [Gems]",
+							"aired": "1980-11-08",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 173810,
+							"name": "The Robotnappers [Zillion Dollar Adventures]",
+							"aired": "1980-11-08",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 173811,
+							"name": "The Rare Scare [Riches]",
+							"aired": "1980-11-15",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 7
+						},
+						{
+							"id": 8975682,
+							"name": "Richie's Tan [Gems]",
+							"aired": "1980-11-15",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516723,
+							"name": "Kitty Sitter [Treasure Chest]",
+							"aired": "1980-11-15",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 4
+						},
+						{
+							"id": 8975683,
+							"name": "Richie and the Baseball Diamonds [Gems]",
+							"aired": "1980-11-15",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516724,
+							"name": "One of Our Aircraft Carriers is Missing [Zillion Dollar Adventures]",
+							"aired": "1980-11-15",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 6516726,
+							"name": "Spring Cleaning [Riches]",
+							"aired": "1980-11-22",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 7
+						},
+						{
+							"id": 8975684,
+							"name": "Richie's Stuffed Pillows [Gems]",
+							"aired": "1980-11-22",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 173812,
+							"name": "Silence is Golden [Treasure Chest]",
+							"aired": "1980-11-22",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 4
+						},
+						{
+							"id": 8975685,
+							"name": "Richie and the Wishing Well [Gems]",
+							"aired": "1980-11-22",
+							"number": 14,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516725,
+							"name": "The Shocking Lady Strikes Again [Zillion Dollar Adventures]",
+							"aired": "1980-11-22",
+							"number": 15,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 6516728,
+							"name": "The Blur [Riches]",
+							"aired": "1980-11-29",
+							"number": 16,
+							"seasonNumber": 1,
+							"runtime": 7
+						},
+						{
+							"id": 8975686,
+							"name": "Professor Keenbean's Super Computer [Gems]",
+							"aired": "1980-11-29",
+							"number": 17,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516727,
+							"name": "Cur Wash [Treasure Chest]",
+							"aired": "1980-11-29",
+							"number": 18,
+							"seasonNumber": 1,
+							"runtime": 4
+						},
+						{
+							"id": 8975687,
+							"name": "Robot Bank Teller [Gems]",
+							"aired": "1980-11-29",
+							"number": 19,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 173813,
+							"name": "The Kangaroo Hop [Zillion Dollar Adventures]",
+							"aired": "1980-11-29",
+							"number": 20,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 173814,
+							"name": "Irona Versus Demona [Riches]",
+							"aired": "1980-12-06",
+							"number": 21,
+							"seasonNumber": 1,
+							"runtime": 7
+						},
+						{
+							"id": 8975688,
+							"name": "Richie and the Department Store Santa [Gems]",
+							"aired": "1980-12-06",
+							"number": 22,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516729,
+							"name": "Chef's Surprise [Treasure Chest]",
+							"aired": "1980-12-06",
+							"number": 23,
+							"seasonNumber": 1,
+							"runtime": 4
+						},
+						{
+							"id": 8975689,
+							"name": "Richie's Art Gallery [Gems]",
+							"aired": "1980-12-06",
+							"number": 24,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516730,
+							"name": "The Snow Bounders [Zillion Dollar Adventures]",
+							"aired": "1980-12-06",
+							"number": 25,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 173815,
+							"name": "The Abominable Snow Plan [Riches]",
+							"aired": "1980-12-13",
+							"number": 26,
+							"seasonNumber": 1,
+							"runtime": 7
+						},
+						{
+							"id": 8975690,
+							"name": "Richie's Camping Trip [Gems]",
+							"aired": "1980-12-13",
+							"number": 27,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516731,
+							"name": "Miss Robot America [Treasure Chest]",
+							"aired": "1980-12-13",
+							"number": 28,
+							"seasonNumber": 1,
+							"runtime": 4
+						},
+						{
+							"id": 8975691,
+							"name": "Richie Feeds his Goldfish [Gems]",
+							"aired": "1980-12-13",
+							"number": 29,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516732,
+							"name": "Constructo [Zillion Dollar Adventures]",
+							"aired": "1980-12-13",
+							"number": 30,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 6516734,
+							"name": "Counterfeit Dollar [Riches]",
+							"aired": "1980-12-20",
+							"number": 31,
+							"seasonNumber": 1,
+							"runtime": 7
+						},
+						{
+							"id": 8975692,
+							"name": "Gloria's Birthday [Gems]",
+							"aired": "1980-12-20",
+							"number": 32,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 173816,
+							"name": "The Greatest Invention in the World [Treasure Chest]",
+							"aired": "1980-12-20",
+							"number": 33,
+							"seasonNumber": 1,
+							"runtime": 4
+						},
+						{
+							"id": 8975693,
+							"name": "Winslow's Visit [Gems]",
+							"aired": "1980-12-20",
+							"number": 34,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516733,
+							"name": "Who's Afraid of the Big Bad Bug? [Zillion Dollar Adventures]",
+							"aired": "1980-12-20",
+							"number": 35,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 6516735,
+							"name": "Poor Little Richbillies [Riches]",
+							"aired": "1980-12-27",
+							"number": 36,
+							"seasonNumber": 1,
+							"runtime": 7
+						},
+						{
+							"id": 8975694,
+							"name": "Richie's Birdhouse [Gems]",
+							"aired": "1980-12-27",
+							"number": 37,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516736,
+							"name": "Chowhound [Treasure Chest]",
+							"aired": "1980-12-27",
+							"number": 38,
+							"seasonNumber": 1,
+							"runtime": 4
+						},
+						{
+							"id": 8975695,
+							"name": "Lunch Bag [Gems]",
+							"aired": "1980-12-27",
+							"number": 39,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 173817,
+							"name": "Mystery Mountain [Zillion Dollar Adventures]",
+							"aired": "1980-12-27",
+							"number": 40,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 173818,
+							"name": "Wiped Out! [Riches]",
+							"aired": "1981-01-03",
+							"number": 41,
+							"seasonNumber": 1,
+							"runtime": 7
+						},
+						{
+							"id": 8975696,
+							"name": "Richie's Telephone [Gems]",
+							"aired": "1981-01-03",
+							"number": 42,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516737,
+							"name": "Welcome, Uncle Cautious [Treasure Chest]",
+							"aired": "1981-01-03",
+							"number": 43,
+							"seasonNumber": 1,
+							"runtime": 4
+						},
+						{
+							"id": 8975697,
+							"name": "Richie's Artificial Planet [Gems]",
+							"aired": "1981-01-03",
+							"number": 44,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516738,
+							"name": "Disaster Master [Zillion Dollar Adventures]",
+							"aired": "1981-01-03",
+							"number": 45,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 6516740,
+							"name": "The Most Unforgettable Butler [Riches]",
+							"aired": "1981-01-10",
+							"number": 46,
+							"seasonNumber": 1,
+							"runtime": 7
+						},
+						{
+							"id": 8975698,
+							"name": "Richie on a Game Show [Gems]",
+							"aired": "1981-01-10",
+							"number": 47,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 173819,
+							"name": "T.V. Dollar [Treasure Chest]",
+							"aired": "1981-01-10",
+							"number": 48,
+							"seasonNumber": 1,
+							"runtime": 4
+						},
+						{
+							"id": 8975699,
+							"name": "Dollar and the Eye Chart [Gems]",
+							"aired": "1981-01-10",
+							"number": 49,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516739,
+							"name": "Disappearing Dignitaries [Zillion Dollar Adventures]",
+							"aired": "1981-01-10",
+							"number": 50,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 173820,
+							"name": "Prankster Beware [Riches]",
+							"aired": "1981-01-17",
+							"number": 51,
+							"seasonNumber": 1,
+							"runtime": 7
+						},
+						{
+							"id": 9736999,
+							"name": "A Boost for Pee-wee [Gems]",
+							"aired": "1981-01-17",
+							"number": 52,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516741,
+							"name": "Clothes Make the Butler [Treasure Chest]",
+							"aired": "1981-01-17",
+							"number": 53,
+							"seasonNumber": 1,
+							"runtime": 4
+						},
+						{
+							"id": 9737000,
+							"name": "Rich Dam Leak [Gems]",
+							"aired": "1981-01-17",
+							"number": 54,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516742,
+							"name": "Phantom of the Movies [Zillion Dollar Adventures]",
+							"aired": "1981-01-17",
+							"number": 55,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 173821,
+							"name": "Cave Boy Richie [Riches]",
+							"aired": "1981-01-24",
+							"number": 56,
+							"seasonNumber": 1,
+							"runtime": 7
+						},
+						{
+							"id": 8975700,
+							"name": "Movie Theater [Gems]",
+							"aired": "1981-01-24",
+							"number": 57,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516744,
+							"name": "Young Irona [Treasure Chest]",
+							"aired": "1981-01-24",
+							"number": 58,
+							"seasonNumber": 1,
+							"runtime": 4
+						},
+						{
+							"id": 8975701,
+							"name": "Richie's Farm [Gems]",
+							"aired": "1981-01-24",
+							"number": 59,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516745,
+							"name": "The Great Charity Train Robbery [Zillion Dollar Adventures]",
+							"aired": "1981-01-24",
+							"number": 60,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 6516747,
+							"name": "It's No Giggling Matter [Riches]",
+							"aired": "1981-01-31",
+							"number": 61,
+							"seasonNumber": 1,
+							"runtime": 7
+						},
+						{
+							"id": 8975702,
+							"name": "Leaky Ceiling [Gems]",
+							"aired": "1981-01-31",
+							"number": 62,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 173822,
+							"name": "Baseball Dollar [Treasure Chest]",
+							"aired": "1981-01-31",
+							"number": 63,
+							"seasonNumber": 1,
+							"runtime": 4
+						},
+						{
+							"id": 8975703,
+							"name": "Richie's Guitar Case [Gems]",
+							"aired": "1981-01-31",
+							"number": 64,
+							"seasonNumber": 1,
+							"runtime": 1
+						},
+						{
+							"id": 6516746,
+							"name": "The Sinister Sports Spectacular [Zillion Dollar Adventures]",
+							"aired": "1981-01-31",
+							"number": 65,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 173825,
+							"name": "Schoolhouse Romp [Riches]",
+							"aired": "1981-09-19",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 7
+						},
+						{
+							"id": 8975911,
+							"name": "Richie's Garden [Gems]",
+							"aired": "1981-09-19",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 173824,
+							"name": "The Chef's Watch Dog [Treasure Chest]",
+							"aired": "1981-09-19",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 4
+						},
+						{
+							"id": 8975912,
+							"name": "Richie's Wind-Up Toys [Gems]",
+							"aired": "1981-09-19",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 173823,
+							"name": "Space Shark [Zillion Dollar Adventures]",
+							"aired": "1981-09-19",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 173827,
+							"name": "I Want My Mummy [Riches]",
+							"aired": "1981-09-26",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 7
+						},
+						{
+							"id": 8975913,
+							"name": "Mrs. Rich Plays a Video Game [Gems]",
+							"aired": "1981-09-26",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 173828,
+							"name": "Canine Cadet [Treasure Chest]",
+							"aired": "1981-09-26",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 4
+						},
+						{
+							"id": 8975915,
+							"name": "Reggie's Accident [Gems]",
+							"aired": "1981-09-26",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 173826,
+							"name": "Richie of the Round Table [Zillion Dollar Adventures]",
+							"aired": "1981-09-26",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 173830,
+							"name": "Tooth is Stranger Than Friction [Riches]",
+							"aired": "1981-10-03",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 7
+						},
+						{
+							"id": 8975917,
+							"name": "Richie and the Secret Passage [Gems]",
+							"aired": "1981-10-03",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 4491561,
+							"name": "Butlering Made Easy (a.k.a. Dollar Watching) [Treasure Chest]",
+							"aired": "1981-10-03",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 4
+						},
+						{
+							"id": 8975919,
+							"name": "Irona's Birthday [Gems]",
+							"aired": "1981-10-03",
+							"number": 14,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 173829,
+							"name": "Voodoo Island [Zillion Dollar Adventures]",
+							"aired": "1981-10-03",
+							"number": 15,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 4491564,
+							"name": "Bye-Bye Baby [Riches]",
+							"aired": "1981-10-10",
+							"number": 16,
+							"seasonNumber": 2,
+							"runtime": 7
+						},
+						{
+							"id": 8975921,
+							"name": "Reggie and the Golf Ball [Gems]",
+							"aired": "1981-10-10",
+							"number": 17,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 6791009,
+							"name": "A Special Talent [Treasure Chest]",
+							"aired": "1981-10-10",
+							"number": 18,
+							"seasonNumber": 2,
+							"runtime": 4
+						},
+						{
+							"id": 8975922,
+							"name": "Richie and the Giant Band-Aid [Gems]",
+							"aired": "1981-10-10",
+							"number": 19,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 8975923,
+							"name": "Richie's Jellybeans [Gems]",
+							"aired": "1981-10-10",
+							"number": 20,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 8975924,
+							"name": "Richie's Robot Milkshake Maker [Gems]",
+							"aired": "1981-10-10",
+							"number": 21,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 4491562,
+							"name": "Villains Incorporated [Zillion Dollar Adventures]",
+							"aired": "1981-10-10",
+							"number": 22,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 6786817,
+							"name": "Chilly Dog [Riches]",
+							"aired": "1981-10-17",
+							"number": 23,
+							"seasonNumber": 2,
+							"runtime": 7
+						},
+						{
+							"id": 8975925,
+							"name": "Richie's New Car [Gems]",
+							"aired": "1981-10-17",
+							"number": 24,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 4491567,
+							"name": "Rich Mice [Treasure Chest]",
+							"aired": "1981-10-17",
+							"number": 25,
+							"seasonNumber": 2,
+							"runtime": 4
+						},
+						{
+							"id": 8975926,
+							"name": "Richie and the Robin's Nest [Gems]",
+							"aired": "1981-10-17",
+							"number": 26,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 4491571,
+							"name": "King Bee [Zillion Dollar Adventures]",
+							"aired": "1981-10-17",
+							"number": 27,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 8975927,
+							"name": "Richie and the Diamond Mine [Gems]",
+							"aired": "1981-10-24",
+							"number": 28,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 6786821,
+							"name": "An Ordinary Day [Treasure Chest]",
+							"aired": "1981-10-24",
+							"number": 29,
+							"seasonNumber": 2,
+							"runtime": 4
+						},
+						{
+							"id": 8975928,
+							"name": "Irona and the Robots Clean the Yard [Gems]",
+							"aired": "1981-10-24",
+							"number": 30,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 6786820,
+							"name": "Mischief Movie [Zillion Dollar Adventures]",
+							"aired": "1981-10-24",
+							"number": 31,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 6786818,
+							"name": "Money Talks [Riches]",
+							"aired": "1981-10-24",
+							"number": 32,
+							"seasonNumber": 2,
+							"runtime": 7
+						},
+						{
+							"id": 6786829,
+							"name": "Carnival Man [Riches]",
+							"aired": "1981-10-31",
+							"number": 33,
+							"seasonNumber": 2,
+							"runtime": 7
+						},
+						{
+							"id": 8975929,
+							"name": "Richie and the Drive-In Movie [Gems]",
+							"aired": "1981-10-31",
+							"number": 34,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 6786828,
+							"name": "Dog Gone [Treasure Chest]",
+							"aired": "1981-10-31",
+							"number": 35,
+							"seasonNumber": 2,
+							"runtime": 4
+						},
+						{
+							"id": 8975930,
+							"name": "Freckles Plays Croquet [Gems]",
+							"aired": "1981-10-31",
+							"number": 36,
+							"seasonNumber": 2,
+							"runtime": 1
+						},
+						{
+							"id": 6786830,
+							"name": "The Day the Estate Stood Still [Zillion Dollar Adventures]",
+							"aired": "1981-10-31",
+							"number": 37,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 6786837,
+							"name": "Robot Robber [Riches]",
+							"aired": "1981-11-07",
+							"number": 38,
+							"seasonNumber": 2,
+							"runtime": 7
+						},
+						{
+							"id": 6786836,
+							"name": "No Substitute for a Watch Dog [Treasure Chest]",
+							"aired": "1981-11-07",
+							"number": 39,
+							"seasonNumber": 2,
+							"runtime": 4
+						},
+						{
+							"id": 6786834,
+							"name": "Around the World on 80 Cents [Zillion Dollar Adventures]",
+							"aired": "1981-11-07",
+							"number": 40,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 173842,
+							"name": "Born Flea [Riches]",
+							"aired": "1982-09-25",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 11
+						},
+						{
+							"id": 9398348,
+							"name": "Gloria and the Money Plant [Gems]",
+							"aired": "1982-09-25",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 1
+						},
+						{
+							"id": 173831,
+							"name": "How Human! [Treasure Chest]",
+							"aired": "1982-09-25",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 173832,
+							"name": "The Collector [Zillion Dollar Adventures]",
+							"aired": "1982-09-25",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 173834,
+							"name": "The Midas Touch [Riches]",
+							"aired": "1982-10-02",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 7
+						},
+						{
+							"id": 9398351,
+							"name": "Richie and the Ball Room [Gems]",
+							"aired": "1982-10-02",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 1
+						},
+						{
+							"id": 173837,
+							"name": "Dignified Doggie [Treasure Chest]",
+							"aired": "1982-10-02",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 173836,
+							"name": "The Genie With the Light Brown Hair [Zillion Dollar Adventures]",
+							"aired": "1982-10-02",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 173839,
+							"name": "Mayda Munny [Riches]",
+							"aired": "1982-10-09",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 7
+						},
+						{
+							"id": 173838,
+							"name": "Coin Flipper [Gems]",
+							"aired": "1982-10-09",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 1
+						},
+						{
+							"id": 173840,
+							"name": "Busy Butler [Treasure Chest]",
+							"aired": "1982-10-09",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 173841,
+							"name": "The Haunting of Castle Rich [Zillion Dollar Adventures]",
+							"aired": "1982-10-09",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 173845,
+							"name": "Suavo [Riches]",
+							"aired": "1982-10-16",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 7
+						},
+						{
+							"id": 173844,
+							"name": "Gloria and the Sugar Bowl [Gems]",
+							"aired": "1982-10-16",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 1
+						},
+						{
+							"id": 173843,
+							"name": "Shoe Biz [Treasure Chest]",
+							"aired": "1982-10-16",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 173846,
+							"name": "The Giant Ape Caper [Zillion Dollar Adventures]",
+							"aired": "1982-10-16",
+							"number": 16,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 6790827,
+							"name": "The Pie-Eyed Piper [Riches]",
+							"aired": "1982-10-23",
+							"number": 17,
+							"seasonNumber": 3,
+							"runtime": 7
+						},
+						{
+							"id": 6790872,
+							"name": "Giant Pearl [Gems]",
+							"aired": "1982-10-23",
+							"number": 18,
+							"seasonNumber": 3,
+							"runtime": 1
+						},
+						{
+							"id": 6790869,
+							"name": "Guard Dog [Treasure Chest]",
+							"aired": "1982-10-23",
+							"number": 19,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 173847,
+							"name": "Richie Goes to Shirik [Zillion Dollar Adventures]",
+							"aired": "1982-10-23",
+							"number": 20,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 6790881,
+							"name": "Boy of the Year [Riches]",
+							"aired": "1982-10-30",
+							"number": 21,
+							"seasonNumber": 3,
+							"runtime": 7
+						},
+						{
+							"id": 6790878,
+							"name": "Robot Bug Guards [Gems]",
+							"aired": "1982-10-30",
+							"number": 22,
+							"seasonNumber": 3,
+							"runtime": 1
+						},
+						{
+							"id": 6790880,
+							"name": "I Say You All [Treasure Chest]",
+							"aired": "1982-10-30",
+							"number": 23,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 6790875,
+							"name": "The Youth Maker [Zillion Dollar Adventures]",
+							"aired": "1982-10-30",
+							"number": 24,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 6790892,
+							"name": "Everybody's Doing It [Riches]",
+							"aired": "1982-11-06",
+							"number": 25,
+							"seasonNumber": 3,
+							"runtime": 7
+						},
+						{
+							"id": 6790885,
+							"name": "Richie's Cube [Gems]",
+							"aired": "1982-11-06",
+							"number": 26,
+							"seasonNumber": 3,
+							"runtime": 1
+						},
+						{
+							"id": 6790882,
+							"name": "Dollar's Exercise [Treasure Chest]",
+							"aired": "1982-11-06",
+							"number": 27,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 6790888,
+							"name": "The Maltese Monkey [Zillion Dollar Adventures]",
+							"aired": "1982-11-06",
+							"number": 28,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 6790912,
+							"name": "Look A-Like [Riches]",
+							"aired": "1982-11-13",
+							"number": 29,
+							"seasonNumber": 3,
+							"runtime": 7
+						},
+						{
+							"id": 6790908,
+							"name": "Gold Frame [Gems]",
+							"aired": "1982-11-13",
+							"number": 30,
+							"seasonNumber": 3,
+							"runtime": 1
+						},
+						{
+							"id": 6790899,
+							"name": "Hard to Study [Treasure Chest]",
+							"aired": "1982-11-13",
+							"number": 31,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 6790914,
+							"name": "Sky Hook [Zillion Dollar Adventures]",
+							"aired": "1982-11-13",
+							"number": 32,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 173849,
+							"name": "The T.V. Phantom [Zillion Dollar Adventures]",
+							"aired": "1983-09-17",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 173848,
+							"name": "Richie Hood [Zillion Dollar Adventures]",
+							"aired": "1983-09-17",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 173850,
+							"name": "A Whale of a Tale [Zillion Dollar Adventures]",
+							"aired": "1983-09-24",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 4292487,
+							"name": "Rich No More [Zillion Dollar Adventures]",
+							"aired": "1983-09-24",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 6790920,
+							"name": "The Snowman Cometh [Zillion Dollar Adventures]",
+							"aired": "1983-10-01",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 6790917,
+							"name": "The Ends of the Earth [Zillion Dollar Adventures]",
+							"aired": "1983-10-01",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 6790922,
+							"name": "The Irona Story [Zillion Dollar Adventures]",
+							"aired": "1983-10-08",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 6790923,
+							"name": "Mayda and the Monster [Zillion Dollar Adventures]",
+							"aired": "1983-10-08",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 6790931,
+							"name": "Video World [Zillion Dollar Adventures]",
+							"aired": "1983-10-15",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 12
+						}
+					]
+				}
+			},
+			"292506": {
+				"data": {
+					"episodes": [
+						{
+							"id": 5140445,
+							"name": "Man$ion Warming",
+							"aired": "2015-02-20",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 23
+						},
+						{
+							"id": 5140446,
+							"name": "Royal Flu$h",
+							"aired": "2015-02-20",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 23
+						},
+						{
+							"id": 5140447,
+							"name": "The $et Up",
+							"aired": "2015-02-20",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5140448,
+							"name": "The Wonderful Thing$ He Doe$",
+							"aired": "2015-02-20",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5140449,
+							"name": "The Madne$$ of Queen Harper",
+							"aired": "2015-02-20",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5140450,
+							"name": "More or Le$$",
+							"aired": "2015-02-20",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5140451,
+							"name": "$nowball Effect$",
+							"aired": "2015-02-20",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5140452,
+							"name": "Good Deed$",
+							"aired": "2015-02-20",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 21
+						},
+						{
+							"id": 5140454,
+							"name": "$pooky $tuff",
+							"aired": "2015-02-20",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 22
+						},
+						{
+							"id": 5140455,
+							"name": "Fir$t Love",
+							"aired": "2015-02-20",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 23
+						},
+						{
+							"id": 5235406,
+							"name": "Rapper$ Delight",
+							"aired": "2015-05-22",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5235407,
+							"name": "Britti$h Rich",
+							"aired": "2015-05-22",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 21
+						},
+						{
+							"id": 5235408,
+							"name": "$uper Heroe$",
+							"aired": "2015-05-22",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5235409,
+							"name": "$tockholm Cowboy",
+							"aired": "2015-05-22",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5235410,
+							"name": "Plu$ One",
+							"aired": "2015-05-22",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 23
+						},
+						{
+							"id": 5235411,
+							"name": "Back to the Pre$ent",
+							"aired": "2015-05-22",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5235412,
+							"name": "Fun and Game$",
+							"aired": "2015-05-22",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5235413,
+							"name": "Wa$hed Up",
+							"aired": "2015-05-22",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 23
+						},
+						{
+							"id": 5235414,
+							"name": "Meat the Camper$",
+							"aired": "2015-05-22",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5235415,
+							"name": "Ladie$ Man",
+							"aired": "2015-05-22",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 22
+						},
+						{
+							"id": 5235417,
+							"name": "Family Tie$",
+							"aired": "2015-05-22",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 21
+						}
+					]
+				}
+			},
+			"300086": {
+				"data": {
+					"episodes": [
+						{
+							"id": 5321763,
+							"name": "One of a Kind",
+							"aired": "1996-09-21",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 10
+						},
+						{
+							"id": 5321764,
+							"name": "Nothing to Hiccup At",
+							"aired": "1996-09-28",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 10
+						},
+						{
+							"id": 5321765,
+							"name": "Richie's Great Race",
+							"aired": "1996-10-05",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 10
+						},
+						{
+							"id": 5321766,
+							"name": "Girls Only",
+							"aired": "1996-10-12",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 10
+						},
+						{
+							"id": 5321767,
+							"name": "Rich and Chocolatey",
+							"aired": "1996-10-19",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 10
+						},
+						{
+							"id": 5321768,
+							"name": "Richie's Circus",
+							"aired": "1996-10-26",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 10
+						},
+						{
+							"id": 5321769,
+							"name": "Dognapped",
+							"aired": "1996-11-02",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 10
+						},
+						{
+							"id": 5321770,
+							"name": "Back in the Saddle",
+							"aired": "1996-11-09",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 10
+						},
+						{
+							"id": 5321771,
+							"name": "Roughin' It",
+							"aired": "1996-11-16",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 10
+						},
+						{
+							"id": 5321773,
+							"name": "Bugged Out",
+							"aired": "1996-11-23",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 10
+						},
+						{
+							"id": 5321774,
+							"name": "Invasion of the Cadbury Robots",
+							"aired": "1996-11-30",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 10
+						},
+						{
+							"id": 5321776,
+							"name": "The Love Potion",
+							"aired": "1996-12-07",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 10
+						},
+						{
+							"id": 11857173,
+							"name": "Cleaned Out",
+							"aired": "1996-12-07",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 10
+						}
+					]
+				}
+			},
+			"461356": {
+				"data": {
+					"episodes": [
+						{
+							"id": 12015028,
+							"name": "A Hex Education",
+							"aired": "2026-10-01",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 19
+						},
+						{
+							"id": 12015029,
+							"name": "Blood, Sweat, and Fears",
+							"aired": "2026-10-01",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 13
+						},
+						{
+							"id": 12015031,
+							"name": "Mother of All Secrets",
+							"aired": "2026-10-01",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 15
+						},
+						{
+							"id": 12015032,
+							"name": "Dead Ends",
+							"aired": "2026-10-01",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 18
+						},
+						{
+							"id": 12015033,
+							"name": "Power Trip",
+							"aired": "2026-10-01",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 13
+						},
+						{
+							"id": 12015034,
+							"name": "Roses Are Red",
+							"aired": "2026-10-01",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 17
+						},
+						{
+							"id": 12015035,
+							"name": "Pick Your Poison",
+							"aired": "2026-10-01",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 19
+						},
+						{
+							"id": 12015036,
+							"name": "The Scrying Game",
+							"aired": "2026-10-01",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 17
+						},
+						{
+							"id": 12015037,
+							"name": "Trial by Fire",
+							"aired": "2026-10-01",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 18
+						},
+						{
+							"id": 12015038,
+							"name": "Time Warp",
+							"aired": "2026-10-01",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 19
+						},
+						{
+							"id": 12015189,
+							"name": "The Night It Happened",
+							"aired": "2026-10-01",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 12015190,
+							"name": "Between Worlds ",
+							"aired": "2026-10-01",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 15
+						},
+						{
+							"id": 12015191,
+							"name": "What She Saw",
+							"aired": "2026-10-01",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 14
+						},
+						{
+							"id": 12015192,
+							"name": "Witchgiving",
+							"aired": "2026-10-01",
+							"number": 14,
+							"seasonNumber": 1,
+							"runtime": 23
+						},
+						{
+							"id": 12015193,
+							"name": "Cold Turkey",
+							"aired": "2026-10-01",
+							"number": 15,
+							"seasonNumber": 1,
+							"runtime": 14
+						},
+						{
+							"id": 12015194,
+							"name": "1998",
+							"aired": "2026-10-01",
+							"number": 16,
+							"seasonNumber": 1,
+							"runtime": 18
+						},
+						{
+							"id": 12015195,
+							"name": "Thicker Than Water",
+							"aired": "2026-10-01",
+							"number": 17,
+							"seasonNumber": 1,
+							"runtime": 13
+						},
+						{
+							"id": 12015196,
+							"name": "Winter Solstice ",
+							"aired": "2026-10-01",
+							"number": 18,
+							"seasonNumber": 1,
+							"runtime": 18
+						},
+						{
+							"id": 12015197,
+							"name": "The Covening",
+							"aired": "2026-10-01",
+							"number": 19,
+							"seasonNumber": 1,
+							"runtime": 15
+						},
+						{
+							"id": 12015198,
+							"name": "Bloodlines",
+							"aired": "2026-10-01",
+							"number": 20,
+							"seasonNumber": 1,
+							"runtime": 11
+						},
+						{
+							"id": 12015199,
+							"name": "After the Ashes",
+							"aired": "2026-10-01",
+							"number": 21,
+							"seasonNumber": 1,
+							"runtime": 23
+						},
+						{
+							"id": 12056797,
+							"name": "Episode 1",
+							"aired": null,
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": null
+						}
+					]
+				}
+			}
+		},
+		"season": {
+			"3026/0": {
+				"episodes": [
+					{
+						"id": 230054,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "The Story of Richie Rich",
+						"air_date": null,
+						"runtime": 30
+					}
+				]
+			},
+			"3026/1": {
+				"episodes": [
+					{
+						"id": 229967,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "The Robotnappers / Piggy Bank Prank / Muscle Beach",
+						"air_date": "1980-11-08",
+						"runtime": 30
+					},
+					{
+						"id": 229958,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "The Rare Scare / Kitty Sitter / One of Our Aircraft Carriers is Missing",
+						"air_date": "1980-11-15",
+						"runtime": 30
+					},
+					{
+						"id": 229970,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Silence is Golden / The Shocking Lady Strikes Again / Spring Cleaning",
+						"air_date": "1980-11-22",
+						"runtime": 30
+					},
+					{
+						"id": 229976,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "The Kangaroo Hop / Car Wash / The Blur",
+						"air_date": "1980-11-29",
+						"runtime": 30
+					},
+					{
+						"id": 229961,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Irona Versus Demona / Chef's Surprise / The Snow Bounders",
+						"air_date": "1980-12-06",
+						"runtime": 30
+					},
+					{
+						"id": 229964,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "The Abominable Snow Plan / Miss Robot America / Constructo",
+						"air_date": "1980-12-13",
+						"runtime": 30
+					},
+					{
+						"id": 229962,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Greatest Invention in the World/Who's Afraid of the BigBadBug/Counterfeit Dollar",
+						"air_date": "1980-12-20",
+						"runtime": 30
+					},
+					{
+						"id": 229973,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "Mystery Mountain / Poor Little Richbillies / Chowhound",
+						"air_date": "1980-12-27",
+						"runtime": 30
+					},
+					{
+						"id": 229963,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Wiped Out / Welcome Uncle Cautious / Disaster Master",
+						"air_date": "1981-01-03",
+						"runtime": 30
+					},
+					{
+						"id": 229978,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "T.V. Dollar / Disappearing Dignitaries / The Most Unforgettable Butler",
+						"air_date": "1981-01-10",
+						"runtime": 30
+					},
+					{
+						"id": 4562287,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "Prankster Beware / A Boost for Pee-wee / Clothes Make the Butler",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 229985,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "Cave Boy Richie / Young Irona / The Great Charity Train Robbery",
+						"air_date": "1981-01-24",
+						"runtime": 30
+					},
+					{
+						"id": 229980,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "Baseball Dollar / The Sinister Sports Spectacular / It's No Giggling Matter",
+						"air_date": "1981-01-31",
+						"runtime": 30
+					}
+				]
+			},
+			"3026/2": {
+				"episodes": [
+					{
+						"id": 230042,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "Space Shark / The Chef's Watch Dog / Schoolhouse Romp",
+						"air_date": "1981-09-19",
+						"runtime": 30
+					},
+					{
+						"id": 953536,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Richie of the Round Table / I Want My Mummy / Canine Cadet",
+						"air_date": "1981-09-26",
+						"runtime": 30
+					},
+					{
+						"id": 230041,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "Voodoo Island / Tooth is Stranger Than Fiction / Butlering Made Easy",
+						"air_date": "1981-10-03",
+						"runtime": 30
+					},
+					{
+						"id": 230047,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "A Special Talent / Villians Incorporated / Bye-Bye Baby",
+						"air_date": "1981-10-10",
+						"runtime": 30
+					},
+					{
+						"id": 230043,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "Rich Mice / King Bee / Chilly Dog",
+						"air_date": "1981-10-17",
+						"runtime": 30
+					},
+					{
+						"id": 230048,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "Money Talks / Mischief Movie / An Ordinary Day",
+						"air_date": "1981-10-24",
+						"runtime": 30
+					},
+					{
+						"id": 4562288,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "Dog Gone / Carnival Man / The Day the Estate Stood Still",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 230049,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "Around the World on Eighty Cents / No Substitute for a Watch Dog / Robot Robber",
+						"air_date": "1981-11-07",
+						"runtime": 30
+					}
+				]
+			},
+			"3026/3": {
+				"episodes": [
+					{
+						"id": 229989,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "Born Flea /  Money Plant / How Human / The Collector /",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 229991,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "The Midas Touch / Ball Room / Dignified Doggy /  Genie With the Light Brown Hair",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 229998,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "Mayda Munny / Coin Flapper / Busy Butler / The Haunting of Castle Rich",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 230007,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "Suavo / Sugar Bowl / Shoe Biz / The Giant Ape Caper",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 229994,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "The Pie-Eyed Piper / Giant Pearl / Guard Dog / Richie Goes to Shirik",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 953533,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "Boy of the Year / Robot Bug Guards / I Say You All / The Youth Maker",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 230004,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "Everybody's Doing It / Richie's Cube / Dollar's Exercise / The Maltese Monkey",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 230000,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "Look A-Like / Gold Frame / Hard to Study / Sky Hook",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 230030,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "Episode 10",
+						"air_date": "1982-10-23",
+						"runtime": 30
+					},
+					{
+						"id": 230015,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "Episode 11",
+						"air_date": "1982-10-30",
+						"runtime": 30
+					},
+					{
+						"id": 230017,
+						"season_number": 3,
+						"episode_number": 12,
+						"name": "Episode 12",
+						"air_date": "1982-10-30",
+						"runtime": 30
+					},
+					{
+						"id": 230028,
+						"season_number": 3,
+						"episode_number": 13,
+						"name": "Episode 13",
+						"air_date": "1982-10-30",
+						"runtime": 30
+					},
+					{
+						"id": 230031,
+						"season_number": 3,
+						"episode_number": 14,
+						"name": "Episode 14",
+						"air_date": "1982-11-06",
+						"runtime": 30
+					},
+					{
+						"id": 230023,
+						"season_number": 3,
+						"episode_number": 16,
+						"name": "Episode 16",
+						"air_date": "1982-11-13",
+						"runtime": 30
+					},
+					{
+						"id": 230025,
+						"season_number": 3,
+						"episode_number": 17,
+						"name": "Episode 17",
+						"air_date": "1982-11-13",
+						"runtime": 30
+					}
+				]
+			},
+			"3026/4": {
+				"episodes": [
+					{
+						"id": 230034,
+						"season_number": 4,
+						"episode_number": 1,
+						"name": "The T.V. Phantom / Richie Hood",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 230032,
+						"season_number": 4,
+						"episode_number": 2,
+						"name": "A Whale of a Tale / Rich No More",
+						"air_date": "1983-09-24",
+						"runtime": 30
+					},
+					{
+						"id": 230036,
+						"season_number": 4,
+						"episode_number": 3,
+						"name": "The Snowman Cometh / The Ends of the Earth",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 230038,
+						"season_number": 4,
+						"episode_number": 4,
+						"name": "The Irona Story / Mayda and the Monster",
+						"air_date": null,
+						"runtime": 30
+					},
+					{
+						"id": 4562325,
+						"season_number": 4,
+						"episode_number": 5,
+						"name": "Video World",
+						"air_date": null,
+						"runtime": null
+					}
+				]
+			},
+			"62626/1": {
+				"episodes": [
+					{
+						"id": 1059877,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Man$ion Warming",
+						"air_date": "2015-02-20",
+						"runtime": 23
+					},
+					{
+						"id": 1059922,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Royal Flu$h",
+						"air_date": "2015-02-20",
+						"runtime": 23
+					},
+					{
+						"id": 1059923,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "The $et Up",
+						"air_date": "2015-02-20",
+						"runtime": 22
+					},
+					{
+						"id": 1059924,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "The Wonderful Thing$ He Doe$",
+						"air_date": "2015-02-20",
+						"runtime": 22
+					},
+					{
+						"id": 1059925,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "The Madne$$ of Queen Harper",
+						"air_date": "2015-02-20",
+						"runtime": 23
+					},
+					{
+						"id": 1059926,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "More or Le$$",
+						"air_date": "2015-02-20",
+						"runtime": 23
+					},
+					{
+						"id": 1059927,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "$nowball Effect$",
+						"air_date": "2015-02-20",
+						"runtime": 23
+					},
+					{
+						"id": 1059928,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "Good Deed$",
+						"air_date": "2015-02-20",
+						"runtime": 22
+					},
+					{
+						"id": 1059929,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "$pooky $tuff",
+						"air_date": "2015-02-20",
+						"runtime": 23
+					},
+					{
+						"id": 1059930,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "Fir$t Love",
+						"air_date": "2015-02-20",
+						"runtime": 23
+					}
+				]
+			},
+			"62626/2": {
+				"episodes": [
+					{
+						"id": 1146811,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "Rapper'$ Delight",
+						"air_date": "2015-05-22",
+						"runtime": 21
+					},
+					{
+						"id": 1146812,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Briti$h Rich",
+						"air_date": "2015-05-22",
+						"runtime": 21
+					},
+					{
+						"id": 1146813,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "$uperheroe$",
+						"air_date": "2015-05-22",
+						"runtime": 21
+					},
+					{
+						"id": 1146814,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "$tockholm Cowboy",
+						"air_date": "2015-05-22",
+						"runtime": 21
+					},
+					{
+						"id": 1146815,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "Plu$ One",
+						"air_date": "2015-05-22",
+						"runtime": 21
+					},
+					{
+						"id": 1146816,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "Back to the Pre$ent",
+						"air_date": "2015-05-22",
+						"runtime": 21
+					},
+					{
+						"id": 1146817,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "Fun and Game$",
+						"air_date": "2015-05-22",
+						"runtime": 21
+					},
+					{
+						"id": 1146818,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "Wa$hed Up",
+						"air_date": "2015-05-22",
+						"runtime": 21
+					},
+					{
+						"id": 1146819,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "Meat the Camper$",
+						"air_date": "2015-05-22",
+						"runtime": 21
+					},
+					{
+						"id": 1146820,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "Ladie$ Man",
+						"air_date": "2015-05-22",
+						"runtime": 21
+					},
+					{
+						"id": 1146821,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "Family Tie$",
+						"air_date": "2015-05-22",
+						"runtime": 21
+					}
+				]
+			},
+			"62626/4": null,
+			"4460/1": {
+				"episodes": [
+					{
+						"id": 1066867,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "One of a Kind",
+						"air_date": "1996-09-14",
+						"runtime": 30
+					},
+					{
+						"id": 1066868,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Nothing to Hiccup At",
+						"air_date": "1996-09-21",
+						"runtime": 30
+					},
+					{
+						"id": 1066870,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Richie's Great Race",
+						"air_date": "1996-09-28",
+						"runtime": 30
+					},
+					{
+						"id": 1066871,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Girls Only",
+						"air_date": "1996-10-05",
+						"runtime": 30
+					},
+					{
+						"id": 1066872,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Rich and Chocolatey",
+						"air_date": "1996-10-12",
+						"runtime": 30
+					},
+					{
+						"id": 1066873,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "Richie's Circus",
+						"air_date": "1996-10-19",
+						"runtime": 30
+					},
+					{
+						"id": 1066874,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Dognapped",
+						"air_date": "1996-10-26",
+						"runtime": 30
+					},
+					{
+						"id": 1066875,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "Back in the Saddle",
+						"air_date": "1996-11-02",
+						"runtime": 30
+					},
+					{
+						"id": 1066876,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Roughin' It",
+						"air_date": "1996-11-09",
+						"runtime": 30
+					},
+					{
+						"id": 1066877,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "Bugged Out",
+						"air_date": "1996-11-16",
+						"runtime": 30
+					},
+					{
+						"id": 1066878,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "Invasion of the Cadbury Robots",
+						"air_date": "1996-11-23",
+						"runtime": 30
+					},
+					{
+						"id": 1066879,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "The Love Potion",
+						"air_date": "1996-11-30",
+						"runtime": 30
+					},
+					{
+						"id": 1066881,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "Cleaned Out",
+						"air_date": "1996-12-07",
+						"runtime": 30
+					}
+				]
+			},
+			"4460/4": null,
+			"298505/1": {
+				"episodes": [
+					{
+						"id": 6459072,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "A Hex Education / Blood, Sweat, and Fears / Mother of All Secrets",
+						"air_date": "2026-10-01",
+						"runtime": 44
+					},
+					{
+						"id": 7764967,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Dead Ends / Power Trip",
+						"air_date": "2026-10-01",
+						"runtime": 29
+					},
+					{
+						"id": 7764968,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Roses Are Red / Pick Your Poison",
+						"air_date": "2026-10-01",
+						"runtime": 34
+					},
+					{
+						"id": 7777097,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "The Scrying Game / Trial by Fire",
+						"air_date": "2026-10-01",
+						"runtime": 33
+					},
+					{
+						"id": 7777098,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Time Warp / The Night It Happened",
+						"air_date": "2026-10-08",
+						"runtime": 28
+					},
+					{
+						"id": 7777099,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "Between Worlds / What She Saw",
+						"air_date": "2026-10-08",
+						"runtime": 26
+					},
+					{
+						"id": 7777100,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Witchgiving / Cold Turkey",
+						"air_date": "2026-10-08",
+						"runtime": 34
+					},
+					{
+						"id": 7777101,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "1998 / Thicker Than Water",
+						"air_date": "2026-10-15",
+						"runtime": 28
+					},
+					{
+						"id": 7777102,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Winter Solstice / The Covening",
+						"air_date": "2026-10-15",
+						"runtime": 31
+					},
+					{
+						"id": 7777103,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "Bloodlines / After the Ashes",
+						"air_date": "2026-10-15",
+						"runtime": 32
+					}
+				]
+			}
+		},
+		"searchTv": {
+			"Richie Rich": {
+				"results": [
+					{
+						"id": 3026,
+						"name": "Richie Rich",
+						"original_name": "Richie Rich",
+						"first_air_date": "1980-11-08"
+					},
+					{
+						"id": 62626,
+						"name": "Richie Rich",
+						"original_name": "Richie Rich",
+						"first_air_date": "2015-02-20"
+					},
+					{
+						"id": 4460,
+						"name": "Richie Rich",
+						"original_name": "Richie Rich",
+						"first_air_date": "1996-09-14"
+					},
+					{
+						"id": 1071,
+						"name": "The Richie Rich/Scooby-Doo Show and Scrappy Too!",
+						"original_name": "The Richie Rich/Scooby-Doo Show and Scrappy Too!",
+						"first_air_date": "1980-11-08"
+					},
+					{
+						"id": 11073,
+						"name": "The Pac-Man/Little Rascals/Richie Rich Show",
+						"original_name": "The Pac-Man/Little Rascals/Richie Rich Show",
+						"first_air_date": "1982-09-25"
+					},
+					{
+						"id": 23757,
+						"name": "Richie Brockelman, Private Eye",
+						"original_name": "Richie Brockelman, Private Eye",
+						"first_air_date": "1978-03-17"
+					},
+					{
+						"id": 82457,
+						"name": "Richie's Musicalwelt",
+						"original_name": "Richie's Musicalwelt",
+						"first_air_date": "2017-11-20"
+					},
+					{
+						"id": 330567,
+						"name": "Tio Richie El pastelero",
+						"original_name": "Tio Richie El pastelero",
+						"first_air_date": "2023-09-21"
+					},
+					{
+						"id": 94875,
+						"name": "Caravanning with Shane Richie",
+						"original_name": "Caravanning with Shane Richie",
+						"first_air_date": "2019-10-18"
+					}
+				]
+			}
+		},
+		"seasonEpisodes": {
+			"tt4160920/4": {},
+			"tt0360307/4": {}
+		},
+		"episodeGroups": {
+			"62626": {
+				"results": []
+			},
+			"4460": {
+				"results": []
+			}
+		},
+		"searchMovie": {
+			"Richie Rich snowman cometh zillion dollar adventures|1980": {
+				"page": 1,
+				"results": [],
+				"total_pages": 1,
+				"total_results": 0
+			}
+		}
+	},
+	"cases": [
+		{
+			"request": {
+				"name": "Richie Rich (1980) - S04E06 - The Snowman Cometh Zillion Dollar Adventures [WEBDL-480p][AAC 2.0][h264]",
+				"hash": null,
+				"imdbId": "tt0144065",
+				"files": [
+					{
+						"path": "Richie Rich (1980) - S04E06 - The Snowman Cometh Zillion Dollar Adventures [WEBDL-480p][AAC 2.0][h264].mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				[
+					"Richie Rich (1980) - S04E06 - The Snowman Cometh Zillion Dollar Adventures [WEBDL-480p][AAC 2.0][h264].mkv",
+					null,
+					null
+				]
+			]
+		},
+		{
+			"request": {
+				"name": "Coven.Academy.S01E12.1080p.WEB.h264-GRACE",
+				"hash": null,
+				"imdbId": "tt36064406",
+				"files": [
+					{
+						"path": "Coven.Academy.S01E12.1080p.WEB.h264-GRACE.mkv",
+						"folder": ""
+					},
+					{
+						"path": "coven.academy.s01e12.1080p.web.h264-grace.sample.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				["Coven.Academy.S01E12.1080p.WEB.h264-GRACE.mkv", "S1E6", 1],
+				["coven.academy.s01e12.1080p.web.h264-grace.sample.mkv", null, null]
+			]
+		},
+		{
+			"request": {
+				"name": "Coven.Academy.S01E14.1080p.WEB.h264-GRACE",
+				"hash": null,
+				"imdbId": "tt36064406",
+				"files": [
+					{
+						"path": "Coven.Academy.S01E14.1080p.WEB.h264-GRACE.mkv",
+						"folder": ""
+					},
+					{
+						"path": "coven.academy.s01e14.1080p.web.h264-grace.sample.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				["Coven.Academy.S01E14.1080p.WEB.h264-GRACE.mkv", "S1E7", 1],
+				["coven.academy.s01e14.1080p.web.h264-grace.sample.mkv", null, null]
+			]
+		},
+		{
+			"request": {
+				"name": "Richie Rich (1980) - S02E39 - No Substitute for a Watch Dog Treasure Chest [WEBDL-480p][AAC 1.0][h264]",
+				"hash": null,
+				"imdbId": "tt0144065",
+				"files": [
+					{
+						"path": "Richie Rich (1980) - S02E39 - No Substitute for a Watch Dog Treasure Chest [WEBDL-480p][AAC 1.0][h264].mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				[
+					"Richie Rich (1980) - S02E39 - No Substitute for a Watch Dog Treasure Chest [WEBDL-480p][AAC 1.0][h264].mkv",
+					"S2E8",
+					2
+				]
+			]
+		},
+		{
+			"request": {
+				"name": "Richie Rich (1980) - S03E19 - Guard Dog Treasure Chest [WEBDL-480p][AAC 2.0][h264]",
+				"hash": null,
+				"imdbId": "tt0144065",
+				"files": [
+					{
+						"path": "Richie Rich (1980) - S03E19 - Guard Dog Treasure Chest [WEBDL-480p][AAC 2.0][h264].mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				[
+					"Richie Rich (1980) - S03E19 - Guard Dog Treasure Chest [WEBDL-480p][AAC 2.0][h264].mkv",
+					"S3E5",
+					3
+				]
+			]
+		}
+	]
+}

@@ -1228,6 +1228,22 @@ async function placeByRules(
 				: undefined;
 		// a later part only for a caller that reads `part`: one that does not files it as a copy
 		if (aligned === null || (aligned && (aligned.part ?? 1) > 1 && !show.parts)) return null;
+		// nor onto another segment than the file's title names: Richie Rich's `S04E06 - The Snowman
+		// Cometh Zillion Dollar Adventures`, TVDB's S4E6 "The Ends of the Earth", is not part 2 of
+		// S4E3 "The Snowman Cometh / The Ends of the Earth"
+		const segments =
+			aligned?.part && byTitle
+				? ((await show.episodes(aligned.season))
+						?.find((row) => row.episode === aligned.episode)
+						?.name.split(' / ') ?? [])
+				: [];
+		const titled = segments.length > 1 ? titleOf(file, numbers) : null;
+		if (
+			titled &&
+			!agrees(titled, segments[aligned!.part! - 1] ?? '') &&
+			segments.some((name) => agrees(titled, name))
+		)
+			return null;
 		if (
 			aligned &&
 			(aligned.season !== season ||
@@ -3133,6 +3149,51 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[]) {
 	for (const row of a) {
 		if (mapped(row.season) && !to.has(key(row)) && targets.has(key(row)))
 			out.set(key(row), null);
+	}
+	return out;
+}
+
+/**
+ * TMDB's episode for each of TVDB's that is a part of it, keyed `season|episode` by TVDB's numbers,
+ * for a season a release numbers past TMDB's list (`alignedLookup`): TVDB's episode titled, by
+ * letters and once on each side, as one segment of TMDB's "A / B" is that segment's part. Coven
+ * Academy's S1E12 "Between Worlds" is part 1 of TMDB's S1E6 "Between Worlds / What She Saw",
+ * though TVDB dates all 21 segments one day; Richie Rich's S2E39 "No Substitute for a Watch Dog
+ * [Treasure Chest]" part 2 of S2E8, where TVDB lists two more short [Gems] each day than TMDB names.
+ */
+export function alignParts(tvdb: ListedEpisode[], tmdb: ListedEpisode[]) {
+	const named = (name: string) => {
+		const text = fold(name);
+		return text.length >= 4 && !GENERIC.test(words(name).join(' ')) ? text : null;
+	};
+	// a title twice on a side, or a whole TMDB title, names no one segment
+	const segments = new Map<string, { row: ListedEpisode; part: number } | null>();
+	for (const row of tmdb.filter((row) => row.season > 0)) {
+		const parts = row.name.split(' / ');
+		parts.forEach((part, n) => {
+			const text = named(part);
+			if (text)
+				segments.set(
+					text,
+					segments.has(text) || parts.length < 2 ? null : { row, part: n + 1 }
+				);
+		});
+	}
+	const own = new Map<string, ListedEpisode | null>();
+	for (const row of tvdb.filter((row) => row.season > 0)) {
+		const text = named(row.name.replace(/\s*\[[^\]]*\]\s*$/, ''));
+		if (text) own.set(text, own.has(text) ? null : row);
+	}
+	const out = new Map<string, AlignedEpisode>();
+	for (const [text, row] of own) {
+		const hit = segments.get(text);
+		if (row && hit)
+			out.set(`${row.season}|${row.episode}`, {
+				season: hit.row.season,
+				episode: hit.row.episode,
+				episodeEnd: null,
+				part: hit.part,
+			});
 	}
 	return out;
 }

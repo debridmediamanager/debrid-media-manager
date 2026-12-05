@@ -25,6 +25,7 @@ import { repository } from '@/services/repository';
 import {
 	absoluteFolders,
 	airDated,
+	alignParts,
 	alignTvdb,
 	buildAnimeIndex,
 	fansubShaped,
@@ -2559,6 +2560,8 @@ async function packOrderLookup(
 /** A show's `alignTvdb` in one of TVDB's orders, with the last episode each list numbers a season to. */
 interface Alignment {
 	aligned: Map<string, AlignedEpisode | null>;
+	/** TVDB's episodes that are parts of TMDB's (`alignParts`), for a season numbered past TMDB's list. */
+	parts: Map<string, AlignedEpisode>;
 	tvdbLast: Map<number, number>;
 	tmdbLast: Map<number, number>;
 }
@@ -2622,6 +2625,7 @@ function showAlignment(
 			);
 			return {
 				aligned: alignTvdb(tvdb, tmdb),
+				parts: alignParts(tvdb, tmdb),
 				tvdbLast: lastOf(tvdb),
 				tmdbLast: lastOf(tmdb),
 			};
@@ -2691,12 +2695,23 @@ function alignedLookup(
 				(dvd?.tvdbLast.get(season) ?? 0) >= episode ? [season] : []
 			)
 		);
-		return (season: number) => (onDvd.has(season) ? dvd! : aired).aligned;
+		// TVDB's parts of TMDB's episodes only for a season the release numbers past TMDB's list: in one
+		// it may number as TMDB does, `S01E05` is TMDB's own fifth
+		const parted = new Set(
+			[...last].flatMap(([season, episode]) =>
+				episode > (aired.tmdbLast.get(season) ?? Infinity) ? [season] : []
+			)
+		);
+		return (season: number, episode: number) => {
+			const at = `${season}|${episode}`;
+			const found = (onDvd.has(season) ? dvd! : aired).aligned.get(at);
+			return found === undefined && parted.has(season) ? aired.parts.get(at) : found;
+		};
 	};
 	let chosen: ReturnType<typeof choose> | null = null;
 	return async (season, episode) => {
 		chosen ??= choose();
-		return (await chosen)?.(season).get(`${season}|${episode}`);
+		return (await chosen)?.(season, episode);
 	};
 }
 

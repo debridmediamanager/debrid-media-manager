@@ -117,6 +117,7 @@ import titleParts from '@/test/fixtures/placement/title-parts.json';
 import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parentheses.json';
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
+import tvdbPartsPastTmdb from '@/test/fixtures/placement/tvdb-parts-past-tmdb.json';
 import tvdbSegments from '@/test/fixtures/placement/tvdb-segments.json';
 import tvdbSpecialParts from '@/test/fixtures/placement/tvdb-special-in-parts.json';
 import yearApart from '@/test/fixtures/placement/tvdb-title-a-year-apart.json';
@@ -1262,6 +1263,23 @@ describe("a title TVDB and TMDB date months apart in one season (production's pl
 		expect(at('Buffy.The.Vampire.Slayer.S03E19.')).toEqual(['S3E18', null]);
 		// TVDB's S2E22 "Up on a Roof" (1987-05-06) is TMDB's S2E20 (1987-02-27)
 		expect(at('Perfect.Strangers.S02E22.')).toEqual(['S2E20', null]);
+	});
+});
+
+describe("TVDB's segments of TMDB's half-hours, numbered past TMDB's season (production's placement misses, 2026-12-05)", () => {
+	it("places an untitled file on the part of TMDB's episode whose segment TVDB titles at its number", async () => {
+		const at = await placedCases(tvdbPartsPastTmdb);
+		// TVDB lists Coven Academy's 21 segments on one day, TMDB its 10 half-hours "A / B": TVDB's
+		// S1E12 "Between Worlds" is part 1 of TMDB's S1E6 "Between Worlds / What She Saw"
+		expect(at('Coven.Academy.S01E12.')).toEqual(['S1E6', 1]);
+		expect(at('Coven.Academy.S01E14.')).toEqual(['S1E7', 1]);
+		// TVDB lists five Richie Rich segments a day, TMDB titles three: S2E39 "No Substitute for a
+		// Watch Dog [Treasure Chest]" is the second of S2E8's, S3E19 "Guard Dog" the third of S3E5's
+		expect(at('S02E39 - No Substitute')).toEqual(['S2E8', 2]);
+		expect(at('S03E19 - Guard Dog')).toEqual(['S3E5', 3]);
+		// but never another segment than the file's title names: TVDB's S4E6 is "The Ends of the
+		// Earth", part 2 of S4E3, and this file is titled as its part 1, "The Snowman Cometh"
+		expect(at('S04E06 - The Snowman Cometh')).toEqual([null, null]);
 	});
 });
 
