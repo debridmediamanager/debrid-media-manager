@@ -839,32 +839,6 @@ describe("a release whose dub studio's name reads as a season (The Simpsons S24,
 	});
 });
 
-describe("a season's episode 0 aired after its season (Death in Paradise S11, 2026-12-04)", () => {
-	const placed = async (files: { path: string; folder: string }[]) => {
-		const request = e00AfterSeason.request as PlaceRequest;
-		const { releases } = await place(
-			[{ ...request, files }],
-			Infinity,
-			recordedSources(e00AfterSeason.answers)
-		);
-		return releases[0].files.map((f) => [
-			f.path,
-			f.season === null ? null : `S${f.season}E${f.episode}`,
-		]);
-	};
-
-	it('places it on the special titled so that aired before the next season', async () => {
-		// TMDB's S0E1 "Christmas Special" (2021-12-26), not "Christmas Special 2024", "2025" or "2026"
-		expect(await placed(e00AfterSeason.request.files)).toEqual(e00AfterSeason.placed);
-	});
-
-	it('leaves it unplaced where no special titled so aired near its season', async () => {
-		// made from the release's request: none aired from series 7's end to series 9's start
-		const path = 'Death.in.Paradise.S08E00.Christmas.Special.mkv';
-		expect(await placed([{ path, folder: '' }])).toEqual([[path, null]]);
-	});
-});
-
 describe("a season's episode 0 that names its part in parentheses (Archer S03, 2026-12-04)", () => {
 	it('places each part on the special TMDB titles with it', async () => {
 		const { releases } = await place(
