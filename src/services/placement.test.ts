@@ -119,6 +119,7 @@ import tvdbTitlesApart from '@/test/fixtures/placement/tvdb-titles-dated-apart.j
 import twoPartRange from '@/test/fixtures/placement/two-part-title-range.json';
 import unmarkedFirstParts from '@/test/fixtures/placement/unmarked-first-parts.json';
 import wwe from '@/test/fixtures/placement/wwe-air-dates.json';
+import wweNumbered from '@/test/fixtures/placement/wwe-raw-numbered-dates.json';
 import yearInName from '@/test/fixtures/placement/year-in-show-name.json';
 import { buildAnimeIndex, spelledAlike } from '@/utils/episodePlacement';
 import { describe, expect, it, vi } from 'vitest';
@@ -4264,5 +4265,20 @@ describe("Spanish scene's chapter numbers (2026-12-05)", () => {
 		const files = await placedFiles(spanishChapters);
 		expect(files).toEqual(spanishChapters.placed);
 		expect(files.map((release) => release[0][1])).toEqual(['S5E7', 'S5E3', 'S23E2', 'S12E1']);
+	});
+});
+
+describe('a daily show named by its year, running number, day and month (2026-12-05)', () => {
+	it('places each on the episode TMDB lists as aired that day', async () => {
+		// `WWE.Raw.2001.398.08.01.WEB.h264-WD` is Raw's 398th, 8 January 2001: TMDB's S9E2 "Raw - Jan
+		// 08, 2001"; `…2001.404.19.02…` 19 February, S9E8; `…2001.422.25.06…` 25 June, S9E26
+		const files = await placedFiles(wweNumbered);
+		expect(files).toEqual(wweNumbered.placed);
+		const of = (name: string) =>
+			files[wweNumbered.requests.findIndex((r) => r.name.startsWith(name))][0][1];
+		expect(of('WWE.Raw.2001.398.08.01')).toBe('S9E2');
+		expect(of('WWE.Raw.2001.404.19.02')).toBe('S9E8');
+		expect(of('WWE.Raw.2001.422.25.06')).toBe('S9E26');
+		expect(files.every(([[, at]]) => at !== null)).toBe(true);
 	});
 });

@@ -324,6 +324,8 @@ const CHAPTER = /\[cap[.\s]?(\d{1,2})(\d{2})\]/i;
 const AIR_DATE = /(?<!\d)((?:19|20)\d{2})[\s._-](0[1-9]|1[0-2])[\s._-](0[1-9]|[12]\d|3[01])(?!\d)/;
 // The day and month before the year, either way round: `WWE Monday Night Raw 14 07 2025`.
 const AIR_DATE_YEAR_LAST = /(?<!\d)(\d{2})[\s._-](\d{2})[\s._-]((?:19|20)\d{2})(?!\d)/;
+// The year, the show's running number, then the day and the month: `WWE.Raw.2001.404.19.02.WEB.h264-WD`.
+const AIR_DATE_NUMBERED = /(?<!\d)((?:19|20)\d{2})\.\d{3,4}\.(\d{2})\.(\d{2})(?!\d)/;
 
 /**
  * The days a name says it aired, as TMDB writes them (`2026-10-05`): none, one, or two where
@@ -338,6 +340,8 @@ export function airDates(name: string): string[] {
 	};
 	const first = AIR_DATE.exec(name);
 	if (first) return real(first[1], first[2], first[3]);
+	const numbered = AIR_DATE_NUMBERED.exec(name);
+	if (numbered) return real(numbered[1], numbered[3], numbered[2]);
 	const last = AIR_DATE_YEAR_LAST.exec(name);
 	if (!last) return [];
 	return [...new Set([...real(last[3], last[2], last[1]), ...real(last[3], last[1], last[2])])];
