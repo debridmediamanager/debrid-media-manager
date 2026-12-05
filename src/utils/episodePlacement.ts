@@ -934,8 +934,18 @@ async function placeByRules(
 
 	// a file's own title outranks its numbers: Firefly's DVD-ordered `S01E01.Serenity` is TMDB's S1E11
 	const titledAt = byTitle ? await byName(show, numbers, file, release) : null;
+	// the part a title names of an episode TMDB lists whole: Family Ties' `S05E19 (A Battle of the Sexes
+	// - Pt2)` is the second part of S5E19 "Battle of the Sexes"
+	const marked =
+		titledAt && !titledAt[2]
+			? / (?:part|pt) (\d{1,2})$/.exec(titleOf(file, numbers)!.whole)
+			: null;
+	const list = marked ? ((await show.episodes(titledAt![0])) ?? []) : [];
+	const whole = list.find((row) => row.episode === titledAt![1]);
+	const held = whole && !PART.test(words(whole.name).join(' ')) ? heldParts(list, whole) : 0;
 	// a later part only for a caller that reads `part`: one that does not files it as a copy
-	const part = titledAt?.[3];
+	const part =
+		titledAt?.[3] ?? (marked && Number(marked[1]) <= held ? Number(marked[1]) : undefined);
 	if (part && part > 1 && !show.parts) return null;
 	const named = titledAt && (await placed([titledAt[0], titledAt[1]], 'tmdb'));
 	if (named)
@@ -1226,6 +1236,17 @@ async function airedAsTvdbTitles<T extends { airDate: string | null }>(
 		);
 	const day = twin?.airDate ? candidates.filter((item) => item.airDate === twin.airDate) : [];
 	return day.length === 1 ? day[0] : null;
+}
+
+/**
+ * How many of its season's usual episodes one is as long as: none unless half again as long as the
+ * middle runtime (Cheers' 98-minute S11E25 "One for the Road" holds four of season 11's 22).
+ */
+function heldParts(listed: { runtime?: number }[], row: { runtime?: number }): number {
+	const times = listed.flatMap((item) => (item.runtime ? [item.runtime] : []));
+	const usual = times.sort((x, y) => x - y)[times.length >> 1];
+	const fit = row.runtime && usual ? row.runtime / usual : 0;
+	return fit >= 1.5 ? Math.round(fit) : 0;
 }
 
 /** A title's words: lowercase letters and digits, apostrophes dropped (`Don't` is `dont`). */
@@ -1836,11 +1857,8 @@ async function byName(
 		) {
 			// and on an episode as long as that many of the season's, the count is its part: Cheers'
 			// `S11E27.One.for.the.Road.2` is the second part of S11E25 "One for the Road" (98 minutes)
-			const times = listed!.flatMap((row) => (row.runtime ? [row.runtime] : []));
-			const usual = times.sort((x, y) => x - y)[times.length >> 1];
-			const fit = uncounted.runtime && usual ? uncounted.runtime / usual : 0;
 			const part = Number(counted[1]);
-			return fit >= 1.5 && part >= 1 && part <= Math.round(fit)
+			return part >= 1 && part <= heldParts(listed!, uncounted)
 				? [season!, uncounted.episode, undefined, part]
 				: [season!, uncounted.episode];
 		}

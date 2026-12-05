@@ -503,6 +503,9 @@ describe("a part whose title TMDB spells otherwise (Family Ties, production's Pl
 	it.each([
 		['S05E12 (Oh, Brother - Pt1)', [5, 13, null]],
 		['S05E13 (Oh, Brother - Pt2)', [5, 14, null]],
+		// and the halves of an episode TMDB lists whole, 48 minutes in a season of 25, are its parts
+		['S05E18 (A Battle of the Sexes - Pt1)', [5, 19, 1]],
+		['S05E19 (A Battle of the Sexes - Pt2)', [5, 19, 2]],
 	])('places %s on its own part', async (name, expected) => {
 		const file = (await placed()).find((f) => f.path.includes(name))!;
 		expect([file.season, file.episode, file.part ?? null]).toEqual(expected);
