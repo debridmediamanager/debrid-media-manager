@@ -103,6 +103,7 @@ import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
 import tvdbSegments from '@/test/fixtures/placement/tvdb-segments.json';
 import twoPartRange from '@/test/fixtures/placement/two-part-title-range.json';
+import unmarkedFirstParts from '@/test/fixtures/placement/unmarked-first-parts.json';
 import wwe from '@/test/fixtures/placement/wwe-air-dates.json';
 import yearInName from '@/test/fixtures/placement/year-in-show-name.json';
 import { buildAnimeIndex, spelledAlike } from '@/utils/episodePlacement';
@@ -1035,6 +1036,40 @@ describe("a title's word that is also a release's tag (production's placement mi
 		// TMDB's S10E36 "Pups Save the Elephant Spa" and S10E37 "Pups Save an Underwater Otis": unplaced
 		// before, `Spa` read as a Spanish dub's tag and the title cut before it
 		expect(at.find(([path]) => String(path).includes('Elephant.Spa'))![1]).toBe('S10E36-37');
+	});
+});
+
+describe("an unmarked first part beside its marked second (production's placement misses, 2026-12-04)", () => {
+	const placed = async (name: string) => {
+		const c = unmarkedFirstParts.cases.find((c) => c.request.name.startsWith(name))!;
+		const { releases } = await place(
+			[c.request as PlaceRequest],
+			Infinity,
+			recordedSources(unmarkedFirstParts.answers)
+		);
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+			f.part ?? null,
+		]);
+		expect(at).toEqual(c.placed);
+		return (title: string) => at.find(([path]) => String(path).includes(title))![1];
+	};
+
+	it('places the unmarked one on the "(1)" where the marked one took the "(2)"', async () => {
+		// TMDB's S1E3 "Angel of Mercy (1)" and S1E4 "Angel of Mercy (2)": both files were on S1E4
+		const ratched = await placed('Ratched');
+		expect(ratched('S01E04.Angel.of.Mercy')).toBe('S1E3');
+		expect(ratched('S01E05.Angel.of.Mercy.Part.II')).toBe('S1E4');
+		// S1E11 "Apprentice (1)" and S1E12 "Apprentice (2)"
+		const titans = await placed('Юные Титаны');
+		expect(titans('S01E12.Apprentice')).toBe('S1E11');
+		expect(titans('S01E13.Apprentice.Pt.II')).toBe('S1E12');
+		// a pair already apart stays as it is: S2E12 "Aftershock (1)", S2E13 "Aftershock (2)"
+		expect(titans('S02E12.Aftershock')).toBe('S2E12');
+		expect(titans('S02E13.Aftershock.Pt.II')).toBe('S2E13');
 	});
 });
 

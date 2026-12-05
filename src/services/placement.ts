@@ -43,6 +43,7 @@ import {
 	TITLE_EPISODE,
 	titleOf,
 	titleText,
+	unmarkedFirstParts,
 	yieldToTitles,
 	type AlignedEpisode,
 	type AnimeIndex,
@@ -1893,12 +1894,17 @@ async function placeFiles(
 		const titled = year !== undefined && placement.names.some((name) => name.includes(year));
 		return year !== undefined && !titled && Number(year) < began - 1;
 	};
-	const dropped = yielded.map((found, at) =>
-		found &&
-		!found.titled &&
-		((titles[at] && (moved || (byTitle && counted(at)))) || earlier(at))
-			? null
-			: found
+	// and the unmarked first of a pair whose marked second took the same episode
+	const dropped = await unmarkedFirstParts(
+		placement,
+		titles,
+		yielded.map((found, at) =>
+			found &&
+			!found.titled &&
+			((titles[at] && (moved || (byTitle && counted(at)))) || earlier(at))
+				? null
+				: found
+		)
 	);
 	// a file its title and numbers placed nowhere, between the nearest files numbered before and after
 	// it that their titles placed as many episodes apart as their numbers are: Hell's Paradise's

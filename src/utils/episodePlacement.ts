@@ -2443,6 +2443,55 @@ export function yieldToTitles(placements: (Placement | null)[]): (Placement | nu
 }
 
 /**
+ * A release's placements with a file titled as the two parts TMDB numbers "(1)" and "(2)" moved to
+ * the first, where it lands on the second beside a file its own marker titles so: Ratched's
+ * `S01E04.Angel.of.Mercy` and `S01E05.Angel.of.Mercy.Part.II` both landed on S1E4 "Angel of Mercy
+ * (2)", and the first is S1E3 "Angel of Mercy (1)". Never onto an episode a file already holds.
+ */
+export async function unmarkedFirstParts(
+	show: PlacementShow,
+	titles: ({ whole: string } | null)[],
+	placements: (Placement | null)[]
+): Promise<(Placement | null)[]> {
+	// every episode of a run
+	const held = new Set(
+		placements.flatMap((p) =>
+			p
+				? Array.from(
+						{ length: (p.episodeEnd ?? p.episode) - p.episode + 1 },
+						(_, n) => `${p.season}|${p.episode + n}`
+					)
+				: []
+		)
+	);
+	const moved = [...placements];
+	for (const [at, p] of placements.entries()) {
+		const title = titles[at]?.whole;
+		if (!p?.titled || p.episodeEnd !== null || p.part || !title || PART.test(title)) continue;
+		const listed = (await show.episodes(p.season)) ?? [];
+		const stem = (n: number) => (row: { name: string }) =>
+			new RegExp(`\\(${n}\\)\\s*$`).test(row.name) &&
+			words(row.name).join(' ') === `${title} ${n}`;
+		const second = listed.find((row) => row.episode === p.episode);
+		const marked = placements.some(
+			(q, k) =>
+				k !== at &&
+				q?.titled &&
+				q.season === p.season &&
+				q.episode === p.episode &&
+				new RegExp(`^${title} (?:part |pt )?2$`).test(titles[k]?.whole ?? '')
+		);
+		const first = listed.filter(stem(1));
+		if (!second || !stem(2)(second) || !marked || first.length !== 1) continue;
+		const key = `${p.season}|${first[0].episode}`;
+		if (held.has(key)) continue;
+		held.add(key);
+		moved[at] = { ...p, episode: first[0].episode };
+	}
+	return moved;
+}
+
+/**
  * A release's placements with those the IMDb rule made taken back where they do not keep its
  * files' order. IMDb's order is not every release's: Firefly's DVD-ordered `S01E12`-`E14` (The
  * Message, Heart of Gold, Objects in Space) are IMDb's Heart of Gold, Trash and The Message,

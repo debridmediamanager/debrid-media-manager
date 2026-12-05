@@ -1,0 +1,1127 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt7423538": null,
+			"tt0343314": null
+		},
+		"seasonEpisodes": {},
+		"find": {
+			"tt7423538": {
+				"movie_results": [
+					{
+						"id": 1753955
+					}
+				],
+				"tv_results": [
+					{
+						"id": 81354
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt0343314": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 604
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"81354": {
+				"id": 81354,
+				"name": "Ratched",
+				"original_name": "Ratched",
+				"external_ids": {
+					"imdb_id": "tt7423538",
+					"tvdb_id": 364870
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 8,
+						"air_date": "2020-09-18"
+					}
+				]
+			},
+			"604": {
+				"id": 604,
+				"name": "Teen Titans",
+				"original_name": "Teen Titans",
+				"external_ids": {
+					"imdb_id": "tt0343314",
+					"tvdb_id": 71503
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 1,
+						"air_date": "2005-01-10"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "2003-07-19"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 13,
+						"air_date": "2004-01-10"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 13,
+						"air_date": "2004-08-28"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 13,
+						"air_date": "2005-01-17"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 13,
+						"air_date": "2005-09-24"
+					}
+				]
+			}
+		},
+		"season": {
+			"81354/1": {
+				"episodes": [
+					{
+						"id": 1672622,
+						"episode_number": 1,
+						"name": "Pilot",
+						"air_date": "2020-09-18",
+						"runtime": 56
+					},
+					{
+						"id": 2431423,
+						"episode_number": 2,
+						"name": "Ice Pick",
+						"air_date": "2020-09-18",
+						"runtime": 50
+					},
+					{
+						"id": 2431424,
+						"episode_number": 3,
+						"name": "Angel of Mercy (1)",
+						"air_date": "2020-09-18",
+						"runtime": 50
+					},
+					{
+						"id": 2431425,
+						"episode_number": 4,
+						"name": "Angel of Mercy (2)",
+						"air_date": "2020-09-18",
+						"runtime": 53
+					},
+					{
+						"id": 2431426,
+						"episode_number": 5,
+						"name": "The Dance",
+						"air_date": "2020-09-18",
+						"runtime": 62
+					},
+					{
+						"id": 2431427,
+						"episode_number": 6,
+						"name": "Got No Strings",
+						"air_date": "2020-09-18",
+						"runtime": 45
+					},
+					{
+						"id": 2431428,
+						"episode_number": 7,
+						"name": "The Bucket List",
+						"air_date": "2020-09-18",
+						"runtime": 58
+					},
+					{
+						"id": 2431429,
+						"episode_number": 8,
+						"name": "Mildred and Edmund",
+						"air_date": "2020-09-18",
+						"runtime": 59
+					}
+				]
+			},
+			"604/0": {
+				"episodes": [
+					{
+						"id": 34430,
+						"episode_number": 1,
+						"name": "The Lost Episode",
+						"air_date": "2005-01-10",
+						"runtime": 12
+					}
+				]
+			},
+			"604/1": {
+				"episodes": [
+					{
+						"id": 34373,
+						"episode_number": 1,
+						"name": "Final Exam",
+						"air_date": "2003-07-19",
+						"runtime": 23
+					},
+					{
+						"id": 34374,
+						"episode_number": 2,
+						"name": "Sisters",
+						"air_date": "2003-07-26",
+						"runtime": 23
+					},
+					{
+						"id": 34375,
+						"episode_number": 3,
+						"name": "Divide and Conquer",
+						"air_date": "2003-08-02",
+						"runtime": 23
+					},
+					{
+						"id": 34376,
+						"episode_number": 4,
+						"name": "Forces of Nature",
+						"air_date": "2003-08-16",
+						"runtime": 23
+					},
+					{
+						"id": 34364,
+						"episode_number": 5,
+						"name": "The Sum of His Parts",
+						"air_date": "2003-08-23",
+						"runtime": 23
+					},
+					{
+						"id": 34365,
+						"episode_number": 6,
+						"name": "Nevermore",
+						"air_date": "2003-08-30",
+						"runtime": 23
+					},
+					{
+						"id": 34366,
+						"episode_number": 7,
+						"name": "Switched",
+						"air_date": "2003-09-06",
+						"runtime": 23
+					},
+					{
+						"id": 34367,
+						"episode_number": 8,
+						"name": "Deep Six",
+						"air_date": "2003-09-13",
+						"runtime": 23
+					},
+					{
+						"id": 34368,
+						"episode_number": 9,
+						"name": "Masks",
+						"air_date": "2003-09-20",
+						"runtime": 23
+					},
+					{
+						"id": 34369,
+						"episode_number": 10,
+						"name": "Mad Mod",
+						"air_date": "2003-09-27",
+						"runtime": 23
+					},
+					{
+						"id": 34370,
+						"episode_number": 11,
+						"name": "Apprentice (1)",
+						"air_date": "2003-10-04",
+						"runtime": 23
+					},
+					{
+						"id": 34371,
+						"episode_number": 12,
+						"name": "Apprentice (2)",
+						"air_date": "2003-10-11",
+						"runtime": 23
+					},
+					{
+						"id": 34372,
+						"episode_number": 13,
+						"name": "Car Trouble",
+						"air_date": "2003-11-11",
+						"runtime": 23
+					}
+				]
+			},
+			"604/2": {
+				"episodes": [
+					{
+						"id": 34428,
+						"episode_number": 1,
+						"name": "How Long Is Forever?",
+						"air_date": "2004-01-10",
+						"runtime": 23
+					},
+					{
+						"id": 34416,
+						"episode_number": 2,
+						"name": "Every Dog Has His Day",
+						"air_date": "2004-01-17",
+						"runtime": 23
+					},
+					{
+						"id": 34417,
+						"episode_number": 3,
+						"name": "Terra",
+						"air_date": "2004-01-24",
+						"runtime": 23
+					},
+					{
+						"id": 34418,
+						"episode_number": 4,
+						"name": "Only Human",
+						"air_date": "2004-01-31",
+						"runtime": 23
+					},
+					{
+						"id": 34419,
+						"episode_number": 5,
+						"name": "Fear Itself",
+						"air_date": "2004-02-07",
+						"runtime": 23
+					},
+					{
+						"id": 34420,
+						"episode_number": 6,
+						"name": "Date with Destiny",
+						"air_date": "2004-02-14",
+						"runtime": 23
+					},
+					{
+						"id": 34421,
+						"episode_number": 7,
+						"name": "Transformation",
+						"air_date": "2004-02-21",
+						"runtime": 23
+					},
+					{
+						"id": 34422,
+						"episode_number": 8,
+						"name": "Titan Rising",
+						"air_date": "2004-02-28",
+						"runtime": 23
+					},
+					{
+						"id": 34423,
+						"episode_number": 9,
+						"name": "Winner Take All",
+						"air_date": "2004-03-06",
+						"runtime": 23
+					},
+					{
+						"id": 34424,
+						"episode_number": 10,
+						"name": "Betrayal",
+						"air_date": "2004-07-31",
+						"runtime": 23
+					},
+					{
+						"id": 34425,
+						"episode_number": 11,
+						"name": "Fractured",
+						"air_date": "2004-08-07",
+						"runtime": 23
+					},
+					{
+						"id": 34426,
+						"episode_number": 12,
+						"name": "Aftershock (1)",
+						"air_date": "2004-08-14",
+						"runtime": 23
+					},
+					{
+						"id": 34427,
+						"episode_number": 13,
+						"name": "Aftershock (2)",
+						"air_date": "2004-08-21",
+						"runtime": 23
+					}
+				]
+			},
+			"604/3": {
+				"episodes": [
+					{
+						"id": 34403,
+						"episode_number": 1,
+						"name": "Deception",
+						"air_date": "2004-08-28",
+						"runtime": 23
+					},
+					{
+						"id": 34404,
+						"episode_number": 2,
+						"name": "X",
+						"air_date": "2004-09-04",
+						"runtime": 23
+					},
+					{
+						"id": 34405,
+						"episode_number": 3,
+						"name": "Betrothed",
+						"air_date": "2004-09-11",
+						"runtime": 23
+					},
+					{
+						"id": 34406,
+						"episode_number": 4,
+						"name": "Crash",
+						"air_date": "2004-09-18",
+						"runtime": 23
+					},
+					{
+						"id": 34407,
+						"episode_number": 5,
+						"name": "Haunted",
+						"air_date": "2004-10-02",
+						"runtime": 23
+					},
+					{
+						"id": 34408,
+						"episode_number": 6,
+						"name": "Spellbound",
+						"air_date": "2004-10-09",
+						"runtime": 23
+					},
+					{
+						"id": 34409,
+						"episode_number": 7,
+						"name": "Revolution",
+						"air_date": "2004-10-16",
+						"runtime": 23
+					},
+					{
+						"id": 34410,
+						"episode_number": 8,
+						"name": "Wavelength",
+						"air_date": "2004-10-23",
+						"runtime": 23
+					},
+					{
+						"id": 34411,
+						"episode_number": 9,
+						"name": "The Beast Within",
+						"air_date": "2004-10-30",
+						"runtime": 23
+					},
+					{
+						"id": 34412,
+						"episode_number": 10,
+						"name": "Can I Keep Him?",
+						"air_date": "2004-11-06",
+						"runtime": 23
+					},
+					{
+						"id": 34413,
+						"episode_number": 11,
+						"name": "Bunny Raven or How to Make a Titananimal Disappear",
+						"air_date": "2005-01-08",
+						"runtime": 23
+					},
+					{
+						"id": 34414,
+						"episode_number": 12,
+						"name": "Titans East (1)",
+						"air_date": "2005-01-15",
+						"runtime": 23
+					},
+					{
+						"id": 34415,
+						"episode_number": 13,
+						"name": "Titans East (2)",
+						"air_date": "2005-01-22",
+						"runtime": 23
+					}
+				]
+			},
+			"604/4": {
+				"episodes": [
+					{
+						"id": 34402,
+						"episode_number": 1,
+						"name": "Don't Touch That Dial",
+						"air_date": "2005-01-17",
+						"runtime": 23
+					},
+					{
+						"id": 34392,
+						"episode_number": 2,
+						"name": "The Quest",
+						"air_date": "2005-01-29",
+						"runtime": 23
+					},
+					{
+						"id": 34391,
+						"episode_number": 3,
+						"name": "Birthmark",
+						"air_date": "2005-02-05",
+						"runtime": 23
+					},
+					{
+						"id": 34390,
+						"episode_number": 4,
+						"name": "Cyborg the Barbarian",
+						"air_date": "2005-02-12",
+						"runtime": 23
+					},
+					{
+						"id": 34393,
+						"episode_number": 5,
+						"name": "Employee of the Month",
+						"air_date": "2005-02-19",
+						"runtime": 23
+					},
+					{
+						"id": 34394,
+						"episode_number": 6,
+						"name": "Troq",
+						"air_date": "2005-05-09",
+						"runtime": 23
+					},
+					{
+						"id": 34395,
+						"episode_number": 7,
+						"name": "The Prophecy",
+						"air_date": "2005-06-04",
+						"runtime": 23
+					},
+					{
+						"id": 34396,
+						"episode_number": 8,
+						"name": "Stranded",
+						"air_date": "2005-06-11",
+						"runtime": 23
+					},
+					{
+						"id": 34397,
+						"episode_number": 9,
+						"name": "Overdrive",
+						"air_date": "2005-06-18",
+						"runtime": 23
+					},
+					{
+						"id": 34398,
+						"episode_number": 10,
+						"name": "Mother Mae-Eye",
+						"air_date": "2005-06-25",
+						"runtime": 23
+					},
+					{
+						"id": 34399,
+						"episode_number": 11,
+						"name": "The End (1)",
+						"air_date": "2005-07-02",
+						"runtime": 23
+					},
+					{
+						"id": 34400,
+						"episode_number": 12,
+						"name": "The End (2)",
+						"air_date": "2005-07-09",
+						"runtime": 23
+					},
+					{
+						"id": 34401,
+						"episode_number": 13,
+						"name": "The End (3)",
+						"air_date": "2005-07-16",
+						"runtime": 23
+					}
+				]
+			},
+			"604/5": {
+				"episodes": [
+					{
+						"id": 34377,
+						"episode_number": 1,
+						"name": "Homecoming (1)",
+						"air_date": "2005-09-24",
+						"runtime": 23
+					},
+					{
+						"id": 34378,
+						"episode_number": 2,
+						"name": "Homecoming (2)",
+						"air_date": "2005-10-01",
+						"runtime": 23
+					},
+					{
+						"id": 34379,
+						"episode_number": 3,
+						"name": "Trust",
+						"air_date": "2005-10-08",
+						"runtime": 23
+					},
+					{
+						"id": 34380,
+						"episode_number": 4,
+						"name": "For Real",
+						"air_date": "2005-10-15",
+						"runtime": 23
+					},
+					{
+						"id": 34381,
+						"episode_number": 5,
+						"name": "Snowblind",
+						"air_date": "2005-10-22",
+						"runtime": 23
+					},
+					{
+						"id": 34382,
+						"episode_number": 6,
+						"name": "Kole",
+						"air_date": "2005-11-05",
+						"runtime": 23
+					},
+					{
+						"id": 34383,
+						"episode_number": 7,
+						"name": "Hide and Seek",
+						"air_date": "2005-11-12",
+						"runtime": 23
+					},
+					{
+						"id": 34384,
+						"episode_number": 8,
+						"name": "Lightspeed",
+						"air_date": "2005-12-03",
+						"runtime": 23
+					},
+					{
+						"id": 34385,
+						"episode_number": 9,
+						"name": "Revved Up",
+						"air_date": "2005-12-10",
+						"runtime": 23
+					},
+					{
+						"id": 34386,
+						"episode_number": 10,
+						"name": "Go!",
+						"air_date": "2005-12-17",
+						"runtime": 23
+					},
+					{
+						"id": 34387,
+						"episode_number": 11,
+						"name": "Calling All Titans",
+						"air_date": "2006-01-07",
+						"runtime": 23
+					},
+					{
+						"id": 34388,
+						"episode_number": 12,
+						"name": "Titans Together",
+						"air_date": "2006-01-14",
+						"runtime": 23
+					},
+					{
+						"id": 34389,
+						"episode_number": 13,
+						"name": "Things Change",
+						"air_date": "2006-01-16",
+						"runtime": 23
+					}
+				]
+			}
+		},
+		"searchTv": {}
+	},
+	"cases": [
+		{
+			"request": {
+				"name": "Ratched S01 2160p NF WEBRip DDP5.1 x265-NTb [RiCK]",
+				"hash": null,
+				"imdbId": "tt7423538",
+				"files": [
+					{
+						"path": "Ratched.S01E01.Pilot.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Ratched.S01E02.Ice.Pick.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Ratched.S01E03.The.Dance.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Ratched.S01E04.Angel.of.Mercy.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Ratched.S01E05.Angel.of.Mercy.Part.II.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Ratched.S01E06.Mildred.and.Edmund.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Ratched.S01E07.The.Bucket.List.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Ratched.S01E08.Got.No.Strings.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				["Ratched.S01E01.Pilot.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv", "S1E1", null],
+				["Ratched.S01E02.Ice.Pick.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv", "S1E2", null],
+				["Ratched.S01E03.The.Dance.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv", "S1E5", null],
+				["Ratched.S01E04.Angel.of.Mercy.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv", "S1E3", null],
+				[
+					"Ratched.S01E05.Angel.of.Mercy.Part.II.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv",
+					"S1E4",
+					null
+				],
+				[
+					"Ratched.S01E06.Mildred.and.Edmund.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv",
+					"S1E8",
+					null
+				],
+				[
+					"Ratched.S01E07.The.Bucket.List.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv",
+					"S1E7",
+					null
+				],
+				["Ratched.S01E08.Got.No.Strings.2160p.NF.WEBRip.DDP5.1.x265-NTb.mkv", "S1E6", null]
+			]
+		},
+		{
+			"request": {
+				"name": "Юные Титаны  Teen Titans  Сезон 1-5  Серии 1-65 из 65 [2003-2006, WEB-DL 1080p] Original + Sub (Rus)",
+				"hash": null,
+				"imdbId": "tt0343314",
+				"files": [
+					{
+						"path": "Teen.Titans.S01E01.Divide.And.Conquer.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Teen.Titans.S01E02.Sisters.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Teen.Titans.S01E03.Final.Exam.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Teen.Titans.S01E04.Forces.Of.Nature.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Teen.Titans.S01E05.The.Sum.Of.His.Parts.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Teen.Titans.S01E06.Nevermore.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Teen.Titans.S01E07.Switched.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Teen.Titans.S01E08.Deep.Six.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Teen.Titans.S01E09.Masks.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Teen.Titans.S01E10.Mad.Mod.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Teen.Titans.S01E11.Car.Trouble.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Teen.Titans.S01E12.Apprentice.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Teen.Titans.S01E13.Apprentice.Pt.II.1080p.MIXED.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 1"
+					},
+					{
+						"path": "Teen.Titans.S02E01.How.Long.Is.Forever.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Teen.Titans.S02E02.Every.Dog.Has.His.Day.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Teen.Titans.S02E03.Terra.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Teen.Titans.S02E04.Only.Human.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Teen.Titans.S02E05.Fear.Itself.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Teen.Titans.S02E06.Date.With.Destiny.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Teen.Titans.S02E07.Transformation.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Teen.Titans.S02E08.Titan.Rising.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Teen.Titans.S02E09.Winner.Take.All.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Teen.Titans.S02E10.Betrayal.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Teen.Titans.S02E11.Fractured.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Teen.Titans.S02E12.Aftershock.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Teen.Titans.S02E13.Aftershock.Pt.II.1080p.MIXED.AAC2.0.H.264-DAWN.mkv",
+						"folder": "Season 2"
+					},
+					{
+						"path": "Teen.Titans.S03E01.Deception.1080p.WEB-DL.H.264-BS666.mkv",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Teen.Titans.S03E02.X.1080p.WEB-DL.H.264-BS666.mkv",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Teen.Titans.S03E03.Betrothed.1080p.WEB-DL.H.264-BS666.mkv",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Teen.Titans.S03E04.Crash.1080p.WEB-DL.H.264-BS666.mkv",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Teen.Titans.S03E05.Haunted.1080p.WEB-DL.H.264-BS666.mkv",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Teen.Titans.S03E06.Spellbound.1080p.WEB-DL.H.264-BS666.mkv",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Teen.Titans.S03E07.Revolution.1080p.WEB-DL.H.264-BS666.mkv",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Teen.Titans.S03E08.Wavelength.1080p.WEB-DL.H.264-BS666.mkv",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Teen.Titans.S03E09.The.Beast.Within.1080p.WEB-DL.H.264-BS666.mkv",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Teen.Titans.S03E10.Can.I.Keep.Him.1080p.WEB-DL.H.264-BS666.mkv",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Teen.Titans.S03E11.Bunny.Raven.1080p.WEB-DL.H.264-BS666.mkv",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Teen.Titans.S03E12.Titans.East.Pt.1.1080p.WEB-DL.H.264-BS666.mkv",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Teen.Titans.S03E13.Titans.East.Pt.2.1080p.WEB-DL.H.264-BS666.mkv",
+						"folder": "Season 3"
+					},
+					{
+						"path": "Teen.Titans.S04E01.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 4"
+					},
+					{
+						"path": "Teen.Titans.S04E02.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 4"
+					},
+					{
+						"path": "Teen.Titans.S04E03.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 4"
+					},
+					{
+						"path": "Teen.Titans.S04E04.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 4"
+					},
+					{
+						"path": "Teen.Titans.S04E05.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 4"
+					},
+					{
+						"path": "Teen.Titans.S04E06.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 4"
+					},
+					{
+						"path": "Teen.Titans.S04E07.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 4"
+					},
+					{
+						"path": "Teen.Titans.S04E08.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 4"
+					},
+					{
+						"path": "Teen.Titans.S04E09.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 4"
+					},
+					{
+						"path": "Teen.Titans.S04E10.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 4"
+					},
+					{
+						"path": "Teen.Titans.S04E11.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 4"
+					},
+					{
+						"path": "Teen.Titans.S04E12.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 4"
+					},
+					{
+						"path": "Teen.Titans.S04E13.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 4"
+					},
+					{
+						"path": "Teen.Titans.S05E01.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 5"
+					},
+					{
+						"path": "Teen.Titans.S05E02.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 5"
+					},
+					{
+						"path": "Teen.Titans.S05E03.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 5"
+					},
+					{
+						"path": "Teen.Titans.S05E04.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 5"
+					},
+					{
+						"path": "Teen.Titans.S05E05.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 5"
+					},
+					{
+						"path": "Teen.Titans.S05E06.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 5"
+					},
+					{
+						"path": "Teen.Titans.S05E07.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 5"
+					},
+					{
+						"path": "Teen.Titans.S05E08.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 5"
+					},
+					{
+						"path": "Teen.Titans.S05E09.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 5"
+					},
+					{
+						"path": "Teen.Titans.S05E10.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 5"
+					},
+					{
+						"path": "Teen.Titans.S05E11.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 5"
+					},
+					{
+						"path": "Teen.Titans.S05E12.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 5"
+					},
+					{
+						"path": "Teen.Titans.S05E13.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv",
+						"folder": "Season 5"
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				[
+					"Teen.Titans.S01E01.Divide.And.Conquer.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S1E3",
+					null
+				],
+				["Teen.Titans.S01E02.Sisters.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv", "S1E2", null],
+				[
+					"Teen.Titans.S01E03.Final.Exam.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S1E1",
+					null
+				],
+				[
+					"Teen.Titans.S01E04.Forces.Of.Nature.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S1E4",
+					null
+				],
+				[
+					"Teen.Titans.S01E05.The.Sum.Of.His.Parts.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S1E5",
+					null
+				],
+				[
+					"Teen.Titans.S01E06.Nevermore.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S1E6",
+					null
+				],
+				["Teen.Titans.S01E07.Switched.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv", "S1E7", null],
+				["Teen.Titans.S01E08.Deep.Six.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv", "S1E8", null],
+				["Teen.Titans.S01E09.Masks.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv", "S1E9", null],
+				["Teen.Titans.S01E10.Mad.Mod.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv", "S1E10", null],
+				[
+					"Teen.Titans.S01E11.Car.Trouble.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S1E13",
+					null
+				],
+				[
+					"Teen.Titans.S01E12.Apprentice.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S1E11",
+					null
+				],
+				[
+					"Teen.Titans.S01E13.Apprentice.Pt.II.1080p.MIXED.AAC2.0.H.264-DAWN.mkv",
+					"S1E12",
+					null
+				],
+				[
+					"Teen.Titans.S02E01.How.Long.Is.Forever.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S2E1",
+					null
+				],
+				[
+					"Teen.Titans.S02E02.Every.Dog.Has.His.Day.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S2E2",
+					null
+				],
+				["Teen.Titans.S02E03.Terra.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv", "S2E3", null],
+				[
+					"Teen.Titans.S02E04.Only.Human.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S2E4",
+					null
+				],
+				[
+					"Teen.Titans.S02E05.Fear.Itself.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S2E5",
+					null
+				],
+				[
+					"Teen.Titans.S02E06.Date.With.Destiny.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S2E6",
+					null
+				],
+				[
+					"Teen.Titans.S02E07.Transformation.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S2E7",
+					null
+				],
+				[
+					"Teen.Titans.S02E08.Titan.Rising.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S2E8",
+					null
+				],
+				[
+					"Teen.Titans.S02E09.Winner.Take.All.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S2E9",
+					null
+				],
+				[
+					"Teen.Titans.S02E10.Betrayal.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S2E10",
+					null
+				],
+				[
+					"Teen.Titans.S02E11.Fractured.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S2E11",
+					null
+				],
+				[
+					"Teen.Titans.S02E12.Aftershock.1080p.GP.WEB-DL.AAC2.0.H.264-DAWN.mkv",
+					"S2E12",
+					null
+				],
+				[
+					"Teen.Titans.S02E13.Aftershock.Pt.II.1080p.MIXED.AAC2.0.H.264-DAWN.mkv",
+					"S2E13",
+					null
+				],
+				["Teen.Titans.S03E01.Deception.1080p.WEB-DL.H.264-BS666.mkv", "S3E1", null],
+				["Teen.Titans.S03E02.X.1080p.WEB-DL.H.264-BS666.mkv", "S3E2", null],
+				["Teen.Titans.S03E03.Betrothed.1080p.WEB-DL.H.264-BS666.mkv", "S3E3", null],
+				["Teen.Titans.S03E04.Crash.1080p.WEB-DL.H.264-BS666.mkv", "S3E4", null],
+				["Teen.Titans.S03E05.Haunted.1080p.WEB-DL.H.264-BS666.mkv", "S3E5", null],
+				["Teen.Titans.S03E06.Spellbound.1080p.WEB-DL.H.264-BS666.mkv", "S3E6", null],
+				["Teen.Titans.S03E07.Revolution.1080p.WEB-DL.H.264-BS666.mkv", "S3E7", null],
+				["Teen.Titans.S03E08.Wavelength.1080p.WEB-DL.H.264-BS666.mkv", "S3E8", null],
+				["Teen.Titans.S03E09.The.Beast.Within.1080p.WEB-DL.H.264-BS666.mkv", "S3E9", null],
+				["Teen.Titans.S03E10.Can.I.Keep.Him.1080p.WEB-DL.H.264-BS666.mkv", "S3E10", null],
+				["Teen.Titans.S03E11.Bunny.Raven.1080p.WEB-DL.H.264-BS666.mkv", "S3E11", null],
+				["Teen.Titans.S03E12.Titans.East.Pt.1.1080p.WEB-DL.H.264-BS666.mkv", "S3E12", null],
+				["Teen.Titans.S03E13.Titans.East.Pt.2.1080p.WEB-DL.H.264-BS666.mkv", "S3E13", null],
+				["Teen.Titans.S04E01.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S4E1", null],
+				["Teen.Titans.S04E02.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S4E2", null],
+				["Teen.Titans.S04E03.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S4E3", null],
+				["Teen.Titans.S04E04.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S4E4", null],
+				["Teen.Titans.S04E05.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S4E5", null],
+				["Teen.Titans.S04E06.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S4E6", null],
+				["Teen.Titans.S04E07.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S4E7", null],
+				["Teen.Titans.S04E08.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S4E8", null],
+				["Teen.Titans.S04E09.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S4E9", null],
+				["Teen.Titans.S04E10.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S4E10", null],
+				["Teen.Titans.S04E11.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S4E11", null],
+				["Teen.Titans.S04E12.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S4E12", null],
+				["Teen.Titans.S04E13.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S4E13", null],
+				["Teen.Titans.S05E01.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S5E1", null],
+				["Teen.Titans.S05E02.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S5E2", null],
+				["Teen.Titans.S05E03.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S5E3", null],
+				["Teen.Titans.S05E04.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S5E4", null],
+				["Teen.Titans.S05E05.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S5E5", null],
+				["Teen.Titans.S05E06.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S5E6", null],
+				["Teen.Titans.S05E07.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S5E7", null],
+				["Teen.Titans.S05E08.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S5E8", null],
+				["Teen.Titans.S05E09.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S5E9", null],
+				["Teen.Titans.S05E10.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S5E10", null],
+				["Teen.Titans.S05E11.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S5E11", null],
+				["Teen.Titans.S05E12.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S5E12", null],
+				["Teen.Titans.S05E13.1080p.WEB-DL.AAC2.0.H.264-n1k.mkv", "S5E13", null]
+			]
+		}
+	],
+	"source": "Two of production's recorded placement misses as DMM's file list for each release's hash holds them on 2026-12-04 (each release's name, its videos, no hash, its IMDb id, `parts` and `shows`): `Ratched S01 2160p NF WEBRip DDP5.1 x265-NTb [RiCK]` (8 videos) and `Юные Титаны  Teen Titans  Сезон 1-5  Серии 1-65 из 65 [2003-2006, WEB-DL 1080p] Original + Sub (Rus)` (65); TMDB's find for each IMDb id, the shows and the seasons placement read, and the searches for their names and the shows found, from TMDB's own API on 2026-12-05, cut to the fields placement reads. `placed` is each file's TMDB season and episodes and its part"
+}
