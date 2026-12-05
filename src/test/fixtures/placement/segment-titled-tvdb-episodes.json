@@ -1,0 +1,1382 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt13135714": null
+		},
+		"find": {
+			"tt13135714": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 111834,
+						"name": "Stillwater",
+						"first_air_date": "2020-12-04"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"111834": {
+				"id": 111834,
+				"name": "Stillwater",
+				"original_name": "Stillwater",
+				"first_air_date": "2020-12-04",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 10762
+					},
+					{
+						"id": 16
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "3d animation"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt13135714",
+					"tvdb_id": 388611
+				},
+				"networks": [
+					{
+						"id": 2552,
+						"name": "Apple TV"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "熊猫静水"
+						},
+						{
+							"title": "Sakari"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Eau-Paisible"
+							}
+						},
+						{
+							"data": {
+								"name": "Eau-Paisible"
+							}
+						},
+						{
+							"data": {
+								"name": "Stilwater"
+							}
+						},
+						{
+							"data": {
+								"name": "Stilles Wasser"
+							}
+						},
+						{
+							"data": {
+								"name": "Acquasilente"
+							}
+						},
+						{
+							"data": {
+								"name": "Víztükre"
+							}
+						},
+						{
+							"data": {
+								"name": "Bezvlnka"
+							}
+						},
+						{
+							"data": {
+								"name": "Sereno: O Panda Zen"
+							}
+						},
+						{
+							"data": {
+								"name": "Pequeñas historias zen"
+							}
+						},
+						{
+							"data": {
+								"name": "Тихая Вода"
+							}
+						},
+						{
+							"data": {
+								"name": "Lago tranquilo"
+							}
+						},
+						{
+							"data": {
+								"name": "'고요한 물' - Stillwater"
+							}
+						},
+						{
+							"data": {
+								"name": "熊貓靜水"
+							}
+						},
+						{
+							"data": {
+								"name": "熊貓靜水"
+							}
+						},
+						{
+							"data": {
+								"name": "ستيلووتر"
+							}
+						},
+						{
+							"data": {
+								"name": "Gấu Trúc Thông Thái"
+							}
+						},
+						{
+							"data": {
+								"name": "Panda Tafla"
+							}
+						},
+						{
+							"data": {
+								"name": "Пригоди мудрої панди"
+							}
+						},
+						{
+							"data": {
+								"name": "パンダのシズカ"
+							}
+						},
+						{
+							"data": {
+								"name": "مرداب"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "2020-12-04",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 7,
+						"air_date": "2022-03-17",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 10,
+						"air_date": "2023-05-19",
+						"name": "Season 3"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 5,
+						"air_date": "2025-07-30",
+						"name": "Season 4"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 5,
+						"air_date": "2026-08-20",
+						"name": "Season 5"
+					}
+				]
+			},
+			"290164": {
+				"id": 290164,
+				"name": "Stillwater",
+				"original_name": "Stillwater",
+				"first_air_date": "",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [],
+				"keywords": {
+					"results": [
+						{
+							"name": "small town"
+						},
+						{
+							"name": "based on comic"
+						},
+						{
+							"name": "horror"
+						},
+						{
+							"name": "thriller"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt36730636",
+					"tvdb_id": 463110
+				},
+				"networks": [
+					{
+						"id": 1024,
+						"name": "Prime Video"
+					}
+				],
+				"alternative_titles": {
+					"results": []
+				},
+				"translations": {
+					"translations": []
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 0,
+						"air_date": null,
+						"name": "Season 1"
+					}
+				]
+			}
+		},
+		"episodeGroups": {
+			"111834": {
+				"results": []
+			},
+			"290164": {
+				"results": []
+			}
+		},
+		"season": {
+			"111834/1": {
+				"episodes": [
+					{
+						"id": 2471602,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "The Impossible Dream / Stuck in the Rain",
+						"air_date": "2020-12-04",
+						"runtime": 24
+					},
+					{
+						"id": 2543744,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Gift of Compassion / Larger Than Life",
+						"air_date": "2020-12-04",
+						"runtime": 24
+					},
+					{
+						"id": 2543746,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Soaked / A Perfect Fit",
+						"air_date": "2020-12-04",
+						"runtime": 23
+					},
+					{
+						"id": 2543748,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Downward Dog / The Sleeping Moon",
+						"air_date": "2020-12-04",
+						"runtime": 24
+					},
+					{
+						"id": 2543750,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "The Race / Dressed Up",
+						"air_date": "2020-12-04",
+						"runtime": 23
+					},
+					{
+						"id": 2543752,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "The Haircut / Paper Wings",
+						"air_date": "2020-12-04",
+						"runtime": 23
+					},
+					{
+						"id": 3160462,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Loud Colors / Tied up in Knots",
+						"air_date": "2021-08-27",
+						"runtime": 23
+					},
+					{
+						"id": 3160464,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "Crossing Over / Kind of Blue",
+						"air_date": "2021-08-27",
+						"runtime": 23
+					},
+					{
+						"id": 3160471,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Out on a Limb / Sandcastles",
+						"air_date": "2021-08-27",
+						"runtime": 24
+					},
+					{
+						"id": 3160473,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "The Unexpected Gift / Celebration Song",
+						"air_date": "2021-08-27",
+						"runtime": 23
+					},
+					{
+						"id": 3160475,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "The Trade / Winter Wonder",
+						"air_date": "2021-08-27",
+						"runtime": 23
+					},
+					{
+						"id": 3375693,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "Ghost Story",
+						"air_date": "2021-10-01",
+						"runtime": 24
+					},
+					{
+						"id": 3375694,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "The Way Home",
+						"air_date": "2021-12-02",
+						"runtime": 25
+					}
+				]
+			},
+			"111834/2": {
+				"episodes": [
+					{
+						"id": 3585633,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "The Visit / Showtime",
+						"air_date": "2022-03-17",
+						"runtime": 23
+					},
+					{
+						"id": 3585635,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Karl's Museum / The Helper",
+						"air_date": "2022-03-17",
+						"runtime": 24
+					},
+					{
+						"id": 3585637,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "Band Aid / The Good Morning",
+						"air_date": "2022-03-17",
+						"runtime": 23
+					},
+					{
+						"id": 3585646,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "Building Big / Falling Leaves",
+						"air_date": "2022-03-17",
+						"runtime": 24
+					},
+					{
+						"id": 3602975,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "Stitch Marks / Friends Forever",
+						"air_date": "2022-03-17",
+						"runtime": 23
+					},
+					{
+						"id": 3602977,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "Hide and Seek / The Trip",
+						"air_date": "2022-03-17",
+						"runtime": 24
+					},
+					{
+						"id": 3602979,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "One Drop Makes an Ocean",
+						"air_date": "2022-04-15",
+						"runtime": 23
+					}
+				]
+			},
+			"111834/3": {
+				"episodes": [
+					{
+						"id": 4190688,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "Waiting / Bake Sale",
+						"air_date": "2023-05-19",
+						"runtime": 24
+					},
+					{
+						"id": 4454357,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "Captain Koo / Digging Deeper",
+						"air_date": "2023-05-19",
+						"runtime": 24
+					},
+					{
+						"id": 4454359,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "Tons of Fun / Apologies",
+						"air_date": "2023-05-19",
+						"runtime": 23
+					},
+					{
+						"id": 4454361,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "Sounds Like Poetry / Birdwatching",
+						"air_date": "2023-05-19",
+						"runtime": 23
+					},
+					{
+						"id": 4454363,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "New Neighbors / Koo's Gift",
+						"air_date": "2023-05-19",
+						"runtime": 24
+					},
+					{
+						"id": 4462038,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "Friendly Wishes / Growing Together",
+						"air_date": "2023-05-19",
+						"runtime": 24
+					},
+					{
+						"id": 4462047,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "The Catio / Campout",
+						"air_date": "2023-05-19",
+						"runtime": 24
+					},
+					{
+						"id": 4462051,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "Book Club / Treasure Hunt",
+						"air_date": "2023-05-19",
+						"runtime": 24
+					},
+					{
+						"id": 4462054,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "The Catch / Missing Out",
+						"air_date": "2023-05-19",
+						"runtime": 23
+					},
+					{
+						"id": 4462059,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "I'm Bored / Art Fair",
+						"air_date": "2023-05-19",
+						"runtime": 24
+					}
+				]
+			},
+			"111834/4": {
+				"episodes": [
+					{
+						"id": 6335635,
+						"season_number": 4,
+						"episode_number": 1,
+						"name": "Good, Better, Best / Raking Leaves",
+						"air_date": "2025-07-31",
+						"runtime": 24
+					},
+					{
+						"id": 6411763,
+						"season_number": 4,
+						"episode_number": 2,
+						"name": "Finders Keepers / Good Advice",
+						"air_date": "2025-07-31",
+						"runtime": 24
+					},
+					{
+						"id": 6411764,
+						"season_number": 4,
+						"episode_number": 3,
+						"name": "Story Time / Ring the Bell",
+						"air_date": "2025-07-31",
+						"runtime": 25
+					},
+					{
+						"id": 6411765,
+						"season_number": 4,
+						"episode_number": 4,
+						"name": "Stage Fright / The Cast",
+						"air_date": "2025-07-31",
+						"runtime": 24
+					},
+					{
+						"id": 6411766,
+						"season_number": 4,
+						"episode_number": 5,
+						"name": "The Sleepover / Snow Day",
+						"air_date": "2025-07-31",
+						"runtime": 25
+					}
+				]
+			},
+			"111834/5": {
+				"episodes": [
+					{
+						"id": 7539682,
+						"season_number": 5,
+						"episode_number": 1,
+						"name": "Addy's Break / Puzzled",
+						"air_date": "2026-08-20",
+						"runtime": 26
+					},
+					{
+						"id": 7539683,
+						"season_number": 5,
+						"episode_number": 2,
+						"name": "Bento Lunch / Michael's Island",
+						"air_date": "2026-08-20",
+						"runtime": 26
+					},
+					{
+						"id": 7539685,
+						"season_number": 5,
+						"episode_number": 3,
+						"name": "Can't Sleep / Missing Mumu",
+						"air_date": "2026-08-20",
+						"runtime": 26
+					},
+					{
+						"id": 7539686,
+						"season_number": 5,
+						"episode_number": 4,
+						"name": "Not Fair / Big for a Day",
+						"air_date": "2026-08-20",
+						"runtime": 26
+					},
+					{
+						"id": 7539687,
+						"season_number": 5,
+						"episode_number": 5,
+						"name": "The New Friend / Panda Scouts",
+						"air_date": "2026-08-20",
+						"runtime": 27
+					}
+				]
+			},
+			"290164/1": {
+				"episodes": []
+			}
+		},
+		"tvdbEpisodes": {
+			"388611": {
+				"data": {
+					"episodes": [
+						{
+							"id": 8075425,
+							"name": "The Impossible Dream",
+							"aired": "2020-12-04",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8075432,
+							"name": "Stuck in the Rain",
+							"aired": "2020-12-04",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8075434,
+							"name": "Gift of Compassion",
+							"aired": "2020-12-04",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8075440,
+							"name": "Larger Than Life",
+							"aired": "2020-12-04",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8075446,
+							"name": "Soaked",
+							"aired": "2020-12-04",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8075448,
+							"name": "A Perfect Fit",
+							"aired": "2020-12-04",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8075449,
+							"name": "Downward Dog",
+							"aired": "2020-12-04",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8075451,
+							"name": "The Sleeping Moon",
+							"aired": "2020-12-04",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8075453,
+							"name": "The Race",
+							"aired": "2020-12-04",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8075454,
+							"name": "Dressed Up",
+							"aired": "2020-12-04",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8075455,
+							"name": "The Haircut",
+							"aired": "2020-12-04",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8075458,
+							"name": "Paper Wings",
+							"aired": "2020-12-04",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8636479,
+							"name": "Loud Colors",
+							"aired": "2021-08-27",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8636480,
+							"name": "Tied Up in Knots",
+							"aired": "2021-08-27",
+							"number": 14,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8636481,
+							"name": "Crossing Over",
+							"aired": "2021-08-27",
+							"number": 15,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8636482,
+							"name": "Kind of Blue",
+							"aired": "2021-08-27",
+							"number": 16,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8636483,
+							"name": "Out on a Limb",
+							"aired": "2021-08-27",
+							"number": 17,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8636484,
+							"name": "Sandcastles",
+							"aired": "2021-08-27",
+							"number": 18,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8636485,
+							"name": "The Unexpected Gift",
+							"aired": "2021-08-27",
+							"number": 19,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8636486,
+							"name": "Celebration Song",
+							"aired": "2021-08-27",
+							"number": 20,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8636487,
+							"name": "The Trade",
+							"aired": "2021-08-27",
+							"number": 21,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8636488,
+							"name": "Winter Wonder",
+							"aired": "2021-08-27",
+							"number": 22,
+							"seasonNumber": 1,
+							"runtime": 12
+						},
+						{
+							"id": 8660274,
+							"name": "Ghost Story",
+							"aired": "2021-10-01",
+							"number": 23,
+							"seasonNumber": 1,
+							"runtime": 24
+						},
+						{
+							"id": 8896536,
+							"name": "The Way Home",
+							"aired": "2021-12-03",
+							"number": 24,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 9054168,
+							"name": "The Visit",
+							"aired": "2022-03-18",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 9054169,
+							"name": "Showtime",
+							"aired": "2022-03-18",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 9054170,
+							"name": "Karl’s Museum",
+							"aired": "2022-03-18",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 9054171,
+							"name": "The Helper",
+							"aired": "2022-03-18",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 9054172,
+							"name": "Band Aid",
+							"aired": "2022-03-18",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 9054173,
+							"name": "The Good Morning",
+							"aired": "2022-03-18",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 9054174,
+							"name": "Building Big",
+							"aired": "2022-03-18",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 9054175,
+							"name": "Falling Leaves",
+							"aired": "2022-03-18",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 9054176,
+							"name": "Stitch Marks",
+							"aired": "2022-03-18",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 9054177,
+							"name": "Friends Forever",
+							"aired": "2022-03-18",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 9054178,
+							"name": "Hide and Seek",
+							"aired": "2022-03-18",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 9054179,
+							"name": "The Trip",
+							"aired": "2022-03-18",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 12
+						},
+						{
+							"id": 9054189,
+							"name": "One Drop Makes an Ocean",
+							"aired": "2022-04-15",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 23
+						},
+						{
+							"id": 9784608,
+							"name": "Waiting",
+							"aired": "2023-05-19",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797161,
+							"name": "Bake Sale",
+							"aired": "2023-05-19",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797162,
+							"name": "Captain Koo",
+							"aired": "2023-05-19",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797163,
+							"name": "Digging Deeper",
+							"aired": "2023-05-19",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797164,
+							"name": "Tons of Fun",
+							"aired": "2023-05-19",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797165,
+							"name": "Apologies",
+							"aired": "2023-05-19",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797166,
+							"name": "Sounds Like Poetry",
+							"aired": "2023-05-19",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797167,
+							"name": "Birdwatching",
+							"aired": "2023-05-19",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797168,
+							"name": "New Neighbors",
+							"aired": "2023-05-19",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797169,
+							"name": "Koo's Gift",
+							"aired": "2023-05-19",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797170,
+							"name": "Friendly Wishes",
+							"aired": "2023-05-19",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797171,
+							"name": "Growing Together",
+							"aired": "2023-05-19",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797172,
+							"name": "The Catio",
+							"aired": "2023-05-19",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797173,
+							"name": "Campout",
+							"aired": "2023-05-19",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797174,
+							"name": "Book Club",
+							"aired": "2023-05-19",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797175,
+							"name": "Treasure Hunt",
+							"aired": "2023-05-19",
+							"number": 16,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797176,
+							"name": "The Catch",
+							"aired": "2023-05-19",
+							"number": 17,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797177,
+							"name": "Missing Out",
+							"aired": "2023-05-19",
+							"number": 18,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797178,
+							"name": "I'm Bored",
+							"aired": "2023-05-19",
+							"number": 19,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 9797179,
+							"name": "Art Fair",
+							"aired": "2023-05-19",
+							"number": 20,
+							"seasonNumber": 3,
+							"runtime": 12
+						},
+						{
+							"id": 11229326,
+							"name": "Good, Better, Best",
+							"aired": "2025-08-01",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 11268306,
+							"name": "Raking Leaves",
+							"aired": "2025-08-01",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 11247526,
+							"name": "Finders Keepers",
+							"aired": "2025-08-01",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 11268307,
+							"name": "Good Advice",
+							"aired": "2025-08-01",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 11247528,
+							"name": "Story Time",
+							"aired": "2025-08-01",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 11268308,
+							"name": "Ring the Bell",
+							"aired": "2025-08-01",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 11268028,
+							"name": "Stage Fright",
+							"aired": "2025-08-01",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 11268309,
+							"name": "The Cast",
+							"aired": "2025-08-01",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 11268030,
+							"name": "The Sleepover",
+							"aired": "2025-08-01",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 11268310,
+							"name": "Snow Day",
+							"aired": "2025-08-01",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 12
+						},
+						{
+							"id": 11886719,
+							"name": "Addy's Break",
+							"aired": "2026-08-21",
+							"number": 1,
+							"seasonNumber": 5,
+							"runtime": null
+						},
+						{
+							"id": 11886720,
+							"name": "Puzzled",
+							"aired": "2026-08-21",
+							"number": 2,
+							"seasonNumber": 5,
+							"runtime": null
+						},
+						{
+							"id": 11886721,
+							"name": "Bento Lunch",
+							"aired": "2026-08-21",
+							"number": 3,
+							"seasonNumber": 5,
+							"runtime": null
+						},
+						{
+							"id": 11886722,
+							"name": "Michael's Island",
+							"aired": "2026-08-21",
+							"number": 4,
+							"seasonNumber": 5,
+							"runtime": null
+						},
+						{
+							"id": 11886723,
+							"name": "Can't Sleep",
+							"aired": "2026-08-21",
+							"number": 5,
+							"seasonNumber": 5,
+							"runtime": null
+						},
+						{
+							"id": 11886724,
+							"name": "Missing Mumu",
+							"aired": "2026-08-21",
+							"number": 6,
+							"seasonNumber": 5,
+							"runtime": null
+						},
+						{
+							"id": 11886725,
+							"name": "Not Fair",
+							"aired": "2026-08-21",
+							"number": 7,
+							"seasonNumber": 5,
+							"runtime": null
+						},
+						{
+							"id": 11886726,
+							"name": "Big for a Day",
+							"aired": "2026-08-21",
+							"number": 8,
+							"seasonNumber": 5,
+							"runtime": null
+						},
+						{
+							"id": 11886727,
+							"name": "The New Friend",
+							"aired": "2026-08-21",
+							"number": 9,
+							"seasonNumber": 5,
+							"runtime": null
+						},
+						{
+							"id": 11886728,
+							"name": "Panda Scouts",
+							"aired": "2026-08-21",
+							"number": 10,
+							"seasonNumber": 5,
+							"runtime": null
+						}
+					]
+				}
+			},
+			"463110": {
+				"data": {
+					"episodes": [
+						{
+							"id": 11110813,
+							"name": "TBA",
+							"aired": null,
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": null
+						}
+					]
+				}
+			}
+		},
+		"searchTv": {
+			"stillwater": {
+				"results": [
+					{
+						"id": 111834,
+						"name": "Stillwater",
+						"original_name": "Stillwater",
+						"first_air_date": "2020-12-04"
+					},
+					{
+						"id": 290164,
+						"name": "Stillwater",
+						"original_name": "Stillwater",
+						"first_air_date": ""
+					}
+				]
+			}
+		},
+		"seasonEpisodes": {
+			"tt36730636/1": {
+				"1": "tt49237746"
+			}
+		}
+	},
+	"placed": [
+		[
+			[
+				"Stillwater (2020) - S01E13E14 - Loud Colors and Tied Up in Knots (1080p ATVP WEB-DL x265 t3nzin).mkv",
+				"S1E7"
+			],
+			[
+				"Stillwater (2020) - S01E21E22 - The Trade and Winter Wonder (1080p ATVP WEB-DL x265 t3nzin).mkv",
+				"S1E11"
+			],
+			[
+				"Stillwater (2020) - S01E15E16 - Crossing Over and Kind of Blue (1080p ATVP WEB-DL x265 t3nzin).mkv",
+				"S1E8"
+			],
+			[
+				"Stillwater (2020) - S01E19E20 - The Unexpected Gift and Celebration Song (1080p ATVP WEB-DL x265 t3nzin).mkv",
+				"S1E10"
+			],
+			[
+				"Stillwater (2020) - S01E17E18 - Out on a Limb and Sandcastles (1080p ATVP WEB-DL x265 t3nzin).mkv",
+				"S1E9"
+			]
+		],
+		[
+			["Stillwater.S02E09E10.1080p.WEBRip.x265-RARBG.mp4", "S2E5"],
+			["Stillwater.S02E11E12.1080p.WEBRip.x265-RARBG.mp4", "S2E6"],
+			["Stillwater.S02E13.1080p.WEBRip.x265-RARBG.mp4", "S2E7"]
+		],
+		[
+			["Stillwater.S03E15-E16.1080p.ATVP.WEB-DL.DDPA5.1.H.264-FLUX.mkv", "S3E8"],
+			["Stillwater.S03E17-E18.1080p.ATVP.WEB-DL.DDPA5.1.H.264-FLUX.mkv", "S3E9"],
+			["Stillwater.S03E19-E20.1080p.ATVP.WEB-DL.DDPA5.1.H.264-FLUX.mkv", "S3E10"],
+			["Stillwater.S03E11-E12.1080p.ATVP.WEB-DL.DDPA5.1.H.264-FLUX.mkv", "S3E6"],
+			["Stillwater.S03E13-E14.1080p.ATVP.WEB-DL.DDPA5.1.H.264-FLUX.mkv", "S3E7"]
+		]
+	],
+	"requests": [
+		{
+			"name": "Stillwater (2020) Season 1 S01 (1080p ATVP WEB-DL x265 HEVC 10bit EAC3 Atmos 5.1 t3nzin)",
+			"hash": null,
+			"imdbId": "tt13135714",
+			"files": [
+				{
+					"path": "Stillwater (2020) - S01E13E14 - Loud Colors and Tied Up in Knots (1080p ATVP WEB-DL x265 t3nzin).mkv",
+					"folder": ""
+				},
+				{
+					"path": "Stillwater (2020) - S01E21E22 - The Trade and Winter Wonder (1080p ATVP WEB-DL x265 t3nzin).mkv",
+					"folder": ""
+				},
+				{
+					"path": "Stillwater (2020) - S01E15E16 - Crossing Over and Kind of Blue (1080p ATVP WEB-DL x265 t3nzin).mkv",
+					"folder": ""
+				},
+				{
+					"path": "Stillwater (2020) - S01E19E20 - The Unexpected Gift and Celebration Song (1080p ATVP WEB-DL x265 t3nzin).mkv",
+					"folder": ""
+				},
+				{
+					"path": "Stillwater (2020) - S01E17E18 - Out on a Limb and Sandcastles (1080p ATVP WEB-DL x265 t3nzin).mkv",
+					"folder": ""
+				}
+			],
+			"parts": true,
+			"shows": true
+		},
+		{
+			"name": "Stillwater.S02.1080p.WEBRip.x265-RARBG",
+			"hash": null,
+			"imdbId": "tt13135714",
+			"files": [
+				{
+					"path": "Stillwater.S02E09E10.1080p.WEBRip.x265-RARBG.mp4",
+					"folder": ""
+				},
+				{
+					"path": "Stillwater.S02E11E12.1080p.WEBRip.x265-RARBG.mp4",
+					"folder": ""
+				},
+				{
+					"path": "Stillwater.S02E13.1080p.WEBRip.x265-RARBG.mp4",
+					"folder": ""
+				}
+			],
+			"parts": true,
+			"shows": true
+		},
+		{
+			"name": "Stillwater.S03.1080p.ATVP.WEB-DL.DDPA5.1.H.264-FLUX",
+			"hash": null,
+			"imdbId": "tt13135714",
+			"files": [
+				{
+					"path": "Stillwater.S03E15-E16.1080p.ATVP.WEB-DL.DDPA5.1.H.264-FLUX.mkv",
+					"folder": ""
+				},
+				{
+					"path": "Stillwater.S03E17-E18.1080p.ATVP.WEB-DL.DDPA5.1.H.264-FLUX.mkv",
+					"folder": ""
+				},
+				{
+					"path": "Stillwater.S03E19-E20.1080p.ATVP.WEB-DL.DDPA5.1.H.264-FLUX.mkv",
+					"folder": ""
+				},
+				{
+					"path": "Stillwater.S03E11-E12.1080p.ATVP.WEB-DL.DDPA5.1.H.264-FLUX.mkv",
+					"folder": ""
+				},
+				{
+					"path": "Stillwater.S03E13-E14.1080p.ATVP.WEB-DL.DDPA5.1.H.264-FLUX.mkv",
+					"folder": ""
+				}
+			],
+			"parts": true,
+			"shows": true
+		}
+	],
+	"source": "Three releases of Stillwater (tt13135714) in production's PlacementMiss record (2026-12-05): `Stillwater (2020) Season 1 S01 (1080p ATVP WEB-DL x265 HEVC 10bit EAC3 Atmos 5.1 t3nzin)`, `Stillwater.S02.1080p.WEBRip.x265-RARBG` and `Stillwater.S03.1080p.ATVP.WEB-DL.DDPA5.1.H.264-FLUX`, each with the files the record left unplaced (`S01E13E14 - Loud Colors and Tied Up in Knots`, `S02E09E10`, `S03E15-E16`), folder empty, `parts` and `shows`, no hash. TMDB's and TheTVDB's answers from their own APIs on 2026-12-05, cut to the fields placement reads. `placed` is each file's season and episode."
+}

@@ -2997,6 +2997,27 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[]) {
 			break;
 		}
 	}
+	// TMDB's episode titled by its segments, "A / B", each of them one of TVDB's titled so alone and aired
+	// within a day of it, every segment so: Stillwater's S1E7 "Loud Colors / Tied up in Knots" is TVDB's
+	// S1E13 and S1E14, its parts
+	const segments = new Map<string, { j: number; part: number }[]>();
+	b.forEach((row, j) => {
+		const parts = row.name.split(' / ');
+		if (parts.length > 1 && !taken.has(j))
+			parts.forEach((part, n) =>
+				segments.set(fold(part), [...(segments.get(fold(part)) ?? []), { j, part: n + 1 }])
+			);
+	});
+	const held = new Map<number, [number, number][]>();
+	a.forEach((row, i) => {
+		const found =
+			pairs.has(i) || namedA.get(fold(row.name)) !== i ? [] : segments.get(fold(row.name));
+		if (found?.length === 1 && near(row, b[found[0].j]))
+			held.set(found[0].j, [...(held.get(found[0].j) ?? []), [i, found[0].part]]);
+	});
+	for (const [j, rows] of held)
+		if (rows.length === b[j].name.split(' / ').length)
+			for (const [i, part] of rows) pair(i, j, { part });
 	// an episode between two pairs is the one between theirs, aired within days of it: TVDB dates
 	// Bleach's S2E13 two days before TMDB's S1E33, which the pairs before and after them hold between
 	// them (Diners, Drive-Ins and Dives' S11E1 "From Pork to Tofu" is two weeks off TMDB's, another)

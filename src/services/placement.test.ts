@@ -91,6 +91,7 @@ import segmentLetters from '@/test/fixtures/placement/segment-letters.json';
 import segmentMarks from '@/test/fixtures/placement/segment-marks-in-titles.json';
 import segmentOfEpisode from '@/test/fixtures/placement/segment-of-tmdb-episode.json';
 import segmentRunAtNumber from '@/test/fixtures/placement/segment-run-at-own-number.json';
+import segmentTitled from '@/test/fixtures/placement/segment-titled-tvdb-episodes.json';
 import segmentTitles from '@/test/fixtures/placement/segment-titles.json';
 import segmentsDaysApart from '@/test/fixtures/placement/segments-days-apart.json';
 import joinedByAndSpelled from '@/test/fixtures/placement/segments-joined-by-and-spelled.json';
@@ -4342,5 +4343,19 @@ describe('a season folder named by its number alone (2026-12-05)', () => {
 		expect(of('101 Talking to the dead')).toBe('S1E1');
 		expect(of('806 - Area 51')).toBe('S8E6');
 		expect(files.filter(([, at]) => at === null)).toEqual([]);
+	});
+});
+
+describe("TVDB's segments of an episode TMDB titles by them (2026-12-05)", () => {
+	it('places a file of both segments on the one episode', async () => {
+		const files = await placedFiles(segmentTitled);
+		expect(files).toEqual(segmentTitled.placed);
+		const of = (part: string) => files.flat().find(([path]) => path!.includes(part))![1];
+		// TMDB's S1E7 "Loud Colors / Tied up in Knots" is TVDB's S1E13 and S1E14, whole: no S1E7-8
+		expect(of('S01E13E14 - Loud Colors')).toBe('S1E7');
+		// untitled too: TVDB's S2E9 "Stitch Marks" and S2E10 "Friends Forever" are TMDB's S2E5, S3E15
+		// "Book Club" and S3E16 "Treasure Hunt" its S3E8
+		expect(of('Stillwater.S02E09E10')).toBe('S2E5');
+		expect(of('Stillwater.S03E15-E16')).toBe('S3E8');
 	});
 });
