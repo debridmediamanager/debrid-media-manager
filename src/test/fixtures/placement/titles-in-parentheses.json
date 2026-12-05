@@ -1,0 +1,854 @@
+{
+	"answers": {
+		"find": {
+			"tt1991564": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 38867
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"38867": {
+				"id": 38867,
+				"name": "Lab Rats",
+				"original_name": "Lab Rats",
+				"external_ids": {
+					"imdb_id": "tt1991564",
+					"tvdb_id": 256394
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 20,
+						"air_date": "2012-02-27"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 26,
+						"air_date": "2013-02-25"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 26,
+						"air_date": "2014-02-17"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 24,
+						"air_date": "2015-03-18"
+					}
+				]
+			}
+		},
+		"season": {
+			"38867/1": {
+				"episodes": [
+					{
+						"id": 863550,
+						"episode_number": 1,
+						"name": "Crush Chop and Burn (1)",
+						"air_date": "2012-02-27",
+						"runtime": 23
+					},
+					{
+						"id": 863551,
+						"episode_number": 2,
+						"name": "Crush Chop and Burn (2)",
+						"air_date": "2012-02-27",
+						"runtime": 21
+					},
+					{
+						"id": 863552,
+						"episode_number": 3,
+						"name": "Commando App",
+						"air_date": "2012-03-05",
+						"runtime": 23
+					},
+					{
+						"id": 863553,
+						"episode_number": 4,
+						"name": "Leo's Jam",
+						"air_date": "2012-03-12",
+						"runtime": 23
+					},
+					{
+						"id": 863555,
+						"episode_number": 5,
+						"name": "Rats on a Train",
+						"air_date": "2012-03-19",
+						"runtime": 22
+					},
+					{
+						"id": 863557,
+						"episode_number": 6,
+						"name": "Exoskeleton vs. Grandma",
+						"air_date": "2012-04-06",
+						"runtime": 23
+					},
+					{
+						"id": 863554,
+						"episode_number": 7,
+						"name": "Smart and Smarter",
+						"air_date": "2012-04-23",
+						"runtime": 22
+					},
+					{
+						"id": 863556,
+						"episode_number": 8,
+						"name": "Bionic Birthday Fail",
+						"air_date": "2012-05-07",
+						"runtime": 23
+					},
+					{
+						"id": 863558,
+						"episode_number": 9,
+						"name": "Death Spiral Smackdown",
+						"air_date": "2012-06-07",
+						"runtime": 22
+					},
+					{
+						"id": 863559,
+						"episode_number": 10,
+						"name": "Can I Borrow the Helicopter?",
+						"air_date": "2012-06-14",
+						"runtime": 22
+					},
+					{
+						"id": 863560,
+						"episode_number": 11,
+						"name": "Back From the Future",
+						"air_date": "2012-06-21",
+						"runtime": 23
+					},
+					{
+						"id": 863561,
+						"episode_number": 12,
+						"name": "Chip Switch",
+						"air_date": "2012-06-28",
+						"runtime": 22
+					},
+					{
+						"id": 863563,
+						"episode_number": 13,
+						"name": "Drone Alone",
+						"air_date": "2012-07-05",
+						"runtime": 22
+					},
+					{
+						"id": 863562,
+						"episode_number": 14,
+						"name": "Chore Wars",
+						"air_date": "2012-07-12",
+						"runtime": 22
+					},
+					{
+						"id": 863564,
+						"episode_number": 15,
+						"name": "Dude, Where's My Lab?",
+						"air_date": "2012-07-16",
+						"runtime": 22
+					},
+					{
+						"id": 863565,
+						"episode_number": 16,
+						"name": "Air Leo",
+						"air_date": "2012-10-08",
+						"runtime": 22
+					},
+					{
+						"id": 863566,
+						"episode_number": 17,
+						"name": "Night of the Living Virus",
+						"air_date": "2012-10-15",
+						"runtime": 22
+					},
+					{
+						"id": 863567,
+						"episode_number": 18,
+						"name": "Mission Invisible",
+						"air_date": "2012-10-22",
+						"runtime": 22
+					},
+					{
+						"id": 863568,
+						"episode_number": 19,
+						"name": "Concert in a Can",
+						"air_date": "2012-10-29",
+						"runtime": 22
+					},
+					{
+						"id": 863569,
+						"episode_number": 20,
+						"name": "Mission: Space",
+						"air_date": "2012-11-05",
+						"runtime": 22
+					}
+				]
+			},
+			"38867/2": {
+				"episodes": [
+					{
+						"id": 863570,
+						"episode_number": 1,
+						"name": "Speed Trapped",
+						"air_date": "2013-02-25",
+						"runtime": 23
+					},
+					{
+						"id": 863578,
+						"episode_number": 2,
+						"name": "Spy Fly",
+						"air_date": "2013-03-04",
+						"runtime": 22
+					},
+					{
+						"id": 863574,
+						"episode_number": 3,
+						"name": "Missin' the Mission",
+						"air_date": "2013-03-11",
+						"runtime": 22
+					},
+					{
+						"id": 863579,
+						"episode_number": 4,
+						"name": "Quarantined",
+						"air_date": "2013-03-18",
+						"runtime": 22
+					},
+					{
+						"id": 863575,
+						"episode_number": 5,
+						"name": "Robot Fight Club",
+						"air_date": "2013-03-25",
+						"runtime": 22
+					},
+					{
+						"id": 863580,
+						"episode_number": 6,
+						"name": "Bro Down",
+						"air_date": "2013-04-01",
+						"runtime": null
+					},
+					{
+						"id": 863571,
+						"episode_number": 7,
+						"name": "The Rats Strike Back",
+						"air_date": "2013-04-08",
+						"runtime": null
+					},
+					{
+						"id": 863581,
+						"episode_number": 8,
+						"name": "Parallel Universe",
+						"air_date": "2013-06-17",
+						"runtime": null
+					},
+					{
+						"id": 863573,
+						"episode_number": 9,
+						"name": "Spike's Got Talent",
+						"air_date": "2013-06-24",
+						"runtime": null
+					},
+					{
+						"id": 863572,
+						"episode_number": 10,
+						"name": "Leo vs. Evil",
+						"air_date": "2013-06-24",
+						"runtime": null
+					},
+					{
+						"id": 863582,
+						"episode_number": 11,
+						"name": "Hole In One",
+						"air_date": "2013-07-01",
+						"runtime": null
+					},
+					{
+						"id": 863577,
+						"episode_number": 12,
+						"name": "Trucked Out",
+						"air_date": "2013-07-08",
+						"runtime": null
+					},
+					{
+						"id": 863576,
+						"episode_number": 13,
+						"name": "The Bionic 500",
+						"air_date": "2013-07-22",
+						"runtime": null
+					},
+					{
+						"id": 863583,
+						"episode_number": 14,
+						"name": "Bionic Showdown (1)",
+						"air_date": "2013-08-05",
+						"runtime": null
+					},
+					{
+						"id": 1061075,
+						"episode_number": 15,
+						"name": "Bionic Showdown (2)",
+						"air_date": "2013-08-05",
+						"runtime": null
+					},
+					{
+						"id": 863584,
+						"episode_number": 16,
+						"name": "Memory Wipe",
+						"air_date": "2013-08-19",
+						"runtime": null
+					},
+					{
+						"id": 863585,
+						"episode_number": 17,
+						"name": "Avalanche",
+						"air_date": "2013-09-16",
+						"runtime": null
+					},
+					{
+						"id": 863586,
+						"episode_number": 18,
+						"name": "Adam Up",
+						"air_date": "2013-09-23",
+						"runtime": null
+					},
+					{
+						"id": 863587,
+						"episode_number": 19,
+						"name": "Llama Drama",
+						"air_date": "2013-09-30",
+						"runtime": null
+					},
+					{
+						"id": 979803,
+						"episode_number": 20,
+						"name": "The Haunting of Mission Creek High",
+						"air_date": "2013-10-14",
+						"runtime": 30
+					},
+					{
+						"id": 979804,
+						"episode_number": 21,
+						"name": "Perry 2.0",
+						"air_date": "2013-11-11",
+						"runtime": null
+					},
+					{
+						"id": 979805,
+						"episode_number": 22,
+						"name": "My Little Brother",
+						"air_date": "2013-11-18",
+						"runtime": null
+					},
+					{
+						"id": 979806,
+						"episode_number": 23,
+						"name": "Prank You Very Much",
+						"air_date": "2013-11-25",
+						"runtime": null
+					},
+					{
+						"id": 979807,
+						"episode_number": 24,
+						"name": "Twas the Mission Before Christmas",
+						"air_date": "2013-12-02",
+						"runtime": null
+					},
+					{
+						"id": 979808,
+						"episode_number": 25,
+						"name": "Trent Gets Schooled",
+						"air_date": "2014-01-06",
+						"runtime": null
+					},
+					{
+						"id": 979809,
+						"episode_number": 26,
+						"name": "No Going Back",
+						"air_date": "2014-01-13",
+						"runtime": null
+					}
+				]
+			},
+			"38867/3": {
+				"episodes": [
+					{
+						"id": 1105971,
+						"episode_number": 1,
+						"name": "Sink or Swim (1)",
+						"air_date": "2014-02-17",
+						"runtime": null
+					},
+					{
+						"id": 1105972,
+						"episode_number": 2,
+						"name": "Sink or Swim (2)",
+						"air_date": "2014-02-17",
+						"runtime": null
+					},
+					{
+						"id": 1105973,
+						"episode_number": 3,
+						"name": "The Jet-Wing",
+						"air_date": "2014-02-24",
+						"runtime": null
+					},
+					{
+						"id": 1105974,
+						"episode_number": 4,
+						"name": "Mission: Mission Creek High",
+						"air_date": "2014-03-03",
+						"runtime": null
+					},
+					{
+						"id": 1106040,
+						"episode_number": 5,
+						"name": "Zip It",
+						"air_date": "2014-03-10",
+						"runtime": null
+					},
+					{
+						"id": 1106041,
+						"episode_number": 6,
+						"name": "Not So Smart Phone",
+						"air_date": "2014-03-24",
+						"runtime": null
+					},
+					{
+						"id": 1106043,
+						"episode_number": 7,
+						"name": "Scramble the Orbs",
+						"air_date": "2014-04-07",
+						"runtime": null
+					},
+					{
+						"id": 1106095,
+						"episode_number": 8,
+						"name": "Principal from Another Planet",
+						"air_date": "2014-04-14",
+						"runtime": null
+					},
+					{
+						"id": 1106096,
+						"episode_number": 9,
+						"name": "Taken",
+						"air_date": "2014-04-21",
+						"runtime": null
+					},
+					{
+						"id": 1106097,
+						"episode_number": 10,
+						"name": "Three Minus Bree",
+						"air_date": "2014-06-30",
+						"runtime": null
+					},
+					{
+						"id": 1106098,
+						"episode_number": 11,
+						"name": "Which Father Knows Best?",
+						"air_date": "2014-07-07",
+						"runtime": null
+					},
+					{
+						"id": 1106099,
+						"episode_number": 12,
+						"name": "Cyborg Shark Attack",
+						"air_date": "2014-07-18",
+						"runtime": null
+					},
+					{
+						"id": 1106100,
+						"episode_number": 13,
+						"name": "You Posted What!?! (1)",
+						"air_date": "2014-07-28",
+						"runtime": null
+					},
+					{
+						"id": 1106101,
+						"episode_number": 14,
+						"name": "You Posted What!?! (2)",
+						"air_date": "2014-07-28",
+						"runtime": null
+					},
+					{
+						"id": 1106102,
+						"episode_number": 15,
+						"name": "Armed and Dangerous",
+						"air_date": "2014-09-29",
+						"runtime": null
+					},
+					{
+						"id": 1106103,
+						"episode_number": 16,
+						"name": "Alien Gladiators",
+						"air_date": "2014-10-13",
+						"runtime": null
+					},
+					{
+						"id": 1106104,
+						"episode_number": 17,
+						"name": "Brother Battle",
+						"air_date": "2014-10-20",
+						"runtime": null
+					},
+					{
+						"id": 1106105,
+						"episode_number": 18,
+						"name": "Spike Fright",
+						"air_date": "2014-10-24",
+						"runtime": null
+					},
+					{
+						"id": 1106106,
+						"episode_number": 19,
+						"name": "Face Off",
+						"air_date": "2014-11-10",
+						"runtime": 25
+					},
+					{
+						"id": 1106107,
+						"episode_number": 20,
+						"name": "Merry Glitchmas",
+						"air_date": "2014-12-01",
+						"runtime": null
+					},
+					{
+						"id": 1106108,
+						"episode_number": 21,
+						"name": "Rise of the Secret Soldiers (1)",
+						"air_date": "2015-01-26",
+						"runtime": null
+					},
+					{
+						"id": 1106109,
+						"episode_number": 22,
+						"name": "Rise of the Secret Soldiers (2)",
+						"air_date": "2015-01-26",
+						"runtime": null
+					},
+					{
+						"id": 1106110,
+						"episode_number": 23,
+						"name": "Bionic House Party",
+						"air_date": "2015-02-02",
+						"runtime": null
+					},
+					{
+						"id": 1106111,
+						"episode_number": 24,
+						"name": "First Day of Bionic Academy",
+						"air_date": "2015-02-03",
+						"runtime": null
+					},
+					{
+						"id": 1197075,
+						"episode_number": 25,
+						"name": "Adam Steps Up",
+						"air_date": "2015-02-04",
+						"runtime": null
+					},
+					{
+						"id": 1197076,
+						"episode_number": 26,
+						"name": "Unauthorized Mission",
+						"air_date": "2015-02-05",
+						"runtime": null
+					}
+				]
+			},
+			"38867/4": {
+				"episodes": [
+					{
+						"id": 1047361,
+						"episode_number": 1,
+						"name": "Bionic Rebellion (1)",
+						"air_date": "2015-03-18",
+						"runtime": 22
+					},
+					{
+						"id": 1047432,
+						"episode_number": 2,
+						"name": "Bionic Rebellion (2)",
+						"air_date": "2015-03-18",
+						"runtime": 22
+					},
+					{
+						"id": 1047433,
+						"episode_number": 3,
+						"name": "Left Behind",
+						"air_date": "2015-03-25",
+						"runtime": 22
+					},
+					{
+						"id": 1050152,
+						"episode_number": 4,
+						"name": "Under Siege",
+						"air_date": "2015-04-01",
+						"runtime": 22
+					},
+					{
+						"id": 1050151,
+						"episode_number": 5,
+						"name": "Bionic Dog",
+						"air_date": "2015-04-08",
+						"runtime": 22
+					},
+					{
+						"id": 1050153,
+						"episode_number": 6,
+						"name": "Mission Mania",
+						"air_date": "2015-04-15",
+						"runtime": 22
+					},
+					{
+						"id": 1050154,
+						"episode_number": 7,
+						"name": "Simulation Manipulation",
+						"air_date": "2015-04-22",
+						"runtime": 22
+					},
+					{
+						"id": 1078321,
+						"episode_number": 8,
+						"name": "Forbidden Hero",
+						"air_date": "2015-07-01",
+						"runtime": 22
+					},
+					{
+						"id": 1081345,
+						"episode_number": 9,
+						"name": "Spider Island",
+						"air_date": "2015-07-08",
+						"runtime": 22
+					},
+					{
+						"id": 1084739,
+						"episode_number": 10,
+						"name": "Spike vs. Spikette",
+						"air_date": "2015-07-15",
+						"runtime": 22
+					},
+					{
+						"id": 1081043,
+						"episode_number": 11,
+						"name": "Lab Rats vs. Mighty Med",
+						"air_date": "2015-07-22",
+						"runtime": 44
+					},
+					{
+						"id": 1089459,
+						"episode_number": 12,
+						"name": "Space Elevator",
+						"air_date": "2015-07-29",
+						"runtime": 22
+					},
+					{
+						"id": 1197070,
+						"episode_number": 13,
+						"name": "Bionic Action Hero (1)",
+						"air_date": "2015-08-05",
+						"runtime": 22
+					},
+					{
+						"id": 1117834,
+						"episode_number": 14,
+						"name": "Bionic Action Hero (2)",
+						"air_date": "2015-08-05",
+						"runtime": 22
+					},
+					{
+						"id": 1197069,
+						"episode_number": 15,
+						"name": "One of Us",
+						"air_date": "2015-08-12",
+						"runtime": 22
+					},
+					{
+						"id": 1095091,
+						"episode_number": 16,
+						"name": "Bob Zombie",
+						"air_date": "2015-09-30",
+						"runtime": 22
+					},
+					{
+						"id": 1142198,
+						"episode_number": 17,
+						"name": "Human Eddy",
+						"air_date": "2015-10-14",
+						"runtime": 22
+					},
+					{
+						"id": 1197071,
+						"episode_number": 18,
+						"name": "The Curse of the Screaming Skull",
+						"air_date": "2015-10-21",
+						"runtime": 22
+					},
+					{
+						"id": 1136076,
+						"episode_number": 19,
+						"name": "On the Edge",
+						"air_date": "2015-11-11",
+						"runtime": 44
+					},
+					{
+						"id": 1142199,
+						"episode_number": 20,
+						"name": "Ultimate Tailgate Challenge",
+						"air_date": "2015-12-02",
+						"runtime": 22
+					},
+					{
+						"id": 1156947,
+						"episode_number": 21,
+						"name": "And Then There Were Four",
+						"air_date": "2016-01-13",
+						"runtime": 22
+					},
+					{
+						"id": 1160079,
+						"episode_number": 22,
+						"name": "Space Colony",
+						"air_date": "2016-01-20",
+						"runtime": 22
+					},
+					{
+						"id": 1197072,
+						"episode_number": 23,
+						"name": "The Vanishing (1)",
+						"air_date": "2016-02-03",
+						"runtime": 22
+					},
+					{
+						"id": 1197073,
+						"episode_number": 24,
+						"name": "The Vanishing (2)",
+						"air_date": "2016-02-03",
+						"runtime": 22
+					}
+				]
+			}
+		},
+		"episodeShow": {},
+		"seasonEpisodes": {}
+	},
+	"request": {
+		"name": "Lab Rats S04 (Bionic Island) 720p DNSY WEBRip X264 Solar",
+		"hash": null,
+		"imdbId": "tt1991564",
+		"files": [
+			{
+				"path": "Lab Rats S04e01 (Bionic Rebellion Part 1) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e02 (Bionic Rebellion Part 2) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e03 (Left Behind) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e04 (Under Siege) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e05 (Bionic Dog) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e06 (Mission Mania) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e07 (Simulation Manipulation) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e08 (Forbidden Hero) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e09 (Spider Island) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e10 (Spike Vs Spikette) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e11 (Space Elevator) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e12 (Bionic Action Heroes Part 1) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e13 (Bionic Action Heroes Part 2) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e14 (One Of Us) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e15 (Lab Rats Vs Mighty Med) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e16 (Bob Zombie) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e17 (Human Eddy) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e18 (The Curse Of The Screaming Skull) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e19 (On The Edge Part 1) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e20 (On The Edge Part 2) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e21 (Ultimate Tailgate Challenge) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e22 (And Then There Were Four) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e23 (Space Colony Part 2) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e24 (Space Colony Part 2) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e25 (The Vanishing Part 1) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			},
+			{
+				"path": "Lab Rats S04e26 (The Vanishing Part 2 ) 720P Dnsy Web X264 Solar.mp4",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "production's PlacementMiss (a sponsor's zurg), 2026-11-17: the release's 26 videos as DMM lists them for its hash, with `parts` and `shows`"
+}

@@ -1587,6 +1587,9 @@ function titleRest(file: string, numbers: FileNumbers): string {
 	const bracketed = /^[\s._-]*\[([^[\]]*\p{L}[^[\]]*)\][\s._-]*$/u.exec(rest);
 	if (bracketed && (titleText(bracketed[1])?.whole.split(' ').length ?? 0) >= 2)
 		return ` ${bracketed[1]}`;
+	// and before the release's tags: Lab Rats' `S04e20 (On The Edge Part 2) 720P Dnsy Web X264 Solar`
+	const tagged = /^[\s._-]*\(([^()]*\p{L}[^()]*)\)(.*)$/u.exec(rest);
+	if (tagged && !titleText(tagged[2])) return ` ${tagged[1]}`;
 	return rest.replace(/^[\s._-]*\(([^()]*\p{L}[^()]*)\)[\s._-]*$/u, ' $1');
 }
 

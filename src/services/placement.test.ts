@@ -83,6 +83,7 @@ import tagsBeforeTitles from '@/test/fixtures/placement/tags-before-titles.json'
 import titleChecks from '@/test/fixtures/placement/title-checks.json';
 import titleEpisodes from '@/test/fixtures/placement/title-episode-numbers.json';
 import titleParts from '@/test/fixtures/placement/title-parts.json';
+import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parentheses.json';
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
 import tvdbSegments from '@/test/fixtures/placement/tvdb-segments.json';
@@ -508,6 +509,27 @@ describe("a part whose title TMDB spells otherwise (Family Ties, production's Pl
 		['S05E19 (A Battle of the Sexes - Pt2)', [5, 19, 2]],
 	])('places %s on its own part', async (name, expected) => {
 		const file = (await placed()).find((f) => f.path.includes(name))!;
+		expect([file.season, file.episode, file.part ?? null]).toEqual(expected);
+	});
+});
+
+describe("a title in parentheses before the release's tags (Lab Rats S04 by Solar, production's PlacementMiss)", () => {
+	// the pack numbers season 4 otherwise than TMDB, and its titles went unread: `S04e20 (On The Edge
+	// Part 2) 720P Dnsy Web X264 Solar` was S4E20 "Ultimate Tailgate Challenge" by its number
+	it.each([
+		['S04e11 (Space Elevator)', [4, 12, null]],
+		['S04e15 (Lab Rats Vs Mighty Med)', [4, 11, null]],
+		['S04e20 (On The Edge Part 2)', [4, 19, 2]],
+		['S04e21 (Ultimate Tailgate Challenge)', [4, 20, null]],
+		['S04e25 (The Vanishing Part 1)', [4, 23, null]],
+	])('places %s by its title', async (name, expected) => {
+		const { releases } = await place(
+			[parenthesizedBeforeTags.request as PlaceRequest],
+			Infinity,
+			recordedSources(parenthesizedBeforeTags.answers),
+			async () => [null]
+		);
+		const file = releases[0].files.find((f) => f.path.includes(name))!;
 		expect([file.season, file.episode, file.part ?? null]).toEqual(expected);
 	});
 });
