@@ -87,8 +87,11 @@ export interface PlacementShow {
 	tvdbOrder?: (season: number, episode: number) => Promise<[number, number] | null>;
 	/** TMDB's episode for an English dub's season and episode, by the show's Dub Order group. */
 	dubOrder?: (season: number, episode: number) => Promise<[number, number] | null>;
-	/** TMDB's episode for a pack's season and episode, by the episode group its seasons match. */
-	packOrder?: (season: number, episode: number) => Promise<[number, number] | null>;
+	/**
+	 * TMDB's episode for a pack's season and episode, by the episode group its seasons match; false
+	 * for a season of the pack that group numbers neither as the pack nor as TMDB does.
+	 */
+	packOrder?: (season: number, episode: number) => Promise<[number, number] | null | false>;
 	/** TMDB's episode for a pack's season 1 number past TMDB's season 1, by the show's absolute group. */
 	continuous?: (episode: number) => Promise<[number, number] | null>;
 	/** TMDB's episode for a release's season and episode, by the run TMDB names after the release. */
@@ -1143,6 +1146,7 @@ async function placeByRules(
 	// a pack numbered in one of the show's episode groups (`Futurama HD PL`'s "Digital Order")
 	if (show.packOrder && season !== null && season > 0) {
 		const ordered = await show.packOrder(season, episode);
+		if (ordered === false) return null;
 		const found = ordered && (await placed(ordered, 'group'));
 		if (found) return found;
 	}

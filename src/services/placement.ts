@@ -2667,8 +2667,24 @@ async function packOrderLookup(
 				: []
 		)
 	);
+	// nor a season of the pack the group numbers otherwise than TMDB, where the pack's other seasons
+	// hold TMDB's season of that number: the Polish pack's 16 `s06` files are no S6E1-E16, the group's
+	// season 6 being the four films and its `s07` and `s08` TMDB's S6
+	const claimed = new Set([...used].flatMap((season) => order.get(season)!.map(([at]) => at)));
+	const refused = new Set(
+		[...held.keys()].filter(
+			(season) =>
+				!used.has(season) &&
+				claimed.has(season) &&
+				order.get(season)?.some(([s, e], at) => s !== season || e !== at + 1)
+		)
+	);
 	return async (season, episode) =>
-		used.has(season) ? (order.get(season)?.[episode - 1] ?? null) : null;
+		used.has(season)
+			? (order.get(season)?.[episode - 1] ?? null)
+			: refused.has(season)
+				? false
+				: null;
 }
 
 /**

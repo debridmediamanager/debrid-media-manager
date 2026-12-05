@@ -2190,6 +2190,10 @@ describe('what rex-fun still could not match on 2026-10-23', () => {
 		expect(at(pack, 'Futurama.s08e11.pl')).toEqual([6, 24]);
 		expect(at(pack, 'Futurama.s10e13.pl')).toEqual([7, 26]);
 		expect(at(pack, 'Futurama.s01e01.pl')).toEqual([1, 1]);
+		// its 16 `s06` files are no S6E1-E16, which its `s07` and `s08` hold: that order's season 6 is
+		// the four films, which the files cut in parts unnamed
+		expect(at(pack, 'Futurama.s06e01.pl')).toEqual([null, null]);
+		expect(at(pack, 'Futurama.s06e16.pl')).toEqual([null, null]);
 	});
 	it("names a film inside a show's release on its own", async () => {
 		const academia = await placedHere('My Hero Academia S01-04P1+Movies');
