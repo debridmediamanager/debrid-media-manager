@@ -1789,17 +1789,20 @@ async function placeFiles(
 	byTitle = false
 ): Promise<PlacedRelease> {
 	const run = countedRun(release);
-	const numbers = stackedParts(
-		absoluteFolders(
-			release.files.map((file, at) => ({
-				folder: file.folder,
-				numbers:
-					run?.[at] ??
-					fileNumbers(release.name, file.folder, file.path, release.files.length === 1),
-			})),
-			placement.seasons
-		)
-	);
+	// a pack's names are read a slice at a time too: read in one go, hundreds of them held the
+	// loop before the first file was placed
+	const read: { folder: string | null; numbers: ReturnType<typeof fileNumbers> }[] = [];
+	for (const [at, file] of release.files.entries()) {
+		await slice();
+		read.push({
+			folder: file.folder,
+			numbers:
+				run?.[at] ??
+				fileNumbers(release.name, file.folder, file.path, release.files.length === 1),
+		});
+	}
+	const numbers = stackedParts(absoluteFolders(read, placement.seasons));
+	await slice();
 	// a release's one file named by a hash is titled as the release: Usenet's
 	// `SpongeBob.SquarePants.1999.S10E25.Yeti.Krabs.…` holds `1501ec8cb21ed376ee71db04c4bb2dfb.mkv`
 	const titledAs = (path: string) => {
