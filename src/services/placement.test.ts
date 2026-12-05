@@ -124,6 +124,7 @@ import titleAfterCountLabel from '@/test/fixtures/placement/title-after-count-la
 import titleChecks from '@/test/fixtures/placement/title-checks.json';
 import titleEpisodes from '@/test/fixtures/placement/title-episode-numbers.json';
 import titleNamesAnotherPart from '@/test/fixtures/placement/title-names-another-part.json';
+import titleNumbers from '@/test/fixtures/placement/title-numbers.json';
 import titleParts from '@/test/fixtures/placement/title-parts.json';
 import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parentheses.json';
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
@@ -4749,5 +4750,41 @@ describe("a segment title with an initial's period (the code review's sweep of r
 		// S05E17's S5E34 "20,000 Patties Under the Sea"
 		expect(at('S05E20 ')).toBe('S5E32-33');
 		expect(at('S05E17 ')).toBe('S5E34');
+	});
+});
+
+describe("a number that begins a title (the code review's sweep of real packs, 2026-12-05)", () => {
+	// `placed` is each release's files' season and episodes, recorded with the fix
+	const placed = async (n: number, tmdbId: number) => {
+		const { releases } = await place(
+			[titleNumbers.requests[n] as PlaceRequest],
+			Infinity,
+			recordedSources(titleNumbers.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', tmdbId });
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+		]);
+		expect(at).toEqual(titleNumbers.placed[n]);
+		return (part: string) => at.find(([path]) => path!.includes(part))![1];
+	};
+
+	it("reads a title's own number after the episode as no range's end", async () => {
+		const at = await placed(0, 2370);
+		// `S15E08 - 10 Chefs Compete (1)` read as S15E8-10, and `S15E09 - 10 Chefs Compete (2)` as
+		// S15E9-10 titled onto S15E8 "10 Chefs Compete": TMDB's S15E8 and S15E9 "10 Chefs Again"
+		expect(at('S15E08 - 10 Chefs Compete (1)')).toBe('S15E8');
+		expect(at('S15E09 - 10 Chefs Compete (2)')).toBe('S15E9');
+		expect(at('S15E03 - 16 Chefs Compete')).toBe('S15E3');
+	});
+
+	it('places a file titled with a year TMDB titles its episode with', async () => {
+		const at = await placed(1, 8592);
+		// `2017`, read as the show's running number and cut from the title as a year, was no count
+		// of S7E1, TMDB's "2017"
+		expect(at('S07E01 - 2017')).toBe('S7E1');
 	});
 });

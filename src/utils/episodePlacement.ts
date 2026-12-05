@@ -1019,6 +1019,12 @@ async function placeCounted(
 	// a number TMDB titles the episode with is its title, not a running count: Earth's Mightiest
 	// Heroes' `S01 E15 - 459` is TMDB's S1E15 "459", Family Guy's `S07E12 - 420` its S7E12 "420"
 	if (!found || numbers.running === undefined || found.season < 1 || found.titled) return found;
+	// and one TMDB titles it with alone, a year its title reader cuts as a tag: Parks and Recreation's
+	// `S07E01 - 2017` is S7E1 "2017"
+	const name = (await show.episodes(found.season))?.find(
+		(row) => row.episode === found.episode
+	)?.name;
+	if (name !== undefined && words(name).join(' ') === String(numbers.running)) return found;
 	return (await countOf(show, found)) === numbers.running ? found : null;
 }
 
@@ -1043,6 +1049,19 @@ async function placeByRules(
 	imdb: ImdbLookup | null,
 	byTitle: boolean
 ): Promise<Placement | null> {
+	// a range's end that is the number a title begins with, where a title of the season begins with it
+	// too, is the title's: The Simpsons' `S07E21 - 22 Short Films About Springfield` is S7E21 alone,
+	// Hell's Kitchen's `S12E01 - 20 Chefs Compete` S12E1
+	const lead = numbers.end === null ? '' : `${numbers.end} `;
+	if (
+		lead &&
+		numbers.season !== null &&
+		titleOf(path.split('/').pop() ?? path, numbers)?.whole.startsWith(lead) &&
+		((await show.episodes(numbers.season)) ?? []).some((row) =>
+			words(row.name).join(' ').startsWith(lead)
+		)
+	)
+		numbers = { ...numbers, end: null };
 	const counts = new Map(show.seasons.map((row) => [row.season, row.episodes]));
 	const fits = async (season: number, episode: number) => {
 		if (!counts.has(season) || episode < 0) return false;
@@ -2150,6 +2169,19 @@ async function byName(
 	}
 	// a special by the title before its subtitle too, within the specials alone
 	const inSeason = listed && titled(title, listed, season === 0 ? [0, 1, 2, 3] : undefined);
+	// the later part a file marks of a title TMDB leaves unmarked is the file's own episode, where it is
+	// that many after the titled one and TMDB titles it alike: Hell's Kitchen's `S15E09 - 10 Chefs
+	// Compete (2)` is S15E9 "10 Chefs Again", after S15E8 "10 Chefs Compete"
+	const later = Number(/\(\s*0*(\d)\s*\)/.exec(file.replace(EXTENSION, ''))?.[1] ?? 0);
+	if (
+		inSeason &&
+		later > 1 &&
+		inSeason.episode + later - 1 === episode &&
+		title.whole.endsWith(` ${later}`) &&
+		!PART.test(words(inSeason.name).join(' ')) &&
+		spelling(at?.name ?? '').some((word) => spelling(inSeason.name).includes(word))
+	)
+		return [season!, episode];
 	if (inSeason) return [season!, inSeason.episode];
 	// or the one title of three words or more its own ends with after a count or a label alone: ChucksMux's
 	// Clannad `S00E03.Episode.49.OVA2.Another.World.Kyou.Chapter` is S0E5 "Another World: Kyou Chapter",
