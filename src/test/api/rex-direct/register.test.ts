@@ -1,5 +1,6 @@
 import handler from '@/pages/api/rex-direct/register';
 import { repository } from '@/services/repository';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { plexServerOwner } from '@/utils/plexServerOwner';
 import { issueRexDirectCert } from '@/utils/rexDirectAcme';
 import { removeRexDirectRecords, upsertRexDirectRecord } from '@/utils/rexDirectDns';
@@ -67,6 +68,8 @@ beforeEach(() => {
 		expiresAt: new Date(Date.now() + 90 * DAY),
 	});
 });
+
+const lapsedHits = spyOnLapsedKeyHits();
 
 describe('rex-direct register, open to claimed servers', () => {
 	it('refuses a caller with neither a Plex token nor a key', async () => {
@@ -173,6 +176,16 @@ describe('rex-direct register, open to claimed servers', () => {
 		expect(res.body).toMatchObject({ certificate: 'WILD', privateKey: 'WILDKEY' });
 		expect(db.rexDirectGetOrAssignHash).toHaveBeenCalledWith(MACHINE, { shortId: 'ZP1M' });
 		expect(issueRexDirectCert).not.toHaveBeenCalled();
+	});
+
+	it("refuses a lapsed sponsor's key, and records it", async () => {
+		db.getSponsorByDmmApiKey.mockResolvedValue({ isSponsor: false, shortId: 'ZP1M' } as any);
+		const res = await call({ 'x-api-key': 'k' });
+		expect(res.code).toBe(401);
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ shortId: 'ZP1M' }),
+			'rex-direct'
+		);
 	});
 });
 

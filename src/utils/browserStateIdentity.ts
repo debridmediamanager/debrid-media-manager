@@ -1,3 +1,4 @@
+import { recordLapsedKeyHit } from '@/services/lapsedKeyHits';
 import { repository as db } from '@/services/repository';
 import { generateAllDebridUserId } from '@/utils/allDebridCastApiHelpers';
 import { SYNC_SERVICES, type SyncIdentity, type SyncService } from '@/utils/browserStateKeys';
@@ -26,6 +27,7 @@ async function rdUserId(credentials: RdCastCredentials): Promise<string> {
 /** A sponsor key stands for its sponsorship; the gatekeeper `shortId` outlives a key reset. */
 async function sponsorShortId(apiKey: string): Promise<string> {
 	const lookup = await db.getSponsorByDmmApiKey(apiKey);
+	recordLapsedKeyHit(lookup, 'browser-state');
 	if (!lookup?.isSponsor) throw new Error('not an active sponsorship');
 	return lookup.shortId;
 }

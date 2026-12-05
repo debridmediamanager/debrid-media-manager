@@ -1,3 +1,4 @@
+import { recordLapsedKeyHit } from '@/services/lapsedKeyHits';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
 import {
@@ -27,6 +28,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	}
 
 	const lookup = await db.getSponsorByShortId(payload.shortId);
+	recordLapsedKeyHit(lookup, 'sponsor-token');
 
 	// A version bump means the sponsor pressed Reset API Key in gatekeeper, which
 	// has to invalidate tokens minted from the old key, not just the key.

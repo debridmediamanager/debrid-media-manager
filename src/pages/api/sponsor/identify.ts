@@ -9,7 +9,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
  * an active sponsor's DMM API key in `x-api-key`.
  */
 async function handler(req: NextApiRequest, res: NextApiResponse) {
-	if (!(await validateDmmApiKeyHeader(req, res))) return;
+	if (!(await validateDmmApiKeyHeader(req, res, { surface: 'sponsor-api' }))) return;
 	return identifyHandler(req, res);
 }
 

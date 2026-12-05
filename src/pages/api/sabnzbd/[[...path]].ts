@@ -1,3 +1,4 @@
+import { recordLapsedKeyHit } from '@/services/lapsedKeyHits';
 import { getNzb2rdUrl } from '@/services/nzb2rd';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
@@ -66,6 +67,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	if (!sabPath) return res.status(404).json(sabError('Not a SABnzbd API path'));
 	const target = await sabForwardPath(sabPath, async (key) => {
 		const sponsor = await db.getSponsorByDmmApiKey(key);
+		recordLapsedKeyHit(sponsor, 'sabnzbd');
 		return sponsor?.isSponsor ? sponsor.shortId : null;
 	});
 

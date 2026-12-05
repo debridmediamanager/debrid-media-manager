@@ -1,6 +1,14 @@
 import type { SponsorLookup } from '@/services/database/sponsors';
+import { recordLapsedKeyHit, type LapsedSurface } from '@/services/lapsedKeyHits';
 import { repository as db } from '@/services/repository';
 import { NextApiRequest, NextApiResponse } from 'next';
+
+export type DmmApiKeyHeaderOptions = {
+	/** Also accept a sponsor's pre-`dmmApiKey` key, for routes that took those keys. */
+	acceptLegacyZurgKey?: boolean;
+	/** Where a lapsed key is recorded as having knocked; `zurg` unless said otherwise. */
+	surface?: LapsedSurface;
+};
 
 /**
  * Sponsor gate for the zurg endpoints, keyed on the gatekeeper DMM API key.
@@ -17,8 +25,7 @@ import { NextApiRequest, NextApiResponse } from 'next';
 export async function validateDmmApiKeyHeader(
 	req: NextApiRequest,
 	res: NextApiResponse,
-	/** Also accept a sponsor's pre-`dmmApiKey` key, for routes that took those keys. */
-	options: { acceptLegacyZurgKey?: boolean } = {}
+	options: DmmApiKeyHeaderOptions = {}
 ): Promise<boolean> {
 	return (await sponsorOfDmmApiKeyHeader(req, res, options)) !== null;
 }
@@ -30,7 +37,7 @@ export async function validateDmmApiKeyHeader(
 export async function sponsorOfDmmApiKeyHeader(
 	req: NextApiRequest,
 	res: NextApiResponse,
-	options: { acceptLegacyZurgKey?: boolean } = {}
+	options: DmmApiKeyHeaderOptions = {}
 ): Promise<SponsorLookup | null> {
 	const apiKey = req.headers['x-api-key'];
 	if (!apiKey || typeof apiKey !== 'string') {
@@ -51,6 +58,7 @@ export async function sponsorOfDmmApiKeyHeader(
 	// sponsorship lapsed otherwise sees a bare "invalid key" and re-copies the
 	// same working key forever.
 	if (!sponsor.isSponsor) {
+		recordLapsedKeyHit(sponsor, options.surface ?? 'zurg');
 		res.status(401).json({ error: 'Sponsorship is no longer active' });
 		return null;
 	}

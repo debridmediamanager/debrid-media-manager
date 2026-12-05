@@ -8,6 +8,7 @@
 // and several treat a non-200 as an unreachable indexer without looking at it.
 
 import type { SponsorLookup } from '@/services/database';
+import { recordLapsedKeyHit } from '@/services/lapsedKeyHits';
 import { repository as db } from '@/services/repository';
 import { sponsorUrl } from '@/utils/gatekeeper';
 import type { NextApiRequest } from 'next';
@@ -67,7 +68,11 @@ export function newznabApiKey(req: NextApiRequest): string {
  * Resolves the sponsorship behind a request, or the Newznab error code to
  * answer with. Never writes to the response.
  */
-export async function resolveNewznabSponsor(req: NextApiRequest): Promise<NewznabAuthResult> {
+export async function resolveNewznabSponsor(
+	req: NextApiRequest,
+	/** Where the key was presented, for the lapsed-key record. */
+	surface: 'torznab' | 'newznab' | 'arr'
+): Promise<NewznabAuthResult> {
 	const apiKey = newznabApiKey(req);
 	// `getSponsorByDmmApiKey` validates the digest shape itself and answers null
 	// for anything else, so a missing key and a malformed one land together.
@@ -75,7 +80,10 @@ export async function resolveNewznabSponsor(req: NextApiRequest): Promise<Newzna
 
 	const sponsor = await db.getSponsorByDmmApiKey(apiKey);
 	if (!sponsor) return { errorCode: NEWZNAB_BAD_CREDENTIALS };
-	if (!sponsor.isSponsor) return { errorCode: NEWZNAB_LAPSED_SPONSORSHIP };
+	if (!sponsor.isSponsor) {
+		recordLapsedKeyHit(sponsor, surface);
+		return { errorCode: NEWZNAB_LAPSED_SPONSORSHIP };
+	}
 
 	return { sponsor };
 }

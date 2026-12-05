@@ -30,6 +30,7 @@ import tvIdAnswers from '@/test/fixtures/newznab/tv-id-search-answers-2026-11-15
 import upstreamCapsCorpus from '@/test/fixtures/newznab/upstream-caps-2026-11-16.json';
 import recordedMarkers from '@/test/fixtures/transfers/failed-marker-polls-2026-10-07.json';
 import { createMockRequest, createMockResponse, MockResponse } from '@/test/utils/api';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { sanitizeNzb, withAlternatesMeta } from '@/utils/nzbSanitize';
 import { cleanUploadedNzb } from '@/utils/nzbUpload';
 import { signSponsorToken } from '@/utils/sponsorToken';
@@ -333,6 +334,8 @@ beforeEach(() => {
 	global.fetch = fetchMock as never;
 });
 
+const lapsedHits = spyOnLapsedKeyHits();
+
 describe('GET /api/newznab/api caps', () => {
 	it('answers without a key, because Prowlarr tests caps before it has one', async () => {
 		const res = await run({ t: 'caps' });
@@ -370,6 +373,7 @@ describe('GET /api/newznab/api authentication', () => {
 		expect(body(await run({ t: 'search', apikey: SPONSOR_KEY }))).toContain(
 			'<error code="100"'
 		);
+		expect(lapsedHits).not.toHaveBeenCalled();
 	});
 
 	// Split from "incorrect credentials" on purpose: a lapsed sponsor otherwise
@@ -387,6 +391,31 @@ describe('GET /api/newznab/api authentication', () => {
 
 		expect(body(res)).toContain('<error code="101"');
 		expect(fetchMock).not.toHaveBeenCalled();
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ shortId, githubUsername: 'someone' }),
+			'newznab'
+		);
+	});
+
+	// Recording rides on the refusal; a Redis that is down must not change it.
+	it('answers the same 101 when recording the lapsed key fails', async () => {
+		lapsedHits.mockRejectedValueOnce(new Error('Connection is closed.'));
+		const debug = vi.spyOn(console, 'debug').mockImplementation(() => {});
+		mockRepo.getSponsorByDmmApiKey = vi.fn().mockResolvedValue({
+			isSponsor: false,
+			sources: [],
+			shortId,
+			githubUsername: 'someone',
+			keyVersion: 1,
+		});
+
+		const res = await run({ t: 'search', apikey: SPONSOR_KEY });
+		await new Promise((resolve) => setTimeout(resolve, 0));
+
+		expect(res._getStatusCode()).toBe(200);
+		expect(body(res)).toContain('<error code="101"');
+		expect(lapsedHits).toHaveBeenCalled();
+		debug.mockRestore();
 	});
 
 	it('accepts the key from the x-api-key header too', async () => {

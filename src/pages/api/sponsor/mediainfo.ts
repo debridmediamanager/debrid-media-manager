@@ -54,7 +54,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		res.setHeader('Allow', 'POST');
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
-	if (!(await validateDmmApiKeyHeader(req, res))) return;
+	if (!(await validateDmmApiKeyHeader(req, res, { surface: 'sponsor-api' }))) return;
 	return mediaInfoHandler(req, res);
 }
 

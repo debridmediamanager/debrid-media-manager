@@ -1,3 +1,4 @@
+import { recordLapsedKeyHit } from '@/services/lapsedKeyHits';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
 import {
@@ -44,6 +45,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	}
 
 	if (!lookup.isSponsor) {
+		recordLapsedKeyHit(lookup, 'link');
 		return res.status(200).json({
 			isSponsor: false,
 			sources: [],

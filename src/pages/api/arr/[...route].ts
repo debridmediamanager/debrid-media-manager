@@ -42,7 +42,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	if ((app !== 'radarr' && app !== 'sonarr') || api !== 'api' || version !== 'v3') {
 		return res.status(404).json({ message: 'NotFound' });
 	}
-	const auth = await resolveNewznabSponsor(req);
+	const auth = await resolveNewznabSponsor(req, 'arr');
 	if ('errorCode' in auth) {
 		return res.status(401).json({ message: newznabAuthMessage(auth.errorCode, 'arr') });
 	}

@@ -4,6 +4,7 @@ import { checkRateLimitFor } from '@/services/rateLimit/withRateLimit';
 import { repository } from '@/services/repository';
 import { resolveWantedReused } from '@/services/wanted';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/repository');
@@ -63,6 +64,8 @@ async function call(method: string, path: string, opts: { body?: any; query?: an
 	};
 }
 
+const lapsedHits = spyOnLapsedKeyHits();
+
 describe('/api/arr (Seerr talking to DMM as Radarr and Sonarr)', () => {
 	beforeEach(() => {
 		db.getSponsorByDmmApiKey = vi.fn().mockResolvedValue({ isSponsor: true, shortId: 'ZP1M' });
@@ -90,8 +93,13 @@ describe('/api/arr (Seerr talking to DMM as Radarr and Sonarr)', () => {
 	it('refuses a wrong key and a lapsed sponsorship', async () => {
 		db.getSponsorByDmmApiKey = vi.fn().mockResolvedValue(null);
 		expect((await call('GET', '/radarr/api/v3/system/status')).status).toBe(401);
+		expect(lapsedHits).not.toHaveBeenCalled();
 		db.getSponsorByDmmApiKey = vi.fn().mockResolvedValue({ isSponsor: false, shortId: 'ZP1M' });
 		expect((await call('GET', '/radarr/api/v3/system/status')).status).toBe(401);
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ isSponsor: false }),
+			'arr'
+		);
 	});
 
 	// Seerr's "Test" button: status, then profiles, root folders and tags; it fills

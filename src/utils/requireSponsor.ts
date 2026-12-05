@@ -1,3 +1,4 @@
+import { recordLapsedKeyHit, type LapsedSurface } from '@/services/lapsedKeyHits';
 import { repository as db } from '@/services/repository';
 import { NextApiRequest, NextApiResponse } from 'next';
 import { SponsorTokenPayload, verifySponsorToken } from './sponsorToken';
@@ -24,9 +25,16 @@ export const SPONSOR_HEADER = 'x-dmm-sponsor';
  * A version mismatch counts as revoked: gatekeeper's Reset API Key button bumps
  * `dmmApiKeyVersion`, which has to invalidate the tokens minted from the old
  * key and not just the key itself.
+ *
+ * A token whose sponsorship lapsed is recorded as a lapsed-key hit on `surface`;
+ * a reset key is not a lapse and is not recorded.
  */
-async function sponsorshipStillActive(payload: SponsorTokenPayload): Promise<boolean> {
+async function sponsorshipStillActive(
+	payload: SponsorTokenPayload,
+	surface: LapsedSurface
+): Promise<boolean> {
 	const lookup = await db.getSponsorByShortId(payload.shortId);
+	if (lookup && !lookup.isSponsor) recordLapsedKeyHit(lookup, surface);
 	return !!lookup && lookup.isSponsor && lookup.keyVersion === payload.keyVersion;
 }
 
@@ -45,7 +53,8 @@ async function sponsorshipStillActive(payload: SponsorTokenPayload): Promise<boo
  */
 export async function requireSponsor(
 	req: NextApiRequest,
-	res: NextApiResponse
+	res: NextApiResponse,
+	surface: LapsedSurface = 'sponsor-token'
 ): Promise<SponsorTokenPayload | null> {
 	const payload = verifySponsorToken(req.headers?.[SPONSOR_HEADER] as string | undefined);
 	if (!payload) {
@@ -55,7 +64,7 @@ export async function requireSponsor(
 
 	let active: boolean;
 	try {
-		active = await sponsorshipStillActive(payload);
+		active = await sponsorshipStillActive(payload, surface);
 	} catch {
 		res.status(503).json({ error: 'Could not verify sponsorship right now' });
 		return null;
@@ -82,18 +91,24 @@ export async function requireSponsor(
  * in its priority tier for days, so it is told whose sponsorship that is and
  * asks `/api/nzb2rd/sponsor` again before the job starts.
  */
-export async function sponsorIdOfRequest(req: NextApiRequest): Promise<string | null> {
+export async function sponsorIdOfRequest(
+	req: NextApiRequest,
+	surface: LapsedSurface
+): Promise<string | null> {
 	const payload = verifySponsorToken(req.headers?.[SPONSOR_HEADER] as string | undefined);
 	if (!payload) return null;
 
 	try {
-		return (await sponsorshipStillActive(payload)) ? payload.shortId : null;
+		return (await sponsorshipStillActive(payload, surface)) ? payload.shortId : null;
 	} catch {
 		return null;
 	}
 }
 
 /** Whether a request carries a token for a sponsorship that is still active. See `sponsorIdOfRequest`. */
-export async function isSponsorRequest(req: NextApiRequest): Promise<boolean> {
-	return (await sponsorIdOfRequest(req)) !== null;
+export async function isSponsorRequest(
+	req: NextApiRequest,
+	surface: LapsedSurface
+): Promise<boolean> {
+	return (await sponsorIdOfRequest(req, surface)) !== null;
 }

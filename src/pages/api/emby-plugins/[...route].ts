@@ -54,7 +54,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	const [file] = parts;
 
 	if (file === 'catalog.json') {
-		const auth = await resolvePluginSponsor(req);
+		const auth = await resolvePluginSponsor(req, 'emby-plugins');
 		if ('status' in auth) return res.status(auth.status).json({ error: auth.error });
 
 		const plugins = await readEmbyCatalog();
@@ -69,7 +69,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	const requested = parseRequestedFile(file);
 	if (!requested) return res.status(404).json({ error: 'No such plugin file' });
 
-	const auth = await resolvePluginSponsor(req);
+	const auth = await resolvePluginSponsor(req, 'emby-plugins');
 	if ('status' in auth) return res.status(auth.status).json({ error: auth.error });
 
 	const plugins = await readEmbyCatalog();

@@ -1,4 +1,5 @@
 import { repository as db } from '@/services/repository';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { NextApiRequest, NextApiResponse } from 'next';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -54,6 +55,8 @@ afterEach(() => {
 	delete process.env.DMM_SPONSOR_SECRET;
 });
 
+const lapsedHits = spyOnLapsedKeyHits();
+
 describe('requireSponsor', () => {
 	it('returns the payload for a valid token on a live sponsorship', async () => {
 		const res = mockRes();
@@ -95,6 +98,20 @@ describe('requireSponsor', () => {
 		expect(await requireSponsor(reqWith(tokenFor()), res)).toBeNull();
 		expect(res.status).toHaveBeenCalledWith(401);
 		expect(res.json).toHaveBeenCalledWith({ error: 'Sponsorship is no longer active' });
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ shortId: 'ZP1M', isSponsor: false }),
+			'sponsor-token'
+		);
+	});
+
+	it('records the lapse under the surface its caller names', async () => {
+		vi.mocked(db.getSponsorByShortId).mockResolvedValue({
+			...activeLookup(),
+			isSponsor: false,
+			sources: [],
+		});
+		await requireSponsor(reqWith(tokenFor()), mockRes(), 'nzb2rd');
+		expect(lapsedHits).toHaveBeenCalledWith(expect.anything(), 'nzb2rd');
 	});
 
 	// Reset API Key bumps dmmApiKeyVersion, which has to kill the tokens minted
@@ -104,7 +121,8 @@ describe('requireSponsor', () => {
 		const res = mockRes();
 
 		expect(await requireSponsor(reqWith(tokenFor({ keyVersion: 1 })), res)).toBeNull();
-		expect(res.status).toHaveBeenCalledWith(401);
+		expect(res.status).toHaveBeenCalledWith(401); // A reset key is not a lapsed sponsorship.
+		expect(lapsedHits).not.toHaveBeenCalled();
 	});
 
 	it('401s when the sponsorship named by the token no longer exists', async () => {
@@ -128,7 +146,7 @@ describe('requireSponsor', () => {
 
 describe('isSponsorRequest', () => {
 	it('is true for a valid token on a live sponsorship', async () => {
-		expect(await isSponsorRequest(reqWith(tokenFor()))).toBe(true);
+		expect(await isSponsorRequest(reqWith(tokenFor()), 'cast')).toBe(true);
 	});
 
 	// These endpoints stay open to everyone, so a missing or bad token is a
@@ -137,7 +155,7 @@ describe('isSponsorRequest', () => {
 		['no header', undefined],
 		['a forged token', 'forged.signature'],
 	])('is false with %s, without erroring', async (_label, token) => {
-		expect(await isSponsorRequest(reqWith(token))).toBe(false);
+		expect(await isSponsorRequest(reqWith(token), 'cast')).toBe(false);
 	});
 
 	// Same regression as above, on the soft gate: a lapsed sponsor kept the raised
@@ -149,13 +167,17 @@ describe('isSponsorRequest', () => {
 			sources: [],
 		});
 
-		expect(await isSponsorRequest(reqWith(tokenFor()))).toBe(false);
+		expect(await isSponsorRequest(reqWith(tokenFor()), 'cast')).toBe(false);
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ shortId: 'ZP1M' }),
+			'cast'
+		);
 	});
 
 	it('is false when the key version has moved on since the token was minted', async () => {
 		vi.mocked(db.getSponsorByShortId).mockResolvedValue(activeLookup(2));
 
-		expect(await isSponsorRequest(reqWith(tokenFor({ keyVersion: 1 })))).toBe(false);
+		expect(await isSponsorRequest(reqWith(tokenFor({ keyVersion: 1 })), 'cast')).toBe(false);
 	});
 
 	// These callers were only widening a limit. An unreadable sponsorship has to
@@ -163,7 +185,7 @@ describe('isSponsorRequest', () => {
 	it('is false rather than throwing when the sponsorship cannot be read', async () => {
 		vi.mocked(db.getSponsorByShortId).mockRejectedValue(new Error('db down'));
 
-		expect(await isSponsorRequest(reqWith(tokenFor()))).toBe(false);
+		expect(await isSponsorRequest(reqWith(tokenFor()), 'cast')).toBe(false);
 	});
 });
 
@@ -172,7 +194,7 @@ describe('isSponsorRequest', () => {
 // an endpoint that was only widening a limit.
 describe('a request with no headers object', () => {
 	it('isSponsorRequest returns false rather than throwing', async () => {
-		expect(await isSponsorRequest({} as unknown as NextApiRequest)).toBe(false);
+		expect(await isSponsorRequest({} as unknown as NextApiRequest, 'cast')).toBe(false);
 	});
 
 	it('requireSponsor 401s rather than throwing', async () => {
@@ -183,7 +205,7 @@ describe('a request with no headers object', () => {
 
 	// Neither gate may reach the database before the token itself checks out.
 	it('never looks the sponsorship up', async () => {
-		await isSponsorRequest(reqWith());
+		await isSponsorRequest(reqWith(), 'cast');
 		const res = mockRes();
 		await requireSponsor(reqWith('forged.signature'), res);
 
@@ -195,21 +217,21 @@ describe('sponsorIdOfRequest', () => {
 	// What nzb2rd is told alongside the priority flag, so it can ask whether this
 	// sponsorship is still active when the job finally starts.
 	it('names the Sponsorship ID behind a valid token on a live sponsorship', async () => {
-		expect(await sponsorIdOfRequest(reqWith(tokenFor()))).toBe('ZP1M');
+		expect(await sponsorIdOfRequest(reqWith(tokenFor()), 'cast')).toBe('ZP1M');
 	});
 
 	it('is null without a token, on a forged one, or once the sponsorship has lapsed', async () => {
-		expect(await sponsorIdOfRequest(reqWith())).toBeNull();
-		expect(await sponsorIdOfRequest(reqWith('bogus.signature'))).toBeNull();
+		expect(await sponsorIdOfRequest(reqWith(), 'cast')).toBeNull();
+		expect(await sponsorIdOfRequest(reqWith('bogus.signature'), 'cast')).toBeNull();
 		vi.mocked(db.getSponsorByShortId).mockResolvedValue({
 			...activeLookup(),
 			isSponsor: false,
 		});
-		expect(await sponsorIdOfRequest(reqWith(tokenFor()))).toBeNull();
+		expect(await sponsorIdOfRequest(reqWith(tokenFor()), 'cast')).toBeNull();
 	});
 
 	it('is null when the sponsorship cannot be read, rather than throwing', async () => {
 		vi.mocked(db.getSponsorByShortId).mockRejectedValue(new Error('db down'));
-		expect(await sponsorIdOfRequest(reqWith(tokenFor()))).toBeNull();
+		expect(await sponsorIdOfRequest(reqWith(tokenFor()), 'cast')).toBeNull();
 	});
 });

@@ -1,4 +1,5 @@
 import { approvePairing, KodiAccount, normalizeUserCode } from '@/services/kodiPairing';
+import { recordLapsedKeyHit } from '@/services/lapsedKeyHits';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
 import { getClientIpFromRequest } from '@/utils/clientIp';
@@ -61,6 +62,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 			});
 		}
 		const lookup = apiKey ? await db.getSponsorByDmmApiKey(apiKey) : null;
+		recordLapsedKeyHit(lookup, 'kodi');
 		const sponsor = lookup?.isSponsor
 			? { apiKey, githubUsername: lookup.githubUsername }
 			: null;

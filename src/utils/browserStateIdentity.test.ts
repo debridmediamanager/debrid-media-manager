@@ -1,4 +1,5 @@
 import { repository } from '@/services/repository';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { verifyIdentity } from './browserStateIdentity';
 
@@ -33,6 +34,8 @@ beforeEach(() => {
 	vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 
+const lapsedHits = spyOnLapsedKeyHits();
+
 describe('verifyIdentity', () => {
 	// An NZB-only sponsor has no debrid login; the sponsor key is the one thing they can prove.
 	it('takes a DMM API key as its sponsorship, while that sponsorship is active', async () => {
@@ -49,8 +52,14 @@ describe('verifyIdentity', () => {
 			shortId: '4GKO',
 		} as never);
 		await expect(verifyIdentity({ service: 'dmm', apiKey: key })).resolves.toBeNull();
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ isSponsor: false }),
+			'browser-state'
+		);
+		lapsedHits.mockClear();
 		vi.mocked(repository.getSponsorByDmmApiKey).mockResolvedValue(null);
 		await expect(verifyIdentity({ service: 'dmm', apiKey: key })).resolves.toBeNull();
+		expect(lapsedHits).not.toHaveBeenCalled();
 	});
 
 	it('mints a Real-Debrid token from the triple and derives the cast user id', async () => {

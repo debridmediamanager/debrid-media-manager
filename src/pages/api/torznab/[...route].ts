@@ -121,7 +121,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		// them: `Sponsors.dmmApiKey` with a live sponsorship check, answering 100
 		// and 101 differently so a lapsed sponsor is not left re-copying a key
 		// that was never the problem.
-		const auth = await resolveNewznabSponsor(req);
+		const auth = await resolveNewznabSponsor(req, 'torznab');
 		if ('errorCode' in auth) {
 			return sendError(
 				res,

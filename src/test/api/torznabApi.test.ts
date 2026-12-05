@@ -37,6 +37,7 @@ import rdRefusedNames from '@/test/fixtures/torznab/rd-refused-names-2026-10-03.
 import sonarrEpisodeSearch from '@/test/fixtures/torznab/sonarr-episode-search-2026-09-17.json';
 import { createMockRequest, createMockResponse, MockResponse } from '@/test/utils/api';
 import { fakeRedis } from '@/test/utils/fakeIoredis';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { isCyrillicLed } from '@/utils/cyrillicLed';
 import {
 	backfillFromDebridioNow,
@@ -304,6 +305,8 @@ beforeEach(() => {
 	}));
 });
 
+const lapsedHits = spyOnLapsedKeyHits();
+
 describe('dispatch', () => {
 	it('answers caps without a key, because Prowlarr asks before it has one', async () => {
 		const res = await run({ t: 'caps' });
@@ -352,9 +355,14 @@ describe('auth', () => {
 	it('separates an unknown key from a lapsed sponsorship', async () => {
 		mockRepo.getSponsorByDmmApiKey = vi.fn().mockResolvedValue(null);
 		expect(body(await run({ t: 'search', apikey: SPONSOR_KEY }))).toContain('code="100"');
+		expect(lapsedHits).not.toHaveBeenCalled();
 
 		mockRepo.getSponsorByDmmApiKey = vi.fn().mockResolvedValue({ isSponsor: false, shortId });
 		expect(body(await run({ t: 'search', apikey: SPONSOR_KEY }))).toContain('code="101"');
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ isSponsor: false }),
+			'torznab'
+		);
 	});
 
 	it('refuses a search with no key at all', async () => {

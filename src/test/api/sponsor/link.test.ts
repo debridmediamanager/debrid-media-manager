@@ -1,6 +1,7 @@
 import handler from '@/pages/api/sponsor/link';
 import { repository } from '@/services/repository';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { verifySponsorToken } from '@/utils/sponsorToken';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -19,6 +20,8 @@ const ACTIVE = {
 function request(body: Record<string, unknown> = { apiKey: KEY }) {
 	return createMockRequest({ method: 'POST', body });
 }
+
+const lapsedHits = spyOnLapsedKeyHits();
 
 describe('POST /api/sponsor/link', () => {
 	beforeEach(() => {
@@ -70,6 +73,7 @@ describe('POST /api/sponsor/link', () => {
 		await handler(request(), res);
 		expect(res._getStatusCode()).toBe(404);
 		expect((res._getData() as { isSponsor: boolean }).isSponsor).toBe(false);
+		expect(lapsedHits).not.toHaveBeenCalled();
 	});
 
 	// A real key whose sponsorship has ended must not mint a token, and the
@@ -88,5 +92,9 @@ describe('POST /api/sponsor/link', () => {
 		expect(body.isSponsor).toBe(false);
 		expect(body.token).toBeUndefined();
 		expect(body.error).toMatch(/no longer active/);
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ isSponsor: false }),
+			'link'
+		);
 	});
 });

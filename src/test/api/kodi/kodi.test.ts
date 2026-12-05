@@ -1,3 +1,4 @@
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const db = vi.hoisted(() => ({
@@ -39,6 +40,8 @@ beforeEach(() => {
 	process.env.DMM_ORIGIN = 'https://configured.test';
 	Object.values(db).forEach((fn) => fn.mockResolvedValue(null));
 });
+
+const lapsedHits = spyOnLapsedKeyHits();
 
 describe('/api/kodi pairing', () => {
 	it('links a Kodi end to end: pair, approve, poll', async () => {
@@ -150,7 +153,11 @@ describe('/api/kodi pairing', () => {
 
 	it('leaves a lapsed sponsor key out but still links the casts', async () => {
 		db.getTorBoxCastProfile.mockResolvedValue({ userId: 'tbUser123' });
-		db.getSponsorByDmmApiKey.mockResolvedValue({ isSponsor: false, githubUsername: 'octo' });
+		db.getSponsorByDmmApiKey.mockResolvedValue({
+			isSponsor: false,
+			shortId: 'ZP1M',
+			githubUsername: 'octo',
+		});
 		const { json } = await call(pair);
 		const approved = await call(approve, {
 			userCode: json.userCode,
@@ -159,6 +166,10 @@ describe('/api/kodi pairing', () => {
 		});
 		expect(approved.json.sponsor).toBe(false);
 		expect((await call(poll, { deviceCode: json.deviceCode })).json.sponsor).toBeNull();
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ isSponsor: false }),
+			'kodi'
+		);
 	});
 
 	it('refuses to link nothing, a bad code, an unknown code and a reused code', async () => {

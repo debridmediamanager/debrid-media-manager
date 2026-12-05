@@ -125,7 +125,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 			// cannot fail the request — `promoteJob` swallows its own errors.
 			// Awaited: `sponsorIdOfRequest` revalidates against the live sponsor row,
 			// and an unawaited promise is truthy — which promoted every caller.
-			const sponsor = await sponsorIdOfRequest(req);
+			const sponsor = await sponsorIdOfRequest(req, 'nzb2rd');
 			const promoted = sponsor ? await promoteJob(existing.jobId, sponsor) : false;
 			return res.status(200).json({
 				duplicate: 'in_progress',
@@ -175,7 +175,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 			// sponsorship stays active. Verified here rather than trusted from the
 			// body — the browser only ever sends the signed token, and this is the
 			// one place that checks its signature.
-			sponsor: await sponsorIdOfRequest(req),
+			sponsor: await sponsorIdOfRequest(req, 'nzb2rd'),
 			alternates: copies.alternates,
 			releaseId: copies.id,
 		});

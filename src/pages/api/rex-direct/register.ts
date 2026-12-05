@@ -1,3 +1,4 @@
+import { recordLapsedKeyHit } from '@/services/lapsedKeyHits';
 import { repository as db } from '@/services/repository';
 import { getClientIpFromRequest } from '@/utils/clientIp';
 import { plexServerOwner } from '@/utils/plexServerOwner';
@@ -75,6 +76,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		const sponsor = await db.getSponsorByDmmApiKey(apiKey);
 		if (!sponsor) return res.status(401).json({ error: 'Invalid API key' });
 		if (!sponsor.isSponsor) {
+			recordLapsedKeyHit(sponsor, 'rex-direct');
 			return res.status(401).json({ error: 'Sponsorship is no longer active' });
 		}
 		shortId = sponsor.shortId;

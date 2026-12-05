@@ -10,6 +10,7 @@ import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/with
 import { repository } from '@/services/repository';
 import detectiveConan from '@/test/fixtures/metadata/tmdb-tv-30983-detective-conan.json';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/repository');
@@ -58,6 +59,8 @@ const CONAN = {
 function post(body: unknown, headers: Record<string, string> = { 'x-api-key': sponsorKey }) {
 	return createMockRequest({ method: 'POST', headers, body });
 }
+
+const lapsedHits = spyOnLapsedKeyHits();
 
 describe('/api/sponsor/place', () => {
 	beforeEach(() => {
@@ -360,6 +363,10 @@ describe('/api/sponsor/place', () => {
 
 		expect(res.status).toHaveBeenCalledWith(401);
 		expect(mockPlace).not.toHaveBeenCalled();
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ isSponsor: false }),
+			'sponsor-api'
+		);
 	});
 
 	it('answers only POST', async () => {

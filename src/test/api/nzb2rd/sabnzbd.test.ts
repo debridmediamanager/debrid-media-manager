@@ -2,6 +2,7 @@ import handler from '@/pages/api/sabnzbd/[[...path]]';
 import { repository } from '@/services/repository';
 import { SAB_PREFIX } from '@/services/sabnzbdProxy';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import type { NextApiRequest } from 'next';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -43,6 +44,8 @@ beforeEach(() => {
 	vi.clearAllMocks();
 	global.fetch = upstream({ version: '4.5.1' }) as any;
 });
+
+const lapsedHits = spyOnLapsedKeyHits();
 
 describe('SABnzbd proxy', () => {
 	it('forwards a poll to nzb2rd with the mount root and query intact', async () => {
@@ -126,6 +129,15 @@ describe('SABnzbd proxy', () => {
 			expect(await addfile(`mode=addfile&apikey=RDKEY&ma_password=${'d'.repeat(64)}`)).toBe(
 				'http://nzb2rd.test:3200/mnt/zurg/__all__/api?mode=addfile&apikey=RDKEY'
 			);
+			expect(lapsedHits).toHaveBeenCalledWith(
+				expect.objectContaining({ shortId: 'LAPS' }),
+				'sabnzbd'
+			);
+		});
+
+		it("records nothing for an active sponsor's grab", async () => {
+			await addfile(`mode=addfile&apikey=RDKEY&ma_password=${SPONSOR_KEY}`);
+			expect(lapsedHits).not.toHaveBeenCalled();
 		});
 
 		it('drops a priority the caller sent itself', async () => {

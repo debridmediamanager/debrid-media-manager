@@ -3,6 +3,7 @@ import type { EmbyPublishedPlugin } from '@/services/embyPlugins/catalog';
 import { getStoredObject } from '@/services/newznab/store';
 import { repository } from '@/services/repository';
 import { createMockRequest, createMockResponse, MockResponse } from '@/test/utils/api';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { createHash } from 'crypto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -91,6 +92,8 @@ beforeEach(() => {
 	storeServes();
 });
 
+const lapsedHits = spyOnLapsedKeyHits();
+
 describe('the catalog', () => {
 	it('lists what is published, with routes rather than bucket names', async () => {
 		const res = await call(['catalog.json'], { key: KEY });
@@ -117,6 +120,7 @@ describe('the catalog', () => {
 		const res = await call(['catalog.json']);
 		expect(res._getStatusCode()).toBe(401);
 		expect(res._getData()).toEqual({ error: 'Invalid API key' });
+		expect(lapsedHits).not.toHaveBeenCalled();
 	});
 
 	it('refuses a lapsed sponsorship, and says so', async () => {
@@ -124,6 +128,10 @@ describe('the catalog', () => {
 		const res = await call(['catalog.json'], { key: KEY });
 		expect(res._getStatusCode()).toBe(401);
 		expect(res._getData()).toEqual({ error: 'Sponsorship is no longer active' });
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ isSponsor: false }),
+			'emby-plugins'
+		);
 	});
 
 	it('answers 503 when nothing can be read from the bucket', async () => {

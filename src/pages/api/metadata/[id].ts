@@ -15,7 +15,7 @@ export async function metadataAccess(req: NextApiRequest, res: NextApiResponse):
 		res.status(401).json({ error: 'Unauthorized' });
 		return false;
 	}
-	const sponsor = await sponsorOfDmmApiKeyHeader(req, res);
+	const sponsor = await sponsorOfDmmApiKeyHeader(req, res, { surface: 'metadata' });
 	if (!sponsor) return false;
 	if (
 		!(await checkRateLimitFor(`sponsor:${sponsor.shortId}`, RATE_LIMIT_CONFIGS.metadata, res))

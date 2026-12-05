@@ -87,7 +87,7 @@ function sendRateLimited(res: NextApiResponse) {
 }
 
 async function handleSearch(req: NextApiRequest, res: NextApiResponse, t: string) {
-	const auth = await resolveNewznabSponsor(req);
+	const auth = await resolveNewznabSponsor(req, 'newznab');
 	if ('errorCode' in auth) {
 		return sendError(res, 200, auth.errorCode, newznabAuthMessage(auth.errorCode, 'newznab'));
 	}
@@ -110,7 +110,7 @@ async function handleSearch(req: NextApiRequest, res: NextApiResponse, t: string
 }
 
 async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
-	const auth = await resolveNewznabSponsor(req);
+	const auth = await resolveNewznabSponsor(req, 'newznab');
 	if ('errorCode' in auth) {
 		return sendError(res, 200, auth.errorCode, newznabAuthMessage(auth.errorCode, 'newznab'));
 	}

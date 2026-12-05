@@ -3,6 +3,7 @@ import type { PublishedPlugin } from '@/services/jellyfinPlugins/catalog';
 import { getStoredObject } from '@/services/newznab/store';
 import { repository } from '@/services/repository';
 import { createMockRequest, createMockResponse, MockResponse } from '@/test/utils/api';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/repository');
@@ -93,6 +94,8 @@ beforeEach(() => {
 	storeServes();
 });
 
+const lapsedHits = spyOnLapsedKeyHits();
+
 describe('the manifest', () => {
 	it('mints download URLs carrying the caller’s own key', async () => {
 		const res = await manifest(KEY);
@@ -111,6 +114,7 @@ describe('the manifest', () => {
 		const res = await manifest(REVOKED);
 		expect(res._getStatusCode()).toBe(401);
 		expect(res._getData()).toEqual({ error: 'Invalid API key' });
+		expect(lapsedHits).not.toHaveBeenCalled();
 	});
 
 	it('refuses a lapsed sponsorship, and says so', async () => {
@@ -121,6 +125,10 @@ describe('the manifest', () => {
 		const res = await manifest(KEY);
 		expect(res._getStatusCode()).toBe(401);
 		expect(res._getData()).toEqual({ error: 'Sponsorship is no longer active' });
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ isSponsor: false }),
+			'jellyfin-plugins'
+		);
 	});
 
 	it('refuses a request with no key at all', async () => {
@@ -164,6 +172,10 @@ describe('a download', () => {
 		const res = await download(KEY);
 		expect(res._getStatusCode()).toBe(401);
 		expect(res._getData()).toEqual({ error: 'Sponsorship is no longer active' });
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ isSponsor: false }),
+			'jellyfin-plugins'
+		);
 	});
 
 	it('reads nothing from the bucket for a refused key', async () => {

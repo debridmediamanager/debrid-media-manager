@@ -1,6 +1,7 @@
 import { validateDmmApiKeyHeader } from '@/pages/api/zurg/auth';
 import { repository } from '@/services/repository';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/repository');
@@ -19,6 +20,8 @@ const LAPSED = { ...ACTIVE, isSponsor: false, sources: [] };
 
 const request = (apiKey?: string) =>
 	createMockRequest({ headers: apiKey ? { 'x-api-key': apiKey } : {} });
+
+const lapsedHits = spyOnLapsedKeyHits();
 
 describe('validateDmmApiKeyHeader', () => {
 	beforeEach(() => {
@@ -46,6 +49,7 @@ describe('validateDmmApiKeyHeader', () => {
 		await expect(validateDmmApiKeyHeader(request(KEY), res)).resolves.toBe(false);
 		expect(res.status).toHaveBeenCalledWith(401);
 		expect(res.json).toHaveBeenCalledWith({ error: 'Sponsorship is no longer active' });
+		expect(lapsedHits).toHaveBeenCalledWith(LAPSED, 'zurg');
 	});
 
 	it('rejects a key no sponsorship carries', async () => {
@@ -55,6 +59,7 @@ describe('validateDmmApiKeyHeader', () => {
 		await expect(validateDmmApiKeyHeader(request(KEY), res)).resolves.toBe(false);
 		expect(res.status).toHaveBeenCalledWith(401);
 		expect(res.json).toHaveBeenCalledWith({ error: 'Invalid API key' });
+		expect(lapsedHits).not.toHaveBeenCalled();
 	});
 
 	it('rejects a request with no key, without touching the database', async () => {

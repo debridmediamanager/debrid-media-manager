@@ -1,3 +1,4 @@
+import { recordLapsedKeyHit } from '@/services/lapsedKeyHits';
 import { repository as db } from '@/services/repository';
 import type { CastProvider } from './castAddonResponses';
 import { MAX_OTHER_STREAMS_LIMIT, SPONSOR_MAX_OTHER_STREAMS_LIMIT } from './sponsorLimits';
@@ -28,6 +29,8 @@ export async function effectiveOtherStreamsLimit(
 	try {
 		const shortId = await db.getCastSponsorGrant(service, userId);
 		const sponsor = shortId ? await db.getSponsorByShortId(shortId) : null;
+		// A lapsed sponsor's addon still asking for more than the standard limit.
+		recordLapsedKeyHit(sponsor, 'cast');
 		return sponsor?.isSponsor
 			? Math.min(limit, SPONSOR_MAX_OTHER_STREAMS_LIMIT)
 			: MAX_OTHER_STREAMS_LIMIT;

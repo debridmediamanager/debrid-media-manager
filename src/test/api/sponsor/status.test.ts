@@ -1,6 +1,7 @@
 import handler from '@/pages/api/sponsor/status';
 import { repository } from '@/services/repository';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { signSponsorToken, verifySponsorToken } from '@/utils/sponsorToken';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -27,6 +28,8 @@ function token(keyVersion = 1) {
 function request(t?: string) {
 	return createMockRequest({ headers: t ? { 'x-dmm-sponsor': t } : {} });
 }
+
+const lapsedHits = spyOnLapsedKeyHits();
 
 describe('GET /api/sponsor/status', () => {
 	beforeEach(() => {
@@ -72,6 +75,10 @@ describe('GET /api/sponsor/status', () => {
 		const res = createMockResponse();
 		await handler(request(token()), res);
 		expect(res._getData()).toEqual({ isSponsor: false, sources: [] });
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ isSponsor: false }),
+			'sponsor-token'
+		);
 	});
 
 	// Reset API Key in gatekeeper bumps dmmApiKeyVersion. Without this check it
@@ -81,6 +88,8 @@ describe('GET /api/sponsor/status', () => {
 		const res = createMockResponse();
 		await handler(request(token(1)), res);
 		expect(res._getData()).toEqual({ isSponsor: false, sources: [] });
+		// A reset is not a lapse.
+		expect(lapsedHits).not.toHaveBeenCalled();
 	});
 
 	it('reports a sponsor whose row has vanished', async () => {

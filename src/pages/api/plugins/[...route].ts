@@ -65,7 +65,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 
 	// The repository URL. The key is in the query, which Jellyfin preserves.
 	if (parts.length === 1 && parts[0] === 'manifest.json') {
-		const auth = await resolvePluginSponsor(req);
+		const auth = await resolvePluginSponsor(req, 'jellyfin-plugins');
 		if ('status' in auth) return res.status(auth.status).json({ error: auth.error });
 
 		const plugins = await readPublishedPlugins();
@@ -85,7 +85,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		// problem, and answering 401 for it would say a real key had failed.
 		if (!contentType) return res.status(404).json({ error: 'No such plugin file' });
 
-		const auth = await resolvePluginSponsor(req, key);
+		const auth = await resolvePluginSponsor(req, 'jellyfin-plugins', key);
 		if ('status' in auth) return res.status(auth.status).json({ error: auth.error });
 
 		const plugins = await readPublishedPlugins();

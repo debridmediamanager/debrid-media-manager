@@ -16,6 +16,7 @@ import tbHandler from '@/pages/api/stremio-tb/[userid]/stream/[mediaType]/[imdbi
 import rdHandler from '@/pages/api/stremio/[userid]/stream/[mediaType]/[imdbid]';
 import { repository } from '@/services/repository';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
+import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { getTroveCandidates } from '@/utils/cachedTroveStreams';
 import type { NextApiHandler } from 'next';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
@@ -47,6 +48,8 @@ const sponsorRow = (isSponsor: boolean, keyVersion = 1) => ({
 	githubUsername: 'someone',
 	keyVersion,
 });
+
+const lapsedHits = spyOnLapsedKeyHits();
 
 describe.each(providers)('$service stream route: other streams limit', (provider) => {
 	const otherStreams = () => db[`get${provider.name}OtherStreams`];
@@ -83,10 +86,16 @@ describe.each(providers)('$service stream route: other streams limit', (provider
 	it('drops a lapsed sponsor’s stored 10 to 5', async () => {
 		db.getSponsorByShortId.mockResolvedValue(sponsorRow(false));
 		expect(await serve(10)).toEqual({ status: 200, limit: 5 });
+		// The addon a lapsed sponsor still streams through.
+		expect(lapsedHits).toHaveBeenCalledWith(
+			expect.objectContaining({ isSponsor: false }),
+			'cast'
+		);
 	});
 
 	it('keeps 10 while the sponsorship that granted it is active', async () => {
 		expect(await serve(10)).toEqual({ status: 200, limit: 10 });
+		expect(lapsedHits).not.toHaveBeenCalled();
 		expect(db.getCastSponsorGrant).toHaveBeenCalledWith(provider.service, USER);
 		expect(db.getSponsorByShortId).toHaveBeenCalledWith(SHORT_ID);
 	});

@@ -9,12 +9,12 @@
 // next request rather than the next cache expiry.
 
 import type { SponsorLookup } from '@/services/database';
+import { recordLapsedKeyHit } from '@/services/lapsedKeyHits';
 import { repository as db } from '@/services/repository';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 export type PluginAuthResult =
-	| { sponsor: SponsorLookup; apiKey: string }
-	| { status: 401; error: string };
+	{ sponsor: SponsorLookup; apiKey: string } | { status: 401; error: string };
 
 const BAD_CREDENTIALS = 'Invalid API key';
 
@@ -55,11 +55,13 @@ export function pluginApiKey(req: NextApiRequest, fromPath?: string): string {
  * Resolves the sponsorship behind a request. Never writes to the response.
  *
  * @param req The incoming request.
+ * @param surface Which catalog was asked, for the lapsed-key record.
  * @param fromPath A key already parsed out of the route, if the route had one.
  * @returns The sponsor and the key they used, or the refusal to answer with.
  */
 export async function resolvePluginSponsor(
 	req: NextApiRequest,
+	surface: 'jellyfin-plugins' | 'emby-plugins',
 	fromPath?: string
 ): Promise<PluginAuthResult> {
 	const apiKey = pluginApiKey(req, fromPath);
@@ -69,7 +71,10 @@ export async function resolvePluginSponsor(
 
 	const sponsor = await db.getSponsorByDmmApiKey(apiKey);
 	if (!sponsor) return { status: 401, error: BAD_CREDENTIALS };
-	if (!sponsor.isSponsor) return { status: 401, error: LAPSED };
+	if (!sponsor.isSponsor) {
+		recordLapsedKeyHit(sponsor, surface);
+		return { status: 401, error: LAPSED };
+	}
 
 	return { sponsor, apiKey };
 }

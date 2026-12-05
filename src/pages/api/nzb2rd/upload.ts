@@ -59,7 +59,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 			rdKey,
 			// `rdKey` expires 24h after login and the queue can be days deep.
 			oauth: isCompleteOAuth(oauth) ? oauth : null,
-			sponsor: await sponsorIdOfRequest(req),
+			sponsor: await sponsorIdOfRequest(req, 'nzb2rd'),
 		});
 		if (imdbId && status < 300 && data?.id) {
 			// What gives the row its link back to the title page.

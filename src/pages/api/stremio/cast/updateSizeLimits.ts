@@ -48,7 +48,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		if (otherStreamsLimit !== undefined) {
 			// Above the standard 5 is accepted from anyone and stored: only an active sponsor's grant
 			// makes the stream routes serve it. Refusing it failed every sync of a lapsed sponsor.
-			sponsorShortId = await sponsorIdOfRequest(req);
+			sponsorShortId = await sponsorIdOfRequest(req, 'cast');
 			const maxLimit = SPONSOR_MAX_OTHER_STREAMS_LIMIT;
 			const limit = Number(otherStreamsLimit);
 			if (!Number.isInteger(limit) || limit < 0 || limit > maxLimit) {
