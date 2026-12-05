@@ -121,6 +121,7 @@ import tvdbPartsPastTmdb from '@/test/fixtures/placement/tvdb-parts-past-tmdb.js
 import tvdbRevivalSeasons from '@/test/fixtures/placement/tvdb-revival-seasons.json';
 import tvdbSegments from '@/test/fixtures/placement/tvdb-segments.json';
 import tvdbSpecialParts from '@/test/fixtures/placement/tvdb-special-in-parts.json';
+import tvdbSplitBroadcast from '@/test/fixtures/placement/tvdb-split-broadcast.json';
 import yearApart from '@/test/fixtures/placement/tvdb-title-a-year-apart.json';
 import tvdbTitlesApart from '@/test/fixtures/placement/tvdb-titles-dated-apart.json';
 import twoPartRange from '@/test/fixtures/placement/two-part-title-range.json';
@@ -1306,6 +1307,18 @@ describe("a revival TVDB numbers on as its series' later seasons, a show of its 
 		const first = releases[0].files.find((f) => f.path.includes('US.S10E01.'))!;
 		expect(first.how).toBe('tvdbSeries');
 		expect(first.tmdbEpisodeId).toBe(s2.episodes.find((e: any) => e.episode_number === 1).id);
+	});
+});
+
+describe("TVDB's two halves of a Korean broadcast, numbered past TMDB's season (production's placement misses, 2026-12-05)", () => {
+	it('places a file on the half of TMDB\'s episode that TVDB lists as "X" and "X Ⅱ" that day', async () => {
+		const at = await placedCases(tvdbSplitBroadcast);
+		// TVDB's aired order lists Doctor John's 16 episodes as 32 halves: S1E29 "떠나는 사람의 마음" and
+		// S1E30 "떠나는 사람의 마음 Ⅱ" (2019-09-06) are TMDB's S1E15 of that day
+		expect(at('Doctor.John.2019.S01E30.')).toEqual(['S1E15', 2]);
+		expect(at('Doctor.John.2019.S01E20.')).toEqual(['S1E10', 2]);
+		// Distorted's halves run 60 and 35 minutes, where TMDB gives its S1E9 30
+		expect(at('Distorted.2017.S01E18.')).toEqual(['S1E9', 2]);
 	});
 });
 

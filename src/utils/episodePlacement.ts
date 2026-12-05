@@ -3185,15 +3185,33 @@ export function alignParts(tvdb: ListedEpisode[], tmdb: ListedEpisode[]) {
 		if (text) own.set(text, own.has(text) ? null : row);
 	}
 	const out = new Map<string, AlignedEpisode>();
+	const set = (row: ListedEpisode, whole: ListedEpisode, part: number) =>
+		out.set(`${row.season}|${row.episode}`, {
+			season: whole.season,
+			episode: whole.episode,
+			episodeEnd: null,
+			part,
+		});
 	for (const [text, row] of own) {
 		const hit = segments.get(text);
-		if (row && hit)
-			out.set(`${row.season}|${row.episode}`, {
-				season: hit.row.season,
-				episode: hit.row.episode,
-				episodeEnd: null,
-				part: hit.part,
-			});
+		if (row && hit) set(row, hit.row, hit.part);
+	}
+	// TVDB's "X" and "X Ⅱ" of one day, the two halves Korean broadcasters air of the one episode TMDB
+	// lists that day: Doctor John's S1E29 "떠나는 사람의 마음" and S1E30 "… Ⅱ" (2019-09-06) are TMDB's
+	// S1E15, whose runtime need not say so (Distorted's halves of 60 and 35 minutes, TMDB's 30)
+	const listed = tvdb.filter((row) => row.season > 0);
+	for (const first of listed) {
+		const second = listed.find(
+			(row) => row.season === first.season && row.episode === first.episode + 1
+		);
+		const marked = second && /^(.*\S)\s*Ⅱ$/.exec(second.name);
+		const day = dayOf(first.airDate);
+		if (!marked || !fold(first.name) || fold(marked[1]) !== fold(first.name)) continue;
+		if (day === null || dayOf(second.airDate) !== day) continue;
+		const that = tmdb.filter((row) => row.season > 0 && dayOf(row.airDate) === day);
+		if (that.length !== 1) continue;
+		set(first, that[0], 1);
+		set(second, that[0], 2);
 	}
 	return out;
 }

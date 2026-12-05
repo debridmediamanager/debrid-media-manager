@@ -1,0 +1,1350 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt7074940": null,
+			"tt10544464": null
+		},
+		"find": {
+			"tt7074940": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 72764,
+						"name": "Distorted",
+						"first_air_date": "2017-07-24"
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt7268636": {
+				"movie_results": [],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt10544464": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 90706,
+						"name": "Doctor John",
+						"first_air_date": "2019-07-19"
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt10686058": {
+				"movie_results": [],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt10686098": {
+				"movie_results": [],
+				"tv_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"72764": {
+				"id": 72764,
+				"name": "Distorted",
+				"original_name": "조작",
+				"first_air_date": "2017-07-24",
+				"original_language": "ko",
+				"origin_country": ["KR"],
+				"genres": [
+					{
+						"id": 18
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "politics"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt7074940",
+					"tvdb_id": 328652
+				},
+				"networks": [
+					{
+						"id": 156,
+						"name": "SBS"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "操控"
+						},
+						{
+							"title": "Jojak"
+						},
+						{
+							"title": "Manipulation"
+						},
+						{
+							"title": "Fabrication"
+						},
+						{
+							"title": "Falsify"
+						},
+						{
+							"title": "Giả Mạo"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Distorted"
+							}
+						},
+						{
+							"data": {
+								"name": "조작"
+							}
+						},
+						{
+							"data": {
+								"name": "Фальсификация"
+							}
+						},
+						{
+							"data": {
+								"name": "操控"
+							}
+						},
+						{
+							"data": {
+								"name": "Фальсифікація"
+							}
+						},
+						{
+							"data": {
+								"name": "操作"
+							}
+						},
+						{
+							"data": {
+								"name": "تزویر"
+							}
+						},
+						{
+							"data": {
+								"name": "操作"
+							}
+						},
+						{
+							"data": {
+								"name": "Falsify"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 16,
+						"air_date": "2017-07-24",
+						"name": "Season 1"
+					}
+				]
+			},
+			"138012": {
+				"id": 138012,
+				"name": "Distorted Ripples",
+				"original_name": "歪んだ波紋",
+				"first_air_date": "2019-11-06",
+				"original_language": "ja",
+				"origin_country": ["JP"],
+				"genres": [],
+				"keywords": {
+					"results": []
+				},
+				"external_ids": {
+					"imdb_id": null,
+					"tvdb_id": null
+				},
+				"networks": [],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "歪んだ波紋"
+						},
+						{
+							"title": "Yuganda Hamon"
+						},
+						{
+							"title": "Distorted Ripples"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Distorted Ripples"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 8,
+						"air_date": "2019-11-06",
+						"name": "Season 1"
+					}
+				]
+			},
+			"90706": {
+				"id": 90706,
+				"name": "Doctor John",
+				"original_name": "의사요한",
+				"first_air_date": "2019-07-19",
+				"original_language": "ko",
+				"origin_country": ["KR"],
+				"genres": [
+					{
+						"id": 18
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "trauma"
+						},
+						{
+							"name": "romance"
+						},
+						{
+							"name": "doctor"
+						},
+						{
+							"name": "tragic past"
+						},
+						{
+							"name": "teacher student relationship"
+						},
+						{
+							"name": "incurable disease"
+						},
+						{
+							"name": "euthanasia"
+						},
+						{
+							"name": "medical drama"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt10544464",
+					"tvdb_id": 363180
+				},
+				"networks": [
+					{
+						"id": 156,
+						"name": "SBS"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "Доктор Джон"
+						},
+						{
+							"title": "Doutor John"
+						},
+						{
+							"title": "痛症医师车耀汉"
+						},
+						{
+							"title": "医師 ヨハン"
+						},
+						{
+							"title": "Doctor John"
+						},
+						{
+							"title": "의사 요한"
+						},
+						{
+							"title": "Doctor Room"
+						},
+						{
+							"title": "Uisa Yohan"
+						},
+						{
+							"title": "หมอหัตถ์เทวดา"
+						},
+						{
+							"title": "天才醫生車耀漢"
+						},
+						{
+							"title": "天才醫師耀漢"
+						},
+						{
+							"title": "醫生耀漢"
+						},
+						{
+							"title": "約翰醫生"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Doctor John"
+							}
+						},
+						{
+							"data": {
+								"name": "痛症医师车耀汉"
+							}
+						},
+						{
+							"data": {
+								"name": "ד\"ר יוהאן"
+							}
+						},
+						{
+							"data": {
+								"name": "Doctor John"
+							}
+						},
+						{
+							"data": {
+								"name": "Doutor John"
+							}
+						},
+						{
+							"data": {
+								"name": "天才醫生車耀漢"
+							}
+						},
+						{
+							"data": {
+								"name": "Doctor John"
+							}
+						},
+						{
+							"data": {
+								"name": "Bác Sĩ John -  Doctor John"
+							}
+						},
+						{
+							"data": {
+								"name": "หมอหัตถ์เทวดา"
+							}
+						},
+						{
+							"data": {
+								"name": "医師ヨハン"
+							}
+						},
+						{
+							"data": {
+								"name": "Doctor John"
+							}
+						},
+						{
+							"data": {
+								"name": "Doctor John"
+							}
+						},
+						{
+							"data": {
+								"name": "Доктор Ё Хан"
+							}
+						},
+						{
+							"data": {
+								"name": "الطبيب جون"
+							}
+						},
+						{
+							"data": {
+								"name": "醫生耀漢"
+							}
+						},
+						{
+							"data": {
+								"name": "Doctor John"
+							}
+						},
+						{
+							"data": {
+								"name": "Dr. Yo-ha"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 16,
+						"air_date": "2019-07-19",
+						"name": "Season 1"
+					}
+				]
+			}
+		},
+		"season": {
+			"72764/1": {
+				"episodes": [
+					{
+						"id": 1336576,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "I Am a Media Jackal",
+						"air_date": "2017-07-24",
+						"runtime": 30
+					},
+					{
+						"id": 1336579,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Seeking The Truth",
+						"air_date": "2017-07-25",
+						"runtime": 30
+					},
+					{
+						"id": 1336580,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "He Knew Too Much",
+						"air_date": "2017-07-31",
+						"runtime": 30
+					},
+					{
+						"id": 1336581,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Aeguk Newspaper",
+						"air_date": "2017-08-01",
+						"runtime": 30
+					},
+					{
+						"id": 1340945,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "I'm Going to Do It My Way",
+						"air_date": "2017-08-07",
+						"runtime": 30
+					},
+					{
+						"id": 1340946,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "I Don't Know if This is Right",
+						"air_date": "2017-08-08",
+						"runtime": 30
+					},
+					{
+						"id": 1340947,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "You're Guilty No Matter What",
+						"air_date": "2017-08-14",
+						"runtime": 30
+					},
+					{
+						"id": 1340948,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "Live Broadcast",
+						"air_date": "2017-08-15",
+						"runtime": 30
+					},
+					{
+						"id": 1344123,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Where Are You?",
+						"air_date": "2017-08-21",
+						"runtime": 30
+					},
+					{
+						"id": 1344124,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "We Have to Change the Story",
+						"air_date": "2017-08-22",
+						"runtime": 30
+					},
+					{
+						"id": 1344125,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "The Search For The Truth",
+						"air_date": "2017-08-28",
+						"runtime": 30
+					},
+					{
+						"id": 1344126,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "This is War",
+						"air_date": "2017-08-29",
+						"runtime": 30
+					},
+					{
+						"id": 1344127,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "Let's Make a Deal",
+						"air_date": "2017-09-04",
+						"runtime": 30
+					},
+					{
+						"id": 1344128,
+						"season_number": 1,
+						"episode_number": 14,
+						"name": "Who Are You?",
+						"air_date": "2017-09-05",
+						"runtime": 30
+					},
+					{
+						"id": 1344129,
+						"season_number": 1,
+						"episode_number": 15,
+						"name": "The Choice Between Right and Wrong",
+						"air_date": "2017-09-11",
+						"runtime": 30
+					},
+					{
+						"id": 1344131,
+						"season_number": 1,
+						"episode_number": 16,
+						"name": "I Won't Run Away Anymore",
+						"air_date": "2017-09-12",
+						"runtime": 30
+					}
+				]
+			},
+			"90706/1": {
+				"episodes": [
+					{
+						"id": 1838345,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Between hope and despair",
+						"air_date": "2019-07-19",
+						"runtime": 61
+					},
+					{
+						"id": 1840975,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "0.00001% hope",
+						"air_date": "2019-07-20",
+						"runtime": 60
+					},
+					{
+						"id": 1840976,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Champions",
+						"air_date": "2019-07-26",
+						"runtime": 67
+					},
+					{
+						"id": 1840977,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Facing your fears",
+						"air_date": "2019-07-27",
+						"runtime": 60
+					},
+					{
+						"id": 1860196,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "21g, the Weight of a Soul",
+						"air_date": "2019-08-02",
+						"runtime": 62
+					},
+					{
+						"id": 1860197,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "Memories of pain",
+						"air_date": "2019-08-03",
+						"runtime": 62
+					},
+					{
+						"id": 1860198,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Secrets & lies",
+						"air_date": "2019-08-09",
+						"runtime": 66
+					},
+					{
+						"id": 1860199,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "Understanding someone",
+						"air_date": "2019-08-10",
+						"runtime": 60
+					},
+					{
+						"id": 1860200,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Terminal: Terminally ill, incurable",
+						"air_date": "2019-08-16",
+						"runtime": 67
+					},
+					{
+						"id": 1860201,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "An ominous foreboding on a sunny afternoon",
+						"air_date": "2019-08-17",
+						"runtime": 60
+					},
+					{
+						"id": 1860202,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "Up",
+						"air_date": "2019-08-23",
+						"runtime": 60
+					},
+					{
+						"id": 1860203,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "Schrödinger's Cat",
+						"air_date": "2019-08-24",
+						"runtime": 60
+					},
+					{
+						"id": 1860204,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "The promise of trying",
+						"air_date": "2019-08-30",
+						"runtime": 60
+					},
+					{
+						"id": 1860205,
+						"season_number": 1,
+						"episode_number": 14,
+						"name": "Select any",
+						"air_date": "2019-08-31",
+						"runtime": 60
+					},
+					{
+						"id": 1860206,
+						"season_number": 1,
+						"episode_number": 15,
+						"name": "The mind of the departed",
+						"air_date": "2019-09-06",
+						"runtime": 60
+					},
+					{
+						"id": 1860207,
+						"season_number": 1,
+						"episode_number": 16,
+						"name": "Breaking up is like breaking up with someone you hope to see again someday",
+						"air_date": "2019-09-07",
+						"runtime": 60
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"328652": {
+				"data": {
+					"episodes": [
+						{
+							"id": 6093039,
+							"name": "대한민국 최고의 기레기가 되어 드릴게",
+							"aired": "2017-07-24",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6093040,
+							"name": "대한민국 최고의 기레기가 되어 드릴게 Ⅱ",
+							"aired": "2017-07-24",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6093041,
+							"name": "기레기는 기레기의 방식이 있는 거잖아!",
+							"aired": "2017-07-25",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6093042,
+							"name": "기레기는 기레기의 방식이 있는 거잖아! Ⅱ",
+							"aired": "2017-07-25",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6217024,
+							"name": "이젠 내 방식대로 합니다",
+							"aired": "2017-07-31",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6217025,
+							"name": "이젠 내 방식대로 합니다 Ⅱ",
+							"aired": "2017-07-31",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6217026,
+							"name": "이름 하여..대국민 재심 생중계!",
+							"aired": "2017-08-01",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6217027,
+							"name": "이름 하여..대국민 재심 생중계! Ⅱ",
+							"aired": "2017-08-01",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6217028,
+							"name": "방법은 줄거리를 바꾸는 거지",
+							"aired": "2017-08-07",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6217029,
+							"name": "방법은 줄거리를 바꾸는 거지 Ⅱ",
+							"aired": "2017-08-07",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6217030,
+							"name": "이건 전쟁이야",
+							"aired": "2017-08-08",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6217031,
+							"name": "이건 전쟁이야 Ⅱ",
+							"aired": "2017-08-08",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6246447,
+							"name": "누구냐 넌",
+							"aired": "2017-08-14",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6246448,
+							"name": "누구냐 넌 Ⅱ",
+							"aired": "2017-08-14",
+							"number": 14,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6246450,
+							"name": "더는 피하지 않겠습니다",
+							"aired": "2017-08-15",
+							"number": 15,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6246451,
+							"name": "더는 피하지 않겠습니다 Ⅱ",
+							"aired": "2017-08-15",
+							"number": 16,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6261734,
+							"name": "함정 이거나 특종 이거나",
+							"aired": "2017-08-21",
+							"number": 17,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6261735,
+							"name": "함정 이거나 특종 이거나 Ⅱ",
+							"aired": "2017-08-21",
+							"number": 18,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6261736,
+							"name": "모든 게 다 단순한 실수였을까?",
+							"aired": "2017-08-22",
+							"number": 19,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6261737,
+							"name": "모든 게 다 단순한 실수였을까? Ⅱ",
+							"aired": "2017-08-22",
+							"number": 20,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6272432,
+							"name": "우릴 여기로 이끈 최초의 사건",
+							"aired": "2017-08-28",
+							"number": 21,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6272433,
+							"name": "우릴 여기로 이끈 최초의 사건 Ⅱ",
+							"aired": "2017-08-28",
+							"number": 22,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6272434,
+							"name": "왜 여긴 다섯 명뿐인 거지?",
+							"aired": "2017-08-29",
+							"number": 23,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6272435,
+							"name": "왜 여긴 다섯 명뿐인 거지? Ⅱ",
+							"aired": "2017-08-29",
+							"number": 24,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6272436,
+							"name": "기다려라, 넌 내가 반드시 잡아 처넣을 테니까",
+							"aired": "2017-09-04",
+							"number": 25,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6272437,
+							"name": "기다려라, 넌 내가 반드시 잡아 처넣을 테니까 Ⅱ",
+							"aired": "2017-09-04",
+							"number": 26,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6272438,
+							"name": "돌려받고 싶음 날 찾아오라고",
+							"aired": "2017-09-05",
+							"number": 27,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6272439,
+							"name": "돌려받고 싶음 날 찾아오라고 Ⅱ",
+							"aired": "2017-09-05",
+							"number": 28,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6272440,
+							"name": "믿음원이란 곳을 취재하려고 합니다",
+							"aired": "2017-09-11",
+							"number": 29,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6272441,
+							"name": "믿음원이란 곳을 취재하려고 합니다 Ⅱ",
+							"aired": "2017-09-11",
+							"number": 30,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 6272442,
+							"name": "이 사건의 끝에 도달할 수 있기를..",
+							"aired": "2017-09-12",
+							"number": 31,
+							"seasonNumber": 1,
+							"runtime": 60
+						},
+						{
+							"id": 6272443,
+							"name": "이 사건의 끝에 도달할 수 있기를.. Ⅱ",
+							"aired": "2017-09-12",
+							"number": 32,
+							"seasonNumber": 1,
+							"runtime": 35
+						}
+					]
+				}
+			},
+			"363180": {
+				"data": {
+					"episodes": [
+						{
+							"id": 7156059,
+							"name": "희망과 절망 사이",
+							"aired": "2019-07-19",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7156060,
+							"name": "희망과 절망 사이 Ⅱ",
+							"aired": "2019-07-19",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7284695,
+							"name": "0.00001%의 희망",
+							"aired": "2019-07-20",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7284698,
+							"name": "0.00001%의 희망 Ⅱ",
+							"aired": "2019-07-20",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7292386,
+							"name": "챔피언",
+							"aired": "2019-07-26",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7292387,
+							"name": "챔피언 Ⅱ",
+							"aired": "2019-07-26",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7292388,
+							"name": "두려움에 대하여",
+							"aired": "2019-07-27",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7292389,
+							"name": "두려움에 대하여 Ⅱ",
+							"aired": "2019-07-27",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7292391,
+							"name": "21그램, 영혼의 무게",
+							"aired": "2019-08-02",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7292392,
+							"name": "21그램, 영혼의 무게 Ⅱ",
+							"aired": "2019-08-02",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7292394,
+							"name": "고통에 대한 기억",
+							"aired": "2019-08-03",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7292395,
+							"name": "고통에 대한 기억 Ⅱ",
+							"aired": "2019-08-03",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302718,
+							"name": "비밀과 거짓말",
+							"aired": "2019-08-09",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302719,
+							"name": "비밀과 거짓말 Ⅱ",
+							"aired": "2019-08-09",
+							"number": 14,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302720,
+							"name": "누군가를 이해한다는 것은",
+							"aired": "2019-08-10",
+							"number": 15,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302722,
+							"name": "누군가를 이해한다는 것은 Ⅱ",
+							"aired": "2019-08-10",
+							"number": 16,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302723,
+							"name": "Terminal: 말기의, 불치의",
+							"aired": "2019-08-16",
+							"number": 17,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302725,
+							"name": "Terminal: 말기의, 불치의 Ⅱ",
+							"aired": "2019-08-16",
+							"number": 18,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302727,
+							"name": "화창한 오후의 불길한 예감",
+							"aired": "2019-08-17",
+							"number": 19,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302733,
+							"name": "화창한 오후의 불길한 예감 Ⅱ",
+							"aired": "2019-08-17",
+							"number": 20,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302735,
+							"name": "위로",
+							"aired": "2019-08-23",
+							"number": 21,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302736,
+							"name": "위로 Ⅱ",
+							"aired": "2019-08-23",
+							"number": 22,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302738,
+							"name": "슈뢰딩거의 고양이",
+							"aired": "2019-08-24",
+							"number": 23,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302739,
+							"name": "슈뢰딩거의 고양이 Ⅱ",
+							"aired": "2019-08-24",
+							"number": 24,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302742,
+							"name": "노력한다는 그 약속",
+							"aired": "2019-08-30",
+							"number": 25,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302743,
+							"name": "노력한다는 그 약속 Ⅱ",
+							"aired": "2019-08-30",
+							"number": 26,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302745,
+							"name": "어떤 선택",
+							"aired": "2019-08-31",
+							"number": 27,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302746,
+							"name": "어떤 선택 Ⅱ",
+							"aired": "2019-08-31",
+							"number": 28,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302748,
+							"name": "떠나는 사람의 마음",
+							"aired": "2019-09-06",
+							"number": 29,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302751,
+							"name": "떠나는 사람의 마음 Ⅱ",
+							"aired": "2019-09-06",
+							"number": 30,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302752,
+							"name": "이별은, 언젠가 다시 만나길 바라는",
+							"aired": "2019-09-07",
+							"number": 31,
+							"seasonNumber": 1,
+							"runtime": 35
+						},
+						{
+							"id": 7302753,
+							"name": "이별은, 언젠가 다시 만나길 바라는 Ⅱ",
+							"aired": "2019-09-07",
+							"number": 32,
+							"seasonNumber": 1,
+							"runtime": 35
+						}
+					]
+				}
+			}
+		},
+		"seasonEpisodes": {
+			"tt7074940/1": {
+				"1": "tt7185954",
+				"2": "tt7185956",
+				"3": "tt7185948",
+				"4": "tt7185958",
+				"5": "tt7186028",
+				"6": "tt7185972",
+				"7": "tt7185994",
+				"8": "tt7185996",
+				"9": "tt7268618",
+				"10": "tt7268620",
+				"11": "tt7268622",
+				"12": "tt7268624",
+				"13": "tt7268628",
+				"14": "tt7268626",
+				"15": "tt7268630",
+				"16": "tt7268632",
+				"17": "tt7268634",
+				"18": "tt7268636",
+				"19": "tt7268638",
+				"20": "tt7268640",
+				"21": "tt7268642",
+				"22": "tt7268644",
+				"23": "tt7344788",
+				"24": "tt7344806",
+				"25": "tt7344794",
+				"26": "tt7344796",
+				"27": "tt7344800",
+				"28": "tt7344802",
+				"29": "tt7344812",
+				"30": "tt7344798",
+				"31": "tt7344804",
+				"32": "tt7344808"
+			},
+			"tt10544464/1": {
+				"1": "tt10685960",
+				"2": "tt10685968",
+				"3": "tt10685972",
+				"4": "tt10685974",
+				"5": "tt10685982",
+				"6": "tt10685984",
+				"7": "tt10685992",
+				"8": "tt10685994",
+				"9": "tt10686000",
+				"10": "tt10686002",
+				"11": "tt10686024",
+				"12": "tt10686026",
+				"13": "tt10686028",
+				"14": "tt10686032",
+				"15": "tt10686030",
+				"16": "tt10686034",
+				"17": "tt10686042",
+				"18": "tt10686044",
+				"19": "tt10686050",
+				"20": "tt10686058",
+				"21": "tt10686062",
+				"22": "tt10686066",
+				"23": "tt10686070",
+				"24": "tt10686072",
+				"25": "tt10686076",
+				"26": "tt10686078",
+				"27": "tt10686084",
+				"28": "tt10686086",
+				"29": "tt10686096",
+				"30": "tt10686098",
+				"31": "tt10686102",
+				"32": "tt10686104"
+			}
+		},
+		"episodeGroups": {
+			"72764": {
+				"results": []
+			},
+			"90706": {
+				"results": []
+			}
+		},
+		"searchTv": {
+			"Distorted": {
+				"results": [
+					{
+						"id": 72764,
+						"name": "Distorted",
+						"original_name": "조작",
+						"first_air_date": "2017-07-24"
+					},
+					{
+						"id": 138012,
+						"name": "Distorted Ripples",
+						"original_name": "歪んだ波紋",
+						"first_air_date": "2019-11-06"
+					}
+				]
+			},
+			"Doctor John": {
+				"results": [
+					{
+						"id": 90706,
+						"name": "Doctor John",
+						"original_name": "의사요한",
+						"first_air_date": "2019-07-19"
+					}
+				]
+			}
+		}
+	},
+	"cases": [
+		{
+			"request": {
+				"name": "Distorted.2017.S01E18.1080p.KCW.WEB-DL.AAC2.0.H.264-DUSKLiGHT",
+				"hash": null,
+				"imdbId": "tt7074940",
+				"files": [
+					{
+						"path": "Distorted.2017.S01E18.1080p.KCW.WEB-DL.AAC2.0.H.264-DUSKLiGHT.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				["Distorted.2017.S01E18.1080p.KCW.WEB-DL.AAC2.0.H.264-DUSKLiGHT.mkv", "S1E9", 2]
+			]
+		},
+		{
+			"request": {
+				"name": "Doctor.John.2019.S01E20.1080p.VIKI.WEB-DL.AAC2.0.H.264-FUZEER",
+				"hash": null,
+				"imdbId": "tt10544464",
+				"files": [
+					{
+						"path": "Doctor.John.2019.S01E20.1080p.VIKI.WEB-DL.AAC2.0.H.264-FUZEER.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				["Doctor.John.2019.S01E20.1080p.VIKI.WEB-DL.AAC2.0.H.264-FUZEER.mkv", "S1E10", 2]
+			]
+		},
+		{
+			"request": {
+				"name": "Doctor.John.2019.S01E30.1080p.KCW.WEB-DL.AAC2.0.H.264-DUSKLiGHT",
+				"hash": null,
+				"imdbId": "tt10544464",
+				"files": [
+					{
+						"path": "Doctor.John.2019.S01E30.1080p.KCW.WEB-DL.AAC2.0.H.264-DUSKLiGHT.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				["Doctor.John.2019.S01E30.1080p.KCW.WEB-DL.AAC2.0.H.264-DUSKLiGHT.mkv", "S1E15", 2]
+			]
+		}
+	]
+}
