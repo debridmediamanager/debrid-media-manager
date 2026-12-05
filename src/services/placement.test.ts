@@ -31,6 +31,7 @@ import e00Parts from '@/test/fixtures/placement/e00-parts-in-parentheses.json';
 import e00Pilot from '@/test/fixtures/placement/e00-pilot.json';
 import episodeCopies from '@/test/fixtures/placement/episode-copies-in-one-release.json';
 import betweenPairs from '@/test/fixtures/placement/episodes-between-aligned-pairs.json';
+import episodesSentFilmIds from '@/test/fixtures/placement/episodes-sent-film-ids.json';
 import fairyTail from '@/test/fixtures/placement/fairy-tail-ovas.json';
 import filmNumbered from '@/test/fixtures/placement/film-numbered-specials.json';
 import filmsBeforeShows from '@/test/fixtures/placement/films-before-shows.json';
@@ -2401,6 +2402,29 @@ describe('a film neither the id sent nor the identifier names', () => {
 		expect([placed.kind, placed.imdbId, placed.tmdbId]).toEqual([null, null, null]);
 		expect(placed).toEqual(expected);
 	});
+});
+
+describe('an episode named by its bare E number, sent with a film id', () => {
+	// fun's film library (2026-12-05): zurg sent The Kingdom II (1998, also Lars von Trier's The
+	// Kingdom on TMDB) for the anime Kingdom's `Kingdom.2.E14`, the Calamity's film for Bleach's
+	// `Part.4.E03`, Diamond Is Unbreakable's for JoJo's `Steel.Ball.Run.E06` and Peri Masalı for
+	// `Fairy.Tail.E199` (see the fixtures README); `Part 1`, `cd1`, `Vol.2` and `Chapter.2` stay films
+	const ask = (c: (typeof episodesSentFilmIds.cases)[number]) =>
+		place(
+			[c.request as PlaceRequest],
+			Infinity,
+			recordedSources(episodesSentFilmIds.answers),
+			async (list) => list.map(() => null)
+		).then(({ releases }) => releases[0]);
+
+	it.each(episodesSentFilmIds.cases.map((c) => [c.request.name, c] as const))(
+		'answers %s',
+		async (_, c) => {
+			const placed = await ask(c);
+			if (c.expect.kind === null) expect(placed.kind).toBeNull();
+			expect(placed).toEqual(c.expect);
+		}
+	);
 });
 
 describe('a fansub name written all in brackets', () => {

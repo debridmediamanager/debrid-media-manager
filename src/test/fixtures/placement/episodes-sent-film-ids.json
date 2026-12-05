@@ -1,0 +1,435 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0308213": null,
+			"tt6105880": null,
+			"tt43383343": null,
+			"tt3345868": null,
+			"tt0108906": null,
+			"tt0926084": null,
+			"tt2389344": null,
+			"tt0378194": null,
+			"tt4425200": null
+		},
+		"find": {
+			"tt0308213": {
+				"movie_results": [
+					{
+						"id": 140595,
+						"title": "Elaine Stritch at Liberty",
+						"original_title": "Elaine Stritch at Liberty",
+						"release_date": "2004-05-29"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt6105880": {
+				"movie_results": [
+					{
+						"id": 431572,
+						"title": "JoJo's Bizarre Adventure: Diamond Is Unbreakable – Chapter 1",
+						"original_title": "ジョジョの奇妙な冒険 ダイヤモンドは砕けない 第一章",
+						"release_date": "2017-08-04"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt43383343": {
+				"movie_results": [
+					{
+						"id": 1669841,
+						"title": "Bleach: Thousand-Year Blood War - The Calamity",
+						"original_title": "Bleach: Thousand-Year Blood War - The Calamity",
+						"release_date": "2026-06-25"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt3345868": {
+				"movie_results": [
+					{
+						"id": 380431,
+						"title": "Peri Masalı",
+						"original_title": "Peri Masalı",
+						"release_date": "2014-03-28"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0108906": {
+				"movie_results": [
+					{
+						"id": 22140,
+						"title": "The Kingdom II",
+						"original_title": "Riget II",
+						"release_date": "1998-07-17"
+					}
+				],
+				"tv_results": [
+					{
+						"id": 4267,
+						"name": "The Kingdom",
+						"first_air_date": "1994-11-24"
+					}
+				],
+				"tv_episode_results": []
+			},
+			"tt0926084": {
+				"movie_results": [
+					{
+						"id": 12444,
+						"title": "Harry Potter and the Deathly Hallows: Part 1",
+						"original_title": "Harry Potter and the Deathly Hallows: Part 1",
+						"release_date": "2010-11-17"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt2389344": {
+				"movie_results": [
+					{
+						"id": 134380,
+						"title": "The Mistress",
+						"original_title": "The Mistress",
+						"release_date": "2012-09-21"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt0378194": {
+				"movie_results": [
+					{
+						"id": 393,
+						"title": "Kill Bill: Vol. 2",
+						"original_title": "Kill Bill: Vol. 2",
+						"release_date": "2004-04-16"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			},
+			"tt4425200": {
+				"movie_results": [
+					{
+						"id": 324552,
+						"title": "John Wick: Chapter 2",
+						"original_title": "John Wick: Chapter 2",
+						"release_date": "2017-02-08"
+					}
+				],
+				"tv_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"imdbSeries": {
+			"tt0308213": {
+				"titleType": "tvSpecial",
+				"title": "Elaine Stritch at Liberty",
+				"episodes": []
+			}
+		},
+		"searchTvdb": {
+			"Fairy Tail|2014": []
+		}
+	},
+	"cases": [
+		{
+			"request": {
+				"name": "Elaine.1080p.AMZN.WEB-DL.X265.HEVC.DDP.2.0-PHOCiS",
+				"hash": null,
+				"imdbId": "tt0308213",
+				"files": [
+					{
+						"path": "Perfect.Strangers.S02E22.Hello,.Elaine.1080p.AMZN.WEB-DL.x265.HEVC.DDP.2.0-PHOCiS.mkv",
+						"folder": "ea3220f27499b8a1fb796b547107a373",
+						"duration": 1516
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": null,
+				"imdbId": "tt0308213",
+				"tmdbId": null,
+				"files": [
+					{
+						"path": "Perfect.Strangers.S02E22.Hello,.Elaine.1080p.AMZN.WEB-DL.x265.HEVC.DDP.2.0-PHOCiS.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "JoJos.Bizarre.Adventure.Steel.Ball.Run.E06.MULTi.1080p.WEB.x264-AMB3R",
+				"hash": null,
+				"imdbId": "tt6105880",
+				"files": [
+					{
+						"path": "jojos.bizarre.adventure.steel.ball.run.e06.multi.1080p.web.x264-amb3r.mkv",
+						"folder": "jojos.bizarre.adventure.steel.ball.run.e06.multi.1080p.web.x264-amb3r",
+						"duration": 1514
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": null,
+				"imdbId": "tt6105880",
+				"tmdbId": null,
+				"files": [
+					{
+						"path": "jojos.bizarre.adventure.steel.ball.run.e06.multi.1080p.web.x264-amb3r.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "Bleach.Thousand-Year.Blood.War.Part.4.E03.MULTi.1080p.WEB.H264-AMB3R",
+				"hash": null,
+				"imdbId": "tt43383343",
+				"files": [
+					{
+						"path": "bleach.thousand-year.blood.war.part.4.e03.multi.1080p.web.h264-amb3r.mkv",
+						"folder": "",
+						"duration": 1509
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": null,
+				"imdbId": "tt43383343",
+				"tmdbId": null,
+				"files": [
+					{
+						"path": "bleach.thousand-year.blood.war.part.4.e03.multi.1080p.web.h264-amb3r.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "Fairy.Tail.E199.Die.grosse.Tanzveranstaltung.German.2014.ANiME.DL.720p.BluRay.x264-STARS",
+				"hash": null,
+				"imdbId": "tt3345868",
+				"files": [
+					{
+						"path": "stars-fairy.tail.e199.720p.mkv",
+						"folder": "92wgebkhr7g1pthet9vynr",
+						"duration": 1471
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": null,
+				"imdbId": "tt3345868",
+				"tmdbId": null,
+				"files": [
+					{
+						"path": "stars-fairy.tail.e199.720p.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "Kingdom.2.E14.MULTi.1080p.BluRay.x264-AMB3R",
+				"hash": null,
+				"imdbId": "tt0108906",
+				"files": [
+					{
+						"path": "12623666212647aea6b4df9b6c261908.mkv",
+						"folder": "kingdom.2.e14.multi.1080p.bluray.x264-amb3r",
+						"duration": 1501
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": null,
+				"imdbId": "tt0108906",
+				"tmdbId": null,
+				"files": [
+					{
+						"path": "12623666212647aea6b4df9b6c261908.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "Harry Potter and the Deathly Hallows Part 1 2010 2160p BluRay Remux DV HDR10+ DTS-X 7.1 HEVC-tarunk9c",
+				"hash": null,
+				"imdbId": "tt0926084",
+				"files": [
+					{
+						"path": "Harry Potter and the Deathly Hallows Part 1 2010 2160p BluRay Remux DV HDR10+ DTS-X 7.1 HEVC-tarunk9c.mkv",
+						"folder": "",
+						"duration": 8765
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": "movie",
+				"imdbId": "tt0926084",
+				"tmdbId": 12444,
+				"files": [
+					{
+						"path": "Harry Potter and the Deathly Hallows Part 1 2010 2160p BluRay Remux DV HDR10+ DTS-X 7.1 HEVC-tarunk9c.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "The.Mistress.2012.DVDRip.XviD-CoWRY",
+				"hash": null,
+				"imdbId": "tt2389344",
+				"files": [
+					{
+						"path": "cowry-tmistress-cd1.avi",
+						"folder": "The.Mistress.2012.DVDRip.XviD-CoWRY.part01.rar",
+						"duration": 3406
+					},
+					{
+						"path": "cowry-tmistress-cd2.avi",
+						"folder": "The.Mistress.2012.DVDRip.XviD-CoWRY.part01.rar",
+						"duration": 4490
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": "movie",
+				"imdbId": "tt2389344",
+				"tmdbId": 134380,
+				"files": [
+					{
+						"path": "cowry-tmistress-cd1.avi",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					},
+					{
+						"path": "cowry-tmistress-cd2.avi",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "Kill.Bill.Vol.2.2004.BDRemux.[iP27].mkv",
+				"hash": null,
+				"imdbId": "tt0378194",
+				"files": [
+					{
+						"path": "Kill.Bill.Vol.2.2004.BDRemux.[iP27].mkv",
+						"folder": "",
+						"duration": 8218
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": "movie",
+				"imdbId": "tt0378194",
+				"tmdbId": 393,
+				"files": [
+					{
+						"path": "Kill.Bill.Vol.2.2004.BDRemux.[iP27].mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		},
+		{
+			"request": {
+				"name": "John.Wick.Chapter.2.2017.Lic.BDREMUX.2160p.4K.UltraHD.HEVC.HDR.ExKinoRay.mkv",
+				"hash": null,
+				"imdbId": "tt4425200",
+				"files": [
+					{
+						"path": "John.Wick.Chapter.2.2017.Lic.BDREMUX.2160p.4K.UltraHD.HEVC.HDR.ExKinoRay.mkv",
+						"folder": "",
+						"duration": 7343
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"expect": {
+				"kind": "movie",
+				"imdbId": "tt4425200",
+				"tmdbId": 324552,
+				"files": [
+					{
+						"path": "John.Wick.Chapter.2.2017.Lic.BDREMUX.2160p.4K.UltraHD.HEVC.HDR.ExKinoRay.mkv",
+						"season": null,
+						"episode": null,
+						"episodeEnd": null,
+						"how": null,
+						"tmdbEpisodeId": null
+					}
+				]
+			}
+		}
+	]
+}

@@ -1562,12 +1562,26 @@ async function resolve(
 	// showed eleven copies of it (2026-11-01); `Part 2`, `Disc 2` and `cd2` number no episode
 	const numbers = releaseNumbers(release);
 	const episodes = new Set(numbers.map((n) => n?.episode).filter((n) => n != null));
+	// nor is one episode named by its bare `E` number, the film of the id sent: zurg sent tt0108906,
+	// the 1998 film The Kingdom II, for each of `Kingdom.2.E09`-`E39` (25 minutes each, the release's
+	// one file named by a hash), and the Calamity's film for `Bleach.Thousand-Year.Blood.War.Part.4.E03`;
+	// no film in rex-fun's 4,550 has such a token (2026-12-05). Nor the show of that id: TMDB's find
+	// gives tt0108906 Lars von Trier's The Kingdom too, the anime's namesake
+	const coded =
+		release.files.length > 0 &&
+		release.files.every((file) =>
+			[
+				file.path.split('/').pop() ?? '',
+				...(release.files.length === 1 ? [release.name] : []),
+			].some((name) => EPISODE_CODE.test(name))
+		);
 	const seasons = numbers.some((n) => n?.season != null) || episodes.size > 1;
 	let kind: 'movie' | 'tv' | null = show ? 'tv' : null;
 	if (typeof tv === 'number' && typeof movie === 'number') {
 		kind ??= identified ?? (seasons ? 'tv' : 'movie');
 	} else if (typeof tv === 'number') kind = 'tv';
 	else if (typeof movie === 'number' && !seasons) kind = 'movie';
+	if (kind === 'movie' && coded && !identified) return { kind: null, imdbId, tmdbId: null };
 	const tmdbId = kind === 'movie' ? movie : kind === 'tv' ? tv : undefined;
 	if (typeof tmdbId !== 'number') {
 		if (kind === 'movie') return { kind, imdbId, tmdbId: null };
@@ -1604,6 +1618,9 @@ const deleted = (answer: any) => answer?.status_code === 34;
 
 // `Detective.Conan.EP1212.Episode.1212.1080p.NF.WEB-DL.JPN.AAC2.0…`: Japanese audio
 const JAPANESE = /(?:^|[\s._\-[(])(?:jpn|jap|japanese)(?=[\s._\-\])]|$)/i;
+
+// `E14`, `EP14`: an episode's number alone; never `Episode 4`, `S01E01`, `Part 2`, `CD2` or `Se7en`
+const EPISODE_CODE = /(?:^|[\s._\-[(])ep?\d{1,4}(?:v\d)?(?=[\s._\-\])]|$)/i;
 
 /**
  * A release's show: the one its title names, else the one the anime index names by the
