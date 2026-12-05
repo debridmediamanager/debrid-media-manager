@@ -316,6 +316,9 @@ const RESOLUTIONS = new Set([480, 576, 720, 1080, 2160]);
 // `Spider-Man and His Amazing Friends - s01x01 - …`: `3x04` with an `s` before it.
 const S_NXM = /(?<![a-z\d])s(?=\d{1,2}x\d)/gi;
 const NXM_TOKEN = /(?<![a-z\d])\d{1,2}x\d{1,3}(?![a-z\d])/gi;
+// Spanish scene's chapter, its season before its episode: `The Boys [4k 2160p][Cap.507]` is S5E7, `Los
+// Simpson - Temporada 23 [HDTV][Cap 2302]` S23E2; never a pack's range (`[Cap. 101_113]`)
+const CHAPTER = /\[cap[.\s]?(\d{1,2})(\d{2})\]/i;
 
 // A daily show's air date: `WWE.RAW.2026.10.05`, `RAW 2026.09.14 1080`, `Saturday Night Live 2018 12.04`.
 const AIR_DATE = /(?<!\d)((?:19|20)\d{2})[\s._-](0[1-9]|1[0-2])[\s._-](0[1-9]|[12]\d|3[01])(?!\d)/;
@@ -545,6 +548,14 @@ export function fileNumbers(
 	const withSeason = (found: FileNumbers | null): FileNumbers | null =>
 		found &&
 		(found.season === null && season !== null ? { ...found, season, borrowed: true } : found);
+	// a chapter of another season than the release or its folder names is none of its
+	const chapter = (name: string): FileNumbers | null => {
+		const found = CHAPTER.exec(name);
+		const episode = positive(found?.[2]);
+		return found && episode && (season === null || season === Number(found[1]))
+			? { season: Number(found[1]), episode, end: null }
+			: null;
+	};
 	const coded = (episode: number, from: number | null): FileNumbers => ({
 		season: from,
 		episode,
@@ -565,6 +576,8 @@ export function fileNumbers(
 	if (SPECIAL_ZERO.test(unchecked)) return null;
 	// Suits' `Extras/Season 03/Episode 16 Alternate Opening`
 	if (folder?.split('/').some((part) => EXTRAS_FOLDER.test(part.trim()))) return null;
+	const chaptered = chapter(unchecked);
+	if (chaptered) return chaptered;
 
 	if (folderSeason !== null) {
 		const code = SEASON_LEADING.exec(stem);
@@ -613,6 +626,7 @@ export function fileNumbers(
 		const padded = positive(TITLE_EPISODE.exec(parseName(release).title)?.[1]);
 		return withSeason(
 			sceneNumbers(release) ??
+				chapter(release) ??
 				(airDates(release).length
 					? null
 					: (looseNumbers(release) ??

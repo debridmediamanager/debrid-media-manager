@@ -100,6 +100,7 @@ import showNamedTitles from '@/test/fixtures/placement/show-named-titles.json';
 import showsByTitle from '@/test/fixtures/placement/shows-named-by-title.json';
 import byRuntime from '@/test/fixtures/placement/shows-told-apart-by-runtime.json';
 import siblingShows from '@/test/fixtures/placement/sibling-shows.json';
+import spanishChapters from '@/test/fixtures/placement/spanish-chapter-numbers.json';
 import specialsByTitle from '@/test/fixtures/placement/specials-by-title.json';
 import spellingVariants from '@/test/fixtures/placement/spelling-variants.json';
 import splitShowGenericTitles from '@/test/fixtures/placement/split-show-generic-titles.json';
@@ -4231,5 +4232,37 @@ describe("a run a file's numbers stretch past the episode its title names (produ
 		// Sorworth Place", beside `S02E22-E25` read as S2E8-11 and `S02E46-E48` as S2E16-18
 		expect(at('S02E26-E29.House.with.Ghost')).toBe('S2E9');
 		expect(at('S02E49-E50.The.Ghost.of.Sorworth.Place')).toBe('S2E17');
+	});
+});
+
+/** Each file of a fixture's releases as `S5E7` (`S1E7-8` for a run), or null, beside its path. */
+const placedFiles = async (fixture: {
+	request?: unknown;
+	requests?: unknown[];
+	answers: unknown;
+}) => {
+	const { releases } = await place(
+		(fixture.requests ?? [fixture.request]) as PlaceRequest[],
+		Infinity,
+		recordedSources(fixture.answers)
+	);
+	return releases.map((r) =>
+		r.files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+		])
+	);
+};
+
+describe("Spanish scene's chapter numbers (2026-12-05)", () => {
+	it('reads `[Cap.507]` as the season before the episode', async () => {
+		// TMDB's The Boys S5E7 "The Frenchman, the Female, and the Man Called Mother's Milk", The
+		// Bear S5E3 "Mint", The Simpsons S23E2 "Bart Stops to Smell the Roosevelts" (the release's
+		// `[Cap 2302]`, its file `LSimpsons2302`), Chicago Fire S12E1 "Barely Gone"
+		const files = await placedFiles(spanishChapters);
+		expect(files).toEqual(spanishChapters.placed);
+		expect(files.map((release) => release[0][1])).toEqual(['S5E7', 'S5E3', 'S23E2', 'S12E1']);
 	});
 });
