@@ -113,6 +113,7 @@ import showsByTitle from '@/test/fixtures/placement/shows-named-by-title.json';
 import byRuntime from '@/test/fixtures/placement/shows-told-apart-by-runtime.json';
 import siblingShows from '@/test/fixtures/placement/sibling-shows.json';
 import spanishChapters from '@/test/fixtures/placement/spanish-chapter-numbers.json';
+import spanPastTitled from '@/test/fixtures/placement/span-past-titled-episode.json';
 import specialsByTitle from '@/test/fixtures/placement/specials-by-title.json';
 import spellingVariants from '@/test/fixtures/placement/spelling-variants.json';
 import splitShowGenericTitles from '@/test/fixtures/placement/split-show-generic-titles.json';
@@ -4297,6 +4298,9 @@ describe("a file of another show in a show's release", () => {
 describe("a run a file's numbers stretch past the episode its title names (production's placements, 2026-12-05)", () => {
 	// `placed` records each release as placed today, not as TMDB titles it: the runs numbers stretch
 	// (`S14E03 - 16 Chefs Compete` on S14E3-16) are each one TMDB episode, and wrong
+	// `placed` is each release's files' season and episodes: the runs their numbers stretched past the
+	// episode their titles name (`S14E03 - 16 Chefs Compete` on S14E3-16, `S06E04-E05.Niagara` on
+	// S6E4-5, Night Gallery's `S02E22-E25` on S2E8-11) end before an episode another file holds
 	const placed = async (
 		fixture: { request: unknown; answers: unknown; placed: unknown },
 		tmdbId: number
@@ -4322,6 +4326,7 @@ describe("a run a file's numbers stretch past the episode its title names (produ
 		// `S14E03 - 16 Chefs Compete` reads as the run S14E3-16 by its numbers, its title naming S14E3
 		// alone; `S14E16 - Finale`, TMDB's S14E16 "Winner Chosen", is no episode its title holds
 		expect(at('S14E16 - Finale')).toBe('S14E16');
+		expect(at('S14E03 - 16 Chefs Compete')).toBe('S14E3');
 	});
 
 	it('keeps the file after a double episode on the episode TMDB titles as it', async () => {
@@ -4335,6 +4340,18 @@ describe("a run a file's numbers stretch past the episode its title names (produ
 		expect(at('S04E01-E02.Fun.Run')).toBe('S4E1');
 		expect(at('S06E04-E05.Niagara')).toBe('S6E4');
 		expect(at('S07E11-E12.Classy.Christmas')).toBe('S7E11');
+		expect(at('S06E04-E05.Niagara')).toBe('S6E4');
+		expect(at('S07E11-E12.Classy.Christmas')).toBe('S7E11');
+	});
+
+	it("ends a titled file's span before the episode another file holds", async () => {
+		const at = await placed(spanPastTitled, 1908);
+		// TMDB's S1E1 "Brother's Keeper" is the whole pilot and S1E2 "Heart of Darkness" the pack's
+		// `S01E03`; S2E1 "The Prodigal Son" and S2E2 "Whatever Works" likewise
+		expect(at("S01E01-E02 Brother's Keeper")).toBe('S1E1');
+		expect(at('S01E03 Heart of Darkness')).toBe('S1E2');
+		expect(at('S02E01-E02 The Prodigal Son')).toBe('S2E1');
+		expect(at('S02E03 Whatever Works')).toBe('S2E2');
 	});
 
 	it('keeps a file of segments on the one episode TMDB titles by them', async () => {
@@ -4614,6 +4631,8 @@ describe("a title after the file's count and a label (Clannad S02, rex on fun)",
 		expect(at('S00E03.Episode.49')).toEqual([0, 5]);
 		expect(at('S02E23')).toEqual([0, 3]);
 		expect(at('S02E01')).toEqual([2, 1]);
+		expect(at('S02E22-E25.The.Diary')).toBe('S2E8');
+		expect(at('S02E46-E48.Lindemanns.Catch')).toBe('S2E16');
 	});
 });
 

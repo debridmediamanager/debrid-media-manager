@@ -102709,7 +102709,7 @@
 						"path": "Beavis and Butt-head S03E16 E17 Citizen Butt-head.mp4",
 						"season": 3,
 						"episode": 15,
-						"episodeEnd": 16,
+						"episodeEnd": null,
 						"how": "tmdb",
 						"tmdbEpisodeId": 510016
 					},

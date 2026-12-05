@@ -2719,7 +2719,16 @@ export function yieldToTitles(placements: (Placement | null)[]): (Placement | nu
 	const named = new Set(
 		placements.flatMap((p) => (p?.titled ? (p.titledRun ? run(p) : [key(p)]) : []))
 	);
-	return placements.map((p) => (p && !p.titled && named.has(key(p)) ? null : p));
+	const kept = placements.map((p) => (p && !p.titled && named.has(key(p)) ? null : p));
+	// and a titled file's own span, which its numbers alone stretch past the episode its title names,
+	// ends before an episode another file holds: Miami Vice's `S01E01-E02 Brother's Keeper` is TMDB's
+	// S1E1 alone, S1E2 "Heart of Darkness" the pack's `S01E03`
+	const held = new Set(kept.flatMap((q) => (q ? (q.titledRun ? run(q) : [key(q)]) : [])));
+	return kept.map((p) => {
+		if (!p?.titled || p.titledRun || !p.episodeEnd) return p;
+		const end = run(p).findIndex((k, n) => n > 0 && held.has(k));
+		return end < 1 ? p : { ...p, episodeEnd: end > 1 ? p.episode + end - 1 : null };
+	});
 }
 
 /**

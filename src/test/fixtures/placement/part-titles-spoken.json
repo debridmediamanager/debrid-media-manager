@@ -11824,7 +11824,7 @@
 						"path": "Married... with Children (1987) - S09E17 - 25 Years and What Do You Get (480p DVD x265 Silence).mkv",
 						"season": 9,
 						"episode": 17,
-						"episodeEnd": 25,
+						"episodeEnd": null,
 						"how": "tmdb",
 						"tmdbEpisodeId": 289786
 					},

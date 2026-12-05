@@ -1,0 +1,4353 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0086759": null
+		},
+		"find": {
+			"tt0086759": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 1908,
+						"name": "Miami Vice",
+						"first_air_date": "1984-09-16"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"1908": {
+				"id": 1908,
+				"name": "Miami Vice",
+				"original_name": "Miami Vice",
+				"first_air_date": "1984-09-16",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 80
+					},
+					{
+						"id": 18
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "miami, florida"
+						},
+						{
+							"name": "drug crime"
+						},
+						{
+							"name": "undercover agent"
+						},
+						{
+							"name": "police detective"
+						},
+						{
+							"name": "police procedural"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt0086759",
+					"tvdb_id": 77098
+				},
+				"networks": [
+					{
+						"id": 6,
+						"name": "NBC"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "miami vice"
+						},
+						{
+							"title": "Deux flics à Miami"
+						},
+						{
+							"title": "とくそうけいじマイアミ・バイス"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Corrupción en Miami"
+							}
+						},
+						{
+							"data": {
+								"name": "Deux Flics à Miami"
+							}
+						},
+						{
+							"data": {
+								"name": "Miami Vice"
+							}
+						},
+						{
+							"data": {
+								"name": "Miami Vice"
+							}
+						},
+						{
+							"data": {
+								"name": "Полиция Майами: Отдел нравов"
+							}
+						},
+						{
+							"data": {
+								"name": "Οι σκληροί του Μαϊάμι"
+							}
+						},
+						{
+							"data": {
+								"name": "מיאמי מחלק מוסר"
+							}
+						},
+						{
+							"data": {
+								"name": "Маями Вайс"
+							}
+						},
+						{
+							"data": {
+								"name": "Поліція Маямі"
+							}
+						},
+						{
+							"data": {
+								"name": "Policjanci z Miami"
+							}
+						},
+						{
+							"data": {
+								"name": "Ação em Miami"
+							}
+						},
+						{
+							"data": {
+								"name": "Miami Vice"
+							}
+						},
+						{
+							"data": {
+								"name": "迈阿密风云"
+							}
+						},
+						{
+							"data": {
+								"name": "Majamio policija"
+							}
+						},
+						{
+							"data": {
+								"name": "მაიამის პოლიცია"
+							}
+						},
+						{
+							"data": {
+								"name": "特捜刑事マイアミ・バイス"
+							}
+						},
+						{
+							"data": {
+								"name": "마이애미 바이스"
+							}
+						},
+						{
+							"data": {
+								"name": "邁阿密風雲"
+							}
+						},
+						{
+							"data": {
+								"name": "División Miami"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 6,
+						"air_date": "1990-01-25",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 22,
+						"air_date": "1984-09-16",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 22,
+						"air_date": "1985-09-27",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 24,
+						"air_date": "1986-09-26",
+						"name": "Season 3"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 22,
+						"air_date": "1987-09-25",
+						"name": "Season 4"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 20,
+						"air_date": "1988-11-04",
+						"name": "Season 5"
+					}
+				]
+			}
+		},
+		"episodeGroups": {
+			"1908": {
+				"results": [
+					{
+						"id": "5f03bede0f3655003ad7c841",
+						"name": "DVD Order",
+						"type": 3
+					}
+				]
+			}
+		},
+		"episodeGroup": {
+			"5f03bede0f3655003ad7c841": {
+				"name": "DVD Order",
+				"type": 3,
+				"groups": [
+					{
+						"name": "Season 1",
+						"order": 1,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 1,
+								"episode_number": 1,
+								"name": "Brother's Keeper"
+							},
+							{
+								"order": 1,
+								"season_number": 1,
+								"episode_number": 2,
+								"name": "Heart of Darkness"
+							},
+							{
+								"order": 2,
+								"season_number": 1,
+								"episode_number": 3,
+								"name": "Cool Runnin'"
+							},
+							{
+								"order": 3,
+								"season_number": 1,
+								"episode_number": 4,
+								"name": "Calderone's Return: The Hit List (1)"
+							},
+							{
+								"order": 4,
+								"season_number": 1,
+								"episode_number": 5,
+								"name": "Calderone's Return: Calderone's Demise (2)"
+							},
+							{
+								"order": 5,
+								"season_number": 1,
+								"episode_number": 6,
+								"name": "One Eyed Jack"
+							},
+							{
+								"order": 6,
+								"season_number": 1,
+								"episode_number": 7,
+								"name": "No Exit"
+							},
+							{
+								"order": 7,
+								"season_number": 1,
+								"episode_number": 8,
+								"name": "The Great McCarthy"
+							},
+							{
+								"order": 8,
+								"season_number": 1,
+								"episode_number": 9,
+								"name": "Glades"
+							},
+							{
+								"order": 9,
+								"season_number": 1,
+								"episode_number": 10,
+								"name": "Give a Little, Take a Little"
+							},
+							{
+								"order": 10,
+								"season_number": 1,
+								"episode_number": 11,
+								"name": "Little Prince"
+							},
+							{
+								"order": 11,
+								"season_number": 1,
+								"episode_number": 12,
+								"name": "Milk Run"
+							},
+							{
+								"order": 12,
+								"season_number": 1,
+								"episode_number": 13,
+								"name": "Golden Triangle (1)"
+							},
+							{
+								"order": 13,
+								"season_number": 1,
+								"episode_number": 14,
+								"name": "Golden Triangle (2)"
+							},
+							{
+								"order": 14,
+								"season_number": 1,
+								"episode_number": 15,
+								"name": "Smuggler's Blues"
+							},
+							{
+								"order": 15,
+								"season_number": 1,
+								"episode_number": 16,
+								"name": "Rites of Passage"
+							},
+							{
+								"order": 16,
+								"season_number": 1,
+								"episode_number": 17,
+								"name": "The Maze"
+							},
+							{
+								"order": 17,
+								"season_number": 1,
+								"episode_number": 18,
+								"name": "Made for Each Other"
+							},
+							{
+								"order": 18,
+								"season_number": 1,
+								"episode_number": 19,
+								"name": "The Home Invaders"
+							},
+							{
+								"order": 19,
+								"season_number": 1,
+								"episode_number": 20,
+								"name": "Nobody Lives Forever"
+							},
+							{
+								"order": 20,
+								"season_number": 1,
+								"episode_number": 21,
+								"name": "Evan"
+							},
+							{
+								"order": 21,
+								"season_number": 1,
+								"episode_number": 22,
+								"name": "Lombard"
+							}
+						]
+					},
+					{
+						"name": "Season 2",
+						"order": 2,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 2,
+								"episode_number": 1,
+								"name": "The Prodigal Son"
+							},
+							{
+								"order": 2,
+								"season_number": 2,
+								"episode_number": 2,
+								"name": "Whatever Works"
+							},
+							{
+								"order": 3,
+								"season_number": 2,
+								"episode_number": 3,
+								"name": "Out Where the Buses Don't Run"
+							},
+							{
+								"order": 4,
+								"season_number": 2,
+								"episode_number": 4,
+								"name": "The Dutch Oven"
+							},
+							{
+								"order": 5,
+								"season_number": 2,
+								"episode_number": 5,
+								"name": "Buddies"
+							},
+							{
+								"order": 6,
+								"season_number": 2,
+								"episode_number": 6,
+								"name": "Junk Love"
+							},
+							{
+								"order": 7,
+								"season_number": 2,
+								"episode_number": 7,
+								"name": "Tale of the Goat"
+							},
+							{
+								"order": 8,
+								"season_number": 2,
+								"episode_number": 8,
+								"name": "Bushido"
+							},
+							{
+								"order": 9,
+								"season_number": 2,
+								"episode_number": 9,
+								"name": "Bought and Paid For"
+							},
+							{
+								"order": 10,
+								"season_number": 2,
+								"episode_number": 10,
+								"name": "Back in the World"
+							},
+							{
+								"order": 11,
+								"season_number": 2,
+								"episode_number": 11,
+								"name": "Phil the Shill"
+							},
+							{
+								"order": 12,
+								"season_number": 2,
+								"episode_number": 12,
+								"name": "Definitely Miami"
+							},
+							{
+								"order": 13,
+								"season_number": 2,
+								"episode_number": 13,
+								"name": "Yankee Dollar"
+							},
+							{
+								"order": 14,
+								"season_number": 2,
+								"episode_number": 14,
+								"name": "One Way Ticket"
+							},
+							{
+								"order": 15,
+								"season_number": 2,
+								"episode_number": 15,
+								"name": "Little Miss Dangerous"
+							},
+							{
+								"order": 16,
+								"season_number": 2,
+								"episode_number": 16,
+								"name": "Florence, Italy"
+							},
+							{
+								"order": 17,
+								"season_number": 2,
+								"episode_number": 17,
+								"name": "French Twist"
+							},
+							{
+								"order": 18,
+								"season_number": 2,
+								"episode_number": 18,
+								"name": "The Fix"
+							},
+							{
+								"order": 19,
+								"season_number": 2,
+								"episode_number": 19,
+								"name": "Payback"
+							},
+							{
+								"order": 20,
+								"season_number": 2,
+								"episode_number": 20,
+								"name": "Free Verse"
+							},
+							{
+								"order": 21,
+								"season_number": 2,
+								"episode_number": 21,
+								"name": "Trust Fund Pirates"
+							},
+							{
+								"order": 22,
+								"season_number": 2,
+								"episode_number": 22,
+								"name": "Sons and Lovers"
+							}
+						]
+					},
+					{
+						"name": "Season 3",
+						"order": 3,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 3,
+								"episode_number": 1,
+								"name": "When Irish Eyes Are Crying"
+							},
+							{
+								"order": 1,
+								"season_number": 3,
+								"episode_number": 2,
+								"name": "Stone's War"
+							},
+							{
+								"order": 2,
+								"season_number": 3,
+								"episode_number": 3,
+								"name": "Killshot"
+							},
+							{
+								"order": 3,
+								"season_number": 3,
+								"episode_number": 4,
+								"name": "Walk Alone"
+							},
+							{
+								"order": 4,
+								"season_number": 3,
+								"episode_number": 5,
+								"name": "The Good Collar"
+							},
+							{
+								"order": 5,
+								"season_number": 3,
+								"episode_number": 6,
+								"name": "Shadow in the Dark"
+							},
+							{
+								"order": 6,
+								"season_number": 3,
+								"episode_number": 7,
+								"name": "El Viejo"
+							},
+							{
+								"order": 7,
+								"season_number": 3,
+								"episode_number": 8,
+								"name": "Better Living Through Chemistry"
+							},
+							{
+								"order": 8,
+								"season_number": 3,
+								"episode_number": 9,
+								"name": "Baby Blues"
+							},
+							{
+								"order": 9,
+								"season_number": 3,
+								"episode_number": 10,
+								"name": "Street Wise"
+							},
+							{
+								"order": 10,
+								"season_number": 3,
+								"episode_number": 11,
+								"name": "Forgive Us Our Debts"
+							},
+							{
+								"order": 11,
+								"season_number": 3,
+								"episode_number": 12,
+								"name": "Down for the Count (1)"
+							},
+							{
+								"order": 12,
+								"season_number": 3,
+								"episode_number": 13,
+								"name": "Down for the Count (2)"
+							},
+							{
+								"order": 13,
+								"season_number": 3,
+								"episode_number": 14,
+								"name": "Cuba Libre"
+							},
+							{
+								"order": 14,
+								"season_number": 3,
+								"episode_number": 15,
+								"name": "Duty and Honor (a.k.a. The Savage)"
+							},
+							{
+								"order": 15,
+								"season_number": 3,
+								"episode_number": 16,
+								"name": "Theresa"
+							},
+							{
+								"order": 16,
+								"season_number": 3,
+								"episode_number": 17,
+								"name": "The Afternoon Plane"
+							},
+							{
+								"order": 17,
+								"season_number": 3,
+								"episode_number": 18,
+								"name": "Lend Me an Ear"
+							},
+							{
+								"order": 18,
+								"season_number": 3,
+								"episode_number": 19,
+								"name": "Red Tape"
+							},
+							{
+								"order": 19,
+								"season_number": 3,
+								"episode_number": 20,
+								"name": "By Hooker by Crook"
+							},
+							{
+								"order": 20,
+								"season_number": 3,
+								"episode_number": 21,
+								"name": "Knock, Knock, Who's There?"
+							},
+							{
+								"order": 21,
+								"season_number": 3,
+								"episode_number": 22,
+								"name": "Viking Bikers from Hell"
+							},
+							{
+								"order": 22,
+								"season_number": 3,
+								"episode_number": 23,
+								"name": "Everybody's in Show Biz"
+							},
+							{
+								"order": 23,
+								"season_number": 3,
+								"episode_number": 24,
+								"name": "Heroes of the Revolution"
+							}
+						]
+					},
+					{
+						"name": "Season 4",
+						"order": 4,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 4,
+								"episode_number": 1,
+								"name": "Contempt of Court"
+							},
+							{
+								"order": 1,
+								"season_number": 4,
+								"episode_number": 2,
+								"name": "Amen... Send Money"
+							},
+							{
+								"order": 2,
+								"season_number": 4,
+								"episode_number": 3,
+								"name": "Death and the Lady"
+							},
+							{
+								"order": 3,
+								"season_number": 4,
+								"episode_number": 4,
+								"name": "The Big Thaw"
+							},
+							{
+								"order": 4,
+								"season_number": 4,
+								"episode_number": 5,
+								"name": "Child's Play"
+							},
+							{
+								"order": 5,
+								"season_number": 4,
+								"episode_number": 6,
+								"name": "God's Work"
+							},
+							{
+								"order": 6,
+								"season_number": 4,
+								"episode_number": 7,
+								"name": "Missing Hours"
+							},
+							{
+								"order": 7,
+								"season_number": 4,
+								"episode_number": 8,
+								"name": "Like a Hurricane"
+							},
+							{
+								"order": 8,
+								"season_number": 4,
+								"episode_number": 9,
+								"name": "Rising Sun of Death"
+							},
+							{
+								"order": 9,
+								"season_number": 4,
+								"episode_number": 10,
+								"name": "Love at First Sight"
+							},
+							{
+								"order": 10,
+								"season_number": 4,
+								"episode_number": 11,
+								"name": "A Rock and a Hard Place"
+							},
+							{
+								"order": 11,
+								"season_number": 4,
+								"episode_number": 12,
+								"name": "The Cows of October"
+							},
+							{
+								"order": 12,
+								"season_number": 4,
+								"episode_number": 13,
+								"name": "Vote of Confidence"
+							},
+							{
+								"order": 13,
+								"season_number": 4,
+								"episode_number": 14,
+								"name": "Baseballs of Death"
+							},
+							{
+								"order": 14,
+								"season_number": 4,
+								"episode_number": 15,
+								"name": "Indian Wars"
+							},
+							{
+								"order": 15,
+								"season_number": 4,
+								"episode_number": 16,
+								"name": "Honor Among Thieves?"
+							},
+							{
+								"order": 16,
+								"season_number": 4,
+								"episode_number": 17,
+								"name": "Hell Hath No Fury..."
+							},
+							{
+								"order": 17,
+								"season_number": 4,
+								"episode_number": 18,
+								"name": "Badge of Dishonor"
+							},
+							{
+								"order": 18,
+								"season_number": 4,
+								"episode_number": 19,
+								"name": "Blood & Roses"
+							},
+							{
+								"order": 19,
+								"season_number": 4,
+								"episode_number": 20,
+								"name": "A Bullet for Crockett"
+							},
+							{
+								"order": 20,
+								"season_number": 4,
+								"episode_number": 21,
+								"name": "Deliver Us from Evil (1)"
+							},
+							{
+								"order": 21,
+								"season_number": 4,
+								"episode_number": 22,
+								"name": "Mirror Image (2)"
+							}
+						]
+					},
+					{
+						"name": "Season 5",
+						"order": 5,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 5,
+								"episode_number": 1,
+								"name": "Hostile Takeover (3)"
+							},
+							{
+								"order": 1,
+								"season_number": 5,
+								"episode_number": 2,
+								"name": "Redemption in Blood (4)"
+							},
+							{
+								"order": 2,
+								"season_number": 5,
+								"episode_number": 3,
+								"name": "Heart of Night"
+							},
+							{
+								"order": 3,
+								"season_number": 5,
+								"episode_number": 4,
+								"name": "Bad Timing"
+							},
+							{
+								"order": 4,
+								"season_number": 5,
+								"episode_number": 5,
+								"name": "Borrasca"
+							},
+							{
+								"order": 5,
+								"season_number": 5,
+								"episode_number": 6,
+								"name": "Line of Fire"
+							},
+							{
+								"order": 6,
+								"season_number": 5,
+								"episode_number": 7,
+								"name": "Asian Cut"
+							},
+							{
+								"order": 7,
+								"season_number": 5,
+								"episode_number": 8,
+								"name": "Hard Knocks"
+							},
+							{
+								"order": 8,
+								"season_number": 5,
+								"episode_number": 9,
+								"name": "Fruit of the Poison Tree"
+							},
+							{
+								"order": 9,
+								"season_number": 5,
+								"episode_number": 10,
+								"name": "To Have and to Hold (a.k.a. Second Chance)"
+							},
+							{
+								"order": 10,
+								"season_number": 5,
+								"episode_number": 11,
+								"name": "Miami Squeeze"
+							},
+							{
+								"order": 11,
+								"season_number": 5,
+								"episode_number": 12,
+								"name": "Jack of All Trades"
+							},
+							{
+								"order": 12,
+								"season_number": 5,
+								"episode_number": 13,
+								"name": "The Cell Within"
+							},
+							{
+								"order": 13,
+								"season_number": 5,
+								"episode_number": 14,
+								"name": "The Lost Madonna"
+							},
+							{
+								"order": 14,
+								"season_number": 5,
+								"episode_number": 15,
+								"name": "Over the Line"
+							},
+							{
+								"order": 15,
+								"season_number": 5,
+								"episode_number": 16,
+								"name": "Victims of Circumstance"
+							},
+							{
+								"order": 16,
+								"season_number": 5,
+								"episode_number": 17,
+								"name": "Freefall"
+							},
+							{
+								"order": 17,
+								"season_number": 5,
+								"episode_number": 18,
+								"name": "World of Trouble"
+							},
+							{
+								"order": 18,
+								"season_number": 5,
+								"episode_number": 19,
+								"name": "Miracle Man"
+							},
+							{
+								"order": 19,
+								"season_number": 5,
+								"episode_number": 20,
+								"name": "Leap of Faith"
+							},
+							{
+								"order": 20,
+								"season_number": 0,
+								"episode_number": 1,
+								"name": "Too Much, Too Late"
+							}
+						]
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"77098": {
+				"data": {
+					"episodes": [
+						{
+							"id": 956391,
+							"name": "The Vibe of Vice",
+							"aired": "2005-02-08",
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 5
+						},
+						{
+							"id": 956401,
+							"name": "Building the Perfect Vice",
+							"aired": "2005-02-08",
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 7
+						},
+						{
+							"id": 956411,
+							"name": "The Style of Vice",
+							"aired": "2005-02-08",
+							"number": 3,
+							"seasonNumber": 0,
+							"runtime": 6
+						},
+						{
+							"id": 956421,
+							"name": "The Music of Vice",
+							"aired": "2005-02-08",
+							"number": 4,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 956431,
+							"name": "Miami after Vice",
+							"aired": "2005-02-08",
+							"number": 5,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 228957,
+							"name": "Brother's Keeper",
+							"aired": "1984-09-16",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 97
+						},
+						{
+							"id": 228958,
+							"name": "Heart of Darkness",
+							"aired": "1984-09-28",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228959,
+							"name": "Cool Runnin'",
+							"aired": "1984-10-05",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228960,
+							"name": "Calderone's Return (1) - The Hit List",
+							"aired": "1984-10-19",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 228961,
+							"name": "Calderone's Return (2) - Calderone's Demise",
+							"aired": "1984-10-26",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 228962,
+							"name": "One Eyed Jack",
+							"aired": "1984-11-02",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 228963,
+							"name": "No Exit (a.k.a. Three-Eyed Turtle)",
+							"aired": "1984-11-09",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228964,
+							"name": "The Great McCarthy",
+							"aired": "1984-11-16",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228965,
+							"name": "Glades",
+							"aired": "1984-11-30",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 228966,
+							"name": "Give a Little, Take a Little",
+							"aired": "1984-12-07",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 228967,
+							"name": "Little Prince",
+							"aired": "1984-12-14",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 228968,
+							"name": "Milk Run",
+							"aired": "1985-01-04",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228969,
+							"name": "Golden Triangle (1)",
+							"aired": "1985-01-11",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 48
+						},
+						{
+							"id": 228970,
+							"name": "Golden Triangle (2)",
+							"aired": "1985-01-18",
+							"number": 14,
+							"seasonNumber": 1,
+							"runtime": 48
+						},
+						{
+							"id": 228971,
+							"name": "Smuggler's Blues",
+							"aired": "1985-02-01",
+							"number": 15,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228972,
+							"name": "Rites of Passage",
+							"aired": "1985-02-08",
+							"number": 16,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228973,
+							"name": "The Maze",
+							"aired": "1985-02-22",
+							"number": 17,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228974,
+							"name": "Made for Each Other",
+							"aired": "1985-03-08",
+							"number": 18,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228975,
+							"name": "The Home Invaders",
+							"aired": "1985-03-15",
+							"number": 19,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228976,
+							"name": "Nobody Lives Forever",
+							"aired": "1985-03-29",
+							"number": 20,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228977,
+							"name": "Evan",
+							"aired": "1985-05-03",
+							"number": 21,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228978,
+							"name": "Lombard",
+							"aired": "1985-05-10",
+							"number": 22,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 3648301,
+							"name": "The Prodigal Son",
+							"aired": "1985-09-27",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 96
+						},
+						{
+							"id": 228980,
+							"name": "Whatever Works",
+							"aired": "1985-10-04",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228981,
+							"name": "Out Where the Buses Don't Run",
+							"aired": "1985-10-18",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228982,
+							"name": "The Dutch Oven",
+							"aired": "1985-10-25",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228983,
+							"name": "Buddies",
+							"aired": "1985-11-01",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 48
+						},
+						{
+							"id": 228984,
+							"name": "Junk Love",
+							"aired": "1985-11-08",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228985,
+							"name": "Tale of the Goat",
+							"aired": "1985-11-15",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 228986,
+							"name": "Bushido",
+							"aired": "1985-11-22",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228987,
+							"name": "Bought and Paid For",
+							"aired": "1985-11-29",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 228988,
+							"name": "Back in the World",
+							"aired": "1985-12-06",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 228989,
+							"name": "Phil the Shill",
+							"aired": "1985-12-13",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 228990,
+							"name": "Definitely Miami",
+							"aired": "1986-01-10",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228991,
+							"name": "Yankee Dollar",
+							"aired": "1986-01-17",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228992,
+							"name": "One Way Ticket",
+							"aired": "1986-01-24",
+							"number": 14,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228993,
+							"name": "Little Miss Dangerous",
+							"aired": "1986-01-31",
+							"number": 15,
+							"seasonNumber": 2,
+							"runtime": 48
+						},
+						{
+							"id": 228994,
+							"name": "Florence Italy",
+							"aired": "1986-02-14",
+							"number": 16,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228995,
+							"name": "French Twist",
+							"aired": "1986-02-21",
+							"number": 17,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 228996,
+							"name": "The Fix",
+							"aired": "1986-03-07",
+							"number": 18,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228997,
+							"name": "Payback",
+							"aired": "1986-03-14",
+							"number": 19,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228998,
+							"name": "Free Verse",
+							"aired": "1986-04-04",
+							"number": 20,
+							"seasonNumber": 2,
+							"runtime": 48
+						},
+						{
+							"id": 228999,
+							"name": "Trust Fund Pirates",
+							"aired": "1986-05-02",
+							"number": 21,
+							"seasonNumber": 2,
+							"runtime": 48
+						},
+						{
+							"id": 229000,
+							"name": "Sons and Lovers",
+							"aired": "1986-05-09",
+							"number": 22,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 229001,
+							"name": "When Irish Eyes Are Crying",
+							"aired": "1986-09-26",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 48
+						},
+						{
+							"id": 229002,
+							"name": "Stone's War",
+							"aired": "1986-10-03",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 48
+						},
+						{
+							"id": 229003,
+							"name": "Killshot",
+							"aired": "1986-10-10",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 48
+						},
+						{
+							"id": 229004,
+							"name": "Walk-Alone",
+							"aired": "1986-10-17",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 48
+						},
+						{
+							"id": 229005,
+							"name": "The Good Collar",
+							"aired": "1986-10-24",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229006,
+							"name": "Shadow in the Dark",
+							"aired": "1986-10-31",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229007,
+							"name": "El Viejo",
+							"aired": "1986-11-07",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229008,
+							"name": "Better Living Through Chemistry",
+							"aired": "1986-11-14",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229009,
+							"name": "Baby Blues",
+							"aired": "1986-11-21",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229010,
+							"name": "Streetwise",
+							"aired": "1986-12-05",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 50
+						},
+						{
+							"id": 229011,
+							"name": "Forgive Us Our Debts",
+							"aired": "1986-12-12",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 48
+						},
+						{
+							"id": 229012,
+							"name": "Down for the Count (1)",
+							"aired": "1987-01-09",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 50
+						},
+						{
+							"id": 229013,
+							"name": "Down for the Count (2)",
+							"aired": "1987-01-16",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 48
+						},
+						{
+							"id": 229014,
+							"name": "Cuba Libre",
+							"aired": "1987-01-23",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229015,
+							"name": "Duty and Honor (a.k.a. The Savage)",
+							"aired": "1987-02-06",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229016,
+							"name": "Theresa",
+							"aired": "1987-02-13",
+							"number": 16,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229017,
+							"name": "The Afternoon Plane",
+							"aired": "1987-02-20",
+							"number": 17,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229018,
+							"name": "Lend Me an Ear",
+							"aired": "1987-02-27",
+							"number": 18,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229019,
+							"name": "Red Tape",
+							"aired": "1987-03-13",
+							"number": 19,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229020,
+							"name": "By Hooker by Crook",
+							"aired": "1987-03-20",
+							"number": 20,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229021,
+							"name": "Knock, Knock...Who's There?",
+							"aired": "1987-03-27",
+							"number": 21,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229022,
+							"name": "Viking Bikers from Hell",
+							"aired": "1987-04-03",
+							"number": 22,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229023,
+							"name": "Everybody's in Show Biz",
+							"aired": "1987-05-01",
+							"number": 23,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229024,
+							"name": "Heroes of the Revolution",
+							"aired": "1987-05-08",
+							"number": 24,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229025,
+							"name": "Contempt of Court",
+							"aired": "1987-09-25",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229026,
+							"name": "Amen...Send Money",
+							"aired": "1987-10-02",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229027,
+							"name": "Death and the Lady",
+							"aired": "1987-10-16",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229028,
+							"name": "The Big Thaw",
+							"aired": "1987-10-23",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229029,
+							"name": "Child's Play",
+							"aired": "1987-10-30",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229030,
+							"name": "God's Work",
+							"aired": "1987-11-06",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229031,
+							"name": "Missing Hours",
+							"aired": "1987-11-13",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229032,
+							"name": "Like a Hurricane",
+							"aired": "1987-11-20",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229033,
+							"name": "The Rising Sun of Death",
+							"aired": "1987-12-04",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229034,
+							"name": "Love at First Sight",
+							"aired": "1988-01-15",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229035,
+							"name": "Rock and a Hard Place",
+							"aired": "1988-01-22",
+							"number": 11,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229036,
+							"name": "The Cows of October",
+							"aired": "1988-02-05",
+							"number": 12,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229037,
+							"name": "Vote of Confidence",
+							"aired": "1988-02-12",
+							"number": 13,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229038,
+							"name": "Baseballs of Death",
+							"aired": "1988-02-19",
+							"number": 14,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229039,
+							"name": "Indian Wars",
+							"aired": "1988-02-26",
+							"number": 15,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229040,
+							"name": "Honor Among Thieves?",
+							"aired": "1988-03-04",
+							"number": 16,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229041,
+							"name": "Hell Hath No Fury",
+							"aired": "1988-03-11",
+							"number": 17,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229042,
+							"name": "Badge of Dishonor",
+							"aired": "1988-03-18",
+							"number": 18,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229043,
+							"name": "Blood & Roses",
+							"aired": "1988-04-01",
+							"number": 19,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229044,
+							"name": "A Bullet for Crockett",
+							"aired": "1988-04-15",
+							"number": 20,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229045,
+							"name": "Deliver Us from Evil",
+							"aired": "1988-04-29",
+							"number": 21,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229046,
+							"name": "Mirror Image",
+							"aired": "1988-05-06",
+							"number": 22,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229047,
+							"name": "Hostile Takeover",
+							"aired": "1988-11-04",
+							"number": 1,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229048,
+							"name": "Redemption in Blood",
+							"aired": "1988-11-11",
+							"number": 2,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229049,
+							"name": "Heart of Night",
+							"aired": "1988-11-18",
+							"number": 3,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229050,
+							"name": "Bad Timing",
+							"aired": "1988-12-02",
+							"number": 4,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229051,
+							"name": "Borrasca",
+							"aired": "1988-12-09",
+							"number": 5,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229052,
+							"name": "Line of Fire",
+							"aired": "1988-12-16",
+							"number": 6,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229053,
+							"name": "Asian Cut",
+							"aired": "1989-01-13",
+							"number": 7,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229054,
+							"name": "Hard Knocks",
+							"aired": "1989-01-20",
+							"number": 8,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229055,
+							"name": "Fruit of the Poison Tree",
+							"aired": "1989-02-03",
+							"number": 9,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229056,
+							"name": "To Have and to Hold (a.k.a. Second Chance)",
+							"aired": "1989-02-10",
+							"number": 10,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229057,
+							"name": "Miami Squeeze",
+							"aired": "1989-02-17",
+							"number": 11,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229058,
+							"name": "Jack of All Trades",
+							"aired": "1989-03-03",
+							"number": 12,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229059,
+							"name": "The Cell Within",
+							"aired": "1989-03-10",
+							"number": 13,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229060,
+							"name": "The Lost Madonna",
+							"aired": "1989-03-17",
+							"number": 14,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229061,
+							"name": "Over the Line",
+							"aired": "1989-04-28",
+							"number": 15,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229062,
+							"name": "Victims of Circumstance",
+							"aired": "1989-05-05",
+							"number": 16,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 2588861,
+							"name": "Freefall",
+							"aired": "1989-05-21",
+							"number": 17,
+							"seasonNumber": 5,
+							"runtime": 91
+						},
+						{
+							"id": 2588931,
+							"name": "World of Trouble",
+							"aired": "1989-06-14",
+							"number": 18,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229065,
+							"name": "Miracle Man",
+							"aired": "1989-06-21",
+							"number": 19,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229066,
+							"name": "Leap of Faith",
+							"aired": "1989-06-28",
+							"number": 20,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229067,
+							"name": "Too Much, Too Late",
+							"aired": "1990-01-25",
+							"number": 21,
+							"seasonNumber": 5,
+							"runtime": 95
+						}
+					]
+				}
+			},
+			"77098/dvd": {
+				"data": {
+					"episodes": [
+						{
+							"id": 228957,
+							"name": "Brother's Keeper",
+							"aired": "1984-09-16",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 97
+						},
+						{
+							"id": 228958,
+							"name": "Heart of Darkness",
+							"aired": "1984-09-28",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228959,
+							"name": "Cool Runnin'",
+							"aired": "1984-10-05",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228960,
+							"name": "Calderone's Return (1) - The Hit List",
+							"aired": "1984-10-19",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 228961,
+							"name": "Calderone's Return (2) - Calderone's Demise",
+							"aired": "1984-10-26",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 228962,
+							"name": "One Eyed Jack",
+							"aired": "1984-11-02",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 228963,
+							"name": "No Exit (a.k.a. Three-Eyed Turtle)",
+							"aired": "1984-11-09",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228964,
+							"name": "The Great McCarthy",
+							"aired": "1984-11-16",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228965,
+							"name": "Glades",
+							"aired": "1984-11-30",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 228966,
+							"name": "Give a Little, Take a Little",
+							"aired": "1984-12-07",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 228967,
+							"name": "Little Prince",
+							"aired": "1984-12-14",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 228968,
+							"name": "Milk Run",
+							"aired": "1985-01-04",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228969,
+							"name": "Golden Triangle (1)",
+							"aired": "1985-01-11",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 48
+						},
+						{
+							"id": 228970,
+							"name": "Golden Triangle (2)",
+							"aired": "1985-01-18",
+							"number": 14,
+							"seasonNumber": 1,
+							"runtime": 48
+						},
+						{
+							"id": 228971,
+							"name": "Smuggler's Blues",
+							"aired": "1985-02-01",
+							"number": 15,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228972,
+							"name": "Rites of Passage",
+							"aired": "1985-02-08",
+							"number": 16,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228973,
+							"name": "The Maze",
+							"aired": "1985-02-22",
+							"number": 17,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228974,
+							"name": "Made for Each Other",
+							"aired": "1985-03-08",
+							"number": 18,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228975,
+							"name": "The Home Invaders",
+							"aired": "1985-03-15",
+							"number": 19,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228976,
+							"name": "Nobody Lives Forever",
+							"aired": "1985-03-29",
+							"number": 20,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228977,
+							"name": "Evan",
+							"aired": "1985-05-03",
+							"number": 21,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 228978,
+							"name": "Lombard",
+							"aired": "1985-05-10",
+							"number": 22,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 2211571,
+							"name": "Brother's Keeper (2)",
+							"aired": "1984-09-16",
+							"number": 23,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 3648301,
+							"name": "The Prodigal Son",
+							"aired": "1985-09-27",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 96
+						},
+						{
+							"id": 228980,
+							"name": "Whatever Works",
+							"aired": "1985-10-04",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228981,
+							"name": "Out Where the Buses Don't Run",
+							"aired": "1985-10-18",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228982,
+							"name": "The Dutch Oven",
+							"aired": "1985-10-25",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228983,
+							"name": "Buddies",
+							"aired": "1985-11-01",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 48
+						},
+						{
+							"id": 228984,
+							"name": "Junk Love",
+							"aired": "1985-11-08",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228985,
+							"name": "Tale of the Goat",
+							"aired": "1985-11-15",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 228986,
+							"name": "Bushido",
+							"aired": "1985-11-22",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228987,
+							"name": "Bought and Paid For",
+							"aired": "1985-11-29",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 228988,
+							"name": "Back in the World",
+							"aired": "1985-12-06",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 228989,
+							"name": "Phil the Shill",
+							"aired": "1985-12-13",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 228990,
+							"name": "Definitely Miami",
+							"aired": "1986-01-10",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228991,
+							"name": "Yankee Dollar",
+							"aired": "1986-01-17",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228992,
+							"name": "One Way Ticket",
+							"aired": "1986-01-24",
+							"number": 14,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228993,
+							"name": "Little Miss Dangerous",
+							"aired": "1986-01-31",
+							"number": 15,
+							"seasonNumber": 2,
+							"runtime": 48
+						},
+						{
+							"id": 228994,
+							"name": "Florence Italy",
+							"aired": "1986-02-14",
+							"number": 16,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228995,
+							"name": "French Twist",
+							"aired": "1986-02-21",
+							"number": 17,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 228996,
+							"name": "The Fix",
+							"aired": "1986-03-07",
+							"number": 18,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228997,
+							"name": "Payback",
+							"aired": "1986-03-14",
+							"number": 19,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 228998,
+							"name": "Free Verse",
+							"aired": "1986-04-04",
+							"number": 20,
+							"seasonNumber": 2,
+							"runtime": 48
+						},
+						{
+							"id": 228999,
+							"name": "Trust Fund Pirates",
+							"aired": "1986-05-02",
+							"number": 21,
+							"seasonNumber": 2,
+							"runtime": 48
+						},
+						{
+							"id": 229000,
+							"name": "Sons and Lovers",
+							"aired": "1986-05-09",
+							"number": 22,
+							"seasonNumber": 2,
+							"runtime": 49
+						},
+						{
+							"id": 229001,
+							"name": "When Irish Eyes Are Crying",
+							"aired": "1986-09-26",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 48
+						},
+						{
+							"id": 229002,
+							"name": "Stone's War",
+							"aired": "1986-10-03",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 48
+						},
+						{
+							"id": 229003,
+							"name": "Killshot",
+							"aired": "1986-10-10",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 48
+						},
+						{
+							"id": 229004,
+							"name": "Walk-Alone",
+							"aired": "1986-10-17",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 48
+						},
+						{
+							"id": 229005,
+							"name": "The Good Collar",
+							"aired": "1986-10-24",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229006,
+							"name": "Shadow in the Dark",
+							"aired": "1986-10-31",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229007,
+							"name": "El Viejo",
+							"aired": "1986-11-07",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229008,
+							"name": "Better Living Through Chemistry",
+							"aired": "1986-11-14",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229009,
+							"name": "Baby Blues",
+							"aired": "1986-11-21",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229010,
+							"name": "Streetwise",
+							"aired": "1986-12-05",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 50
+						},
+						{
+							"id": 229011,
+							"name": "Forgive Us Our Debts",
+							"aired": "1986-12-12",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 48
+						},
+						{
+							"id": 229012,
+							"name": "Down for the Count (1)",
+							"aired": "1987-01-09",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 50
+						},
+						{
+							"id": 229013,
+							"name": "Down for the Count (2)",
+							"aired": "1987-01-16",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 48
+						},
+						{
+							"id": 229014,
+							"name": "Cuba Libre",
+							"aired": "1987-01-23",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229015,
+							"name": "Duty and Honor (a.k.a. The Savage)",
+							"aired": "1987-02-06",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229016,
+							"name": "Theresa",
+							"aired": "1987-02-13",
+							"number": 16,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229017,
+							"name": "The Afternoon Plane",
+							"aired": "1987-02-20",
+							"number": 17,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229018,
+							"name": "Lend Me an Ear",
+							"aired": "1987-02-27",
+							"number": 18,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229019,
+							"name": "Red Tape",
+							"aired": "1987-03-13",
+							"number": 19,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229020,
+							"name": "By Hooker by Crook",
+							"aired": "1987-03-20",
+							"number": 20,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229021,
+							"name": "Knock, Knock...Who's There?",
+							"aired": "1987-03-27",
+							"number": 21,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229022,
+							"name": "Viking Bikers from Hell",
+							"aired": "1987-04-03",
+							"number": 22,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229023,
+							"name": "Everybody's in Show Biz",
+							"aired": "1987-05-01",
+							"number": 23,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229024,
+							"name": "Heroes of the Revolution",
+							"aired": "1987-05-08",
+							"number": 24,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 229025,
+							"name": "Contempt of Court",
+							"aired": "1987-09-25",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229026,
+							"name": "Amen...Send Money",
+							"aired": "1987-10-02",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229027,
+							"name": "Death and the Lady",
+							"aired": "1987-10-16",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229028,
+							"name": "The Big Thaw",
+							"aired": "1987-10-23",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229029,
+							"name": "Child's Play",
+							"aired": "1987-10-30",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229030,
+							"name": "God's Work",
+							"aired": "1987-11-06",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229031,
+							"name": "Missing Hours",
+							"aired": "1987-11-13",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229032,
+							"name": "Like a Hurricane",
+							"aired": "1987-11-20",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229033,
+							"name": "The Rising Sun of Death",
+							"aired": "1987-12-04",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229034,
+							"name": "Love at First Sight",
+							"aired": "1988-01-15",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229035,
+							"name": "Rock and a Hard Place",
+							"aired": "1988-01-22",
+							"number": 11,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229036,
+							"name": "The Cows of October",
+							"aired": "1988-02-05",
+							"number": 12,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229037,
+							"name": "Vote of Confidence",
+							"aired": "1988-02-12",
+							"number": 13,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229038,
+							"name": "Baseballs of Death",
+							"aired": "1988-02-19",
+							"number": 14,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229039,
+							"name": "Indian Wars",
+							"aired": "1988-02-26",
+							"number": 15,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229040,
+							"name": "Honor Among Thieves?",
+							"aired": "1988-03-04",
+							"number": 16,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229041,
+							"name": "Hell Hath No Fury",
+							"aired": "1988-03-11",
+							"number": 17,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229042,
+							"name": "Badge of Dishonor",
+							"aired": "1988-03-18",
+							"number": 18,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229043,
+							"name": "Blood & Roses",
+							"aired": "1988-04-01",
+							"number": 19,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229044,
+							"name": "A Bullet for Crockett",
+							"aired": "1988-04-15",
+							"number": 20,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229045,
+							"name": "Deliver Us from Evil",
+							"aired": "1988-04-29",
+							"number": 21,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229046,
+							"name": "Mirror Image",
+							"aired": "1988-05-06",
+							"number": 22,
+							"seasonNumber": 4,
+							"runtime": 45
+						},
+						{
+							"id": 229047,
+							"name": "Hostile Takeover",
+							"aired": "1988-11-04",
+							"number": 1,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229048,
+							"name": "Redemption in Blood",
+							"aired": "1988-11-11",
+							"number": 2,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229049,
+							"name": "Heart of Night",
+							"aired": "1988-11-18",
+							"number": 3,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229050,
+							"name": "Bad Timing",
+							"aired": "1988-12-02",
+							"number": 4,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229051,
+							"name": "Borrasca",
+							"aired": "1988-12-09",
+							"number": 5,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229052,
+							"name": "Line of Fire",
+							"aired": "1988-12-16",
+							"number": 6,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229053,
+							"name": "Asian Cut",
+							"aired": "1989-01-13",
+							"number": 7,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229054,
+							"name": "Hard Knocks",
+							"aired": "1989-01-20",
+							"number": 8,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229055,
+							"name": "Fruit of the Poison Tree",
+							"aired": "1989-02-03",
+							"number": 9,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229056,
+							"name": "To Have and to Hold (a.k.a. Second Chance)",
+							"aired": "1989-02-10",
+							"number": 10,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229057,
+							"name": "Miami Squeeze",
+							"aired": "1989-02-17",
+							"number": 11,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229058,
+							"name": "Jack of All Trades",
+							"aired": "1989-03-03",
+							"number": 12,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229059,
+							"name": "The Cell Within",
+							"aired": "1989-03-10",
+							"number": 13,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229060,
+							"name": "The Lost Madonna",
+							"aired": "1989-03-17",
+							"number": 14,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229061,
+							"name": "Over the Line",
+							"aired": "1989-04-28",
+							"number": 15,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229062,
+							"name": "Victims of Circumstance",
+							"aired": "1989-05-05",
+							"number": 16,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 2588931,
+							"name": "World of Trouble",
+							"aired": "1989-06-14",
+							"number": 17,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229065,
+							"name": "Miracle Man",
+							"aired": "1989-06-21",
+							"number": 18,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229066,
+							"name": "Leap of Faith",
+							"aired": "1989-06-28",
+							"number": 19,
+							"seasonNumber": 5,
+							"runtime": 45
+						},
+						{
+							"id": 229067,
+							"name": "Too Much, Too Late",
+							"aired": "1990-01-25",
+							"number": 20,
+							"seasonNumber": 5,
+							"runtime": 95
+						},
+						{
+							"id": 2588861,
+							"name": "Freefall",
+							"aired": "1989-05-21",
+							"number": 21,
+							"seasonNumber": 5,
+							"runtime": 91
+						}
+					]
+				}
+			}
+		},
+		"season": {
+			"1908/0": {
+				"episodes": [
+					{
+						"id": 2340039,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "Too Much, Too Late",
+						"air_date": "1990-01-25",
+						"runtime": 42
+					},
+					{
+						"id": 124894,
+						"season_number": 0,
+						"episode_number": 2,
+						"name": "The Vibe of Vice",
+						"air_date": "2005-02-08",
+						"runtime": 6
+					},
+					{
+						"id": 124898,
+						"season_number": 0,
+						"episode_number": 3,
+						"name": "Building the Perfect Vice",
+						"air_date": "2005-02-08",
+						"runtime": 8
+					},
+					{
+						"id": 124896,
+						"season_number": 0,
+						"episode_number": 4,
+						"name": "The Style of Vice",
+						"air_date": "2005-02-08",
+						"runtime": 6
+					},
+					{
+						"id": 124900,
+						"season_number": 0,
+						"episode_number": 5,
+						"name": "The Music of Vice",
+						"air_date": "2005-02-08",
+						"runtime": 7
+					},
+					{
+						"id": 124899,
+						"season_number": 0,
+						"episode_number": 6,
+						"name": "Miami after Vice",
+						"air_date": "2005-02-08",
+						"runtime": 3
+					}
+				]
+			},
+			"1908/1": {
+				"episodes": [
+					{
+						"id": 124418,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Brother's Keeper",
+						"air_date": "1984-09-16",
+						"runtime": 97
+					},
+					{
+						"id": 124308,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Heart of Darkness",
+						"air_date": "1984-09-28",
+						"runtime": 46
+					},
+					{
+						"id": 124304,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Cool Runnin'",
+						"air_date": "1984-10-05",
+						"runtime": 46
+					},
+					{
+						"id": 124414,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Calderone's Return: The Hit List (1)",
+						"air_date": "1984-10-19",
+						"runtime": 46
+					},
+					{
+						"id": 124404,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Calderone's Return: Calderone's Demise (2)",
+						"air_date": "1984-10-26",
+						"runtime": 45
+					},
+					{
+						"id": 124407,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "One Eyed Jack",
+						"air_date": "1984-11-02",
+						"runtime": 46
+					},
+					{
+						"id": 124339,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "No Exit",
+						"air_date": "1984-11-09",
+						"runtime": 46
+					},
+					{
+						"id": 124342,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "The Great McCarthy",
+						"air_date": "1984-11-16",
+						"runtime": 46
+					},
+					{
+						"id": 954490,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Glades",
+						"air_date": "1984-11-30",
+						"runtime": 45
+					},
+					{
+						"id": 124350,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "Give a Little, Take a Little",
+						"air_date": "1984-12-07",
+						"runtime": 46
+					},
+					{
+						"id": 124352,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "Little Prince",
+						"air_date": "1984-12-14",
+						"runtime": 46
+					},
+					{
+						"id": 124354,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "Milk Run",
+						"air_date": "1985-01-04",
+						"runtime": 46
+					},
+					{
+						"id": 124357,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "Golden Triangle (1)",
+						"air_date": "1985-01-11",
+						"runtime": 46
+					},
+					{
+						"id": 124359,
+						"season_number": 1,
+						"episode_number": 14,
+						"name": "Golden Triangle (2)",
+						"air_date": "1985-01-18",
+						"runtime": 46
+					},
+					{
+						"id": 124362,
+						"season_number": 1,
+						"episode_number": 15,
+						"name": "Smuggler's Blues",
+						"air_date": "1985-02-01",
+						"runtime": 46
+					},
+					{
+						"id": 124394,
+						"season_number": 1,
+						"episode_number": 16,
+						"name": "Rites of Passage",
+						"air_date": "1985-02-08",
+						"runtime": 46
+					},
+					{
+						"id": 124396,
+						"season_number": 1,
+						"episode_number": 17,
+						"name": "The Maze",
+						"air_date": "1985-02-22",
+						"runtime": 46
+					},
+					{
+						"id": 124398,
+						"season_number": 1,
+						"episode_number": 18,
+						"name": "Made for Each Other",
+						"air_date": "1985-03-08",
+						"runtime": 46
+					},
+					{
+						"id": 124401,
+						"season_number": 1,
+						"episode_number": 19,
+						"name": "The Home Invaders",
+						"air_date": "1985-03-15",
+						"runtime": 47
+					},
+					{
+						"id": 124402,
+						"season_number": 1,
+						"episode_number": 20,
+						"name": "Nobody Lives Forever",
+						"air_date": "1985-03-29",
+						"runtime": 46
+					},
+					{
+						"id": 124403,
+						"season_number": 1,
+						"episode_number": 21,
+						"name": "Evan",
+						"air_date": "1985-05-03",
+						"runtime": 46
+					},
+					{
+						"id": 124416,
+						"season_number": 1,
+						"episode_number": 22,
+						"name": "Lombard",
+						"air_date": "1985-05-10",
+						"runtime": 46
+					}
+				]
+			},
+			"1908/2": {
+				"episodes": [
+					{
+						"id": 123983,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "The Prodigal Son",
+						"air_date": "1985-09-27",
+						"runtime": 93
+					},
+					{
+						"id": 124023,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Whatever Works",
+						"air_date": "1985-10-04",
+						"runtime": 46
+					},
+					{
+						"id": 124029,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "Out Where the Buses Don't Run",
+						"air_date": "1985-10-18",
+						"runtime": 46
+					},
+					{
+						"id": 124033,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "The Dutch Oven",
+						"air_date": "1985-10-25",
+						"runtime": 46
+					},
+					{
+						"id": 124044,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "Buddies",
+						"air_date": "1985-11-01",
+						"runtime": 46
+					},
+					{
+						"id": 124047,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "Junk Love",
+						"air_date": "1985-11-08",
+						"runtime": 46
+					},
+					{
+						"id": 124055,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "Tale of the Goat",
+						"air_date": "1985-11-15",
+						"runtime": 46
+					},
+					{
+						"id": 124086,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "Bushido",
+						"air_date": "1985-11-22",
+						"runtime": 46
+					},
+					{
+						"id": 124091,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "Bought and Paid For",
+						"air_date": "1985-11-29",
+						"runtime": 46
+					},
+					{
+						"id": 124144,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "Back in the World",
+						"air_date": "1985-12-06",
+						"runtime": 46
+					},
+					{
+						"id": 124298,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "Phil the Shill",
+						"air_date": "1985-12-13",
+						"runtime": 46
+					},
+					{
+						"id": 124151,
+						"season_number": 2,
+						"episode_number": 12,
+						"name": "Definitely Miami",
+						"air_date": "1986-01-10",
+						"runtime": 46
+					},
+					{
+						"id": 124162,
+						"season_number": 2,
+						"episode_number": 13,
+						"name": "Yankee Dollar",
+						"air_date": "1986-01-17",
+						"runtime": 46
+					},
+					{
+						"id": 124155,
+						"season_number": 2,
+						"episode_number": 14,
+						"name": "One Way Ticket",
+						"air_date": "1986-01-24",
+						"runtime": 46
+					},
+					{
+						"id": 124194,
+						"season_number": 2,
+						"episode_number": 15,
+						"name": "Little Miss Dangerous",
+						"air_date": "1986-01-31",
+						"runtime": 46
+					},
+					{
+						"id": 124198,
+						"season_number": 2,
+						"episode_number": 16,
+						"name": "Florence, Italy",
+						"air_date": "1986-02-14",
+						"runtime": 46
+					},
+					{
+						"id": 124224,
+						"season_number": 2,
+						"episode_number": 17,
+						"name": "French Twist",
+						"air_date": "1986-02-21",
+						"runtime": 46
+					},
+					{
+						"id": 124230,
+						"season_number": 2,
+						"episode_number": 18,
+						"name": "The Fix",
+						"air_date": "1986-03-07",
+						"runtime": 46
+					},
+					{
+						"id": 124262,
+						"season_number": 2,
+						"episode_number": 19,
+						"name": "Payback",
+						"air_date": "1986-03-14",
+						"runtime": 47
+					},
+					{
+						"id": 124283,
+						"season_number": 2,
+						"episode_number": 20,
+						"name": "Free Verse",
+						"air_date": "1986-04-04",
+						"runtime": 46
+					},
+					{
+						"id": 124292,
+						"season_number": 2,
+						"episode_number": 21,
+						"name": "Trust Fund Pirates",
+						"air_date": "1986-05-02",
+						"runtime": 45
+					},
+					{
+						"id": 954489,
+						"season_number": 2,
+						"episode_number": 22,
+						"name": "Sons and Lovers",
+						"air_date": "1986-05-09",
+						"runtime": 46
+					}
+				]
+			},
+			"1908/3": {
+				"episodes": [
+					{
+						"id": 123718,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "When Irish Eyes Are Crying",
+						"air_date": "1986-09-26",
+						"runtime": 46
+					},
+					{
+						"id": 123727,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "Stone's War",
+						"air_date": "1986-10-03",
+						"runtime": 46
+					},
+					{
+						"id": 123758,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "Killshot",
+						"air_date": "1986-10-10",
+						"runtime": 45
+					},
+					{
+						"id": 123764,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "Walk Alone",
+						"air_date": "1986-10-17",
+						"runtime": 45
+					},
+					{
+						"id": 123792,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "The Good Collar",
+						"air_date": "1986-10-24",
+						"runtime": 46
+					},
+					{
+						"id": 123796,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "Shadow in the Dark",
+						"air_date": "1986-10-31",
+						"runtime": 45
+					},
+					{
+						"id": 123802,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "El Viejo",
+						"air_date": "1986-11-07",
+						"runtime": 46
+					},
+					{
+						"id": 123806,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "Better Living Through Chemistry",
+						"air_date": "1986-11-14",
+						"runtime": 45
+					},
+					{
+						"id": 123814,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "Baby Blues",
+						"air_date": "1986-11-21",
+						"runtime": 46
+					},
+					{
+						"id": 123820,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "Street Wise",
+						"air_date": "1986-12-05",
+						"runtime": 47
+					},
+					{
+						"id": 123829,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "Forgive Us Our Debts",
+						"air_date": "1986-12-12",
+						"runtime": 45
+					},
+					{
+						"id": 123859,
+						"season_number": 3,
+						"episode_number": 12,
+						"name": "Down for the Count (1)",
+						"air_date": "1987-01-09",
+						"runtime": 47
+					},
+					{
+						"id": 123888,
+						"season_number": 3,
+						"episode_number": 13,
+						"name": "Down for the Count (2)",
+						"air_date": "1987-01-16",
+						"runtime": 45
+					},
+					{
+						"id": 123893,
+						"season_number": 3,
+						"episode_number": 14,
+						"name": "Cuba Libre",
+						"air_date": "1987-01-23",
+						"runtime": 46
+					},
+					{
+						"id": 123900,
+						"season_number": 3,
+						"episode_number": 15,
+						"name": "Duty and Honor (a.k.a. The Savage)",
+						"air_date": "1987-02-06",
+						"runtime": 46
+					},
+					{
+						"id": 123908,
+						"season_number": 3,
+						"episode_number": 16,
+						"name": "Theresa",
+						"air_date": "1987-02-13",
+						"runtime": 46
+					},
+					{
+						"id": 123912,
+						"season_number": 3,
+						"episode_number": 17,
+						"name": "The Afternoon Plane",
+						"air_date": "1987-02-20",
+						"runtime": 46
+					},
+					{
+						"id": 123917,
+						"season_number": 3,
+						"episode_number": 18,
+						"name": "Lend Me an Ear",
+						"air_date": "1987-02-27",
+						"runtime": 47
+					},
+					{
+						"id": 123920,
+						"season_number": 3,
+						"episode_number": 19,
+						"name": "Red Tape",
+						"air_date": "1987-03-13",
+						"runtime": 46
+					},
+					{
+						"id": 1307516,
+						"season_number": 3,
+						"episode_number": 20,
+						"name": "By Hooker by Crook",
+						"air_date": "1987-03-20",
+						"runtime": 46
+					},
+					{
+						"id": 123958,
+						"season_number": 3,
+						"episode_number": 21,
+						"name": "Knock, Knock, Who's There?",
+						"air_date": "1987-03-27",
+						"runtime": 46
+					},
+					{
+						"id": 123964,
+						"season_number": 3,
+						"episode_number": 22,
+						"name": "Viking Bikers from Hell",
+						"air_date": "1987-04-03",
+						"runtime": 45
+					},
+					{
+						"id": 123971,
+						"season_number": 3,
+						"episode_number": 23,
+						"name": "Everybody's in Show Biz",
+						"air_date": "1987-05-01",
+						"runtime": 47
+					},
+					{
+						"id": 123978,
+						"season_number": 3,
+						"episode_number": 24,
+						"name": "Heroes of the Revolution",
+						"air_date": "1987-05-08",
+						"runtime": 46
+					}
+				]
+			},
+			"1908/4": {
+				"episodes": [
+					{
+						"id": 124656,
+						"season_number": 4,
+						"episode_number": 1,
+						"name": "Contempt of Court",
+						"air_date": "1987-09-25",
+						"runtime": 44
+					},
+					{
+						"id": 124663,
+						"season_number": 4,
+						"episode_number": 2,
+						"name": "Amen... Send Money",
+						"air_date": "1987-10-02",
+						"runtime": 44
+					},
+					{
+						"id": 124669,
+						"season_number": 4,
+						"episode_number": 3,
+						"name": "Death and the Lady",
+						"air_date": "1987-10-16",
+						"runtime": 44
+					},
+					{
+						"id": 124701,
+						"season_number": 4,
+						"episode_number": 4,
+						"name": "The Big Thaw",
+						"air_date": "1987-10-23",
+						"runtime": 46
+					},
+					{
+						"id": 124707,
+						"season_number": 4,
+						"episode_number": 5,
+						"name": "Child's Play",
+						"air_date": "1987-10-30",
+						"runtime": 47
+					},
+					{
+						"id": 124734,
+						"season_number": 4,
+						"episode_number": 6,
+						"name": "God's Work",
+						"air_date": "1987-11-06",
+						"runtime": 45
+					},
+					{
+						"id": 124774,
+						"season_number": 4,
+						"episode_number": 7,
+						"name": "Missing Hours",
+						"air_date": "1987-11-13",
+						"runtime": 46
+					},
+					{
+						"id": 124776,
+						"season_number": 4,
+						"episode_number": 8,
+						"name": "Like a Hurricane",
+						"air_date": "1987-11-20",
+						"runtime": 45
+					},
+					{
+						"id": 124887,
+						"season_number": 4,
+						"episode_number": 9,
+						"name": "Rising Sun of Death",
+						"air_date": "1987-12-04",
+						"runtime": 44
+					},
+					{
+						"id": 124805,
+						"season_number": 4,
+						"episode_number": 10,
+						"name": "Love at First Sight",
+						"air_date": "1988-01-15",
+						"runtime": 45
+					},
+					{
+						"id": 124809,
+						"season_number": 4,
+						"episode_number": 11,
+						"name": "A Rock and a Hard Place",
+						"air_date": "1988-01-22",
+						"runtime": 45
+					},
+					{
+						"id": 124812,
+						"season_number": 4,
+						"episode_number": 12,
+						"name": "The Cows of October",
+						"air_date": "1988-02-05",
+						"runtime": 46
+					},
+					{
+						"id": 124816,
+						"season_number": 4,
+						"episode_number": 13,
+						"name": "Vote of Confidence",
+						"air_date": "1988-02-12",
+						"runtime": 45
+					},
+					{
+						"id": 124844,
+						"season_number": 4,
+						"episode_number": 14,
+						"name": "Baseballs of Death",
+						"air_date": "1988-02-19",
+						"runtime": 44
+					},
+					{
+						"id": 124850,
+						"season_number": 4,
+						"episode_number": 15,
+						"name": "Indian Wars",
+						"air_date": "1988-02-26",
+						"runtime": 46
+					},
+					{
+						"id": 124856,
+						"season_number": 4,
+						"episode_number": 16,
+						"name": "Honor Among Thieves?",
+						"air_date": "1988-03-04",
+						"runtime": 46
+					},
+					{
+						"id": 124860,
+						"season_number": 4,
+						"episode_number": 17,
+						"name": "Hell Hath No Fury...",
+						"air_date": "1988-03-11",
+						"runtime": 46
+					},
+					{
+						"id": 124865,
+						"season_number": 4,
+						"episode_number": 18,
+						"name": "Badge of Dishonor",
+						"air_date": "1988-03-18",
+						"runtime": 45
+					},
+					{
+						"id": 124867,
+						"season_number": 4,
+						"episode_number": 19,
+						"name": "Blood & Roses",
+						"air_date": "1988-04-01",
+						"runtime": 45
+					},
+					{
+						"id": 124875,
+						"season_number": 4,
+						"episode_number": 20,
+						"name": "A Bullet for Crockett",
+						"air_date": "1988-04-15",
+						"runtime": 44
+					},
+					{
+						"id": 124880,
+						"season_number": 4,
+						"episode_number": 21,
+						"name": "Deliver Us from Evil (1)",
+						"air_date": "1988-04-29",
+						"runtime": 45
+					},
+					{
+						"id": 124883,
+						"season_number": 4,
+						"episode_number": 22,
+						"name": "Mirror Image (2)",
+						"air_date": "1988-05-06",
+						"runtime": 46
+					}
+				]
+			},
+			"1908/5": {
+				"episodes": [
+					{
+						"id": 124423,
+						"season_number": 5,
+						"episode_number": 1,
+						"name": "Hostile Takeover (3)",
+						"air_date": "1988-11-04",
+						"runtime": 45
+					},
+					{
+						"id": 124428,
+						"season_number": 5,
+						"episode_number": 2,
+						"name": "Redemption in Blood (4)",
+						"air_date": "1988-11-11",
+						"runtime": 44
+					},
+					{
+						"id": 124436,
+						"season_number": 5,
+						"episode_number": 3,
+						"name": "Heart of Night",
+						"air_date": "1988-11-18",
+						"runtime": 46
+					},
+					{
+						"id": 124439,
+						"season_number": 5,
+						"episode_number": 4,
+						"name": "Bad Timing",
+						"air_date": "1988-12-02",
+						"runtime": 46
+					},
+					{
+						"id": 124471,
+						"season_number": 5,
+						"episode_number": 5,
+						"name": "Borrasca",
+						"air_date": "1988-12-09",
+						"runtime": 44
+					},
+					{
+						"id": 124475,
+						"season_number": 5,
+						"episode_number": 6,
+						"name": "Line of Fire",
+						"air_date": "1988-12-16",
+						"runtime": 45
+					},
+					{
+						"id": 124501,
+						"season_number": 5,
+						"episode_number": 7,
+						"name": "Asian Cut",
+						"air_date": "1989-01-13",
+						"runtime": 45
+					},
+					{
+						"id": 124507,
+						"season_number": 5,
+						"episode_number": 8,
+						"name": "Hard Knocks",
+						"air_date": "1989-01-20",
+						"runtime": 46
+					},
+					{
+						"id": 124514,
+						"season_number": 5,
+						"episode_number": 9,
+						"name": "Fruit of the Poison Tree",
+						"air_date": "1989-02-03",
+						"runtime": 46
+					},
+					{
+						"id": 124542,
+						"season_number": 5,
+						"episode_number": 10,
+						"name": "To Have and to Hold (a.k.a. Second Chance)",
+						"air_date": "1989-02-10",
+						"runtime": 46
+					},
+					{
+						"id": 124549,
+						"season_number": 5,
+						"episode_number": 11,
+						"name": "Miami Squeeze",
+						"air_date": "1989-02-17",
+						"runtime": 46
+					},
+					{
+						"id": 124562,
+						"season_number": 5,
+						"episode_number": 12,
+						"name": "Jack of All Trades",
+						"air_date": "1989-03-03",
+						"runtime": 46
+					},
+					{
+						"id": 124568,
+						"season_number": 5,
+						"episode_number": 13,
+						"name": "The Cell Within",
+						"air_date": "1989-03-10",
+						"runtime": 46
+					},
+					{
+						"id": 124572,
+						"season_number": 5,
+						"episode_number": 14,
+						"name": "The Lost Madonna",
+						"air_date": "1989-03-17",
+						"runtime": 47
+					},
+					{
+						"id": 124577,
+						"season_number": 5,
+						"episode_number": 15,
+						"name": "Over the Line",
+						"air_date": "1989-04-28",
+						"runtime": 47
+					},
+					{
+						"id": 124585,
+						"season_number": 5,
+						"episode_number": 16,
+						"name": "Victims of Circumstance",
+						"air_date": "1989-05-05",
+						"runtime": 46
+					},
+					{
+						"id": 124594,
+						"season_number": 5,
+						"episode_number": 17,
+						"name": "Freefall",
+						"air_date": "1989-05-21",
+						"runtime": 91
+					},
+					{
+						"id": 124601,
+						"season_number": 5,
+						"episode_number": 18,
+						"name": "World of Trouble",
+						"air_date": "1989-06-14",
+						"runtime": 48
+					},
+					{
+						"id": 124607,
+						"season_number": 5,
+						"episode_number": 19,
+						"name": "Miracle Man",
+						"air_date": "1989-06-21",
+						"runtime": 48
+					},
+					{
+						"id": 124611,
+						"season_number": 5,
+						"episode_number": 20,
+						"name": "Leap of Faith",
+						"air_date": "1989-06-28",
+						"runtime": 48
+					}
+				]
+			}
+		},
+		"seasonEpisodes": {
+			"tt0086759/1": {
+				"1": "tt0087717",
+				"2": "tt0647075",
+				"3": "tt0647053",
+				"4": "tt0647049",
+				"5": "tt0647050",
+				"6": "tt0647102",
+				"7": "tt0647100",
+				"8": "tt0647124",
+				"9": "tt0647070",
+				"10": "tt0647069",
+				"11": "tt0647091",
+				"12": "tt0647096",
+				"13": "tt0647072",
+				"14": "tt0647073",
+				"15": "tt0647113",
+				"16": "tt0647110",
+				"17": "tt0647127",
+				"18": "tt0647094",
+				"19": "tt0647125",
+				"20": "tt0647101",
+				"21": "tt0647061",
+				"22": "tt0647092"
+			},
+			"tt0086759/2": {
+				"1": "tt0647107",
+				"2": "tt0647138",
+				"3": "tt0647104",
+				"4": "tt0647121",
+				"5": "tt0647046",
+				"6": "tt0647083",
+				"7": "tt0647033",
+				"8": "tt0647047",
+				"9": "tt0647044",
+				"10": "tt0647037",
+				"11": "tt0647106",
+				"12": "tt0647056",
+				"13": "tt0647141",
+				"14": "tt0647103",
+				"15": "tt0647090",
+				"16": "tt0647063",
+				"17": "tt0647067",
+				"18": "tt0647122",
+				"19": "tt0647128",
+				"20": "tt0647065",
+				"21": "tt0647133",
+				"22": "tt0647114"
+			}
+		},
+		"searchTv": {
+			"Miami Vice": {
+				"results": [
+					{
+						"id": 1908,
+						"name": "Miami Vice",
+						"original_name": "Miami Vice",
+						"first_air_date": "1984-09-16"
+					}
+				]
+			}
+		}
+	},
+	"placed": [
+		["Miami Vice S01E01-E02 Brother's Keeper.mkv", "S1E1"],
+		["Miami Vice S01E03 Heart of Darkness.mkv", "S1E2"],
+		["Miami Vice S01E04 Cool Runnin'.mkv", "S1E3"],
+		["Miami Vice S01E05 Calderone's Return (1) - The Hit List.mkv", "S1E5"],
+		["Miami Vice S01E06 Calderone's Return (2) - Calderone's Demise.mkv", null],
+		["Miami Vice S01E07 One Eyed Jack.mkv", "S1E6"],
+		["Miami Vice S01E08 No Exit (a.k.a. Three-Eyed Turtle).mkv", "S1E7"],
+		["Miami Vice S01E09 The Great McCarthy.mkv", "S1E8"],
+		["Miami Vice S01E10 Glades.mkv", "S1E9"],
+		["Miami Vice S01E11 Give a Little, Take a Little.mkv", "S1E10"],
+		["Miami Vice S01E12 Little Prince.mkv", "S1E11"],
+		["Miami Vice S01E13 Milk Run.mkv", "S1E12"],
+		["Miami Vice S01E14 Golden Triangle (1).mkv", "S1E13"],
+		["Miami Vice S01E15 Golden Triangle (2).mkv", "S1E14"],
+		["Miami Vice S01E16 Smuggler's Blues.mkv", "S1E15"],
+		["Miami Vice S01E17 Rites of Passage.mkv", "S1E16"],
+		["Miami Vice S01E18 The Maze.mkv", "S1E17"],
+		["Miami Vice S01E19 Made for Each Other.mkv", "S1E18"],
+		["Miami Vice S01E20 The Home Invaders.mkv", "S1E19"],
+		["Miami Vice S01E21 Nobody Lives Forever.mkv", "S1E20"],
+		["Miami Vice S01E22 Evan.mkv", "S1E21"],
+		["Miami Vice S01E23 Lombard.mkv", "S1E22"],
+		["Miami Vice S02E01-E02 The Prodigal Son.mkv", "S2E1"],
+		["Miami Vice S02E03 Whatever Works.mkv", "S2E2"],
+		["Miami Vice S02E04 Out Where the Buses Don't Run.mkv", "S2E3"],
+		["Miami Vice S02E05 The Dutch Oven.mkv", "S2E4"],
+		["Miami Vice S02E06 Buddies.mkv", "S2E5"],
+		["Miami Vice S02E07 Junk Love.mkv", "S2E6"],
+		["Miami Vice S02E08 Tale of the Goat.mkv", "S2E7"],
+		["Miami Vice S02E09 Bushido.mkv", "S2E8"],
+		["Miami Vice S02E10 Bought and Paid For.mkv", "S2E9"],
+		["Miami Vice S02E11 Back in the World.mkv", "S2E10"],
+		["Miami Vice S02E12 Phil the Shill.mkv", "S2E11"],
+		["Miami Vice S02E13 Definitely Miami.mkv", "S2E12"],
+		["Miami Vice S02E14 Yankee Dollar.mkv", "S2E13"],
+		["Miami Vice S02E15 One Way Ticket.mkv", "S2E14"],
+		["Miami Vice S02E16 Little Miss Dangerous.mkv", "S2E15"],
+		["Miami Vice S02E17 Florence Italy.mkv", "S2E16"],
+		["Miami Vice S02E18 French Twist.mkv", "S2E17"],
+		["Miami Vice S02E19 The Fix.mkv", "S2E18"],
+		["Miami Vice S02E20 Payback.mkv", "S2E19"],
+		["Miami Vice S02E21 Free Verse.mkv", "S2E20"],
+		["Miami Vice S02E22 Trust Fund Pirates.mkv", "S2E21"],
+		["Miami Vice S02E23 Sons and Lovers.mkv", "S2E22"],
+		["Miami Vice S03E01 When Irish Eyes Are Crying.mkv", "S3E1"],
+		["Miami Vice S03E02 Stone's War.mkv", "S3E2"],
+		["Miami Vice S03E03 Killshot.mkv", "S3E3"],
+		["Miami Vice S03E04 Walk-Alone.mkv", "S3E4"],
+		["Miami Vice S03E05 The Good Collar.mkv", "S3E5"],
+		["Miami Vice S03E06 Shadow in the Dark.mkv", "S3E6"],
+		["Miami Vice S03E07 El Viejo.mkv", "S3E7"],
+		["Miami Vice S03E08 Better Living Through Chemistry.mkv", "S3E8"],
+		["Miami Vice S03E09 Baby Blues.mkv", "S3E9"],
+		["Miami Vice S03E10 Streetwise.mkv", "S3E10"],
+		["Miami Vice S03E11 Forgive Us Our Debts.mkv", "S3E11"],
+		["Miami Vice S03E12 Down for the Count (1).mkv", "S3E12"],
+		["Miami Vice S03E13 Down for the Count (2).mkv", "S3E13"],
+		["Miami Vice S03E14 Cuba Libre.mkv", "S3E14"],
+		["Miami Vice S03E15 Duty and Honor (a.k.a. The Savage).mkv", "S3E15"],
+		["Miami Vice S03E16 Theresa.mkv", "S3E16"],
+		["Miami Vice S03E17 The Afternoon Plane.mkv", "S3E17"],
+		["Miami Vice S03E18 Lend Me an Ear.mkv", "S3E18"],
+		["Miami Vice S03E19 Red Tape.mkv", "S3E19"],
+		["Miami Vice S03E20 By Hooker by Crook.mkv", "S3E20"],
+		["Miami Vice S03E21 Knock, Knock...Who's There.mkv", "S3E21"],
+		["Miami Vice S03E22 Viking Bikers from Hell.mkv", "S3E22"],
+		["Miami Vice S03E23 Everybody's in Show Biz.mkv", "S3E23"],
+		["Miami Vice S03E24 Heroes of the Revolution.mkv", "S3E24"],
+		["Miami Vice S04E01 Contempt of Court.mkv", "S4E1"],
+		["Miami Vice S04E02 Amen...Send Money.mkv", "S4E2"],
+		["Miami Vice S04E03 Death and the Lady.mkv", "S4E3"],
+		["Miami Vice S04E04 The Big Thaw.mkv", "S4E4"],
+		["Miami Vice S04E05 Child's Play.mkv", "S4E5"],
+		["Miami Vice S04E06 God's Work.mkv", "S4E6"],
+		["Miami Vice S04E07 Missing Hours.mkv", "S4E7"],
+		["Miami Vice S04E08 Like a Hurricane.mkv", "S4E8"],
+		["Miami Vice S04E09 The Rising Sun of Death.mkv", "S4E9"],
+		["Miami Vice S04E10 Love at First Sight.mkv", "S4E10"],
+		["Miami Vice S04E11 Rock and a Hard Place.mkv", "S4E11"],
+		["Miami Vice S04E12 The Cows of October.mkv", "S4E12"],
+		["Miami Vice S04E13 Vote of Confidence.mkv", "S4E13"],
+		["Miami Vice S04E14 Baseballs of Death.mkv", "S4E14"],
+		["Miami Vice S04E15 Indian Wars.mkv", "S4E15"],
+		["Miami Vice S04E16 Honor Among Thieves.mkv", "S4E16"],
+		["Miami Vice S04E17 Hell Hath No Fury.mkv", "S4E17"],
+		["Miami Vice S04E18 Badge of Dishonor.mkv", "S4E18"],
+		["Miami Vice S04E19 Blood & Roses.mkv", "S4E19"],
+		["Miami Vice S04E20 A Bullet for Crockett.mkv", "S4E20"],
+		["Miami Vice S04E21 Deliver Us from Evil (1).mkv", "S4E21"],
+		["Miami Vice S04E22 Mirror Image (2).mkv", "S4E22"],
+		["Miami Vice S05E01 Hostile Takeover (3).mkv", "S5E1"],
+		["Miami Vice S05E02 Redemption in Blood (4).mkv", "S5E2"],
+		["Miami Vice S05E03 Heart of Night.mkv", "S5E3"],
+		["Miami Vice S05E04 Bad Timing.mkv", "S5E4"],
+		["Miami Vice S05E05 Borrasca.mkv", "S5E5"],
+		["Miami Vice S05E06 Line of Fire.mkv", "S5E6"],
+		["Miami Vice S05E07 Asian Cut.mkv", "S5E7"],
+		["Miami Vice S05E08 Hard Knocks.mkv", "S5E8"],
+		["Miami Vice S05E09 Fruit of the Poison Tree.mkv", "S5E9"],
+		["Miami Vice S05E10 To Have and to Hold (a.k.a. Second Chance).mkv", "S5E10"],
+		["Miami Vice S05E11 Miami Squeeze.mkv", "S5E11"],
+		["Miami Vice S05E12 Jack of All Trades.mkv", "S5E12"],
+		["Miami Vice S05E13 The Cell Within.mkv", "S5E13"],
+		["Miami Vice S05E14 The Lost Madonna.mkv", "S5E14"],
+		["Miami Vice S05E15 Over the Line.mkv", "S5E15"],
+		["Miami Vice S05E16 Victims of Circumstance.mkv", "S5E16"],
+		["Miami Vice S05E17 Freefall.mkv", "S5E17"],
+		["Miami Vice S05E18 World of Trouble.mkv", "S5E18"],
+		["Miami Vice S05E19 Miracle Man.mkv", "S5E19"],
+		["Miami Vice S05E20 Leap of Faith.mkv", "S5E20"],
+		["Miami Vice S05E21 Too Much, Too Late.mkv", "S0E1"]
+	],
+	"request": {
+		"name": "Miami Vice 1984 Complete Seasons 1 to 5 TVRip x264 [i_c]",
+		"hash": null,
+		"imdbId": "tt0086759",
+		"files": [
+			{
+				"path": "Miami Vice S01E01-E02 Brother's Keeper.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E03 Heart of Darkness.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E04 Cool Runnin'.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E05 Calderone's Return (1) - The Hit List.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E06 Calderone's Return (2) - Calderone's Demise.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E07 One Eyed Jack.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E08 No Exit (a.k.a. Three-Eyed Turtle).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E09 The Great McCarthy.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E10 Glades.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E11 Give a Little, Take a Little.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E12 Little Prince.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E13 Milk Run.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E14 Golden Triangle (1).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E15 Golden Triangle (2).mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E16 Smuggler's Blues.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E17 Rites of Passage.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E18 The Maze.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E19 Made for Each Other.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E20 The Home Invaders.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E21 Nobody Lives Forever.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E22 Evan.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S01E23 Lombard.mkv",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Miami Vice S02E01-E02 The Prodigal Son.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E03 Whatever Works.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E04 Out Where the Buses Don't Run.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E05 The Dutch Oven.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E06 Buddies.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E07 Junk Love.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E08 Tale of the Goat.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E09 Bushido.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E10 Bought and Paid For.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E11 Back in the World.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E12 Phil the Shill.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E13 Definitely Miami.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E14 Yankee Dollar.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E15 One Way Ticket.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E16 Little Miss Dangerous.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E17 Florence Italy.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E18 French Twist.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E19 The Fix.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E20 Payback.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E21 Free Verse.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E22 Trust Fund Pirates.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S02E23 Sons and Lovers.mkv",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Miami Vice S03E01 When Irish Eyes Are Crying.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E02 Stone's War.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E03 Killshot.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E04 Walk-Alone.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E05 The Good Collar.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E06 Shadow in the Dark.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E07 El Viejo.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E08 Better Living Through Chemistry.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E09 Baby Blues.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E10 Streetwise.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E11 Forgive Us Our Debts.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E12 Down for the Count (1).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E13 Down for the Count (2).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E14 Cuba Libre.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E15 Duty and Honor (a.k.a. The Savage).mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E16 Theresa.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E17 The Afternoon Plane.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E18 Lend Me an Ear.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E19 Red Tape.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E20 By Hooker by Crook.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E21 Knock, Knock...Who's There.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E22 Viking Bikers from Hell.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E23 Everybody's in Show Biz.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S03E24 Heroes of the Revolution.mkv",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Miami Vice S04E01 Contempt of Court.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E02 Amen...Send Money.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E03 Death and the Lady.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E04 The Big Thaw.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E05 Child's Play.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E06 God's Work.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E07 Missing Hours.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E08 Like a Hurricane.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E09 The Rising Sun of Death.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E10 Love at First Sight.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E11 Rock and a Hard Place.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E12 The Cows of October.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E13 Vote of Confidence.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E14 Baseballs of Death.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E15 Indian Wars.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E16 Honor Among Thieves.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E17 Hell Hath No Fury.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E18 Badge of Dishonor.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E19 Blood & Roses.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E20 A Bullet for Crockett.mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E21 Deliver Us from Evil (1).mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S04E22 Mirror Image (2).mkv",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Miami Vice S05E01 Hostile Takeover (3).mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E02 Redemption in Blood (4).mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E03 Heart of Night.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E04 Bad Timing.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E05 Borrasca.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E06 Line of Fire.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E07 Asian Cut.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E08 Hard Knocks.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E09 Fruit of the Poison Tree.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E10 To Have and to Hold (a.k.a. Second Chance).mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E11 Miami Squeeze.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E12 Jack of All Trades.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E13 The Cell Within.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E14 The Lost Madonna.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E15 Over the Line.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E16 Victims of Circumstance.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E17 Freefall.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E18 World of Trouble.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E19 Miracle Man.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E20 Leap of Faith.mkv",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Miami Vice S05E21 Too Much, Too Late.mkv",
+				"folder": "Season 5"
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "`Miami Vice 1984 Complete Seasons 1 to 5 TVRip x264 [i_c]` from production's PlacementMiss record (name, its 111 videos and folders as DMM's AvailableFile list holds them for its hash, Real-Debrid's layout; tt0086759, `parts` and `shows`; hash left out), as the code review of 2026-12-05 rebuilt it; TMDB's find, show 1908, its episode groups and the seasons placement read, and TheTVDB's episode list, from their own APIs on 2026-12-05, cut to the fields placement reads. Its pilots are numbered twice (`S01E01-E02 Brother's Keeper`), where TMDB lists each once, so the numbers stretched the file over S1E2 \"Heart of Darkness\", the pack's `S01E03`; `placed` is each file's season and episodes"
+}
