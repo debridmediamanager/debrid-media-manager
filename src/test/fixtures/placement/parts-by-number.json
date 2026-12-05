@@ -1,0 +1,2038 @@
+{
+	"answers": {
+		"find": {
+			"tt0083413": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 496
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"496": {
+				"id": 496,
+				"name": "Family Ties",
+				"original_name": "Family Ties",
+				"external_ids": {
+					"imdb_id": "tt0083413",
+					"tvdb_id": 74409
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 8,
+						"air_date": "1985-09-23"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 22,
+						"air_date": "1982-09-22"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 22,
+						"air_date": "1983-09-28"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 23,
+						"air_date": "1984-09-20"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 23,
+						"air_date": "1985-09-26"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 28,
+						"air_date": "1986-09-25"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 26,
+						"air_date": "1987-09-13"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 24,
+						"air_date": "1988-10-30"
+					}
+				]
+			}
+		},
+		"season": {
+			"496/0": {
+				"episodes": [
+					{
+						"id": 24735,
+						"episode_number": 1,
+						"name": "Family Ties Vacation",
+						"air_date": "1985-09-23",
+						"runtime": null
+					},
+					{
+						"id": 24559,
+						"episode_number": 2,
+						"name": "Best Gig of my Life",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 24737,
+						"episode_number": 3,
+						"name": "The Making of Family Ties",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 24736,
+						"episode_number": 4,
+						"name": "Season 3 Gag Reel",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 24739,
+						"episode_number": 5,
+						"name": "The Year Of The Beard",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 24738,
+						"episode_number": 6,
+						"name": "Season 4 Bloopers",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 24740,
+						"episode_number": 7,
+						"name": "Season 5 Gag Reel",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 24741,
+						"episode_number": 8,
+						"name": "The Art of Being Nick",
+						"air_date": "1987-08-27",
+						"runtime": 22
+					}
+				]
+			},
+			"496/1": {
+				"episodes": [
+					{
+						"id": 24713,
+						"episode_number": 1,
+						"name": "Pilot",
+						"air_date": "1982-09-22",
+						"runtime": 24
+					},
+					{
+						"id": 24714,
+						"episode_number": 2,
+						"name": "Not With My Sister You Don't",
+						"air_date": "1982-09-29",
+						"runtime": 25
+					},
+					{
+						"id": 24715,
+						"episode_number": 3,
+						"name": "I Know Jennifer's Boyfriend",
+						"air_date": "1982-10-06",
+						"runtime": 24
+					},
+					{
+						"id": 24716,
+						"episode_number": 4,
+						"name": "Summer of '82",
+						"air_date": "1982-10-27",
+						"runtime": 25
+					},
+					{
+						"id": 24717,
+						"episode_number": 5,
+						"name": "I Never Killed for My Father",
+						"air_date": "1982-11-03",
+						"runtime": 25
+					},
+					{
+						"id": 24718,
+						"episode_number": 6,
+						"name": "Give Your Uncle A Kiss",
+						"air_date": "1982-11-10",
+						"runtime": 25
+					},
+					{
+						"id": 24719,
+						"episode_number": 7,
+						"name": "Big Brother Is Watching",
+						"air_date": "1982-11-17",
+						"runtime": 25
+					},
+					{
+						"id": 24720,
+						"episode_number": 8,
+						"name": "No Nukes Is Good Nukes",
+						"air_date": "1982-11-24",
+						"runtime": 24
+					},
+					{
+						"id": 24721,
+						"episode_number": 9,
+						"name": "Death Of A Grocer",
+						"air_date": "1982-12-01",
+						"runtime": 25
+					},
+					{
+						"id": 24722,
+						"episode_number": 10,
+						"name": "Have Gun, Will Unravel",
+						"air_date": "1982-12-08",
+						"runtime": 25
+					},
+					{
+						"id": 24723,
+						"episode_number": 11,
+						"name": "A Christmas Story",
+						"air_date": "1982-12-15",
+						"runtime": 25
+					},
+					{
+						"id": 24724,
+						"episode_number": 12,
+						"name": "Oops",
+						"air_date": "1982-12-22",
+						"runtime": 25
+					},
+					{
+						"id": 24725,
+						"episode_number": 13,
+						"name": "Sherry Baby",
+						"air_date": "1983-01-12",
+						"runtime": 25
+					},
+					{
+						"id": 24726,
+						"episode_number": 14,
+						"name": "The Fugitive  (1)",
+						"air_date": "1983-01-19",
+						"runtime": 25
+					},
+					{
+						"id": 24727,
+						"episode_number": 15,
+						"name": "The Fugitive  (2)",
+						"air_date": "1983-01-26",
+						"runtime": 24
+					},
+					{
+						"id": 24728,
+						"episode_number": 16,
+						"name": "Margin Of Error",
+						"air_date": "1983-02-09",
+						"runtime": 25
+					},
+					{
+						"id": 24729,
+						"episode_number": 17,
+						"name": "French Lessons",
+						"air_date": "1983-02-15",
+						"runtime": 25
+					},
+					{
+						"id": 24730,
+						"episode_number": 18,
+						"name": "I Gotta Be Ming",
+						"air_date": "1983-02-22",
+						"runtime": 25
+					},
+					{
+						"id": 24731,
+						"episode_number": 19,
+						"name": "Suzanne Takes You Down",
+						"air_date": "1983-03-15",
+						"runtime": 25
+					},
+					{
+						"id": 24732,
+						"episode_number": 20,
+						"name": "The Fifth Wheel",
+						"air_date": "1983-03-27",
+						"runtime": 25
+					},
+					{
+						"id": 24733,
+						"episode_number": 21,
+						"name": "Stage Fright (a.k.a. Video Jitters)",
+						"air_date": "1983-04-03",
+						"runtime": 25
+					},
+					{
+						"id": 24734,
+						"episode_number": 22,
+						"name": "Elyse D'Arc",
+						"air_date": "1983-04-10",
+						"runtime": 25
+					}
+				]
+			},
+			"496/2": {
+				"episodes": [
+					{
+						"id": 24667,
+						"episode_number": 1,
+						"name": "Tender is the Knight",
+						"air_date": "1983-09-28",
+						"runtime": 24
+					},
+					{
+						"id": 24668,
+						"episode_number": 2,
+						"name": "The Homecoming",
+						"air_date": "1983-10-12",
+						"runtime": 25
+					},
+					{
+						"id": 24669,
+						"episode_number": 3,
+						"name": "The Harder They Fall",
+						"air_date": "1983-10-19",
+						"runtime": 25
+					},
+					{
+						"id": 24670,
+						"episode_number": 4,
+						"name": "This Year's Model",
+						"air_date": "1983-10-26",
+						"runtime": 25
+					},
+					{
+						"id": 24688,
+						"episode_number": 5,
+						"name": "Not An Affair to Remember",
+						"air_date": "1983-11-02",
+						"runtime": 25
+					},
+					{
+						"id": 24671,
+						"episode_number": 6,
+						"name": "Speed Trap",
+						"air_date": "1983-11-09",
+						"runtime": 25
+					},
+					{
+						"id": 24672,
+						"episode_number": 7,
+						"name": "Sweet Lorraine",
+						"air_date": "1983-11-16",
+						"runtime": 24
+					},
+					{
+						"id": 24673,
+						"episode_number": 8,
+						"name": "Batter Up",
+						"air_date": "1983-11-30",
+						"runtime": 25
+					},
+					{
+						"id": 24674,
+						"episode_number": 9,
+						"name": "A Keaton Christmas Carol",
+						"air_date": "1983-12-14",
+						"runtime": 25
+					},
+					{
+						"id": 24675,
+						"episode_number": 10,
+						"name": "To Snatch a Keith",
+						"air_date": "1983-12-21",
+						"runtime": 25
+					},
+					{
+						"id": 24676,
+						"episode_number": 11,
+						"name": "Birthday Boy",
+						"air_date": "1984-01-05",
+						"runtime": 25
+					},
+					{
+						"id": 24677,
+						"episode_number": 12,
+						"name": "Go Tigers",
+						"air_date": "1984-01-12",
+						"runtime": 25
+					},
+					{
+						"id": 24678,
+						"episode_number": 13,
+						"name": "\"M\" is for the Many Things",
+						"air_date": "1984-01-19",
+						"runtime": 25
+					},
+					{
+						"id": 24679,
+						"episode_number": 14,
+						"name": "Say Uncle",
+						"air_date": "1984-01-26",
+						"runtime": 25
+					},
+					{
+						"id": 24680,
+						"episode_number": 15,
+						"name": "Ladies' Man",
+						"air_date": "1984-02-02",
+						"runtime": 25
+					},
+					{
+						"id": 24681,
+						"episode_number": 16,
+						"name": "Ready or Not",
+						"air_date": "1984-02-09",
+						"runtime": 25
+					},
+					{
+						"id": 24682,
+						"episode_number": 17,
+						"name": "Double Date",
+						"air_date": "1984-02-16",
+						"runtime": 25
+					},
+					{
+						"id": 24683,
+						"episode_number": 18,
+						"name": "Lady Sings the Blues",
+						"air_date": "1984-02-23",
+						"runtime": 24
+					},
+					{
+						"id": 24684,
+						"episode_number": 19,
+						"name": "Baby Boy Doe",
+						"air_date": "1984-03-08",
+						"runtime": 25
+					},
+					{
+						"id": 24685,
+						"episode_number": 20,
+						"name": "The Graduate",
+						"air_date": "1984-03-15",
+						"runtime": 25
+					},
+					{
+						"id": 24686,
+						"episode_number": 21,
+						"name": "Diary of a Young Girl",
+						"air_date": "1984-05-03",
+						"runtime": 24
+					},
+					{
+						"id": 24687,
+						"episode_number": 22,
+						"name": "Working At It",
+						"air_date": "1984-05-10",
+						"runtime": 24
+					}
+				]
+			},
+			"496/3": {
+				"episodes": [
+					{
+						"id": 24643,
+						"episode_number": 1,
+						"name": "The Gambler",
+						"air_date": "1984-09-20",
+						"runtime": 25
+					},
+					{
+						"id": 24644,
+						"episode_number": 2,
+						"name": "Here We Go Again",
+						"air_date": "1984-09-27",
+						"runtime": 24
+					},
+					{
+						"id": 24645,
+						"episode_number": 3,
+						"name": "Little Man on Campus",
+						"air_date": "1984-10-04",
+						"runtime": 25
+					},
+					{
+						"id": 24646,
+						"episode_number": 4,
+						"name": "Love Thy Neighbor",
+						"air_date": "1984-10-11",
+						"runtime": 25
+					},
+					{
+						"id": 24647,
+						"episode_number": 5,
+						"name": "Keaton and Son",
+						"air_date": "1984-10-18",
+						"runtime": 24
+					},
+					{
+						"id": 24648,
+						"episode_number": 6,
+						"name": "Fabric Smarts",
+						"air_date": "1984-10-25",
+						"runtime": 25
+					},
+					{
+						"id": 24649,
+						"episode_number": 7,
+						"name": "Hotline Fever",
+						"air_date": "1984-11-01",
+						"runtime": 24
+					},
+					{
+						"id": 24650,
+						"episode_number": 8,
+						"name": "4 Rms Ocn Vu",
+						"air_date": "1984-11-08",
+						"runtime": 25
+					},
+					{
+						"id": 24651,
+						"episode_number": 9,
+						"name": "Best Man",
+						"air_date": "1984-11-15",
+						"runtime": 25
+					},
+					{
+						"id": 24652,
+						"episode_number": 10,
+						"name": "Lost Weekend",
+						"air_date": "1984-11-22",
+						"runtime": 25
+					},
+					{
+						"id": 24653,
+						"episode_number": 11,
+						"name": "Don't Kiss Me, I'm Only the Messenger",
+						"air_date": "1984-11-29",
+						"runtime": 24
+					},
+					{
+						"id": 24654,
+						"episode_number": 12,
+						"name": "Help Wanted",
+						"air_date": "1984-12-06",
+						"runtime": 25
+					},
+					{
+						"id": 24655,
+						"episode_number": 13,
+						"name": "Karen II, Alex 0",
+						"air_date": "1984-12-13",
+						"runtime": 25
+					},
+					{
+						"id": 24656,
+						"episode_number": 14,
+						"name": "Oh Donna",
+						"air_date": "1985-01-03",
+						"runtime": 25
+					},
+					{
+						"id": 24657,
+						"episode_number": 15,
+						"name": "Auntie Up",
+						"air_date": "1985-01-10",
+						"runtime": 25
+					},
+					{
+						"id": 24658,
+						"episode_number": 16,
+						"name": "Philadelphia Story",
+						"air_date": "1985-01-17",
+						"runtime": 25
+					},
+					{
+						"id": 24659,
+						"episode_number": 17,
+						"name": "Birth of a Keaton (1)",
+						"air_date": "1985-01-24",
+						"runtime": 25
+					},
+					{
+						"id": 24660,
+						"episode_number": 18,
+						"name": "Birth of a Keaton (2)",
+						"air_date": "1985-01-31",
+						"runtime": 24
+					},
+					{
+						"id": 24661,
+						"episode_number": 19,
+						"name": "Cry Baby",
+						"air_date": "1985-02-07",
+						"runtime": 25
+					},
+					{
+						"id": 24662,
+						"episode_number": 20,
+						"name": "Don't Know Much About History...",
+						"air_date": "1985-02-14",
+						"runtime": 25
+					},
+					{
+						"id": 24663,
+						"episode_number": 21,
+						"name": "Bringing Up Baby",
+						"air_date": "1985-02-21",
+						"runtime": 25
+					},
+					{
+						"id": 24664,
+						"episode_number": 22,
+						"name": "Cold Storage",
+						"air_date": "1985-03-07",
+						"runtime": 25
+					},
+					{
+						"id": 24665,
+						"episode_number": 23,
+						"name": "Remembrances of Things Past",
+						"air_date": "1985-03-28",
+						"runtime": 45
+					}
+				]
+			},
+			"496/4": {
+				"episodes": [
+					{
+						"id": 24689,
+						"episode_number": 1,
+						"name": "The Real Thing  (1)",
+						"air_date": "1985-09-26",
+						"runtime": 24
+					},
+					{
+						"id": 24690,
+						"episode_number": 2,
+						"name": "The Real Thing  (2)",
+						"air_date": "1985-10-03",
+						"runtime": 24
+					},
+					{
+						"id": 24691,
+						"episode_number": 3,
+						"name": "Mr. Wrong",
+						"air_date": "1985-10-17",
+						"runtime": 25
+					},
+					{
+						"id": 24692,
+						"episode_number": 4,
+						"name": "Designated Hitter",
+						"air_date": "1985-10-24",
+						"runtime": 24
+					},
+					{
+						"id": 24693,
+						"episode_number": 5,
+						"name": "Don't Go Changin'",
+						"air_date": "1985-10-31",
+						"runtime": 25
+					},
+					{
+						"id": 24694,
+						"episode_number": 6,
+						"name": "The Old College Try",
+						"air_date": "1985-11-07",
+						"runtime": 24
+					},
+					{
+						"id": 24695,
+						"episode_number": 7,
+						"name": "My Tutor",
+						"air_date": "1985-11-14",
+						"runtime": 24
+					},
+					{
+						"id": 24696,
+						"episode_number": 8,
+						"name": "Mr. Right",
+						"air_date": "1985-11-21",
+						"runtime": 24
+					},
+					{
+						"id": 24697,
+						"episode_number": 9,
+						"name": "Just One Look",
+						"air_date": "1985-12-05",
+						"runtime": 24
+					},
+					{
+						"id": 24698,
+						"episode_number": 10,
+						"name": "How Do You Sleep?",
+						"air_date": "1985-12-12",
+						"runtime": 24
+					},
+					{
+						"id": 24699,
+						"episode_number": 11,
+						"name": "You've Got a Friend",
+						"air_date": "1985-12-19",
+						"runtime": 24
+					},
+					{
+						"id": 24700,
+						"episode_number": 12,
+						"name": "Nothing But a Man",
+						"air_date": "1986-01-02",
+						"runtime": 24
+					},
+					{
+						"id": 24701,
+						"episode_number": 13,
+						"name": "The Disciple",
+						"air_date": "1986-01-09",
+						"runtime": 25
+					},
+					{
+						"id": 24702,
+						"episode_number": 14,
+						"name": "Where's Poppa?",
+						"air_date": "1986-01-16",
+						"runtime": 25
+					},
+					{
+						"id": 24703,
+						"episode_number": 15,
+						"name": "Fool for Love",
+						"air_date": "1986-01-23",
+						"runtime": 25
+					},
+					{
+						"id": 24704,
+						"episode_number": 16,
+						"name": "Checkmate",
+						"air_date": "1986-01-30",
+						"runtime": 25
+					},
+					{
+						"id": 24705,
+						"episode_number": 17,
+						"name": "Engine Trouble",
+						"air_date": "1986-02-06",
+						"runtime": 25
+					},
+					{
+						"id": 24706,
+						"episode_number": 18,
+						"name": "A Word to the Wise",
+						"air_date": "1986-02-13",
+						"runtime": 49
+					},
+					{
+						"id": 24708,
+						"episode_number": 19,
+						"name": "Art Lover",
+						"air_date": "1986-02-20",
+						"runtime": 25
+					},
+					{
+						"id": 24709,
+						"episode_number": 20,
+						"name": "Teacher's Pet",
+						"air_date": "1986-03-03",
+						"runtime": 24
+					},
+					{
+						"id": 24710,
+						"episode_number": 21,
+						"name": "My Buddy",
+						"air_date": "1986-03-06",
+						"runtime": 25
+					},
+					{
+						"id": 24711,
+						"episode_number": 22,
+						"name": "Once in Love with Elyse (a.k.a. Loan Arranger)",
+						"air_date": "1986-05-01",
+						"runtime": 25
+					},
+					{
+						"id": 24712,
+						"episode_number": 23,
+						"name": "Paper Chase (a.k.a. Mallory's Graduation)",
+						"air_date": "1986-05-08",
+						"runtime": 24
+					}
+				]
+			},
+			"496/5": {
+				"episodes": [
+					{
+						"id": 24585,
+						"episode_number": 1,
+						"name": "Be True to Your Preschool",
+						"air_date": "1986-09-25",
+						"runtime": 25
+					},
+					{
+						"id": 24586,
+						"episode_number": 2,
+						"name": "Starting Over",
+						"air_date": "1986-10-02",
+						"runtime": 25
+					},
+					{
+						"id": 24587,
+						"episode_number": 3,
+						"name": "The Freshman and the Senior",
+						"air_date": "1986-10-09",
+						"runtime": 25
+					},
+					{
+						"id": 24588,
+						"episode_number": 4,
+						"name": "My Back Pages",
+						"air_date": "1986-10-16",
+						"runtime": 25
+					},
+					{
+						"id": 24589,
+						"episode_number": 5,
+						"name": "Beauty and the Bank",
+						"air_date": "1986-10-30",
+						"runtime": 24
+					},
+					{
+						"id": 24590,
+						"episode_number": 6,
+						"name": "Mrs. Wrong  (1)",
+						"air_date": "1986-11-06",
+						"runtime": 24
+					},
+					{
+						"id": 24591,
+						"episode_number": 7,
+						"name": "Mrs. Wrong  (2)",
+						"air_date": "1986-11-13",
+						"runtime": 24
+					},
+					{
+						"id": 24592,
+						"episode_number": 8,
+						"name": "The Big Fix",
+						"air_date": "1986-11-17",
+						"runtime": 24
+					},
+					{
+						"id": 24593,
+						"episode_number": 9,
+						"name": "My Brother's Keeper",
+						"air_date": "1986-11-20",
+						"runtime": 25
+					},
+					{
+						"id": 24594,
+						"episode_number": 10,
+						"name": "High School Confidential",
+						"air_date": "1986-12-04",
+						"runtime": 25
+					},
+					{
+						"id": 24595,
+						"episode_number": 11,
+						"name": "Paper Lion",
+						"air_date": "1986-12-11",
+						"runtime": 24
+					},
+					{
+						"id": 24596,
+						"episode_number": 12,
+						"name": "My Mother, My Friend",
+						"air_date": "1986-12-18",
+						"runtime": 25
+					},
+					{
+						"id": 24597,
+						"episode_number": 13,
+						"name": "O'Brother  (1)",
+						"air_date": "1987-01-08",
+						"runtime": 25
+					},
+					{
+						"id": 24598,
+						"episode_number": 14,
+						"name": "O'Brother  (2)",
+						"air_date": "1987-01-15",
+						"runtime": 25
+					},
+					{
+						"id": 24599,
+						"episode_number": 15,
+						"name": "Higher Love",
+						"air_date": "1987-01-22",
+						"runtime": 25
+					},
+					{
+						"id": 24600,
+						"episode_number": 16,
+						"name": "Architect's Apprentice",
+						"air_date": "1987-01-29",
+						"runtime": 24
+					},
+					{
+						"id": 24601,
+						"episode_number": 17,
+						"name": "A Tale of Two Cities  (1)",
+						"air_date": "1987-02-05",
+						"runtime": 24
+					},
+					{
+						"id": 24602,
+						"episode_number": 18,
+						"name": "A Tale of Two Cities  (2)",
+						"air_date": "1987-02-12",
+						"runtime": 26
+					},
+					{
+						"id": 24603,
+						"episode_number": 19,
+						"name": "Battle of the Sexes",
+						"air_date": "1987-02-19",
+						"runtime": 48
+					},
+					{
+						"id": 24605,
+						"episode_number": 20,
+						"name": "Band on the Run",
+						"air_date": "1987-02-26",
+						"runtime": 25
+					},
+					{
+						"id": 24606,
+						"episode_number": 21,
+						"name": "Keaton vs. Keaton",
+						"air_date": "1987-03-05",
+						"runtime": 25
+					},
+					{
+						"id": 24607,
+						"episode_number": 22,
+						"name": "A, My Name is Alex",
+						"air_date": "1987-03-12",
+						"runtime": 49
+					},
+					{
+						"id": 24609,
+						"episode_number": 23,
+						"name": "\"D\" is for Date",
+						"air_date": "1987-03-20",
+						"runtime": 24
+					},
+					{
+						"id": 24610,
+						"episode_number": 24,
+						"name": "Love Me Do",
+						"air_date": "1987-04-30",
+						"runtime": 25
+					},
+					{
+						"id": 24611,
+						"episode_number": 25,
+						"name": "The Visit",
+						"air_date": "1987-05-07",
+						"runtime": 24
+					},
+					{
+						"id": 24612,
+						"episode_number": 26,
+						"name": "Matchmaker",
+						"air_date": "1987-07-23",
+						"runtime": 24
+					},
+					{
+						"id": 24613,
+						"episode_number": 27,
+						"name": "It's My Party  (1)",
+						"air_date": "1987-08-06",
+						"runtime": 23
+					},
+					{
+						"id": 24614,
+						"episode_number": 28,
+						"name": "It's My Party  (2)",
+						"air_date": "1987-08-13",
+						"runtime": 24
+					}
+				]
+			},
+			"496/6": {
+				"episodes": [
+					{
+						"id": 24615,
+						"episode_number": 1,
+						"name": "The Last of the Red Hot Psychologists",
+						"air_date": "1987-09-13",
+						"runtime": 49
+					},
+					{
+						"id": 24617,
+						"episode_number": 2,
+						"name": "Dear Mallory",
+						"air_date": "1987-09-20",
+						"runtime": 25
+					},
+					{
+						"id": 24618,
+						"episode_number": 3,
+						"name": "The Other Woman",
+						"air_date": "1987-09-27",
+						"runtime": 25
+					},
+					{
+						"id": 24619,
+						"episode_number": 4,
+						"name": "Dream Date",
+						"air_date": "1987-10-04",
+						"runtime": 25
+					},
+					{
+						"id": 24620,
+						"episode_number": 5,
+						"name": "Super Mom",
+						"air_date": "1987-10-18",
+						"runtime": 25
+					},
+					{
+						"id": 24621,
+						"episode_number": 6,
+						"name": "Walking On Air",
+						"air_date": "1987-10-25",
+						"runtime": 25
+					},
+					{
+						"id": 24622,
+						"episode_number": 7,
+						"name": "Invasion of the Psychologist Snatchers",
+						"air_date": "1987-11-01",
+						"runtime": 25
+					},
+					{
+						"id": 24623,
+						"episode_number": 8,
+						"name": "The Way We Were",
+						"air_date": "1987-11-08",
+						"runtime": 25
+					},
+					{
+						"id": 24624,
+						"episode_number": 9,
+						"name": "Mister Sister",
+						"air_date": "1987-11-15",
+						"runtime": 25
+					},
+					{
+						"id": 24625,
+						"episode_number": 10,
+						"name": "Citizen Keaton",
+						"air_date": "1987-11-22",
+						"runtime": 25
+					},
+					{
+						"id": 24626,
+						"episode_number": 11,
+						"name": "Father Time  (1)",
+						"air_date": "1987-11-29",
+						"runtime": 25
+					},
+					{
+						"id": 24627,
+						"episode_number": 12,
+						"name": "Father Time  (2)",
+						"air_date": "1987-12-06",
+						"runtime": 25
+					},
+					{
+						"id": 24628,
+						"episode_number": 13,
+						"name": "The American Family",
+						"air_date": "1987-12-13",
+						"runtime": 49
+					},
+					{
+						"id": 24630,
+						"episode_number": 14,
+						"name": "Anniversary Waltz",
+						"air_date": "1987-12-16",
+						"runtime": 24
+					},
+					{
+						"id": 24631,
+						"episode_number": 15,
+						"name": "Miracle in Columbus",
+						"air_date": "1987-12-20",
+						"runtime": 25
+					},
+					{
+						"id": 24632,
+						"episode_number": 16,
+						"name": "The Play's the Thing",
+						"air_date": "1988-01-10",
+						"runtime": 25
+					},
+					{
+						"id": 24633,
+						"episode_number": 17,
+						"name": "The Spirit of Columbus",
+						"air_date": "1988-01-17",
+						"runtime": 25
+					},
+					{
+						"id": 24634,
+						"episode_number": 18,
+						"name": "The Blues Brother",
+						"air_date": "1988-01-24",
+						"runtime": 25
+					},
+					{
+						"id": 24635,
+						"episode_number": 19,
+						"name": "Read It and Weep  (1)",
+						"air_date": "1988-02-07",
+						"runtime": 24
+					},
+					{
+						"id": 24636,
+						"episode_number": 20,
+						"name": "Read It and Weep  (2)",
+						"air_date": "1988-02-14",
+						"runtime": 25
+					},
+					{
+						"id": 24637,
+						"episode_number": 21,
+						"name": "Quittin' Time",
+						"air_date": "1988-02-21",
+						"runtime": 25
+					},
+					{
+						"id": 24638,
+						"episode_number": 22,
+						"name": "Spring Reminds Me (a.k.a. Rosalie's Legacy)",
+						"air_date": "1988-02-28",
+						"runtime": 25
+					},
+					{
+						"id": 24639,
+						"episode_number": 23,
+						"name": "The Boys Next Door",
+						"air_date": "1988-03-06",
+						"runtime": 25
+					},
+					{
+						"id": 24640,
+						"episode_number": 24,
+						"name": "Sign of the Times",
+						"air_date": "1988-03-13",
+						"runtime": 25
+					},
+					{
+						"id": 24641,
+						"episode_number": 25,
+						"name": "Return of the Native",
+						"air_date": "1988-03-20",
+						"runtime": 25
+					},
+					{
+						"id": 24642,
+						"episode_number": 26,
+						"name": "Father, Can You Spare a Dime?",
+						"air_date": "1988-05-01",
+						"runtime": 25
+					}
+				]
+			},
+			"496/7": {
+				"episodes": [
+					{
+						"id": 24560,
+						"episode_number": 1,
+						"name": "It Happened One Night",
+						"air_date": "1988-10-30",
+						"runtime": 24
+					},
+					{
+						"id": 24561,
+						"episode_number": 2,
+						"name": "Designing Woman",
+						"air_date": "1988-11-06",
+						"runtime": 25
+					},
+					{
+						"id": 24562,
+						"episode_number": 3,
+						"name": "Truckers",
+						"air_date": "1988-11-13",
+						"runtime": 25
+					},
+					{
+						"id": 953832,
+						"episode_number": 4,
+						"name": "Beyond Therapy",
+						"air_date": "1988-11-27",
+						"runtime": 25
+					},
+					{
+						"id": 24563,
+						"episode_number": 5,
+						"name": "Heartstrings  (1)",
+						"air_date": "1988-12-04",
+						"runtime": 25
+					},
+					{
+						"id": 24564,
+						"episode_number": 6,
+						"name": "Heartstrings  (2)",
+						"air_date": "1988-12-11",
+						"runtime": 25
+					},
+					{
+						"id": 24565,
+						"episode_number": 7,
+						"name": "Heartstrings  (3)",
+						"air_date": "1988-12-18",
+						"runtime": 24
+					},
+					{
+						"id": 24566,
+						"episode_number": 8,
+						"name": "Basic Training",
+						"air_date": "1989-01-01",
+						"runtime": 25
+					},
+					{
+						"id": 24567,
+						"episode_number": 9,
+						"name": "Deja Vu",
+						"air_date": "1989-01-08",
+						"runtime": 25
+					},
+					{
+						"id": 24568,
+						"episode_number": 10,
+						"name": "Nick's Best Friend",
+						"air_date": "1989-01-15",
+						"runtime": 25
+					},
+					{
+						"id": 24569,
+						"episode_number": 11,
+						"name": "Get Me to the Living Room on Time",
+						"air_date": "1989-01-29",
+						"runtime": 25
+					},
+					{
+						"id": 24570,
+						"episode_number": 12,
+						"name": "The Job Not Taken",
+						"air_date": "1989-02-05",
+						"runtime": 25
+					},
+					{
+						"id": 24571,
+						"episode_number": 13,
+						"name": "The Wrecker's Ball",
+						"air_date": "1989-02-12",
+						"runtime": 25
+					},
+					{
+						"id": 24572,
+						"episode_number": 14,
+						"name": "My Best Friend's Girl",
+						"air_date": "1989-02-19",
+						"runtime": 25
+					},
+					{
+						"id": 24573,
+						"episode_number": 15,
+						"name": "'Til Her Daddy Takes the T-Bird Away",
+						"air_date": "1989-02-26",
+						"runtime": 25
+					},
+					{
+						"id": 24574,
+						"episode_number": 16,
+						"name": "Simon Says",
+						"air_date": "1989-03-05",
+						"runtime": 24
+					},
+					{
+						"id": 24575,
+						"episode_number": 17,
+						"name": "All in the Neighborhood  (1)",
+						"air_date": "1989-03-12",
+						"runtime": 25
+					},
+					{
+						"id": 24576,
+						"episode_number": 18,
+						"name": "All in the Neighborhood  (2)",
+						"air_date": "1989-03-19",
+						"runtime": 25
+					},
+					{
+						"id": 24577,
+						"episode_number": 19,
+						"name": "They Can't Take That Away From Me  (1)",
+						"air_date": "1989-04-02",
+						"runtime": 25
+					},
+					{
+						"id": 24578,
+						"episode_number": 20,
+						"name": "They Can't Take That Away From Me  (2)",
+						"air_date": "1989-04-09",
+						"runtime": 25
+					},
+					{
+						"id": 24579,
+						"episode_number": 21,
+						"name": "Rain Forests Keep Falling on My Head",
+						"air_date": "1989-04-16",
+						"runtime": 25
+					},
+					{
+						"id": 24580,
+						"episode_number": 22,
+						"name": "Wrap Around the Clock",
+						"air_date": "1989-04-23",
+						"runtime": 49
+					},
+					{
+						"id": 24582,
+						"episode_number": 23,
+						"name": "Mr. Keaton Takes a Vacation",
+						"air_date": "1989-05-07",
+						"runtime": 25
+					},
+					{
+						"id": 24583,
+						"episode_number": 24,
+						"name": "Alex Doesn't Live Here Anymore",
+						"air_date": "1989-05-14",
+						"runtime": 62
+					}
+				]
+			}
+		},
+		"episodeShow": {},
+		"seasonEpisodes": {}
+	},
+	"request": {
+		"name": "Family Ties (Complete TV series from DVD in MP4 format)",
+		"hash": null,
+		"imdbId": "tt0083413",
+		"files": [
+			{
+				"path": "Family Ties S01E01 (Pilot).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E02 (Not With My Sister You Don't).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E03 (I Know Jennifer's Boyfriend).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E04 (Summer of '82).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E05 (I Never Killed for My Father).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E06 (Give Your Uncle Arthur a Kiss).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E07 (Big Brother is Watching).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E08 (No Nukes is Good Nukes).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E09 (Death of a Grocer).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E10 (Have Gun Will Unravel).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E11 (A Christmas Story).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E12 (Oops).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E13 (Sherry Baby).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E14 (The Fugitive - Pt1).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E15 (The Fugitive - Pt2).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E16 (Margin of Error).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E17 (French Lessons).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E18 (I Gotta Be Ming).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E19 (Suzanne Takes You Down).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E20 (The Fifth Wheel).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E21 (Stage Fright).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S01E22 (Elyse D'arc).mp4",
+				"folder": "Season 1"
+			},
+			{
+				"path": "Family Ties S02E01 (Tender is the Knight).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E02 (Homecoming).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E03 (The Harder They Fall).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E04 (This Year's Model).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E05 (Not an Affair to Remember).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E06 (Speed Trap).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E07 (Sweet Lorraine).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E08 (Batter Up).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E09 (A Keaton Christmas Carol).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E10 (To Snatch a Keith).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E11 (Birthday Boy).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E12 (Go Tigers).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E13 (M is for the Many Things.mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E14 (Say Uncle).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E15 (Ladies' Man).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E16 (Ready or Not).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E17 (Double Date).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E18 (Lady Sings the Blues).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E19 (Baby Boy Doe).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E20 (The Graduate).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E21 (Diary of a Young Girl).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S02E21 (Working At It).mp4",
+				"folder": "Season 2"
+			},
+			{
+				"path": "Family Ties S03E01 (The Gambler).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E02 (Here We Go Again).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E03 (Little Man On Campus).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E04 (Love Thy Neighbor).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E05 (Keaton 'n Son).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E06 (Fabric Smarts).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E07 (Hot Line Fever).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E08 (4 Rms Ocn Vu).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E09 (Best Man).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E10 (Lost Weekend).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E11 (Don't Kiss Me, I'm Only the Messenger).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E12 (Help Wanted).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E13 (Karen II - Alex 0).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E14 (Oh Donna).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E15 (Auntie Up).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E16 (Philadelphia Story).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E17 (Birth of a Keaton - Pt1).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E18 (Birth of a Keaton - Pt2).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E19 (Cry Baby).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E20 (Don't Know Much About History).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E21 (Bringing Up Baby).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E22 (Cold Storage).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E23 (Remembrance of Things Past - Pt1).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S03E24 (Remembrance of Things Past - Pt2).mp4",
+				"folder": "Season 3"
+			},
+			{
+				"path": "Family Ties S04E00 (Family Ties Vacation) movie.mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E01 (The Real Thing - Pt1).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E02 (The Real Thing - Pt2).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E03 (Mr. Wrong).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E04 (Designated Hitter).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E05 (Don't Go Changin').mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E06 (The Old College Try).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E07 (My Tutor).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E08 (Mr. Right).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E09 (Just One Look).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E10 (How Do You Sleep).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E11 (You've Got a Friend).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E12 (Nothing But a Man).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E13 (The Disciple).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E14 (Where's Poppa).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E15 (Fool For Love).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E16 (Checkmate).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E17 (Engine Trouble).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E18 (A Word to the Wise - Pt1).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E19 (A Word to the Wise - Pt2).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E20 (Art Lover).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E21 (Teacher's Pet).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E22 (My Buddy).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E23 (Once in Love with Elyse).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S04E24 (Paper Chase).mp4",
+				"folder": "Season 4"
+			},
+			{
+				"path": "Family Ties S05E01 (Be True To Your Preschool).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E02 (Starting Over).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E03 (My Back Pages).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E04 (Beauty and the Bank).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E05 (Mrs. Wrong - Pt1).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E06 (Mrs. Wrong - Pt2).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E07 (The Big Fix).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E08 (My Brother's Keeper).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E09 (High School Confidential).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E10 (Paper Lion).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E11 (My Mother, My Friend).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E12 (Oh, Brother - Pt1).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E13 (Oh, Brother - Pt2).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E14 (Higher Love).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E15 (Architect Apprentice).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E16 (A Tale of Two Cities - Pt1).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E17 (A Tale of Two Cities - Pt2).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E18 (A Battle of the Sexes - Pt1).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E19 (A Battle of the Sexes - Pt2).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E20 (Band on the Run).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E21 (Keaton vs Keaton).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E22 (A, My Name is Alex - Pt1).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E23 (A, My Name is Alex - Pt2).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E24 (D is for Date).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E25 (The Freshman and the Senior).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E26 (Love Me Do).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E27 (The Visit).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E28 (Matchmaker).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E29 (It's My Party - Pt1).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S05E30 (It's My Party - Pt2).mp4",
+				"folder": "Season 5"
+			},
+			{
+				"path": "Family Ties S06E01, E02 (Last of the Red Hot Psychologists Pt1, Pt2).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E03 (Dear Mallory).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E04 (The Other Woman).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E05 (Dream Date).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E06 (Super Mom).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E07 (Walking On Air).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E08 (Invasion of the Psychologist Snatcher).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E09 (The Way We Were).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E10 (Mister Sister).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E11 (Citizen Keaton).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E12 (Father Time - Pt1).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E13 (Father Time - Pt2).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E14, E15 (The American Family Pt1, Pt2).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E16 (Anniversary Waltz).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E17 (Miracle in Columbus).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E18 (The Play's the Thing).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E19 (The Spirit of Columbus).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E20 (The Blues, Brother).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E21 (Read It and Weep - Pt1).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E22 (Read It and Weep - Pt2).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E23 (Quittin' Time).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E24 (Spring Reminds Me).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E25 (The Boys Next Door).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E26 (A Sign of the Times).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E27 (Return of the Native).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S06E28 (Father, Can You Spare a Dime).mp4",
+				"folder": "Season 6"
+			},
+			{
+				"path": "Family Ties S07E01 (It Happened One Night).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E02 (Designing Women).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E03 (Truckers).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E04 (Beyond Therapy).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E05 (Heartstrings - Pt1).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E06 (Heartstrings - Pt2).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E07 (Heartstrings - Pt3).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E08 (Basic Training).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E09 (Deja Vu).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E10 (Nick's Best Friend).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E11 (Get Me to the Living Room on Time).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E12 (The Job Not Taken).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E13 (The Wrecker's Ball).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E14 (My Best Friend's Girl).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E15 ('Till Her Daddy Took Her T-bird Away).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E16 (Simon Says).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E17 (All in the Neighborhood - Pt1).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E18 (All in the Neighborhood - Pt2).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E19 (They Can't Take That Away From Me - Pt1).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E20 (They Can't Take That Away From Me - Pt2).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E21 (Rain Forests Keep Fallin' On My Head).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E22, E23 (Wrap Around the Clock - Pt1, Pt2).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E24 (Mr. Keaton Take a Vacation).mp4",
+				"folder": "Season 7"
+			},
+			{
+				"path": "Family Ties S07E25, E26 (Alex Doesn't Live Here Anymore - Pt1, Pt2).mp4",
+				"folder": "Season 7"
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "production's PlacementMiss (a sponsor's zurg), 2026-12-04: the release's 173 videos as DMM lists them for its hash, with `parts` and `shows`"
+}

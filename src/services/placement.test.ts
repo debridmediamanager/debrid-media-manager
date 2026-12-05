@@ -47,6 +47,7 @@ import otherShows from '@/test/fixtures/placement/other-show-files.json';
 import partFigures from '@/test/fixtures/placement/part-figures.json';
 import partSpokenWrittenOut from '@/test/fixtures/placement/part-spoken-written-out.json';
 import partTitlesSpoken from '@/test/fixtures/placement/part-titles-spoken.json';
+import partsByNumber from '@/test/fixtures/placement/parts-by-number.json';
 import partsInOwnSeason from '@/test/fixtures/placement/parts-in-own-season.json';
 import qiNumberedSpecials from '@/test/fixtures/placement/qi-numbered-specials.json';
 import releaseTags from '@/test/fixtures/placement/release-tags.json';
@@ -484,6 +485,27 @@ describe("a part written out after a title spelled as spoken (Married... with Ch
 		);
 		const file = releases[0].files.find((f) => f.path.includes(name))!;
 		expect([file.season, file.episode]).toEqual(expected);
+	});
+});
+
+describe("a part whose title TMDB spells otherwise (Family Ties, production's PlacementMiss)", () => {
+	// the pack numbers season 5 one short of TMDB, and `S05E13 (Oh, Brother - Pt2)` went by its number to
+	// S5E13 "O'Brother (1)"; between its titled neighbours it is S5E14 "O'Brother (2)"
+	const placed = async () =>
+		(
+			await place(
+				[partsByNumber.request as PlaceRequest],
+				Infinity,
+				recordedSources(partsByNumber.answers),
+				async () => [null]
+			)
+		).releases[0].files;
+	it.each([
+		['S05E12 (Oh, Brother - Pt1)', [5, 13, null]],
+		['S05E13 (Oh, Brother - Pt2)', [5, 14, null]],
+	])('places %s on its own part', async (name, expected) => {
+		const file = (await placed()).find((f) => f.path.includes(name))!;
+		expect([file.season, file.episode, file.part ?? null]).toEqual(expected);
 	});
 });
 

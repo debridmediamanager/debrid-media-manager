@@ -1067,7 +1067,17 @@ async function placeByRules(
 				if (found) return { ...found, episodeEnd: null };
 			}
 		}
-		const named = await placed([season, episode], 'tmdb');
+		// never onto another part than the one the file's title names: Family Ties' `S05E13 (Oh, Brother -
+		// Pt2)` is not S5E13 "O'Brother (1)"
+		const own =
+			byTitle && / (?:part|pt) (\d{1,2})$/.exec(titleOf(file, numbers)?.whole ?? '')?.[1];
+		const there =
+			own && (await show.episodes(season))?.find((row) => row.episode === episode)?.name;
+		const theirs =
+			there &&
+			(/\((\d{1,2})\)\s*$/.exec(there)?.[1] ??
+				/ part (\d{1,2})$/.exec(words(there).join(' '))?.[1]);
+		const named = theirs && theirs !== own ? null : await placed([season, episode], 'tmdb');
 		if (named) return named;
 		if (season >= 1900) {
 			const year = await ofYear(show, season, file);
