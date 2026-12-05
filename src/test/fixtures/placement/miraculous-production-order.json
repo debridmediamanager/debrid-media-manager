@@ -1,0 +1,4130 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt2580046": null
+		},
+		"find": {
+			"tt2580046": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 65334,
+						"name": "Miraculous: Tales of Ladybug & Cat Noir",
+						"first_air_date": "2015-10-19"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"65334": {
+				"id": 65334,
+				"name": "Miraculous: Tales of Ladybug & Cat Noir",
+				"original_name": "Miraculous, les aventures de Ladybug et Chat Noir",
+				"first_air_date": "2015-10-19",
+				"original_language": "fr",
+				"origin_country": ["FR"],
+				"genres": [
+					{
+						"id": 10759
+					},
+					{
+						"id": 16
+					},
+					{
+						"id": 10762
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "paris, france"
+						},
+						{
+							"name": "magic"
+						},
+						{
+							"name": "friendship"
+						},
+						{
+							"name": "superhero"
+						},
+						{
+							"name": "romance"
+						},
+						{
+							"name": "school"
+						},
+						{
+							"name": "female protagonist"
+						},
+						{
+							"name": "3d animation"
+						},
+						{
+							"name": "magical girl"
+						},
+						{
+							"name": "fantasy"
+						},
+						{
+							"name": "comedy"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt2580046",
+					"tvdb_id": 302218
+				},
+				"networks": [
+					{
+						"id": 290,
+						"name": "TF1"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "ميراكيلوس: الدعسوقة والقط الأسود"
+						},
+						{
+							"title": "Magjikët: Aventurat e Nusepashkës dhe Maçokut të zi"
+						},
+						{
+							"title": "Чудотворно: Приключенията на LadyBug и Cat Noir"
+						},
+						{
+							"title": "Мега-чудесата"
+						},
+						{
+							"title": "Мега-чудесата на Калинката"
+						},
+						{
+							"title": "Miraculous: As Aventuras de LadyBug e Cat Noir"
+						},
+						{
+							"title": "Miraculous: Contos de Ladybug e Cat Noir"
+						},
+						{
+							"title": "Miraculous: Las Aventuras de Ladybug"
+						},
+						{
+							"title": "瓢虫少女"
+						},
+						{
+							"title": "瓢虫雷迪"
+						},
+						{
+							"title": "Miraculous: Geschichten von Ladybug und Cat Noir"
+						},
+						{
+							"title": "Miraculous"
+						},
+						{
+							"title": "Miraculous Ladybug"
+						},
+						{
+							"title": "Prodigiosa: Las aventuras de Ladybug"
+						},
+						{
+							"title": "Los Secretos de Ladybug"
+						},
+						{
+							"title": "Μιράκιουλους: Οι Φανταστικές Ιστορίες της Λέιντι Μπαγκ και του Κατ Νουάρ"
+						},
+						{
+							"title": "Miraculous - Pustolovine Bubamare i Crnog Mačka"
+						},
+						{
+							"title": "Csodálatos: LadyBug és Cat Noir kalandjai"
+						},
+						{
+							"title": "החיפושית המופלאה"
+						},
+						{
+							"title": "ماجراهای دختر کفشدوزکی و گربه سیاه"
+						},
+						{
+							"title": "ماجراجویی در پاریس"
+						},
+						{
+							"title": "Miraculous: Le avventure di LadyBug e Cat Noir"
+						},
+						{
+							"title": "ミラキュラス レディバグ＆シャノワール"
+						},
+						{
+							"title": "미라큘러스: 레이디버그와 블랙캣"
+						},
+						{
+							"title": "미라큘러스 레이디버그와 블랙캣: 산타의 복수"
+						},
+						{
+							"title": "미라큘러스 레이디버그"
+						},
+						{
+							"title": "රතු චූටි"
+						},
+						{
+							"title": "රතු පැංචි"
+						},
+						{
+							"title": "Miraculous: Las aventuras de Ladybug"
+						},
+						{
+							"title": "Miraculous: Las Aventuras de Ladybug y Cat Noir"
+						},
+						{
+							"title": "Miraculous: As Aventuras de Ladybug"
+						},
+						{
+							"title": "Miraculous: Buburuza și Motan Noir"
+						},
+						{
+							"title": "Миракулус: Авантуре Бубамаре и Црног Мачора"
+						},
+						{
+							"title": "มิราคูลัส เลดี้บัค"
+						},
+						{
+							"title": "มหัศจรรย์สาวเลดี้บั๊ก"
+						},
+						{
+							"title": "Gudrat: Ladybug bilen gara pişik"
+						},
+						{
+							"title": "Mucize: Uğur Böceği ile Kara Kedi"
+						},
+						{
+							"title": "Mucize: Uğur Böceği ile Kara Kedi'nin Maceraları"
+						},
+						{
+							"title": "Miraculous: The Adventures of LadyBug and Cat Noir"
+						},
+						{
+							"title": "ZAG HEROEZ MIRACULOUS™ - Tales of Ladybug & Cat Noir"
+						},
+						{
+							"title": "ZAG HEROEZ MIRACULOUS™"
+						},
+						{
+							"title": "A Christmas Special: Miraculous: Tales of Ladybug & Cat Noir"
+						},
+						{
+							"title": "Miraculous: Tales of Ladybug and Cat Noir"
+						},
+						{
+							"title": "Viên Ngọc Thần: Chuyện Về Bọ Rùa và Mèo Mun"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Miraculous: Tales of Ladybug & Cat Noir"
+							}
+						},
+						{
+							"data": {
+								"name": "Леди Баг и Супер-кот"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous: Oι Φανταστικές Ιστορίες της Λέιντι Μπαγκ και του Κατ Νουάρ"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous: Las aventuras de Ladybug"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous - Geschichten von Ladybug und Cat Noir"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous Katicabogár és Fekete Macska kalandjai"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous - As Aventuras de Ladybug"
+							}
+						},
+						{
+							"data": {
+								"name": "Prodigiosa: Les aventures de Ladybug i Gat Noir"
+							}
+						},
+						{
+							"data": {
+								"name": "Мега-чудесата на Калинката и Черния котарак"
+							}
+						},
+						{
+							"data": {
+								"name": "Kouzelná Beruška a Černý kocour"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous: As Aventuras de Ladybug & Cat Noir"
+							}
+						},
+						{
+							"data": {
+								"name": "המופלאה: הרפתקאות ליידי באג"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous Ladybug & Cat Noir på eventyr"
+							}
+						},
+						{
+							"data": {
+								"name": "미라큘러스 레이디버그"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculum: Biedronka i Czarny Kot"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous - Le storie di Ladybug e Chat Noir"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous: Buburuza și Motan Noir"
+							}
+						},
+						{
+							"data": {
+								"name": "Леді Баґ та Супер-Кіт"
+							}
+						},
+						{
+							"data": {
+								"name": "Mucize: Uğur Böceği ile Kara Kedi"
+							}
+						},
+						{
+							"data": {
+								"name": "奇迹少女"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous: Las aventuras de Ladybug"
+							}
+						},
+						{
+							"data": {
+								"name": "Ime: Lepatriinu ja kass Noiri lood"
+							}
+						},
+						{
+							"data": {
+								"name": "瓢蟲少女"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous, Ladybug og Cat Noir på eventyr"
+							}
+						},
+						{
+							"data": {
+								"name": "ミラキュラス レディバグ&シャノワール"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous: Pustolovine Bubamare i Crnog Mačka"
+							}
+						},
+						{
+							"data": {
+								"name": "Kúzelná Lienka a Čierny Kocúr"
+							}
+						},
+						{
+							"data": {
+								"name": "Viên Ngọc Thần: Chuyện Về Bọ Rùa và Mèo Mun"
+							}
+						},
+						{
+							"data": {
+								"name": "มหัศจรรย์สาวเลดี้บั๊ก"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous: Ladybug & Cat Noir på äventyr"
+							}
+						},
+						{
+							"data": {
+								"name": "Миракулус: Авантуре бубамаре и црног мачора"
+							}
+						},
+						{
+							"data": {
+								"name": "ميراكيولوس: الدعسوقة و القط الأسود"
+							}
+						},
+						{
+							"data": {
+								"name": "Stebuklingoji Boružėlė"
+							}
+						},
+						{
+							"data": {
+								"name": "Brīnummārītes un Melnā Kaķa stāsti"
+							}
+						},
+						{
+							"data": {
+								"name": "ماجراهای دختر کفشدوزکی و گربه سیاه"
+							}
+						},
+						{
+							"data": {
+								"name": "Miraculous: Ladybugin ja Cat Noirin seikkailut"
+							}
+						},
+						{
+							"data": {
+								"name": "瓢蟲少女"
+							}
+						},
+						{
+							"data": {
+								"name": "გასაოცარი : ჭიამაიას და კატა ნუარის ზღაპრები"
+							}
+						},
+						{
+							"data": {
+								"name": "රතු චූටි"
+							}
+						},
+						{
+							"data": {
+								"name": "چھوٹا سرخ"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 2,
+						"air_date": "2016-12-11",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 26,
+						"air_date": "2015-10-19",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 25,
+						"air_date": "2017-10-26",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 26,
+						"air_date": "2019-04-14",
+						"name": "Season 3"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 26,
+						"air_date": "2021-04-11",
+						"name": "Season 4"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 26,
+						"air_date": "2022-10-24",
+						"name": "Season 5"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 26,
+						"air_date": "2025-03-23",
+						"name": "Season 6"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 26,
+						"air_date": "2026-11-01",
+						"name": "Season 7"
+					}
+				]
+			}
+		},
+		"season": {
+			"65334/0": {
+				"episodes": [
+					{
+						"id": 4096304,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "A Christmas Special",
+						"air_date": "2016-12-11",
+						"runtime": 22
+					},
+					{
+						"id": 4377875,
+						"season_number": 0,
+						"episode_number": 2,
+						"name": "Action",
+						"air_date": "2023-09-17",
+						"runtime": 22
+					}
+				]
+			},
+			"65334/1": {
+				"episodes": [
+					{
+						"id": 1165334,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Stormy Weather",
+						"air_date": "2015-10-19",
+						"runtime": 22
+					},
+					{
+						"id": 1158954,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "The Bubbler",
+						"air_date": "2015-10-20",
+						"runtime": 22
+					},
+					{
+						"id": 1165341,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "The Pharaoh",
+						"air_date": "2015-10-21",
+						"runtime": 22
+					},
+					{
+						"id": 1165340,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Lady Wifi",
+						"air_date": "2015-10-22",
+						"runtime": 22
+					},
+					{
+						"id": 1165338,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Timebreaker",
+						"air_date": "2015-10-23",
+						"runtime": 22
+					},
+					{
+						"id": 1165339,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "Mr. Pigeon",
+						"air_date": "2015-10-23",
+						"runtime": 22
+					},
+					{
+						"id": 1165343,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "The Evillustrator",
+						"air_date": "2015-10-26",
+						"runtime": 22
+					},
+					{
+						"id": 1165342,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "Rogercop",
+						"air_date": "2015-10-27",
+						"runtime": 22
+					},
+					{
+						"id": 1165337,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Copycat",
+						"air_date": "2015-10-28",
+						"runtime": 22
+					},
+					{
+						"id": 1165344,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "Dark Cupid",
+						"air_date": "2015-10-29",
+						"runtime": 22
+					},
+					{
+						"id": 1165345,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "Horrificator",
+						"air_date": "2015-10-30",
+						"runtime": 22
+					},
+					{
+						"id": 1165346,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "Darkblade",
+						"air_date": "2015-12-06",
+						"runtime": 22
+					},
+					{
+						"id": 1173487,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "The Mime",
+						"air_date": "2015-12-13",
+						"runtime": 22
+					},
+					{
+						"id": 1174925,
+						"season_number": 1,
+						"episode_number": 14,
+						"name": "Kung Food",
+						"air_date": "2016-01-10",
+						"runtime": 22
+					},
+					{
+						"id": 1179393,
+						"season_number": 1,
+						"episode_number": 15,
+						"name": "Gamer",
+						"air_date": "2016-01-17",
+						"runtime": 22
+					},
+					{
+						"id": 1179394,
+						"season_number": 1,
+						"episode_number": 16,
+						"name": "Animan",
+						"air_date": "2016-01-24",
+						"runtime": 22
+					},
+					{
+						"id": 1187029,
+						"season_number": 1,
+						"episode_number": 17,
+						"name": "Antibug",
+						"air_date": "2016-01-31",
+						"runtime": 22
+					},
+					{
+						"id": 1187030,
+						"season_number": 1,
+						"episode_number": 18,
+						"name": "The Puppeteer",
+						"air_date": "2016-02-21",
+						"runtime": 22
+					},
+					{
+						"id": 1187031,
+						"season_number": 1,
+						"episode_number": 19,
+						"name": "Reflekta",
+						"air_date": "2016-02-21",
+						"runtime": 22
+					},
+					{
+						"id": 1187032,
+						"season_number": 1,
+						"episode_number": 20,
+						"name": "Guitar Villain",
+						"air_date": "2016-02-28",
+						"runtime": 22
+					},
+					{
+						"id": 1191845,
+						"season_number": 1,
+						"episode_number": 21,
+						"name": "Pixelator",
+						"air_date": "2016-03-13",
+						"runtime": 22
+					},
+					{
+						"id": 1191846,
+						"season_number": 1,
+						"episode_number": 22,
+						"name": "Princess Fragrance",
+						"air_date": "2016-03-20",
+						"runtime": 22
+					},
+					{
+						"id": 1191847,
+						"season_number": 1,
+						"episode_number": 23,
+						"name": "Simon Says",
+						"air_date": "2016-03-27",
+						"runtime": 22
+					},
+					{
+						"id": 1196096,
+						"season_number": 1,
+						"episode_number": 24,
+						"name": "Volpina",
+						"air_date": "2016-04-03",
+						"runtime": 22
+					},
+					{
+						"id": 1226538,
+						"season_number": 1,
+						"episode_number": 25,
+						"name": "Ladybug & Cat Noir - Origins, Part 1",
+						"air_date": "2016-10-30",
+						"runtime": 22
+					},
+					{
+						"id": 1226539,
+						"season_number": 1,
+						"episode_number": 26,
+						"name": "Stoneheart - Origins, Part 2",
+						"air_date": "2016-10-30",
+						"runtime": 22
+					}
+				]
+			},
+			"65334/2": {
+				"episodes": [
+					{
+						"id": 1391419,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "The Collector",
+						"air_date": "2017-10-26",
+						"runtime": 22
+					},
+					{
+						"id": 1391420,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Despair Bear",
+						"air_date": "2017-10-27",
+						"runtime": 22
+					},
+					{
+						"id": 1412030,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "Prime Queen",
+						"air_date": "2017-10-29",
+						"runtime": 22
+					},
+					{
+						"id": 1412031,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "Befana",
+						"air_date": "2017-10-30",
+						"runtime": 22
+					},
+					{
+						"id": 1412033,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "Riposte",
+						"air_date": "2017-11-01",
+						"runtime": 22
+					},
+					{
+						"id": 1412035,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "Robostus",
+						"air_date": "2017-11-03",
+						"runtime": 22
+					},
+					{
+						"id": 1412036,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "Gigantitan",
+						"air_date": "2017-11-26",
+						"runtime": 22
+					},
+					{
+						"id": 1412039,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "The Dark Owl",
+						"air_date": "2017-12-10",
+						"runtime": 22
+					},
+					{
+						"id": 1412720,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "Glaciator",
+						"air_date": "2018-01-14",
+						"runtime": 22
+					},
+					{
+						"id": 1412722,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "Sapotis",
+						"air_date": "2018-01-21",
+						"runtime": 22
+					},
+					{
+						"id": 1412723,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "Gorizilla",
+						"air_date": "2018-05-13",
+						"runtime": 22
+					},
+					{
+						"id": 1473235,
+						"season_number": 2,
+						"episode_number": 12,
+						"name": "Captain Hardrock",
+						"air_date": "2018-05-20",
+						"runtime": 22
+					},
+					{
+						"id": 1483061,
+						"season_number": 2,
+						"episode_number": 13,
+						"name": "Zombizou",
+						"air_date": "2018-05-27",
+						"runtime": 22
+					},
+					{
+						"id": 1483062,
+						"season_number": 2,
+						"episode_number": 14,
+						"name": "Syren",
+						"air_date": "2018-06-03",
+						"runtime": 22
+					},
+					{
+						"id": 1483064,
+						"season_number": 2,
+						"episode_number": 15,
+						"name": "Frightningale",
+						"air_date": "2018-06-10",
+						"runtime": 22
+					},
+					{
+						"id": 1513303,
+						"season_number": 2,
+						"episode_number": 16,
+						"name": "Troublemaker",
+						"air_date": "2018-06-17",
+						"runtime": 22
+					},
+					{
+						"id": 1636565,
+						"season_number": 2,
+						"episode_number": 17,
+						"name": "Anansi",
+						"air_date": "2018-09-23",
+						"runtime": 22
+					},
+					{
+						"id": 1577184,
+						"season_number": 2,
+						"episode_number": 18,
+						"name": "Sandboy",
+						"air_date": "2018-09-30",
+						"runtime": 22
+					},
+					{
+						"id": 1518812,
+						"season_number": 2,
+						"episode_number": 19,
+						"name": "Reverser",
+						"air_date": "2018-10-07",
+						"runtime": 22
+					},
+					{
+						"id": 1595846,
+						"season_number": 2,
+						"episode_number": 20,
+						"name": "Frozer",
+						"air_date": "2018-10-14",
+						"runtime": 22
+					},
+					{
+						"id": 1513652,
+						"season_number": 2,
+						"episode_number": 21,
+						"name": "Style Queen: The Queen's Battle (1)",
+						"air_date": "2018-10-21",
+						"runtime": 22
+					},
+					{
+						"id": 1604491,
+						"season_number": 2,
+						"episode_number": 22,
+						"name": "Queen Wasp: The Queen's Battle (2)",
+						"air_date": "2018-10-21",
+						"runtime": 22
+					},
+					{
+						"id": 1604492,
+						"season_number": 2,
+						"episode_number": 23,
+						"name": "Malediktator",
+						"air_date": "2018-10-28",
+						"runtime": 22
+					},
+					{
+						"id": 1604493,
+						"season_number": 2,
+						"episode_number": 24,
+						"name": "Catalyst: Heroes' Day (1)",
+						"air_date": "2018-11-18",
+						"runtime": 22
+					},
+					{
+						"id": 1609698,
+						"season_number": 2,
+						"episode_number": 25,
+						"name": "Mayura: Heroes' Day (2)",
+						"air_date": "2018-11-18",
+						"runtime": 22
+					}
+				]
+			},
+			"65334/3": {
+				"episodes": [
+					{
+						"id": 1782063,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "Backwarder",
+						"air_date": "2019-04-14",
+						"runtime": 22
+					},
+					{
+						"id": 1656199,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "Weredad",
+						"air_date": "2019-04-21",
+						"runtime": 22
+					},
+					{
+						"id": 1631732,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "Chameleon",
+						"air_date": "2019-04-28",
+						"runtime": 22
+					},
+					{
+						"id": 1782069,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "Animaestro",
+						"air_date": "2019-05-05",
+						"runtime": 22
+					},
+					{
+						"id": 1782079,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "Bakerix",
+						"air_date": "2019-05-12",
+						"runtime": 22
+					},
+					{
+						"id": 1782077,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "Silencer",
+						"air_date": "2019-05-19",
+						"runtime": 22
+					},
+					{
+						"id": 1782076,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "Oblivio",
+						"air_date": "2019-05-26",
+						"runtime": 22
+					},
+					{
+						"id": 1782067,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "Stormy Weather 2",
+						"air_date": "2019-06-02",
+						"runtime": 22
+					},
+					{
+						"id": 1938151,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "Reflekdoll",
+						"air_date": "2019-10-21",
+						"runtime": 22
+					},
+					{
+						"id": 1782078,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "Oni-Chan",
+						"air_date": "2019-10-21",
+						"runtime": 22
+					},
+					{
+						"id": 1803856,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "Miraculer",
+						"air_date": "2019-10-22",
+						"runtime": 22
+					},
+					{
+						"id": 1935678,
+						"season_number": 3,
+						"episode_number": 12,
+						"name": "The Puppeteer 2",
+						"air_date": "2019-10-23",
+						"runtime": 22
+					},
+					{
+						"id": 1938152,
+						"season_number": 3,
+						"episode_number": 13,
+						"name": "Desperada",
+						"air_date": "2019-10-24",
+						"runtime": 22
+					},
+					{
+						"id": 1938154,
+						"season_number": 3,
+						"episode_number": 14,
+						"name": "Startrain",
+						"air_date": "2019-10-25",
+						"runtime": 22
+					},
+					{
+						"id": 1938156,
+						"season_number": 3,
+						"episode_number": 15,
+						"name": "Kwamibuster",
+						"air_date": "2019-10-27",
+						"runtime": 22
+					},
+					{
+						"id": 1938155,
+						"season_number": 3,
+						"episode_number": 16,
+						"name": "Feast",
+						"air_date": "2019-10-28",
+						"runtime": 22
+					},
+					{
+						"id": 1935679,
+						"season_number": 3,
+						"episode_number": 17,
+						"name": "Ikari Gozen",
+						"air_date": "2019-10-29",
+						"runtime": 22
+					},
+					{
+						"id": 1803857,
+						"season_number": 3,
+						"episode_number": 18,
+						"name": "Timetagger",
+						"air_date": "2019-10-30",
+						"runtime": 22
+					},
+					{
+						"id": 1935677,
+						"season_number": 3,
+						"episode_number": 19,
+						"name": "Party Crasher",
+						"air_date": "2019-10-31",
+						"runtime": 22
+					},
+					{
+						"id": 1935676,
+						"season_number": 3,
+						"episode_number": 20,
+						"name": "Gamer 2.0",
+						"air_date": "2019-11-03",
+						"runtime": 22
+					},
+					{
+						"id": 1938157,
+						"season_number": 3,
+						"episode_number": 21,
+						"name": "Cat Blanc",
+						"air_date": "2019-11-10",
+						"runtime": 22
+					},
+					{
+						"id": 1938158,
+						"season_number": 3,
+						"episode_number": 22,
+						"name": "Félix",
+						"air_date": "2019-11-17",
+						"runtime": 22
+					},
+					{
+						"id": 1938153,
+						"season_number": 3,
+						"episode_number": 23,
+						"name": "Ladybug",
+						"air_date": "2019-11-24",
+						"runtime": 22
+					},
+					{
+						"id": 1701430,
+						"season_number": 3,
+						"episode_number": 24,
+						"name": "Chris Master",
+						"air_date": "2019-12-01",
+						"runtime": 22
+					},
+					{
+						"id": 1938159,
+						"season_number": 3,
+						"episode_number": 25,
+						"name": "Heart Hunter (The Battle of the Miraculous – Part 1)",
+						"air_date": "2019-12-08",
+						"runtime": 22
+					},
+					{
+						"id": 1938160,
+						"season_number": 3,
+						"episode_number": 26,
+						"name": "Miracle Queen (The Battle of the Miraculous – Part 2)",
+						"air_date": "2019-12-08",
+						"runtime": 22
+					}
+				]
+			},
+			"65334/4": {
+				"episodes": [
+					{
+						"id": 2832178,
+						"season_number": 4,
+						"episode_number": 1,
+						"name": "Truth",
+						"air_date": "2021-04-11",
+						"runtime": 22
+					},
+					{
+						"id": 2873350,
+						"season_number": 4,
+						"episode_number": 2,
+						"name": "Lies",
+						"air_date": "2021-04-18",
+						"runtime": 22
+					},
+					{
+						"id": 2885801,
+						"season_number": 4,
+						"episode_number": 3,
+						"name": "Gang of Secrets",
+						"air_date": "2021-04-25",
+						"runtime": 22
+					},
+					{
+						"id": 2967845,
+						"season_number": 4,
+						"episode_number": 4,
+						"name": "Mr. Pigeon 72",
+						"air_date": "2021-05-23",
+						"runtime": 22
+					},
+					{
+						"id": 2834006,
+						"season_number": 4,
+						"episode_number": 5,
+						"name": "Furious Fu",
+						"air_date": "2021-05-30",
+						"runtime": 22
+					},
+					{
+						"id": 2967846,
+						"season_number": 4,
+						"episode_number": 6,
+						"name": "Sole Crusher",
+						"air_date": "2021-06-06",
+						"runtime": 22
+					},
+					{
+						"id": 2967854,
+						"season_number": 4,
+						"episode_number": 7,
+						"name": "Queen Banana",
+						"air_date": "2021-06-13",
+						"runtime": 22
+					},
+					{
+						"id": 2967856,
+						"season_number": 4,
+						"episode_number": 8,
+						"name": "Guiltrip",
+						"air_date": "2021-06-20",
+						"runtime": 22
+					},
+					{
+						"id": 3110573,
+						"season_number": 4,
+						"episode_number": 9,
+						"name": "Crocoduel",
+						"air_date": "2021-08-29",
+						"runtime": 22
+					},
+					{
+						"id": 3110575,
+						"season_number": 4,
+						"episode_number": 10,
+						"name": "Optigami",
+						"air_date": "2021-09-05",
+						"runtime": 22
+					},
+					{
+						"id": 3110576,
+						"season_number": 4,
+						"episode_number": 11,
+						"name": "Sentibubbler",
+						"air_date": "2021-09-12",
+						"runtime": 22
+					},
+					{
+						"id": 3110577,
+						"season_number": 4,
+						"episode_number": 12,
+						"name": "Rocketear",
+						"air_date": "2021-09-19",
+						"runtime": 22
+					},
+					{
+						"id": 3110570,
+						"season_number": 4,
+						"episode_number": 13,
+						"name": "Mega Leech",
+						"air_date": "2021-09-26",
+						"runtime": 22
+					},
+					{
+						"id": 3110623,
+						"season_number": 4,
+						"episode_number": 14,
+						"name": "Wishmaker",
+						"air_date": "2021-10-03",
+						"runtime": 22
+					},
+					{
+						"id": 3201820,
+						"season_number": 4,
+						"episode_number": 15,
+						"name": "Hack-San",
+						"air_date": "2021-10-10",
+						"runtime": 22
+					},
+					{
+						"id": 3201822,
+						"season_number": 4,
+						"episode_number": 16,
+						"name": "Simpleman",
+						"air_date": "2021-10-17",
+						"runtime": 22
+					},
+					{
+						"id": 3267917,
+						"season_number": 4,
+						"episode_number": 17,
+						"name": "Glaciator 2",
+						"air_date": "2021-10-24",
+						"runtime": 22
+					},
+					{
+						"id": 3213315,
+						"season_number": 4,
+						"episode_number": 18,
+						"name": "Dearest Family",
+						"air_date": "2021-10-31",
+						"runtime": 22
+					},
+					{
+						"id": 3267916,
+						"season_number": 4,
+						"episode_number": 19,
+						"name": "Ephemeral",
+						"air_date": "2021-11-07",
+						"runtime": 22
+					},
+					{
+						"id": 3267921,
+						"season_number": 4,
+						"episode_number": 20,
+						"name": "Gabriel Agreste",
+						"air_date": "2021-11-14",
+						"runtime": 22
+					},
+					{
+						"id": 3267918,
+						"season_number": 4,
+						"episode_number": 21,
+						"name": "Psycomedian",
+						"air_date": "2022-02-13",
+						"runtime": 22
+					},
+					{
+						"id": 3246897,
+						"season_number": 4,
+						"episode_number": 22,
+						"name": "Kuro Neko",
+						"air_date": "2022-02-20",
+						"runtime": 22
+					},
+					{
+						"id": 3267919,
+						"season_number": 4,
+						"episode_number": 23,
+						"name": "Penalteam",
+						"air_date": "2022-02-27",
+						"runtime": 22
+					},
+					{
+						"id": 3267920,
+						"season_number": 4,
+						"episode_number": 24,
+						"name": "Qilin",
+						"air_date": "2022-03-06",
+						"runtime": 22
+					},
+					{
+						"id": 3230143,
+						"season_number": 4,
+						"episode_number": 25,
+						"name": "Risk (Shadow Moth's Final Attack - Part 1)",
+						"air_date": "2022-03-13",
+						"runtime": 22
+					},
+					{
+						"id": 3230144,
+						"season_number": 4,
+						"episode_number": 26,
+						"name": "Strikeback (Shadow Moth's Final Attack - Part 2)",
+						"air_date": "2022-03-13",
+						"runtime": 22
+					}
+				]
+			},
+			"65334/5": {
+				"episodes": [
+					{
+						"id": 3609320,
+						"season_number": 5,
+						"episode_number": 1,
+						"name": "Evolution",
+						"air_date": "2022-10-24",
+						"runtime": 22
+					},
+					{
+						"id": 3609321,
+						"season_number": 5,
+						"episode_number": 2,
+						"name": "Multiplication",
+						"air_date": "2022-10-25",
+						"runtime": 26
+					},
+					{
+						"id": 3609322,
+						"season_number": 5,
+						"episode_number": 3,
+						"name": "Destruction",
+						"air_date": "2022-10-26",
+						"runtime": 26
+					},
+					{
+						"id": 3609324,
+						"season_number": 5,
+						"episode_number": 4,
+						"name": "Jubilation",
+						"air_date": "2022-10-27",
+						"runtime": 26
+					},
+					{
+						"id": 3609326,
+						"season_number": 5,
+						"episode_number": 5,
+						"name": "Determination",
+						"air_date": "2022-10-28",
+						"runtime": 26
+					},
+					{
+						"id": 3609327,
+						"season_number": 5,
+						"episode_number": 6,
+						"name": "Passion",
+						"air_date": "2022-10-31",
+						"runtime": 23
+					},
+					{
+						"id": 3609328,
+						"season_number": 5,
+						"episode_number": 7,
+						"name": "Reunion",
+						"air_date": "2022-11-01",
+						"runtime": 22
+					},
+					{
+						"id": 3609325,
+						"season_number": 5,
+						"episode_number": 8,
+						"name": "Illusion",
+						"air_date": "2022-11-02",
+						"runtime": 23
+					},
+					{
+						"id": 3609329,
+						"season_number": 5,
+						"episode_number": 9,
+						"name": "Elation",
+						"air_date": "2022-11-03",
+						"runtime": 23
+					},
+					{
+						"id": 3609330,
+						"season_number": 5,
+						"episode_number": 10,
+						"name": "Transmission (The Kwamis' Choice - Part 1)",
+						"air_date": "2023-04-02",
+						"runtime": 22
+					},
+					{
+						"id": 3609332,
+						"season_number": 5,
+						"episode_number": 11,
+						"name": "Deflagration (The Kwamis' Choice - Part 2)",
+						"air_date": "2023-04-02",
+						"runtime": 23
+					},
+					{
+						"id": 3609333,
+						"season_number": 5,
+						"episode_number": 12,
+						"name": "Perfection",
+						"air_date": "2023-04-09",
+						"runtime": 22
+					},
+					{
+						"id": 3609335,
+						"season_number": 5,
+						"episode_number": 13,
+						"name": "Migration",
+						"air_date": "2023-04-16",
+						"runtime": 22
+					},
+					{
+						"id": 3609336,
+						"season_number": 5,
+						"episode_number": 14,
+						"name": "Derision",
+						"air_date": "2023-04-16",
+						"runtime": 21
+					},
+					{
+						"id": 3609337,
+						"season_number": 5,
+						"episode_number": 15,
+						"name": "Intuition",
+						"air_date": "2023-04-23",
+						"runtime": 22
+					},
+					{
+						"id": 3609338,
+						"season_number": 5,
+						"episode_number": 16,
+						"name": "Protection",
+						"air_date": "2023-04-30",
+						"runtime": 22
+					},
+					{
+						"id": 3609339,
+						"season_number": 5,
+						"episode_number": 17,
+						"name": "Adoration",
+						"air_date": "2023-05-07",
+						"runtime": 22
+					},
+					{
+						"id": 3609340,
+						"season_number": 5,
+						"episode_number": 18,
+						"name": "Emotion",
+						"air_date": "2023-05-14",
+						"runtime": 22
+					},
+					{
+						"id": 3609341,
+						"season_number": 5,
+						"episode_number": 19,
+						"name": "Pretension",
+						"air_date": "2023-10-23",
+						"runtime": 22
+					},
+					{
+						"id": 3609342,
+						"season_number": 5,
+						"episode_number": 20,
+						"name": "Revelation",
+						"air_date": "2023-10-24",
+						"runtime": 22
+					},
+					{
+						"id": 3609344,
+						"season_number": 5,
+						"episode_number": 21,
+						"name": "Confrontation",
+						"air_date": "2023-10-25",
+						"runtime": 22
+					},
+					{
+						"id": 3609346,
+						"season_number": 5,
+						"episode_number": 22,
+						"name": "Collusion",
+						"air_date": "2023-10-26",
+						"runtime": 22
+					},
+					{
+						"id": 3609347,
+						"season_number": 5,
+						"episode_number": 23,
+						"name": "Revolution",
+						"air_date": "2023-10-27",
+						"runtime": 22
+					},
+					{
+						"id": 3609348,
+						"season_number": 5,
+						"episode_number": 24,
+						"name": "Representation",
+						"air_date": "2023-10-31",
+						"runtime": 22
+					},
+					{
+						"id": 3609349,
+						"season_number": 5,
+						"episode_number": 25,
+						"name": "Conformation (The Final Day - Part 1)",
+						"air_date": "2023-11-01",
+						"runtime": 22
+					},
+					{
+						"id": 3609350,
+						"season_number": 5,
+						"episode_number": 26,
+						"name": "Re-creation (The Final Day - Part 2)",
+						"air_date": "2023-11-01",
+						"runtime": 22
+					}
+				]
+			},
+			"65334/6": {
+				"episodes": [
+					{
+						"id": 5759127,
+						"season_number": 6,
+						"episode_number": 1,
+						"name": "The Illustrhater",
+						"air_date": "2025-03-23",
+						"runtime": 23
+					},
+					{
+						"id": 5759128,
+						"season_number": 6,
+						"episode_number": 2,
+						"name": "Sublimation",
+						"air_date": "2025-03-23",
+						"runtime": 22
+					},
+					{
+						"id": 5759130,
+						"season_number": 6,
+						"episode_number": 3,
+						"name": "Werepapas",
+						"air_date": "2025-03-30",
+						"runtime": 22
+					},
+					{
+						"id": 5759129,
+						"season_number": 6,
+						"episode_number": 4,
+						"name": "Daddycop",
+						"air_date": "2025-04-06",
+						"runtime": 22
+					},
+					{
+						"id": 5759136,
+						"season_number": 6,
+						"episode_number": 5,
+						"name": "Revelator",
+						"air_date": "2025-04-13",
+						"runtime": 23
+					},
+					{
+						"id": 5759126,
+						"season_number": 6,
+						"episode_number": 6,
+						"name": "Climatiqueen",
+						"air_date": "2025-04-20",
+						"runtime": 23
+					},
+					{
+						"id": 5759132,
+						"season_number": 6,
+						"episode_number": 7,
+						"name": "El Toro de Piedra",
+						"air_date": "2025-04-27",
+						"runtime": 22
+					},
+					{
+						"id": 5759140,
+						"season_number": 6,
+						"episode_number": 8,
+						"name": "The Ruler",
+						"air_date": "2025-05-04",
+						"runtime": 23
+					},
+					{
+						"id": 5759134,
+						"season_number": 6,
+						"episode_number": 9,
+						"name": "Mister Agreste",
+						"air_date": "2025-09-28",
+						"runtime": 23
+					},
+					{
+						"id": 5759131,
+						"season_number": 6,
+						"episode_number": 10,
+						"name": "Sleeping Syren",
+						"air_date": "2025-10-05",
+						"runtime": 23
+					},
+					{
+						"id": 5759137,
+						"season_number": 6,
+						"episode_number": 11,
+						"name": "Wreckless Driver",
+						"air_date": "2025-10-12",
+						"runtime": 22
+					},
+					{
+						"id": 5759135,
+						"season_number": 6,
+						"episode_number": 12,
+						"name": "The Dark Castle",
+						"air_date": "2025-10-19",
+						"runtime": 22
+					},
+					{
+						"id": 5759138,
+						"season_number": 6,
+						"episode_number": 13,
+						"name": "Yaksi Gozen",
+						"air_date": "2025-10-26",
+						"runtime": 22
+					},
+					{
+						"id": 5759141,
+						"season_number": 6,
+						"episode_number": 14,
+						"name": "Noe",
+						"air_date": "2025-11-02",
+						"runtime": 23
+					},
+					{
+						"id": 5759139,
+						"season_number": 6,
+						"episode_number": 15,
+						"name": "Grendiaper",
+						"air_date": "2025-11-16",
+						"runtime": 23
+					},
+					{
+						"id": 5759133,
+						"season_number": 6,
+						"episode_number": 16,
+						"name": "Vampigami",
+						"air_date": "2025-11-23",
+						"runtime": 22
+					},
+					{
+						"id": 5759142,
+						"season_number": 6,
+						"episode_number": 17,
+						"name": "A Fairy Good Night",
+						"air_date": "2026-03-29",
+						"runtime": 22
+					},
+					{
+						"id": 5759145,
+						"season_number": 6,
+						"episode_number": 18,
+						"name": "Heartfixer",
+						"air_date": "2026-04-05",
+						"runtime": 22
+					},
+					{
+						"id": 5759147,
+						"season_number": 6,
+						"episode_number": 19,
+						"name": "Lady Chaos",
+						"air_date": "2026-04-12",
+						"runtime": 23
+					},
+					{
+						"id": 5759148,
+						"season_number": 6,
+						"episode_number": 20,
+						"name": "Sadnansi",
+						"air_date": "2026-04-19",
+						"runtime": 23
+					},
+					{
+						"id": 5759144,
+						"season_number": 6,
+						"episode_number": 21,
+						"name": "Riginarazione",
+						"air_date": "2026-04-26",
+						"runtime": 22
+					},
+					{
+						"id": 5759146,
+						"season_number": 6,
+						"episode_number": 22,
+						"name": "The Chained Titans",
+						"air_date": "2026-05-03",
+						"runtime": 22
+					},
+					{
+						"id": 5759143,
+						"season_number": 6,
+						"episode_number": 23,
+						"name": "The Dirtifiers",
+						"air_date": "2026-09-27",
+						"runtime": 22
+					},
+					{
+						"id": 5759149,
+						"season_number": 6,
+						"episode_number": 24,
+						"name": "Queen of the Dreadzone",
+						"air_date": "2026-09-27",
+						"runtime": 23
+					},
+					{
+						"id": 5759150,
+						"season_number": 6,
+						"episode_number": 25,
+						"name": "Secret Protocol",
+						"air_date": "2026-10-04",
+						"runtime": 23
+					},
+					{
+						"id": 5759151,
+						"season_number": 6,
+						"episode_number": 26,
+						"name": "Nemesis",
+						"air_date": "2026-10-11",
+						"runtime": 23
+					}
+				]
+			},
+			"65334/7": {
+				"episodes": [
+					{
+						"id": 7946676,
+						"season_number": 7,
+						"episode_number": 1,
+						"name": "Replay Value (The Right Time - Part 1)",
+						"air_date": "2026-11-01",
+						"runtime": 22
+					},
+					{
+						"id": 7946678,
+						"season_number": 7,
+						"episode_number": 2,
+						"name": "Chrysalis (The Right Time - Part 2)",
+						"air_date": "2026-11-01",
+						"runtime": 22
+					},
+					{
+						"id": 7949577,
+						"season_number": 7,
+						"episode_number": 3,
+						"name": "Dislove",
+						"air_date": "2026-11-08",
+						"runtime": 23
+					},
+					{
+						"id": 7949578,
+						"season_number": 7,
+						"episode_number": 4,
+						"name": "Manageman",
+						"air_date": "2026-11-15",
+						"runtime": 23
+					},
+					{
+						"id": 7949579,
+						"season_number": 7,
+						"episode_number": 5,
+						"name": "Marinette Dupain-Cheng",
+						"air_date": "2026-11-22",
+						"runtime": 22
+					},
+					{
+						"id": 7949580,
+						"season_number": 7,
+						"episode_number": 6,
+						"name": "Glaciator Extreme",
+						"air_date": "2026-11-29",
+						"runtime": 22
+					},
+					{
+						"id": 8040481,
+						"season_number": 7,
+						"episode_number": 7,
+						"name": "Camilo",
+						"air_date": "2026-12-05",
+						"runtime": 23
+					},
+					{
+						"id": 8040482,
+						"season_number": 7,
+						"episode_number": 8,
+						"name": "La Piedra del Toro",
+						"air_date": "2026-12-13",
+						"runtime": 22
+					},
+					{
+						"id": 8040484,
+						"season_number": 7,
+						"episode_number": 9,
+						"name": "Shh!",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040485,
+						"season_number": 7,
+						"episode_number": 10,
+						"name": "Episode 10",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040488,
+						"season_number": 7,
+						"episode_number": 11,
+						"name": "Episode 11",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040490,
+						"season_number": 7,
+						"episode_number": 12,
+						"name": "Episode 12",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040492,
+						"season_number": 7,
+						"episode_number": 13,
+						"name": "Episode 13",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040493,
+						"season_number": 7,
+						"episode_number": 14,
+						"name": "Episode 14",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040494,
+						"season_number": 7,
+						"episode_number": 15,
+						"name": "Episode 15",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040495,
+						"season_number": 7,
+						"episode_number": 16,
+						"name": "Episode 16",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040498,
+						"season_number": 7,
+						"episode_number": 17,
+						"name": "Episode 17",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040502,
+						"season_number": 7,
+						"episode_number": 18,
+						"name": "Episode 18",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040505,
+						"season_number": 7,
+						"episode_number": 19,
+						"name": "Episode 19",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040507,
+						"season_number": 7,
+						"episode_number": 20,
+						"name": "Episode 20",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040510,
+						"season_number": 7,
+						"episode_number": 21,
+						"name": "Episode 21",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040516,
+						"season_number": 7,
+						"episode_number": 22,
+						"name": "Episode 22",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040520,
+						"season_number": 7,
+						"episode_number": 23,
+						"name": "Episode 23",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040523,
+						"season_number": 7,
+						"episode_number": 24,
+						"name": "Episode 24",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040526,
+						"season_number": 7,
+						"episode_number": 25,
+						"name": "Episode 25",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 8040530,
+						"season_number": 7,
+						"episode_number": 26,
+						"name": "Episode 26",
+						"air_date": null,
+						"runtime": 22
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"302218": {
+				"data": {
+					"episodes": [
+						{
+							"id": 5857567,
+							"name": "Pire Noël",
+							"aired": "2016-12-11",
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 25
+						},
+						{
+							"id": 5502211,
+							"name": "Les secrets : Chat Noir vu par Marinette",
+							"aired": "2015-10-02",
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 5564666,
+							"name": "Les secrets : Marinette et Adrien",
+							"aired": "2015-10-07",
+							"number": 3,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 5564667,
+							"name": "Les secrets : La double vie de Marinette",
+							"aired": "2015-10-09",
+							"number": 4,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 5564668,
+							"name": "Les secrets : Ma fête d'anniversaire",
+							"aired": "2015-10-13",
+							"number": 5,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 5564669,
+							"name": "Les secrets : Marinette et Alya",
+							"aired": "2015-10-16",
+							"number": 6,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 5564670,
+							"name": "Les secrets : Marinette et Paris",
+							"aired": "2015-11-12",
+							"number": 7,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 5803102,
+							"name": "Les secrets : Marinette et la mode",
+							"aired": "2015-11-19",
+							"number": 8,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 5803103,
+							"name": "Les secrets : Ladyblog",
+							"aired": "2015-11-26",
+							"number": 9,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 5803104,
+							"name": "Les secrets : La double vie d'Adrien",
+							"aired": "2015-12-18",
+							"number": 10,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 5803105,
+							"name": "Les secrets : Ladybug vue par Adrien",
+							"aired": "2015-12-24",
+							"number": 11,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 5958192,
+							"name": "Une journée à Paris - Répétition",
+							"aired": "2017-01-30",
+							"number": 12,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 5958191,
+							"name": "Une journée à Paris - Inspiration",
+							"aired": "2017-02-03",
+							"number": 13,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 5958193,
+							"name": "Une journée à Paris - Grosse journée",
+							"aired": "2017-02-03",
+							"number": 14,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 5958194,
+							"name": "Une journée à Paris - L'exposé",
+							"aired": "2017-02-03",
+							"number": 15,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 5948877,
+							"name": "Une journée à Paris - Le carnet",
+							"aired": "2017-02-03",
+							"number": 16,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 6853889,
+							"name": "Tikki",
+							"aired": "2018-05-02",
+							"number": 17,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 6853892,
+							"name": "Maître Fu",
+							"aired": "2018-05-02",
+							"number": 18,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 6853894,
+							"name": "Plagg",
+							"aired": "2019-05-18",
+							"number": 19,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 6853895,
+							"name": "Les copines",
+							"aired": "2018-05-18",
+							"number": 20,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 6853897,
+							"name": "Max",
+							"aired": "2018-05-28",
+							"number": 21,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 6853898,
+							"name": "Nino",
+							"aired": "2018-06-04",
+							"number": 22,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 7517900,
+							"name": "Un dîner de haut vol",
+							"aired": "2018-08-31",
+							"number": 23,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7517904,
+							"name": "Parfum Corsé",
+							"aired": "2019-08-31",
+							"number": 24,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7517909,
+							"name": "Chat perché",
+							"aired": "2019-08-31",
+							"number": 25,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7517913,
+							"name": "Cher inconnu",
+							"aired": "2019-08-31",
+							"number": 26,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7517914,
+							"name": "Chat Maillerie",
+							"aired": "2018-09-07",
+							"number": 27,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7517917,
+							"name": "Fleur fatale",
+							"aired": "2018-09-07",
+							"number": 28,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 6932874,
+							"name": "Mylène",
+							"aired": "2018-10-12",
+							"number": 29,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 7517920,
+							"name": "Ladybouh",
+							"aired": "2018-10-26",
+							"number": 30,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7517924,
+							"name": "Alix",
+							"aired": "2019-01-25",
+							"number": 31,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7517926,
+							"name": "Sabrina",
+							"aired": "2019-02-01",
+							"number": 32,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 7186238,
+							"name": "Rose",
+							"aired": "2019-02-08",
+							"number": 33,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7186242,
+							"name": "Gabriel",
+							"aired": "2019-03-07",
+							"number": 34,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 7186244,
+							"name": "Ivan",
+							"aired": "2019-03-08",
+							"number": 35,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7186249,
+							"name": "Chloé vue par Marinette",
+							"aired": "2019-03-08",
+							"number": 36,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7186240,
+							"name": "Nathaniel & Marc",
+							"aired": "2019-03-08",
+							"number": 37,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 7517929,
+							"name": "Marinette vue par Chloé",
+							"aired": "2019-03-08",
+							"number": 38,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7517930,
+							"name": "Lila",
+							"aired": "2019-04-08",
+							"number": 39,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7517931,
+							"name": "Papillon et les Akumatisés",
+							"aired": "2019-12-12",
+							"number": 40,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7517933,
+							"name": "La Famille",
+							"aired": "2019-12-12",
+							"number": 41,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 7517939,
+							"name": "Kagami vue par Marinette",
+							"aired": "2019-12-12",
+							"number": 42,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7517940,
+							"name": "Kagami vue par Adrien",
+							"aired": "2019-12-12",
+							"number": 43,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 7517941,
+							"name": "Luka vu par Marinette",
+							"aired": "2019-12-24",
+							"number": 44,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7517942,
+							"name": "Nouveaux Pouvoirs",
+							"aired": "2019-12-24",
+							"number": 45,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 7517943,
+							"name": "Nouveaux Héros",
+							"aired": "2019-12-24",
+							"number": 46,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 7517944,
+							"name": "Nathalie vue par Gabriel",
+							"aired": "2019-12-26",
+							"number": 47,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 7517945,
+							"name": "Mayura et les Sentimonstres",
+							"aired": "2019-12-26",
+							"number": 48,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 7958282,
+							"name": "Miraculous New York : les héros unis",
+							"aired": "2020-09-25",
+							"number": 49,
+							"seasonNumber": 0,
+							"runtime": 61
+						},
+						{
+							"id": 7998944,
+							"name": "Les Sentiments",
+							"aired": "2020-01-13",
+							"number": 50,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 7998949,
+							"name": "Miraculous – Les gestes barrières",
+							"aired": "2020-05-18",
+							"number": 51,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 8301454,
+							"name": "Miraculous World : Shanghai, la légende de Ladydragon",
+							"aired": "2021-04-04",
+							"number": 52,
+							"seasonNumber": 0,
+							"runtime": 54
+						},
+						{
+							"id": 9875601,
+							"name": "Action",
+							"aired": "2023-09-17",
+							"number": 53,
+							"seasonNumber": 0,
+							"runtime": 22
+						},
+						{
+							"id": 10104445,
+							"name": "Miraculous: Action - Le pouvoir et le leadership des junes",
+							"aired": "2023-09-18",
+							"number": 57,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 10104446,
+							"name": "Miraculous: Action - Réduire, Réutiliser, Recycler",
+							"aired": "2023-09-22",
+							"number": 58,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 10104447,
+							"name": "Miraculous: Action - L'histoire du plastique",
+							"aired": "2023-09-24",
+							"number": 59,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 10104448,
+							"name": "Miraculous: Action - Devenir un défenseur pour réduire le plastique",
+							"aired": "2023-09-26",
+							"number": 60,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 10104449,
+							"name": "Miraculous: Action - Innovation et créativité",
+							"aired": "2023-09-28",
+							"number": 61,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 10302506,
+							"name": "Miraculous World Paris : Les Aventures de Toxinelle et Griffe Noire",
+							"aired": "2023-10-21",
+							"number": 62,
+							"seasonNumber": 0,
+							"runtime": 50
+						},
+						{
+							"id": 10502242,
+							"name": "Miraculous, le film",
+							"aired": "2023-07-05",
+							"number": 63,
+							"seasonNumber": 0,
+							"runtime": 105
+						},
+						{
+							"id": 10699440,
+							"name": "Miraculous World : Londres, la course contre le temps",
+							"aired": "2024-10-05",
+							"number": 64,
+							"seasonNumber": 0,
+							"runtime": 47
+						},
+						{
+							"id": 11109847,
+							"name": "Ladybug & Cat Noir- Happy Birthday to You!",
+							"aired": "2017-09-14",
+							"number": 65,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 11110049,
+							"name": "Chibi : Panique au Parc",
+							"aired": "2023-11-18",
+							"number": 66,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 11110050,
+							"name": "Chibi : La Course au Gâteau",
+							"aired": "2023-11-18",
+							"number": 67,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 11110051,
+							"name": "Chibi : Good Sports",
+							"aired": "2024-07-17",
+							"number": 68,
+							"seasonNumber": 0,
+							"runtime": 2
+						},
+						{
+							"id": 11432556,
+							"name": "Miraculous World: Tokyo - Stellar Force",
+							"aired": "2025-11-01",
+							"number": 69,
+							"seasonNumber": 0,
+							"runtime": 50
+						},
+						{
+							"id": 11532307,
+							"name": "Chibi: Encantado",
+							"aired": "2025-11-28",
+							"number": 70,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11532308,
+							"name": "Chibi: Sussurro Descuidado",
+							"aired": "2025-12-05",
+							"number": 71,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11532309,
+							"name": "Chibi: Eu Amo Paris",
+							"aired": "2025-12-12",
+							"number": 72,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11532310,
+							"name": "Chibi: A Meia de Natal",
+							"aired": "2025-12-19",
+							"number": 73,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11532311,
+							"name": "Chibi: A Torre Eiffel",
+							"aired": "2025-12-23",
+							"number": 74,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11532312,
+							"name": "Chibi: O Colecionador",
+							"aired": "2025-12-25",
+							"number": 75,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11532313,
+							"name": "Chibi: O Sorvete",
+							"aired": "2025-12-30",
+							"number": 76,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11571717,
+							"name": "Chibi - Picture Perfect",
+							"aired": "2026-01-09",
+							"number": 77,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769786,
+							"name": "Le Journal",
+							"aired": "2026-02-13",
+							"number": 78,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769787,
+							"name": "L'amour est aveugle",
+							"aired": "2026-02-20",
+							"number": 79,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769788,
+							"name": "La Plante",
+							"aired": "2026-02-27",
+							"number": 80,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769789,
+							"name": "Trop d'émotions",
+							"aired": "2026-03-06",
+							"number": 81,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769790,
+							"name": "Le Théâtre",
+							"aired": "2026-03-10",
+							"number": 82,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769791,
+							"name": "Partie de ping-pong",
+							"aired": "2026-03-13",
+							"number": 83,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769792,
+							"name": "Parfaitement maudit",
+							"aired": "2026-03-17",
+							"number": 84,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769793,
+							"name": "Chat Noir contre Marinette",
+							"aired": "2026-03-20",
+							"number": 85,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769794,
+							"name": "Le Sourire",
+							"aired": "2026-03-27",
+							"number": 86,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769795,
+							"name": "Le Macaron",
+							"aired": "2026-03-31",
+							"number": 87,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769796,
+							"name": "Super-héros",
+							"aired": "2026-04-03",
+							"number": 88,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769797,
+							"name": "Le Jambon-beurre",
+							"aired": "2026-04-10",
+							"number": 89,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769798,
+							"name": "Bataille de boules de neige",
+							"aired": "2026-04-24",
+							"number": 90,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 11769799,
+							"name": "Écrit dans les étoiles",
+							"aired": "2026-04-28",
+							"number": 91,
+							"seasonNumber": 0,
+							"runtime": 4
+						},
+						{
+							"id": 5379014,
+							"name": "Climatika",
+							"aired": "2015-09-01",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5379015,
+							"name": "Le bulleur",
+							"aired": "2015-09-08",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5379016,
+							"name": "L'Imposteur",
+							"aired": "2015-09-15",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5379097,
+							"name": "Chronogirl",
+							"aired": "2015-09-22",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5380194,
+							"name": "M. Pigeon",
+							"aired": "2015-09-29",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5380195,
+							"name": "Lady Wifi",
+							"aired": "2015-10-06",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5383579,
+							"name": "Le Pharaon",
+							"aired": "2015-10-13",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5383580,
+							"name": "Rogercop",
+							"aired": "2015-10-20",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5385705,
+							"name": "Le Dessinateur",
+							"aired": "2015-10-27",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5386730,
+							"name": "Dislocoeur",
+							"aired": "2015-11-03",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5387643,
+							"name": "Horrificator",
+							"aired": "2015-11-10",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5434019,
+							"name": "Le chevalier noir",
+							"aired": "2015-11-17",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5434020,
+							"name": "Le mime",
+							"aired": "2015-11-24",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5549665,
+							"name": "Ladybug et Chat Noir (Origines, partie 1)",
+							"aired": "2016-03-01",
+							"number": 14,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5549666,
+							"name": "Cœur de pierre (Origines, partie 2)",
+							"aired": "2016-03-08",
+							"number": 15,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5507289,
+							"name": "Antibug",
+							"aired": "2016-03-15",
+							"number": 16,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5499396,
+							"name": "Animan",
+							"aired": "2016-03-22",
+							"number": 17,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5549664,
+							"name": "Reflekta",
+							"aired": "2016-03-29",
+							"number": 18,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5487707,
+							"name": "Kung Food",
+							"aired": "2016-04-05",
+							"number": 19,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5509506,
+							"name": "La Marionnettiste",
+							"aired": "2016-04-12",
+							"number": 20,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5487708,
+							"name": "Le Gamer",
+							"aired": "2016-04-19",
+							"number": 21,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5549663,
+							"name": "Numeric",
+							"aired": "2016-04-26",
+							"number": 22,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5536320,
+							"name": "Guitar Vilain",
+							"aired": "2016-05-03",
+							"number": 23,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5526861,
+							"name": "Jackady",
+							"aired": "2016-05-10",
+							"number": 24,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5556173,
+							"name": "Princesse Fragrance",
+							"aired": "2016-05-17",
+							"number": 25,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 5558378,
+							"name": "Volpina",
+							"aired": "2016-05-24",
+							"number": 26,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 6346038,
+							"name": "Le Collectionneur",
+							"aired": "2017-10-26",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6356289,
+							"name": "Doudou vilain",
+							"aired": "2017-10-27",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6356288,
+							"name": "Audimatrix",
+							"aired": "2017-10-29",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6386671,
+							"name": "La Béfana",
+							"aired": "2017-10-30",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6356291,
+							"name": "Riposte",
+							"aired": "2017-11-01",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6356290,
+							"name": "Robostus",
+							"aired": "2017-11-03",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6356292,
+							"name": "Gigantitan",
+							"aired": "2017-11-26",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6386667,
+							"name": "Le Hibou Noir",
+							"aired": "2017-12-10",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6468325,
+							"name": "Glaciator",
+							"aired": "2018-01-14",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6468327,
+							"name": "Sapotis",
+							"aired": "2018-01-21",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6468326,
+							"name": "Gorizilla",
+							"aired": "2018-05-13",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6527453,
+							"name": "Capitaine Hardrock",
+							"aired": "2018-05-20",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6527452,
+							"name": "Zombizou",
+							"aired": "2018-05-27",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6683770,
+							"name": "Syren",
+							"aired": "2018-06-03",
+							"number": 14,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6527442,
+							"name": "Rossignoble",
+							"aired": "2018-06-10",
+							"number": 15,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6679322,
+							"name": "L'Insaisissable",
+							"aired": "2018-06-17",
+							"number": 16,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6527444,
+							"name": "Anansi",
+							"aired": "2018-09-23",
+							"number": 17,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6527446,
+							"name": "Le Marchand de Sable",
+							"aired": "2018-09-30",
+							"number": 18,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6527447,
+							"name": "Inverso",
+							"aired": "2018-10-07",
+							"number": 19,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6527450,
+							"name": "Le Patineur",
+							"aired": "2018-10-14",
+							"number": 20,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6527448,
+							"name": "Style Queen (Le combat des Reines - 1re partie)",
+							"aired": "2018-10-21",
+							"number": 21,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6527445,
+							"name": "Queen Wasp (Le combat des Reines - 2e partie)",
+							"aired": "2018-10-21",
+							"number": 22,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6527449,
+							"name": "Maledikteur",
+							"aired": "2018-10-28",
+							"number": 23,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6527451,
+							"name": "Catalyste (Le Jour des héros - 1re partie)",
+							"aired": "2018-11-18",
+							"number": 24,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 6527454,
+							"name": "Mayura (Le Jour des héros - 2e partie)",
+							"aired": "2018-11-18",
+							"number": 25,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 7018354,
+							"name": "Rebrousse-Temps",
+							"aired": "2019-04-14",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 6950096,
+							"name": "Papa Garou",
+							"aired": "2019-04-21",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 6890418,
+							"name": "Caméléon",
+							"aired": "2019-04-28",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7019399,
+							"name": "Animaestro",
+							"aired": "2019-05-05",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7019400,
+							"name": "Boulangerix",
+							"aired": "2019-05-12",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7031363,
+							"name": "Silence",
+							"aired": "2019-05-19",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7060897,
+							"name": "Oblivio",
+							"aired": "2019-05-26",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7019397,
+							"name": "Climatika 2",
+							"aired": "2019-06-02",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7093047,
+							"name": "Poupéflekta",
+							"aired": "2019-10-21",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7060095,
+							"name": "Oni-chan",
+							"aired": "2019-10-21",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7060899,
+							"name": "Miraculeur",
+							"aired": "2019-10-22",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7093045,
+							"name": "La Marionnettiste 2",
+							"aired": "2019-10-23",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7093048,
+							"name": "Desperada",
+							"aired": "2019-10-24",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7093055,
+							"name": "Startrain",
+							"aired": "2019-10-25",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7093058,
+							"name": "Chasseuse de Kwamis",
+							"aired": "2019-10-27",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7093056,
+							"name": "Festin",
+							"aired": "2019-10-28",
+							"number": 16,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7093046,
+							"name": "Ikari Gozen",
+							"aired": "2019-10-29",
+							"number": 17,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7019398,
+							"name": "Timetagger",
+							"aired": "2019-10-30",
+							"number": 18,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7019401,
+							"name": "Trouble Fête",
+							"aired": "2019-10-31",
+							"number": 19,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 6998213,
+							"name": "Gamer 2.0",
+							"aired": "2019-11-03",
+							"number": 20,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7093059,
+							"name": "Chat Blanc",
+							"aired": "2019-11-10",
+							"number": 21,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7093060,
+							"name": "Félix",
+							"aired": "2019-11-17",
+							"number": 22,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7093053,
+							"name": "Ladybug",
+							"aired": "2019-11-24",
+							"number": 23,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7043138,
+							"name": "Maître Noël",
+							"aired": "2019-12-01",
+							"number": 24,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7093061,
+							"name": "Mangeamour (La bataille des Miraculous – Partie 1)",
+							"aired": "2019-12-08",
+							"number": 25,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 7093062,
+							"name": "Miracle Queen (La bataille des Miraculous – Partie 2)",
+							"aired": "2019-12-08",
+							"number": 26,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 8301688,
+							"name": "Vérité",
+							"aired": "2021-04-11",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8320134,
+							"name": "Mensonge",
+							"aired": "2021-04-18",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8303976,
+							"name": "Le gang des secrets",
+							"aired": "2021-04-25",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8304201,
+							"name": "Mr. Pigeon 72",
+							"aired": "2021-05-23",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8451840,
+							"name": "Fu Furieux",
+							"aired": "2021-05-30",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8483909,
+							"name": "Pirkell",
+							"aired": "2021-06-06",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8303977,
+							"name": "Queen Banana",
+							"aired": "2021-06-13",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8358443,
+							"name": "Culpabysse",
+							"aired": "2021-06-20",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8397386,
+							"name": "Crocoduel",
+							"aired": "2021-08-29",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8397387,
+							"name": "Optigami",
+							"aired": "2021-09-05",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8397389,
+							"name": "Sentibulleur",
+							"aired": "2021-09-12",
+							"number": 11,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8397392,
+							"name": "Larme Ultime",
+							"aired": "2021-09-19",
+							"number": 12,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8397394,
+							"name": "Sangsure",
+							"aired": "2021-09-26",
+							"number": 13,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8397393,
+							"name": "Exauceur",
+							"aired": "2021-10-03",
+							"number": 14,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8631554,
+							"name": "Hack-san",
+							"aired": "2021-10-10",
+							"number": 15,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8631563,
+							"name": "Simplificator",
+							"aired": "2021-10-17",
+							"number": 16,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8631553,
+							"name": "Glaciator 2",
+							"aired": "2021-10-24",
+							"number": 17,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8622449,
+							"name": "Chère Famille",
+							"aired": "2021-10-31",
+							"number": 18,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8631572,
+							"name": "Éphémère",
+							"aired": "2021-11-07",
+							"number": 19,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8303979,
+							"name": "Gabriel Agreste",
+							"aired": "2021-11-14",
+							"number": 20,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8397400,
+							"name": "Psycomédien",
+							"aired": "2022-02-13",
+							"number": 21,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8631593,
+							"name": "Kuro Neko",
+							"aired": "2022-02-20",
+							"number": 22,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8631600,
+							"name": "PenalTeam",
+							"aired": "2022-02-27",
+							"number": 23,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8631564,
+							"name": "Qilin",
+							"aired": "2022-03-06",
+							"number": 24,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8483896,
+							"name": "Risque - La derniere attaque de Papillombre - Partie 1",
+							"aired": "2022-03-13",
+							"number": 25,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 8483898,
+							"name": "Réplique - la derniere attaque de Papillombre - Partie 2",
+							"aired": "2022-03-13",
+							"number": 26,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 9213983,
+							"name": "Évolution",
+							"aired": "2022-10-24",
+							"number": 1,
+							"seasonNumber": 5,
+							"runtime": 21
+						},
+						{
+							"id": 9213987,
+							"name": "Multiplication",
+							"aired": "2022-10-25",
+							"number": 2,
+							"seasonNumber": 5,
+							"runtime": 21
+						},
+						{
+							"id": 9216026,
+							"name": "Destruction",
+							"aired": "2022-10-26",
+							"number": 3,
+							"seasonNumber": 5,
+							"runtime": 21
+						},
+						{
+							"id": 9216027,
+							"name": "Jubilation",
+							"aired": "2022-10-27",
+							"number": 4,
+							"seasonNumber": 5,
+							"runtime": 21
+						},
+						{
+							"id": 9216073,
+							"name": "Détermination",
+							"aired": "2022-10-28",
+							"number": 5,
+							"seasonNumber": 5,
+							"runtime": 22
+						},
+						{
+							"id": 9216030,
+							"name": "Passion",
+							"aired": "2022-10-31",
+							"number": 6,
+							"seasonNumber": 5,
+							"runtime": 21
+						},
+						{
+							"id": 9216053,
+							"name": "Réunion",
+							"aired": "2022-11-01",
+							"number": 7,
+							"seasonNumber": 5,
+							"runtime": 22
+						},
+						{
+							"id": 9216028,
+							"name": "Illusion",
+							"aired": "2022-11-02",
+							"number": 8,
+							"seasonNumber": 5,
+							"runtime": 21
+						},
+						{
+							"id": 9216055,
+							"name": "Exaltation",
+							"aired": "2022-11-03",
+							"number": 9,
+							"seasonNumber": 5,
+							"runtime": 22
+						},
+						{
+							"id": 9216081,
+							"name": "Transmission (Le Choix des Kwamis - Partie 1)",
+							"aired": "2023-04-02",
+							"number": 10,
+							"seasonNumber": 5,
+							"runtime": 22
+						},
+						{
+							"id": 9216058,
+							"name": "Déflagration (Le Choix des Kwamis - Partie 2)",
+							"aired": "2023-04-02",
+							"number": 11,
+							"seasonNumber": 5,
+							"runtime": 22
+						},
+						{
+							"id": 9216035,
+							"name": "Perfection",
+							"aired": "2023-04-09",
+							"number": 12,
+							"seasonNumber": 5,
+							"runtime": 22
+						},
+						{
+							"id": 9216084,
+							"name": "Migration",
+							"aired": "2023-04-16",
+							"number": 13,
+							"seasonNumber": 5,
+							"runtime": 21
+						},
+						{
+							"id": 9216085,
+							"name": "Dérision",
+							"aired": "2023-04-16",
+							"number": 14,
+							"seasonNumber": 5,
+							"runtime": 22
+						},
+						{
+							"id": 9216038,
+							"name": "Intuition",
+							"aired": "2023-04-23",
+							"number": 15,
+							"seasonNumber": 5,
+							"runtime": 20
+						},
+						{
+							"id": 9216039,
+							"name": "Protection",
+							"aired": "2023-04-30",
+							"number": 16,
+							"seasonNumber": 5,
+							"runtime": 22
+						},
+						{
+							"id": 9216040,
+							"name": "Adoration",
+							"aired": "2023-05-07",
+							"number": 17,
+							"seasonNumber": 5,
+							"runtime": 22
+						},
+						{
+							"id": 9216065,
+							"name": "Emotion",
+							"aired": "2023-05-14",
+							"number": 18,
+							"seasonNumber": 5,
+							"runtime": 22
+						},
+						{
+							"id": 9216042,
+							"name": "Prétention",
+							"aired": "2023-10-23",
+							"number": 19,
+							"seasonNumber": 5,
+							"runtime": 24
+						},
+						{
+							"id": 9216091,
+							"name": "Révélation",
+							"aired": "2023-10-24",
+							"number": 20,
+							"seasonNumber": 5,
+							"runtime": 24
+						},
+						{
+							"id": 9216068,
+							"name": "Confrontation",
+							"aired": "2023-10-25",
+							"number": 21,
+							"seasonNumber": 5,
+							"runtime": 22
+						},
+						{
+							"id": 9216093,
+							"name": "Collusion",
+							"aired": "2023-10-26",
+							"number": 22,
+							"seasonNumber": 5,
+							"runtime": 23
+						},
+						{
+							"id": 9216094,
+							"name": "Révolution",
+							"aired": "2023-10-27",
+							"number": 23,
+							"seasonNumber": 5,
+							"runtime": 23
+						},
+						{
+							"id": 9216050,
+							"name": "Représentation",
+							"aired": "2023-10-31",
+							"number": 24,
+							"seasonNumber": 5,
+							"runtime": 24
+						},
+						{
+							"id": 9216096,
+							"name": "Conformation (Le Dernier Jour - Partie 1)",
+							"aired": "2023-11-01",
+							"number": 25,
+							"seasonNumber": 5,
+							"runtime": 24
+						},
+						{
+							"id": 9216054,
+							"name": "Re-création (Le Dernier Jour - Partie 2)",
+							"aired": "2023-11-01",
+							"number": 26,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 10895719,
+							"name": "Dessinatriste",
+							"aired": "2025-03-23",
+							"number": 1,
+							"seasonNumber": 6,
+							"runtime": 22
+						},
+						{
+							"id": 10895720,
+							"name": "Sublimation",
+							"aired": "2025-03-23",
+							"number": 2,
+							"seasonNumber": 6,
+							"runtime": 21
+						},
+						{
+							"id": 10901542,
+							"name": "Papys Garous",
+							"aired": "2025-03-30",
+							"number": 3,
+							"seasonNumber": 6,
+							"runtime": 21
+						},
+						{
+							"id": 10901541,
+							"name": "Daddycop",
+							"aired": "2025-04-06",
+							"number": 4,
+							"seasonNumber": 6,
+							"runtime": 21
+						},
+						{
+							"id": 10922584,
+							"name": "Revelator",
+							"aired": "2025-04-13",
+							"number": 5,
+							"seasonNumber": 6,
+							"runtime": 22
+						},
+						{
+							"id": 10895718,
+							"name": "Climatiqueen",
+							"aired": "2025-04-20",
+							"number": 6,
+							"seasonNumber": 6,
+							"runtime": 21
+						},
+						{
+							"id": 10922580,
+							"name": "El Toro de Piedra",
+							"aired": "2025-04-27",
+							"number": 7,
+							"seasonNumber": 6,
+							"runtime": 24
+						},
+						{
+							"id": 10922592,
+							"name": "La Redresseuse",
+							"aired": "2025-05-04",
+							"number": 8,
+							"seasonNumber": 6,
+							"runtime": 24
+						},
+						{
+							"id": 10922582,
+							"name": "Monsieur Agreste",
+							"aired": "2025-09-28",
+							"number": 9,
+							"seasonNumber": 6,
+							"runtime": 22
+						},
+						{
+							"id": 10922579,
+							"name": "Princesse Syren",
+							"aired": "2025-10-05",
+							"number": 10,
+							"seasonNumber": 6,
+							"runtime": 22
+						},
+						{
+							"id": 10922585,
+							"name": "Psyconductrice",
+							"aired": "2025-10-12",
+							"number": 11,
+							"seasonNumber": 6,
+							"runtime": 21
+						},
+						{
+							"id": 10922583,
+							"name": "Le Château Noir",
+							"aired": "2025-10-19",
+							"number": 12,
+							"seasonNumber": 6,
+							"runtime": 21
+						},
+						{
+							"id": 10922586,
+							"name": "Yaksi Gozen",
+							"aired": "2025-10-26",
+							"number": 13,
+							"seasonNumber": 6,
+							"runtime": 21
+						},
+						{
+							"id": 10922593,
+							"name": "Noé",
+							"aired": "2025-11-02",
+							"number": 14,
+							"seasonNumber": 6,
+							"runtime": 22
+						},
+						{
+							"id": 10922591,
+							"name": "Couchorak",
+							"aired": "2025-11-16",
+							"number": 15,
+							"seasonNumber": 6,
+							"runtime": 22
+						},
+						{
+							"id": 10922581,
+							"name": "Vampigami",
+							"aired": "2025-11-23",
+							"number": 16,
+							"seasonNumber": 6,
+							"runtime": 22
+						},
+						{
+							"id": 10922594,
+							"name": "La Fée de Beaux Rêves",
+							"aired": "2026-03-29",
+							"number": 17,
+							"seasonNumber": 6,
+							"runtime": 21
+						},
+						{
+							"id": 10922597,
+							"name": "Renverse-Cœurs",
+							"aired": "2026-04-05",
+							"number": 18,
+							"seasonNumber": 6,
+							"runtime": 20
+						},
+						{
+							"id": 10922599,
+							"name": "Lady Chaos",
+							"aired": "2026-04-12",
+							"number": 19,
+							"seasonNumber": 6,
+							"runtime": 22
+						},
+						{
+							"id": 10922600,
+							"name": "Tristanansi",
+							"aired": "2026-04-19",
+							"number": 20,
+							"seasonNumber": 6,
+							"runtime": 22
+						},
+						{
+							"id": 10922596,
+							"name": "Riginarazione",
+							"aired": "2026-04-26",
+							"number": 21,
+							"seasonNumber": 6,
+							"runtime": 21
+						},
+						{
+							"id": 10922598,
+							"name": "Les Titans Chaînés",
+							"aired": "2026-05-03",
+							"number": 22,
+							"seasonNumber": 6,
+							"runtime": 22
+						},
+						{
+							"id": 10922595,
+							"name": "Les Crassetastrophes",
+							"aired": "2026-09-27",
+							"number": 23,
+							"seasonNumber": 6,
+							"runtime": 21
+						},
+						{
+							"id": 10922601,
+							"name": "La Reine de Frayeurville",
+							"aired": "2026-09-27",
+							"number": 24,
+							"seasonNumber": 6,
+							"runtime": 22
+						},
+						{
+							"id": 10922602,
+							"name": "Protocole Secret",
+							"aired": "2026-10-04",
+							"number": 25,
+							"seasonNumber": 6,
+							"runtime": 22
+						},
+						{
+							"id": 10922603,
+							"name": "Nemesis",
+							"aired": "2026-10-11",
+							"number": 26,
+							"seasonNumber": 6,
+							"runtime": 22
+						},
+						{
+							"id": 12046059,
+							"name": "Rediffuzion (Le bon moment - 1ère partie)",
+							"aired": "2026-11-01",
+							"number": 1,
+							"seasonNumber": 7,
+							"runtime": 20
+						},
+						{
+							"id": 12046060,
+							"name": "Chrysalis (Le bon moment - 2ème partie)",
+							"aired": "2026-11-01",
+							"number": 2,
+							"seasonNumber": 7,
+							"runtime": 21
+						},
+						{
+							"id": 12046061,
+							"name": "Désamour",
+							"aired": "2026-11-08",
+							"number": 3,
+							"seasonNumber": 7,
+							"runtime": 22
+						},
+						{
+							"id": 12047097,
+							"name": "Manageman",
+							"aired": "2026-11-15",
+							"number": 4,
+							"seasonNumber": 7,
+							"runtime": 22
+						},
+						{
+							"id": 12047098,
+							"name": "Marinette Dupain-Cheng",
+							"aired": "2026-11-22",
+							"number": 5,
+							"seasonNumber": 7,
+							"runtime": 20
+						},
+						{
+							"id": 12047099,
+							"name": "Glaciator Extrême",
+							"aired": "2026-11-29",
+							"number": 6,
+							"seasonNumber": 7,
+							"runtime": 21
+						},
+						{
+							"id": 12095171,
+							"name": "Camilo",
+							"aired": "2026-12-06",
+							"number": 7,
+							"seasonNumber": 7,
+							"runtime": null
+						},
+						{
+							"id": 12114290,
+							"name": "La Piedra del Toro",
+							"aired": null,
+							"number": 8,
+							"seasonNumber": 7,
+							"runtime": null
+						}
+					]
+				}
+			}
+		}
+	},
+	"request": {
+		"name": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01.WEBRip.AAC5.1.1080p.x265-PoF",
+		"imdbId": "tt2580046",
+		"files": [
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E01.Stormy.Weather.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E02.The.Bubbler.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E03.Copycat.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E04.Timebreaker.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E05.Mr.Pigeon.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E06.Lady.Wifi.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E07.The.Pharaoh.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E08.Rogercop.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E09.The.Evillustrator.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E10.Dark.Cupid.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E11.Horrificator.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E12.Darkblade.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E13.The.Mime.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E14.Ladybug.and.Cat.Noir.(Origins.-.Part.1).AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1306.41
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E15.Stoneheart.(Origins.-.Part.2).AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E16.Antibug.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E17.Animan.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E18.Reflekta.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E19.Kung.Food.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E20.The.Puppeteer.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E21.Gamer.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E22.Pixelator.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E23.Guitar.Villain.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E24.Simon.Says.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E25.Princess.Fragrance.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			},
+			{
+				"path": "Miraculous.Tales.Of.Ladybug.and.Cat.Noir.S01E26.Volpina.AAC5.1.1080p.WEBRip.x265-PoF.mkv",
+				"folder": "miraculous.tales.of.ladybug.and.cat.noir.s01.webrip.aac5.1.1080p.x265-pof",
+				"duration": 1314.47
+			}
+		],
+		"parts": true,
+		"shows": true
+	}
+}

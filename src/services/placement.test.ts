@@ -52,6 +52,7 @@ import imdbSeries from '@/test/fixtures/placement/imdb-series.json';
 import kitchenNightmares from '@/test/fixtures/placement/kitchen-nightmares-tvdb.json';
 import lost from '@/test/fixtures/placement/lost-tvdb-order.json';
 import namesakes from '@/test/fixtures/placement/miniseries-namesake-films.json';
+import miraculousOrder from '@/test/fixtures/placement/miraculous-production-order.json';
 import mythbusters from '@/test/fixtures/placement/mythbusters-year-titles.json';
 import numbersRestated from '@/test/fixtures/placement/numbers-restated-in-title.json';
 import office from '@/test/fixtures/placement/office-tvdb-order.json';
@@ -4479,5 +4480,27 @@ describe("TVDB's title a year off, where TVDB lists TMDB's episode at its own nu
 		const files = await placedFiles(yearApart);
 		const of = (part: string) => files[2].find(([path]) => path!.includes(part))![1];
 		expect(of('s01e35')).toBe('S2E36');
+describe('a pack numbered in its own order, titled before an audio tag (Miraculous S01, rex on fun)', () => {
+	it('places each file on the episode TMDB titles as it, `AAC5.1` no word of its title', async () => {
+		const { releases } = await place(
+			[miraculousOrder.request as PlaceRequest],
+			Infinity,
+			recordedSources(miraculousOrder.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', tmdbId: 65334 });
+		const at = (part: string) => {
+			const f = releases[0].files.find((f) => f.path.includes(`.${part}.AAC5.1`))!;
+			return [f.season, f.episode];
+		};
+		// PoF numbers season 1 in production order: its `S01E03.Copycat` is TMDB's S1E9 "Copycat", its
+		// `S01E07.The.Pharaoh` TMDB's S1E3 "The Pharaoh"; `S01E01.Stormy.Weather` is S1E1 either way
+		expect(at('S01E03.Copycat')).toEqual([1, 9]);
+		expect(at('S01E07.The.Pharaoh')).toEqual([1, 3]);
+		expect(at('S01E19.Kung.Food')).toEqual([1, 14]);
+		expect(at('S01E26.Volpina')).toEqual([1, 24]);
+		expect(at('S01E01.Stormy.Weather')).toEqual([1, 1]);
+		// one file on each of TMDB's 26
+		const held = releases[0].files.map((f) => `${f.season}|${f.episode}`);
+		expect(new Set(held).size).toBe(26);
 	});
 });
