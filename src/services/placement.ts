@@ -1838,7 +1838,41 @@ async function placeFiles(
 						(await specialOf(placement, release.name, file.path)))
 		);
 	}
-	const yielded = yieldToTitles(keepImdbOrder(numbers, placed));
+	const ordered = keepImdbOrder(numbers, placed);
+	// a second copy of an episode keeps it: Bob's Burgers' pack holds `Season 5/Bob's.Burgers.S05E01.Work.
+	// Hard.or.Die.Trying,.Girl` and NOMA's `Bobs.Burgers.S05E01.1080p.WEB`, both S5E1. A file named only
+	// by its show's name (and the year it began) and `SxxEyy` stays on the episode its numbers place it,
+	// where a file numbered alike holds it by its title; one named as another show still yields
+	// (`Ghost.Adventures.House.Calls.S01E01`, `Melrose.Place.2009.S01E01` in a pack of the 1992 series)
+	const first = Math.min(
+		...placement.seasons.flatMap((row) =>
+			row.season > 0 && row.airDate ? [Number(row.airDate.slice(0, 4))] : []
+		)
+	);
+	const yielded = yieldToTitles(ordered).map((found, at) => {
+		const own = numbers[at];
+		const was = ordered[at];
+		if (found || !was || !own || own.season === null || own.end !== null) return found;
+		if (was.season !== own.season || was.episode !== own.episode || was.part) return found;
+		const stem = titledAs(release.files[at].path).split('/').pop() ?? '';
+		const show = letters(/^(.*?)[\s._-]*s\d{1,2}[\s._-]?e\d{1,3}(?!\d)/i.exec(stem)?.[1]);
+		const named = placement.names.some(
+			(name) => show === letters(name) || show === `${letters(name)}${first}`
+		);
+		if (!show || !named || titleOf(stem, own)) return found;
+		const twin = ordered.some(
+			(other, n) =>
+				n !== at &&
+				other?.titled &&
+				numbers[n]?.season === own.season &&
+				numbers[n]?.episode === own.episode &&
+				numbers[n]?.end === null &&
+				other.season === was.season &&
+				other.episode === was.episode &&
+				!other.part
+		);
+		return twin ? was : found;
+	});
 	// once a release's titled files show its numbers are not TMDB's (most of them), a file whose title placed it
 	// nowhere is not placed by its number either: the 2003 Berenstain Bears' `E53 (New Neighbors)`,
 	// a title TMDB lacks, counted to S2E26 "Count Their Blessings"

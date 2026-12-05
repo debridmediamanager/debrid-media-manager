@@ -97687,11 +97687,11 @@
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e09.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 9,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850210
 					},
 					{
 						"path": "The Amazing World of Gumball - 109a - The Party (720p.x264.ac3-5.1) [449].mkv",
@@ -97711,11 +97711,11 @@
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e10.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 10,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850211
 					},
 					{
 						"path": "The Amazing World of Gumball - 110a - The Robot (720p.x264.ac3-5.1) [449].mkv",
@@ -97735,11 +97735,11 @@
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e11.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 11,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850212
 					},
 					{
 						"path": "The Amazing World of Gumball - 111a - The Goons (720p.x264.ac3-5.1) [449].mkv",
@@ -97759,11 +97759,11 @@
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e12.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 12,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850213
 					},
 					{
 						"path": "The Amazing World of Gumball - 112a - The Sock (720p.x264.ac3-5.1) [449].mkv",
@@ -97783,11 +97783,11 @@
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e13.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 13,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850214
 					},
 					{
 						"path": "The Amazing World of Gumball - 113a - The Poltergeist (720p.x264.ac3-5.1) [449].mkv",
@@ -97807,11 +97807,11 @@
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e14.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 14,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850215
 					},
 					{
 						"path": "The Amazing World of Gumball - 114a - The Date (720p.x264.ac3-5.1) [449].mkv",
@@ -97831,11 +97831,11 @@
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e15.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 15,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850216
 					},
 					{
 						"path": "The Amazing World of Gumball - 115a - The Wand (720p.x264.ac3-5.1) [449].mkv",
@@ -97855,11 +97855,11 @@
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e16.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 16,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850217
 					},
 					{
 						"path": "The Amazing World of Gumball - 116a - The Car.avi",
@@ -97879,11 +97879,11 @@
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e17.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 17,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850218
 					},
 					{
 						"path": "The Amazing World of Gumball - 117a - The Microwave (720p.x264.ac3-5.1) [449].mkv",
@@ -97903,11 +97903,11 @@
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e18.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 18,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850219
 					},
 					{
 						"path": "The Amazing World of Gumball - 118a - The Helmet (720p.x264.ac3-5.1) [449].mkv",
@@ -97927,155 +97927,155 @@
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e19.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 19,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850220
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e20.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 20,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850221
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e21.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 21,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850222
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e22.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 22,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850223
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e23.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 23,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850224
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e24.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 24,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850225
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e25.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 25,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850226
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e26.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 26,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850227
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e27.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 27,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850228
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e28.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 28,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850229
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e29.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 29,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850230
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e30.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 30,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850231
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e31.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 31,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850232
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e32.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 32,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850233
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e33.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 33,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850234
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e34.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 34,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850235
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e35.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 35,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850236
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s01e36.mkv",
-						"season": null,
-						"episode": null,
+						"season": 1,
+						"episode": 36,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850237
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s02e01.mkv",
-						"season": null,
-						"episode": null,
+						"season": 2,
+						"episode": 1,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850238
 					},
 					{
 						"path": "The Amazing World of Gumball - 201a - The Remote.mp4",
@@ -98095,11 +98095,11 @@
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s02e02.mkv",
-						"season": null,
-						"episode": null,
+						"season": 2,
+						"episode": 2,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850239
 					},
 					{
 						"path": "The Amazing World of Gumball - 202a - The Knights (720p.x264.ac3-5.1) [449].mkv",
@@ -98111,11 +98111,11 @@
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s02e03.mkv",
-						"season": null,
-						"episode": null,
+						"season": 2,
+						"episode": 3,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 850240
 					},
 					{
 						"path": "The Amazing World of Gumball (2011) - s02e04.mkv",

@@ -28,6 +28,7 @@ import directorsCuts from '@/test/fixtures/placement/directors-cut-primes.json';
 import dubStudio from '@/test/fixtures/placement/dub-studio-season.json';
 import e00Parts from '@/test/fixtures/placement/e00-parts-in-parentheses.json';
 import e00Pilot from '@/test/fixtures/placement/e00-pilot.json';
+import episodeCopies from '@/test/fixtures/placement/episode-copies-in-one-release.json';
 import betweenPairs from '@/test/fixtures/placement/episodes-between-aligned-pairs.json';
 import fairyTail from '@/test/fixtures/placement/fairy-tail-ovas.json';
 import filmNumbered from '@/test/fixtures/placement/film-numbered-specials.json';
@@ -1178,6 +1179,20 @@ describe("a title TVDB and TMDB date months apart in one season (production's pl
 		expect(at('Buffy.The.Vampire.Slayer.S03E19.')).toEqual(['S3E18', null]);
 		// TVDB's S2E22 "Up on a Roof" (1987-05-06) is TMDB's S2E20 (1987-02-27)
 		expect(at('Perfect.Strangers.S02E22.')).toEqual(['S2E20', null]);
+	});
+});
+
+describe("two copies of an episode in one release (production's placement misses, 2026-12-05)", () => {
+	it('places a copy named by the show and its numbers alone beside the copy its title placed', async () => {
+		const at = await placedCases(episodeCopies);
+		// `2018 - The Blacklist Season 05` holds `S05E08 Ian Garvey.mkv` and `The Blacklist S05E08.mkv`
+		expect(at('S05E08 Ian Garvey')).toEqual(['S5E8', null]);
+		expect(at('The Blacklist S05E08.mkv')).toEqual(['S5E8', null]);
+		// Bob's Burgers' `Season 5` folder beside NOMA's season 5
+		expect(at('Bobs.Burgers.S05E01.1080p.WEB')).toEqual(['S5E1', null]);
+		// a copy named as another show still yields: House Calls is no Ghost Adventures episode
+		expect(at('Ghost Adventures S01E01 ')).toEqual(['S1E1', null]);
+		expect(at('Ghost.Adventures.House.Calls.S01E01')).toEqual([null, null]);
 	});
 });
 
