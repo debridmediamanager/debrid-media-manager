@@ -120,6 +120,9 @@
 			"deepmerge-ts": "^8.0.2",
 			"effect": "^3.22.5"
 		},
+		"archiver-utils": {
+			"glob": "^14.0.7"
+		},
 		"ip": "$ip",
 		"zod": "^4.6.6"
 	},
