@@ -57,6 +57,7 @@ import {
 } from '@/utils/episodePlacement';
 import { eventLoopSlicer } from '@/utils/eventLoopSlice';
 import { getTmdbAuth } from '@/utils/tmdbAuth';
+import { distance } from 'fastest-levenshtein';
 
 /**
  * The rules an answer was placed by. Bump it with any change that places a release differently:
@@ -2054,6 +2055,55 @@ async function placeFiles(
 				false
 			);
 		}
+	}
+	// two files their numbers placed, each titled but for a letter or two as the episode the other's
+	// number places it on, trade places: History's Greatest Mysteries' `S04E09 The Puzzling Pyramids of
+	// Egpt` and `S04E10 Decoding the Mysterious Antikytheria Mechanism` are TMDB's S4E10 "The Puzzling
+	// Pyramids of Egypt" and S4E9 "Decoding the Mysterious Antikythera Mechanism"
+	const nameOf = async (found: Placement) =>
+		titleText(
+			(await placement.episodes(found.season))?.find((row) => row.episode === found.episode)
+				?.name ?? ''
+		)?.whole;
+	const near = (title: string, name: string | undefined) =>
+		Boolean(
+			name &&
+			title.length >= 12 &&
+			Math.abs(title.length - name.length) <= 2 &&
+			title !== name &&
+			distance(title, name) <= 2
+		);
+	const loose = await Promise.all(
+		placed.map(async (found, at) => {
+			const own = numbers[at];
+			const path = titledAs(release.files[at].path);
+			const title =
+				found &&
+				!found.titled &&
+				found.episodeEnd === null &&
+				!found.part &&
+				own &&
+				titleOf(path.split('/').pop() ?? path, own)?.whole;
+			return title && found ? { found, title, name: await nameOf(found) } : null;
+		})
+	);
+	for (const [at, a] of loose.entries()) {
+		if (!a || near(a.title, a.name)) continue;
+		await slice();
+		const pairs = loose.flatMap((b, n) =>
+			b &&
+			n !== at &&
+			b.found.season === a.found.season &&
+			b.found.episode !== a.found.episode &&
+			near(a.title, b.name) &&
+			near(b.title, a.name) &&
+			!near(b.title, b.name)
+				? [n]
+				: []
+		);
+		if (pairs.length !== 1 || pairs[0] < at) continue;
+		const [n] = pairs;
+		[placed[at], placed[n]] = [loose[n]!.found, a.found];
 	}
 	const ordered = keepImdbOrder(numbers, placed);
 	// a second copy of an episode keeps it: Bob's Burgers' pack holds `Season 5/Bob's.Burgers.S05E01.Work.

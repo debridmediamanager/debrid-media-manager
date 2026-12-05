@@ -53,6 +53,7 @@ import kitchenNightmares from '@/test/fixtures/placement/kitchen-nightmares-tvdb
 import lost from '@/test/fixtures/placement/lost-tvdb-order.json';
 import namesakes from '@/test/fixtures/placement/miniseries-namesake-films.json';
 import miraculousOrder from '@/test/fixtures/placement/miraculous-production-order.json';
+import misspelledSwapped from '@/test/fixtures/placement/misspelled-titles-swapped.json';
 import multiBeforeTags from '@/test/fixtures/placement/multi-before-tags.json';
 import mythbusters from '@/test/fixtures/placement/mythbusters-year-titles.json';
 import numbersRestated from '@/test/fixtures/placement/numbers-restated-in-title.json';
@@ -4565,5 +4566,28 @@ describe('one title most files of a pack carry (Blue Planet II, rex on fun)', ()
 		expect(releases[0].files.map((f) => [f.season, f.episode])).toEqual(
 			Array.from({ length: 7 }, (_, n) => [1, n + 1])
 		);
+	});
+});
+
+describe("two files each titled, misspelled, as the other's episode (History's Greatest Mysteries S04)", () => {
+	it('trades their places', async () => {
+		const { releases } = await place(
+			[misspelledSwapped.request as PlaceRequest],
+			Infinity,
+			recordedSources(misspelledSwapped.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', tmdbId: 113085 });
+		const at = (part: string) => {
+			const f = releases[0].files.find((f) => f.path.includes(part))!;
+			return [f.season, f.episode];
+		};
+		// TMDB's S4E9 is "Decoding the Mysterious Antikythera Mechanism", its S4E10 "The Puzzling
+		// Pyramids of Egypt"; the files spell them `Antikytheria` and `Egpt`, numbered the other way
+		expect(at('S04E09 The Puzzling Pyramids of Egpt')).toEqual([4, 10]);
+		expect(at('S04E10 Decoding the Mysterious Antikytheria Mechanism')).toEqual([4, 9]);
+		// the rest keep their numbers, those misspelled on their own episode too (`Pheonix`, `Eldorado`)
+		expect(at('S04E05 The Pheonix Lights')).toEqual([4, 5]);
+		expect(at('S04E17 The Search for Eldorado')).toEqual([4, 17]);
+		expect(at('S04E25 The Gardner Museum')).toEqual([4, 25]);
 	});
 });

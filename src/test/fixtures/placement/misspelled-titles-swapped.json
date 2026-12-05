@@ -1,0 +1,2162 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt11947238": null
+		},
+		"find": {
+			"tt11947238": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 113085,
+						"name": "History's Greatest Mysteries",
+						"first_air_date": "2020-11-14"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"113085": {
+				"id": 113085,
+				"name": "History's Greatest Mysteries",
+				"original_name": "History's Greatest Mysteries",
+				"first_air_date": "2020-11-14",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 99
+					},
+					{
+						"id": 9648
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "mysterious lands"
+						},
+						{
+							"name": "mysterious events"
+						},
+						{
+							"name": "observational documentary"
+						},
+						{
+							"name": "mysterious disappearance"
+						},
+						{
+							"name": "documentary"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt11947238",
+					"tvdb_id": 391706
+				},
+				"networks": [
+					{
+						"id": 3050,
+						"name": "Planète+ A&E"
+					},
+					{
+						"id": 65,
+						"name": "History"
+					},
+					{
+						"id": 2032,
+						"name": "PLANÈTE+"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "A történelem legnagyobb rejtélyei"
+						},
+						{
+							"title": "Največje skrivnosti zgodovine"
+						},
+						{
+							"title": "History's Greatest Mysteries With Laurence Fishburne"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Les Grands Mystères de l'Histoire"
+							}
+						},
+						{
+							"data": {
+								"name": "Les grands mystères de l'histoire"
+							}
+						},
+						{
+							"data": {
+								"name": "Величайшие загадки истории"
+							}
+						},
+						{
+							"data": {
+								"name": "Grandes Mistérios da História com Laurence Fishburne"
+							}
+						},
+						{
+							"data": {
+								"name": "역사상 가장 위대한 미스터리"
+							}
+						},
+						{
+							"data": {
+								"name": "グレイテスト ミステリー with L. Fishburne"
+							}
+						},
+						{
+							"data": {
+								"name": "התעלומות הגדולות בהיסטוריה"
+							}
+						},
+						{
+							"data": {
+								"name": "A történelem legnagyobb rejtélyei"
+							}
+						},
+						{
+							"data": {
+								"name": "Didžiausios pasaulio paslaptys"
+							}
+						},
+						{
+							"data": {
+								"name": "Największe tajemnice świata"
+							}
+						},
+						{
+							"data": {
+								"name": "Grandi misteri della Storia"
+							}
+						},
+						{
+							"data": {
+								"name": "Laurence Fishburne İle Tarihin En Büyük Gizemleri"
+							}
+						},
+						{
+							"data": {
+								"name": "历史最大谜团"
+							}
+						},
+						{
+							"data": {
+								"name": "Grandes Misterios de la Historia"
+							}
+						},
+						{
+							"data": {
+								"name": "Největší záhady historie"
+							}
+						},
+						{
+							"data": {
+								"name": "歷史最大謎團"
+							}
+						},
+						{
+							"data": {
+								"name": "Cele mai mari mistere ale istoriei"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 7,
+						"air_date": "2020-11-13",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 7,
+						"air_date": "2020-11-14",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 4,
+						"air_date": "2021-09-07",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 12,
+						"air_date": "2022-02-22",
+						"name": "Season 3"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 25,
+						"air_date": "2023-01-30",
+						"name": "Season 4"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 15,
+						"air_date": "2024-01-29",
+						"name": "Season 5"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 20,
+						"air_date": "2025-01-27",
+						"name": "Season 6"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 20,
+						"air_date": "2026-01-26",
+						"name": "Season 7"
+					}
+				]
+			}
+		},
+		"season": {
+			"113085/0": {
+				"episodes": [
+					{
+						"id": 3728664,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "History's Greatest Mysteries: Solved - Tomb of the Unknown Soldier",
+						"air_date": "2020-11-13",
+						"runtime": 10
+					},
+					{
+						"id": 3728665,
+						"season_number": 0,
+						"episode_number": 2,
+						"name": "History's Greatest Mysteries: Solved - The USS Indianapolis",
+						"air_date": "2020-11-20",
+						"runtime": 11
+					},
+					{
+						"id": 3728666,
+						"season_number": 0,
+						"episode_number": 3,
+						"name": "History's Greatest Mysteries: Solved - The Franklin Expedition",
+						"air_date": "2020-11-27",
+						"runtime": 11
+					},
+					{
+						"id": 3728667,
+						"season_number": 0,
+						"episode_number": 4,
+						"name": "History's Greatest Mysteries: Solved - Watergate Whistleblower",
+						"air_date": "2020-12-04",
+						"runtime": 10
+					},
+					{
+						"id": 3728668,
+						"season_number": 0,
+						"episode_number": 5,
+						"name": "History's Greatest Mysteries: Solved - Duchess Anastasia",
+						"air_date": "2020-12-11",
+						"runtime": 11
+					},
+					{
+						"id": 3728669,
+						"season_number": 0,
+						"episode_number": 6,
+						"name": "History's Greatest Mysteries: Solved - Lindbergh Kidnapper",
+						"air_date": "2020-12-18",
+						"runtime": 11
+					},
+					{
+						"id": 3728670,
+						"season_number": 0,
+						"episode_number": 7,
+						"name": "History's Greatest Mysteries: Solved - Shackleton's Endurance: The Lost Ice Ship Found",
+						"air_date": "2022-03-22",
+						"runtime": 62
+					}
+				]
+			},
+			"113085/1": {
+				"episodes": [
+					{
+						"id": 2506730,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "The Final Hunt For D.B. Cooper",
+						"air_date": "2020-11-14",
+						"runtime": 78
+					},
+					{
+						"id": 2524574,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Titanic's Lost Evidence",
+						"air_date": "2020-11-21",
+						"runtime": 78
+					},
+					{
+						"id": 2535037,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Endurance: The Hunt for Shackleton's Ice Ship",
+						"air_date": "2020-11-28",
+						"runtime": 78
+					},
+					{
+						"id": 2535038,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "The Escape of John Wilkes Booth",
+						"air_date": "2020-12-05",
+						"runtime": 78
+					},
+					{
+						"id": 2557493,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Roswell: The First Witness - The Journal",
+						"air_date": "2020-12-12",
+						"runtime": 78
+					},
+					{
+						"id": 2574011,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "Roswell: The First Witness – The Memo",
+						"air_date": "2020-12-19",
+						"runtime": 78
+					},
+					{
+						"id": 2650354,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Roswell: The First Witness – The Writer",
+						"air_date": "2020-12-26",
+						"runtime": 78
+					}
+				]
+			},
+			"113085/2": {
+				"episodes": [
+					{
+						"id": 3180694,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "Expedition Bermuda Triangle",
+						"air_date": "2021-09-07",
+						"runtime": 78
+					},
+					{
+						"id": 3180695,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Hunting Hitler’s U-Boats",
+						"air_date": "2021-09-14",
+						"runtime": 78
+					},
+					{
+						"id": 3180697,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "The Death of Bruce Lee",
+						"air_date": "2021-09-21",
+						"runtime": 78
+					},
+					{
+						"id": 3180698,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "Houdini’s Lost Diaries",
+						"air_date": "2021-09-28",
+						"runtime": 78
+					}
+				]
+			},
+			"113085/3": {
+				"episodes": [
+					{
+						"id": 3522808,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "The Amber Room",
+						"air_date": "2022-02-22",
+						"runtime": 41
+					},
+					{
+						"id": 3527535,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "The Disappearance of Jimmy Hoffa",
+						"air_date": "2022-02-28",
+						"runtime": 41
+					},
+					{
+						"id": 3527536,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "The Dyatlov Pass Incident",
+						"air_date": "2022-03-07",
+						"runtime": 41
+					},
+					{
+						"id": 3585744,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "The Body on Somerton Beach",
+						"air_date": "2022-03-14",
+						"runtime": 41
+					},
+					{
+						"id": 3619974,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "The Amityville Horror",
+						"air_date": "2022-03-21",
+						"runtime": 41
+					},
+					{
+						"id": 3619976,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "The Holy Grail",
+						"air_date": "2022-03-28",
+						"runtime": 41
+					},
+					{
+						"id": 3651641,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "Malaysia Flight 370",
+						"air_date": "2022-04-11",
+						"runtime": 42
+					},
+					{
+						"id": 3683887,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "The Sodder Children Disappearance",
+						"air_date": "2022-04-18",
+						"runtime": 42
+					},
+					{
+						"id": 3683888,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "The Voynich Manuscript",
+						"air_date": "2022-04-25",
+						"runtime": 42
+					},
+					{
+						"id": 3683889,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "Jack the Ripper",
+						"air_date": "2022-05-02",
+						"runtime": 42
+					},
+					{
+						"id": 3713516,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "Lindbergh Baby Kidnapping",
+						"air_date": "2022-05-09",
+						"runtime": 42
+					},
+					{
+						"id": 3713517,
+						"season_number": 3,
+						"episode_number": 12,
+						"name": "The Chicago Tylenol Murders",
+						"air_date": "2022-05-16",
+						"runtime": 42
+					}
+				]
+			},
+			"113085/4": {
+				"episodes": [
+					{
+						"id": 4174508,
+						"season_number": 4,
+						"episode_number": 1,
+						"name": "The Loch Ness Monster",
+						"air_date": "2023-01-30",
+						"runtime": 41
+					},
+					{
+						"id": 4174509,
+						"season_number": 4,
+						"episode_number": 2,
+						"name": "Who is the Zodiac Killer?",
+						"air_date": "2023-02-06",
+						"runtime": 42
+					},
+					{
+						"id": 4174510,
+						"season_number": 4,
+						"episode_number": 3,
+						"name": "The Assassination of JFK",
+						"air_date": "2023-02-13",
+						"runtime": 42
+					},
+					{
+						"id": 4174511,
+						"season_number": 4,
+						"episode_number": 4,
+						"name": "The Lost Colony of Roanoke",
+						"air_date": "2023-02-20",
+						"runtime": 41
+					},
+					{
+						"id": 4174512,
+						"season_number": 4,
+						"episode_number": 5,
+						"name": "The Phoenix Lights Phenomenon",
+						"air_date": "2023-02-27",
+						"runtime": 40
+					},
+					{
+						"id": 4265742,
+						"season_number": 4,
+						"episode_number": 6,
+						"name": "The Ark of the Covenant",
+						"air_date": "2023-03-05",
+						"runtime": 41
+					},
+					{
+						"id": 4283153,
+						"season_number": 4,
+						"episode_number": 7,
+						"name": "The \"Missingest\" Man in America",
+						"air_date": "2023-03-12",
+						"runtime": 41
+					},
+					{
+						"id": 4297926,
+						"season_number": 4,
+						"episode_number": 8,
+						"name": "Blackbeard's Lost Treasure",
+						"air_date": "2023-03-19",
+						"runtime": 41
+					},
+					{
+						"id": 4326937,
+						"season_number": 4,
+						"episode_number": 9,
+						"name": "Decoding the Mysterious Antikythera Mechanism",
+						"air_date": "2023-03-26",
+						"runtime": 41
+					},
+					{
+						"id": 4370827,
+						"season_number": 4,
+						"episode_number": 10,
+						"name": "The Puzzling Pyramids of Egypt",
+						"air_date": "2023-04-16",
+						"runtime": 41
+					},
+					{
+						"id": 4370829,
+						"season_number": 4,
+						"episode_number": 11,
+						"name": "The Hunt for Stolen Nazi Treasure",
+						"air_date": "2023-04-23",
+						"runtime": 41
+					},
+					{
+						"id": 4370830,
+						"season_number": 4,
+						"episode_number": 12,
+						"name": "The Deadly Bermuda Triangle",
+						"air_date": "2023-04-30",
+						"runtime": 41
+					},
+					{
+						"id": 4370832,
+						"season_number": 4,
+						"episode_number": 13,
+						"name": "The Search for Noah's Ark",
+						"air_date": "2023-05-07",
+						"runtime": 41
+					},
+					{
+						"id": 4370834,
+						"season_number": 4,
+						"episode_number": 14,
+						"name": "Who is D.B. Cooper?",
+						"air_date": "2023-05-14",
+						"runtime": 40
+					},
+					{
+						"id": 4370837,
+						"season_number": 4,
+						"episode_number": 15,
+						"name": "The Legend of Bigfoot",
+						"air_date": "2023-05-21",
+						"runtime": 41
+					},
+					{
+						"id": 4370839,
+						"season_number": 4,
+						"episode_number": 16,
+						"name": "Unlocking the Secrets of Stonehenge",
+						"air_date": "2023-05-28",
+						"runtime": 40
+					},
+					{
+						"id": 4466361,
+						"season_number": 4,
+						"episode_number": 17,
+						"name": "The Search for El Dorado",
+						"air_date": "2023-06-04",
+						"runtime": 41
+					},
+					{
+						"id": 4466359,
+						"season_number": 4,
+						"episode_number": 18,
+						"name": "The Mysterious Havana Syndrome",
+						"air_date": "2023-06-10",
+						"runtime": 41
+					},
+					{
+						"id": 4466362,
+						"season_number": 4,
+						"episode_number": 19,
+						"name": "Unlocking the Secrets of the Nazca Lines",
+						"air_date": "2023-06-24",
+						"runtime": 40
+					},
+					{
+						"id": 4530870,
+						"season_number": 4,
+						"episode_number": 20,
+						"name": "The Hunt for Cleopatra's Missing Tomb",
+						"air_date": "2023-07-09",
+						"runtime": 42
+					},
+					{
+						"id": 4530872,
+						"season_number": 4,
+						"episode_number": 21,
+						"name": "TWA Flight 800",
+						"air_date": "2023-07-16",
+						"runtime": 42
+					},
+					{
+						"id": 4530873,
+						"season_number": 4,
+						"episode_number": 22,
+						"name": "The Hunt for Hitler",
+						"air_date": "2023-07-23",
+						"runtime": 42
+					},
+					{
+						"id": 4530875,
+						"season_number": 4,
+						"episode_number": 23,
+						"name": "The Lost Gold of  WWII",
+						"air_date": "2023-07-30",
+						"runtime": 42
+					},
+					{
+						"id": 4587974,
+						"season_number": 4,
+						"episode_number": 24,
+						"name": "The Black Dahlia",
+						"air_date": "2023-08-06",
+						"runtime": 41
+					},
+					{
+						"id": 4616641,
+						"season_number": 4,
+						"episode_number": 25,
+						"name": "Gardner Museum Robbery",
+						"air_date": "2023-08-13",
+						"runtime": 42
+					}
+				]
+			},
+			"113085/5": {
+				"episodes": [
+					{
+						"id": 5105839,
+						"season_number": 5,
+						"episode_number": 1,
+						"name": "Montezuma's Lost Treasure",
+						"air_date": "2024-01-29",
+						"runtime": 42
+					},
+					{
+						"id": 5105840,
+						"season_number": 5,
+						"episode_number": 2,
+						"name": "The Garden of Eden",
+						"air_date": "2024-02-05",
+						"runtime": 42
+					},
+					{
+						"id": 5141465,
+						"season_number": 5,
+						"episode_number": 3,
+						"name": "The Lost Fortune of the Knights Templar",
+						"air_date": "2024-02-12",
+						"runtime": 42
+					},
+					{
+						"id": 5141474,
+						"season_number": 5,
+						"episode_number": 4,
+						"name": "The Shroud of Turin",
+						"air_date": "2024-02-19",
+						"runtime": 42
+					},
+					{
+						"id": 5192069,
+						"season_number": 5,
+						"episode_number": 5,
+						"name": "Captain Kidd's Treasure",
+						"air_date": "2024-03-04",
+						"runtime": 41
+					},
+					{
+						"id": 5192070,
+						"season_number": 5,
+						"episode_number": 6,
+						"name": "Escape from Alcatraz",
+						"air_date": "2024-03-11",
+						"runtime": 41
+					},
+					{
+						"id": 5192071,
+						"season_number": 5,
+						"episode_number": 7,
+						"name": "The Battle of Los Angeles",
+						"air_date": "2024-03-18",
+						"runtime": 42
+					},
+					{
+						"id": 5192072,
+						"season_number": 5,
+						"episode_number": 8,
+						"name": "The Mystery of Machu Picchu",
+						"air_date": "2024-03-25",
+						"runtime": 42
+					},
+					{
+						"id": 5391590,
+						"season_number": 5,
+						"episode_number": 9,
+						"name": "Who Killed King Tut?",
+						"air_date": "2024-06-03",
+						"runtime": 41
+					},
+					{
+						"id": 5391591,
+						"season_number": 5,
+						"episode_number": 10,
+						"name": "The Hindenburg Disaster",
+						"air_date": "2024-06-10",
+						"runtime": 42
+					},
+					{
+						"id": 5391592,
+						"season_number": 5,
+						"episode_number": 11,
+						"name": "The Search for Alexander the Great",
+						"air_date": "2024-06-17",
+						"runtime": 42
+					},
+					{
+						"id": 5432870,
+						"season_number": 5,
+						"episode_number": 12,
+						"name": "The Sinking of the Titanic",
+						"air_date": "2024-06-24",
+						"runtime": 42
+					},
+					{
+						"id": 5432872,
+						"season_number": 5,
+						"episode_number": 13,
+						"name": "The Legend of the Lost Dutchman's Mine",
+						"air_date": "2024-07-01",
+						"runtime": 42
+					},
+					{
+						"id": 5458420,
+						"season_number": 5,
+						"episode_number": 14,
+						"name": "The Assassination of RFK",
+						"air_date": "2024-07-08",
+						"runtime": 42
+					},
+					{
+						"id": 5458421,
+						"season_number": 5,
+						"episode_number": 15,
+						"name": "The Salem Witch Trials",
+						"air_date": "2024-07-15",
+						"runtime": 42
+					}
+				]
+			},
+			"113085/6": {
+				"episodes": [
+					{
+						"id": 5921156,
+						"season_number": 6,
+						"episode_number": 1,
+						"name": "Roswell",
+						"air_date": "2025-01-27",
+						"runtime": 41
+					},
+					{
+						"id": 5921162,
+						"season_number": 6,
+						"episode_number": 2,
+						"name": "The Franklin Expedition",
+						"air_date": "2025-02-03",
+						"runtime": 41
+					},
+					{
+						"id": 5975199,
+						"season_number": 6,
+						"episode_number": 3,
+						"name": "The Valentine's Day Massacre",
+						"air_date": "2025-02-10",
+						"runtime": 41
+					},
+					{
+						"id": 5975200,
+						"season_number": 6,
+						"episode_number": 4,
+						"name": "What is the Yeti?",
+						"air_date": "2025-02-24",
+						"runtime": 41
+					},
+					{
+						"id": 5975769,
+						"season_number": 6,
+						"episode_number": 5,
+						"name": "The Final Flight of Amelia Earhart",
+						"air_date": "2025-03-03",
+						"runtime": 41
+					},
+					{
+						"id": 5992406,
+						"season_number": 6,
+						"episode_number": 6,
+						"name": "The Death and Fortune of Pablo Escobar",
+						"air_date": "2025-03-10",
+						"runtime": 41
+					},
+					{
+						"id": 5992409,
+						"season_number": 6,
+						"episode_number": 7,
+						"name": "The Lost Loot of Jesse James",
+						"air_date": "2025-03-17",
+						"runtime": 41
+					},
+					{
+						"id": 5992415,
+						"season_number": 6,
+						"episode_number": 8,
+						"name": "The Rendlesham Forest Incident",
+						"air_date": "2025-03-24",
+						"runtime": 60
+					},
+					{
+						"id": 5992418,
+						"season_number": 6,
+						"episode_number": 9,
+						"name": "The Amazing Events of the Book of Exodus",
+						"air_date": "2025-04-14",
+						"runtime": 41
+					},
+					{
+						"id": 6131189,
+						"season_number": 6,
+						"episode_number": 10,
+						"name": "The Search for Atlantis",
+						"air_date": "2025-04-21",
+						"runtime": 41
+					},
+					{
+						"id": 6131191,
+						"season_number": 6,
+						"episode_number": 11,
+						"name": "The Death of Dillinger",
+						"air_date": "2025-04-28",
+						"runtime": 41
+					},
+					{
+						"id": 6131192,
+						"season_number": 6,
+						"episode_number": 12,
+						"name": "The Missing Riches of Genghis Khan",
+						"air_date": "2025-05-05",
+						"runtime": 41
+					},
+					{
+						"id": 6232072,
+						"season_number": 6,
+						"episode_number": 13,
+						"name": "The Missing Tesla Papers",
+						"air_date": "2025-05-12",
+						"runtime": 39
+					},
+					{
+						"id": 6232675,
+						"season_number": 6,
+						"episode_number": 14,
+						"name": "Secrets of the Copper Scroll",
+						"air_date": "2025-05-19",
+						"runtime": 63
+					},
+					{
+						"id": 6383573,
+						"season_number": 6,
+						"episode_number": 15,
+						"name": "The Killing of Bugsy Siegel",
+						"air_date": "2025-07-14",
+						"runtime": 63
+					},
+					{
+						"id": 6383574,
+						"season_number": 6,
+						"episode_number": 16,
+						"name": "Percy Fawcett and the Lost City of Z",
+						"air_date": "2025-07-21",
+						"runtime": 63
+					},
+					{
+						"id": 6383575,
+						"season_number": 6,
+						"episode_number": 17,
+						"name": "Secret of the Sphinx",
+						"air_date": "2025-07-28",
+						"runtime": 63
+					},
+					{
+						"id": 6415502,
+						"season_number": 6,
+						"episode_number": 18,
+						"name": "The Lost Pirate Treasure of Jean Lafitte",
+						"air_date": "2025-08-04",
+						"runtime": 40
+					},
+					{
+						"id": 6429770,
+						"season_number": 6,
+						"episode_number": 19,
+						"name": "The Secrets of Easter Island",
+						"air_date": "2025-08-11",
+						"runtime": null
+					},
+					{
+						"id": 6429785,
+						"season_number": 6,
+						"episode_number": 20,
+						"name": "Lost Places of the Old Testament",
+						"air_date": "2025-08-18",
+						"runtime": null
+					}
+				]
+			},
+			"113085/7": {
+				"episodes": [
+					{
+						"id": 6789655,
+						"season_number": 7,
+						"episode_number": 1,
+						"name": "Area 51",
+						"air_date": "2026-01-26",
+						"runtime": null
+					},
+					{
+						"id": 6893626,
+						"season_number": 7,
+						"episode_number": 2,
+						"name": "The Hunt for Adolf Eichmann: Case Closed",
+						"air_date": "2026-02-02",
+						"runtime": null
+					},
+					{
+						"id": 6893627,
+						"season_number": 7,
+						"episode_number": 3,
+						"name": "The Legend of the Werewolf",
+						"air_date": "2026-02-09",
+						"runtime": null
+					},
+					{
+						"id": 6893636,
+						"season_number": 7,
+						"episode_number": 4,
+						"name": "The Theft of the Mona Lisa: Case Closed",
+						"air_date": "2026-02-23",
+						"runtime": null
+					},
+					{
+						"id": 7003267,
+						"season_number": 7,
+						"episode_number": 5,
+						"name": "The Hunt for the Kraken",
+						"air_date": "2026-03-02",
+						"runtime": null
+					},
+					{
+						"id": 7003268,
+						"season_number": 7,
+						"episode_number": 6,
+						"name": "The Murder of Sam Giancana",
+						"air_date": "2026-03-09",
+						"runtime": null
+					},
+					{
+						"id": 7003269,
+						"season_number": 7,
+						"episode_number": 7,
+						"name": "The Unabomber: Case Closed",
+						"air_date": "2026-03-16",
+						"runtime": null
+					},
+					{
+						"id": 7073182,
+						"season_number": 7,
+						"episode_number": 8,
+						"name": "Who Is the Boston Strangler?",
+						"air_date": "2026-03-23",
+						"runtime": null
+					},
+					{
+						"id": 7121915,
+						"season_number": 7,
+						"episode_number": 9,
+						"name": "The Plot to Kill Lincoln",
+						"air_date": "2026-04-06",
+						"runtime": null
+					},
+					{
+						"id": 7121916,
+						"season_number": 7,
+						"episode_number": 10,
+						"name": "The Hunt for El Chapo: Case Closed",
+						"air_date": "2026-04-13",
+						"runtime": null
+					},
+					{
+						"id": 7121918,
+						"season_number": 7,
+						"episode_number": 11,
+						"name": "What Killed Bruce Lee?",
+						"air_date": "2026-04-20",
+						"runtime": null
+					},
+					{
+						"id": 7144665,
+						"season_number": 7,
+						"episode_number": 12,
+						"name": "The Hunt for Viking Treasure",
+						"air_date": "2026-04-27",
+						"runtime": 42
+					},
+					{
+						"id": 7233376,
+						"season_number": 7,
+						"episode_number": 13,
+						"name": "The Lufthansa Heist",
+						"air_date": "2026-05-04",
+						"runtime": 42
+					},
+					{
+						"id": 7233382,
+						"season_number": 7,
+						"episode_number": 14,
+						"name": "Foo Fighters: WWII Edition",
+						"air_date": "2026-05-11",
+						"runtime": 42
+					},
+					{
+						"id": 7233391,
+						"season_number": 7,
+						"episode_number": 15,
+						"name": "Rommel's Gold: WWII Edition",
+						"air_date": "2026-05-18",
+						"runtime": 42
+					},
+					{
+						"id": 7669268,
+						"season_number": 7,
+						"episode_number": 16,
+						"name": "The Shot Heard Round the World",
+						"air_date": "2026-08-10",
+						"runtime": 42
+					},
+					{
+						"id": 7669269,
+						"season_number": 7,
+						"episode_number": 17,
+						"name": "The Death of Alexander the Great",
+						"air_date": "2026-08-17",
+						"runtime": 42
+					},
+					{
+						"id": 7669271,
+						"season_number": 7,
+						"episode_number": 18,
+						"name": "Lost Civil War Gold",
+						"air_date": "2026-08-24",
+						"runtime": 42
+					},
+					{
+						"id": 7669272,
+						"season_number": 7,
+						"episode_number": 19,
+						"name": "The 2001 Anthrax Attacks",
+						"air_date": "2026-08-31",
+						"runtime": 42
+					},
+					{
+						"id": 7669274,
+						"season_number": 7,
+						"episode_number": 20,
+						"name": "The Hunt for Osama bin Laden: Case Closed",
+						"air_date": "2026-09-07",
+						"runtime": 42
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"391706": {
+				"data": {
+					"episodes": [
+						{
+							"id": 8097959,
+							"name": "History's Greatest Mysteries: Solved - Tomb of the Unknown Soldier",
+							"aired": "2020-11-13",
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 10
+						},
+						{
+							"id": 8097967,
+							"name": "History's Greatest Mysteries: Solved - The USS Indianapolis",
+							"aired": "2020-11-20",
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 11
+						},
+						{
+							"id": 8097969,
+							"name": "History's Greatest Mysteries: Solved - The Franklin Expedition",
+							"aired": "2020-11-27",
+							"number": 3,
+							"seasonNumber": 0,
+							"runtime": 11
+						},
+						{
+							"id": 8098118,
+							"name": "History's Greatest Mysteries: Solved - Watergate Whistleblower",
+							"aired": "2020-12-04",
+							"number": 4,
+							"seasonNumber": 0,
+							"runtime": 10
+						},
+						{
+							"id": 8098131,
+							"name": "History's Greatest Mysteries: Solved - Duchess Anastasia",
+							"aired": "2020-12-11",
+							"number": 5,
+							"seasonNumber": 0,
+							"runtime": 11
+						},
+						{
+							"id": 8098134,
+							"name": "History's Greatest Mysteries: Solved - Lindbergh Kidnapper",
+							"aired": "2020-12-18",
+							"number": 6,
+							"seasonNumber": 0,
+							"runtime": 11
+						},
+						{
+							"id": 9079293,
+							"name": "History's Greatest Mysteries: Solved - Shackleton's Endurance: The Lost Ice Ship Found",
+							"aired": "2022-03-22",
+							"number": 7,
+							"seasonNumber": 0,
+							"runtime": 62
+						},
+						{
+							"id": 8040978,
+							"name": "The Final Hunt for D.B. Cooper",
+							"aired": "2020-11-14",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 84
+						},
+						{
+							"id": 8040987,
+							"name": "Titanic's Lost Evidence",
+							"aired": "2020-11-21",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 83
+						},
+						{
+							"id": 8046714,
+							"name": "Endurance: The Hunt for Shackleton's Ice Ship",
+							"aired": "2020-11-28",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 85
+						},
+						{
+							"id": 8058542,
+							"name": "The Escape of John Wilkes Booth",
+							"aired": "2020-12-05",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 82
+						},
+						{
+							"id": 8067527,
+							"name": "Roswell: The First Witness - The Journal",
+							"aired": "2020-12-12",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 82
+						},
+						{
+							"id": 8095899,
+							"name": "Roswell: The First Witness – The Memo",
+							"aired": "2020-12-19",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 82
+						},
+						{
+							"id": 8102421,
+							"name": "Roswell: The First Witness – The Writer",
+							"aired": "2020-12-26",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 82
+						},
+						{
+							"id": 8632959,
+							"name": "Expedition Bermuda Triangle",
+							"aired": "2021-09-07",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 42
+						},
+						{
+							"id": 8632960,
+							"name": "Hunting Hitler’s U-Boats",
+							"aired": "2021-09-14",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 42
+						},
+						{
+							"id": 8632961,
+							"name": "The Death of Bruce Lee",
+							"aired": "2021-09-21",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 42
+						},
+						{
+							"id": 8632962,
+							"name": "Houdini’s Lost Diaries",
+							"aired": "2021-09-28",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 42
+						},
+						{
+							"id": 9001434,
+							"name": "The Amber Room",
+							"aired": "2022-02-22",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 42
+						},
+						{
+							"id": 9024409,
+							"name": "The Disappearance of Jimmy Hoffa",
+							"aired": "2022-02-28",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 42
+						},
+						{
+							"id": 9024421,
+							"name": "The Dyatlov Pass Incident",
+							"aired": "2022-03-07",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 42
+						},
+						{
+							"id": 9047897,
+							"name": "The Body on Somerton Beach",
+							"aired": "2022-03-14",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 42
+						},
+						{
+							"id": 9063694,
+							"name": "The Amityville Horror",
+							"aired": "2022-03-21",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 42
+						},
+						{
+							"id": 9063700,
+							"name": "The Holy Grail",
+							"aired": "2022-03-28",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 42
+						},
+						{
+							"id": 9094659,
+							"name": "Malaysia Flight 370",
+							"aired": "2022-04-11",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 42
+						},
+						{
+							"id": 9106472,
+							"name": "The Sodder Children Disappearance",
+							"aired": "2022-04-18",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 42
+						},
+						{
+							"id": 9125882,
+							"name": "The Voynich Manuscript",
+							"aired": "2022-04-25",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 42
+						},
+						{
+							"id": 9125885,
+							"name": "Jack the Ripper",
+							"aired": "2022-05-02",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 42
+						},
+						{
+							"id": 9156861,
+							"name": "The Lindbergh Baby Kidnapping",
+							"aired": "2022-05-09",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 42
+						},
+						{
+							"id": 9156862,
+							"name": "The Chicago Tylenol Murders",
+							"aired": "2022-05-16",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 42
+						},
+						{
+							"id": 9524308,
+							"name": "The Loch Ness Monster",
+							"aired": "2023-01-30",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9592715,
+							"name": "Who is the Zodiac Killer?",
+							"aired": "2023-02-06",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9592716,
+							"name": "The Assassination of JFK",
+							"aired": "2023-02-13",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9592717,
+							"name": "The Lost Colony of Roanoke",
+							"aired": "2023-02-20",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9592718,
+							"name": "The Phoenix Lights Phenomenon",
+							"aired": "2023-02-27",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 40
+						},
+						{
+							"id": 9644094,
+							"name": "The Ark of the Covenant",
+							"aired": "2023-03-06",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9656817,
+							"name": "The \"Missingest\" Man in America",
+							"aired": "2023-03-13",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9669028,
+							"name": "Blackbeard's Lost Treasure",
+							"aired": "2023-03-20",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9695888,
+							"name": "Decoding the Mysterious Antikythera Mechanism",
+							"aired": "2023-03-27",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9715139,
+							"name": "The Puzzling Pyramids of Egypt",
+							"aired": "2023-04-17",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9743760,
+							"name": "The Hunt for Stolen Nazi Treasure",
+							"aired": "2023-04-24",
+							"number": 11,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9743761,
+							"name": "The Deadly Bermuda Triangle",
+							"aired": "2023-05-01",
+							"number": 12,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9743762,
+							"name": "The Search for Noah's Ark",
+							"aired": "2023-05-08",
+							"number": 13,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9743763,
+							"name": "Who is D.B. Cooper?",
+							"aired": "2023-05-15",
+							"number": 14,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9743764,
+							"name": "The Legend of Bigfoot",
+							"aired": "2023-05-22",
+							"number": 15,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9743765,
+							"name": "Unlocking the Secrets of Stone Henge",
+							"aired": "2023-05-29",
+							"number": 16,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9831311,
+							"name": "The Search for El Dorado",
+							"aired": "2023-06-05",
+							"number": 17,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9844379,
+							"name": "Havana Syndrome",
+							"aired": "2023-06-12",
+							"number": 18,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9860773,
+							"name": "Unlocking the Secrets of the Nazca Lines",
+							"aired": "2023-06-26",
+							"number": 19,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9878248,
+							"name": "The Hunt for Cleopatra's Missing Tomb",
+							"aired": "2023-07-10",
+							"number": 20,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9903567,
+							"name": "TWA Flight 800",
+							"aired": "2023-07-17",
+							"number": 21,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9903568,
+							"name": "The Hunt for Hitler",
+							"aired": "2023-07-24",
+							"number": 22,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9903569,
+							"name": "The Lost Gold of WWII",
+							"aired": "2023-07-31",
+							"number": 23,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9903577,
+							"name": "The Black Dahlia",
+							"aired": "2023-08-07",
+							"number": 24,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 9955465,
+							"name": "Gardner Museum Robbery",
+							"aired": "2023-08-14",
+							"number": 25,
+							"seasonNumber": 4,
+							"runtime": 42
+						},
+						{
+							"id": 10222087,
+							"name": "Montezuma's Lost Treasure",
+							"aired": "2024-01-29",
+							"number": 1,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10267103,
+							"name": "The Garden of Eden",
+							"aired": "2024-02-05",
+							"number": 2,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10297090,
+							"name": "The Lost Fortune of the Knights Templar",
+							"aired": "2024-02-12",
+							"number": 3,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10297091,
+							"name": "The Shroud of Turin",
+							"aired": "2024-02-19",
+							"number": 4,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10356647,
+							"name": "Captain Kidd's Treasure",
+							"aired": "2024-03-04",
+							"number": 5,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10356648,
+							"name": "Escape from Alcatraz",
+							"aired": "2024-03-11",
+							"number": 6,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10356649,
+							"name": "The Battle of Los Angeles",
+							"aired": "2024-03-18",
+							"number": 7,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10356650,
+							"name": "The Mystery of Machu Picchu",
+							"aired": "2024-03-25",
+							"number": 8,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10507368,
+							"name": "Who Killed King Tut?",
+							"aired": "2024-06-03",
+							"number": 9,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10519844,
+							"name": "The Hindenburg Disaster",
+							"aired": "2024-06-10",
+							"number": 10,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10526730,
+							"name": "The Search for Alexander the Great",
+							"aired": "2024-06-17",
+							"number": 11,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10541263,
+							"name": "The Sinking of the Titanic",
+							"aired": "2024-06-24",
+							"number": 12,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10554851,
+							"name": "The Legend of the Lost Dutchman's Mine",
+							"aired": "2024-07-01",
+							"number": 13,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10568262,
+							"name": "The Assassination of RFK",
+							"aired": "2024-07-08",
+							"number": 14,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10571282,
+							"name": "Salem Witch Trials",
+							"aired": "2024-07-15",
+							"number": 15,
+							"seasonNumber": 5,
+							"runtime": 42
+						},
+						{
+							"id": 10871193,
+							"name": "Roswell",
+							"aired": "2025-01-27",
+							"number": 1,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 10891585,
+							"name": "The Franklin Expedition",
+							"aired": "2025-02-03",
+							"number": 2,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 10932257,
+							"name": "The Valentine's Day Massacre",
+							"aired": "2025-02-10",
+							"number": 3,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 10944051,
+							"name": "What is the Yeti?",
+							"aired": "2025-02-24",
+							"number": 4,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 10944052,
+							"name": "The Final Flight of Amelia Earhart",
+							"aired": "2025-03-03",
+							"number": 5,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 10979808,
+							"name": "The Death and Fortune of Pablo Escobar",
+							"aired": "2025-03-10",
+							"number": 6,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 10979809,
+							"name": "The Lost Loot of Jesse James",
+							"aired": "2025-03-17",
+							"number": 7,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 10979812,
+							"name": "The Rendlesham Forest Incident",
+							"aired": "2025-03-24",
+							"number": 8,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 11062116,
+							"name": "The Amazing Events of the Book of Exodus",
+							"aired": "2025-04-14",
+							"number": 9,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 11091010,
+							"name": "The Search for Atlantis",
+							"aired": "2025-04-21",
+							"number": 10,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 11091013,
+							"name": "The Death of Dillinger",
+							"aired": "2025-04-28",
+							"number": 11,
+							"seasonNumber": 6,
+							"runtime": 43
+						},
+						{
+							"id": 11062121,
+							"name": "The Missing Riches of Genghis Khan",
+							"aired": "2025-05-05",
+							"number": 12,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 11126458,
+							"name": "The Missing Tesla Papers",
+							"aired": "2025-05-12",
+							"number": 13,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 11126459,
+							"name": "Secrets of the Copper Scroll",
+							"aired": "2025-05-19",
+							"number": 14,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 11223655,
+							"name": "The Killing of Bugsy Siegel",
+							"aired": "2025-07-14",
+							"number": 15,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 11238905,
+							"name": "Percy Fawcett and the Lost City of Z",
+							"aired": "2025-07-21",
+							"number": 16,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 11254331,
+							"name": "Secrets of the Sphinx",
+							"aired": "2025-07-28",
+							"number": 17,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 11256261,
+							"name": "The Lost Pirate Treasure of Jean Lafitte",
+							"aired": "2025-08-04",
+							"number": 18,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 11264973,
+							"name": "The Secrets of Easter Island",
+							"aired": "2025-08-11",
+							"number": 19,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 11264994,
+							"name": "Lost Places of the Old Testament",
+							"aired": "2025-08-18",
+							"number": 20,
+							"seasonNumber": 6,
+							"runtime": 42
+						},
+						{
+							"id": 11544558,
+							"name": "Area 51",
+							"aired": "2026-01-26",
+							"number": 1,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11578716,
+							"name": "The Hunt for Adolf Eichmann: Case Closed",
+							"aired": "2026-02-02",
+							"number": 2,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11580600,
+							"name": "The Legend of the Werewolf",
+							"aired": "2026-02-09",
+							"number": 3,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11607398,
+							"name": "The Theft of the Mona Lisa: Case Closed",
+							"aired": "2026-02-23",
+							"number": 4,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11638087,
+							"name": "The Hunt for the Kraken",
+							"aired": "2026-03-02",
+							"number": 5,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11638088,
+							"name": "The Murder of Sam Giancana",
+							"aired": "2026-03-09",
+							"number": 6,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11653006,
+							"name": "The Unabomber: Case Closed",
+							"aired": "2026-03-16",
+							"number": 7,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11674344,
+							"name": "Who Is the Boston Strangler?",
+							"aired": "2026-03-23",
+							"number": 8,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11701891,
+							"name": "The Plot to Kill Lincoln",
+							"aired": "2026-04-06",
+							"number": 9,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11713773,
+							"name": "The Hunt for El Chapo: Case Closed",
+							"aired": "2026-04-13",
+							"number": 10,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11713776,
+							"name": "What Killed Bruce Lee?",
+							"aired": "2026-04-20",
+							"number": 11,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11738538,
+							"name": "The Hunt for Viking Treasure",
+							"aired": "2026-04-27",
+							"number": 12,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11753692,
+							"name": "The Lufthansa Heist",
+							"aired": "2026-05-04",
+							"number": 13,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11765239,
+							"name": "Foo Fighters: WWII Edition",
+							"aired": "2026-05-11",
+							"number": 14,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11787277,
+							"name": "The Search for Rommel's Gold",
+							"aired": "2026-05-18",
+							"number": 15,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11904638,
+							"name": "The Shot Heard Round the World",
+							"aired": "2026-08-10",
+							"number": 16,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11915018,
+							"name": "The Death of Alexander the Great",
+							"aired": "2026-08-17",
+							"number": 17,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11919194,
+							"name": "Lost Civil War Gold",
+							"aired": "2026-08-24",
+							"number": 18,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11928375,
+							"name": "The Hunt for the Anthrax Killer",
+							"aired": "2026-08-31",
+							"number": 19,
+							"seasonNumber": 7,
+							"runtime": 42
+						},
+						{
+							"id": 11942599,
+							"name": "The Hunt for Osama bin Laden: Case Closed",
+							"aired": "2026-09-07",
+							"number": 20,
+							"seasonNumber": 7,
+							"runtime": 42
+						}
+					]
+				}
+			}
+		}
+	},
+	"request": {
+		"name": "History's Greatest Mysteries Season 4",
+		"imdbId": "tt11947238",
+		"files": [
+			{
+				"path": "Historys Greatest Mysteries S04E01 The Loch Ness Monster.mkv",
+				"folder": "",
+				"duration": 2466.88
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E02 Who is the Zodiac Killer.mkv",
+				"folder": "",
+				"duration": 2517.77
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E03 The Assassination of JFK.mkv",
+				"folder": "",
+				"duration": 2507.9
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E04 The Lost Colony of Roanoke.mkv",
+				"folder": "",
+				"duration": 2513.41
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E05 The Pheonix Lights Phenomenon.mkv",
+				"folder": "",
+				"duration": 2440.58
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E06 The Ark of the Covenant.mkv",
+				"folder": "",
+				"duration": 2504.62
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E07 The Missingest Man in America.mkv",
+				"folder": "",
+				"duration": 2488.28
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E08 Blackbeard's Lost Treasure.mkv",
+				"folder": "",
+				"duration": 2508.29
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E09 The Puzzling Pyramids of Egpt.mkv",
+				"folder": "",
+				"duration": 2516.48
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E10 Decoding the Mysterious Antikytheria Mechanism.mkv",
+				"folder": "",
+				"duration": 2493.36
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E11 The Hunt for Stolen Nazi Treasure.mkv",
+				"folder": "",
+				"duration": 2503.08
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E12 The Deadly Bermuda Triangle.mkv",
+				"folder": "",
+				"duration": 2509.91
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E13 The Search for Noah's Ark.mkv",
+				"folder": "",
+				"duration": 2492.76
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E14 Who is D B Cooper.mkv",
+				"folder": "",
+				"duration": 2460.46
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E15 The Legend of Bigfoot.mkv",
+				"folder": "",
+				"duration": 2491.39
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E16 Unlocking the Secrets of Stonehenge.mkv",
+				"folder": "",
+				"duration": 2438.14
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E17 The Search for Eldorado.mkv",
+				"folder": "",
+				"duration": 2505.81
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E18 The Mysterious Havana Syndrome.mkv",
+				"folder": "",
+				"duration": 2494.72
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E19 Unlocking the Secret of the Nazca Lines.mkv",
+				"folder": "",
+				"duration": 2444.8
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E20 The Hunt for Cleopatra's Missing Tomb.mkv",
+				"folder": "",
+				"duration": 2456.54
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E21TWA Flight 800.mkv",
+				"folder": "",
+				"duration": 2489.05
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E22 The Hunt for Hitler.avi",
+				"folder": "",
+				"duration": 2514.12
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E23 The Lost Gold of WWII.mkv",
+				"folder": "",
+				"duration": 2480.98
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E24 The Black Dahlia.mp4",
+				"folder": "",
+				"duration": 2491.96
+			},
+			{
+				"path": "Historys Greatest Mysteries S04E25 The Gardner Museum.mkv",
+				"folder": "",
+				"duration": 2461.23
+			}
+		],
+		"parts": true,
+		"shows": true
+	}
+}
