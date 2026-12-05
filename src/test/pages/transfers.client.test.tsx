@@ -602,6 +602,35 @@ describe('Transfers page NZB upload', () => {
 		expect(screen.queryByText('Pick the title (IMDB)')).toBeNull();
 	});
 
+	// Episodes are the common case: the show's season page is where it is filed.
+	it('files an identified episode under the season its name carries', async () => {
+		await pick('Some.Show.S02E03.720p.WEB.nzb', {
+			imdbId: 'tt0903747',
+			title: 'Some Show',
+			year: 2008,
+			kind: 'tv',
+		});
+
+		await waitFor(() => expect(uploads()).toHaveLength(1));
+		expect(uploads()[0]).toMatchObject({
+			imdbId: 'tt0903747',
+			returnPath: '/show/tt0903747/2',
+		});
+	});
+
+	it('sends a show whose name carries no season with its id alone', async () => {
+		await pick('Some.Show.Complete.720p.nzb', {
+			imdbId: 'tt0903747',
+			title: 'Some Show',
+			year: 2008,
+			kind: 'tv',
+		});
+
+		await waitFor(() => expect(uploads()).toHaveLength(1));
+		expect(uploads()[0].imdbId).toBe('tt0903747');
+		expect(uploads()[0].returnPath).toBeUndefined();
+	});
+
 	it('asks for the title when the identifier has none, and trusts no kind for a pasted id', async () => {
 		await pick('Some.Show.S02E03.720p.nzb', null);
 
