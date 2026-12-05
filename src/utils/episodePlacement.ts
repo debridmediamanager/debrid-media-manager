@@ -2859,7 +2859,7 @@ const holdsBoth = (whole: number | null, a: number | null, b: number | null) =>
  * A season TVDB's mostly paired episodes do not cover maps nothing; where it is mapped, an
  * episode TMDB lacks is null if its number is another's on TMDB. Lists that agree map nothing.
  */
-export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[]) {
+export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[], alternate = false) {
 	const order = (a: ListedEpisode, b: ListedEpisode) =>
 		a.season - b.season || a.episode - b.episode;
 	const [a, b] = [tvdb, tmdb].map((list) => list.filter((row) => row.season > 0).sort(order));
@@ -2943,6 +2943,27 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[]) {
 		)
 			pair(found[0], found[1]);
 	}
+	// in TVDB's alternate order, its "X (1)" and "X (2)" in a row, in one season, are the two parts of
+	// the one regular episode TMDB titles X, however TVDB dates them: it dates The Office's "Goodbye,
+	// Michael (1)" seven months after its "(2)", TMDB's S7E21 "Goodbye, Michael". Not in its others:
+	// TVDB's aired "Imaginationland (2)" is South Park's S11E11 "Imaginationland, Episode II" on TMDB
+	if (alternate)
+		a.forEach((row, i) => {
+			const stem = /^(.*\S)\s*\(1\)$/.exec(row.name)?.[1];
+			const next = a[i + 1];
+			const j = stem ? (namedB.get(fold(stem)) ?? -1) : -1;
+			if (
+				j < 0 ||
+				pairs.has(i) ||
+				pairs.has(i + 1) ||
+				taken.has(j) ||
+				next?.season !== row.season ||
+				fold(next.name) !== fold(`${stem} (2)`)
+			)
+				return;
+			pair(i, j, { part: 1 });
+			pair(i + 1, j, { part: 2 });
+		});
 	// an episode of two is long for its own season: TMDB gives every LEGO Masters episode 90 minutes
 	const usual = new Map<string, number>();
 	const long = (row: ListedEpisode, side: 0 | 1) => {

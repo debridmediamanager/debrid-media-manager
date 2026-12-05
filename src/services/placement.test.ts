@@ -118,6 +118,7 @@ import titleParts from '@/test/fixtures/placement/title-parts.json';
 import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parentheses.json';
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
+import tvdbAlternateOrder from '@/test/fixtures/placement/tvdb-alternate-order.json';
 import tvdbPartsPastTmdb from '@/test/fixtures/placement/tvdb-parts-past-tmdb.json';
 import tvdbRevivalSeasons from '@/test/fixtures/placement/tvdb-revival-seasons.json';
 import tvdbSegments from '@/test/fixtures/placement/tvdb-segments.json';
@@ -1332,6 +1333,23 @@ describe("a dub's season 1 numbered on through TMDB's seasons, as the show's abs
 		expect(at('S01E028.')).toEqual(['S2E1', null]);
 		expect(at('S01E036.')).toEqual(['S2E9', null]);
 		expect(at('S01E085.')).toEqual(['S3E21', null]);
+	});
+});
+
+describe("a pack in TVDB's alternate order, its seasons as long as that order's (production's placement misses, 2026-12-05)", () => {
+	it("places each file on the TMDB episode TVDB's alternate order titles at its numbers", async () => {
+		const at = await placedCases(tvdbAlternateOrder);
+		// TURG's Amazon `The Office S01-S09` runs to 6, 22, 25, 19, 28, 26, 27, 24 and 27, as TVDB's
+		// alternate order does, where TMDB lists 23, 14, 26, 24, 24 and 23 in seasons 3 to 9: its
+		// `S07E23` is that order's "Goodbye, Michael (2)", the second part of TMDB's S7E21, and was
+		// placed on S7E22 "The Inner Circle"; `S07E27` "Search Committee (2)" was unplaced
+		expect(at('S07E22.')).toEqual(['S7E21', 1]);
+		expect(at('S07E23.')).toEqual(['S7E21', 2]);
+		expect(at('S07E24.')).toEqual(['S7E22', null]);
+		expect(at('S07E27.')).toEqual(['S7E24', 2]);
+		// "A Benihana Christmas (2)", not TMDB's S3E11 "Back from Vacation"
+		expect(at('S03E11.')).toEqual(['S3E10', 2]);
+		expect(at('S09E27.')).toEqual(['S9E23', 2]);
 	});
 });
 

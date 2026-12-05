@@ -228,8 +228,8 @@ export interface PlacementSources {
 	tvdbNamesOf?(imdbId: string): Promise<string[] | null>;
 	/** TheTVDB's series search for a title first aired in a year (`search`); absent or null where TVDB cannot be asked. */
 	searchTvdb?(query: string, year: number): Promise<any[] | null>;
-	/** A TheTVDB series' episodes in its default (aired) order, which Plex numbers by, or its DVD order. */
-	tvdbEpisodes?(tvdbId: number, order?: 'dvd'): Promise<any[] | null>;
+	/** A TheTVDB series' episodes in its default (aired) order, which Plex numbers by, or its DVD or alternate one. */
+	tvdbEpisodes?(tvdbId: number, order?: 'dvd' | 'alternate'): Promise<any[] | null>;
 	/** TMDB's `/find` for a TheTVDB episode id; absent or null where it cannot be asked. */
 	findTvdbEpisode?(tvdbEpisodeId: number): Promise<any | null>;
 	/** One Pace's list; absent, the list DMM holds now. */
@@ -2720,7 +2720,7 @@ function showAlignment(
 	details: any,
 	tvdbId: number,
 	sources: PlacementSources,
-	order?: 'dvd'
+	order?: 'dvd' | 'alternate'
 ) {
 	const shows = alignments.get(sources) ?? new Map();
 	alignments.set(sources, shows);
@@ -2743,7 +2743,7 @@ function showAlignment(
 				'air_date'
 			);
 			return {
-				aligned: alignTvdb(tvdb, tmdb),
+				aligned: alignTvdb(tvdb, tmdb, order === 'alternate'),
 				parts: alignParts(tvdb, tmdb),
 				tvdbLast: lastOf(tvdb),
 				tmdbLast: lastOf(tmdb),
@@ -2814,6 +2814,19 @@ function alignedLookup(
 				(dvd?.tvdbLast.get(season) ?? 0) >= episode ? [season] : []
 			)
 		);
+		// TVDB's alternate order where neither its aired nor its DVD one lists as many episodes of a season
+		// as the release numbers, and the release numbers every season to that order's length, in two
+		// or more seasons where it differs from the aired one: TURG's Amazon `The Office S01-S09` runs
+		// to 25, 28, 27 and 27 in seasons 3, 5, 7 and 9, as that order does, where TMDB lists 23, 26, 24
+		// and 23, so its `S07E23` is "Goodbye, Michael (2)", the second part of TMDB's S7E21
+		const alternate = past.some(([season]) => !onDvd.has(season))
+			? await showAlignment(showId, details, tvdbId, sources, 'alternate')
+			: null;
+		const onAlternate =
+			alternate &&
+			[...last].every(([season, episode]) => alternate.tvdbLast.get(season) === episode) &&
+			[...last].filter(([season, episode]) => aired.tvdbLast.get(season) !== episode).length >
+				1;
 		// TVDB's parts of TMDB's episodes only for a season the release numbers past TMDB's list: in one
 		// it may number as TMDB does, `S01E05` is TMDB's own fifth
 		const parted = new Set(
@@ -2823,7 +2836,9 @@ function alignedLookup(
 		);
 		return (season: number, episode: number) => {
 			const at = `${season}|${episode}`;
-			const found = (onDvd.has(season) ? dvd! : aired).aligned.get(at);
+			const found = (onAlternate ? alternate : onDvd.has(season) ? dvd! : aired).aligned.get(
+				at
+			);
 			return found === undefined && parted.has(season) ? aired.parts.get(at) : found;
 		};
 	};
