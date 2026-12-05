@@ -48,6 +48,7 @@ import kitchenNightmares from '@/test/fixtures/placement/kitchen-nightmares-tvdb
 import lost from '@/test/fixtures/placement/lost-tvdb-order.json';
 import namesakes from '@/test/fixtures/placement/miniseries-namesake-films.json';
 import mythbusters from '@/test/fixtures/placement/mythbusters-year-titles.json';
+import numbersRestated from '@/test/fixtures/placement/numbers-restated-in-title.json';
 import office from '@/test/fixtures/placement/office-tvdb-order.json';
 import oneSeasonComplete from '@/test/fixtures/placement/one-season-complete.json';
 import otherShows from '@/test/fixtures/placement/other-show-files.json';
@@ -590,6 +591,22 @@ describe("a pack that ends an arc's titles with the arc's count (Blue's Clues S0
 			season: 4,
 			episode: 9,
 		});
+	});
+});
+
+describe("a title that restates the file's own numbers (Dark Matter S01, production's placements, 2026-12-05)", () => {
+	// `S01E03.Episode.#1.3` read as "Episode 1" and an arc's count 3, so E03-E13 all took S1E1 "Episode
+	// One", and with most of the pack moved off its numbers the `Pilot.Part.1` and `.2` lost theirs
+	it('places every file on its own number', async () => {
+		const { releases } = await place(
+			[numbersRestated.request as PlaceRequest],
+			Infinity,
+			recordedSources(numbersRestated.answers),
+			async () => [null]
+		);
+		expect(releases[0].files.map((f) => [f.season, f.episode])).toEqual(
+			Array.from({ length: 13 }, (_, n) => [1, n + 1])
+		);
 	});
 });
 

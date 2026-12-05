@@ -1973,8 +1973,14 @@ async function byName(
 	// a count the file sets after a title TMDB leaves uncounted, in a numbered season: Blue's Clues'
 	// `S04E10.Making.Changes.5` (the fifth of an arc) is S4E9 "Making Changes"; never a part the
 	// file marks as one (`Pirates Special (2)`, `Part 2`), nor an episode that is itself a part,
+	// nor the file's own season and episode restated (Dark Matter's `S01E03.Episode.#1.3` is no S1E1
+	// "Episode One")
 	const counted =
-		listed && season !== null && season >= 1 && season < 1900
+		listed &&
+		season !== null &&
+		season >= 1 &&
+		season < 1900 &&
+		!` ${title.whole}`.endsWith(` ${season} ${episode}`)
 			? / (\d{1,2})$/.exec(title.whole)
 			: null;
 	const marked =

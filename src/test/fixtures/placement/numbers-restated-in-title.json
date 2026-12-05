@@ -1,0 +1,2410 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt4159076": null
+		},
+		"find": {
+			"tt4159076": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 62425,
+						"name": "Dark Matter",
+						"first_air_date": "2015-06-12"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"62425": {
+				"id": 62425,
+				"name": "Dark Matter",
+				"original_name": "Dark Matter",
+				"first_air_date": "2015-06-12",
+				"original_language": "en",
+				"origin_country": ["CA"],
+				"genres": [
+					{
+						"id": 10765
+					},
+					{
+						"id": 18
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "android"
+						},
+						{
+							"name": "space travel"
+						},
+						{
+							"name": "based on comic"
+						},
+						{
+							"name": "space"
+						},
+						{
+							"name": "memory loss"
+						},
+						{
+							"name": "space opera"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt4159076",
+					"tvdb_id": 292174
+				},
+				"networks": [
+					{
+						"id": 77,
+						"name": "Syfy"
+					},
+					{
+						"id": 170,
+						"name": "Space"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "暗物质"
+						},
+						{
+							"title": "Темная материя"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Dark Matter"
+							}
+						},
+						{
+							"data": {
+								"name": "Dark Matter"
+							}
+						},
+						{
+							"data": {
+								"name": "Mroczna materia"
+							}
+						},
+						{
+							"data": {
+								"name": "暗物质"
+							}
+						},
+						{
+							"data": {
+								"name": "Dark Matter"
+							}
+						},
+						{
+							"data": {
+								"name": "Dark Matter"
+							}
+						},
+						{
+							"data": {
+								"name": "Чёрная материя"
+							}
+						},
+						{
+							"data": {
+								"name": "Тъмна материя"
+							}
+						},
+						{
+							"data": {
+								"name": "Dark Matter"
+							}
+						},
+						{
+							"data": {
+								"name": "Materia întunecată"
+							}
+						},
+						{
+							"data": {
+								"name": "Темна матерія"
+							}
+						},
+						{
+							"data": {
+								"name": "暗物質"
+							}
+						},
+						{
+							"data": {
+								"name": "חומר אפל"
+							}
+						},
+						{
+							"data": {
+								"name": "다크 매터"
+							}
+						},
+						{
+							"data": {
+								"name": "Tamsioji materija"
+							}
+						},
+						{
+							"data": {
+								"name": "暗物質"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 26,
+						"air_date": "2017-06-09",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "2015-06-12",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 13,
+						"air_date": "2016-07-01",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 13,
+						"air_date": "2017-06-09",
+						"name": "Season 3"
+					}
+				]
+			},
+			"196322": {
+				"id": 196322,
+				"name": "Dark Matter",
+				"original_name": "Dark Matter",
+				"first_air_date": "2024-05-07",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 10765
+					},
+					{
+						"id": 18
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "chicago, illinois"
+						},
+						{
+							"name": "based on novel or book"
+						},
+						{
+							"name": "fish out of water"
+						},
+						{
+							"name": "scientist"
+						},
+						{
+							"name": "doppelgänger"
+						},
+						{
+							"name": "alternative reality"
+						},
+						{
+							"name": "physics professor"
+						},
+						{
+							"name": "teenage son"
+						},
+						{
+							"name": "college professor"
+						},
+						{
+							"name": "quantum physics"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt19231492",
+					"tvdb_id": 393159
+				},
+				"networks": [
+					{
+						"id": 2552,
+						"name": "Apple TV"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "Цёмная матэрыя"
+						},
+						{
+							"title": "人生复本"
+						},
+						{
+							"title": "暗物质"
+						},
+						{
+							"title": "Σκοτεινή ύλη"
+						},
+						{
+							"title": "Tamna tvar"
+						},
+						{
+							"title": "חומר אפל"
+						},
+						{
+							"title": "ماده تاریک"
+						},
+						{
+							"title": "Тамна материја"
+						},
+						{
+							"title": "Тёмная материя"
+						},
+						{
+							"title": "المادة المظلمة"
+						},
+						{
+							"title": "Durango 60623"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "'30일의 밤' - Dark Matter"
+							}
+						},
+						{
+							"data": {
+								"name": "Σκοτεινή Ύλη"
+							}
+						},
+						{
+							"data": {
+								"name": "Dark Matter : réalités parallèles"
+							}
+						},
+						{
+							"data": {
+								"name": "人生複本"
+							}
+						},
+						{
+							"data": {
+								"name": "人生複本"
+							}
+						},
+						{
+							"data": {
+								"name": "Temná hmota"
+							}
+						},
+						{
+							"data": {
+								"name": "Dark Matter – Der Zeitenläufer"
+							}
+						},
+						{
+							"data": {
+								"name": "डार्क मैटर"
+							}
+						},
+						{
+							"data": {
+								"name": "Sötét anyag"
+							}
+						},
+						{
+							"data": {
+								"name": "Mroczna materia"
+							}
+						},
+						{
+							"data": {
+								"name": "Matéria Escura"
+							}
+						},
+						{
+							"data": {
+								"name": "Matéria Escura"
+							}
+						},
+						{
+							"data": {
+								"name": "ダーク・マター"
+							}
+						},
+						{
+							"data": {
+								"name": "Темная материя"
+							}
+						},
+						{
+							"data": {
+								"name": "Temná hmota"
+							}
+						},
+						{
+							"data": {
+								"name": "Materia oscura"
+							}
+						},
+						{
+							"data": {
+								"name": "Materia oscura"
+							}
+						},
+						{
+							"data": {
+								"name": "Karanlık Madde"
+							}
+						},
+						{
+							"data": {
+								"name": "Темна матерія"
+							}
+						},
+						{
+							"data": {
+								"name": "Người Chạy Xuyên Không Gian - Dark Matter"
+							}
+						},
+						{
+							"data": {
+								"name": "Tamsioji materija"
+							}
+						},
+						{
+							"data": {
+								"name": "Materia întunecată"
+							}
+						},
+						{
+							"data": {
+								"name": "Тъмна материя"
+							}
+						},
+						{
+							"data": {
+								"name": "Dark Matter – Der Zeitenläufer"
+							}
+						},
+						{
+							"data": {
+								"name": "Цёмная матэрыя"
+							}
+						},
+						{
+							"data": {
+								"name": "შავი მატერია"
+							}
+						},
+						{
+							"data": {
+								"name": "ڈارک میٹر"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 9,
+						"air_date": "2024-05-07",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 10,
+						"air_date": "2026-08-27",
+						"name": "Season 2"
+					}
+				]
+			},
+			"334042": {
+				"id": 334042,
+				"name": "Dark Matter: The Official Podcast",
+				"original_name": "Dark Matter: The Official Podcast",
+				"first_air_date": "2026-08-27",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 10767
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "after show"
+						},
+						{
+							"name": "discussion"
+						},
+						{
+							"name": "video podcast"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": null,
+					"tvdb_id": null
+				},
+				"networks": [
+					{
+						"id": 247,
+						"name": "YouTube"
+					},
+					{
+						"id": 9468,
+						"name": "Apple Podcasts"
+					}
+				],
+				"alternative_titles": {
+					"results": []
+				},
+				"translations": {
+					"translations": []
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 1,
+						"air_date": "2026-08-03",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 10,
+						"air_date": "2026-08-27",
+						"name": "Season 2"
+					}
+				]
+			},
+			"112497": {
+				"id": 112497,
+				"name": "No Matter How Much the Night is Dark",
+				"original_name": "夜がどれほど暗くても",
+				"first_air_date": "2020-11-22",
+				"original_language": "ja",
+				"origin_country": ["JP"],
+				"genres": [
+					{
+						"id": 18
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "based on novel or book"
+						},
+						{
+							"name": "journalism"
+						},
+						{
+							"name": "investigation"
+						},
+						{
+							"name": "family tragedy"
+						},
+						{
+							"name": "magazine editor"
+						},
+						{
+							"name": "suspense"
+						},
+						{
+							"name": "mystery"
+						},
+						{
+							"name": "crime"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt13511190",
+					"tvdb_id": 392593
+				},
+				"networks": [
+					{
+						"id": 172,
+						"name": "WOWOW Prime"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "不管夜晚多黑"
+						},
+						{
+							"title": "Yoru Ga Dorehodo Kurakutemo"
+						},
+						{
+							"title": "連続ドラマＷ 夜がどれほど暗くても"
+						},
+						{
+							"title": "連続ドラマW 夜がどれほど暗くても"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "No Matter How Much the Night is Dark"
+							}
+						},
+						{
+							"data": {
+								"name": "无论夜晚有多黑暗"
+							}
+						},
+						{
+							"data": {
+								"name": "밤이 아무리 어두워도"
+							}
+						},
+						{
+							"data": {
+								"name": "不管夜晚多黑"
+							}
+						},
+						{
+							"data": {
+								"name": "No Matter How Dark The Night Is"
+							}
+						},
+						{
+							"data": {
+								"name": "不管夜晚多黑"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 4,
+						"air_date": "2020-11-22",
+						"name": "Season 1"
+					}
+				]
+			},
+			"43832": {
+				"id": 43832,
+				"name": "Dark Matters: Twisted But True",
+				"original_name": "Dark Matters: Twisted But True",
+				"first_air_date": "2011-08-31",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 99
+					},
+					{
+						"id": 10764
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "experiment"
+						},
+						{
+							"name": "psychopath"
+						},
+						{
+							"name": "science fiction"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt2014554",
+					"tvdb_id": 250734
+				},
+				"networks": [
+					{
+						"id": 226,
+						"name": "Science"
+					}
+				],
+				"alternative_titles": {
+					"results": []
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Dark Matters: Twisted But True"
+							}
+						},
+						{
+							"data": {
+								"name": "Mistérios"
+							}
+						},
+						{
+							"data": {
+								"name": "Die dunkle Seite der Wissenschaft"
+							}
+						},
+						{
+							"data": {
+								"name": "科学机密档案"
+							}
+						},
+						{
+							"data": {
+								"name": "Sötét anyag"
+							}
+						},
+						{
+							"data": {
+								"name": "Historian salaiset kansiot"
+							}
+						},
+						{
+							"data": {
+								"name": "科學機密檔案"
+							}
+						},
+						{
+							"data": {
+								"name": "Тёмные материи"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 6,
+						"air_date": "2011-08-31",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 13,
+						"air_date": "2012-07-14",
+						"name": "Season 2"
+					}
+				]
+			},
+			"60858": {
+				"id": 60858,
+				"name": "Heroes Reborn",
+				"original_name": "Heroes Reborn",
+				"first_air_date": "2015-09-24",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 10765
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "hero"
+						},
+						{
+							"name": "superhuman"
+						},
+						{
+							"name": "super power"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt3556944",
+					"tvdb_id": 279201
+				},
+				"networks": [
+					{
+						"id": 6,
+						"name": "NBC"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "Heroes Reborn"
+						},
+						{
+							"title": "Heroes Reborn : Dark Matters"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Heroes Reborn"
+							}
+						},
+						{
+							"data": {
+								"name": "Heroes Reborn"
+							}
+						},
+						{
+							"data": {
+								"name": "Heroes Reborn"
+							}
+						},
+						{
+							"data": {
+								"name": "Heroes Reborn"
+							}
+						},
+						{
+							"data": {
+								"name": "Heroes Reborn"
+							}
+						},
+						{
+							"data": {
+								"name": "Герои: Возрождение"
+							}
+						},
+						{
+							"data": {
+								"name": "Herosi: Odrodzenie"
+							}
+						},
+						{
+							"data": {
+								"name": "英雄：重生"
+							}
+						},
+						{
+							"data": {
+								"name": "Hrdinové - Znovuzrození"
+							}
+						},
+						{
+							"data": {
+								"name": "Eroii renăscuți"
+							}
+						},
+						{
+							"data": {
+								"name": "Hősök: Újjászületés"
+							}
+						},
+						{
+							"data": {
+								"name": "גיבורים נולדו מחדש"
+							}
+						},
+						{
+							"data": {
+								"name": "Les Héros : Le retour"
+							}
+						},
+						{
+							"data": {
+								"name": "Heroes Reborn"
+							}
+						},
+						{
+							"data": {
+								"name": "히어로즈 리본"
+							}
+						},
+						{
+							"data": {
+								"name": "Герои: Прераждане"
+							}
+						},
+						{
+							"data": {
+								"name": "Héroes Reborn"
+							}
+						},
+						{
+							"data": {
+								"name": "Hrdinovia: Znovuzrodenie"
+							}
+						},
+						{
+							"data": {
+								"name": "超異能英雄再啟"
+							}
+						},
+						{
+							"data": {
+								"name": "HEROES REBORN／ヒーローズ・リボーン"
+							}
+						},
+						{
+							"data": {
+								"name": "Heroes 再現"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 19,
+						"air_date": "2015-07-13",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "2015-09-24",
+						"name": "Season 1"
+					}
+				]
+			}
+		},
+		"season": {
+			"62425/0": {
+				"episodes": [
+					{
+						"id": 1327516,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "After Dark: Season 3 Episode 1",
+						"air_date": "2017-06-09",
+						"runtime": 43
+					},
+					{
+						"id": 1327515,
+						"season_number": 0,
+						"episode_number": 2,
+						"name": "After Dark: Season 3 Episode 2",
+						"air_date": "2017-06-09",
+						"runtime": 43
+					},
+					{
+						"id": 1330036,
+						"season_number": 0,
+						"episode_number": 3,
+						"name": "After Dark: Season 3 Episode 3",
+						"air_date": "2017-06-16",
+						"runtime": 43
+					},
+					{
+						"id": 2948272,
+						"season_number": 0,
+						"episode_number": 4,
+						"name": "After Dark: Season 3 Episode 4",
+						"air_date": "2017-06-23",
+						"runtime": 43
+					},
+					{
+						"id": 2948273,
+						"season_number": 0,
+						"episode_number": 5,
+						"name": "After Dark: Season 3 Episode 5",
+						"air_date": "2017-06-30",
+						"runtime": 43
+					},
+					{
+						"id": 2948275,
+						"season_number": 0,
+						"episode_number": 6,
+						"name": "After Dark: Season 3 Episode 6",
+						"air_date": "2017-07-07",
+						"runtime": 43
+					},
+					{
+						"id": 2948276,
+						"season_number": 0,
+						"episode_number": 7,
+						"name": "After Dark: Season 3 Episode 7",
+						"air_date": "2017-07-14",
+						"runtime": 43
+					},
+					{
+						"id": 2948279,
+						"season_number": 0,
+						"episode_number": 8,
+						"name": "After Dark: Season 3 Episode 8",
+						"air_date": "2017-07-21",
+						"runtime": 43
+					},
+					{
+						"id": 2948280,
+						"season_number": 0,
+						"episode_number": 9,
+						"name": "After Dark: Season 3 Episode 9",
+						"air_date": "2017-07-28",
+						"runtime": 43
+					},
+					{
+						"id": 2948281,
+						"season_number": 0,
+						"episode_number": 10,
+						"name": "After Dark: Season 3 Episode 10",
+						"air_date": "2017-08-04",
+						"runtime": 43
+					},
+					{
+						"id": 2948283,
+						"season_number": 0,
+						"episode_number": 11,
+						"name": "After Dark: Season 3 Episode 11",
+						"air_date": "2017-08-11",
+						"runtime": 43
+					},
+					{
+						"id": 2948284,
+						"season_number": 0,
+						"episode_number": 12,
+						"name": "After Dark: Season 3 Episode 12",
+						"air_date": "2017-08-18",
+						"runtime": 43
+					},
+					{
+						"id": 2948286,
+						"season_number": 0,
+						"episode_number": 13,
+						"name": "After Dark: Season 3 Episode 13",
+						"air_date": "2017-08-25",
+						"runtime": 43
+					},
+					{
+						"id": 4044614,
+						"season_number": 0,
+						"episode_number": 14,
+						"name": "Episode One: Hyperion-8",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 4044615,
+						"season_number": 0,
+						"episode_number": 15,
+						"name": "Episode Two: Let's Brawl",
+						"air_date": null,
+						"runtime": 2
+					},
+					{
+						"id": 4044616,
+						"season_number": 0,
+						"episode_number": 16,
+						"name": "Episode Three: VFX",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 4044617,
+						"season_number": 0,
+						"episode_number": 17,
+						"name": "Episode Four: Guns Guns Guns",
+						"air_date": null,
+						"runtime": 4
+					},
+					{
+						"id": 4044618,
+						"season_number": 0,
+						"episode_number": 18,
+						"name": "Episode Five: Humanoid",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 4044619,
+						"season_number": 0,
+						"episode_number": 19,
+						"name": "Episode Six: Introducing Nyx",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 4044620,
+						"season_number": 0,
+						"episode_number": 20,
+						"name": "Episode Seven: Wardrobe",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 4044621,
+						"season_number": 0,
+						"episode_number": 21,
+						"name": "Episode Eight: Alternate Reality",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 4044622,
+						"season_number": 0,
+						"episode_number": 22,
+						"name": "Episode Nine: Dwarf Star Tech",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 4044630,
+						"season_number": 0,
+						"episode_number": 23,
+						"name": "Episode Ten: So Who's In Charge?",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 4044631,
+						"season_number": 0,
+						"episode_number": 24,
+						"name": "Episode Eleven: The Market",
+						"air_date": null,
+						"runtime": 2
+					},
+					{
+						"id": 4044634,
+						"season_number": 0,
+						"episode_number": 25,
+						"name": "Episode Twelve: Shida Empire",
+						"air_date": null,
+						"runtime": 3
+					},
+					{
+						"id": 4044635,
+						"season_number": 0,
+						"episode_number": 26,
+						"name": "Episode Thirteen: The Finale",
+						"air_date": null,
+						"runtime": 3
+					}
+				]
+			},
+			"62425/1": {
+				"episodes": [
+					{
+						"id": 1054278,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Episode One",
+						"air_date": "2015-06-12",
+						"runtime": 43
+					},
+					{
+						"id": 1073985,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Episode Two",
+						"air_date": "2015-06-19",
+						"runtime": 43
+					},
+					{
+						"id": 1073986,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Episode Three",
+						"air_date": "2015-06-26",
+						"runtime": 43
+					},
+					{
+						"id": 1075406,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Episode Four",
+						"air_date": "2015-07-03",
+						"runtime": 43
+					},
+					{
+						"id": 1075407,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Episode Five",
+						"air_date": "2015-07-10",
+						"runtime": 43
+					},
+					{
+						"id": 1079095,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "Episode Six",
+						"air_date": "2015-07-17",
+						"runtime": 43
+					},
+					{
+						"id": 1079096,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Episode Seven",
+						"air_date": "2015-07-24",
+						"runtime": 43
+					},
+					{
+						"id": 1079097,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "Episode Eight",
+						"air_date": "2015-07-31",
+						"runtime": 43
+					},
+					{
+						"id": 1079098,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Episode Nine",
+						"air_date": "2015-08-07",
+						"runtime": 43
+					},
+					{
+						"id": 1079099,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "Episode Ten",
+						"air_date": "2015-08-14",
+						"runtime": 43
+					},
+					{
+						"id": 1079100,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "Episode Eleven",
+						"air_date": "2015-08-21",
+						"runtime": 43
+					},
+					{
+						"id": 1079101,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "Episode Twelve",
+						"air_date": "2015-08-28",
+						"runtime": 43
+					},
+					{
+						"id": 1079102,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "Episode Thirteen",
+						"air_date": "2015-08-28",
+						"runtime": 43
+					}
+				]
+			},
+			"62425/2": {
+				"episodes": [
+					{
+						"id": 1197044,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "Welcome to Your New Home",
+						"air_date": "2016-07-01",
+						"runtime": 43
+					},
+					{
+						"id": 1197045,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Kill Them All",
+						"air_date": "2016-07-08",
+						"runtime": 43
+					},
+					{
+						"id": 1197046,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "I've Seen the Other Side of You",
+						"air_date": "2016-07-15",
+						"runtime": 43
+					},
+					{
+						"id": 1197047,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "We Were Family",
+						"air_date": "2016-07-22",
+						"runtime": 43
+					},
+					{
+						"id": 1197573,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "We Voted Not to Space You",
+						"air_date": "2016-07-29",
+						"runtime": 43
+					},
+					{
+						"id": 1197574,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "We Should Have Seen This Coming",
+						"air_date": "2016-08-05",
+						"runtime": 43
+					},
+					{
+						"id": 1197575,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "She's One of Them Now",
+						"air_date": "2016-08-12",
+						"runtime": 43
+					},
+					{
+						"id": 1197576,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "Stuff to Steal, People to Kill",
+						"air_date": "2016-08-19",
+						"runtime": 43
+					},
+					{
+						"id": 1197577,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "Going Out Fighting",
+						"air_date": "2016-08-26",
+						"runtime": 43
+					},
+					{
+						"id": 1197578,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "Take the Shot",
+						"air_date": "2016-09-02",
+						"runtime": 43
+					},
+					{
+						"id": 1197579,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "Wish I'd Spaced You When I Had the Chance",
+						"air_date": "2016-09-09",
+						"runtime": 43
+					},
+					{
+						"id": 1197580,
+						"season_number": 2,
+						"episode_number": 12,
+						"name": "Sometimes in Life You Don't Get to Choose",
+						"air_date": "2016-09-09",
+						"runtime": 43
+					},
+					{
+						"id": 1197581,
+						"season_number": 2,
+						"episode_number": 13,
+						"name": "But First, We Save the Galaxy",
+						"air_date": "2016-09-16",
+						"runtime": 43
+					}
+				]
+			},
+			"62425/3": {
+				"episodes": [
+					{
+						"id": 1318809,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "Being Better Is So Much Harder",
+						"air_date": "2017-06-09",
+						"runtime": 43
+					},
+					{
+						"id": 1322618,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "It Doesn't Have to Be Like This",
+						"air_date": "2017-06-09",
+						"runtime": 43
+					},
+					{
+						"id": 1322619,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "Welcome to the Revolution",
+						"air_date": "2017-06-16",
+						"runtime": 43
+					},
+					{
+						"id": 1322620,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "All the Time in the World",
+						"air_date": "2017-06-23",
+						"runtime": 43
+					},
+					{
+						"id": 1322621,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "Give It Up, Princess",
+						"air_date": "2017-06-30",
+						"runtime": 43
+					},
+					{
+						"id": 1331203,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "One Last Card to Play",
+						"air_date": "2017-07-07",
+						"runtime": 43
+					},
+					{
+						"id": 1331204,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "Wish I Could Believe You",
+						"air_date": "2017-07-14",
+						"runtime": 43
+					},
+					{
+						"id": 1335313,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "Hot Chocolate",
+						"air_date": "2017-07-21",
+						"runtime": 43
+					},
+					{
+						"id": 1340398,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "Isn’t That a Paradox?",
+						"air_date": "2017-07-28",
+						"runtime": 43
+					},
+					{
+						"id": 1340399,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "Built, Not Born",
+						"air_date": "2017-08-04",
+						"runtime": 43
+					},
+					{
+						"id": 1340400,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "The Dwarf Star Conspiracy",
+						"air_date": "2017-08-11",
+						"runtime": 43
+					},
+					{
+						"id": 1340401,
+						"season_number": 3,
+						"episode_number": 12,
+						"name": "My Final Gift to You",
+						"air_date": "2017-08-18",
+						"runtime": 43
+					},
+					{
+						"id": 1340402,
+						"season_number": 3,
+						"episode_number": 13,
+						"name": "Nowhere to Go",
+						"air_date": "2017-08-25",
+						"runtime": 43
+					}
+				]
+			},
+			"196322/1": {
+				"episodes": [
+					{
+						"id": 3627806,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Are You Happy in Your Life?",
+						"air_date": "2024-05-07",
+						"runtime": 48
+					},
+					{
+						"id": 4115937,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Trip of a Lifetime",
+						"air_date": "2024-05-07",
+						"runtime": 59
+					},
+					{
+						"id": 4115938,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "The Box",
+						"air_date": "2024-05-14",
+						"runtime": 53
+					},
+					{
+						"id": 5127542,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "The Corridor",
+						"air_date": "2024-05-21",
+						"runtime": 63
+					},
+					{
+						"id": 5127543,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Worldless",
+						"air_date": "2024-05-28",
+						"runtime": 59
+					},
+					{
+						"id": 5127544,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "Superposition",
+						"air_date": "2024-06-04",
+						"runtime": 58
+					},
+					{
+						"id": 5127545,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "In the Fires of Dead Stars",
+						"air_date": "2024-06-11",
+						"runtime": 55
+					},
+					{
+						"id": 5127546,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "Jupiter",
+						"air_date": "2024-06-18",
+						"runtime": 51
+					},
+					{
+						"id": 5127547,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Entanglement",
+						"air_date": "2024-06-25",
+						"runtime": 62
+					}
+				]
+			},
+			"196322/2": {
+				"episodes": [
+					{
+						"id": 7122410,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "A Quiet Life",
+						"air_date": "2026-08-27",
+						"runtime": 54
+					},
+					{
+						"id": 7122411,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "A Perfect World",
+						"air_date": "2026-09-03",
+						"runtime": 58
+					},
+					{
+						"id": 7122412,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "Everything Beautiful, Everything Terrible",
+						"air_date": "2026-09-10",
+						"runtime": 59
+					},
+					{
+						"id": 7122413,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "Stars, Hide Your Fires",
+						"air_date": "2026-09-17",
+						"runtime": 52
+					},
+					{
+						"id": 7122414,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "Love and Be Loved",
+						"air_date": "2026-09-24",
+						"runtime": 55
+					},
+					{
+						"id": 7122415,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "What the Universe Is Made Of",
+						"air_date": "2026-10-01",
+						"runtime": 48
+					},
+					{
+						"id": 7122416,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "The Pyramid",
+						"air_date": "2026-10-08",
+						"runtime": 64
+					},
+					{
+						"id": 7122417,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "The Basic Oneness of Everything",
+						"air_date": "2026-10-15",
+						"runtime": 65
+					},
+					{
+						"id": 7122418,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "How to Build the Box",
+						"air_date": "2026-10-22",
+						"runtime": 61
+					},
+					{
+						"id": 7122419,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "No Quiet Life",
+						"air_date": "2026-10-29",
+						"runtime": 51
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"292174": {
+				"data": {
+					"episodes": [
+						{
+							"id": 6130478,
+							"name": "After Dark: Season 3 Episode 1",
+							"aired": "2017-06-09",
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 6130479,
+							"name": "After Dark: Season 3 Episode 2",
+							"aired": "2017-06-09",
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 6141207,
+							"name": "After Dark: Season 3 Episode 3",
+							"aired": "2017-06-16",
+							"number": 3,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 6168895,
+							"name": "After Dark: Season 3 Episode 4",
+							"aired": "2017-06-23",
+							"number": 4,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 6168896,
+							"name": "After Dark: Season 3 Episode 5",
+							"aired": "2017-06-30",
+							"number": 5,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 6182402,
+							"name": "After Dark: Season 3 Episode 6",
+							"aired": "2017-07-07",
+							"number": 6,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 6210718,
+							"name": "After Dark: Season 3 Episode 7",
+							"aired": "2017-07-14",
+							"number": 7,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 6210719,
+							"name": "After Dark: Season 3 Episode 8",
+							"aired": "2017-07-21",
+							"number": 8,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 6229453,
+							"name": "After Dark: Season 3 Episode 9",
+							"aired": "2017-07-28",
+							"number": 9,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 6240329,
+							"name": "After Dark: Season 3 Episode 10",
+							"aired": "2017-08-04",
+							"number": 10,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 6251936,
+							"name": "After Dark: Season 3 Episode 11",
+							"aired": "2017-08-11",
+							"number": 11,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 6266628,
+							"name": "After Dark: Season 3 Episode 12",
+							"aired": "2017-08-18",
+							"number": 12,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 6280270,
+							"name": "After Dark: Season 3 Episode 13",
+							"aired": "2017-08-25",
+							"number": 13,
+							"seasonNumber": 0,
+							"runtime": 45
+						},
+						{
+							"id": 5202651,
+							"name": "Episode One",
+							"aired": "2015-06-12",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5238011,
+							"name": "Episode Two",
+							"aired": "2015-06-19",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5238012,
+							"name": "Episode Three",
+							"aired": "2015-06-26",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5249323,
+							"name": "Episode Four",
+							"aired": "2015-07-03",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5249324,
+							"name": "Episode Five",
+							"aired": "2015-07-10",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5250687,
+							"name": "Episode Six",
+							"aired": "2015-07-17",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5250689,
+							"name": "Episode Seven",
+							"aired": "2015-07-24",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5252758,
+							"name": "Episode Eight",
+							"aired": "2015-07-31",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5252759,
+							"name": "Episode Nine",
+							"aired": "2015-08-07",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5252760,
+							"name": "Episode Ten",
+							"aired": "2015-08-14",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5255346,
+							"name": "Episode Eleven",
+							"aired": "2015-08-21",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5255347,
+							"name": "Episode Twelve",
+							"aired": "2015-08-28",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5255348,
+							"name": "Episode Thirteen",
+							"aired": "2015-08-28",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 45
+						},
+						{
+							"id": 5443955,
+							"name": "Welcome to Your New Home",
+							"aired": "2016-07-01",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 5443956,
+							"name": "Kill Them All",
+							"aired": "2016-07-08",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 5443957,
+							"name": "I've Seen the Other Side of You",
+							"aired": "2016-07-15",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 5443958,
+							"name": "We Were Family",
+							"aired": "2016-07-22",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 5443959,
+							"name": "We Voted Not to Space You",
+							"aired": "2016-07-29",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 5443960,
+							"name": "We Should Have Seen This Coming",
+							"aired": "2016-08-05",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 5443961,
+							"name": "She's One of Them Now",
+							"aired": "2016-08-12",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 5443966,
+							"name": "Stuff to Steal, People to Kill",
+							"aired": "2016-08-19",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 5581155,
+							"name": "Going Out Fighting",
+							"aired": "2016-08-26",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 5589797,
+							"name": "Take the Shot",
+							"aired": "2016-09-02",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 5595978,
+							"name": "Wish I'd Spaced You When I Had the Chance",
+							"aired": "2016-09-09",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 5602324,
+							"name": "Sometimes in Life You Don't Get to Choose",
+							"aired": "2016-09-09",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 5604011,
+							"name": "But First, We Save the Galaxy",
+							"aired": "2016-09-16",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 45
+						},
+						{
+							"id": 5782286,
+							"name": "Being Better Is So Much Harder",
+							"aired": "2017-06-09",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 5936160,
+							"name": "It Doesn't Have to Be Like This",
+							"aired": "2017-06-09",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 5970415,
+							"name": "Welcome to the Revolution",
+							"aired": "2017-06-16",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 5978989,
+							"name": "All the Time in the World",
+							"aired": "2017-06-23",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 5990764,
+							"name": "Give It Up, Princess",
+							"aired": "2017-06-30",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 6005244,
+							"name": "One Last Card to Play",
+							"aired": "2017-07-07",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 6006619,
+							"name": "Wish I Could Believe You",
+							"aired": "2017-07-14",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 6021933,
+							"name": "Hot Chocolate",
+							"aired": "2017-07-21",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 6027685,
+							"name": "Isn't That a Paradox?",
+							"aired": "2017-07-28",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 6040273,
+							"name": "Built, Not Born",
+							"aired": "2017-08-04",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 6051219,
+							"name": "The Dwarf Star Conspiracy",
+							"aired": "2017-08-11",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 6054316,
+							"name": "My Final Gift to You",
+							"aired": "2017-08-18",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 45
+						},
+						{
+							"id": 6065371,
+							"name": "Nowhere to Go",
+							"aired": "2017-08-25",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 45
+						}
+					]
+				}
+			},
+			"393159": {
+				"data": {
+					"episodes": [
+						{
+							"id": 10563683,
+							"name": "An Inside Look",
+							"aired": "2024-05-08",
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 8083754,
+							"name": "Are You Happy in Your Life?",
+							"aired": "2024-05-08",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 46
+						},
+						{
+							"id": 9519076,
+							"name": "Trip of a Lifetime",
+							"aired": "2024-05-08",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 53
+						},
+						{
+							"id": 9519077,
+							"name": "The Box",
+							"aired": "2024-05-15",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 10294885,
+							"name": "The Corridor",
+							"aired": "2024-05-22",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 59
+						},
+						{
+							"id": 10294886,
+							"name": "Worldless",
+							"aired": "2024-05-29",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 55
+						},
+						{
+							"id": 10294887,
+							"name": "Superposition",
+							"aired": "2024-06-05",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 54
+						},
+						{
+							"id": 10294888,
+							"name": "In the Fires of Dead Stars",
+							"aired": "2024-06-12",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 51
+						},
+						{
+							"id": 10294889,
+							"name": "Jupiter",
+							"aired": "2024-06-19",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 47
+						},
+						{
+							"id": 10294890,
+							"name": "Entanglement",
+							"aired": "2024-06-26",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 58
+						},
+						{
+							"id": 11728983,
+							"name": "A Quiet Life",
+							"aired": "2026-08-28",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 53
+						},
+						{
+							"id": 11729059,
+							"name": "A Perfect World",
+							"aired": "2026-09-04",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 58
+						},
+						{
+							"id": 11729060,
+							"name": "Everything Beautiful, Everything Terrible",
+							"aired": "2026-09-11",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 58
+						},
+						{
+							"id": 11729061,
+							"name": "Stars, Hide Your Fires",
+							"aired": "2026-09-18",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 51
+						},
+						{
+							"id": 11729062,
+							"name": "Love and Be Loved",
+							"aired": "2026-09-25",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 55
+						},
+						{
+							"id": 11729063,
+							"name": "What the Universe Is Made Of",
+							"aired": "2026-10-02",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 48
+						},
+						{
+							"id": 11729064,
+							"name": "The Pyramid",
+							"aired": "2026-10-09",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 63
+						},
+						{
+							"id": 11729065,
+							"name": "The Basic Oneness of Everything",
+							"aired": "2026-10-16",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 65
+						},
+						{
+							"id": 11729066,
+							"name": "How to Build the Box",
+							"aired": "2026-10-23",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 60
+						},
+						{
+							"id": 11729067,
+							"name": "No Quiet Life",
+							"aired": "2026-10-30",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 51
+						}
+					]
+				}
+			},
+			"393159/dvd": {
+				"data": {
+					"episodes": [
+						{
+							"id": 8083754,
+							"name": "Are You Happy in Your Life?",
+							"aired": "2024-05-08",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 46
+						},
+						{
+							"id": 9519076,
+							"name": "Trip of a Lifetime",
+							"aired": "2024-05-08",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 53
+						},
+						{
+							"id": 9519077,
+							"name": "The Box",
+							"aired": "2024-05-15",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 49
+						},
+						{
+							"id": 10294885,
+							"name": "The Corridor",
+							"aired": "2024-05-22",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 59
+						},
+						{
+							"id": 10294886,
+							"name": "Worldless",
+							"aired": "2024-05-29",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 55
+						},
+						{
+							"id": 10294887,
+							"name": "Superposition",
+							"aired": "2024-06-05",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 54
+						},
+						{
+							"id": 10294888,
+							"name": "In the Fires of Dead Stars",
+							"aired": "2024-06-12",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 51
+						},
+						{
+							"id": 10294889,
+							"name": "Jupiter",
+							"aired": "2024-06-19",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 47
+						},
+						{
+							"id": 10294890,
+							"name": "Entanglement",
+							"aired": "2024-06-26",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 58
+						}
+					]
+				}
+			}
+		},
+		"searchTv": {
+			"Dark Matter": {
+				"results": [
+					{
+						"id": 196322,
+						"name": "Dark Matter",
+						"original_name": "Dark Matter",
+						"first_air_date": "2024-05-07"
+					},
+					{
+						"id": 62425,
+						"name": "Dark Matter",
+						"original_name": "Dark Matter",
+						"first_air_date": "2015-06-12"
+					},
+					{
+						"id": 334042,
+						"name": "Dark Matter: The Official Podcast",
+						"original_name": "Dark Matter: The Official Podcast",
+						"first_air_date": "2026-08-27"
+					},
+					{
+						"id": 112497,
+						"name": "No Matter How Much the Night is Dark",
+						"original_name": "夜がどれほど暗くても",
+						"first_air_date": "2020-11-22"
+					},
+					{
+						"id": 43832,
+						"name": "Dark Matters: Twisted But True",
+						"original_name": "Dark Matters: Twisted But True",
+						"first_air_date": "2011-08-31"
+					},
+					{
+						"id": 60858,
+						"name": "Heroes Reborn",
+						"original_name": "Heroes Reborn",
+						"first_air_date": "2015-09-24"
+					}
+				]
+			},
+			"dark matter": {
+				"results": [
+					{
+						"id": 196322,
+						"name": "Dark Matter",
+						"original_name": "Dark Matter",
+						"first_air_date": "2024-05-07"
+					},
+					{
+						"id": 62425,
+						"name": "Dark Matter",
+						"original_name": "Dark Matter",
+						"first_air_date": "2015-06-12"
+					},
+					{
+						"id": 334042,
+						"name": "Dark Matter: The Official Podcast",
+						"original_name": "Dark Matter: The Official Podcast",
+						"first_air_date": "2026-08-27"
+					},
+					{
+						"id": 112497,
+						"name": "No Matter How Much the Night is Dark",
+						"original_name": "夜がどれほど暗くても",
+						"first_air_date": "2020-11-22"
+					},
+					{
+						"id": 43832,
+						"name": "Dark Matters: Twisted But True",
+						"original_name": "Dark Matters: Twisted But True",
+						"first_air_date": "2011-08-31"
+					},
+					{
+						"id": 60858,
+						"name": "Heroes Reborn",
+						"original_name": "Heroes Reborn",
+						"first_air_date": "2015-09-24"
+					}
+				]
+			}
+		},
+		"episodeGroups": {
+			"196322": {
+				"results": []
+			}
+		},
+		"seasonEpisodes": {
+			"tt19231492/1": {
+				"1": "tt21158452",
+				"2": "tt21158488",
+				"3": "tt21159258",
+				"4": "tt21199482",
+				"5": "tt21305728",
+				"6": "tt21306720",
+				"7": "tt21306760",
+				"8": "tt21314988",
+				"9": "tt21318438"
+			}
+		}
+	},
+	"request": {
+		"name": "Dark.Matter.S01.2015.BluRay.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR",
+		"hash": null,
+		"imdbId": "tt4159076",
+		"files": [
+			{
+				"path": "Dark.Matter.S01E01.Pilot.Part.1.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Dark.Matter.S01E02.Pilot.Part.2.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Dark.Matter.S01E03.Episode.#1.3.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Dark.Matter.S01E04.Episode.#1.4.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Dark.Matter.S01E05.Episode.#1.5.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Dark.Matter.S01E06.Episode.#1.6.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Dark.Matter.S01E07.Episode.#1.7.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Dark.Matter.S01E08.Episode.#1.8.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Dark.Matter.S01E09.Episode.#1.9.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Dark.Matter.S01E10.Episode.#1.10.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Dark.Matter.S01E11.Episode.#1.11.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Dark.Matter.S01E12.Episode.#1.12.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			},
+			{
+				"path": "Dark.Matter.S01E13.Episode.#1.13.1080p.TrueHD.5.1.AVC.REMUX-FraMeSToR.mkv",
+				"folder": ""
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "production's placement (a sponsor's zurg), rebuilt from DMM's file list for the hash with `parts` and `shows`, 2026-12-05: the release's 13 videos"
+}
