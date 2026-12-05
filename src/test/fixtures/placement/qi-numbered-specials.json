@@ -7190,11 +7190,11 @@
 					},
 					{
 						"path": "QI - s00e07 - QI Comic Relief 2022 Special.mkv",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 11,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 3984628
 					},
 					{
 						"path": "QI - s00e10 - Series 01 - Bonus Bits & Bloopers.mp4",

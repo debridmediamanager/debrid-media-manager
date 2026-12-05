@@ -3694,6 +3694,12 @@ describe("QI's numbered specials", () => {
 		// `Series 02` is no "Series 1 Bonus Bits & Bloopers" (S0E14): "Series 2 Banter Part 2"
 		expect(await placedAt('QI - s00e14 - Series 02 - Banter (Part 2)')).toEqual([0, 13]);
 	});
+
+	it("places a special titled with the show's two letters before TMDB's title", async () => {
+		// S0E11 "Comic Relief 2022 Special"; the whole pack put it on S0E7 "Bonus Bits & Bloopers -
+		// Series 1" by its number
+		expect(await placedAt('QI - s00e07 - QI Comic Relief 2022 Special')).toEqual([0, 11]);
+	});
 });
 
 describe('a title TMDB spells otherwise', () => {

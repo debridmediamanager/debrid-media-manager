@@ -2040,7 +2040,9 @@ async function byName(
 	}
 	// TMDB's title with the show's name before it: Ed, Edd n Eddy's `S00E05 - Big Picture Show` is
 	// "Ed, Edd n Eddy's Big Picture Show", ODDTAXI's `S00E14 [Picture Drama]` "Odd Taxi Picture Drama"
-	const shows = show.names.map((name) => words(name).join('')).filter((name) => name.length >= 3);
+	// QI's two letters too, before a title only: its `s00e07 - QI Comic Relief 2022 Special` is S0E11
+	// "Comic Relief 2022 Special"
+	const shows = show.names.map((name) => words(name).join('')).filter((name) => name.length >= 2);
 	// and the show's name after an article: Robot Chicken's `S07E16 Bitch Pudding Special` is "The
 	// Robot Chicken Bitch Pudding Special"
 	const unshown = (text: string) => {
@@ -2058,8 +2060,10 @@ async function byName(
 			}
 		// or after it: The World at War's `S00E01 - The Making of the Series` is S0E9 "The Making of
 		// the Series: The World at War"
-		for (let k = list.length - 1; k > 0; k--)
-			if (shows.includes(list.slice(k).join(''))) return list.slice(0, k);
+		for (let k = list.length - 1; k > 0; k--) {
+			const tail = list.slice(k).join('');
+			if (tail.length >= 3 && shows.includes(tail)) return list.slice(0, k);
+		}
 		return list;
 	};
 	// what is left, its leading article aside: MythBusters' `S16E10_MythBusters-The_Reunion` is S14E11
