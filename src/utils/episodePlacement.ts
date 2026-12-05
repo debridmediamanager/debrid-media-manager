@@ -2230,9 +2230,27 @@ async function byName(
 	// S14-…-2023` is Channel 4's 2023 series, which TMDB lists apart, and its `S14E02-Biscuit.Week`
 	// is no "Biscuit Week" of the BBC's 2016 series
 	const since = parseName(release).year;
-	const aired = (item: { airDate: string | null }) =>
+	// nor another season's title dated with another year than the file's, the years plain() drops on
+	// both sides aside: WWE SmackDown's `S11E1 - SmackDown - Jan. 02, 2009` is no S5E1 "SmackDown -
+	// Jan. 02, 2003"
+	const yearsOf = (text: string) =>
+		/(?: (?:19|20)\d{2}){1,2}$/
+			.exec(` ${words(text).join(' ')}`)?.[0]
+			.trim()
+			.split(' ') ?? [];
+	const rest = ` ${words(titleRest(file, numbers)).join(' ')} `;
+	const from = rest.indexOf(` ${title.whole} `);
+	const dated =
+		yearsOf(title.whole).at(-1) ??
+		(from < 0
+			? undefined
+			: /^(?:19|20)\d{2}$/.exec(
+					rest.slice(from + title.whole.length + 2).split(' ')[0]
+				)?.[0]);
+	const aired = (item: { name: string; airDate: string | null }) =>
 		(season === null || season < 1900 || Boolean(item.airDate?.startsWith(String(season)))) &&
-		!(since && item.airDate && Number(item.airDate.slice(0, 4)) < since);
+		!(since && item.airDate && Number(item.airDate.slice(0, 4)) < since) &&
+		!(dated && yearsOf(item.name).length && !yearsOf(item.name).includes(dated));
 	const others = await Promise.all(
 		show.seasons
 			.filter((row) => row.season !== season)

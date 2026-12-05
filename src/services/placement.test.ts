@@ -26,6 +26,7 @@ import bracketedNumber from '@/test/fixtures/placement/bracketed-number.json';
 import bracketedNxm from '@/test/fixtures/placement/bracketed-nxm.json';
 import bracketed from '@/test/fixtures/placement/bracketed-titles.json';
 import cjkSeasons from '@/test/fixtures/placement/cjk-season-titles.json';
+import datedTitleYear from '@/test/fixtures/placement/dated-title-year.json';
 import directorsCuts from '@/test/fixtures/placement/directors-cut-primes.json';
 import dubStudio from '@/test/fixtures/placement/dub-studio-season.json';
 import e00Parts from '@/test/fixtures/placement/e00-parts-in-parentheses.json';
@@ -4611,5 +4612,37 @@ describe("a title after the file's count and a label (Clannad S02, rex on fun)",
 		expect(at('S00E03.Episode.49')).toEqual([0, 5]);
 		expect(at('S02E23')).toEqual([0, 3]);
 		expect(at('S02E01')).toEqual([2, 1]);
+	});
+});
+
+describe("a dated title cut at its year (the code review's sweep of real packs, 2026-12-05)", () => {
+	// `placed` is each file's season and episode, recorded with the fix
+	const placed = async () => {
+		const { releases } = await place(
+			[datedTitleYear.request as PlaceRequest],
+			Infinity,
+			recordedSources(datedTitleYear.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', tmdbId: 1549 });
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+		]);
+		expect(at).toEqual(datedTitleYear.placed);
+		return (part: string) => at.find(([path]) => path!.includes(part))![1];
+	};
+
+	it("places a file on its own season's day, not another year's of the same date", async () => {
+		const at = await placed();
+		// the file's title cut before its year and TMDB's with its year dropped, `SmackDown - Jan. 02`
+		// read as S5E1 "SmackDown - Jan. 02, 2003" and `May. 26` as S7E21 "SmackDown - May. 26, 2005"
+		expect(at('2009 S11E1 - ')).toBe('S11E1');
+		expect(at('2009 S11E10 - ')).toBe('S11E10');
+		expect(at('2006 S8E21 - ')).toBe('S8E21');
+		expect(at('2010 S12E1 - ')).toBe('S12E1');
+		// and the first SmackDown, TMDB's S1E1 "SmackDown - Apr. 29, 1999", no longer one of two
+		expect(at('1999 S0E1 - ')).toBe('S1E1');
 	});
 });
