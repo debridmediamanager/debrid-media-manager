@@ -1560,6 +1560,11 @@ const plain = (text: string) =>
 		// a number's leading zeros (QI's `Series 01 - Bonus Bits & Bloopers` is "Series 1 Bonus Bits &
 		// Bloopers")
 		.replace(/(?:^|(?<= ))0+(?=\d)/g, '')
+		// an ordinal as its figure (Happy Days' `3rd Anniversary Show` is "The Third Anniversary Show")
+		.replace(SPELLED_ORDINAL, (word) => {
+			const n = ORDINALS.indexOf(word) + 1;
+			return `${n}${ordinal(n)}`;
+		})
 		.replace(/(?: (?:19|20)\d{2}){1,2}$/, '')
 		.replace(
 			/ (?:part |pt )?(one|two|three|four|five|\d{1,2})(?: of \d{1,2})?$/,
@@ -2283,6 +2288,7 @@ const ORDINALS = [
 	'ninth',
 	'tenth',
 ];
+const SPELLED_ORDINAL = new RegExp(`(?:^|(?<= ))(?:${ORDINALS.join('|')})(?= |$)`, 'g');
 const ROMAN_SEASONS = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
 // an OVA word and the number after it: `OVA`, `OAD`, `OVA1`, `OVA - 2`
 const OVA_WORD = /(?:^|[^a-z\d])(?:ova|oad)(?:[\s._-]*(\d{1,2}))?(?![a-z\d])/gi;

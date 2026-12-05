@@ -740,6 +740,20 @@ describe('a file numbered with a hyphen between season and episode (Happy Days, 
 		// the title after `4-04`, not `04 A place…`: TMDB's S4E7 "A Place of His Own"
 		expect(on('4-04 - A place of his own')).toBe('S4E7');
 	});
+
+	it('reads an ordinal written as a figure as the word TMDB spells', async () => {
+		const { releases } = await place(
+			[seasonHyphen.request as PlaceRequest],
+			Infinity,
+			recordedSources(seasonHyphen.answers)
+		);
+		const file = (part: string) => releases[0].files.find((f) => f.path.includes(part))!;
+		// TMDB's S0E2 "The Third Anniversary Show"; unplaced before
+		const third = file('4-24 - 3rd Anniversary Show');
+		expect([third.season, third.episode]).toEqual([0, 2]);
+		// S0E3 is "The Fourth Anniversary Show": a Special is not a Show, so it stays unplaced
+		expect(file('4th Anniversary Special').season).toBeNull();
+	});
 });
 
 describe('a number in brackets before the title (2026-12-04)', () => {
