@@ -232,6 +232,9 @@ const SEVERAL_SEASONS =
 // A folder of what is not an episode: Smallville's `Stagione 6/Extra`.
 const EXTRAS_FOLDER =
 	/^(?:extras?|bonus|featurettes?|behind the scenes|deleted scenes|interviews?|trailers?|samples?|other)$/i;
+// or one named for them beside other words: Farscape's `Farscape Extras/Season 02 Extras`, La Femme
+// Nikita's `LFN - Deleted Scenes`
+const EXTRAS_WORD = /\b(?:extras?|bonus|featurettes?|behind the scenes|deleted scenes)\b/i;
 // A number in brackets before the title, no group's name: La Femme Nikita's `[1x01] Nikita`, My
 // Life as a Teenage Robot's `Season 1/[10] Speak No Evil [The Cyclonus Horde]`; never a season 0,
 // which is a group (`[0x539] Seishun Buta Yarou…`)
@@ -602,8 +605,18 @@ export function fileNumbers(
 	// a season's episode 0 is a special `specialOf` places, and the tags after it number nothing:
 	// `Would.I.Lie.to.You.S15E00.At.Christmas.1080p.iP.WEB-DL.AAC2.0.H.264-NTb` is no S2E64
 	if (SPECIAL_ZERO.test(unchecked)) return null;
-	// Suits' `Extras/Season 03/Episode 16 Alternate Opening`
-	if (folder?.split('/').some((part) => EXTRAS_FOLDER.test(part.trim()))) return null;
+	// Suits' `Extras/Season 03/Episode 16 Alternate Opening`; never the show's own name (Ricky
+	// Gervais' `Extras Season 1`) nor the release's own folder (`Adventure Time … + Extras`)
+	const extras = (part: string) => {
+		const word = EXTRAS_WORD.exec(part)?.[0];
+		return Boolean(
+			word &&
+			part.trim() !== release.trim() &&
+			!` ${words(parseName(release).title).join(' ')} `.includes(` ${words(word).join(' ')} `)
+		);
+	};
+	if (folder?.split('/').some((part) => EXTRAS_FOLDER.test(part.trim()) || extras(part)))
+		return null;
 	const chaptered = chapter(unchecked);
 	if (chaptered) return chaptered;
 	// how far the halves before it run is TMDB's to say, so only its title places it

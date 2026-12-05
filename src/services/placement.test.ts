@@ -35,6 +35,7 @@ import episodeCopies from '@/test/fixtures/placement/episode-copies-in-one-relea
 import tokensOtherwise from '@/test/fixtures/placement/episode-tokens-written-otherwise.json';
 import betweenPairs from '@/test/fixtures/placement/episodes-between-aligned-pairs.json';
 import episodesSentFilmIds from '@/test/fixtures/placement/episodes-sent-film-ids.json';
+import extrasNamedSo from '@/test/fixtures/placement/extras-folders-named-so.json';
 import fairyTail from '@/test/fixtures/placement/fairy-tail-ovas.json';
 import filmNumbered from '@/test/fixtures/placement/film-numbered-specials.json';
 import filmsBeforeShows from '@/test/fixtures/placement/films-before-shows.json';
@@ -97,23 +98,23 @@ import segmentLetters from '@/test/fixtures/placement/segment-letters.json';
 import segmentMarks from '@/test/fixtures/placement/segment-marks-in-titles.json';
 import segmentOfEpisode from '@/test/fixtures/placement/segment-of-tmdb-episode.json';
 import segmentRunAtNumber from '@/test/fixtures/placement/segment-run-at-own-number.json';
-import segmentTitled from '@/test/fixtures/placement/segment-titled-tvdb-episodes.json';
 import segmentInitials from '@/test/fixtures/placement/segment-title-initials.json';
+import segmentTitled from '@/test/fixtures/placement/segment-titled-tvdb-episodes.json';
 import segmentTitles from '@/test/fixtures/placement/segment-titles.json';
 import segmentsDaysApart from '@/test/fixtures/placement/segments-days-apart.json';
 import joinedByAndSpelled from '@/test/fixtures/placement/segments-joined-by-and-spelled.json';
 import joinedByAnd from '@/test/fixtures/placement/segments-joined-by-and.json';
 import joinedByCommas from '@/test/fixtures/placement/segments-joined-by-commas.json';
 import serialPack from '@/test/fixtures/placement/serial-in-show-pack.json';
-import shortFilmsSent from '@/test/fixtures/placement/short-films-sent-for-features.json';
 import sharedTitlePack from '@/test/fixtures/placement/shared-title-pack.json';
+import shortFilmsSent from '@/test/fixtures/placement/short-films-sent-for-features.json';
 import showNameFirst from '@/test/fixtures/placement/show-name-before-title.json';
 import showNamedTitles from '@/test/fixtures/placement/show-named-titles.json';
 import showsByTitle from '@/test/fixtures/placement/shows-named-by-title.json';
 import byRuntime from '@/test/fixtures/placement/shows-told-apart-by-runtime.json';
 import siblingShows from '@/test/fixtures/placement/sibling-shows.json';
-import spanishChapters from '@/test/fixtures/placement/spanish-chapter-numbers.json';
 import spanPastTitled from '@/test/fixtures/placement/span-past-titled-episode.json';
+import spanishChapters from '@/test/fixtures/placement/spanish-chapter-numbers.json';
 import specialsByTitle from '@/test/fixtures/placement/specials-by-title.json';
 import spellingVariants from '@/test/fixtures/placement/spelling-variants.json';
 import splitShowGenericTitles from '@/test/fixtures/placement/split-show-generic-titles.json';
@@ -4512,6 +4513,9 @@ describe("TVDB's title a year off, where TVDB lists TMDB's episode at its own nu
 		const files = await placedFiles(yearApart);
 		const of = (part: string) => files[2].find(([path]) => path!.includes(part))![1];
 		expect(of('s01e35')).toBe('S2E36');
+	});
+});
+
 describe('a pack numbered in its own order, titled before an audio tag (Miraculous S01, rex on fun)', () => {
 	it('places each file on the episode TMDB titles as it, `AAC5.1` no word of its title', async () => {
 		const { releases } = await place(
@@ -4786,5 +4790,33 @@ describe("a number that begins a title (the code review's sweep of real packs, 2
 		// `2017`, read as the show's running number and cut from the title as a year, was no count
 		// of S7E1, TMDB's "2017"
 		expect(at('S07E01 - 2017')).toBe('S7E1');
+	});
+});
+
+describe("a folder of extras named beside other words (the code review's sweep of real packs, 2026-12-05)", () => {
+	it('places no file of it as an episode', async () => {
+		const { releases } = await place(
+			[extrasNamedSo.request as PlaceRequest],
+			Infinity,
+			recordedSources(extrasNamedSo.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', tmdbId: 4271 });
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+		]);
+		// `placed` is each file's season and episode, recorded with the fix
+		expect(at).toEqual(extrasNamedSo.placed);
+		const of = (part: string) => at.find(([path]) => path!.includes(part))![1];
+		// `Farscape Extras/Season 02 Extras` read as a season's folder: its deleted scenes were titled
+		// onto their episodes beside the episodes themselves, and the scenes of a part took the part
+		expect(of('Deleted Scene - Episode 01 - Mind The Baby')).toBeNull();
+		expect(of('Directors Cut - Episode 01 - Mind The Baby')).toBeNull();
+		expect(of('S02E01 Mind the Baby')).toBe('S2E1');
+		expect(of('S02E11 Look at the Princess Part I')).toBe('S2E11');
+		// and an extra TMDB lists as a special is that special still
+		expect(of('Directors Cut - Broadcast Comparison - Episode 01')).toBe('S0E20');
 	});
 });

@@ -68,6 +68,37 @@ describe('fileNumbers', () => {
 		});
 	});
 
+	it('reads a folder named for extras beside other words as one of extras, never the show or release', () => {
+		// the code review's sweep (2026-12-05): Farscape's `Farscape Extras/Season 02 Extras` held deleted
+		// scenes titled onto their episodes
+		expect(
+			fileNumbers(
+				'Farscape (1999) S01-S04 + The Peacekeeper Wars + Extras',
+				'Farscape Extras/Season 02 Extras',
+				'Deleted Scene - Episode 01 - Mind The Baby.mkv',
+				false
+			)
+		).toBeNull();
+		// constructed: no release of Ricky Gervais' Extras, nor one listed under a folder of its own
+		// name, is in production's record
+		expect(
+			fileNumbers(
+				'Extras Complete Series',
+				'Extras Season 1',
+				'01 - Andy Meets Ben Stiller.mkv',
+				false
+			)
+		).toMatchObject({ season: 1, episode: 1 });
+		expect(
+			fileNumbers(
+				'Adventure Time Season 1 + Extras',
+				'Adventure Time Season 1 + Extras',
+				'01 - Slumber Party Panic.mkv',
+				false
+			)
+		).toMatchObject({ season: 1, episode: 1 });
+	});
+
 	it('reads a bracketed episode number before a title with a special word in it', () => {
 		// zurg on fun (2026-11-10), `My Hero Academia`'s `Season 3`: TMDB's S3E20 "Special Episode:
 		// Save the World with Love!", the 58th, was left unnumbered as a special
