@@ -117,6 +117,9 @@ export async function uploadNzbToRd(params: {
 	name: string;
 	rdKey: string;
 	oauth?: { clientId: string; clientSecret: string; refreshToken: string } | null;
+	/** The title to file the finished release under; without one it stays private. */
+	imdbId?: string;
+	returnPath?: string;
 }): Promise<Nzb2rdJob> {
 	const response = await fetch('/api/nzb2rd/upload', {
 		method: 'POST',

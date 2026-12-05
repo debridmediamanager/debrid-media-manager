@@ -555,3 +555,75 @@ describe('Transfers page — older pages', () => {
 		expect(screen.queryByTitle('Newer transfers')).not.toBeInTheDocument();
 	});
 });
+
+// An NZB from the user's own disk: named by the identifier when it can, by the
+// user when it cannot, and sent without a title when they decline.
+describe('Transfers page NZB upload', () => {
+	const NZB = '<nzb></nzb>';
+	const uploads = () =>
+		vi
+			.mocked(fetch as any)
+			.mock.calls.filter(([url]: [string]) => url === '/api/nzb2rd/upload')
+			.map(([, init]: [string, RequestInit]) => JSON.parse(init.body as string));
+
+	const pick = async (name: string, identified: unknown) => {
+		vi.mocked(fetch as any).mockImplementation(async (url: string) => {
+			if (url === '/api/library/identify')
+				return { ok: true, status: 200, json: async () => ({ results: [identified] }) };
+			if (url === '/api/nzb2rd/upload')
+				return { ok: true, status: 201, json: async () => ({ id: 'job-9' }) };
+			return listResponse([row()]);
+		});
+		const { container } = render(<TransfersPage />);
+		await waitFor(() => expect(screen.getByText('Tracked Movie')).toBeInTheDocument());
+		const file = new File([NZB], name);
+		file.text = async () => NZB; // jsdom's File has no text()
+		fireEvent.change(container.querySelector('input[type=file]')!, {
+			target: { files: [file] },
+		});
+	};
+
+	it('sends an identified release under its title, with no question asked', async () => {
+		await pick('Big.Buck.Bunny.2008.1080p.nzb', {
+			imdbId: 'tt1254207',
+			title: 'Big Buck Bunny',
+			year: 2008,
+			kind: 'movie',
+		});
+
+		await waitFor(() => expect(uploads()).toHaveLength(1));
+		expect(uploads()[0]).toMatchObject({
+			name: 'Big.Buck.Bunny.2008.1080p.nzb',
+			nzbText: NZB,
+			rdKey: 'test-rd-key',
+			imdbId: 'tt1254207',
+			returnPath: '/movie/tt1254207',
+		});
+		expect(screen.queryByText('Pick the title (IMDB)')).toBeNull();
+	});
+
+	it('asks for the title when the identifier has none, and trusts no kind for a pasted id', async () => {
+		await pick('Some.Show.S02E03.720p.nzb', null);
+
+		await waitFor(() => expect(screen.getByText('Pick the title (IMDB)')).toBeInTheDocument());
+		expect(uploads()).toHaveLength(0);
+		// a pasted id needs no lookup
+		fireEvent.change(screen.getByRole('textbox'), { target: { value: 'tt0903747' } });
+		fireEvent.click(await screen.findByText(/Use IMDB id/));
+
+		await waitFor(() => expect(uploads()).toHaveLength(1));
+		expect(uploads()[0].imdbId).toBe('tt0903747');
+		expect(uploads()[0].returnPath).toBeUndefined();
+	});
+
+	it('sends it without a title when the picker is closed', async () => {
+		await pick('Unknown.Thing.nzb', null);
+
+		await waitFor(() => expect(screen.getByText('Pick the title (IMDB)')).toBeInTheDocument());
+		fireEvent.click(screen.getByLabelText('Close'));
+
+		await waitFor(() => expect(uploads()).toHaveLength(1));
+		expect(uploads()[0].imdbId).toBeUndefined();
+		expect(uploads()[0].returnPath).toBeUndefined();
+	});
+});

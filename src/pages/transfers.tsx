@@ -1,3 +1,4 @@
+import ImdbPickerModal from '@/components/ImdbPickerModal';
 import { useRealDebridAccessToken, useTorBoxAccessToken } from '@/hooks/auth';
 import {
 	addTransferToRd,
@@ -6,6 +7,8 @@ import {
 	needsRdHandoff,
 	runDebridTransferToRd,
 } from '@/utils/debridUploader';
+import { parseName, releaseSeasons } from '@/utils/episodePlacement';
+import { identifyLibrary, type LibraryIdentification } from '@/utils/libraryIdentify';
 import { deleteNzb2rdJob, uploadNzbToRd } from '@/utils/nzb2rd';
 import { readRdOAuthCredentials } from '@/utils/rdTokenStorage';
 import { toasterPosition } from '@/utils/toastOptions';
@@ -56,6 +59,10 @@ const FIRST_PAGE: PageRef = { cursor: null, start: 0 };
 const PAGER_BUTTON =
 	'haptic-sm inline-flex items-center gap-1 rounded border-2 border-indigo-500 bg-indigo-900/30 px-2 py-1.5 text-xs font-medium text-indigo-100 transition-colors hover:bg-indigo-800/50 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-indigo-900/30';
 
+/** An uploaded NZB's filename as the release name it carries. */
+const releaseName = (file: string) => file.replace(/\.nzb$/i, '');
+const parsedTitle = (file: string) => parseName(releaseName(file)).title || releaseName(file);
+
 export default function TransfersPage() {
 	const [transfers, setTransfers] = useState<TransferRow[]>([]);
 	const [degraded, setDegraded] = useState<string[]>([]);
@@ -63,6 +70,8 @@ export default function TransfersPage() {
 	const [loaded, setLoaded] = useState(false);
 	const [isRefreshing, setIsRefreshing] = useState(false);
 	const [isUploading, setIsUploading] = useState(false);
+	// An uploaded NZB the identifier could not name, waiting on the title picker.
+	const [unnamedNzb, setUnnamedNzb] = useState<{ nzbText: string; name: string } | null>(null);
 	const [rdKey] = useRealDebridAccessToken();
 	const tbKey = useTorBoxAccessToken();
 	// The pages turned through so far, newest first; the last is the one shown.
@@ -230,13 +239,49 @@ export default function TransfersPage() {
 		if (!file || !rdKey || isUploading) return;
 		setIsUploading(true);
 		try {
+			const nzb = { nzbText: await file.text(), name: file.name };
+			// The same identifier that names library rows, asked about the filename.
+			let found: LibraryIdentification | undefined;
+			await identifyLibrary(
+				[{ id: 'nzb', filename: releaseName(nzb.name), hash: '', mediaType: 'movie' }],
+				(results) => (found = results.nzb)
+			);
+			if (found) await sendNzb(nzb, { ...found, mediaType: found.kind });
+			else setUnnamedNzb(nzb); // the picker's answer, or its close, sends it
+		} catch (error) {
+			toast.error(error instanceof Error ? error.message : 'Upload failed');
+			setIsUploading(false);
+		}
+	};
+
+	// With a title the finished release is filed under it for everyone; without
+	// one it still lands in this account's library.
+	const sendNzb = async (
+		nzb: { nzbText: string; name: string },
+		title?: { imdbId: string; mediaType?: 'movie' | 'tv'; title: string }
+	) => {
+		if (!rdKey) return;
+		setUnnamedNzb(null);
+		setIsUploading(true);
+		try {
+			const season = releaseSeasons(releaseName(nzb.name))[0];
 			await uploadNzbToRd({
-				nzbText: await file.text(),
-				name: file.name,
+				...nzb,
 				rdKey,
 				oauth: readRdOAuthCredentials(),
+				imdbId: title?.imdbId,
+				returnPath:
+					title?.mediaType === 'movie'
+						? `/movie/${title.imdbId}`
+						: title?.mediaType === 'tv' && season !== undefined
+							? `/show/${title.imdbId}/${season}`
+							: undefined,
 			});
-			toast.success(`Sent ${file.name} to Real-Debrid`);
+			toast.success(
+				title
+					? `Sent ${nzb.name} to Real-Debrid as ${title.title}`
+					: `Sent ${nzb.name} to Real-Debrid`
+			);
 			await refresh();
 		} catch (error) {
 			toast.error(error instanceof Error ? error.message : 'Upload failed');
@@ -595,6 +640,22 @@ export default function TransfersPage() {
 
 				{rdKey && paged && loaded && transfers.length > 0 && pager('bottom')}
 			</div>
+			{unnamedNzb && (
+				<ImdbPickerModal
+					open
+					initialQuery={parsedTitle(unnamedNzb.name)}
+					subtitle={`Close to send without a title · ${unnamedNzb.name}`}
+					onPick={(pick) =>
+						// a pasted id comes back "as movie" unchecked: leave the kind to
+						// the filing sweep, which looks the id up
+						sendNzb(
+							unnamedNzb,
+							pick.title === pick.imdbId ? { ...pick, mediaType: undefined } : pick
+						)
+					}
+					onClose={() => sendNzb(unnamedNzb)}
+				/>
+			)}
 		</div>
 	);
 }
