@@ -1821,8 +1821,12 @@ export function titleOf(
 /** What follows a file's episode token, its code or its number, where its title is. */
 function titleRest(file: string, numbers: FileNumbers): string {
 	const stem = unbracketed(tokened(file.replace(EXTENSION, '')));
-	// a group's bracket is no episode token (`[0x539]`); it can be the number (`[Episode 19] …`)
-	const grouped = stem.match(LEADING_GROUPS)?.[0].length ?? 0;
+	// a group's bracket is no episode token (`[0x539]`); it can be the number (`[Episode 19] …`), or
+	// the token itself: Disenchantment's `[S01.E01] Disenchantment - A Princess, an Elf, …`, whose
+	// `01` read first is the season's
+	const grouped = /^\[s\d{1,2}[\s._-]*e\d{1,3}\]/i.test(stem)
+		? 0
+		: (stem.match(LEADING_GROUPS)?.[0].length ?? 0);
 	const token = SCENE_TOKEN.exec(stem.slice(grouped));
 	// its season before it too: `Happy Days - 4-04 - A place of his own` is titled after `4-04`
 	const number =
@@ -1978,6 +1982,15 @@ async function bySegments(
 				: null;
 	// every segment titled as an episode, but no run of them: the titles say the file is none
 	if (start === null) return hits.length === parts.length ? 'apart' : null;
+	// and no untitled segment before one titled as the file's own episode: that one alone is the file.
+	// Disenchantment's `[S01.E02] Disenchantment - For Whom the Pig Oinks` is S1E2, the show's name no
+	// S1E1, and The Bill's `S24E08 - Witness - Deadly Secret` S24E8, no S24E7-E8
+	const own = season === numbers.season ? numbers.episode - start : -1;
+	if (
+		hits.some((hit) => hit.at === own) &&
+		parts.slice(0, own).some((_, at) => !hits.some((hit) => hit.at === at))
+	)
+		return [season, numbers.episode, numbers.episode];
 	// every segment titled, the titles alone vouch for the run: TMDB dates Gumball's "The Pressure"
 	// and "The Painting", one half-hour's segments, a week apart
 	if (hits.length === parts.length) return [season, start, start + parts.length - 1];
@@ -2087,7 +2100,7 @@ async function byName(
 			? listed!.filter((row) => words(row.name).join(' ') === title.whole)
 			: [];
 	if (exact.length === 1) return [season!, exact[0].episode];
-	const run =
+	const segments =
 		listed &&
 		(await bySegments(
 			show,
@@ -2095,10 +2108,15 @@ async function byName(
 			file,
 			listed.map((row) => ({ ...row, season: season! }))
 		));
+	// a run of one is that episode
+	const run =
+		Array.isArray(segments) && segments[1] === segments[2]
+			? ([segments[0], segments[1]] as [number, number])
+			: segments;
 	// the whole run its segments name, where the episode at its number is one of them: Doc McStuffins'
 	// `S04E03.First.Day.of.Med.School.&.Stuffy.Gets.His.Scrubs` is S4E2-E3, not S4E3 alone
 	if (agreed)
-		return Array.isArray(run) && run[1] <= episode && episode <= run[2]
+		return Array.isArray(run) && run[1] <= episode && episode <= (run[2] ?? run[1])
 			? run
 			: [season!, episode];
 	// or the title after the release's tags in parentheses, where it names the episode at the file's

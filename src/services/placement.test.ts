@@ -92,6 +92,7 @@ import seasonSubtitles from '@/test/fixtures/placement/season-subtitles.json';
 import seasonZeroSpecials from '@/test/fixtures/placement/season-zero-specials.json';
 import secondChanceTvdb from '@/test/fixtures/placement/second-chance-tvdb-name.json';
 import segmentAbbreviations from '@/test/fixtures/placement/segment-abbreviations.json';
+import segmentBeforeOwn from '@/test/fixtures/placement/segment-before-own-episode.json';
 import segmentLetters from '@/test/fixtures/placement/segment-letters.json';
 import segmentMarks from '@/test/fixtures/placement/segment-marks-in-titles.json';
 import segmentOfEpisode from '@/test/fixtures/placement/segment-of-tmdb-episode.json';
@@ -4644,5 +4645,54 @@ describe("a dated title cut at its year (the code review's sweep of real packs, 
 		expect(at('2010 S12E1 - ')).toBe('S12E1');
 		// and the first SmackDown, TMDB's S1E1 "SmackDown - Apr. 29, 1999", no longer one of two
 		expect(at('1999 S0E1 - ')).toBe('S1E1');
+	});
+});
+
+describe("a segment the title does not name before the file's own episode (the code review's sweep of real packs, 2026-12-05)", () => {
+	// `placed` is each release's files' season and episodes, recorded with the fix
+	const placed = async (n: number, tmdbId: number) => {
+		const { releases } = await place(
+			[segmentBeforeOwn.requests[n] as PlaceRequest],
+			Infinity,
+			recordedSources(segmentBeforeOwn.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', tmdbId });
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+		]);
+		expect(at).toEqual(segmentBeforeOwn.placed[n]);
+		return (part: string) => at.find(([path]) => path!.includes(part))![1];
+	};
+
+	it("places a file titled after the show's name on its own episode alone", async () => {
+		const at = await placed(0, 73021);
+		// the show's name read as a segment before the title, every file claimed the episode before
+		// its own too (`[S01.E02]` on S1E1-2); and `[S01.E01]`, its season's `01` read as its number,
+		// was titled `E01] Disenchantment - …` and left unplaced
+		expect(at('[S01.E01]')).toBe('S1E1');
+		expect(at('[S01.E02]')).toBe('S1E2');
+		expect(at('[S01.E10]')).toBe('S1E10');
+		// TMDB numbers the second part on through season 1: S1E12 "Stairway to Hell"
+		expect(at('[S02.E02]')).toBe('S1E12');
+	});
+
+	it("places a file titled after the show's subtitle on its own episode alone", async () => {
+		const at = await placed(1, 225335);
+		// `Tour de France - Unchained - No Mercy` was S2E1-3
+		expect(at('[S2.Ep2]')).toBe('S2E2');
+		expect(at('[S2.Ep3]')).toBe('S2E3');
+		expect(at('[S2.Ep8]')).toBe('S2E8');
+	});
+
+	it('places a file titled after its category on its own episode alone', async () => {
+		const at = await placed(2, 11105);
+		// `07x20 - Sex Crimes - Telltale Tracks` was S7E19-20, so `07x19 - Serial Killers - Sip of
+		// Sins` was left unplaced
+		expect(at('07x19 - ')).toBe('S7E19');
+		expect(at('07x20 - ')).toBe('S7E20');
+		expect(at('09x14 - ')).toBe('S9E14');
 	});
 });
