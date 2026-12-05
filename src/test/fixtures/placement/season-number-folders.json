@@ -1,0 +1,2199 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0346369": null
+		},
+		"find": {
+			"tt0346369": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 243,
+						"name": "Penn & Teller: Bull!",
+						"first_air_date": "2003-01-24"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"243": {
+				"id": 243,
+				"name": "Penn & Teller: Bull!",
+				"original_name": "Penn & Teller: Bullshit!",
+				"first_air_date": "2003-01-24",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 35
+					},
+					{
+						"id": 99
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "skepticism"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt0346369",
+					"tvdb_id": 72301
+				},
+				"networks": [
+					{
+						"id": 67,
+						"name": "Showtime"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "Факти и лъжи"
+						},
+						{
+							"title": "Penn & Teller: BS!"
+						},
+						{
+							"title": "Bullshit!"
+						},
+						{
+							"title": "Penn and Teller: Bullshit!"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Penn & Teller: Bull!"
+							}
+						},
+						{
+							"data": {
+								"name": "Penn & Teller"
+							}
+						},
+						{
+							"data": {
+								"name": "Глупостите на Пен и Телър"
+							}
+						},
+						{
+							"data": {
+								"name": "Пенн и Теллер: Чушь собачья!"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 8,
+						"air_date": null,
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 13,
+						"air_date": "2003-01-24",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 13,
+						"air_date": "2004-04-01",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 13,
+						"air_date": "2005-04-25",
+						"name": "Season 3"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 10,
+						"air_date": "2006-04-03",
+						"name": "Season 4"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 10,
+						"air_date": "2007-03-22",
+						"name": "Season 5"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 10,
+						"air_date": "2008-06-19",
+						"name": "Season 6"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 10,
+						"air_date": "2009-06-25",
+						"name": "Season 7"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 10,
+						"air_date": "2010-06-10",
+						"name": "Season 8"
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"72301": {
+				"data": {
+					"episodes": [
+						{
+							"id": 444103,
+							"name": "Junkyard Ghost",
+							"aired": null,
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 30
+						},
+						{
+							"id": 444104,
+							"name": "James Randi Interview with Penn & Teller",
+							"aired": null,
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 30
+						},
+						{
+							"id": 444105,
+							"name": "More Bullshit!",
+							"aired": null,
+							"number": 3,
+							"seasonNumber": 0,
+							"runtime": 30
+						},
+						{
+							"id": 444108,
+							"name": "Bullshitting Around",
+							"aired": null,
+							"number": 4,
+							"seasonNumber": 0,
+							"runtime": 30
+						},
+						{
+							"id": 444109,
+							"name": "Behind The Scenes",
+							"aired": null,
+							"number": 5,
+							"seasonNumber": 0,
+							"runtime": 30
+						},
+						{
+							"id": 444110,
+							"name": "Wraparounds",
+							"aired": null,
+							"number": 6,
+							"seasonNumber": 0,
+							"runtime": 30
+						},
+						{
+							"id": 3948871,
+							"name": "\"Naked\" promo",
+							"aired": null,
+							"number": 7,
+							"seasonNumber": 0,
+							"runtime": 30
+						},
+						{
+							"id": 81362,
+							"name": "Talking to the Dead",
+							"aired": "2003-01-24",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 30
+						},
+						{
+							"id": 81363,
+							"name": "Alternative Medicine",
+							"aired": "2003-01-31",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 30
+						},
+						{
+							"id": 81364,
+							"name": "Alien Abductions",
+							"aired": "2003-02-07",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 30
+						},
+						{
+							"id": 81365,
+							"name": "End of the World",
+							"aired": "2003-02-14",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 30
+						},
+						{
+							"id": 81366,
+							"name": "Second Hand Smoke & Baby Bullshit",
+							"aired": "2003-02-21",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 30
+						},
+						{
+							"id": 81367,
+							"name": "Sex, Sex, Sex",
+							"aired": "2003-02-28",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 30
+						},
+						{
+							"id": 81368,
+							"name": "Feng Shui & Bottled Water",
+							"aired": "2003-03-07",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 30
+						},
+						{
+							"id": 81369,
+							"name": "Creationism",
+							"aired": "2003-03-14",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 30
+						},
+						{
+							"id": 81370,
+							"name": "Self-Helpless",
+							"aired": "2003-03-21",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 30
+						},
+						{
+							"id": 81371,
+							"name": "ESP",
+							"aired": "2003-03-28",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 30
+						},
+						{
+							"id": 81372,
+							"name": "Eat This!",
+							"aired": "2003-04-04",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 30
+						},
+						{
+							"id": 81373,
+							"name": "Ouija Boards & Near Death Experiences",
+							"aired": "2003-04-11",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 30
+						},
+						{
+							"id": 81374,
+							"name": "Environmental Hysteria",
+							"aired": "2003-04-18",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 30
+						},
+						{
+							"id": 81375,
+							"name": "P.E.T.A.",
+							"aired": "2004-04-01",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 30
+						},
+						{
+							"id": 81376,
+							"name": "Safety Hysteria",
+							"aired": "2004-04-08",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 30
+						},
+						{
+							"id": 81377,
+							"name": "The Business of Love",
+							"aired": "2004-04-15",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 30
+						},
+						{
+							"id": 81378,
+							"name": "War on Drugs",
+							"aired": "2004-04-22",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 30
+						},
+						{
+							"id": 81379,
+							"name": "Recycling",
+							"aired": "2004-04-29",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 30
+						},
+						{
+							"id": 81385,
+							"name": "The Bible: Fact or Fiction?",
+							"aired": "2004-05-06",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 30
+						},
+						{
+							"id": 81381,
+							"name": "Yoga, Tantric Sex, Etc.",
+							"aired": "2004-05-13",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 30
+						},
+						{
+							"id": 81382,
+							"name": "Fountain of Youth",
+							"aired": "2004-05-20",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 30
+						},
+						{
+							"id": 81383,
+							"name": "Death, Inc.",
+							"aired": "2004-08-05",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 30
+						},
+						{
+							"id": 81380,
+							"name": "Profanity",
+							"aired": "2004-08-12",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 30
+						},
+						{
+							"id": 81384,
+							"name": "12-Stepping",
+							"aired": "2004-08-19",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 30
+						},
+						{
+							"id": 81386,
+							"name": "Exercise vs. Genetics",
+							"aired": "2004-08-26",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 30
+						},
+						{
+							"id": 81387,
+							"name": "Hypnosis",
+							"aired": "2004-09-02",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 30
+						},
+						{
+							"id": 81388,
+							"name": "Circumcision",
+							"aired": "2005-04-25",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 30
+						},
+						{
+							"id": 81389,
+							"name": "Family Values",
+							"aired": "2005-05-02",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 30
+						},
+						{
+							"id": 81390,
+							"name": "Conspiracy Theories",
+							"aired": "2005-05-09",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 30
+						},
+						{
+							"id": 81391,
+							"name": "Life Coaching",
+							"aired": "2005-05-16",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 30
+						},
+						{
+							"id": 81392,
+							"name": "Holier Than Thou",
+							"aired": "2005-05-23",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 30
+						},
+						{
+							"id": 81393,
+							"name": "College",
+							"aired": "2005-05-30",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 30
+						},
+						{
+							"id": 81394,
+							"name": "Big Brother",
+							"aired": "2005-06-13",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 30
+						},
+						{
+							"id": 81395,
+							"name": "Hair",
+							"aired": "2005-06-20",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 30
+						},
+						{
+							"id": 81396,
+							"name": "Gun Control",
+							"aired": "2005-06-27",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 30
+						},
+						{
+							"id": 81397,
+							"name": "Ghost Busters",
+							"aired": "2005-07-11",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 30
+						},
+						{
+							"id": 81398,
+							"name": "Endangered Species",
+							"aired": "2005-07-18",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 30
+						},
+						{
+							"id": 81399,
+							"name": "Signs From Heaven",
+							"aired": "2005-07-25",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 30
+						},
+						{
+							"id": 81400,
+							"name": "The Best",
+							"aired": "2005-08-01",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 30
+						},
+						{
+							"id": 306605,
+							"name": "Boy Scouts",
+							"aired": "2006-04-03",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 30
+						},
+						{
+							"id": 306606,
+							"name": "Prostitution",
+							"aired": "2006-04-10",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 30
+						},
+						{
+							"id": 306607,
+							"name": "The Death Penalty",
+							"aired": "2006-04-17",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 30
+						},
+						{
+							"id": 306608,
+							"name": "Cryptozoology",
+							"aired": "2006-04-24",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 30
+						},
+						{
+							"id": 306609,
+							"name": "Ground Zero",
+							"aired": "2006-05-01",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 30
+						},
+						{
+							"id": 306610,
+							"name": "Pet Love",
+							"aired": "2006-05-08",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 30
+						},
+						{
+							"id": 306611,
+							"name": "Reparations",
+							"aired": "2006-05-15",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 30
+						},
+						{
+							"id": 306612,
+							"name": "Manners",
+							"aired": "2006-05-22",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 30
+						},
+						{
+							"id": 306613,
+							"name": "Numbers",
+							"aired": "2006-05-29",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 30
+						},
+						{
+							"id": 308704,
+							"name": "Abstinence",
+							"aired": "2006-06-05",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 30
+						},
+						{
+							"id": 326160,
+							"name": "Obesity",
+							"aired": "2007-03-22",
+							"number": 1,
+							"seasonNumber": 5,
+							"runtime": 30
+						},
+						{
+							"id": 326163,
+							"name": "Wal-Mart",
+							"aired": "2007-03-29",
+							"number": 2,
+							"seasonNumber": 5,
+							"runtime": 30
+						},
+						{
+							"id": 326166,
+							"name": "Breast Hysteria",
+							"aired": "2007-04-05",
+							"number": 3,
+							"seasonNumber": 5,
+							"runtime": 30
+						},
+						{
+							"id": 326170,
+							"name": "Detoxing",
+							"aired": "2007-04-12",
+							"number": 4,
+							"seasonNumber": 5,
+							"runtime": 30
+						},
+						{
+							"id": 326172,
+							"name": "Exorcism",
+							"aired": "2007-04-19",
+							"number": 5,
+							"seasonNumber": 5,
+							"runtime": 30
+						},
+						{
+							"id": 326174,
+							"name": "Anti-Immigration",
+							"aired": "2007-04-26",
+							"number": 6,
+							"seasonNumber": 5,
+							"runtime": 30
+						},
+						{
+							"id": 328457,
+							"name": "Handicap Parking",
+							"aired": "2007-05-03",
+							"number": 7,
+							"seasonNumber": 5,
+							"runtime": 30
+						},
+						{
+							"id": 328651,
+							"name": "Mount Rushmore",
+							"aired": "2007-05-10",
+							"number": 8,
+							"seasonNumber": 5,
+							"runtime": 30
+						},
+						{
+							"id": 328946,
+							"name": "Nukes, Hybrids & Lesbians",
+							"aired": "2007-05-17",
+							"number": 9,
+							"seasonNumber": 5,
+							"runtime": 30
+						},
+						{
+							"id": 329348,
+							"name": "Anger Management",
+							"aired": "2007-05-24",
+							"number": 10,
+							"seasonNumber": 5,
+							"runtime": 30
+						},
+						{
+							"id": 371943,
+							"name": "War on Porn",
+							"aired": "2008-06-19",
+							"number": 1,
+							"seasonNumber": 6,
+							"runtime": 30
+						},
+						{
+							"id": 373210,
+							"name": "New Age Medicine",
+							"aired": "2008-06-26",
+							"number": 2,
+							"seasonNumber": 6,
+							"runtime": 30
+						},
+						{
+							"id": 374123,
+							"name": "NASA",
+							"aired": "2008-07-03",
+							"number": 3,
+							"seasonNumber": 6,
+							"runtime": 30
+						},
+						{
+							"id": 375038,
+							"name": "Dolphins",
+							"aired": "2008-07-10",
+							"number": 4,
+							"seasonNumber": 6,
+							"runtime": 30
+						},
+						{
+							"id": 375732,
+							"name": "Sleep, Inc.",
+							"aired": "2008-07-17",
+							"number": 5,
+							"seasonNumber": 6,
+							"runtime": 30
+						},
+						{
+							"id": 376923,
+							"name": "Being Green",
+							"aired": "2008-07-24",
+							"number": 6,
+							"seasonNumber": 6,
+							"runtime": 30
+						},
+						{
+							"id": 376924,
+							"name": "Sensitivity Training",
+							"aired": "2008-07-31",
+							"number": 7,
+							"seasonNumber": 6,
+							"runtime": 30
+						},
+						{
+							"id": 376925,
+							"name": "Stranger Danger",
+							"aired": "2008-08-07",
+							"number": 8,
+							"seasonNumber": 6,
+							"runtime": 30
+						},
+						{
+							"id": 376926,
+							"name": "World Peace",
+							"aired": "2008-08-14",
+							"number": 9,
+							"seasonNumber": 6,
+							"runtime": 30
+						},
+						{
+							"id": 376927,
+							"name": "Good Ol' Days",
+							"aired": "2008-08-21",
+							"number": 10,
+							"seasonNumber": 6,
+							"runtime": 30
+						},
+						{
+							"id": 701821,
+							"name": "Orgasms",
+							"aired": "2009-06-25",
+							"number": 1,
+							"seasonNumber": 7,
+							"runtime": 30
+						},
+						{
+							"id": 701831,
+							"name": "Astrology",
+							"aired": "2009-07-02",
+							"number": 2,
+							"seasonNumber": 7,
+							"runtime": 30
+						},
+						{
+							"id": 701841,
+							"name": "Violent Video Games",
+							"aired": "2009-07-09",
+							"number": 3,
+							"seasonNumber": 7,
+							"runtime": 30
+						},
+						{
+							"id": 701851,
+							"name": "The Apocalypse",
+							"aired": "2009-07-16",
+							"number": 4,
+							"seasonNumber": 7,
+							"runtime": 30
+						},
+						{
+							"id": 701861,
+							"name": "Lie Detectors",
+							"aired": "2009-07-23",
+							"number": 5,
+							"seasonNumber": 7,
+							"runtime": 30
+						},
+						{
+							"id": 701871,
+							"name": "Organic Food",
+							"aired": "2009-07-30",
+							"number": 6,
+							"seasonNumber": 7,
+							"runtime": 30
+						},
+						{
+							"id": 701881,
+							"name": "Taxes",
+							"aired": "2009-08-06",
+							"number": 7,
+							"seasonNumber": 7,
+							"runtime": 30
+						},
+						{
+							"id": 701891,
+							"name": "Lawns",
+							"aired": "2009-08-13",
+							"number": 8,
+							"seasonNumber": 7,
+							"runtime": 30
+						},
+						{
+							"id": 701901,
+							"name": "Stress",
+							"aired": "2009-08-20",
+							"number": 9,
+							"seasonNumber": 7,
+							"runtime": 30
+						},
+						{
+							"id": 701911,
+							"name": "The Vatican",
+							"aired": "2009-08-27",
+							"number": 10,
+							"seasonNumber": 7,
+							"runtime": 30
+						},
+						{
+							"id": 2228351,
+							"name": "Cheerleaders",
+							"aired": "2010-06-10",
+							"number": 1,
+							"seasonNumber": 8,
+							"runtime": 30
+						},
+						{
+							"id": 2228361,
+							"name": "Fast Food",
+							"aired": "2010-06-17",
+							"number": 2,
+							"seasonNumber": 8,
+							"runtime": 30
+						},
+						{
+							"id": 2228371,
+							"name": "Martial Arts",
+							"aired": "2010-06-24",
+							"number": 3,
+							"seasonNumber": 8,
+							"runtime": 30
+						},
+						{
+							"id": 2228531,
+							"name": "Teen Sex",
+							"aired": "2010-07-01",
+							"number": 4,
+							"seasonNumber": 8,
+							"runtime": 30
+						},
+						{
+							"id": 2228481,
+							"name": "Easy Money",
+							"aired": "2010-07-08",
+							"number": 5,
+							"seasonNumber": 8,
+							"runtime": 30
+						},
+						{
+							"id": 2228461,
+							"name": "Area 51",
+							"aired": "2010-07-15",
+							"number": 6,
+							"seasonNumber": 8,
+							"runtime": 30
+						},
+						{
+							"id": 2228471,
+							"name": "Criminal Justice",
+							"aired": "2010-07-22",
+							"number": 7,
+							"seasonNumber": 8,
+							"runtime": 30
+						},
+						{
+							"id": 2228501,
+							"name": "Old People",
+							"aired": "2010-07-29",
+							"number": 8,
+							"seasonNumber": 8,
+							"runtime": 30
+						},
+						{
+							"id": 2228521,
+							"name": "Self-Esteem",
+							"aired": "2010-08-05",
+							"number": 9,
+							"seasonNumber": 8,
+							"runtime": 30
+						},
+						{
+							"id": 2228541,
+							"name": "Vaccinations",
+							"aired": "2010-08-12",
+							"number": 10,
+							"seasonNumber": 8,
+							"runtime": 30
+						}
+					]
+				}
+			}
+		},
+		"season": {
+			"243/0": {
+				"episodes": [
+					{
+						"id": 13455,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "The Ghost Segment",
+						"air_date": null,
+						"runtime": 14
+					},
+					{
+						"id": 13456,
+						"season_number": 0,
+						"episode_number": 2,
+						"name": "James Randi Interview with Penn & Teller",
+						"air_date": null,
+						"runtime": 18
+					},
+					{
+						"id": 13457,
+						"season_number": 0,
+						"episode_number": 3,
+						"name": "More Bullshit!",
+						"air_date": null,
+						"runtime": 27
+					},
+					{
+						"id": 13458,
+						"season_number": 0,
+						"episode_number": 4,
+						"name": "Bullshitting Around",
+						"air_date": null,
+						"runtime": 10
+					},
+					{
+						"id": 13459,
+						"season_number": 0,
+						"episode_number": 5,
+						"name": "Behind The Scenes",
+						"air_date": null,
+						"runtime": 6
+					},
+					{
+						"id": 13460,
+						"season_number": 0,
+						"episode_number": 6,
+						"name": "Wraparounds",
+						"air_date": null,
+						"runtime": 6
+					},
+					{
+						"id": 13461,
+						"season_number": 0,
+						"episode_number": 7,
+						"name": "Naked promo",
+						"air_date": null,
+						"runtime": 1
+					},
+					{
+						"id": 3942739,
+						"season_number": 0,
+						"episode_number": 8,
+						"name": "An Important Message From Penn & Teller",
+						"air_date": null,
+						"runtime": 1
+					}
+				]
+			},
+			"243/1": {
+				"episodes": [
+					{
+						"id": 13377,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Talking to the Dead",
+						"air_date": "2003-01-24",
+						"runtime": 30
+					},
+					{
+						"id": 13380,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Alternative Medicine",
+						"air_date": "2003-01-31",
+						"runtime": 30
+					},
+					{
+						"id": 13373,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Alien Abductions",
+						"air_date": "2003-02-07",
+						"runtime": 30
+					},
+					{
+						"id": 13372,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "End of the World",
+						"air_date": "2003-02-14",
+						"runtime": 30
+					},
+					{
+						"id": 13374,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Second Hand Smoke / Baby Bullshit",
+						"air_date": "2003-02-21",
+						"runtime": 30
+					},
+					{
+						"id": 13376,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "Sex, Sex, Sex",
+						"air_date": "2003-02-28",
+						"runtime": 30
+					},
+					{
+						"id": 13371,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Feng Shui / Bottled Water",
+						"air_date": "2003-03-07",
+						"runtime": 30
+					},
+					{
+						"id": 13378,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "Creationism",
+						"air_date": "2003-03-14",
+						"runtime": 30
+					},
+					{
+						"id": 13379,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Self-Helpless",
+						"air_date": "2003-03-21",
+						"runtime": 30
+					},
+					{
+						"id": 13375,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "ESP",
+						"air_date": "2003-03-28",
+						"runtime": 30
+					},
+					{
+						"id": 13382,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "Eat This!",
+						"air_date": "2003-04-04",
+						"runtime": 30
+					},
+					{
+						"id": 13381,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "Ouija Boards / Near Death Experiences",
+						"air_date": "2003-04-11",
+						"runtime": 30
+					},
+					{
+						"id": 13383,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "Environmental Hysteria",
+						"air_date": "2003-04-18",
+						"runtime": 30
+					}
+				]
+			},
+			"243/2": {
+				"episodes": [
+					{
+						"id": 13390,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "P.E.T.A.",
+						"air_date": "2004-04-01",
+						"runtime": 30
+					},
+					{
+						"id": 13388,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Safety Hysteria",
+						"air_date": "2004-04-08",
+						"runtime": 30
+					},
+					{
+						"id": 13387,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "The Business of Love",
+						"air_date": "2004-04-15",
+						"runtime": 30
+					},
+					{
+						"id": 13386,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "War on Drugs",
+						"air_date": "2004-04-22",
+						"runtime": 30
+					},
+					{
+						"id": 13391,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "Recycling",
+						"air_date": "2004-04-29",
+						"runtime": 30
+					},
+					{
+						"id": 13396,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "The Bible: Fact or Fiction?",
+						"air_date": "2004-05-06",
+						"runtime": 30
+					},
+					{
+						"id": 13384,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "Yoga, Tantric Sex, Etc.",
+						"air_date": "2004-05-13",
+						"runtime": 30
+					},
+					{
+						"id": 13385,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "Fountain of Youth",
+						"air_date": "2004-05-20",
+						"runtime": 30
+					},
+					{
+						"id": 13389,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "Death, Inc.",
+						"air_date": "2004-08-05",
+						"runtime": 30
+					},
+					{
+						"id": 13392,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "Profanity",
+						"air_date": "2004-08-12",
+						"runtime": 30
+					},
+					{
+						"id": 13393,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "12-Stepping",
+						"air_date": "2004-08-19",
+						"runtime": 30
+					},
+					{
+						"id": 13395,
+						"season_number": 2,
+						"episode_number": 12,
+						"name": "Exercise vs. Genetics",
+						"air_date": "2004-08-26",
+						"runtime": 30
+					},
+					{
+						"id": 13394,
+						"season_number": 2,
+						"episode_number": 13,
+						"name": "Hypnosis",
+						"air_date": "2004-09-02",
+						"runtime": 30
+					}
+				]
+			},
+			"243/3": {
+				"episodes": [
+					{
+						"id": 13403,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "Circumcision",
+						"air_date": "2005-04-25",
+						"runtime": 30
+					},
+					{
+						"id": 13400,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "Family Values",
+						"air_date": "2005-05-02",
+						"runtime": 30
+					},
+					{
+						"id": 13402,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "Conspiracy Theories",
+						"air_date": "2005-05-09",
+						"runtime": 30
+					},
+					{
+						"id": 13398,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "Life Coaching",
+						"air_date": "2005-05-16",
+						"runtime": 30
+					},
+					{
+						"id": 13401,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "Holier Than Thou",
+						"air_date": "2005-05-23",
+						"runtime": 30
+					},
+					{
+						"id": 13397,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "College",
+						"air_date": "2005-05-30",
+						"runtime": 30
+					},
+					{
+						"id": 13399,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "Big Brother",
+						"air_date": "2005-06-13",
+						"runtime": 30
+					},
+					{
+						"id": 13407,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "Hair",
+						"air_date": "2005-06-20",
+						"runtime": 30
+					},
+					{
+						"id": 13405,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "Gun Control",
+						"air_date": "2005-06-27",
+						"runtime": 30
+					},
+					{
+						"id": 13409,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "Ghost Busters",
+						"air_date": "2005-07-11",
+						"runtime": 30
+					},
+					{
+						"id": 13406,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "Endangered Species",
+						"air_date": "2005-07-18",
+						"runtime": 30
+					},
+					{
+						"id": 13408,
+						"season_number": 3,
+						"episode_number": 12,
+						"name": "Signs From Heaven",
+						"air_date": "2005-07-25",
+						"runtime": 30
+					},
+					{
+						"id": 13404,
+						"season_number": 3,
+						"episode_number": 13,
+						"name": "The Best",
+						"air_date": "2005-08-01",
+						"runtime": 30
+					}
+				]
+			},
+			"243/4": {
+				"episodes": [
+					{
+						"id": 13414,
+						"season_number": 4,
+						"episode_number": 1,
+						"name": "Boy Scouts",
+						"air_date": "2006-04-03",
+						"runtime": 30
+					},
+					{
+						"id": 13416,
+						"season_number": 4,
+						"episode_number": 2,
+						"name": "Prostitution",
+						"air_date": "2006-04-10",
+						"runtime": 30
+					},
+					{
+						"id": 13413,
+						"season_number": 4,
+						"episode_number": 3,
+						"name": "The Death Penalty",
+						"air_date": "2006-04-17",
+						"runtime": 30
+					},
+					{
+						"id": 13417,
+						"season_number": 4,
+						"episode_number": 4,
+						"name": "Cryptozoology",
+						"air_date": "2006-04-24",
+						"runtime": 30
+					},
+					{
+						"id": 13415,
+						"season_number": 4,
+						"episode_number": 5,
+						"name": "Ground Zero",
+						"air_date": "2006-05-01",
+						"runtime": 30
+					},
+					{
+						"id": 13412,
+						"season_number": 4,
+						"episode_number": 6,
+						"name": "Pet Love",
+						"air_date": "2006-05-08",
+						"runtime": 30
+					},
+					{
+						"id": 13411,
+						"season_number": 4,
+						"episode_number": 7,
+						"name": "Reparations",
+						"air_date": "2006-05-15",
+						"runtime": 30
+					},
+					{
+						"id": 13410,
+						"season_number": 4,
+						"episode_number": 8,
+						"name": "Manners",
+						"air_date": "2006-05-22",
+						"runtime": 30
+					},
+					{
+						"id": 13419,
+						"season_number": 4,
+						"episode_number": 9,
+						"name": "Numbers",
+						"air_date": "2006-05-29",
+						"runtime": 30
+					},
+					{
+						"id": 13418,
+						"season_number": 4,
+						"episode_number": 10,
+						"name": "Abstinence",
+						"air_date": "2006-06-05",
+						"runtime": 30
+					}
+				]
+			},
+			"243/5": {
+				"episodes": [
+					{
+						"id": 13423,
+						"season_number": 5,
+						"episode_number": 1,
+						"name": "Obesity",
+						"air_date": "2007-03-22",
+						"runtime": 30
+					},
+					{
+						"id": 13421,
+						"season_number": 5,
+						"episode_number": 2,
+						"name": "Wal-Mart",
+						"air_date": "2007-03-29",
+						"runtime": 30
+					},
+					{
+						"id": 13422,
+						"season_number": 5,
+						"episode_number": 3,
+						"name": "Breast Hysteria",
+						"air_date": "2007-04-05",
+						"runtime": 30
+					},
+					{
+						"id": 13420,
+						"season_number": 5,
+						"episode_number": 4,
+						"name": "Detoxing",
+						"air_date": "2007-04-12",
+						"runtime": 30
+					},
+					{
+						"id": 13424,
+						"season_number": 5,
+						"episode_number": 5,
+						"name": "Exorcism",
+						"air_date": "2007-04-19",
+						"runtime": 30
+					},
+					{
+						"id": 13426,
+						"season_number": 5,
+						"episode_number": 6,
+						"name": "Immigration",
+						"air_date": "2007-04-26",
+						"runtime": 30
+					},
+					{
+						"id": 13425,
+						"season_number": 5,
+						"episode_number": 7,
+						"name": "Handicap Parking",
+						"air_date": "2007-05-03",
+						"runtime": 30
+					},
+					{
+						"id": 13428,
+						"season_number": 5,
+						"episode_number": 8,
+						"name": "Mount Rushmore",
+						"air_date": "2007-05-10",
+						"runtime": 30
+					},
+					{
+						"id": 13429,
+						"season_number": 5,
+						"episode_number": 9,
+						"name": "Nukes, Hybrids & Lesbians",
+						"air_date": "2007-05-17",
+						"runtime": 30
+					},
+					{
+						"id": 13427,
+						"season_number": 5,
+						"episode_number": 10,
+						"name": "Anger Management",
+						"air_date": "2007-05-24",
+						"runtime": 30
+					}
+				]
+			},
+			"243/6": {
+				"episodes": [
+					{
+						"id": 13430,
+						"season_number": 6,
+						"episode_number": 1,
+						"name": "War on Porn",
+						"air_date": "2008-06-19",
+						"runtime": 30
+					},
+					{
+						"id": 13432,
+						"season_number": 6,
+						"episode_number": 2,
+						"name": "New Age Medicine",
+						"air_date": "2008-06-26",
+						"runtime": 30
+					},
+					{
+						"id": 13433,
+						"season_number": 6,
+						"episode_number": 3,
+						"name": "NASA",
+						"air_date": "2008-07-03",
+						"runtime": 30
+					},
+					{
+						"id": 13435,
+						"season_number": 6,
+						"episode_number": 4,
+						"name": "Dolphins",
+						"air_date": "2008-07-10",
+						"runtime": 30
+					},
+					{
+						"id": 13434,
+						"season_number": 6,
+						"episode_number": 5,
+						"name": "Sleep, Inc.",
+						"air_date": "2008-07-17",
+						"runtime": 30
+					},
+					{
+						"id": 13431,
+						"season_number": 6,
+						"episode_number": 6,
+						"name": "Being Green",
+						"air_date": "2008-07-24",
+						"runtime": 30
+					},
+					{
+						"id": 13436,
+						"season_number": 6,
+						"episode_number": 7,
+						"name": "Sensitivity Training",
+						"air_date": "2008-07-31",
+						"runtime": 30
+					},
+					{
+						"id": 13438,
+						"season_number": 6,
+						"episode_number": 8,
+						"name": "Stranger Danger",
+						"air_date": "2008-08-07",
+						"runtime": 30
+					},
+					{
+						"id": 13439,
+						"season_number": 6,
+						"episode_number": 9,
+						"name": "World Peace",
+						"air_date": "2008-08-14",
+						"runtime": 30
+					},
+					{
+						"id": 13437,
+						"season_number": 6,
+						"episode_number": 10,
+						"name": "Good Ol' Days",
+						"air_date": "2008-08-21",
+						"runtime": 30
+					}
+				]
+			},
+			"243/7": {
+				"episodes": [
+					{
+						"id": 13446,
+						"season_number": 7,
+						"episode_number": 1,
+						"name": "Orgasms",
+						"air_date": "2009-06-25",
+						"runtime": 30
+					},
+					{
+						"id": 13447,
+						"season_number": 7,
+						"episode_number": 2,
+						"name": "Astrology",
+						"air_date": "2009-07-02",
+						"runtime": 30
+					},
+					{
+						"id": 13448,
+						"season_number": 7,
+						"episode_number": 3,
+						"name": "Video Games",
+						"air_date": "2009-07-09",
+						"runtime": 30
+					},
+					{
+						"id": 13449,
+						"season_number": 7,
+						"episode_number": 4,
+						"name": "The Apocalypse",
+						"air_date": "2009-07-16",
+						"runtime": 30
+					},
+					{
+						"id": 13440,
+						"season_number": 7,
+						"episode_number": 5,
+						"name": "Lie Detectors",
+						"air_date": "2009-07-23",
+						"runtime": 30
+					},
+					{
+						"id": 13441,
+						"season_number": 7,
+						"episode_number": 6,
+						"name": "Organic Food",
+						"air_date": "2009-07-30",
+						"runtime": 30
+					},
+					{
+						"id": 13442,
+						"season_number": 7,
+						"episode_number": 7,
+						"name": "Taxes",
+						"air_date": "2009-08-06",
+						"runtime": 30
+					},
+					{
+						"id": 13443,
+						"season_number": 7,
+						"episode_number": 8,
+						"name": "Lawns",
+						"air_date": "2009-08-13",
+						"runtime": 30
+					},
+					{
+						"id": 13444,
+						"season_number": 7,
+						"episode_number": 9,
+						"name": "Stress",
+						"air_date": "2009-08-20",
+						"runtime": 30
+					},
+					{
+						"id": 13445,
+						"season_number": 7,
+						"episode_number": 10,
+						"name": "The Vatican",
+						"air_date": "2009-08-27",
+						"runtime": 30
+					}
+				]
+			},
+			"243/8": {
+				"episodes": [
+					{
+						"id": 13450,
+						"season_number": 8,
+						"episode_number": 1,
+						"name": "Cheerleaders",
+						"air_date": "2010-06-10",
+						"runtime": 30
+					},
+					{
+						"id": 13451,
+						"season_number": 8,
+						"episode_number": 2,
+						"name": "Fast Food",
+						"air_date": "2010-06-17",
+						"runtime": 30
+					},
+					{
+						"id": 13452,
+						"season_number": 8,
+						"episode_number": 3,
+						"name": "Martial Arts",
+						"air_date": "2010-06-24",
+						"runtime": 30
+					},
+					{
+						"id": 13453,
+						"season_number": 8,
+						"episode_number": 4,
+						"name": "Teen Sex",
+						"air_date": "2010-07-01",
+						"runtime": 30
+					},
+					{
+						"id": 13454,
+						"season_number": 8,
+						"episode_number": 5,
+						"name": "Easy Money",
+						"air_date": "2010-07-08",
+						"runtime": 30
+					},
+					{
+						"id": 953424,
+						"season_number": 8,
+						"episode_number": 6,
+						"name": "Area 51",
+						"air_date": "2010-07-15",
+						"runtime": 30
+					},
+					{
+						"id": 953425,
+						"season_number": 8,
+						"episode_number": 7,
+						"name": "Criminal Justice",
+						"air_date": "2010-07-22",
+						"runtime": 30
+					},
+					{
+						"id": 953426,
+						"season_number": 8,
+						"episode_number": 8,
+						"name": "Old People",
+						"air_date": "2010-07-29",
+						"runtime": 30
+					},
+					{
+						"id": 953427,
+						"season_number": 8,
+						"episode_number": 9,
+						"name": "Self-Esteem",
+						"air_date": "2010-08-05",
+						"runtime": 30
+					},
+					{
+						"id": 953428,
+						"season_number": 8,
+						"episode_number": 10,
+						"name": "Vaccinations",
+						"air_date": "2010-08-12",
+						"runtime": 30
+					}
+				]
+			}
+		},
+		"seasonEpisodes": {}
+	},
+	"placed": [
+		["101 Talking to the dead.avi", "S1E1"],
+		["102 alternative medicine.avi", "S1E2"],
+		["103 alien abductions.avi", "S1E3"],
+		["104 end of the world.avi", "S1E4"],
+		["105 second hand smoke & baby bullshit.avi", "S1E5"],
+		["106 sex,sex,sex.avi", "S1E6"],
+		["107 Feng Shui & Bottled Water.avi", "S1E7"],
+		["108 Creationism.avi", "S1E8"],
+		["109 Self-Helpless.avi", "S1E9"],
+		["110 ESP.avi", "S1E10"],
+		["111 Eat This!.avi", "S1E11"],
+		["112 Ouija Boards & Near Death Experiences.avi", "S1E12"],
+		["113 Environmental Hysteria.avi", "S1E13"],
+		["201 PETA.avi", "S2E1"],
+		["202 Safety Hysteria.avi", "S2E2"],
+		["203 The Business of Love.avi", "S2E3"],
+		["204 War on Drugs.avi", "S2E4"],
+		["205 Recycling.avi", "S2E5"],
+		["206 The Bible - Fact or Fiction.avi", "S2E6"],
+		["207 Yoga, Tantric Sex, Etc..avi", "S2E7"],
+		["208 Fountain of Youth.avi", "S2E8"],
+		["209 Death, Inc..avi", "S2E9"],
+		["210 Profanity.avi", "S2E10"],
+		["211 Twelve Stepping.avi", "S2E11"],
+		["212 Exercise vs. Genetics.avi", "S2E12"],
+		["213 Hypnosis.avi", "S2E13"],
+		["301 Circumcision.avi", "S3E1"],
+		["302 Family Values.avi", "S3E2"],
+		["303 Conspiracy Theories.avi", "S3E3"],
+		["304 Life Coaching.avi", "S3E4"],
+		["305 Holier than Thou.avi", "S3E5"],
+		["306 College.avi", "S3E6"],
+		["307 Big Brother.avi", "S3E7"],
+		["308 Hair.avi", "S3E8"],
+		["309 Gun Control.avi", "S3E9"],
+		["310 Ghostbusters.avi", "S3E10"],
+		["311 Endangered Species.avi", "S3E11"],
+		["312 Signs from Heaven.avi", "S3E12"],
+		["313 The Best.avi", "S3E13"],
+		["401 The Boy Scouts.avi", "S4E1"],
+		["402 Prostitution.avi", "S4E2"],
+		["403 The Death Penalty.avi", "S4E3"],
+		["404 Cryptozoology.avi", "S4E4"],
+		["405 Ground Zero.avi", "S4E5"],
+		["406 Pet Love.avi", "S4E6"],
+		["407 Reparations.avi", "S4E7"],
+		["408 Manners.avi", "S4E8"],
+		["409 Numbers.avi", "S4E9"],
+		["410 Abstinence.avi", "S4E10"],
+		["501 Obesity Epedimic.avi", "S5E1"],
+		["502 Wal-Mart Hatred.avi", "S5E2"],
+		["503 Breast Hysteria.avi", "S5E3"],
+		["504 Colonoscopy.avi", "S5E4"],
+		["505 Exorciism.avi", "S5E5"],
+		["506 Illegal Immigration.avi", "S5E6"],
+		["507 Handicapped Parking.avi", "S5E7"],
+		["508 Mount Rushmore.avi", "S5E8"],
+		["509 Nukes, Hybrids & Lesbians.avi", "S5E9"],
+		["510 Anger Management.avi", "S5E10"],
+		["601 War on Porn.avi", "S6E1"],
+		["602 New Age Medicine.avi", "S6E2"],
+		["603 NASA.avi", "S6E3"],
+		["604 Dolphins.avi", "S6E4"],
+		["605 Sleep, Inc..avi", "S6E5"],
+		["606 Being Green.avi", "S6E6"],
+		["607 Sensitivity Training.avi", "S6E7"],
+		["608 Stranger Danger.avi", "S6E8"],
+		["609 World Peace.avi", "S6E9"],
+		["610 Good Ol' Days.avi", "S6E10"],
+		["701 Orgasms.avi", "S7E1"],
+		["702 Astrology.avi", "S7E2"],
+		["703 Violent Video Games.avi", "S7E3"],
+		["704 The Apocalypse.avi", "S7E4"],
+		["705 Lie Detectors.avi", "S7E5"],
+		["706 Organic Food .avi", "S7E6"],
+		["707 Taxes.avi", "S7E7"],
+		["708 Lawns.avi", "S7E8"],
+		["709 - Stress.avi", "S7E9"],
+		["710 - The Vatican.avi", "S7E10"],
+		["801 - Cheerleaders.avi", "S8E1"],
+		["802 - Fast Food.avi", "S8E2"],
+		["803 - Martial Arts.avi", "S8E3"],
+		["804 - Teen sex.avi", "S8E4"],
+		["805 - Easy Money.avi", "S8E5"],
+		["806 - Area 51.avi", "S8E6"],
+		["807 - Criminal Justice.avi", "S8E7"],
+		["808 - Old People.avi", "S8E8"],
+		["809 - Self-esteem.avi", "S8E9"],
+		["810 - Vaccinations.avi", "S8E10"]
+	],
+	"request": {
+		"name": "Penn & Teller - Bullshit!",
+		"hash": null,
+		"imdbId": "tt0346369",
+		"files": [
+			{
+				"path": "101 Talking to the dead.avi",
+				"folder": "Penn & Teller - Bullshit!/1"
+			},
+			{
+				"path": "102 alternative medicine.avi",
+				"folder": "Penn & Teller - Bullshit!/1"
+			},
+			{
+				"path": "103 alien abductions.avi",
+				"folder": "Penn & Teller - Bullshit!/1"
+			},
+			{
+				"path": "104 end of the world.avi",
+				"folder": "Penn & Teller - Bullshit!/1"
+			},
+			{
+				"path": "105 second hand smoke & baby bullshit.avi",
+				"folder": "Penn & Teller - Bullshit!/1"
+			},
+			{
+				"path": "106 sex,sex,sex.avi",
+				"folder": "Penn & Teller - Bullshit!/1"
+			},
+			{
+				"path": "107 Feng Shui & Bottled Water.avi",
+				"folder": "Penn & Teller - Bullshit!/1"
+			},
+			{
+				"path": "108 Creationism.avi",
+				"folder": "Penn & Teller - Bullshit!/1"
+			},
+			{
+				"path": "109 Self-Helpless.avi",
+				"folder": "Penn & Teller - Bullshit!/1"
+			},
+			{
+				"path": "110 ESP.avi",
+				"folder": "Penn & Teller - Bullshit!/1"
+			},
+			{
+				"path": "111 Eat This!.avi",
+				"folder": "Penn & Teller - Bullshit!/1"
+			},
+			{
+				"path": "112 Ouija Boards & Near Death Experiences.avi",
+				"folder": "Penn & Teller - Bullshit!/1"
+			},
+			{
+				"path": "113 Environmental Hysteria.avi",
+				"folder": "Penn & Teller - Bullshit!/1"
+			},
+			{
+				"path": "201 PETA.avi",
+				"folder": "Penn & Teller - Bullshit!/2"
+			},
+			{
+				"path": "202 Safety Hysteria.avi",
+				"folder": "Penn & Teller - Bullshit!/2"
+			},
+			{
+				"path": "203 The Business of Love.avi",
+				"folder": "Penn & Teller - Bullshit!/2"
+			},
+			{
+				"path": "204 War on Drugs.avi",
+				"folder": "Penn & Teller - Bullshit!/2"
+			},
+			{
+				"path": "205 Recycling.avi",
+				"folder": "Penn & Teller - Bullshit!/2"
+			},
+			{
+				"path": "206 The Bible - Fact or Fiction.avi",
+				"folder": "Penn & Teller - Bullshit!/2"
+			},
+			{
+				"path": "207 Yoga, Tantric Sex, Etc..avi",
+				"folder": "Penn & Teller - Bullshit!/2"
+			},
+			{
+				"path": "208 Fountain of Youth.avi",
+				"folder": "Penn & Teller - Bullshit!/2"
+			},
+			{
+				"path": "209 Death, Inc..avi",
+				"folder": "Penn & Teller - Bullshit!/2"
+			},
+			{
+				"path": "210 Profanity.avi",
+				"folder": "Penn & Teller - Bullshit!/2"
+			},
+			{
+				"path": "211 Twelve Stepping.avi",
+				"folder": "Penn & Teller - Bullshit!/2"
+			},
+			{
+				"path": "212 Exercise vs. Genetics.avi",
+				"folder": "Penn & Teller - Bullshit!/2"
+			},
+			{
+				"path": "213 Hypnosis.avi",
+				"folder": "Penn & Teller - Bullshit!/2"
+			},
+			{
+				"path": "301 Circumcision.avi",
+				"folder": "Penn & Teller - Bullshit!/3"
+			},
+			{
+				"path": "302 Family Values.avi",
+				"folder": "Penn & Teller - Bullshit!/3"
+			},
+			{
+				"path": "303 Conspiracy Theories.avi",
+				"folder": "Penn & Teller - Bullshit!/3"
+			},
+			{
+				"path": "304 Life Coaching.avi",
+				"folder": "Penn & Teller - Bullshit!/3"
+			},
+			{
+				"path": "305 Holier than Thou.avi",
+				"folder": "Penn & Teller - Bullshit!/3"
+			},
+			{
+				"path": "306 College.avi",
+				"folder": "Penn & Teller - Bullshit!/3"
+			},
+			{
+				"path": "307 Big Brother.avi",
+				"folder": "Penn & Teller - Bullshit!/3"
+			},
+			{
+				"path": "308 Hair.avi",
+				"folder": "Penn & Teller - Bullshit!/3"
+			},
+			{
+				"path": "309 Gun Control.avi",
+				"folder": "Penn & Teller - Bullshit!/3"
+			},
+			{
+				"path": "310 Ghostbusters.avi",
+				"folder": "Penn & Teller - Bullshit!/3"
+			},
+			{
+				"path": "311 Endangered Species.avi",
+				"folder": "Penn & Teller - Bullshit!/3"
+			},
+			{
+				"path": "312 Signs from Heaven.avi",
+				"folder": "Penn & Teller - Bullshit!/3"
+			},
+			{
+				"path": "313 The Best.avi",
+				"folder": "Penn & Teller - Bullshit!/3"
+			},
+			{
+				"path": "401 The Boy Scouts.avi",
+				"folder": "Penn & Teller - Bullshit!/4"
+			},
+			{
+				"path": "402 Prostitution.avi",
+				"folder": "Penn & Teller - Bullshit!/4"
+			},
+			{
+				"path": "403 The Death Penalty.avi",
+				"folder": "Penn & Teller - Bullshit!/4"
+			},
+			{
+				"path": "404 Cryptozoology.avi",
+				"folder": "Penn & Teller - Bullshit!/4"
+			},
+			{
+				"path": "405 Ground Zero.avi",
+				"folder": "Penn & Teller - Bullshit!/4"
+			},
+			{
+				"path": "406 Pet Love.avi",
+				"folder": "Penn & Teller - Bullshit!/4"
+			},
+			{
+				"path": "407 Reparations.avi",
+				"folder": "Penn & Teller - Bullshit!/4"
+			},
+			{
+				"path": "408 Manners.avi",
+				"folder": "Penn & Teller - Bullshit!/4"
+			},
+			{
+				"path": "409 Numbers.avi",
+				"folder": "Penn & Teller - Bullshit!/4"
+			},
+			{
+				"path": "410 Abstinence.avi",
+				"folder": "Penn & Teller - Bullshit!/4"
+			},
+			{
+				"path": "501 Obesity Epedimic.avi",
+				"folder": "Penn & Teller - Bullshit!/5"
+			},
+			{
+				"path": "502 Wal-Mart Hatred.avi",
+				"folder": "Penn & Teller - Bullshit!/5"
+			},
+			{
+				"path": "503 Breast Hysteria.avi",
+				"folder": "Penn & Teller - Bullshit!/5"
+			},
+			{
+				"path": "504 Colonoscopy.avi",
+				"folder": "Penn & Teller - Bullshit!/5"
+			},
+			{
+				"path": "505 Exorciism.avi",
+				"folder": "Penn & Teller - Bullshit!/5"
+			},
+			{
+				"path": "506 Illegal Immigration.avi",
+				"folder": "Penn & Teller - Bullshit!/5"
+			},
+			{
+				"path": "507 Handicapped Parking.avi",
+				"folder": "Penn & Teller - Bullshit!/5"
+			},
+			{
+				"path": "508 Mount Rushmore.avi",
+				"folder": "Penn & Teller - Bullshit!/5"
+			},
+			{
+				"path": "509 Nukes, Hybrids & Lesbians.avi",
+				"folder": "Penn & Teller - Bullshit!/5"
+			},
+			{
+				"path": "510 Anger Management.avi",
+				"folder": "Penn & Teller - Bullshit!/5"
+			},
+			{
+				"path": "601 War on Porn.avi",
+				"folder": "Penn & Teller - Bullshit!/6"
+			},
+			{
+				"path": "602 New Age Medicine.avi",
+				"folder": "Penn & Teller - Bullshit!/6"
+			},
+			{
+				"path": "603 NASA.avi",
+				"folder": "Penn & Teller - Bullshit!/6"
+			},
+			{
+				"path": "604 Dolphins.avi",
+				"folder": "Penn & Teller - Bullshit!/6"
+			},
+			{
+				"path": "605 Sleep, Inc..avi",
+				"folder": "Penn & Teller - Bullshit!/6"
+			},
+			{
+				"path": "606 Being Green.avi",
+				"folder": "Penn & Teller - Bullshit!/6"
+			},
+			{
+				"path": "607 Sensitivity Training.avi",
+				"folder": "Penn & Teller - Bullshit!/6"
+			},
+			{
+				"path": "608 Stranger Danger.avi",
+				"folder": "Penn & Teller - Bullshit!/6"
+			},
+			{
+				"path": "609 World Peace.avi",
+				"folder": "Penn & Teller - Bullshit!/6"
+			},
+			{
+				"path": "610 Good Ol' Days.avi",
+				"folder": "Penn & Teller - Bullshit!/6"
+			},
+			{
+				"path": "701 Orgasms.avi",
+				"folder": "Penn & Teller - Bullshit!/7"
+			},
+			{
+				"path": "702 Astrology.avi",
+				"folder": "Penn & Teller - Bullshit!/7"
+			},
+			{
+				"path": "703 Violent Video Games.avi",
+				"folder": "Penn & Teller - Bullshit!/7"
+			},
+			{
+				"path": "704 The Apocalypse.avi",
+				"folder": "Penn & Teller - Bullshit!/7"
+			},
+			{
+				"path": "705 Lie Detectors.avi",
+				"folder": "Penn & Teller - Bullshit!/7"
+			},
+			{
+				"path": "706 Organic Food .avi",
+				"folder": "Penn & Teller - Bullshit!/7"
+			},
+			{
+				"path": "707 Taxes.avi",
+				"folder": "Penn & Teller - Bullshit!/7"
+			},
+			{
+				"path": "708 Lawns.avi",
+				"folder": "Penn & Teller - Bullshit!/7"
+			},
+			{
+				"path": "709 - Stress.avi",
+				"folder": "Penn & Teller - Bullshit!/7"
+			},
+			{
+				"path": "710 - The Vatican.avi",
+				"folder": "Penn & Teller - Bullshit!/7"
+			},
+			{
+				"path": "801 - Cheerleaders.avi",
+				"folder": "Penn & Teller - Bullshit!/8"
+			},
+			{
+				"path": "802 - Fast Food.avi",
+				"folder": "Penn & Teller - Bullshit!/8"
+			},
+			{
+				"path": "803 - Martial Arts.avi",
+				"folder": "Penn & Teller - Bullshit!/8"
+			},
+			{
+				"path": "804 - Teen sex.avi",
+				"folder": "Penn & Teller - Bullshit!/8"
+			},
+			{
+				"path": "805 - Easy Money.avi",
+				"folder": "Penn & Teller - Bullshit!/8"
+			},
+			{
+				"path": "806 - Area 51.avi",
+				"folder": "Penn & Teller - Bullshit!/8"
+			},
+			{
+				"path": "807 - Criminal Justice.avi",
+				"folder": "Penn & Teller - Bullshit!/8"
+			},
+			{
+				"path": "808 - Old People.avi",
+				"folder": "Penn & Teller - Bullshit!/8"
+			},
+			{
+				"path": "809 - Self-esteem.avi",
+				"folder": "Penn & Teller - Bullshit!/8"
+			},
+			{
+				"path": "810 - Vaccinations.avi",
+				"folder": "Penn & Teller - Bullshit!/8"
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "`Penn & Teller - Bullshit!` of production's PlacementMiss record (2026-12-05; tt0346369): the release's name and its 89 videos and folders (`Penn & Teller - Bullshit!/1/101 Talking to the dead`) as DMM's AvailableFile list holds them for its hash (Real-Debrid's layout), `parts` and `shows`; the hash left out. TMDB's and TheTVDB's answers from their own APIs on 2026-12-05, cut to the fields placement reads. `placed` is each file's season and episode."
+}

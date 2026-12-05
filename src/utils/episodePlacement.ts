@@ -607,11 +607,14 @@ export function fileNumbers(
 		return { season: Number(half[1]), episode: Number(half[2]), end: null, titledOnly: true };
 	}
 
+	// a folder named by a number alone is its season where the file's code starts with it: Penn &
+	// Teller: Bullshit!'s `1/101 Talking to the dead` (never a number elsewhere: `1` can be a disc)
+	const codeSeason = folderSeason ?? (/^[1-9]\d?$/.test(below) ? Number(below) : null);
+	const leadCode = codeSeason === null ? null : SEASON_LEADING.exec(stem);
+	if (leadCode && positive(leadCode[1]) === codeSeason && positive(leadCode[2])) {
+		return coded(Number(leadCode[2]), codeSeason);
+	}
 	if (folderSeason !== null) {
-		const code = SEASON_LEADING.exec(stem);
-		if (code && positive(code[1]) === folderSeason && positive(code[2])) {
-			return coded(Number(code[2]), folderSeason);
-		}
 		// the folder's season before the episode, joined by a hyphen
 		const hyphened = [...stem.matchAll(SEASON_HYPHEN)].find(
 			(found) => Number(found[1]) === folderSeason && positive(found[2])

@@ -81,6 +81,7 @@ import sBeforeNxm from '@/test/fixtures/placement/s-before-nxm.json';
 import saga from '@/test/fixtures/placement/saga-titles.json';
 import seasonHashFolders from '@/test/fixtures/placement/season-hash-folders.json';
 import seasonHyphen from '@/test/fixtures/placement/season-hyphen-episode.json';
+import seasonNumberFolders from '@/test/fixtures/placement/season-number-folders.json';
 import seasonOvas from '@/test/fixtures/placement/season-ovas.json';
 import seasonSubtitles from '@/test/fixtures/placement/season-subtitles.json';
 import seasonZeroSpecials from '@/test/fixtures/placement/season-zero-specials.json';
@@ -4328,5 +4329,18 @@ describe('a season folder written `Season #3` (2026-12-05)', () => {
 		expect(of('1001 - The Return of Dregg')).toBe('S10E1');
 		expect(of('419 - Were-Rats')).toBe('S4E20');
 		expect(of('101 - Turtle Tracks')).toBe('S1E1');
+	});
+});
+
+describe('a season folder named by its number alone (2026-12-05)', () => {
+	it("reads it as the season where the file's code starts with it", async () => {
+		const [files] = await placedFiles(seasonNumberFolders);
+		expect(files).toEqual(seasonNumberFolders.placed);
+		const of = (part: string) => files.find(([path]) => path!.startsWith(part))![1];
+		// `Penn & Teller - Bullshit!/1/101 Talking to the dead` is TMDB's S1E1 "Talking to the Dead",
+		// `…/8/806 - Area 51` its S8E6 "Area 51"
+		expect(of('101 Talking to the dead')).toBe('S1E1');
+		expect(of('806 - Area 51')).toBe('S8E6');
+		expect(files.filter(([, at]) => at === null)).toEqual([]);
 	});
 });
