@@ -1,0 +1,1024 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt19315934": null
+		},
+		"find": {
+			"tt19315934": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 155063,
+						"name": "Blippi Wonders",
+						"first_air_date": "2021-09-29"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"155063": {
+				"id": 155063,
+				"name": "Blippi Wonders",
+				"original_name": "Blippi Wonders",
+				"first_air_date": "2021-09-29",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 16
+					},
+					{
+						"id": 10762
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "affectation"
+						},
+						{
+							"name": "loving"
+						},
+						{
+							"name": "comforting"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt19315934",
+					"tvdb_id": 414373
+				},
+				"networks": [
+					{
+						"id": 247,
+						"name": "YouTube"
+					}
+				],
+				"alternative_titles": {
+					"results": []
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Blippi csodái"
+							}
+						},
+						{
+							"data": {
+								"name": "Maravilhas do Blippi - Desenhos Animados Educativos para Crianças"
+							}
+						},
+						{
+							"data": {
+								"name": "블리피는 궁금해요"
+							}
+						},
+						{
+							"data": {
+								"name": "Blippi quiere saber"
+							}
+						},
+						{
+							"data": {
+								"name": "布利比的奇妙冒险"
+							}
+						},
+						{
+							"data": {
+								"name": "بليبي ووندرز"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 28,
+						"air_date": "2021-09-29",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 11,
+						"air_date": "2022-05-03",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 12,
+						"air_date": "2023-03-08",
+						"name": "Season 3"
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"414373": {
+				"data": {
+					"episodes": [
+						{
+							"id": 8931338,
+							"name": "Rainbow Colors!",
+							"aired": "2021-09-29",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 3
+						},
+						{
+							"id": 8931339,
+							"name": "Garbage Truck Adventure!",
+							"aired": "2021-10-05",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 3
+						},
+						{
+							"id": 8931340,
+							"name": "Halloween Haunted House!",
+							"aired": "2021-10-12",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 3
+						},
+						{
+							"id": 8931341,
+							"name": "Building Sandcastles!",
+							"aired": "2021-10-19",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 3
+						},
+						{
+							"id": 8931342,
+							"name": "Ice Cream Truck Adventure!",
+							"aired": "2021-10-26",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 3
+						},
+						{
+							"id": 8931343,
+							"name": "Gravity!",
+							"aired": "2021-11-02",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 3
+						},
+						{
+							"id": 8931344,
+							"name": "Toothbrush!",
+							"aired": "2021-11-09",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 3
+						},
+						{
+							"id": 8931345,
+							"name": "Honey Bees!",
+							"aired": "2021-11-16",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 3
+						},
+						{
+							"id": 8931346,
+							"name": "Snowy Mountain Adventure!",
+							"aired": "2021-11-23",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 3
+						},
+						{
+							"id": 8931347,
+							"name": "Ocean Sea Creatures!",
+							"aired": "2021-11-30",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 3
+						},
+						{
+							"id": 8931348,
+							"name": "Snowflake - Winter Holiday Special!",
+							"aired": "2021-12-07",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 3
+						},
+						{
+							"id": 8931349,
+							"name": "Jungle Animals!",
+							"aired": "2021-12-14",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 3
+						},
+						{
+							"id": 8931350,
+							"name": "Solar System Planets!",
+							"aired": "2021-12-21",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 3
+						},
+						{
+							"id": 10009404,
+							"name": "Chocolate Factory",
+							"aired": "2022-01-17",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 3
+						},
+						{
+							"id": 10009405,
+							"name": "Fruit & Vegetables",
+							"aired": "2022-04-17",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 3
+						},
+						{
+							"id": 10009406,
+							"name": "Kangaroo",
+							"aired": "2022-04-18",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 3
+						},
+						{
+							"id": 10009407,
+							"name": "Spiderweb",
+							"aired": "2022-04-18",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 3
+						},
+						{
+							"id": 10009408,
+							"name": "Sneeze",
+							"aired": "2022-04-18",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 3
+						},
+						{
+							"id": 10009409,
+							"name": "Ducks",
+							"aired": "2022-04-19",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 3
+						},
+						{
+							"id": 10009410,
+							"name": "Birds Nest",
+							"aired": "2022-04-19",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 3
+						},
+						{
+							"id": 10009411,
+							"name": "Bats",
+							"aired": "2022-04-19",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 3
+						},
+						{
+							"id": 10009412,
+							"name": "Crane",
+							"aired": "2022-04-20",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 3
+						},
+						{
+							"id": 10009413,
+							"name": "Flies",
+							"aired": "2022-04-20",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 3
+						},
+						{
+							"id": 10009414,
+							"name": "First Car",
+							"aired": "2022-04-29",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 3
+						},
+						{
+							"id": 10009415,
+							"name": "Volcano",
+							"aired": "2022-04-29",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 3
+						},
+						{
+							"id": 10009416,
+							"name": "Squirrels",
+							"aired": "2022-04-28",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 3
+						},
+						{
+							"id": 9241028,
+							"name": "Monster Trucks",
+							"aired": null,
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": null
+						},
+						{
+							"id": 9241029,
+							"name": "Bubbles",
+							"aired": null,
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": null
+						},
+						{
+							"id": 10041396,
+							"name": "Whiskers",
+							"aired": "2022-12-20",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 10041397,
+							"name": "Biggest Dino",
+							"aired": "2022-12-20",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 10041398,
+							"name": "Soggy Cereal",
+							"aired": "2022-12-20",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 10041399,
+							"name": "Race Car",
+							"aired": "2022-12-20",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 10041400,
+							"name": "Islands",
+							"aired": "2022-12-20",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 10041401,
+							"name": "Nocturnal",
+							"aired": "2022-12-20",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 10041402,
+							"name": "Pet T-Rex",
+							"aired": "2022-12-22",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 10041403,
+							"name": "Fireworks",
+							"aired": "2022-12-22",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 3
+						},
+						{
+							"id": 10041404,
+							"name": "Shark's Teeth",
+							"aired": "2022-12-22",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 10041405,
+							"name": "Elephants",
+							"aired": "2022-12-22",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 10041406,
+							"name": "Fireflies",
+							"aired": "2022-12-22",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 10041407,
+							"name": "Guitar",
+							"aired": "2022-12-22",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 10041408,
+							"name": "Eraser",
+							"aired": "2022-12-22",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 4
+						},
+						{
+							"id": 10041423,
+							"name": "Scare Contest",
+							"aired": "2022-10-03",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 4
+						},
+						{
+							"id": 10041424,
+							"name": "Ants",
+							"aired": "2022-11-15",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 4
+						},
+						{
+							"id": 10041425,
+							"name": "Bear Hibernation",
+							"aired": "2022-11-08",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": null
+						},
+						{
+							"id": 10041426,
+							"name": "Construction",
+							"aired": "2023-01-14",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 4
+						},
+						{
+							"id": 10041427,
+							"name": "Cowboys",
+							"aired": "2023-10-31",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 4
+						},
+						{
+							"id": 10041428,
+							"name": "Worms",
+							"aired": "2023-03-31",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 4
+						},
+						{
+							"id": 10041429,
+							"name": "Trick Or Treat",
+							"aired": "2022-10-11",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 4
+						},
+						{
+							"id": 10041430,
+							"name": "Halloween Party",
+							"aired": "2022-10-18",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 4
+						},
+						{
+							"id": 10041431,
+							"name": "Halloween Song",
+							"aired": "2022-10-25",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 4
+						},
+						{
+							"id": 10041432,
+							"name": "Dia De Los Muertos",
+							"aired": "2022-09-27",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 4
+						},
+						{
+							"id": 10041433,
+							"name": "Snowy Excavator Song",
+							"aired": "2022-12-06",
+							"number": 11,
+							"seasonNumber": 4,
+							"runtime": 3
+						},
+						{
+							"id": 10041434,
+							"name": "Christmas Scavenger Hunt",
+							"aired": "2022-12-13",
+							"number": 12,
+							"seasonNumber": 4,
+							"runtime": 4
+						},
+						{
+							"id": 10041435,
+							"name": "Blippi Saves Christmas",
+							"aired": "2022-12-20",
+							"number": 13,
+							"seasonNumber": 4,
+							"runtime": 4
+						},
+						{
+							"id": 10041436,
+							"name": "Penguins",
+							"aired": "2022-11-22",
+							"number": 14,
+							"seasonNumber": 4,
+							"runtime": 4
+						},
+						{
+							"id": 10041437,
+							"name": "Firetruck",
+							"aired": "2023-02-05",
+							"number": 15,
+							"seasonNumber": 4,
+							"runtime": 4
+						}
+					]
+				}
+			}
+		},
+		"season": {
+			"155063/1": {
+				"episodes": [
+					{
+						"id": 3434691,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Rainbow Colors!",
+						"air_date": "2021-09-29",
+						"runtime": null
+					},
+					{
+						"id": 3434692,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Garbage Truck Adventure!",
+						"air_date": "2021-10-05",
+						"runtime": null
+					},
+					{
+						"id": 3434693,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "Halloween Haunted House!",
+						"air_date": "2021-10-12",
+						"runtime": null
+					},
+					{
+						"id": 3434694,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Building Sandcastles!",
+						"air_date": "2021-10-19",
+						"runtime": null
+					},
+					{
+						"id": 3434695,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Ice Cream Truck Adventure!",
+						"air_date": "2021-10-26",
+						"runtime": null
+					},
+					{
+						"id": 3434696,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "Gravity!",
+						"air_date": "2021-11-02",
+						"runtime": null
+					},
+					{
+						"id": 3434703,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Toothbrush!",
+						"air_date": "2021-11-09",
+						"runtime": null
+					},
+					{
+						"id": 3434704,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "Honey Bees!",
+						"air_date": "2021-11-16",
+						"runtime": null
+					},
+					{
+						"id": 3434705,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Snowy Mountain Adventure!",
+						"air_date": "2021-11-23",
+						"runtime": null
+					},
+					{
+						"id": 3434706,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "Ocean Sea Creatures!",
+						"air_date": "2021-11-30",
+						"runtime": null
+					},
+					{
+						"id": 3434707,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "Snowflake - Winter Holiday Special!",
+						"air_date": "2021-12-07",
+						"runtime": null
+					},
+					{
+						"id": 3434708,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "Jungle Animals!",
+						"air_date": "2021-12-14",
+						"runtime": null
+					},
+					{
+						"id": 3434709,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "Solar System Planets!",
+						"air_date": "2021-12-21",
+						"runtime": null
+					},
+					{
+						"id": 3434710,
+						"season_number": 1,
+						"episode_number": 14,
+						"name": "Chocolate Factory!",
+						"air_date": "2021-12-28",
+						"runtime": null
+					},
+					{
+						"id": 3434712,
+						"season_number": 1,
+						"episode_number": 15,
+						"name": "Fruit or Vegetables",
+						"air_date": "2022-01-04",
+						"runtime": null
+					},
+					{
+						"id": 3444170,
+						"season_number": 1,
+						"episode_number": 16,
+						"name": "Kangaroo Race!",
+						"air_date": "2022-01-11",
+						"runtime": null
+					},
+					{
+						"id": 3458968,
+						"season_number": 1,
+						"episode_number": 17,
+						"name": "Spider Webs!",
+						"air_date": "2022-01-18",
+						"runtime": null
+					},
+					{
+						"id": 4044647,
+						"season_number": 1,
+						"episode_number": 18,
+						"name": "Sneezing!",
+						"air_date": "2022-01-25",
+						"runtime": null
+					},
+					{
+						"id": 4044650,
+						"season_number": 1,
+						"episode_number": 19,
+						"name": "Sink or Float With Ducks!",
+						"air_date": "2022-02-08",
+						"runtime": null
+					},
+					{
+						"id": 4044651,
+						"season_number": 1,
+						"episode_number": 20,
+						"name": "Blippi Learns How To Build A Birds Nest!",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 4044652,
+						"season_number": 1,
+						"episode_number": 21,
+						"name": "Blippi Learns How Bats See In The Dark!",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 4044653,
+						"season_number": 1,
+						"episode_number": 22,
+						"name": "Learn About Cranes At The Construction Site!",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 4044654,
+						"season_number": 1,
+						"episode_number": 23,
+						"name": "Learn How Flies Walk On Ceilings!",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 4044655,
+						"season_number": 1,
+						"episode_number": 24,
+						"name": "Blippi Time Travels & Explores The First Car!",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 4044656,
+						"season_number": 1,
+						"episode_number": 25,
+						"name": "Why Do Squirrels Bury Their Nuts",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 4044657,
+						"season_number": 1,
+						"episode_number": 26,
+						"name": "What Makes a Volcano Erupt",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 4044658,
+						"season_number": 1,
+						"episode_number": 27,
+						"name": "Blippi Learns About Monster Trucks",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 4044659,
+						"season_number": 1,
+						"episode_number": 28,
+						"name": "Blippi Learns About Giant Dinosaurs",
+						"air_date": null,
+						"runtime": null
+					}
+				]
+			},
+			"155063/2": {
+				"episodes": [
+					{
+						"id": 4747589,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "Monter Trucks",
+						"air_date": "2022-05-03",
+						"runtime": null
+					},
+					{
+						"id": 4747591,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Bubbles",
+						"air_date": "2022-05-10",
+						"runtime": null
+					},
+					{
+						"id": 4747592,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "Whiskers",
+						"air_date": "2022-05-17",
+						"runtime": null
+					},
+					{
+						"id": 4747594,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "Biggest Dinosaur",
+						"air_date": "2022-05-24",
+						"runtime": null
+					},
+					{
+						"id": 4747595,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "Soggy Cereal",
+						"air_date": "2022-05-31",
+						"runtime": null
+					},
+					{
+						"id": 4747596,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "Racecar",
+						"air_date": "2022-06-07",
+						"runtime": null
+					},
+					{
+						"id": 4747597,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "Islands",
+						"air_date": "2022-06-14",
+						"runtime": null
+					},
+					{
+						"id": 4747599,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "Nocturnal",
+						"air_date": "2022-06-21",
+						"runtime": null
+					},
+					{
+						"id": 4747600,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "Pet T-Rex",
+						"air_date": "2022-06-28",
+						"runtime": null
+					},
+					{
+						"id": 4747601,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "Fireworks",
+						"air_date": "2022-07-05",
+						"runtime": null
+					},
+					{
+						"id": 4747602,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "Shark's Teeth",
+						"air_date": "2022-07-12",
+						"runtime": null
+					}
+				]
+			},
+			"155063/3": {
+				"episodes": [
+					{
+						"id": 4760654,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "Blippi and Meekah's Ultimate Playground!",
+						"air_date": "2023-03-08",
+						"runtime": null
+					},
+					{
+						"id": 4760658,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "Smallest Dinosaur",
+						"air_date": "2023-03-15",
+						"runtime": null
+					},
+					{
+						"id": 4760662,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "Blippi Mobile",
+						"air_date": "2023-03-22",
+						"runtime": null
+					},
+					{
+						"id": 4760664,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "Easter Hunt",
+						"air_date": "2023-03-29",
+						"runtime": null
+					},
+					{
+						"id": 4760667,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "Spring Chick",
+						"air_date": "2023-04-05",
+						"runtime": null
+					},
+					{
+						"id": 4760668,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "Earth Day Song",
+						"air_date": "2023-04-12",
+						"runtime": null
+					},
+					{
+						"id": 4760669,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "Lions",
+						"air_date": "2023-04-19",
+						"runtime": null
+					},
+					{
+						"id": 4760670,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "Sand",
+						"air_date": "2023-04-26",
+						"runtime": null
+					},
+					{
+						"id": 4760671,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "Blippi Finds Buried Mystery Treasure",
+						"air_date": "2023-05-03",
+						"runtime": null
+					},
+					{
+						"id": 4760672,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "Blippi Learns About the Curiosity Crew",
+						"air_date": "2023-05-10",
+						"runtime": null
+					},
+					{
+						"id": 4760673,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "Burp",
+						"air_date": "2023-05-17",
+						"runtime": null
+					},
+					{
+						"id": 6274896,
+						"season_number": 3,
+						"episode_number": 22,
+						"name": "Dinosaur Halloween",
+						"air_date": "2023-05-24",
+						"runtime": null
+					}
+				]
+			}
+		}
+	},
+	"requests": [
+		{
+			"name": "Blippi.Wonders.S02E01.Chocolate.Factory.MULTI.1080p.MAX.WEB-DL.DDP2.0.H.264-AndreMor",
+			"imdbId": "tt19315934",
+			"files": [
+				{
+					"path": "Blippi.Wonders.S02E01.Chocolate.Factory.MULTI.1080p.MAX.WEB-DL.DDP2.0.H.264-AndreMor.mkv",
+					"folder": "jyteeeprl6nysjsfjricltyg40jyq5j5",
+					"duration": 1177.18
+				}
+			],
+			"parts": true,
+			"shows": true
+		},
+		{
+			"name": "Blippi.Wonders.S03E03.Whiskers.MULTI.1080p.MAX.WEB-DL.DDP2.0.H.264-AndreMor",
+			"imdbId": "tt19315934",
+			"files": [
+				{
+					"path": "Blippi.Wonders.S03E03.Whiskers.MULTI.1080p.MAX.WEB-DL.DDP2.0.H.264-AndreMor.mkv",
+					"folder": "navtgjjgadagygl36mkfcsjlajxplzyo",
+					"duration": 714.34
+				}
+			],
+			"parts": true,
+			"shows": true
+		}
+	]
+}

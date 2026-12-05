@@ -53,6 +53,7 @@ import kitchenNightmares from '@/test/fixtures/placement/kitchen-nightmares-tvdb
 import lost from '@/test/fixtures/placement/lost-tvdb-order.json';
 import namesakes from '@/test/fixtures/placement/miniseries-namesake-films.json';
 import miraculousOrder from '@/test/fixtures/placement/miraculous-production-order.json';
+import multiBeforeTags from '@/test/fixtures/placement/multi-before-tags.json';
 import mythbusters from '@/test/fixtures/placement/mythbusters-year-titles.json';
 import numbersRestated from '@/test/fixtures/placement/numbers-restated-in-title.json';
 import office from '@/test/fixtures/placement/office-tvdb-order.json';
@@ -2640,7 +2641,9 @@ describe('titles the identifier offers, spelled as DMM reads the name', () => {
 	});
 
 	it('reads the titles after a run of episodes as no part of the title', async () => {
-		expect(await placedAs('SpongeBob.SquarePants.S05E22E23E24')).toEqual([387, 5, 22, 24]);
+		// AndreMor's `S05E22E23E24.A.Flea.in.Her.Dome..The.Donut.of.Shame..The.Krusty.Plate.MULTI` is
+		// TMDB's S5E18-E20, by those three titles
+		expect(await placedAs('SpongeBob.SquarePants.S05E22E23E24')).toEqual([387, 5, 18, 20]);
 	});
 
 	it("takes a show TMDB titles as DMM reads the file's name", async () => {
@@ -4502,5 +4505,22 @@ describe('a pack numbered in its own order, titled before an audio tag (Miraculo
 		// one file on each of TMDB's 26
 		const held = releases[0].files.map((f) => `${f.season}|${f.episode}`);
 		expect(new Set(held).size).toBe(26);
+	});
+});
+
+describe('a release word between a title and its tags (Blippi Wonders, zurg-usenet on fun)', () => {
+	it('places a one-file release by its title, `MULTI` no word of it', async () => {
+		const { releases } = await place(
+			multiBeforeTags.requests as PlaceRequest[],
+			Infinity,
+			recordedSources(multiBeforeTags.answers)
+		);
+		// AndreMor's `S02E01.Chocolate.Factory.MULTI.1080p` is TMDB's S1E14 "Chocolate Factory!" (its
+		// S2E1 is "Monter Trucks"), `S03E03.Whiskers.MULTI.1080p` TMDB's S2E3 "Whiskers" (its S3E3 is
+		// "Blippi Mobile")
+		expect(releases.map((r) => [r.tmdbId, r.files[0].season, r.files[0].episode])).toEqual([
+			[155063, 1, 14],
+			[155063, 2, 3],
+		]);
 	});
 });
