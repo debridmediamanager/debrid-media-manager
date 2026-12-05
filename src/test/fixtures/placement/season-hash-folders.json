@@ -1,0 +1,6512 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0131613": null
+		},
+		"find": {
+			"tt0131613": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 160,
+						"name": "Teenage Mutant Ninja Turtles",
+						"first_air_date": "1987-12-14"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"160": {
+				"id": 160,
+				"name": "Teenage Mutant Ninja Turtles",
+				"original_name": "Teenage Mutant Ninja Turtles",
+				"first_air_date": "1987-12-14",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 10759
+					},
+					{
+						"id": 16
+					},
+					{
+						"id": 35
+					},
+					{
+						"id": 10762
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "martial arts"
+						},
+						{
+							"name": "mutant"
+						},
+						{
+							"name": "pizza"
+						},
+						{
+							"name": "turtle"
+						},
+						{
+							"name": "cartoon"
+						},
+						{
+							"name": "superhero"
+						},
+						{
+							"name": "based on comic"
+						},
+						{
+							"name": "ninja"
+						},
+						{
+							"name": "mutant animal"
+						},
+						{
+							"name": "nostalgic"
+						},
+						{
+							"name": "rat"
+						},
+						{
+							"name": "boys"
+						},
+						{
+							"name": "reptiles"
+						},
+						{
+							"name": "western animation"
+						},
+						{
+							"name": "sewers"
+						},
+						{
+							"name": "turtles"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt0131613",
+					"tvdb_id": 74582
+				},
+				"networks": [
+					{
+						"id": 16,
+						"name": "CBS"
+					},
+					{
+						"id": 30,
+						"name": "USA Network"
+					},
+					{
+						"id": 184,
+						"name": "Syndication"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "Teenage Mutant Ninja Turtles"
+						},
+						{
+							"title": "Las Tortugas Ninja"
+						},
+						{
+							"title": "Teinimutanttikilpikonnat"
+						},
+						{
+							"title": "Les Tortues Ninja Les Chevaliers d'écailles"
+						},
+						{
+							"title": "Teenage Mutant Hero Turtles"
+						},
+						{
+							"title": "Χελωνονιντζάκια"
+						},
+						{
+							"title": "צבי הנינג'ה 1987"
+						},
+						{
+							"title": "Las Tortugas Ninja Adolescentes Mutantes"
+						},
+						{
+							"title": "Os Jovens Tarta-Heróis"
+						},
+						{
+							"title": "Mladi mutanti nindža kornjače"
+						},
+						{
+							"title": "فتيان السلاحف"
+						},
+						{
+							"title": "Teenage Mutant Hero Turtles"
+						},
+						{
+							"title": "TMNT"
+						},
+						{
+							"title": "سلاحف النينجا"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Костенурките нинджа"
+							}
+						},
+						{
+							"data": {
+								"name": "Teenage Mutant Hero Turtles"
+							}
+						},
+						{
+							"data": {
+								"name": "צבי הנינג'ה"
+							}
+						},
+						{
+							"data": {
+								"name": "Les Tortues Ninja"
+							}
+						},
+						{
+							"data": {
+								"name": "Tini nindzsa teknőcök"
+							}
+						},
+						{
+							"data": {
+								"name": "Черепашки мутанты ниндзя"
+							}
+						},
+						{
+							"data": {
+								"name": "Χελωνονιντζάκια"
+							}
+						},
+						{
+							"data": {
+								"name": "Želvy Ninja"
+							}
+						},
+						{
+							"data": {
+								"name": "As Tartarugas Ninja"
+							}
+						},
+						{
+							"data": {
+								"name": "Підлітки Мутанти Ніндзя Черепашки"
+							}
+						},
+						{
+							"data": {
+								"name": "Turtles - mutanttikilpikonnat"
+							}
+						},
+						{
+							"data": {
+								"name": "As Tartarugas Ninja"
+							}
+						},
+						{
+							"data": {
+								"name": "Las Tortugas Ninja"
+							}
+						},
+						{
+							"data": {
+								"name": "忍者神龟"
+							}
+						},
+						{
+							"data": {
+								"name": "Mladé ninja korytnačky"
+							}
+						},
+						{
+							"data": {
+								"name": "Tartarughe Ninja alla riscossa"
+							}
+						},
+						{
+							"data": {
+								"name": "Las Tortugas Ninja"
+							}
+						},
+						{
+							"data": {
+								"name": "Les fabuloses tortugues ninja"
+							}
+						},
+						{
+							"data": {
+								"name": "Wojownicze Żółwie Ninja"
+							}
+						},
+						{
+							"data": {
+								"name": "سلاحف النينجا"
+							}
+						},
+						{
+							"data": {
+								"name": "忍者龜"
+							}
+						},
+						{
+							"data": {
+								"name": "ティーンエイジ・ミュータント・ニンジャ・タートルズ"
+							}
+						},
+						{
+							"data": {
+								"name": "Ninja Rùa"
+							}
+						},
+						{
+							"data": {
+								"name": "Genç Mutant Ninja Kaplumbağalar"
+							}
+						},
+						{
+							"data": {
+								"name": "კუ-ნინძები"
+							}
+						},
+						{
+							"data": {
+								"name": "Țestoasele Ninja adolescente"
+							}
+						},
+						{
+							"data": {
+								"name": "忍者龜"
+							}
+						},
+						{
+							"data": {
+								"name": "Млади мутанти нинџа корњаче"
+							}
+						},
+						{
+							"data": {
+								"name": "අපි රජ ඉබ්බෝ"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 0,
+						"episode_count": 18,
+						"air_date": "1996-05-21",
+						"name": "Specials"
+					},
+					{
+						"season_number": 1,
+						"episode_count": 5,
+						"air_date": "1987-12-14",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 13,
+						"air_date": "1988-10-01",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 47,
+						"air_date": "1989-09-25",
+						"name": "Season 3"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 39,
+						"air_date": "1990-09-10",
+						"name": "Season 4"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 22,
+						"air_date": "1991-09-23",
+						"name": "Season 5"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 16,
+						"air_date": "1992-09-14",
+						"name": "Season 6"
+					},
+					{
+						"season_number": 7,
+						"episode_count": 27,
+						"air_date": "1993-09-18",
+						"name": "Season 7"
+					},
+					{
+						"season_number": 8,
+						"episode_count": 8,
+						"air_date": "1994-09-17",
+						"name": "Season 8"
+					},
+					{
+						"season_number": 9,
+						"episode_count": 8,
+						"air_date": "1995-09-16",
+						"name": "Season 9"
+					},
+					{
+						"season_number": 10,
+						"episode_count": 8,
+						"air_date": "1996-09-14",
+						"name": "Season 10"
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"74582": {
+				"data": {
+					"episodes": [
+						{
+							"id": 2911821,
+							"name": "Turtles Forever",
+							"aired": "2009-10-29",
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 81
+						},
+						{
+							"id": 3070291,
+							"name": "Under The Shell with The Shredder",
+							"aired": null,
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 5
+						},
+						{
+							"id": 3070311,
+							"name": "Under the Shell with Krang and Slash",
+							"aired": null,
+							"number": 3,
+							"seasonNumber": 0,
+							"runtime": 5
+						},
+						{
+							"id": 3673191,
+							"name": "The Turtles - A Ninjatastic Look Back",
+							"aired": null,
+							"number": 4,
+							"seasonNumber": 0,
+							"runtime": 18
+						},
+						{
+							"id": 3673201,
+							"name": "Under the Shell with Baxter Stockman",
+							"aired": null,
+							"number": 5,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 3673211,
+							"name": "Under the Shell with Usagi Yojimbo",
+							"aired": null,
+							"number": 6,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 4154733,
+							"name": "A Shellabration with Points of Articulation: A Look Back at the Most Turtletastic Toy",
+							"aired": null,
+							"number": 7,
+							"seasonNumber": 0,
+							"runtime": 6
+						},
+						{
+							"id": 4154738,
+							"name": "A Shellabration of the Turtles Creation: New Interviews with TMNT Creators",
+							"aired": null,
+							"number": 8,
+							"seasonNumber": 0,
+							"runtime": 11
+						},
+						{
+							"id": 4154749,
+							"name": "A Shellabration of the TV Sensation: New Interviews with the Hit Show's Creative Team",
+							"aired": null,
+							"number": 9,
+							"seasonNumber": 0,
+							"runtime": 11
+						},
+						{
+							"id": 4154755,
+							"name": "A Shellabration of a Fan-Nomenon Sensation: Devoted and Die Hard Fans Speak",
+							"aired": null,
+							"number": 10,
+							"seasonNumber": 0,
+							"runtime": 12
+						},
+						{
+							"id": 4480175,
+							"name": "The Art of the Show: Curt Walstead",
+							"aired": null,
+							"number": 11,
+							"seasonNumber": 0,
+							"runtime": 6
+						},
+						{
+							"id": 4480176,
+							"name": "The Art of the Show: Paul Scarzo",
+							"aired": null,
+							"number": 12,
+							"seasonNumber": 0,
+							"runtime": 7
+						},
+						{
+							"id": 4480177,
+							"name": "The Art of the Show: Scott Heming",
+							"aired": null,
+							"number": 13,
+							"seasonNumber": 0,
+							"runtime": 7
+						},
+						{
+							"id": 1730281,
+							"name": "The Great Crisis of the Super Turtles! The Saint Appears!",
+							"aired": "1996-05-21",
+							"number": 19,
+							"seasonNumber": 0,
+							"runtime": 28
+						},
+						{
+							"id": 1730291,
+							"name": "The Coming of the Guardian Beasts - The Metal Turtles Appears!",
+							"aired": "1996-05-21",
+							"number": 20,
+							"seasonNumber": 0,
+							"runtime": 31
+						},
+						{
+							"id": 10630125,
+							"name": "How It All Began",
+							"aired": "1990-01-01",
+							"number": 24,
+							"seasonNumber": 0,
+							"runtime": 50
+						},
+						{
+							"id": 11879658,
+							"name": "Operation Blue Line",
+							"aired": "1990-07-14",
+							"number": 25,
+							"seasonNumber": 0,
+							"runtime": 11
+						},
+						{
+							"id": 148870,
+							"name": "Turtle Tracks",
+							"aired": "1987-12-14",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 148871,
+							"name": "Enter the Shredder",
+							"aired": "1987-12-15",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 148872,
+							"name": "A Thing About Rats",
+							"aired": "1987-12-16",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 148873,
+							"name": "Hot-Rodding Teenagers from Dimension X",
+							"aired": "1987-12-17",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 148874,
+							"name": "Shredder & Splintered",
+							"aired": "1987-12-18",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 148875,
+							"name": "Return of the Shredder",
+							"aired": "1988-10-01",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148876,
+							"name": "The Incredible Shrinking Turtles",
+							"aired": "1988-10-08",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148877,
+							"name": "It Came from Beneath the Sewers",
+							"aired": "1988-10-15",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148878,
+							"name": "The Mean Machines",
+							"aired": "1988-10-22",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148879,
+							"name": "Curse of the Evil Eye",
+							"aired": "1988-10-29",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148880,
+							"name": "The Case of the Killer Pizzas",
+							"aired": "1988-11-05",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148881,
+							"name": "Enter: The Fly",
+							"aired": "1988-11-12",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148884,
+							"name": "Invasion of the Punk Frogs",
+							"aired": "1988-11-19",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148882,
+							"name": "Splinter No More",
+							"aired": "1988-11-26",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148885,
+							"name": "New York's Shiniest",
+							"aired": "1988-12-03",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148883,
+							"name": "Teenagers from Dimension X",
+							"aired": "1988-12-10",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148886,
+							"name": "The Catwoman from Channel Six",
+							"aired": "1988-12-17",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148887,
+							"name": "Return of the Technodrome",
+							"aired": "1988-12-24",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148888,
+							"name": "Beneath These Streets",
+							"aired": "1989-09-25",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148889,
+							"name": "Turtles on Trial",
+							"aired": "1989-09-26",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148890,
+							"name": "Attack of the 50-Foot Irma",
+							"aired": "1989-09-27",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148891,
+							"name": "The Maltese Hamster",
+							"aired": "1989-09-28",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148892,
+							"name": "Sky Turtles",
+							"aired": "1989-09-29",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148893,
+							"name": "The Old Switcheroo",
+							"aired": "1989-10-02",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148894,
+							"name": "Burne's Blues",
+							"aired": "1989-10-03",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148895,
+							"name": "The Fifth Turtle",
+							"aired": "1989-10-04",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148896,
+							"name": "Enter the Rat King",
+							"aired": "1989-10-05",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148897,
+							"name": "Turtles at the Earth's Core",
+							"aired": "1989-10-06",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148898,
+							"name": "April Fool",
+							"aired": "1989-10-09",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148899,
+							"name": "Attack of Big MACC",
+							"aired": "1989-10-10",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148900,
+							"name": "The Ninja Sword of Nowhere",
+							"aired": "1989-10-11",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148901,
+							"name": "20,000 Leaks Under the City",
+							"aired": "1989-10-12",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148902,
+							"name": "Take Me to Your Leader",
+							"aired": "1989-10-13",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148903,
+							"name": "Four Musketurtles",
+							"aired": "1989-10-16",
+							"number": 16,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148904,
+							"name": "Turtles, Turtles, Everywhere",
+							"aired": "1989-10-17",
+							"number": 17,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148905,
+							"name": "Cowabunga Shredhead",
+							"aired": "1989-10-18",
+							"number": 18,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148906,
+							"name": "Invasion of the Turtle Snatchers",
+							"aired": "1989-10-19",
+							"number": 19,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148907,
+							"name": "Camera Bugged",
+							"aired": "1989-10-20",
+							"number": 20,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148908,
+							"name": "Green with Jealousy",
+							"aired": "1989-10-23",
+							"number": 21,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148909,
+							"name": "Return of the Fly",
+							"aired": "1989-10-24",
+							"number": 22,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148910,
+							"name": "Casey Jones - Outlaw Hero",
+							"aired": "1989-10-25",
+							"number": 23,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148911,
+							"name": "Mutagen Monster",
+							"aired": "1989-10-26",
+							"number": 24,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148912,
+							"name": "Corporate Raiders from Dimension X",
+							"aired": "1989-10-27",
+							"number": 25,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148913,
+							"name": "Pizza by the Shred",
+							"aired": "1989-10-30",
+							"number": 26,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148914,
+							"name": "Super Bebop & Mighty Rocksteady",
+							"aired": "1989-10-31",
+							"number": 27,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148915,
+							"name": "Beware the Lotus",
+							"aired": "1989-11-01",
+							"number": 28,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148916,
+							"name": "Blast from the Past",
+							"aired": "1989-11-02",
+							"number": 29,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148917,
+							"name": "Leatherhead Terror of the Swamp",
+							"aired": "1989-11-03",
+							"number": 30,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148918,
+							"name": "Michaelangelo's Birthday",
+							"aired": "1989-11-06",
+							"number": 31,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148919,
+							"name": "Usagi Yojimbo",
+							"aired": "1989-11-07",
+							"number": 32,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148920,
+							"name": "Case of the Hot Kimono",
+							"aired": "1989-11-08",
+							"number": 33,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148921,
+							"name": "Usagi Come Home",
+							"aired": "1989-11-09",
+							"number": 34,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148922,
+							"name": "The Making of Metalhead",
+							"aired": "1989-11-10",
+							"number": 35,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148923,
+							"name": "Leatherhead Meets the Rat King",
+							"aired": "1989-11-13",
+							"number": 36,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148924,
+							"name": "The Turtle Terminator",
+							"aired": "1989-11-14",
+							"number": 37,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148925,
+							"name": "The Great Boldini",
+							"aired": "1989-11-15",
+							"number": 38,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148926,
+							"name": "The Missing Map",
+							"aired": "1989-11-16",
+							"number": 39,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148927,
+							"name": "The Gang's All Here",
+							"aired": "1989-11-17",
+							"number": 40,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148928,
+							"name": "The Grybyx",
+							"aired": "1989-11-20",
+							"number": 41,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148929,
+							"name": "Mister Ogg Goes to Town",
+							"aired": "1989-11-21",
+							"number": 42,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148930,
+							"name": "Shredderville",
+							"aired": "1989-11-22",
+							"number": 43,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148931,
+							"name": "Bye, Bye, Fly",
+							"aired": "1989-11-23",
+							"number": 44,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148932,
+							"name": "The Big Rip Off",
+							"aired": "1989-11-24",
+							"number": 45,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148933,
+							"name": "The Big Break In",
+							"aired": "1989-11-27",
+							"number": 46,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148934,
+							"name": "The Big Blow Out",
+							"aired": "1989-11-28",
+							"number": 47,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148935,
+							"name": "Plan Six from Outer Space",
+							"aired": "1990-09-10",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148936,
+							"name": "Turtles of the Jungle",
+							"aired": "1990-09-11",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148937,
+							"name": "Michaelangelo Toys Around",
+							"aired": "1990-09-12",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148938,
+							"name": "Peking Turtle",
+							"aired": "1990-09-13",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148939,
+							"name": "Shredder's Mom",
+							"aired": "1990-09-14",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148940,
+							"name": "Four Turtles and a Baby",
+							"aired": "1990-09-17",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148941,
+							"name": "Turtlemaniac",
+							"aired": "1990-09-18",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148942,
+							"name": "Rondo in New York",
+							"aired": "1990-09-19",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148943,
+							"name": "Planet of the Turtles",
+							"aired": "1990-09-20",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148944,
+							"name": "Name That Toon",
+							"aired": "1990-09-21",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148945,
+							"name": "Menace Maestro, Please",
+							"aired": "1990-09-24",
+							"number": 11,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148946,
+							"name": "Superhero for a Day",
+							"aired": "1990-11-24",
+							"number": 12,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148947,
+							"name": "Back to the Egg",
+							"aired": "1990-09-26",
+							"number": 13,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148948,
+							"name": "Son of Return of the Fly II",
+							"aired": "1990-09-08",
+							"number": 14,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148949,
+							"name": "Raphael Knocks 'em Dead",
+							"aired": "1990-09-08",
+							"number": 15,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148950,
+							"name": "Bebop and Rocksteady Conquer the Universe",
+							"aired": "1990-09-15",
+							"number": 16,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148951,
+							"name": "Raphael Meets His Match",
+							"aired": "1990-09-15",
+							"number": 17,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148952,
+							"name": "Slash: The Evil Turtle from Dimension X",
+							"aired": "1990-09-22",
+							"number": 18,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148953,
+							"name": "Leonardo Lightens Up",
+							"aired": "1990-09-22",
+							"number": 19,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148954,
+							"name": "Were-Rats from Channel 6",
+							"aired": "1990-09-29",
+							"number": 20,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148955,
+							"name": "Funny, They Shrunk Michaelangelo",
+							"aired": "1990-09-29",
+							"number": 21,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148956,
+							"name": "The Big Zipp Attack",
+							"aired": "1990-10-06",
+							"number": 22,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148957,
+							"name": "Donatello Makes Time",
+							"aired": "1990-10-06",
+							"number": 23,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148958,
+							"name": "Farewell Lotus Blossom",
+							"aired": "1990-10-13",
+							"number": 24,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148959,
+							"name": "Rebel Without a Fin",
+							"aired": "1990-10-13",
+							"number": 25,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148970,
+							"name": "Rhino-Man",
+							"aired": "1990-10-20",
+							"number": 26,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148971,
+							"name": "Michaelangelo Meets Bugman",
+							"aired": "1990-10-20",
+							"number": 27,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148960,
+							"name": "Poor Little Rich Turtle",
+							"aired": "1990-10-27",
+							"number": 28,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148961,
+							"name": "What's Michaelangelo Good For?",
+							"aired": "1990-10-27",
+							"number": 29,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148962,
+							"name": "The Dimension X Story",
+							"aired": "1990-11-03",
+							"number": 30,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148963,
+							"name": "Donatello's Degree",
+							"aired": "1990-11-03",
+							"number": 31,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148964,
+							"name": "The Big Cufflink Caper!",
+							"aired": "1990-09-14",
+							"number": 32,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148972,
+							"name": "Leonardo Versus Tempestra",
+							"aired": "1990-11-10",
+							"number": 33,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148973,
+							"name": "Splinter Vanishes",
+							"aired": "1990-11-17",
+							"number": 34,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148965,
+							"name": "Raphael Drives 'em Wild",
+							"aired": "1990-11-17",
+							"number": 35,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148966,
+							"name": "Beyond the Donatello Nebula",
+							"aired": "1990-11-24",
+							"number": 36,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148967,
+							"name": "Big Bug Blunder",
+							"aired": "1990-11-24",
+							"number": 37,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148968,
+							"name": "The Foot Soldiers Are Revolting",
+							"aired": "1990-12-01",
+							"number": 38,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148969,
+							"name": "Unidentified Flying Leonardo",
+							"aired": "1990-12-01",
+							"number": 39,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148974,
+							"name": "The Turtles and the Hare",
+							"aired": "1991-03-28",
+							"number": 1,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148975,
+							"name": "Once Upon a Time Machine",
+							"aired": "1991-03-29",
+							"number": 2,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148976,
+							"name": "My Brother, the Bad Guy",
+							"aired": "1991-09-14",
+							"number": 3,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148977,
+							"name": "Michaelangelo Meets Mondo Gecko",
+							"aired": "1991-09-14",
+							"number": 4,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148978,
+							"name": "Enter: Mutagen Man",
+							"aired": "1991-09-21",
+							"number": 5,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148979,
+							"name": "Donatello's Badd Time",
+							"aired": "1991-09-21",
+							"number": 6,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148980,
+							"name": "Michaelangelo Meets Bugman Again",
+							"aired": "1991-09-28",
+							"number": 7,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148981,
+							"name": "Muckman Messes Up",
+							"aired": "1991-09-28",
+							"number": 8,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148982,
+							"name": "Napoleon Bonafrog: Colossus of the Swamps",
+							"aired": "1991-10-05",
+							"number": 9,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148983,
+							"name": "Raphael Versus the Volcano",
+							"aired": "1991-10-05",
+							"number": 10,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148984,
+							"name": "Landlord of the Flies",
+							"aired": "1991-10-12",
+							"number": 11,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148985,
+							"name": "Donatello's Duplicate",
+							"aired": "1991-10-12",
+							"number": 12,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148986,
+							"name": "The Ice Creature Cometh",
+							"aired": "1991-10-19",
+							"number": 13,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148987,
+							"name": "Leonardo Cuts Loose",
+							"aired": "1991-10-19",
+							"number": 14,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148988,
+							"name": "Pirate Radio",
+							"aired": "1991-11-02",
+							"number": 15,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148989,
+							"name": "Raphael, Turtle of a Thousand Faces",
+							"aired": "1991-11-02",
+							"number": 16,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148991,
+							"name": "Zach and the Alien Invaders",
+							"aired": "1991-11-09",
+							"number": 17,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148990,
+							"name": "Leonardo, the Renaissance Turtle",
+							"aired": "1991-11-09",
+							"number": 18,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148992,
+							"name": "Welcome Back, Polarisoids",
+							"aired": "1991-11-16",
+							"number": 19,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148993,
+							"name": "Michaelangelo, the Sacred Turtle",
+							"aired": "1991-11-16",
+							"number": 20,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148994,
+							"name": "Planet of the Turtleoids (1)",
+							"aired": "1991-08-31",
+							"number": 21,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 374477,
+							"name": "Planet of the Turtleoids (2)",
+							"aired": "1991-08-31",
+							"number": 22,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148995,
+							"name": "Rock Around the Block",
+							"aired": "1992-09-12",
+							"number": 1,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 148996,
+							"name": "Krangenstein Lives!",
+							"aired": "1992-09-19",
+							"number": 2,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 148997,
+							"name": "Super Irma",
+							"aired": "1992-09-26",
+							"number": 3,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 148998,
+							"name": "Adventures in Turtle-Sitting",
+							"aired": "1992-10-03",
+							"number": 4,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 148999,
+							"name": "Sword of Yurikawa",
+							"aired": "1992-10-10",
+							"number": 5,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149000,
+							"name": "Return of the Turtleoid",
+							"aired": "1992-10-17",
+							"number": 6,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149001,
+							"name": "Shreeka's Revenge",
+							"aired": "1992-10-24",
+							"number": 7,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149002,
+							"name": "Too Hot to Handle",
+							"aired": "1992-10-31",
+							"number": 8,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149003,
+							"name": "Nightmare in the Lair",
+							"aired": "1992-11-07",
+							"number": 9,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149004,
+							"name": "Phantom of the Sewers",
+							"aired": "1992-11-14",
+							"number": 10,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149005,
+							"name": "Donatello Trashes Slash",
+							"aired": "1992-11-21",
+							"number": 11,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149006,
+							"name": "Leonardo is Missing",
+							"aired": "1992-11-28",
+							"number": 12,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149007,
+							"name": "Snakes Alive!",
+							"aired": "1992-12-05",
+							"number": 13,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149008,
+							"name": "Polly Wanna Pizza",
+							"aired": "1992-12-12",
+							"number": 14,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149009,
+							"name": "Mr. Nice Guy",
+							"aired": "1992-12-19",
+							"number": 15,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149010,
+							"name": "Sleuth on the Loose",
+							"aired": "1992-12-26",
+							"number": 16,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149011,
+							"name": "Tower of Power",
+							"aired": "1993-09-13",
+							"number": 1,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149012,
+							"name": "Rust Never Sleeps",
+							"aired": "1993-09-14",
+							"number": 2,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149013,
+							"name": "A Real Snow Job",
+							"aired": "1993-09-15",
+							"number": 3,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149014,
+							"name": "Venice on the Half Shell",
+							"aired": "1993-09-16",
+							"number": 4,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149015,
+							"name": "Artless",
+							"aired": "1993-09-17",
+							"number": 5,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149016,
+							"name": "Ring of Fire",
+							"aired": "1993-09-20",
+							"number": 6,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149017,
+							"name": "The Irish Jig is Up",
+							"aired": "1993-09-21",
+							"number": 7,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149018,
+							"name": "Shredder's New Sword",
+							"aired": "1993-09-22",
+							"number": 8,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149019,
+							"name": "The Lost Queen of Atlantis",
+							"aired": "1993-09-23",
+							"number": 9,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149020,
+							"name": "Turtles on the Orient Express",
+							"aired": "1993-09-24",
+							"number": 10,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149021,
+							"name": "April Gets in Dutch",
+							"aired": "1993-09-27",
+							"number": 11,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149022,
+							"name": "Northern Lights Out",
+							"aired": "1993-09-28",
+							"number": 12,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149023,
+							"name": "Elementary, My Dear Turtle",
+							"aired": "1993-09-29",
+							"number": 13,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149024,
+							"name": "Night of the Dark Turtle",
+							"aired": "1993-09-18",
+							"number": 14,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149025,
+							"name": "The Starchild",
+							"aired": "1993-09-25",
+							"number": 15,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149026,
+							"name": "The Legend of Koji",
+							"aired": "1993-10-02",
+							"number": 16,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149027,
+							"name": "Convicts from Dimension X",
+							"aired": "1993-10-09",
+							"number": 17,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149028,
+							"name": "White Belt, Black Heart",
+							"aired": "1993-10-16",
+							"number": 18,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149029,
+							"name": "Night of the Rogues",
+							"aired": "1993-10-23",
+							"number": 19,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149030,
+							"name": "Attack of the Neutrinos",
+							"aired": "1993-10-30",
+							"number": 20,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149031,
+							"name": "Escape from the Planet of the Turtleloids",
+							"aired": "1993-11-06",
+							"number": 21,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149032,
+							"name": "Revenge of the Fly",
+							"aired": "1993-11-13",
+							"number": 22,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149033,
+							"name": "Atlantis Awakes",
+							"aired": "1993-11-20",
+							"number": 23,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149034,
+							"name": "Dirk Savage: Mutant Hunter!",
+							"aired": "1993-11-27",
+							"number": 24,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149035,
+							"name": "Invasion of the Krangazoids",
+							"aired": "1993-12-04",
+							"number": 25,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149036,
+							"name": "Combat Land",
+							"aired": "1993-12-11",
+							"number": 26,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149037,
+							"name": "Shredder Triumphant!",
+							"aired": "1993-12-18",
+							"number": 27,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149038,
+							"name": "Get Shredder!",
+							"aired": "1994-09-17",
+							"number": 1,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149039,
+							"name": "Wrath of the Rat King",
+							"aired": "1994-09-24",
+							"number": 2,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149040,
+							"name": "State of Shock",
+							"aired": "1994-10-01",
+							"number": 3,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149041,
+							"name": "Cry H.A.V.O.C.!",
+							"aired": "1994-10-08",
+							"number": 4,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149042,
+							"name": "H.A.V.O.C. in the Streets!",
+							"aired": "1994-10-15",
+							"number": 5,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149043,
+							"name": "Enter: Krakus",
+							"aired": "1994-10-22",
+							"number": 6,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149044,
+							"name": "Cyber-Turtles",
+							"aired": "1994-10-29",
+							"number": 7,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149045,
+							"name": "Turtle Trek",
+							"aired": "1994-11-05",
+							"number": 8,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149046,
+							"name": "The Unknown Ninja",
+							"aired": "1995-09-16",
+							"number": 1,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149047,
+							"name": "Dregg of the Earth",
+							"aired": "1995-09-23",
+							"number": 2,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149048,
+							"name": "The Wrath of Medusa",
+							"aired": "1995-09-30",
+							"number": 3,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149049,
+							"name": "The New Mutation",
+							"aired": "1995-10-07",
+							"number": 4,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149050,
+							"name": "The Showdown",
+							"aired": "1995-10-14",
+							"number": 5,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149051,
+							"name": "Split-Second",
+							"aired": "1995-10-21",
+							"number": 6,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149052,
+							"name": "Carter, the Enforcer",
+							"aired": "1995-10-28",
+							"number": 7,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149053,
+							"name": "Doomquest",
+							"aired": "1995-11-04",
+							"number": 8,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149054,
+							"name": "The Return of Dregg",
+							"aired": "1996-09-14",
+							"number": 1,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149055,
+							"name": "The Beginning of the End",
+							"aired": "1996-09-21",
+							"number": 2,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149056,
+							"name": "The Power of Three",
+							"aired": "1996-09-28",
+							"number": 3,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149057,
+							"name": "A Turtle in Time",
+							"aired": "1996-10-05",
+							"number": 4,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149058,
+							"name": "Turtles to the Second Power",
+							"aired": "1996-10-12",
+							"number": 5,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149059,
+							"name": "Mobster from Dimension X",
+							"aired": "1996-10-19",
+							"number": 6,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149060,
+							"name": "The Day the Earth Disappeared",
+							"aired": "1996-10-26",
+							"number": 7,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149061,
+							"name": "Divide and Conquer",
+							"aired": "1996-11-02",
+							"number": 8,
+							"seasonNumber": 10,
+							"runtime": 25
+						}
+					]
+				}
+			},
+			"74582/dvd": {
+				"data": {
+					"episodes": [
+						{
+							"id": 1730281,
+							"name": "The Great Crisis of the Super Turtles! The Saint Appears!",
+							"aired": "1996-05-21",
+							"number": 1,
+							"seasonNumber": 0,
+							"runtime": 28
+						},
+						{
+							"id": 1730291,
+							"name": "The Coming of the Guardian Beasts - The Metal Turtles Appears!",
+							"aired": "1996-05-21",
+							"number": 2,
+							"seasonNumber": 0,
+							"runtime": 31
+						},
+						{
+							"id": 3070291,
+							"name": "Under The Shell with The Shredder",
+							"aired": null,
+							"number": 3,
+							"seasonNumber": 0,
+							"runtime": 5
+						},
+						{
+							"id": 3070311,
+							"name": "Under the Shell with Krang and Slash",
+							"aired": null,
+							"number": 4,
+							"seasonNumber": 0,
+							"runtime": 5
+						},
+						{
+							"id": 3673191,
+							"name": "The Turtles - A Ninjatastic Look Back",
+							"aired": null,
+							"number": 5,
+							"seasonNumber": 0,
+							"runtime": 18
+						},
+						{
+							"id": 3673201,
+							"name": "Under the Shell with Baxter Stockman",
+							"aired": null,
+							"number": 6,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 3673211,
+							"name": "Under the Shell with Usagi Yojimbo",
+							"aired": null,
+							"number": 7,
+							"seasonNumber": 0,
+							"runtime": 3
+						},
+						{
+							"id": 4154733,
+							"name": "A Shellabration with Points of Articulation: A Look Back at the Most Turtletastic Toy",
+							"aired": null,
+							"number": 9,
+							"seasonNumber": 0,
+							"runtime": 6
+						},
+						{
+							"id": 4154738,
+							"name": "A Shellabration of the Turtles Creation: New Interviews with TMNT Creators",
+							"aired": null,
+							"number": 10,
+							"seasonNumber": 0,
+							"runtime": 11
+						},
+						{
+							"id": 4154749,
+							"name": "A Shellabration of the TV Sensation: New Interviews with the Hit Show's Creative Team",
+							"aired": null,
+							"number": 11,
+							"seasonNumber": 0,
+							"runtime": 11
+						},
+						{
+							"id": 4154755,
+							"name": "A Shellabration of a Fan-Nomenon Sensation: Devoted and Die Hard Fans Speak",
+							"aired": null,
+							"number": 12,
+							"seasonNumber": 0,
+							"runtime": 12
+						},
+						{
+							"id": 4480175,
+							"name": "The Art of the Show: Curt Walstead",
+							"aired": null,
+							"number": 17,
+							"seasonNumber": 0,
+							"runtime": 6
+						},
+						{
+							"id": 4480176,
+							"name": "The Art of the Show: Paul Scarzo",
+							"aired": null,
+							"number": 19,
+							"seasonNumber": 0,
+							"runtime": 7
+						},
+						{
+							"id": 4480177,
+							"name": "The Art of the Show: Scott Heming",
+							"aired": null,
+							"number": 21,
+							"seasonNumber": 0,
+							"runtime": 7
+						},
+						{
+							"id": 2911821,
+							"name": "Turtles Forever",
+							"aired": "2009-10-29",
+							"number": 23,
+							"seasonNumber": 0,
+							"runtime": 81
+						},
+						{
+							"id": 148870,
+							"name": "Turtle Tracks",
+							"aired": "1987-12-14",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 148871,
+							"name": "Enter the Shredder",
+							"aired": "1987-12-15",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 148872,
+							"name": "A Thing About Rats",
+							"aired": "1987-12-16",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 148873,
+							"name": "Hot-Rodding Teenagers from Dimension X",
+							"aired": "1987-12-17",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 148874,
+							"name": "Shredder & Splintered",
+							"aired": "1987-12-18",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 25
+						},
+						{
+							"id": 148875,
+							"name": "Return of the Shredder",
+							"aired": "1988-10-01",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148876,
+							"name": "The Incredible Shrinking Turtles",
+							"aired": "1988-10-08",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148877,
+							"name": "It Came from Beneath the Sewers",
+							"aired": "1988-10-15",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148878,
+							"name": "The Mean Machines",
+							"aired": "1988-10-22",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148879,
+							"name": "Curse of the Evil Eye",
+							"aired": "1988-10-29",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148880,
+							"name": "The Case of the Killer Pizzas",
+							"aired": "1988-11-05",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148881,
+							"name": "Enter: The Fly",
+							"aired": "1988-11-12",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148884,
+							"name": "Invasion of the Punk Frogs",
+							"aired": "1988-11-19",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148882,
+							"name": "Splinter No More",
+							"aired": "1988-11-26",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148885,
+							"name": "New York's Shiniest",
+							"aired": "1988-12-03",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148883,
+							"name": "Teenagers from Dimension X",
+							"aired": "1988-12-10",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148886,
+							"name": "The Catwoman from Channel Six",
+							"aired": "1988-12-17",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148887,
+							"name": "Return of the Technodrome",
+							"aired": "1988-12-24",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 25
+						},
+						{
+							"id": 148888,
+							"name": "Beneath These Streets",
+							"aired": "1989-09-25",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148889,
+							"name": "Turtles on Trial",
+							"aired": "1989-09-26",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148890,
+							"name": "Attack of the 50-Foot Irma",
+							"aired": "1989-09-27",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148892,
+							"name": "Sky Turtles",
+							"aired": "1989-09-29",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148891,
+							"name": "The Maltese Hamster",
+							"aired": "1989-09-28",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148893,
+							"name": "The Old Switcheroo",
+							"aired": "1989-10-02",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148894,
+							"name": "Burne's Blues",
+							"aired": "1989-10-03",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148895,
+							"name": "The Fifth Turtle",
+							"aired": "1989-10-04",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148896,
+							"name": "Enter the Rat King",
+							"aired": "1989-10-05",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148897,
+							"name": "Turtles at the Earth's Core",
+							"aired": "1989-10-06",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148898,
+							"name": "April Fool",
+							"aired": "1989-10-09",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148899,
+							"name": "Attack of Big MACC",
+							"aired": "1989-10-10",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148900,
+							"name": "The Ninja Sword of Nowhere",
+							"aired": "1989-10-11",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148901,
+							"name": "20,000 Leaks Under the City",
+							"aired": "1989-10-12",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148902,
+							"name": "Take Me to Your Leader",
+							"aired": "1989-10-13",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148903,
+							"name": "Four Musketurtles",
+							"aired": "1989-10-16",
+							"number": 16,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148904,
+							"name": "Turtles, Turtles, Everywhere",
+							"aired": "1989-10-17",
+							"number": 17,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148905,
+							"name": "Cowabunga Shredhead",
+							"aired": "1989-10-18",
+							"number": 18,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148906,
+							"name": "Invasion of the Turtle Snatchers",
+							"aired": "1989-10-19",
+							"number": 19,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148907,
+							"name": "Camera Bugged",
+							"aired": "1989-10-20",
+							"number": 20,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148908,
+							"name": "Green with Jealousy",
+							"aired": "1989-10-23",
+							"number": 21,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148909,
+							"name": "Return of the Fly",
+							"aired": "1989-10-24",
+							"number": 22,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148910,
+							"name": "Casey Jones - Outlaw Hero",
+							"aired": "1989-10-25",
+							"number": 23,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148911,
+							"name": "Mutagen Monster",
+							"aired": "1989-10-26",
+							"number": 24,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148912,
+							"name": "Corporate Raiders from Dimension X",
+							"aired": "1989-10-27",
+							"number": 25,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148913,
+							"name": "Pizza by the Shred",
+							"aired": "1989-10-30",
+							"number": 26,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148914,
+							"name": "Super Bebop & Mighty Rocksteady",
+							"aired": "1989-10-31",
+							"number": 27,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148915,
+							"name": "Beware the Lotus",
+							"aired": "1989-11-01",
+							"number": 28,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148916,
+							"name": "Blast from the Past",
+							"aired": "1989-11-02",
+							"number": 29,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148917,
+							"name": "Leatherhead Terror of the Swamp",
+							"aired": "1989-11-03",
+							"number": 30,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148918,
+							"name": "Michaelangelo's Birthday",
+							"aired": "1989-11-06",
+							"number": 31,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148919,
+							"name": "Usagi Yojimbo",
+							"aired": "1989-11-07",
+							"number": 32,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148920,
+							"name": "Case of the Hot Kimono",
+							"aired": "1989-11-08",
+							"number": 33,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148921,
+							"name": "Usagi Come Home",
+							"aired": "1989-11-09",
+							"number": 34,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148922,
+							"name": "The Making of Metalhead",
+							"aired": "1989-11-10",
+							"number": 35,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148923,
+							"name": "Leatherhead Meets the Rat King",
+							"aired": "1989-11-13",
+							"number": 36,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148924,
+							"name": "The Turtle Terminator",
+							"aired": "1989-11-14",
+							"number": 37,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148925,
+							"name": "The Great Boldini",
+							"aired": "1989-11-15",
+							"number": 38,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148926,
+							"name": "The Missing Map",
+							"aired": "1989-11-16",
+							"number": 39,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148927,
+							"name": "The Gang's All Here",
+							"aired": "1989-11-17",
+							"number": 40,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148928,
+							"name": "The Grybyx",
+							"aired": "1989-11-20",
+							"number": 41,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148929,
+							"name": "Mister Ogg Goes to Town",
+							"aired": "1989-11-21",
+							"number": 42,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148930,
+							"name": "Shredderville",
+							"aired": "1989-11-22",
+							"number": 43,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148931,
+							"name": "Bye, Bye, Fly",
+							"aired": "1989-11-23",
+							"number": 44,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148932,
+							"name": "The Big Rip Off",
+							"aired": "1989-11-24",
+							"number": 45,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148933,
+							"name": "The Big Break In",
+							"aired": "1989-11-27",
+							"number": 46,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148934,
+							"name": "The Big Blow Out",
+							"aired": "1989-11-28",
+							"number": 47,
+							"seasonNumber": 3,
+							"runtime": 25
+						},
+						{
+							"id": 148935,
+							"name": "Plan Six from Outer Space",
+							"aired": "1990-09-10",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148936,
+							"name": "Turtles of the Jungle",
+							"aired": "1990-09-11",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148937,
+							"name": "Michaelangelo Toys Around",
+							"aired": "1990-09-12",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148938,
+							"name": "Peking Turtle",
+							"aired": "1990-09-13",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148939,
+							"name": "Shredder's Mom",
+							"aired": "1990-09-14",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148948,
+							"name": "Son of Return of the Fly II",
+							"aired": "1990-09-08",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148950,
+							"name": "Bebop and Rocksteady Conquer the Universe",
+							"aired": "1990-09-15",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148951,
+							"name": "Raphael Meets His Match",
+							"aired": "1990-09-15",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148940,
+							"name": "Four Turtles and a Baby",
+							"aired": "1990-09-17",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148941,
+							"name": "Turtlemaniac",
+							"aired": "1990-09-18",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148942,
+							"name": "Rondo in New York",
+							"aired": "1990-09-19",
+							"number": 11,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148943,
+							"name": "Planet of the Turtles",
+							"aired": "1990-09-20",
+							"number": 12,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148944,
+							"name": "Name That Toon",
+							"aired": "1990-09-21",
+							"number": 13,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148949,
+							"name": "Raphael Knocks 'em Dead",
+							"aired": "1990-09-08",
+							"number": 14,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148952,
+							"name": "Slash: The Evil Turtle from Dimension X",
+							"aired": "1990-09-22",
+							"number": 15,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148953,
+							"name": "Leonardo Lightens Up",
+							"aired": "1990-09-22",
+							"number": 16,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148945,
+							"name": "Menace Maestro, Please",
+							"aired": "1990-09-24",
+							"number": 17,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148947,
+							"name": "Back to the Egg",
+							"aired": "1990-09-26",
+							"number": 18,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148954,
+							"name": "Were-Rats from Channel 6",
+							"aired": "1990-09-29",
+							"number": 19,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148955,
+							"name": "Funny, They Shrunk Michaelangelo",
+							"aired": "1990-09-29",
+							"number": 20,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148956,
+							"name": "The Big Zipp Attack",
+							"aired": "1990-10-06",
+							"number": 21,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148957,
+							"name": "Donatello Makes Time",
+							"aired": "1990-10-06",
+							"number": 22,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148958,
+							"name": "Farewell Lotus Blossom",
+							"aired": "1990-10-13",
+							"number": 23,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148959,
+							"name": "Rebel Without a Fin",
+							"aired": "1990-10-13",
+							"number": 24,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148970,
+							"name": "Rhino-Man",
+							"aired": "1990-10-20",
+							"number": 25,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148971,
+							"name": "Michaelangelo Meets Bugman",
+							"aired": "1990-10-20",
+							"number": 26,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148960,
+							"name": "Poor Little Rich Turtle",
+							"aired": "1990-10-27",
+							"number": 27,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148961,
+							"name": "What's Michaelangelo Good For?",
+							"aired": "1990-10-27",
+							"number": 28,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148962,
+							"name": "The Dimension X Story",
+							"aired": "1990-11-03",
+							"number": 29,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148963,
+							"name": "Donatello's Degree",
+							"aired": "1990-11-03",
+							"number": 30,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148964,
+							"name": "The Big Cufflink Caper!",
+							"aired": "1990-09-14",
+							"number": 31,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148972,
+							"name": "Leonardo Versus Tempestra",
+							"aired": "1990-11-10",
+							"number": 32,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148973,
+							"name": "Splinter Vanishes",
+							"aired": "1990-11-17",
+							"number": 33,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148965,
+							"name": "Raphael Drives 'em Wild",
+							"aired": "1990-11-17",
+							"number": 34,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148946,
+							"name": "Superhero for a Day",
+							"aired": "1990-11-24",
+							"number": 35,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148966,
+							"name": "Beyond the Donatello Nebula",
+							"aired": "1990-11-24",
+							"number": 36,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148967,
+							"name": "Big Bug Blunder",
+							"aired": "1990-11-24",
+							"number": 37,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148968,
+							"name": "The Foot Soldiers Are Revolting",
+							"aired": "1990-12-01",
+							"number": 38,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148969,
+							"name": "Unidentified Flying Leonardo",
+							"aired": "1990-12-01",
+							"number": 39,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148974,
+							"name": "The Turtles and the Hare",
+							"aired": "1991-03-28",
+							"number": 40,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148975,
+							"name": "Once Upon a Time Machine",
+							"aired": "1991-03-29",
+							"number": 41,
+							"seasonNumber": 4,
+							"runtime": 25
+						},
+						{
+							"id": 148976,
+							"name": "My Brother, the Bad Guy",
+							"aired": "1991-09-14",
+							"number": 1,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148977,
+							"name": "Michaelangelo Meets Mondo Gecko",
+							"aired": "1991-09-14",
+							"number": 2,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148978,
+							"name": "Enter: Mutagen Man",
+							"aired": "1991-09-21",
+							"number": 3,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148979,
+							"name": "Donatello's Badd Time",
+							"aired": "1991-09-21",
+							"number": 4,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148980,
+							"name": "Michaelangelo Meets Bugman Again",
+							"aired": "1991-09-28",
+							"number": 5,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148981,
+							"name": "Muckman Messes Up",
+							"aired": "1991-09-28",
+							"number": 6,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148982,
+							"name": "Napoleon Bonafrog: Colossus of the Swamps",
+							"aired": "1991-10-05",
+							"number": 7,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148983,
+							"name": "Raphael Versus the Volcano",
+							"aired": "1991-10-05",
+							"number": 8,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148987,
+							"name": "Leonardo Cuts Loose",
+							"aired": "1991-10-19",
+							"number": 9,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148985,
+							"name": "Donatello's Duplicate",
+							"aired": "1991-10-12",
+							"number": 10,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148986,
+							"name": "The Ice Creature Cometh",
+							"aired": "1991-10-19",
+							"number": 11,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148984,
+							"name": "Landlord of the Flies",
+							"aired": "1991-10-12",
+							"number": 12,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148994,
+							"name": "Planet of the Turtleoids (1)",
+							"aired": "1991-08-31",
+							"number": 13,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 374477,
+							"name": "Planet of the Turtleoids (2)",
+							"aired": "1991-08-31",
+							"number": 14,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148988,
+							"name": "Pirate Radio",
+							"aired": "1991-11-02",
+							"number": 15,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148989,
+							"name": "Raphael, Turtle of a Thousand Faces",
+							"aired": "1991-11-02",
+							"number": 16,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148990,
+							"name": "Leonardo, the Renaissance Turtle",
+							"aired": "1991-11-09",
+							"number": 17,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148991,
+							"name": "Zach and the Alien Invaders",
+							"aired": "1991-11-09",
+							"number": 18,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148992,
+							"name": "Welcome Back, Polarisoids",
+							"aired": "1991-11-16",
+							"number": 19,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148993,
+							"name": "Michaelangelo, the Sacred Turtle",
+							"aired": "1991-11-16",
+							"number": 20,
+							"seasonNumber": 5,
+							"runtime": 25
+						},
+						{
+							"id": 148995,
+							"name": "Rock Around the Block",
+							"aired": "1992-09-12",
+							"number": 1,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 148996,
+							"name": "Krangenstein Lives!",
+							"aired": "1992-09-19",
+							"number": 2,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 148997,
+							"name": "Super Irma",
+							"aired": "1992-09-26",
+							"number": 3,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 148998,
+							"name": "Adventures in Turtle-Sitting",
+							"aired": "1992-10-03",
+							"number": 4,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 148999,
+							"name": "Sword of Yurikawa",
+							"aired": "1992-10-10",
+							"number": 5,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149000,
+							"name": "Return of the Turtleoid",
+							"aired": "1992-10-17",
+							"number": 6,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149001,
+							"name": "Shreeka's Revenge",
+							"aired": "1992-10-24",
+							"number": 7,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149002,
+							"name": "Too Hot to Handle",
+							"aired": "1992-10-31",
+							"number": 8,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149003,
+							"name": "Nightmare in the Lair",
+							"aired": "1992-11-07",
+							"number": 9,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149004,
+							"name": "Phantom of the Sewers",
+							"aired": "1992-11-14",
+							"number": 10,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149005,
+							"name": "Donatello Trashes Slash",
+							"aired": "1992-11-21",
+							"number": 11,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149006,
+							"name": "Leonardo is Missing",
+							"aired": "1992-11-28",
+							"number": 12,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149007,
+							"name": "Snakes Alive!",
+							"aired": "1992-12-05",
+							"number": 13,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149008,
+							"name": "Polly Wanna Pizza",
+							"aired": "1992-12-12",
+							"number": 14,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149009,
+							"name": "Mr. Nice Guy",
+							"aired": "1992-12-19",
+							"number": 15,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149010,
+							"name": "Sleuth on the Loose",
+							"aired": "1992-12-26",
+							"number": 16,
+							"seasonNumber": 6,
+							"runtime": 25
+						},
+						{
+							"id": 149011,
+							"name": "Tower of Power",
+							"aired": "1993-09-13",
+							"number": 1,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149012,
+							"name": "Rust Never Sleeps",
+							"aired": "1993-09-14",
+							"number": 2,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149013,
+							"name": "A Real Snow Job",
+							"aired": "1993-09-15",
+							"number": 3,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149014,
+							"name": "Venice on the Half Shell",
+							"aired": "1993-09-16",
+							"number": 4,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149015,
+							"name": "Artless",
+							"aired": "1993-09-17",
+							"number": 5,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149024,
+							"name": "Night of the Dark Turtle",
+							"aired": "1993-09-18",
+							"number": 6,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149016,
+							"name": "Ring of Fire",
+							"aired": "1993-09-20",
+							"number": 7,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149017,
+							"name": "The Irish Jig is Up",
+							"aired": "1993-09-21",
+							"number": 8,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149018,
+							"name": "Shredder's New Sword",
+							"aired": "1993-09-22",
+							"number": 9,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149019,
+							"name": "The Lost Queen of Atlantis",
+							"aired": "1993-09-23",
+							"number": 10,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149020,
+							"name": "Turtles on the Orient Express",
+							"aired": "1993-09-24",
+							"number": 11,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149025,
+							"name": "The Starchild",
+							"aired": "1993-09-25",
+							"number": 12,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149021,
+							"name": "April Gets in Dutch",
+							"aired": "1993-09-27",
+							"number": 13,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149022,
+							"name": "Northern Lights Out",
+							"aired": "1993-09-28",
+							"number": 14,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149023,
+							"name": "Elementary, My Dear Turtle",
+							"aired": "1993-09-29",
+							"number": 15,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149026,
+							"name": "The Legend of Koji",
+							"aired": "1993-10-02",
+							"number": 16,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149027,
+							"name": "Convicts from Dimension X",
+							"aired": "1993-10-09",
+							"number": 17,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149028,
+							"name": "White Belt, Black Heart",
+							"aired": "1993-10-16",
+							"number": 18,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149029,
+							"name": "Night of the Rogues",
+							"aired": "1993-10-23",
+							"number": 19,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149030,
+							"name": "Attack of the Neutrinos",
+							"aired": "1993-10-30",
+							"number": 20,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149031,
+							"name": "Escape from the Planet of the Turtleloids",
+							"aired": "1993-11-06",
+							"number": 21,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149032,
+							"name": "Revenge of the Fly",
+							"aired": "1993-11-13",
+							"number": 22,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149033,
+							"name": "Atlantis Awakes",
+							"aired": "1993-11-20",
+							"number": 23,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149034,
+							"name": "Dirk Savage: Mutant Hunter!",
+							"aired": "1993-11-27",
+							"number": 24,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149035,
+							"name": "Invasion of the Krangazoids",
+							"aired": "1993-12-04",
+							"number": 25,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149036,
+							"name": "Combat Land",
+							"aired": "1993-12-11",
+							"number": 26,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149037,
+							"name": "Shredder Triumphant!",
+							"aired": "1993-12-18",
+							"number": 27,
+							"seasonNumber": 7,
+							"runtime": 25
+						},
+						{
+							"id": 149038,
+							"name": "Get Shredder!",
+							"aired": "1994-09-17",
+							"number": 1,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149039,
+							"name": "Wrath of the Rat King",
+							"aired": "1994-09-24",
+							"number": 2,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149040,
+							"name": "State of Shock",
+							"aired": "1994-10-01",
+							"number": 3,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149041,
+							"name": "Cry H.A.V.O.C.!",
+							"aired": "1994-10-08",
+							"number": 4,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149042,
+							"name": "H.A.V.O.C. in the Streets!",
+							"aired": "1994-10-15",
+							"number": 5,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149043,
+							"name": "Enter: Krakus",
+							"aired": "1994-10-22",
+							"number": 6,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149044,
+							"name": "Cyber-Turtles",
+							"aired": "1994-10-29",
+							"number": 7,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149045,
+							"name": "Turtle Trek",
+							"aired": "1994-11-05",
+							"number": 8,
+							"seasonNumber": 8,
+							"runtime": 25
+						},
+						{
+							"id": 149046,
+							"name": "The Unknown Ninja",
+							"aired": "1995-09-16",
+							"number": 1,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149047,
+							"name": "Dregg of the Earth",
+							"aired": "1995-09-23",
+							"number": 2,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149048,
+							"name": "The Wrath of Medusa",
+							"aired": "1995-09-30",
+							"number": 3,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149049,
+							"name": "The New Mutation",
+							"aired": "1995-10-07",
+							"number": 4,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149050,
+							"name": "The Showdown",
+							"aired": "1995-10-14",
+							"number": 5,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149051,
+							"name": "Split-Second",
+							"aired": "1995-10-21",
+							"number": 6,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149052,
+							"name": "Carter, the Enforcer",
+							"aired": "1995-10-28",
+							"number": 7,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149053,
+							"name": "Doomquest",
+							"aired": "1995-11-04",
+							"number": 8,
+							"seasonNumber": 9,
+							"runtime": 25
+						},
+						{
+							"id": 149054,
+							"name": "The Return of Dregg",
+							"aired": "1996-09-14",
+							"number": 1,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149055,
+							"name": "The Beginning of the End",
+							"aired": "1996-09-21",
+							"number": 2,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149056,
+							"name": "The Power of Three",
+							"aired": "1996-09-28",
+							"number": 3,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149057,
+							"name": "A Turtle in Time",
+							"aired": "1996-10-05",
+							"number": 4,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149058,
+							"name": "Turtles to the Second Power",
+							"aired": "1996-10-12",
+							"number": 5,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149059,
+							"name": "Mobster from Dimension X",
+							"aired": "1996-10-19",
+							"number": 6,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149060,
+							"name": "The Day the Earth Disappeared",
+							"aired": "1996-10-26",
+							"number": 7,
+							"seasonNumber": 10,
+							"runtime": 25
+						},
+						{
+							"id": 149061,
+							"name": "Divide and Conquer",
+							"aired": "1996-11-02",
+							"number": 8,
+							"seasonNumber": 10,
+							"runtime": 25
+						}
+					]
+				}
+			}
+		},
+		"season": {
+			"160/0": {
+				"episodes": [
+					{
+						"id": 9480,
+						"season_number": 0,
+						"episode_number": 1,
+						"name": "The Great Crisis of the Super Turtles! The Saint Appears!",
+						"air_date": "1996-05-21",
+						"runtime": 22
+					},
+					{
+						"id": 9481,
+						"season_number": 0,
+						"episode_number": 2,
+						"name": "The Coming of the Guardian Beasts - The Metal Turtles Appears!",
+						"air_date": "1996-05-21",
+						"runtime": 22
+					},
+					{
+						"id": 9482,
+						"season_number": 0,
+						"episode_number": 3,
+						"name": "Turtles Forever",
+						"air_date": "2009-10-29",
+						"runtime": 22
+					},
+					{
+						"id": 9286,
+						"season_number": 0,
+						"episode_number": 4,
+						"name": "Under The Shell with The Shredder",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 9285,
+						"season_number": 0,
+						"episode_number": 5,
+						"name": "Under the Shell with Krang and Slash",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 9284,
+						"season_number": 0,
+						"episode_number": 6,
+						"name": "The Turtles - A Ninjatastic Look Back",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 9283,
+						"season_number": 0,
+						"episode_number": 7,
+						"name": "Under the Shell with Baxter Stockman",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 9282,
+						"season_number": 0,
+						"episode_number": 8,
+						"name": "Under the Shell with Usagi Yojimbo",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 9483,
+						"season_number": 0,
+						"episode_number": 9,
+						"name": "How it All Began",
+						"air_date": null,
+						"runtime": 71
+					},
+					{
+						"id": 9484,
+						"season_number": 0,
+						"episode_number": 10,
+						"name": "A Shellabration with Points of Articulation",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 9485,
+						"season_number": 0,
+						"episode_number": 11,
+						"name": "A Shellabration of the Turtles Creation",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 9486,
+						"season_number": 0,
+						"episode_number": 12,
+						"name": "A Shellabration of the TV Sensation",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 9487,
+						"season_number": 0,
+						"episode_number": 13,
+						"name": "A Shellabration of a Fan-Nomenon Sensation",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 9488,
+						"season_number": 0,
+						"episode_number": 14,
+						"name": "Artist Interview with Scott Heming",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 9280,
+						"season_number": 0,
+						"episode_number": 15,
+						"name": "Artist Interview with Paul Scarzo",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 2264504,
+						"season_number": 0,
+						"episode_number": 16,
+						"name": "Artist Interview with Curt Walstead",
+						"air_date": null,
+						"runtime": 22
+					},
+					{
+						"id": 5191807,
+						"season_number": 0,
+						"episode_number": 19,
+						"name": "Episode 19",
+						"air_date": null,
+						"runtime": null
+					},
+					{
+						"id": 9281,
+						"season_number": 0,
+						"episode_number": 20,
+						"name": "Episode 20",
+						"air_date": null,
+						"runtime": null
+					}
+				]
+			},
+			"160/1": {
+				"episodes": [
+					{
+						"id": 9288,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Turtle Tracks",
+						"air_date": "1987-12-14",
+						"runtime": 22
+					},
+					{
+						"id": 9289,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Enter: The Shredder",
+						"air_date": "1987-12-15",
+						"runtime": 22
+					},
+					{
+						"id": 9290,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "A Thing about Rats",
+						"air_date": "1987-12-16",
+						"runtime": 22
+					},
+					{
+						"id": 9291,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "Hot Rodding Teenagers from Dimension X",
+						"air_date": "1987-12-17",
+						"runtime": 22
+					},
+					{
+						"id": 9292,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "Shredder & Splintered",
+						"air_date": "1987-12-18",
+						"runtime": 22
+					}
+				]
+			},
+			"160/2": {
+				"episodes": [
+					{
+						"id": 9293,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "Return of the Shredder",
+						"air_date": "1988-10-01",
+						"runtime": 22
+					},
+					{
+						"id": 9294,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "The Incredible Shrinking Turtles",
+						"air_date": "1988-10-08",
+						"runtime": 22
+					},
+					{
+						"id": 9295,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "It Came from Beneath the Sewers",
+						"air_date": "1988-10-15",
+						"runtime": 22
+					},
+					{
+						"id": 9296,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "The Mean Machines",
+						"air_date": "1988-10-22",
+						"runtime": 22
+					},
+					{
+						"id": 9297,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "Curse of the Evil Eye",
+						"air_date": "1988-10-29",
+						"runtime": 22
+					},
+					{
+						"id": 9298,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "The Case of the Killer Pizzas",
+						"air_date": "1988-11-05",
+						"runtime": 22
+					},
+					{
+						"id": 9299,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "Enter: The Fly",
+						"air_date": "1988-11-12",
+						"runtime": 22
+					},
+					{
+						"id": 9300,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "Invasion of the Punk Frogs",
+						"air_date": "1988-11-19",
+						"runtime": 22
+					},
+					{
+						"id": 9301,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "Splinter No More",
+						"air_date": "1988-11-26",
+						"runtime": 22
+					},
+					{
+						"id": 9302,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "New York's Shiniest",
+						"air_date": "1988-12-03",
+						"runtime": 22
+					},
+					{
+						"id": 9303,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "Teenagers from Dimension X",
+						"air_date": "1988-12-10",
+						"runtime": 22
+					},
+					{
+						"id": 9304,
+						"season_number": 2,
+						"episode_number": 12,
+						"name": "The Catwoman from Channel Six",
+						"air_date": "1988-12-17",
+						"runtime": 22
+					},
+					{
+						"id": 9305,
+						"season_number": 2,
+						"episode_number": 13,
+						"name": "Return of the Technodrome",
+						"air_date": "1988-12-24",
+						"runtime": 22
+					}
+				]
+			},
+			"160/3": {
+				"episodes": [
+					{
+						"id": 9306,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "Beneath these Streets",
+						"air_date": "1989-09-25",
+						"runtime": 22
+					},
+					{
+						"id": 9307,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "Turtles On Trial",
+						"air_date": "1989-09-26",
+						"runtime": 22
+					},
+					{
+						"id": 9308,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "Attack of the 50-Foot Irma",
+						"air_date": "1989-09-27",
+						"runtime": 22
+					},
+					{
+						"id": 9309,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "The Maltese Hamster",
+						"air_date": "1989-09-28",
+						"runtime": 22
+					},
+					{
+						"id": 9310,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "Sky Turtles",
+						"air_date": "1989-09-29",
+						"runtime": 22
+					},
+					{
+						"id": 9318,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "The Old Switcheroo",
+						"air_date": "1989-10-02",
+						"runtime": 22
+					},
+					{
+						"id": 9315,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "Burne's Blues",
+						"air_date": "1989-10-03",
+						"runtime": 22
+					},
+					{
+						"id": 9312,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "The Fifth Turtle",
+						"air_date": "1989-10-04",
+						"runtime": 22
+					},
+					{
+						"id": 9317,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "Enter: The Rat King",
+						"air_date": "1989-10-05",
+						"runtime": 22
+					},
+					{
+						"id": 9322,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "Turtles at the Earth's Core",
+						"air_date": "1989-10-06",
+						"runtime": 22
+					},
+					{
+						"id": 9340,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "April Fool",
+						"air_date": "1989-10-09",
+						"runtime": 22
+					},
+					{
+						"id": 9319,
+						"season_number": 3,
+						"episode_number": 12,
+						"name": "Attack of the Big MACC",
+						"air_date": "1989-10-10",
+						"runtime": 22
+					},
+					{
+						"id": 9313,
+						"season_number": 3,
+						"episode_number": 13,
+						"name": "The Ninja Sword of Nowhere",
+						"air_date": "1989-10-11",
+						"runtime": 22
+					},
+					{
+						"id": 9314,
+						"season_number": 3,
+						"episode_number": 14,
+						"name": "20,000 Leaks Under the City",
+						"air_date": "1989-10-12",
+						"runtime": 22
+					},
+					{
+						"id": 9324,
+						"season_number": 3,
+						"episode_number": 15,
+						"name": "Take Me to Your Leader",
+						"air_date": "1989-10-13",
+						"runtime": 22
+					},
+					{
+						"id": 9321,
+						"season_number": 3,
+						"episode_number": 16,
+						"name": "Four Musketurtles",
+						"air_date": "1989-10-16",
+						"runtime": 22
+					},
+					{
+						"id": 9327,
+						"season_number": 3,
+						"episode_number": 17,
+						"name": "Turtles, Turtles Everywhere",
+						"air_date": "1989-10-17",
+						"runtime": 22
+					},
+					{
+						"id": 9311,
+						"season_number": 3,
+						"episode_number": 18,
+						"name": "Cowabunga Shredhead",
+						"air_date": "1989-10-18",
+						"runtime": 22
+					},
+					{
+						"id": 9331,
+						"season_number": 3,
+						"episode_number": 19,
+						"name": "Invasion of the Turtle Snatchers",
+						"air_date": "1989-10-19",
+						"runtime": 22
+					},
+					{
+						"id": 9320,
+						"season_number": 3,
+						"episode_number": 20,
+						"name": "Camera Bugged",
+						"air_date": "1989-10-20",
+						"runtime": 22
+					},
+					{
+						"id": 9341,
+						"season_number": 3,
+						"episode_number": 21,
+						"name": "Green with Jealousy",
+						"air_date": "1989-10-23",
+						"runtime": 22
+					},
+					{
+						"id": 9336,
+						"season_number": 3,
+						"episode_number": 22,
+						"name": "Return of the Fly",
+						"air_date": "1989-10-24",
+						"runtime": 22
+					},
+					{
+						"id": 9326,
+						"season_number": 3,
+						"episode_number": 23,
+						"name": "Casey Jones: Outlaw Hero",
+						"air_date": "1989-10-25",
+						"runtime": 22
+					},
+					{
+						"id": 9332,
+						"season_number": 3,
+						"episode_number": 24,
+						"name": "Mutagen Monster",
+						"air_date": "1989-10-26",
+						"runtime": 22
+					},
+					{
+						"id": 9329,
+						"season_number": 3,
+						"episode_number": 25,
+						"name": "Corporate Raiders from Dimension X",
+						"air_date": "1989-10-27",
+						"runtime": 22
+					},
+					{
+						"id": 9346,
+						"season_number": 3,
+						"episode_number": 26,
+						"name": "Pizza by the Shred",
+						"air_date": "1989-10-30",
+						"runtime": 22
+					},
+					{
+						"id": 9316,
+						"season_number": 3,
+						"episode_number": 27,
+						"name": "Super Bebop & Mighty Rocksteady",
+						"air_date": "1989-10-31",
+						"runtime": 22
+					},
+					{
+						"id": 9323,
+						"season_number": 3,
+						"episode_number": 28,
+						"name": "Beware the Lotus",
+						"air_date": "1989-11-01",
+						"runtime": 22
+					},
+					{
+						"id": 9325,
+						"season_number": 3,
+						"episode_number": 29,
+						"name": "Blast from the Past",
+						"air_date": "1989-11-02",
+						"runtime": 22
+					},
+					{
+						"id": 9328,
+						"season_number": 3,
+						"episode_number": 30,
+						"name": "Leatherhead: Terror of the Swamp",
+						"air_date": "1989-11-03",
+						"runtime": 22
+					},
+					{
+						"id": 9345,
+						"season_number": 3,
+						"episode_number": 31,
+						"name": "Michaelangelo's Birthday",
+						"air_date": "1989-11-06",
+						"runtime": 22
+					},
+					{
+						"id": 9330,
+						"season_number": 3,
+						"episode_number": 32,
+						"name": "Usagi Yojimbo",
+						"air_date": "1989-11-07",
+						"runtime": 22
+					},
+					{
+						"id": 9335,
+						"season_number": 3,
+						"episode_number": 33,
+						"name": "Case of the Hot Kimono",
+						"air_date": "1989-11-08",
+						"runtime": 22
+					},
+					{
+						"id": 9342,
+						"season_number": 3,
+						"episode_number": 34,
+						"name": "Usagi Come Home",
+						"air_date": "1989-11-09",
+						"runtime": 22
+					},
+					{
+						"id": 9338,
+						"season_number": 3,
+						"episode_number": 35,
+						"name": "The Making of Metalhead",
+						"air_date": "1989-11-10",
+						"runtime": 22
+					},
+					{
+						"id": 9339,
+						"season_number": 3,
+						"episode_number": 36,
+						"name": "Leatherhead Meets the Rat King",
+						"air_date": "1989-11-13",
+						"runtime": 22
+					},
+					{
+						"id": 9334,
+						"season_number": 3,
+						"episode_number": 37,
+						"name": "The Turtle Terminator",
+						"air_date": "1989-11-14",
+						"runtime": 22
+					},
+					{
+						"id": 9344,
+						"season_number": 3,
+						"episode_number": 38,
+						"name": "The Great Boldini",
+						"air_date": "1989-11-15",
+						"runtime": 22
+					},
+					{
+						"id": 9352,
+						"season_number": 3,
+						"episode_number": 39,
+						"name": "The Missing Map",
+						"air_date": "1989-11-16",
+						"runtime": 22
+					},
+					{
+						"id": 9351,
+						"season_number": 3,
+						"episode_number": 40,
+						"name": "The Gang's All Here",
+						"air_date": "1989-11-17",
+						"runtime": 22
+					},
+					{
+						"id": 9350,
+						"season_number": 3,
+						"episode_number": 41,
+						"name": "The Grybyx",
+						"air_date": "1989-11-20",
+						"runtime": 22
+					},
+					{
+						"id": 9343,
+						"season_number": 3,
+						"episode_number": 42,
+						"name": "Mister Ogg Goes to Town",
+						"air_date": "1989-11-21",
+						"runtime": 22
+					},
+					{
+						"id": 9333,
+						"season_number": 3,
+						"episode_number": 43,
+						"name": "Shredderville",
+						"air_date": "1989-11-22",
+						"runtime": 22
+					},
+					{
+						"id": 9337,
+						"season_number": 3,
+						"episode_number": 44,
+						"name": "Bye Bye Fly",
+						"air_date": "1989-11-23",
+						"runtime": 22
+					},
+					{
+						"id": 9347,
+						"season_number": 3,
+						"episode_number": 45,
+						"name": "The Big Rip Off",
+						"air_date": "1989-11-24",
+						"runtime": 22
+					},
+					{
+						"id": 9348,
+						"season_number": 3,
+						"episode_number": 46,
+						"name": "The Big Break In",
+						"air_date": "1989-11-27",
+						"runtime": 22
+					},
+					{
+						"id": 9349,
+						"season_number": 3,
+						"episode_number": 47,
+						"name": "The Big Blow Out",
+						"air_date": "1989-11-28",
+						"runtime": 22
+					}
+				]
+			},
+			"160/4": {
+				"episodes": [
+					{
+						"id": 9389,
+						"season_number": 4,
+						"episode_number": 1,
+						"name": "Plan Six From Outer Space",
+						"air_date": "1990-09-10",
+						"runtime": 22
+					},
+					{
+						"id": 9390,
+						"season_number": 4,
+						"episode_number": 2,
+						"name": "Turtles of the Jungle",
+						"air_date": "1990-09-11",
+						"runtime": 22
+					},
+					{
+						"id": 9391,
+						"season_number": 4,
+						"episode_number": 3,
+						"name": "Michaelangelo Toys Around",
+						"air_date": "1990-09-12",
+						"runtime": 22
+					},
+					{
+						"id": 9353,
+						"season_number": 4,
+						"episode_number": 4,
+						"name": "Peking Turtle",
+						"air_date": "1990-09-13",
+						"runtime": 22
+					},
+					{
+						"id": 9354,
+						"season_number": 4,
+						"episode_number": 5,
+						"name": "Shredder's Mom",
+						"air_date": "1990-09-14",
+						"runtime": 22
+					},
+					{
+						"id": 9358,
+						"season_number": 4,
+						"episode_number": 6,
+						"name": "Four Turtles and a Baby",
+						"air_date": "1990-09-17",
+						"runtime": 22
+					},
+					{
+						"id": 9359,
+						"season_number": 4,
+						"episode_number": 7,
+						"name": "Turtlemaniac",
+						"air_date": "1990-09-18",
+						"runtime": 22
+					},
+					{
+						"id": 9360,
+						"season_number": 4,
+						"episode_number": 8,
+						"name": "Rondo in New York",
+						"air_date": "1990-09-19",
+						"runtime": 22
+					},
+					{
+						"id": 9361,
+						"season_number": 4,
+						"episode_number": 9,
+						"name": "Planet of the Turtles",
+						"air_date": "1990-09-20",
+						"runtime": 22
+					},
+					{
+						"id": 9362,
+						"season_number": 4,
+						"episode_number": 10,
+						"name": "Name That Toon",
+						"air_date": "1990-09-21",
+						"runtime": 22
+					},
+					{
+						"id": 9367,
+						"season_number": 4,
+						"episode_number": 11,
+						"name": "Menace, Maestro Please",
+						"air_date": "1990-09-28",
+						"runtime": 22
+					},
+					{
+						"id": 9365,
+						"season_number": 4,
+						"episode_number": 12,
+						"name": "Superhero for a Day",
+						"air_date": "1990-09-25",
+						"runtime": 22
+					},
+					{
+						"id": 9366,
+						"season_number": 4,
+						"episode_number": 13,
+						"name": "Back to the Egg",
+						"air_date": "1990-09-26",
+						"runtime": 22
+					},
+					{
+						"id": 9357,
+						"season_number": 4,
+						"episode_number": 14,
+						"name": "Son of Return of the Fly II",
+						"air_date": "1990-09-15",
+						"runtime": 22
+					},
+					{
+						"id": 9356,
+						"season_number": 4,
+						"episode_number": 15,
+						"name": "Raphael Knocks 'em Dead",
+						"air_date": "1990-09-15",
+						"runtime": 22
+					},
+					{
+						"id": 9363,
+						"season_number": 4,
+						"episode_number": 16,
+						"name": "Bebop and Rocksteady Conquer the Universe",
+						"air_date": "1990-09-22",
+						"runtime": 22
+					},
+					{
+						"id": 9364,
+						"season_number": 4,
+						"episode_number": 17,
+						"name": "Raphael Meets His Match",
+						"air_date": "1990-09-22",
+						"runtime": 22
+					},
+					{
+						"id": 9368,
+						"season_number": 4,
+						"episode_number": 18,
+						"name": "Slash the Evil Turtle from Dimension X",
+						"air_date": "1990-09-29",
+						"runtime": 22
+					},
+					{
+						"id": 9369,
+						"season_number": 4,
+						"episode_number": 19,
+						"name": "Leonardo Lightens Up",
+						"air_date": "1990-09-29",
+						"runtime": 22
+					},
+					{
+						"id": 9370,
+						"season_number": 4,
+						"episode_number": 20,
+						"name": "Were-Rats from Channel 6",
+						"air_date": "1990-10-13",
+						"runtime": 22
+					},
+					{
+						"id": 9371,
+						"season_number": 4,
+						"episode_number": 21,
+						"name": "Funny, They Shrunk Michaelangelo",
+						"air_date": "1990-10-13",
+						"runtime": 22
+					},
+					{
+						"id": 9372,
+						"season_number": 4,
+						"episode_number": 22,
+						"name": "The Big Zipp Attack",
+						"air_date": "1990-10-20",
+						"runtime": 22
+					},
+					{
+						"id": 9373,
+						"season_number": 4,
+						"episode_number": 23,
+						"name": "Donatello Makes Time",
+						"air_date": "1990-10-20",
+						"runtime": 22
+					},
+					{
+						"id": 9374,
+						"season_number": 4,
+						"episode_number": 24,
+						"name": "Farewell, Lotus Blossum",
+						"air_date": "1990-10-27",
+						"runtime": 22
+					},
+					{
+						"id": 9375,
+						"season_number": 4,
+						"episode_number": 25,
+						"name": "Rebel Without a Fin",
+						"air_date": "1990-10-27",
+						"runtime": 22
+					},
+					{
+						"id": 9376,
+						"season_number": 4,
+						"episode_number": 26,
+						"name": "Rhino-Man",
+						"air_date": "1990-11-03",
+						"runtime": 22
+					},
+					{
+						"id": 9377,
+						"season_number": 4,
+						"episode_number": 27,
+						"name": "Michaelangelo Meets Bugman",
+						"air_date": "1990-11-03",
+						"runtime": 22
+					},
+					{
+						"id": 9378,
+						"season_number": 4,
+						"episode_number": 28,
+						"name": "Poor Little Rich Turtle",
+						"air_date": "1990-11-10",
+						"runtime": 22
+					},
+					{
+						"id": 9379,
+						"season_number": 4,
+						"episode_number": 29,
+						"name": "What's Michaelangelo Good For?",
+						"air_date": "1990-11-10",
+						"runtime": 23
+					},
+					{
+						"id": 9387,
+						"season_number": 4,
+						"episode_number": 30,
+						"name": "The Dimension X Story",
+						"air_date": "1990-09-08",
+						"runtime": 23
+					},
+					{
+						"id": 9388,
+						"season_number": 4,
+						"episode_number": 31,
+						"name": "Donatello's Degree",
+						"air_date": "1990-09-08",
+						"runtime": 23
+					},
+					{
+						"id": 9355,
+						"season_number": 4,
+						"episode_number": 32,
+						"name": "The Big Cufflink Caper",
+						"air_date": "1990-09-14",
+						"runtime": 23
+					},
+					{
+						"id": 9380,
+						"season_number": 4,
+						"episode_number": 33,
+						"name": "Leonardo Versus Tempestra",
+						"air_date": "1990-11-17",
+						"runtime": 23
+					},
+					{
+						"id": 9381,
+						"season_number": 4,
+						"episode_number": 34,
+						"name": "Splinter Vanishes",
+						"air_date": "1990-11-24",
+						"runtime": 23
+					},
+					{
+						"id": 9382,
+						"season_number": 4,
+						"episode_number": 35,
+						"name": "Raphael Drives 'em Wild",
+						"air_date": "1990-11-24",
+						"runtime": 23
+					},
+					{
+						"id": 9383,
+						"season_number": 4,
+						"episode_number": 36,
+						"name": "Beyond the Donatello Nebula",
+						"air_date": "1990-12-01",
+						"runtime": 23
+					},
+					{
+						"id": 9384,
+						"season_number": 4,
+						"episode_number": 37,
+						"name": "Big Bug Blunder",
+						"air_date": "1990-12-01",
+						"runtime": 23
+					},
+					{
+						"id": 9385,
+						"season_number": 4,
+						"episode_number": 38,
+						"name": "The Foot Soldiers Are Revolting",
+						"air_date": "1990-12-08",
+						"runtime": 23
+					},
+					{
+						"id": 9386,
+						"season_number": 4,
+						"episode_number": 39,
+						"name": "Unidentified Flying Leonardo",
+						"air_date": "1990-12-08",
+						"runtime": 23
+					}
+				]
+			},
+			"160/5": {
+				"episodes": [
+					{
+						"id": 9392,
+						"season_number": 5,
+						"episode_number": 1,
+						"name": "The Turtles and the Hare",
+						"air_date": "1991-09-23",
+						"runtime": 23
+					},
+					{
+						"id": 9393,
+						"season_number": 5,
+						"episode_number": 2,
+						"name": "Once Upon a Time Machine",
+						"air_date": "1991-09-24",
+						"runtime": 23
+					},
+					{
+						"id": 9394,
+						"season_number": 5,
+						"episode_number": 3,
+						"name": "My Brother, the Bad Guy",
+						"air_date": "1991-09-14",
+						"runtime": 23
+					},
+					{
+						"id": 9395,
+						"season_number": 5,
+						"episode_number": 4,
+						"name": "Michaelangelo Meets Mondo Gecko",
+						"air_date": "1991-09-14",
+						"runtime": 23
+					},
+					{
+						"id": 9396,
+						"season_number": 5,
+						"episode_number": 5,
+						"name": "Enter: Mutagen Man",
+						"air_date": "1991-09-21",
+						"runtime": 23
+					},
+					{
+						"id": 9397,
+						"season_number": 5,
+						"episode_number": 6,
+						"name": "Donatello's Badd Time",
+						"air_date": "1991-09-21",
+						"runtime": 23
+					},
+					{
+						"id": 9399,
+						"season_number": 5,
+						"episode_number": 7,
+						"name": "Muckman Messes Up",
+						"air_date": "1991-09-28",
+						"runtime": 23
+					},
+					{
+						"id": 9398,
+						"season_number": 5,
+						"episode_number": 8,
+						"name": "Michaelangelo Meets Bugman Again",
+						"air_date": "1991-09-28",
+						"runtime": 23
+					},
+					{
+						"id": 9400,
+						"season_number": 5,
+						"episode_number": 9,
+						"name": "Napoleon Bonafrog: Colossus of the Swamps",
+						"air_date": "1991-10-05",
+						"runtime": 23
+					},
+					{
+						"id": 9401,
+						"season_number": 5,
+						"episode_number": 10,
+						"name": "Raphael VS The Volcano",
+						"air_date": "1991-10-05",
+						"runtime": 23
+					},
+					{
+						"id": 9402,
+						"season_number": 5,
+						"episode_number": 11,
+						"name": "Landlord of the Flies",
+						"air_date": "1991-10-19",
+						"runtime": 23
+					},
+					{
+						"id": 9403,
+						"season_number": 5,
+						"episode_number": 12,
+						"name": "Donatello's Duplicate",
+						"air_date": "1991-10-19",
+						"runtime": 23
+					},
+					{
+						"id": 9404,
+						"season_number": 5,
+						"episode_number": 13,
+						"name": "The Ice Creature Cometh",
+						"air_date": "1991-10-26",
+						"runtime": 23
+					},
+					{
+						"id": 9287,
+						"season_number": 5,
+						"episode_number": 14,
+						"name": "Leonardo Cuts Loose",
+						"air_date": "1991-10-26",
+						"runtime": 23
+					},
+					{
+						"id": 9405,
+						"season_number": 5,
+						"episode_number": 15,
+						"name": "Pirate Radio",
+						"air_date": "1991-11-02",
+						"runtime": 23
+					},
+					{
+						"id": 9406,
+						"season_number": 5,
+						"episode_number": 16,
+						"name": "Raphael, Turtle of a Thousand Faces",
+						"air_date": "1991-11-02",
+						"runtime": 23
+					},
+					{
+						"id": 9408,
+						"season_number": 5,
+						"episode_number": 17,
+						"name": "Zach and the Alien Invaders",
+						"air_date": "1991-11-09",
+						"runtime": 23
+					},
+					{
+						"id": 9407,
+						"season_number": 5,
+						"episode_number": 18,
+						"name": "Leonardo, the Renaissance Turtle",
+						"air_date": "1991-11-09",
+						"runtime": 23
+					},
+					{
+						"id": 9409,
+						"season_number": 5,
+						"episode_number": 19,
+						"name": "Welcome Back, Polarisoids",
+						"air_date": "1991-11-16",
+						"runtime": 23
+					},
+					{
+						"id": 9410,
+						"season_number": 5,
+						"episode_number": 20,
+						"name": "Michaelangelo, the Sacred Turtle",
+						"air_date": "1991-11-16",
+						"runtime": 23
+					},
+					{
+						"id": 9411,
+						"season_number": 5,
+						"episode_number": 21,
+						"name": "Planet of the Turtleloids (1)",
+						"air_date": "1990-08-31",
+						"runtime": 23
+					},
+					{
+						"id": 9412,
+						"season_number": 5,
+						"episode_number": 22,
+						"name": "Planet of the Turtleloids (2)",
+						"air_date": "1990-08-31",
+						"runtime": 23
+					}
+				]
+			},
+			"160/6": {
+				"episodes": [
+					{
+						"id": 9413,
+						"season_number": 6,
+						"episode_number": 1,
+						"name": "Rock Around the Block",
+						"air_date": "1992-09-14",
+						"runtime": 23
+					},
+					{
+						"id": 9414,
+						"season_number": 6,
+						"episode_number": 2,
+						"name": "Krangenstein Lives!",
+						"air_date": "1992-09-21",
+						"runtime": 23
+					},
+					{
+						"id": 9415,
+						"season_number": 6,
+						"episode_number": 3,
+						"name": "Super Irma",
+						"air_date": "1992-10-03",
+						"runtime": 23
+					},
+					{
+						"id": 9416,
+						"season_number": 6,
+						"episode_number": 4,
+						"name": "Adventures in Turtle-Sitting",
+						"air_date": "1992-10-10",
+						"runtime": 23
+					},
+					{
+						"id": 9417,
+						"season_number": 6,
+						"episode_number": 5,
+						"name": "Sword of Yurikawa",
+						"air_date": "1992-10-16",
+						"runtime": 23
+					},
+					{
+						"id": 9418,
+						"season_number": 6,
+						"episode_number": 6,
+						"name": "Return of the Turtleoids",
+						"air_date": "1992-10-23",
+						"runtime": 23
+					},
+					{
+						"id": 9419,
+						"season_number": 6,
+						"episode_number": 7,
+						"name": "Shreeka's Revenge",
+						"air_date": "1992-10-30",
+						"runtime": 23
+					},
+					{
+						"id": 9420,
+						"season_number": 6,
+						"episode_number": 8,
+						"name": "Too Hot to Handle",
+						"air_date": "1992-11-05",
+						"runtime": 23
+					},
+					{
+						"id": 9421,
+						"season_number": 6,
+						"episode_number": 9,
+						"name": "Nightmare in the Lair",
+						"air_date": "1992-11-12",
+						"runtime": 23
+					},
+					{
+						"id": 9422,
+						"season_number": 6,
+						"episode_number": 10,
+						"name": "Phantom of the Sewers",
+						"air_date": "1992-11-19",
+						"runtime": 23
+					},
+					{
+						"id": 9423,
+						"season_number": 6,
+						"episode_number": 11,
+						"name": "Donatello Trashes Slash",
+						"air_date": "1992-11-25",
+						"runtime": 23
+					},
+					{
+						"id": 9424,
+						"season_number": 6,
+						"episode_number": 12,
+						"name": "Leonardo Is Missing",
+						"air_date": "1992-12-02",
+						"runtime": 23
+					},
+					{
+						"id": 9425,
+						"season_number": 6,
+						"episode_number": 13,
+						"name": "Snakes Alive!",
+						"air_date": "1992-12-09",
+						"runtime": 23
+					},
+					{
+						"id": 9426,
+						"season_number": 6,
+						"episode_number": 14,
+						"name": "Polly Wanna Pizza",
+						"air_date": "1992-12-15",
+						"runtime": 23
+					},
+					{
+						"id": 9427,
+						"season_number": 6,
+						"episode_number": 15,
+						"name": "Mr. Nice Guy",
+						"air_date": "1992-12-22",
+						"runtime": 23
+					},
+					{
+						"id": 9428,
+						"season_number": 6,
+						"episode_number": 16,
+						"name": "Sleuth on the Loose",
+						"air_date": "1992-12-29",
+						"runtime": 23
+					}
+				]
+			},
+			"160/7": {
+				"episodes": [
+					{
+						"id": 9429,
+						"season_number": 7,
+						"episode_number": 1,
+						"name": "Tower of Power",
+						"air_date": "1993-09-18",
+						"runtime": 23
+					},
+					{
+						"id": 9430,
+						"season_number": 7,
+						"episode_number": 2,
+						"name": "Rust Never Sleeps",
+						"air_date": "1993-09-18",
+						"runtime": 23
+					},
+					{
+						"id": 9431,
+						"season_number": 7,
+						"episode_number": 3,
+						"name": "A Real Snow Job",
+						"air_date": "1993-09-25",
+						"runtime": 23
+					},
+					{
+						"id": 9432,
+						"season_number": 7,
+						"episode_number": 4,
+						"name": "Venice on the Half-Shell",
+						"air_date": "1993-09-25",
+						"runtime": 23
+					},
+					{
+						"id": 9433,
+						"season_number": 7,
+						"episode_number": 5,
+						"name": "Artless",
+						"air_date": "1993-10-02",
+						"runtime": 23
+					},
+					{
+						"id": 9434,
+						"season_number": 7,
+						"episode_number": 6,
+						"name": "Ring of Fire",
+						"air_date": "1993-10-02",
+						"runtime": 23
+					},
+					{
+						"id": 9435,
+						"season_number": 7,
+						"episode_number": 7,
+						"name": "The Irish Jig Is Up",
+						"air_date": "1993-10-09",
+						"runtime": 23
+					},
+					{
+						"id": 9436,
+						"season_number": 7,
+						"episode_number": 8,
+						"name": "Shredder's New Sword",
+						"air_date": "1993-10-09",
+						"runtime": 23
+					},
+					{
+						"id": 9437,
+						"season_number": 7,
+						"episode_number": 9,
+						"name": "The Lost Queen of Atlantis",
+						"air_date": "1993-10-16",
+						"runtime": 23
+					},
+					{
+						"id": 9438,
+						"season_number": 7,
+						"episode_number": 10,
+						"name": "Turtles on the Orient Express",
+						"air_date": "1993-10-16",
+						"runtime": 23
+					},
+					{
+						"id": 9439,
+						"season_number": 7,
+						"episode_number": 11,
+						"name": "April Gets in Dutch",
+						"air_date": "1993-10-23",
+						"runtime": 23
+					},
+					{
+						"id": 9440,
+						"season_number": 7,
+						"episode_number": 12,
+						"name": "Northern Lights Out",
+						"air_date": "1993-10-23",
+						"runtime": 23
+					},
+					{
+						"id": 9441,
+						"season_number": 7,
+						"episode_number": 13,
+						"name": "Elementary, My Dear Turtle",
+						"air_date": "1993-10-30",
+						"runtime": 23
+					},
+					{
+						"id": 9442,
+						"season_number": 7,
+						"episode_number": 14,
+						"name": "Night of the Dark Turtle",
+						"air_date": "1993-10-30",
+						"runtime": 23
+					},
+					{
+						"id": 9443,
+						"season_number": 7,
+						"episode_number": 15,
+						"name": "The Starchild",
+						"air_date": "1993-11-06",
+						"runtime": 23
+					},
+					{
+						"id": 9444,
+						"season_number": 7,
+						"episode_number": 16,
+						"name": "The Legend of Koji",
+						"air_date": "1993-11-06",
+						"runtime": 23
+					},
+					{
+						"id": 9445,
+						"season_number": 7,
+						"episode_number": 17,
+						"name": "Convicts from Dimension X",
+						"air_date": "1993-11-13",
+						"runtime": 23
+					},
+					{
+						"id": 9446,
+						"season_number": 7,
+						"episode_number": 18,
+						"name": "White Belt, Black Heart",
+						"air_date": "1993-11-13",
+						"runtime": 23
+					},
+					{
+						"id": 9447,
+						"season_number": 7,
+						"episode_number": 19,
+						"name": "Night of the Rogues",
+						"air_date": "1993-11-20",
+						"runtime": 23
+					},
+					{
+						"id": 9448,
+						"season_number": 7,
+						"episode_number": 20,
+						"name": "Attack of the Neutrinos",
+						"air_date": "1993-11-20",
+						"runtime": 23
+					},
+					{
+						"id": 9449,
+						"season_number": 7,
+						"episode_number": 21,
+						"name": "Escape from the Planet of the Turtleloids",
+						"air_date": "1993-11-27",
+						"runtime": 23
+					},
+					{
+						"id": 9450,
+						"season_number": 7,
+						"episode_number": 22,
+						"name": "Revenge of the Fly",
+						"air_date": "1993-11-27",
+						"runtime": 23
+					},
+					{
+						"id": 9451,
+						"season_number": 7,
+						"episode_number": 23,
+						"name": "Atlantis Awakes",
+						"air_date": "1993-12-04",
+						"runtime": 23
+					},
+					{
+						"id": 9452,
+						"season_number": 7,
+						"episode_number": 24,
+						"name": "Dirk Savage: Mutant Hunter",
+						"air_date": "1993-12-04",
+						"runtime": 23
+					},
+					{
+						"id": 9453,
+						"season_number": 7,
+						"episode_number": 25,
+						"name": "Invasion of the Krangezoids",
+						"air_date": "1993-12-11",
+						"runtime": 23
+					},
+					{
+						"id": 9454,
+						"season_number": 7,
+						"episode_number": 26,
+						"name": "Combat Land",
+						"air_date": "1993-12-11",
+						"runtime": 23
+					},
+					{
+						"id": 9455,
+						"season_number": 7,
+						"episode_number": 27,
+						"name": "Shredder Triumphant",
+						"air_date": "1993-12-18",
+						"runtime": 23
+					}
+				]
+			},
+			"160/8": {
+				"episodes": [
+					{
+						"id": 9456,
+						"season_number": 8,
+						"episode_number": 1,
+						"name": "Get Shredder!",
+						"air_date": "1994-09-17",
+						"runtime": 23
+					},
+					{
+						"id": 9457,
+						"season_number": 8,
+						"episode_number": 2,
+						"name": "Wrath of the Rat King",
+						"air_date": "1994-09-24",
+						"runtime": 23
+					},
+					{
+						"id": 9458,
+						"season_number": 8,
+						"episode_number": 3,
+						"name": "State of Shock",
+						"air_date": "1994-10-01",
+						"runtime": 23
+					},
+					{
+						"id": 9459,
+						"season_number": 8,
+						"episode_number": 4,
+						"name": "Cry H.A.V.O.C.!",
+						"air_date": "1994-10-08",
+						"runtime": 23
+					},
+					{
+						"id": 9460,
+						"season_number": 8,
+						"episode_number": 5,
+						"name": "H.A.V.O.C. in the Streets",
+						"air_date": "1994-10-15",
+						"runtime": 23
+					},
+					{
+						"id": 9461,
+						"season_number": 8,
+						"episode_number": 6,
+						"name": "Enter: Krakus",
+						"air_date": "1994-10-22",
+						"runtime": 23
+					},
+					{
+						"id": 9462,
+						"season_number": 8,
+						"episode_number": 7,
+						"name": "Cyber-Turtles",
+						"air_date": "1994-10-29",
+						"runtime": 23
+					},
+					{
+						"id": 9463,
+						"season_number": 8,
+						"episode_number": 8,
+						"name": "Turtle Trek",
+						"air_date": "1994-11-05",
+						"runtime": 23
+					}
+				]
+			},
+			"160/9": {
+				"episodes": [
+					{
+						"id": 9464,
+						"season_number": 9,
+						"episode_number": 1,
+						"name": "The Unknown Ninja",
+						"air_date": "1995-09-16",
+						"runtime": 24
+					},
+					{
+						"id": 9465,
+						"season_number": 9,
+						"episode_number": 2,
+						"name": "Dregg of the Earth",
+						"air_date": "1995-09-23",
+						"runtime": 24
+					},
+					{
+						"id": 9466,
+						"season_number": 9,
+						"episode_number": 3,
+						"name": "The Wrath of Medusa",
+						"air_date": "1995-09-30",
+						"runtime": 24
+					},
+					{
+						"id": 9467,
+						"season_number": 9,
+						"episode_number": 4,
+						"name": "The New Mutation",
+						"air_date": "1995-10-07",
+						"runtime": 24
+					},
+					{
+						"id": 9468,
+						"season_number": 9,
+						"episode_number": 5,
+						"name": "The Showdown",
+						"air_date": "1995-10-14",
+						"runtime": 24
+					},
+					{
+						"id": 9469,
+						"season_number": 9,
+						"episode_number": 6,
+						"name": "Split-Second",
+						"air_date": "1995-10-21",
+						"runtime": 24
+					},
+					{
+						"id": 9470,
+						"season_number": 9,
+						"episode_number": 7,
+						"name": "Carter the Enforcer",
+						"air_date": "1995-10-28",
+						"runtime": 24
+					},
+					{
+						"id": 9471,
+						"season_number": 9,
+						"episode_number": 8,
+						"name": "Doomquest",
+						"air_date": "1995-11-04",
+						"runtime": 24
+					}
+				]
+			},
+			"160/10": {
+				"episodes": [
+					{
+						"id": 9472,
+						"season_number": 10,
+						"episode_number": 1,
+						"name": "The Return of Dregg",
+						"air_date": "1996-09-14",
+						"runtime": 23
+					},
+					{
+						"id": 9473,
+						"season_number": 10,
+						"episode_number": 2,
+						"name": "The Beginning of the End",
+						"air_date": "1996-09-21",
+						"runtime": 23
+					},
+					{
+						"id": 9474,
+						"season_number": 10,
+						"episode_number": 3,
+						"name": "The Power of Three",
+						"air_date": "1996-09-28",
+						"runtime": 23
+					},
+					{
+						"id": 9475,
+						"season_number": 10,
+						"episode_number": 4,
+						"name": "A Turtle in Time",
+						"air_date": "1996-10-05",
+						"runtime": 23
+					},
+					{
+						"id": 9476,
+						"season_number": 10,
+						"episode_number": 5,
+						"name": "Turtles to the Second Power",
+						"air_date": "1996-10-12",
+						"runtime": 23
+					},
+					{
+						"id": 9477,
+						"season_number": 10,
+						"episode_number": 6,
+						"name": "Mobster from Dimension X",
+						"air_date": "1996-10-19",
+						"runtime": 23
+					},
+					{
+						"id": 9478,
+						"season_number": 10,
+						"episode_number": 7,
+						"name": "The Day the Earth Disappeared",
+						"air_date": "1996-10-26",
+						"runtime": 23
+					},
+					{
+						"id": 9479,
+						"season_number": 10,
+						"episode_number": 8,
+						"name": "Divide and Conquer",
+						"air_date": "1996-11-02",
+						"runtime": 23
+					}
+				]
+			}
+		},
+		"searchTv": {
+			"513 & 514 - Planet of the Turtleloids": {
+				"results": []
+			}
+		},
+		"seasonEpisodes": {}
+	},
+	"placed": [
+		["101 - Turtle Tracks.mkv", "S1E1"],
+		["102 - Enter - The Shredder.mkv", "S1E2"],
+		["103 - A Thing about Rats.mkv", "S1E3"],
+		["104 - Hot Rodding Teenagers from Dimension X.mkv", "S1E4"],
+		["105 - Shredder & Splintered.mkv", "S1E5"],
+		["1001 - The Return of Dregg.mkv", "S10E1"],
+		["1002 - The Beginning of the End.mkv", "S10E2"],
+		["1003 - The Power of Three.mkv", "S10E3"],
+		["1004 - A Turtle in Time.mkv", "S10E4"],
+		["1005 - Turtles to the Second Power.mkv", "S10E5"],
+		["1006 - Mobster from Dimension X.mkv", "S10E6"],
+		["1007 - The Day the Earth Disappeared.mkv", "S10E7"],
+		["1008 - Divide and Conquer.mkv", "S10E8"],
+		["201 - Return of the Shredder.mkv", "S2E1"],
+		["202 - The Incredible Shrinking Turtles.mkv", "S2E2"],
+		["203 - It Came from Beneath the Sewers.mkv", "S2E3"],
+		["204 - The Mean Machines.mkv", "S2E4"],
+		["205 - Curse of the Evil Eye.mkv", "S2E5"],
+		["206 - The Case of the Killer Pizzas.mkv", "S2E6"],
+		["207 - Enter - The Fly.mkv", "S2E7"],
+		["208 - Invasion of the Punk Frogs.mkv", "S2E8"],
+		["209 - Splinter No More.mkv", "S2E9"],
+		["210 - New York's Shiniest.mkv", "S2E10"],
+		["211 - Teenagers from Dimension X.mkv", "S2E11"],
+		["212 - The Cat Woman of Channel Six.mkv", "S2E12"],
+		["213 - Return of the Technodrome.mkv", "S2E13"],
+		["301 - Beneath these Streets.mkv", "S3E1"],
+		["302 - Turtles on Trial.mkv", "S3E2"],
+		["303 - Attack of the 50-Foot Irma.mkv", "S3E3"],
+		["304 - The Maltese Hamster.mkv", "S3E4"],
+		["305 - Sky Turtles.mkv", "S3E5"],
+		["306 - The Old Switcheroo.mkv", "S3E6"],
+		["307 - Burne's Blues.mkv", "S3E7"],
+		["308 - The Fifth Turtle.mkv", "S3E8"],
+		["309 - Enter - The Rat King.mkv", "S3E9"],
+		["310 - Turtles at the Earth's Core.mkv", "S3E10"],
+		["311 - April Fool.mkv", "S3E11"],
+		["312 - Attack of the Big MACC.mkv", "S3E12"],
+		["313 - The Ninja Sword of Nowhere.mkv", "S3E13"],
+		["314 - 20.000 Leaks Under the City.mkv", "S3E14"],
+		["315 - Take Me to Your Leader.mkv", "S3E15"],
+		["316 - Four Musketurtles.mkv", "S3E16"],
+		["317 - Turtles, Turtles Everywhere.mkv", "S3E17"],
+		["318 - Cowabunga Shredhead.mkv", "S3E18"],
+		["319 - Invasion of the Turtle Snatchers.mkv", "S3E19"],
+		["320 - Camera Bugged.mkv", "S3E20"],
+		["321 - Green with Jealousy.mkv", "S3E21"],
+		["322 - Return of the Fly.mkv", "S3E22"],
+		["323 - Casey Jones - Outlaw Hero.mkv", "S3E23"],
+		["324 - Mutagen Monster.mkv", "S3E24"],
+		["325 - Corporate Raiders from Dimension X.mkv", "S3E25"],
+		["326 - Pizza by the Shred.mkv", "S3E26"],
+		["327 - Super Bebop & Mighty Rocksteady.mkv", "S3E27"],
+		["328 - Beware the Lotus.mkv", "S3E28"],
+		["329 - Blast from the Past.mkv", "S3E29"],
+		["330 - Leatherhead - Terror of the Swamp.mkv", "S3E30"],
+		["331 - Michaelangelo's Birthday.mkv", "S3E31"],
+		["332 - Usagi Yojimbo.mkv", "S3E32"],
+		["333 - Case of the Hot Kimono.mkv", "S3E33"],
+		["334 - Usagi Come Home.mkv", "S3E34"],
+		["335 - The Making of Metalhead.mkv", "S3E35"],
+		["336 - Leatherhead Meets the Rat King.mkv", "S3E36"],
+		["337 - The Turtle Terminator.mkv", "S3E37"],
+		["338 - The Great Boldini.mkv", "S3E38"],
+		["339 - The Missing Map.mkv", "S3E39"],
+		["340 - The Gang's All Here.mkv", "S3E40"],
+		["341 - The Grybyx.mkv", "S3E41"],
+		["342 - Mister Ogg Goes to Town.mkv", "S3E42"],
+		["343 - Shredderville.mkv", "S3E43"],
+		["344 - Bye, Bye, Fly.mkv", "S3E44"],
+		["345 - The Big Rip Off.mkv", "S3E45"],
+		["346 - The Big Break in.mkv", "S3E46"],
+		["347 - The Big Blow Out.mkv", "S3E47"],
+		["401 - Son of Return of the Fly II.mkv", "S4E14"],
+		["402 - Raphael Knocks 'em Dead.mkv", "S4E15"],
+		["403 - Plan Six From Outer Space.mkv", "S4E1"],
+		["404 - Turtles of the Jungle.mkv", "S4E2"],
+		["405 - Michaelangelo Toys Around.mkv", "S4E3"],
+		["406 - Peking Turtle.mkv", "S4E4"],
+		["407 - Shredder's Mom.mkv", "S4E5"],
+		["408 - Bebop and Rocksteady Conquer the Universe.mkv", "S4E16"],
+		["409 - Raphael Meets His Match.mkv", "S4E17"],
+		["410 - Four Turtles and a Baby.mkv", "S4E6"],
+		["411 - Turtlemaniac.mkv", "S4E7"],
+		["412 - Rondo in New York.mkv", "S4E8"],
+		["413 - Planet of the Turtles.mkv", "S4E9"],
+		["414 - Name That Toon.mkv", "S4E10"],
+		["415 - Slash the Evil Turtle from Dimension X.mkv", "S4E18"],
+		["416 - Leonardo Lightens Up.mkv", "S4E19"],
+		["417 - Menace, Maestro Please.mkv", "S4E11"],
+		["418 - Back to the Egg.mkv", "S4E13"],
+		["419 - Were-Rats from Channel 6.mkv", "S4E20"],
+		["420 - Funny, They Shrunk Michaelangelo.mkv", "S4E21"],
+		["421 - The Big Zipp Attack.mkv", "S4E22"],
+		["422 - Donatello Makes Time.mkv", "S4E23"],
+		["423 - Farewell, Lotus Blossum.mkv", "S4E24"],
+		["424 - Rebel Without a Fin.mkv", "S4E25"],
+		["425 - Rhino-Man.mkv", "S4E26"],
+		["426 - Michaelangelo Meets Bugman.mkv", "S4E27"],
+		["427 - Poor Little Rich Turtle.mkv", "S4E28"],
+		["428 - What's Michaelangelo Good For.mkv", "S4E29"],
+		["429 - The Dimension X Story.mkv", "S4E30"],
+		["430 - Donatello's Degree.mkv", "S4E31"],
+		["431 - The Big Cufflink Caper.mkv", "S4E32"],
+		["432 - Leonardo Versus Tempestra.mkv", "S4E33"],
+		["433 - Splinter Vanishes.mkv", "S4E34"],
+		["434 - Raphael Drives 'em Wild.mkv", "S4E35"],
+		["435 - Superhero for a Day.mkv", "S4E12"],
+		["436 - Beyond the Donatello Nebula.mkv", "S4E36"],
+		["437 - Big Bug Blunder.mkv", "S4E37"],
+		["438 - The Foot Soldiers are Revolting.mkv", "S4E38"],
+		["439 - Unidentified Flying Leonardo.mkv", "S4E39"],
+		["440 - The Turtles and the Hare.mkv", "S5E1"],
+		["441 - Once Upon a Time Machine.mkv", "S5E2"],
+		["501 - My Brother, the Bad Guy.mkv", "S5E3"],
+		["502 - Michaelangelo Meets Mondo Gecko.mkv", "S5E4"],
+		["503 - Enter - Mutagen Man.mkv", "S5E5"],
+		["504 - Donatello's Badd Time.mkv", "S5E6"],
+		["505 - Michaelangelo Meets Bugman Again.mkv", "S5E8"],
+		["506 - Muckman Messes Up.mkv", "S5E7"],
+		["507 - Napoleon Bonafrog - Colossus of the Swamps.mkv", "S5E9"],
+		["508 - Raphael Versus the Volcano.mkv", "S5E10"],
+		["509 - Landlord of the Flies.mkv", "S5E11"],
+		["510 - Donatello's Duplicate.mkv", "S5E12"],
+		["511 - The Ice Creature Cometh.mkv", "S5E13"],
+		["512 - Leonardo Cuts Loose.mkv", "S5E14"],
+		["513 & 514 - Planet of the Turtleloids.mkv", null],
+		["515 - Pirate Radio.mkv", "S5E15"],
+		["516 - Raphael, Turtle of a Thousand Faces.mkv", "S5E16"],
+		["517 - Leonardo, the Renaissance Turtle.mkv", "S5E18"],
+		["518 - Zach and the Alien Invaders.mkv", "S5E17"],
+		["519 - Welcome Back, Polarisoids.mkv", "S5E19"],
+		["520 - Michaelangelo, the Sacred Turtle.mkv", "S5E20"],
+		["601 - Rock Around the Block.mkv", "S6E1"],
+		["602 - Krangenstein Lives!.mkv", "S6E2"],
+		["603 - Super Irma.mkv", "S6E3"],
+		["604 - Adventures in Turtle-Sitting.mkv", "S6E4"],
+		["605 - Sword of Yurikawa.mkv", "S6E5"],
+		["606 - Return of the Turtleoids.mkv", "S6E6"],
+		["607 - Shreeka's Revenge.mkv", "S6E7"],
+		["608 - Too Hot to Handle.mkv", "S6E8"],
+		["609 - Nightmare in the Lair.mkv", "S6E9"],
+		["610 - Phantom of the Sewers.mkv", "S6E10"],
+		["611 - Donatello Trashes Slash.mkv", "S6E11"],
+		["612 - Leonardo is Missing.mkv", "S6E12"],
+		["613 - Snakes Alive!.mkv", "S6E13"],
+		["614 - Polly Wanna Pizza.mkv", "S6E14"],
+		["615 - Mr. Nice Guy.mkv", "S6E15"],
+		["616 - Sleuth on the Loose.mkv", "S6E16"],
+		["701 - Tower of Power.mkv", "S7E1"],
+		["702 - Rust Never Sleeps.mkv", "S7E2"],
+		["703 - A Real Snow Job.mkv", "S7E3"],
+		["704 - Venice on a Half Shell.mkv", "S7E4"],
+		["705 - Artless.mkv", "S7E5"],
+		["706 - Night of the Dark Turtle.mkv", "S7E14"],
+		["707 - Ring of Fire.mkv", "S7E6"],
+		["708 - The Irish Jig Is Up.mkv", "S7E7"],
+		["709 - Shredder's New Sword.mkv", "S7E8"],
+		["710 - The Lost Queen of Atlantis.mkv", "S7E9"],
+		["711 - Turtles on the Orient Express.mkv", "S7E10"],
+		["712 - The Starchild.mkv", "S7E15"],
+		["713 - April Gets in Dutch.mkv", "S7E11"],
+		["714 - Northern Lights Out.mkv", "S7E12"],
+		["715 - Elementary, My Dear Turtle.mkv", "S7E13"],
+		["716 - The Legend of Koji.mkv", "S7E16"],
+		["717 - Convicts from Dimension X.mkv", "S7E17"],
+		["718 - White Belt, Black Heart.mkv", "S7E18"],
+		["719 - Night of the Rogues.mkv", "S7E19"],
+		["720 - Attack of the Neutrinos.mkv", "S7E20"],
+		["721 - Escape from the Planet of the Turtleloids.mkv", "S7E21"],
+		["722 - Revenge of the Fly.mkv", "S7E22"],
+		["723 - Atlantis Awakes.mkv", "S7E23"],
+		["724 - Dirk Savage - Mutant Hunter.mkv", "S7E24"],
+		["725 - Invasion of the Krangezoids.mkv", "S7E25"],
+		["726 - Combat Land.mkv", "S7E26"],
+		["727 - Shredder Triumphant!.mkv", "S7E27"],
+		["801 - Get Shredder!.mkv", "S8E1"],
+		["802 - Wrath of the Rat King.mkv", "S8E2"],
+		["803 - State of Shock.mkv", "S8E3"],
+		["804 - Cry H.A.V.O.C.!.mkv", "S8E4"],
+		["805 - H.A.V.O.C. in the Streets!.mkv", "S8E5"],
+		["806 - Enter - Krakus.mkv", "S8E6"],
+		["807 - Cyber-Turtles.mkv", "S8E7"],
+		["808 - Turtle Trek.mkv", "S8E8"],
+		["901 - The Unknown Ninja.mkv", "S9E1"],
+		["902 - Dregg of the Earth.mkv", "S9E2"],
+		["903 - The Wrath of Medusa.mkv", "S9E3"],
+		["904 - The New Mutation.mkv", "S9E4"],
+		["905 - The Showdown.mkv", "S9E5"],
+		["906 - Split-Second.mkv", "S9E6"],
+		["907 - Carter, the Enforcer.mkv", "S9E7"],
+		["908 - Doomquest.mkv", "S9E8"],
+		["A Shellabration of a Fan-Nomenon Sensation.mkv", "S0E13"],
+		["A Shellabration of the TV Sensation.mkv", "S0E12"],
+		["A Shellabration of the Turtles Creation.mkv", "S0E11"],
+		["A Shellabration with Points of Articulation.mkv", "S0E10"],
+		["How it All Began.mkv", "S0E9"],
+		["The Coming of the Guardian Beasts - The Metal Turtles Appears (Japanese).mkv", "S0E2"],
+		["The Great Crisis of the Super Turtles! The Saint Appears (Japanese).mkv", "S0E1"],
+		["The Turtles - A Ninjatastic Look Back.mkv", "S0E6"],
+		["Turtles Forever.mkv", "S0E3"],
+		["Under The Shell with The Shredder.mkv", "S0E4"],
+		["Under the Shell with Baxter Stockman.mkv", "S0E7"],
+		["Under the Shell with Krang and Slash.mkv", "S0E5"],
+		["Under the Shell with Yosagi Yojimbo.mkv", null]
+	],
+	"request": {
+		"name": "Teenage Mutant Ninja Turtles [1987 - 1996]",
+		"hash": null,
+		"imdbId": "tt0131613",
+		"files": [
+			{
+				"path": "101 - Turtle Tracks.mkv",
+				"folder": "Season #1"
+			},
+			{
+				"path": "102 - Enter - The Shredder.mkv",
+				"folder": "Season #1"
+			},
+			{
+				"path": "103 - A Thing about Rats.mkv",
+				"folder": "Season #1"
+			},
+			{
+				"path": "104 - Hot Rodding Teenagers from Dimension X.mkv",
+				"folder": "Season #1"
+			},
+			{
+				"path": "105 - Shredder & Splintered.mkv",
+				"folder": "Season #1"
+			},
+			{
+				"path": "1001 - The Return of Dregg.mkv",
+				"folder": "Season #10"
+			},
+			{
+				"path": "1002 - The Beginning of the End.mkv",
+				"folder": "Season #10"
+			},
+			{
+				"path": "1003 - The Power of Three.mkv",
+				"folder": "Season #10"
+			},
+			{
+				"path": "1004 - A Turtle in Time.mkv",
+				"folder": "Season #10"
+			},
+			{
+				"path": "1005 - Turtles to the Second Power.mkv",
+				"folder": "Season #10"
+			},
+			{
+				"path": "1006 - Mobster from Dimension X.mkv",
+				"folder": "Season #10"
+			},
+			{
+				"path": "1007 - The Day the Earth Disappeared.mkv",
+				"folder": "Season #10"
+			},
+			{
+				"path": "1008 - Divide and Conquer.mkv",
+				"folder": "Season #10"
+			},
+			{
+				"path": "201 - Return of the Shredder.mkv",
+				"folder": "Season #2"
+			},
+			{
+				"path": "202 - The Incredible Shrinking Turtles.mkv",
+				"folder": "Season #2"
+			},
+			{
+				"path": "203 - It Came from Beneath the Sewers.mkv",
+				"folder": "Season #2"
+			},
+			{
+				"path": "204 - The Mean Machines.mkv",
+				"folder": "Season #2"
+			},
+			{
+				"path": "205 - Curse of the Evil Eye.mkv",
+				"folder": "Season #2"
+			},
+			{
+				"path": "206 - The Case of the Killer Pizzas.mkv",
+				"folder": "Season #2"
+			},
+			{
+				"path": "207 - Enter - The Fly.mkv",
+				"folder": "Season #2"
+			},
+			{
+				"path": "208 - Invasion of the Punk Frogs.mkv",
+				"folder": "Season #2"
+			},
+			{
+				"path": "209 - Splinter No More.mkv",
+				"folder": "Season #2"
+			},
+			{
+				"path": "210 - New York's Shiniest.mkv",
+				"folder": "Season #2"
+			},
+			{
+				"path": "211 - Teenagers from Dimension X.mkv",
+				"folder": "Season #2"
+			},
+			{
+				"path": "212 - The Cat Woman of Channel Six.mkv",
+				"folder": "Season #2"
+			},
+			{
+				"path": "213 - Return of the Technodrome.mkv",
+				"folder": "Season #2"
+			},
+			{
+				"path": "301 - Beneath these Streets.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "302 - Turtles on Trial.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "303 - Attack of the 50-Foot Irma.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "304 - The Maltese Hamster.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "305 - Sky Turtles.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "306 - The Old Switcheroo.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "307 - Burne's Blues.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "308 - The Fifth Turtle.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "309 - Enter - The Rat King.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "310 - Turtles at the Earth's Core.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "311 - April Fool.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "312 - Attack of the Big MACC.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "313 - The Ninja Sword of Nowhere.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "314 - 20.000 Leaks Under the City.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "315 - Take Me to Your Leader.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "316 - Four Musketurtles.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "317 - Turtles, Turtles Everywhere.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "318 - Cowabunga Shredhead.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "319 - Invasion of the Turtle Snatchers.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "320 - Camera Bugged.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "321 - Green with Jealousy.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "322 - Return of the Fly.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "323 - Casey Jones - Outlaw Hero.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "324 - Mutagen Monster.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "325 - Corporate Raiders from Dimension X.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "326 - Pizza by the Shred.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "327 - Super Bebop & Mighty Rocksteady.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "328 - Beware the Lotus.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "329 - Blast from the Past.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "330 - Leatherhead - Terror of the Swamp.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "331 - Michaelangelo's Birthday.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "332 - Usagi Yojimbo.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "333 - Case of the Hot Kimono.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "334 - Usagi Come Home.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "335 - The Making of Metalhead.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "336 - Leatherhead Meets the Rat King.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "337 - The Turtle Terminator.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "338 - The Great Boldini.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "339 - The Missing Map.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "340 - The Gang's All Here.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "341 - The Grybyx.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "342 - Mister Ogg Goes to Town.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "343 - Shredderville.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "344 - Bye, Bye, Fly.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "345 - The Big Rip Off.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "346 - The Big Break in.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "347 - The Big Blow Out.mkv",
+				"folder": "Season #3"
+			},
+			{
+				"path": "401 - Son of Return of the Fly II.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "402 - Raphael Knocks 'em Dead.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "403 - Plan Six From Outer Space.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "404 - Turtles of the Jungle.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "405 - Michaelangelo Toys Around.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "406 - Peking Turtle.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "407 - Shredder's Mom.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "408 - Bebop and Rocksteady Conquer the Universe.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "409 - Raphael Meets His Match.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "410 - Four Turtles and a Baby.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "411 - Turtlemaniac.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "412 - Rondo in New York.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "413 - Planet of the Turtles.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "414 - Name That Toon.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "415 - Slash the Evil Turtle from Dimension X.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "416 - Leonardo Lightens Up.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "417 - Menace, Maestro Please.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "418 - Back to the Egg.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "419 - Were-Rats from Channel 6.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "420 - Funny, They Shrunk Michaelangelo.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "421 - The Big Zipp Attack.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "422 - Donatello Makes Time.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "423 - Farewell, Lotus Blossum.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "424 - Rebel Without a Fin.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "425 - Rhino-Man.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "426 - Michaelangelo Meets Bugman.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "427 - Poor Little Rich Turtle.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "428 - What's Michaelangelo Good For.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "429 - The Dimension X Story.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "430 - Donatello's Degree.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "431 - The Big Cufflink Caper.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "432 - Leonardo Versus Tempestra.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "433 - Splinter Vanishes.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "434 - Raphael Drives 'em Wild.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "435 - Superhero for a Day.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "436 - Beyond the Donatello Nebula.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "437 - Big Bug Blunder.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "438 - The Foot Soldiers are Revolting.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "439 - Unidentified Flying Leonardo.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "440 - The Turtles and the Hare.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "441 - Once Upon a Time Machine.mkv",
+				"folder": "Season #4"
+			},
+			{
+				"path": "501 - My Brother, the Bad Guy.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "502 - Michaelangelo Meets Mondo Gecko.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "503 - Enter - Mutagen Man.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "504 - Donatello's Badd Time.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "505 - Michaelangelo Meets Bugman Again.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "506 - Muckman Messes Up.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "507 - Napoleon Bonafrog - Colossus of the Swamps.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "508 - Raphael Versus the Volcano.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "509 - Landlord of the Flies.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "510 - Donatello's Duplicate.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "511 - The Ice Creature Cometh.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "512 - Leonardo Cuts Loose.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "513 & 514 - Planet of the Turtleloids.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "515 - Pirate Radio.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "516 - Raphael, Turtle of a Thousand Faces.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "517 - Leonardo, the Renaissance Turtle.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "518 - Zach and the Alien Invaders.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "519 - Welcome Back, Polarisoids.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "520 - Michaelangelo, the Sacred Turtle.mkv",
+				"folder": "Season #5"
+			},
+			{
+				"path": "601 - Rock Around the Block.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "602 - Krangenstein Lives!.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "603 - Super Irma.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "604 - Adventures in Turtle-Sitting.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "605 - Sword of Yurikawa.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "606 - Return of the Turtleoids.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "607 - Shreeka's Revenge.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "608 - Too Hot to Handle.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "609 - Nightmare in the Lair.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "610 - Phantom of the Sewers.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "611 - Donatello Trashes Slash.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "612 - Leonardo is Missing.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "613 - Snakes Alive!.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "614 - Polly Wanna Pizza.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "615 - Mr. Nice Guy.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "616 - Sleuth on the Loose.mkv",
+				"folder": "Season #6"
+			},
+			{
+				"path": "701 - Tower of Power.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "702 - Rust Never Sleeps.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "703 - A Real Snow Job.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "704 - Venice on a Half Shell.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "705 - Artless.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "706 - Night of the Dark Turtle.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "707 - Ring of Fire.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "708 - The Irish Jig Is Up.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "709 - Shredder's New Sword.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "710 - The Lost Queen of Atlantis.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "711 - Turtles on the Orient Express.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "712 - The Starchild.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "713 - April Gets in Dutch.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "714 - Northern Lights Out.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "715 - Elementary, My Dear Turtle.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "716 - The Legend of Koji.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "717 - Convicts from Dimension X.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "718 - White Belt, Black Heart.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "719 - Night of the Rogues.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "720 - Attack of the Neutrinos.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "721 - Escape from the Planet of the Turtleloids.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "722 - Revenge of the Fly.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "723 - Atlantis Awakes.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "724 - Dirk Savage - Mutant Hunter.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "725 - Invasion of the Krangezoids.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "726 - Combat Land.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "727 - Shredder Triumphant!.mkv",
+				"folder": "Season #7"
+			},
+			{
+				"path": "801 - Get Shredder!.mkv",
+				"folder": "Season #8"
+			},
+			{
+				"path": "802 - Wrath of the Rat King.mkv",
+				"folder": "Season #8"
+			},
+			{
+				"path": "803 - State of Shock.mkv",
+				"folder": "Season #8"
+			},
+			{
+				"path": "804 - Cry H.A.V.O.C.!.mkv",
+				"folder": "Season #8"
+			},
+			{
+				"path": "805 - H.A.V.O.C. in the Streets!.mkv",
+				"folder": "Season #8"
+			},
+			{
+				"path": "806 - Enter - Krakus.mkv",
+				"folder": "Season #8"
+			},
+			{
+				"path": "807 - Cyber-Turtles.mkv",
+				"folder": "Season #8"
+			},
+			{
+				"path": "808 - Turtle Trek.mkv",
+				"folder": "Season #8"
+			},
+			{
+				"path": "901 - The Unknown Ninja.mkv",
+				"folder": "Season #9"
+			},
+			{
+				"path": "902 - Dregg of the Earth.mkv",
+				"folder": "Season #9"
+			},
+			{
+				"path": "903 - The Wrath of Medusa.mkv",
+				"folder": "Season #9"
+			},
+			{
+				"path": "904 - The New Mutation.mkv",
+				"folder": "Season #9"
+			},
+			{
+				"path": "905 - The Showdown.mkv",
+				"folder": "Season #9"
+			},
+			{
+				"path": "906 - Split-Second.mkv",
+				"folder": "Season #9"
+			},
+			{
+				"path": "907 - Carter, the Enforcer.mkv",
+				"folder": "Season #9"
+			},
+			{
+				"path": "908 - Doomquest.mkv",
+				"folder": "Season #9"
+			},
+			{
+				"path": "A Shellabration of a Fan-Nomenon Sensation.mkv",
+				"folder": "Specials"
+			},
+			{
+				"path": "A Shellabration of the TV Sensation.mkv",
+				"folder": "Specials"
+			},
+			{
+				"path": "A Shellabration of the Turtles Creation.mkv",
+				"folder": "Specials"
+			},
+			{
+				"path": "A Shellabration with Points of Articulation.mkv",
+				"folder": "Specials"
+			},
+			{
+				"path": "How it All Began.mkv",
+				"folder": "Specials"
+			},
+			{
+				"path": "The Coming of the Guardian Beasts - The Metal Turtles Appears (Japanese).mkv",
+				"folder": "Specials"
+			},
+			{
+				"path": "The Great Crisis of the Super Turtles! The Saint Appears (Japanese).mkv",
+				"folder": "Specials"
+			},
+			{
+				"path": "The Turtles - A Ninjatastic Look Back.mkv",
+				"folder": "Specials"
+			},
+			{
+				"path": "Turtles Forever.mkv",
+				"folder": "Specials"
+			},
+			{
+				"path": "Under The Shell with The Shredder.mkv",
+				"folder": "Specials"
+			},
+			{
+				"path": "Under the Shell with Baxter Stockman.mkv",
+				"folder": "Specials"
+			},
+			{
+				"path": "Under the Shell with Krang and Slash.mkv",
+				"folder": "Specials"
+			},
+			{
+				"path": "Under the Shell with Yosagi Yojimbo.mkv",
+				"folder": "Specials"
+			}
+		],
+		"parts": true,
+		"shows": true
+	},
+	"source": "`Teenage Mutant Ninja Turtles [1987 - 1996]` of production's PlacementMiss record (2026-12-05; tt0131613): the release's name and its 205 videos and folders (`Season #3/330 - Leatherhead - Terror of the Swamp`) as DMM's AvailableFile list holds them for its hash (Real-Debrid's layout), `parts` and `shows`; the hash left out. TMDB's and TheTVDB's answers from their own APIs on 2026-12-05, cut to the fields placement reads. `placed` is each file's season and episode."
+}

@@ -216,9 +216,10 @@ export function releaseSeasons(name: string): number[] {
 	return seasons.sort((a, b) => a - b);
 }
 
-// `Season 6`, `Stagione 6`, `S2 (2009-11)`, `Saturday Night Live -  Season 05`; `Season 2006` names none.
+// `Season 6`, `Stagione 6`, `S2 (2009-11)`, `Saturday Night Live -  Season 05`, `Season #3`; `Season
+// 2006` names none.
 const FOLDER_SEASON =
-	/(?:^|[\s._-])(?:season|stagione|staffel|saison|temporada|s)[\s._-]*(\d{1,2})(?:$|[^\d\-–+&,e])/i;
+	/(?:^|[\s._-])(?:season|stagione|staffel|saison|temporada|s)[\s._-]*#?(\d{1,2})(?:$|[^\d\-–+&,e])/i;
 // A name of several seasons: `Season 1 2 3 4`, `S01-S07`, `Seasons 1-15`, `Complete Series`; not
 // one season complete: `Wagon Train - Season 3 complete - cOOt`
 const SEVERAL_SEASONS =

@@ -79,6 +79,7 @@ import runningBeforeTitle from '@/test/fixtures/placement/running-number-before-
 import runningBeforeNumbered from '@/test/fixtures/placement/running-number-numbered-title.json';
 import sBeforeNxm from '@/test/fixtures/placement/s-before-nxm.json';
 import saga from '@/test/fixtures/placement/saga-titles.json';
+import seasonHashFolders from '@/test/fixtures/placement/season-hash-folders.json';
 import seasonHyphen from '@/test/fixtures/placement/season-hyphen-episode.json';
 import seasonOvas from '@/test/fixtures/placement/season-ovas.json';
 import seasonSubtitles from '@/test/fixtures/placement/season-subtitles.json';
@@ -4313,5 +4314,19 @@ describe('an episode token written another way (2026-12-05)', () => {
 		};
 		const [[[, at]]] = await placedFiles({ request, answers: tokensOtherwise.answers });
 		expect(at).toBeNull();
+	});
+});
+
+describe('a season folder written `Season #3` (2026-12-05)', () => {
+	it("reads the folder's season before the file's code", async () => {
+		const [files] = await placedFiles(seasonHashFolders);
+		expect(files).toEqual(seasonHashFolders.placed);
+		const of = (part: string) => files.find(([path]) => path!.startsWith(part))![1];
+		// `Season #3/330 - Leatherhead - Terror of the Swamp` is TMDB's S3E30, `Season #10/1001 - The
+		// Return of Dregg` its S10E1; `419 - Were-Rats from Channel 6` its S4E20 by its title, not S2E1
+		expect(of('330 - Leatherhead')).toBe('S3E30');
+		expect(of('1001 - The Return of Dregg')).toBe('S10E1');
+		expect(of('419 - Were-Rats')).toBe('S4E20');
+		expect(of('101 - Turtle Tracks')).toBe('S1E1');
 	});
 });
