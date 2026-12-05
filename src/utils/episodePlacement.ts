@@ -89,6 +89,8 @@ export interface PlacementShow {
 	dubOrder?: (season: number, episode: number) => Promise<[number, number] | null>;
 	/** TMDB's episode for a pack's season and episode, by the episode group its seasons match. */
 	packOrder?: (season: number, episode: number) => Promise<[number, number] | null>;
+	/** TMDB's episode for a pack's season 1 number past TMDB's season 1, by the show's absolute group. */
+	continuous?: (episode: number) => Promise<[number, number] | null>;
 	/** TMDB's episode for a release's season and episode, by the run TMDB names after the release. */
 	namedRun?: (season: number, episode: number) => Promise<[number, number] | null>;
 	/** The season the release names by its name after the show's, or null. */
@@ -1339,9 +1341,15 @@ async function placeByRules(
 		const found = named !== null && (await placed([named, episode], 'tmdb'));
 		if (found) return found;
 	}
-	return counted && !numbers.fromStart
-		? absolute(show, season, episode, Boolean(mapped), placed)
-		: null;
+	const found =
+		counted && !numbers.fromStart
+			? await absolute(show, season, episode, Boolean(mapped), placed)
+			: null;
+	if (found || mapped || season !== 1 || !show.continuous) return found;
+	// a show's season 1 number past TMDB's season 1, which `absolute` counts through only for an anime,
+	// counted on through the show's absolute episode group
+	const at = episode > (counts.get(1) ?? Infinity) ? await show.continuous(episode) : null;
+	return at && placed(at, 'group');
 }
 
 /**

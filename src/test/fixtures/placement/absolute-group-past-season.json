@@ -1,0 +1,5102 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt11093718": null
+		},
+		"find": {
+			"tt11093718": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 95603,
+						"name": "Kuruluş Osman",
+						"first_air_date": "2019-11-20"
+					}
+				],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"95603": {
+				"id": 95603,
+				"name": "Kuruluş Osman",
+				"original_name": "Kuruluş Osman",
+				"first_air_date": "2019-11-20",
+				"original_language": "tr",
+				"origin_country": ["TR"],
+				"genres": [
+					{
+						"id": 10768
+					},
+					{
+						"id": 10759
+					},
+					{
+						"id": 18
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"name": "politics"
+						},
+						{
+							"name": "ottoman empire"
+						},
+						{
+							"name": "turkish"
+						},
+						{
+							"name": "ottoman"
+						},
+						{
+							"name": "islamic history"
+						},
+						{
+							"name": "osman ghazi"
+						},
+						{
+							"name": "islamic kingdoms"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt11093718",
+					"tvdb_id": 386436
+				},
+				"networks": [
+					{
+						"id": 36,
+						"name": "atv"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"title": "Kurulus Osman"
+						},
+						{
+							"title": "কুরুলুস উসমান"
+						},
+						{
+							"title": "Usman"
+						},
+						{
+							"title": "مؤسس عثمان"
+						},
+						{
+							"title": "المؤسس عثمان"
+						},
+						{
+							"title": "مسلسل المؤسس عثمان"
+						},
+						{
+							"title": "کورولش عثمان"
+						},
+						{
+							"title": "المؤسس عثمان"
+						},
+						{
+							"title": "Boqortooyadii Cusmaan"
+						},
+						{
+							"title": "Establishment: Ottoman Empire"
+						}
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Kuruluş: Osman"
+							}
+						},
+						{
+							"data": {
+								"name": "المؤسس عثمان"
+							}
+						},
+						{
+							"data": {
+								"name": "المؤسس عثمان"
+							}
+						},
+						{
+							"data": {
+								"name": "Основание: Осман"
+							}
+						},
+						{
+							"data": {
+								"name": "Kurulus Osman"
+							}
+						},
+						{
+							"data": {
+								"name": "დაარსება: ოსმანი"
+							}
+						},
+						{
+							"data": {
+								"name": "قیام عثمان"
+							}
+						},
+						{
+							"data": {
+								"name": "אוסמאן"
+							}
+						},
+						{
+							"data": {
+								"name": "Заснування: Осман"
+							}
+						},
+						{
+							"data": {
+								"name": "O Otomano"
+							}
+						},
+						{
+							"data": {
+								"name": "Imperio"
+							}
+						},
+						{
+							"data": {
+								"name": "쿠룰루스 오스만"
+							}
+						}
+					]
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 27,
+						"air_date": "2019-11-20",
+						"name": "Season 1"
+					},
+					{
+						"season_number": 2,
+						"episode_count": 37,
+						"air_date": "2020-09-30",
+						"name": "Season 2"
+					},
+					{
+						"season_number": 3,
+						"episode_count": 34,
+						"air_date": "2021-10-06",
+						"name": "Season 3"
+					},
+					{
+						"season_number": 4,
+						"episode_count": 32,
+						"air_date": "2022-10-05",
+						"name": "Season 4"
+					},
+					{
+						"season_number": 5,
+						"episode_count": 34,
+						"air_date": "2023-10-04",
+						"name": "Season 5"
+					},
+					{
+						"season_number": 6,
+						"episode_count": 30,
+						"air_date": "2024-10-02",
+						"name": "Season 6"
+					}
+				]
+			},
+			"131535": {
+				"id": 131535,
+				"name": "Kuruluş Osmancık",
+				"original_name": "Kuruluş Osmancık",
+				"first_air_date": "1988-01-10",
+				"original_language": "bn",
+				"origin_country": ["TR"],
+				"genres": [
+					{
+						"id": 10768
+					},
+					{
+						"id": 10759
+					}
+				],
+				"keywords": {
+					"results": []
+				},
+				"external_ids": {
+					"imdb_id": "tt0484387",
+					"tvdb_id": null
+				},
+				"networks": [
+					{
+						"id": 869,
+						"name": "TRT 1"
+					},
+					{
+						"id": 6854,
+						"name": "tabii"
+					}
+				],
+				"alternative_titles": {
+					"results": []
+				},
+				"translations": {
+					"translations": []
+				},
+				"seasons": [
+					{
+						"season_number": 1,
+						"episode_count": 12,
+						"air_date": "1988-01-10",
+						"name": "Season 1"
+					}
+				]
+			}
+		},
+		"episodeGroups": {
+			"95603": {
+				"results": [
+					{
+						"id": "68a1453ea462c38e1f744ceb",
+						"name": "ترقيم مستمر",
+						"type": 2
+					}
+				]
+			}
+		},
+		"season": {
+			"95603/1": {
+				"episodes": [
+					{
+						"id": 1989328,
+						"season_number": 1,
+						"episode_number": 1,
+						"name": "Establishment of Osman",
+						"air_date": "2019-11-20",
+						"runtime": 142
+					},
+					{
+						"id": 1998385,
+						"season_number": 1,
+						"episode_number": 2,
+						"name": "Time for Establishment",
+						"air_date": "2019-11-27",
+						"runtime": 123
+					},
+					{
+						"id": 2008206,
+						"season_number": 1,
+						"episode_number": 3,
+						"name": "The Fire of Establishment",
+						"air_date": "2019-12-04",
+						"runtime": 125
+					},
+					{
+						"id": 2013601,
+						"season_number": 1,
+						"episode_number": 4,
+						"name": "The Meaning of Homeland",
+						"air_date": "2019-12-11",
+						"runtime": 142
+					},
+					{
+						"id": 2013602,
+						"season_number": 1,
+						"episode_number": 5,
+						"name": "The Establishment Epic",
+						"air_date": "2019-12-18",
+						"runtime": 142
+					},
+					{
+						"id": 2013603,
+						"season_number": 1,
+						"episode_number": 6,
+						"name": "This is our Home",
+						"air_date": "2019-12-25",
+						"runtime": 144
+					},
+					{
+						"id": 2022186,
+						"season_number": 1,
+						"episode_number": 7,
+						"name": "Time for Establishment: Osman",
+						"air_date": "2020-01-08",
+						"runtime": 136
+					},
+					{
+						"id": 2022187,
+						"season_number": 1,
+						"episode_number": 8,
+						"name": "The Turks' Purpose",
+						"air_date": "2020-01-15",
+						"runtime": 142
+					},
+					{
+						"id": 2022188,
+						"season_number": 1,
+						"episode_number": 9,
+						"name": "Justice",
+						"air_date": "2020-02-05",
+						"runtime": 138
+					},
+					{
+						"id": 2022189,
+						"season_number": 1,
+						"episode_number": 10,
+						"name": "For the Love of Martyrs",
+						"air_date": "2020-02-12",
+						"runtime": 133
+					},
+					{
+						"id": 2022192,
+						"season_number": 1,
+						"episode_number": 11,
+						"name": "The Meaning of 'Turk'",
+						"air_date": "2020-02-19",
+						"runtime": 135
+					},
+					{
+						"id": 2174567,
+						"season_number": 1,
+						"episode_number": 12,
+						"name": "Mr. Osman",
+						"air_date": "2020-02-26",
+						"runtime": 137
+					},
+					{
+						"id": 2186011,
+						"season_number": 1,
+						"episode_number": 13,
+						"name": "Homeland",
+						"air_date": "2020-03-04",
+						"runtime": 133
+					},
+					{
+						"id": 2196640,
+						"season_number": 1,
+						"episode_number": 14,
+						"name": "Being a Turk",
+						"air_date": "2020-03-11",
+						"runtime": 140
+					},
+					{
+						"id": 2196641,
+						"season_number": 1,
+						"episode_number": 15,
+						"name": "Martyrs Don't Die",
+						"air_date": "2020-03-18",
+						"runtime": 135
+					},
+					{
+						"id": 2201730,
+						"season_number": 1,
+						"episode_number": 16,
+						"name": "Turks Don't Surrender",
+						"air_date": "2020-03-25",
+						"runtime": 125
+					},
+					{
+						"id": 2216814,
+						"season_number": 1,
+						"episode_number": 17,
+						"name": "A New Order",
+						"air_date": "2020-04-01",
+						"runtime": 116
+					},
+					{
+						"id": 2237821,
+						"season_number": 1,
+						"episode_number": 18,
+						"name": "We Will Be One",
+						"air_date": "2020-04-22",
+						"runtime": 132
+					},
+					{
+						"id": 2237818,
+						"season_number": 1,
+						"episode_number": 19,
+						"name": "We Will Succeed",
+						"air_date": "2020-04-29",
+						"runtime": 124
+					},
+					{
+						"id": 2237819,
+						"season_number": 1,
+						"episode_number": 20,
+						"name": "We Will Write Epics",
+						"air_date": "2020-05-06",
+						"runtime": 126
+					},
+					{
+						"id": 2237815,
+						"season_number": 1,
+						"episode_number": 21,
+						"name": "The Soul of Establishment",
+						"air_date": "2020-05-13",
+						"runtime": 134
+					},
+					{
+						"id": 2279078,
+						"season_number": 1,
+						"episode_number": 22,
+						"name": "A Blessed Dream",
+						"air_date": "2020-05-20",
+						"runtime": 133
+					},
+					{
+						"id": 2287607,
+						"season_number": 1,
+						"episode_number": 23,
+						"name": "A Blessed Path",
+						"air_date": "2020-05-27",
+						"runtime": 137
+					},
+					{
+						"id": 2287595,
+						"season_number": 1,
+						"episode_number": 24,
+						"name": "The Nation of Victory",
+						"air_date": "2020-06-03",
+						"runtime": 136
+					},
+					{
+						"id": 2287594,
+						"season_number": 1,
+						"episode_number": 25,
+						"name": "Our Homeland",
+						"air_date": "2020-06-10",
+						"runtime": 123
+					},
+					{
+						"id": 2317644,
+						"season_number": 1,
+						"episode_number": 26,
+						"name": "Our Love for our Homeland",
+						"air_date": "2020-06-17",
+						"runtime": 129
+					},
+					{
+						"id": 2320871,
+						"season_number": 1,
+						"episode_number": 27,
+						"name": "The Day of Victory - Season Finale",
+						"air_date": "2020-06-24",
+						"runtime": 133
+					}
+				]
+			},
+			"95603/2": {
+				"episodes": [
+					{
+						"id": 2425959,
+						"season_number": 2,
+						"episode_number": 1,
+						"name": "Episode 28",
+						"air_date": "2020-09-30",
+						"runtime": 140
+					},
+					{
+						"id": 2463367,
+						"season_number": 2,
+						"episode_number": 2,
+						"name": "Episode 29",
+						"air_date": "2020-10-14",
+						"runtime": 143
+					},
+					{
+						"id": 2463368,
+						"season_number": 2,
+						"episode_number": 3,
+						"name": "Episode 30",
+						"air_date": "2020-10-21",
+						"runtime": 140
+					},
+					{
+						"id": 2463370,
+						"season_number": 2,
+						"episode_number": 4,
+						"name": "Episode 31",
+						"air_date": "2020-10-28",
+						"runtime": 129
+					},
+					{
+						"id": 2472290,
+						"season_number": 2,
+						"episode_number": 5,
+						"name": "Episode 32",
+						"air_date": "2020-11-04",
+						"runtime": 129
+					},
+					{
+						"id": 2472291,
+						"season_number": 2,
+						"episode_number": 6,
+						"name": "Episode 33",
+						"air_date": "2020-11-11",
+						"runtime": 130
+					},
+					{
+						"id": 2472292,
+						"season_number": 2,
+						"episode_number": 7,
+						"name": "Episode 34",
+						"air_date": "2020-11-18",
+						"runtime": 129
+					},
+					{
+						"id": 2493401,
+						"season_number": 2,
+						"episode_number": 8,
+						"name": "Episode 35",
+						"air_date": "2020-11-25",
+						"runtime": 131
+					},
+					{
+						"id": 2493420,
+						"season_number": 2,
+						"episode_number": 9,
+						"name": "Episode 36",
+						"air_date": "2020-12-02",
+						"runtime": 133
+					},
+					{
+						"id": 2493423,
+						"season_number": 2,
+						"episode_number": 10,
+						"name": "Episode 37",
+						"air_date": "2020-12-09",
+						"runtime": 132
+					},
+					{
+						"id": 2540063,
+						"season_number": 2,
+						"episode_number": 11,
+						"name": "Episode 38",
+						"air_date": "2020-12-16",
+						"runtime": 132
+					},
+					{
+						"id": 2582332,
+						"season_number": 2,
+						"episode_number": 12,
+						"name": "Episode 39",
+						"air_date": "2020-12-23",
+						"runtime": 159
+					},
+					{
+						"id": 2598379,
+						"season_number": 2,
+						"episode_number": 13,
+						"name": "Episode 40",
+						"air_date": "2020-12-30",
+						"runtime": 144
+					},
+					{
+						"id": 2602723,
+						"season_number": 2,
+						"episode_number": 14,
+						"name": "Episode 41",
+						"air_date": "2021-01-06",
+						"runtime": 151
+					},
+					{
+						"id": 2634476,
+						"season_number": 2,
+						"episode_number": 15,
+						"name": "Episode 42",
+						"air_date": "2021-01-20",
+						"runtime": 147
+					},
+					{
+						"id": 2665062,
+						"season_number": 2,
+						"episode_number": 16,
+						"name": "Episode 43",
+						"air_date": "2021-01-27",
+						"runtime": 144
+					},
+					{
+						"id": 2685352,
+						"season_number": 2,
+						"episode_number": 17,
+						"name": "Episode 44",
+						"air_date": "2021-02-03",
+						"runtime": 134
+					},
+					{
+						"id": 2704243,
+						"season_number": 2,
+						"episode_number": 18,
+						"name": "Episode 45",
+						"air_date": "2021-02-10",
+						"runtime": 132
+					},
+					{
+						"id": 2737245,
+						"season_number": 2,
+						"episode_number": 19,
+						"name": "Episode 46",
+						"air_date": "2021-02-17",
+						"runtime": 137
+					},
+					{
+						"id": 2754269,
+						"season_number": 2,
+						"episode_number": 20,
+						"name": "Episode 47",
+						"air_date": "2021-02-24",
+						"runtime": 133
+					},
+					{
+						"id": 2768121,
+						"season_number": 2,
+						"episode_number": 21,
+						"name": "Episode 48",
+						"air_date": "2021-03-03",
+						"runtime": 151
+					},
+					{
+						"id": 2785117,
+						"season_number": 2,
+						"episode_number": 22,
+						"name": "Episode 49",
+						"air_date": "2021-03-10",
+						"runtime": 130
+					},
+					{
+						"id": 2802535,
+						"season_number": 2,
+						"episode_number": 23,
+						"name": "Episode 50",
+						"air_date": "2021-03-17",
+						"runtime": 132
+					},
+					{
+						"id": 2819538,
+						"season_number": 2,
+						"episode_number": 24,
+						"name": "Episode 51",
+						"air_date": "2021-03-24",
+						"runtime": 132
+					},
+					{
+						"id": 2824694,
+						"season_number": 2,
+						"episode_number": 25,
+						"name": "Episode 52",
+						"air_date": "2021-03-31",
+						"runtime": 142
+					},
+					{
+						"id": 2843647,
+						"season_number": 2,
+						"episode_number": 26,
+						"name": "Episode 53",
+						"air_date": "2021-04-07",
+						"runtime": 136
+					},
+					{
+						"id": 2876054,
+						"season_number": 2,
+						"episode_number": 27,
+						"name": "Episode 54",
+						"air_date": "2021-04-14",
+						"runtime": 136
+					},
+					{
+						"id": 2895882,
+						"season_number": 2,
+						"episode_number": 28,
+						"name": "Episode 55",
+						"air_date": "2021-04-21",
+						"runtime": 131
+					},
+					{
+						"id": 2895883,
+						"season_number": 2,
+						"episode_number": 29,
+						"name": "Episode 56",
+						"air_date": "2021-04-28",
+						"runtime": 139
+					},
+					{
+						"id": 2895884,
+						"season_number": 2,
+						"episode_number": 30,
+						"name": "Episode 57",
+						"air_date": "2021-05-05",
+						"runtime": 132
+					},
+					{
+						"id": 2895885,
+						"season_number": 2,
+						"episode_number": 31,
+						"name": "Episode 58",
+						"air_date": "2021-05-12",
+						"runtime": 135
+					},
+					{
+						"id": 2953840,
+						"season_number": 2,
+						"episode_number": 32,
+						"name": "Episode 59",
+						"air_date": "2021-05-19",
+						"runtime": 137
+					},
+					{
+						"id": 2953841,
+						"season_number": 2,
+						"episode_number": 33,
+						"name": "Episode 60",
+						"air_date": "2021-05-26",
+						"runtime": 143
+					},
+					{
+						"id": 2953842,
+						"season_number": 2,
+						"episode_number": 34,
+						"name": "Episode 61",
+						"air_date": "2021-06-02",
+						"runtime": 130
+					},
+					{
+						"id": 2953843,
+						"season_number": 2,
+						"episode_number": 35,
+						"name": "Episode 62",
+						"air_date": "2021-06-09",
+						"runtime": 130
+					},
+					{
+						"id": 3027278,
+						"season_number": 2,
+						"episode_number": 36,
+						"name": "Episode 63",
+						"air_date": "2021-06-16",
+						"runtime": 131
+					},
+					{
+						"id": 3027279,
+						"season_number": 2,
+						"episode_number": 37,
+						"name": "Episode 64 - Season Finale",
+						"air_date": "2021-06-23",
+						"runtime": 141
+					}
+				]
+			},
+			"95603/3": {
+				"episodes": [
+					{
+						"id": 3257986,
+						"season_number": 3,
+						"episode_number": 1,
+						"name": "Episode 65",
+						"air_date": "2021-10-06",
+						"runtime": 141
+					},
+					{
+						"id": 3271434,
+						"season_number": 3,
+						"episode_number": 2,
+						"name": "Episode 66",
+						"air_date": "2021-10-13",
+						"runtime": 135
+					},
+					{
+						"id": 3281510,
+						"season_number": 3,
+						"episode_number": 3,
+						"name": "Episode 67",
+						"air_date": "2021-10-20",
+						"runtime": 135
+					},
+					{
+						"id": 3307785,
+						"season_number": 3,
+						"episode_number": 4,
+						"name": "Episode 68",
+						"air_date": "2021-10-27",
+						"runtime": 135
+					},
+					{
+						"id": 3319050,
+						"season_number": 3,
+						"episode_number": 5,
+						"name": "Episode 69",
+						"air_date": "2021-11-03",
+						"runtime": 140
+					},
+					{
+						"id": 3319051,
+						"season_number": 3,
+						"episode_number": 6,
+						"name": "Episode 70",
+						"air_date": "2021-11-10",
+						"runtime": 143
+					},
+					{
+						"id": 3335390,
+						"season_number": 3,
+						"episode_number": 7,
+						"name": "Episode 71",
+						"air_date": "2021-11-17",
+						"runtime": 138
+					},
+					{
+						"id": 3344244,
+						"season_number": 3,
+						"episode_number": 8,
+						"name": "Episode 72",
+						"air_date": "2021-11-24",
+						"runtime": 134
+					},
+					{
+						"id": 3355913,
+						"season_number": 3,
+						"episode_number": 9,
+						"name": "Episode 73",
+						"air_date": "2021-12-01",
+						"runtime": 134
+					},
+					{
+						"id": 3355920,
+						"season_number": 3,
+						"episode_number": 10,
+						"name": "Episode 74",
+						"air_date": "2021-12-08",
+						"runtime": 135
+					},
+					{
+						"id": 3397920,
+						"season_number": 3,
+						"episode_number": 11,
+						"name": "Episode 75",
+						"air_date": "2021-12-15",
+						"runtime": 135
+					},
+					{
+						"id": 3397921,
+						"season_number": 3,
+						"episode_number": 12,
+						"name": "Episode 76",
+						"air_date": "2021-12-22",
+						"runtime": 136
+					},
+					{
+						"id": 3397922,
+						"season_number": 3,
+						"episode_number": 13,
+						"name": "Episode 77",
+						"air_date": "2021-12-29",
+						"runtime": 134
+					},
+					{
+						"id": 3397923,
+						"season_number": 3,
+						"episode_number": 14,
+						"name": "Episode 78",
+						"air_date": "2022-01-19",
+						"runtime": 138
+					},
+					{
+						"id": 3397924,
+						"season_number": 3,
+						"episode_number": 15,
+						"name": "Episode 79",
+						"air_date": "2022-01-26",
+						"runtime": 135
+					},
+					{
+						"id": 3397925,
+						"season_number": 3,
+						"episode_number": 16,
+						"name": "Episode 80",
+						"air_date": "2022-02-02",
+						"runtime": 136
+					},
+					{
+						"id": 3397927,
+						"season_number": 3,
+						"episode_number": 17,
+						"name": "Episode 81",
+						"air_date": "2022-02-09",
+						"runtime": 141
+					},
+					{
+						"id": 3397928,
+						"season_number": 3,
+						"episode_number": 18,
+						"name": "Episode 82",
+						"air_date": "2022-02-16",
+						"runtime": 138
+					},
+					{
+						"id": 3397930,
+						"season_number": 3,
+						"episode_number": 19,
+						"name": "Episode 83",
+						"air_date": "2022-02-23",
+						"runtime": 139
+					},
+					{
+						"id": 3397931,
+						"season_number": 3,
+						"episode_number": 20,
+						"name": "Episode 84",
+						"air_date": "2022-03-02",
+						"runtime": 135
+					},
+					{
+						"id": 3578455,
+						"season_number": 3,
+						"episode_number": 21,
+						"name": "Episode 85",
+						"air_date": "2022-03-09",
+						"runtime": 145
+					},
+					{
+						"id": 3578456,
+						"season_number": 3,
+						"episode_number": 22,
+						"name": "Episode 86",
+						"air_date": "2022-03-16",
+						"runtime": 135
+					},
+					{
+						"id": 3578457,
+						"season_number": 3,
+						"episode_number": 23,
+						"name": "Episode 87",
+						"air_date": "2022-03-23",
+						"runtime": 133
+					},
+					{
+						"id": 3578458,
+						"season_number": 3,
+						"episode_number": 24,
+						"name": "Episode 88",
+						"air_date": "2022-03-30",
+						"runtime": 136
+					},
+					{
+						"id": 3578459,
+						"season_number": 3,
+						"episode_number": 25,
+						"name": "Episode 89",
+						"air_date": "2022-04-06",
+						"runtime": 136
+					},
+					{
+						"id": 3630123,
+						"season_number": 3,
+						"episode_number": 26,
+						"name": "Episode 90",
+						"air_date": "2022-04-13",
+						"runtime": 138
+					},
+					{
+						"id": 3651612,
+						"season_number": 3,
+						"episode_number": 27,
+						"name": "Episode 91",
+						"air_date": "2022-04-20",
+						"runtime": 135
+					},
+					{
+						"id": 3695640,
+						"season_number": 3,
+						"episode_number": 28,
+						"name": "Episode 92",
+						"air_date": "2022-04-27",
+						"runtime": 135
+					},
+					{
+						"id": 3695641,
+						"season_number": 3,
+						"episode_number": 29,
+						"name": "Episode 93",
+						"air_date": "2022-05-11",
+						"runtime": 137
+					},
+					{
+						"id": 3695643,
+						"season_number": 3,
+						"episode_number": 30,
+						"name": "Episode 94",
+						"air_date": "2022-05-18",
+						"runtime": 138
+					},
+					{
+						"id": 3695645,
+						"season_number": 3,
+						"episode_number": 31,
+						"name": "Episode 95",
+						"air_date": "2022-05-25",
+						"runtime": 140
+					},
+					{
+						"id": 3695646,
+						"season_number": 3,
+						"episode_number": 32,
+						"name": "Episode 96",
+						"air_date": "2022-06-01",
+						"runtime": 136
+					},
+					{
+						"id": 3695648,
+						"season_number": 3,
+						"episode_number": 33,
+						"name": "Episode 97",
+						"air_date": "2022-06-08",
+						"runtime": 136
+					},
+					{
+						"id": 3695649,
+						"season_number": 3,
+						"episode_number": 34,
+						"name": "Episode 98 - Season Finale",
+						"air_date": "2022-06-15",
+						"runtime": 141
+					}
+				]
+			},
+			"95603/4": {
+				"episodes": [
+					{
+						"id": 3989344,
+						"season_number": 4,
+						"episode_number": 1,
+						"name": "Episode 99",
+						"air_date": "2022-10-05",
+						"runtime": 135
+					},
+					{
+						"id": 3989345,
+						"season_number": 4,
+						"episode_number": 2,
+						"name": "Episode 100",
+						"air_date": "2022-10-12",
+						"runtime": 132
+					},
+					{
+						"id": 4017383,
+						"season_number": 4,
+						"episode_number": 3,
+						"name": "Episode 101",
+						"air_date": "2022-10-20",
+						"runtime": 134
+					},
+					{
+						"id": 4041162,
+						"season_number": 4,
+						"episode_number": 4,
+						"name": "Episode 102",
+						"air_date": "2022-10-26",
+						"runtime": 136
+					},
+					{
+						"id": 4041163,
+						"season_number": 4,
+						"episode_number": 5,
+						"name": "Episode 103",
+						"air_date": "2022-11-09",
+						"runtime": 138
+					},
+					{
+						"id": 4041164,
+						"season_number": 4,
+						"episode_number": 6,
+						"name": "Episode 104",
+						"air_date": "2022-11-16",
+						"runtime": 132
+					},
+					{
+						"id": 4041165,
+						"season_number": 4,
+						"episode_number": 7,
+						"name": "Episode 105",
+						"air_date": "2022-11-23",
+						"runtime": 140
+					},
+					{
+						"id": 4041166,
+						"season_number": 4,
+						"episode_number": 8,
+						"name": "Episode 106",
+						"air_date": "2022-11-30",
+						"runtime": 138
+					},
+					{
+						"id": 4041167,
+						"season_number": 4,
+						"episode_number": 9,
+						"name": "Episode 107",
+						"air_date": "2022-12-07",
+						"runtime": 137
+					},
+					{
+						"id": 4041168,
+						"season_number": 4,
+						"episode_number": 10,
+						"name": "Episode 108",
+						"air_date": "2022-12-14",
+						"runtime": 141
+					},
+					{
+						"id": 4127087,
+						"season_number": 4,
+						"episode_number": 11,
+						"name": "Episode 109",
+						"air_date": "2022-12-21",
+						"runtime": 133
+					},
+					{
+						"id": 4127088,
+						"season_number": 4,
+						"episode_number": 12,
+						"name": "Episode 110",
+						"air_date": "2022-12-28",
+						"runtime": 134
+					},
+					{
+						"id": 4141651,
+						"season_number": 4,
+						"episode_number": 13,
+						"name": "Episode 111",
+						"air_date": "2023-01-04",
+						"runtime": 132
+					},
+					{
+						"id": 4145482,
+						"season_number": 4,
+						"episode_number": 14,
+						"name": "Episode 112",
+						"air_date": "2023-01-11",
+						"runtime": 144
+					},
+					{
+						"id": 4188159,
+						"season_number": 4,
+						"episode_number": 15,
+						"name": "Episode 113",
+						"air_date": "2023-01-18",
+						"runtime": 143
+					},
+					{
+						"id": 4188162,
+						"season_number": 4,
+						"episode_number": 16,
+						"name": "Episode 114",
+						"air_date": "2023-02-01",
+						"runtime": 138
+					},
+					{
+						"id": 4188164,
+						"season_number": 4,
+						"episode_number": 17,
+						"name": "Episode 115",
+						"air_date": "2023-02-08",
+						"runtime": 141
+					},
+					{
+						"id": 4188177,
+						"season_number": 4,
+						"episode_number": 18,
+						"name": "Episode 116",
+						"air_date": "2023-03-01",
+						"runtime": 141
+					},
+					{
+						"id": 4188181,
+						"season_number": 4,
+						"episode_number": 19,
+						"name": "Episode 117",
+						"air_date": "2023-03-08",
+						"runtime": 132
+					},
+					{
+						"id": 4188182,
+						"season_number": 4,
+						"episode_number": 20,
+						"name": "Episode 118",
+						"air_date": "2023-03-15",
+						"runtime": 133
+					},
+					{
+						"id": 4233427,
+						"season_number": 4,
+						"episode_number": 21,
+						"name": "Episode 119",
+						"air_date": "2023-03-22",
+						"runtime": 138
+					},
+					{
+						"id": 4314673,
+						"season_number": 4,
+						"episode_number": 22,
+						"name": "Episode 120",
+						"air_date": "2023-04-05",
+						"runtime": 136
+					},
+					{
+						"id": 4314674,
+						"season_number": 4,
+						"episode_number": 23,
+						"name": "Episode 121",
+						"air_date": "2023-04-12",
+						"runtime": 135
+					},
+					{
+						"id": 4314675,
+						"season_number": 4,
+						"episode_number": 24,
+						"name": "Episode 122",
+						"air_date": "2023-04-19",
+						"runtime": 138
+					},
+					{
+						"id": 4314676,
+						"season_number": 4,
+						"episode_number": 25,
+						"name": "Episode 123",
+						"air_date": "2023-04-26",
+						"runtime": 134
+					},
+					{
+						"id": 4396024,
+						"season_number": 4,
+						"episode_number": 26,
+						"name": "Episode 124",
+						"air_date": "2023-05-03",
+						"runtime": 134
+					},
+					{
+						"id": 4396025,
+						"season_number": 4,
+						"episode_number": 27,
+						"name": "Episode 125",
+						"air_date": "2023-05-10",
+						"runtime": 147
+					},
+					{
+						"id": 4396026,
+						"season_number": 4,
+						"episode_number": 28,
+						"name": "Episode 126",
+						"air_date": "2023-05-17",
+						"runtime": 133
+					},
+					{
+						"id": 4396027,
+						"season_number": 4,
+						"episode_number": 29,
+						"name": "Episode 127",
+						"air_date": "2023-05-24",
+						"runtime": 142
+					},
+					{
+						"id": 4396029,
+						"season_number": 4,
+						"episode_number": 30,
+						"name": "Episode 128",
+						"air_date": "2023-05-31",
+						"runtime": 135
+					},
+					{
+						"id": 4486821,
+						"season_number": 4,
+						"episode_number": 31,
+						"name": "Episode 129",
+						"air_date": "2023-06-07",
+						"runtime": 139
+					},
+					{
+						"id": 4515950,
+						"season_number": 4,
+						"episode_number": 32,
+						"name": "Episode 130 - Season Finale",
+						"air_date": "2023-06-14",
+						"runtime": 142
+					}
+				]
+			},
+			"95603/5": {
+				"episodes": [
+					{
+						"id": 4525770,
+						"season_number": 5,
+						"episode_number": 1,
+						"name": "Episode 131",
+						"air_date": "2023-10-04",
+						"runtime": 147
+					},
+					{
+						"id": 4791296,
+						"season_number": 5,
+						"episode_number": 2,
+						"name": "Episode 132",
+						"air_date": "2023-10-11",
+						"runtime": 134
+					},
+					{
+						"id": 4791300,
+						"season_number": 5,
+						"episode_number": 3,
+						"name": "Episode 133",
+						"air_date": "2023-10-25",
+						"runtime": 136
+					},
+					{
+						"id": 4791305,
+						"season_number": 5,
+						"episode_number": 4,
+						"name": "Episode 134",
+						"air_date": "2023-11-01",
+						"runtime": 140
+					},
+					{
+						"id": 4791308,
+						"season_number": 5,
+						"episode_number": 5,
+						"name": "Episode 135",
+						"air_date": "2023-11-08",
+						"runtime": 139
+					},
+					{
+						"id": 4791313,
+						"season_number": 5,
+						"episode_number": 6,
+						"name": "Episode 136",
+						"air_date": "2023-11-15",
+						"runtime": 139
+					},
+					{
+						"id": 4941652,
+						"season_number": 5,
+						"episode_number": 7,
+						"name": "Episode 137",
+						"air_date": "2023-11-22",
+						"runtime": 138
+					},
+					{
+						"id": 4957661,
+						"season_number": 5,
+						"episode_number": 8,
+						"name": "Episode 138",
+						"air_date": "2023-11-29",
+						"runtime": 134
+					},
+					{
+						"id": 4957662,
+						"season_number": 5,
+						"episode_number": 9,
+						"name": "Episode 139",
+						"air_date": "2023-12-06",
+						"runtime": 138
+					},
+					{
+						"id": 5011184,
+						"season_number": 5,
+						"episode_number": 10,
+						"name": "Episode 140",
+						"air_date": "2023-12-13",
+						"runtime": 136
+					},
+					{
+						"id": 5011185,
+						"season_number": 5,
+						"episode_number": 11,
+						"name": "Episode 141",
+						"air_date": "2023-12-20",
+						"runtime": 135
+					},
+					{
+						"id": 5011186,
+						"season_number": 5,
+						"episode_number": 12,
+						"name": "Episode 142",
+						"air_date": "2023-12-27",
+						"runtime": 134
+					},
+					{
+						"id": 5011188,
+						"season_number": 5,
+						"episode_number": 13,
+						"name": "Episode 143",
+						"air_date": "2024-01-10",
+						"runtime": 142
+					},
+					{
+						"id": 5075259,
+						"season_number": 5,
+						"episode_number": 14,
+						"name": "Episode 144",
+						"air_date": "2024-01-17",
+						"runtime": 137
+					},
+					{
+						"id": 5075261,
+						"season_number": 5,
+						"episode_number": 15,
+						"name": "Episode 145",
+						"air_date": "2024-01-24",
+						"runtime": 144
+					},
+					{
+						"id": 5075265,
+						"season_number": 5,
+						"episode_number": 16,
+						"name": "Episode 146",
+						"air_date": "2024-01-31",
+						"runtime": 135
+					},
+					{
+						"id": 5115156,
+						"season_number": 5,
+						"episode_number": 17,
+						"name": "Episode 147",
+						"air_date": "2024-02-07",
+						"runtime": 138
+					},
+					{
+						"id": 5115158,
+						"season_number": 5,
+						"episode_number": 18,
+						"name": "Episode 148",
+						"air_date": "2024-02-14",
+						"runtime": 132
+					},
+					{
+						"id": 5115159,
+						"season_number": 5,
+						"episode_number": 19,
+						"name": "Episode 149",
+						"air_date": "2024-02-21",
+						"runtime": 143
+					},
+					{
+						"id": 5165593,
+						"season_number": 5,
+						"episode_number": 20,
+						"name": "Episode 150",
+						"air_date": "2024-02-28",
+						"runtime": 133
+					},
+					{
+						"id": 5165594,
+						"season_number": 5,
+						"episode_number": 21,
+						"name": "Episode 151",
+						"air_date": "2024-03-06",
+						"runtime": 134
+					},
+					{
+						"id": 5165595,
+						"season_number": 5,
+						"episode_number": 22,
+						"name": "Episode 152",
+						"air_date": "2024-03-13",
+						"runtime": 132
+					},
+					{
+						"id": 5216207,
+						"season_number": 5,
+						"episode_number": 23,
+						"name": "Episode 153",
+						"air_date": "2024-03-20",
+						"runtime": 135
+					},
+					{
+						"id": 5216210,
+						"season_number": 5,
+						"episode_number": 24,
+						"name": "Episode 154",
+						"air_date": "2024-03-27",
+						"runtime": 137
+					},
+					{
+						"id": 5258325,
+						"season_number": 5,
+						"episode_number": 25,
+						"name": "Episode 155",
+						"air_date": "2024-04-03",
+						"runtime": 139
+					},
+					{
+						"id": 5270714,
+						"season_number": 5,
+						"episode_number": 26,
+						"name": "Episode 156",
+						"air_date": "2024-04-17",
+						"runtime": 145
+					},
+					{
+						"id": 5302051,
+						"season_number": 5,
+						"episode_number": 27,
+						"name": "Episode 157",
+						"air_date": "2024-04-24",
+						"runtime": 136
+					},
+					{
+						"id": 5304454,
+						"season_number": 5,
+						"episode_number": 28,
+						"name": "Episode 158",
+						"air_date": "2024-05-01",
+						"runtime": 140
+					},
+					{
+						"id": 5304455,
+						"season_number": 5,
+						"episode_number": 29,
+						"name": "Episode 159",
+						"air_date": "2024-05-08",
+						"runtime": 139
+					},
+					{
+						"id": 5350254,
+						"season_number": 5,
+						"episode_number": 30,
+						"name": "Episode 160",
+						"air_date": "2024-05-15",
+						"runtime": 134
+					},
+					{
+						"id": 5356166,
+						"season_number": 5,
+						"episode_number": 31,
+						"name": "Episode 161",
+						"air_date": "2024-05-22",
+						"runtime": 136
+					},
+					{
+						"id": 5356169,
+						"season_number": 5,
+						"episode_number": 32,
+						"name": "Episode 162",
+						"air_date": "2024-05-29",
+						"runtime": 136
+					},
+					{
+						"id": 5386956,
+						"season_number": 5,
+						"episode_number": 33,
+						"name": "Episode 163",
+						"air_date": "2024-06-05",
+						"runtime": 134
+					},
+					{
+						"id": 5409353,
+						"season_number": 5,
+						"episode_number": 34,
+						"name": "Episode 164 | Season Finale",
+						"air_date": "2024-06-12",
+						"runtime": 134
+					}
+				]
+			},
+			"95603/6": {
+				"episodes": [
+					{
+						"id": 5593169,
+						"season_number": 6,
+						"episode_number": 1,
+						"name": "Episode 165",
+						"air_date": "2024-10-02",
+						"runtime": 143
+					},
+					{
+						"id": 5645670,
+						"season_number": 6,
+						"episode_number": 2,
+						"name": "Episode 166",
+						"air_date": "2024-10-09",
+						"runtime": 141
+					},
+					{
+						"id": 5678274,
+						"season_number": 6,
+						"episode_number": 3,
+						"name": "Episode 167",
+						"air_date": "2024-10-16",
+						"runtime": 134
+					},
+					{
+						"id": 5678275,
+						"season_number": 6,
+						"episode_number": 4,
+						"name": "Episode 168",
+						"air_date": "2024-10-30",
+						"runtime": 133
+					},
+					{
+						"id": 5678276,
+						"season_number": 6,
+						"episode_number": 5,
+						"name": "Episode 169",
+						"air_date": "2024-11-06",
+						"runtime": 135
+					},
+					{
+						"id": 5721511,
+						"season_number": 6,
+						"episode_number": 6,
+						"name": "Episode 170",
+						"air_date": "2024-11-13",
+						"runtime": 133
+					},
+					{
+						"id": 5755781,
+						"season_number": 6,
+						"episode_number": 7,
+						"name": "Episode 171",
+						"air_date": "2024-11-20",
+						"runtime": 144
+					},
+					{
+						"id": 5781907,
+						"season_number": 6,
+						"episode_number": 8,
+						"name": "Episode 172",
+						"air_date": "2024-11-27",
+						"runtime": 144
+					},
+					{
+						"id": 5795900,
+						"season_number": 6,
+						"episode_number": 9,
+						"name": "Episode 173",
+						"air_date": "2024-12-04",
+						"runtime": 141
+					},
+					{
+						"id": 5813459,
+						"season_number": 6,
+						"episode_number": 10,
+						"name": "Episode 174",
+						"air_date": "2024-12-11",
+						"runtime": 132
+					},
+					{
+						"id": 5827411,
+						"season_number": 6,
+						"episode_number": 11,
+						"name": "Episode 175",
+						"air_date": "2024-12-18",
+						"runtime": 133
+					},
+					{
+						"id": 5844758,
+						"season_number": 6,
+						"episode_number": 12,
+						"name": "Episode 176",
+						"air_date": "2024-12-25",
+						"runtime": 145
+					},
+					{
+						"id": 5862195,
+						"season_number": 6,
+						"episode_number": 13,
+						"name": "Episode 177",
+						"air_date": "2025-01-15",
+						"runtime": 144
+					},
+					{
+						"id": 5906330,
+						"season_number": 6,
+						"episode_number": 14,
+						"name": "Episode 178",
+						"air_date": "2025-01-29",
+						"runtime": 135
+					},
+					{
+						"id": 5952838,
+						"season_number": 6,
+						"episode_number": 15,
+						"name": "Episode 179",
+						"air_date": "2025-02-05",
+						"runtime": 134
+					},
+					{
+						"id": 5965170,
+						"season_number": 6,
+						"episode_number": 16,
+						"name": "Episode 180",
+						"air_date": "2025-02-12",
+						"runtime": 138
+					},
+					{
+						"id": 5978719,
+						"season_number": 6,
+						"episode_number": 17,
+						"name": "Episode 181",
+						"air_date": "2025-02-19",
+						"runtime": 141
+					},
+					{
+						"id": 5994287,
+						"season_number": 6,
+						"episode_number": 18,
+						"name": "Episode 182",
+						"air_date": "2025-02-26",
+						"runtime": 135
+					},
+					{
+						"id": 6009359,
+						"season_number": 6,
+						"episode_number": 19,
+						"name": "Episode 183",
+						"air_date": "2025-03-05",
+						"runtime": 136
+					},
+					{
+						"id": 6026118,
+						"season_number": 6,
+						"episode_number": 20,
+						"name": "Episode 184",
+						"air_date": "2025-03-12",
+						"runtime": 138
+					},
+					{
+						"id": 6042813,
+						"season_number": 6,
+						"episode_number": 21,
+						"name": "Episode 185",
+						"air_date": "2025-03-19",
+						"runtime": 132
+					},
+					{
+						"id": 6060899,
+						"season_number": 6,
+						"episode_number": 22,
+						"name": "Episode 186",
+						"air_date": "2025-03-26",
+						"runtime": 145
+					},
+					{
+						"id": 6075500,
+						"season_number": 6,
+						"episode_number": 23,
+						"name": "Episode 187",
+						"air_date": "2025-04-09",
+						"runtime": 147
+					},
+					{
+						"id": 6121433,
+						"season_number": 6,
+						"episode_number": 24,
+						"name": "Episode 188",
+						"air_date": "2025-04-16",
+						"runtime": 138
+					},
+					{
+						"id": 6139731,
+						"season_number": 6,
+						"episode_number": 25,
+						"name": "Episode 189",
+						"air_date": "2025-04-23",
+						"runtime": 133
+					},
+					{
+						"id": 6167376,
+						"season_number": 6,
+						"episode_number": 26,
+						"name": "Episode 190",
+						"air_date": "2025-04-30",
+						"runtime": 143
+					},
+					{
+						"id": 6215885,
+						"season_number": 6,
+						"episode_number": 27,
+						"name": "Episode 191",
+						"air_date": "2025-05-07",
+						"runtime": 141
+					},
+					{
+						"id": 6253008,
+						"season_number": 6,
+						"episode_number": 28,
+						"name": "Episode 192",
+						"air_date": "2025-05-21",
+						"runtime": 138
+					},
+					{
+						"id": 6271964,
+						"season_number": 6,
+						"episode_number": 29,
+						"name": "Episode 193",
+						"air_date": "2025-05-28",
+						"runtime": 137
+					},
+					{
+						"id": 6288246,
+						"season_number": 6,
+						"episode_number": 30,
+						"name": "Episode 194 | Season Finale",
+						"air_date": "2025-06-04",
+						"runtime": 144
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"386436": {
+				"data": {
+					"episodes": [
+						{
+							"id": 7876028,
+							"name": "Bolum 1",
+							"aired": "2019-11-20",
+							"number": 1,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876036,
+							"name": "Bolum 2",
+							"aired": "2019-11-27",
+							"number": 2,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876039,
+							"name": "Bolum 3",
+							"aired": "2019-12-04",
+							"number": 3,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876040,
+							"name": "Bolum 4",
+							"aired": "2019-12-11",
+							"number": 4,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876041,
+							"name": "Bolum 5",
+							"aired": "2019-12-18",
+							"number": 5,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876043,
+							"name": "Bolum 6",
+							"aired": "2019-12-25",
+							"number": 6,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876044,
+							"name": "Bolum 7",
+							"aired": "2020-01-08",
+							"number": 7,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876046,
+							"name": "Bolum 8",
+							"aired": "2020-01-15",
+							"number": 8,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876048,
+							"name": "Bolum 9",
+							"aired": "2020-02-05",
+							"number": 9,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876051,
+							"name": "Bolum 10",
+							"aired": "2020-02-12",
+							"number": 10,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876053,
+							"name": "Bolum 11",
+							"aired": "2020-02-19",
+							"number": 11,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876054,
+							"name": "Bolum 12",
+							"aired": "2020-02-26",
+							"number": 12,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876056,
+							"name": "Bolum 13",
+							"aired": "2020-03-04",
+							"number": 13,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876057,
+							"name": "Bolum 14",
+							"aired": "2020-03-11",
+							"number": 14,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876059,
+							"name": "Bolum 15",
+							"aired": "2020-03-18",
+							"number": 15,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876060,
+							"name": "Bolum 16",
+							"aired": "2020-03-25",
+							"number": 16,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876061,
+							"name": "Bolum 17",
+							"aired": "2020-04-01",
+							"number": 17,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876062,
+							"name": "Bolum 17",
+							"aired": "2020-04-22",
+							"number": 18,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876064,
+							"name": "Bolum 19",
+							"aired": "2020-04-29",
+							"number": 19,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876066,
+							"name": "Bolum 20",
+							"aired": "2020-05-06",
+							"number": 20,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876067,
+							"name": "Bolum 21",
+							"aired": "2020-05-13",
+							"number": 21,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876068,
+							"name": "Bolum 22",
+							"aired": "2020-05-20",
+							"number": 22,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876069,
+							"name": "Bolum 23",
+							"aired": "2020-05-27",
+							"number": 23,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876070,
+							"name": "Bolum 24",
+							"aired": "2020-06-03",
+							"number": 24,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876071,
+							"name": "Bolum 25",
+							"aired": "2020-06-10",
+							"number": 25,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876072,
+							"name": "Bolum 26",
+							"aired": "2020-06-17",
+							"number": 26,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7876074,
+							"name": "Bolum 27",
+							"aired": "2020-06-24",
+							"number": 27,
+							"seasonNumber": 1,
+							"runtime": 130
+						},
+						{
+							"id": 7928350,
+							"name": "28. Bölüm",
+							"aired": "2020-10-07",
+							"number": 1,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 7928331,
+							"name": "29. Bölüm",
+							"aired": "2020-10-14",
+							"number": 2,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 7953680,
+							"name": "30. Bölüm",
+							"aired": "2020-10-21",
+							"number": 3,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 7968811,
+							"name": "31. Bölüm",
+							"aired": "2020-10-28",
+							"number": 4,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 7968812,
+							"name": "32. Bölüm",
+							"aired": "2020-11-04",
+							"number": 5,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 7968814,
+							"name": "33. Bölüm",
+							"aired": "2020-11-11",
+							"number": 6,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 7968815,
+							"name": "34. Bölüm",
+							"aired": "2020-11-18",
+							"number": 7,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 7968817,
+							"name": "35. Bölüm",
+							"aired": "2020-11-25",
+							"number": 8,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 7968818,
+							"name": "36. Bölüm",
+							"aired": "2020-12-02",
+							"number": 9,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 7968819,
+							"name": "37. Bölüm",
+							"aired": "2020-12-09",
+							"number": 10,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 7968820,
+							"name": "38. Bölüm",
+							"aired": "2020-12-16",
+							"number": 11,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 7968823,
+							"name": "39. Bölüm",
+							"aired": "2020-12-23",
+							"number": 12,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 7968824,
+							"name": "40. Bölüm",
+							"aired": "2020-12-30",
+							"number": 13,
+							"seasonNumber": 2,
+							"runtime": 140
+						},
+						{
+							"id": 7968825,
+							"name": "41. Bölüm",
+							"aired": "2021-01-06",
+							"number": 14,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 7968826,
+							"name": "42. Bölüm",
+							"aired": "2021-01-20",
+							"number": 15,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8119718,
+							"name": "Bolum 43",
+							"aired": "2021-01-27",
+							"number": 16,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8119721,
+							"name": "Bolum 44",
+							"aired": "2021-02-03",
+							"number": 17,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8119726,
+							"name": "45. Bölüm",
+							"aired": "2021-02-10",
+							"number": 18,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8119728,
+							"name": "46. Bölüm",
+							"aired": "2021-02-17",
+							"number": 19,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8119732,
+							"name": "47. Bölüm",
+							"aired": "2021-02-24",
+							"number": 20,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8119735,
+							"name": "48. Bölüm",
+							"aired": "2021-03-03",
+							"number": 21,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8119737,
+							"name": "49. Bölüm",
+							"aired": "2021-03-10",
+							"number": 22,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8119739,
+							"name": "50. Bölüm",
+							"aired": "2021-03-17",
+							"number": 23,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8119740,
+							"name": "51. Bölüm",
+							"aired": "2021-03-24",
+							"number": 24,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8119741,
+							"name": "52. Bölüm",
+							"aired": "2021-03-31",
+							"number": 25,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8341555,
+							"name": "53. Bölüm",
+							"aired": "2021-04-07",
+							"number": 26,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8341556,
+							"name": "54. Bölüm",
+							"aired": "2021-04-14",
+							"number": 27,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8341584,
+							"name": "55. Bölüm",
+							"aired": "2021-04-21",
+							"number": 28,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8396696,
+							"name": "56. Bölüm",
+							"aired": "2021-04-28",
+							"number": 29,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8396697,
+							"name": "57. Bölüm",
+							"aired": "2021-05-05",
+							"number": 30,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8409620,
+							"name": "58. Bölüm",
+							"aired": "2021-05-12",
+							"number": 31,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8411839,
+							"name": "59. Bölüm",
+							"aired": "2021-05-19",
+							"number": 32,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8414729,
+							"name": "60. Bölüm",
+							"aired": "2021-05-26",
+							"number": 33,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8414730,
+							"name": "61. Bölüm",
+							"aired": "2021-06-02",
+							"number": 34,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8414731,
+							"name": "62. Bölüm",
+							"aired": "2021-06-09",
+							"number": 35,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8414732,
+							"name": "63. Bölüm",
+							"aired": "2021-06-16",
+							"number": 36,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8507504,
+							"name": "64. Bölüm",
+							"aired": "2021-06-23",
+							"number": 37,
+							"seasonNumber": 2,
+							"runtime": 130
+						},
+						{
+							"id": 8511050,
+							"name": "65. Bölüm",
+							"aired": "2021-10-06",
+							"number": 1,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 8762067,
+							"name": "66. Bölüm",
+							"aired": "2021-10-13",
+							"number": 2,
+							"seasonNumber": 3,
+							"runtime": 140
+						},
+						{
+							"id": 8791296,
+							"name": "67. Bölüm",
+							"aired": "2021-10-20",
+							"number": 3,
+							"seasonNumber": 3,
+							"runtime": 140
+						},
+						{
+							"id": 8794723,
+							"name": "68. Bölüm",
+							"aired": "2021-10-27",
+							"number": 4,
+							"seasonNumber": 3,
+							"runtime": 140
+						},
+						{
+							"id": 8797699,
+							"name": "69. Bölüm",
+							"aired": "2021-11-03",
+							"number": 5,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 8832021,
+							"name": "70. Bölüm",
+							"aired": "2021-11-10",
+							"number": 6,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 8832022,
+							"name": "71. Bölüm",
+							"aired": "2021-11-17",
+							"number": 7,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 8832023,
+							"name": "72. Bölüm",
+							"aired": "2021-11-24",
+							"number": 8,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 8845045,
+							"name": "73. Bölüm",
+							"aired": "2021-12-01",
+							"number": 9,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 8860382,
+							"name": "74. Bölüm",
+							"aired": "2021-12-08",
+							"number": 10,
+							"seasonNumber": 3,
+							"runtime": 120
+						},
+						{
+							"id": 8879665,
+							"name": "75.Bölüm",
+							"aired": "2021-12-15",
+							"number": 11,
+							"seasonNumber": 3,
+							"runtime": 120
+						},
+						{
+							"id": 8898807,
+							"name": "76. Bölüm",
+							"aired": "2021-12-22",
+							"number": 12,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 8898808,
+							"name": "77. Bölüm",
+							"aired": "2021-12-29",
+							"number": 13,
+							"seasonNumber": 3,
+							"runtime": 134
+						},
+						{
+							"id": 8957388,
+							"name": "78. Bölüm",
+							"aired": "2022-01-20",
+							"number": 14,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 8957389,
+							"name": "79. Bölüm",
+							"aired": "2022-01-26",
+							"number": 15,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 8968923,
+							"name": "80. Bölüm",
+							"aired": "2022-02-02",
+							"number": 16,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 8997102,
+							"name": "81. Bölüm",
+							"aired": "2022-02-09",
+							"number": 17,
+							"seasonNumber": 3,
+							"runtime": 120
+						},
+						{
+							"id": 8997103,
+							"name": "82. Bölüm",
+							"aired": "2022-02-16",
+							"number": 18,
+							"seasonNumber": 3,
+							"runtime": 120
+						},
+						{
+							"id": 8997104,
+							"name": "83. Bölüm",
+							"aired": "2022-02-23",
+							"number": 19,
+							"seasonNumber": 3,
+							"runtime": 120
+						},
+						{
+							"id": 9025625,
+							"name": "84. Bölüm",
+							"aired": "2022-03-02",
+							"number": 20,
+							"seasonNumber": 3,
+							"runtime": 120
+						},
+						{
+							"id": 9025626,
+							"name": "85. Bölüm",
+							"aired": "2022-03-09",
+							"number": 21,
+							"seasonNumber": 3,
+							"runtime": 120
+						},
+						{
+							"id": 9025627,
+							"name": "86. Bölüm",
+							"aired": "2022-03-16",
+							"number": 22,
+							"seasonNumber": 3,
+							"runtime": 120
+						},
+						{
+							"id": 9068420,
+							"name": "87. Bölüm",
+							"aired": "2022-03-23",
+							"number": 23,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 9068421,
+							"name": "88. Bölüm",
+							"aired": "2022-03-30",
+							"number": 24,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 9068422,
+							"name": "89. Bölüm",
+							"aired": "2022-04-06",
+							"number": 25,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 9109700,
+							"name": "90. Bölüm\t",
+							"aired": "2022-04-13",
+							"number": 26,
+							"seasonNumber": 3,
+							"runtime": 139
+						},
+						{
+							"id": 9109701,
+							"name": "91. Bölüm\t",
+							"aired": "2022-04-20",
+							"number": 27,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 9109702,
+							"name": "92. Bölüm\t",
+							"aired": "2022-04-27",
+							"number": 28,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 9109703,
+							"name": "93. Bölüm\t",
+							"aired": "2022-05-11",
+							"number": 29,
+							"seasonNumber": 3,
+							"runtime": 133
+						},
+						{
+							"id": 9109704,
+							"name": "94. Bölüm\t",
+							"aired": "2022-05-18",
+							"number": 30,
+							"seasonNumber": 3,
+							"runtime": 139
+						},
+						{
+							"id": 9109705,
+							"name": "95. Bölüm\t",
+							"aired": "2022-05-25",
+							"number": 31,
+							"seasonNumber": 3,
+							"runtime": 140
+						},
+						{
+							"id": 9109706,
+							"name": "96. Bölüm\t",
+							"aired": "2022-06-01",
+							"number": 32,
+							"seasonNumber": 3,
+							"runtime": 136
+						},
+						{
+							"id": 9206539,
+							"name": "97. Bölüm",
+							"aired": "2022-06-08",
+							"number": 33,
+							"seasonNumber": 3,
+							"runtime": 130
+						},
+						{
+							"id": 9206542,
+							"name": "98. Bölüm ",
+							"aired": "2022-06-15",
+							"number": 34,
+							"seasonNumber": 3,
+							"runtime": 141
+						},
+						{
+							"id": 9206543,
+							"name": "99. Bölüm",
+							"aired": "2022-10-05",
+							"number": 1,
+							"seasonNumber": 4,
+							"runtime": 136
+						},
+						{
+							"id": 9367771,
+							"name": "100. Bölüm",
+							"aired": "2022-10-12",
+							"number": 2,
+							"seasonNumber": 4,
+							"runtime": 132
+						},
+						{
+							"id": 9367772,
+							"name": "101. Bölüm",
+							"aired": "2022-10-19",
+							"number": 3,
+							"seasonNumber": 4,
+							"runtime": 134
+						},
+						{
+							"id": 9367773,
+							"name": "102. Bölüm",
+							"aired": "2022-10-26",
+							"number": 4,
+							"seasonNumber": 4,
+							"runtime": 136
+						},
+						{
+							"id": 9367774,
+							"name": "103. Bölüm",
+							"aired": "2022-11-09",
+							"number": 5,
+							"seasonNumber": 4,
+							"runtime": 138
+						},
+						{
+							"id": 9458969,
+							"name": "104. Bölüm",
+							"aired": "2022-11-16",
+							"number": 6,
+							"seasonNumber": 4,
+							"runtime": 134
+						},
+						{
+							"id": 9458970,
+							"name": "105. Bölüm",
+							"aired": "2022-11-23",
+							"number": 7,
+							"seasonNumber": 4,
+							"runtime": 140
+						},
+						{
+							"id": 9459330,
+							"name": "106. Bölüm",
+							"aired": "2022-11-30",
+							"number": 8,
+							"seasonNumber": 4,
+							"runtime": 138
+						},
+						{
+							"id": 9477715,
+							"name": "107.Bölüm",
+							"aired": "2022-12-07",
+							"number": 9,
+							"seasonNumber": 4,
+							"runtime": 138
+						},
+						{
+							"id": 9477718,
+							"name": "108. Bölüm",
+							"aired": "2022-12-14",
+							"number": 10,
+							"seasonNumber": 4,
+							"runtime": 141
+						},
+						{
+							"id": 9506886,
+							"name": "109. Bölüm",
+							"aired": "2022-12-21",
+							"number": 11,
+							"seasonNumber": 4,
+							"runtime": 133
+						},
+						{
+							"id": 9506888,
+							"name": "110. Bölüm",
+							"aired": "2022-12-28",
+							"number": 12,
+							"seasonNumber": 4,
+							"runtime": 134
+						},
+						{
+							"id": 9521935,
+							"name": "111. Bölüm",
+							"aired": "2023-01-04",
+							"number": 13,
+							"seasonNumber": 4,
+							"runtime": 132
+						},
+						{
+							"id": 9526866,
+							"name": "112. Bölüm",
+							"aired": "2023-01-11",
+							"number": 14,
+							"seasonNumber": 4,
+							"runtime": 130
+						},
+						{
+							"id": 9537267,
+							"name": "113. Bölüm",
+							"aired": "2023-01-18",
+							"number": 15,
+							"seasonNumber": 4,
+							"runtime": 130
+						},
+						{
+							"id": 9537268,
+							"name": "114. Bölüm",
+							"aired": "2023-01-25",
+							"number": 16,
+							"seasonNumber": 4,
+							"runtime": 130
+						},
+						{
+							"id": 9596022,
+							"name": "115. Bölüm",
+							"aired": "2023-02-01",
+							"number": 17,
+							"seasonNumber": 4,
+							"runtime": 140
+						},
+						{
+							"id": 9596023,
+							"name": "116. Bölüm",
+							"aired": "2023-03-01",
+							"number": 18,
+							"seasonNumber": 4,
+							"runtime": 130
+						},
+						{
+							"id": 9596024,
+							"name": "117. Bölüm",
+							"aired": "2023-03-08",
+							"number": 19,
+							"seasonNumber": 4,
+							"runtime": 130
+						},
+						{
+							"id": 9596025,
+							"name": "118. Bölüm",
+							"aired": "2023-03-15",
+							"number": 20,
+							"seasonNumber": 4,
+							"runtime": 130
+						},
+						{
+							"id": 9669169,
+							"name": "119. Bölüm",
+							"aired": "2023-03-22",
+							"number": 21,
+							"seasonNumber": 4,
+							"runtime": 130
+						},
+						{
+							"id": 9669170,
+							"name": "120. Bölüm",
+							"aired": "2023-04-05",
+							"number": 22,
+							"seasonNumber": 4,
+							"runtime": 130
+						},
+						{
+							"id": 9723740,
+							"name": "121. Bölüm",
+							"aired": "2023-04-12",
+							"number": 23,
+							"seasonNumber": 4,
+							"runtime": 130
+						},
+						{
+							"id": 9723741,
+							"name": null,
+							"aired": "2023-04-19",
+							"number": 24,
+							"seasonNumber": 4,
+							"runtime": 130
+						},
+						{
+							"id": 9723742,
+							"name": "Episode 123",
+							"aired": "2023-04-26",
+							"number": 25,
+							"seasonNumber": 4,
+							"runtime": 130
+						},
+						{
+							"id": 9772207,
+							"name": "Episode 124",
+							"aired": "2023-05-03",
+							"number": 26,
+							"seasonNumber": 4,
+							"runtime": 134
+						},
+						{
+							"id": 9785115,
+							"name": "Episode 125",
+							"aired": "2023-05-10",
+							"number": 27,
+							"seasonNumber": 4,
+							"runtime": 150
+						},
+						{
+							"id": 9785116,
+							"name": "Episode 126",
+							"aired": "2023-05-17",
+							"number": 28,
+							"seasonNumber": 4,
+							"runtime": 130
+						},
+						{
+							"id": 9805613,
+							"name": "Episode 127",
+							"aired": "2023-05-24",
+							"number": 29,
+							"seasonNumber": 4,
+							"runtime": 142
+						},
+						{
+							"id": 9805614,
+							"name": "Episode 128",
+							"aired": "2023-05-31",
+							"number": 30,
+							"seasonNumber": 4,
+							"runtime": 135
+						},
+						{
+							"id": 9805615,
+							"name": "Episode 129",
+							"aired": "2023-06-07",
+							"number": 31,
+							"seasonNumber": 4,
+							"runtime": 139
+						},
+						{
+							"id": 9805616,
+							"name": "Episode 130",
+							"aired": "2023-06-14",
+							"number": 32,
+							"seasonNumber": 4,
+							"runtime": 142
+						},
+						{
+							"id": 9805617,
+							"name": "131. Bölüm",
+							"aired": "2023-10-04",
+							"number": 1,
+							"seasonNumber": 5,
+							"runtime": 142
+						},
+						{
+							"id": 10011614,
+							"name": "132. Bölüm",
+							"aired": "2023-10-11",
+							"number": 2,
+							"seasonNumber": 5,
+							"runtime": 134
+						},
+						{
+							"id": 10011615,
+							"name": "133. Bölüm",
+							"aired": "2023-10-25",
+							"number": 3,
+							"seasonNumber": 5,
+							"runtime": 138
+						},
+						{
+							"id": 10011616,
+							"name": "134. Bölüm",
+							"aired": "2023-11-01",
+							"number": 4,
+							"seasonNumber": 5,
+							"runtime": 142
+						},
+						{
+							"id": 10011617,
+							"name": "135. Bölüm",
+							"aired": "2023-11-08",
+							"number": 5,
+							"seasonNumber": 5,
+							"runtime": 141
+						},
+						{
+							"id": 10056219,
+							"name": "136. Bölüm",
+							"aired": "2023-11-15",
+							"number": 6,
+							"seasonNumber": 5,
+							"runtime": 139
+						},
+						{
+							"id": 10056220,
+							"name": "137. Bölüm",
+							"aired": "2023-11-22",
+							"number": 7,
+							"seasonNumber": 5,
+							"runtime": 138
+						},
+						{
+							"id": 10056221,
+							"name": "138. Bölüm",
+							"aired": "2023-11-29",
+							"number": 8,
+							"seasonNumber": 5,
+							"runtime": 134
+						},
+						{
+							"id": 10056222,
+							"name": "139. Bölüm",
+							"aired": "2023-12-06",
+							"number": 9,
+							"seasonNumber": 5,
+							"runtime": 138
+						},
+						{
+							"id": 10056223,
+							"name": "140. Bölüm",
+							"aired": "2023-12-13",
+							"number": 10,
+							"seasonNumber": 5,
+							"runtime": 136
+						},
+						{
+							"id": 10199410,
+							"name": "141. Bölüm",
+							"aired": "2023-12-20",
+							"number": 11,
+							"seasonNumber": 5,
+							"runtime": 136
+						},
+						{
+							"id": 10199411,
+							"name": "142. Bölüm",
+							"aired": "2023-12-27",
+							"number": 12,
+							"seasonNumber": 5,
+							"runtime": 136
+						},
+						{
+							"id": 10199412,
+							"name": "143. Bölüm",
+							"aired": "2024-01-10",
+							"number": 13,
+							"seasonNumber": 5,
+							"runtime": 144
+						},
+						{
+							"id": 10226279,
+							"name": "144. Bölüm",
+							"aired": "2024-01-17",
+							"number": 14,
+							"seasonNumber": 5,
+							"runtime": 138
+						},
+						{
+							"id": 10226280,
+							"name": "145. Bölüm",
+							"aired": "2024-01-24",
+							"number": 15,
+							"seasonNumber": 5,
+							"runtime": 144
+						},
+						{
+							"id": 10226281,
+							"name": "146. Bölüm",
+							"aired": "2024-01-31",
+							"number": 16,
+							"seasonNumber": 5,
+							"runtime": 135
+						},
+						{
+							"id": 10289680,
+							"name": "147. Bölüm",
+							"aired": "2024-02-07",
+							"number": 17,
+							"seasonNumber": 5,
+							"runtime": 138
+						},
+						{
+							"id": 10289681,
+							"name": "148. Bölüm",
+							"aired": "2024-02-14",
+							"number": 18,
+							"seasonNumber": 5,
+							"runtime": 132
+						},
+						{
+							"id": 10289682,
+							"name": "149. Bölüm",
+							"aired": "2024-02-21",
+							"number": 19,
+							"seasonNumber": 5,
+							"runtime": 143
+						},
+						{
+							"id": 10289683,
+							"name": "150. Bölüm",
+							"aired": "2024-02-28",
+							"number": 20,
+							"seasonNumber": 5,
+							"runtime": 133
+						},
+						{
+							"id": 10360161,
+							"name": "151. Bölüm",
+							"aired": "2024-03-06",
+							"number": 21,
+							"seasonNumber": 5,
+							"runtime": 134
+						},
+						{
+							"id": 10379763,
+							"name": "152. Bölüm",
+							"aired": "2024-03-13",
+							"number": 22,
+							"seasonNumber": 5,
+							"runtime": 132
+						},
+						{
+							"id": 10379764,
+							"name": "153. Bölüm",
+							"aired": "2024-03-20",
+							"number": 23,
+							"seasonNumber": 5,
+							"runtime": 135
+						},
+						{
+							"id": 10379765,
+							"name": "154. Bölüm",
+							"aired": "2024-03-27",
+							"number": 24,
+							"seasonNumber": 5,
+							"runtime": 137
+						},
+						{
+							"id": 10379766,
+							"name": "155. Bölüm",
+							"aired": "2024-04-03",
+							"number": 25,
+							"seasonNumber": 5,
+							"runtime": 140
+						},
+						{
+							"id": 10451048,
+							"name": "156. Bölüm",
+							"aired": "2024-04-17",
+							"number": 26,
+							"seasonNumber": 5,
+							"runtime": 145
+						},
+						{
+							"id": 10451049,
+							"name": "157. Bölüm",
+							"aired": "2024-04-24",
+							"number": 27,
+							"seasonNumber": 5,
+							"runtime": 136
+						},
+						{
+							"id": 10451050,
+							"name": "158. Bölüm",
+							"aired": "2024-05-01",
+							"number": 28,
+							"seasonNumber": 5,
+							"runtime": 140
+						},
+						{
+							"id": 10451052,
+							"name": "159. Bölüm",
+							"aired": "2024-05-08",
+							"number": 29,
+							"seasonNumber": 5,
+							"runtime": 139
+						},
+						{
+							"id": 10451055,
+							"name": "160. Bölüm",
+							"aired": "2024-05-15",
+							"number": 30,
+							"seasonNumber": 5,
+							"runtime": 134
+						},
+						{
+							"id": 10510107,
+							"name": "161. Bölüm",
+							"aired": "2024-05-22",
+							"number": 31,
+							"seasonNumber": 5,
+							"runtime": 136
+						},
+						{
+							"id": 10510108,
+							"name": "162. Bölüm",
+							"aired": "2024-05-29",
+							"number": 32,
+							"seasonNumber": 5,
+							"runtime": 136
+						},
+						{
+							"id": 10510109,
+							"name": "163. Bölüm",
+							"aired": "2024-06-05",
+							"number": 33,
+							"seasonNumber": 5,
+							"runtime": 134
+						},
+						{
+							"id": 10510110,
+							"name": "164. Bölüm",
+							"aired": "2024-06-12",
+							"number": 34,
+							"seasonNumber": 5,
+							"runtime": 133
+						},
+						{
+							"id": 10549092,
+							"name": "165. Bölüm",
+							"aired": "2024-10-02",
+							"number": 1,
+							"seasonNumber": 6,
+							"runtime": 143
+						},
+						{
+							"id": 10730405,
+							"name": "166. Bölüm",
+							"aired": "2024-10-09",
+							"number": 2,
+							"seasonNumber": 6,
+							"runtime": 141
+						},
+						{
+							"id": 10730406,
+							"name": "167. Bölüm",
+							"aired": "2024-10-16",
+							"number": 3,
+							"seasonNumber": 6,
+							"runtime": 134
+						},
+						{
+							"id": 10730407,
+							"name": "168. Bölüm",
+							"aired": "2024-10-30",
+							"number": 4,
+							"seasonNumber": 6,
+							"runtime": 133
+						},
+						{
+							"id": 10730408,
+							"name": "169. Bölüm",
+							"aired": "2024-11-06",
+							"number": 5,
+							"seasonNumber": 6,
+							"runtime": 135
+						},
+						{
+							"id": 10730409,
+							"name": "170. Bölüm",
+							"aired": "2024-11-13",
+							"number": 6,
+							"seasonNumber": 6,
+							"runtime": 133
+						},
+						{
+							"id": 10818892,
+							"name": "171. Bölüm",
+							"aired": "2024-11-20",
+							"number": 7,
+							"seasonNumber": 6,
+							"runtime": 144
+						},
+						{
+							"id": 10818893,
+							"name": "172. Bölüm",
+							"aired": "2024-11-27",
+							"number": 8,
+							"seasonNumber": 6,
+							"runtime": 144
+						},
+						{
+							"id": 10840138,
+							"name": "173.Bölüm",
+							"aired": "2024-12-04",
+							"number": 9,
+							"seasonNumber": 6,
+							"runtime": 141
+						},
+						{
+							"id": 10840139,
+							"name": "174.Bölüm",
+							"aired": "2024-12-11",
+							"number": 10,
+							"seasonNumber": 6,
+							"runtime": 132
+						},
+						{
+							"id": 10840914,
+							"name": "175.bölüm",
+							"aired": "2024-12-18",
+							"number": 11,
+							"seasonNumber": 6,
+							"runtime": 133
+						},
+						{
+							"id": 10840915,
+							"name": "176.Bölüm",
+							"aired": "2024-12-25",
+							"number": 12,
+							"seasonNumber": 6,
+							"runtime": 145
+						},
+						{
+							"id": 10897697,
+							"name": "177.Bölüm",
+							"aired": "2025-01-15",
+							"number": 13,
+							"seasonNumber": 6,
+							"runtime": 144
+						},
+						{
+							"id": 10897698,
+							"name": "178.Bölüm",
+							"aired": "2025-01-29",
+							"number": 14,
+							"seasonNumber": 6,
+							"runtime": 135
+						},
+						{
+							"id": 10922958,
+							"name": "179.Bölüm",
+							"aired": "2025-02-05",
+							"number": 15,
+							"seasonNumber": 6,
+							"runtime": 134
+						},
+						{
+							"id": 10922959,
+							"name": "180.Bölüm",
+							"aired": "2025-02-12",
+							"number": 16,
+							"seasonNumber": 6,
+							"runtime": 138
+						},
+						{
+							"id": 10922960,
+							"name": "181.Bölüm",
+							"aired": "2025-02-19",
+							"number": 17,
+							"seasonNumber": 6,
+							"runtime": 141
+						},
+						{
+							"id": 10922961,
+							"name": "182.Bölüm",
+							"aired": "2025-02-26",
+							"number": 18,
+							"seasonNumber": 6,
+							"runtime": 135
+						},
+						{
+							"id": 10922962,
+							"name": "183.Bölüm",
+							"aired": "2025-03-05",
+							"number": 19,
+							"seasonNumber": 6,
+							"runtime": 136
+						},
+						{
+							"id": 10922963,
+							"name": "184.Bölüm",
+							"aired": "2025-03-12",
+							"number": 20,
+							"seasonNumber": 6,
+							"runtime": 138
+						},
+						{
+							"id": 11020670,
+							"name": "185.Bölüm",
+							"aired": "2025-03-19",
+							"number": 21,
+							"seasonNumber": 6,
+							"runtime": 134
+						},
+						{
+							"id": 11020671,
+							"name": "186.Bölüm",
+							"aired": "2025-03-26",
+							"number": 22,
+							"seasonNumber": 6,
+							"runtime": 145
+						},
+						{
+							"id": 11050457,
+							"name": "187.Bölüm",
+							"aired": "2025-04-09",
+							"number": 23,
+							"seasonNumber": 6,
+							"runtime": 148
+						},
+						{
+							"id": 11085029,
+							"name": "188.Bölüm",
+							"aired": "2025-04-16",
+							"number": 24,
+							"seasonNumber": 6,
+							"runtime": 139
+						},
+						{
+							"id": 11085030,
+							"name": "189.Bölüm",
+							"aired": "2025-04-23",
+							"number": 25,
+							"seasonNumber": 6,
+							"runtime": 134
+						},
+						{
+							"id": 11085031,
+							"name": "190.Bölüm",
+							"aired": "2025-04-30",
+							"number": 26,
+							"seasonNumber": 6,
+							"runtime": 144
+						},
+						{
+							"id": 11114922,
+							"name": "191.Bölüm",
+							"aired": "2025-05-07",
+							"number": 27,
+							"seasonNumber": 6,
+							"runtime": 142
+						},
+						{
+							"id": 11114923,
+							"name": "192.Bölüm",
+							"aired": "2025-05-21",
+							"number": 28,
+							"seasonNumber": 6,
+							"runtime": 140
+						},
+						{
+							"id": 11114924,
+							"name": "193.Bölüm",
+							"aired": "2025-05-28",
+							"number": 29,
+							"seasonNumber": 6,
+							"runtime": 130
+						},
+						{
+							"id": 11114925,
+							"name": "194.Bölüm",
+							"aired": "2025-06-04",
+							"number": 30,
+							"seasonNumber": 6,
+							"runtime": 130
+						}
+					]
+				}
+			},
+			"386436/dvd": []
+		},
+		"seasonEpisodes": {
+			"tt11093718/1": {
+				"1": "tt11256554",
+				"2": "tt11312238",
+				"3": "tt11312240",
+				"4": "tt11312244",
+				"5": "tt11312246",
+				"6": "tt11316614",
+				"7": "tt11316618",
+				"8": "tt11316616",
+				"9": "tt11728370",
+				"10": "tt11776260",
+				"11": "tt11811024",
+				"12": "tt11864188",
+				"13": "tt11882880",
+				"14": "tt11943720",
+				"15": "tt11985954",
+				"16": "tt12089634",
+				"17": "tt12089636",
+				"18": "tt12170160",
+				"19": "tt12221936",
+				"20": "tt12235526",
+				"21": "tt12357314",
+				"22": "tt12445002",
+				"23": "tt12445008",
+				"24": "tt12455782",
+				"25": "tt12977402",
+				"26": "tt12977418",
+				"27": "tt12977434"
+			}
+		},
+		"searchTv": {
+			"kurulus osman": {
+				"results": [
+					{
+						"id": 95603,
+						"name": "Kuruluş Osman",
+						"original_name": "Kuruluş Osman",
+						"first_air_date": "2019-11-20"
+					},
+					{
+						"id": 131535,
+						"name": "Kuruluş Osmancık",
+						"original_name": "Kuruluş Osmancık",
+						"first_air_date": "1988-01-10"
+					}
+				]
+			},
+			"kuruluş osman": {
+				"results": [
+					{
+						"id": 95603,
+						"name": "Kuruluş Osman",
+						"original_name": "Kuruluş Osman",
+						"first_air_date": "2019-11-20"
+					},
+					{
+						"id": 131535,
+						"name": "Kuruluş Osmancık",
+						"original_name": "Kuruluş Osmancık",
+						"first_air_date": "1988-01-10"
+					}
+				]
+			},
+			"Kurulus Osman": {
+				"results": [
+					{
+						"id": 95603,
+						"name": "Kuruluş Osman",
+						"original_name": "Kuruluş Osman",
+						"first_air_date": "2019-11-20"
+					},
+					{
+						"id": 131535,
+						"name": "Kuruluş Osmancık",
+						"original_name": "Kuruluş Osmancık",
+						"first_air_date": "1988-01-10"
+					}
+				]
+			}
+		},
+		"episodeGroup": {
+			"68a1453ea462c38e1f744ceb": {
+				"name": "ترقيم مستمر",
+				"type": 2,
+				"groups": [
+					{
+						"name": "مطلق",
+						"order": 1,
+						"episodes": [
+							{
+								"order": 0,
+								"season_number": 1,
+								"episode_number": 1,
+								"name": "Establishment of Osman"
+							},
+							{
+								"order": 1,
+								"season_number": 1,
+								"episode_number": 2,
+								"name": "Time for Establishment"
+							},
+							{
+								"order": 2,
+								"season_number": 1,
+								"episode_number": 3,
+								"name": "The Fire of Establishment"
+							},
+							{
+								"order": 3,
+								"season_number": 1,
+								"episode_number": 4,
+								"name": "The Meaning of Homeland"
+							},
+							{
+								"order": 4,
+								"season_number": 1,
+								"episode_number": 5,
+								"name": "The Establishment Epic"
+							},
+							{
+								"order": 5,
+								"season_number": 1,
+								"episode_number": 6,
+								"name": "This is our Home"
+							},
+							{
+								"order": 6,
+								"season_number": 1,
+								"episode_number": 7,
+								"name": "Time for Establishment: Osman"
+							},
+							{
+								"order": 7,
+								"season_number": 1,
+								"episode_number": 8,
+								"name": "The Turks' Purpose"
+							},
+							{
+								"order": 8,
+								"season_number": 1,
+								"episode_number": 9,
+								"name": "Justice"
+							},
+							{
+								"order": 9,
+								"season_number": 1,
+								"episode_number": 10,
+								"name": "For the Love of Martyrs"
+							},
+							{
+								"order": 10,
+								"season_number": 1,
+								"episode_number": 11,
+								"name": "The Meaning of 'Turk'"
+							},
+							{
+								"order": 11,
+								"season_number": 1,
+								"episode_number": 12,
+								"name": "Mr. Osman"
+							},
+							{
+								"order": 12,
+								"season_number": 1,
+								"episode_number": 15,
+								"name": "Martyrs Don't Die"
+							},
+							{
+								"order": 13,
+								"season_number": 1,
+								"episode_number": 13,
+								"name": "Homeland"
+							},
+							{
+								"order": 14,
+								"season_number": 1,
+								"episode_number": 14,
+								"name": "Being a Turk"
+							},
+							{
+								"order": 15,
+								"season_number": 1,
+								"episode_number": 16,
+								"name": "Turks Don't Surrender"
+							},
+							{
+								"order": 16,
+								"season_number": 1,
+								"episode_number": 17,
+								"name": "A New Order"
+							},
+							{
+								"order": 17,
+								"season_number": 1,
+								"episode_number": 18,
+								"name": "We Will Be One"
+							},
+							{
+								"order": 18,
+								"season_number": 1,
+								"episode_number": 19,
+								"name": "We Will Succeed"
+							},
+							{
+								"order": 19,
+								"season_number": 1,
+								"episode_number": 20,
+								"name": "We Will Write Epics"
+							},
+							{
+								"order": 20,
+								"season_number": 1,
+								"episode_number": 21,
+								"name": "The Soul of Establishment"
+							},
+							{
+								"order": 21,
+								"season_number": 1,
+								"episode_number": 22,
+								"name": "A Blessed Dream"
+							},
+							{
+								"order": 22,
+								"season_number": 1,
+								"episode_number": 23,
+								"name": "A Blessed Path"
+							},
+							{
+								"order": 23,
+								"season_number": 1,
+								"episode_number": 24,
+								"name": "The Nation of Victory"
+							},
+							{
+								"order": 24,
+								"season_number": 1,
+								"episode_number": 25,
+								"name": "Our Homeland"
+							},
+							{
+								"order": 25,
+								"season_number": 1,
+								"episode_number": 26,
+								"name": "Our Love for our Homeland"
+							},
+							{
+								"order": 26,
+								"season_number": 1,
+								"episode_number": 27,
+								"name": "The Day of Victory - Season Finale"
+							},
+							{
+								"order": 27,
+								"season_number": 2,
+								"episode_number": 1,
+								"name": "Episode 28"
+							},
+							{
+								"order": 28,
+								"season_number": 2,
+								"episode_number": 2,
+								"name": "Episode 29"
+							},
+							{
+								"order": 29,
+								"season_number": 2,
+								"episode_number": 3,
+								"name": "Episode 30"
+							},
+							{
+								"order": 30,
+								"season_number": 2,
+								"episode_number": 4,
+								"name": "Episode 31"
+							},
+							{
+								"order": 31,
+								"season_number": 2,
+								"episode_number": 5,
+								"name": "Episode 32"
+							},
+							{
+								"order": 32,
+								"season_number": 2,
+								"episode_number": 6,
+								"name": "Episode 33"
+							},
+							{
+								"order": 33,
+								"season_number": 2,
+								"episode_number": 7,
+								"name": "Episode 34"
+							},
+							{
+								"order": 34,
+								"season_number": 2,
+								"episode_number": 8,
+								"name": "Episode 35"
+							},
+							{
+								"order": 35,
+								"season_number": 2,
+								"episode_number": 9,
+								"name": "Episode 36"
+							},
+							{
+								"order": 36,
+								"season_number": 2,
+								"episode_number": 10,
+								"name": "Episode 37"
+							},
+							{
+								"order": 37,
+								"season_number": 2,
+								"episode_number": 11,
+								"name": "Episode 38"
+							},
+							{
+								"order": 38,
+								"season_number": 2,
+								"episode_number": 12,
+								"name": "Episode 39"
+							},
+							{
+								"order": 39,
+								"season_number": 2,
+								"episode_number": 13,
+								"name": "Episode 40"
+							},
+							{
+								"order": 40,
+								"season_number": 2,
+								"episode_number": 14,
+								"name": "Episode 41"
+							},
+							{
+								"order": 41,
+								"season_number": 2,
+								"episode_number": 15,
+								"name": "Episode 42"
+							},
+							{
+								"order": 42,
+								"season_number": 2,
+								"episode_number": 16,
+								"name": "Episode 43"
+							},
+							{
+								"order": 43,
+								"season_number": 2,
+								"episode_number": 17,
+								"name": "Episode 44"
+							},
+							{
+								"order": 44,
+								"season_number": 2,
+								"episode_number": 18,
+								"name": "Episode 45"
+							},
+							{
+								"order": 45,
+								"season_number": 2,
+								"episode_number": 19,
+								"name": "Episode 46"
+							},
+							{
+								"order": 46,
+								"season_number": 2,
+								"episode_number": 20,
+								"name": "Episode 47"
+							},
+							{
+								"order": 47,
+								"season_number": 2,
+								"episode_number": 21,
+								"name": "Episode 48"
+							},
+							{
+								"order": 48,
+								"season_number": 2,
+								"episode_number": 22,
+								"name": "Episode 49"
+							},
+							{
+								"order": 49,
+								"season_number": 2,
+								"episode_number": 23,
+								"name": "Episode 50"
+							},
+							{
+								"order": 50,
+								"season_number": 2,
+								"episode_number": 24,
+								"name": "Episode 51"
+							},
+							{
+								"order": 51,
+								"season_number": 2,
+								"episode_number": 25,
+								"name": "Episode 52"
+							},
+							{
+								"order": 52,
+								"season_number": 2,
+								"episode_number": 26,
+								"name": "Episode 53"
+							},
+							{
+								"order": 53,
+								"season_number": 2,
+								"episode_number": 27,
+								"name": "Episode 54"
+							},
+							{
+								"order": 54,
+								"season_number": 2,
+								"episode_number": 28,
+								"name": "Episode 55"
+							},
+							{
+								"order": 55,
+								"season_number": 2,
+								"episode_number": 29,
+								"name": "Episode 56"
+							},
+							{
+								"order": 56,
+								"season_number": 2,
+								"episode_number": 30,
+								"name": "Episode 57"
+							},
+							{
+								"order": 57,
+								"season_number": 2,
+								"episode_number": 31,
+								"name": "Episode 58"
+							},
+							{
+								"order": 58,
+								"season_number": 2,
+								"episode_number": 32,
+								"name": "Episode 59"
+							},
+							{
+								"order": 59,
+								"season_number": 2,
+								"episode_number": 33,
+								"name": "Episode 60"
+							},
+							{
+								"order": 60,
+								"season_number": 2,
+								"episode_number": 34,
+								"name": "Episode 61"
+							},
+							{
+								"order": 61,
+								"season_number": 2,
+								"episode_number": 35,
+								"name": "Episode 62"
+							},
+							{
+								"order": 62,
+								"season_number": 2,
+								"episode_number": 36,
+								"name": "Episode 63"
+							},
+							{
+								"order": 63,
+								"season_number": 2,
+								"episode_number": 37,
+								"name": "Episode 64 - Season Finale"
+							},
+							{
+								"order": 64,
+								"season_number": 3,
+								"episode_number": 1,
+								"name": "Episode 65"
+							},
+							{
+								"order": 65,
+								"season_number": 3,
+								"episode_number": 2,
+								"name": "Episode 66"
+							},
+							{
+								"order": 66,
+								"season_number": 3,
+								"episode_number": 3,
+								"name": "Episode 67"
+							},
+							{
+								"order": 67,
+								"season_number": 3,
+								"episode_number": 4,
+								"name": "Episode 68"
+							},
+							{
+								"order": 68,
+								"season_number": 3,
+								"episode_number": 5,
+								"name": "Episode 69"
+							},
+							{
+								"order": 69,
+								"season_number": 3,
+								"episode_number": 6,
+								"name": "Episode 70"
+							},
+							{
+								"order": 70,
+								"season_number": 3,
+								"episode_number": 7,
+								"name": "Episode 71"
+							},
+							{
+								"order": 71,
+								"season_number": 3,
+								"episode_number": 8,
+								"name": "Episode 72"
+							},
+							{
+								"order": 72,
+								"season_number": 3,
+								"episode_number": 9,
+								"name": "Episode 73"
+							},
+							{
+								"order": 73,
+								"season_number": 3,
+								"episode_number": 10,
+								"name": "Episode 74"
+							},
+							{
+								"order": 74,
+								"season_number": 3,
+								"episode_number": 11,
+								"name": "Episode 75"
+							},
+							{
+								"order": 75,
+								"season_number": 3,
+								"episode_number": 12,
+								"name": "Episode 76"
+							},
+							{
+								"order": 76,
+								"season_number": 3,
+								"episode_number": 13,
+								"name": "Episode 77"
+							},
+							{
+								"order": 77,
+								"season_number": 3,
+								"episode_number": 14,
+								"name": "Episode 78"
+							},
+							{
+								"order": 78,
+								"season_number": 3,
+								"episode_number": 15,
+								"name": "Episode 79"
+							},
+							{
+								"order": 79,
+								"season_number": 3,
+								"episode_number": 16,
+								"name": "Episode 80"
+							},
+							{
+								"order": 80,
+								"season_number": 3,
+								"episode_number": 17,
+								"name": "Episode 81"
+							},
+							{
+								"order": 81,
+								"season_number": 3,
+								"episode_number": 18,
+								"name": "Episode 82"
+							},
+							{
+								"order": 82,
+								"season_number": 3,
+								"episode_number": 19,
+								"name": "Episode 83"
+							},
+							{
+								"order": 83,
+								"season_number": 3,
+								"episode_number": 20,
+								"name": "Episode 84"
+							},
+							{
+								"order": 84,
+								"season_number": 3,
+								"episode_number": 21,
+								"name": "Episode 85"
+							},
+							{
+								"order": 85,
+								"season_number": 3,
+								"episode_number": 22,
+								"name": "Episode 86"
+							},
+							{
+								"order": 86,
+								"season_number": 3,
+								"episode_number": 23,
+								"name": "Episode 87"
+							},
+							{
+								"order": 87,
+								"season_number": 3,
+								"episode_number": 24,
+								"name": "Episode 88"
+							},
+							{
+								"order": 88,
+								"season_number": 3,
+								"episode_number": 25,
+								"name": "Episode 89"
+							},
+							{
+								"order": 89,
+								"season_number": 3,
+								"episode_number": 26,
+								"name": "Episode 90"
+							},
+							{
+								"order": 90,
+								"season_number": 3,
+								"episode_number": 27,
+								"name": "Episode 91"
+							},
+							{
+								"order": 91,
+								"season_number": 3,
+								"episode_number": 28,
+								"name": "Episode 92"
+							},
+							{
+								"order": 92,
+								"season_number": 3,
+								"episode_number": 29,
+								"name": "Episode 93"
+							},
+							{
+								"order": 93,
+								"season_number": 3,
+								"episode_number": 30,
+								"name": "Episode 94"
+							},
+							{
+								"order": 94,
+								"season_number": 3,
+								"episode_number": 31,
+								"name": "Episode 95"
+							},
+							{
+								"order": 95,
+								"season_number": 3,
+								"episode_number": 32,
+								"name": "Episode 96"
+							},
+							{
+								"order": 96,
+								"season_number": 3,
+								"episode_number": 33,
+								"name": "Episode 97"
+							},
+							{
+								"order": 97,
+								"season_number": 3,
+								"episode_number": 34,
+								"name": "Episode 98 - Season Finale"
+							},
+							{
+								"order": 98,
+								"season_number": 4,
+								"episode_number": 1,
+								"name": "Episode 99"
+							},
+							{
+								"order": 99,
+								"season_number": 4,
+								"episode_number": 2,
+								"name": "Episode 100"
+							},
+							{
+								"order": 100,
+								"season_number": 4,
+								"episode_number": 3,
+								"name": "Episode 101"
+							},
+							{
+								"order": 101,
+								"season_number": 4,
+								"episode_number": 4,
+								"name": "Episode 102"
+							},
+							{
+								"order": 102,
+								"season_number": 4,
+								"episode_number": 5,
+								"name": "Episode 103"
+							},
+							{
+								"order": 103,
+								"season_number": 4,
+								"episode_number": 6,
+								"name": "Episode 104"
+							},
+							{
+								"order": 104,
+								"season_number": 4,
+								"episode_number": 7,
+								"name": "Episode 105"
+							},
+							{
+								"order": 105,
+								"season_number": 4,
+								"episode_number": 8,
+								"name": "Episode 106"
+							},
+							{
+								"order": 106,
+								"season_number": 4,
+								"episode_number": 9,
+								"name": "Episode 107"
+							},
+							{
+								"order": 107,
+								"season_number": 4,
+								"episode_number": 10,
+								"name": "Episode 108"
+							},
+							{
+								"order": 108,
+								"season_number": 4,
+								"episode_number": 11,
+								"name": "Episode 109"
+							},
+							{
+								"order": 109,
+								"season_number": 4,
+								"episode_number": 12,
+								"name": "Episode 110"
+							},
+							{
+								"order": 110,
+								"season_number": 4,
+								"episode_number": 13,
+								"name": "Episode 111"
+							},
+							{
+								"order": 111,
+								"season_number": 4,
+								"episode_number": 14,
+								"name": "Episode 112"
+							},
+							{
+								"order": 112,
+								"season_number": 4,
+								"episode_number": 15,
+								"name": "Episode 113"
+							},
+							{
+								"order": 113,
+								"season_number": 4,
+								"episode_number": 16,
+								"name": "Episode 114"
+							},
+							{
+								"order": 114,
+								"season_number": 4,
+								"episode_number": 17,
+								"name": "Episode 115"
+							},
+							{
+								"order": 115,
+								"season_number": 4,
+								"episode_number": 18,
+								"name": "Episode 116"
+							},
+							{
+								"order": 116,
+								"season_number": 4,
+								"episode_number": 19,
+								"name": "Episode 117"
+							},
+							{
+								"order": 117,
+								"season_number": 4,
+								"episode_number": 20,
+								"name": "Episode 118"
+							},
+							{
+								"order": 118,
+								"season_number": 4,
+								"episode_number": 21,
+								"name": "Episode 119"
+							},
+							{
+								"order": 119,
+								"season_number": 4,
+								"episode_number": 22,
+								"name": "Episode 120"
+							},
+							{
+								"order": 120,
+								"season_number": 4,
+								"episode_number": 23,
+								"name": "Episode 121"
+							},
+							{
+								"order": 121,
+								"season_number": 4,
+								"episode_number": 24,
+								"name": "Episode 122"
+							},
+							{
+								"order": 122,
+								"season_number": 4,
+								"episode_number": 25,
+								"name": "Episode 123"
+							},
+							{
+								"order": 123,
+								"season_number": 4,
+								"episode_number": 26,
+								"name": "Episode 124"
+							},
+							{
+								"order": 124,
+								"season_number": 4,
+								"episode_number": 27,
+								"name": "Episode 125"
+							},
+							{
+								"order": 125,
+								"season_number": 4,
+								"episode_number": 28,
+								"name": "Episode 126"
+							},
+							{
+								"order": 126,
+								"season_number": 4,
+								"episode_number": 29,
+								"name": "Episode 127"
+							},
+							{
+								"order": 127,
+								"season_number": 4,
+								"episode_number": 30,
+								"name": "Episode 128"
+							},
+							{
+								"order": 128,
+								"season_number": 4,
+								"episode_number": 31,
+								"name": "Episode 129"
+							},
+							{
+								"order": 129,
+								"season_number": 4,
+								"episode_number": 32,
+								"name": "Episode 130 - Season Finale"
+							},
+							{
+								"order": 130,
+								"season_number": 5,
+								"episode_number": 1,
+								"name": "Episode 131"
+							},
+							{
+								"order": 131,
+								"season_number": 5,
+								"episode_number": 2,
+								"name": "Episode 132"
+							},
+							{
+								"order": 132,
+								"season_number": 5,
+								"episode_number": 3,
+								"name": "Episode 133"
+							},
+							{
+								"order": 133,
+								"season_number": 5,
+								"episode_number": 4,
+								"name": "Episode 134"
+							},
+							{
+								"order": 134,
+								"season_number": 5,
+								"episode_number": 5,
+								"name": "Episode 135"
+							},
+							{
+								"order": 135,
+								"season_number": 5,
+								"episode_number": 6,
+								"name": "Episode 136"
+							},
+							{
+								"order": 136,
+								"season_number": 5,
+								"episode_number": 7,
+								"name": "Episode 137"
+							},
+							{
+								"order": 137,
+								"season_number": 5,
+								"episode_number": 8,
+								"name": "Episode 138"
+							},
+							{
+								"order": 138,
+								"season_number": 5,
+								"episode_number": 9,
+								"name": "Episode 139"
+							},
+							{
+								"order": 139,
+								"season_number": 5,
+								"episode_number": 10,
+								"name": "Episode 140"
+							},
+							{
+								"order": 140,
+								"season_number": 5,
+								"episode_number": 11,
+								"name": "Episode 141"
+							},
+							{
+								"order": 141,
+								"season_number": 5,
+								"episode_number": 12,
+								"name": "Episode 142"
+							},
+							{
+								"order": 142,
+								"season_number": 5,
+								"episode_number": 13,
+								"name": "Episode 143"
+							},
+							{
+								"order": 143,
+								"season_number": 5,
+								"episode_number": 14,
+								"name": "Episode 144"
+							},
+							{
+								"order": 144,
+								"season_number": 5,
+								"episode_number": 15,
+								"name": "Episode 145"
+							},
+							{
+								"order": 145,
+								"season_number": 5,
+								"episode_number": 16,
+								"name": "Episode 146"
+							},
+							{
+								"order": 146,
+								"season_number": 5,
+								"episode_number": 17,
+								"name": "Episode 147"
+							},
+							{
+								"order": 147,
+								"season_number": 5,
+								"episode_number": 18,
+								"name": "Episode 148"
+							},
+							{
+								"order": 148,
+								"season_number": 5,
+								"episode_number": 19,
+								"name": "Episode 149"
+							},
+							{
+								"order": 149,
+								"season_number": 5,
+								"episode_number": 20,
+								"name": "Episode 150"
+							},
+							{
+								"order": 150,
+								"season_number": 5,
+								"episode_number": 21,
+								"name": "Episode 151"
+							},
+							{
+								"order": 151,
+								"season_number": 5,
+								"episode_number": 22,
+								"name": "Episode 152"
+							},
+							{
+								"order": 152,
+								"season_number": 5,
+								"episode_number": 23,
+								"name": "Episode 153"
+							},
+							{
+								"order": 153,
+								"season_number": 5,
+								"episode_number": 24,
+								"name": "Episode 154"
+							},
+							{
+								"order": 154,
+								"season_number": 5,
+								"episode_number": 25,
+								"name": "Episode 155"
+							},
+							{
+								"order": 155,
+								"season_number": 5,
+								"episode_number": 26,
+								"name": "Episode 156"
+							},
+							{
+								"order": 156,
+								"season_number": 5,
+								"episode_number": 27,
+								"name": "Episode 157"
+							},
+							{
+								"order": 157,
+								"season_number": 5,
+								"episode_number": 28,
+								"name": "Episode 158"
+							},
+							{
+								"order": 158,
+								"season_number": 5,
+								"episode_number": 29,
+								"name": "Episode 159"
+							},
+							{
+								"order": 159,
+								"season_number": 5,
+								"episode_number": 30,
+								"name": "Episode 160"
+							},
+							{
+								"order": 160,
+								"season_number": 5,
+								"episode_number": 31,
+								"name": "Episode 161"
+							},
+							{
+								"order": 161,
+								"season_number": 5,
+								"episode_number": 32,
+								"name": "Episode 162"
+							},
+							{
+								"order": 162,
+								"season_number": 5,
+								"episode_number": 33,
+								"name": "Episode 163"
+							},
+							{
+								"order": 163,
+								"season_number": 5,
+								"episode_number": 34,
+								"name": "Episode 164 | Season Finale"
+							},
+							{
+								"order": 164,
+								"season_number": 6,
+								"episode_number": 1,
+								"name": "Episode 165"
+							},
+							{
+								"order": 165,
+								"season_number": 6,
+								"episode_number": 2,
+								"name": "Episode 166"
+							},
+							{
+								"order": 166,
+								"season_number": 6,
+								"episode_number": 3,
+								"name": "Episode 167"
+							},
+							{
+								"order": 167,
+								"season_number": 6,
+								"episode_number": 4,
+								"name": "Episode 168"
+							},
+							{
+								"order": 168,
+								"season_number": 6,
+								"episode_number": 5,
+								"name": "Episode 169"
+							},
+							{
+								"order": 169,
+								"season_number": 6,
+								"episode_number": 6,
+								"name": "Episode 170"
+							},
+							{
+								"order": 170,
+								"season_number": 6,
+								"episode_number": 7,
+								"name": "Episode 171"
+							},
+							{
+								"order": 171,
+								"season_number": 6,
+								"episode_number": 8,
+								"name": "Episode 172"
+							},
+							{
+								"order": 172,
+								"season_number": 6,
+								"episode_number": 9,
+								"name": "Episode 173"
+							},
+							{
+								"order": 173,
+								"season_number": 6,
+								"episode_number": 10,
+								"name": "Episode 174"
+							},
+							{
+								"order": 174,
+								"season_number": 6,
+								"episode_number": 11,
+								"name": "Episode 175"
+							},
+							{
+								"order": 175,
+								"season_number": 6,
+								"episode_number": 12,
+								"name": "Episode 176"
+							},
+							{
+								"order": 176,
+								"season_number": 6,
+								"episode_number": 13,
+								"name": "Episode 177"
+							},
+							{
+								"order": 177,
+								"season_number": 6,
+								"episode_number": 14,
+								"name": "Episode 178"
+							},
+							{
+								"order": 178,
+								"season_number": 6,
+								"episode_number": 15,
+								"name": "Episode 179"
+							},
+							{
+								"order": 179,
+								"season_number": 6,
+								"episode_number": 16,
+								"name": "Episode 180"
+							},
+							{
+								"order": 180,
+								"season_number": 6,
+								"episode_number": 17,
+								"name": "Episode 181"
+							},
+							{
+								"order": 181,
+								"season_number": 6,
+								"episode_number": 18,
+								"name": "Episode 182"
+							},
+							{
+								"order": 182,
+								"season_number": 6,
+								"episode_number": 19,
+								"name": "Episode 183"
+							},
+							{
+								"order": 183,
+								"season_number": 6,
+								"episode_number": 20,
+								"name": "Episode 184"
+							},
+							{
+								"order": 184,
+								"season_number": 6,
+								"episode_number": 21,
+								"name": "Episode 185"
+							},
+							{
+								"order": 185,
+								"season_number": 6,
+								"episode_number": 22,
+								"name": "Episode 186"
+							},
+							{
+								"order": 186,
+								"season_number": 6,
+								"episode_number": 23,
+								"name": "Episode 187"
+							},
+							{
+								"order": 187,
+								"season_number": 6,
+								"episode_number": 24,
+								"name": "Episode 188"
+							},
+							{
+								"order": 188,
+								"season_number": 6,
+								"episode_number": 25,
+								"name": "Episode 189"
+							},
+							{
+								"order": 189,
+								"season_number": 6,
+								"episode_number": 26,
+								"name": "Episode 190"
+							},
+							{
+								"order": 190,
+								"season_number": 6,
+								"episode_number": 27,
+								"name": "Episode 191"
+							},
+							{
+								"order": 191,
+								"season_number": 6,
+								"episode_number": 28,
+								"name": "Episode 192"
+							},
+							{
+								"order": 192,
+								"season_number": 6,
+								"episode_number": 29,
+								"name": "Episode 193"
+							}
+						]
+					}
+				]
+			}
+		}
+	},
+	"cases": [
+		{
+			"request": {
+				"name": "Kurulus.Osman.S01.DUB.WEBRip.1080p",
+				"hash": null,
+				"imdbId": "tt11093718",
+				"files": [
+					{
+						"path": "Kurulus.Osman.S01E001.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E002.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E003.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E004.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E005.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E006.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E007.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E008.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E009.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E010.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E011.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E012.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E013.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E014.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E015.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E016.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E017.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E018.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E019.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E020.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E021.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E022.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E023.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E024.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E025.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E026.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E027.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E028.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E029.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E030.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E031.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E032.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E033.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E034.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E035.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E036.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E037.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E038.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E039.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E040.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E041.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E042.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E043.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E044.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E045.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E046.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E047.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E048.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E049.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E050.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E051.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E052.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E053.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E054.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E055.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E056.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E057.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E058.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E059.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E060.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E061.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E062.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E063.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E064.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E065.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E066.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E067.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E068.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E069.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E070.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E071.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E072.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E073.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E074.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E075.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E076.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E077.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E078.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E079.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E080.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E081.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E082.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E083.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E084.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					},
+					{
+						"path": "Kurulus.Osman.S01E085.DUB.WEBRip.1080p.mkv",
+						"folder": ""
+					}
+				],
+				"parts": true,
+				"shows": true
+			},
+			"placed": [
+				["Kurulus.Osman.S01E001.DUB.WEBRip.1080p.mkv", "S1E1", null],
+				["Kurulus.Osman.S01E002.DUB.WEBRip.1080p.mkv", "S1E2", null],
+				["Kurulus.Osman.S01E003.DUB.WEBRip.1080p.mkv", "S1E3", null],
+				["Kurulus.Osman.S01E004.DUB.WEBRip.1080p.mkv", "S1E4", null],
+				["Kurulus.Osman.S01E005.DUB.WEBRip.1080p.mkv", "S1E5", null],
+				["Kurulus.Osman.S01E006.DUB.WEBRip.1080p.mkv", "S1E6", null],
+				["Kurulus.Osman.S01E007.DUB.WEBRip.1080p.mkv", "S1E7", null],
+				["Kurulus.Osman.S01E008.DUB.WEBRip.1080p.mkv", "S1E8", null],
+				["Kurulus.Osman.S01E009.DUB.WEBRip.1080p.mkv", "S1E9", null],
+				["Kurulus.Osman.S01E010.DUB.WEBRip.1080p.mkv", "S1E10", null],
+				["Kurulus.Osman.S01E011.DUB.WEBRip.1080p.mkv", "S1E11", null],
+				["Kurulus.Osman.S01E012.DUB.WEBRip.1080p.mkv", "S1E12", null],
+				["Kurulus.Osman.S01E013.DUB.WEBRip.1080p.mkv", "S1E13", null],
+				["Kurulus.Osman.S01E014.DUB.WEBRip.1080p.mkv", "S1E14", null],
+				["Kurulus.Osman.S01E015.DUB.WEBRip.1080p.mkv", "S1E15", null],
+				["Kurulus.Osman.S01E016.DUB.WEBRip.1080p.mkv", "S1E16", null],
+				["Kurulus.Osman.S01E017.DUB.WEBRip.1080p.mkv", "S1E17", null],
+				["Kurulus.Osman.S01E018.DUB.WEBRip.1080p.mkv", "S1E18", null],
+				["Kurulus.Osman.S01E019.DUB.WEBRip.1080p.mkv", "S1E19", null],
+				["Kurulus.Osman.S01E020.DUB.WEBRip.1080p.mkv", "S1E20", null],
+				["Kurulus.Osman.S01E021.DUB.WEBRip.1080p.mkv", "S1E21", null],
+				["Kurulus.Osman.S01E022.DUB.WEBRip.1080p.mkv", "S1E22", null],
+				["Kurulus.Osman.S01E023.DUB.WEBRip.1080p.mkv", "S1E23", null],
+				["Kurulus.Osman.S01E024.DUB.WEBRip.1080p.mkv", "S1E24", null],
+				["Kurulus.Osman.S01E025.DUB.WEBRip.1080p.mkv", "S1E25", null],
+				["Kurulus.Osman.S01E026.DUB.WEBRip.1080p.mkv", "S1E26", null],
+				["Kurulus.Osman.S01E027.DUB.WEBRip.1080p.mkv", "S1E27", null],
+				["Kurulus.Osman.S01E028.DUB.WEBRip.1080p.mkv", "S2E1", null],
+				["Kurulus.Osman.S01E029.DUB.WEBRip.1080p.mkv", "S2E2", null],
+				["Kurulus.Osman.S01E030.DUB.WEBRip.1080p.mkv", "S2E3", null],
+				["Kurulus.Osman.S01E031.DUB.WEBRip.1080p.mkv", "S2E4", null],
+				["Kurulus.Osman.S01E032.DUB.WEBRip.1080p.mkv", "S2E5", null],
+				["Kurulus.Osman.S01E033.DUB.WEBRip.1080p.mkv", "S2E6", null],
+				["Kurulus.Osman.S01E034.DUB.WEBRip.1080p.mkv", "S2E7", null],
+				["Kurulus.Osman.S01E035.DUB.WEBRip.1080p.mkv", "S2E8", null],
+				["Kurulus.Osman.S01E036.DUB.WEBRip.1080p.mkv", "S2E9", null],
+				["Kurulus.Osman.S01E037.DUB.WEBRip.1080p.mkv", "S2E10", null],
+				["Kurulus.Osman.S01E038.DUB.WEBRip.1080p.mkv", "S2E11", null],
+				["Kurulus.Osman.S01E039.DUB.WEBRip.1080p.mkv", "S2E12", null],
+				["Kurulus.Osman.S01E040.DUB.WEBRip.1080p.mkv", "S2E13", null],
+				["Kurulus.Osman.S01E041.DUB.WEBRip.1080p.mkv", "S2E14", null],
+				["Kurulus.Osman.S01E042.DUB.WEBRip.1080p.mkv", "S2E15", null],
+				["Kurulus.Osman.S01E043.DUB.WEBRip.1080p.mkv", "S2E16", null],
+				["Kurulus.Osman.S01E044.DUB.WEBRip.1080p.mkv", "S2E17", null],
+				["Kurulus.Osman.S01E045.DUB.WEBRip.1080p.mkv", "S2E18", null],
+				["Kurulus.Osman.S01E046.DUB.WEBRip.1080p.mkv", "S2E19", null],
+				["Kurulus.Osman.S01E047.DUB.WEBRip.1080p.mkv", "S2E20", null],
+				["Kurulus.Osman.S01E048.DUB.WEBRip.1080p.mkv", "S2E21", null],
+				["Kurulus.Osman.S01E049.DUB.WEBRip.1080p.mkv", "S2E22", null],
+				["Kurulus.Osman.S01E050.DUB.WEBRip.1080p.mkv", "S2E23", null],
+				["Kurulus.Osman.S01E051.DUB.WEBRip.1080p.mkv", "S2E24", null],
+				["Kurulus.Osman.S01E052.DUB.WEBRip.1080p.mkv", "S2E25", null],
+				["Kurulus.Osman.S01E053.DUB.WEBRip.1080p.mkv", "S2E26", null],
+				["Kurulus.Osman.S01E054.DUB.WEBRip.1080p.mkv", "S2E27", null],
+				["Kurulus.Osman.S01E055.DUB.WEBRip.1080p.mkv", "S2E28", null],
+				["Kurulus.Osman.S01E056.DUB.WEBRip.1080p.mkv", "S2E29", null],
+				["Kurulus.Osman.S01E057.DUB.WEBRip.1080p.mkv", "S2E30", null],
+				["Kurulus.Osman.S01E058.DUB.WEBRip.1080p.mkv", "S2E31", null],
+				["Kurulus.Osman.S01E059.DUB.WEBRip.1080p.mkv", "S2E32", null],
+				["Kurulus.Osman.S01E060.DUB.WEBRip.1080p.mkv", "S2E33", null],
+				["Kurulus.Osman.S01E061.DUB.WEBRip.1080p.mkv", "S2E34", null],
+				["Kurulus.Osman.S01E062.DUB.WEBRip.1080p.mkv", "S2E35", null],
+				["Kurulus.Osman.S01E063.DUB.WEBRip.1080p.mkv", "S2E36", null],
+				["Kurulus.Osman.S01E064.DUB.WEBRip.1080p.mkv", "S2E37", null],
+				["Kurulus.Osman.S01E065.DUB.WEBRip.1080p.mkv", "S3E1", null],
+				["Kurulus.Osman.S01E066.DUB.WEBRip.1080p.mkv", "S3E2", null],
+				["Kurulus.Osman.S01E067.DUB.WEBRip.1080p.mkv", "S3E3", null],
+				["Kurulus.Osman.S01E068.DUB.WEBRip.1080p.mkv", "S3E4", null],
+				["Kurulus.Osman.S01E069.DUB.WEBRip.1080p.mkv", "S3E5", null],
+				["Kurulus.Osman.S01E070.DUB.WEBRip.1080p.mkv", "S3E6", null],
+				["Kurulus.Osman.S01E071.DUB.WEBRip.1080p.mkv", "S3E7", null],
+				["Kurulus.Osman.S01E072.DUB.WEBRip.1080p.mkv", "S3E8", null],
+				["Kurulus.Osman.S01E073.DUB.WEBRip.1080p.mkv", "S3E9", null],
+				["Kurulus.Osman.S01E074.DUB.WEBRip.1080p.mkv", "S3E10", null],
+				["Kurulus.Osman.S01E075.DUB.WEBRip.1080p.mkv", "S3E11", null],
+				["Kurulus.Osman.S01E076.DUB.WEBRip.1080p.mkv", "S3E12", null],
+				["Kurulus.Osman.S01E077.DUB.WEBRip.1080p.mkv", "S3E13", null],
+				["Kurulus.Osman.S01E078.DUB.WEBRip.1080p.mkv", "S3E14", null],
+				["Kurulus.Osman.S01E079.DUB.WEBRip.1080p.mkv", "S3E15", null],
+				["Kurulus.Osman.S01E080.DUB.WEBRip.1080p.mkv", "S3E16", null],
+				["Kurulus.Osman.S01E081.DUB.WEBRip.1080p.mkv", "S3E17", null],
+				["Kurulus.Osman.S01E082.DUB.WEBRip.1080p.mkv", "S3E18", null],
+				["Kurulus.Osman.S01E083.DUB.WEBRip.1080p.mkv", "S3E19", null],
+				["Kurulus.Osman.S01E084.DUB.WEBRip.1080p.mkv", "S3E20", null],
+				["Kurulus.Osman.S01E085.DUB.WEBRip.1080p.mkv", "S3E21", null]
+			]
+		}
+	]
+}

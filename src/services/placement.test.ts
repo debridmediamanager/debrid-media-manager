@@ -13,6 +13,7 @@ import {
 	type PlaceRequest,
 } from '@/services/placement';
 import onePaceFun from '@/test/fixtures/onepace/fun-releases-2026-11-09.json';
+import absoluteGroupPastSeason from '@/test/fixtures/placement/absolute-group-past-season.json';
 import accented from '@/test/fixtures/placement/accented-titles.json';
 import pastCour from '@/test/fixtures/placement/anime-past-cour.json';
 import answers from '@/test/fixtures/placement/answers.json';
@@ -1319,6 +1320,18 @@ describe("TVDB's two halves of a Korean broadcast, numbered past TMDB's season (
 		expect(at('Doctor.John.2019.S01E20.')).toEqual(['S1E10', 2]);
 		// Distorted's halves run 60 and 35 minutes, where TMDB gives its S1E9 30
 		expect(at('Distorted.2017.S01E18.')).toEqual(['S1E9', 2]);
+	});
+});
+
+describe("a dub's season 1 numbered on through TMDB's seasons, as the show's absolute group does (production's placement misses, 2026-12-05)", () => {
+	it("places a season 1 number past TMDB's season 1 on the episode the absolute group lists at it", async () => {
+		const at = await placedCases(absoluteGroupPastSeason);
+		// `Kurulus.Osman.S01.DUB.WEBRip.1080p` runs `S01E001`-`S01E085` where TMDB lists seasons of 27
+		// and 37; TMDB's group "ترقيم مستمر" (type 2) lists E036 at S2E9, which TMDB titles "Episode 36"
+		expect(at('S01E027.')).toEqual(['S1E27', null]);
+		expect(at('S01E028.')).toEqual(['S2E1', null]);
+		expect(at('S01E036.')).toEqual(['S2E9', null]);
+		expect(at('S01E085.')).toEqual(['S3E21', null]);
 	});
 });
 

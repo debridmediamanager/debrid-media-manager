@@ -1946,6 +1946,7 @@ async function placeOnShow(
 	if (DUBBED.test(release.name)) placement.dubOrder = tvdbOrderLookup(showId, sources, DUB_ORDER);
 	placement.packOrder = await packOrderLookup(release, placement.seasons, showId, sources);
 	placement.namedRun = await namedRunLookup(release, placement.seasons, episodes);
+	placement.continuous = await continuousLookup(release, placement.seasons, showId, sources);
 	placement.subtitled = subtitledLookup(release, details, showId, placement.seasons, sources);
 	const imdb = imdbId ? imdbLookup(imdbId, tmdbId, sources) : null;
 	return placeFiles(release, placement, anime, imdb, (files) => answer(files));
@@ -2634,6 +2635,45 @@ async function packOrderLookup(
 	);
 	return async (season, episode) =>
 		used.has(season) ? (order.get(season)?.[episode - 1] ?? null) : null;
+}
+
+/**
+ * TMDB's episode for a pack's season 1 number past TMDB's season 1, by the show's one absolute
+ * episode group: the dubbed `Kurulus.Osman.S01.DUB.WEBRip.1080p` numbers `S01E001`-`S01E085` on
+ * through TMDB's seasons of 27 and 37, as TMDB's group "ترقيم مستمر" (type 2) does, so its `S01E036`
+ * is S2E9. Read only when every numbered file is of season 1, their numbers run past TMDB's season 1,
+ * and the group lists TMDB's season 1 first (that group lists its E15 before E13) and holds them all.
+ */
+async function continuousLookup(
+	release: PlaceRequest,
+	seasons: TmdbSeason[],
+	tmdbId: number,
+	sources: PlacementSources
+): Promise<PlacementShow['continuous'] | undefined> {
+	const single = release.files.length === 1;
+	const numbered = release.files.flatMap((file) => {
+		const numbers = fileNumbers(release.name, file.folder, file.path, single);
+		return numbers && numbers.season !== null ? [numbers] : [];
+	});
+	const first = seasons.find((row) => row.season === 1)?.episodes ?? 0;
+	const last = Math.max(0, ...numbered.map((n) => n.end ?? n.episode));
+	if (!first || last <= first || numbered.some((n) => n.season !== 1)) return undefined;
+	const groups = ((await sources.episodeGroups(tmdbId))?.results ?? []).filter(
+		(group: any) => group?.type === 2
+	);
+	if (groups.length !== 1 || typeof groups[0]?.id !== 'string') return undefined;
+	const order = await groupSeasons(groups[0].id, sources);
+	const [list] = order.values();
+	const opening = new Set(
+		list?.slice(0, first).map(([season, episode]) => `${season}|${episode}`)
+	);
+	if (
+		order.size !== 1 ||
+		list.length < last ||
+		Array.from({ length: first }, (_, n) => `1|${n + 1}`).some((at) => !opening.has(at))
+	)
+		return undefined;
+	return async (episode) => list[episode - 1] ?? null;
 }
 
 /** A show's `alignTvdb` in one of TVDB's orders, with the last episode each list numbers a season to. */
