@@ -96,6 +96,33 @@ describe('fileNumbers', () => {
 		).toMatchObject({ season: 4, episode: 21 });
 	});
 
+	// production's placement misses, 2026-12-04: the group 224's Reborn batch, as its provider lists it
+	it("reads a group's number in brackets as no episode where the name numbers the episode after it", () => {
+		const release = '[224] Katekyo Hitman Reborn! (S1-S9) [BDRip 1080p x265 FLAC]';
+		expect(
+			fileNumbers(
+				release,
+				'Katekyo Hitman Reborn! - S02',
+				'[224] Katekyo Hitman Reborn! - S02 - 034 [BDRip.1080p.x265.FLAC].mkv',
+				false
+			)
+		).toMatchObject({ season: 2, episode: 34 });
+		expect(
+			fileNumbers(
+				release,
+				'Katekyo Hitman Reborn! - S04',
+				'[224] Katekyo Hitman Reborn! - S04 - 101 [BDRip.1080p.x265.FLAC].mkv',
+				false
+			)
+		).toMatchObject({ season: 4, episode: 101 });
+		// a number in brackets before a title alone is still the episode's
+		expect(
+			fileNumbers('My Life as a Teenage Robot', 'Season 1', '[10] Speak No Evil.mkv', false)
+		).toMatchObject({
+			episode: 10,
+		});
+	});
+
 	it('keeps the first episode a name gives and ends a multi-episode file on the last', () => {
 		expect(
 			fileNumbers(

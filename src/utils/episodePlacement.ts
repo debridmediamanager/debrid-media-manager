@@ -226,6 +226,16 @@ const EXTRAS_FOLDER =
 // Life as a Teenage Robot's `Season 1/[10] Speak No Evil [The Cyclonus Horde]`; never a season 0,
 // which is a group (`[0x539] Seishun Buta Yarou…`)
 const BRACKETED_NUMBER = /^\[(\d{1,3}|0?[1-9]\d?x\d{1,3})\](?=\s)/i;
+// but a group's number where the name numbers the episode itself after it: `[224] Katekyo Hitman
+// Reborn! - S02 - 034` is the group 224's S2E34
+const NUMBERED_AFTER =
+	/(?:^|[\s._([-])(?:s\d{1,2}(?:e\d{1,4})?|e\d{1,4}|ep\.?\s?\d{1,4})(?![a-z0-9])|\s-\s\d{1,4}(?![\dx])/i;
+const unbracketed = (stem: string) => {
+	const bracket = BRACKETED_NUMBER.exec(stem);
+	return bracket && !NUMBERED_AFTER.test(stem.slice(bracket[0].length))
+		? stem.replace(BRACKETED_NUMBER, '$1')
+		: stem;
+};
 // `35. Returning Memories`, `02 - Who Mourns for Adonais`, `-01 Are You Afraid of the Dark`.
 const LEADING = /^-?(\d{1,3})(?:\.\s*|\s+-\s+|\s+)[^\d\s]/;
 // The season's number before the episode's, in that season's folder: `601 - The Tale of…`, `1.01. A Night…`.
@@ -519,7 +529,7 @@ export function fileNumbers(
 	single: boolean
 ): FileNumbers | null {
 	const file = path.split('/').pop() ?? path;
-	const named = file.replace(EXTENSION, '').replace(BRACKETED_NUMBER, '$1');
+	const named = unbracketed(file.replace(EXTENSION, ''));
 	const stem = OVA_NUMBER.test(named) ? named.replace(ZURG_EXTRA, '') : named;
 	if (SAMPLE.test(stem) || EXTRA_SUFFIX.test(stem)) return null;
 	const below = (folder?.split('/').pop() ?? '').trim();
@@ -1621,7 +1631,7 @@ export function titleOf(
 
 /** What follows a file's episode token, its code or its number, where its title is. */
 function titleRest(file: string, numbers: FileNumbers): string {
-	const stem = file.replace(EXTENSION, '').replace(BRACKETED_NUMBER, '$1');
+	const stem = unbracketed(file.replace(EXTENSION, ''));
 	// a group's bracket is no episode token (`[0x539]`); it can be the number (`[Episode 19] …`)
 	const grouped = stem.match(LEADING_GROUPS)?.[0].length ?? 0;
 	const token = SCENE_TOKEN.exec(stem.slice(grouped));
