@@ -350,8 +350,12 @@ const fold = (text: string) => text.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase()
 function sceneNumbers(name: string): FileNumbers | null {
 	const year = YEAR_EPISODE.exec(name);
 	if (year) return { season: Number(year[1]), episode: Number(year[2]), end: null };
-	const pairs = [...namedEpisodes(name.replace(TITLED_RUNNING, '').replace(S_NXM, ''))].map(
-		(key) => key.split(':').map(Number)
+	// the name up to a running number before the title: Bleach's `S11E02 - 207 - 12th Divisions New
+	// Captain` is no run S11E2-12, the title's own number read as its end
+	const running = TITLED_RUNNING.exec(name);
+	const scene = running ? name.slice(0, running.index) : name;
+	const pairs = [...namedEpisodes(scene.replace(S_NXM, ''))].map((key) =>
+		key.split(':').map(Number)
 	);
 	if (pairs.length > 0) {
 		// the first as named: `Family Guy - S11E16 - 12 and a Half Angry Men` is no episode 12

@@ -72,6 +72,7 @@ import runByNumbersFinale from '@/test/fixtures/placement/run-by-numbers-generic
 import runByNumbersSegments from '@/test/fixtures/placement/run-by-numbers-segment-episodes.json';
 import runTogether from '@/test/fixtures/placement/run-together-segments.json';
 import runningBeforeTitle from '@/test/fixtures/placement/running-number-before-title.json';
+import runningBeforeNumbered from '@/test/fixtures/placement/running-number-numbered-title.json';
 import sBeforeNxm from '@/test/fixtures/placement/s-before-nxm.json';
 import saga from '@/test/fixtures/placement/saga-titles.json';
 import seasonHyphen from '@/test/fixtures/placement/season-hyphen-episode.json';
@@ -975,6 +976,34 @@ describe("a running number between a file's episode and its title (Thomas & Frie
 		expect(at.map(([, place]) => place)).toEqual(
 			Array.from({ length: 26 }, (_, n) => `S2E${n + 1}`)
 		);
+	});
+
+	it('reads a title starting with a number of its own after the running number as no range', async () => {
+		const { releases } = await place(
+			[runningBeforeNumbered.request as PlaceRequest],
+			Infinity,
+			recordedSources(runningBeforeNumbered.answers)
+		);
+		expect(releases[0]).toMatchObject({ kind: 'tv', imdbId: 'tt0434665', tmdbId: 30984 });
+		const at = releases[0].files.map((f) => [
+			f.path,
+			f.season === null
+				? null
+				: `S${f.season}E${f.episode}${f.episodeEnd ? `-${f.episodeEnd}` : ''}`,
+		]);
+		// `placed` records the release as placed today, not as TMDB titles it: `S06E05 - 114 -
+		// Reunion Ichigo and Rukia`, on S1E41 by the title TMDB gives S1E41, is S1E114 "Reunion,
+		// Ichigo and Rukia and Soul Reapers"
+		expect(at).toEqual(runningBeforeNumbered.placed);
+		const of = (part: string) => at.find(([path]) => path!.includes(part))![1];
+		// `S11E02 - 207 - 12th Divisions New Captain` read as S1E207-217 and `S16E01 - 343 - 3rd Year
+		// High School Student!` as S1E343-345, which took TMDB's S1E208 "Aizen and the Genius Boy",
+		// S1E344 and S1E345 from the files numbered so
+		expect(of('S11E02 - 207')).toBe('S1E207');
+		expect(of('S11E03 - 208')).toBe('S1E208');
+		expect(of('S16E01 - 343')).toBe('S1E343');
+		expect(of('S16E02 - 344')).toBe('S1E344');
+		expect(of('S16E03 - 345')).toBe('S1E345');
 	});
 });
 
