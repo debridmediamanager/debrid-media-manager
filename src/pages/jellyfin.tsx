@@ -141,8 +141,8 @@ function SetupGuide({
 		<>
 			<Card title="1. Add the repository to Jellyfin">
 				<p className="mb-3 text-gray-300">
-					In Jellyfin: Dashboard → Plugins → <strong>Repositories</strong> →{' '}
-					<strong>+</strong>. It needs Jellyfin 12.
+					In Jellyfin: Dashboard → Plugins → <strong>Manage Repositories</strong> →{' '}
+					<strong>New Repository</strong>. It needs Jellyfin 12.
 				</p>
 				<div className="rounded bg-gray-900/60 px-3 py-1">
 					<Field
@@ -182,7 +182,7 @@ function SetupGuide({
 
 			<Card title="2. Install the ones you use">
 				<p className="mb-3 text-gray-300">
-					Dashboard → Plugins → <strong>Catalog</strong>, then restart Jellyfin. Install
+					Dashboard → Plugins → <strong>Available</strong>, then restart Jellyfin. Install
 					only the accounts you have. They do not need each other.
 				</p>
 				<div className="rounded bg-gray-900/60 px-3 py-1">
@@ -245,7 +245,8 @@ function SetupGuide({
 				</div>
 				<p className="mt-3 text-xs text-gray-400">
 					Updates arrive the same way anything else in Jellyfin does. When a new version
-					is published the Catalog offers it, so there is nothing to download by hand.
+					is published Jellyfin offers it under Plugins, so there is nothing to download
+					by hand.
 				</p>
 				<p className="mt-2 text-xs text-gray-400">
 					<a

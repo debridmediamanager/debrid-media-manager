@@ -411,6 +411,50 @@ export function withAlternatesMeta(xml: string, alternates: string[], id?: strin
 	return xml.replace(/<nzb\b[^>]*>/i, (open) => `${open}\n\t<head>\n\t\t${metas}\n\t</head>`);
 }
 
+/**
+ * The name a sanitized NZB's own head gives its release, decoded, or none. Read
+ * the way `sanitizeNzb` reads it, so a `title` counts as the name it becomes.
+ * Only the head is searched, so a large NZB is not walked to its end.
+ */
+export function nzbHeadName(xml: string): string | undefined {
+	const end = xml.search(/<\/head>/i);
+	if (end < 0) return undefined;
+	let title: string | undefined;
+	for (const match of xml.slice(0, end).matchAll(META_RE)) {
+		const type = parseAttrs(match[1]).type;
+		const value = decodeEntities(match[2]).trim();
+		if (!value || isIndexerToken(value)) continue;
+		if (type === 'name') return value;
+		if (type === 'title') title ??= value;
+	}
+	return title;
+}
+
+/**
+ * What XML 1.0 text cannot carry (C0 controls, U+FFFE/U+FFFF, unpaired
+ * surrogates), plus the tab and line breaks a one-line name has no use for.
+ */
+const NOT_NAME_TEXT_RE =
+	/[\x00-\x1f\x7f\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
+
+/**
+ * A sanitized NZB named `name` when its own head names nothing, for the copy
+ * that goes out and never for what is stored: the name a downloader shows comes
+ * from here, and an NZB that has its own keeps it. Put first in the head, where
+ * `sanitizeNzb` writes it, so a later pass reads it back as it would its own.
+ */
+export function withNameMeta(xml: string, name: string): string {
+	if (nzbHeadName(xml) !== undefined) return xml;
+	const text = name.replace(NOT_NAME_TEXT_RE, '').trim();
+	if (!text) return xml;
+	const meta = `<meta type="name">${escapeText(text)}</meta>`;
+	// Function replacers: a release title may well contain `$&`.
+	if (/<head\b[^>]*>/i.test(xml)) {
+		return xml.replace(/<head\b[^>]*>/i, (open) => `${open}\n\t\t${meta}`);
+	}
+	return xml.replace(/<nzb\b[^>]*>/i, (open) => `${open}\n\t<head>\n\t\t${meta}\n\t</head>`);
+}
+
 export function sanitizeNzb(xml: string, options: SanitizeOptions = {}): SanitizedNzb {
 	const steps = sanitizeSteps(xml, options);
 	let step = steps.next();
