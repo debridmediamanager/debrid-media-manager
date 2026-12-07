@@ -35,6 +35,8 @@ describe('/api/availability', () => {
 		vi.clearAllMocks();
 		vi.mocked(validateProblemToken).mockReturnValue(true);
 		mockRepository.upsertAvailability = vi.fn().mockResolvedValue(undefined);
+		// a release belongs where it was reported unless a test says otherwise
+		mockRepository.titleToRecord = vi.fn(async (imdbId: string) => imdbId);
 		vi.mocked(getTorrentInfo).mockResolvedValue(rdMovie as any);
 	});
 
@@ -112,5 +114,23 @@ describe('/api/availability', () => {
 	it('returns 500 when persistence fails', async () => {
 		mockRepository.upsertAvailability = vi.fn().mockRejectedValue(new Error('db'));
 		expect((await post(body())).status).toHaveBeenCalledWith(500);
+	});
+	// Twelve Monkeys and Heat remuxes added from Shawshank's page were recorded under Shawshank
+	// for good, and DMM Cast offered them there (2026-12-07).
+	it('records a release added from a page it does not belong on under its own film', async () => {
+		mockRepository.titleToRecord = vi.fn().mockResolvedValue('tt0114746');
+		const res = await post(body({ imdbId: 'tt0111161' }));
+		expect(res.status).toHaveBeenCalledWith(200);
+		expect(mockRepository.titleToRecord).toHaveBeenCalledWith('tt0111161', rdMovie.hash);
+		expect(vi.mocked(mockRepository.upsertAvailability).mock.calls[0][0].imdbId).toBe(
+			'tt0114746'
+		);
+	});
+
+	it('records a collection that belongs to several films under none of them', async () => {
+		mockRepository.titleToRecord = vi.fn().mockResolvedValue(null);
+		const res = await post(body({ imdbId: 'tt0061452' }));
+		expect(res.status).toHaveBeenCalledWith(409);
+		expect(mockRepository.upsertAvailability).not.toHaveBeenCalled();
 	});
 });

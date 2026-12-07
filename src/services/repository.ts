@@ -633,6 +633,15 @@ export class Repository {
 		return this.availabilityService.getIMDBIdByHash(hash);
 	}
 
+	/**
+	 * The title to record a cached release under when a page reports it under `imdbId`: that
+	 * title, the one it belongs to if the junk cleaner moved it off that page, or null for a
+	 * collection that belongs to several. See `misfiledReleases`.
+	 */
+	public titleToRecord(imdbId: string, hash: string) {
+		return this.availabilityService.titleToRecord(imdbId, hash);
+	}
+
 	public saveIMDBIdMapping(hash: string, imdbId: string) {
 		return this.availabilityService.saveIMDBIdMapping(hash, imdbId);
 	}

@@ -4,6 +4,7 @@ import { isFilmFile } from '@/utils/selectable';
 import { AD_EVICTED_PREFIX } from './availability';
 import { parseImdbId } from './cast';
 import { DatabaseClient } from './client';
+import { withoutMisfiled } from './misfiledReleases';
 
 const AD_LOCKED_LINK_PREFIX = 'https://alldebrid.com/f/';
 /** Below this a file is a sample, a .txt or a .nfo, not the release. */
@@ -572,7 +573,9 @@ export class AllDebridCastService extends DatabaseClient {
 			take: limit * 3,
 		});
 		const seen = new Set<string>();
-		return files
+		// never another film's release filed under this title (`misfiledReleases`)
+		const filed = await withoutMisfiled(this.prisma, baseImdbId, files);
+		return filed
 			.filter((file) => isFilmFile(file.path))
 			.filter((file) => !seen.has(file.hash) && seen.add(file.hash))
 			.slice(0, limit)

@@ -116,10 +116,17 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 			return res.status(400).json({ error: 'Only films and shows are recorded' });
 		}
 
+		// a Ready release added from a page it does not belong on goes to the title it belongs to;
+		// a non-Ready observation only invalidates and keeps what it was given
+		const title = statusCode === 4 ? await db.titleToRecord(imdbId, hash) : imdbId;
+		if (title === null) {
+			return res.status(409).json({ error: 'This release belongs to several other titles' });
+		}
+
 		// Store in database
 		await db.upsertAvailabilityAd({
 			hash: hash.toLowerCase(), // AllDebrid returns lowercase hashes
-			imdbId,
+			imdbId: title,
 			filename,
 			size,
 			status,

@@ -1,0 +1,240 @@
+{
+	"rows": [
+		{
+			"hash": "4ff04d0d5fd664154ba0c7eebe4d69dc8fc4fb61",
+			"imdbId": "tt0111161",
+			"verdict": "trash"
+		},
+		{
+			"hash": "4ff04d0d5fd664154ba0c7eebe4d69dc8fc4fb61",
+			"imdbId": "tt0114746",
+			"verdict": "keep"
+		},
+		{
+			"hash": "4ff04d0d5fd664154ba0c7eebe4d69dc8fc4fb61",
+			"imdbId": "tt9048840",
+			"verdict": "trash"
+		},
+		{
+			"hash": "60a47255e05eea6ac350b75f2ee3be2394c93815",
+			"imdbId": "tt0111161",
+			"verdict": "trash"
+		},
+		{
+			"hash": "60a47255e05eea6ac350b75f2ee3be2394c93815",
+			"imdbId": "tt0113277",
+			"verdict": "keep"
+		},
+		{
+			"hash": "60a47255e05eea6ac350b75f2ee3be2394c93815",
+			"imdbId": "tt0113277",
+			"verdict": "keep"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0055928",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0057076",
+			"verdict": "keep"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0057076",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0058150",
+			"verdict": "keep"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0058150",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0059800",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0061452",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0062512",
+			"verdict": "keep"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0064757",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0066995",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0070328",
+			"verdict": "keep"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0070328",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0071807",
+			"verdict": "keep"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0071807",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0076752",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0079574",
+			"verdict": "keep"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0079574",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0082398",
+			"verdict": "keep"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0082398",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0086006",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0086034",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0090264",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0093428",
+			"verdict": "keep"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0093428",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0097742",
+			"verdict": "keep"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0097742",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0113189",
+			"verdict": "keep"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0113189",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0120347",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0143145",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0246460",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0381061",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt0830515",
+			"verdict": "keep"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt1074638",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt2379713",
+			"verdict": "trash"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt2382320",
+			"verdict": "keep"
+		},
+		{
+			"hash": "787aefa8345410a67193d1e5a5361551eb7ffb65",
+			"imdbId": "tt2382320",
+			"verdict": "trash"
+		},
+		{
+			"hash": "8367c3dedc6ef2e0e99d26d11a21d6435d362a64",
+			"imdbId": "tt0120915",
+			"verdict": "trash"
+		},
+		{
+			"hash": "8367c3dedc6ef2e0e99d26d11a21d6435d362a64",
+			"imdbId": "tt0120915",
+			"verdict": "trash"
+		},
+		{
+			"hash": "8367c3dedc6ef2e0e99d26d11a21d6435d362a64",
+			"imdbId": "tt0120915",
+			"verdict": "trash"
+		},
+		{
+			"hash": "a7d6a7f85c5e1e01d3d81c9b5d02ef24375361c4",
+			"imdbId": "tt0111161",
+			"verdict": "keep"
+		}
+	],
+	"source": "dmmdb ScrapedVerdict, read 2026-12-07 for releases recorded under tt0111161 (Shawshank), tt0120915 (Phantom Menace) and tt0061452 (a James Bond collection)"
+}

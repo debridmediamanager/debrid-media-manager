@@ -64,9 +64,15 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 			return res.status(400).json({ error: 'Only films and shows are recorded' });
 		}
 
+		// a release added from a page it does not belong on goes to the title it belongs to
+		const title = await db.titleToRecord(imdbId, info.hash);
+		if (title === null) {
+			return res.status(409).json({ error: 'This release belongs to several other titles' });
+		}
+
 		await db.upsertAvailability({
 			hash: info.hash.toLowerCase(),
-			imdbId,
+			imdbId: title,
 			filename: info.filename,
 			originalFilename: info.original_filename,
 			bytes: info.bytes,

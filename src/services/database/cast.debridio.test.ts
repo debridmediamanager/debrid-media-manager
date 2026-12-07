@@ -13,6 +13,8 @@ import { CastService } from './cast';
 type FileRow = (typeof fixture.titles)[number]['files'][number];
 
 const prismaMock = vi.hoisted(() => ({
+	// no verdicts: nothing is misfiled unless a test says so (`misfiledReleases`)
+	scrapedVerdict: { findMany: vi.fn().mockResolvedValue([]) },
 	availableFile: { findMany: vi.fn() },
 	available: { findMany: vi.fn() },
 	cast: { groupBy: vi.fn(), findFirst: vi.fn() },

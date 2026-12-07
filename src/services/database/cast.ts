@@ -3,6 +3,7 @@ import { RD_DOWNLOAD_LINK_PREFIX } from '@/utils/rdCastLink';
 import { rdLinkCutoff } from '@/utils/rdLinkRot';
 import { isFilmFile } from '@/utils/selectable';
 import { DatabaseClient } from './client';
+import { withoutMisfiled } from './misfiledReleases';
 
 interface LatestCast {
 	url: string;
@@ -537,17 +538,22 @@ export class CastService extends DatabaseClient {
 			take: limit * 2,
 		});
 
-		// a stream is a film or an episode: never a sample-sized .rar part, an .exe or an .nfo
-		const fileStreams = availableFileResults
-			.filter((file) => file.link && isFilmFile(file.path))
-			.map((file) => ({
-				url: file.link,
-				link: file.link,
-				size: Number(file.bytes) / 1024 / 1024,
-				filename: file.path.split('/').pop() || file.path,
-				hash: file.hash,
-				source: 'file' as const,
-			}));
+		// a stream is a film or an episode: never a sample-sized .rar part, an .exe or an .nfo,
+		// and never another film's release filed under this title (`misfiledReleases`)
+		const fileStreams = await withoutMisfiled(
+			this.prisma,
+			baseImdbId,
+			availableFileResults
+				.filter((file) => file.link && isFilmFile(file.path))
+				.map((file) => ({
+					url: file.link,
+					link: file.link,
+					size: Number(file.bytes) / 1024 / 1024,
+					filename: file.path.split('/').pop() || file.path,
+					hash: file.hash,
+					source: 'file' as const,
+				}))
+		);
 
 		if (fileStreams.length >= limit) {
 			return fileStreams.slice(0, limit);
@@ -588,29 +594,33 @@ export class CastService extends DatabaseClient {
 			take: remainingAfterFiles * 2,
 		});
 
-		const torrentStreams = availableItems
-			.filter((item) => {
-				if (item.files.length === 0 || !item.files[0]?.link) {
-					return false;
-				}
-				if (!isFilmFile(item.files[0].path)) return false;
-				const file = item.files[0];
-				if (!hasEpisodeFilters) {
+		const torrentStreams = await withoutMisfiled(
+			this.prisma,
+			baseImdbId,
+			availableItems
+				.filter((item) => {
+					if (item.files.length === 0 || !item.files[0]?.link) {
+						return false;
+					}
+					if (!isFilmFile(item.files[0].path)) return false;
+					const file = item.files[0];
+					if (!hasEpisodeFilters) {
+						return true;
+					}
+					if (file.season !== null || file.episode !== null) {
+						return false;
+					}
 					return true;
-				}
-				if (file.season !== null || file.episode !== null) {
-					return false;
-				}
-				return true;
-			})
-			.map((item) => ({
-				url: item.files[0].link,
-				link: item.files[0].link,
-				size: Number(item.files[0].bytes) / 1024 / 1024,
-				filename: item.files[0].path.split('/').pop() || item.filename,
-				hash: item.hash,
-				source: 'torrent' as const,
-			}));
+				})
+				.map((item) => ({
+					url: item.files[0].link,
+					link: item.files[0].link,
+					size: Number(item.files[0].bytes) / 1024 / 1024,
+					filename: item.files[0].path.split('/').pop() || item.filename,
+					hash: item.hash,
+					source: 'torrent' as const,
+				}))
+		);
 
 		const combinedAvailable = [...fileStreams, ...torrentStreams];
 
@@ -667,19 +677,24 @@ export class CastService extends DatabaseClient {
 			)
 		).filter((item): item is NonNullable<typeof item> => item !== null);
 
-		const castStreams = otherCastItems
-			.filter(
-				(item): item is { url: string; link: string; size: bigint; hash: string } =>
-					item.link !== null
-			)
-			.map((item) => ({
-				url: item.url,
-				link: item.link,
-				size: Number(item.size),
-				filename: item.url.split('/').pop() || 'Unknown',
-				hash: item.hash,
-				source: 'cast' as const,
-			}));
+		// a member's cast filed under the wrong title is left out the same way
+		const castStreams = await withoutMisfiled(
+			this.prisma,
+			baseImdbId,
+			otherCastItems
+				.filter(
+					(item): item is { url: string; link: string; size: bigint; hash: string } =>
+						item.link !== null
+				)
+				.map((item) => ({
+					url: item.url,
+					link: item.link,
+					size: Number(item.size),
+					filename: item.url.split('/').pop() || 'Unknown',
+					hash: item.hash,
+					source: 'cast' as const,
+				}))
+		);
 
 		const allStreams = [...combinedAvailable, ...castStreams]
 			.sort((a, b) => b.size - a.size)

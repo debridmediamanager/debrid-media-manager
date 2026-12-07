@@ -1,9 +1,12 @@
 import dlTv from '@/test/fixtures/libraryAvailability/dl_tv.json';
 import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+import misfiledVerdicts from './__fixtures__/misfiled-release-verdicts-2026-12-07.json';
 import { episodeOfFile } from './availability';
 import { DebridLinkCastService } from './debridLinkCast';
 
 const prismaMock = vi.hoisted(() => ({
+	// no verdicts: nothing is misfiled unless a test says so (`misfiledReleases`)
+	scrapedVerdict: { findMany: vi.fn().mockResolvedValue([]) },
 	debridLinkCastProfile: {
 		upsert: vi.fn(),
 		findUnique: vi.fn(),
@@ -25,6 +28,17 @@ vi.mock('./client', () => ({
 	},
 }));
 
+/** `ScrapedVerdict` as recorded for the releases filed under Shawshank (dmmdb, 2026-12-07). */
+const serveVerdicts = () =>
+	prismaMock.scrapedVerdict.findMany.mockImplementation(
+		async ({ where }: { where: { hash: { in: string[] } } }) =>
+			misfiledVerdicts.rows.filter((row) => where.hash.in.includes(row.hash))
+	);
+// Twelve Monkeys and Heat, recorded under Shawshank (tt0111161); the third is Shawshank's own.
+const TWELVE_MONKEYS = '4ff04d0d5fd664154ba0c7eebe4d69dc8fc4fb61';
+const HEAT = '60a47255e05eea6ac350b75f2ee3be2394c93815';
+const SHAWSHANK = 'a7d6a7f85c5e1e01d3d81c9b5d02ef24375361c4';
+
 describe('DebridLinkCastService', () => {
 	let service: DebridLinkCastService;
 
@@ -36,6 +50,7 @@ describe('DebridLinkCastService', () => {
 		prismaMock.debridLinkCast.findFirst.mockResolvedValue(null);
 		prismaMock.availableDlFile.findMany.mockReset();
 		prismaMock.availableDlFile.findMany.mockResolvedValue([]);
+		prismaMock.scrapedVerdict.findMany.mockResolvedValue([]);
 	});
 
 	// Friends S05E10 offered nothing on DL Cast (2026-11-06) while DMM had the whole S05 pack
@@ -306,5 +321,24 @@ describe('DebridLinkCastService', () => {
 				not: null,
 			});
 		});
+	});
+	it("leaves other films' releases recorded under a title out of its streams", async () => {
+		serveVerdicts();
+		prismaMock.availableDlFile.findMany.mockResolvedValue([
+			{
+				hash: TWELVE_MONKEYS,
+				path: 'Twelve.Monkeys.1995.Arrow Films.UHD.BDRemux.2160p.HDR.DoVi.P7.mkv',
+				bytes: BigInt(110_300_000_000),
+			},
+			{
+				hash: SHAWSHANK,
+				path: 'The Shawshank Redemption (1994) - UHD BD-Remux by Wild_Cat.mkv',
+				bytes: BigInt(93_900_000_000),
+			},
+		]);
+
+		const streams = await service.getOtherStreams('tt0111161', 'user-1', 5);
+
+		expect(streams.map((s) => s.hash)).toEqual([SHAWSHANK]);
 	});
 });

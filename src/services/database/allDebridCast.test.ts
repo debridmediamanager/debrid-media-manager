@@ -1,8 +1,11 @@
 import fixture from '@/test/fixtures/allDebridAvailable/available-ad-files.json';
 import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+import misfiledVerdicts from './__fixtures__/misfiled-release-verdicts-2026-12-07.json';
 import { AllDebridCastService } from './allDebridCast';
 
 const prismaMock = vi.hoisted(() => ({
+	// no verdicts: nothing is misfiled unless a test says so (`misfiledReleases`)
+	scrapedVerdict: { findMany: vi.fn().mockResolvedValue([]) },
 	allDebridCastProfile: {
 		upsert: vi.fn(),
 		findUnique: vi.fn(),
@@ -27,6 +30,17 @@ vi.mock('./client', () => ({
 	},
 }));
 
+/** `ScrapedVerdict` as recorded for the releases filed under Shawshank (dmmdb, 2026-12-07). */
+const serveVerdicts = () =>
+	prismaMock.scrapedVerdict.findMany.mockImplementation(
+		async ({ where }: { where: { hash: { in: string[] } } }) =>
+			misfiledVerdicts.rows.filter((row) => where.hash.in.includes(row.hash))
+	);
+// Twelve Monkeys and Heat, recorded under Shawshank (tt0111161); the third is Shawshank's own.
+const TWELVE_MONKEYS = '4ff04d0d5fd664154ba0c7eebe4d69dc8fc4fb61';
+const HEAT = '60a47255e05eea6ac350b75f2ee3be2394c93815';
+const SHAWSHANK = 'a7d6a7f85c5e1e01d3d81c9b5d02ef24375361c4';
+
 describe('AllDebridCastService', () => {
 	let service: AllDebridCastService;
 
@@ -35,6 +49,7 @@ describe('AllDebridCastService', () => {
 		Object.values(prismaMock.allDebridCastProfile).forEach((fn) => (fn as Mock).mockReset());
 		Object.values(prismaMock.allDebridCast).forEach((fn) => (fn as Mock).mockReset());
 		prismaMock.availableAdFile.findMany.mockReset().mockResolvedValue([]);
+		prismaMock.scrapedVerdict.findMany.mockResolvedValue([]);
 	});
 
 	it('never redeems an arbitrary legacy URL from the shared cast lookup', async () => {
@@ -525,5 +540,29 @@ describe('AllDebridCastService', () => {
 			expect(prismaMock.allDebridCast.groupBy).not.toHaveBeenCalled();
 			consoleSpy.mockRestore();
 		});
+	});
+	it("leaves other films' releases recorded under a title out of its streams", async () => {
+		serveVerdicts();
+		prismaMock.availableAdFile.findMany.mockResolvedValue([
+			{
+				hash: HEAT,
+				link: 'https://alldebrid.com/f/HEAT',
+				path: 'Heat (1995) UHD_BDRemux_2160p_HDR_BT2020_x265.mkv',
+				bytes: BigInt(109_300_000_000),
+			},
+			{
+				hash: SHAWSHANK,
+				link: 'https://alldebrid.com/f/SHAWSHANK',
+				path: 'The Shawshank Redemption (1994) - UHD BD-Remux by Wild_Cat.mkv',
+				bytes: BigInt(93_900_000_000),
+			},
+		]);
+		prismaMock.allDebridCast.groupBy.mockResolvedValue([]);
+		const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+
+		const streams = await service.getOtherStreams('tt0111161', 'u1', 5);
+
+		expect(streams.map((s) => s.hash)).toEqual([SHAWSHANK]);
+		consoleSpy.mockRestore();
 	});
 });

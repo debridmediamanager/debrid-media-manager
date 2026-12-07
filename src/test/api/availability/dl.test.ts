@@ -48,6 +48,8 @@ describe('/api/availability/dl', () => {
 		vi.clearAllMocks();
 		vi.mocked(validateProblemToken).mockReturnValue(true);
 		mockRepository.upsertAvailabilityDl = vi.fn().mockResolvedValue(undefined);
+		// a release belongs where it was reported unless a test says otherwise
+		mockRepository.titleToRecord = vi.fn(async (imdbId: string) => imdbId);
 		mockRepository.checkAvailabilityDl = vi.fn().mockResolvedValue([]);
 		mockRepository.removeAvailabilityDl = vi.fn().mockResolvedValue(undefined);
 	});
@@ -57,6 +59,28 @@ describe('/api/availability/dl', () => {
 	// Until 2026-11-05 the route recorded whatever files and percentages a page posted, and
 	// forgot any release on request. DMM now asks Debrid-Link itself with its probe account:
 	// the recorded bare-hash adds of DMM's 25 largest Verity releases (2026-11-04).
+	it('records a release added from a page it does not belong on under its own film', async () => {
+		stubDlProbeAccount();
+		mockRepository.titleToRecord = vi.fn().mockResolvedValue('tt0114746');
+		const res = await call(submit, {
+			body: { ...token, hash: verityWhole[0].hash, imdbId: 'tt0111161' },
+		});
+		expect(res.status).toHaveBeenCalledWith(200);
+		expect(vi.mocked(mockRepository.upsertAvailabilityDl).mock.calls[0][0].imdbId).toBe(
+			'tt0114746'
+		);
+	});
+
+	it('records a collection that belongs to several films under none of them', async () => {
+		stubDlProbeAccount();
+		mockRepository.titleToRecord = vi.fn().mockResolvedValue(null);
+		const res = await call(submit, {
+			body: { ...token, hash: verityWhole[0].hash, imdbId: 'tt0061452' },
+		});
+		expect(res.status).toHaveBeenCalledWith(409);
+		expect(mockRepository.upsertAvailabilityDl).not.toHaveBeenCalled();
+	});
+
 	it('records a release Debrid-Link holds whole, from what Debrid-Link lists', async () => {
 		const { held, calls } = stubDlProbeAccount();
 		const hit = verityWhole[0];
