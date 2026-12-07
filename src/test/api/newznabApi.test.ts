@@ -2101,6 +2101,7 @@ describe('GET /api/newznab/api names the NZB it serves after the release', () =>
 	it('keeps URLs, keys and tokens out of the name it writes', async () => {
 		for (const title of [
 			'https://example.invalid/getnzb?r=secret',
+			'Some.Release from https://example.invalid/getnzb',
 			`Some.Release ${SPONSOR_KEY}`,
 			`Some.Release ${DS_ID()}`,
 			'Ab1c2d3e4f5g6h7i8j9k0l1m2n3o4p5q6r7s8',

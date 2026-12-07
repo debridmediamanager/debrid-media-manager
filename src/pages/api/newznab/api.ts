@@ -76,7 +76,7 @@ interface GrabLink {
  */
 function linkTitleAsName({ token, title, apiKey }: GrabLink): string | undefined {
 	if (!title || isIndexerToken(title)) return undefined;
-	if (/[a-z][a-z0-9+.-]*:\/\//i.test(title)) return undefined;
+	if (title.includes('://')) return undefined;
 	const lower = title.toLowerCase();
 	if (lower.includes(token.toLowerCase())) return undefined;
 	if (apiKey && lower.includes(apiKey.toLowerCase())) return undefined;
