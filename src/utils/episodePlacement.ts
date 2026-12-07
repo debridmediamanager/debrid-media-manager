@@ -1195,11 +1195,18 @@ async function placeByRules(
 	// whether the number may be counted through the show's seasons (`absolute`)
 	let counted = true;
 	// or a scene name that titles the show and then one of its series, which the index knows as
-	// a cour: `Bleach.Thousand.Year.Blood.War.S01E43` is that series' 43rd, TMDB's S2E43
+	// a cour: `Bleach.Thousand.Year.Blood.War.S01E43` is that series' 43rd, TMDB's S2E43; or a file
+	// that does where its release names no entry, misspelling the show: `Jojo Bizzare Adventure Part 6
+	// Stone's Ocean` holds `JoJo's Bizarre Adventure STONE OCEAN  Episode 13`, Stone Ocean's 13th, not
+	// the show's. A release that names one is that entry's (`Monogatari (season1-4+SP+Movie)` is
+	// Bakemonogatari's), and its `Monogatari Series - 05` no episode of it.
 	const [ownRelease, ownFile] = [ungrouped(release, show), ungrouped(file, show)];
 	if (
 		mapped &&
-		(fansubShaped(release) || fansubShaped(file) || namesASubtitle(ownRelease, show))
+		(fansubShaped(release) ||
+			fansubShaped(file) ||
+			namesASubtitle(ownRelease, show) ||
+			(namesASubtitle(ownFile, show) && !lookup(mapped, ownRelease)))
 	) {
 		const hit = lookupAnime(mapped, ownRelease, ownFile);
 		// A fansub cour whose numbers TMDB does not list is not counted through the show when

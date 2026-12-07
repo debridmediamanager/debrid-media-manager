@@ -4854,4 +4854,32 @@ describe('Stone Ocean packs that name the show in their own ways', () => {
 		const anime = /^\[Anime Time\]/;
 		expect(byNumber(await placeAll(), anime)).toEqual(ownNumbers(anime));
 	});
+
+	it("places a file naming the show's part on it where its release misspells the show", async () => {
+		// `Jojo Bizzare Adventure Part 6  Stone's Ocean` holds `JoJo's Bizarre Adventure STONE OCEAN
+		// Episode 13` to 24, which were counted through the show to Phantom Blood's S1E13
+		const misspelt = /Bizzare/;
+		expect(byNumber(await placeAll(), misspelt)).toEqual(ownNumbers(misspelt));
+	});
+
+	it("reads no file's subtitle under a release that names an entry", async () => {
+		// `Monogatari (season1-4+SP+Movie)` names Bakemonogatari's entry: read by their own subtitle, its
+		// `[Season-3] Monogatari Series - 05` and the rest were filed on Bakemonogatari's S1E2 to E12,
+		// beside the pack's own Bakemonogatari files there
+		const releases = await placeAll();
+		const at = partBeforeEpisode.cases.findIndex((c) =>
+			c.request.name.startsWith('Monogatari')
+		);
+		const onFirst = releases[at].files.filter(
+			(file) => file.path.startsWith('Monogatari Series') && file.season === 1
+		);
+		expect(onFirst.map((file) => file.path)).toEqual(['Monogatari Series - 01_[720x400p].avi']);
+	});
+
+	it('answers each pack as recorded', async () => {
+		const releases = await placeAll();
+		releases.forEach((release, at) =>
+			expect(release).toEqual(partBeforeEpisode.cases[at].expect)
+		);
+	});
 });
