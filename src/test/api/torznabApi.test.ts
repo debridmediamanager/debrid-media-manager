@@ -168,6 +168,20 @@ function body(res: MockResponse): string {
 	return String(res._getData());
 }
 
+/**
+ * A feed with no provider key linked is not a bad DMM key, and must not read as
+ * one. Radarr, Sonarr and Prowlarr (TorznabRssParser.PreProcess, develop on
+ * 2026-12-07) turn every code from 100 to 199 into "Invalid API key" and drop
+ * the description, so a sponsor whose key is fine was told to fix it (#882).
+ * Any other code reaches the Test dialog as "Torznab error detected: <description>".
+ * 203 is Newznab's "Function not available": this feed, for this account.
+ */
+function expectNotReadAsBadKey(xml: string) {
+	const code = Number(xml.match(/<error code="(\d+)"/)?.[1]);
+	expect(code >= 100 && code <= 199).toBe(false);
+	expect(code).toBe(203);
+}
+
 /** Every `<title>` in a feed, in order, minus the channel's own. */
 function titles(res: MockResponse): string[] {
 	return [...body(res).matchAll(/<title>([^<]*)<\/title>/g)]
@@ -892,7 +906,7 @@ describe('several providers in one path', () => {
 
 		const res = await search(['rd', 'tb', 'cached', 'api']);
 
-		expect(body(res)).toContain('code="102"');
+		expectNotReadAsBadKey(body(res));
 		expect(body(res)).toContain('TorBox');
 	});
 
@@ -1020,7 +1034,7 @@ describe('provider-backed cache filters', () => {
 		);
 
 		expect(res._getStatusCode()).toBe(200);
-		expect(body(res)).toContain('code="102"');
+		expectNotReadAsBadKey(body(res));
 		expect(body(res)).toContain('TorBox');
 		// The link form is on /torznab; Settings on the home page has none (#623).
 		expect(body(res)).toContain('debridmediamanager.com/torznab');
