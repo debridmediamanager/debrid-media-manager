@@ -1850,6 +1850,25 @@ export function titleOf(
 	return titleText(titleRest(file, numbers), names);
 }
 
+// A word that numbers a part of the show, not an episode: `JoJo's Bizarre Adventure Part 6 - Stone Ocean`.
+// Not a season's: `SkyMed (2022) Season 4 Episode 4- Deadheading` keeps the title read after
+// `Season 4`; read after `Episode 4`, it ran on to S4E5.
+const NUMBERED_PART = /(?:^|[\s._\-[(])(?:part|pt|cour|vol(?:ume)?)[\s._-]*$/i;
+
+/**
+ * Where a file names its episode's number alone: the first time, unless that is the number of a
+ * part of the show (Anime Time's `JoJo's Bizarre Adventure Part 6 - Stone Ocean - 06`, whose title
+ * is not `Stone Ocean`, TMDB's S5E1); there the first time after it.
+ */
+function bareNumber(stem: string, episode: number): RegExpExecArray | null {
+	const bare = new RegExp(`(?<!\\d)0*${episode}(?!\\d)`, 'g');
+	const first = bare.exec(stem);
+	for (let found = first; found; found = bare.exec(stem)) {
+		if (!NUMBERED_PART.test(stem.slice(0, found.index))) return found;
+	}
+	return first;
+}
+
 /** What follows a file's episode token, its code or its number, where its title is. */
 function titleRest(file: string, numbers: FileNumbers): string {
 	const stem = unbracketed(tokened(file.replace(EXTENSION, '')));
@@ -1863,7 +1882,7 @@ function titleRest(file: string, numbers: FileNumbers): string {
 	// its season before it too: `Happy Days - 4-04 - A place of his own` is titled after `4-04`
 	const number =
 		new RegExp(`(?<!\\d)0*${numbers.season}-0*${numbers.episode}(?!\\d)`).exec(stem) ??
-		new RegExp(`(?<!\\d)0*${numbers.episode}(?!\\d)`).exec(stem);
+		bareNumber(stem, numbers.episode);
 	const rest = token
 		? stem
 				.slice(grouped + token.index + token[0].length)

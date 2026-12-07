@@ -63,6 +63,7 @@ import office from '@/test/fixtures/placement/office-tvdb-order.json';
 import oneSeasonComplete from '@/test/fixtures/placement/one-season-complete.json';
 import otherShows from '@/test/fixtures/placement/other-show-files.json';
 import partFigures from '@/test/fixtures/placement/part-figures.json';
+import partBeforeEpisode from '@/test/fixtures/placement/part-number-before-episode.json';
 import partSpokenWrittenOut from '@/test/fixtures/placement/part-spoken-written-out.json';
 import partTitlesSpoken from '@/test/fixtures/placement/part-titles-spoken.json';
 import partsByNumber from '@/test/fixtures/placement/parts-by-number.json';
@@ -4816,5 +4817,41 @@ describe("a folder of extras named beside other words (the code review's sweep o
 		expect(of('S02E11 Look at the Princess Part I')).toBe('S2E11');
 		// and an extra TMDB lists as a special is that special still
 		expect(of('Directors Cut - Broadcast Comparison - Episode 01')).toBe('S0E20');
+	});
+});
+
+describe('Stone Ocean packs that name the show in their own ways', () => {
+	// a sponsor's zurg (2026-12-07), and the other Stone Ocean packs TorBox holds (see the fixtures README)
+	const placeAll = async () =>
+		(
+			await place(
+				partBeforeEpisode.cases.map((c) => c.request as PlaceRequest),
+				Infinity,
+				recordedSources(partBeforeEpisode.answers)
+			)
+		).releases;
+	const byNumber = (releases: PlacedRelease[], named: RegExp) =>
+		releases.flatMap((release, at) =>
+			named.test(partBeforeEpisode.cases[at].request.name)
+				? release.files.map((file) => [file.path, file.season, file.episode])
+				: []
+		);
+	const ownNumbers = (named: RegExp) =>
+		partBeforeEpisode.cases.flatMap((c) =>
+			named.test(c.request.name)
+				? c.request.files.map((file) => [
+						file.path,
+						5,
+						Number(/(\d{2})\.mkv$/.exec(file.path)![1]),
+					])
+				: []
+		);
+
+	it("reads no number of a part of the show before the episode's as the episode's", async () => {
+		// Anime Time's `JoJo's Bizarre Adventure Part 6 - Stone Ocean - 06`: the 6 of `Part 6` was taken
+		// for the episode's number, `Stone Ocean - 06` after it for its title, which is TMDB's S5E1
+		// "Stone Ocean", so the sixth took the first's place and left it unplaced
+		const anime = /^\[Anime Time\]/;
+		expect(byNumber(await placeAll(), anime)).toEqual(ownNumbers(anime));
 	});
 });
