@@ -121,11 +121,14 @@ async function persist(target: DebridioTarget, scrapes: ProviderScrapes): Promis
 	const rd = [scrapes.realdebrid, ...STREMIO_ADDON_NAMES.map((addon) => scrapes[addon])].flatMap(
 		(scrape) => scrape?.available ?? []
 	);
-	if (rd.length) {
-		await db.saveInstantAvailability(target.imdbId, rd);
+	// a marker becomes the release's first title, so another title's release is left out
+	const rdFitting = await db.fittingReleases(target.imdbId, rd);
+	if (rdFitting.length) {
+		await db.saveInstantAvailability(target.imdbId, rdFitting);
 	}
-	if (scrapes.alldebrid?.available.length) {
-		await db.saveInstantAvailabilityAd(target.imdbId, scrapes.alldebrid.available);
+	const ad = await db.fittingReleases(target.imdbId, scrapes.alldebrid?.available ?? []);
+	if (ad.length) {
+		await db.saveInstantAvailabilityAd(target.imdbId, ad);
 	}
 }
 

@@ -647,6 +647,14 @@ export class Repository {
 		return this.availabilityService.titleToRecord(imdbId, hash, releaseNames, fileNames);
 	}
 
+	/** Drops the rows of a bulk availability import that are another title's; see `misfiledReleases`. */
+	public fittingReleases<T extends { hash: string; filename: string }>(
+		imdbId: string,
+		rows: T[]
+	) {
+		return this.availabilityService.fittingReleases(imdbId, rows);
+	}
+
 	public saveIMDBIdMapping(hash: string, imdbId: string) {
 		return this.availabilityService.saveIMDBIdMapping(hash, imdbId);
 	}

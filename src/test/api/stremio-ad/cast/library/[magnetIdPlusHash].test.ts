@@ -32,6 +32,8 @@ describe('/api/stremio-ad/cast/library/[magnetIdPlusHash]', () => {
 		mockGetMagnetStatusAd.mockResolvedValue({ hash: HASH, filename: 'Some Movie 2021' } as any);
 		mockRepository.getIMDBIdByHashAd = vi.fn().mockResolvedValue('tt1234567');
 		mockRepository.saveIMDBIdMapping = vi.fn().mockResolvedValue(undefined);
+		// a typed title belongs where the member put it unless a test says otherwise
+		mockRepository.titleToRecord = vi.fn(async (imdbId: string) => ({ imdbId }));
 		mockRepository.saveAllDebridCast = vi.fn().mockResolvedValue(undefined);
 	});
 

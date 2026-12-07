@@ -1,6 +1,7 @@
 import { castsAsShow } from '@/services/castTitleKind';
 import { repository as db } from '@/services/repository';
 import { planLibraryCast } from '@/utils/castLibraryPlan';
+import { typedTitleOrRefuse } from '@/utils/castTypedTitle';
 import {
 	describeDebridLinkError,
 	generateDebridLinkUserId,
@@ -115,12 +116,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 				return;
 			}
 			try {
+				// the typed title becomes the release's title for everyone: check it first
+				const typed = await typedTitleOrRefuse(res, userProvidedImdbId, hash, [], files);
+				if (!typed) return;
 				// an id the library identified from the filename casts but is not filed under
 				// the hash: it would come back as a page-add row agreeing with the identifier
 				if (req.query.identified !== '1') {
-					await db.saveIMDBIdMapping(hash, userProvidedImdbId);
+					await db.saveIMDBIdMapping(hash, typed);
 				}
-				imdbid = userProvidedImdbId;
+				imdbid = typed;
 			} catch (error) {
 				console.error('Failed to save IMDB ID mapping:', error);
 				res.status(500).json({

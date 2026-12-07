@@ -29,6 +29,8 @@ describe('/api/stremio-pm/cast/library/[hash]', () => {
 		mockUserId.mockResolvedValue('pm-user');
 		mockRepository.getIMDBIdByHash = vi.fn().mockResolvedValue('tt1234567');
 		mockRepository.saveIMDBIdMapping = vi.fn().mockResolvedValue(undefined);
+		// a typed title belongs where the member put it unless a test says otherwise
+		mockRepository.titleToRecord = vi.fn(async (imdbId: string) => ({ imdbId }));
 		mockRepository.savePremiumizeCast = vi.fn().mockResolvedValue(undefined);
 		mockDirectDl.mockResolvedValue([
 			{ path: 'Show/Show.S01E01.mkv', size: 1024 ** 3, link: cdn('e1'), stream_link: null },

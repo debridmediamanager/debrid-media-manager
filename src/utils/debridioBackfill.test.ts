@@ -12,6 +12,7 @@ const {
 	saveScrapedTrueResultsMock,
 	saveInstantAvailabilityMock,
 	saveInstantAvailabilityAdMock,
+	fittingReleasesMock,
 	getDebridioRefreshedAtMock,
 	markDebridioRefreshedMock,
 	enabledMock,
@@ -29,6 +30,7 @@ const {
 	saveScrapedTrueResultsMock: vi.fn(),
 	saveInstantAvailabilityMock: vi.fn(),
 	saveInstantAvailabilityAdMock: vi.fn(),
+	fittingReleasesMock: vi.fn(),
 	getDebridioRefreshedAtMock: vi.fn(),
 	markDebridioRefreshedMock: vi.fn(),
 	enabledMock: vi.fn(),
@@ -52,6 +54,7 @@ vi.mock('@/services/repository', () => ({
 		getDebridioRefreshedAt: getDebridioRefreshedAtMock,
 		markDebridioRefreshed: markDebridioRefreshedMock,
 		getImdbTitleType: titleTypeMock,
+		fittingReleases: fittingReleasesMock,
 	},
 }));
 
@@ -106,6 +109,8 @@ describe('backfillFromDebridioNow', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		enabledMock.mockReturnValue(true);
+		// every row fits unless a test says otherwise
+		fittingReleasesMock.mockImplementation(async (_imdbId: string, rows: unknown[]) => rows);
 		providersMock.mockReturnValue(['realdebrid']);
 		scrapeMovieMock.mockReset();
 		scrapeSeasonMock.mockReset();
@@ -262,6 +267,24 @@ describe('backfillFromDebridioNow', () => {
 			'tt0111161',
 			AD_SCRAPE.available
 		);
+	});
+
+	// A Debridio marker becomes the release's first title and every later real record keeps it,
+	// so a release that is another title's never goes in (`misfiledReleases.fittingReleases`).
+	it("leaves out the availability rows that are another title's", async () => {
+		providersMock.mockReturnValue(['realdebrid', 'alldebrid']);
+		scrapeMovieMock.mockImplementation(async (_imdbId: string, provider: string) =>
+			provider === 'alldebrid' ? AD_SCRAPE : SCRAPE
+		);
+		fittingReleasesMock.mockImplementation(async (_imdbId: string, rows: { hash: string }[]) =>
+			rows.filter((row) => row.hash !== 'a'.repeat(40))
+		);
+
+		await backfillFromDebridioNow(MOVIE_TARGET);
+
+		expect(fittingReleasesMock).toHaveBeenCalledWith('tt0111161', SCRAPE.available);
+		const saved = saveInstantAvailabilityMock.mock.calls.flatMap(([, rows]) => rows);
+		expect(saved.map((row: { hash: string }) => row.hash)).not.toContain('a'.repeat(40));
 	});
 
 	it('persists the healthy provider and still tombstones when only alldebrid fails', async () => {

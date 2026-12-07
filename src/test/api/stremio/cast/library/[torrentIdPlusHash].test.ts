@@ -25,6 +25,7 @@ vi.mock('@/services/repository', () => ({
 		getIMDBIdByHash: mockDbGetIMDBIdByHash,
 		saveCast: mockDbSaveCast,
 		saveIMDBIdMapping: mockDbSaveIMDBIdMapping,
+		titleToRecord: vi.fn(async (imdbId: string) => ({ imdbId })),
 	},
 }));
 

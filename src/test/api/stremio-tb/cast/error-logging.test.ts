@@ -200,6 +200,7 @@ describe('TorBox cast credential-safe error paths', () => {
 		if (stage === 'lookup') vi.mocked(repository.getIMDBIdByHash).mockRejectedValue(error);
 		if (stage === 'mapping') {
 			vi.mocked(repository.getIMDBIdByHash).mockResolvedValue(null);
+			vi.mocked(repository.titleToRecord).mockResolvedValue({ imdbId: 'tt1234567' });
 			vi.mocked(repository.saveIMDBIdMapping).mockRejectedValue(error);
 		}
 		if (stage === 'list') vi.mocked(getTorrentList).mockRejectedValue(error);

@@ -33,6 +33,8 @@ describe('/api/stremio-oc/cast/library/[hash]', () => {
 		mockUserId.mockResolvedValue('oc-user');
 		mockRepository.getIMDBIdByHash = vi.fn().mockResolvedValue('tt1234567');
 		mockRepository.saveIMDBIdMapping = vi.fn().mockResolvedValue(undefined);
+		// a typed title belongs where the member put it unless a test says otherwise
+		mockRepository.titleToRecord = vi.fn(async (imdbId: string) => ({ imdbId }));
 		mockRepository.saveOffcloudCast = vi.fn().mockResolvedValue(undefined);
 		mockResolve.mockResolvedValue([
 			{

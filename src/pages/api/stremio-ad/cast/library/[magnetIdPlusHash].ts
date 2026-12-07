@@ -5,6 +5,7 @@ import { sendAllDebridApiError } from '@/utils/allDebridApiError';
 import { generateAllDebridUserId } from '@/utils/allDebridCastApiHelpers';
 import { selectSortedVideos } from '@/utils/allDebridCastClientPipeline';
 import { planLibraryCast } from '@/utils/castLibraryPlan';
+import { typedTitleOrRefuse } from '@/utils/castTypedTitle';
 import { readProviderKey } from '@/utils/providerKeyHeader';
 import { getStremioDetailUrl } from '@/utils/stremioLinks';
 import { NextApiRequest, NextApiResponse } from 'next';
@@ -102,12 +103,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			}
 
 			try {
+				// the typed title becomes the release's title for everyone: check it first
+				const typed = await typedTitleOrRefuse(
+					res,
+					userProvidedImdbId,
+					magnetHash,
+					[status.filename],
+					videoFiles
+				);
+				if (!typed) return;
 				// an id the library identified from the filename casts but is not filed under
 				// the hash: it would come back as a page-add row agreeing with the identifier
 				if (req.query.identified !== '1') {
-					await db.saveIMDBIdMapping(magnetHash, userProvidedImdbId);
+					await db.saveIMDBIdMapping(magnetHash, typed);
 				}
-				imdbid = userProvidedImdbId;
+				imdbid = typed;
 			} catch (error) {
 				console.error('Failed to save IMDB ID mapping:', error);
 				res.status(500).json({

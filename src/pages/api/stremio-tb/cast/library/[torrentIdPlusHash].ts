@@ -8,6 +8,7 @@ import {
 } from '@/services/torbox';
 import { TorBoxTorrentInfo, TorBoxWebDownload } from '@/services/types';
 import { planLibraryCast } from '@/utils/castLibraryPlan';
+import { typedTitleOrRefuse } from '@/utils/castTypedTitle';
 import { delay } from '@/utils/delay';
 import { readProviderKey } from '@/utils/providerKeyHeader';
 import { isVideo } from '@/utils/selectable';
@@ -123,12 +124,24 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			}
 
 			try {
+				// the typed title becomes the release's title for everyone: check it first
+				const typed = await typedTitleOrRefuse(
+					res,
+					userProvidedImdbId,
+					torrent.hash || hash,
+					[torrent.name],
+					videoFiles.map((f) => ({
+						path: f.name || f.short_name || '',
+						size: f.size || 0,
+					}))
+				);
+				if (!typed) return;
 				// an id the library identified from the filename casts but is not filed under
 				// the hash: it would come back as a page-add row agreeing with the identifier
 				if (req.query.identified !== '1') {
-					await db.saveIMDBIdMapping(torrent.hash || hash, userProvidedImdbId);
+					await db.saveIMDBIdMapping(torrent.hash || hash, typed);
 				}
-				imdbid = userProvidedImdbId;
+				imdbid = typed;
 			} catch (error) {
 				logTorBoxCastError('save IMDB ID mapping', error);
 				res.status(500).json({

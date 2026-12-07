@@ -3,6 +3,7 @@ import { getTorrentInfo } from '@/services/realDebrid';
 import { repository as db } from '@/services/repository';
 import { generateUserId } from '@/utils/castApiHelpers';
 import { planLibraryCast } from '@/utils/castLibraryPlan';
+import { typedTitleOrRefuse } from '@/utils/castTypedTitle';
 import { readProviderKey } from '@/utils/providerKeyHeader';
 import { RD_DOWNLOAD_LINK_PREFIX, rdCastPlayId } from '@/utils/rdCastLink';
 import { rdBlockedCastMessage } from '@/utils/rdFilenameFilter';
@@ -94,12 +95,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 		// Save the mapping for future users (use tInfo.hash, not the URL hash parameter)
 		try {
+			// the typed title becomes the release's title for everyone: check it first
+			const typed = await typedTitleOrRefuse(
+				res,
+				userProvidedImdbId,
+				tInfo.hash,
+				[tInfo.filename, tInfo.original_filename],
+				selectedFiles.map((f) => ({ path: f.path, size: f.bytes }))
+			);
+			if (!typed) return;
 			// an id the library identified from the filename casts but is not filed under
 			// the hash: it would come back as a page-add row agreeing with the identifier
 			if (req.query.identified !== '1') {
-				await db.saveIMDBIdMapping(tInfo.hash, userProvidedImdbId);
+				await db.saveIMDBIdMapping(tInfo.hash, typed);
 			}
-			imdbid = userProvidedImdbId;
+			imdbid = typed;
 		} catch (error) {
 			console.error('Failed to save IMDB ID mapping:', error);
 			res.status(500).json({

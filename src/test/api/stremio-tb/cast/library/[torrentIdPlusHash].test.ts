@@ -44,6 +44,8 @@ describe('/api/stremio-tb/cast/library/[torrentIdPlusHash]', () => {
 		vi.mocked(generateTorBoxUserId).mockResolvedValue('user1');
 		mockRepository.getIMDBIdByHash = vi.fn().mockResolvedValue('tt1234567');
 		mockRepository.saveIMDBIdMapping = vi.fn().mockResolvedValue(undefined);
+		// a typed title belongs where the member put it unless a test says otherwise
+		mockRepository.titleToRecord = vi.fn(async (imdbId: string) => ({ imdbId }));
 		mockRepository.saveTorBoxCast = vi.fn().mockResolvedValue(undefined);
 	});
 
@@ -77,6 +79,47 @@ describe('/api/stremio-tb/cast/library/[torrentIdPlusHash]', () => {
 		expect(mockRepository.saveIMDBIdMapping).not.toHaveBeenCalled();
 		expect(mockRepository.saveTorBoxCast).toHaveBeenCalled();
 		expect(res.status).toHaveBeenCalledWith(200);
+	});
+
+	// A typed title becomes the release's title for every member and puts the cast in that
+	// title's shared list, so it is checked like a page's availability report.
+	it('refuses a typed title the release plainly is not, and casts nothing', async () => {
+		mockRepository.getIMDBIdByHash = vi.fn().mockResolvedValue(null);
+		mockRepository.titleToRecord = vi.fn().mockResolvedValue({ refused: 'year' });
+		mockGetTorrentList.mockResolvedValue({
+			success: true,
+			data: item(123, TORRENT_HASH),
+		} as any);
+
+		const req = createMockRequest({
+			query: { torrentIdPlusHash: `123:${TORRENT_HASH}`, apiKey: 'key', imdbId: 'tt1922777' },
+		});
+		await handler(req, res);
+
+		expect(res.status).toHaveBeenCalledWith(400);
+		expect(mockRepository.saveIMDBIdMapping).not.toHaveBeenCalled();
+		expect(mockRepository.saveTorBoxCast).not.toHaveBeenCalled();
+	});
+
+	it('files a typed title the cleaner moved under the film it belongs to', async () => {
+		mockRepository.getIMDBIdByHash = vi.fn().mockResolvedValue(null);
+		mockRepository.titleToRecord = vi.fn().mockResolvedValue({ imdbId: 'tt0114746' });
+		mockGetTorrentList.mockResolvedValue({
+			success: true,
+			data: item(123, TORRENT_HASH),
+		} as any);
+		mockRequestDownloadLink.mockResolvedValue({
+			success: true,
+			data: 'https://stream.test/torrent.mkv',
+		} as any);
+
+		const req = createMockRequest({
+			query: { torrentIdPlusHash: `123:${TORRENT_HASH}`, apiKey: 'key', imdbId: 'tt0111161' },
+		});
+		await handler(req, res);
+
+		expect(mockRepository.saveIMDBIdMapping).toHaveBeenCalledWith(TORRENT_HASH, 'tt0114746');
+		expect(vi.mocked(mockRepository.saveTorBoxCast).mock.calls[0][0]).toBe('tt0114746');
 	});
 
 	it('rejects a non-numeric id', async () => {
