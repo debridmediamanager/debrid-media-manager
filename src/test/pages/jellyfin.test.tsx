@@ -161,3 +161,20 @@ describe('the page', () => {
 		expect(screen.getByText('1. Add the repository to Jellyfin')).toBeTruthy();
 	});
 });
+
+describe('the menu names', () => {
+	// Jellyfin 12.4 (jellyfin-web on zen, 2026-12-07): Dashboard → Plugins has a
+	// "Manage Repositories" button whose page adds one with "New Repository", and
+	// the plugin list filters by All, Available and Installed. It has no
+	// "Catalog" and no "+" beside the Repositories heading any more.
+	it('walks the Jellyfin 12 plugin screens by the names they carry', () => {
+		asSponsor(API_KEY);
+		const { container } = render(<JellyfinSetupPage />);
+		const text = container.textContent ?? '';
+
+		expect(text).toContain('Dashboard → Plugins → Manage Repositories → New Repository');
+		expect(text).toContain('Dashboard → Plugins → Available');
+		expect(text).not.toContain('Catalog');
+		expect(text).not.toMatch(/Repositories\s*→\s*\+/);
+	});
+});
