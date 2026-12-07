@@ -36,7 +36,7 @@ describe('/api/availability', () => {
 		vi.mocked(validateProblemToken).mockReturnValue(true);
 		mockRepository.upsertAvailability = vi.fn().mockResolvedValue(undefined);
 		// a release belongs where it was reported unless a test says otherwise
-		mockRepository.titleToRecord = vi.fn(async (imdbId: string) => imdbId);
+		mockRepository.titleToRecord = vi.fn(async (imdbId: string) => ({ imdbId }));
 		vi.mocked(getTorrentInfo).mockResolvedValue(rdMovie as any);
 	});
 
@@ -118,19 +118,32 @@ describe('/api/availability', () => {
 	// Twelve Monkeys and Heat remuxes added from Shawshank's page were recorded under Shawshank
 	// for good, and DMM Cast offered them there (2026-12-07).
 	it('records a release added from a page it does not belong on under its own film', async () => {
-		mockRepository.titleToRecord = vi.fn().mockResolvedValue('tt0114746');
+		mockRepository.titleToRecord = vi.fn().mockResolvedValue({ imdbId: 'tt0114746' });
 		const res = await post(body({ imdbId: 'tt0111161' }));
 		expect(res.status).toHaveBeenCalledWith(200);
-		expect(mockRepository.titleToRecord).toHaveBeenCalledWith('tt0111161', rdMovie.hash);
+		// judged on what Real-Debrid names the release and its biggest selected files
+		expect(mockRepository.titleToRecord).toHaveBeenCalledWith(
+			'tt0111161',
+			rdMovie.hash,
+			[rdMovie.filename, rdMovie.original_filename],
+			rdMovie.files.filter((f) => f.selected === 1).map((f) => f.path)
+		);
 		expect(vi.mocked(mockRepository.upsertAvailability).mock.calls[0][0].imdbId).toBe(
 			'tt0114746'
 		);
 	});
 
 	it('records a collection that belongs to several films under none of them', async () => {
-		mockRepository.titleToRecord = vi.fn().mockResolvedValue(null);
+		mockRepository.titleToRecord = vi.fn().mockResolvedValue({ refused: 'collection' });
 		const res = await post(body({ imdbId: 'tt0061452' }));
 		expect(res.status).toHaveBeenCalledWith(409);
+		expect(mockRepository.upsertAvailability).not.toHaveBeenCalled();
+	});
+	it('refuses a film released years from the page it was added on', async () => {
+		mockRepository.titleToRecord = vi.fn().mockResolvedValue({ refused: 'year' });
+		const res = await post(body({ imdbId: 'tt1922777' }));
+		expect(res.status).toHaveBeenCalledWith(409);
+		expect(res.json).toHaveBeenCalledWith({ error: "This release's year is not this film's" });
 		expect(mockRepository.upsertAvailability).not.toHaveBeenCalled();
 	});
 });

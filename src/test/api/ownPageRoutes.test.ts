@@ -171,6 +171,7 @@ describe('routes that serve DMM pages only', () => {
 			upsertAvailability: vi.fn().mockResolvedValue(undefined),
 			upsertAvailabilityAd: vi.fn().mockResolvedValue(undefined),
 			upsertAvailabilityDl: vi.fn().mockResolvedValue(undefined),
+			titleToRecord: vi.fn(async (imdbId: string) => ({ imdbId })),
 			removeAvailability: vi.fn().mockResolvedValue(undefined),
 			removeAvailabilityDl: vi.fn().mockResolvedValue(undefined),
 			refreshAvailabilityDl: vi.fn().mockResolvedValue(0),

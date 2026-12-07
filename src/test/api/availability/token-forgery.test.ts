@@ -104,6 +104,7 @@ describe.each(routes)('$name refuses forged availability tokens', ({ handler, db
 		// down what the transitional release still lets through.
 		process.env = { ...originalEnv, DMM_PROBLEM_SECRET: SECRET };
 		mockRepository.upsertAvailability = vi.fn().mockResolvedValue(undefined);
+		mockRepository.titleToRecord = vi.fn(async (imdbId: string) => ({ imdbId }));
 		mockRepository.removeAvailability = vi.fn().mockResolvedValue(undefined);
 		// downloaded for the write; the remove route reads its own state below
 		vi.mocked(getTorrentInfo).mockResolvedValue(rdMovie as any);

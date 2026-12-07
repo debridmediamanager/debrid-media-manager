@@ -1,4 +1,5 @@
 import type { PrismaClient } from '@prisma/client';
+import { refusalOf, type RecordRefusal, type TitleFacts } from './releaseTitleCheck';
 
 /**
  * Releases recorded under a title they do not belong to.
@@ -85,17 +86,72 @@ export async function withoutMisfiled<T extends { hash: string }>(
 		: items.filter((item) => !item.hash || !misfiled.has(item.hash.toLowerCase()));
 }
 
+/** Where a reported release is recorded, or why it is not recorded at all. */
+export type RecordDecision =
+	| { imdbId: string }
+	| {
+			/**
+			 * `collection`: the cleaner kept it under several titles, so no one page holds it.
+			 * The rest are `releaseTitleCheck`'s.
+			 */
+			refused: 'collection' | RecordRefusal;
+	  };
+
+type RecordReader = Pick<
+	PrismaClient,
+	'scrapedVerdict' | 'imdbTitleBasics' | 'imdbTitleAkas' | 'hashIdentification'
+>;
+
+/** IMDb's type, year and every name of a title; null when IMDb has no record of it. */
+async function titleFacts(prisma: RecordReader, imdbId: string): Promise<TitleFacts | null> {
+	const [basics, akas] = await Promise.all([
+		prisma.imdbTitleBasics.findUnique({
+			where: { tconst: imdbId },
+			select: { titleType: true, startYear: true, primaryTitle: true, originalTitle: true },
+		}),
+		prisma.imdbTitleAkas.findMany({ where: { titleId: imdbId }, select: { title: true } }),
+	]);
+	if (!basics) return null;
+	const titles = [basics.primaryTitle, basics.originalTitle, ...akas.map((a) => a.title)];
+	return {
+		titleType: basics.titleType,
+		year: basics.startYear ?? null,
+		titles: [...new Set(titles.filter((t): t is string => !!t && t.trim().length > 0))],
+	};
+}
+
 /**
- * The title to record a cached release under when a page reports it under `imdbId`: that
- * title, or the one the cleaner kept it under if it is misfiled there. Null when it is
- * misfiled and kept under several titles (a collection), which no single page should hold.
+ * Where to record a cached release a page reports under `imdbId`. A release the cleaner moved
+ * off that page goes to the one title it kept it under (`misfiledUnder`); one it kept under
+ * several is refused. Otherwise `releaseTitleCheck` decides from the release's own names
+ * (`releaseNames`: the provider's filename and original filename; `fileNames`: its biggest
+ * files) and content-identifier's confident answers for the hash.
  */
 export async function titleToRecord(
-	prisma: VerdictReader,
+	prisma: RecordReader,
 	imdbId: string,
-	hash: string
-): Promise<string | null> {
-	const elsewhere = (await findMisfiled(prisma, imdbId, [hash])).get(hash.toLowerCase());
-	if (!elsewhere) return imdbId;
-	return elsewhere.length === 1 ? elsewhere[0] : null;
+	hash: string,
+	releaseNames: string[],
+	fileNames: string[]
+): Promise<RecordDecision> {
+	const key = hash.toLowerCase();
+	const elsewhere = (await findMisfiled(prisma, imdbId, [key])).get(key);
+	if (elsewhere) {
+		return elsewhere.length === 1 ? { imdbId: elsewhere[0] } : { refused: 'collection' };
+	}
+	const [facts, identified] = await Promise.all([
+		titleFacts(prisma, imdbId),
+		prisma.hashIdentification.findMany({
+			where: { hash: key, confident: true, imdbId: { not: null } },
+			select: { imdbId: true },
+		}),
+	]);
+	const refused = refusalOf(
+		imdbId,
+		facts,
+		releaseNames,
+		fileNames,
+		identified.map((row) => row.imdbId!)
+	);
+	return refused ? { refused } : { imdbId };
 }

@@ -30,7 +30,7 @@ describe('/api/availability/ad', () => {
 		mockValidateProblemToken.mockReturnValue(true);
 		mockRepository.upsertAvailabilityAd = vi.fn().mockResolvedValue(undefined);
 		// a release belongs where it was reported unless a test says otherwise
-		mockRepository.titleToRecord = vi.fn(async (imdbId: string) => imdbId);
+		mockRepository.titleToRecord = vi.fn(async (imdbId: string) => ({ imdbId }));
 	});
 
 	// The library visit refused a release mostly of audio (AD's 104 GB "music" folder, filed
@@ -368,7 +368,7 @@ describe('/api/availability/ad', () => {
 		expect(res.json).toHaveBeenCalledWith({ error: 'Failed to save AllDebrid availability' });
 	});
 	it('records a Ready release added from a page it does not belong on under its own film', async () => {
-		mockRepository.titleToRecord = vi.fn().mockResolvedValue('tt0113277');
+		mockRepository.titleToRecord = vi.fn().mockResolvedValue({ imdbId: 'tt0113277' });
 		const req = createMockRequest({ method: 'POST', body: buildBody({ imdbId: 'tt0111161' }) });
 		const res = createMockResponse();
 
@@ -381,7 +381,7 @@ describe('/api/availability/ad', () => {
 	});
 
 	it('records a collection that belongs to several films under none of them', async () => {
-		mockRepository.titleToRecord = vi.fn().mockResolvedValue(null);
+		mockRepository.titleToRecord = vi.fn().mockResolvedValue({ refused: 'collection' });
 		const req = createMockRequest({ method: 'POST', body: buildBody({ imdbId: 'tt0061452' }) });
 		const res = createMockResponse();
 

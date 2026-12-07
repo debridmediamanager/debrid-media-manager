@@ -2,7 +2,7 @@ import type { Prisma } from '@prisma/client';
 import { isVideo } from '../../utils/selectable';
 import { clipToVarchar } from '../../utils/varchar';
 import { DatabaseClient } from './client';
-import { titleToRecord } from './misfiledReleases';
+import { type RecordDecision, titleToRecord } from './misfiledReleases';
 
 /**
  * A Debridio marker stands for a cached video stream, but its path is whatever name Debridio
@@ -137,9 +137,14 @@ export function episodeOfFile(path: string): ParsedEpisodeInfo | null {
 }
 
 export class AvailabilityService extends DatabaseClient {
-	/** The title a reported cached release is recorded under; see `misfiledReleases`. */
-	public titleToRecord(imdbId: string, hash: string): Promise<string | null> {
-		return titleToRecord(this.prisma, imdbId, hash);
+	/** Where a reported cached release is recorded, or why not; see `misfiledReleases`. */
+	public titleToRecord(
+		imdbId: string,
+		hash: string,
+		releaseNames: string[],
+		fileNames: string[]
+	): Promise<RecordDecision> {
+		return titleToRecord(this.prisma, imdbId, hash, releaseNames, fileNames);
 	}
 
 	public async getIMDBIdByHash(hash: string): Promise<string | null> {

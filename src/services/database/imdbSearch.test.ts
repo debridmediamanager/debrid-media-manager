@@ -191,9 +191,7 @@ describe('ImdbSearchService', () => {
 
 			expect(results.map((r) => r.imdbId)).toEqual(['tt0147800']);
 			expect(prismaMock.$queryRaw).toHaveBeenCalledTimes(1);
-			expect(prismaMock.$queryRaw.mock.calls[0][0].values).toContain(
-				'+things* +hate* +you*'
-			);
+			expect(prismaMock.$queryRaw.mock.calls[0][0].values).toContain('+things* +hate* +you*');
 		});
 
 		// imdb_title_basics is 10.0M episodes of 13.0M rows, and search offers none: on work_title
@@ -268,9 +266,9 @@ describe('ImdbSearchService', () => {
 		// of full-text memory and ~4 s each, against 2-10 MB and 0.05 s with the same rows without
 		// them. 48 of them in 40 min ran mysqld's RSS from 84 to 101 GiB (MemoryLow alert).
 		it('drops words the index cannot hold once another word is required', () => {
-			expect(ImdbSearchService.fulltextKeyword('newsensations 19 01 28 kendra spade xxx')).toBe(
-				'+newsensations* +kendra* +spade* +xxx*'
-			);
+			expect(
+				ImdbSearchService.fulltextKeyword('newsensations 19 01 28 kendra spade xxx')
+			).toBe('+newsensations* +kendra* +spade* +xxx*');
 			expect(
 				ImdbSearchService.fulltextKeyword(
 					'Tokidoki Bosotto Russia go de Dereru Tonari no Alya san'

@@ -49,7 +49,7 @@ describe('/api/availability/dl', () => {
 		vi.mocked(validateProblemToken).mockReturnValue(true);
 		mockRepository.upsertAvailabilityDl = vi.fn().mockResolvedValue(undefined);
 		// a release belongs where it was reported unless a test says otherwise
-		mockRepository.titleToRecord = vi.fn(async (imdbId: string) => imdbId);
+		mockRepository.titleToRecord = vi.fn(async (imdbId: string) => ({ imdbId }));
 		mockRepository.checkAvailabilityDl = vi.fn().mockResolvedValue([]);
 		mockRepository.removeAvailabilityDl = vi.fn().mockResolvedValue(undefined);
 	});
@@ -61,7 +61,7 @@ describe('/api/availability/dl', () => {
 	// the recorded bare-hash adds of DMM's 25 largest Verity releases (2026-11-04).
 	it('records a release added from a page it does not belong on under its own film', async () => {
 		stubDlProbeAccount();
-		mockRepository.titleToRecord = vi.fn().mockResolvedValue('tt0114746');
+		mockRepository.titleToRecord = vi.fn().mockResolvedValue({ imdbId: 'tt0114746' });
 		const res = await call(submit, {
 			body: { ...token, hash: verityWhole[0].hash, imdbId: 'tt0111161' },
 		});
@@ -73,7 +73,7 @@ describe('/api/availability/dl', () => {
 
 	it('records a collection that belongs to several films under none of them', async () => {
 		stubDlProbeAccount();
-		mockRepository.titleToRecord = vi.fn().mockResolvedValue(null);
+		mockRepository.titleToRecord = vi.fn().mockResolvedValue({ refused: 'collection' });
 		const res = await call(submit, {
 			body: { ...token, hash: verityWhole[0].hash, imdbId: 'tt0061452' },
 		});

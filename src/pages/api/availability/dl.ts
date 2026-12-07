@@ -1,3 +1,4 @@
+import { biggestFileNames, REFUSAL_MESSAGES } from '@/services/database/releaseTitleCheck';
 import { probeDlRelease } from '@/services/debridLink';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
@@ -54,14 +55,19 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		}
 
 		// a release added from a page it does not belong on goes to the title it belongs to
-		const title = await db.titleToRecord(imdbId, hash);
-		if (title === null) {
-			return res.status(409).json({ error: 'This release belongs to several other titles' });
+		const decision = await db.titleToRecord(
+			imdbId,
+			hash,
+			[torrent.name ?? ''],
+			biggestFileNames(files)
+		);
+		if ('refused' in decision) {
+			return res.status(409).json({ error: REFUSAL_MESSAGES[decision.refused] });
 		}
 
 		await db.upsertAvailabilityDl({
 			hash: hash.toLowerCase(),
-			imdbId: title,
+			imdbId: decision.imdbId,
 			filename: torrent.name || hash.toLowerCase(),
 			files,
 		});

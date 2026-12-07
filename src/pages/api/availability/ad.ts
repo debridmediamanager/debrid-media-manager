@@ -1,3 +1,4 @@
+import { biggestFileNames, REFUSAL_MESSAGES } from '@/services/database/releaseTitleCheck';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
 import { validateOwnPageRequest } from '@/utils/ownPageRequest';
@@ -118,15 +119,28 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 
 		// a Ready release added from a page it does not belong on goes to the title it belongs to;
 		// a non-Ready observation only invalidates and keeps what it was given
-		const title = statusCode === 4 ? await db.titleToRecord(imdbId, hash) : imdbId;
-		if (title === null) {
-			return res.status(409).json({ error: 'This release belongs to several other titles' });
+		const decision =
+			statusCode === 4
+				? await db.titleToRecord(
+						imdbId,
+						hash,
+						[filename],
+						biggestFileNames(
+							files.map((file: { n: string; s: number }) => ({
+								path: file.n,
+								bytes: file.s,
+							}))
+						)
+					)
+				: { imdbId };
+		if ('refused' in decision) {
+			return res.status(409).json({ error: REFUSAL_MESSAGES[decision.refused] });
 		}
 
 		// Store in database
 		await db.upsertAvailabilityAd({
 			hash: hash.toLowerCase(), // AllDebrid returns lowercase hashes
-			imdbId: title,
+			imdbId: decision.imdbId,
 			filename,
 			size,
 			status,

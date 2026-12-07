@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import verdicts from './__fixtures__/misfiled-release-verdicts-2026-12-07.json';
+import corpus from './__fixtures__/release-title-check-2026-12-07.json';
 import { findMisfiled, misfiledUnder, titleToRecord, withoutMisfiled } from './misfiledReleases';
 
 // Real releases and the junk cleaner's real verdicts on them (dmmdb, 2026-12-07).
@@ -71,22 +72,89 @@ describe('withoutMisfiled', () => {
 	});
 });
 
+/**
+ * Everything `titleToRecord` reads: the verdict fixture, plus the real IMDb facts and
+ * content-identifier answers of the corpus in `release-title-check-2026-12-07.json`.
+ */
+const recordTables = () => {
+	const facts = new Map(corpus.cases.map((c) => [c.imdbId, c.facts]));
+	const identified = new Map(corpus.cases.map((c) => [c.hash, c.identifiedAs]));
+	return {
+		...verdictTable(),
+		imdbTitleBasics: {
+			findUnique: vi.fn(async ({ where }: { where: { tconst: string } }) => {
+				const f = facts.get(where.tconst);
+				return f
+					? {
+							titleType: f.titleType,
+							startYear: f.year,
+							primaryTitle: f.titles[0],
+							originalTitle: null,
+						}
+					: null;
+			}),
+		},
+		imdbTitleAkas: {
+			findMany: vi.fn(async ({ where }: { where: { titleId: string } }) =>
+				(facts.get(where.titleId)?.titles ?? []).map((title) => ({ title }))
+			),
+		},
+		hashIdentification: {
+			findMany: vi.fn(async ({ where }: { where: { hash: string } }) =>
+				(identified.get(where.hash) ?? []).map((imdbId) => ({ imdbId }))
+			),
+		},
+	};
+};
+const caseOf = (label: string) => corpus.cases.find((c) => c.label === label)!;
+
 describe('titleToRecord', () => {
-	it('records a release reported from the wrong page under the film it belongs to', async () => {
-		expect(await titleToRecord(verdictTable() as never, 'tt0111161', TWELVE_MONKEYS)).toBe(
-			'tt0114746'
-		);
+	it('records a release reported from the wrong page under the film the cleaner kept it on', async () => {
+		expect(
+			await titleToRecord(recordTables() as never, 'tt0111161', TWELVE_MONKEYS, [], [])
+		).toEqual({ imdbId: 'tt0114746' });
 	});
 
 	it('records a release under the page it came from when it belongs there', async () => {
-		const prisma = verdictTable() as never;
-		expect(await titleToRecord(prisma, 'tt0111161', SHAWSHANK)).toBe('tt0111161');
-		expect(await titleToRecord(prisma, 'tt0120915', PHANTOM_MENACE)).toBe('tt0120915');
+		const prisma = recordTables() as never;
+		const own = caseOf('Wild_Cat');
+		expect(
+			await titleToRecord(prisma, own.imdbId, own.hash, own.releaseNames, own.fileNames)
+		).toEqual({ imdbId: 'tt0111161' });
+		expect(await titleToRecord(prisma, 'tt0120915', PHANTOM_MENACE, [], [])).toEqual({
+			imdbId: 'tt0120915',
+		});
 	});
 
 	it('records a collection kept under several films under none of them', async () => {
 		expect(
-			await titleToRecord(verdictTable() as never, 'tt0061452', BOND_COLLECTION)
-		).toBeNull();
+			await titleToRecord(recordTables() as never, 'tt0061452', BOND_COLLECTION, [], [])
+		).toEqual({ refused: 'collection' });
+	});
+
+	it('refuses a film released years from the page it came from: Sinister 2 on Sinister', async () => {
+		const c = caseOf('Sinister 2 (2015)');
+		expect(
+			await titleToRecord(
+				recordTables() as never,
+				c.imdbId,
+				c.hash,
+				c.releaseNames,
+				c.fileNames
+			)
+		).toEqual({ refused: 'year' });
+	});
+
+	it('refuses a release content-identifier names as another title: Gold Rush on ER', async () => {
+		const c = caseOf('Gold.Rush.S13');
+		expect(
+			await titleToRecord(
+				recordTables() as never,
+				c.imdbId,
+				c.hash,
+				c.releaseNames,
+				c.fileNames
+			)
+		).toEqual({ refused: 'identified-elsewhere' });
 	});
 });
