@@ -31,7 +31,7 @@ import upstreamCapsCorpus from '@/test/fixtures/newznab/upstream-caps-2026-11-16
 import recordedMarkers from '@/test/fixtures/transfers/failed-marker-polls-2026-10-07.json';
 import { createMockRequest, createMockResponse, MockResponse } from '@/test/utils/api';
 import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
-import { sanitizeNzb, withAlternatesMeta } from '@/utils/nzbSanitize';
+import { escapeText, sanitizeNzb, withAlternatesMeta } from '@/utils/nzbSanitize';
 import { cleanUploadedNzb } from '@/utils/nzbUpload';
 import { signSponsorToken } from '@/utils/sponsorToken';
 import { readFileSync } from 'fs';
@@ -964,7 +964,10 @@ describe('GET /api/newznab/api grab', () => {
 		expect(xml).toContain('first-article@news');
 
 		expect(res._getHeaders()['Content-Type']).toBe('application/x-nzb; charset=utf-8');
-		expect(res._getHeaders()['Content-Disposition']).toContain(`filename="${id}.nzb"`);
+		// No title in the link, so the file goes by the NZB's own name.
+		expect(res._getHeaders()['Content-Disposition']).toContain(
+			'filename="Some.Release.2160p.WEB.nzb"'
+		);
 		expect(res._getHeaders()['X-Nzb-Removed']).toContain('<meta type="tag">');
 	});
 
@@ -1258,7 +1261,9 @@ describe('GET /api/newznab/api grab of a posting known dead', () => {
 		expect(mockGetStored).toHaveBeenCalledWith('ah', 'second-native-id');
 		expect(mockPutStored).toHaveBeenCalledWith('ah', 'second-native-id', expect.any(String));
 		expect(body(res)).toContain('first-article@news');
-		expect(res._getHeaders()['Content-Disposition']).toContain(`filename="${token}.nzb"`);
+		expect(res._getHeaders()['Content-Disposition']).toContain(
+			'filename="Some.Release.2160p.WEB.nzb"'
+		);
 		// Named as what it is, so a report of it marks the copy, not the posting asked for.
 		expect(body(res)).toContain(
 			`<meta type="x-dmm-id">${encryptReleaseId('ah', 'second-native-id')}</meta>`
@@ -1921,5 +1926,245 @@ describe('sweepFreshPosts', () => {
 
 		expect(await sweepFreshPosts(now)).toEqual({ swept: false, ids: 0 });
 		expect(mockRepo.markNewznabSwept).not.toHaveBeenCalled();
+	});
+});
+
+// A grab answered with the token as its filename (`<token>.nzb`). DrunkenSlug's
+// NZBs carry no name in their head, only its per-download tag, so a file saved
+// from an enclosure link and dropped into zurg's NZB folder was named by the
+// token: zurg takes the filename unless it looks like a hash, and then the
+// head's name, and this one had neither (#882). The enclosure now carries the
+// item's title, as /api/nzb2rd/download's link does, and the grab names the
+// file by it, and the NZB too when its own head names nothing. The key and the
+// token stay exactly as they were, and what is stored stays as cleaned.
+describe('GET /api/newznab/api names the NZB it serves after the release', () => {
+	const LIMITED = 'The.Big.Lebowski.1998.LIMITED.1080p.BluRay.DTS.x264-HDMaNiAcS';
+	const DS_ID = () => encryptReleaseId('ds', '6b6440fdc833ed29b90954956d7de0d729e17a35');
+	/** DrunkenSlug's head, as nzbSanitize documents it: a tag and no name. */
+	const DS_NZB = RAW_NZB.replace('\t\t<meta type="name">Some.Release.2160p.WEB</meta>\n', '');
+	/** A real Easynews dl-nzb answer: no `<head>` at all. */
+	const HEADLESS_NZB = readFileSync(
+		path.join(__dirname, '../fixtures/easynews/dl-nzb-oppenheimer-2023-head-2026-11-07.nzb'),
+		'latin1'
+	);
+	/** Characters XML and a JS replacement string both treat specially. */
+	const AWKWARD = `Tom & Jerry <Uncut> "Pilot" 'Ep' $& $' 50% </meta><meta type="x-dmm-id">forged</meta>`;
+
+	beforeEach(() => {
+		fetchMock.mockImplementation(async (input: unknown) => {
+			const url = String(input);
+			if (url.includes('t=get')) return textResponse(nzbBody);
+			return jsonResponse(url.startsWith(FIRST_HOST) ? drunkenslugMovie : althubMovie);
+		});
+		nzbBody = DS_NZB;
+	});
+
+	const enclosureFor = (xml: string, title: string) => {
+		const item = [...xml.matchAll(/<item>[\s\S]*?<\/item>/g)]
+			.map(([match]) => match)
+			.find((match) => match.includes(`<title>${title}</title>`));
+		const href = item?.match(/<enclosure url="([^"]+)"/)?.[1];
+		if (!href) throw new Error(`no enclosure for ${title}`);
+		return new URL(href.replace(/&amp;/g, '&'));
+	};
+
+	const disposition = (res: MockResponse) => String(res._getHeaders()['Content-Disposition']);
+	/** The `filename*` value, decoded, as a client reads it. */
+	const filenameStar = (res: MockResponse) =>
+		decodeURIComponent(disposition(res).match(/filename\*=UTF-8''(\S+)$/)?.[1] ?? '');
+	/** What a downloader reads the NZB's name as: today's sanitizer over the body. */
+	const nameInside = (res: MockResponse) =>
+		sanitizeNzb(body(res)).xml.match(/<meta type="name">([^<]*)<\/meta>/)?.[1];
+	const metas = (res: MockResponse, type: string) =>
+		[...body(res).matchAll(new RegExp(`<meta type="${type}">([^<]*)</meta>`, 'g'))].map(
+			(match) => match[1]
+		);
+	/** A strict XML parse, so a name that breaks the document fails here. */
+	const parses = (xml: string) =>
+		new DOMParser().parseFromString(xml, 'application/xml').getElementsByTagName('parsererror')
+			.length === 0;
+
+	it('names the file and the NZB by the title the feed listed it under', async () => {
+		const feed = body(await run({ t: 'movie', cat: '2000', apikey: SPONSOR_KEY }));
+		const url = enclosureFor(feed, LIMITED);
+
+		// Credentials and identity are untouched: the same key, the same guid.
+		expect(url.searchParams.get('apikey')).toBe(SPONSOR_KEY);
+		expect(url.searchParams.get('id')).toBe(DS_ID());
+
+		const res = await run(Object.fromEntries(url.searchParams));
+		expect(disposition(res)).toContain(`filename="${LIMITED}.nzb"`);
+		expect(metas(res, 'name')).toEqual([LIMITED]);
+		expect(metas(res, 'x-dmm-id')).toEqual([DS_ID()]);
+		expect(parses(body(res))).toBe(true);
+		// Stored as cleaned, with no name: the title came from a link.
+		expect(mockPutStored).toHaveBeenCalledWith(
+			'ds',
+			expect.any(String),
+			sanitizeNzb(DS_NZB).xml
+		);
+		expect(String(mockPutStored.mock.calls[0][2])).not.toContain('<meta type="name">');
+	});
+
+	it('names a stored copy on the way out and leaves the store as it was', async () => {
+		const stored = sanitizeNzb(DS_NZB).xml;
+		mockGetStored.mockResolvedValue(stored);
+		mockRepo.getUsenetCopies = vi.fn().mockResolvedValue(['ah:another-native-id']);
+
+		const res = await run({ t: 'get', id: DS_ID(), apikey: SPONSOR_KEY, title: LIMITED });
+
+		expect(fetchedUrls().some((u) => u.includes('t=get'))).toBe(false);
+		expect(mockPutStored).not.toHaveBeenCalled();
+		expect(metas(res, 'name')).toEqual([LIMITED]);
+		expect(metas(res, 'x-dmm-id')).toEqual([DS_ID()]);
+		expect(metas(res, 'x-dmm-alternates')).toEqual([
+			encryptReleaseId('ah', 'another-native-id'),
+		]);
+		expect(parses(body(res))).toBe(true);
+	});
+
+	it("keeps the NZB's own name and never lets a link's title replace it", async () => {
+		nzbBody = RAW_NZB;
+		const res = await run({ t: 'get', id: DS_ID(), apikey: SPONSOR_KEY, title: LIMITED });
+
+		expect(metas(res, 'name')).toEqual(['Some.Release.2160p.WEB']);
+		expect(disposition(res)).toContain(`filename="${LIMITED}.nzb"`);
+	});
+
+	it("names a link minted before titles rode along by the NZB's own name", async () => {
+		nzbBody = RAW_NZB;
+		const res = await run({ t: 'get', id: DS_ID(), apikey: SPONSOR_KEY });
+
+		expect(res._getHeaders()['Content-Type']).toBe('application/x-nzb; charset=utf-8');
+		expect(disposition(res)).toContain('filename="Some.Release.2160p.WEB.nzb"');
+		expect(metas(res, 'name')).toEqual(['Some.Release.2160p.WEB']);
+	});
+
+	it('still serves a link with neither a title nor a name, named by its token', async () => {
+		const id = DS_ID();
+		const res = await run({ t: 'get', id, apikey: SPONSOR_KEY });
+
+		expect(res._getHeaders()['Content-Type']).toBe('application/x-nzb; charset=utf-8');
+		expect(disposition(res)).toContain(`filename="${id}.nzb"`);
+		// The token is not a release name, so the NZB stays without one.
+		expect(metas(res, 'name')).toEqual([]);
+	});
+
+	it('names a headless NZB, making the head it goes in', async () => {
+		nzbBody = HEADLESS_NZB;
+		const res = await run({ t: 'get', id: DS_ID(), apikey: SPONSOR_KEY, title: LIMITED });
+
+		expect(parses(body(res))).toBe(true);
+		expect(nameInside(res)).toBe(LIMITED);
+		expect(metas(res, 'x-dmm-id')).toEqual([DS_ID()]);
+		expect(body(res).match(/<head>/g)).toHaveLength(1);
+	});
+
+	it('adds the name ahead of a category and a password the NZB kept', async () => {
+		nzbBody = DS_NZB.replace(
+			'\t\t<meta type="tag">',
+			'\t\t<meta type="category">Movies &gt; HD</meta>\n\t\t<meta type="password">pw&amp;1</meta>\n\t\t<meta type="tag">'
+		);
+		const res = await run({ t: 'get', id: DS_ID(), apikey: SPONSOR_KEY, title: LIMITED });
+
+		expect(parses(body(res))).toBe(true);
+		expect(body(res).match(/<head>/g)).toHaveLength(1);
+		expect(metas(res, 'name')).toEqual([LIMITED]);
+		expect(metas(res, 'category')).toEqual(['Movies &gt; HD']);
+		expect(metas(res, 'password')).toEqual(['pw&amp;1']);
+		// Today's sanitizer reads it back as it wrote it, name first.
+		expect(sanitizeNzb(body(res)).xml).toContain(
+			`<head>\n\t\t<meta type="name">${LIMITED}</meta>\n\t\t<meta type="category">`
+		);
+	});
+
+	it('escapes a title XML or a replacement string would read as markup', async () => {
+		mockRepo.getUsenetCopies = vi.fn().mockResolvedValue(['ah:another-native-id']);
+		const res = await run({ t: 'get', id: DS_ID(), apikey: SPONSOR_KEY, title: AWKWARD });
+
+		expect(res._getStatusCode()).toBe(200);
+		expect(parses(body(res))).toBe(true);
+		// The downloader's reading and a strict parser's agree on every character.
+		expect(nameInside(res)).toBe(escapeText(AWKWARD));
+		expect(
+			new DOMParser()
+				.parseFromString(body(res), 'application/xml')
+				.querySelector('meta[type="name"]')?.textContent
+		).toBe(AWKWARD);
+		// Exactly one id, the real one, and the alternates intact.
+		expect(metas(res, 'x-dmm-id')).toEqual([DS_ID()]);
+		expect(metas(res, 'x-dmm-alternates')).toEqual([
+			encryptReleaseId('ah', 'another-native-id'),
+		]);
+	});
+
+	it('keeps URLs, keys and tokens out of the name it writes', async () => {
+		for (const title of [
+			'https://example.invalid/getnzb?r=secret',
+			`Some.Release ${SPONSOR_KEY}`,
+			`Some.Release ${DS_ID()}`,
+			'Ab1c2d3e4f5g6h7i8j9k0l1m2n3o4p5q6r7s8',
+			'1234a1b2c3d4e5a6f7g8h9.mkv', // one indexer's per-download token
+		]) {
+			const res = await run({ t: 'get', id: DS_ID(), apikey: SPONSOR_KEY, title });
+			expect(res._getHeaders()['Content-Type']).toBe('application/x-nzb; charset=utf-8');
+			expect(metas(res, 'name')).toEqual([]);
+		}
+	});
+
+	it('keeps a hand-edited title from reaching outside the filename', async () => {
+		const res = await run({
+			t: 'get',
+			id: DS_ID(),
+			apikey: SPONSOR_KEY,
+			title: '../../etc/"x"\r\nSet-Cookie: a=b',
+		});
+
+		expect(disposition(res)).not.toMatch(/[\r\n]/);
+		expect(disposition(res)).not.toContain('/');
+		expect(disposition(res)).toContain('filename="....etcxSet-Cookie a=b.nzb"');
+		expect(parses(body(res))).toBe(true);
+		expect(metas(res, 'name')).toEqual(['../../etc/"x"Set-Cookie: a=b']);
+	});
+
+	// Guards rather than regressions: both held before the name went inside. The
+	// takedown check reads the NZB as cleaned, never the link's title.
+	describe('takedown', () => {
+		afterEach(() => setBlocklistForTests([], []));
+
+		it('still refuses a blocked release whatever title the link gives it', async () => {
+			setBlocklistForTests([], ['some.release.2160p.web']);
+			nzbBody = RAW_NZB;
+			const res = await run({ t: 'get', id: DS_ID(), apikey: SPONSOR_KEY, title: LIMITED });
+
+			expect(body(res)).toContain('code="300"');
+			expect(body(res)).not.toContain(LIMITED);
+		});
+
+		it('judges nothing by the title it writes in', async () => {
+			setBlocklistForTests([], [LIMITED.toLowerCase()]);
+			const res = await run({ t: 'get', id: DS_ID(), apikey: SPONSOR_KEY, title: LIMITED });
+
+			expect(res._getHeaders()['Content-Type']).toBe('application/x-nzb; charset=utf-8');
+			expect(metas(res, 'name')).toEqual([LIMITED]);
+		});
+	});
+
+	it('serves a title cut through an emoji at the length limit', async () => {
+		const title = `${'A'.repeat(199)}🎬 Remux`;
+		const res = await run({ t: 'get', id: DS_ID(), apikey: SPONSOR_KEY, title });
+
+		expect(res._getStatusCode()).toBe(200);
+		expect(res._getHeaders()['Content-Type']).toBe('application/x-nzb; charset=utf-8');
+		expect(filenameStar(res)).toBe(`${'A'.repeat(199)}.nzb`);
+		expect(disposition(res)).toContain(`filename="${'A'.repeat(199)}.nzb"`);
+	});
+
+	it('keeps an emoji that fits whole', async () => {
+		const title = `${'A'.repeat(198)}🎬 Remux`;
+		const res = await run({ t: 'get', id: DS_ID(), apikey: SPONSOR_KEY, title });
+
+		expect(filenameStar(res)).toBe(`${'A'.repeat(198)}🎬.nzb`);
+		expect(disposition(res)).toContain(`filename="${'A'.repeat(198)}__.nzb"`);
 	});
 });

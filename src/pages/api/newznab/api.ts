@@ -15,8 +15,15 @@ import { getClientIp } from '@/services/rateLimit/middlewareRateLimiter';
 import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/withRateLimit';
 import { isNzbBlocked } from '@/services/takedown/blocklist';
 import { asTokens, orderCopies } from '@/services/usenetCopies';
-import { safeNzbName } from '@/utils/nzbName';
-import { NzbSanitizeError, sanitizeNzbAsync, withAlternatesMeta } from '@/utils/nzbSanitize';
+import { nzbAttachment, safeNzbName } from '@/utils/nzbName';
+import {
+	isIndexerToken,
+	nzbHeadName,
+	NzbSanitizeError,
+	sanitizeNzbAsync,
+	withAlternatesMeta,
+	withNameMeta,
+} from '@/utils/nzbSanitize';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 /**
@@ -51,34 +58,57 @@ function firstValue(value: string | string[] | undefined): string {
 	return typeof raw === 'string' ? raw.trim() : '';
 }
 
+/** What the grab link said: the release's token, its title and the caller's key. */
+interface GrabLink {
+	token: string;
+	title: string;
+	apiKey: string;
+}
+
 /**
- * The `filename` fallback for clients that ignore `filename*` — the same fold
- * `nzb2rd/download.ts` applies, for the same reason: a quote or a backslash
- * would end the parameter early and a non-ASCII byte is undefined behaviour.
+ * The link's title as a name to write into the NZB, or none.
+ *
+ * DMM's own feed put the title in the link, but a client can edit a link, so it
+ * only ever labels: the takedown check and the store never see it, and the
+ * posting stays identified by `x-dmm-id`. Nothing else a link might carry goes
+ * in with it: a URL, the caller's key or the token, an indexer's per-download
+ * token, or a long unbroken run of letters and digits, the shape of a key.
  */
-function asciiFilename(name: string): string {
-	return name.replace(/[\\"]/g, '').replace(/[^\x20-\x7e]/g, '_');
+function linkTitleAsName({ token, title, apiKey }: GrabLink): string | undefined {
+	if (!title || isIndexerToken(title)) return undefined;
+	if (/[a-z][a-z0-9+.-]*:\/\//i.test(title)) return undefined;
+	const lower = title.toLowerCase();
+	if (lower.includes(token.toLowerCase())) return undefined;
+	if (apiKey && lower.includes(apiKey.toLowerCase())) return undefined;
+	if (/[A-Za-z0-9]{32,}/.test(title)) return undefined;
+	return title;
 }
 
 async function sendNzb(
 	res: NextApiResponse,
-	token: string,
+	link: GrabLink,
 	xml: string,
 	removed: string,
 	alternates: string[],
 	served: string
 ) {
 	// A grab token names no release, so a takedown is judged on the file itself.
-	// "No such item" is what an *arr reads as gone, and it moves on.
+	// "No such item" is what an *arr reads as gone, and it moves on. The title
+	// below comes from the link, so it names the file and judges nothing.
 	if (await isNzbBlocked(xml)) return sendError(res, 200, 300, 'No such item');
-	const name = safeNzbName(token);
+	// The title the feed listed the release under, when the link carries one,
+	// else the NZB's own name: a file named by the token is what a watch folder
+	// then calls the release. The token only when there is neither.
+	const name = safeNzbName(link.title || nzbHeadName(xml) || link.token);
+	// And the same title inside, for an NZB whose head names nothing (DrunkenSlug
+	// writes only its tag): a downloader that reads the head has nothing else.
+	// On this response only; what was stored stays as it was cleaned.
+	const title = linkTitleAsName(link);
+	const named = title ? withNameMeta(xml, title) : xml;
 	res.setHeader('X-Nzb-Removed', removed.replace(/[^\x20-\x7e]/g, '') || '-');
 	res.setHeader('Content-Type', 'application/x-nzb; charset=utf-8');
-	res.setHeader(
-		'Content-Disposition',
-		`attachment; filename="${asciiFilename(name)}"; filename*=UTF-8''${encodeURIComponent(name)}`
-	);
-	return res.status(200).send(withAlternatesMeta(xml, alternates, served));
+	res.setHeader('Content-Disposition', nzbAttachment(name));
+	return res.status(200).send(withAlternatesMeta(named, alternates, served));
 }
 
 /** HTTP 429 with a body a Newznab client can actually read. */
@@ -127,6 +157,11 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 	}
 
 	const token = firstValue(req.query.id);
+	const link: GrabLink = {
+		token,
+		title: firstValue(req.query.title),
+		apiKey: newznabApiKey(req),
+	};
 	const release = decryptReleaseId(token);
 	// Forged, truncated, or minted under a rotated secret. All of them are "no
 	// such item" to the client; which one it was is not its business.
@@ -196,7 +231,7 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 			}
 			return sendNzb(
 				res,
-				token,
+				link,
 				recleaned.xml,
 				recleaned.removed.join('; '),
 				alternates,
@@ -259,7 +294,7 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 		console.error('Newznab NZB store write failed:', error);
 	});
 
-	return sendNzb(res, token, cleaned.xml, cleaned.removed.join('; '), alternates, servedToken);
+	return sendNzb(res, link, cleaned.xml, cleaned.removed.join('; '), alternates, servedToken);
 }
 
 /** The same header fold `withRateLimit` applies, for the same proxy chain. */

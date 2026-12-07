@@ -107,9 +107,18 @@ export function getPublicBase(): string {
 	);
 }
 
-/** This app's own grab route for one release, carrying the caller's own key. */
-export function grabUrl(token: string, apiKey: string): string {
+/**
+ * This app's own grab route for one release, carrying the caller's own key.
+ *
+ * `title` rides along only to name the file the grab answers with, as
+ * `/api/nzb2rd/download` does: the token names nothing, and an NZB saved from
+ * the link and dropped into a watch folder is otherwise called by it. It is
+ * appended after the key, which stays exactly where clients already read it,
+ * and a link without it still grabs.
+ */
+export function grabUrl(token: string, apiKey: string, title?: string): string {
 	const params = new URLSearchParams({ t: 'get', id: token, apikey: apiKey });
+	if (title) params.set('title', title);
 	return `${getPublicBase()}/api/newznab/api?${params}`;
 }
 
@@ -318,7 +327,7 @@ function toRssItem(result: CachedUsenetResult, apiKey: string): NewznabRssItem |
 		// across syncs, which is what stops an *arr re-grabbing every release.
 		guid: token,
 		size: result.size,
-		enclosureUrl: grabUrl(token, apiKey),
+		enclosureUrl: grabUrl(token, apiKey, result.title),
 	};
 	if (result.pubDate) item.pubDate = result.pubDate;
 	if (result.category?.length) item.category = result.category;

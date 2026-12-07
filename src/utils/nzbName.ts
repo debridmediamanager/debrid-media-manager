@@ -8,7 +8,9 @@
  */
 export function safeNzbName(title: string): string {
 	const cleaned = title.replace(/[/\\?%*:|"<>\x00-\x1f]/g, '').trim();
-	const base = (cleaned || 'release').slice(0, 200);
+	// 200 UTF-16 units, as it always was, less a high surrogate the cut left
+	// without its pair: a lone one makes `encodeURIComponent` throw.
+	const base = (cleaned || 'release').slice(0, 200).replace(/[\uD800-\uDBFF]$/, '');
 	return base.toLowerCase().endsWith('.nzb') ? base : `${base}.nzb`;
 }
 
