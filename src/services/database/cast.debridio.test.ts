@@ -14,6 +14,7 @@ type FileRow = (typeof fixture.titles)[number]['files'][number];
 
 const prismaMock = vi.hoisted(() => ({
 	imdbTitleBasics: { findUnique: vi.fn().mockResolvedValue(null) },
+	imdbTitleAkas: { findMany: vi.fn().mockResolvedValue([]) },
 	// no verdicts: nothing is misfiled unless a test says so (`misfiledReleases`)
 	scrapedVerdict: { findMany: vi.fn().mockResolvedValue([]) },
 	availableFile: { findMany: vi.fn() },

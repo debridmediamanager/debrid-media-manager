@@ -6,6 +6,7 @@ import { forgetYearFacts } from './misfiledReleases';
 
 const prismaMock = vi.hoisted(() => ({
 	imdbTitleBasics: { findUnique: vi.fn().mockResolvedValue(null) },
+	imdbTitleAkas: { findMany: vi.fn().mockResolvedValue([]) },
 	// no verdicts: nothing is misfiled unless a test says so (`misfiledReleases`)
 	scrapedVerdict: { findMany: vi.fn().mockResolvedValue([]) },
 	allDebridCastProfile: {
@@ -52,8 +53,15 @@ const packFiles = [
 	['/Marnie (1964) Tippi Hedren, Jimmy Stewart 1080p (moviesbyrizzo upl).mp4', 1070204255],
 	['/The Sting (1973) Paul Newman, Robert Redford 1080p (moviesbyrizzo upl).mp4', 1070036980],
 	['/To Kill a Mockingbird (1962) 1080p (moviesbyrizzo upl).mp4', 1069592775],
+	['/In The Line Of Fire (1993) Clint Eastwood 1080p (moviesbyrizzo).mp4', 1064253565],
+	['/Disclosure (1994) Michael Douglas, Demi Moore 1080p (moviesbyrizzo upl).mp4', 1062878932],
 ] as const;
-const shawshankFacts = { titleType: 'movie', startYear: 1994 };
+const shawshankFacts = {
+	titleType: 'movie',
+	startYear: 1994,
+	primaryTitle: 'The Shawshank Redemption',
+	originalTitle: 'The Shawshank Redemption',
+};
 
 describe('AllDebridCastService', () => {
 	let service: AllDebridCastService;
@@ -581,24 +589,25 @@ describe('AllDebridCastService', () => {
 		expect(streams.map((s) => s.hash)).toEqual([SHAWSHANK]);
 		consoleSpy.mockRestore();
 	});
-	it("leaves a pack's other films out of a film's streams", async () => {
+	it('offers no other film from a pack filed under a film, even past a size cap', async () => {
 		prismaMock.imdbTitleBasics.findUnique.mockResolvedValue(shawshankFacts);
+		// one release, as AllDebrid records it; a 1 GB cap leaves out Shawshank's own 1.18 GB file
 		prismaMock.availableAdFile.findMany.mockResolvedValue(
-			packFiles.map(([path, bytes], i) => ({
-				hash: `${PACK.slice(0, 39)}${i}`,
-				link: `https://alldebrid.com/f/PACK${i}`,
-				path,
-				bytes: BigInt(bytes),
-			}))
+			packFiles
+				.filter(([, bytes]) => bytes <= 1024 * 1024 * 1024)
+				.map(([path, bytes], i) => ({
+					hash: PACK,
+					link: `https://alldebrid.com/f/PACK${i}`,
+					path,
+					bytes: BigInt(bytes),
+				}))
 		);
 		prismaMock.allDebridCast.groupBy.mockResolvedValue([]);
 		const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
 
-		const streams = await service.getOtherStreams('tt0111161', 'u1', 5);
+		const streams = await service.getOtherStreams('tt0111161', 'u1', 5, 1);
 
-		expect(streams.map((s) => s.filename)).toEqual([
-			'The Shawshank Redemption (1994) 1080p (moviesbyrizzo upl).mp4',
-		]);
+		expect(streams).toEqual([]);
 		consoleSpy.mockRestore();
 	});
 });

@@ -1,5 +1,13 @@
+import { yearsIn } from '@/services/scrapedVerdicts/rules';
+import { isMovieTitleType } from '@/utils/imdbTitleTypes';
 import type { PrismaClient } from '@prisma/client';
-import { refusalOf, wrongYear, type RecordRefusal, type TitleFacts } from './releaseTitleCheck';
+import {
+	namesTitle,
+	refusalOf,
+	wrongYear,
+	type RecordRefusal,
+	type TitleFacts,
+} from './releaseTitleCheck';
 
 /**
  * Releases recorded under a title they do not belong to.
@@ -91,7 +99,10 @@ type YearFacts = Pick<TitleFacts, 'titleType' | 'year'>;
 const yearFactsCache = new Map<string, YearFacts | null>();
 
 /** Empties the per-process IMDb year cache; tests that vary a title's facts call it. */
-export const forgetYearFacts = () => yearFactsCache.clear();
+export const forgetYearFacts = () => {
+	yearFactsCache.clear();
+	titleNamesCache.clear();
+};
 
 async function yearFactsOf(
 	prisma: Pick<PrismaClient, 'imdbTitleBasics'>,
@@ -118,17 +129,68 @@ async function yearFactsOf(
  * pack's other films or extras, and leaves 3 of 3,616 releases with nothing to offer.
  */
 export async function offerable<T extends { hash: string }>(
-	prisma: Pick<PrismaClient, 'scrapedVerdict' | 'imdbTitleBasics'>,
+	prisma: Pick<PrismaClient, 'scrapedVerdict' | 'imdbTitleBasics' | 'imdbTitleAkas'>,
 	imdbId: string,
 	items: T[],
 	fileName: (item: T) => string
 ): Promise<T[]> {
 	if (items.length === 0) return items;
 	const filed = await withoutMisfiled(prisma, imdbId, items);
-	const facts = await yearFactsOf(prisma, baseOf(imdbId));
+	const title = baseOf(imdbId);
+	const facts = await yearFactsOf(prisma, title);
 	if (!facts) return filed;
 	const film = { ...facts, titles: [] };
-	return filed.filter((item) => !wrongYear(film, [fileName(item).split('/').pop() ?? '']));
+	const base = (item: T) => fileName(item).split('/').pop() ?? '';
+	const dated = filed.filter((item) => !wrongYear(film, [base(item)]));
+	if (!isMovieTitleType(facts.titleType)) return dated;
+	// A pack's other films from the same years: In the Line of Fire (1993) and Disclosure
+	// (1994) rode the "500 top movies" pack onto Shawshank (1994). In a pack, a file named
+	// with a year must also name the film. Of 4,001 files of releases the cleaner kept, this
+	// drops 10: featurettes, a Ghibli collection's other films, The Last Jedi in a Solo pack,
+	// and one transliterated X-Men ("Ludi X"). Outside packs a film named in a language IMDb
+	// has no alias for keeps its place.
+	const perRelease = new Map<string, number>();
+	// counted before the year rule thins it: a pack stays a pack
+	for (const item of filed) perRelease.set(item.hash, (perRelease.get(item.hash) ?? 0) + 1);
+	if (![...perRelease.values()].some((n) => n >= PACK_FILES)) return dated;
+	const names = await titleNamesOf(prisma, title);
+	return dated.filter(
+		(item) =>
+			(perRelease.get(item.hash) ?? 0) < PACK_FILES ||
+			yearsIn(base(item)).length === 0 ||
+			namesTitle({ ...film, titles: names }, [base(item)])
+	);
+}
+
+/** Files of one release in a film's list that make it a pack rather than one film. */
+const PACK_FILES = 3;
+
+const titleNamesCache = new Map<string, string[]>();
+
+/** Every name IMDb knows a title by, held for the process. */
+async function titleNamesOf(
+	prisma: Pick<PrismaClient, 'imdbTitleBasics' | 'imdbTitleAkas'>,
+	imdbId: string
+): Promise<string[]> {
+	const cached = titleNamesCache.get(imdbId);
+	if (cached) return cached;
+	const [basics, akas] = await Promise.all([
+		prisma.imdbTitleBasics.findUnique({
+			where: { tconst: imdbId },
+			select: { primaryTitle: true, originalTitle: true },
+		}),
+		prisma.imdbTitleAkas.findMany({ where: { titleId: imdbId }, select: { title: true } }),
+	]);
+	const names = [
+		...new Set(
+			[basics?.primaryTitle, basics?.originalTitle, ...akas.map((a) => a.title)].filter(
+				(t): t is string => !!t && t.trim().length > 0
+			)
+		),
+	];
+	if (titleNamesCache.size >= 5_000) titleNamesCache.clear();
+	titleNamesCache.set(imdbId, names);
+	return names;
 }
 
 /** Where a reported release is recorded, or why it is not recorded at all. */

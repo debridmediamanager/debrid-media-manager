@@ -6,6 +6,7 @@ import { forgetYearFacts } from './misfiledReleases';
 
 const prismaMock = vi.hoisted(() => ({
 	imdbTitleBasics: { findUnique: vi.fn().mockResolvedValue(null) },
+	imdbTitleAkas: { findMany: vi.fn().mockResolvedValue([]) },
 	// no verdicts: nothing is misfiled unless a test says so (`misfiledReleases`)
 	scrapedVerdict: { findMany: vi.fn().mockResolvedValue([]) },
 	castProfile: {
@@ -54,8 +55,15 @@ const packFiles = [
 	['/Marnie (1964) Tippi Hedren, Jimmy Stewart 1080p (moviesbyrizzo upl).mp4', 1070204255],
 	['/The Sting (1973) Paul Newman, Robert Redford 1080p (moviesbyrizzo upl).mp4', 1070036980],
 	['/To Kill a Mockingbird (1962) 1080p (moviesbyrizzo upl).mp4', 1069592775],
+	['/In The Line Of Fire (1993) Clint Eastwood 1080p (moviesbyrizzo).mp4', 1064253565],
+	['/Disclosure (1994) Michael Douglas, Demi Moore 1080p (moviesbyrizzo upl).mp4', 1062878932],
 ] as const;
-const shawshankFacts = { titleType: 'movie', startYear: 1994 };
+const shawshankFacts = {
+	titleType: 'movie',
+	startYear: 1994,
+	primaryTitle: 'The Shawshank Redemption',
+	originalTitle: 'The Shawshank Redemption',
+};
 
 describe('CastService', () => {
 	let service: CastService;
