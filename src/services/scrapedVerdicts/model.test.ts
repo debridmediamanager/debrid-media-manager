@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import labelled from './__fixtures__/labelled-filenames.json';
-import recorded from './__fixtures__/openrouter-gemma-2026-11-10.json';
+import recorded from './__fixtures__/openai-gpt-6-luna-2026-12-07.json';
 import unclear from './__fixtures__/openrouter-gemma-unclear-title-2026-11-11.json';
 import { classifyFilenames, MODEL, modelKey } from './model';
 import { decide, type Media, type TitleMatch } from './rules';
@@ -37,7 +37,7 @@ describe('classifyFilenames', () => {
 		vi.unstubAllEnvs();
 	});
 
-	it('sends the recorded request and reads the recorded Gemma reply', async () => {
+	it('sends the recorded request and reads the recorded GPT-6 Luna reply', async () => {
 		const fetchMock = vi.fn(async () => new Response(JSON.stringify(exchange.response)));
 		vi.stubGlobal('fetch', fetchMock);
 
@@ -45,7 +45,7 @@ describe('classifyFilenames', () => {
 
 		expect(result).toEqual(recorded.result);
 		const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
-		expect(url).toBe('https://openrouter.ai/api/v1/chat/completions');
+		expect(url).toBe('https://api.openai.com/v1/chat/completions');
 		expect((init.headers as Record<string, string>).Authorization).toBe('Bearer key');
 		// the prompt the recorded answers were given; a change here needs a new recording
 		expect(JSON.parse(init.body as string)).toEqual(exchange.request);
@@ -140,10 +140,10 @@ describe('classifyFilenames', () => {
 	});
 
 	it('is switched on by its own key only', () => {
-		vi.stubEnv('OPENROUTER_VERDICTS_KEY', '');
+		vi.stubEnv('OPENAI_VERDICTS_KEY', '');
 		vi.stubEnv('TYPESAFE_API_KEY', 'old-key');
 		expect(modelKey()).toBeUndefined();
-		vi.stubEnv('OPENROUTER_VERDICTS_KEY', 'sk-test');
+		vi.stubEnv('OPENAI_VERDICTS_KEY', 'sk-test');
 		expect(modelKey()).toBe('sk-test');
 	});
 });

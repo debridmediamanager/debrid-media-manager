@@ -56,7 +56,7 @@ function fakeDb(overrides: Partial<Record<keyof ScrapedVerdictService, any>> = {
 describe('judgeMoviePage', () => {
 	beforeEach(() => {
 		forgetIdentifications();
-		vi.stubEnv('OPENROUTER_VERDICTS_KEY', 'test-key');
+		vi.stubEnv('OPENAI_VERDICTS_KEY', 'test-key');
 		vi.spyOn(console, 'log').mockImplementation(() => {});
 		mockClassify.mockReset();
 		mockClassify.mockResolvedValue({
@@ -71,7 +71,7 @@ describe('judgeMoviePage', () => {
 	afterEach(() => vi.unstubAllEnvs());
 
 	it('does nothing without an API key', async () => {
-		vi.stubEnv('OPENROUTER_VERDICTS_KEY', '');
+		vi.stubEnv('OPENAI_VERDICTS_KEY', '');
 		const db = fakeDb();
 		await expect(judgeMoviePage('tt5177120', db)).resolves.toEqual({
 			status: 'skipped',
@@ -323,7 +323,7 @@ describe('judgeMoviePage', () => {
 
 describe('cleanMovieResultsInBackground', () => {
 	it('never throws into the route', async () => {
-		vi.stubEnv('OPENROUTER_VERDICTS_KEY', 'test-key');
+		vi.stubEnv('OPENAI_VERDICTS_KEY', 'test-key');
 		vi.spyOn(console, 'warn').mockImplementation(() => {});
 		// The real service is built lazily; its missing prisma makes the pass fail.
 		await expect(cleanMovieResultsInBackground('tt5177120')).resolves.toBeUndefined();
@@ -334,7 +334,7 @@ describe('cleanMovieResultsInBackground', () => {
 describe('withoutTrashedResults', () => {
 	beforeEach(() => {
 		forgetIdentifications();
-		vi.stubEnv('OPENROUTER_VERDICTS_KEY', 'test-key');
+		vi.stubEnv('OPENAI_VERDICTS_KEY', 'test-key');
 	});
 	afterEach(() => vi.unstubAllEnvs());
 

@@ -19,7 +19,7 @@ const SPONSOR_LIMIT = /^([A-Za-z0-9]{1,16})\s*=\s*(\d{1,6})$/;
 export const SITE_SETTINGS = {
 	verdictsDailyTokens: {
 		label: 'Verdict model budget, tokens per UTC day',
-		help: 'Spending cap for the model that judges scraped results and reports, across every instance. Unset: 11,000,000.',
+		help: 'Spending cap for the model that judges scraped results and reports, across every instance. Unset: 5,200,000 (about $1 a day).',
 		env: 'SCRAPED_VERDICTS_DAILY_TOKENS',
 		parse(raw) {
 			const value = Number(raw.trim().replace(/[,_ ]/g, ''));

@@ -1,13 +1,13 @@
 {
-	"description": "One real OpenRouter exchange for eight Shawshank-page filenames (four real releases, four not), recorded 2026-11-10 through classifyFilenames with model google/gemma-4-26b-a4b-it. The response id is kept; nothing secret is in it.",
+	"description": "One real OpenAI exchange for the same eight Shawshank-page filenames as the 2026-11-10 Gemma recording (four real releases, four not), recorded 2026-12-07 through classifyFilenames with model gpt-6-luna. The response id is kept; nothing secret is in it.",
 	"exchanges": [
 		{
 			"request": {
-				"model": "google/gemma-4-26b-a4b-it",
-				"temperature": 0,
+				"model": "gpt-6-luna",
 				"response_format": {
 					"type": "json_object"
 				},
+				"reasoning_effort": "none",
 				"messages": [
 					{
 						"role": "system",
@@ -21,50 +21,40 @@
 			},
 			"status": 200,
 			"response": {
-				"id": "gen-1794351303-ashCMyoOokeMzX80DU6J",
+				"id": "chatcmpl-EsaVlBYY9tGsOTaoEb0KRQB7lsVn1",
 				"object": "chat.completion",
-				"created": 1794351303,
-				"model": "google/gemma-4-26b-a4b-it",
-				"provider": "Parasail",
-				"system_fingerprint": null,
-				"service_tier": null,
+				"created": 1796678769,
+				"model": "gpt-6-luna",
 				"choices": [
 					{
 						"index": 0,
-						"logprobs": null,
-						"finish_reason": "stop",
-						"native_finish_reason": "stop",
 						"message": {
 							"role": "assistant",
-							"content": "{\"1\": {\"media\": \"FILM\", \"title\": \"SAME_TITLE\"}, \"2\": {\"media\": \"FILM\", \"title\": \"SAME_TITLE\"}, \"3\": {\"media\": \"FILM\", \"title\": \"SAME_TITLE\"}, \"4\": {\"media\": \"FILM\", \"title\": \"SAME_TITLE\"}, \"5\": {\"media\": \"FILM\", \"title\": \"NO_TITLE\"}, \"6\": {\"media\": \"AUDIO\", \"title\": \"NO_TITLE\"}, \"7\": {\"media\": \"FILM\", \"title\": \"NO_TITLE\"}, \"8\": {\"media\": \"TV\", \"title\": \"SAME_TITLE\"}}",
+							"content": "{\"1\":{\"media\":\"FILM\",\"title\":\"SAME_TITLE\"},\"2\":{\"media\":\"FILM\",\"title\":\"SAME_TITLE\"},\"3\":{\"media\":\"FILM\",\"title\":\"SAME_TITLE\"},\"4\":{\"media\":\"FILM\",\"title\":\"SAME_TITLE\"},\"5\":{\"media\":\"FILM\",\"title\":\"NO_TITLE\"},\"6\":{\"media\":\"AUDIO\",\"title\":\"NO_TITLE\"},\"7\":{\"media\":\"ADULT\",\"title\":\"NO_TITLE\"},\"8\":{\"media\":\"TV\",\"title\":\"SAME_TITLE\"}}",
 							"refusal": null,
-							"reasoning": null
-						}
+							"annotations": []
+						},
+						"finish_reason": "stop"
 					}
 				],
 				"usage": {
-					"prompt_tokens": 1029,
-					"completion_tokens": 143,
-					"total_tokens": 1172,
-					"cost": 0.00019097,
-					"is_byok": false,
+					"prompt_tokens": 1002,
+					"completion_tokens": 114,
+					"total_tokens": 1116,
 					"prompt_tokens_details": {
 						"cached_tokens": 0,
 						"cache_write_tokens": 0,
-						"audio_tokens": 0,
-						"video_tokens": 0
-					},
-					"cost_details": {
-						"upstream_inference_cost": 0.00019097,
-						"upstream_inference_prompt_cost": 0.00013377,
-						"upstream_inference_completions_cost": 0.0000572
+						"audio_tokens": 0
 					},
 					"completion_tokens_details": {
 						"reasoning_tokens": 0,
-						"image_tokens": 0,
-						"audio_tokens": 0
+						"audio_tokens": 0,
+						"accepted_prediction_tokens": 0,
+						"rejected_prediction_tokens": 0
 					}
-				}
+				},
+				"service_tier": "default",
+				"system_fingerprint": null
 			}
 		}
 	],
@@ -166,7 +156,7 @@
 				"titleMatch": "NO_TITLE"
 			},
 			{
-				"media": "FILM",
+				"media": "ADULT",
 				"titleMatch": "NO_TITLE"
 			},
 			{
@@ -174,7 +164,7 @@
 				"titleMatch": "SAME_TITLE"
 			}
 		],
-		"model": "google/gemma-4-26b-a4b-it",
-		"tokens": 1172
+		"model": "gpt-6-luna",
+		"tokens": 1116
 	}
 }

@@ -1,15 +1,19 @@
 import { MEDIA_CHOICES, TITLE_CHOICES, type Media, type TitleMatch } from './rules';
 
 /**
- * Gemma 4 26B through OpenRouter answers the two narrow questions per filename
- * that TypeSafe's Jev answered until 2026-11-10. On the 600 labelled filenames
- * it deleted as few real releases as Jev (1.3%) and left 3.1% of the junk
- * (Jev 1.4%), at a third of Jev's cost: about $0.0074 per 1,000 filenames.
- * The movie's titles go once per request and the filenames are numbered, so a
- * filename costs about 50 input and 19 output tokens instead of Jev's 478.
+ * GPT-6 Luna on the OpenAI API, reasoning off, answers the two narrow questions
+ * per filename. It replaced Gemma 4 26B through OpenRouter on 2026-12-07 (which
+ * had replaced TypeSafe's Jev on 2026-11-10). On the 600 labelled filenames it
+ * deleted 1.3% of the real releases, as Gemma and Jev did, and left 1.0% of the
+ * junk (Gemma 3.1%, Jev 1.4%), at about $0.0117 per 1,000 filenames ($0.10 and
+ * $0.50 per million input and output tokens; Gemma was $0.0074). Measured the
+ * same day: GPT-5.6 Luna 1.0%/2.0%, GPT-5.4 mini 2.0%/1.7%, Claude Haiku 5.5
+ * 3.0%/0.0% (2.0%/0.3% thinking, at five times the output). The movie's titles
+ * go once per request and the filenames are numbered, so a filename costs about
+ * 47 input and 14 output tokens.
  */
-const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
-export const MODEL = 'google/gemma-4-26b-a4b-it';
+const ENDPOINT = 'https://api.openai.com/v1/chat/completions';
+export const MODEL = 'gpt-6-luna';
 /** The batch size measured on the labelled filenames. */
 const FILENAMES_PER_REQUEST = 40;
 const TIMEOUT_MS = 60_000;
@@ -27,11 +31,11 @@ const SYSTEM = [
 
 /** The model is on whenever its key is set; unsetting it turns every verdict path off. */
 export function modelKey(): string | undefined {
-	return process.env.OPENROUTER_VERDICTS_KEY || undefined;
+	return process.env.OPENAI_VERDICTS_KEY || undefined;
 }
 
 export type ModelAnswer = { media: Media; titleMatch: TitleMatch };
-/** `tokens` counts input and output: unlike Jev, OpenRouter bills both. */
+/** `tokens` counts input and output: unlike Jev, OpenAI bills both. */
 /**
  * `null` where the model gave no valid answer for a filename: Gemma once answered
  * a mojibake name's title question with UNCLEAR. That filename stays unjudged;
@@ -50,10 +54,7 @@ type ChatResponse = {
 const offered = (value: unknown, allowed: object) =>
 	typeof value === 'string' && Object.hasOwn(allowed, value);
 
-/**
- * `model` runs another OpenRouter model on the same prompt, with reasoning off: the
- * report backlog uses DeepSeek v4.1 Flash, which scored 98.8% on the same 600 names.
- */
+/** `model` runs another OpenAI model on the same prompt, with reasoning off. */
 export type ModelOptions = { model?: string };
 
 async function ask(
@@ -76,10 +77,9 @@ async function ask(
 		headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
 		body: JSON.stringify({
 			model,
-			temperature: 0,
 			response_format: { type: 'json_object' },
-			// thinking multiplies the output tokens and changes nothing on two labels
-			...(model === MODEL ? {} : { reasoning: { enabled: false } }),
+			// thinking multiplies the output tokens and changes little on two labels
+			reasoning_effort: 'none',
 			messages: [
 				{ role: 'system', content: SYSTEM },
 				{ role: 'user', content: user },
@@ -87,7 +87,7 @@ async function ask(
 		}),
 		signal: AbortSignal.timeout(TIMEOUT_MS),
 	});
-	if (!response.ok) throw new ModelError(`OpenRouter answered HTTP ${response.status}`);
+	if (!response.ok) throw new ModelError(`OpenAI answered HTTP ${response.status}`);
 
 	const body = (await response.json()) as ChatResponse;
 	const text = body.choices?.[0]?.message?.content ?? '';

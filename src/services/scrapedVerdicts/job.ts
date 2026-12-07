@@ -27,10 +27,11 @@ const MAX_CONCURRENT_JOBS = 2;
 /** A lock this old belonged to a job that died. */
 const LOCK_STALE_MS = 15 * 60 * 1000;
 /**
- * About 150,000 filenames, $1.10, a day: Gemma 4 26B spends about 70 tokens
- * (50 in, 19 out) and $0.0000074 per filename. Days of a backlog stop here.
+ * About 85,000 filenames, $1.00, a day: GPT-6 Luna spends about 61 tokens
+ * (47 in, 14 out) and $0.0000117 per filename. Days of a backlog stop here.
+ * (11,000,000 held Gemma 4 26B to the same dollar until 2026-12-07.)
  */
-const DEFAULT_DAILY_TOKENS = 11_000_000;
+const DEFAULT_DAILY_TOKENS = 5_200_000;
 
 /**
  * The show-page pass: content-identifier and the season reader, no model. Bump

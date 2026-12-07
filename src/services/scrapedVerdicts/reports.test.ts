@@ -34,7 +34,7 @@ function fakeDb(overrides: Partial<Record<keyof ScrapedVerdictService, unknown>>
 /** The model answering every media question with `media` and every title question with `title`. */
 function jevAnswers(media: string, title: string) {
 	const fetchMock = vi.fn(async (url: string, init: RequestInit) => {
-		if (!String(url).includes('openrouter.ai')) {
+		if (!String(url).includes('api.openai.com')) {
 			// anything else (the identifier) gets no usable answer
 			return new Response(JSON.stringify({}));
 		}
@@ -60,7 +60,7 @@ function jevAnswers(media: string, title: string) {
 describe('reviewReports', () => {
 	beforeEach(() => {
 		forgetIdentifications();
-		vi.stubEnv('OPENROUTER_VERDICTS_KEY', 'test-key');
+		vi.stubEnv('OPENAI_VERDICTS_KEY', 'test-key');
 	});
 	afterEach(() => {
 		vi.unstubAllEnvs();
@@ -197,7 +197,7 @@ describe('reviewReports', () => {
 		const fetchMock = jevAnswers('ADULT', 'NO_TITLE');
 		const db = fakeDb({});
 		expect(await reviewReports('tt1', ['ee'], 'wrong_season', db, vi.fn())).toEqual([]);
-		vi.stubEnv('OPENROUTER_VERDICTS_KEY', '');
+		vi.stubEnv('OPENAI_VERDICTS_KEY', '');
 		expect(await reviewReports('tt1', ['ee'], 'porn', db, vi.fn())).toEqual([]);
 		expect(db.getFilenames).not.toHaveBeenCalled();
 		expect(fetchMock).not.toHaveBeenCalled();
@@ -218,7 +218,7 @@ describe('reviewReports', () => {
 describe('reviewReports with another model', () => {
 	beforeEach(() => {
 		forgetIdentifications();
-		vi.stubEnv('OPENROUTER_VERDICTS_KEY', 'test-key');
+		vi.stubEnv('OPENAI_VERDICTS_KEY', 'test-key');
 	});
 	afterEach(() => {
 		vi.unstubAllEnvs();
@@ -232,14 +232,14 @@ describe('reviewReports with another model', () => {
 			getShowTitles: vi.fn(async () => ({ titles: ['Some Show'], year: 2020 })),
 		});
 		const file = vi.fn(async () => {});
-		const model = 'deepseek/deepseek-v4.1-flash-1017';
+		const model = 'gpt-5.6-luna';
 
 		expect(await reviewReports('tt2', ['gg'], 'wrong_imdb', db, file, { model })).toEqual([]);
 		const body = JSON.parse(
 			(fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string
 		);
 		expect(body.model).toBe(model);
-		expect(body.reasoning).toEqual({ enabled: false });
+		expect(body.reasoning_effort).toBe('none');
 		expect(file).toHaveBeenCalledWith('gg', 'disputed');
 	});
 });
@@ -247,7 +247,7 @@ describe('reviewReports with another model', () => {
 describe('reviewReports filing', () => {
 	beforeEach(() => {
 		forgetIdentifications();
-		vi.stubEnv('OPENROUTER_VERDICTS_KEY', 'test-key');
+		vi.stubEnv('OPENAI_VERDICTS_KEY', 'test-key');
 		repositoryMock.reportContent.mockClear();
 		repositoryMock.approveUndecidedReports.mockClear();
 	});

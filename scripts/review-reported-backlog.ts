@@ -4,11 +4,11 @@
  * the release (unless an admin already decided it); a disputed one waits for review.
  * Only wrong-title and adult reports are judged, as for new reports.
  *
- * Runs DeepSeek v4.1 Flash with reasoning off (98.8% on the 600 labelled names, the
- * same as Jev) and counts its tokens against the daily verdict budget, stopping when
- * that is spent.
+ * Runs the verdict model (GPT-6 Luna, reasoning off, 98.8% on the 600 labelled names)
+ * and counts its tokens against the daily verdict budget, stopping when that is spent.
+ * Until 2026-12-07 it ran DeepSeek v4.1 Flash through OpenRouter.
  *
- *   OPENROUTER_VERDICTS_KEY=… DATABASE_URL=… npx tsx scripts/review-reported-backlog.ts \
+ *   OPENAI_VERDICTS_KEY=… DATABASE_URL=… npx tsx scripts/review-reported-backlog.ts \
  *     [--apply] [--limit N] [--concurrency N]
  *
  * Without --apply it is a dry run: it asks about --limit titles (default 10), prints
@@ -18,13 +18,12 @@ import { PrismaClient } from '@prisma/client';
 import { ScrapedVerdictService } from '../src/services/database/scrapedVerdict';
 import { JEV_DISPUTED, JEV_REPORTER, type ReportType } from '../src/services/reporterId';
 import { underBudget } from '../src/services/scrapedVerdicts/job';
+import { MODEL } from '../src/services/scrapedVerdicts/model';
 import {
 	AUTO_APPROVE_NOTE,
 	reviewReports,
 	type ModelVerdict,
 } from '../src/services/scrapedVerdicts/reports';
-
-const MODEL = 'deepseek/deepseek-v4.1-flash-1017';
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
@@ -66,7 +65,7 @@ async function waitingGroups(prisma: PrismaClient): Promise<Group[]> {
 }
 
 async function main() {
-	if (!process.env.OPENROUTER_VERDICTS_KEY) throw new Error('OPENROUTER_VERDICTS_KEY is not set');
+	if (!process.env.OPENAI_VERDICTS_KEY) throw new Error('OPENAI_VERDICTS_KEY is not set');
 	const prisma = new PrismaClient();
 	const verdicts = new ScrapedVerdictService();
 	let tokens = 0;
@@ -147,9 +146,7 @@ async function main() {
 				}
 			};
 			try {
-				await reviewReports(group.imdbId, group.hashes, group.type, db, record, {
-					model: MODEL,
-				});
+				await reviewReports(group.imdbId, group.hashes, group.type, db, record);
 			} catch (error) {
 				console.warn(
 					`  ${group.imdbId} ${group.type}: ${error instanceof Error ? error.message : error}`

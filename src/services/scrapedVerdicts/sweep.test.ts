@@ -162,7 +162,7 @@ const NOW = new Date('2026-10-04T12:00:00Z');
 describe('sweepWrittenBackTrash', () => {
 	beforeEach(() => {
 		vi.useFakeTimers({ now: NOW, toFake: ['Date'] });
-		vi.stubEnv('OPENROUTER_VERDICTS_KEY', 'test-key');
+		vi.stubEnv('OPENAI_VERDICTS_KEY', 'test-key');
 		vi.spyOn(console, 'log').mockImplementation(() => {});
 		vi.spyOn(console, 'warn').mockImplementation(() => {});
 	});
@@ -285,14 +285,14 @@ describe('sweepWrittenBackTrash', () => {
 
 	it('does nothing when the verdicts are switched off or another instance is sweeping', async () => {
 		const off = world();
-		vi.stubEnv('OPENROUTER_VERDICTS_KEY', '');
+		vi.stubEnv('OPENAI_VERDICTS_KEY', '');
 		expect(await sweepWrittenBackTrash(off.db)).toEqual({
 			status: 'skipped',
 			reason: 'no api key',
 		});
 		expect(off.db.getChangedMoviePages).not.toHaveBeenCalled();
 
-		vi.stubEnv('OPENROUTER_VERDICTS_KEY', 'test-key');
+		vi.stubEnv('OPENAI_VERDICTS_KEY', 'test-key');
 		const busy = world();
 		busy.lock();
 		expect(await sweepWrittenBackTrash(busy.db)).toEqual({
