@@ -5,6 +5,13 @@ import { isFilmFile } from '@/utils/selectable';
 import { DatabaseClient } from './client';
 import { offerable } from './misfiledReleases';
 
+/**
+ * Smallest file offered as a stream, as AllDebrid and Debrid-Link Cast already hold. A 0.6 MB
+ * advert .mp4 inside a Shawshank UHD release was offered on Shawshank to a member who caps
+ * films at 1 GB, because it was the release's only film-extension file under the cap.
+ */
+const MIN_FILE_BYTES = BigInt(10 * 1024 * 1024);
+
 interface LatestCast {
 	url: string;
 	link: string;
@@ -522,7 +529,10 @@ export class CastService extends DatabaseClient {
 					updatedAt: { gt: linkCutoff },
 				},
 				link: rdLinkOnly,
-				...(maxSizeBytes !== undefined && { bytes: { lte: maxSizeBytes } }),
+				bytes: {
+					gt: MIN_FILE_BYTES,
+					...(maxSizeBytes !== undefined && { lte: maxSizeBytes }),
+				},
 				...(seasonFilter !== undefined && { season: seasonFilter }),
 				...(episodeFilter !== undefined && { episode: episodeFilter }),
 			},
@@ -544,7 +554,7 @@ export class CastService extends DatabaseClient {
 			this.prisma,
 			baseImdbId,
 			availableFileResults
-				.filter((file) => file.link && isFilmFile(file.path))
+				.filter((file) => file.link && isFilmFile(file.path) && file.bytes > MIN_FILE_BYTES)
 				.map((file) => ({
 					url: file.link,
 					link: file.link,
@@ -575,7 +585,7 @@ export class CastService extends DatabaseClient {
 				hash: true,
 				filename: true,
 				files: {
-					where: { link: rdLinkOnly },
+					where: { link: rdLinkOnly, bytes: { gt: MIN_FILE_BYTES } },
 					select: {
 						link: true,
 						path: true,
@@ -603,7 +613,8 @@ export class CastService extends DatabaseClient {
 					if (item.files.length === 0 || !item.files[0]?.link) {
 						return false;
 					}
-					if (!isFilmFile(item.files[0].path)) return false;
+					if (!isFilmFile(item.files[0].path) || item.files[0].bytes <= MIN_FILE_BYTES)
+						return false;
 					const file = item.files[0];
 					if (!hasEpisodeFilters) {
 						return true;

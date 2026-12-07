@@ -686,7 +686,7 @@ describe('CastService', () => {
 		expect(prismaMock.availableFile.findMany).toHaveBeenCalledWith(
 			expect.objectContaining({
 				where: expect.objectContaining({
-					bytes: { lte: expectedBytes },
+					bytes: { gt: BigInt(10 * 1024 * 1024), lte: expectedBytes },
 				}),
 			})
 		);
@@ -706,13 +706,10 @@ describe('CastService', () => {
 
 		const otherStreams = await service.getOtherStreams('tt123', 'user1', 5, 0);
 
-		expect(prismaMock.availableFile.findMany).toHaveBeenCalledWith(
-			expect.not.objectContaining({
-				where: expect.objectContaining({
-					bytes: expect.anything(),
-				}),
-			})
-		);
+		// no cap: only the floor every stream has
+		expect(prismaMock.availableFile.findMany.mock.calls[0][0].where.bytes).toEqual({
+			gt: BigInt(10 * 1024 * 1024),
+		});
 		expect(otherStreams).toHaveLength(1);
 	});
 	// DMM Cast RD offered Twelve Monkeys and Heat remuxes on Shawshank (2026-12-07): they were
@@ -772,5 +769,24 @@ describe('CastService', () => {
 			'00000.m2ts',
 			'The Shawshank Redemption (1994) 1080p (moviesbyrizzo upl).mp4',
 		]);
+	});
+	// 肖申克的救赎.The.Shawshank.Redemption.1994.2160p.UHD (d5a28a05, dmmdb 2026-12-07): the only
+	// film-extension file under a 1 GB cap was a 636,976-byte advert
+	it('never offers a file too small to be a film, whatever its extension', async () => {
+		prismaMock.availableFile.findMany.mockResolvedValueOnce([
+			{
+				link: 'https://real-debrid.com/d/AD',
+				path: '/【更多无水印蓝光原盘请访问 www.BBSDDS.com】【更多无水印蓝光原盘请访问 www.BBSDDS.com】.mp4',
+				bytes: BigInt(636976),
+				hash: 'd5a28a052c2398fb784a12bcfccbb4fceddd4e2a',
+			},
+		]);
+		prismaMock.available.findMany.mockResolvedValueOnce([]);
+
+		const streams = await service.getOtherStreams('tt0111161', 'user1', 5, 1);
+
+		expect(streams).toEqual([]);
+		const where = prismaMock.availableFile.findMany.mock.calls[0][0].where;
+		expect(where.bytes.gt).toBe(BigInt(10 * 1024 * 1024));
 	});
 });
