@@ -3,7 +3,7 @@ import { RD_DOWNLOAD_LINK_PREFIX } from '@/utils/rdCastLink';
 import { rdLinkCutoff } from '@/utils/rdLinkRot';
 import { isFilmFile } from '@/utils/selectable';
 import { DatabaseClient } from './client';
-import { withoutMisfiled } from './misfiledReleases';
+import { offerable } from './misfiledReleases';
 
 interface LatestCast {
 	url: string;
@@ -540,7 +540,7 @@ export class CastService extends DatabaseClient {
 
 		// a stream is a film or an episode: never a sample-sized .rar part, an .exe or an .nfo,
 		// and never another film's release filed under this title (`misfiledReleases`)
-		const fileStreams = await withoutMisfiled(
+		const fileStreams = await offerable(
 			this.prisma,
 			baseImdbId,
 			availableFileResults
@@ -552,7 +552,8 @@ export class CastService extends DatabaseClient {
 					filename: file.path.split('/').pop() || file.path,
 					hash: file.hash,
 					source: 'file' as const,
-				}))
+				})),
+			(stream) => stream.filename
 		);
 
 		if (fileStreams.length >= limit) {
@@ -594,7 +595,7 @@ export class CastService extends DatabaseClient {
 			take: remainingAfterFiles * 2,
 		});
 
-		const torrentStreams = await withoutMisfiled(
+		const torrentStreams = await offerable(
 			this.prisma,
 			baseImdbId,
 			availableItems
@@ -619,7 +620,8 @@ export class CastService extends DatabaseClient {
 					filename: item.files[0].path.split('/').pop() || item.filename,
 					hash: item.hash,
 					source: 'torrent' as const,
-				}))
+				})),
+			(stream) => stream.filename
 		);
 
 		const combinedAvailable = [...fileStreams, ...torrentStreams];
@@ -678,7 +680,7 @@ export class CastService extends DatabaseClient {
 		).filter((item): item is NonNullable<typeof item> => item !== null);
 
 		// a member's cast filed under the wrong title is left out the same way
-		const castStreams = await withoutMisfiled(
+		const castStreams = await offerable(
 			this.prisma,
 			baseImdbId,
 			otherCastItems
@@ -693,7 +695,8 @@ export class CastService extends DatabaseClient {
 					filename: item.url.split('/').pop() || 'Unknown',
 					hash: item.hash,
 					source: 'cast' as const,
-				}))
+				})),
+			(stream) => stream.filename
 		);
 
 		const allStreams = [...combinedAvailable, ...castStreams]

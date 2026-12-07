@@ -2,8 +2,10 @@ import fixture from '@/test/fixtures/allDebridAvailable/available-ad-files.json'
 import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import misfiledVerdicts from './__fixtures__/misfiled-release-verdicts-2026-12-07.json';
 import { AllDebridCastService } from './allDebridCast';
+import { forgetYearFacts } from './misfiledReleases';
 
 const prismaMock = vi.hoisted(() => ({
+	imdbTitleBasics: { findUnique: vi.fn().mockResolvedValue(null) },
 	// no verdicts: nothing is misfiled unless a test says so (`misfiledReleases`)
 	scrapedVerdict: { findMany: vi.fn().mockResolvedValue([]) },
 	allDebridCastProfile: {
@@ -41,6 +43,18 @@ const TWELVE_MONKEYS = '4ff04d0d5fd664154ba0c7eebe4d69dc8fc4fb61';
 const HEAT = '60a47255e05eea6ac350b75f2ee3be2394c93815';
 const SHAWSHANK = 'a7d6a7f85c5e1e01d3d81c9b5d02ef24375361c4';
 
+// The "moviesbyrizzo 500 top all-time movies" pack filed under Shawshank (3facf8e9, dmmdb
+// 2026-12-07) and Shawshank's own UHD disc, whose biggest file is 00000.m2ts (70190c97).
+const PACK = '3facf8e9f4f7c506a2330ac2ba33645aa6f12b81';
+const DISC = '70190c97bf49d51a886e02bd4ca9c36b11b3ff4f';
+const packFiles = [
+	['/The Shawshank Redemption (1994) 1080p (moviesbyrizzo upl).mp4', 1180059955],
+	['/Marnie (1964) Tippi Hedren, Jimmy Stewart 1080p (moviesbyrizzo upl).mp4', 1070204255],
+	['/The Sting (1973) Paul Newman, Robert Redford 1080p (moviesbyrizzo upl).mp4', 1070036980],
+	['/To Kill a Mockingbird (1962) 1080p (moviesbyrizzo upl).mp4', 1069592775],
+] as const;
+const shawshankFacts = { titleType: 'movie', startYear: 1994 };
+
 describe('AllDebridCastService', () => {
 	let service: AllDebridCastService;
 
@@ -50,6 +64,8 @@ describe('AllDebridCastService', () => {
 		Object.values(prismaMock.allDebridCast).forEach((fn) => (fn as Mock).mockReset());
 		prismaMock.availableAdFile.findMany.mockReset().mockResolvedValue([]);
 		prismaMock.scrapedVerdict.findMany.mockResolvedValue([]);
+		prismaMock.imdbTitleBasics.findUnique.mockResolvedValue(null);
+		forgetYearFacts();
 	});
 
 	it('never redeems an arbitrary legacy URL from the shared cast lookup', async () => {
@@ -563,6 +579,26 @@ describe('AllDebridCastService', () => {
 		const streams = await service.getOtherStreams('tt0111161', 'u1', 5);
 
 		expect(streams.map((s) => s.hash)).toEqual([SHAWSHANK]);
+		consoleSpy.mockRestore();
+	});
+	it("leaves a pack's other films out of a film's streams", async () => {
+		prismaMock.imdbTitleBasics.findUnique.mockResolvedValue(shawshankFacts);
+		prismaMock.availableAdFile.findMany.mockResolvedValue(
+			packFiles.map(([path, bytes], i) => ({
+				hash: `${PACK.slice(0, 39)}${i}`,
+				link: `https://alldebrid.com/f/PACK${i}`,
+				path,
+				bytes: BigInt(bytes),
+			}))
+		);
+		prismaMock.allDebridCast.groupBy.mockResolvedValue([]);
+		const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+
+		const streams = await service.getOtherStreams('tt0111161', 'u1', 5);
+
+		expect(streams.map((s) => s.filename)).toEqual([
+			'The Shawshank Redemption (1994) 1080p (moviesbyrizzo upl).mp4',
+		]);
 		consoleSpy.mockRestore();
 	});
 });

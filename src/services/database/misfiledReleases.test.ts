@@ -1,7 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import verdicts from './__fixtures__/misfiled-release-verdicts-2026-12-07.json';
 import corpus from './__fixtures__/release-title-check-2026-12-07.json';
-import { findMisfiled, misfiledUnder, titleToRecord, withoutMisfiled } from './misfiledReleases';
+import {
+	findMisfiled,
+	fittingReleases,
+	misfiledUnder,
+	titleToRecord,
+	withoutMisfiled,
+} from './misfiledReleases';
 
 // Real releases and the junk cleaner's real verdicts on them (dmmdb, 2026-12-07).
 const TWELVE_MONKEYS = '4ff04d0d5fd664154ba0c7eebe4d69dc8fc4fb61'; // filed under Shawshank
@@ -156,5 +162,23 @@ describe('titleToRecord', () => {
 				c.fileNames
 			)
 		).toEqual({ refused: 'identified-elsewhere' });
+	});
+});
+
+describe('fittingReleases', () => {
+	it("keeps Shawshank's own releases and drops the ones that are other films'", async () => {
+		const row = (label: string) => {
+			const c = caseOf(label);
+			return { hash: c.hash, filename: c.releaseNames[0], bytes: 1 };
+		};
+		const rows = [row('Wild_Cat'), row('T_SHAWSHANK disc'), row('Twelve Monkeys on Shawshank')];
+		const kept = await fittingReleases(recordTables() as never, 'tt0111161', rows);
+		expect(kept.map((r) => r.filename)).toEqual([rows[0].filename, rows[1].filename]);
+	});
+
+	it('drops a film released years from the title: Sinister 2 on Sinister', async () => {
+		const c = caseOf('Sinister 2 (2015)');
+		const rows = [{ hash: c.hash, filename: c.releaseNames[0], bytes: 1 }];
+		expect(await fittingReleases(recordTables() as never, c.imdbId, rows)).toEqual([]);
 	});
 });

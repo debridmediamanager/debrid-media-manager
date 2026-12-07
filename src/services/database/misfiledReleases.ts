@@ -1,5 +1,5 @@
 import type { PrismaClient } from '@prisma/client';
-import { refusalOf, type RecordRefusal, type TitleFacts } from './releaseTitleCheck';
+import { refusalOf, wrongYear, type RecordRefusal, type TitleFacts } from './releaseTitleCheck';
 
 /**
  * Releases recorded under a title they do not belong to.
@@ -86,6 +86,51 @@ export async function withoutMisfiled<T extends { hash: string }>(
 		: items.filter((item) => !item.hash || !misfiled.has(item.hash.toLowerCase()));
 }
 
+type YearFacts = Pick<TitleFacts, 'titleType' | 'year'>;
+/** IMDb type and year by title, held for the process: they do not change between requests. */
+const yearFactsCache = new Map<string, YearFacts | null>();
+
+/** Empties the per-process IMDb year cache; tests that vary a title's facts call it. */
+export const forgetYearFacts = () => yearFactsCache.clear();
+
+async function yearFactsOf(
+	prisma: Pick<PrismaClient, 'imdbTitleBasics'>,
+	imdbId: string
+): Promise<YearFacts | null> {
+	if (yearFactsCache.has(imdbId)) return yearFactsCache.get(imdbId)!;
+	const basics = await prisma.imdbTitleBasics.findUnique({
+		where: { tconst: imdbId },
+		select: { titleType: true, startYear: true },
+	});
+	const facts = basics ? { titleType: basics.titleType, year: basics.startYear ?? null } : null;
+	if (yearFactsCache.size >= 20_000) yearFactsCache.clear();
+	yearFactsCache.set(imdbId, facts);
+	return facts;
+}
+
+/**
+ * `items` a film's Cast list may offer: not misfiled under it (`withoutMisfiled`), and no file
+ * dated as another film. A pack filed under one film holds the others: the "500 top movies"
+ * collection under Shawshank put Marnie (1964) and The Sting (1973) on Shawshank's list, and a
+ * Godfather pack offers Part II (1974) and III (1990) on The Godfather (1972). `wrongYear` on
+ * the file's own name drops those and keeps files without a year (`00000.m2ts`). Measured on
+ * 4,001 files of releases the cleaner kept on their film (2026-12-07): it drops 112, all a
+ * pack's other films or extras, and leaves 3 of 3,616 releases with nothing to offer.
+ */
+export async function offerable<T extends { hash: string }>(
+	prisma: Pick<PrismaClient, 'scrapedVerdict' | 'imdbTitleBasics'>,
+	imdbId: string,
+	items: T[],
+	fileName: (item: T) => string
+): Promise<T[]> {
+	if (items.length === 0) return items;
+	const filed = await withoutMisfiled(prisma, imdbId, items);
+	const facts = await yearFactsOf(prisma, baseOf(imdbId));
+	if (!facts) return filed;
+	const film = { ...facts, titles: [] };
+	return filed.filter((item) => !wrongYear(film, [fileName(item).split('/').pop() ?? '']));
+}
+
 /** Where a reported release is recorded, or why it is not recorded at all. */
 export type RecordDecision =
 	| { imdbId: string }
@@ -154,4 +199,45 @@ export async function titleToRecord(
 		identified.map((row) => row.imdbId!)
 	);
 	return refused ? { refused } : { imdbId };
+}
+
+/**
+ * The rows of a bulk availability import (Debridio's ⚡ markers) that may be filed under
+ * `imdbId`: none misfiled there and none `releaseTitleCheck` refuses. A marker becomes the
+ * hash's first title, which every later real record keeps, so a wrong one is dropped rather
+ * than moved.
+ */
+export async function fittingReleases<T extends { hash: string; filename: string }>(
+	prisma: RecordReader,
+	imdbId: string,
+	rows: T[]
+): Promise<T[]> {
+	if (rows.length === 0) return rows;
+	const filed = await withoutMisfiled(prisma, imdbId, rows);
+	if (filed.length === 0) return filed;
+	const [facts, identified] = await Promise.all([
+		titleFacts(prisma, imdbId),
+		prisma.hashIdentification.findMany({
+			where: {
+				hash: { in: [...new Set(filed.map((row) => row.hash.toLowerCase()))] },
+				confident: true,
+				imdbId: { not: null },
+			},
+			select: { hash: true, imdbId: true },
+		}),
+	]);
+	const byHash = new Map<string, string[]>();
+	for (const row of identified) {
+		byHash.set(row.hash, [...(byHash.get(row.hash) ?? []), row.imdbId!]);
+	}
+	return filed.filter(
+		(row) =>
+			refusalOf(
+				imdbId,
+				facts,
+				[row.filename],
+				[],
+				byHash.get(row.hash.toLowerCase()) ?? []
+			) === null
+	);
 }

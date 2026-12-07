@@ -2,7 +2,7 @@ import { cachedRecordCutoff } from '@/utils/rdLinkRot';
 import { isFilmFile } from '@/utils/selectable';
 import { parseImdbId } from './cast';
 import { DatabaseClient } from './client';
-import { withoutMisfiled } from './misfiledReleases';
+import { offerable } from './misfiledReleases';
 
 const MIN_FILE_BYTES = BigInt(10 * 1024 * 1024);
 
@@ -329,7 +329,7 @@ export class DebridLinkCastService extends DatabaseClient {
 		});
 		const seen = new Set<string>();
 		// never another film's release filed under this title (`misfiledReleases`)
-		const filed = await withoutMisfiled(this.prisma, baseImdbId, files);
+		const filed = await offerable(this.prisma, baseImdbId, files, (file) => file.path);
 		return filed
 			.filter((file) => isFilmFile(file.path))
 			.filter((file) => !seen.has(file.hash) && seen.add(file.hash))
