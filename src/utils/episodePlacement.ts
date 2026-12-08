@@ -158,12 +158,27 @@ function cjkSeason(text: string): number | null {
 	);
 }
 
-/** A name's title, year and single season, the release group left off. */
-export function parseName(name: string): {
-	title: string;
-	year: number | null;
-	season: number | null;
-} {
+export type ParsedName = { title: string; year: number | null; season: number | null };
+// Where `parseName` keeps the names it read, for the placement batch it runs in; none unless a
+// server caller sets one. Placement parses a pack's name again for each of its files, 1,456 times
+// for a batch of five 205-file TMNT packs.
+let parsedNames: () => Map<string, ParsedName> | null | undefined = () => undefined;
+
+/** Has `parseName` keep each name it reads in the map `store` returns at the time, if any. */
+export function keepParsedNames(store: () => Map<string, ParsedName> | null | undefined): void {
+	parsedNames = store;
+}
+
+/** A name's title, year and single season, the release group left off. Callers get a copy. */
+export function parseName(name: string): ParsedName {
+	const kept = parsedNames();
+	if (!kept) return readName(name);
+	let parsed = kept.get(name);
+	if (!parsed) kept.set(name, (parsed = readName(name)));
+	return { ...parsed };
+}
+
+function readName(name: string): ParsedName {
 	let stripped = name.replace(LEADING_GROUPS, '');
 	let parsed = ptt.parse(stripped);
 	// a name all in brackets has its title in the one after the group's:
