@@ -29,9 +29,10 @@ import {
 	alignTvdb,
 	buildAnimeIndex,
 	fansubShaped,
-	fileNumbers,
 	keepImdbOrder,
+	keepParsedNames,
 	lookupAnime,
+	fileNumbers as nameNumbers,
 	namesApart,
 	normalizeTitle,
 	numberedByTvdb,
@@ -50,6 +51,7 @@ import {
 	type AnimeIndex,
 	type FileNumbers,
 	type ImdbLookup,
+	type ParsedName,
 	type Placement,
 	type PlacementRule,
 	type PlacementShow,
@@ -58,6 +60,7 @@ import {
 import { eventLoopSlicer } from '@/utils/eventLoopSlice';
 import { getTmdbAuth } from '@/utils/tmdbAuth';
 import { distance } from 'fastest-levenshtein';
+import { AsyncLocalStorage } from 'node:async_hooks';
 
 /**
  * The rules an answer was placed by. Bump it with any change that places a release differently:
@@ -271,6 +274,23 @@ interface Title {
  * A release looked at and not identified answers what DMM does know, such as the id sent.
  */
 export async function placeReleases(
+	releases: PlaceRequest[],
+	identify: Identify,
+	sources: PlacementSources,
+	deadline: number
+): Promise<{ releases: PlacedRelease[]; complete: boolean }> {
+	const batch: Batch = {
+		reads: { names: new Map(), numbers: new Map(), counted: new WeakMap() },
+	};
+	try {
+		return await batches.run(batch, () => placeBatch(releases, identify, sources, deadline));
+	} finally {
+		// work the batch started and left running, such as a cache's refresh, keeps its store
+		batch.reads = null;
+	}
+}
+
+async function placeBatch(
 	releases: PlaceRequest[],
 	identify: Identify,
 	sources: PlacementSources,
@@ -909,6 +929,9 @@ async function spellingLook(
 	);
 	const files = [...placed.files];
 	for (const { at, season, title } of asked) {
+		// a slice at a time: a pack's unplaced files, each against up to three seasons' titles,
+		// held the loop for one whole release
+		await slice();
 		// specials only for a special
 		const near = [season - 1, season, season + 1].filter(
 			(n) => listed.has(n) && (n > 0 || season === 0)
@@ -1664,6 +1687,13 @@ const PARTED = /(?:^|[\s._-])(?:pt|part|prt|cd|disc|disk|vol|volume)$/i;
  * name numbers it otherwise: `Last Place on Earth 1 Poles Apart`-`7 Rejoice`. Null for any other.
  */
 function countedRun(release: PlaceRequest): FileNumbers[] | null {
+	const reads = batches.getStore()?.reads;
+	if (!reads) return readCountedRun(release);
+	if (!reads.counted.has(release)) reads.counted.set(release, readCountedRun(release));
+	return reads.counted.get(release)?.map((numbers) => ({ ...numbers })) ?? null;
+}
+
+function readCountedRun(release: PlaceRequest): FileNumbers[] | null {
 	const show = letters(parseName(release.name).title);
 	if (release.files.length < 2 || show.length < 4) return null;
 	if (release.files.some((f) => fileNumbers(release.name, f.folder, f.path, false))) return null;
@@ -1682,12 +1712,67 @@ function countedRun(release: PlaceRequest): FileNumbers[] | null {
 	return episodes.map((episode) => ({ season: null, episode, end: null }));
 }
 
+type Read = FileNumbers | null | undefined;
+/**
+ * What a batch has read of its files' names: placement reads each file's numbers about a dozen
+ * times while it places a pack (12,040 reads of 1,025 files for five 205-file TMNT packs), with
+ * no break in between, and parses its name again for each. Numbers by release, folder (null
+ * kept apart from every name), path, and whether the file is its release's only one; counted
+ * runs by release; names as `parseName` reads them. Null once the batch is placed, so nothing
+ * one sponsor's batch read outlives it or reaches another's.
+ */
+interface Batch {
+	reads: {
+		numbers: Map<string, Map<string | null, Map<string, [Read, Read]>>>;
+		counted: WeakMap<PlaceRequest, FileNumbers[] | null>;
+		names: Map<string, ParsedName>;
+	} | null;
+}
+const batches = new AsyncLocalStorage<Batch>();
+keepParsedNames(() => batches.getStore()?.reads?.names);
+
+/** `fileNumbers` of `@/utils/episodePlacement`, read once a batch; callers get a copy. */
+function fileNumbers(
+	release: string,
+	folder: string | null,
+	path: string,
+	single: boolean
+): FileNumbers | null {
+	const reads = batches.getStore()?.reads;
+	if (!reads) return nameNumbers(release, folder, path, single);
+	const folders =
+		reads.numbers.get(release) ?? new Map<string | null, Map<string, [Read, Read]>>();
+	reads.numbers.set(release, folders);
+	const paths = folders.get(folder) ?? new Map<string, [Read, Read]>();
+	folders.set(folder, paths);
+	const both = paths.get(path) ?? [undefined, undefined];
+	paths.set(path, both);
+	const at = single ? 1 : 0;
+	if (both[at] === undefined) both[at] = nameNumbers(release, folder, path, single);
+	const read = both[at];
+	return read && { ...read };
+}
+
 /** Each file's numbers, as its name gives them or a counted run of the release does. */
 function releaseNumbers(release: PlaceRequest): (FileNumbers | null)[] {
 	return (
 		countedRun(release) ??
 		release.files.map((f) => fileNumbers(release.name, f.folder, f.path, false))
 	);
+}
+
+/**
+ * `releaseNumbers`, its names read a slice at a time: a batch's titles are resolved together
+ * before any release is placed, so every pack's names read in one go held the loop at once.
+ */
+async function slicedReleaseNumbers(release: PlaceRequest): Promise<(FileNumbers | null)[]> {
+	const read: (FileNumbers | null)[] = [];
+	for (const f of release.files) {
+		await slice();
+		read.push(fileNumbers(release.name, f.folder, f.path, false));
+	}
+	// a counted run is of files no name numbers
+	return (!read.some(Boolean) && countedRun(release)) || read;
 }
 
 /** The answer zurg reads as "skipped, ask again": nothing known, every file unplaced, in order. */
@@ -1723,7 +1808,7 @@ async function resolve(
 	// files numbered as a run of episodes are no film either: zurg sent tt0117579, the 1996 film
 	// Second Chance, for `Second.Chance.1995.dvdrip-xpost`'s `Second.Chance.01`-`12`, and rex-fun
 	// showed eleven copies of it (2026-11-01); `Part 2`, `Disc 2` and `cd2` number no episode
-	const numbers = releaseNumbers(release);
+	const numbers = await slicedReleaseNumbers(release);
 	const episodes = new Set(numbers.map((n) => n?.episode).filter((n) => n != null));
 	// nor is one episode named by its bare `E` number, the film of the id sent: zurg sent tt0108906,
 	// the 1998 film The Kingdom II, for each of `Kingdom.2.E09`-`E39` (25 minutes each, the release's

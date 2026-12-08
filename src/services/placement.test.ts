@@ -307,6 +307,38 @@ describe('a show TMDB lists apart from the TVDB series Plex files it under', () 
 	});
 });
 
+describe("a batch's reads of its files' names", () => {
+	// c1e2d041 remembered each file's numbers under its release, folder and path joined by NULs,
+	// so a NUL moved from one to the next read as the same file: here the second release's file
+	// came back placed as the first's
+	it('keep each file apart from one whose release and path join alike', async () => {
+		const request = (name: string, path: string) =>
+			({
+				...kitchenNightmares.request,
+				name,
+				files: [{ path, folder: 'x' }],
+			}) as PlaceRequest;
+		const { releases } = await place(
+			[
+				request(
+					'Kitchen.Nightmares.2023.S02',
+					'Kitchen.Nightmares.2023.S01\u0000Kitchen.Nightmares.2023.E03.mkv'
+				),
+				request(
+					'Kitchen.Nightmares.2023.S02\u0000Kitchen.Nightmares.2023.S01',
+					'Kitchen.Nightmares.2023.E03.mkv'
+				),
+			],
+			Infinity,
+			recordedSources(kitchenNightmares.answers)
+		);
+		expect(releases.map((r) => r.files.map((f) => [f.season, f.episode, f.how]))).toEqual([
+			[[1, 3, 'tmdb']],
+			[[1, 3, 'absolute']],
+		]);
+	});
+});
+
 describe('a season TVDB lists otherwise than TMDB (Lost, 2026-11-01)', () => {
 	// TMDB's Lost S4 has 13 episodes, its E13 "There's No Place Like Home (2)" 85 minutes; TVDB's
 	// has 14, E13 and E14 its two halves, as release groups number them: ROVERS' `S04E14` came back

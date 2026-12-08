@@ -33,11 +33,14 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 const XML_CONTENT_TYPE = 'application/xml; charset=utf-8';
 
 /**
- * Newznab's "insufficient privileges", which is the closest the shared code
- * space has to "the account is fine, this particular feed is not set up".
- * Distinct from the 100/101 pair so a client's log says which of the two to fix.
+ * Newznab's "Function not available": the account is fine, this particular
+ * feed is not set up for it. Not 102 ("insufficient privileges"), nor anything
+ * else from 100 to 199: Radarr, Sonarr and Prowlarr read that whole range as
+ * "Invalid API key" and drop the description, so a sponsor whose DMM key was
+ * fine was told to fix it and never saw which provider to link (#882). Outside
+ * the range the Test dialog shows the description.
  */
-const NO_PROVIDER_KEY = 102;
+const NO_PROVIDER_KEY = 203;
 
 function sendError(res: NextApiResponse, status: number, code: number, description: string) {
 	res.setHeader('Content-Type', XML_CONTENT_TYPE);
