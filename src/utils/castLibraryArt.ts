@@ -13,6 +13,7 @@ import { repository as db } from '@/services/repository';
  */
 export function libraryArt({ imdbId, title, year }: HashIdentity) {
 	return {
+		imdb_id: imdbId,
 		poster: `https://images.metahub.space/poster/small/${imdbId}/img`,
 		background: `https://images.metahub.space/background/medium/${imdbId}/img`,
 		...(title ? { description: title } : {}),

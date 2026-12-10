@@ -169,6 +169,7 @@ describe('DMM Cast library art, from a recorded Real-Debrid library', () => {
 		for (const [torrentId, { imdbId, title, year }] of Object.entries(expected)) {
 			const meta = metas.find((m) => m.id === `dmm:${torrentId}`);
 			expect(meta, torrentId).toMatchObject({
+				imdb_id: imdbId,
 				poster: poster(imdbId),
 				background: `https://images.metahub.space/background/medium/${imdbId}/img`,
 				description: title,
@@ -197,6 +198,7 @@ describe('DMM Cast library art, from a recorded Real-Debrid library', () => {
 		for (const [torrentId, { imdbId, title, year }] of Object.entries(expected)) {
 			const meta = metas.find((m) => m.id === `dmm:${torrentId}`);
 			expect(meta, torrentId).toMatchObject({
+				imdb_id: imdbId,
 				poster: poster(imdbId),
 				description: title,
 				releaseInfo: year,
@@ -236,6 +238,7 @@ describe('DMM Cast library art, from a recorded Real-Debrid library', () => {
 						url: stream.url.replace(/(\/play\/[A-Za-z0-9]{13})[A-Za-z0-9]*$/, '$1'),
 					})),
 				})),
+				imdb_id: 'tt0816692',
 				poster: poster('tt0816692'),
 				background: 'https://images.metahub.space/background/medium/tt0816692/img',
 				description: 'Interstellar',

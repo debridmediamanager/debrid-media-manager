@@ -134,6 +134,7 @@ describe('offcloudCastCatalogHelper', () => {
 					id: 'dmm-oc:r1',
 					name: 'Interstellar.2014.mkv',
 					type: 'other',
+					imdb_id: 'tt0816692',
 					poster: 'https://images.metahub.space/poster/small/tt0816692/img',
 					background: 'https://images.metahub.space/background/medium/tt0816692/img',
 					description: 'Interstellar',

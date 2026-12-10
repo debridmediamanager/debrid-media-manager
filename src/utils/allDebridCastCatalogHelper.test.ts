@@ -212,6 +212,7 @@ describe('AllDebrid library art', () => {
 	const HASH = '0570516261fb339abb9dec9809fbf5c8951e166d';
 	const LINK = 'https://1fichier.com/?lemotqxaz1mytbbh93i5';
 	const art = {
+		imdb_id: 'tt0816692',
 		poster: 'https://images.metahub.space/poster/small/tt0816692/img',
 		background: 'https://images.metahub.space/background/medium/tt0816692/img',
 		description: 'Interstellar',
