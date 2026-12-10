@@ -1,5 +1,7 @@
 import paid from '@/test/fixtures/putio/recorded-paid-2026-11-15.json';
 import transfers from '@/test/fixtures/putio/transfers.json';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const pt = vi.hoisted(() => ({
@@ -238,6 +240,94 @@ describe('handleAddMultipleHashesInPt', () => {
 });
 
 describe('handleAddMultipleTorrentFilesInPt', () => {
+	const torrent = (name = 'Cosmos.torrent') => {
+		const bytes = Uint8Array.from(
+			readFileSync(join(__dirname, '../test/fixtures/putio/cosmos-laundromat.torrent'))
+		);
+		// jsdom's File lacks the browser's arrayBuffer method.
+		return Object.assign(new File([bytes], name), { arrayBuffer: async () => bytes.buffer });
+	};
+
+	it('skips a file that put.io already holds under its recorded upload hash', async () => {
+		pt.listPutioTransfers.mockResolvedValue([paid['files-upload-torrent'].body.transfer]);
+		await handleAddMultipleTorrentFilesInPt('k', [torrent('renamed.torrent')]);
+		expect(pt.uploadPutioTorrentFile).not.toHaveBeenCalled();
+		expect(toastMock).toHaveBeenCalledWith(
+			expect.stringContaining('1 already there'),
+			expect.anything()
+		);
+	});
+
+	it('uploads a repeated file only once even under different names', async () => {
+		pt.uploadPutioTorrentFile.mockResolvedValue(paid['files-upload-torrent'].body.transfer);
+		await handleAddMultipleTorrentFilesInPt('k', [torrent(), torrent('renamed.torrent')]);
+		expect(pt.uploadPutioTorrentFile).toHaveBeenCalledTimes(1);
+		expect(pt.listPutioTransfers).toHaveBeenCalledTimes(1);
+		expect(toastMock).toHaveBeenCalledWith(
+			'Added 1 torrent file to put.io — 1 duplicate skipped.',
+			expect.anything()
+		);
+	});
+
+	it('keeps a file upload and a magnet for its hash from racing on the same account', async () => {
+		let finish!: () => void;
+		pt.uploadPutioTorrentFile.mockImplementationOnce(
+			() =>
+				new Promise<void>((resolve) => {
+					finish = resolve;
+				})
+		);
+		const first = handleAddMultipleTorrentFilesInPt('one', [torrent()]);
+		await vi.waitFor(() => expect(pt.uploadPutioTorrentFile).toHaveBeenCalledTimes(1));
+		try {
+			const hash = paid['files-upload-torrent'].body.transfer.hash;
+			await handleAddAsMagnetInPt('one', hash);
+			expect(pt.addPutioTransfer).not.toHaveBeenCalled();
+			await handleAddMultipleTorrentFilesInPt('two', [torrent()]);
+			expect(pt.uploadPutioTorrentFile).toHaveBeenCalledTimes(2);
+		} finally {
+			finish();
+			await first;
+		}
+	});
+
+	it('skips the file while a magnet for its hash is being added', async () => {
+		let finish!: () => void;
+		pt.listPutioTransfers.mockImplementationOnce(
+			() =>
+				new Promise((resolve) => {
+					finish = () => resolve([paid['files-upload-torrent'].body.transfer]);
+				})
+		);
+		const magnet = handleAddAsMagnetInPt(
+			'one',
+			paid['files-upload-torrent'].body.transfer.hash
+		);
+		try {
+			await handleAddMultipleTorrentFilesInPt('one', [torrent()]);
+			expect(pt.uploadPutioTorrentFile).not.toHaveBeenCalled();
+			expect(pt.listPutioTransfers).toHaveBeenCalledTimes(1);
+		} finally {
+			finish();
+			await magnet;
+		}
+	});
+
+	it('can retry after a failed transfer listing without uploading blind', async () => {
+		pt.listPutioTransfers.mockRejectedValueOnce(new Error('offline'));
+		await handleAddMultipleTorrentFilesInPt('k', [
+			torrent(),
+			new File(['x'], 'invalid.torrent'),
+		]);
+		expect(pt.uploadPutioTorrentFile).not.toHaveBeenCalled();
+		expect(toastMock.error).toHaveBeenCalledWith(
+			expect.stringContaining('Could not read'),
+			expect.anything()
+		);
+		await handleAddMultipleTorrentFilesInPt('k', [torrent()]);
+		expect(pt.uploadPutioTorrentFile).toHaveBeenCalledTimes(1);
+	});
+
 	// Recorded: a file that is not a torrent answers 400 INVALID_TORRENT.
 	it('says why each upload failed and carries on with the rest', async () => {
 		pt.uploadPutioTorrentFile
@@ -262,7 +352,7 @@ describe('handleAddMultipleTorrentFilesInPt', () => {
 		pt.uploadPutioTorrentFile
 			.mockResolvedValueOnce({ id: 1 })
 			.mockRejectedValueOnce(new PutioError('no plan', 'PaymentRequired', 402));
-		const files = [1, 2, 3].map((n) => new File(['d8:announce'], `${n}.torrent`));
+		const files = [new File(['x'], '1.torrent'), torrent(), new File(['x'], '3.torrent')];
 		await handleAddMultipleTorrentFilesInPt('k', files);
 		expect(pt.uploadPutioTorrentFile).toHaveBeenCalledTimes(2);
 		expect(toastMock).toHaveBeenCalledWith(

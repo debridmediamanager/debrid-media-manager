@@ -96,6 +96,7 @@ import {
 import { isVideo } from './selectable';
 import { magnetToastOptions } from './toastOptions';
 import { isWebDownloadRowId, parseTorBoxRowId } from './torboxWebDownload';
+import { getHashOfTorrent } from './torrentFile';
 
 // Extract error message from API response based on service type
 // RD: { error: "message" } or { error: "code", error_code: 34|35 }
@@ -1612,8 +1613,9 @@ export const handleAddAsMagnetInPt = async (
 		if (!silent) toast.error('That is not a valid info hash.', magnetToastOptions);
 		throw new PutioError('That is not a valid info hash.', 'invalid_info_hash');
 	}
-	if (ptAddsInFlight.has(sourceHash)) return;
-	ptAddsInFlight.add(sourceHash);
+	const claim = `${ptKey}:${sourceHash}`;
+	if (ptAddsInFlight.has(claim)) return;
+	ptAddsInFlight.add(claim);
 	try {
 		const held = (await putioTransfersByHash(ptKey)).get(sourceHash);
 		if (held) {
@@ -1646,7 +1648,7 @@ export const handleAddAsMagnetInPt = async (
 			toast.error(ptErrorMessage(error) ?? 'Failed to add to put.io.', magnetToastOptions);
 		throw error;
 	} finally {
-		ptAddsInFlight.delete(sourceHash);
+		ptAddsInFlight.delete(claim);
 	}
 };
 
@@ -1669,10 +1671,14 @@ export const handleAddMultipleHashesInPt = async (
 	let invalid = 0;
 	for (const source of sources) {
 		const hash = extractTorrentInputs(source)[0]?.hash;
-		if (!hash || !isValidHash(hash)) invalid++;
-		else if (!ptAddsInFlight.has(hash)) {
-			ptAddsInFlight.add(hash);
-			mine.push(hash);
+		if (!hash || !isValidHash(hash)) {
+			invalid++;
+			continue;
+		}
+		const claim = `${ptKey}:${hash}`;
+		if (!ptAddsInFlight.has(claim)) {
+			ptAddsInFlight.add(claim);
+			mine.push(claim);
 			valid.push(source);
 		}
 	}
@@ -1708,7 +1714,7 @@ export const handleAddMultipleHashesInPt = async (
 			break;
 		}
 	}
-	mine.forEach((hash) => ptAddsInFlight.delete(hash));
+	mine.forEach((claim) => ptAddsInFlight.delete(claim));
 	if (callback) await callback();
 	const parts = [`Added ${added} to put.io`];
 	if (skipped > 0) parts.push(`${skipped} already there`);
@@ -1717,35 +1723,70 @@ export const handleAddMultipleHashesInPt = async (
 	if (stoppedBy) toast.error(`${stoppedBy} Stopped early.`, magnetToastOptions);
 };
 
-/** `.torrent` uploads, one at a time, stopping on the first refusal of the account. */
+/** Skip held or pending hashes, then upload the remaining files one at a time. */
 export const handleAddMultipleTorrentFilesInPt = async (
 	ptKey: string,
 	files: File[],
 	callback?: () => Promise<void>
 ) => {
+	const claims: string[] = [];
+	const candidates: { file: File; hash?: string }[] = [];
 	let added = 0;
+	let duplicate = 0;
+	let alreadyHeld = 0;
 	let stoppedBy: string | null = null;
-	for (let i = 0; i < files.length; i++) {
-		if (i > 0) await delay(PT_BATCH_DELAY);
-		try {
-			await uploadPutioTorrentFile(ptKey, files[i]);
-			added++;
-		} catch (error) {
-			console.error(
-				'Error uploading torrent file to put.io:',
-				error instanceof PutioError ? error.code : 'unknown'
-			);
-			if (error instanceof PutioError && [401, 402, 429].includes(error.status)) {
-				stoppedBy = error.message;
-				break;
+	try {
+		for (const file of files) {
+			const hash = await getHashOfTorrent(file);
+			if (hash) {
+				const claim = `${ptKey}:${hash}`;
+				if (ptAddsInFlight.has(claim)) {
+					duplicate++;
+					continue;
+				}
+				ptAddsInFlight.add(claim);
+				claims.push(claim);
 			}
-			toast.error(
-				ptErrorMessage(error) ?? 'Failed to upload a .torrent file to put.io.',
-				magnetToastOptions
-			);
+			candidates.push({ file, hash });
 		}
+		const held = claims.length ? await putioTransfersByHash(ptKey) : undefined;
+		let attempted = false;
+		for (const { file, hash } of candidates) {
+			if (hash && held?.has(hash)) {
+				alreadyHeld++;
+				continue;
+			}
+			if (attempted) await delay(PT_BATCH_DELAY);
+			attempted = true;
+			try {
+				await uploadPutioTorrentFile(ptKey, file);
+				added++;
+			} catch (error) {
+				console.error(
+					'Error uploading torrent file to put.io:',
+					error instanceof PutioError ? error.code : 'unknown'
+				);
+				if (error instanceof PutioError && [401, 402, 429].includes(error.status)) {
+					stoppedBy = error.message + ' Stopped early.';
+					break;
+				}
+				toast.error(
+					ptErrorMessage(error) ?? 'Failed to upload a .torrent file to put.io.',
+					magnetToastOptions
+				);
+			}
+		}
+	} catch (error) {
+		stoppedBy =
+			(ptErrorMessage(error) ?? 'Could not read your put.io transfers.') +
+			' No files were uploaded.';
+	} finally {
+		claims.forEach((claim) => ptAddsInFlight.delete(claim));
 	}
 	if (callback) await callback();
-	toast(`Added ${added} torrent file${added === 1 ? '' : 's'} to put.io.`, magnetToastOptions);
-	if (stoppedBy) toast.error(`${stoppedBy} Stopped early.`, magnetToastOptions);
+	const summary = [`Added ${added} torrent file${added === 1 ? '' : 's'} to put.io`];
+	if (alreadyHeld) summary.push(`${alreadyHeld} already there`);
+	if (duplicate) summary.push(`${duplicate} duplicate${duplicate === 1 ? '' : 's'} skipped`);
+	toast(`${summary.join(' — ')}.`, magnetToastOptions);
+	if (stoppedBy) toast.error(stoppedBy, magnetToastOptions);
 };

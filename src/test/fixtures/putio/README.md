@@ -52,7 +52,9 @@ token is stored. The download URL in `file-url` is replaced whole, because put.i
 - `upload.put.io` accepts a browser upload (its CORS reflects the origin and allows
   `authorization`). A `.torrent` answers 200 with an `IN_QUEUE` transfer whose `source` is
   `upload` (`files-upload-torrent`); anything else answers 400 `INVALID_TORRENT`
-  (`files-upload-junk`).
+  (`files-upload-junk`). The fixture `cosmos-laundromat.torrent` contains the public WebTorrent
+  metadata for Blender Foundation’s [Cosmos Laundromat](https://webtorrent.io/torrents/cosmos-laundromat.torrent).
+  Its info hash matches the recorded upload response.
 
 ## Schema-derived
 

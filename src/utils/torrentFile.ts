@@ -4,15 +4,22 @@ export const getHashOfTorrent = async (torrent: Blob): Promise<string | undefine
 	try {
 		// Convert Blob to ArrayBuffer
 		const arrayBuffer = await torrent.arrayBuffer();
-		const data = Buffer.from(arrayBuffer);
+		const data = new Uint8Array(arrayBuffer);
 
 		// Decode torrent data
-		const decoded = bencode.decode(data);
+		const decoded = bencode.decode(data as Buffer);
 		const info = decoded.info;
 
 		if (!info) {
 			throw new Error('Invalid torrent file: missing info dictionary');
 		}
+
+		// A v2-only torrent has no v1 hash. Only trust re-encoded metadata
+		// when it reproduces the input bytes, including the info dictionary.
+		if (info['meta version'] === 2 && !info.pieces) return undefined;
+		const encoded = bencode.encode(decoded);
+		if (encoded.length !== data.length || !data.every((b, i) => b === encoded[i]))
+			return undefined;
 
 		// Encode info dictionary
 		const encodedInfo = bencode.encode(info);
