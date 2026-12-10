@@ -30,7 +30,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	}
 
 	try {
-		const sponsor = await db.getSponsorByShortId(id);
+		const sponsor = /^rm[a-f0-9]{14}$/.test(id)
+			? await db.getResellerAccess({ id })
+			: await db.getSponsorByShortId(id);
 		res.setHeader('Cache-Control', 'private, no-store');
 		return res.status(200).json({ active: !!sponsor?.isSponsor });
 	} catch (error) {

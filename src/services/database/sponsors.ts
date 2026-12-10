@@ -82,6 +82,20 @@ export class SponsorsService extends DatabaseClient {
 		return toLookup(sponsor, earnedUntil);
 	}
 
+	public async getResellerAccess(input: { dmmApiKey: string } | { id: string }) {
+		if ('dmmApiKey' in input && !/^dmr_[a-f0-9]{64}$/.test(input.dmmApiKey)) return null;
+		const membership = await this.prisma.resellerMembership.findUnique({
+			where: input,
+			select: { id: true, expiresAt: true, revokedAt: true },
+		});
+		return (
+			membership && {
+				shortId: membership.id,
+				isSponsor: membership.revokedAt === null && membership.expiresAt > new Date(),
+			}
+		);
+	}
+
 	/** GitHub names for these sponsorships, for the opted-in leaderboard. */
 	public async githubNames(shortIds: string[]): Promise<Map<string, string>> {
 		if (shortIds.length === 0) return new Map();

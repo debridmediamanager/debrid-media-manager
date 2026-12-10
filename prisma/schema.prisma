@@ -1762,3 +1762,48 @@ model ReportDecision {
   @@id([imdbId, hash])
   @@index([decision, decidedAt])
 }
+
+// Gatekeeper owns reseller provisioning. DMM reads ResellerMembership for feed and SAB access.
+model Reseller {
+  id             String   @id @db.VarChar(48)
+  credentialHash String   @unique @db.Char(64)
+  balance        Int      @default(0) @db.UnsignedInt
+  testMode       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  events ResellerMembershipEvent[]
+}
+
+model ResellerMembership {
+  id         String    @id @db.Char(16)
+  resellerId String    @db.VarChar(48)
+  externalId String    @db.VarChar(128)
+  dmmApiKey  String    @unique @db.VarChar(68)
+  expiresAt  DateTime
+  revokedAt  DateTime?
+
+  @@unique([resellerId, externalId])
+}
+
+enum ResellerMembershipAction {
+  create
+  renew
+  revoke
+  credit
+}
+
+model ResellerMembershipEvent {
+  id           Int                      @id @default(autoincrement()) @db.UnsignedInt
+  resellerId   String                   @db.VarChar(48)
+  reseller     Reseller                 @relation(fields: [resellerId], references: [id])
+  action       ResellerMembershipAction
+  reference    String?                  @db.VarChar(128)
+  memberId     String?                  @db.Char(16)
+  externalId   String?                  @db.VarChar(128)
+  delta        Int
+  balanceAfter Int                      @db.UnsignedInt
+  expiresAt    DateTime?
+  createdAt    DateTime                 @default(now())
+
+  @@unique([resellerId, action, reference])
+}

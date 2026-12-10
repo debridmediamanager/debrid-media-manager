@@ -1835,6 +1835,10 @@ export class Repository {
 		return this.sponsorsService.getByDmmApiKey(apiKey);
 	}
 
+	public getResellerAccess(input: { dmmApiKey: string } | { id: string }) {
+		return this.sponsorsService.getResellerAccess(input);
+	}
+
 	public getSponsorByLegacyZurgKey(apiKey: string) {
 		return this.sponsorsService.getByLegacyZurgKey(apiKey);
 	}

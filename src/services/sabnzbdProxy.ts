@@ -10,6 +10,8 @@
 // Real-Debrid key — it is both their credential and their identity over there,
 // and it must never be logged or stored here.
 
+import { RESELLER_KEY_PREFIX } from '@/utils/resellerAccess';
+
 /** Everything under this path is proxied; the rest of DMM is untouched. */
 export const SAB_PREFIX = '/api/sabnzbd';
 
@@ -102,7 +104,13 @@ export function splitSabApiKey(apiKey: string): { rdKey: string; dmmKey: string 
 	const at = apiKey.lastIndexOf(SAB_KEY_SEPARATOR);
 	const rdKey = apiKey.slice(0, at).trim();
 	const dmmKey = apiKey.slice(at + 1).trim();
-	if (at === -1 || !rdKey || !DMM_API_KEY.test(dmmKey)) return { rdKey: apiKey, dmmKey: null };
+	if (
+		at === -1 ||
+		!rdKey ||
+		(!DMM_API_KEY.test(dmmKey) && !dmmKey.startsWith(RESELLER_KEY_PREFIX))
+	) {
+		return { rdKey: apiKey, dmmKey: null };
+	}
 	return { rdKey, dmmKey };
 }
 
@@ -122,14 +130,23 @@ export function splitSabApiKey(apiKey: string): { rdKey: string; dmmKey: string 
  * dropped: nzb2rd trusts both from whoever reaches it.
  *
  * `sponsorOfKey` answers the Sponsorship ID of an active sponsor's key, or null.
+ * Reseller keys are checked even on polls. An inactive reseller key rejects the
+ * request, while a regular sponsor key still falls back to the standard tier.
  */
 export async function sabForwardPath(
 	target: string,
 	sponsorOfKey: (key: string) => Promise<string | null>
-): Promise<string> {
+): Promise<string | null> {
 	const [path, query] = splitQuery(target);
 	const params = new URLSearchParams(query);
-	const { rdKey, dmmKey } = splitSabApiKey(params.get('apikey') ?? '');
+	const apiKey = params.get('apikey') ?? '';
+	if (
+		apiKey.trim().startsWith(RESELLER_KEY_PREFIX) ||
+		apiKey.trim().startsWith(`,${RESELLER_KEY_PREFIX}`)
+	) {
+		return null;
+	}
+	const { rdKey, dmmKey } = splitSabApiKey(apiKey);
 	if (!dmmKey && !['priority', 'sponsor', 'ma_password'].some((name) => params.has(name))) {
 		return target;
 	}
@@ -138,9 +155,15 @@ export async function sabForwardPath(
 	params.delete('priority');
 	params.delete('sponsor');
 	params.delete('ma_password');
-	const sponsor =
-		params.get('mode') === 'addfile' && key ? await sponsorOfKey(key).catch(() => null) : null;
-	if (sponsor) {
+	const addfile = params.get('mode') === 'addfile';
+	const reseller = key.startsWith(RESELLER_KEY_PREFIX);
+	const sponsor = reseller
+		? await sponsorOfKey(key)
+		: addfile && key
+			? await sponsorOfKey(key).catch(() => null)
+			: null;
+	if (reseller && !sponsor) return null;
+	if (addfile && sponsor) {
 		params.set('priority', '1');
 		params.set('sponsor', sponsor);
 	}

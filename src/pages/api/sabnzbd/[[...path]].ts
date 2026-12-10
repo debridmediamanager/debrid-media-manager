@@ -9,6 +9,7 @@ import {
 	sabMode,
 	sabTargetPath,
 } from '@/services/sabnzbdProxy';
+import { RESELLER_INACTIVE, RESELLER_KEY_PREFIX } from '@/utils/resellerAccess';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 // A SABnzbd download client for Radarr/Sonarr, backed by nzb2rd.
@@ -65,11 +66,23 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 
 	const sabPath = sabTargetPath(req.url);
 	if (!sabPath) return res.status(404).json(sabError('Not a SABnzbd API path'));
-	const target = await sabForwardPath(sabPath, async (key) => {
-		const sponsor = await db.getSponsorByDmmApiKey(key);
-		recordLapsedKeyHit(sponsor, 'sabnzbd');
-		return sponsor?.isSponsor ? sponsor.shortId : null;
-	});
+	let target: string | null;
+	try {
+		target = await sabForwardPath(sabPath, async (key) => {
+			if (key.startsWith(RESELLER_KEY_PREFIX)) {
+				const access = await db.getResellerAccess({ dmmApiKey: key });
+				return access?.isSponsor ? access.shortId : null;
+			}
+			const sponsor = await db.getSponsorByDmmApiKey(key);
+			recordLapsedKeyHit(sponsor, 'sabnzbd');
+			return sponsor?.isSponsor ? sponsor.shortId : null;
+		});
+	} catch {
+		return res
+			.status(200)
+			.json(sabError('Could not check your DMM membership. Try again shortly.'));
+	}
+	if (!target) return res.status(200).json(sabError(RESELLER_INACTIVE));
 
 	let body: Uint8Array<ArrayBuffer> | undefined;
 	if (req.method === 'POST') {

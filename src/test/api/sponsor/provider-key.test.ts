@@ -66,6 +66,30 @@ describe('/api/sponsor/provider-key', () => {
 		expect(repository.listSponsorProviderKeys).not.toHaveBeenCalled();
 	});
 
+	it('lets a reseller member link their own provider key while their membership is active', async () => {
+		const membershipKey = `dmr_${'a'.repeat(64)}`;
+		const shortId = 'rm0123456789abcd';
+		const access = vi.mocked(repository.getResellerAccess);
+		access.mockResolvedValueOnce({ shortId, isSponsor: true });
+		access.mockResolvedValueOnce({ shortId, isSponsor: false });
+		const req = createMockRequest({
+			method: 'POST',
+			body: { service: 'tb', apiKey: TB_KEY },
+			headers: { authorization: `Bearer ${membershipKey}` },
+		});
+
+		const linked = createMockResponse();
+		await handler(req as never, linked as never);
+		expect(linked._getStatusCode()).toBe(200);
+		expect(access).toHaveBeenCalledWith({ dmmApiKey: membershipKey });
+		expect(repository.setSponsorProviderKey).toHaveBeenCalledWith(shortId, 'tb', TB_KEY);
+
+		const revoked = createMockResponse();
+		await handler(req as never, revoked as never);
+		expect(revoked._getStatusCode()).toBe(401);
+		expect(repository.setSponsorProviderKey).toHaveBeenCalledTimes(1);
+	});
+
 	it('lists what this sponsor has linked, masked', async () => {
 		vi.mocked(repository.listSponsorProviderKeys).mockResolvedValue([
 			{ service: 'tb', hint: 'tb-k••••••••kkkk', updatedAt: new Date('2026-09-09') },

@@ -1,7 +1,9 @@
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
 import { ProviderProbeError, validateProviderKey } from '@/services/torznab/providerCache';
+import { readBearerKey } from '@/utils/providerKeyHeader';
 import { requireSponsor } from '@/utils/requireSponsor';
+import { RESELLER_INACTIVE, RESELLER_KEY_PREFIX } from '@/utils/resellerAccess';
 import {
 	isTorznabLiveService,
 	LIVE_SERVICE_LABELS,
@@ -22,8 +24,8 @@ import { NextApiRequest, NextApiResponse } from 'next';
  * breaks, and arrives in DMM's own access logs in full - all three are places a
  * debrid key must not be.
  *
- * Behind `requireSponsor`, so the signature on the token is checked rather than
- * the badge in localStorage.
+ * Regular sponsors use their signed sponsor token. Reseller members use their
+ * DMM key as a bearer token, scoped to this endpoint and their own membership.
  */
 
 export interface LinkedProviderResponse {
@@ -49,12 +51,26 @@ async function listFor(shortId: string): Promise<LinkedProviderResponse[]> {
 	}));
 }
 
+async function providerKeyOwner(req: NextApiRequest, res: NextApiResponse) {
+	const key = readBearerKey(req);
+	if (!key?.startsWith(RESELLER_KEY_PREFIX)) return requireSponsor(req, res);
+
+	try {
+		const membership = await db.getResellerAccess({ dmmApiKey: key });
+		if (membership?.isSponsor) return membership;
+		res.status(401).json({ error: RESELLER_INACTIVE });
+	} catch {
+		res.status(503).json({ error: 'Could not verify membership right now' });
+	}
+	return null;
+}
+
 async function handler(req: NextApiRequest, res: NextApiResponse) {
-	const payload = await requireSponsor(req, res);
-	if (!payload) return;
+	const owner = await providerKeyOwner(req, res);
+	if (!owner) return;
 
 	if (req.method === 'GET') {
-		return res.status(200).json({ linked: await listFor(payload.shortId) });
+		return res.status(200).json({ linked: await listFor(owner.shortId) });
 	}
 
 	if (req.method === 'POST') {
@@ -81,9 +97,9 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 			throw error;
 		}
 
-		await db.setSponsorProviderKey(payload.shortId, service, apiKey);
+		await db.setSponsorProviderKey(owner.shortId, service, apiKey);
 		return res.status(200).json({
-			linked: await listFor(payload.shortId),
+			linked: await listFor(owner.shortId),
 			hint: maskProviderKey(apiKey),
 		});
 	}
@@ -93,8 +109,8 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		if (!service) {
 			return res.status(400).json({ error: 'Unknown service' });
 		}
-		await db.removeSponsorProviderKey(payload.shortId, service);
-		return res.status(200).json({ linked: await listFor(payload.shortId) });
+		await db.removeSponsorProviderKey(owner.shortId, service);
+		return res.status(200).json({ linked: await listFor(owner.shortId) });
 	}
 
 	return res.status(405).json({ error: 'Method not allowed' });

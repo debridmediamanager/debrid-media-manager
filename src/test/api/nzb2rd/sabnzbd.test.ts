@@ -63,6 +63,20 @@ describe('SABnzbd proxy', () => {
 		expect(JSON.parse(res._getData() as string)).toEqual({ queue: { slots: [] } });
 	});
 
+	it('refuses a revoked reseller key on polls without forwarding it to nzb2rd', async () => {
+		const key = `dmr_${'e'.repeat(64)}`;
+		mockRepository.getResellerAccess = vi.fn().mockResolvedValue({
+			shortId: 'rm0123456789abcd',
+			isSponsor: false,
+		});
+		const res = await get(`${SAB_PREFIX}/api?mode=queue&apikey=RDKEY,${key}`);
+		expect(res._getData()).toEqual({
+			status: false,
+			error: 'Your DMM membership is inactive. Contact your reseller.',
+		});
+		expect(global.fetch).not.toHaveBeenCalled();
+	});
+
 	it('passes the upstream status through', async () => {
 		global.fetch = upstream({ status: false, error: 'API Key Incorrect' }, 200) as any;
 		const res = await get(`${SAB_PREFIX}/api?mode=queue`);

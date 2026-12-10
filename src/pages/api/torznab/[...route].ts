@@ -130,7 +130,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 				res,
 				200,
 				auth.errorCode,
-				newznabAuthMessage(auth.errorCode, 'torznab')
+				auth.message ?? newznabAuthMessage(auth.errorCode, 'torznab')
 			);
 		}
 

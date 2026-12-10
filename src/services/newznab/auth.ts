@@ -7,10 +7,10 @@
 // the code into an `<error/>` document, because *arr clients read that document
 // and several treat a non-200 as an unreachable indexer without looking at it.
 
-import type { SponsorLookup } from '@/services/database';
 import { recordLapsedKeyHit } from '@/services/lapsedKeyHits';
 import { repository as db } from '@/services/repository';
 import { sponsorUrl } from '@/utils/gatekeeper';
+import { RESELLER_INACTIVE, RESELLER_KEY_PREFIX } from '@/utils/resellerAccess';
 import type { NextApiRequest } from 'next';
 
 /**
@@ -40,7 +40,8 @@ export function newznabAuthMessage(
 		: `Your sponsorship is no longer active. Renew it on ${url}`;
 }
 
-export type NewznabAuthResult = { sponsor: SponsorLookup } | { errorCode: 100 | 101 };
+export type NewznabAuthResult =
+	{ sponsor: { shortId: string } } | { errorCode: 100 | 101; message?: string };
 
 /**
  * The DMM API key the caller presented.
@@ -77,6 +78,16 @@ export async function resolveNewznabSponsor(
 	// `getSponsorByDmmApiKey` validates the digest shape itself and answers null
 	// for anything else, so a missing key and a malformed one land together.
 	if (!apiKey) return { errorCode: NEWZNAB_BAD_CREDENTIALS };
+
+	if (apiKey.startsWith(RESELLER_KEY_PREFIX) && surface !== 'arr') {
+		const member = await db.getResellerAccess({ dmmApiKey: apiKey });
+		if (!member)
+			return { errorCode: NEWZNAB_BAD_CREDENTIALS, message: 'Incorrect DMM reseller key.' };
+		if (!member.isSponsor) {
+			return { errorCode: NEWZNAB_LAPSED_SPONSORSHIP, message: RESELLER_INACTIVE };
+		}
+		return { sponsor: member };
+	}
 
 	const sponsor = await db.getSponsorByDmmApiKey(apiKey);
 	if (!sponsor) return { errorCode: NEWZNAB_BAD_CREDENTIALS };
