@@ -1,7 +1,13 @@
+import type { PutioTransfer } from '@/services/putio';
 import duplicateFilms from '@/test/fixtures/library/duplicate-films.json';
+import paidPutio from '@/test/fixtures/putio/recorded-paid-2026-11-15.json';
+import UserTorrentDB from '@/torrent/db';
 import { UserTorrentStatus, type UserTorrent } from '@/torrent/userTorrent';
+import { handleReinsertTorrentinRd } from '@/utils/addMagnet';
+import * as deleteTorrent from '@/utils/deleteTorrent';
+import { convertToPutioUserTorrent } from '@/utils/fetchTorrents';
 import type { LibraryIdentification } from '@/utils/libraryIdentify';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -40,6 +46,7 @@ const mockLibraryCache = {
 	setLibraryItems: vi.fn(),
 	addTorrent: mockAddTorrent,
 	removeTorrent: vi.fn(),
+	removeTorrents: vi.fn(),
 	updateTorrent: vi.fn(),
 	error: null,
 	lastFetchTime: null,
@@ -864,5 +871,148 @@ describe('Library identification arriving after initial grouping', () => {
 				expect(screen.queryByText(release.filename, { exact: false })).toBeNull();
 			}
 		});
+	});
+});
+
+describe('Library bulk duplicate actions', () => {
+	const captured = convertToPutioUserTorrent(
+		paidPutio['transfer-completed'].body.transfer as PutioTransfer
+	);
+	const original = (id: string, index: number): UserTorrent => ({
+		...captured,
+		id,
+		added: new Date(2026, 0, index + 1),
+		bytes: index + 1,
+	});
+
+	beforeEach(() => vi.clearAllMocks());
+
+	afterEach(() => {
+		mockCredentials.rd = 'test-rd-key';
+		mockLibraryCache.libraryItems = [];
+		mockRouter.query = {};
+		mockCredentials.pt = null;
+		vi.restoreAllMocks();
+	});
+
+	it.each(['Size', 'Date'])(
+		'%s does not hold other providers behind a put.io confirmation',
+		async (action) => {
+			mockRouter.query = { status: 'sametitle' };
+			mockCredentials.pt = 'fixture';
+			mockCredentials.rd = 'fixture';
+			mockModalFire.mockResolvedValue({ isConfirmed: true });
+			let resume!: () => void;
+			const paused = new Promise<boolean>((resolve) => {
+				resume = () => resolve(true);
+			});
+			const pt = vi
+				.spyOn(deleteTorrent, 'handleDeletePtTorrent')
+				.mockImplementation(() => paused);
+			const rd = vi.spyOn(deleteTorrent, 'handleDeleteRdTorrent').mockResolvedValue(true);
+			mockLibraryCache.libraryItems = [
+				'pt:9001',
+				'pt:9002',
+				'pt:9003',
+				'pt:9004',
+				'rd:copy',
+				action === 'Date' ? 'pt:9005' : 'rd:keep',
+			].map(original);
+			render(<LibraryPage />);
+			fireEvent.click(
+				within(
+					(await screen.findByRole('button', { name: 'Backup' })).parentElement!
+				).getByRole('button', { name: action })
+			);
+			try {
+				await waitFor(() => {
+					expect(rd).toHaveBeenCalledTimes(1);
+					expect(pt).toHaveBeenCalledTimes(1);
+				});
+			} finally {
+				await act(async () => {
+					resume();
+				});
+			}
+			await waitFor(() =>
+				expect(mockLibraryCache.removeTorrents).toHaveBeenCalledWith(expect.any(Array))
+			);
+			const removed = mockLibraryCache.removeTorrents.mock.lastCall![0] as string[];
+			expect([...removed].sort()).toEqual([
+				'pt:9001',
+				'pt:9002',
+				'pt:9003',
+				'pt:9004',
+				'rd:copy',
+			]);
+			expect(rd.mock.calls.map(([, id]) => id)).toEqual(['rd:copy']);
+		}
+	);
+
+	it('only deletes copies whose group gets a replacement', async () => {
+		mockRouter.query = { status: 'samehash' };
+		mockModalFire.mockResolvedValue({ isConfirmed: true });
+		const refusingHash = duplicateFilms.films.tt0936501[0].hash;
+		const rows = ['rd:one', 'rd:two', 'rd:three', 'rd:four'].map(original);
+		for (const row of rows.slice(2)) row.hash = refusingHash;
+		mockLibraryCache.libraryItems = rows;
+		const dbDelete = vi.spyOn(UserTorrentDB.prototype, 'deleteById').mockResolvedValue();
+		const reinsert = vi
+			.mocked(handleReinsertTorrentinRd)
+			.mockImplementation(async (_key, row) => {
+				if (row.hash === refusingHash) throw new Error('provider refused replacement');
+				return 'rd:replacement';
+			});
+		const rd = vi.spyOn(deleteTorrent, 'handleDeleteRdTorrent').mockResolvedValue(true);
+		render(<LibraryPage />);
+		fireEvent.click(await screen.findByRole('button', { name: 'Hash' }));
+		await waitFor(() => expect(mockLibraryCache.removeTorrents).toHaveBeenCalledTimes(1));
+		expect(reinsert).toHaveBeenCalledTimes(2);
+		const replacedId = reinsert.mock.calls.find(([, row]) => row.hash !== refusingHash)![1].id;
+		expect(dbDelete.mock.calls).toEqual([[replacedId]]);
+		expect(rd.mock.calls.map(([, id]) => id)).toEqual([
+			replacedId === 'rd:one' ? 'rd:two' : 'rd:one',
+		]);
+		expect([...mockLibraryCache.removeTorrents.mock.lastCall![0]].sort()).toEqual([
+			'rd:one',
+			'rd:two',
+		]);
+		reinsert.mockReset();
+	});
+
+	it('keeps all copies when Real-Debrid refuses the replacement', async () => {
+		mockRouter.query = { status: 'samehash' };
+		mockModalFire.mockResolvedValue({ isConfirmed: true });
+		vi.mocked(handleReinsertTorrentinRd).mockRejectedValueOnce(
+			new Error('provider refused replacement')
+		);
+		const rd = vi.spyOn(deleteTorrent, 'handleDeleteRdTorrent').mockResolvedValue(true);
+		mockLibraryCache.libraryItems = ['rd:one', 'rd:two', 'rd:three'].map(original);
+		render(<LibraryPage />);
+		fireEvent.click(await screen.findByRole('button', { name: 'Hash' }));
+		await waitFor(() =>
+			expect(mockToast.error).toHaveBeenCalledWith(
+				'Failed to merge 3 hash operations.',
+				expect.anything()
+			)
+		);
+		expect(handleReinsertTorrentinRd).toHaveBeenCalledTimes(1);
+		expect(rd).not.toHaveBeenCalled();
+		expect(mockLibraryCache.removeTorrents).not.toHaveBeenCalled();
+	});
+
+	it('keeps put.io files when no reinsert operation exists for the provider', async () => {
+		mockRouter.query = { status: 'samehash' };
+		mockCredentials.pt = 'fixture';
+		mockModalFire.mockResolvedValue({ isConfirmed: true });
+		const pt = vi.spyOn(deleteTorrent, 'handleDeletePtTorrent').mockResolvedValue(true);
+		mockLibraryCache.libraryItems = ['pt:9001', 'pt:9002'].map(original);
+		render(<LibraryPage />);
+		const button = await screen.findByRole('button', { name: 'Hash' });
+		await act(async () => {
+			fireEvent.click(button);
+		});
+		expect(pt).not.toHaveBeenCalled();
+		expect(mockModalFire).not.toHaveBeenCalled();
 	});
 });

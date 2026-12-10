@@ -869,6 +869,11 @@ function TorrentsPage() {
 		[rdKey, adKey, tbKey]
 	);
 
+	async function deleteDuplicateRows(duplicates: UserTorrent[]) {
+		const removed = await deleteFilteredTorrents(duplicates, wrapDeleteFn, 'duplicates');
+		if (removed.length) removeMultipleFromCache(removed);
+	}
+
 	async function dedupeBySize() {
 		const deletePreference = await Modal.fire({
 			title: 'Delete by size',
@@ -900,55 +905,7 @@ function TorrentsPage() {
 			deleteBigger ? retained.bytes > candidate.bytes : retained.bytes < candidate.bytes
 		);
 
-		// Map duplicates to delete function based on preference
-		const toDelete = dupes.map(wrapDeleteFn);
-
-		if (toDelete.length === 0) {
-			toast('No duplicates found.', libraryToastOptions);
-			return;
-		}
-
-		const progressToast = toast.loading(
-			`Deleting 0/${toDelete.length} torrents...`,
-			libraryToastOptions
-		);
-
-		const [results, errors] = await runConcurrentFunctions(
-			toDelete,
-			4,
-			0,
-			(completed, total, errorCount) => {
-				const message =
-					errorCount > 0
-						? `Deleting ${completed}/${total} torrents (${errorCount} errors)...`
-						: `Deleting ${completed}/${total} torrents...`;
-				toast.loading(message, { id: progressToast });
-			}
-		);
-
-		if (results.length > 0) {
-			removeMultipleFromCache(results);
-		}
-
-		// Update the progress toast to show final result
-		if (errors.length && results.length) {
-			toast.error(`Deleted ${results.length}; ${errors.length} duplicates failed.`, {
-				id: progressToast,
-				...libraryToastOptions,
-			});
-		} else if (errors.length) {
-			toast.error(`Failed to delete ${errors.length} duplicates.`, {
-				id: progressToast,
-				...libraryToastOptions,
-			});
-		} else if (results.length) {
-			toast.success(`Deleted ${results.length} duplicates.`, {
-				id: progressToast,
-				...libraryToastOptions,
-			});
-		} else {
-			toast.dismiss(progressToast);
-		}
+		await deleteDuplicateRows(dupes);
 	}
 
 	async function dedupeByRecency() {
@@ -983,59 +940,19 @@ function TorrentsPage() {
 			deleteOlder ? retained.added < candidate.added : retained.added > candidate.added
 		);
 
-		// Map duplicates to delete function based on preference
-		const toDelete = dupes.map(wrapDeleteFn);
-
-		if (toDelete.length === 0) {
-			toast('No duplicates found.', libraryToastOptions);
-			return;
-		}
-
-		const progressToast = toast.loading(
-			`Deleting 0/${toDelete.length} torrents...`,
-			libraryToastOptions
-		);
-
-		const [results, errors] = await runConcurrentFunctions(
-			toDelete,
-			4,
-			0,
-			(completed, total, errorCount) => {
-				const message =
-					errorCount > 0
-						? `Deleting ${completed}/${total} torrents (${errorCount} errors)...`
-						: `Deleting ${completed}/${total} torrents...`;
-				toast.loading(message, { id: progressToast });
-			}
-		);
-
-		if (results.length > 0) {
-			removeMultipleFromCache(results);
-		}
-
-		// Update the progress toast to show final result
-		if (errors.length && results.length) {
-			toast.error(`Deleted ${results.length}; ${errors.length} duplicates failed.`, {
-				id: progressToast,
-				...libraryToastOptions,
-			});
-		} else if (errors.length) {
-			toast.error(`Failed to delete ${errors.length} duplicates.`, {
-				id: progressToast,
-				...libraryToastOptions,
-			});
-		} else if (results.length) {
-			toast.success(`Deleted ${results.length} duplicates.`, {
-				id: progressToast,
-				...libraryToastOptions,
-			});
-		} else {
-			toast.dismiss(progressToast);
-		}
+		await deleteDuplicateRows(dupes);
 	}
 
 	async function combineSameHash() {
-		const dupeHashes = sameHashMergeGroups(filteredList);
+		const dupeHashes = sameHashMergeGroups(
+			filteredList.filter(
+				(row) =>
+					canReinsert(row) &&
+					((rdKey && row.id.startsWith('rd:')) ||
+						(adKey && row.id.startsWith('ad:')) ||
+						(tbKey && row.id.startsWith('tb:')))
+			)
+		);
 		let dupeHashesCount = 0;
 		dupeHashes.forEach((hashes) => {
 			dupeHashesCount += hashes.length;
@@ -1061,18 +978,26 @@ function TorrentsPage() {
 			).isConfirmed
 		)
 			return;
-		let toReinsertAndDelete: AsyncFunction<string | undefined>[] = [];
+		const toReinsertAndDelete: AsyncFunction<string | undefined>[] = [];
 		dupeHashes.forEach((sameHashTorrents: UserTorrent[]) => {
 			const reinsert = sameHashTorrents.pop();
 			if (reinsert) {
-				toReinsertAndDelete.push(
-					wrapReinsertFn(reinsert),
-					...sameHashTorrents.map(wrapDeleteFn)
-				);
+				// Each deletion depends on its own group's replacement succeeding.
+				let replacement: Promise<string | undefined>;
+				toReinsertAndDelete.push(() => (replacement = wrapReinsertFn(reinsert)()));
+				for (const row of sameHashTorrents) {
+					toReinsertAndDelete.push(async () => {
+						await replacement;
+						return wrapDeleteFn(row)();
+					});
+				}
 			}
 		});
 		if (toReinsertAndDelete.length === 0) {
-			toast('No matching hashes to merge.', libraryToastOptions);
+			toast(
+				'No completed copies can be reinserted with your connected providers. You can compare duplicates by size or date instead.',
+				libraryToastOptions
+			);
 			return;
 		}
 

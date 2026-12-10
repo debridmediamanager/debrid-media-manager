@@ -5,10 +5,14 @@ import { magnetToastOptions } from './toastOptions';
 
 export async function deleteFilteredTorrents(
 	torrentList: UserTorrent[],
-	wrapDeleteFn: (t: UserTorrent) => AsyncFunction<string>
+	wrapDeleteFn: (t: UserTorrent) => AsyncFunction<string>,
+	label: 'torrents' | 'duplicates' = 'torrents'
 ): Promise<string[]> {
 	if (torrentList.length === 0) {
-		toast('No torrents to delete.', magnetToastOptions);
+		toast(
+			label === 'duplicates' ? 'No duplicates found.' : 'No torrents to delete.',
+			magnetToastOptions
+		);
 		return [];
 	}
 	const total = torrentList.length;
@@ -48,17 +52,20 @@ export async function deleteFilteredTorrents(
 
 	// Update the progress toast to show final result
 	if (errors.length && results.length) {
-		toast.error(`Deleted ${results.length}; ${errors.length} failed.`, {
-			id: progressToast,
-			...magnetToastOptions,
-		});
+		toast.error(
+			`Deleted ${results.length}; ${errors.length} ${label === 'duplicates' ? 'duplicates ' : ''}failed.`,
+			{
+				id: progressToast,
+				...magnetToastOptions,
+			}
+		);
 	} else if (errors.length) {
-		toast.error(`Failed to delete ${errors.length} torrents.`, {
+		toast.error(`Failed to delete ${errors.length} ${label}.`, {
 			id: progressToast,
 			...magnetToastOptions,
 		});
 	} else if (results.length) {
-		toast.success(`Deleted ${results.length} torrents.`, {
+		toast.success(`Deleted ${results.length} ${label}.`, {
 			id: progressToast,
 			...magnetToastOptions,
 		});
