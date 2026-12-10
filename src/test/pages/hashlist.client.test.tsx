@@ -1,4 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import paid from '@/test/fixtures/putio/recorded-paid-2026-11-15.json';
+import type { UserTorrent } from '@/torrent/userTorrent';
+import { convertToPutioUserTorrent } from '@/utils/fetchTorrents';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -54,10 +57,12 @@ vi.mock('@/hooks/auth', () => ({
 	usePutioAccessToken: vi.fn(() => null),
 }));
 
+const library = vi.hoisted(() => ({ items: [] as UserTorrent[], remove: vi.fn() }));
 vi.mock('@/contexts/LibraryCacheContext', () => ({
 	useLibraryCache: vi.fn(() => ({
+		libraryItems: library.items,
 		addTorrent: vi.fn(),
-		removeTorrent: vi.fn(),
+		removeTorrent: library.remove,
 	})),
 }));
 
@@ -71,6 +76,7 @@ vi.mock('@/torrent/db', () => ({
 			addAll: vi.fn().mockResolvedValue(undefined),
 			getAllByHash: vi.fn().mockResolvedValue([]),
 			deleteByHash: vi.fn().mockResolvedValue(undefined),
+			deleteById: vi.fn().mockResolvedValue(undefined),
 		};
 	}),
 }));
@@ -193,6 +199,48 @@ describe('HashlistPage', () => {
 		).not.toBeInTheDocument();
 
 		vi.mocked(usePutioAccessToken).mockReturnValue(null);
+	});
+
+	it('updates the shared row when put.io loads, finishes, or removes its transfer', async () => {
+		const { usePutioAccessToken } = await import('@/hooks/auth');
+		const lzString = (await import('lz-string')).default;
+		const deletion = vi.spyOn(await import('@/utils/deleteTorrent'), 'handleDeletePtTorrent');
+		deletion.mockResolvedValue(true);
+		const queued = convertToPutioUserTorrent(paid['transfer-in_queue'].body.transfer);
+		const completed = convertToPutioUserTorrent(paid['transfer-completed'].body.transfer);
+		const fragment = JSON.stringify([
+			{
+				hash: completed.hash.toUpperCase(),
+				filename: completed.filename,
+				bytes: completed.bytes,
+			},
+		]);
+		vi.mocked(lzString.decompressFromEncodedURIComponent).mockReturnValue(fragment);
+		vi.mocked(usePutioAccessToken).mockReturnValue('pt-token');
+		window.location.hash = '#list';
+		const HashlistPage = (await import('@/pages/hashlist')).default;
+		try {
+			const page = render(<HashlistPage />);
+			expect(await screen.findByRole('button', { name: 'PT' })).toBeVisible();
+			library.items = [queued];
+			page.rerender(<HashlistPage />);
+			expect(await screen.findByRole('button', { name: 'PT (0%)' })).toBeVisible();
+			expect(screen.queryByRole('button', { name: 'PT' })).toBeNull();
+			fireEvent.click(screen.getByRole('button', { name: 'PT (0%)' }));
+			await waitFor(() => expect(library.remove).toHaveBeenCalledWith(queued.id));
+			expect(deletion).toHaveBeenCalledWith('pt-token', queued.id);
+			library.items = [completed];
+			page.rerender(<HashlistPage />);
+			expect(screen.queryByRole('button', { name: /^PT(?: \(|$)/ })).toBeNull();
+			library.items = [];
+			page.rerender(<HashlistPage />);
+			expect(await screen.findByRole('button', { name: 'PT' })).toBeVisible();
+		} finally {
+			deletion.mockRestore();
+			library.items = [];
+			vi.mocked(usePutioAccessToken).mockReturnValue(null);
+			vi.mocked(lzString.decompressFromEncodedURIComponent).mockReturnValue('[]');
+		}
 	});
 
 	// /hashlist opened without a #fragment (a bookmark, or the nav link) has no

@@ -211,7 +211,21 @@ function HashlistPage() {
 		addTorrent: addToCache,
 		removeTorrent: removeFromCache,
 		lastFetchTime: libraryFetchTime,
+		libraryItems,
 	} = useLibraryCache();
+
+	// Shared lists can open before put.io's transfers arrive in the library cache.
+	const ptProgressByHash = useMemo(() => {
+		const progress = new Map<string, number>();
+		if (ptKey) {
+			for (const row of libraryItems ?? []) {
+				if (row.id.startsWith('pt:') && row.hash) {
+					progress.set(row.hash, Math.max(progress.get(row.hash) ?? 0, row.progress));
+				}
+			}
+		}
+		return progress;
+	}, [ptKey, libraryItems]);
 
 	const [currentPage, setCurrentPage] = useState(1);
 	const totalBytes = useMemo(
@@ -1025,17 +1039,11 @@ function HashlistPage() {
 	}
 
 	async function deletePt(hash: string) {
-		const torrents = await torrentDB.getAllByHash(hash);
-		for (const t of torrents) {
-			if (!t.id.startsWith('pt:')) continue;
-			if (!(await handleDeletePtTorrent(ptKey!, t.id))) continue;
-			await torrentDB.deleteById(t.id);
-			removeFromCache(t.id);
-			setHashAndProgress((prev) => {
-				const newHashAndProgress = { ...prev };
-				delete newHashAndProgress[`pt:${hash}`];
-				return newHashAndProgress;
-			});
+		for (const row of libraryItems ?? []) {
+			if (row.hash !== hash.toLowerCase() || !row.id.startsWith('pt:')) continue;
+			if (!(await handleDeletePtTorrent(ptKey!, row.id))) continue;
+			await torrentDB.deleteById(row.id);
+			removeFromCache(row.id);
 		}
 	}
 
@@ -1485,6 +1493,7 @@ function HashlistPage() {
 					<tbody className="max-sm:block">
 						{currentPageData().map((t, i) => {
 							const titleKey = grouping.keyOf.get(t.hash) ?? t.title;
+							const ptProgress = ptProgressByHash.get(t.hash?.toLowerCase());
 							const groupCount = grouping.counts.get(titleKey) ?? 0;
 							const found = identifications[t.hash];
 							const filterText =
@@ -1735,16 +1744,19 @@ function HashlistPage() {
 												DL
 											</button>
 										)}
-										{mounted && ptKey && isDownloading('pt', t.hash) && (
-											<button
-												className="ml-2 rounded border-2 border-red-500 bg-red-900/30 px-2 py-1 text-red-100 transition-colors hover:bg-red-800/50"
-												onClick={() => deletePt(t.hash)}
-											>
-												<X className="mr-1 inline h-3 w-3" />
-												PT ({hashAndProgress[`pt:${t.hash}`] || 0}%)
-											</button>
-										)}
-										{mounted && ptKey && notInLibrary('pt', t.hash) && (
+										{mounted &&
+											ptKey &&
+											ptProgress !== undefined &&
+											ptProgress < 100 && (
+												<button
+													className="ml-2 rounded border-2 border-red-500 bg-red-900/30 px-2 py-1 text-red-100 transition-colors hover:bg-red-800/50"
+													onClick={() => deletePt(t.hash)}
+												>
+													<X className="mr-1 inline h-3 w-3" />
+													PT ({ptProgress}%)
+												</button>
+											)}
+										{mounted && ptKey && ptProgress === undefined && (
 											<button
 												className="ml-2 rounded border-2 border-[#d946ef] bg-[#d946ef]/30 px-2 py-1 text-fuchsia-100 transition-colors hover:bg-[#d946ef]/50"
 												onClick={() => addPt(t.hash)}
