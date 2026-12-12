@@ -1,6 +1,7 @@
 import type { SearchResult } from '@/services/mediasearch';
+import layout from '@/test/fixtures/search-card-layout.json';
 import { TorBoxNotCachedError } from '@/utils/torboxCache';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -90,6 +91,42 @@ describe('MovieSearchResults', () => {
 		cleanup();
 	});
 
+	// Names, displayed sizes, video counts and RD states from the two reported screenshots.
+	it('keeps cache evidence outside the action labels and the secondary tools together', () => {
+		const rows = [layout.movie];
+		renderComponent({
+			filteredResults: rows.map((row) => ({
+				...baseResult,
+				...row,
+				fileSize: row.sizeGB * 1024,
+				hash: row.title,
+			})),
+			requestContent: vi.fn(),
+		});
+		for (const row of rows) {
+			const card = screen.getByRole('heading', { name: row.title }).closest('article')!;
+			const rd = card.querySelector('[data-action-group="rd"]')!;
+			const add = rd.querySelector('button')!;
+			const evidence = row.rdAvailable ? 'Reported cached' : 'Cache unknown';
+			expect(add).not.toHaveTextContent(evidence);
+			expect(add).toHaveAccessibleDescription(new RegExp(evidence));
+			expect(rd).toHaveTextContent(/may fetch/i);
+			expect(card.querySelector('footer')).toHaveTextContent('Copy');
+			const more = card.querySelector('button[aria-expanded]')!;
+			expect(more).toHaveAttribute('aria-expanded', 'false');
+
+			const panel = card.querySelector('[hidden]')!;
+			expect(panel).not.toBeVisible();
+			fireEvent.click(more);
+			expect(more).toHaveAttribute('aria-expanded', 'true');
+			if (!row.rdAvailable) {
+				expect(panel).toBeVisible();
+				expect(panel).toHaveTextContent(/temporary add/i);
+				expect(panel).toHaveTextContent('Request');
+			}
+		}
+	});
+
 	// Regression: the card title was clamped to two lines, so a long release name lost
 	// the quality and group at its end ("Long torrent names keep getting cut off").
 	it('shows a long release name in full, without clamping it', () => {
@@ -125,6 +162,7 @@ describe('MovieSearchResults', () => {
 		await userEvent.click(screen.getByRole('button', { name: /RD \(75%\)/i }));
 		await waitFor(() => expect(props.deleteRd).toHaveBeenCalledWith('hash2'));
 
+		await userEvent.click(screen.getByRole('button', { name: 'More' }));
 		await userEvent.click(screen.getByRole('button', { name: /Check RD/i }));
 		await waitFor(() => expect(props.checkServiceAvailability).toHaveBeenCalled());
 	});
@@ -302,7 +340,7 @@ describe('MovieSearchResults', () => {
 				],
 			});
 
-			const chip = screen.getByText('4 videos').closest('span')!;
+			const chip = screen.getByText('4 videos').closest('button')!;
 			expect(chip).toHaveAttribute('title', 'With extras: 4 video files');
 			const size = screen.getByText('50.00 of 60.00 GB');
 			expect(size).toHaveAttribute('title', 'Total: 60.00 GB; Biggest: 50.00 GB');
@@ -316,7 +354,7 @@ describe('MovieSearchResults', () => {
 				],
 			});
 
-			expect(screen.getByText('1 video').closest('span')).toHaveAttribute(
+			expect(screen.getByText('1 video').closest('button')).toHaveAttribute(
 				'title',
 				'Single: one video file'
 			);
@@ -357,7 +395,7 @@ describe('MovieSearchResults', () => {
 			});
 
 			const labels = labelsInOrder(container);
-			const rd = indexOfLabel(labels, 'Check RD');
+			const rd = indexOfLabel(labels, 'DL with RD');
 			const ad = indexOfLabel(labels, 'Instant AD');
 			const tb = indexOfLabel(labels, 'TorBox · Cache only');
 			const tbToRd = indexOfLabel(labels, 'TB \u2192 RD');
@@ -470,6 +508,7 @@ describe('MovieSearchResults', () => {
 				filteredResults: [{ ...baseResult, rdAvailable: false, pmAvailable: false }],
 			});
 
+			fireEvent.click(screen.getByRole('button', { name: 'More' }));
 			expect(screen.queryByRole('button', { name: /Check PM/i })).toBeNull();
 			expect(screen.getByRole('button', { name: /Check RD/i })).toBeTruthy();
 		});
@@ -530,6 +569,7 @@ describe('MovieSearchResults', () => {
 				filteredResults: [{ ...baseResult, rdAvailable: false, ocAvailable: false }],
 			});
 
+			fireEvent.click(screen.getByRole('button', { name: 'More' }));
 			expect(screen.queryByRole('button', { name: /Check OC/i })).toBeNull();
 			expect(screen.getByRole('button', { name: /Check RD/i })).toBeTruthy();
 		});
@@ -827,7 +867,7 @@ describe('TorBox submission choices', () => {
 		});
 		const strict = screen.getByRole('button', { name: /TorBox.*cache only/i });
 		await userEvent.click(strict);
-		expect(strict).toHaveTextContent(/Cache miss.*just now.*archive/i);
+		expect(strict).toHaveAccessibleDescription(/Cache miss.*just now.*archive/i);
 		expect(add).toHaveBeenCalledTimes(1);
 	});
 	it('hides the fetch action when cache-only is required in settings', async () => {
@@ -845,9 +885,9 @@ describe('TorBox submission choices', () => {
 		const { props, container } = renderComponent({ torboxKey: 'private-token' });
 		expect(props.addTb).not.toHaveBeenCalled();
 		expect(container.textContent).not.toContain('private-token');
-		expect(screen.getByRole('button', { name: /TorBox.*may fetch/i })).toHaveTextContent(
-			/unknown/i
-		);
+		expect(
+			screen.getByRole('button', { name: /TorBox.*may fetch/i })
+		).toHaveAccessibleDescription(/unknown/i);
 		const strict = screen.getByRole('button', { name: /TorBox.*cache only/i });
 		await userEvent.click(strict);
 		expect(props.addTb).toHaveBeenCalledExactlyOnceWith('hash1', { onlyIfCached: true });
@@ -870,8 +910,8 @@ describe('TorBox submission choices', () => {
 				},
 			],
 		});
-		expect(screen.getByRole('button', { name: /TorBox.*cache only/i })).toHaveTextContent(
-			/stale.*11m/i
-		);
+		expect(
+			screen.getByRole('button', { name: /TorBox.*cache only/i })
+		).toHaveAccessibleDescription(/stale.*11m/i);
 	});
 });

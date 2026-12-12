@@ -44,13 +44,14 @@ const SearchTokens: FC<SearchTokensProps> = ({ title, year, isShow = false, onTo
 	return (
 		<div className="flex shrink-0 flex-row gap-1">
 			{tokens.map((token, index) => (
-				<span
+				<button
+					type="button"
 					key={index}
 					onClick={() => onTokenClick(token.filter)}
-					className="cursor-pointer whitespace-nowrap rounded border border-blue-500 bg-blue-900/30 px-2 py-0.5 text-xs text-blue-100 transition-colors hover:bg-blue-800/50"
+					className="min-h-8 rounded-md bg-gray-800 px-2 text-xs whitespace-nowrap text-gray-200 hover:bg-gray-700"
 				>
 					{token.display}
-				</span>
+				</button>
 			))}
 		</div>
 	);

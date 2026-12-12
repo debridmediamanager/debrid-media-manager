@@ -116,23 +116,22 @@ const AvailabilityTokens: FC<AvailabilityTokensProps> = ({
 		<div className="flex shrink-0 flex-row flex-nowrap gap-1">
 			{tokens.map(({ token, label, title, style }) => {
 				const isActive = hasAvailabilityToken(query, token);
+				const count = countFor?.(isActive ? query : toggleAvailabilityToken(query, token));
+				if (!isActive && count === 0) return null;
 				return (
-					<span
+					<button
+						type="button"
 						key={token}
 						onClick={() => onQueryChange(toggleAvailabilityToken(query, token))}
 						title={title}
 						aria-pressed={isActive}
-						className={`cursor-pointer rounded border px-2 py-0.5 text-xs whitespace-nowrap transition-colors ${
+						className={`min-h-8 rounded-md border px-2 py-0.5 text-xs whitespace-nowrap transition-colors ${
 							isActive ? style.active : style.idle
 						}`}
 					>
 						{label} ✓
-						{countFor && (
-							<span className="ml-1 opacity-70">
-								{countFor(isActive ? query : toggleAvailabilityToken(query, token))}
-							</span>
-						)}
-					</span>
+						{count !== undefined && <span className="ml-1 opacity-70">{count}</span>}
+					</button>
 				);
 			})}
 		</div>

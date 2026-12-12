@@ -136,6 +136,24 @@ describe('SearchControls', () => {
 		expect(screen.getByText('RD ✓').textContent).toBe(`RD ✓${'hdr videos:1 is:rd'.length}`);
 	});
 
+	it('omits empty shortcuts while keeping an active cache filter removable', () => {
+		render(
+			<SearchControls
+				{...defaultProps}
+				query="is:rd"
+				rdKey="rd"
+				adKey="ad"
+				countFor={() => 0}
+				colorScales={[{ threshold: 1, color: 'gray-800', label: 'Single' }]}
+				getQueryForScale={() => 'videos:1'}
+			/>
+		);
+		expect(screen.queryByText('Single')).toBeNull();
+		expect(screen.queryByText('AD ✓')).toBeNull();
+		fireEvent.click(screen.getByText('RD ✓'));
+		expect(onQueryChange).toHaveBeenCalledWith('');
+	});
+
 	it('puts the availability filters last in the token row', () => {
 		const { container } = render(
 			<SearchControls

@@ -1,7 +1,8 @@
 import type { SearchResult } from '@/services/mediasearch';
+import layout from '@/test/fixtures/search-card-layout.json';
 import myLoveEunDong from '@/test/fixtures/torbox/my-love-eun-dong-checkcached.json';
 import { OUTER_LIMITS, outerLimitsVideos } from '@/test/utils/internetArchiveFixtures';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -93,6 +94,42 @@ describe('TvSearchResults', () => {
 
 	afterEach(() => {
 		cleanup();
+	});
+
+	// Names, displayed sizes, video counts and RD states from the two reported screenshots.
+	it('keeps cache evidence outside the action labels and the secondary tools together', () => {
+		const rows = layout.season;
+		renderTv({
+			filteredResults: rows.map((row) => ({
+				...baseTvResult,
+				...row,
+				fileSize: row.sizeGB * 1024,
+				hash: row.title,
+			})),
+			requestContent: vi.fn(),
+		});
+		for (const row of rows) {
+			const card = screen.getByRole('heading', { name: row.title }).closest('article')!;
+			const rd = card.querySelector('[data-action-group="rd"]')!;
+			const add = rd.querySelector('button')!;
+			const evidence = row.rdAvailable ? 'Reported cached' : 'Cache unknown';
+			expect(add).not.toHaveTextContent(evidence);
+			expect(add).toHaveAccessibleDescription(new RegExp(evidence));
+			expect(rd).toHaveTextContent(/may fetch/i);
+			expect(card.querySelector('footer')).toHaveTextContent('Copy');
+			const more = card.querySelector('button[aria-expanded]')!;
+			expect(more).toHaveAttribute('aria-expanded', 'false');
+
+			const panel = card.querySelector('[hidden]')!;
+			expect(panel).not.toBeVisible();
+			fireEvent.click(more);
+			expect(more).toHaveAttribute('aria-expanded', 'true');
+			if (!row.rdAvailable) {
+				expect(panel).toBeVisible();
+				expect(panel).toHaveTextContent(/temporary add/i);
+				expect(panel).toHaveTextContent('Request');
+			}
+		}
 	});
 
 	// Regression: the card title was clamped to two lines, so a long release name lost
@@ -275,6 +312,7 @@ describe('TvSearchResults', () => {
 			hashAndProgress: { 'rd:tv-hash': 50 },
 		});
 
+		await userEvent.click(screen.getByRole('button', { name: 'More' }));
 		await userEvent.click(
 			screen.getByRole('button', { name: /Check RD.*Temporary add · may fetch/i })
 		);
@@ -370,7 +408,7 @@ describe('TvSearchResults', () => {
 			});
 
 			const labels = labelsInOrder(container);
-			const rd = indexOfLabel(labels, 'Check RD');
+			const rd = indexOfLabel(labels, 'DL with RD');
 			const ad = indexOfLabel(labels, 'Instant AD');
 			const tb = indexOfLabel(labels, 'TorBox · Cache only');
 			const tbToRd = indexOfLabel(labels, 'TB \u2192 RD');
@@ -462,6 +500,7 @@ describe('TvSearchResults', () => {
 				filteredResults: [{ ...baseTvResult, rdAvailable: false, pmAvailable: false }],
 			});
 
+			fireEvent.click(screen.getByRole('button', { name: 'More' }));
 			expect(screen.queryByRole('button', { name: /Check PM/i })).toBeNull();
 			expect(screen.getByRole('button', { name: /Check RD/i })).toBeTruthy();
 		});
@@ -567,6 +606,7 @@ describe('TvSearchResults', () => {
 				filteredResults: [{ ...baseTvResult, rdAvailable: false, ocAvailable: false }],
 			});
 
+			fireEvent.click(screen.getByRole('button', { name: 'More' }));
 			expect(screen.queryByRole('button', { name: /Check OC/i })).toBeNull();
 			expect(screen.getByRole('button', { name: /Check RD/i })).toBeTruthy();
 		});

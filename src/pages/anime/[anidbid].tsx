@@ -1,10 +1,9 @@
 import AnimeEntryLinks, { animeTypeLabel } from '@/components/AnimeEntryLinks';
-import AvailabilityTokens from '@/components/AvailabilityTokens';
 import CheckAvailabilityButtons from '@/components/CheckAvailabilityButtons';
 import EpisodeChips from '@/components/EpisodeChips';
 import MediaHeader from '@/components/MediaHeader';
+import SearchControls from '@/components/SearchControls';
 import SearchSourceProgress from '@/components/SearchSourceProgress';
-import SearchTokens from '@/components/SearchTokens';
 import TvSearchResults from '@/components/TvSearchResults';
 import {
 	useAllDebridApiKey,
@@ -30,12 +29,7 @@ import axiosWithRetry from '@/utils/axiosWithRetry';
 import { getLocalStorageItemOrDefault, hideRdBlockedTorrentsDefault } from '@/utils/browserStorage';
 import { handleCopyOrDownloadMagnet } from '@/utils/copyMagnet';
 import { markTransferredHashes } from '@/utils/debridUploader';
-import {
-	episodeChipClasses,
-	getColorScale,
-	getQueryForEpisodeCount,
-	withVideosQuery,
-} from '@/utils/episodeUtils';
+import { getColorScale, getQueryForEpisodeCount } from '@/utils/episodeUtils';
 import {
 	checkAvailabilityOc,
 	checkAvailabilityPm,
@@ -65,7 +59,7 @@ import { generateTokenAndHash } from '@/utils/token';
 import { getMultipleTrackerStats } from '@/utils/trackerStats';
 import { withAuth } from '@/utils/withAuth';
 import { AxiosError } from 'axios';
-import { ExternalLink, Film, RotateCcw, Tv } from 'lucide-react';
+import { ExternalLink, Film, Tv } from 'lucide-react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -819,83 +813,29 @@ const AnimePage: FunctionComponent = () => {
 				</div>
 			)}
 
-			<div className="mb-1 flex items-center border-b-2 border-gray-600 py-2">
-				<input
-					className="mr-3 w-full appearance-none border-none bg-transparent px-2 py-1 text-sm leading-tight text-gray-100 focus:outline-hidden"
-					type="text"
-					id="query"
-					placeholder="filter results, supports regex"
-					value={query}
-					onChange={(e) => setQuery(e.target.value.toLocaleLowerCase())}
-				/>
-				<span
-					className="me-2 inline-flex cursor-pointer items-center rounded bg-yellow-100 px-2.5 py-0.5 text-xs font-medium text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300"
-					onClick={() => setQuery('')}
-					title="Reset search"
-				>
-					<RotateCcw className="h-3 w-3" />
-					<span className="ml-1 hidden sm:inline">Reset</span>
-				</span>
-				<span className="text-xs text-gray-400">
-					{filteredResults.filter((r) => !unavailable(r)).length}/{filteredResults.length}
-				</span>
-				{/* No tab bar here, so the progress sits at the end of the filter row. */}
-				{searchState === 'loading' && (
-					<span className="ml-2">
-						<SearchSourceProgress sources={sourceStates} />
-					</span>
-				)}
-			</div>
-
-			<div className="mb-2 flex flex-col gap-2 p-2">
-				{episodeNav}
-				<div className="flex items-center gap-2 overflow-x-auto">
-					<SearchTokens
-						title={title}
-						year=""
-						onTokenClick={(token) =>
-							setQuery((prev) => (prev ? `${prev} ${token}` : token))
-						}
-					/>
-					{getColorScale(expectedEpisodeCount).map((scale, idx) => (
-						<span
-							key={idx}
-							className={`${episodeChipClasses[scale.color]} cursor-pointer rounded px-2 py-1 text-xs whitespace-nowrap text-white`}
-							onClick={() => {
-								const queryText = getQueryForEpisodeCount(
-									scale.threshold,
-									expectedEpisodeCount
-								);
-								setQuery((prev) => withVideosQuery(prev, queryText));
-							}}
-						>
-							{scale.label}
-							<span className="ml-1 opacity-70">
-								{countFor(
-									withVideosQuery(
-										query,
-										getQueryForEpisodeCount(
-											scale.threshold,
-											expectedEpisodeCount
-										)
-									)
-								)}
-							</span>
-						</span>
-					))}
-					<AvailabilityTokens
-						query={query}
-						onQueryChange={setQuery}
-						rdKey={rdKey}
-						adKey={adKey}
-						torboxKey={torboxKey}
-						premiumizeKey={premiumizeKey}
-						offcloudKey={offcloudKey}
-						countFor={countFor}
-					/>
-				</div>
-			</div>
-
+			<SearchControls
+				query={query}
+				onQueryChange={setQuery}
+				mediaType="tv"
+				totalCount={filteredResults.length}
+				episodeNav={episodeNav}
+				rdKey={rdKey}
+				adKey={adKey}
+				torboxKey={torboxKey}
+				premiumizeKey={premiumizeKey}
+				offcloudKey={offcloudKey}
+				title={title}
+				year=""
+				progress={
+					searchState === 'loading' && <SearchSourceProgress sources={sourceStates} />
+				}
+				filteredCount={filteredResults.filter((r) => !unavailable(r)).length}
+				colorScales={getColorScale(expectedEpisodeCount)}
+				getQueryForScale={(threshold) =>
+					getQueryForEpisodeCount(threshold, expectedEpisodeCount)
+				}
+				countFor={countFor}
+			/>
 			{searchState === 'loaded' && searchResults.length === 0 && !errorMessage && (
 				<div
 					className="mx-2 my-4 rounded border border-gray-600 bg-gray-800/50 px-4 py-3 text-sm text-gray-300"

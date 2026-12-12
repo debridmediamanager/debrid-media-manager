@@ -42,9 +42,9 @@ export default function ReportButton({ hash, imdbId, userId, isShow }: ReportBut
 		<>
 			<button
 				onClick={() => setShowDialog(true)}
-				className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
+				className="result-tool text-gray-400 hover:bg-red-950 hover:text-red-200"
 			>
-				<AlertTriangle className="mr-1 inline-block h-3 w-3 text-red-400" />
+				<AlertTriangle className="mr-1 inline-block h-3 w-3" />
 				Report
 			</button>
 

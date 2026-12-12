@@ -77,7 +77,7 @@ describe('SearchTokens', () => {
 			<SearchTokens title="  Multiple   Spaces  " year="2021" onTokenClick={onTokenClick} />
 		);
 
-		const tokens = container.querySelectorAll('span');
+		const tokens = container.querySelectorAll('button');
 		expect(tokens.length).toBe(3); // multiple, spaces, 2021
 	});
 
@@ -129,7 +129,7 @@ describe('SearchTokens', () => {
 			<SearchTokens title="Test" year="2023" onTokenClick={onTokenClick} />
 		);
 
-		const token = container.querySelector('span');
-		expect(token).toHaveClass('cursor-pointer', 'whitespace-nowrap', 'rounded', 'border');
+		const token = container.querySelector('button');
+		expect(token).toHaveClass('whitespace-nowrap', 'min-h-8', 'rounded-md');
 	});
 });

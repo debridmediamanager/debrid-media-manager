@@ -1,13 +1,12 @@
 import AnimeEntryLinks from '@/components/AnimeEntryLinks';
-import AvailabilityTokens from '@/components/AvailabilityTokens';
 import CheckAvailabilityButtons from '@/components/CheckAvailabilityButtons';
 import EasynewsResults from '@/components/EasynewsResults';
 import EpisodeChips, { type EpisodeChipItem } from '@/components/EpisodeChips';
 import { showEpisodeSummary } from '@/components/EpisodeSummaryToast';
 import MediaHeader from '@/components/MediaHeader';
 import ResultsTabs, { NoTorrentsYet } from '@/components/ResultsTabs';
+import SearchControls from '@/components/SearchControls';
 import SearchSourceProgress from '@/components/SearchSourceProgress';
-import SearchTokens from '@/components/SearchTokens';
 import { SubtitleFilterSummary } from '@/components/SubtitleFlags';
 import TvSearchResults from '@/components/TvSearchResults';
 import UsenetResults from '@/components/UsenetResults';
@@ -54,11 +53,9 @@ import { handleCastTvShowDebridLink } from '@/utils/debridLinkCastApiClient';
 import { markTransferredHashes } from '@/utils/debridUploader';
 import { delay } from '@/utils/delay';
 import {
-	episodeChipClasses,
 	getColorScale,
 	getExpectedEpisodeCount,
 	getQueryForEpisodeCount,
-	withVideosQuery,
 } from '@/utils/episodeUtils';
 import {
 	checkAvailabilityOc,
@@ -73,7 +70,6 @@ import { handleCastTvShowPremiumize } from '@/utils/premiumizeCastApiClient';
 import { quickSearch } from '@/utils/quickSearch';
 import { RD_ADD_PAUSE_GIVE_UP_MS, RdPauseStreak, addThroughRdPause } from '@/utils/rdAddPause';
 import { foundTorrentsMessage, isRdBlockedFilename } from '@/utils/rdFilenameFilter';
-import { canReportWith } from '@/utils/reporterId';
 import { isAvailable, packEpisodes, sortByMedian } from '@/utils/results';
 import { opensOnUsenet, usenetRouteFor } from '@/utils/resultsTab';
 import { searchStateFromStatusHeader } from '@/utils/searchNotice';
@@ -117,7 +113,6 @@ import {
 	CloudOff,
 	Layers,
 	Loader2,
-	RotateCcw,
 	Sparkles,
 	Square,
 	X,
@@ -515,7 +510,6 @@ const TvSearch: FunctionComponent = () => {
 		offcloudKey,
 		debridLinkKey,
 	};
-	const canReport = canReportWith(reporterKeys);
 	const { handleMassReport } = useMassReport(reporterKeys, imdbid as string);
 
 	const showFacts = useMemo(
@@ -2319,121 +2313,25 @@ const TvSearch: FunctionComponent = () => {
 
 					{noTorrents && <NoTorrentsYet basePath={`/show/${imdbId}/${seasonId}`} />}
 					{!noTorrents && (
-						<>
-							<div className="mb-1 flex items-center border-b-2 border-gray-600 py-2">
-								<input
-									className="mr-3 w-full appearance-none border-none bg-transparent px-2 py-1 text-sm leading-tight text-gray-100 focus:outline-hidden"
-									type="text"
-									id="query"
-									placeholder="filter results, supports regex"
-									value={query}
-									onChange={(e) => {
-										setQuery(e.target.value.toLocaleLowerCase());
-									}}
-								/>
-								<span
-									className="me-2 inline-flex cursor-pointer items-center rounded bg-yellow-100 px-2.5 py-0.5 text-xs font-medium text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300"
-									onClick={() => setQuery('')}
-									title="Reset search"
-								>
-									<RotateCcw className="h-3 w-3" />
-									<span className="ml-1 hidden sm:inline">Reset</span>
-								</span>
-								<span className="text-xs text-gray-400">
-									{filteredResults.filter((r) => isAvailable(r)).length}/
-									{filteredResults.length}
-								</span>
-								{query &&
-									filteredResults.length > 0 &&
-									canReport &&
-									showMassReportButtons && (
-										<div className="ml-2 flex gap-2">
-											<span
-												className="cursor-pointer rounded border border-red-500 bg-red-900/30 px-2 py-0.5 text-xs whitespace-nowrap text-red-100 transition-colors hover:bg-red-800/50"
-												onClick={() =>
-													handleMassReport('porn', filteredResults)
-												}
-												title="Report all filtered torrents as pornographic content"
-											>
-												Report as Porn ({filteredResults.length})
-											</span>
-											<span
-												className="cursor-pointer rounded border border-red-500 bg-red-900/30 px-2 py-0.5 text-xs whitespace-nowrap text-red-100 transition-colors hover:bg-red-800/50"
-												onClick={() =>
-													handleMassReport('wrong_imdb', filteredResults)
-												}
-												title="Report all filtered torrents as wrong IMDB ID"
-											>
-												Report Wrong IMDB ({filteredResults.length})
-											</span>
-											<span
-												className="cursor-pointer rounded border border-red-500 bg-red-900/30 px-2 py-0.5 text-xs whitespace-nowrap text-red-100 transition-colors hover:bg-red-800/50"
-												onClick={() =>
-													handleMassReport(
-														'wrong_season',
-														filteredResults
-													)
-												}
-												title="Report all filtered torrents as wrong season"
-											>
-												Report Wrong Season ({filteredResults.length})
-											</span>
-										</div>
-									)}
-							</div>
-
-							<div className="mb-2 flex flex-col gap-2 p-2">
-								{episodeNav}
-								<div className="flex items-center gap-2 overflow-x-auto">
-									<SearchTokens
-										title={showInfo.title}
-										year={seasonNum as string}
-										isShow={true}
-										onTokenClick={(token) =>
-											setQuery((prev) => (prev ? `${prev} ${token}` : token))
-										}
-									/>
-									{getColorScale(expectedEpisodeCount).map((scale, idx) => (
-										<span
-											key={idx}
-											className={`${episodeChipClasses[scale.color]} cursor-pointer rounded px-2 py-1 text-xs whitespace-nowrap text-white`}
-											onClick={() => {
-												const queryText = getQueryForEpisodeCount(
-													scale.threshold,
-													expectedEpisodeCount
-												);
-												setQuery((prev) =>
-													withVideosQuery(prev, queryText)
-												);
-											}}
-										>
-											{scale.label}
-											<span className="ml-1 opacity-70">
-												{countFor(
-													withVideosQuery(
-														query,
-														getQueryForEpisodeCount(
-															scale.threshold,
-															expectedEpisodeCount
-														)
-													)
-												)}
-											</span>
-										</span>
-									))}
-									<AvailabilityTokens
-										query={query}
-										onQueryChange={setQuery}
-										rdKey={rdKey}
-										adKey={adKey}
-										torboxKey={torboxKey}
-										premiumizeKey={premiumizeKey}
-										offcloudKey={offcloudKey}
-										countFor={countFor}
-									/>
-								</div>
-							</div>
-						</>
+						<SearchControls
+							query={query}
+							onQueryChange={setQuery}
+							mediaType="tv"
+							totalCount={filteredResults.length}
+							episodeNav={episodeNav}
+							{...reporterKeys}
+							showMassReportButtons={showMassReportButtons}
+							onMassReport={(type) => handleMassReport(type, filteredResults)}
+							title={showInfo.title}
+							year={seasonNum as string}
+							isShow
+							filteredCount={filteredResults.filter((r) => isAvailable(r)).length}
+							colorScales={getColorScale(expectedEpisodeCount)}
+							getQueryForScale={(threshold) =>
+								getQueryForEpisodeCount(threshold, expectedEpisodeCount)
+							}
+							countFor={countFor}
+						/>
 					)}
 
 					{episodeEmptyMessage &&
