@@ -21,9 +21,11 @@ export const publicReference = 'https://github.com/debridmediamanager/zurg-publi
 export interface Helpers {
 	setup: string;
 	webdavSetup: string;
+	plexSetup: string;
 }
 export interface Stack {
-	version: '1.x' | '1.x-rex' | '2.x';
+	version: '1.x' | '1.x-rex' | '1.x-plex' | '2.x';
+	plexPort: string;
 	addonPort: string;
 	webdav: { share: boolean; port: string; repair: boolean };
 	name: string;
@@ -52,6 +54,7 @@ export const initialStack: Stack = {
 	tlsHost: '',
 	version: '2.x',
 	addonPort: '32410',
+	plexPort: '32400',
 	webdav: { share: false, port: '9999', repair: false },
 	name: '',
 	discovery: 'auto',
@@ -91,9 +94,13 @@ function port(value: string, min = 1024) {
 }
 
 export function stackError(stack: Stack) {
-	if (stack.version === '1.x') {
-		if (stack.webdav.share && !privateAddress(stack.lan))
+	const plex = stack.version === '1.x-plex';
+	if (stack.version === '1.x' || plex) {
+		if ((plex || stack.webdav.share) && !privateAddress(stack.lan))
 			return 'Enter the Linux host’s private LAN IPv4 address.';
+		if (plex && !port(stack.plexPort)) return 'Use a Plex port from 1024 to 65535.';
+		if (plex && stack.plexPort === stack.webdav.port)
+			return 'Plex and WebDAV need different ports.';
 		return port(stack.webdav.port) ? '' : 'Use a WebDAV port from 1024 to 65535.';
 	}
 	if (!privateAddress(stack.lan)) return 'Enter the Linux host’s private LAN IPv4 address.';
@@ -234,7 +241,7 @@ export function webdavAddress(stack: Stack) {
 	return `${stack.webdav.share ? stack.lan : '127.0.0.1'}:${stack.webdav.port}`;
 }
 
-function publicService(address: string) {
+function publicService(address: string, mount = false) {
 	return `  zurg-rd:
     image: ghcr.io/debridmediamanager/zurg-public:v1.0.2
     working_dir: /config
@@ -244,7 +251,24 @@ function publicService(address: string) {
     ports:
       - "${address}:9999"
     volumes:
-      - ./zurg-rd:/config
+      - ./zurg-rd:/config${
+			mount
+				? `
+      - ./media:/zurg_mnt:rshared
+    devices:
+      - /dev/fuse:/dev/fuse
+    cap_add:
+      - SYS_ADMIN
+    security_opt:
+      - apparmor:unconfined
+    healthcheck:
+      test: ["CMD-SHELL", "/app/healthcheck.sh && test -r /zurg_mnt/zurg/version.txt"]
+      interval: 10s
+      timeout: 10s
+      start_period: 60s
+      retries: 12`
+				: ''
+		}
 `;
 }
 
@@ -253,9 +277,15 @@ function publicTemplate(stack: Stack) {
 token: @API_TOKEN@
 host: "0.0.0.0"
 port: "9999"
-rclone_enabled: false
+rclone_enabled: ${
+		stack.version === '1.x-plex'
+			? `true
+mount_path: /zurg_mnt/zurg
+rclone_extra_args: ["--read-only"]`
+			: 'false'
+	}
 enable_repair: ${stack.webdav.repair}
-${stack.version === '1.x' && stack.webdav.share ? 'username: @WEBDAV_USERNAME@\npassword: @WEBDAV_PASSWORD@\n' : ''}${library(stack, 'rd')}`;
+${stack.version !== '1.x-rex' && stack.webdav.share ? 'username: @WEBDAV_USERNAME@\npassword: @WEBDAV_PASSWORD@\n' : ''}${library(stack, 'rd')}`;
 }
 
 function webdavFiles(stack: Stack, helper: string) {
@@ -286,6 +316,79 @@ This public image serves Real-Debrid directly. For Plex apps, generate
 a separate project with rex and the zurg 1.x addon or the native zurg 2.x feed. Keep zurg-rd/ private. Setup preserves
 existing configs. Edit zurg-rd/config.yml and restart with docker compose restart.
 ${publicReference}
+`,
+	};
+}
+
+export function plexAddress(stack: Stack) {
+	return `http://${stack.lan}:${stack.plexPort}`;
+}
+
+function plexFiles(stack: Stack, helpers: Helpers) {
+	const address = webdavAddress(stack);
+	return {
+		'compose.yaml': `services:
+${publicService(address, true)}
+  plex:
+    image: plexinc/pms-docker:1.43.6.11212-fa660d0cd
+    restart: unless-stopped
+    stop_grace_period: 1m
+    depends_on:
+      zurg-rd:
+        condition: service_healthy
+    ports:
+      - "${stack.lan}:${stack.plexPort}:32400"
+    environment:
+      ADVERTISE_IP: "${plexAddress(stack)}/"
+      PLEX_CLAIM_FILE: /run/plex-claim/code
+    volumes:
+      - ./plex:/config
+      - ./claim:/run/plex-claim:ro
+      - ./media:/media:ro,rslave
+`,
+		'templates/zurg-rd.yml': publicTemplate(stack),
+		'setup.py': helpers.plexSetup,
+		'webdav.py': helpers.webdavSetup,
+		'README.txt': `zurg 1.x + Plex Media Server for Linux
+=====================================
+
+This creates a new Plex Media Server with a Real-Debrid library. Use a
+fresh private folder on ${stack.lan}, Python 3.8+ and Docker Engine with
+Compose v2 supporting up --wait. Use Linux with /dev/fuse and shared
+mount propagation. Docker Desktop does not support this mount setup.
+
+zurg uses its own rclone and needs /dev/fuse, SYS_ADMIN and the AppArmor
+exception in compose.yaml. Only zurg gets these permissions. Plex reads
+the library through a read-only mount. Keep the ports on your trusted LAN.
+
+In the extracted plex-zurg folder run
+
+docker compose pull
+python3 setup.py
+docker compose ps
+
+Enter your Real-Debrid API token from https://real-debrid.com/apitoken.
+Use Real-Debrid on one public IP. Setup waits for the mount, then asks
+for a fresh Plex claim code from https://www.plex.tv/claim. It removes
+the temporary claim file after startup. If claiming fails, get a new code
+and run python3 setup.py claim to recreate only the Plex container.
+
+Open ${plexAddress(stack)}/web and sign in to Plex. Add two libraries
+using the paths inside the Plex container.
+
+Movies      /media/zurg/movies
+TV Shows    /media/zurg/shows
+
+Under Settings → Library, keep “Empty trash automatically after every
+scan” off. Enable periodic library scans for new titles. If the mount
+is missing, stop Plex and restore zurg before scanning.
+
+WebDAV      http://${address}/dav/
+${stack.webdav.share ? 'Use the separate WebDAV login from setup. HTTP is unencrypted. Never forward this port.' : 'WebDAV is available only on the Docker host.'}
+
+Keep plex/ and zurg-rd/ private. These contain credentials and server
+state. Use docker compose down before moving or backing up the project.
+Do not back up media/ or write files there. Restart with docker compose up -d.
 `,
 	};
 }
@@ -335,6 +438,7 @@ ${publicService(address)}
 export function projectFiles(stack: Stack, helpers: Helpers): Record<string, string> {
 	const error = stackError(stack);
 	if (error) throw new Error(error);
+	if (stack.version === '1.x-plex') return plexFiles(stack, helpers);
 	if (stack.version === '1.x') return webdavFiles(stack, helpers.webdavSetup);
 	const addon = stack.version === '1.x-rex';
 	const helper = helpers.setup.replace('@PORT@', stack.port).replace('@LAN@', stack.lan);
@@ -433,6 +537,7 @@ in compose.yaml, then run docker compose pull and docker compose up -d.
 }
 
 export function projectName(stack: Stack) {
+	if (stack.version === '1.x-plex') return 'plex-zurg';
 	return stack.version === '1.x' ? 'zurg-webdav' : 'rex-zurg';
 }
 export function projectZip(files: Record<string, string>, name: string) {

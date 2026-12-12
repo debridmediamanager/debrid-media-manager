@@ -62,6 +62,55 @@ describe('rex + zurg project', () => {
 		expect(files['README.txt']).not.toMatch(/docker login|sponsor|Usenet|Wanted/);
 		expect(files['README.txt']).toContain('addon-zurg');
 	});
+	it('runs Plex Media Server against a read-only zurg mount without rex', async () => {
+		const { props } = await getStaticProps();
+		const config = {
+			...stack,
+			version: '1.x-plex' as const,
+			plexPort: '32900',
+			sources: { usenet: '9999' },
+			wanted: 'usenet' as const,
+		};
+		const files = projectFiles(config, props);
+		expect(projectName(config)).toBe('plex-zurg');
+		expect(stackError({ ...config, lan: '' })).toMatch(/LAN/);
+		expect(stackError({ ...config, plexPort: '65536' })).toMatch(/Plex port/);
+		expect(stackError({ ...config, plexPort: '9999' })).toMatch(/different ports/);
+		const compose = files['compose.yaml'];
+		for (const field of [
+			'plexinc/pms-docker:',
+			'192.168.10.2:32900:32400',
+			'127.0.0.1:9999:9999',
+			'/dev/fuse',
+			'./media:/zurg_mnt:rshared',
+			'./media:/media:ro,rslave',
+			'test -r /zurg_mnt/zurg/version.txt',
+			'condition: service_healthy',
+			'PLEX_CLAIM_FILE',
+		])
+			expect(compose).toContain(field);
+		expect(compose).not.toMatch(/rex|privileged|feed.env/);
+		expect(files['templates/zurg-rd.yml']).toContain('rclone_enabled: true');
+		expect(files['templates/zurg-rd.yml']).toContain('--read-only');
+		expect(files['README.txt']).toContain('/media/zurg/movies');
+		expect(files['setup.py']).toContain('import webdav');
+		expect(files['webdav.py']).toContain('Real-Debrid API token');
+		render(<RexZurgPage {...props} />);
+		fireEvent.click(screen.getByRole('radio', { name: /Plex Media Server/ }));
+		const button = screen.getByRole('button', { name: 'Download plex-zurg.zip' });
+		expect(button).toBeDisabled();
+		fireEvent.change(screen.getByLabelText('Docker host’s LAN IP'), {
+			target: { value: stack.lan },
+		});
+		expect(button).toBeEnabled();
+		expect(screen.getByText('http://192.168.10.2:32400/web')).toBeInTheDocument();
+		expect(screen.queryByLabelText('rex port')).toBeNull();
+		fireEvent.click(screen.getByLabelText('Allow devices on my trusted LAN'));
+		expect(screen.getByLabelText('File contents')).toHaveTextContent('192.168.10.2:9999:9999');
+		fireEvent.click(screen.getByRole('radio', { name: /WebDAV only/ }));
+		expect(screen.queryByLabelText('Plex port')).toBeNull();
+		expect(screen.getByLabelText('File contents')).not.toHaveTextContent('/dev/fuse');
+	});
 	it('keeps 1.x standalone and ignores hidden rex and provider values', async () => {
 		const { props } = await getStaticProps();
 		const first = {
@@ -209,7 +258,7 @@ describe('rex + zurg project', () => {
 			},
 		])
 			expect(() =>
-				projectFiles({ ...stack, ...patch }, { setup: '', webdavSetup: '' })
+				projectFiles({ ...stack, ...patch }, { setup: '', webdavSetup: '', plexSetup: '' })
 			).toThrow();
 		expect(stackError({ ...stack, lan: '172.31.5.1' })).toBe('');
 	});

@@ -29,6 +29,38 @@ class SetupTest(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "large library"):
             self.helper["check"]()
 
+    def test_plex_preserves_preferences_and_removes_claim_code_on_failure(self):
+        helper = runpy.run_path(str(HERE / "plex.py"))
+        self.addCleanup(os.umask, os.umask(0o077))
+        helper["prepare"]()
+        prefs = Path("plex/Library/Application Support/Plex Media Server/Preferences.xml")
+        self.assertIn('autoEmptyTrash="0"', prefs.read_text())
+        self.assertEqual(Path("media").stat().st_mode & 0o777, 0o755)
+        prefs.write_text("<Preferences/>")
+        helper["prepare"]()
+        self.assertEqual(prefs.read_text(), "<Preferences/>")
+        code = Path("claim/code")
+        with self.assertRaisesRegex(SystemExit, "fresh claim code"):
+            helper["start_plex"]("wrong")
+        self.assertFalse(code.exists())
+
+        def fail_start(cmd, check):
+            self.assertTrue(check)
+            self.assertIn("--wait", cmd)
+            self.assertEqual(cmd[-1], "plex")
+            self.assertNotIn("claim-example", cmd)
+            self.assertEqual(code.read_text(), "claim-example")
+            self.assertEqual(code.stat().st_mode & 0o777, 0o600)
+            raise RuntimeError("interrupted")
+
+        with patch("subprocess.run", side_effect=fail_start):
+            with self.assertRaisesRegex(RuntimeError, "interrupted"):
+                helper["start_plex"]("claim-example")
+        self.assertFalse(code.exists())
+        with patch("subprocess.run"):
+            helper["start_plex"]("claim-example")
+        self.assertFalse(code.exists())
+
     def test_public_rex_stack_sets_up_and_checks_the_addon(self):
         Path("templates/zurg-usenet.yml").unlink()
         Path("templates/zurg-rd.yml").write_text("token: @API_TOKEN@")

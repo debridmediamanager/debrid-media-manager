@@ -14,7 +14,7 @@ def require(prompt):
             return value
 
 
-if __name__ == "__main__":
+def configure():
     os.chdir(Path(__file__).resolve().parent)
     os.umask(0o077)
     directory = Path("zurg-rd")
@@ -36,4 +36,8 @@ if __name__ == "__main__":
     config = re.sub(r"@([A-Z_]+)@", lambda m: json.dumps(fields[m[1]], ensure_ascii=False), template)
     with target.open("x", encoding="utf-8") as out:
         out.write(config)
+
+
+if __name__ == "__main__":
+    configure()
     print("Ready. Run docker compose up -d")
