@@ -141,6 +141,14 @@ describe('/api-docs page', () => {
 		expect(html).toContain('.scalar-button.h-fit.w-full');
 		expect(html).toContain('min-height: 36px');
 	});
+	it('sizes auth badges, code language controls and status tabs for touch', () => {
+		expect(html).toContain('.security-requirement-badge');
+		expect(html).toContain('.scalar-button.h-full.w-fit');
+		expect(html).toContain('.tab-list button.tab');
+		expect(html).toContain('min-height: 32px');
+		expect(html).toContain('min-width: 32px');
+	});
+
 	it('is what /api-docs serves', async () => {
 		const config = await loadConfig();
 		if (!config.rewrites) throw new Error('Expected Next rewrite configuration');
