@@ -130,12 +130,6 @@ export const TraktBrowse: FunctionComponent = () => {
 				<h1 className="min-w-0 text-xl font-bold [overflow-wrap:anywhere] text-white">
 					Trakt - {title}
 				</h1>
-				<Link
-					href="/"
-					className="shrink-0 rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-1 text-sm whitespace-nowrap text-cyan-100 transition-colors hover:bg-cyan-800/50"
-				>
-					Go Home
-				</Link>
 			</div>
 
 			<div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">

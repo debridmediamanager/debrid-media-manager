@@ -319,8 +319,6 @@ describe('TV show page header', () => {
 				screen.getByRole('heading', { name: 'Example Show - Season 1' })
 			).toBeInTheDocument()
 		);
-
-		expect(screen.getByRole('link', { name: /Go Home/i })).toHaveAttribute('href', '/');
 		expect(screen.getByRole('link', { name: /IMDB Score:/i })).toHaveAttribute(
 			'href',
 			'https://www.imdb.com/title/tt1234567/'

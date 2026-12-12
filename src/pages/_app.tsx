@@ -1,6 +1,7 @@
 import CanaryLinks from '@/components/CanaryLinks';
 import FloatingLibraryIndicator from '@/components/FloatingLibraryIndicator';
 import { ModalProvider } from '@/components/modals/ModalContext';
+import PageNavigation from '@/components/PageNavigation';
 import { LibraryCacheProvider } from '@/contexts/LibraryCacheContext';
 import { useBrowserStateSync } from '@/hooks/useBrowserStateSync';
 import { runBackgroundCdnCheck } from '@/lib/observability/torboxCdnProbe';
@@ -109,6 +110,7 @@ export default function App({ Component, pageProps }: AppWithProvidersProps) {
 				<meta name="apple-mobile-web-app-capable" content="yes" />
 				<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 			</Head>
+			<PageNavigation />
 			<Component {...pageProps} />
 			{shouldWrapWithLibraryProvider && <FloatingLibraryIndicator />}
 			<CanaryLinks />

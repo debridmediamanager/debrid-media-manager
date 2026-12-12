@@ -112,15 +112,6 @@ describe('HashlistPage', () => {
 		vi.spyOn(window.sessionStorage.__proto__, 'removeItem').mockImplementation(() => {});
 	});
 
-	it('should render the page with title and Go Home link', async () => {
-		const HashlistPage = (await import('@/pages/hashlist')).default;
-		render(<HashlistPage />);
-
-		expect(screen.getByText('Go Home')).toBeInTheDocument();
-		const homeLink = screen.getByText('Go Home');
-		expect(homeLink).toHaveAttribute('href', '/');
-	});
-
 	it('should render search input', async () => {
 		const HashlistPage = (await import('@/pages/hashlist')).default;
 		render(<HashlistPage />);
@@ -296,7 +287,7 @@ describe('HashlistPage', () => {
 	// A real shared list from /hashlists (2026-09-29) is titled with one unbroken
 	// release-style token. At 320px the heading kept that token's width and pushed
 	// "Go Home" to 364px, scrolling the page sideways.
-	it('lets a long unbroken list title wrap beside Go Home', async () => {
+	it('lets a long unbroken list title wrap on narrow screens', async () => {
 		const lzString = (await import('lz-string')).default;
 		vi.mocked(lzString.decompressFromEncodedURIComponent).mockReturnValue(
 			JSON.stringify({ title: 'ENG.GER.WEBDL.REMUX.2160P', torrents: [] })
@@ -310,7 +301,6 @@ describe('HashlistPage', () => {
 			name: /ENG\.GER\.WEBDL\.REMUX\.2160P/,
 		});
 		expect(heading).toHaveClass('min-w-0', 'break-words');
-		expect(screen.getByText('Go Home')).toHaveClass('shrink-0');
 		vi.mocked(lzString.decompressFromEncodedURIComponent).mockReturnValue('[]');
 	});
 

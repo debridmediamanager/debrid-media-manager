@@ -94,15 +94,9 @@ function Search() {
 				<title>{`Debrid Media Manager - Search: ${query}`}</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
-			{/* Header with Go Home button */}
+
 			<div className="mb-4 flex w-full max-w-3xl items-center justify-between">
 				<h1 className="text-xl font-bold text-white">Search</h1>
-				<Link
-					href="/"
-					className="rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-1 text-sm text-cyan-100 transition-colors hover:bg-cyan-800/50"
-				>
-					Go Home
-				</Link>
 			</div>
 			{/* Main content */}
 			<div className="w-full">
@@ -113,6 +107,7 @@ function Search() {
 							<input
 								className="mr-3 w-full appearance-none border-none bg-transparent px-2 py-1 leading-tight text-white focus:outline-hidden"
 								type="text"
+								aria-label="Search movies and shows"
 								id="query"
 								placeholder="e.g. breaking bad show, tt1234567, etc."
 								value={typedQuery}

@@ -15,7 +15,6 @@ import {
 	BookmarkCheck,
 	Film,
 	History,
-	Home,
 	ListPlus,
 	Loader2,
 	RefreshCw,
@@ -335,13 +334,6 @@ export default function WantedPage() {
 								<RefreshCw className="h-4 w-4" />
 							</button>
 						)}
-						<Link
-							href="/"
-							className="haptic-sm rounded border-2 border-cyan-500 bg-cyan-900/30 p-2 text-cyan-100 transition-colors hover:bg-cyan-800/50"
-							title="Go Home"
-						>
-							<Home className="h-4 w-4" />
-						</Link>
 					</div>
 				</div>
 

@@ -176,12 +176,6 @@ export const Browse: FunctionComponent = () => {
 				<h1 className="text-xl font-bold">
 					{searchKey ? `Browse: ${searchKey}` : 'Browse'}
 				</h1>
-				<Link
-					href="/"
-					className="rounded bg-cyan-800 px-2 py-1 text-sm text-white hover:bg-cyan-700"
-				>
-					Go Home
-				</Link>
 			</div>
 			{!search ? (
 				<div className="flex w-full flex-col items-center">

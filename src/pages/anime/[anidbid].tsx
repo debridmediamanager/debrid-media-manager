@@ -619,9 +619,6 @@ const AnimePage: FunctionComponent = () => {
 		return (
 			<div className="mx-2 my-1 min-h-screen bg-gray-900 text-white">
 				<p className="mb-2">That is not an AniDB id.</p>
-				<Link href="/" className="text-cyan-300 underline">
-					Go Home
-				</Link>
 			</div>
 		);
 	}
@@ -659,12 +656,6 @@ const AnimePage: FunctionComponent = () => {
 						className="rounded border-2 border-gray-500 bg-gray-800/30 px-2 py-1 text-sm"
 					>
 						Look it up on {pageId.source === 'anidb' ? 'AniDB' : 'MyAnimeList'}
-					</Link>
-					<Link
-						href="/"
-						className="rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-1 text-sm text-cyan-100"
-					>
-						Go Home
 					</Link>
 				</div>
 			</div>

@@ -865,12 +865,6 @@ function CalendarPage() {
 							>
 								Jump to Today
 							</button>
-							<Link
-								href="/"
-								className="haptic-sm inline-flex items-center justify-center rounded-full border border-gray-700 bg-gray-800/70 px-2 py-1 text-xs font-semibold whitespace-nowrap text-gray-100 transition-colors hover:border-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 sm:border-2 sm:px-3 sm:py-1.5 sm:text-sm"
-							>
-								Go Home
-							</Link>
 						</div>
 					</div>
 					<div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">

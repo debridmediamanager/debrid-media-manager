@@ -126,15 +126,6 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 				</div>
 
 				<div className="col-start-2 row-start-1 flex min-w-0 flex-col gap-2">
-					<div className="flex justify-end pt-2 pr-2 sm:p-2">
-						<Link
-							href="/"
-							className="h-fit w-fit rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-0.5 text-xs text-cyan-100 transition-colors hover:bg-cyan-800/50 sm:py-1 sm:text-sm"
-						>
-							Go Home
-						</Link>
-					</div>
-
 					<div className="flex min-w-0 flex-wrap items-center gap-2">
 						<h2 className="min-w-0 text-[1.05rem] leading-snug font-bold [overflow-wrap:anywhere] [text-shadow:_0_2px_0_rgb(0_0_0_/_80%)] sm:text-xl sm:leading-7">
 							{displayTitle}

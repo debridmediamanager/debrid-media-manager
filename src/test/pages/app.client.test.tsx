@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -12,6 +12,7 @@ const mockRouter = {
 		off: vi.fn<(event: string, handler: RouteHandler) => void>(),
 	},
 	push: vi.fn(),
+	back: vi.fn(),
 	replace: vi.fn(),
 	reload: vi.fn(),
 };
@@ -80,6 +81,66 @@ describe('App', () => {
 		resetRouterState();
 		sessionStorage.clear();
 		vi.useRealTimers();
+	});
+
+	it.each([
+		'/movie/[imdbid]',
+		'/show/[imdbid]/[seasonNum]',
+		'/calendar',
+		'/hashlist',
+		'/hashlists',
+		'/trakt/mylists',
+		'/library',
+		'/stremio-torbox',
+	])('offers one search box and a home fallback on %s', (path) => {
+		mockRouter.pathname = path;
+		mockRouter.asPath = '/entry';
+		renderApp(() => null);
+		expect(screen.getByRole('link', { name: 'Go Home' })).toHaveAttribute('href', '/');
+		expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
+		const input = screen.getByRole('textbox', { name: 'Search movies and shows' });
+		fireEvent.keyDown(document, { key: '/' });
+		expect(input).toHaveFocus();
+		fireEvent.change(input, { target: { value: 'Salt & Pepper' } });
+		fireEvent.click(screen.getByRole('button', { name: 'Search' }));
+		expect(mockRouter.push).toHaveBeenCalledWith('/search?query=Salt%20%26%20Pepper');
+	});
+
+	it.each(['/', '/start', '/auth/simkl', '/trakt/callback', '/torbox/login', '/sponsor/login'])(
+		'keeps the shared header off %s',
+		(path) => {
+			mockRouter.pathname = path;
+			renderApp(() => null);
+			expect(screen.queryByRole('navigation', { name: 'DMM' })).toBeNull();
+		}
+	);
+
+	it('offers Back after an in-app push and never steals slash from another input', () => {
+		mockRouter.pathname = '/calendar';
+		const original = window.history.state;
+		window.history.replaceState({ key: 'calendar' }, '');
+		try {
+			renderApp(() => <input aria-label="Filter" />);
+			const filter = screen.getByLabelText('Filter');
+			filter.focus();
+			fireEvent.keyDown(filter, { key: '/' });
+			expect(filter).toHaveFocus();
+			const navigate = (key: string) => {
+				act(() => {
+					for (const fn of routeChangeHandlers.beforeHistoryChange ?? [])
+						fn('/movie/tt123');
+					window.history.replaceState({ key }, '');
+					for (const fn of routeChangeHandlers.routeChangeComplete) fn('/movie/tt123');
+				});
+			};
+			navigate('calendar');
+			expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
+			navigate('movie');
+			fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+			expect(mockRouter.back).toHaveBeenCalledOnce();
+		} finally {
+			window.history.replaceState(original, '');
+		}
 	});
 
 	it('wraps non-auth routes with the library provider and indicator', () => {

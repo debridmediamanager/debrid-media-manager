@@ -185,7 +185,8 @@ export function SearchBar({
 			<form onSubmit={handleSearch}>
 				<div className="flex items-center border-b-2 border-gray-500 py-2">
 					<input
-						className="mr-3 w-full appearance-none border-none bg-transparent px-2 py-1 text-lg leading-tight text-white focus:outline-hidden"
+						className="mr-2 w-full min-w-0 appearance-none border-none bg-transparent px-2 py-1 text-lg leading-tight text-white focus:outline-hidden"
+						aria-label="Search movies and shows"
 						type="text"
 						placeholder={placeholder}
 						value={typedQuery}

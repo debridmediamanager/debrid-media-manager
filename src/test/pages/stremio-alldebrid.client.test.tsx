@@ -97,7 +97,6 @@ describe('StremioAllDebridPage', () => {
 
 		expect(screen.getByText('DMM Cast for AllDebrid')).toBeInTheDocument();
 		expect(screen.getByText('Cast from any device to Stremio')).toBeInTheDocument();
-		expect(screen.getByText('Go Home')).toBeInTheDocument();
 	});
 
 	it('should render install buttons with token', async () => {

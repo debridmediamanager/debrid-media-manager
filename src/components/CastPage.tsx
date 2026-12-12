@@ -201,12 +201,6 @@ export function CastPage({
 						</span>
 					</Link>
 				)}
-				<Link
-					href="/"
-					className="haptic-sm rounded border-2 border-cyan-500 bg-cyan-900/30 px-4 py-2 text-sm font-medium text-cyan-100 transition-colors hover:bg-cyan-800/50"
-				>
-					Go Home
-				</Link>
 			</div>
 		</div>
 	);
