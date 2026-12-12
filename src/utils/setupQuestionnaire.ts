@@ -1811,10 +1811,12 @@ export function deviceSetups(device: WatchDevice, goal: WatchGoal): DeviceSetupR
 			{
 				title: 'Use an addon with rex',
 				client: 'A Plex app on each screen.',
-				host: 'Run rex and an addon on a computer that stays on while you watch.',
+				host: android
+					? 'Keep rex for Android running on an Android 8 or newer device while watching.'
+					: 'Run rex and an addon on a computer that stays on while you watch.',
 				requirements:
 					'rex is free for personal use. Claim it with a fresh Plex account. The addon supplies the library and may need its own account.',
-				next: HTTP,
+				next: android ? REX_ANDROID : HTTP,
 			},
 			{
 				title: 'Serve a debrid or Usenet library',
@@ -1829,9 +1831,13 @@ export function deviceSetups(device: WatchDevice, goal: WatchGoal): DeviceSetupR
 			routes.unshift({
 				title: 'Serve from Android',
 				client: 'A Plex app on this device or another screen.',
-				host: 'The Android device runs zurg+rex. Keep it online and allow background activity.',
+				host:
+					'The Android device runs zurg+rex. Keep it online and allow background activity.' +
+					(device === 'Fire TV'
+						? ' Fire TV needs Fire OS. Vega OS cannot install Android apps. Use a separate host instead.'
+						: ''),
 				requirements:
-					'Sideload the sponsor build and connect a debrid account or your own Usenet account. Usenet requires a 64-bit Android system. TorBox Pro hosted NZBs require a computer or NAS instead. Claim rex with a fresh Plex account.',
+					'On Android 8 or newer, sideload the free public APK. Link GitHub to your sponsorship, accept the invite and sign in to install the engine. Connect a debrid or Usenet account. Usenet requires a 64-bit Android system. TorBox Pro hosted NZBs require a computer or NAS instead. Claim rex with a fresh Plex account.',
 				next: ANDROID,
 			});
 		return routes;
@@ -1847,7 +1853,7 @@ export function deviceSetups(device: WatchDevice, goal: WatchGoal): DeviceSetupR
 				(device === 'iPhone or iPad'
 					? 'On iOS 16.4 or newer, sideload with AltStore or SideStore. A free Apple ID needs a refresh every seven days.'
 					: device === 'Fire TV'
-						? 'Use the Amazon Appstore or sideload the armeabi-v7a APK on compatible Fire OS devices.'
+						? 'Use the Amazon Appstore or sideload the armeabi-v7a APK on compatible Fire OS devices. Vega OS cannot install Android apps.'
 						: 'On Android 7 or newer, sideload the APK or join the Google Play test group and opt in.'),
 			next: { href: '/mobile', label: 'See DMM Mobile installation options' },
 		});

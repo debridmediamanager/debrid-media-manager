@@ -1228,10 +1228,14 @@ describe('Device-first setup before sign-in', () => {
 		expect(guide.getAllByText('Serves it').length).toBeGreaterThan(0);
 		expect(guide.getAllByRole('link').map((a) => a.getAttribute('href'))).toContain(link);
 		expect(guide.getAllByText(new RegExp(requirement)).length).toBeGreaterThan(0);
-		if (goal === 'Serve other screens' && device === 'Fire TV')
+		if (goal === 'Serve other screens' && device === 'Fire TV') {
+			expect(guide.getByText(/public APK.*GitHub.*invite.*engine/)).toBeInTheDocument();
+			expect(guide.getByText(/Vega OS/)).toBeInTheDocument();
+			expect(guide.getByRole('link', { name: 'rex for Android guide' })).toBeInTheDocument();
 			expect(
 				guide.getByText(/TorBox Pro hosted NZBs require a computer/)
 			).toBeInTheDocument();
+		}
 		fireEvent.click(guide.getByRole('button', { name: 'Change device' }));
 		expect(screen.getByRole('button', { name: device })).toBeInTheDocument();
 	});
