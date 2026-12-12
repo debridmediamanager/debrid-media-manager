@@ -35,6 +35,7 @@ import {
 	Zap,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { FetchNotice, TorBoxActions, useCacheClock } from './CacheAction';
 import ReportButton from './ReportButton';
 
 // A rule between two action groups. Only rendered when the groups on both
@@ -93,7 +94,7 @@ type MovieSearchResultsProps = {
 	) => Promise<void>;
 	addRd: (hash: string) => Promise<void>;
 	addAd: (hash: string) => Promise<void>;
-	addTb: (hash: string) => Promise<void>;
+	addTb: (hash: string, opts?: { onlyIfCached?: boolean }) => Promise<void>;
 	addPm: (hash: string) => Promise<void>;
 	addOc: (hash: string) => Promise<void>;
 	addDl?: (hash: string) => Promise<void>;
@@ -162,6 +163,7 @@ const MovieSearchResults = ({
 	isHashServiceChecking,
 	subtitleLanguages,
 }: MovieSearchResultsProps) => {
+	const now = useCacheClock();
 	const [loadingHashes, setLoadingHashes] = useState<Set<string>>(new Set());
 	// Read at render, like the page's other settings: the add reads it again at click time.
 	const tbCacheOnly = getLocalStorageBoolean('settings:tbCacheOnly', false);
@@ -209,20 +211,6 @@ const MovieSearchResults = ({
 		setLoadingHashes((prev) => new Set(prev).add(hash));
 		try {
 			await addAd(hash);
-		} finally {
-			setLoadingHashes((prev) => {
-				const newSet = new Set(prev);
-				newSet.delete(hash);
-				return newSet;
-			});
-		}
-	};
-
-	const handleAddTb = async (hash: string) => {
-		if (loadingHashes.has(hash)) return;
-		setLoadingHashes((prev) => new Set(prev).add(hash));
-		try {
-			await addTb(hash);
 		} finally {
 			setLoadingHashes((prev) => {
 				const newSet = new Set(prev);
@@ -608,7 +596,7 @@ const MovieSearchResults = ({
 
 				const rdColor = btnColor(r.rdAvailable, r.noVideos || !!r.archiveOnly?.rd);
 				const adColor = btnColor(r.adAvailable, r.noVideos || !!r.archiveOnly?.ad);
-				const tbColor = btnColor(r.tbAvailable, r.noVideos || !!r.archiveOnly?.tb);
+
 				const pmColor = btnColor(r.pmAvailable, r.noVideos);
 				const isLoading = loadingHashes.has(r.hash);
 				// A completed TB → RD transfer lives under its own hash, so its
@@ -764,6 +752,7 @@ const MovieSearchResults = ({
 															'RD',
 															r.archiveOnly?.rd
 														)}
+												<FetchNotice row={r} now={now} service="rd" />
 											</button>
 										)}
 										{rdKey &&
@@ -829,6 +818,9 @@ const MovieSearchResults = ({
 													<span className="inline-flex items-center">
 														<SearchIcon className="mr-1 h-3 w-3 text-yellow-500" />
 														Check RD
+														<span className="ml-1">
+															· Temporary add · may fetch
+														</span>
 													</span>
 												)}
 											</button>
@@ -876,6 +868,7 @@ const MovieSearchResults = ({
 															'AD',
 															r.archiveOnly?.ad
 														)}
+												<FetchNotice row={r} now={now} service="ad" />
 											</button>
 										)}
 										{adKey && handleCastAllDebrid && r.adAvailable && (
@@ -914,6 +907,9 @@ const MovieSearchResults = ({
 													<span className="inline-flex items-center">
 														<SearchIcon className="mr-1 h-3 w-3 text-orange-500" />
 														Check AD
+														<span className="ml-1">
+															· Temporary add · may fetch
+														</span>
 													</span>
 												)}
 											</button>
@@ -943,28 +939,14 @@ const MovieSearchResults = ({
 											</button>
 										)}
 										{torboxKey && notInLibrary('tb', r.hash) && (
-											<button
-												className={`border-2 border-${tbColor}-500 bg-${tbColor}-900/30 text-${tbColor}-100 hover:bg-${tbColor}-800/50 haptic-sm inline rounded px-1 text-xs transition-colors ${isLoading ? 'cursor-not-allowed opacity-50' : ''}`}
-												onClick={() => handleAddTb(r.hash)}
-												title={addButtonTitle('TB', r.tbAvailable, {
-													cacheOnly: tbCacheOnly,
-												})}
+											<TorBoxActions
+												cacheOnly={tbCacheOnly}
+												key={r.hash}
+												row={r}
+												now={now}
 												disabled={isLoading}
-											>
-												{isLoading ? (
-													<Loader2 className="inline-block h-3 w-3 animate-spin" />
-												) : (
-													btnIcon(r.tbAvailable)
-												)}
-												{isLoading
-													? 'Adding...'
-													: btnLabel(
-															r.tbAvailable,
-															'TB',
-															r.archiveOnly?.tb,
-															tbCacheOnly
-														)}
-											</button>
+												add={addTb}
+											/>
 										)}
 										{rdKey &&
 											torboxKey &&
@@ -1049,6 +1031,7 @@ const MovieSearchResults = ({
 												{isLoading
 													? 'Adding...'
 													: btnLabel(r.pmAvailable, 'PM')}
+												<FetchNotice row={r} now={now} service="pm" />
 											</button>
 										)}
 										{premiumizeKey && handleCastPremiumize && r.pmAvailable && (
@@ -1116,6 +1099,7 @@ const MovieSearchResults = ({
 												{isLoading
 													? 'Adding...'
 													: btnLabel(r.ocAvailable, 'OC')}
+												<FetchNotice row={r} now={now} service="oc" />
 											</button>
 										)}
 
@@ -1198,11 +1182,7 @@ const MovieSearchResults = ({
 												className={`haptic-sm inline rounded border-2 px-1 text-xs transition-colors ${addButtonClass(r.dlAvailable, r.noVideos)} ${isLoading ? 'cursor-not-allowed opacity-50' : ''}`}
 												onClick={() => handleAddDl(r.hash)}
 												disabled={isLoading}
-												title={
-													r.dlAvailable
-														? 'Debrid-Link already holds this — it will be ready at once'
-														: 'Not found in Debrid-Link’s cache — adding starts a real download'
-												}
+												title="Send the magnet to Debrid-Link. If missing, it can start a download."
 											>
 												{isLoading ? (
 													<Loader2 className="inline-block h-3 w-3 animate-spin" />
@@ -1216,6 +1196,7 @@ const MovieSearchResults = ({
 												) : (
 													'Add to DL'
 												)}
+												<FetchNotice row={r} now={now} service="dl" />
 											</button>
 										)}
 										{/* Gated on `dlAvailable` now that a sweep can set
@@ -1303,6 +1284,7 @@ const MovieSearchResults = ({
 													<Download className="mr-2 inline h-3 w-3" />
 												)}
 												{isLoading ? 'Adding...' : 'Add to PT'}
+												<FetchNotice row={r} now={now} service="pt" />
 											</button>
 										)}
 									</span>

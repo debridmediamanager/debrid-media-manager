@@ -321,7 +321,8 @@ export interface Nzb2rdTransferSummary {
  */
 export async function fetchNzb2rdTransfers(
 	ids: string[],
-	rdKey?: string | null
+	rdKey?: string | null,
+	onFailure?: () => void
 ): Promise<Nzb2rdTransferSummary[]> {
 	if (ids.length === 0) return [];
 	try {
@@ -334,10 +335,12 @@ export async function fetchNzb2rdTransfers(
 			},
 			body: JSON.stringify({ ids: ids.slice(0, 200) }),
 		});
-		if (!response.ok) return [];
+		if (!response.ok) throw new Error('Lookup failed');
 		const data = await response.json();
-		return Array.isArray(data?.transfers) ? data.transfers : [];
+		if (!Array.isArray(data?.transfers)) throw new Error('Invalid lookup');
+		return data.transfers;
 	} catch {
+		onFailure?.();
 		return []; // best-effort — a missed marker only shows a button that dedups server-side
 	}
 }

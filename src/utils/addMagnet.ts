@@ -56,6 +56,7 @@ import {
 	selectFiles,
 } from '@/services/realDebrid';
 import {
+	checkCachedStatus,
 	controlTorrent,
 	createTorrent,
 	createWebDownload,
@@ -889,19 +890,46 @@ export const handleAddAsMagnetInTb = async (
 	 * an uncached one starts no download on the account. A miss throws
 	 * TorBoxNotCachedError and is never retried without the flag.
 	 */
-	options: { cacheOnly?: boolean } = {}
+	{
+		cacheOnly: onlyIfCached = false,
+		accountCurrent = () => true,
+	}: { cacheOnly?: boolean; accountCurrent?: () => boolean } = {}
 ) => {
+	let failure = 'TorBox cache check failed. Nothing submitted.';
 	try {
+		if (onlyIfCached) {
+			if (!/^[a-f0-9]{40}$/i.test(hash)) throw new Error(failure);
+			const key = hash.toLowerCase();
+			const reply = await checkCachedStatus(
+				{ hash: key, format: 'object', list_files: false },
+				tbKey
+			);
+			if (!reply.success || !reply.data || Array.isArray(reply.data))
+				throw new Error(failure);
+			if (reply.data[key]?.hash?.toLowerCase() !== key) {
+				if (reply.data[key]) throw new Error(failure);
+				throw new TorBoxNotCachedError();
+			}
+			if (!accountCurrent()) {
+				failure = 'TorBox account changed. Nothing submitted.';
+				throw new Error(failure);
+			}
+			failure = 'TorBox cache-only add unconfirmed. Check your library before retrying.';
+		}
+
 		// TorBox requires a full magnet URI, not a bare info hash
 		const magnet = /^magnet:/i.test(hash) ? hash : `magnet:?xt=urn:btih:${hash}`;
 		const response = await createTorrent(tbKey, {
 			magnet,
-			...(options.cacheOnly ? { add_only_if_cached: true } : {}),
+			...(onlyIfCached && { add_only_if_cached: true, seed: '3' as const }),
 		});
+		if (onlyIfCached && (!response.success || !response.data?.torrent_id))
+			throw new Error(failure);
 		if (response.data?.torrent_id) {
 			const torrentInfo = await getTorrentList(tbKey, { id: response.data.torrent_id });
 			const info = torrentInfo.data as TorBoxTorrentInfo;
 			const userTorrent = convertToTbUserTorrent(info);
+			if (onlyIfCached && !accountCurrent()) return;
 			if (callback) await callback(userTorrent);
 			if (!silent) toast.success('Torrent added.', magnetToastOptions);
 		} else if (response.data?.queued_id) {
@@ -913,7 +941,7 @@ export const handleAddAsMagnetInTb = async (
 			toast.error('Torrent added without an ID.', magnetToastOptions);
 		}
 	} catch (error: any) {
-		if (isTbNotCached(error)) {
+		if (isTbNotCached(error) || error instanceof TorBoxNotCachedError) {
 			// TorBox's own detail tells the user to turn the flag off, which is
 			// the one thing this add must not do on its own.
 			if (!silent)
@@ -922,6 +950,12 @@ export const handleAddAsMagnetInTb = async (
 					magnetToastOptions
 				);
 			throw new TorBoxNotCachedError();
+		}
+		if (onlyIfCached) {
+			if (error?.response?.data?.error === 'DOWNLOAD_NOT_CACHED')
+				failure = 'TorBox no longer has this cached. No fetch started.';
+			if (!silent) toast.error(failure, magnetToastOptions);
+			throw new Error(failure);
 		}
 		console.error(
 			'Error adding torrent:',

@@ -50,7 +50,7 @@ import { convertToUserTorrent } from '@/utils/fetchTorrents';
 import { generateTokenAndHash } from '@/utils/token';
 import { TRANSFER_LABELS, TRANSFER_STEP_TOAST_MS, TRANSFER_TOAST_MS } from '@/utils/transferPhase';
 import { exceedsTransferSizeCap, tooLargeMessage } from '@/utils/transferSize';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 
 const torrentDB = new UserTorrentDB();
@@ -66,6 +66,7 @@ const SERVICE_LABELS = { tb: 'TorBox', pm: 'Premiumize', oc: 'Offcloud' } as con
  * add narrate itself.
  */
 export type AddTbOptions = {
+	onlyIfCached?: boolean;
 	/** The row being added, when it is not in `searchResults`. */
 	row?: SearchResult;
 	/** Suppress the per-add toasts; the caller is reporting progress itself. */
@@ -522,6 +523,13 @@ export function useTorrentManagement(
 		[adKey, setSearchResults, imdbId, fetchHashAndProgress, addToCache, searchResults]
 	);
 
+	const currentTbKey = useRef(torboxKey);
+	useEffect(() => {
+		currentTbKey.current = torboxKey;
+		return () => {
+			currentTbKey.current = null;
+		};
+	}, [torboxKey]);
 	const addTb = useCallback(
 		async (hash: string, opts?: AddTbOptions) => {
 			if (!torboxKey) return;
@@ -532,7 +540,8 @@ export function useTorrentManagement(
 			const wasMarkedAvailable = torrentResult?.tbAvailable || false;
 			// Opt-in (Settings): TorBox refuses the add unless it already holds the
 			// release, so nothing this button does can start a download.
-			const cacheOnly = getLocalStorageBoolean('settings:tbCacheOnly', false);
+			const cacheOnly =
+				!!opts?.onlyIfCached || getLocalStorageBoolean('settings:tbCacheOnly', false);
 
 			try {
 				await handleAddAsMagnetInTb(
@@ -546,7 +555,7 @@ export function useTorrentManagement(
 						setHashAndProgress((prev) => ({
 							...prev,
 							[`${userTorrent.id.substring(0, 3)}${userTorrent.hash}`]:
-								wasMarkedAvailable ||
+								(wasMarkedAvailable && !cacheOnly) ||
 								userTorrent.status === UserTorrentStatus.finished
 									? 100
 									: userTorrent.progress,
@@ -555,11 +564,11 @@ export function useTorrentManagement(
 						await fetchHashAndProgress();
 					},
 					!!opts?.silent,
-					{ cacheOnly }
+					{ cacheOnly, accountCurrent: () => currentTbKey.current === torboxKey }
 				);
 			} catch (error) {
 				// The handler has already said so; a miss is an answer, not a failure.
-				if (error instanceof TorBoxNotCachedError) return;
+				if (error instanceof TorBoxNotCachedError && !opts?.onlyIfCached) return;
 				throw error;
 			}
 		},
@@ -1042,7 +1051,10 @@ export function useTorrentManagement(
 				// becomes a download on the account (the first fetch TorBox's notice
 				// process counts) that this then has to remove.
 				if (service === 'tb')
-					await handleAddAsMagnetInTb(key, hash, capture, true, { cacheOnly: true });
+					await handleAddAsMagnetInTb(key, hash, capture, true, {
+						cacheOnly: true,
+						accountCurrent: () => currentTbKey.current === key,
+					});
 				else if (service === 'pm') await handleAddAsMagnetInPm(key, hash, capture, true);
 				else await handleAddAsMagnetInOc(key, hash, capture, true);
 			} catch (error) {

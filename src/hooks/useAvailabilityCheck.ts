@@ -1,5 +1,5 @@
 import { checkDebridLinkCache } from '@/services/debridLink';
-import { SearchResult } from '@/services/mediasearch';
+import { type CacheCheck, SearchResult } from '@/services/mediasearch';
 import {
 	checkOffcloudCache,
 	CACHE_CHECK_CHUNK_SIZE as OC_CACHE_CHECK_CHUNK_SIZE,
@@ -72,6 +72,27 @@ const formatServicesLabel = (services: DebridService[]) =>
 	services.length ? services.join(' / ') : 'services';
 
 const checkingKey = (hash: string, service: DebridService) => `${hash}:${service}`;
+
+const markChecks = (
+	setRows: React.Dispatch<React.SetStateAction<SearchResult[]>>,
+	services: DebridService[],
+	results: Partial<Record<DebridService, Map<string, CacheCheck['state']>>>
+) => {
+	const at = Date.now();
+	setRows((rows) =>
+		rows.map((row) => {
+			const cacheChecks = { ...row.cacheChecks };
+			let changed = false;
+			for (const service of services) {
+				const state = results[service]?.get(row.hash);
+				if (!state) continue;
+				changed = true;
+				cacheChecks[service.toLowerCase() as keyof typeof cacheChecks] = { at, state };
+			}
+			return changed ? { ...row, cacheChecks } : row;
+		})
+	);
+};
 
 const markAvailableServices = (
 	setSearchResults: React.Dispatch<React.SetStateAction<SearchResult[]>>,
@@ -312,6 +333,8 @@ export function useAvailabilityCheck(
 									{ hash: result.hash, format: 'object', list_files: true },
 									torboxKey
 								);
+								if (!resp.success || !resp.data || Array.isArray(resp.data))
+									throw new Error('Invalid TorBox response');
 								const cached = resp.data as TorBoxCachedResponse | null;
 								const entry = cached?.[result.hash];
 								const isCachedInTB =
@@ -439,7 +462,7 @@ export function useAvailabilityCheck(
 						);
 					}
 				} else if (rdKey && servicesNeedingCheck.includes('RD')) {
-					console.error('RD availability check failed:', rdCheckResult.reason);
+					console.error('RD availability check failed');
 				}
 
 				// Process AD check result
@@ -447,7 +470,7 @@ export function useAvailabilityCheck(
 				if (adCheckResult.status === 'fulfilled') {
 					isCachedInAD = adCheckResult.value.isCachedInAD;
 				} else if (adKey && servicesNeedingCheck.includes('AD')) {
-					console.error('AD availability check failed:', adCheckResult.reason);
+					console.error('AD availability check failed');
 				}
 
 				// Process TorBox check result
@@ -455,7 +478,7 @@ export function useAvailabilityCheck(
 				if (tbCheckResult.status === 'fulfilled') {
 					isCachedInTB = tbCheckResult.value.isCachedInTB;
 				} else if (torboxKey && servicesNeedingCheck.includes('TB')) {
-					console.error('TorBox availability check failed:', tbCheckResult.reason);
+					console.error('TorBox availability check failed');
 				}
 
 				// Process Premiumize check result
@@ -463,7 +486,7 @@ export function useAvailabilityCheck(
 				if (pmCheckResult.status === 'fulfilled') {
 					isCachedInPM = pmCheckResult.value.isCachedInPM;
 				} else if (premiumizeKey && servicesNeedingCheck.includes('PM')) {
-					console.error('Premiumize availability check failed:', pmCheckResult.reason);
+					console.error('Premiumize availability check failed');
 				}
 
 				// Process Offcloud check result
@@ -471,7 +494,7 @@ export function useAvailabilityCheck(
 				if (ocCheckResult.status === 'fulfilled') {
 					isCachedInOC = ocCheckResult.value.isCachedInOC;
 				} else if (offcloudKey && servicesNeedingCheck.includes('OC')) {
-					console.error('Offcloud availability check failed:', ocCheckResult.reason);
+					console.error('Offcloud availability check failed');
 				}
 
 				// Process Debrid-Link check result
@@ -479,9 +502,36 @@ export function useAvailabilityCheck(
 				if (dlCheckResult.status === 'fulfilled') {
 					isCachedInDL = dlCheckResult.value.isCachedInDL;
 				} else if (debridLinkKey && servicesNeedingCheck.includes('DL')) {
-					console.error('Debrid-Link availability check failed:', dlCheckResult.reason);
+					console.error('Debrid-Link availability check failed');
 				}
 
+				if (isMounted.current) {
+					const outcome = (
+						answer: PromiseSettledResult<unknown>,
+						hit: boolean,
+						canConfirmMiss = false
+					) =>
+						new Map<string, CacheCheck['state']>([
+							[
+								result.hash,
+								answer.status === 'rejected'
+									? 'failed'
+									: hit
+										? 'hit'
+										: canConfirmMiss
+											? 'miss'
+											: 'unknown',
+							],
+						]);
+					markChecks(setSearchResults, servicesNeedingCheck, {
+						RD: outcome(rdCheckResult, isCachedInRD),
+						AD: outcome(adCheckResult, isCachedInAD),
+						TB: outcome(tbCheckResult, isCachedInTB, true),
+						PM: outcome(pmCheckResult, isCachedInPM, true),
+						OC: outcome(ocCheckResult, isCachedInOC, true),
+						DL: outcome(dlCheckResult, isCachedInDL),
+					});
+				}
 				const positiveAvailability: Partial<Record<DebridService, Set<string>>> = {};
 				if (isCachedInRD) positiveAvailability.RD = new Set([result.hash]);
 				if (isCachedInAD) positiveAvailability.AD = new Set([result.hash]);
@@ -1136,6 +1186,33 @@ export function useAvailabilityCheck(
 					})(),
 				]);
 
+				if (isMounted.current) {
+					const states = <T extends { item: SearchResult; success: boolean }>(
+						rows: T[],
+						hit: (r: T) => unknown,
+						canConfirmMiss = false
+					) =>
+						new Map<string, CacheCheck['state']>(
+							rows.map((r) => [
+								r.item.hash,
+								!r.success
+									? 'failed'
+									: hit(r)
+										? 'hit'
+										: canConfirmMiss
+											? 'miss'
+											: 'unknown',
+							])
+						);
+					markChecks(setSearchResults, services, {
+						TB: states(tbCheckResults, (r) => r.result?.isCachedInTB, true),
+						AD: states(adCheckResults, (r) => r.result?.isCachedInAD),
+						RD: states(rdCheckResults, (r) => r.result?.isCachedInRD),
+						PM: states(pmCheckResults, (r) => r.result?.isCachedInPM, true),
+						OC: states(ocCheckResults, (r) => r.result?.isCachedInOC, true),
+						DL: states(dlCheckResults, (r) => r.result?.isCachedInDL),
+					});
+				}
 				// Filter out tracker stats for torrents that turned out to be cached
 				const cachedHashes = new Set([
 					...rdCheckResults
@@ -1384,7 +1461,7 @@ export function useAvailabilityCheck(
 				if (isMounted.current) {
 					toast.error(`${servicesLabel}: service check failed.`);
 				}
-				console.error('Service check error:', error);
+				console.error('Service check failed');
 			}
 		},
 		[

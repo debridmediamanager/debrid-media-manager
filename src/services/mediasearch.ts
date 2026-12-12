@@ -13,6 +13,8 @@ export interface FileData {
 	marker?: boolean;
 }
 
+export type CacheCheck = { state: 'hit' | 'miss' | 'failed' | 'unknown' | 'record'; at: number };
+type CacheChecks = Partial<Record<'tb' | 'rd' | 'ad' | 'dl' | 'pm' | 'oc', CacheCheck>>;
 export type SearchResult = {
 	title: string;
 	fileSize: number;
@@ -36,6 +38,7 @@ export type SearchResult = {
 	// The providers whose listing of this hash is only an archive (.zip/.rar)
 	// with no video in it; another provider may still list it unpacked.
 	archiveOnly?: ArchiveOnly;
+	cacheChecks?: CacheChecks;
 	noVideos: boolean;
 	// for cached results in RD
 	medianFileSize: number;
@@ -85,6 +88,7 @@ export interface EnrichedHashlistTorrent extends HashlistTorrent {
 	rdFiles?: FileData[];
 	tbFiles?: FileData[];
 	archiveOnly?: ArchiveOnly;
+	cacheChecks?: CacheChecks;
 }
 
 export type ArchiveOnly = Partial<Record<'rd' | 'ad' | 'tb' | 'dl', true>>;

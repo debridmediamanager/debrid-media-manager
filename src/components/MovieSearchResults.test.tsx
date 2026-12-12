@@ -356,7 +356,7 @@ describe('MovieSearchResults', () => {
 			const labels = labelsInOrder(container);
 			const rd = indexOfLabel(labels, 'Check RD');
 			const ad = indexOfLabel(labels, 'Instant AD');
-			const tb = indexOfLabel(labels, 'Instant TB');
+			const tb = indexOfLabel(labels, 'TorBox · Cache only');
 			const tbToRd = indexOfLabel(labels, 'TB \u2192 RD');
 			const watch = indexOfLabel(labels, 'Watch');
 			const copy = indexOfLabel(labels, 'Copy');
@@ -810,5 +810,53 @@ describe('MovieSearchResults', () => {
 			expect(screen.queryByRole('button', { name: /Instant RD/i })).toBeNull();
 			expect(screen.getByText('In RD')).toBeTruthy();
 		});
+	});
+});
+
+describe('TorBox submission choices', () => {
+	afterEach(cleanup);
+	it('hides the fetch action when cache-only is required in settings', async () => {
+		localStorage.setItem('settings:tbCacheOnly', 'true');
+		try {
+			const { props } = renderComponent({ torboxKey: 'fixture' });
+			expect(screen.queryByRole('button', { name: /TorBox.*may fetch/i })).toBeNull();
+			await userEvent.click(screen.getByRole('button', { name: /TorBox.*cache only/i }));
+			expect(props.addTb).toHaveBeenCalledExactlyOnceWith('hash1', { onlyIfCached: true });
+		} finally {
+			localStorage.removeItem('settings:tbCacheOnly');
+		}
+	});
+	it('shows an unknown cache and lets the user explicitly request a strict add once', async () => {
+		const { props, container } = renderComponent({ torboxKey: 'private-token' });
+		expect(props.addTb).not.toHaveBeenCalled();
+		expect(container.textContent).not.toContain('private-token');
+		expect(screen.getByRole('button', { name: /TorBox.*may fetch/i })).toHaveTextContent(
+			/unknown/i
+		);
+		const strict = screen.getByRole('button', { name: /TorBox.*cache only/i });
+		await userEvent.click(strict);
+		expect(props.addTb).toHaveBeenCalledExactlyOnceWith('hash1', { onlyIfCached: true });
+	});
+	it('ignores a second tap and blocks switching to a fetch while a check runs', async () => {
+		const add = vi.fn(() => new Promise<void>(() => {}));
+		renderComponent({ torboxKey: 'secret', addTb: add });
+		await userEvent.dblClick(screen.getByRole('button', { name: /TorBox.*cache only/i }));
+		expect(add).toHaveBeenCalledTimes(1);
+		expect(screen.getByRole('button', { name: /TorBox.*may fetch/i })).toBeDisabled();
+	});
+	it('does not present an expired cache claim as current', () => {
+		renderComponent({
+			torboxKey: 'secret',
+			filteredResults: [
+				{
+					...baseResult,
+					tbAvailable: true,
+					cacheChecks: { tb: { state: 'hit', at: Date.now() - 660000 } },
+				},
+			],
+		});
+		expect(screen.getByRole('button', { name: /TorBox.*cache only/i })).toHaveTextContent(
+			/stale.*11m/i
+		);
 	});
 });

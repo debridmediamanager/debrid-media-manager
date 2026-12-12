@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	checkCachedStatus,
 	controlTorrent,
+	createTorrent,
+	createUsenetDownload,
 	deleteTorrent,
 	exportTorrentData,
 	getTorrentInfo,
@@ -61,6 +63,20 @@ describe('torbox service helpers', () => {
 		axiosInstance.get.mockResolvedValue({ data: { success: true, data: [] } });
 	});
 
+	it('sets the strict torrent flag on the wire and disables retry for both submissions', async () => {
+		await createTorrent('token', {
+			magnet: 'a'.repeat(40),
+			add_only_if_cached: true,
+			seed: '3',
+		});
+		await createUsenetDownload('token', { file: new File(['nzb'], 'example.nzb') });
+		const [torrent, nzb] = mocks.postMock.mock.calls;
+		expect(torrent[1].get('add_only_if_cached')).toBe('true');
+		expect(torrent[1].get('seed')).toBe('3');
+		expect(nzb[1].has('add_only_if_cached')).toBe(false);
+		expect(torrent[2].__skipRetry).toBe(true);
+		expect(nzb[2].__skipRetry).toBe(true);
+	});
 	it('controls and deletes torrents through helper', async () => {
 		await controlTorrent('token', { operation: 'stop_seeding', torrent_id: 5 });
 		expect(axiosInstance.post).toHaveBeenCalledWith(

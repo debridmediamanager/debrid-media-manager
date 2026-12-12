@@ -555,7 +555,7 @@ describe('UsenetResults', () => {
 			ok: true,
 			json: async () => ({ id: 'job-1', status: 'pending' }),
 		});
-		await userEvent.click(screen.getAllByRole('button', { name: /^send$/i })[0]);
+		await userEvent.click(screen.getAllByRole('button', { name: /^send\s*DMM/i })[0]);
 
 		await waitFor(() =>
 			expect(toastLoading).toHaveBeenCalledWith(
@@ -601,7 +601,7 @@ describe('UsenetResults', () => {
 			ok: true,
 			json: async () => ({ id: 'job-1', status: 'pending' }),
 		});
-		await userEvent.click(screen.getAllByRole('button', { name: /^send$/i })[0]);
+		await userEvent.click(screen.getAllByRole('button', { name: /^send\s*DMM/i })[0]);
 
 		await waitFor(() => {
 			const send = fetchMock.mock.calls.find((call) => call[0] === '/api/nzb2rd/jobs');
@@ -623,7 +623,7 @@ describe('UsenetResults', () => {
 			status: 502,
 			json: async () => ({ error: 'nzb2rd service unreachable' }),
 		});
-		await userEvent.click(screen.getAllByRole('button', { name: /^send$/i })[0]);
+		await userEvent.click(screen.getAllByRole('button', { name: /^send\s*DMM/i })[0]);
 
 		await waitFor(() =>
 			expect(toastError).toHaveBeenCalledWith(
@@ -631,7 +631,7 @@ describe('UsenetResults', () => {
 				expect.anything()
 			)
 		);
-		expect(screen.getAllByRole('button', { name: /^send$/i })[0]).toBeEnabled();
+		expect(screen.getAllByRole('button', { name: /^send\s*DMM/i })[0]).toBeEnabled();
 	});
 
 	// Without Real-Debrid every Send only ever answered with an error toast, so
@@ -643,7 +643,7 @@ describe('UsenetResults', () => {
 
 		expect(screen.getByRole('button', { name: /download nzb/i })).toBeInTheDocument();
 		expect(screen.queryByText(/send to/i)).not.toBeInTheDocument();
-		expect(screen.queryByRole('button', { name: /^send$/i })).not.toBeInTheDocument();
+		expect(screen.queryByRole('button', { name: /^send\s*DMM/i })).not.toBeInTheDocument();
 		expect(screen.getByRole('link', { name: /log in with real-debrid/i })).toHaveAttribute(
 			'href',
 			'/realdebrid/login'
@@ -693,7 +693,7 @@ describe('UsenetResults', () => {
 		expect(screen.getByRole('button', { name: /in progress/i })).toBeDisabled();
 		// Enabled, but not a Send: clicking it claims the stored hash rather than
 		// spending indexer quota and block-account bytes on the same release twice.
-		expect(screen.queryByRole('button', { name: /^send$/i })).not.toBeInTheDocument();
+		expect(screen.queryByRole('button', { name: /^send\s*DMM/i })).not.toBeInTheDocument();
 	});
 
 	// The distinction the row exists to make: one of these is finished and one is
@@ -746,7 +746,7 @@ describe('UsenetResults', () => {
 			ok: true,
 			json: async () => ({ id: 'job-1', status: 'pending' }),
 		});
-		await userEvent.click(screen.getAllByRole('button', { name: /^send$/i })[0]);
+		await userEvent.click(screen.getAllByRole('button', { name: /^send\s*DMM/i })[0]);
 		await waitFor(() => {
 			const tracked = JSON.parse(localStorage.getItem('nzb2rd:jobs') ?? '[]');
 			expect(tracked).toHaveLength(1);
@@ -768,7 +768,7 @@ describe('UsenetResults', () => {
 			ok: true,
 			json: async () => ({ duplicate: 'completed', infoHash: 'h', jobId: 'j', added: true }),
 		});
-		await userEvent.click(screen.getAllByRole('button', { name: /^send$/i })[0]);
+		await userEvent.click(screen.getAllByRole('button', { name: /^send\s*DMM/i })[0]);
 
 		expect(await screen.findByRole('button', { name: /added/i })).toBeDisabled();
 		await waitFor(() =>
@@ -797,7 +797,7 @@ describe('UsenetResults', () => {
 				queued: true,
 			}),
 		});
-		await userEvent.click(screen.getAllByRole('button', { name: /^send$/i })[0]);
+		await userEvent.click(screen.getAllByRole('button', { name: /^send\s*DMM/i })[0]);
 
 		await waitFor(() => {
 			const tracked = JSON.parse(localStorage.getItem('nzb2rd:jobs') ?? '[]');
@@ -951,6 +951,19 @@ describe('UsenetResults — TorBox', () => {
 
 	beforeEach(() => fetchTorBoxPlanMock.mockResolvedValue(2));
 
+	it('explains both destinations before any grab or write', async () => {
+		await openPanel('rd-key', 'tb-key');
+		await waitFor(() => expect(tbButtons()).toHaveLength(RESULTS.length));
+		expect(tbButtons()[0]).toHaveTextContent(/NZB.*may fetch/i);
+		expect(screen.getAllByText(/DMM → Real-Debrid.*may fetch/i).length).toBeGreaterThan(0);
+		expect(screen.getAllByText(/NZB to device/i).length).toBeGreaterThan(0);
+		expect(sendNzbToTorBoxMock).not.toHaveBeenCalled();
+		expect(downloadCleanNzbMock).not.toHaveBeenCalled();
+		expect(
+			vi.mocked(fetch).mock.calls.filter(([url]) => /jobs|download/.test(String(url)))
+		).toHaveLength(0);
+	});
+
 	it('lets a TorBox-only member send a release, with the row title and their key', async () => {
 		sendNzbToTorBoxMock.mockResolvedValue({ kind: 'started', usenetId: 1 });
 		await openPanel(null, 'tb-key');
@@ -1013,7 +1026,9 @@ describe('UsenetResults — TorBox', () => {
 		await openPanel('rd-key', 'tb-key');
 		await waitFor(() => expect(screen.getByText(/or TorBox/)).toBeInTheDocument());
 		expect(tbButtons()).toHaveLength(RESULTS.length);
-		expect(screen.getAllByRole('button', { name: /^send$/i })).toHaveLength(RESULTS.length);
+		expect(screen.getAllByRole('button', { name: /^send\s*DMM/i })).toHaveLength(
+			RESULTS.length
+		);
 	});
 
 	it('offers no TorBox button without a TorBox login', async () => {

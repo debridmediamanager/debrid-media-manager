@@ -519,7 +519,7 @@ export const createTorrent = async (
 	const response = await torBoxAxios.post<TorBoxResponse<TorBoxCreateTorrentResponse>>(
 		`${getTorBoxBaseUrl()}/${API_VERSION}/api/torrents/createtorrent`,
 		formData,
-		getAxiosConfig(accessToken)
+		{ ...getAxiosConfig(accessToken), ...(params.add_only_if_cached && { __skipRetry: true }) }
 	);
 	return response.data;
 };
@@ -825,7 +825,7 @@ export const createUsenetDownload = async (
 	const response = await torBoxAxios.post<TorBoxResponse<TorBoxCreateUsenetDownloadResponse>>(
 		`${getTorBoxBaseUrl()}/${API_VERSION}/api/usenet/createusenetdownload`,
 		formData,
-		getAxiosConfig(accessToken)
+		{ ...getAxiosConfig(accessToken), ...{ __skipRetry: true } }
 	);
 	return response.data;
 };

@@ -38,6 +38,7 @@ import {
 	Zap,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { FetchNotice, TorBoxActions, useCacheClock } from './CacheAction';
 import ReportButton from './ReportButton';
 
 // A rule between two action groups. Only rendered when the groups on both
@@ -103,7 +104,7 @@ type TvSearchResultsProps = {
 	) => Promise<void>;
 	addRd: (hash: string) => Promise<void>;
 	addAd: (hash: string) => Promise<void>;
-	addTb: (hash: string) => Promise<void>;
+	addTb: (hash: string, opts?: { onlyIfCached?: boolean }) => Promise<void>;
 	addPm: (hash: string) => Promise<void>;
 	addOc: (hash: string) => Promise<void>;
 	addDl?: (hash: string) => Promise<void>;
@@ -175,6 +176,7 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 	isHashServiceChecking,
 }) => {
 	const episodesOf = typeof seasonEpisodes === 'number' ? () => seasonEpisodes : seasonEpisodes;
+	const now = useCacheClock();
 	const [loadingHashes, setLoadingHashes] = useState<Set<string>>(new Set());
 	// Read at render, like the page's other settings: the add reads it again at click time.
 	const tbCacheOnly = getLocalStorageBoolean('settings:tbCacheOnly', false);
@@ -497,7 +499,7 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 
 						const rdColor = btnColor(r.rdAvailable, r.noVideos || !!r.archiveOnly?.rd);
 						const adColor = btnColor(r.adAvailable, r.noVideos || !!r.archiveOnly?.ad);
-						const tbColor = btnColor(r.tbAvailable, r.noVideos || !!r.archiveOnly?.tb);
+
 						// The files the cast endpoints can key: anything the parser reads an
 						// episode from, with season 1 when the name gives none (`6 серия`,
 						// `Episode 5`, `Show - 05`). Two regexes for `S01E05` and `1x05` hid
@@ -660,6 +662,11 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 																	'RD',
 																	r.archiveOnly?.rd
 																)}
+														<FetchNotice
+															row={r}
+															now={now}
+															service="rd"
+														/>
 													</button>
 												)}
 												{rdKey &&
@@ -790,6 +797,11 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 																	'AD',
 																	r.archiveOnly?.ad
 																)}
+														<FetchNotice
+															row={r}
+															now={now}
+															service="ad"
+														/>
 													</button>
 												)}
 												{adKey &&
@@ -867,30 +879,14 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 													</button>
 												)}
 												{torboxKey && notInLibrary('tb', r.hash) && (
-													<button
-														className={`border-2 border-${tbColor}-500 bg-${tbColor}-900/30 text-${tbColor}-100 hover:bg-${tbColor}-800/50 haptic-sm inline rounded px-1 text-xs transition-colors ${isLoading ? 'cursor-not-allowed opacity-50' : ''}`}
-														onClick={() => addTb(r.hash)}
-														title={addButtonTitle('TB', r.tbAvailable, {
-															cacheOnly: tbCacheOnly,
-														})}
+													<TorBoxActions
+														cacheOnly={tbCacheOnly}
+														key={r.hash}
+														row={r}
+														now={now}
 														disabled={isLoading}
-													>
-														{isLoading ? (
-															<span className="inline-block animate-spin">
-																⌛
-															</span>
-														) : (
-															btnIcon(r.tbAvailable)
-														)}
-														{isLoading
-															? 'Adding...'
-															: btnLabel(
-																	r.tbAvailable,
-																	'TB',
-																	r.archiveOnly?.tb,
-																	tbCacheOnly
-																)}
-													</button>
+														add={addTb}
+													/>
 												)}
 												{rdKey &&
 													torboxKey &&
@@ -913,6 +909,9 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 																<>
 																	<Send className="mr-1 inline-block h-3 w-3 text-indigo-400" />
 																	TB → RD
+																	<span className="block">
+																		Via DMM · may fetch
+																	</span>
 																</>
 															)}
 														</button>
@@ -987,6 +986,11 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 														{isLoading
 															? 'Adding...'
 															: btnLabel(r.pmAvailable, 'PM')}
+														<FetchNotice
+															row={r}
+															now={now}
+															service="pm"
+														/>
 													</button>
 												)}
 												{/* No `castableAdFiles` gate: Premiumize's cache probe
@@ -1066,6 +1070,11 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 														{isLoading
 															? 'Adding...'
 															: btnLabel(r.ocAvailable, 'OC')}
+														<FetchNotice
+															row={r}
+															now={now}
+															service="oc"
+														/>
 													</button>
 												)}
 
@@ -1162,11 +1171,7 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 														className={`haptic-sm inline rounded border-2 px-1 text-xs transition-colors ${addButtonClass(r.dlAvailable, r.noVideos)} ${isLoading ? 'cursor-not-allowed opacity-50' : ''}`}
 														onClick={() => addDl?.(r.hash)}
 														disabled={isLoading}
-														title={
-															r.dlAvailable
-																? 'Debrid-Link already holds this — it will be ready at once'
-																: 'Not found in Debrid-Link’s cache — adding starts a real download'
-														}
+														title="Send the magnet to Debrid-Link. If missing, it can start a download."
 													>
 														{isLoading ? (
 															<span className="inline-block animate-spin">
@@ -1182,6 +1187,11 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 														) : (
 															'Add to DL'
 														)}
+														<FetchNotice
+															row={r}
+															now={now}
+															service="dl"
+														/>
 													</button>
 												)}
 												{/* No file-list gate: the episodes are resolved
@@ -1266,6 +1276,11 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 													>
 														<Download className="mr-2 inline h-3 w-3" />
 														Add to PT
+														<FetchNotice
+															row={r}
+															now={now}
+															service="pt"
+														/>
 													</button>
 												)}
 											</span>

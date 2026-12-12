@@ -1,3 +1,4 @@
+import cache from '@/test/fixtures/torbox/cache-only-2026-12-12.json';
 import { AxiosError, AxiosHeaders } from 'axios';
 import toast from 'react-hot-toast';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -6,6 +7,7 @@ import notCached404 from '../test/fixtures/torbox/createtorrent-not-cached-404-2
 import { handleAddAsMagnetInTb, TorBoxNotCachedError } from './addMagnet';
 
 const mocks = vi.hoisted(() => ({
+	checkCachedStatus: vi.fn(),
 	createTorrent: vi.fn(),
 	getTorrentList: vi.fn(),
 }));
@@ -14,6 +16,7 @@ vi.mock('@/services/torbox', async (importOriginal) => {
 	const actual = (await importOriginal()) as any;
 	return {
 		...actual,
+		checkCachedStatus: mocks.checkCachedStatus,
 		createTorrent: mocks.createTorrent,
 		getTorrentList: mocks.getTorrentList,
 	};
@@ -50,17 +53,20 @@ const refusal = (recorded: { status: number; body: unknown } = notCached) =>
 		}
 	);
 
-const HASH = 'a'.repeat(40);
+const HASH = cache.listing.hash;
 
 describe('a cache-only TorBox add', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+		mocks.checkCachedStatus.mockResolvedValue(cache.hit);
 	});
 
 	it('sends add_only_if_cached only when asked', async () => {
 		mocks.createTorrent.mockResolvedValue({ success: true, data: { queued_id: 1 } });
 
-		await handleAddAsMagnetInTb('tb-key', HASH, undefined, true, { cacheOnly: true });
+		await expect(
+			handleAddAsMagnetInTb('tb-key', HASH, undefined, true, { cacheOnly: true })
+		).rejects.toThrow(/unconfirmed/);
 		await handleAddAsMagnetInTb('tb-key', HASH, undefined, true);
 
 		expect(mocks.createTorrent.mock.calls[0][1]).toMatchObject({ add_only_if_cached: true });

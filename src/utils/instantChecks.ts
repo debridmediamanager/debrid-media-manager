@@ -1,4 +1,9 @@
-import { EnrichedHashlistTorrent, FileData, SearchResult } from '@/services/mediasearch';
+import {
+	type CacheCheck,
+	EnrichedHashlistTorrent,
+	FileData,
+	SearchResult,
+} from '@/services/mediasearch';
 import { checkOffcloudCache } from '@/services/offcloud';
 import { checkPremiumizeCache } from '@/services/premiumize';
 import { checkCachedStatus } from '@/services/torbox';
@@ -106,6 +111,7 @@ const applyProviderFiles = <T extends SearchResult | EnrichedHashlistTorrent>(
 	files: FileData[],
 	shouldUpdateTitleAndSize = false
 ): boolean => {
+	// A DMM record has no provider check timestamp. Keep its age unknown.
 	if (service === 'rd') torrent.rdFiles = files;
 	if (service === 'tb') torrent.tbFiles = files;
 
@@ -298,6 +304,47 @@ const processAdInstantCheckDb = async <T extends SearchResult | EnrichedHashlist
 	return instantCount;
 };
 
+// Cache evidence is independent of playability (an archive can be cached).
+// Preserve failed batches instead of interpreting their missing entries as misses.
+function markChecks<T extends SearchResult | EnrichedHashlistTorrent>(
+	setRows: Dispatch<SetStateAction<T[]>>,
+	service: 'tb' | 'pm' | 'oc',
+	checks: Map<string, CacheCheck>
+) {
+	setRows((rows) =>
+		rows.map((row) => {
+			const check = checks.get(row.hash.toLowerCase());
+			return check ? { ...row, cacheChecks: { ...row.cacheChecks, [service]: check } } : row;
+		})
+	);
+}
+
+async function directChecks<
+	T extends SearchResult | EnrichedHashlistTorrent,
+	R extends { hash: string; cached: boolean },
+>(
+	service: 'pm' | 'oc',
+	hashes: string[],
+	request: Promise<R[]>,
+	setRows: Dispatch<SetStateAction<T[]>>,
+	track: boolean
+) {
+	const checks = new Map<string, CacheCheck>();
+	try {
+		const results = await request;
+		const at = Date.now();
+		for (const result of results)
+			checks.set(result.hash.toLowerCase(), { at, state: result.cached ? 'hit' : 'miss' });
+		return results;
+	} catch (error) {
+		const at = Date.now();
+		for (const hash of hashes) checks.set(hash.toLowerCase(), { at, state: 'failed' });
+		throw error;
+	} finally {
+		if (track) markChecks(setRows, service, checks);
+	}
+}
+
 // Generic TB instant check function
 const processTbInstantCheck = async <T extends SearchResult | EnrichedHashlistTorrent>(
 	tbKey: string,
@@ -307,32 +354,53 @@ const processTbInstantCheck = async <T extends SearchResult | EnrichedHashlistTo
 ): Promise<number> => {
 	let instantCount = 0;
 	const allCachedData: Record<string, any> = {};
+	const checks = new Map<string, CacheCheck>();
 	const funcs = [];
 
 	for (const hashGroup of groupBy(100, hashes)) {
 		funcs.push(async () => {
-			const resp = await checkCachedStatus(
-				{
-					hash: hashGroup,
-					format: 'object',
-					list_files: true,
-				},
-				tbKey
-			);
+			let answered = false;
+			try {
+				const resp = await checkCachedStatus(
+					{
+						hash: hashGroup,
+						format: 'object',
+						list_files: true,
+					},
+					tbKey
+				);
 
-			if (resp.success && resp.data) {
-				Object.assign(allCachedData, resp.data as any);
+				if (resp.success && resp.data && !Array.isArray(resp.data)) {
+					answered = true;
+					Object.assign(allCachedData, resp.data as any);
+				}
+			} finally {
+				const at = Date.now();
+				for (const raw of hashGroup) {
+					const hash = raw.toLowerCase();
+					checks.set(hash, {
+						at,
+						state: !answered
+							? 'failed'
+							: allCachedData[hash]
+								? 'hit'
+								: /^[a-f0-9]{40}$/.test(hash)
+									? 'miss'
+									: 'unknown',
+					});
+				}
 			}
 		});
 	}
 	await runConcurrentFunctions(funcs, 2, 200);
+	if (sortFn) markChecks(setTorrentList, 'tb', checks);
 
 	if (Object.keys(allCachedData).length === 0) return 0;
 
 	setTorrentList((prevSearchResults) => {
 		const newSearchResults = [...prevSearchResults];
 		for (const torrent of newSearchResults) {
-			const availableTorrent = allCachedData[torrent.hash];
+			const availableTorrent = allCachedData[torrent.hash.toLowerCase()];
 			if (!availableTorrent) continue;
 
 			if (availableTorrent.files && Array.isArray(availableTorrent.files)) {
@@ -376,7 +444,13 @@ const processPmInstantCheck = async <T extends SearchResult | EnrichedHashlistTo
 	setTorrentList: Dispatch<SetStateAction<T[]>>,
 	sortFn?: (results: T[]) => T[]
 ): Promise<number> => {
-	const results = await checkPremiumizeCache(pmKey, hashes);
+	const results = await directChecks(
+		'pm',
+		hashes,
+		checkPremiumizeCache(pmKey, hashes),
+		setTorrentList,
+		!!sortFn
+	);
 	const cached = new Map(
 		results.filter((r) => r.cached).map((r) => [r.hash.toLowerCase(), r] as const)
 	);
@@ -435,7 +509,13 @@ const processOcInstantCheck = async <T extends SearchResult | EnrichedHashlistTo
 	setTorrentList: Dispatch<SetStateAction<T[]>>,
 	sortFn?: (results: T[]) => T[]
 ): Promise<number> => {
-	const results = await checkOffcloudCache(ocKey, hashes);
+	const results = await directChecks(
+		'oc',
+		hashes,
+		checkOffcloudCache(ocKey, hashes),
+		setTorrentList,
+		!!sortFn
+	);
 	const cached = new Set(results.filter((r) => r.cached).map((r) => r.hash.toLowerCase()));
 	if (cached.size === 0) return 0;
 

@@ -700,7 +700,7 @@ describe('useTorrentManagement', () => {
 			'hash-tb',
 			expect.any(Function),
 			false,
-			{ cacheOnly: false }
+			{ cacheOnly: false, accountCurrent: expect.any(Function) }
 		);
 		expect(mockAddTorrentToCache).toHaveBeenCalled();
 		expect(result.current.hashAndProgress['tb:hash-tb']).toBe(40);
@@ -722,7 +722,7 @@ describe('useTorrentManagement', () => {
 				'hash-tb',
 				expect.any(Function),
 				false,
-				{ cacheOnly: true }
+				{ cacheOnly: true, accountCurrent: expect.any(Function) }
 			);
 		});
 
@@ -741,6 +741,17 @@ describe('useTorrentManagement', () => {
 		});
 	});
 
+	it('forwards cache-only intent from a single result', async () => {
+		const { result } = renderManagementHook();
+		await act(async () => result.current.addTb('hash-tb', { onlyIfCached: true }));
+		expect(mockHandleAddAsMagnetInTb).toHaveBeenCalledWith(
+			'tb-key',
+			'hash-tb',
+			expect.any(Function),
+			false,
+			{ cacheOnly: true, accountCurrent: expect.any(Function) }
+		);
+	});
 	it('addTb takes its row and stays quiet for a bulk caller', async () => {
 		currentResults = [];
 		const { result } = renderManagementHook();
@@ -757,7 +768,7 @@ describe('useTorrentManagement', () => {
 			'hash-tb',
 			expect.any(Function),
 			true,
-			{ cacheOnly: false }
+			{ cacheOnly: false, accountCurrent: expect.any(Function) }
 		);
 		// The row said cached, so the entry lands at 100 rather than at whatever
 		// progress TorBox reports for a torrent it has only just accepted.
@@ -1196,7 +1207,9 @@ describe('useTorrentManagement', () => {
 				expect.any(Function),
 				true,
 				// TorBox can refuse an uncached add outright; the others cannot.
-				...(service === 'tb' ? [{ cacheOnly: true }] : [])
+				...(service === 'tb'
+					? [{ cacheOnly: true, accountCurrent: expect.any(Function) }]
+					: [])
 			);
 			expect(mockDb.add).toHaveBeenCalledWith(
 				expect.objectContaining({ id: `${service}:42` })
@@ -1247,7 +1260,7 @@ describe('useTorrentManagement', () => {
 				'hash-9',
 				expect.any(Function),
 				true,
-				{ cacheOnly: true }
+				{ cacheOnly: true, accountCurrent: expect.any(Function) }
 			);
 			expect(mockHandleDeleteTbTorrent).not.toHaveBeenCalled();
 			expect(mockDb.add).not.toHaveBeenCalled();

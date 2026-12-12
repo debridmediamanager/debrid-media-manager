@@ -1,4 +1,5 @@
 import { ReleaseSection } from '@/components/ReleaseSection';
+import type { CacheCheck } from '@/services/mediasearch';
 import { UsenetResult } from '@/services/nzb2rd';
 import { transferContextFromPath } from '@/utils/debridUploader';
 import {
@@ -25,8 +26,9 @@ import {
 import type { TvEpisodeMatch } from '@/utils/tvEpisodes';
 import { Check, Download, FileDown, Loader2, RotateCw, Send } from 'lucide-react';
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
+import { evidenceLabel, useCacheClock } from './CacheAction';
 
 type UsenetResultsProps = {
 	imdbId: string;
@@ -250,17 +252,20 @@ const UsenetResults = ({
 	const [downloadingIds, setDownloadingIds] = useState<Set<string>>(new Set());
 	// TorBox sells hosted Usenet only on Pro, so the button waits for /user/me
 	// to say plan 2; any other plan, or no answer, keeps it hidden.
-	const [tbPlan, setTbPlan] = useState<number | null>(null);
+	const now = useCacheClock();
+	const [lookup, setLookup] = useState<CacheCheck>();
+	const generation = useRef(0);
+	const [tbPlan, setTbPlan] = useState<{ key: string; plan: number | null } | null>(null);
 	useEffect(() => {
 		setTbPlan(null);
 		if (!torboxLogin) return;
 		let live = true;
-		fetchTorBoxPlan(torboxLogin).then((plan) => live && setTbPlan(plan));
+		fetchTorBoxPlan(torboxLogin).then((plan) => live && setTbPlan({ key: torboxLogin, plan }));
 		return () => {
 			live = false;
 		};
 	}, [torboxLogin]);
-	const torboxKey = tbPlan === PRO_PLAN ? torboxLogin : null;
+	const torboxKey = tbPlan?.key === torboxLogin && tbPlan?.plan === PRO_PLAN ? torboxLogin : null;
 	const [tbSending, setTbSending] = useState<Set<string>>(new Set());
 	const [tbSent, setTbSent] = useState<Set<string>>(new Set());
 	// Releases someone has already fetched or is fetching, so the row shows where
@@ -268,6 +273,9 @@ const UsenetResults = ({
 	const [transferred, setTransferred] = useState<Map<string, Nzb2rdTransferSummary>>(new Map());
 
 	const fetchResults = useCallback(async () => {
+		const search = ++generation.current;
+		setLookup(undefined);
+		setTransferred(new Map());
 		setIsLoading(true);
 		setError(null);
 		try {
@@ -278,28 +286,55 @@ const UsenetResults = ({
 			const data = await response.json().catch(() => null);
 			if (!response.ok) throw new Error(data?.error || `Search failed (${response.status})`);
 			const found: UsenetResult[] = Array.isArray(data?.results) ? data.results : [];
+			if (search !== generation.current) return;
 			setResults(found);
 			onResults?.(found);
-
-			// Best-effort, and deliberately not awaited into the error path: a
-			// failed lookup should never hide the results themselves.
-			fetchNzb2rdTransfers(
-				found.map((r) => r.id),
-				rdKey
-			).then((existing) => setTransferred(new Map(existing.map((t) => [t.releaseId, t]))));
 		} catch (e) {
+			if (search !== generation.current) return;
 			setError(e instanceof Error ? e.message : 'Usenet search failed');
 			setResults(null);
 		} finally {
-			setIsLoading(false);
+			if (search === generation.current) setIsLoading(false);
 		}
-	}, [imdbId, seasonNum, title, onResults, rdKey]);
+	}, [imdbId, seasonNum, title, onResults]);
+
+	// Account changes only refresh the transfer markers. A fresh indexer search costs quota.
+	useEffect(() => {
+		let current = true;
+		setLookup(undefined);
+		setTransferred(new Map());
+		setSentIds(new Set());
+		setAddedIds(new Set());
+		if (!results?.length) return;
+		let failed = false;
+		fetchNzb2rdTransfers(
+			results.map((r) => r.id),
+			rdKey,
+			() => {
+				failed = true;
+			}
+		).then((existing) => {
+			if (!current) return;
+			setTransferred(new Map(existing.map((t) => [t.releaseId, t])));
+			setLookup({ state: failed ? 'failed' : 'unknown', at: Date.now() });
+		});
+		return () => {
+			current = false;
+		};
+	}, [results, rdKey]);
+	useEffect(() => {
+		setTbSent(new Set());
+	}, [torboxLogin, imdbId, seasonNum]);
 
 	useEffect(() => {
 		if (imdbId) fetchResults();
+		return () => {
+			generation.current++;
+		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [imdbId, seasonNum]);
 
+	const checkedIds = useMemo(() => new Set(results?.slice(0, 200).map((r) => r.id)), [results]);
 	const kept = useMemo(() => {
 		if (!results) return [];
 		const shown = rowFilter ? results.filter((r) => rowFilter(r.title)) : results;
@@ -536,6 +571,17 @@ const UsenetResults = ({
 			isLoading={isLoading}
 			status={
 				<>
+					{kept.length > 0 && !isLoading && !error && (
+						<p className="px-2 py-2 text-xs text-gray-300">
+							Saving an NZB grabs the file through DMM. Your device handles playback
+							or import.
+							{rdKey &&
+								' DMM sends the release ID and account authorization to its conversion service. A previous job does not guarantee a cache hit.'}
+							{torboxKey && ' Your browser sends the cleaned NZB to TorBox.'}
+							{(rdKey || torboxKey) &&
+								' Sends can start a fetch, even after a previous transfer.'}
+						</p>
+					)}
 					{isLoading && (
 						<p className="px-2 py-3 text-sm text-gray-400">Searching Usenet…</p>
 					)}
@@ -585,15 +631,24 @@ const UsenetResults = ({
 			rowKey={(result) => result.id}
 			actions={(result) => {
 				const state = buttonState(result.id, sendingIds, sentIds, transferred, addedIds);
+				const record = transferred.has(result.id);
+				const evidence =
+					lookup && results && checkedIds.has(result.id)
+						? evidenceLabel(
+								record ? { ...lookup, state: 'record' } : lookup,
+								false,
+								now
+							)
+						: 'Cache unknown';
 				return (
-					<>
+					<div className="flex w-full flex-wrap gap-1 max-lg:flex-col">
 						{rdKey && (
 							<button
 								type="button"
 								onClick={() => send(result)}
 								disabled={state.disabled}
 								title={state.title}
-								className={`haptic flex flex-1 flex-col items-start gap-0.5 rounded border px-2 py-1 text-left leading-tight transition-colors duration-200 disabled:cursor-not-allowed ${
+								className={`haptic flex min-w-0 flex-1 flex-col items-start gap-0.5 rounded border px-2 py-1 text-left leading-tight transition-colors duration-200 disabled:cursor-not-allowed ${
 									// Green covers both halves of a finished
 									// fetch — the live "Add to RD" and the
 									// "Added" it becomes — so the colour tracks
@@ -620,8 +675,14 @@ const UsenetResults = ({
 									) : (
 										<Send className="h-3 w-3 shrink-0" />
 									)}
-									{state.label}
+									{state.label}{' '}
 								</span>
+								<span className="text-xs opacity-90">
+									DMM → Real-Debrid{!state.disabled && ' · may fetch '}
+								</span>
+								{!state.disabled && (
+									<span className="text-xs opacity-80">{evidence}</span>
+								)}
 								{/* Place in line, or how far through the current
 														    stage — the thing that tells a waiting user
 														    whether "not done yet" means minutes or days. */}
@@ -663,7 +724,10 @@ const UsenetResults = ({
 								) : (
 									<Send className="h-3 w-3 shrink-0" />
 								)}
-								TorBox
+								<span>
+									TorBox<span className="block text-xs">NZB · may fetch</span>
+									<span className="block text-xs">Cache unknown</span>
+								</span>
 							</button>
 						)}
 						{/* Always live, unlike Send: a release someone else already
@@ -685,9 +749,9 @@ const UsenetResults = ({
 								<FileDown className="h-3.5 w-3.5" />
 							)}
 							{/* The row's only button then, so it says what it is. */}
-							{!rdKey && !torboxKey && 'NZB'}
+							<span className="text-xs">NZB to device</span>
 						</button>
-					</>
+					</div>
 				);
 			}}
 			note={(result) => {

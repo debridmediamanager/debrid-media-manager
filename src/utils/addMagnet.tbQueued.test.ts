@@ -1,3 +1,4 @@
+import cache from '@/test/fixtures/torbox/cache-only-2026-12-12.json';
 import toast from 'react-hot-toast';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import queuedReply from '../test/fixtures/torbox/createtorrent-queued-zurg-228.json';
@@ -5,6 +6,7 @@ import mylistEntry from '../test/fixtures/torbox/mylist-entry-349-files-2026-10-
 import { handleAddAsMagnetInTb } from './addMagnet';
 
 const mocks = vi.hoisted(() => ({
+	checkCachedStatus: vi.fn(),
 	createTorrent: vi.fn(),
 	getTorrentList: vi.fn(),
 }));
@@ -13,6 +15,7 @@ vi.mock('@/services/torbox', async (importOriginal) => {
 	const actual = (await importOriginal()) as any;
 	return {
 		...actual,
+		checkCachedStatus: mocks.checkCachedStatus,
 		createTorrent: mocks.createTorrent,
 		getTorrentList: mocks.getTorrentList,
 	};
@@ -61,5 +64,55 @@ describe('a TorBox add with no free slot', () => {
 		await handleAddAsMagnetInTb('tb-key', 'a'.repeat(40), undefined, true);
 
 		expect(toast.success).not.toHaveBeenCalled();
+	});
+});
+
+describe('TorBox strict cache-only submission', () => {
+	const hash = Object.keys(cache.hit.data)[0];
+	const submit = () =>
+		handleAddAsMagnetInTb('secret', hash, undefined, false, { cacheOnly: true });
+	beforeEach(() => vi.clearAllMocks());
+	it.each([cache.miss, cache.refusal, null])(
+		'stops before creating on a miss or failed check',
+		async (answer) => {
+			mocks.checkCachedStatus.mockResolvedValue(answer);
+			await expect(submit()).rejects.toThrow();
+			expect(mocks.checkCachedStatus).toHaveBeenCalledTimes(1);
+			expect(mocks.createTorrent).not.toHaveBeenCalled();
+		}
+	);
+	it('rechecks once, adds once with seeding disabled and reads the returned id', async () => {
+		mocks.checkCachedStatus.mockResolvedValue(cache.hit);
+		mocks.createTorrent.mockResolvedValue(cache.create);
+		mocks.getTorrentList.mockResolvedValue({ success: true, data: cache.listing });
+		await submit();
+		expect(mocks.checkCachedStatus).toHaveBeenCalledTimes(1);
+		expect(mocks.createTorrent).toHaveBeenCalledExactlyOnceWith('secret', {
+			magnet: 'magnet:?xt=urn:btih:' + hash,
+			seed: '3',
+			add_only_if_cached: true,
+		});
+		expect(mocks.getTorrentList).toHaveBeenCalledExactlyOnceWith('secret', { id: 1 });
+	});
+	it('stops if the signed-in account changed during the check', async () => {
+		mocks.checkCachedStatus.mockResolvedValue(cache.hit);
+		await expect(
+			handleAddAsMagnetInTb('secret', hash, undefined, false, {
+				cacheOnly: true,
+				accountCurrent: () => false,
+			})
+		).rejects.toThrow(/account changed/i);
+		expect(mocks.createTorrent).not.toHaveBeenCalled();
+	});
+	it('does not retry or fall back after eviction', async () => {
+		mocks.checkCachedStatus.mockResolvedValue(cache.hit);
+		mocks.createTorrent.mockRejectedValueOnce({ response: { data: cache.refusal } });
+		await expect(submit()).rejects.toThrow(/cache/i);
+		expect(mocks.createTorrent).toHaveBeenCalledExactlyOnceWith('secret', {
+			magnet: 'magnet:?xt=urn:btih:' + hash,
+			seed: '3',
+			add_only_if_cached: true,
+		});
+		expect(mocks.getTorrentList).not.toHaveBeenCalled();
 	});
 });
