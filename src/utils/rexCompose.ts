@@ -13,12 +13,34 @@ export const providers = {
 export type Source = keyof typeof providers;
 export const sourceIds = Object.keys(providers) as Source[];
 
+export const githubLogin = 'docker login ghcr.io -u YOUR_GITHUB_USERNAME';
+export const rexReference = 'https://github.com/debridmediamanager/rex/blob/main/docs/setup.md';
+export const zurgReference = 'https://notes.debridmediamanager.com/zurg/reference/config/';
+export const publicReference = 'https://github.com/debridmediamanager/zurg-public';
+
+export interface Helpers {
+	setup: string;
+	webdavSetup: string;
+}
 export interface Stack {
+	version: '1.x' | '2.x';
+	webdav: { share: boolean; port: string; repair: boolean };
+	name: string;
+	discovery: 'auto' | 'on' | 'off';
+	direct: boolean;
+	outsidePort: string;
+	transcode: 'cpu' | 'gpu' | 'off';
+	split: boolean;
+	largest: boolean;
+	repair: boolean;
+	detail: 'resident' | 'auto' | 'lazy';
+	workers: '1' | '2' | '4' | '8';
+	refresh: '15' | '30' | '60' | '300';
+	wanted: Source | '';
 	lan: string;
 	port: string;
 	sources: Partial<Record<Source, string>>;
 	tlsHost: string;
-	gpu: boolean;
 	news: { host: string; port: string; connections: string; tls: boolean };
 }
 
@@ -27,7 +49,20 @@ export const initialStack: Stack = {
 	port: '32500',
 	sources: { rd: providers.rd.port },
 	tlsHost: '',
-	gpu: false,
+	version: '2.x',
+	webdav: { share: false, port: '9999', repair: false },
+	name: '',
+	discovery: 'auto',
+	direct: true,
+	outsidePort: '',
+	transcode: 'cpu',
+	split: false,
+	largest: true,
+	repair: true,
+	detail: 'resident',
+	workers: '1',
+	refresh: '15',
+	wanted: '',
 	news: { host: '', port: '563', connections: '8', tls: true },
 };
 
@@ -54,7 +89,21 @@ function port(value: string, min = 1024) {
 }
 
 export function stackError(stack: Stack) {
+	if (stack.version === '1.x') {
+		if (stack.webdav.share && !privateAddress(stack.lan))
+			return 'Enter the Linux host’s private LAN IPv4 address.';
+		return port(stack.webdav.port) ? '' : 'Use a WebDAV port from 1024 to 65535.';
+	}
 	if (!privateAddress(stack.lan)) return 'Enter the Linux host’s private LAN IPv4 address.';
+	if (
+		stack.name.trim() &&
+		!/^[\p{L}\p{N}][\p{L}\p{M}\p{N} ._’'()&-]{0,63}$/u.test(stack.name.trim())
+	)
+		return 'Start the server name with a letter or number and use up to 64 characters. Avoid special symbols.';
+	if (stack.direct && stack.outsidePort && !port(stack.outsidePort, 1))
+		return 'Use an external port from 1 to 65535.';
+	if (stack.wanted && !stack.sources[stack.wanted])
+		return 'Select an active source for Wanted imports.';
 	if (stack.tlsHost && (!hostname(stack.tlsHost) || !stack.tlsHost.includes('.')))
 		return 'Use a certificate hostname without a scheme, port or path.';
 	const ports = [stack.port, ...Object.values(stack.sources)];
@@ -71,7 +120,11 @@ export function stackError(stack: Stack) {
 }
 
 function compose(stack: Stack, ids: Source[]) {
-	const { port, lan, tlsHost, gpu } = stack;
+	const { port, lan, tlsHost, transcode } = stack;
+	const environment: string[] = [];
+	if (!stack.direct) environment.push('REX_DIRECT_URL: "off"');
+	else if (stack.outsidePort) environment.push(`REX_DIRECT_PORT: "${stack.outsidePort}"`);
+	if (transcode === 'off') environment.push('REX_TRANSCODER: "off"');
 	const url = `http://${lan}:${port}`;
 	const args = [
 		'--port',
@@ -79,6 +132,8 @@ function compose(stack: Stack, ids: Source[]) {
 		'--announce-url',
 		tlsHost ? `https://${tlsHost}:${port},${url}` : url,
 	];
+	if (stack.name.trim()) args.push('--friendly-name', stack.name.trim());
+	if (stack.discovery !== 'auto') args.push('--gdm', stack.discovery);
 	if (tlsHost) args.push('--tls-cert', '/tls/fullchain.pem', '--tls-key', '/tls/privkey.pem');
 	return `services:
   rex:
@@ -86,10 +141,10 @@ function compose(stack: Stack, ids: Source[]) {
     network_mode: host
     restart: unless-stopped
     stop_grace_period: 1m
-    env_file: ./feed.env
+    env_file: ./feed.env${environment.length ? '\n    environment:\n      ' + environment.join('\n      ') : ''}
     command: ${JSON.stringify(args)}
     volumes:
-      - ./rex:/config${tlsHost ? '\n      - ./tls:/tls:ro' : ''}${gpu ? '\n    devices:\n      - /dev/dri:/dev/dri' : ''}
+      - ./rex:/config${tlsHost ? '\n      - ./tls:/tls:ro' : ''}${transcode === 'gpu' ? '\n    devices:\n      - /dev/dri:/dev/dri' : ''}
     healthcheck:
       test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/${port}"]
       interval: 10s
@@ -114,6 +169,25 @@ ${ids
 	.join('')}`;
 }
 
+function library(stack: Stack, id: Source) {
+	// rex matches folders before titles. Different titles on "movies" still share a library.
+	const split = stack.version === '2.x' && stack.split;
+	const prefix = split ? id + '-' : '';
+	const label = providers[id].label;
+	return `check_for_changes_every_secs: ${stack.refresh}
+directories:
+  ${prefix}shows:${split ? `\n    rex_shows: "${label} TV Shows"` : ''}
+    group: media
+    group_order: 10
+    filters:
+      - has_episodes: true
+  ${prefix}movies:${split ? `\n    rex_movies: "${label} Movies"` : ''}
+    group: media
+    group_order: 20
+    only_show_the_biggest_file: ${stack.largest}
+`;
+}
+
 function template(stack: Stack, id: Source) {
 	const { news } = stack;
 	const credentials =
@@ -133,7 +207,10 @@ rclone_enabled: false
 rex_url: "http://${stack.lan}:${stack.port}"
 rex_source: ${id}
 rex_feed_token: @FEED@
-dmm_api_key: @DMM@
+dmm_api_key: ${stack.wanted === id ? '@WANTED_DMM@' : '@DMM@'}
+library_detail: ${stack.detail}
+analysis_workers: ${stack.workers}
+enable_repair: ${stack.repair}
 providers:
   - type: ${providers[id].type}
     ${credentials}
@@ -143,29 +220,72 @@ acquisition:
   sources:
     - name: dmm-wanted
       type: dmm
-      enabled: false
+      enabled: ${stack.wanted === id}
 
-directories:
-  shows:
-    group: media
-    group_order: 10
-    filters:
-      - has_episodes: true
-  movies:
-    group: media
-    group_order: 20
-    only_show_the_biggest_file: true
-`;
+${library(stack, id)}`;
 }
 
-export function projectFiles(stack: Stack, setup: string): Record<string, string> {
+export function webdavAddress(stack: Stack) {
+	return `${stack.webdav.share ? stack.lan : '127.0.0.1'}:${stack.webdav.port}`;
+}
+
+function webdavFiles(stack: Stack, helper: string) {
+	const address = webdavAddress(stack);
+	return {
+		'compose.yaml': `services:
+  zurg-rd:
+    image: ghcr.io/debridmediamanager/zurg-public:v1.0.2
+    working_dir: /config
+    entrypoint: ["/app/zurg"]
+    restart: unless-stopped
+    stop_grace_period: 1m
+    ports:
+      - "${address}:9999"
+    volumes:
+      - ./zurg-rd:/config
+`,
+		'templates/zurg-rd.yml': `zurg: v1
+token: @API_TOKEN@
+host: "0.0.0.0"
+port: "9999"
+rclone_enabled: false
+enable_repair: ${stack.webdav.repair}
+${stack.webdav.share ? 'username: @WEBDAV_USERNAME@\npassword: @WEBDAV_PASSWORD@\n' : ''}${library(stack, 'rd')}`,
+		'setup.py': helper,
+		'README.txt': `zurg 1.x · Real-Debrid WebDAV for Linux
+=====================================
+
+Extract into a new private folder on the Docker host. Use Docker Engine
+with Compose v2 and Python 3.8+. Keep Real-Debrid on one public IP.
+Get your Real-Debrid API token from https://real-debrid.com/apitoken.
+In the extracted zurg-webdav directory run
+
+python3 setup.py
+docker compose config --quiet
+docker compose up -d
+docker compose ps
+
+WebDAV     http://${address}/dav/
+Dashboard  http://${address}/
+${stack.webdav.share ? 'Use the new WebDAV login you created during setup. HTTP is unencrypted.\nUse a trusted LAN only and never forward this port.' : 'Only clients on this Docker host can connect.'}
+
+This public image serves Real-Debrid directly. For a rex feed, generate
+a separate zurg 2.x project. Keep zurg-rd/ private. Setup preserves
+existing configs. Edit zurg-rd/config.yml and restart with docker compose restart.
+${publicReference}
+`,
+	};
+}
+
+export function projectFiles(stack: Stack, helpers: Helpers): Record<string, string> {
 	const error = stackError(stack);
 	if (error) throw new Error(error);
+	if (stack.version === '1.x') return webdavFiles(stack, helpers.webdavSetup);
 	const ids = sourceIds.filter((id) => stack.sources[id] !== undefined);
 	return {
 		'compose.yaml': compose(stack, ids),
 		...Object.fromEntries(ids.map((id) => [`templates/zurg-${id}.yml`, template(stack, id)])),
-		'setup.py': setup.replace('@PORT@', stack.port).replace('@LAN@', stack.lan),
+		'setup.py': helpers.setup.replace('@PORT@', stack.port).replace('@LAN@', stack.lan),
 		'README.txt': `rex + zurg for Linux
 ====================
 
@@ -175,20 +295,21 @@ Keep port ${stack.port} on your trusted LAN during setup. Check that the ports
 below are free. Each zurg serves rex over loopback. No FUSE mount is needed.
 
 ${ids.map((id) => `${providers[id].label}   http://127.0.0.1:${stack.sources[id]}/   zurg-${id}/config.yml`).join('\n')}
-${stack.gpu ? '\nCheck /dev/dri exists for hardware transcoding.\n' : ''}${
+${stack.transcode === 'gpu' ? '\nCheck /dev/dri exists for hardware transcoding.\n' : ''}${
 			stack.tlsHost
 				? `\nBefore starting, copy the PEM chain for ${stack.tlsHost} to tls/fullchain.pem
 and its private key to tls/privkey.pem. Keep the key private. Renew the
 certificate before expiry and restart rex after replacing both files.\n`
 				: ''
 		}
-1. Sign in with your GitHub username and a classic personal access token
-   with read:packages and repo access as the password.
-   docker login ghcr.io -u YOUR_GITHUB_USERNAME
+1. Use the GitHub username of the account with zurg sponsor access.
+   At the password prompt, paste a classic GitHub personal access token
+   from that account with read:packages and repo access.
+   ${githubLogin}
 
 2. From this directory run the following commands. Enter provider credentials
-   only in the terminal. The optional DMM key helps match titles. Wanted
-   imports are disabled. Keep Real-Debrid and NNTP accounts on one public IP.
+   only in the terminal. Keep Real-Debrid and NNTP accounts on one public IP.
+   ${stack.wanted ? `Enter your DMM API key for automatic Wanted imports on ${providers[stack.wanted].label}.` : 'The optional DMM key helps match titles. Wanted imports are disabled.'}
 
    python3 setup.py
    docker compose config --quiet
@@ -209,6 +330,16 @@ ${ids
 	.filter((id) => id === 'usenet' || id === 'tbnzb')
 	.map((id) => `   Add NZB files under zurg-${id}/nzbs/.\n`)
 	.join('')}
+${
+	stack.direct
+		? `For rex-direct over IPv4, forward TCP ${stack.outsidePort || stack.port} to ${stack.lan}:${stack.port} after claiming.
+IPv6 requires matching ports. Only expose rex if you need remote access.`
+		: 'rex-direct is off. This setting does not configure your firewall.'
+}
+${stack.split ? 'Separate source libraries appear alongside the original Movies and TV Shows.\n' : ''}More settings
+${rexReference}
+${zurgReference}
+
 Keep feed.env, rex/ and zurg-*/ private. Back up these directories and files
 with the stack stopped. Setup skips existing configs. To change one, edit
 its config.yml and restart its service. For upgrades, change the image tags
@@ -217,10 +348,13 @@ in compose.yaml, then run docker compose pull and docker compose up -d.
 	};
 }
 
-export function projectZip(files: Record<string, string>) {
+export function projectName(stack: Stack) {
+	return stack.version === '1.x' ? 'zurg-webdav' : 'rex-zurg';
+}
+export function projectZip(files: Record<string, string>, name: string) {
 	return zipSync(
 		Object.fromEntries(
-			Object.entries(files).map(([name, value]) => ['rex-zurg/' + name, strToU8(value)])
+			Object.entries(files).map(([path, value]) => [name + '/' + path, strToU8(value)])
 		)
 	);
 }

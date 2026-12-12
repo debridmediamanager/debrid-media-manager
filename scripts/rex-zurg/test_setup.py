@@ -1,6 +1,8 @@
 """Run with python3 scripts/rex-zurg/test_setup.py (standard library only)."""
 import os
 from pathlib import Path
+import runpy
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -26,6 +28,28 @@ class SetupTest(unittest.TestCase):
         self.helper["request"] = lambda method, path: empty if path == "/rex/sources" else b""
         with self.assertRaisesRegex(SystemExit, "large library"):
             self.helper["check"]()
+
+    def test_wanted_requires_a_nonempty_dmm_key(self):
+        Path("templates/zurg-usenet.yml").write_text("dmm_api_key: @WANTED_DMM@\n")
+        with patch("getpass.getpass", side_effect=[" ", "example-key"]):
+            self.helper["configure"]()
+        self.assertEqual(Path("zurg-usenet/config.yml").read_text(), 'dmm_api_key: "example-key"\n')
+
+    def test_lan_webdav_has_separate_login_and_preserves_existing_config(self):
+        shutil.copy(HERE / "webdav.py", "setup.py")
+        Path("templates/zurg-rd.yml").write_text(
+            "token: @API_TOKEN@\nusername: @WEBDAV_USERNAME@\npassword: @WEBDAV_PASSWORD@\n"
+        )
+        self.addCleanup(os.umask, os.umask(0o077))
+        with patch("sys.stdin.isatty", return_value=True), patch(
+            "getpass.getpass", side_effect=["api", "", "a@API_TOKEN@#"]
+        ), patch("builtins.input", side_effect=["", "bad:name", "reader"]):
+            runpy.run_path("setup.py", run_name="__main__")
+            with self.assertRaisesRegex(SystemExit, "Keeping the existing"):
+                runpy.run_path("setup.py", run_name="__main__")
+        config = Path("zurg-rd/config.yml")
+        self.assertEqual(config.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(config.read_text(), 'token: "api"\nusername: "reader"\npassword: "a@API_TOKEN@#"\n')
 
     def test_config_preserves_password_and_writable_inbox_on_rerun(self):
         with patch("getpass.getpass", side_effect=["", 'a:"@FEED@#']):

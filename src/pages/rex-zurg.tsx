@@ -1,12 +1,19 @@
 import { Logo } from '@/components/Logo';
 import { sponsorUrl } from '@/utils/gatekeeper';
 import {
+	githubLogin,
 	initialStack,
 	projectFiles,
+	projectName,
 	projectZip,
 	providers,
+	publicReference,
+	rexReference,
 	sourceIds,
 	stackError,
+	webdavAddress,
+	zurgReference,
+	type Helpers,
 	type Source,
 	type Stack,
 } from '@/utils/rexCompose';
@@ -27,7 +34,12 @@ import { readFile } from 'node:fs/promises';
 import { useState } from 'react';
 
 export async function getStaticProps() {
-	return { props: { setup: await readFile('scripts/rex-zurg/setup.py', 'utf8') } };
+	return {
+		props: {
+			setup: await readFile('scripts/rex-zurg/setup.py', 'utf8'),
+			webdavSetup: await readFile('scripts/rex-zurg/webdav.py', 'utf8'),
+		},
+	};
 }
 
 const field =
@@ -57,10 +69,62 @@ function Input({
 				inputMode={numeric ? 'numeric' : 'text'}
 				placeholder={placeholder}
 				value={value}
-				onChange={(event) => onChange(event.target.value.trim())}
+				onChange={(event) =>
+					onChange(numeric ? event.target.value.trim() : event.target.value)
+				}
 				autoComplete="off"
 				spellCheck={false}
 			/>
+		</label>
+	);
+}
+
+function Choice<T extends string>({
+	label,
+	value,
+	options,
+	onChange,
+}: {
+	label: string;
+	value: T;
+	options: Record<T, string>;
+	onChange: (value: T) => void;
+}) {
+	return (
+		<label className="grid min-w-0 gap-1.5 text-sm font-medium">
+			{label}
+			<select
+				className={field + ' font-sans'}
+				value={value}
+				onChange={(event) => onChange(event.target.value as T)}
+			>
+				{Object.entries<string>(options).map(([id, title]) => (
+					<option key={id} value={id}>
+						{title}
+					</option>
+				))}
+			</select>
+		</label>
+	);
+}
+function Toggle({
+	label,
+	checked,
+	onChange,
+}: {
+	label: string;
+	checked: boolean;
+	onChange: (checked: boolean) => void;
+}) {
+	return (
+		<label className="flex min-h-9 cursor-pointer items-center gap-2 text-sm">
+			<input
+				type="checkbox"
+				className="size-4 shrink-0 accent-cyan-400"
+				checked={checked}
+				onChange={(event) => onChange(event.target.checked)}
+			/>
+			{label}
 		</label>
 	);
 }
@@ -107,9 +171,11 @@ function Preview({ files }: { files: Record<string, string> }) {
 	);
 }
 
-export default function RexZurgPage({ setup }: { setup: string }) {
+export default function RexZurgPage(helpers: Helpers) {
 	const [stack, setStack] = useState(initialStack);
 	const { lan, port, sources, news } = stack;
+	const legacy = stack.version === '1.x';
+	const name = projectName(stack);
 	const ids = sourceIds.filter((id) => sources[id] !== undefined);
 	const change = (patch: Partial<Stack>) => setStack({ ...stack, ...patch });
 	const editNews = (patch: Partial<Stack['news']>) => change({ news: { ...news, ...patch } });
@@ -117,21 +183,24 @@ export default function RexZurgPage({ setup }: { setup: string }) {
 		const next = { ...sources };
 		if (next[id] !== undefined) delete next[id];
 		else next[id] = providers[id].port;
-		change({ sources: next });
+		change({
+			sources: next,
+			wanted: stack.wanted && next[stack.wanted] !== undefined ? stack.wanted : '',
+		});
 	}
 	const error = stackError(stack);
-	const example = !lan;
+	const example = !lan && (!legacy || stack.webdav.share);
 	const preview = { ...stack, lan: lan || '192.168.1.20' };
-	const files = stackError(preview) ? null : projectFiles(preview, setup);
+	const files = stackError(preview) ? null : projectFiles(preview, helpers);
 	function download() {
 		if (error || !files) return;
-		const zip = projectZip(files);
+		const zip = projectZip(files, name);
 		const url = URL.createObjectURL(
 			new Blob([new Uint8Array(zip)], { type: 'application/zip' })
 		);
 		const anchor = document.createElement('a');
 		anchor.href = url;
-		anchor.download = 'rex-zurg.zip';
+		anchor.download = name + '.zip';
 		anchor.click();
 		window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 	}
@@ -155,191 +224,456 @@ export default function RexZurgPage({ setup }: { setup: string }) {
 						Docker Compose
 					</div>
 					<h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-						Set up rex + zurg
+						{legacy ? 'Set up zurg WebDAV' : 'Set up rex + zurg'}
 					</h1>
-					<p className="mt-2 max-w-3xl text-sm leading-6 text-gray-300 sm:text-base">
-						Run one rex server for your Plex apps and a separate zurg for each library
-						on the same Linux host. The zurg image requires{' '}
-						<a href={sponsorUrl('rex-zurg')} className={link}>
-							sponsor access
-						</a>
-						.
+					<fieldset className="mt-5 grid max-w-3xl gap-2 sm:grid-cols-2">
+						<legend className="sr-only">zurg version</legend>
+						{(['2.x', '1.x'] as const).map((version) => (
+							<label
+								key={version}
+								className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 focus-within:ring-2 focus-within:ring-cyan-400 ${stack.version === version ? 'border-cyan-500 bg-cyan-950/40' : 'border-gray-700 hover:bg-gray-800'}`}
+							>
+								<input
+									type="radio"
+									name="version"
+									value={version}
+									checked={stack.version === version}
+									onChange={() => change({ version })}
+									className="size-4 accent-cyan-400"
+								/>
+								<span className="grid gap-1">
+									<strong className="text-sm">
+										zurg {version} ·{' '}
+										{version === '2.x'
+											? 'rex + Plex apps'
+											: 'Real-Debrid WebDAV'}
+									</strong>
+									<span className="text-xs text-gray-300">
+										{version === '2.x'
+											? 'Sponsor nightly · Multiple sources'
+											: 'Public release · Standalone'}
+									</span>
+								</span>
+							</label>
+						))}
+					</fieldset>
+					<p className="mt-3 max-w-3xl text-sm leading-6 text-gray-300">
+						{legacy ? (
+							'zurg 1.x serves Real-Debrid over WebDAV. It has no rex feed. Choose 2.x for rex, other providers or Usenet.'
+						) : (
+							<>
+								Run one rex server and one zurg per source on Linux. The zurg 2.x
+								image requires{' '}
+								<a href={sponsorUrl('rex-zurg')} className={link}>
+									sponsor access
+								</a>
+								.
+							</>
+						)}
 					</p>
 				</header>
 				<div className="grid items-start gap-5 lg:grid-cols-[1.15fr_1fr]">
 					<div className="grid min-w-0 gap-5">
-						<section className={panel}>
-							<h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
-								<Server className="text-cyan-300" size={20} aria-hidden />
-								Server
-							</h2>
-							<div className="grid grid-cols-[minmax(0,1fr)_6.5rem] gap-3 sm:grid-cols-[2fr_1fr]">
+						{legacy ? (
+							<section className={panel}>
+								<h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
+									<Server className="text-cyan-300" size={20} aria-hidden />
+									WebDAV server
+								</h2>
 								<Input
-									label="rex’s LAN IP"
-									value={lan}
-									onChange={(lan) => change({ lan })}
-									placeholder="192.168.1.20"
-								/>
-								<Input
-									label="rex port"
-									value={port}
+									label="WebDAV port"
+									value={stack.webdav.port}
 									numeric
-									onChange={(port) => change({ port })}
-								/>
-							</div>
-							<p className="mt-2 text-xs leading-5 text-gray-400">
-								Use the Linux host’s private IPv4 address. Port 32500 leaves 32400
-								free for Plex Media Server.
-							</p>
-							<details className="mt-4 border-t border-gray-700 pt-3">
-								<summary className="cursor-pointer text-sm font-medium text-cyan-200">
-									Custom HTTPS and hardware transcoding
-								</summary>
-								<div className="mt-3 space-y-3">
-									<Input
-										label="Certificate hostname (optional)"
-										value={stack.tlsHost}
-										onChange={(tlsHost) => change({ tlsHost })}
-										placeholder="rex.example.com"
-									/>
-									<p className="text-xs leading-5 text-gray-400">
-										rex-direct starts automatically after claiming. For your own
-										hostname, supply the certificate and key in the tls folder
-										before startup.
-									</p>
-									<label className="flex cursor-pointer items-center gap-2 text-sm">
-										<input
-											type="checkbox"
-											checked={stack.gpu}
-											onChange={(event) =>
-												change({ gpu: event.target.checked })
-											}
-											className="size-4 accent-cyan-400"
-										/>
-										Pass an Intel or AMD GPU through /dev/dri
-									</label>
-								</div>
-							</details>
-						</section>
-						<section className={panel}>
-							<div className="flex flex-wrap items-center justify-between gap-2">
-								<h2 className="text-lg font-semibold">Library sources</h2>
-								<button
-									type="button"
-									className="rounded-lg border border-cyan-600/70 px-3 py-2 text-xs font-medium text-cyan-200 hover:bg-cyan-900/40"
-									onClick={() =>
-										change({
-											sources: Object.fromEntries(
-												defaultSources.map((id) => [
-													id,
-													sources[id] ?? providers[id].port,
-												])
-											),
-										})
+									onChange={(port) =>
+										change({ webdav: { ...stack.webdav, port } })
 									}
-								>
-									Use four-source preset
-								</button>
-							</div>
-							<p className="mt-2 mb-4 text-sm leading-5 text-gray-400">
-								The preset selects Real-Debrid, AllDebrid, TorBox and Usenet. Each
-								zurg needs a free local port.
-							</p>
-							<div className="grid gap-2 sm:grid-cols-2">
-								{sourceIds.map((id) => {
-									const selected = sources[id] !== undefined;
-									return (
-										<div
-											key={id}
-											className={`flex min-w-0 items-center gap-1 rounded-lg border pr-2 ${selected ? 'border-cyan-600 bg-cyan-950/40' : 'border-gray-700 bg-gray-900/50 hover:border-gray-500'}`}
+								/>
+								<div className="mt-3 space-y-2">
+									<Toggle
+										label="Allow devices on my trusted LAN"
+										checked={stack.webdav.share}
+										onChange={(share) =>
+											change({ webdav: { ...stack.webdav, share } })
+										}
+									/>
+									{stack.webdav.share && (
+										<Input
+											label="Docker host’s LAN IP"
+											value={lan}
+											onChange={(lan) => change({ lan: lan.trim() })}
+											placeholder="192.168.1.20"
+										/>
+									)}
+									<p className="text-xs leading-5 text-gray-300">
+										{stack.webdav.share
+											? 'Setup asks you to create a WebDAV username and password. HTTP is unencrypted. Never forward this port.'
+											: 'Only apps on this Linux host can connect.'}
+									</p>
+								</div>
+							</section>
+						) : (
+							<>
+								<section className={panel}>
+									<h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
+										<Server className="text-cyan-300" size={20} aria-hidden />
+										Server
+									</h2>
+									<div className="grid grid-cols-[minmax(0,1fr)_6.5rem] gap-3 sm:grid-cols-[2fr_1fr]">
+										<Input
+											label="rex’s LAN IP"
+											value={lan}
+											onChange={(lan) => change({ lan: lan.trim() })}
+											placeholder="192.168.1.20"
+										/>
+										<Input
+											label="rex port"
+											value={port}
+											numeric
+											onChange={(port) => change({ port })}
+										/>
+									</div>
+									<p className="mt-2 text-xs leading-5 text-gray-400">
+										Use the Linux host’s private IPv4 address. Port 32500 leaves
+										32400 free for Plex Media Server.
+									</p>
+									<details className="mt-4 border-t border-gray-700 pt-3">
+										<summary className="cursor-pointer text-sm font-medium text-cyan-200">
+											Server name, discovery and remote access
+										</summary>
+										<div className="mt-3 grid gap-3">
+											<Input
+												label="Server name in Plex (first start only)"
+												value={stack.name}
+												onChange={(name) => change({ name })}
+												placeholder="Use the host name"
+											/>
+											<Choice
+												label="Plex LAN discovery"
+												value={stack.discovery}
+												onChange={(discovery) => change({ discovery })}
+												options={{
+													auto: 'Automatic on port 32400',
+													on: 'On',
+													off: 'Off',
+												}}
+											/>
+											<Toggle
+												label="Use rex-direct for HTTPS after claiming"
+												checked={stack.direct}
+												onChange={(direct) => change({ direct })}
+											/>
+											{stack.direct && (
+												<>
+													<Input
+														label="External TCP port (optional)"
+														numeric
+														value={stack.outsidePort}
+														onChange={(outsidePort) =>
+															change({ outsidePort })
+														}
+														placeholder={port}
+													/>
+													<p className="text-xs leading-5 text-gray-400">
+														Use a different port only for IPv4 port
+														forwarding. IPv6 requires matching ports.
+													</p>
+												</>
+											)}
+											<Input
+												label="Certificate hostname (optional)"
+												value={stack.tlsHost}
+												onChange={(tlsHost) =>
+													change({ tlsHost: tlsHost.trim() })
+												}
+												placeholder="rex.example.com"
+											/>
+											<p className="text-xs leading-5 text-gray-400">
+												For your own hostname, put the certificate and key
+												in the tls folder before startup.
+											</p>
+										</div>
+									</details>
+								</section>
+								<section className={panel}>
+									<div className="flex flex-wrap items-center justify-between gap-2">
+										<h2 className="text-lg font-semibold">Library sources</h2>
+										<button
+											type="button"
+											className="rounded-lg border border-cyan-600/70 px-3 py-2 text-xs font-medium text-cyan-200 hover:bg-cyan-900/40"
+											onClick={() =>
+												change({
+													wanted:
+														stack.wanted &&
+														defaultSources.includes(stack.wanted)
+															? stack.wanted
+															: '',
+													sources: Object.fromEntries(
+														defaultSources.map((id) => [
+															id,
+															sources[id] ?? providers[id].port,
+														])
+													),
+												})
+											}
 										>
-											<button
-												type="button"
-												aria-pressed={selected}
-												onClick={() => toggle(id)}
-												className="flex min-h-14 min-w-0 flex-1 items-center gap-2 p-2.5 text-left text-sm font-medium"
-											>
-												<span
-													aria-hidden
-													className={`grid size-4 shrink-0 place-items-center rounded border ${selected ? 'border-cyan-300 bg-cyan-300 text-gray-950' : 'border-gray-500'}`}
+											Use four-source preset
+										</button>
+									</div>
+									<p className="mt-2 mb-4 text-sm leading-5 text-gray-400">
+										The preset selects Real-Debrid, AllDebrid, TorBox and
+										Usenet. Each zurg needs a free local port.
+									</p>
+									<div className="grid gap-2 sm:grid-cols-2">
+										{sourceIds.map((id) => {
+											const selected = sources[id] !== undefined;
+											return (
+												<div
+													key={id}
+													className={`flex min-w-0 items-center gap-1 rounded-lg border pr-2 ${selected ? 'border-cyan-600 bg-cyan-950/40' : 'border-gray-700 bg-gray-900/50 hover:border-gray-500'}`}
 												>
+													<button
+														type="button"
+														aria-pressed={selected}
+														onClick={() => toggle(id)}
+														className="flex min-h-14 min-w-0 flex-1 items-center gap-2 p-2.5 text-left text-sm font-medium"
+													>
+														<span
+															aria-hidden
+															className={`grid size-4 shrink-0 place-items-center rounded border ${selected ? 'border-cyan-300 bg-cyan-300 text-gray-950' : 'border-gray-500'}`}
+														>
+															{selected && (
+																<Check size={14} strokeWidth={3} />
+															)}
+														</span>
+														{providers[id].label}
+													</button>
 													{selected && (
-														<Check size={14} strokeWidth={3} />
+														<input
+															aria-label={
+																providers[id].label + ' port'
+															}
+															inputMode="numeric"
+															className={
+																field +
+																' max-w-[4.5rem] px-1 text-center'
+															}
+															value={sources[id]}
+															onChange={(event) =>
+																change({
+																	sources: {
+																		...sources,
+																		[id]: event.target.value.trim(),
+																	},
+																})
+															}
+														/>
 													)}
-												</span>
-												{providers[id].label}
-											</button>
-											{selected && (
+												</div>
+											);
+										})}
+									</div>
+									{sources.usenet !== undefined && (
+										<fieldset className="mt-5 grid grid-cols-2 gap-3 border-t border-gray-700 pt-3">
+											<legend className="pr-3 text-sm font-semibold">
+												Usenet server
+											</legend>
+											<div className="col-span-2">
+												<Input
+													label="NNTP hostname"
+													value={news.host}
+													onChange={(host) => editNews({ host })}
+													placeholder="news.example.com"
+												/>
+											</div>
+											<Input
+												label="NNTP port"
+												numeric
+												value={news.port}
+												onChange={(port) => editNews({ port })}
+											/>
+											<Input
+												label="Connections"
+												numeric
+												value={news.connections}
+												onChange={(connections) =>
+													editNews({ connections })
+												}
+											/>
+											<label className="col-span-2 flex items-center gap-2 text-sm">
 												<input
-													aria-label={providers[id].label + ' port'}
-													inputMode="numeric"
-													className={
-														field + ' max-w-[4.5rem] px-1 text-center'
-													}
-													value={sources[id]}
+													className="size-4 accent-cyan-400"
+													type="checkbox"
+													checked={news.tls}
 													onChange={(event) =>
-														change({
-															sources: {
-																...sources,
-																[id]: event.target.value.trim(),
-															},
+														editNews({
+															tls: event.target.checked,
+															port: event.target.checked
+																? '563'
+																: '119',
 														})
 													}
 												/>
-											)}
-										</div>
-									);
-								})}
-							</div>
-							{sources.usenet !== undefined && (
-								<fieldset className="mt-5 grid grid-cols-2 gap-3 border-t border-gray-700 pt-3">
-									<legend className="pr-3 text-sm font-semibold">
-										Usenet server
-									</legend>
-									<div className="col-span-2">
-										<Input
-											label="NNTP hostname"
-											value={news.host}
-											onChange={(host) => editNews({ host })}
-											placeholder="news.example.com"
+												Use TLS for NNTP
+											</label>
+										</fieldset>
+									)}
+								</section>
+							</>
+						)}
+						<details className={panel}>
+							<summary className="cursor-pointer text-sm font-medium text-cyan-200">
+								{legacy
+									? 'Library and repair settings'
+									: 'Playback, libraries and sync'}
+							</summary>
+							<div className="mt-4 grid gap-3">
+								{!legacy && (
+									<>
+										<Choice
+											label="Transcoding"
+											value={stack.transcode}
+											onChange={(transcode) => change({ transcode })}
+											options={{
+												cpu: 'Software (CPU)',
+												gpu: 'Intel or AMD GPU (/dev/dri)',
+												off: 'Off · Direct play only',
+											}}
 										/>
-									</div>
-									<Input
-										label="NNTP port"
-										numeric
-										value={news.port}
-										onChange={(port) => editNews({ port })}
-									/>
-									<Input
-										label="Connections"
-										numeric
-										value={news.connections}
-										onChange={(connections) => editNews({ connections })}
-									/>
-									<label className="col-span-2 flex items-center gap-2 text-sm">
-										<input
-											className="size-4 accent-cyan-400"
-											type="checkbox"
-											checked={news.tls}
-											onChange={(event) =>
-												editNews({
-													tls: event.target.checked,
-													port: event.target.checked ? '563' : '119',
-												})
+										{stack.transcode === 'gpu' && (
+											<p className="text-xs text-gray-300">
+												The host must have /dev/dri.
+											</p>
+										)}
+										<Toggle
+											label="Separate movie and TV libraries by source"
+											checked={stack.split}
+											onChange={(split) => change({ split })}
+										/>
+										{stack.split && (
+											<p className="text-xs text-gray-300">
+												rex adds a pair of libraries per source. The
+												original Movies and TV Shows stay in Plex.
+											</p>
+										)}
+										<label className="grid min-w-0 gap-1.5 text-sm font-medium">
+											Fetch titles from DMM Wanted
+											<select
+												className={field + ' font-sans'}
+												value={stack.wanted}
+												onChange={(event) =>
+													change({
+														wanted: event.target
+															.value as Stack['wanted'],
+													})
+												}
+											>
+												<option value="">Off</option>
+												{ids.map((id) => (
+													<option key={id} value={id}>
+														{providers[id].label}
+													</option>
+												))}
+											</select>
+										</label>
+										{stack.wanted && (
+											<p className="text-xs text-gray-300">
+												Only {providers[stack.wanted].label} will fetch
+												titles automatically. Enter the required DMM API key
+												during setup.
+											</p>
+										)}
+										<Choice
+											label="Memory for file details"
+											value={stack.detail}
+											onChange={(detail) => change({ detail })}
+											options={{
+												resident: 'Keep in memory',
+												auto: 'Release under memory pressure',
+												lazy: 'Release when idle',
+											}}
+										/>
+										<Choice
+											label="Parallel media scans per source"
+											value={stack.workers}
+											onChange={(workers) => change({ workers })}
+											options={{
+												'1': '1 · Lowest load',
+												'2': '2',
+												'4': '4',
+												'8': '8 · Highest load',
+											}}
+										/>
+									</>
+								)}
+								<Choice
+									label="Check for library changes"
+									value={stack.refresh}
+									onChange={(refresh) => change({ refresh })}
+									options={{
+										'15': 'Every 15 seconds',
+										'30': 'Every 30 seconds',
+										'60': 'Every minute',
+										'300': 'Every 5 minutes',
+									}}
+								/>
+								<Toggle
+									label="Show only the largest file in each movie release"
+									checked={stack.largest}
+									onChange={(largest) => change({ largest })}
+								/>
+								{(legacy ||
+									ids.some((id) => id !== 'usenet' && id !== 'tbnzb')) && (
+									<div>
+										<Toggle
+											label="Repair broken torrents automatically"
+											checked={legacy ? stack.webdav.repair : stack.repair}
+											onChange={(repair) =>
+												change(
+													legacy
+														? { webdav: { ...stack.webdav, repair } }
+														: { repair }
+												)
 											}
 										/>
-										Use TLS for NNTP
-									</label>
-								</fieldset>
-							)}
-						</section>
+										<p className="text-xs text-gray-300">
+											Only one zurg should repair torrents on each account.
+										</p>
+									</div>
+								)}
+								<p className="text-xs leading-5 text-gray-400">
+									More settings are available in the{' '}
+									<a
+										href={legacy ? publicReference : zurgReference}
+										className={link}
+									>
+										zurg documentation
+									</a>
+									{!legacy && (
+										<>
+											{' '}
+											and the{' '}
+											<a href={rexReference} className={link}>
+												rex setup guide
+											</a>
+										</>
+									)}
+									.
+								</p>
+							</div>
+						</details>
 					</div>
 					<aside className={panel + ' grid min-w-0 gap-4 lg:sticky lg:top-5'}>
 						<div className="flex flex-wrap items-center justify-between gap-2">
 							<h2 className="text-lg font-semibold">Your project</h2>
 							<span className="flex items-center gap-2 text-sm text-gray-300">
-								{ids.length} zurg <ArrowRight size={14} aria-hidden /> rex{' '}
-								<ArrowRight size={14} aria-hidden /> Plex apps
+								{legacy ? (
+									'Real-Debrid → WebDAV'
+								) : (
+									<>
+										{ids.length} zurg <ArrowRight size={14} aria-hidden /> rex{' '}
+										<ArrowRight size={14} aria-hidden /> Plex apps
+									</>
+								)}
 							</span>
 						</div>
 						{files && <Preview files={files} />}
@@ -360,7 +694,7 @@ export default function RexZurgPage({ setup }: { setup: string }) {
 								className="flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-300 px-4 py-3 font-semibold text-gray-950 hover:bg-cyan-200 disabled:cursor-not-allowed disabled:bg-gray-700 disabled:text-gray-300"
 							>
 								<Download size={18} aria-hidden />
-								Download rex-zurg.zip
+								Download {name}.zip
 							</button>
 							<p
 								role="status"
@@ -374,51 +708,88 @@ export default function RexZurgPage({ setup }: { setup: string }) {
 				</div>
 				<section className={panel + ' mt-5'}>
 					<h2 className="text-lg font-semibold">Start the stack</h2>
-					<ol className="mt-3 grid gap-5 text-sm leading-6 text-gray-300 md:grid-cols-3">
-						<li>
-							<h3 className="font-semibold text-white">1. Unlock the images</h3>
-							Extract the ZIP into a new private folder on Linux. Inside rex-zurg,
-							sign in with GitHub and a classic token with read:packages and repo
-							access.
-							<code className="mt-2 block rounded bg-gray-950 p-3 break-words text-cyan-200">
-								docker login ghcr.io -u YOUR_USERNAME
-							</code>
-						</li>
-						<li>
-							<h3 className="font-semibold text-white">2. Configure and start</h3>
-							Follow the prompts for each account. Keep Real-Debrid and NNTP accounts
-							on one public IP. Dashboards stay on the host’s loopback address.
-							<code className="mt-2 block rounded bg-gray-950 p-3 text-cyan-200">
+					{legacy ? (
+						<div className="mt-3 grid gap-4 text-sm leading-6 text-gray-300 md:grid-cols-3">
+							<p>
+								Extract the ZIP into a private folder on Linux. In zurg-webdav, run
+								setup and enter your{' '}
+								<a className={link} href="https://real-debrid.com/apitoken">
+									Real-Debrid API token
+								</a>
+								. Use the account on one public IP.
+							</p>
+							<code className="rounded bg-gray-950 p-3 text-cyan-200">
 								python3 setup.py
 								<br />
 								docker compose up -d
-							</code>
-						</li>
-						<li>
-							<h3 className="font-semibold text-white">3. Connect Plex</h3>Get a{' '}
-							<a
-								className={link}
-								href="https://www.plex.tv/claim"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								claim code
-							</a>{' '}
-							with a fresh Plex account. Claim rex, check the sources and{' '}
-							<a
-								className={link}
-								href="https://notes.debridmediamanager.com/rex/with-zurg/"
-							>
-								share the libraries
-							</a>{' '}
-							with your usual account.
-							<code className="mt-2 block rounded bg-gray-950 p-3 text-cyan-200">
-								python3 setup.py claim
 								<br />
-								python3 setup.py check
+								docker compose ps
 							</code>
-						</li>
-					</ol>
+							<p>
+								{error ? (
+									'Complete the server settings to see your WebDAV address.'
+								) : (
+									<>
+										Connect a WebDAV client to{' '}
+										<code className="block break-all text-cyan-200">
+											http://{webdavAddress(stack)}/dav/
+										</code>
+										{stack.webdav.share
+											? 'Use the new WebDAV login you created during setup.'
+											: 'Use a client on this host.'}
+									</>
+								)}
+							</p>
+						</div>
+					) : (
+						<ol className="mt-3 grid gap-5 text-sm leading-6 text-gray-300 md:grid-cols-3">
+							<li>
+								<h3 className="font-semibold text-white">1. Unlock the images</h3>
+								Extract the ZIP into a private folder on Linux. In rex-zurg, use the
+								GitHub username of the account with zurg sponsor access. At the
+								password prompt, paste a classic GitHub personal access token from
+								that account with read:packages and repo access.
+								<code className="mt-2 block rounded bg-gray-950 p-3 break-all text-cyan-200">
+									{githubLogin}
+								</code>
+							</li>
+							<li>
+								<h3 className="font-semibold text-white">2. Configure and start</h3>
+								Follow the prompts for each account. Keep Real-Debrid and NNTP
+								accounts on one public IP. Dashboards stay on the host’s loopback
+								address.
+								<code className="mt-2 block rounded bg-gray-950 p-3 text-cyan-200">
+									python3 setup.py
+									<br />
+									docker compose up -d
+								</code>
+							</li>
+							<li>
+								<h3 className="font-semibold text-white">3. Connect Plex</h3>Get a{' '}
+								<a
+									className={link}
+									href="https://www.plex.tv/claim"
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									claim code
+								</a>{' '}
+								with a fresh Plex account. Claim rex, check the sources and{' '}
+								<a
+									className={link}
+									href="https://notes.debridmediamanager.com/rex/with-zurg/"
+								>
+									share the libraries
+								</a>{' '}
+								with your usual account.
+								<code className="mt-2 block rounded bg-gray-950 p-3 text-cyan-200">
+									python3 setup.py claim
+									<br />
+									python3 setup.py check
+								</code>
+							</li>
+						</ol>
+					)}
 				</section>
 			</div>
 		</main>

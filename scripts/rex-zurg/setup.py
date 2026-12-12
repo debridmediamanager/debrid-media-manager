@@ -42,7 +42,10 @@ def configure():
     if not pending:
         print("Configs already exist. Edit each zurg-*/config.yml directly.")
         return
-    dmm = getpass.getpass("DMM API key for title matching (optional, Enter to skip): ")
+    if any("@WANTED_DMM@" in p.read_text(encoding="utf-8") for p in pending):
+        dmm = ask("DMM API key for automatic Wanted imports")
+    else:
+        dmm = getpass.getpass("DMM API key for title matching (optional, Enter to skip): ")
     for template in pending:
         directory = Path(template.stem)
         directory.mkdir(exist_ok=True)
@@ -50,7 +53,7 @@ def configure():
         if template.stem in ("zurg-usenet", "zurg-tbnzb"):
             (directory / "nzbs").mkdir(exist_ok=True)
         print(f"\n{directory}")
-        values = {"FEED": token, "DMM": dmm}
+        values = {"FEED": token, "DMM": dmm, "WANTED_DMM": dmm}
 
         def field(match):
             key = match.group(1)

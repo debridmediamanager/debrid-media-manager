@@ -2,6 +2,7 @@ import RexZurgPage, { getStaticProps } from '@/pages/rex-zurg';
 import {
 	initialStack,
 	projectFiles,
+	projectName,
 	projectZip,
 	providers,
 	sourceIds,
@@ -14,6 +15,103 @@ import { describe, expect, it } from 'vitest';
 const stack = { ...initialStack, lan: '192.168.10.2', port: '32600' };
 
 describe('rex + zurg project', () => {
+	it('identifies the GitHub account for the sponsor image on both surfaces', async () => {
+		const { props } = await getStaticProps();
+		render(<RexZurgPage {...props} />);
+		const command = 'docker login ghcr.io -u YOUR_GITHUB_USERNAME';
+		expect(screen.getByText(command)).toBeInTheDocument();
+		expect(projectFiles(stack, props)['README.txt']).toContain(command);
+	});
+
+	it('keeps 1.x standalone and ignores hidden rex and provider values', async () => {
+		const { props } = await getStaticProps();
+		const first = {
+			...initialStack,
+			version: '1.x' as const,
+			sources: { usenet: '9999' },
+			tlsHost: '?',
+			wanted: 'usenet' as const,
+		};
+		const files = projectFiles(first, props);
+		expect(files['compose.yaml']).toContain('zurg-public:v1.0.2');
+		expect(files['compose.yaml']).toContain('127.0.0.1:9999:9999');
+		expect(files['compose.yaml']).toContain('entrypoint: ["/app/zurg"]');
+		expect(files['templates/zurg-rd.yml']).toContain('token: @API_TOKEN@');
+		expect(Object.values(files).join('')).not.toMatch(
+			/rex_url|rex_source|DMM_API|dmm_api_key|feed\.env|plex\.tv|docker login|providers:|WEBDAV_USERNAME@/
+		);
+		expect(Object.keys(unzipSync(projectZip(files, projectName(first))))).toContain(
+			'zurg-webdav/setup.py'
+		);
+		const share = { ...first, webdav: { ...first.webdav, share: true, port: '12345' } };
+		expect(stackError(share)).toMatch(/LAN/);
+		const lanFiles = projectFiles({ ...share, lan: stack.lan }, props);
+		expect(lanFiles['compose.yaml']).toContain('192.168.10.2:12345:9999');
+		expect(lanFiles['templates/zurg-rd.yml']).toContain('password: @WEBDAV_PASSWORD@');
+		expect(lanFiles['README.txt']).toContain('http://192.168.10.2:12345/dav/');
+	});
+	it('keeps rex settings and WebDAV access independent when switching versions', async () => {
+		const { props } = await getStaticProps();
+		render(<RexZurgPage {...props} />);
+		fireEvent.change(screen.getByLabelText('rex’s LAN IP'), { target: { value: stack.lan } });
+		fireEvent.click(screen.getByRole('radio', { name: /1\.x/ }));
+		expect(screen.getByRole('button', { name: 'Download zurg-webdav.zip' })).toBeEnabled();
+		expect(screen.queryByText(/docker login/)).toBeNull();
+		expect(screen.queryByLabelText('rex port')).toBeNull();
+		expect(screen.getByLabelText('File contents')).toHaveTextContent('127.0.0.1:9999:9999');
+		fireEvent.click(screen.getByLabelText('Allow devices on my trusted LAN'));
+		expect(screen.getByLabelText('File contents')).toHaveTextContent(stack.lan + ':9999:9999');
+		fireEvent.click(screen.getByRole('radio', { name: /2\.x/ }));
+		expect(screen.getByLabelText('rex’s LAN IP')).toHaveValue(stack.lan);
+		expect(screen.getByRole('button', { name: 'Download rex-zurg.zip' })).toBeEnabled();
+	});
+	it('writes the selected network, playback, sync and library options and one Wanted reader', async () => {
+		const { props } = await getStaticProps();
+		const configured = {
+			...stack,
+			name: 'Home Theater',
+			discovery: 'off',
+			transcode: 'off',
+			outsidePort: '443',
+			split: true,
+			workers: '4',
+			refresh: '60',
+			repair: false,
+			detail: 'auto',
+			largest: false,
+			sources: { rd: '9999', tb: '9997' },
+			wanted: 'tb',
+		} as const;
+		const files = projectFiles(configured, props);
+		const compose = files['compose.yaml'];
+		expect(compose).toContain('"--friendly-name","Home Theater"');
+		expect(compose).toContain('"--gdm","off"');
+		expect(compose).toContain('REX_DIRECT_PORT: "443"');
+		expect(compose).toContain('REX_TRANSCODER: "off"');
+		expect(compose).not.toContain('/dev/dri');
+		const rd = files['templates/zurg-rd.yml'];
+		const tb = files['templates/zurg-tb.yml'];
+		for (const setting of [
+			'rd-movies:',
+			'rex_movies: "Real-Debrid Movies"',
+			'rd-shows:',
+			'enabled: false',
+			'enable_repair: false',
+			'library_detail: auto',
+			'analysis_workers: 4',
+			'check_for_changes_every_secs: 60',
+			'only_show_the_biggest_file: false',
+		])
+			expect(rd).toContain(setting);
+		expect(tb).toContain('tb-movies:');
+		expect(tb).toContain('enabled: true');
+		expect(tb).toContain('@WANTED_DMM@');
+		const directOff = projectFiles({ ...configured, direct: false }, props)['compose.yaml'];
+		expect(directOff).toContain('REX_DIRECT_URL: "off"');
+		expect(directOff).not.toContain('REX_DIRECT_PORT');
+		expect(stackError({ ...configured, outsidePort: '65536' })).toMatch(/external port/);
+		expect(stackError({ ...configured, name: '${MY_ENV}' })).toMatch(/server name/);
+	});
 	it('packages one rex with private, independent sources and a local setup helper', async () => {
 		const { props } = await getStaticProps();
 		const files = projectFiles(
@@ -22,11 +120,11 @@ describe('rex + zurg project', () => {
 				sources: Object.fromEntries(sourceIds.map((id) => [id, providers[id].port])),
 				news: { ...stack.news, host: 'news.example.org' },
 				tlsHost: 'rex.example.org',
-				gpu: true,
+				transcode: 'gpu',
 			},
-			props.setup
+			props
 		);
-		const zip = unzipSync(projectZip(files));
+		const zip = unzipSync(projectZip(files, 'rex-zurg'));
 		const read = (name: string) => strFromU8(zip['rex-zurg/' + name]);
 		const compose = read('compose.yaml');
 		expect(compose.match(/^  rex:/gm)).toHaveLength(1);
@@ -71,7 +169,9 @@ describe('rex + zurg project', () => {
 				news: { ...stack.news, host: 'news.example.com', connections: '0' },
 			},
 		])
-			expect(() => projectFiles({ ...stack, ...patch }, '')).toThrow();
+			expect(() =>
+				projectFiles({ ...stack, ...patch }, { setup: '', webdavSetup: '' })
+			).toThrow();
 		expect(stackError({ ...stack, lan: '172.31.5.1' })).toBe('');
 	});
 	it('previews the preset, requires a valid NNTP host and blocks duplicate ports', async () => {
