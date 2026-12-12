@@ -1193,3 +1193,46 @@ describe('choose your setup page for a linked sponsor', () => {
 		);
 	});
 });
+
+describe('Device-first setup before sign-in', () => {
+	it.each([
+		['iPhone or iPad', 'Play here', 'AltStore', '/mobile'],
+		['Android phone or tablet', 'Play here', 'Google Play', '/mobile'],
+		['Fire TV', 'Play here', 'Amazon Appstore', '/mobile'],
+		['Apple TV', 'Play here', 'Infuse', 'https://notes.debridmediamanager.com/zurg/setup/'],
+		['TV or computer', 'Play here', 'Nuvio', '/stremio'],
+		[
+			'TV or computer',
+			'Serve other screens',
+			'addon',
+			'https://notes.debridmediamanager.com/rex/any-source/',
+		],
+		[
+			'TV or computer',
+			'Keep my Plex server',
+			'mount',
+			'https://notes.debridmediamanager.com/zurg/guides/plex/',
+		],
+		[
+			'Fire TV',
+			'Serve other screens',
+			'64-bit',
+			'https://notes.debridmediamanager.com/zurg/guides/android/',
+		],
+	])('shows %s · %s', (device, goal, requirement, link) => {
+		render(<ChooseYourSetupPage />);
+		fireEvent.click(screen.getByRole('button', { name: device }));
+		fireEvent.click(screen.getByRole('button', { name: goal }));
+		const guide = within(screen.getByRole('region', { name: 'Device setup' }));
+		expect(guide.getAllByText('Plays here').length).toBeGreaterThan(0);
+		expect(guide.getAllByText('Serves it').length).toBeGreaterThan(0);
+		expect(guide.getAllByRole('link').map((a) => a.getAttribute('href'))).toContain(link);
+		expect(guide.getAllByText(new RegExp(requirement)).length).toBeGreaterThan(0);
+		if (goal === 'Serve other screens' && device === 'Fire TV')
+			expect(
+				guide.getByText(/TorBox Pro hosted NZBs require a computer/)
+			).toBeInTheDocument();
+		fireEvent.click(guide.getByRole('button', { name: 'Change device' }));
+		expect(screen.getByRole('button', { name: device })).toBeInTheDocument();
+	});
+});

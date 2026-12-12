@@ -1768,3 +1768,107 @@ export function recommendSetup(answers: SetupAnswers): SetupRecommendation {
 	);
 	return result;
 }
+
+// Short paths for people who know their screen but have not chosen a player.
+// The detailed questionnaire below these paths still handles mixed sources.
+export const WATCH_DEVICES = [
+	'iPhone or iPad',
+	'Android phone or tablet',
+	'Fire TV',
+	'Android TV',
+	'Apple TV',
+	'TV or computer',
+] as const;
+export type WatchDevice = (typeof WATCH_DEVICES)[number];
+export const WATCH_GOALS = ['Play here', 'Serve other screens', 'Keep my Plex server'] as const;
+export type WatchGoal = (typeof WATCH_GOALS)[number];
+
+interface DeviceSetupRoute {
+	title: string;
+	client: string;
+	host: string;
+	requirements: string;
+	next: SetupLink;
+}
+
+export function deviceSetups(device: WatchDevice, goal: WatchGoal): DeviceSetupRoute[] {
+	const android =
+		device === 'Android phone or tablet' || device === 'Android TV' || device === 'Fire TV';
+	const apple = device === 'iPhone or iPad' || device === 'Apple TV';
+	if (goal === 'Keep my Plex server')
+		return [
+			{
+				title: 'Add a folder to Plex Media Server',
+				client: 'Keep using your Plex app.',
+				host: 'Keep your existing Plex server and the machine running the zurg mount on during playback.',
+				requirements:
+					'Use a debrid or Usenet account. Current zurg builds require sponsorship. Mount the library before adding the folder to Plex.',
+				next: note('zurg/guides/plex', 'Connect Plex to the mount'),
+			},
+		];
+	if (goal === 'Serve other screens') {
+		const routes: DeviceSetupRoute[] = [
+			{
+				title: 'Use an addon with rex',
+				client: 'A Plex app on each screen.',
+				host: 'Run rex and an addon on a computer that stays on while you watch.',
+				requirements:
+					'rex is free for personal use. Claim it with a fresh Plex account. The addon supplies the library and may need its own account.',
+				next: HTTP,
+			},
+			{
+				title: 'Serve a debrid or Usenet library',
+				client: 'A Plex app on each screen.',
+				host: 'Run zurg and rex on a computer or NAS during playback.',
+				requirements:
+					'Bring a debrid or Usenet account and a fresh Plex account. Current zurg builds require sponsorship. This route also supports TorBox Pro hosted NZBs.',
+				next: REX,
+			},
+		];
+		if (android)
+			routes.unshift({
+				title: 'Serve from Android',
+				client: 'A Plex app on this device or another screen.',
+				host: 'The Android device runs zurg+rex. Keep it online and allow background activity.',
+				requirements:
+					'Sideload the sponsor build and connect a debrid account or your own Usenet account. Usenet requires a 64-bit Android system. TorBox Pro hosted NZBs require a computer or NAS instead. Claim rex with a fresh Plex account.',
+				next: ANDROID,
+			});
+		return routes;
+	}
+	const routes: DeviceSetupRoute[] = [];
+	if (android || device === 'iPhone or iPad')
+		routes.push({
+			title: 'Watch your existing library',
+			client: 'DMM Mobile plays your films and shows on this device.',
+			host: 'Your debrid provider streams the files. No computer needs to stay on.',
+			requirements:
+				'The app is free. Bring a supported debrid account. ' +
+				(device === 'iPhone or iPad'
+					? 'On iOS 16.4 or newer, sideload with AltStore or SideStore. A free Apple ID needs a refresh every seven days.'
+					: device === 'Fire TV'
+						? 'Use the Amazon Appstore or sideload the armeabi-v7a APK on compatible Fire OS devices.'
+						: 'On Android 7 or newer, sideload the APK or join the Google Play test group and opt in.'),
+			next: { href: '/mobile', label: 'See DMM Mobile installation options' },
+		});
+	if (apple)
+		routes.push({
+			title: 'Watch in Infuse',
+			client:
+				'Infuse opens a WebDAV library.' +
+				(device === 'Apple TV' ? ' DMM Mobile is unavailable on Apple TV.' : ''),
+			host: 'Use your provider’s WebDAV address if available, or run zurg on a computer or NAS while watching.',
+			requirements:
+				'Use your provider account. Current zurg builds require sponsorship. Infuse may charge separately.',
+			next: ZURG,
+		});
+	if (device !== 'Apple TV')
+		routes.push({
+			title: 'Choose a release in your player',
+			client: 'Stremio or Nuvio with the DMM Cast addon, where supported.',
+			host: 'Your provider serves the stream. No home server needs to stay on.',
+			requirements: 'DMM Cast is free. Connect a supported debrid or Easynews account.',
+			next: { label: 'Set up DMM Cast', href: '/stremio' },
+		});
+	return routes;
+}

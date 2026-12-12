@@ -1,3 +1,4 @@
+import { DeviceSetup } from '@/components/DeviceSetup';
 import { Logo } from '@/components/Logo';
 import { useSponsor } from '@/hooks/useSponsor';
 import { sponsorUrl } from '@/utils/gatekeeper';
@@ -840,9 +841,8 @@ const ChooseYourSetupPage: NextPage & { disableLibraryProvider?: boolean } = () 
 				<header>
 					<h1 className="text-3xl font-bold text-white">Choose your setup</h1>
 					<p className="mt-2 max-w-2xl text-sm leading-6 text-gray-300">
-						Answer a few plain-language questions and get a route that matches the
-						player, sources and host you actually have. You can combine sources, and you
-						do not need every part of the stack.
+						Pick a screen to see what plays there, what needs to stay on and which
+						accounts you need. You can compare options before signing in.
 					</p>
 					<a
 						href={SETUP_GUIDE_URL}
@@ -854,6 +854,7 @@ const ChooseYourSetupPage: NextPage & { disableLibraryProvider?: boolean } = () 
 					</a>
 				</header>
 
+				{!recommendation && currentStep === 0 && <DeviceSetup />}
 				{recommendation ? (
 					<RecommendationView
 						recommendation={recommendation}
