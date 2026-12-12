@@ -174,7 +174,9 @@ function Preview({ files }: { files: Record<string, string> }) {
 export default function RexZurgPage(helpers: Helpers) {
 	const [stack, setStack] = useState(initialStack);
 	const { lan, port, sources, news } = stack;
-	const legacy = stack.version === '1.x';
+	const standalone = stack.version === '1.x';
+	const addon = stack.version === '1.x-rex';
+	const legacy = stack.version !== '2.x';
 	const name = projectName(stack);
 	const ids = sourceIds.filter((id) => sources[id] !== undefined);
 	const change = (patch: Partial<Stack>) => setStack({ ...stack, ...patch });
@@ -189,7 +191,7 @@ export default function RexZurgPage(helpers: Helpers) {
 		});
 	}
 	const error = stackError(stack);
-	const example = !lan && (!legacy || stack.webdav.share);
+	const example = !lan && (!standalone || stack.webdav.share);
 	const preview = { ...stack, lan: lan || '192.168.1.20' };
 	const files = stackError(preview) ? null : projectFiles(preview, helpers);
 	function download() {
@@ -224,11 +226,29 @@ export default function RexZurgPage(helpers: Helpers) {
 						Docker Compose
 					</div>
 					<h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-						{legacy ? 'Set up zurg WebDAV' : 'Set up rex + zurg'}
+						{standalone ? 'Set up zurg WebDAV' : 'Set up rex + zurg'}
 					</h1>
-					<fieldset className="mt-5 grid max-w-3xl gap-2 sm:grid-cols-2">
+					<fieldset className="mt-5 grid gap-2 md:grid-cols-3">
 						<legend className="sr-only">zurg version</legend>
-						{(['2.x', '1.x'] as const).map((version) => (
+						{(
+							[
+								[
+									'2.x',
+									'zurg 2.x · rex + Plex apps',
+									'Sponsor nightly · Multiple sources',
+								],
+								[
+									'1.x-rex',
+									'zurg 1.x · rex + Plex apps',
+									'Public release · Real-Debrid via addon',
+								],
+								[
+									'1.x',
+									'zurg 1.x · Real-Debrid WebDAV',
+									'Public release · Standalone',
+								],
+							] as const
+						).map(([version, title, subtitle]) => (
 							<label
 								key={version}
 								className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 focus-within:ring-2 focus-within:ring-cyan-400 ${stack.version === version ? 'border-cyan-500 bg-cyan-950/40' : 'border-gray-700 hover:bg-gray-800'}`}
@@ -242,24 +262,17 @@ export default function RexZurgPage(helpers: Helpers) {
 									className="size-4 accent-cyan-400"
 								/>
 								<span className="grid gap-1">
-									<strong className="text-sm">
-										zurg {version} ·{' '}
-										{version === '2.x'
-											? 'rex + Plex apps'
-											: 'Real-Debrid WebDAV'}
-									</strong>
-									<span className="text-xs text-gray-300">
-										{version === '2.x'
-											? 'Sponsor nightly · Multiple sources'
-											: 'Public release · Standalone'}
-									</span>
+									<strong className="text-sm">{title}</strong>
+									<span className="text-xs text-gray-300">{subtitle}</span>
 								</span>
 							</label>
 						))}
 					</fieldset>
 					<p className="mt-3 max-w-3xl text-sm leading-6 text-gray-300">
-						{legacy ? (
-							'zurg 1.x serves Real-Debrid over WebDAV. It has no rex feed. Choose 2.x for rex, other providers or Usenet.'
+						{addon ? (
+							'The zurg 1.x addon scans Real-Debrid every ten minutes and streams videos to rex. It uses filenames and IMDb IDs when available. Choose 2.x for more providers or Usenet.'
+						) : standalone ? (
+							'Use Real-Debrid from a WebDAV client. Choose a rex option above to watch in Plex apps.'
 						) : (
 							<>
 								Run one rex server and one zurg per source on Linux. The zurg 2.x
@@ -274,7 +287,7 @@ export default function RexZurgPage(helpers: Helpers) {
 				</header>
 				<div className="grid items-start gap-5 lg:grid-cols-[1.15fr_1fr]">
 					<div className="grid min-w-0 gap-5">
-						{legacy ? (
+						{standalone ? (
 							<section className={panel}>
 								<h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
 									<Server className="text-cyan-300" size={20} aria-hidden />
@@ -394,140 +407,174 @@ export default function RexZurgPage(helpers: Helpers) {
 										</div>
 									</details>
 								</section>
-								<section className={panel}>
-									<div className="flex flex-wrap items-center justify-between gap-2">
-										<h2 className="text-lg font-semibold">Library sources</h2>
-										<button
-											type="button"
-											className="rounded-lg border border-cyan-600/70 px-3 py-2 text-xs font-medium text-cyan-200 hover:bg-cyan-900/40"
-											onClick={() =>
-												change({
-													wanted:
-														stack.wanted &&
-														defaultSources.includes(stack.wanted)
-															? stack.wanted
-															: '',
-													sources: Object.fromEntries(
-														defaultSources.map((id) => [
-															id,
-															sources[id] ?? providers[id].port,
-														])
-													),
-												})
-											}
-										>
-											Use four-source preset
-										</button>
-									</div>
-									<p className="mt-2 mb-4 text-sm leading-5 text-gray-400">
-										The preset selects Real-Debrid, AllDebrid, TorBox and
-										Usenet. Each zurg needs a free local port.
-									</p>
-									<div className="grid gap-2 sm:grid-cols-2">
-										{sourceIds.map((id) => {
-											const selected = sources[id] !== undefined;
-											return (
-												<div
-													key={id}
-													className={`flex min-w-0 items-center gap-1 rounded-lg border pr-2 ${selected ? 'border-cyan-600 bg-cyan-950/40' : 'border-gray-700 bg-gray-900/50 hover:border-gray-500'}`}
-												>
-													<button
-														type="button"
-														aria-pressed={selected}
-														onClick={() => toggle(id)}
-														className="flex min-h-14 min-w-0 flex-1 items-center gap-2 p-2.5 text-left text-sm font-medium"
-													>
-														<span
-															aria-hidden
-															className={`grid size-4 shrink-0 place-items-center rounded border ${selected ? 'border-cyan-300 bg-cyan-300 text-gray-950' : 'border-gray-500'}`}
-														>
-															{selected && (
-																<Check size={14} strokeWidth={3} />
-															)}
-														</span>
-														{providers[id].label}
-													</button>
-													{selected && (
-														<input
-															aria-label={
-																providers[id].label + ' port'
-															}
-															inputMode="numeric"
-															className={
-																field +
-																' max-w-[4.5rem] px-1 text-center'
-															}
-															value={sources[id]}
-															onChange={(event) =>
-																change({
-																	sources: {
-																		...sources,
-																		[id]: event.target.value.trim(),
-																	},
-																})
-															}
-														/>
-													)}
-												</div>
-											);
-										})}
-									</div>
-									{sources.usenet !== undefined && (
-										<fieldset className="mt-5 grid grid-cols-2 gap-3 border-t border-gray-700 pt-3">
-											<legend className="pr-3 text-sm font-semibold">
-												Usenet server
-											</legend>
-											<div className="col-span-2">
-												<Input
-													label="NNTP hostname"
-													value={news.host}
-													onChange={(host) => editNews({ host })}
-													placeholder="news.example.com"
-												/>
-											</div>
+								{addon ? (
+									<section className={panel}>
+										<h2 className="mb-4 text-lg font-semibold">
+											Real-Debrid via rex-addons
+										</h2>
+										<div className="grid gap-3 sm:grid-cols-2">
 											<Input
-												label="NNTP port"
+												label="zurg WebDAV port"
 												numeric
-												value={news.port}
-												onChange={(port) => editNews({ port })}
-											/>
-											<Input
-												label="Connections"
-												numeric
-												value={news.connections}
-												onChange={(connections) =>
-													editNews({ connections })
+												value={stack.webdav.port}
+												onChange={(port) =>
+													change({ webdav: { ...stack.webdav, port } })
 												}
 											/>
-											<label className="col-span-2 flex items-center gap-2 text-sm">
-												<input
-													className="size-4 accent-cyan-400"
-													type="checkbox"
-													checked={news.tls}
-													onChange={(event) =>
-														editNews({
-															tls: event.target.checked,
-															port: event.target.checked
-																? '563'
-																: '119',
-														})
+											<Input
+												label="Addon playback port"
+												numeric
+												value={stack.addonPort}
+												onChange={(addonPort) => change({ addonPort })}
+											/>
+										</div>
+										<p className="mt-3 text-xs leading-5 text-gray-300">
+											Both ports stay on this host. The addon creates zurg
+											Movies and zurg TV Shows. Use Fix Match in Plex if
+											needed.
+										</p>
+									</section>
+								) : (
+									<section className={panel}>
+										<div className="flex flex-wrap items-center justify-between gap-2">
+											<h2 className="text-lg font-semibold">
+												Library sources
+											</h2>
+											<button
+												type="button"
+												className="rounded-lg border border-cyan-600/70 px-3 py-2 text-xs font-medium text-cyan-200 hover:bg-cyan-900/40"
+												onClick={() =>
+													change({
+														wanted:
+															stack.wanted &&
+															defaultSources.includes(stack.wanted)
+																? stack.wanted
+																: '',
+														sources: Object.fromEntries(
+															defaultSources.map((id) => [
+																id,
+																sources[id] ?? providers[id].port,
+															])
+														),
+													})
+												}
+											>
+												Use four-source preset
+											</button>
+										</div>
+										<p className="mt-2 mb-4 text-sm leading-5 text-gray-400">
+											The preset selects Real-Debrid, AllDebrid, TorBox and
+											Usenet. Each zurg needs a free local port.
+										</p>
+										<div className="grid gap-2 sm:grid-cols-2">
+											{sourceIds.map((id) => {
+												const selected = sources[id] !== undefined;
+												return (
+													<div
+														key={id}
+														className={`flex min-w-0 items-center gap-1 rounded-lg border pr-2 ${selected ? 'border-cyan-600 bg-cyan-950/40' : 'border-gray-700 bg-gray-900/50 hover:border-gray-500'}`}
+													>
+														<button
+															type="button"
+															aria-pressed={selected}
+															onClick={() => toggle(id)}
+															className="flex min-h-14 min-w-0 flex-1 items-center gap-2 p-2.5 text-left text-sm font-medium"
+														>
+															<span
+																aria-hidden
+																className={`grid size-4 shrink-0 place-items-center rounded border ${selected ? 'border-cyan-300 bg-cyan-300 text-gray-950' : 'border-gray-500'}`}
+															>
+																{selected && (
+																	<Check
+																		size={14}
+																		strokeWidth={3}
+																	/>
+																)}
+															</span>
+															{providers[id].label}
+														</button>
+														{selected && (
+															<input
+																aria-label={
+																	providers[id].label + ' port'
+																}
+																inputMode="numeric"
+																className={
+																	field +
+																	' max-w-[4.5rem] px-1 text-center'
+																}
+																value={sources[id]}
+																onChange={(event) =>
+																	change({
+																		sources: {
+																			...sources,
+																			[id]: event.target.value.trim(),
+																		},
+																	})
+																}
+															/>
+														)}
+													</div>
+												);
+											})}
+										</div>
+										{sources.usenet !== undefined && (
+											<fieldset className="mt-5 grid grid-cols-2 gap-3 border-t border-gray-700 pt-3">
+												<legend className="pr-3 text-sm font-semibold">
+													Usenet server
+												</legend>
+												<div className="col-span-2">
+													<Input
+														label="NNTP hostname"
+														value={news.host}
+														onChange={(host) => editNews({ host })}
+														placeholder="news.example.com"
+													/>
+												</div>
+												<Input
+													label="NNTP port"
+													numeric
+													value={news.port}
+													onChange={(port) => editNews({ port })}
+												/>
+												<Input
+													label="Connections"
+													numeric
+													value={news.connections}
+													onChange={(connections) =>
+														editNews({ connections })
 													}
 												/>
-												Use TLS for NNTP
-											</label>
-										</fieldset>
-									)}
-								</section>
+												<label className="col-span-2 flex items-center gap-2 text-sm">
+													<input
+														className="size-4 accent-cyan-400"
+														type="checkbox"
+														checked={news.tls}
+														onChange={(event) =>
+															editNews({
+																tls: event.target.checked,
+																port: event.target.checked
+																	? '563'
+																	: '119',
+															})
+														}
+													/>
+													Use TLS for NNTP
+												</label>
+											</fieldset>
+										)}
+									</section>
+								)}
 							</>
 						)}
 						<details className={panel}>
 							<summary className="cursor-pointer text-sm font-medium text-cyan-200">
-								{legacy
+								{standalone
 									? 'Library and repair settings'
 									: 'Playback, libraries and sync'}
 							</summary>
 							<div className="mt-4 grid gap-3">
-								{!legacy && (
+								{!standalone && (
 									<>
 										<Choice
 											label="Transcoding"
@@ -544,6 +591,10 @@ export default function RexZurgPage(helpers: Helpers) {
 												The host must have /dev/dri.
 											</p>
 										)}
+									</>
+								)}
+								{!legacy && (
+									<>
 										<Toggle
 											label="Separate movie and TV libraries by source"
 											checked={stack.split}
@@ -648,7 +699,7 @@ export default function RexZurgPage(helpers: Helpers) {
 									>
 										zurg documentation
 									</a>
-									{!legacy && (
+									{!standalone && (
 										<>
 											{' '}
 											and the{' '}
@@ -666,7 +717,9 @@ export default function RexZurgPage(helpers: Helpers) {
 						<div className="flex flex-wrap items-center justify-between gap-2">
 							<h2 className="text-lg font-semibold">Your project</h2>
 							<span className="flex items-center gap-2 text-sm text-gray-300">
-								{legacy ? (
+								{addon ? (
+									'zurg → addon → rex → Plex'
+								) : standalone ? (
 									'Real-Debrid → WebDAV'
 								) : (
 									<>
@@ -708,7 +761,7 @@ export default function RexZurgPage(helpers: Helpers) {
 				</div>
 				<section className={panel + ' mt-5'}>
 					<h2 className="text-lg font-semibold">Start the stack</h2>
-					{legacy ? (
+					{standalone ? (
 						<div className="mt-3 grid gap-4 text-sm leading-6 text-gray-300 md:grid-cols-3">
 							<p>
 								Extract the ZIP into a private folder on Linux. In zurg-webdav, run
@@ -743,21 +796,42 @@ export default function RexZurgPage(helpers: Helpers) {
 						</div>
 					) : (
 						<ol className="mt-3 grid gap-5 text-sm leading-6 text-gray-300 md:grid-cols-3">
-							<li>
-								<h3 className="font-semibold text-white">1. Unlock the images</h3>
-								Extract the ZIP into a private folder on Linux. In rex-zurg, use the
-								GitHub username of the account with zurg sponsor access. At the
-								password prompt, paste a classic GitHub personal access token from
-								that account with read:packages and repo access.
-								<code className="mt-2 block rounded bg-gray-950 p-3 break-all text-cyan-200">
-									{githubLogin}
-								</code>
-							</li>
+							{addon ? (
+								<li>
+									<h3 className="font-semibold text-white">
+										1. Prepare Real-Debrid
+									</h3>
+									Extract the ZIP into a private folder on Linux. Open rex-zurg
+									and get your{' '}
+									<a
+										className={link}
+										href="https://real-debrid.com/apitoken"
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										Real-Debrid API token
+									</a>
+									. All three images are public.
+								</li>
+							) : (
+								<li>
+									<h3 className="font-semibold text-white">
+										1. Unlock the images
+									</h3>
+									Extract the ZIP into a private folder on Linux. In rex-zurg, use
+									the GitHub username of the account with zurg sponsor access. At
+									the password prompt, paste a classic GitHub personal access
+									token from that account with read:packages and repo access.
+									<code className="mt-2 block rounded bg-gray-950 p-3 break-all text-cyan-200">
+										{githubLogin}
+									</code>
+								</li>
+							)}
 							<li>
 								<h3 className="font-semibold text-white">2. Configure and start</h3>
-								Follow the prompts for each account. Keep Real-Debrid and NNTP
-								accounts on one public IP. Dashboards stay on the host’s loopback
-								address.
+								{addon
+									? 'Enter the token at the API TOKEN prompt. Keep Real-Debrid on one public IP. The first media scan may take time.'
+									: 'Follow the prompts for each account. Keep Real-Debrid and NNTP accounts on one public IP. Dashboards stay on the host’s loopback address.'}
 								<code className="mt-2 block rounded bg-gray-950 p-3 text-cyan-200">
 									python3 setup.py
 									<br />

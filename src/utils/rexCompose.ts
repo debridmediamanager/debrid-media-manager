@@ -23,7 +23,8 @@ export interface Helpers {
 	webdavSetup: string;
 }
 export interface Stack {
-	version: '1.x' | '2.x';
+	version: '1.x' | '1.x-rex' | '2.x';
+	addonPort: string;
 	webdav: { share: boolean; port: string; repair: boolean };
 	name: string;
 	discovery: 'auto' | 'on' | 'off';
@@ -50,6 +51,7 @@ export const initialStack: Stack = {
 	sources: { rd: providers.rd.port },
 	tlsHost: '',
 	version: '2.x',
+	addonPort: '32410',
 	webdav: { share: false, port: '9999', repair: false },
 	name: '',
 	discovery: 'auto',
@@ -102,15 +104,18 @@ export function stackError(stack: Stack) {
 		return 'Start the server name with a letter or number and use up to 64 characters. Avoid special symbols.';
 	if (stack.direct && stack.outsidePort && !port(stack.outsidePort, 1))
 		return 'Use an external port from 1 to 65535.';
-	if (stack.wanted && !stack.sources[stack.wanted])
+	const addon = stack.version === '1.x-rex';
+	if (!addon && stack.wanted && !stack.sources[stack.wanted])
 		return 'Select an active source for Wanted imports.';
 	if (stack.tlsHost && (!hostname(stack.tlsHost) || !stack.tlsHost.includes('.')))
 		return 'Use a certificate hostname without a scheme, port or path.';
-	const ports = [stack.port, ...Object.values(stack.sources)];
+	const ports = addon
+		? [stack.port, stack.webdav.port, stack.addonPort]
+		: [stack.port, ...Object.values(stack.sources)];
 	if (ports.length === 1) return 'Select at least one source.';
 	if (!ports.every((p) => port(p))) return 'Use a port from 1024 to 65535 for each service.';
 	if (new Set(ports).size !== ports.length) return 'Each service needs a different port.';
-	if (stack.sources.usenet) {
+	if (!addon && stack.sources.usenet) {
 		if (!hostname(stack.news.host)) return 'Enter the NNTP server hostname.';
 		if (!port(stack.news.port, 1)) return 'Enter an NNTP port from 1 to 65535.';
 		if (!/^[1-9]\d{0,2}$/.test(stack.news.connections))
@@ -229,11 +234,8 @@ export function webdavAddress(stack: Stack) {
 	return `${stack.webdav.share ? stack.lan : '127.0.0.1'}:${stack.webdav.port}`;
 }
 
-function webdavFiles(stack: Stack, helper: string) {
-	const address = webdavAddress(stack);
-	return {
-		'compose.yaml': `services:
-  zurg-rd:
+function publicService(address: string) {
+	return `  zurg-rd:
     image: ghcr.io/debridmediamanager/zurg-public:v1.0.2
     working_dir: /config
     entrypoint: ["/app/zurg"]
@@ -243,14 +245,25 @@ function webdavFiles(stack: Stack, helper: string) {
       - "${address}:9999"
     volumes:
       - ./zurg-rd:/config
-`,
-		'templates/zurg-rd.yml': `zurg: v1
+`;
+}
+
+function publicTemplate(stack: Stack) {
+	return `zurg: v1
 token: @API_TOKEN@
 host: "0.0.0.0"
 port: "9999"
 rclone_enabled: false
 enable_repair: ${stack.webdav.repair}
-${stack.webdav.share ? 'username: @WEBDAV_USERNAME@\npassword: @WEBDAV_PASSWORD@\n' : ''}${library(stack, 'rd')}`,
+${stack.version === '1.x' && stack.webdav.share ? 'username: @WEBDAV_USERNAME@\npassword: @WEBDAV_PASSWORD@\n' : ''}${library(stack, 'rd')}`;
+}
+
+function webdavFiles(stack: Stack, helper: string) {
+	const address = webdavAddress(stack);
+	return {
+		'compose.yaml': `services:
+${publicService(address)}`,
+		'templates/zurg-rd.yml': publicTemplate(stack),
 		'setup.py': helper,
 		'README.txt': `zurg 1.x · Real-Debrid WebDAV for Linux
 =====================================
@@ -269,11 +282,53 @@ WebDAV     http://${address}/dav/
 Dashboard  http://${address}/
 ${stack.webdav.share ? 'Use the new WebDAV login you created during setup. HTTP is unencrypted.\nUse a trusted LAN only and never forward this port.' : 'Only clients on this Docker host can connect.'}
 
-This public image serves Real-Debrid directly. For a rex feed, generate
-a separate zurg 2.x project. Keep zurg-rd/ private. Setup preserves
+This public image serves Real-Debrid directly. For Plex apps, generate
+a separate project with rex and the zurg 1.x addon or the native zurg 2.x feed. Keep zurg-rd/ private. Setup preserves
 existing configs. Edit zurg-rd/config.yml and restart with docker compose restart.
 ${publicReference}
 `,
+	};
+}
+
+function addonFiles(stack: Stack, helper: string) {
+	const { lan, port, addonPort } = stack;
+	const address = `127.0.0.1:${stack.webdav.port}`;
+	return {
+		'compose.yaml':
+			compose(stack, []) +
+			`
+${publicService(address)}
+  rex-addons:
+    image: ghcr.io/debridmediamanager/rex-addons:sha-76d3b1a
+    restart: unless-stopped
+    env_file: ./feed.env
+    depends_on:
+      rex:
+        condition: service_healthy
+      zurg-rd:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${addonPort}:32410"
+    command:
+      - --bundled
+      - /opt/rex-addons/zurg-only
+      - --listen
+      - 0.0.0.0:32410
+      - --advertise
+      - http://127.0.0.1:${addonPort}
+      - --rex
+      - http://${lan}:${port}
+    volumes:
+      - ./rex-addons:/data
+`,
+		'templates/zurg-rd.yml': publicTemplate(stack),
+		'templates/zurg.json':
+			JSON.stringify(
+				{ server: 'http://zurg-rd:9999', folders: ['movies', 'shows'] },
+				null,
+				2
+			) + '\n',
+		'setup.py': helper,
 	};
 }
 
@@ -281,20 +336,38 @@ export function projectFiles(stack: Stack, helpers: Helpers): Record<string, str
 	const error = stackError(stack);
 	if (error) throw new Error(error);
 	if (stack.version === '1.x') return webdavFiles(stack, helpers.webdavSetup);
+	const addon = stack.version === '1.x-rex';
+	const helper = helpers.setup.replace('@PORT@', stack.port).replace('@LAN@', stack.lan);
 	const ids = sourceIds.filter((id) => stack.sources[id] !== undefined);
 	return {
-		'compose.yaml': compose(stack, ids),
-		...Object.fromEntries(ids.map((id) => [`templates/zurg-${id}.yml`, template(stack, id)])),
-		'setup.py': helpers.setup.replace('@PORT@', stack.port).replace('@LAN@', stack.lan),
+		...(addon
+			? addonFiles(stack, helper)
+			: {
+					'compose.yaml': compose(stack, ids),
+					...Object.fromEntries(
+						ids.map((id) => [`templates/zurg-${id}.yml`, template(stack, id)])
+					),
+					'setup.py': helper,
+				}),
 		'README.txt': `rex + zurg for Linux
 ====================
 
 Extract into a new private directory on ${stack.lan}. Use Docker Engine with
-Compose v2, Python 3.8+ and a GitHub account with zurg sponsor access.
+Compose v2 and Python 3.8+.${addon ? '' : ' Use a GitHub account with zurg sponsor access.'}
 Keep port ${stack.port} on your trusted LAN during setup. Check that the ports
-below are free. Each zurg serves rex over loopback. No FUSE mount is needed.
+below are free. No FUSE mount is needed.
 
-${ids.map((id) => `${providers[id].label}   http://127.0.0.1:${stack.sources[id]}/   zurg-${id}/config.yml`).join('\n')}
+${
+	addon
+		? `Real-Debrid   http://127.0.0.1:${stack.webdav.port}/   zurg-rd/config.yml
+rex-addons    127.0.0.1:${stack.addonPort}   playback for rex only`
+		: ids
+				.map(
+					(id) =>
+						`${providers[id].label}   http://127.0.0.1:${stack.sources[id]}/   zurg-${id}/config.yml`
+				)
+				.join('\n')
+}
 ${stack.transcode === 'gpu' ? '\nCheck /dev/dri exists for hardware transcoding.\n' : ''}${
 			stack.tlsHost
 				? `\nBefore starting, copy the PEM chain for ${stack.tlsHost} to tls/fullchain.pem
@@ -302,14 +375,21 @@ and its private key to tls/privkey.pem. Keep the key private. Renew the
 certificate before expiry and restart rex after replacing both files.\n`
 				: ''
 		}
-1. Use the GitHub username of the account with zurg sponsor access.
+${
+	addon
+		? `1. Get your Real-Debrid API token from https://real-debrid.com/apitoken.
+   All three images are public. The addon reads movies and shows from
+   zurg every ten minutes. It uses filenames and explicit IMDb IDs.
+   Unnumbered videos appear as movies. Use Fix Match in Plex as needed.`
+		: `1. Use the GitHub username of the account with zurg sponsor access.
    At the password prompt, paste a classic GitHub personal access token
    from that account with read:packages and repo access.
-   ${githubLogin}
+   ${githubLogin}`
+}
 
 2. From this directory run the following commands. Enter provider credentials
-   only in the terminal. Keep Real-Debrid and NNTP accounts on one public IP.
-   ${stack.wanted ? `Enter your DMM API key for automatic Wanted imports on ${providers[stack.wanted].label}.` : 'The optional DMM key helps match titles. Wanted imports are disabled.'}
+   only in the terminal. Keep ${addon ? 'Real-Debrid' : 'Real-Debrid and NNTP accounts'} on one public IP.
+   ${addon ? 'Enter the Real-Debrid token only when setup asks for API TOKEN.' : stack.wanted ? `Enter your DMM API key for automatic Wanted imports on ${providers[stack.wanted].label}.` : 'The optional DMM key helps match titles. Wanted imports are disabled.'}
 
    python3 setup.py
    docker compose config --quiet
@@ -326,21 +406,25 @@ certificate before expiry and restart rex after replacing both files.\n`
    Check reports each source after its initial sync. For slow starts see
    docker compose logs --tail 50. Access dashboards from this host or over
    an SSH tunnel. The rex identity endpoint is http://${stack.lan}:${stack.port}/identity.
-${ids
-	.filter((id) => id === 'usenet' || id === 'tbnzb')
-	.map((id) => `   Add NZB files under zurg-${id}/nzbs/.\n`)
-	.join('')}
+${
+	addon
+		? '   The addon registers as addon-zurg. The initial media scan may take time.\n'
+		: ids
+				.filter((id) => id === 'usenet' || id === 'tbnzb')
+				.map((id) => `   Add NZB files under zurg-${id}/nzbs/.\n`)
+				.join('')
+}
 ${
 	stack.direct
 		? `For rex-direct over IPv4, forward TCP ${stack.outsidePort || stack.port} to ${stack.lan}:${stack.port} after claiming.
 IPv6 requires matching ports. Only expose rex if you need remote access.`
 		: 'rex-direct is off. This setting does not configure your firewall.'
 }
-${stack.split ? 'Separate source libraries appear alongside the original Movies and TV Shows.\n' : ''}More settings
+${!addon && stack.split ? 'Separate source libraries appear alongside the original Movies and TV Shows.\n' : ''}More settings
 ${rexReference}
-${zurgReference}
+${addon ? 'https://github.com/debridmediamanager/rex-addons/tree/main/addons/zurg' : zurgReference}
 
-Keep feed.env, rex/ and zurg-*/ private. Back up these directories and files
+Keep feed.env, rex/${addon ? ', rex-addons/' : ''} and zurg-*/ private. Back up these directories and files
 with the stack stopped. Setup skips existing configs. To change one, edit
 its config.yml and restart its service. For upgrades, change the image tags
 in compose.yaml, then run docker compose pull and docker compose up -d.

@@ -23,6 +23,45 @@ describe('rex + zurg project', () => {
 		expect(projectFiles(stack, props)['README.txt']).toContain(command);
 	});
 
+	it('sets up public 1.x with rex through the addon and keeps credentials local', async () => {
+		const { props } = await getStaticProps();
+		render(<RexZurgPage {...props} />);
+		fireEvent.click(screen.getByRole('radio', { name: /1\.x.*rex \+ Plex/ }));
+		expect(screen.queryByText(/docker login/)).toBeNull();
+		expect(screen.queryByText(/DMM Wanted/)).toBeNull();
+		fireEvent.change(screen.getByLabelText('rex’s LAN IP'), { target: { value: stack.lan } });
+		const download = screen.getByRole('button', { name: 'Download rex-zurg.zip' });
+		expect(download).toBeEnabled();
+		fireEvent.change(screen.getByLabelText('Addon playback port'), {
+			target: { value: '9999' },
+		});
+		expect(download).toBeDisabled();
+		const files = projectFiles(
+			{
+				...stack,
+				version: '1.x-rex',
+				addonPort: '33411',
+				webdav: { ...stack.webdav, share: true },
+				sources: { usenet: '9999' },
+				wanted: 'usenet',
+			},
+			props
+		);
+		const compose = files['compose.yaml'];
+		expect(compose).toContain('zurg-public:v1.0.2');
+		expect(compose).toContain('rex-addons:sha-');
+		expect(compose).toContain('127.0.0.1:33411:32410');
+		expect(compose).toContain('http://127.0.0.1:33411');
+		expect(compose).toContain('127.0.0.1:9999:9999');
+		expect(compose).toContain('http://192.168.10.2:32600');
+		expect(files['templates/zurg-rd.yml']).not.toMatch(/rex_url|@WEBDAV_|dmm_api_key/);
+		expect(JSON.parse(files['templates/zurg.json'])).toEqual({
+			server: 'http://zurg-rd:9999',
+			folders: ['movies', 'shows'],
+		});
+		expect(files['README.txt']).not.toMatch(/docker login|sponsor|Usenet|Wanted/);
+		expect(files['README.txt']).toContain('addon-zurg');
+	});
 	it('keeps 1.x standalone and ignores hidden rex and provider values', async () => {
 		const { props } = await getStaticProps();
 		const first = {
@@ -54,7 +93,7 @@ describe('rex + zurg project', () => {
 		const { props } = await getStaticProps();
 		render(<RexZurgPage {...props} />);
 		fireEvent.change(screen.getByLabelText('rex’s LAN IP'), { target: { value: stack.lan } });
-		fireEvent.click(screen.getByRole('radio', { name: /1\.x/ }));
+		fireEvent.click(screen.getByRole('radio', { name: /1\.x.*WebDAV/ }));
 		expect(screen.getByRole('button', { name: 'Download zurg-webdav.zip' })).toBeEnabled();
 		expect(screen.queryByText(/docker login/)).toBeNull();
 		expect(screen.queryByLabelText('rex port')).toBeNull();

@@ -29,6 +29,26 @@ class SetupTest(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "large library"):
             self.helper["check"]()
 
+    def test_public_rex_stack_sets_up_and_checks_the_addon(self):
+        Path("templates/zurg-usenet.yml").unlink()
+        Path("templates/zurg-rd.yml").write_text("token: @API_TOKEN@")
+        template = Path("templates/zurg.json")
+        template.write_text('{"server":"http://zurg-rd:9999"}')
+        with patch("getpass.getpass", side_effect=["example"]) as prompts:
+            self.helper["configure"]()
+            self.assertIn("API TOKEN", prompts.call_args[0][0])
+            self.assertEqual(Path("zurg-rd/config.yml").read_text(), 'token: "example"')
+            config = Path("rex-addons/addons/zurg/config.json")
+            self.assertEqual(config.read_text(), template.read_text())
+            config.write_text("{}")
+            self.helper["configure"]()
+            self.assertEqual(config.read_text(), "{}")
+        self.helper["request"] = lambda method, path: b'{"sources":[{"name":"rd"}]}'
+        with self.assertRaisesRegex(SystemExit, "large library"):
+            self.helper["check"]()
+        self.helper["request"] = lambda method, path: b'{"sources":[{"name":"addon-zurg"}]}'
+        self.helper["check"]()
+
     def test_wanted_requires_a_nonempty_dmm_key(self):
         Path("templates/zurg-usenet.yml").write_text("dmm_api_key: @WANTED_DMM@\n")
         with patch("getpass.getpass", side_effect=[" ", "example-key"]):

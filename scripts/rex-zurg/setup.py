@@ -39,10 +39,19 @@ def configure():
         with FEED.open("x") as out:
             out.write("REX_FEED_TOKEN=" + secrets.token_hex(32) + "\n")
     token = feed_token()
+    addon = Path("templates/zurg.json")
+    if addon.exists():
+        config = Path("rex-addons/addons/zurg/config.json")
+        if not config.exists():
+            config.parent.mkdir(parents=True, exist_ok=True)
+            with config.open("x", encoding="utf-8") as out:
+                out.write(addon.read_text(encoding="utf-8"))
     if not pending:
         print("Configs already exist. Edit each zurg-*/config.yml directly.")
         return
-    if any("@WANTED_DMM@" in p.read_text(encoding="utf-8") for p in pending):
+    if addon.exists():
+        dmm = ""
+    elif any("@WANTED_DMM@" in p.read_text(encoding="utf-8") for p in pending):
         dmm = ask("DMM API key for automatic Wanted imports")
     else:
         dmm = getpass.getpass("DMM API key for title matching (optional, Enter to skip): ")
@@ -98,8 +107,10 @@ def check():
     sources = json.loads(request("GET", "/rex/sources")).get("sources", [])
     registered = {s["name"] for s in sources}
     missing = []
-    for template in sorted(Path("templates").glob("*.yml")):
-        name = template.stem[len("zurg-"):]
+    names = [p.stem[len("zurg-"):] for p in sorted(Path("templates").glob("*.yml"))]
+    if Path("templates/zurg.json").exists():
+        names = ["addon-zurg"]
+    for name in names:
         print(name, "registered" if name in registered else "waiting for zurg")
         if name not in registered:
             missing.append(name)
