@@ -43,14 +43,10 @@ describe('Hashlists Page', () => {
 	});
 
 	it('shows loading state', () => {
-		// The page fetches from GitHub API directly
-		cy.intercept(
-			'GET',
-			'**/api.github.com/repos/debridmediamanager/hashlists/contents*',
-			(req) => {
-				req.reply({ delay: 2000, body: [] });
-			}
-		);
+		// Hold the names response open while checking the loading indicator.
+		cy.intercept('GET', '**/api/hashlists/names', (req) => {
+			req.reply({ delay: 2000, body: { names: [] } });
+		});
 
 		cy.visit('/hashlists', authSetup);
 		// Loading text shown in the status area
@@ -58,7 +54,7 @@ describe('Hashlists Page', () => {
 	});
 
 	it('shows error on failed load', () => {
-		cy.intercept('GET', '**/api.github.com/repos/debridmediamanager/hashlists/contents*', {
+		cy.intercept('GET', '**/api/hashlists/names', {
 			statusCode: 500,
 			body: { message: 'Failed to fetch hashlists' },
 		}).as('hashlistError');
@@ -66,6 +62,6 @@ describe('Hashlists Page', () => {
 		cy.visit('/hashlists', authSetup);
 		cy.wait('@hashlistError');
 		// The page shows the error message from the fetch response
-		cy.get('.text-red-400').should('be.visible');
+		cy.contains('Failed to fetch hashlists').should('be.visible');
 	});
 });

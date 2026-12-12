@@ -43,17 +43,18 @@ describe('Library Page', () => {
 
 	it('shows a refresh button', () => {
 		cy.visit('/library', authSetup);
-		cy.get('button').should('have.length.greaterThan', 0);
+		cy.get('button[aria-label="Refresh library"]').should('be.visible');
 	});
 
 	it('shows action buttons', () => {
 		cy.visit('/library', authSetup);
-		cy.contains('Go Home').should('exist');
+		cy.contains('button', 'Select Shown').should('be.visible');
+		cy.contains('button', 'Backup').should('be.visible');
 	});
 
 	it('has a Go Home link', () => {
 		cy.visit('/library', authSetup);
-		cy.contains('Go Home').should('be.visible').and('have.attr', 'href', '/');
+		cy.get('a[aria-label="Go Home"]').should('be.visible').and('have.attr', 'href', '/');
 	});
 
 	it('shows loading state while fetching torrents', () => {

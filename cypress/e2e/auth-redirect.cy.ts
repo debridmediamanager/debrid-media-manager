@@ -3,9 +3,9 @@ describe('Auth Redirects', () => {
 		cy.clearLocalStorage();
 	});
 
-	it('redirects unauthenticated users from / to /start', () => {
+	it('shows sign-in at the home URL for unauthenticated users', () => {
 		cy.visit('/');
-		cy.url().should('include', '/start');
+		cy.location('pathname').should('eq', '/');
 		cy.contains('Welcome to Debrid Media Manager').should('be.visible');
 	});
 
@@ -50,6 +50,7 @@ describe('Auth Redirects', () => {
 				win.localStorage.setItem('rd:refreshToken', JSON.stringify('test_refresh'));
 			},
 		});
-		cy.url().should('not.include', '/start');
+		cy.location('pathname').should('eq', '/');
+		cy.contains('a', 'Library').should('have.attr', 'href', '/library');
 	});
 });

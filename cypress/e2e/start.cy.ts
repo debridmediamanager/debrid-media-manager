@@ -9,33 +9,50 @@ describe('Start Page (Unauthenticated)', () => {
 		cy.get('svg').should('exist');
 	});
 
-	it('shows login buttons for all three debrid services', () => {
-		cy.contains('button', 'Login with Real Debrid').should('be.visible');
-		cy.contains('button', 'Login with AllDebrid').should('be.visible');
-		cy.contains('button', 'Login with Torbox').should('be.visible');
+	it('offers all provider logins', () => {
+		for (const name of [
+			'Real Debrid',
+			'AllDebrid',
+			'Torbox',
+			'Premiumize',
+			'Offcloud',
+			'Debrid-Link',
+			'put.io',
+		]) {
+			cy.contains('button', 'Login with ' + name).should('be.visible');
+		}
+		cy.contains('a', 'Login with Easynews').should('have.attr', 'href', '/easynews/login');
 	});
 
-	it('shows sign-up links for all three debrid services', () => {
-		cy.contains('a', 'Create an account with RealDebrid').should(
-			'have.attr',
-			'target',
-			'_blank'
-		);
-		cy.contains('a', 'Create an account with AllDebrid').should(
-			'have.attr',
-			'target',
-			'_blank'
-		);
-		cy.contains('a', 'Create an account with Torbox').should('have.attr', 'target', '_blank');
+	it('opens provider sign-up links in a new tab', () => {
+		for (const name of [
+			'RealDebrid',
+			'AllDebrid',
+			'Torbox',
+			'Premiumize',
+			'Offcloud',
+			'Debrid-Link',
+			'put.io',
+		]) {
+			cy.get(`a[aria-label="Create an account with ${name}"]`).should(
+				'have.attr',
+				'target',
+				'_blank'
+			);
+		}
 	});
 
-	it('shows data storage policy', () => {
-		cy.contains('Data Storage Policy').should('be.visible');
-		cy.contains('no data or logs are stored on our servers').should('be.visible');
+	it('explains browser storage and when the server keeps a key', () => {
+		cy.contains('p', 'Your logins stay in your browser')
+			.should('be.visible')
+			.and('contain', 'Our server keeps a key')
+			.and('contain', 'across devices if you turn that on');
 	});
 
-	it('shows open source link', () => {
-		cy.contains('a', 'open source').should('have.attr', 'target', '_blank');
+	it('links to the source repository', () => {
+		cy.contains('a', 'Open source')
+			.should('have.attr', 'target', '_blank')
+			.and('have.attr', 'href', 'https://github.com/debridmediamanager/debrid-media-manager');
 	});
 
 	it('navigates to Real Debrid login on button click', () => {

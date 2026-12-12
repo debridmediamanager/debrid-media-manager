@@ -42,7 +42,7 @@ describe('Navigation', () => {
 
 	it('navigates from library to home', () => {
 		cy.visit('/library', authSetup);
-		cy.contains('Go Home').click();
+		cy.get('a[aria-label="Go Home"]').click();
 		cy.url().should('eq', Cypress.config().baseUrl + '/');
 	});
 
@@ -64,9 +64,10 @@ describe('Navigation', () => {
 		cy.url().should('eq', Cypress.config().baseUrl + '/');
 	});
 
-	it('unauthenticated user is redirected to /start', () => {
-		cy.visit('/');
-		cy.url().should('include', '/start');
+	it('a protected link takes a signed-out visitor to sign-in', () => {
+		cy.visit('/library');
+		cy.location('pathname').should('eq', '/start');
+		cy.contains('Welcome to Debrid Media Manager').should('be.visible');
 	});
 
 	it('authenticated user visiting /start is redirected home', () => {

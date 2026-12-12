@@ -73,10 +73,15 @@ for (const { name, path, indexerUrl } of [
 		it('points at gatekeeper when this browser has no key', () => {
 			visitAsSponsor(path, null);
 
-			cy.get('[data-testid="field-API Key"]').should(
-				'contain',
-				'your DMM API key from gatekeeper'
-			);
+			cy.get('[data-testid="field-API Key"]').within(() => {
+				cy.get('code').should('have.text', 'your DMM API key');
+				cy.contains('from gatekeeper').should('be.visible');
+				cy.contains('a', 'Get it').should(
+					'have.attr',
+					'href',
+					`https://gatekeeper.debridmediamanager.com/?ref=dmm${path}`
+				);
+			});
 			cy.get('[aria-label="Reveal API key"]').should('not.exist');
 		});
 
@@ -92,11 +97,16 @@ for (const { name, path, indexerUrl } of [
 			visitAsVisitor(path);
 
 			cy.get('[data-testid="field-URL"]').should('contain', indexerUrl);
-			cy.get('[data-testid="field-API Key"]').should(
-				'contain',
-				'your DMM API key from gatekeeper'
-			);
-			cy.contains('A sponsor feature').should('exist');
+			cy.get('[data-testid="field-API Key"]').within(() => {
+				cy.get('code').should('have.text', 'your DMM API key');
+				cy.contains('from gatekeeper').should('be.visible');
+				cy.contains('a', 'Get it').should(
+					'have.attr',
+					'href',
+					`https://gatekeeper.debridmediamanager.com/?ref=dmm${path}`
+				);
+			});
+			cy.get('[data-testid="sponsor-strip"]').should('contain', 'Needs a DMM API key');
 			cy.contains('a', 'gatekeeper').should(
 				'have.attr',
 				'href',

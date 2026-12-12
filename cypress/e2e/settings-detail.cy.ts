@@ -42,18 +42,12 @@ describe('Settings Detail', () => {
 		cy.get('select, input[type="radio"], [role="radiogroup"]').should('exist');
 	});
 
-	it('persists settings after page reload', () => {
+	it('persists TorBox cache-only adds after a reload', () => {
 		cy.visit('/settings', authSetup);
-		cy.get('input[type="checkbox"]').first().as('firstCheckbox');
-		cy.get('@firstCheckbox')
-			.invoke('prop', 'checked')
-			.then((initialState) => {
-				cy.get('@firstCheckbox').click();
-				cy.reload();
-				cy.get('input[type="checkbox"]')
-					.first()
-					.invoke('prop', 'checked')
-					.should('not.eq', initialState);
-			});
+		cy.get('#dmm-tb-cache-only').should('not.be.checked').check();
+		cy.reload();
+		cy.get('#dmm-tb-cache-only').should('be.checked').uncheck();
+		cy.reload();
+		cy.get('#dmm-tb-cache-only').should('not.be.checked');
 	});
 });
