@@ -134,6 +134,24 @@ describe('SettingsSection', () => {
 		expect(localStorage.getItem('settings:defaultResultsTab')).toBe('usenet');
 	});
 
+	it('leaves the subtitle-flags box unticked when the browser refuses to save it', async () => {
+		render(<SettingsSection />);
+		const box = screen.getByLabelText(
+			'Show embedded subtitle flags on search results'
+		) as HTMLInputElement;
+		const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+			throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');
+		});
+		try {
+			await userEvent.setup().click(box);
+		} finally {
+			setItem.mockRestore();
+		}
+
+		expect(box.checked).toBe(false);
+		expect(localStorage.getItem('settings:showSubtitleFlags')).toBeNull();
+	});
+
 	// Requested in #xmas-wishlist: SenPlayer is the iOS/tvOS player on a current
 	// FFmpeg build, and it answers a different x-callback-url action than the
 	// other two iOS entries, so the option carries its own os key.

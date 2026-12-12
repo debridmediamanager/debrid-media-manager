@@ -276,9 +276,15 @@ export const SettingsSection = () => {
 	);
 	const handleShowSubtitleFlagsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const checked = e.target.checked;
-		setShowSubtitleFlags(checked);
-		if (typeof localStorage !== 'undefined')
+		// Show what was saved: a box ticked while the browser refused the write
+		// would read as on until the next page load turned it back off.
+		try {
 			localStorage.setItem('settings:showSubtitleFlags', String(checked));
+		} catch {
+			toast.error('Your browser did not save this setting.');
+			return;
+		}
+		setShowSubtitleFlags(checked);
 	};
 
 	const handleHideRdBlockedTorrentsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
