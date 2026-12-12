@@ -249,42 +249,47 @@ describe('Movie Detail Page', () => {
 		cy.contains('button', 'RD (0%)').then(($button) => {
 			const button = $button[0];
 			const win = button.ownerDocument.defaultView!;
+			const rect = button.getBoundingClientRect();
 			win.scrollBy({
-				top: button.getBoundingClientRect().y - (win.innerHeight - 32),
+				top: rect.top + rect.height / 2 - (win.innerHeight - 32),
 				behavior: 'instant',
 			});
 		});
-		// The toast slides over the row. Its first intersection can be less than
-		// a pixel high, so rounding an offset inside it can hit the parent span.
-		// Wait for the actual click target to be under the warning, then click
-		// that same point with Cypress's normal actionability checks.
+		// At 1440px the responsive card puts only the rightmost 17px of
+		// the delete button under the warning. Click inside the overlap,
+		// keeping enough clearance for Cypress to round the coordinates.
+		const coveredPoint = (button: HTMLElement) => {
+			const doc = button.ownerDocument;
+			const notice = [...doc.querySelectorAll('[role="status"]')].find((node) =>
+				node.textContent?.includes('RD slots full. Retrying in 5s...')
+			);
+			expect(notice, 'slots warning still visible').to.exist;
+			const rect = button.getBoundingClientRect();
+			const warning = notice!.getBoundingClientRect();
+			const left = Math.max(rect.left, warning.left);
+			const right = Math.min(rect.right, warning.right);
+			const x = (left + right) / 2;
+			const y = rect.top + rect.height / 2;
+			expect(right - left, 'delete button overlaps warning').to.be.greaterThan(6);
+			expect(y, 'delete row inside warning').to.be.within(
+				warning.top + 3,
+				warning.bottom - 3
+			);
+			const hit = doc.elementFromPoint(x, y);
+			expect(
+				hit === button || button.contains(hit),
+				'actual user point reaches RD delete beneath the visible warning'
+			).to.equal(true);
+			return { x: x - rect.left, y: y - rect.top };
+		};
 		cy.contains('button', 'RD (0%)')
 			.should(($button) => {
-				const button = $button[0];
-				const doc = button.ownerDocument;
-				const notice = [...doc.querySelectorAll('[role="status"]')].find((node) =>
-					node.textContent?.includes('RD slots full. Retrying in 5s...')
-				);
-				expect(notice, 'slots warning still visible').to.exist;
-				const rect = button.getBoundingClientRect();
-				const warning = notice!.getBoundingClientRect();
-				const x = rect.left + rect.width / 2;
-				const y = rect.top + rect.height / 2;
-				expect(x, 'delete center inside warning horizontally').to.be.within(
-					warning.left + 1,
-					warning.right - 1
-				);
-				expect(y, 'delete center inside warning vertically').to.be.within(
-					warning.top + 1,
-					warning.bottom - 1
-				);
-				const hit = doc.elementFromPoint(x, y);
-				expect(
-					hit === button || button.contains(hit),
-					'actual user point reaches RD delete beneath the visible warning'
-				).to.equal(true);
+				coveredPoint($button[0]);
 			})
-			.click('center', { scrollBehavior: false });
+			.then(($button) => {
+				const { x, y } = coveredPoint($button[0]);
+				cy.wrap($button).click(x, y, { scrollBehavior: false });
+			});
 		cy.wait('@card455Delete');
 		cy.then(() => {
 			expect(deletes).to.deep.equal([providerRow.id]);
