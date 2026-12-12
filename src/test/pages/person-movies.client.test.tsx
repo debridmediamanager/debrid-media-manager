@@ -39,6 +39,15 @@ describe('PersonMoviesPage responsive content', () => {
 		});
 	});
 
+	it('waits for the route parameter before offering navigation', async () => {
+		vi.mocked(useRouter).mockReturnValue({ query: {}, isReady: false } as ReturnType<
+			typeof useRouter
+		>);
+		const Page = (await import('@/pages/person/[personSlug]/movies')).default;
+		render(<Page />);
+		expect(screen.queryAllByRole('link', { name: /^(Movies|TV Shows)/ })).toHaveLength(0);
+	});
+
 	it('allows a long real credit title to wrap inside its narrow card', async () => {
 		const PersonMoviesPage = (await import('@/pages/person/[personSlug]/movies')).default;
 		render(<PersonMoviesPage />);

@@ -1,36 +1,77 @@
 import useLocalStorage from '@/hooks/localStorage';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function TraktCallbackPage() {
-	const router = useRouter();
-	const [_, setRefreshToken] = useLocalStorage<string>('trakt:refreshToken');
-	const [_2, setAccessToken] = useLocalStorage<string>('trakt:accessToken');
-	const [erroMessage, setErrorMessage] = useState('');
+	const {
+		isReady,
+		query: { code, error },
+		push,
+	} = useRouter();
+	const [, setRefreshToken] = useLocalStorage<string>('trakt:refreshToken');
+	const [, setAccessToken] = useLocalStorage<string>('trakt:accessToken');
+	const [errorMessage, setErrorMessage] = useState('');
+	const exchanged = useRef(false);
 
 	useEffect(() => {
-		const { code } = router.query;
-		if (!code) {
+		// Next hydrates this page before it supplies the query. A code is single use.
+		if (!isReady || exchanged.current) return;
+		if (error || typeof code !== 'string' || !code.trim()) {
+			setErrorMessage(
+				error === 'access_denied'
+					? 'Trakt sign-in was cancelled.'
+					: 'Trakt did not return a valid sign-in code. Please try again.'
+			);
 			return;
 		}
-		fetch(
-			'/api/trakt/exchange?code=' +
-				code +
-				`&redirect=${window.location.origin}/trakt/callback`
-		)
-			.then((res) => res.json())
-			.then((data) => {
-				if (data.error) {
-					setErrorMessage(`Error: ${data.error}, ${data.error_description}`);
+		exchanged.current = true;
+		const query = new URLSearchParams({
+			code,
+			redirect: window.location.origin + '/trakt/callback',
+		});
+		fetch('/api/trakt/exchange?' + query)
+			.then(async (res) => {
+				const data = await res.json();
+				if (data?.error) {
+					setErrorMessage(
+						`Error: ${data.error}${data.error_description ? ', ' + data.error_description : ''}`
+					);
+					return;
+				}
+				if (
+					!res.ok ||
+					typeof data?.access_token !== 'string' ||
+					!data.access_token ||
+					typeof data.refresh_token !== 'string' ||
+					!data.refresh_token ||
+					!Number.isFinite(data.expires_in) ||
+					data.expires_in <= 0
+				) {
+					setErrorMessage('Trakt did not return a valid session. Please try again.');
 					return;
 				}
 				setAccessToken(data.access_token, data.expires_in);
 				setRefreshToken(data.refresh_token);
-				router.push('/');
+				return push('/');
 			})
-			.catch((err) => setErrorMessage(String(err)));
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [router]);
+			.catch(() => setErrorMessage('Could not complete Trakt sign-in. Please try again.'));
+	}, [isReady, code, error, push, setAccessToken, setRefreshToken]);
 
-	return <>{erroMessage}</>;
+	return (
+		<main className="mx-auto max-w-lg p-6 text-center">
+			{errorMessage ? (
+				<>
+					<p role="alert" className="mb-4">
+						{errorMessage}
+					</p>
+					<Link href="/" className="underline">
+						Back to dashboard
+					</Link>
+				</>
+			) : (
+				<p role="status">Signing in to Trakt…</p>
+			)}
+		</main>
+	);
 }

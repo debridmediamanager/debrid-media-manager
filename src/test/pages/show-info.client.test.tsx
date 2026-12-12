@@ -60,6 +60,16 @@ describe('ShowInfoPage', () => {
 		} as any);
 	});
 
+	it('waits for the route parameter before offering navigation', async () => {
+		vi.mocked(useRouter).mockReturnValue({ query: {}, isReady: false } as ReturnType<
+			typeof useRouter
+		>);
+		const Page = (await import('@/pages/show/[imdbid]/info')).default;
+		render(<Page />);
+		expect(screen.queryByRole('link', { name: 'Back to show' })).not.toBeInTheDocument();
+		expect(screen.queryByTitle('Show related media')).not.toBeInTheDocument();
+	});
+
 	it('should show loading state initially', async () => {
 		const axios = (await import('axios')).default;
 		vi.mocked(axios.get).mockReturnValue(new Promise(() => {}));

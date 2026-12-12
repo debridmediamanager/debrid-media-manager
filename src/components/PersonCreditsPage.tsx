@@ -131,20 +131,22 @@ export default function PersonCreditsPage({ tab }: { tab: 'movies' | 'shows' }) 
 			<main className="mx-auto max-w-6xl px-4 py-8">
 				<h1 className="mb-4 text-2xl font-bold">{personName}</h1>
 
-				<div className="mb-4 flex gap-2">
-					<Link
-						href={`/person/${personSlug}/movies`}
-						className={tabClass(tab === 'movies')}
-					>
-						Movies{data ? ` (${data.movies.length})` : ''}
-					</Link>
-					<Link
-						href={`/person/${personSlug}/shows`}
-						className={tabClass(tab === 'shows')}
-					>
-						TV Shows{data ? ` (${data.shows.length})` : ''}
-					</Link>
-				</div>
+				{personSlug && (
+					<div className="mb-4 flex gap-2">
+						<Link
+							href={`/person/${personSlug}/movies`}
+							className={tabClass(tab === 'movies')}
+						>
+							Movies{data ? ` (${data.movies.length})` : ''}
+						</Link>
+						<Link
+							href={`/person/${personSlug}/shows`}
+							className={tabClass(tab === 'shows')}
+						>
+							TV Shows{data ? ` (${data.shows.length})` : ''}
+						</Link>
+					</div>
+				)}
 
 				{statusMessage && (
 					<div className="mb-4 rounded border border-yellow-500 bg-yellow-900/30 px-4 py-2 text-sm text-yellow-100">
