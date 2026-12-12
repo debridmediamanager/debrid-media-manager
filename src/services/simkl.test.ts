@@ -3,6 +3,7 @@ import invalidGrant400 from '../test/fixtures/simkl/invalid-grant-400.json';
 import listItems200 from '../test/fixtures/simkl/list-items-200.json';
 import premiumOnly200 from '../test/fixtures/simkl/premium-only-200.json';
 import privateList403 from '../test/fixtures/simkl/private-list-403.json';
+import revoke200 from '../test/fixtures/simkl/revoke-200.json';
 import token200 from '../test/fixtures/simkl/token-200.json';
 import userLists200 from '../test/fixtures/simkl/user-lists-200.json';
 import userSettings200 from '../test/fixtures/simkl/user-settings-200.json';
@@ -33,6 +34,7 @@ import {
 	getSimklUser,
 	getSimklUserLists,
 	refreshSimklToken,
+	revokeSimklToken,
 } from './simklProvider';
 import { simklUserSchema } from './simklSchemas';
 
@@ -404,5 +406,28 @@ describe('simklItemHref', () => {
 		expect(
 			simklItemHref({ title: 'x', type: 'movie', ids: { simkl_id: 5, imdb: 'not-an-id' } })
 		).toBeNull();
+	});
+});
+
+describe('revokeSimklToken', () => {
+	it('accepts JSON null on a successful revocation', async () => {
+		await expect(revokeSimklToken('test-token', respond(revoke200))).resolves.toBeUndefined();
+	});
+
+	it('accepts an empty 204 response', async () => {
+		await expect(
+			revokeSimklToken('test-token', respond(undefined, 204))
+		).resolves.toBeUndefined();
+	});
+
+	it('rejects unexpected values and provider errors', async () => {
+		await expect(revokeSimklToken('test-token', respond(false))).rejects.toMatchObject({
+			code: 'invalid_provider_response',
+		});
+		await expect(
+			revokeSimklToken('test-token', respond(invalidGrant400, 400))
+		).rejects.toMatchObject({
+			status: 400,
+		});
 	});
 });

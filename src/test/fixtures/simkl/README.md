@@ -6,6 +6,7 @@ documented shapes, not successful live authentication or paid-list access.
 
 | File                           | Provenance                                                                                                                                                                         |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `revoke-200.json`              | Captured from Simkl on 2026-12-12. `POST /oauth2/revoke` returned HTTP 200 with a JSON null body.                                                                                  |
 | `user-token-required-401.json` | Captured from production on 2026-09-21: `GET https://api.simkl.com/lists/76609` with DMM's V2 `client_id` and no `Authorization` header.                                           |
 | `user-lists-200.json`          | `GET /lists/user/{userId}` 200 example, `openapi.json` (`examples.lists`).                                                                                                         |
 | `list-items-200.json`          | `GET /lists/{id}` 200 example, `openapi.json` (`examples.list`).                                                                                                                   |

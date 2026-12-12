@@ -179,4 +179,5 @@ export const simklApiErrorSchema = v.object({
 	message: v.string(),
 	status: v.number(),
 });
-export const simklRevokeSchema = v.object({}).rest(v.unknown());
+// Simkl returns JSON null on success. readSimklBody maps an empty response to {}.
+export const simklRevokeSchema = v.object({}).rest(v.unknown()).nullable();
