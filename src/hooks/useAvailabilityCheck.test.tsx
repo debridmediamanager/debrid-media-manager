@@ -1,5 +1,6 @@
 import { SearchResult } from '@/services/mediasearch';
 import retest from '@/test/fixtures/realdebrid/rd-add-name-retest-2026-10-13.json';
+import rateLimit from '@/test/fixtures/torbox/ratelimit-2026-11-02.json';
 import { isRdBlockedName } from '@/utils/deInfringe';
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -725,6 +726,27 @@ describe('useAvailabilityCheck', () => {
 			expect(mockCheckDatabaseAvailabilityTb).toHaveBeenCalled();
 		});
 
+		it.each(['refused', 'thrown'])(
+			'records a %s TorBox batch as failed without reporting a miss',
+			async (mode) => {
+				if (mode === 'refused')
+					mockCheckCachedStatus.mockResolvedValueOnce(rateLimit.rateLimited.body);
+				else
+					mockCheckCachedStatus.mockRejectedValueOnce({
+						response: { data: rateLimit.rateLimited.body },
+					});
+				const { result } = renderAvailabilityHook({ rdKey: null, adKey: null });
+				await act(async () => {
+					await result.current.checkServiceAvailabilityBulk(searchResults, ['TB']);
+				});
+				expect(mockCheckCachedStatus).toHaveBeenCalledTimes(1);
+				expect(searchResults.map((r) => r.cacheChecks?.tb?.state)).toEqual([
+					'failed',
+					'failed',
+				]);
+				expect(mockToast.success).not.toHaveBeenCalled();
+			}
+		);
 		it('marks bulk AD live-check hits available even when database refresh returns no rows', async () => {
 			mockCheckDatabaseAvailabilityAd.mockResolvedValue(0);
 			const { result } = renderAvailabilityHook({ rdKey: null, torboxKey: null });

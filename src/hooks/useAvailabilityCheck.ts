@@ -942,19 +942,26 @@ export function useAvailabilityCheck(
 					services.includes('TB')
 						? (async () => {
 								const batchSize = 100;
-								const allCached: Record<string, any> = {};
+								const allCached: TorBoxCachedResponse = {};
+								const failedHashes = new Set<string>();
 								for (let i = 0; i < tbTargets.length; i += batchSize) {
 									const batch = tbTargets.slice(i, i + batchSize);
-									const resp = await checkCachedStatus(
-										{
-											hash: batch.map((t) => t.hash),
-											format: 'object',
-											list_files: true,
-										},
+									const hashes = batch.map((t) => t.hash);
+									// A rejected batch says nothing about these hashes. Keep the
+									// other batches and services, even when this provider is down.
+									const reply = await checkCachedStatus(
+										{ hash: hashes, format: 'object', list_files: true },
 										torboxKey!
-									);
-									if (resp.success && resp.data) {
-										Object.assign(allCached, resp.data as any);
+									).catch(() => null);
+									if (
+										reply?.success &&
+										reply.data &&
+										typeof reply.data === 'object' &&
+										!Array.isArray(reply.data)
+									) {
+										Object.assign(allCached, reply.data);
+									} else {
+										for (const hash of hashes) failedHashes.add(hash);
 									}
 									checkProgress.TB = {
 										completed: Math.min(i + batchSize, tbTargets.length),
@@ -973,7 +980,7 @@ export function useAvailabilityCheck(
 									removeChecking(result.hash, ['TB']);
 									return {
 										item: result,
-										success: true,
+										success: !failedHashes.has(result.hash),
 										result: { result, isCachedInTB },
 									};
 								});
