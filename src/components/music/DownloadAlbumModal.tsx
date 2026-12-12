@@ -29,14 +29,14 @@ export default function DownloadAlbumModal({ album, onConfirm, onClose }: Downlo
 			aria-labelledby="music-download-album-title"
 		>
 			<div
-				className="relative mx-4 w-full max-w-md rounded-2xl border border-white/10 bg-gray-900 p-6 shadow-2xl"
+				className="relative mx-4 max-h-[95dvh] w-full max-w-md min-w-0 overflow-y-auto rounded-2xl border border-white/10 bg-gray-900 p-6 [overflow-wrap:anywhere] shadow-2xl max-sm:p-4"
 				onClick={(e) => e.stopPropagation()}
 			>
 				<button
 					type="button"
 					onClick={onClose}
 					aria-label="Close download dialog"
-					className="absolute right-4 top-4 text-gray-400 transition-colors hover:text-white"
+					className="absolute top-2 right-2 p-2 text-gray-400 transition-colors hover:text-white"
 				>
 					<X className="h-5 w-5" />
 				</button>
@@ -52,39 +52,18 @@ export default function DownloadAlbumModal({ album, onConfirm, onClose }: Downlo
 					&middot; {formatSize(album.totalBytes)}
 				</p>
 
-				<ul className="mb-6 flex flex-col gap-3 text-sm text-gray-300">
-					<li className="flex gap-2">
-						<span aria-hidden="true" className="text-green-500">
-							&bull;
-						</span>
-						<span>
-							Each track is saved as its own file, so your browser will ask whether
-							this site may{' '}
-							<strong className="text-white">download multiple files</strong>. Choose{' '}
-							<strong className="text-white">Allow</strong> &mdash; otherwise only the
-							first track is saved.
-						</span>
-					</li>
-					<li className="flex gap-2">
-						<span aria-hidden="true" className="text-green-500">
-							&bull;
-						</span>
-						<span>
-							Tracks are fetched one at a time, so a large album takes a while. Keep
-							this tab open until the downloads finish.
-						</span>
-					</li>
-					<li className="flex gap-2">
-						<span aria-hidden="true" className="text-green-500">
-							&bull;
-						</span>
-						<span>
-							Everything lands in your normal downloads folder, not in a per-album
-							subfolder.
-						</span>
-					</li>
-				</ul>
-
+				<div className="mb-5 space-y-3 text-sm text-gray-300">
+					<p>
+						If your browser asks to{' '}
+						<strong className="text-white">download multiple files</strong>, choose{' '}
+						<strong className="text-white">Allow</strong>. Otherwise you may only get
+						the first track.
+					</p>
+					<p>
+						Keep this tab open. Tracks save one at a time to your downloads folder
+						without a separate album folder.
+					</p>
+				</div>
 				<div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
 					<button
 						type="button"

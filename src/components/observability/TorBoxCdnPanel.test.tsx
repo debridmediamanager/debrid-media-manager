@@ -140,6 +140,7 @@ describe('TorBoxCdnPanel', () => {
 		render(<TorBoxCdnPanel />);
 		await waitFor(() => expect(submitCdnProbe).toHaveBeenCalledTimes(1));
 
+		expect(screen.getByTestId('cdn-retest')).toHaveClass('min-h-9');
 		fireEvent.click(screen.getByTestId('cdn-retest'));
 
 		await waitFor(() => expect(submitCdnProbe).toHaveBeenCalledTimes(2));

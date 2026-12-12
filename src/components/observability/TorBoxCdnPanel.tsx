@@ -72,7 +72,7 @@ export function TorBoxCdnPanel() {
 					onClick={() => test()}
 					disabled={testing}
 					data-testid="cdn-retest"
-					className="flex items-center gap-1.5 text-xs font-medium text-slate-400 transition-colors hover:text-slate-300 disabled:cursor-not-allowed disabled:opacity-50"
+					className="flex min-h-9 items-center gap-1.5 text-xs font-medium text-slate-400 transition-colors hover:text-slate-300 disabled:cursor-not-allowed disabled:opacity-50"
 					title="Test the CDN nodes again from your browser"
 				>
 					{testing ? (

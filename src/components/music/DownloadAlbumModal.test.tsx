@@ -52,6 +52,12 @@ describe('DownloadAlbumModal', () => {
 		expect(screen.getByText(/60\.0 MB/)).toBeInTheDocument();
 	});
 
+	it('keeps the album actions reachable on short landscape screens', () => {
+		renderModal();
+		const panel = screen.getByRole('dialog').firstElementChild;
+		expect(panel).toHaveClass('max-h-[95dvh]', 'overflow-y-auto');
+		expect(screen.getByRole('button', { name: 'Close download dialog' })).toHaveClass('p-2');
+	});
 	it('warns about the browser multiple-download prompt', () => {
 		renderModal();
 		expect(screen.getByText('download multiple files')).toBeInTheDocument();

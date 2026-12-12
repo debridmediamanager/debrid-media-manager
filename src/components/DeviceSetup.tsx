@@ -25,7 +25,7 @@ export function DeviceSetup() {
 				{device && (
 					<button
 						type="button"
-						className="text-sm text-cyan-200 underline"
+						className="min-h-9 text-sm text-cyan-200 underline"
 						onClick={() => {
 							setDevice(undefined);
 							setGoal(undefined);

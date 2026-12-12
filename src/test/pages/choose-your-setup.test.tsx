@@ -1236,7 +1236,9 @@ describe('Device-first setup before sign-in', () => {
 				guide.getByText(/TorBox Pro hosted NZBs require a computer/)
 			).toBeInTheDocument();
 		}
-		fireEvent.click(guide.getByRole('button', { name: 'Change device' }));
+		const changeDevice = guide.getByRole('button', { name: 'Change device' });
+		expect(changeDevice).toHaveClass('min-h-9');
+		fireEvent.click(changeDevice);
 		expect(screen.getByRole('button', { name: device })).toBeInTheDocument();
 	});
 });

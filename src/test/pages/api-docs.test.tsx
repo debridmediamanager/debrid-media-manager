@@ -136,6 +136,11 @@ describe('/api-docs page', () => {
 		expect(html).toContain('.scalar-card-content { grid-template-columns: minmax(0, 1fr); }');
 	});
 
+	it('gives both compact selectors room for a finger on phones', () => {
+		expect(html).toContain('.client-libraries__select');
+		expect(html).toContain('.scalar-button.h-fit.w-full');
+		expect(html).toContain('min-height: 36px');
+	});
 	it('is what /api-docs serves', async () => {
 		const config = await loadConfig();
 		if (!config.rewrites) throw new Error('Expected Next rewrite configuration');
