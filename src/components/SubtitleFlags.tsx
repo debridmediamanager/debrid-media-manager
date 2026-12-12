@@ -8,7 +8,7 @@ export default function SubtitleFlags({ coverage }: { coverage?: SubtitleCoverag
 	if (!languages.length && !unknown) return null;
 	return (
 		<div className="flex flex-wrap gap-x-2 text-xs text-gray-300" data-testid="subtitle-flags">
-			<span>Subs:</span>
+			<span>{coverage.remux ? 'Subs (RemuxDB):' : 'Subs:'}</span>
 			{languages.map((code) => {
 				const description =
 					total > 1 ? `${code} in ${counts[code]} of ${total} ${unit}s` : code;

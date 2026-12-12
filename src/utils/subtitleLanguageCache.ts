@@ -29,7 +29,14 @@ export const STORAGE_KEY = 'dmm:subtitleFiles:v3';
 type Entry = [SubtitleFile[] | null, number];
 type Store = Record<string, Entry>;
 
+// A cached local miss must not hide an opted-in result, and external
+// results must never appear on TV pages or after opting out.
+function cacheKey(hash: string, deps: CacheDeps) {
+	return deps.remuxMovie ? deps.remuxMovie + ':' + hash : hash;
+}
+
 export interface CacheDeps {
+	remuxMovie?: string;
 	storage?: Pick<Storage, 'getItem' | 'setItem'> | null;
 	now?: () => number;
 }
@@ -131,7 +138,7 @@ export function cachedSubtitleLanguages(hashes: string[], deps: CacheDeps = {}) 
 	const unknown = new Set<string>();
 	const missing: string[] = [];
 	for (const hash of hashes) {
-		const entry = store[hash];
+		const entry = store[cacheKey(hash, deps)];
 		if (!Array.isArray(entry) || !(entry[1] > now)) missing.push(hash);
 		else if (validFiles(entry[0])) known.set(hash, entry[0]);
 		else if (entry[0] === null) unknown.add(hash);
@@ -149,7 +156,12 @@ export function cacheSubtitleLanguages(
 	const now = (deps.now ?? Date.now)();
 	const store = readStore(deps);
 	for (const [hash, languages] of answers) {
-		store[hash] = [languages, now + (languages ? HIT_TTL_MS : MISS_TTL_MS)];
+		const ttl = deps.remuxMovie
+			? (languages ? 4 * 60 : 30) * 60_000
+			: languages
+				? HIT_TTL_MS
+				: MISS_TTL_MS;
+		store[cacheKey(hash, deps)] = [languages, now + ttl];
 	}
 	writeStore(store, deps);
 }
@@ -184,7 +196,11 @@ export async function fetchSubtitleLanguages(
 				const response = await post(ROUTE, {
 					method: 'POST',
 					headers: { 'content-type': 'application/json' },
-					body: JSON.stringify({ hashes: batch, view: 'subtitles' }),
+					body: JSON.stringify({
+						hashes: batch,
+						view: 'subtitles',
+						remuxMovie: deps.remuxMovie,
+					}),
 					signal: deps.signal,
 				});
 				if (response.status === 429) {
@@ -193,7 +209,8 @@ export async function fetchSubtitleLanguages(
 					continue;
 				}
 				if (!response.ok) break;
-				const { subtitles, releases } = (await response.json()) as {
+				const { subtitles, releases, remuxUnavailable } = (await response.json()) as {
+					remuxUnavailable?: boolean;
 					subtitles?: Record<string, unknown>;
 					releases?: Record<string, unknown>;
 				};
@@ -204,7 +221,11 @@ export async function fetchSubtitleLanguages(
 					const files = subtitles?.[hash] ?? subtitleFilesOfRelease(releases?.[hash]);
 					answers.set(hash, validFiles(files) ? files : null);
 				}
-				cacheSubtitleLanguages(answers, deps);
+				// A timeout or cooldown leaves missing releases retryable.
+				const cacheable = remuxUnavailable
+					? new Map([...answers].filter(([, files]) => files))
+					: answers;
+				cacheSubtitleLanguages(cacheable, deps);
 				onBatch(answers);
 			} catch {
 				// flags are a nicety; the results work without them

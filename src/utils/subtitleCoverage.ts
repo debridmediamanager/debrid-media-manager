@@ -15,6 +15,7 @@ export interface SubtitleCoverage {
 	unknown: number;
 	counts: Record<string, number>;
 	unspecified?: Set<string>;
+	remux?: boolean;
 }
 
 export type SubtitleLanguageMap = ReadonlyMap<string, SubtitleCoverage>;
@@ -38,7 +39,14 @@ function countTracks(
 			}
 		}
 	}
-	return { unit, total, unknown, counts, unspecified };
+	return {
+		unit,
+		total,
+		unknown,
+		counts,
+		unspecified,
+		remux: files.some((f) => f.source === 'remuxdb'),
+	};
 }
 
 function movieCoverage(result: SearchResult, files: SubtitleFile[]) {

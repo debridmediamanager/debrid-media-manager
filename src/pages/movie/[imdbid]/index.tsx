@@ -804,7 +804,10 @@ const MovieSearch: FunctionComponent = () => {
 	const resultHashes = useMemo(() => searchResults.map((r) => r.hash), [searchResults]);
 	const { files: subtitleFiles, checking: checkingSubtitles } = useSubtitleLanguages(
 		resultHashes,
-		showSubtitleFlags || filteringBySubs
+		showSubtitleFlags || filteringBySubs,
+		getLocalStorageBoolean('settings:remuxMovieSubtitles', false) && typeof imdbid === 'string'
+			? imdbid
+			: undefined
 	);
 
 	const [includePartial, setIncludePartial] = useState(false);

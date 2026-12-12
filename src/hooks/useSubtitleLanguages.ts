@@ -11,7 +11,7 @@ export const SETTLE_MS = 800;
  * and only for hashes the cache does not already answer. A hash absent from
  * `files` is unknown.
  */
-export function useSubtitleLanguages(hashes: string[], enabled: boolean) {
+export function useSubtitleLanguages(hashes: string[], enabled: boolean, remuxMovie?: string) {
 	const [files, setFiles] = useState<Map<string, SubtitleFile[]>>(() => new Map());
 	const [checking, setChecking] = useState(false);
 
@@ -29,7 +29,7 @@ export function useSubtitleLanguages(hashes: string[], enabled: boolean) {
 			// Take what the cache holds now. A hash it no longer answers for (expired,
 			// or cached as having no snapshot) loses any languages read earlier: it is
 			// unknown until it is answered again, so a failed refresh cannot keep it known.
-			const { known, missing } = cachedSubtitleLanguages(wanted);
+			const { known, missing } = cachedSubtitleLanguages(wanted, { remuxMovie });
 			setFiles(known);
 			if (!missing.length) return;
 			setChecking(true);
@@ -46,7 +46,7 @@ export function useSubtitleLanguages(hashes: string[], enabled: boolean) {
 						return next;
 					});
 				},
-				{ signal: controller.signal }
+				{ signal: controller.signal, remuxMovie }
 			);
 			if (!controller.signal.aborted) setChecking(false);
 		}, SETTLE_MS);
@@ -55,7 +55,7 @@ export function useSubtitleLanguages(hashes: string[], enabled: boolean) {
 			controller.abort();
 			setChecking(false);
 		};
-	}, [key, enabled]);
+	}, [key, enabled, remuxMovie]);
 
 	return { files, checking };
 }

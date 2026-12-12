@@ -193,3 +193,33 @@ it('round trips regional evidence and discards malformed cached variants', () =>
 	expect(cached.known.get(hash(1))).toEqual([file]);
 	expect(cached.missing).toEqual([hash(2)]);
 });
+
+it('separates RemuxDB by title and opt-in and retries a transient outage', async () => {
+	const storage = memoryStorage();
+	const movie = { storage, remuxMovie: 'tt0133093', now: () => 0 };
+	const h = hash(1);
+	const video = {
+		source: 'remuxdb',
+		bytes: 5,
+		seconds: 20,
+		name: '',
+		languages: ['eng'],
+		untagged: false,
+	};
+	cacheSubtitleLanguages(new Map([[h, null]]), { storage, now: movie.now });
+	expect(cachedSubtitleLanguages([h], movie).missing).toEqual([h]);
+	const post = vi
+		.fn()
+		.mockResolvedValueOnce(ok({ subtitles: {}, remuxUnavailable: true }))
+		.mockResolvedValueOnce(ok({ subtitles: { [h]: [video] } }));
+	await fetchSubtitleLanguages([h], () => {}, { ...movie, post });
+	expect(JSON.parse(post.mock.calls[0][1].body).remuxMovie).toEqual(movie.remuxMovie);
+	expect(cachedSubtitleLanguages([h], movie).missing).toEqual([h]);
+	await fetchSubtitleLanguages([h], () => {}, { ...movie, post });
+	expect(cachedSubtitleLanguages([h], movie).known.get(h)).toEqual([video]);
+	expect(cachedSubtitleLanguages([h], { ...movie, remuxMovie: 'tt1234567' }).known.size).toBe(0);
+	expect(cachedSubtitleLanguages([h], { storage, now: movie.now }).unknown.has(h)).toBe(true);
+	expect(cachedSubtitleLanguages([h], { ...movie, now: () => 4 * 3600_000 + 1 }).missing).toEqual(
+		[h]
+	);
+});

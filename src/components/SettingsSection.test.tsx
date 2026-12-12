@@ -147,6 +147,17 @@ describe('SettingsSection', () => {
 		expect(localStorage.getItem('settings:tbCacheOnly')).toBe('true');
 	});
 
+	it('keeps RemuxDB opt-in separate from local subtitle flags', async () => {
+		render(<SettingsSection />);
+		const box = screen.getByLabelText(
+			'Check RemuxDB for missing movie subtitles'
+		) as HTMLInputElement;
+		expect(box.checked).toBe(false);
+		await userEvent.setup().click(box);
+		expect(localStorage.getItem('settings:remuxMovieSubtitles')).toBe('true');
+		expect(localStorage.getItem('settings:showSubtitleFlags')).toBeNull();
+	});
+
 	it('leaves the subtitle-flags box unticked when the browser refuses to save it', async () => {
 		render(<SettingsSection />);
 		const box = screen.getByLabelText(

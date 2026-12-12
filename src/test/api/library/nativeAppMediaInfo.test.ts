@@ -4,10 +4,12 @@ import torrentsHandler from '@/pages/api/torrents/mediainfo';
 import { RATE_LIMIT_CONFIGS } from '@/services/rateLimit/configs';
 import { repository } from '@/services/repository';
 import refused from '@/test/fixtures/library/native-app-mediainfo-refused-2026-11-13.json';
+import movie from '@/test/fixtures/torrentSnapshot/remuxdb-movie-2026-12-12.json';
 import partialPack from '@/test/fixtures/torrentSnapshot/zurg-direct-0.11.0-partial-pack.json';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
 import { verifyIdentity } from '@/utils/browserStateIdentity';
 import { storedProbes, TorrentSnapshot, toStoredSnapshot } from '@/utils/torrentSnapshot';
+import axios from 'axios';
 import type { NextApiHandler } from 'next';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -202,4 +204,56 @@ describe('per-IP limits', () => {
 		expect(statuses).toEqual([...Array(10).fill(200), 429]);
 		expect(verifyIdentity).toHaveBeenCalledTimes(10);
 	});
+});
+
+// A real downloaded Matrix listing with no zurg or contributed probe, and
+// the matching RemuxDB version. Only fields used for matching and tags kept.
+it('fills an opted-in movie gap by exact file and keeps the default response local', async () => {
+	const { imdbId, listing, version } = movie;
+	const body = { hashes: [listing.hash], view: 'subtitles' };
+	const headers = { ...NATIVE, 'sec-fetch-site': 'same-origin' };
+	vi.mocked(repository.getSnapshotsByHashes).mockResolvedValue([]);
+	vi.mocked(repository.checkAvailability).mockResolvedValue([listing]);
+	const get = vi
+		.spyOn(axios, 'get')
+		.mockResolvedValue({ status: 200, data: [version], headers: {} });
+	try {
+		expect((await call(libraryHandler, body, headers))._getData()).toEqual({ subtitles: {} });
+		expect(get).not.toHaveBeenCalled();
+		const res = await call(libraryHandler, { ...body, remuxMovie: imdbId }, headers);
+		expect(res._getData()).toMatchObject({
+			subtitles: {
+				[listing.hash]: [
+					{ source: 'remuxdb', bytes: version.size, languages: ['eng', 'rus'] },
+				],
+			},
+		});
+		expect(get).toHaveBeenCalledTimes(1);
+		expect(get).toHaveBeenCalledWith(
+			'https://remuxdb.1632022.xyz/api/media/tt0133093/versions',
+			expect.anything()
+		);
+		expect(JSON.stringify(get.mock.calls)).not.toContain(listing.hash);
+		expect(JSON.stringify(res._getData())).not.toContain('Blu-Ray');
+	} finally {
+		get.mockRestore();
+	}
+});
+
+it('keeps local results through a failed movie lookup and skips covered hashes', async () => {
+	const headers = { ...NATIVE, 'sec-fetch-site': 'same-origin' };
+	const missing = movie.listing.hash;
+	const body = { hashes: [HASH, missing], view: 'subtitles', remuxMovie: movie.imdbId };
+	vi.mocked(repository.checkAvailability).mockRejectedValueOnce(new Error('unavailable'));
+	const res = await call(libraryHandler, body, headers);
+	expect(repository.checkAvailability).toHaveBeenCalledWith(movie.imdbId, [missing]);
+	expect(res._getData()).toMatchObject({
+		remuxUnavailable: true,
+		subtitles: { [HASH]: expect.any(Array) },
+	});
+	vi.mocked(repository.checkAvailability).mockClear();
+	await call(libraryHandler, { ...body, hashes: [HASH] }, headers);
+	await call(libraryHandler, { ...body, remuxMovie: 'tt0133093:1:1' }, headers);
+	await call(libraryHandler, { ...body, view: undefined }, headers);
+	expect(repository.checkAvailability).not.toHaveBeenCalled();
 });

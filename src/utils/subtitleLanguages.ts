@@ -193,6 +193,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 /** Search needs one small record per video, never the download URL or raw probe. */
 export interface SubtitleFile {
+	source?: 'remuxdb';
 	name: string;
 	bytes: number;
 	seconds: number;

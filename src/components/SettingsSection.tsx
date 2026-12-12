@@ -274,18 +274,23 @@ export const SettingsSection = () => {
 	const [showSubtitleFlags, setShowSubtitleFlags] = useState(() =>
 		getLocalStorageBoolean('settings:showSubtitleFlags', false)
 	);
-	const handleShowSubtitleFlagsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		const checked = e.target.checked;
-		// Show what was saved: a box ticked while the browser refused the write
-		// would read as on until the next page load turned it back off.
-		try {
-			localStorage.setItem('settings:showSubtitleFlags', String(checked));
-		} catch {
-			toast.error('Your browser did not save this setting.');
-			return;
-		}
-		setShowSubtitleFlags(checked);
-	};
+	const [remuxMovieSubtitles, setRemuxMovieSubtitles] = useState(() =>
+		getLocalStorageBoolean('settings:remuxMovieSubtitles', false)
+	);
+	const saveSubtitleSetting =
+		(key: string, set: (checked: boolean) => void) =>
+		(e: React.ChangeEvent<HTMLInputElement>) => {
+			const checked = e.target.checked;
+			// Show what was saved: a box ticked while the browser refused the write
+			// would read as on until the next page load turned it back off.
+			try {
+				localStorage.setItem(key, String(checked));
+			} catch {
+				toast.error('Your browser did not save this setting.');
+				return;
+			}
+			set(checked);
+		};
 
 	const [tbCacheOnly, setTbCacheOnly] = useState(() =>
 		getLocalStorageBoolean('settings:tbCacheOnly', false)
@@ -756,7 +761,10 @@ export const SettingsSection = () => {
 										type="checkbox"
 										className="h-5 w-5 rounded border-gray-600 bg-gray-800"
 										checked={showSubtitleFlags}
-										onChange={handleShowSubtitleFlagsChange}
+										onChange={saveSubtitleSetting(
+											'settings:showSubtitleFlags',
+											setShowSubtitleFlags
+										)}
 									/>
 									<label
 										htmlFor="dmm-show-subtitle-flags"
@@ -771,6 +779,23 @@ export const SettingsSection = () => {
 									Latin American Spanish or <code>subs:zh-Hant</code> for
 									Traditional Chinese. Packs must match every episode in the
 									selected season unless you include partial matches.
+								</p>
+								<label className="mt-2 flex items-center gap-2 font-semibold">
+									<input
+										type="checkbox"
+										className="h-5 w-5 rounded border-gray-600 bg-gray-800"
+										checked={remuxMovieSubtitles}
+										onChange={saveSubtitleSetting(
+											'settings:remuxMovieSubtitles',
+											setRemuxMovieSubtitles
+										)}
+									/>
+									Check RemuxDB for missing movie subtitles
+								</label>
+								<p className="mt-1 text-xs text-gray-400">
+									When you use subtitle flags or filters and DMM lacks a scan, DMM
+									may send the movie’s IMDb ID to RemuxDB. File matching stays on
+									DMM.
 								</p>
 							</div>
 

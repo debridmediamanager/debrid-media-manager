@@ -1,5 +1,6 @@
 import { validateDmmApiKeyHeader } from '@/pages/api/zurg/auth';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
+import { remuxMovieSubtitles } from '@/services/remuxMovieSubtitles';
 import { repository as db } from '@/services/repository';
 import { subtitleFilesOfRelease, type SubtitleFile } from '@/utils/subtitleLanguages';
 import { storedProbes, withContributedProbes } from '@/utils/torrentSnapshot';
@@ -51,7 +52,28 @@ export async function mediaInfoHandler(
 				if (videos.length) subtitles[hash] = videos;
 			} else if (Object.keys(files).length) releases[hash] = { files };
 		}
-		return res.status(200).json(subtitlesOnly ? { subtitles } : { releases });
+		if (!subtitlesOnly) return res.status(200).json({ releases });
+		// Only the compact movie search view opts in. A local scan with zero
+		// subtitles is evidence too and always wins over a remote report.
+		const imdbId = req.body?.remuxMovie;
+		const missing = wanted.filter((hash) => !subtitles[hash]);
+		if (
+			missing.length &&
+			typeof imdbId === 'string' &&
+			/^tt\d{7,10}$/.test(imdbId) &&
+			process.env.REMUXDB_ENABLED !== 'false'
+		) {
+			try {
+				// checkAvailability checks the IMDb association and blocked hashes.
+				const listings = await db.checkAvailability(imdbId, missing);
+				const fallback = await remuxMovieSubtitles(imdbId, listings);
+				if (!fallback) return res.status(200).json({ subtitles, remuxUnavailable: true });
+				for (const hash of missing) if (fallback[hash]) subtitles[hash] = fallback[hash];
+			} catch {
+				return res.status(200).json({ subtitles, remuxUnavailable: true });
+			}
+		}
+		return res.status(200).json({ subtitles });
 	} catch (error) {
 		console.error('Failed to read stored media info', error);
 		return res.status(500).json({ error: 'Internal server error' });
