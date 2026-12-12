@@ -304,8 +304,6 @@ const UsenetResults = ({
 		let current = true;
 		setLookup(undefined);
 		setTransferred(new Map());
-		setSentIds(new Set());
-		setAddedIds(new Set());
 		if (!results?.length) return;
 		let failed = false;
 		fetchNzb2rdTransfers(
@@ -323,9 +321,22 @@ const UsenetResults = ({
 			current = false;
 		};
 	}, [results, rdKey]);
+
+	// A send can finish after a login switch. Keep its reply and its cleanup
+	// from touching a new send of the same release on the next account.
+	const rdAccount = useRef(0);
+	const tbAccount = useRef(0);
 	useEffect(() => {
+		rdAccount.current++;
+		setSendingIds(new Set());
+		setSentIds(new Set());
+		setAddedIds(new Set());
+	}, [rdKey]);
+	useEffect(() => {
+		tbAccount.current++;
+		setTbSending(new Set());
 		setTbSent(new Set());
-	}, [torboxLogin, imdbId, seasonNum]);
+	}, [torboxLogin]);
 
 	useEffect(() => {
 		if (imdbId) fetchResults();
@@ -367,6 +378,7 @@ const UsenetResults = ({
 		// exactly as a TorBox or AllDebrid send does. `followNzb2rdTransfer` runs
 		// detached: the row is "Sent" the moment the job exists, and the Usenet
 		// pass that follows is minutes long.
+		const account = rdAccount.current;
 		const toastId = toast.loading(
 			isAdd ? `${label}: adding to your library...` : `${label}: submitting transfer...`,
 			{ duration: TRANSFER_STEP_TOAST_MS }
@@ -391,6 +403,7 @@ const UsenetResults = ({
 				returnPath: returnPath(),
 			});
 
+			if (account !== rdAccount.current) return toast.dismiss(toastId);
 			if (isNzb2rdDuplicate(job)) {
 				setTransferred((prev) =>
 					new Map(prev).set(result.id, {
@@ -458,16 +471,18 @@ const UsenetResults = ({
 			});
 			follow(job.id);
 		} catch (e) {
+			if (account !== rdAccount.current) return toast.dismiss(toastId);
 			toast.error(`${label}: ${e instanceof Error ? e.message : 'send failed'}`, {
 				id: toastId,
 				duration: TRANSFER_TOAST_MS,
 			});
 		} finally {
-			setSendingIds((prev) => {
-				const next = new Set(prev);
-				next.delete(result.id);
-				return next;
-			});
+			if (account === rdAccount.current)
+				setSendingIds((prev) => {
+					const next = new Set(prev);
+					next.delete(result.id);
+					return next;
+				});
 		}
 	};
 
@@ -477,11 +492,13 @@ const UsenetResults = ({
 		if (!torboxKey || tbSending.has(result.id) || tbSent.has(result.id)) return;
 
 		setTbSending((prev) => new Set(prev).add(result.id));
+		const account = tbAccount.current;
 		const toastId = toast.loading('Usenet → TorBox: sending the NZB…', {
 			duration: TRANSFER_STEP_TOAST_MS,
 		});
 		try {
 			const sent = await sendNzbToTorBox(torboxKey, result.id, result.title);
+			if (account !== tbAccount.current) return toast.dismiss(toastId);
 			setTbSent((prev) => new Set(prev).add(result.id));
 			toast.success(
 				sent.kind === 'cached'
@@ -492,16 +509,18 @@ const UsenetResults = ({
 				{ id: toastId, duration: TRANSFER_TOAST_MS }
 			);
 		} catch (e) {
+			if (account !== tbAccount.current) return toast.dismiss(toastId);
 			toast.error(`Usenet → TorBox: ${e instanceof Error ? e.message : 'send failed'}`, {
 				id: toastId,
 				duration: TRANSFER_TOAST_MS,
 			});
 		} finally {
-			setTbSending((prev) => {
-				const next = new Set(prev);
-				next.delete(result.id);
-				return next;
-			});
+			if (account === tbAccount.current)
+				setTbSending((prev) => {
+					const next = new Set(prev);
+					next.delete(result.id);
+					return next;
+				});
 		}
 	};
 

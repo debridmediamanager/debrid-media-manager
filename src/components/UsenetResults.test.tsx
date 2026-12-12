@@ -3,7 +3,7 @@ import BEBOP from '@/test/fixtures/usenet/cowboy-bebop-tt0213338-season1.json';
 import type * as Nzb2rdModule from '@/utils/nzb2rd';
 import type { Nzb2rdTransferSummary } from '@/utils/nzb2rd';
 import { createTvEpisodeReader, summarizeTvEpisodes } from '@/utils/tvEpisodes';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { Mock } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -33,6 +33,7 @@ vi.mock('@/utils/nzb2rd', async (importOriginal) => {
 });
 vi.mock('react-hot-toast', () => {
 	const toastMock = {
+		dismiss: vi.fn(),
 		success: (...args: unknown[]) => toastSuccess(...args),
 		error: (...args: unknown[]) => toastError(...args),
 		loading: (...args: unknown[]) => toastLoading(...args),
@@ -60,6 +61,14 @@ function mockSearch(results: UsenetResult[] = RESULTS, transfers: unknown[] = []
 	);
 	vi.stubGlobal('fetch', fetchMock);
 	return fetchMock;
+}
+
+// The table can paint before its transfer lookup runs. Only queue a one-shot
+// response for the send once that lookup has made its own request.
+async function waitForTransferLookup(fetchMock: Mock) {
+	await waitFor(() =>
+		expect(fetchMock.mock.calls.some(([url]) => url === '/api/nzb2rd/registered')).toBe(true)
+	);
 }
 
 const searchCalls = (mock: Mock) =>
@@ -549,7 +558,7 @@ describe('UsenetResults', () => {
 	it('sends a release to nzb2rd with the user RD key and marks the row sent', async () => {
 		const fetchMock = mockSearch();
 		render(<UsenetResults imdbId="tt1418646" rdKey="rd-key" />);
-		await waitFor(() => expect(screen.getByRole('table')).toBeInTheDocument());
+		await waitForTransferLookup(fetchMock);
 
 		fetchMock.mockResolvedValueOnce({
 			ok: true,
@@ -595,7 +604,7 @@ describe('UsenetResults', () => {
 
 		const fetchMock = mockSearch();
 		render(<UsenetResults imdbId="tt1418646" rdKey="rd-key" />);
-		await waitFor(() => expect(screen.getByRole('table')).toBeInTheDocument());
+		await waitForTransferLookup(fetchMock);
 
 		fetchMock.mockResolvedValueOnce({
 			ok: true,
@@ -616,7 +625,7 @@ describe('UsenetResults', () => {
 	it('surfaces a send failure and leaves the row re-sendable', async () => {
 		const fetchMock = mockSearch();
 		render(<UsenetResults imdbId="tt1418646" rdKey="rd-key" />);
-		await waitFor(() => expect(screen.getByRole('table')).toBeInTheDocument());
+		await waitForTransferLookup(fetchMock);
 
 		fetchMock.mockResolvedValueOnce({
 			ok: false,
@@ -740,7 +749,7 @@ describe('UsenetResults', () => {
 	it('tracks a started job so the Transfers page can follow it', async () => {
 		const fetchMock = mockSearch();
 		render(<UsenetResults imdbId="tt0944947" seasonNum={2} rdKey="rd-key" />);
-		await waitFor(() => expect(screen.getByRole('table')).toBeInTheDocument());
+		await waitForTransferLookup(fetchMock);
 
 		fetchMock.mockResolvedValueOnce({
 			ok: true,
@@ -762,7 +771,7 @@ describe('UsenetResults', () => {
 	it('reports an already-finished release as added to your own library', async () => {
 		const fetchMock = mockSearch();
 		render(<UsenetResults imdbId="tt1418646" rdKey="rd-key" />);
-		await waitFor(() => expect(screen.getByRole('table')).toBeInTheDocument());
+		await waitForTransferLookup(fetchMock);
 
 		fetchMock.mockResolvedValueOnce({
 			ok: true,
@@ -786,7 +795,7 @@ describe('UsenetResults', () => {
 	it("follows someone else's in-flight job so the result reaches this account", async () => {
 		const fetchMock = mockSearch();
 		render(<UsenetResults imdbId="tt1418646" rdKey="rd-key" />);
-		await waitFor(() => expect(screen.getByRole('table')).toBeInTheDocument());
+		await waitForTransferLookup(fetchMock);
 
 		fetchMock.mockResolvedValueOnce({
 			ok: true,
@@ -1087,4 +1096,57 @@ describe('UsenetResults — season pack badge', () => {
 			])
 		);
 	});
+});
+
+it('a late TorBox send cannot disable another account’s release', async () => {
+	mockSearch(BEBOP.results.slice(0, 1) as UsenetResult[]);
+	fetchTorBoxPlanMock.mockResolvedValue(2);
+	let finish!: (v: unknown) => void;
+	sendNzbToTorBoxMock.mockReturnValueOnce(
+		new Promise((resolve) => {
+			finish = resolve;
+		})
+	);
+	const page = (key: string) => (
+		<UsenetResults imdbId="tt0213338" seasonNum={1} rdKey={null} torboxKey={key} />
+	);
+	const button = () => screen.getByRole('button', { name: /^send .* to torbox$/i });
+	const { rerender } = render(page('first'));
+	await waitFor(() => expect(button()).toBeEnabled());
+	await userEvent.click(button());
+	expect(sendNzbToTorBoxMock).toHaveBeenCalledOnce();
+	rerender(page('second'));
+	await waitFor(() => expect(button()).toBeEnabled());
+	await act(async () => finish({ kind: 'started', usenetId: 1 }));
+	expect(button()).toBeEnabled();
+});
+
+it('a late Real-Debrid claim cannot mark another account’s release as added', async () => {
+	const fetchMock = mockSearch(BEBOP.results.slice(0, 1) as UsenetResult[]);
+	const page = (key: string) => <UsenetResults imdbId="tt0213338" seasonNum={1} rdKey={key} />;
+	const { rerender } = render(page('first'));
+	await waitForTransferLookup(fetchMock);
+	const send = within(screen.getAllByRole('row')[1]).getByRole('button', { name: /^send/i });
+	let finish!: (v: unknown) => void;
+	fetchMock.mockReturnValueOnce(
+		new Promise((resolve) => {
+			finish = resolve;
+		})
+	);
+	await userEvent.click(send);
+	expect(fetchMock.mock.calls.at(-1)?.[0]).toContain('/jobs');
+	rerender(page('second'));
+	await act(async () =>
+		finish({
+			ok: true,
+			json: async () => ({
+				duplicate: 'completed',
+				jobId: 'job-1',
+				infoHash: 'd'.repeat(40),
+				added: true,
+			}),
+		})
+	);
+	expect(screen.queryByRole('button', { name: /added/i })).not.toBeInTheDocument();
+	expect(searchCalls(fetchMock)).toHaveLength(1);
 });
