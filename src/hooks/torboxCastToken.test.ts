@@ -92,7 +92,14 @@ describe('useTorBoxCastToken', () => {
 			await new Promise((resolve) => setTimeout(resolve, 0));
 		});
 
-		expect(saveTorBoxCastProfile).toHaveBeenCalledWith('test-key', 100, 100, 100, false);
+		expect(saveTorBoxCastProfile).toHaveBeenCalledWith(
+			'test-key',
+			100,
+			100,
+			100,
+			false,
+			undefined
+		);
 	});
 
 	it('saves the profile only once across effect re-runs', async () => {
@@ -141,7 +148,14 @@ describe('useTorBoxCastToken', () => {
 		const [url] = vi.mocked(global.fetch).mock.calls[0];
 		expect(String(url)).not.toContain('test-key');
 		expect(setToken).toHaveBeenCalledWith('tb-token-456');
-		expect(saveTorBoxCastProfile).toHaveBeenCalledWith('test-key', 100, 100, 100, false);
+		expect(saveTorBoxCastProfile).toHaveBeenCalledWith(
+			'test-key',
+			100,
+			100,
+			100,
+			false,
+			undefined
+		);
 	});
 
 	// Seen 2026-11-14: the home page called this hook bare, so every TorBox member got a

@@ -1,5 +1,6 @@
 import type { ScrapeSearchResult } from '@/services/mediasearch';
 import { repository } from '@/services/repository';
+import odyssey from '@/test/fixtures/castOrder/odyssey-tb-2026-11-08.json';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	filterSeasonEpisodes,
@@ -16,6 +17,18 @@ const rows = (...entries: [hash: string, title: string, fileSize: number][]) =>
 	entries.map(([hash, title, fileSize]) => ({ hash, title, fileSize }));
 
 describe('filterTroveCandidates', () => {
+	it('drops 4K labels before selecting the biggest scraped candidates', () => {
+		const input = odyssey.otherCasts.map((c) => ({
+			hash: c.hash,
+			title: c.url,
+			fileSize: c.size,
+		}));
+		const options = { mediaType: 'movie' as const, imdbId: 'tt33764258', maxCount: 2 };
+		expect(filterTroveCandidates(input, options)[0].title).toBe(input[0].title);
+		const out = filterTroveCandidates(input, { ...options, hide4k: true });
+		expect(out.map((item) => item.title)).toEqual(input.slice(2, 4).map((item) => item.title));
+	});
+
 	it('passes movie releases through biggest-first with junk filtered', () => {
 		const out = filterTroveCandidates(
 			rows(

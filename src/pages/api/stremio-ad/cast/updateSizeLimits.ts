@@ -27,8 +27,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return;
 	}
 
-	const { apiKey, castToken, movieMaxSize, episodeMaxSize, otherStreamsLimit, hideCastOption } =
-		req.body;
+	const {
+		apiKey,
+		castToken,
+		movieMaxSize,
+		episodeMaxSize,
+		otherStreamsLimit,
+		hideCastOption,
+		hide4k,
+	} = req.body;
 
 	const hasCastToken = typeof castToken === 'string' && castToken.length > 0;
 
@@ -68,7 +75,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 				movie,
 				episode,
 				streams,
-				hideCast
+				hideCast,
+				typeof hide4k === 'boolean' ? hide4k : undefined
 			);
 
 			if (!updated) {
@@ -101,7 +109,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			movie,
 			episode,
 			streams,
-			hideCast
+			hideCast,
+			typeof hide4k === 'boolean' ? hide4k : undefined
 		);
 
 		await recordOtherStreamsGrant('ad', userId, streams, sponsorShortId);
@@ -114,6 +123,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 				episodeMaxSize: profile.episodeMaxSize,
 				otherStreamsLimit: profile.otherStreamsLimit,
 				hideCastOption: profile.hideCastOption,
+				hide4k: profile.hide4k,
 			},
 		});
 	} catch (error) {

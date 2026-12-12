@@ -293,6 +293,7 @@ describe('Repository', () => {
 					3,
 					undefined,
 					undefined,
+					true,
 				],
 				value: undefined,
 			},

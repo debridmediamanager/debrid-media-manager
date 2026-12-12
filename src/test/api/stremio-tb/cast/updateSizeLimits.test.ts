@@ -148,7 +148,8 @@ describe('API /api/stremio-tb/cast/updateSizeLimits', () => {
 			5000,
 			2000,
 			3,
-			false
+			false,
+			undefined
 		);
 		expect(res._getStatusCode()).toBe(200);
 		expect(res._getData()).toEqual({

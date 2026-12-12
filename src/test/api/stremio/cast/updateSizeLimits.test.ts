@@ -78,6 +78,7 @@ describe('/api/stremio/cast/updateSizeLimits', () => {
 			episodeMaxSize: 0,
 			otherStreamsLimit: 5,
 			hideCastOption: false,
+			hide4k: false,
 			updatedAt: new Date(),
 		});
 
@@ -88,6 +89,7 @@ describe('/api/stremio/cast/updateSizeLimits', () => {
 			'user123',
 			{ clientId: 'client', clientSecret: 'secret', refreshToken: 'refresh' },
 			15,
+			undefined,
 			undefined,
 			undefined,
 			undefined
@@ -115,6 +117,7 @@ describe('/api/stremio/cast/updateSizeLimits', () => {
 			episodeMaxSize: 3,
 			otherStreamsLimit: 5,
 			hideCastOption: false,
+			hide4k: false,
 			updatedAt: new Date(),
 		});
 
@@ -125,6 +128,7 @@ describe('/api/stremio/cast/updateSizeLimits', () => {
 			{ clientId: 'client', clientSecret: 'secret', refreshToken: 'refresh' },
 			undefined,
 			3,
+			undefined,
 			undefined,
 			undefined
 		);
@@ -152,6 +156,7 @@ describe('/api/stremio/cast/updateSizeLimits', () => {
 			episodeMaxSize: 3,
 			otherStreamsLimit: 5,
 			hideCastOption: false,
+			hide4k: false,
 			updatedAt: new Date(),
 		});
 
@@ -162,6 +167,7 @@ describe('/api/stremio/cast/updateSizeLimits', () => {
 			{ clientId: 'client', clientSecret: 'secret', refreshToken: 'refresh' },
 			15,
 			3,
+			undefined,
 			undefined,
 			undefined
 		);
@@ -188,6 +194,7 @@ describe('/api/stremio/cast/updateSizeLimits', () => {
 			episodeMaxSize: 0,
 			otherStreamsLimit: 3,
 			hideCastOption: false,
+			hide4k: false,
 			updatedAt: new Date(),
 		});
 
@@ -199,6 +206,7 @@ describe('/api/stremio/cast/updateSizeLimits', () => {
 			undefined,
 			undefined,
 			3,
+			undefined,
 			undefined
 		);
 		expect(res.status).toHaveBeenCalledWith(200);
@@ -274,6 +282,7 @@ describe('/api/stremio/cast/updateSizeLimits', () => {
 			episodeMaxSize: 3,
 			otherStreamsLimit: 4,
 			hideCastOption: false,
+			hide4k: false,
 			updatedAt: new Date(),
 		});
 
@@ -285,6 +294,7 @@ describe('/api/stremio/cast/updateSizeLimits', () => {
 			15,
 			3,
 			4,
+			undefined,
 			undefined
 		);
 		expect(res.status).toHaveBeenCalledWith(200);
@@ -321,6 +331,7 @@ describe('/api/stremio/cast/updateSizeLimits', () => {
 			episodeMaxSize: 0,
 			otherStreamsLimit: 5,
 			hideCastOption: false,
+			hide4k: false,
 			updatedAt: new Date(),
 		});
 

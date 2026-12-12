@@ -88,7 +88,8 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 				castKey,
 				userid,
 				otherStreamsLimit,
-				maxSize > 0 ? maxSize : undefined
+				maxSize > 0 ? maxSize : undefined,
+				profile.hide4k
 			),
 		]);
 		// Cached releases play from their `/f/` link alone, so the play route never sees a hash

@@ -101,6 +101,7 @@ describe('/api/stremio-ad/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				0,
+				undefined,
 				undefined
 			);
 
@@ -178,6 +179,7 @@ describe('/api/stremio-ad/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				limit,
+				undefined,
 				undefined
 			);
 		});
@@ -198,6 +200,7 @@ describe('/api/stremio-ad/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				10,
+				undefined,
 				undefined
 			);
 		});
@@ -217,6 +220,7 @@ describe('/api/stremio-ad/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				0,
+				undefined,
 				undefined
 			);
 		});
@@ -236,6 +240,7 @@ describe('/api/stremio-ad/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				5,
+				undefined,
 				undefined
 			);
 		});
@@ -255,7 +260,8 @@ describe('/api/stremio-ad/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				5,
-				15
+				15,
+				undefined
 			);
 		});
 
@@ -274,7 +280,8 @@ describe('/api/stremio-ad/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111:1:2',
 				'user1',
 				5,
-				3
+				3,
+				undefined
 			);
 		});
 
@@ -293,6 +300,7 @@ describe('/api/stremio-ad/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				5,
+				undefined,
 				undefined
 			);
 		});
@@ -373,7 +381,8 @@ describe('/api/stremio-ad/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				2,
-				30
+				30,
+				undefined
 			);
 
 			const payload = (res.json as Mock).mock.calls[0][0];

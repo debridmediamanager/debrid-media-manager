@@ -93,6 +93,7 @@ describe('/api/stremio-ad/cast/saveProfile', () => {
 			undefined,
 			undefined,
 			undefined,
+			undefined,
 			undefined
 		);
 		expect(res.status).toHaveBeenCalledWith(200);
@@ -113,7 +114,15 @@ describe('/api/stremio-ad/cast/saveProfile', () => {
 
 		await handler(req, res);
 
-		expect(mockSaveCastProfile).toHaveBeenCalledWith('ad-user-1', 'ad-key', 30, 5, 4, true);
+		expect(mockSaveCastProfile).toHaveBeenCalledWith(
+			'ad-user-1',
+			'ad-key',
+			30,
+			5,
+			4,
+			true,
+			undefined
+		);
 		expect(res.status).toHaveBeenCalledWith(200);
 	});
 
@@ -194,6 +203,7 @@ describe('/api/stremio-ad/cast/saveProfile', () => {
 			undefined,
 			undefined,
 			0,
+			undefined,
 			undefined
 		);
 	});
@@ -214,6 +224,7 @@ describe('/api/stremio-ad/cast/saveProfile', () => {
 			undefined,
 			undefined,
 			5,
+			undefined,
 			undefined
 		);
 	});

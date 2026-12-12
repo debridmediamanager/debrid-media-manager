@@ -1,3 +1,4 @@
+import { exclude4k } from '@/utils/castResolution';
 import { DatabaseClient } from './client';
 
 export interface PremiumizeCastStream {
@@ -26,7 +27,8 @@ export class PremiumizeCastService extends DatabaseClient {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.prisma.premiumizeCastProfile.upsert({
 			where: { userId },
@@ -36,6 +38,7 @@ export class PremiumizeCastService extends DatabaseClient {
 				...(episodeMaxSize !== undefined && { episodeMaxSize }),
 				...(otherStreamsLimit !== undefined && { otherStreamsLimit }),
 				...(hideCastOption !== undefined && { hideCastOption }),
+				...(hide4k !== undefined && { hide4k }),
 				updatedAt: new Date(),
 			},
 			create: {
@@ -45,6 +48,7 @@ export class PremiumizeCastService extends DatabaseClient {
 				episodeMaxSize: episodeMaxSize ?? 0,
 				otherStreamsLimit: otherStreamsLimit ?? 5,
 				hideCastOption: hideCastOption ?? false,
+				hide4k: hide4k ?? false,
 				updatedAt: new Date(),
 			},
 		});
@@ -60,7 +64,8 @@ export class PremiumizeCastService extends DatabaseClient {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	): Promise<boolean> {
 		const { count } = await this.prisma.premiumizeCastProfile.updateMany({
 			where: { userId },
@@ -69,6 +74,7 @@ export class PremiumizeCastService extends DatabaseClient {
 				...(episodeMaxSize !== undefined && { episodeMaxSize }),
 				...(otherStreamsLimit !== undefined && { otherStreamsLimit }),
 				...(hideCastOption !== undefined && { hideCastOption }),
+				...(hide4k !== undefined && { hide4k }),
 				updatedAt: new Date(),
 			},
 		});
@@ -81,6 +87,7 @@ export class PremiumizeCastService extends DatabaseClient {
 		episodeMaxSize: number;
 		otherStreamsLimit?: number;
 		hideCastOption?: boolean;
+		hide4k?: boolean;
 	} | null> {
 		return this.prisma.premiumizeCastProfile.findUnique({
 			where: { userId },
@@ -90,6 +97,7 @@ export class PremiumizeCastService extends DatabaseClient {
 				episodeMaxSize: true,
 				otherStreamsLimit: true,
 				hideCastOption: true,
+				hide4k: true,
 			},
 		});
 	}
@@ -183,7 +191,8 @@ export class PremiumizeCastService extends DatabaseClient {
 		imdbId: string,
 		userId: string,
 		limit: number = 5,
-		maxSize?: number
+		maxSize?: number,
+		hide4k?: boolean
 	): Promise<PremiumizeCastStream[]> {
 		if (limit <= 0) {
 			return [];
@@ -193,6 +202,7 @@ export class PremiumizeCastService extends DatabaseClient {
 		const maxSizeCastLimit = hasMaxSize ? BigInt(Math.round(maxSize * 1024)) : undefined;
 
 		const where = {
+			...(hide4k && { NOT: exclude4k.url }),
 			imdbId,
 			size: { gt: 10, ...(maxSizeCastLimit !== undefined && { lte: maxSizeCastLimit }) },
 			userId: { not: userId },

@@ -6,6 +6,7 @@ import { repository as db } from '@/services/repository';
 import { settleWithin } from '@/utils/castAddonFailure';
 import { sendStreamError, sendStreamFailure } from '@/utils/castAddonResponses';
 import { effectiveOtherStreamsLimit } from '@/utils/castOtherStreamsLimit';
+import { is4kRelease } from '@/utils/castResolution';
 import { easynewsCredentialsOf } from '@/utils/easynewsCastKey';
 import {
 	easynewsReleaseOf,
@@ -102,7 +103,8 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 				castKey,
 				userid,
 				otherStreamsLimit,
-				maxSize > 0 ? maxSize : undefined
+				maxSize > 0 ? maxSize : undefined,
+				profile.hide4k
 			),
 			otherStreamsLimit > 0
 				? settleWithin(
@@ -136,7 +138,9 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 
 		const offered = new Set([...userCastItems, ...otherItems].map((item) => item.hash));
 		const searchItems = found
-			.filter((r) => !offered.has(hashOf(r.path)))
+			.filter(
+				(r) => !offered.has(hashOf(r.path)) && (!profile.hide4k || !is4kRelease(r.title))
+			)
 			.slice(0, Math.max(0, otherStreamsLimit - otherItems.length) + SPARE_HITS);
 
 		// Easynews still lists files it can no longer serve: drop those before

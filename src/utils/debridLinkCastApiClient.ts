@@ -62,6 +62,7 @@ export interface DebridLinkCastSettings {
 	episodeMaxSize?: number;
 	otherStreamsLimit?: number;
 	hideCastOption?: boolean;
+	hide4k?: boolean;
 }
 
 export const saveDebridLinkCastProfile = async (

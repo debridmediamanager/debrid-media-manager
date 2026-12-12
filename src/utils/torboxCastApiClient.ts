@@ -69,7 +69,8 @@ export const saveTorBoxCastProfile = async (
 	movieMaxSize?: number,
 	episodeMaxSize?: number,
 	otherStreamsLimit?: number,
-	hideCastOption?: boolean
+	hideCastOption?: boolean,
+	hide4k?: boolean
 ) => {
 	try {
 		await axios.post(
@@ -80,6 +81,7 @@ export const saveTorBoxCastProfile = async (
 				...(episodeMaxSize !== undefined && { episodeMaxSize }),
 				...(otherStreamsLimit !== undefined && { otherStreamsLimit }),
 				...(hideCastOption !== undefined && { hideCastOption }),
+				...(hide4k !== undefined && { hide4k }),
 			},
 			{ headers: sponsorHeaders() }
 		);
@@ -93,7 +95,8 @@ export const updateTorBoxSizeLimits = async (
 	movieMaxSize?: number,
 	episodeMaxSize?: number,
 	otherStreamsLimit?: number,
-	hideCastOption?: boolean
+	hideCastOption?: boolean,
+	hide4k?: boolean
 ) => {
 	try {
 		await axios.post(
@@ -104,6 +107,7 @@ export const updateTorBoxSizeLimits = async (
 				episodeMaxSize,
 				otherStreamsLimit,
 				hideCastOption,
+				hide4k,
 			},
 			{ headers: sponsorHeaders() }
 		);

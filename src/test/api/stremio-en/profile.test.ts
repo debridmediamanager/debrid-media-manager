@@ -51,6 +51,7 @@ describe('/api/stremio-en profile, links and addon routes', () => {
 			undefined,
 			undefined,
 			5,
+			undefined,
 			undefined
 		);
 		expect(JSON.stringify(res._getData())).not.toContain('secret');

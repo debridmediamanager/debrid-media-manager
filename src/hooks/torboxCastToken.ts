@@ -1,4 +1,5 @@
 import { getLocalStorageBoolean, getLocalStorageItemOrDefault } from '@/utils/browserStorage';
+import { readHide4k } from '@/utils/castResolution';
 import { defaultEpisodeSize, defaultMovieSize, defaultOtherStreamsLimit } from '@/utils/settings';
 import { saveTorBoxCastProfile } from '@/utils/torboxCastApiClient';
 import { useEffect, useRef } from 'react';
@@ -47,7 +48,8 @@ export function useTorBoxCastToken({ enroll = false }: UseTorBoxCastTokenOptions
 						movieMaxSize,
 						episodeMaxSize,
 						otherStreamsLimit,
-						hideCastOption
+						hideCastOption,
+						readHide4k('tb')
 					);
 					hasEnsuredProfile.current = true;
 				}

@@ -17,7 +17,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return;
 	}
 
-	const { userId, movieMaxSize, episodeMaxSize, otherStreamsLimit, hideCastOption } =
+	const { userId, movieMaxSize, episodeMaxSize, otherStreamsLimit, hideCastOption, hide4k } =
 		req.body ?? {};
 
 	if (!userId || typeof userId !== 'string') {
@@ -50,7 +50,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			typeof movieMaxSize === 'number' ? movieMaxSize : undefined,
 			typeof episodeMaxSize === 'number' ? episodeMaxSize : undefined,
 			typeof otherStreamsLimit === 'number' ? otherStreamsLimit : undefined,
-			hideCastOption !== undefined ? Boolean(hideCastOption) : undefined
+			hideCastOption !== undefined ? Boolean(hideCastOption) : undefined,
+			typeof hide4k === 'boolean' ? hide4k : undefined
 		);
 
 		// 404 lets the client fall back to a full save with the credential in hand

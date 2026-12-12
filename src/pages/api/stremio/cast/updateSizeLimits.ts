@@ -23,6 +23,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			episodeMaxSize,
 			otherStreamsLimit,
 			hideCastOption,
+			hide4k,
 		} = req.body;
 
 		// Same either/or as `saveProfile.ts`: an API-key session has no clientId
@@ -37,7 +38,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			movieMaxSize === undefined &&
 			episodeMaxSize === undefined &&
 			otherStreamsLimit === undefined &&
-			hideCastOption === undefined
+			hideCastOption === undefined &&
+			hide4k === undefined
 		) {
 			return res.status(400).json({
 				error: 'At least one setting must be provided',
@@ -84,7 +86,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			movieMaxSize !== undefined ? Number(movieMaxSize) : undefined,
 			episodeMaxSize !== undefined ? Number(episodeMaxSize) : undefined,
 			otherStreamsLimit !== undefined ? Number(otherStreamsLimit) : undefined,
-			hideCastOption !== undefined ? Boolean(hideCastOption) : undefined
+			hideCastOption !== undefined ? Boolean(hideCastOption) : undefined,
+			typeof hide4k === 'boolean' ? hide4k : undefined
 		);
 
 		await recordOtherStreamsGrant(
@@ -101,6 +104,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			episodeMaxSize: profile.episodeMaxSize,
 			otherStreamsLimit: profile.otherStreamsLimit,
 			hideCastOption: profile.hideCastOption,
+			hide4k: profile.hide4k,
 		});
 	} catch (error) {
 		console.error('Error updating size limits:', error);

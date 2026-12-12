@@ -85,6 +85,7 @@ describe('/api/stremio/cast/saveProfile', () => {
 			undefined,
 			undefined,
 			undefined,
+			undefined,
 			undefined
 		);
 		expect(res.status).toHaveBeenCalledWith(200);
@@ -117,6 +118,7 @@ describe('/api/stremio/cast/saveProfile', () => {
 		expect(mockSaveCastProfile).toHaveBeenCalledWith(
 			'user-1',
 			{ apiKey: 'pasted-key' },
+			undefined,
 			undefined,
 			undefined,
 			undefined,
@@ -196,7 +198,8 @@ describe('/api/stremio/cast/saveProfile', () => {
 			15,
 			3,
 			2,
-			true
+			true,
+			undefined
 		);
 		expect(res.status).toHaveBeenCalledWith(200);
 	});
@@ -251,6 +254,7 @@ describe('/api/stremio/cast/saveProfile', () => {
 				undefined,
 				undefined,
 				10,
+				undefined,
 				undefined
 			);
 		});

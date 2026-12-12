@@ -1,3 +1,4 @@
+import { exclude4k } from '@/utils/castResolution';
 import { stripTorBoxToken } from '@/utils/torboxLinkSecret';
 import { DatabaseClient } from './client';
 
@@ -13,7 +14,8 @@ export class TorBoxCastService extends DatabaseClient {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.prisma.torBoxCastProfile.upsert({
 			where: {
@@ -25,6 +27,7 @@ export class TorBoxCastService extends DatabaseClient {
 				...(episodeMaxSize !== undefined && { episodeMaxSize }),
 				...(otherStreamsLimit !== undefined && { otherStreamsLimit }),
 				...(hideCastOption !== undefined && { hideCastOption }),
+				...(hide4k !== undefined && { hide4k }),
 				updatedAt: new Date(),
 			},
 			create: {
@@ -34,6 +37,7 @@ export class TorBoxCastService extends DatabaseClient {
 				episodeMaxSize: episodeMaxSize ?? 0,
 				otherStreamsLimit: otherStreamsLimit ?? 5,
 				hideCastOption: hideCastOption ?? false,
+				hide4k: hide4k ?? false,
 				updatedAt: new Date(),
 			},
 		});
@@ -93,6 +97,7 @@ export class TorBoxCastService extends DatabaseClient {
 		episodeMaxSize: number;
 		otherStreamsLimit?: number;
 		hideCastOption?: boolean;
+		hide4k?: boolean;
 	} | null> {
 		const profile = await this.prisma.torBoxCastProfile.findUnique({
 			where: { userId },
@@ -102,6 +107,7 @@ export class TorBoxCastService extends DatabaseClient {
 				episodeMaxSize: true,
 				otherStreamsLimit: true,
 				hideCastOption: true,
+				hide4k: true,
 			},
 		});
 		return profile;
@@ -340,7 +346,8 @@ export class TorBoxCastService extends DatabaseClient {
 		imdbId: string,
 		userId: string,
 		limit: number = 5,
-		maxSize?: number
+		maxSize?: number,
+		hide4k?: boolean
 	): Promise<
 		{
 			url: string;
@@ -363,6 +370,7 @@ export class TorBoxCastService extends DatabaseClient {
 			normalizedMaxSizeMb !== undefined ? BigInt(normalizedMaxSizeMb) : undefined;
 
 		const where = {
+			...(hide4k && { NOT: exclude4k.url }),
 			imdbId: imdbId,
 			link: {
 				not: null,

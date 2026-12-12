@@ -39,6 +39,7 @@ export interface EasynewsCastSettings {
 	episodeMaxSize?: number;
 	otherStreamsLimit?: number;
 	hideCastOption?: boolean;
+	hide4k?: boolean;
 }
 
 export const saveEasynewsCastProfile = async (

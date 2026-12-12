@@ -56,6 +56,9 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 	const [otherStreamsLimit, setOtherStreamsLimit] = useState(() =>
 		getLocalStorageItemOrDefault('settings:otherStreamsLimit', defaultOtherStreamsLimit)
 	);
+	const [hide4k, setHide4k] = useState(() =>
+		getLocalStorageBoolean(`settings:hide4k:${service}`, false)
+	);
 	const [hideCastOption, setHideCastOption] = useState(() =>
 		getLocalStorageBoolean('settings:hideCastOption', false)
 	);
@@ -104,7 +107,8 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 		movieSize?: string,
 		episodeSize?: string,
 		streamsLimit?: string,
-		hideCast?: boolean
+		hideCast?: boolean,
+		hide4k?: boolean
 	) => {
 		if (typeof localStorage === 'undefined') return;
 
@@ -145,6 +149,7 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 							otherStreamsLimit:
 								streamsLimit !== undefined ? Number(streamsLimit) : undefined,
 							hideCastOption: hideCast,
+							hide4k,
 						}),
 					});
 					if (!res.ok) {
@@ -159,7 +164,8 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 						movieSize !== undefined ? Number(movieSize) : undefined,
 						episodeSize !== undefined ? Number(episodeSize) : undefined,
 						streamsLimit !== undefined ? Number(streamsLimit) : undefined,
-						hideCast
+						hideCast,
+						hide4k
 					);
 				}
 			} else if (service === 'pm') {
@@ -173,6 +179,7 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 					otherStreamsLimit:
 						streamsLimit !== undefined ? Number(streamsLimit) : undefined,
 					hideCastOption: hideCast,
+					hide4k,
 				};
 				const saved =
 					pmCastToken && (await updatePremiumizeCastSettings(pmCastToken, settings));
@@ -193,6 +200,7 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 					otherStreamsLimit:
 						streamsLimit !== undefined ? Number(streamsLimit) : undefined,
 					hideCastOption: hideCast,
+					hide4k,
 				};
 				const saved =
 					enCastToken && (await updateEasynewsCastSettings(enCastToken, settings));
@@ -212,6 +220,7 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 					otherStreamsLimit:
 						streamsLimit !== undefined ? Number(streamsLimit) : undefined,
 					hideCastOption: hideCast,
+					hide4k,
 				};
 				const saved =
 					ocCastToken && (await updateOffcloudCastSettings(ocCastToken, settings));
@@ -231,6 +240,7 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 					otherStreamsLimit:
 						streamsLimit !== undefined ? Number(streamsLimit) : undefined,
 					hideCastOption: hideCast,
+					hide4k,
 				};
 				const saved =
 					dlCastToken && (await updateDebridLinkCastSettings(dlCastToken, settings));
@@ -263,6 +273,7 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 							otherStreamsLimit:
 								streamsLimit !== undefined ? Number(streamsLimit) : undefined,
 							hideCastOption: hideCast,
+							hide4k,
 						}
 					);
 				}
@@ -393,14 +404,41 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 					)}
 				</div>
 
+				<label className="flex items-center gap-2 font-semibold">
+					<input
+						type="checkbox"
+						className="h-5 w-5 rounded border-gray-600 bg-gray-800"
+						checked={hide4k}
+						onChange={(event) => {
+							const checked = event.target.checked;
+							setHide4k(checked);
+							localStorage.setItem(`settings:hide4k:${service}`, String(checked));
+							void updateCastSizeLimits(
+								undefined,
+								undefined,
+								undefined,
+								undefined,
+								checked
+							);
+						}}
+					/>
+					Hide 4K suggestions
+				</label>
+				<p className="-mt-2 text-xs text-gray-400">
+					Hides suggestions labeled 4K, UHD or 2160p. Your own casts stay visible.
+				</p>
+
 				<div className="flex items-center gap-2">
 					<input
 						type="checkbox"
 						className="h-5 w-5 rounded border-gray-600 bg-gray-800"
+						id="hide-cast-option"
 						checked={hideCastOption}
 						onChange={handleHideCastOptionChange}
 					/>
-					<label className="font-semibold">Hide &quot;{castRowTitle}&quot; option</label>
+					<label htmlFor="hide-cast-option" className="font-semibold">
+						Hide &quot;{castRowTitle}&quot; option
+					</label>
 				</div>
 				<p className="-mt-2 text-xs text-gray-400">
 					When enabled, the cast option will not appear in Stremio streams

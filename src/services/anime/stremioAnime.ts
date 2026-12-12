@@ -1,3 +1,4 @@
+import { is4kRelease } from '@/utils/castResolution';
 /**
  * What a DMM Cast stream request is for: a title's cast key, its DMM page and
  * its scraped releases, whether Stremio asked by IMDb id or by an anime id.
@@ -129,7 +130,7 @@ const DEFAULT_MAX_COUNT = 200;
  */
 export function filterAnimeTroveCandidates(
 	stored: unknown[] | null | undefined,
-	options: { episode: number | null; maxSizeGb?: number; maxCount?: number }
+	options: { episode: number | null; maxSizeGb?: number; hide4k?: boolean; maxCount?: number }
 ): TroveStreamCandidate[] {
 	if (!stored || stored.length === 0) return [];
 	const { episode, maxSizeGb, maxCount = DEFAULT_MAX_COUNT } = options;
@@ -145,7 +146,8 @@ export function filterAnimeTroveCandidates(
 					? raw.filename
 					: '';
 		const sizeMb = Number(raw.fileSize ?? raw.size_bytes);
-		if (title.trim() === '' || isCyrillicLed(title)) continue;
+		if (title.trim() === '' || isCyrillicLed(title) || (options.hide4k && is4kRelease(title)))
+			continue;
 		if (!Number.isFinite(sizeMb) || sizeMb <= MIN_SIZE_MB || sizeMb > MAX_SIZE_MB) continue;
 		if (ceilingMb !== undefined && sizeMb > ceilingMb) continue;
 		releases.push({ hash: raw.hash, title, sizeMb });
@@ -197,7 +199,7 @@ export interface StreamTarget {
 	/** The DMM page a viewer casts this title from. */
 	externalUrl: string;
 	/** Scraped releases for this video, before any cache probe. */
-	trove: (maxSizeGb?: number) => Promise<TroveStreamCandidate[]>;
+	trove: (maxSizeGb?: number, hide4k?: boolean) => Promise<TroveStreamCandidate[]>;
 }
 
 /**
@@ -220,13 +222,13 @@ export async function resolveStreamTarget(
 			castKey: target.castKey,
 			typeSlug: target.episode === null ? 'movie' : 'show',
 			externalUrl: `${origin}/${page}`,
-			trove: async (maxSizeGb) => {
+			trove: async (maxSizeGb, hide4k) => {
 				const rows = await Promise.all(
 					target.troveKeys.map((key) => repository.getAllScrapedTrueResults(key))
 				);
 				return filterAnimeTroveCandidates(
 					rows.flatMap((row) => (Array.isArray(row) ? row : [])),
-					{ episode: target.episode, maxSizeGb }
+					{ episode: target.episode, maxSizeGb, hide4k }
 				);
 			},
 		};
@@ -262,11 +264,12 @@ export async function resolveStreamTarget(
 		castKey: videoId,
 		typeSlug,
 		externalUrl,
-		trove: (maxSizeGb) =>
+		trove: (maxSizeGb, hide4k) =>
 			getTroveCandidates({
 				mediaType: typeSlug === 'movie' ? 'movie' : 'series',
 				imdbId: videoId,
 				maxSizeGb,
+				hide4k,
 			}),
 	};
 }

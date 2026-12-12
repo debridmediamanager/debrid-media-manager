@@ -105,9 +105,10 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 				castKey,
 				userid,
 				otherStreamsLimit,
-				maxSize > 0 ? maxSize : undefined
+				maxSize > 0 ? maxSize : undefined,
+				profile.hide4k
 			),
-			target.trove(maxSize > 0 ? maxSize : undefined),
+			target.trove(maxSize > 0 ? maxSize : undefined, profile.hide4k),
 		]);
 
 		const offeredHashes = new Set(

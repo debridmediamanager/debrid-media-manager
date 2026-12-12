@@ -86,6 +86,37 @@ describe('/api/stremio-en/[userid]/stream/[mediaType]/[imdbid]', () => {
 		);
 	});
 
+	it('keeps an explicit 4K cast and excludes UHD suggestions before testing playback', async () => {
+		mockRepository.getEasynewsCastProfile = vi.fn().mockResolvedValue({
+			apiKey: easynewsCastKey(LOGIN),
+			movieMaxSize: 0,
+			episodeMaxSize: 15,
+			otherStreamsLimit: 1,
+			hide4k: true,
+		});
+		mockRepository.getEasynewsUserCastStreams = vi
+			.fn()
+			.mockResolvedValue([cast(A, 'Mine.2160p')]);
+		mockSearch.mockResolvedValue([
+			{ path: path(B, 'Other.UHD'), title: 'Other.UHD', size: 9000 * 1024 ** 2 },
+			{ path: path(C, 'Other.1080p'), title: 'Other.1080p', size: 3000 * 1024 ** 2 },
+		]);
+		const res = createMockResponse();
+		await handler(request(), res);
+		expect(mockRepository.getEasynewsOtherStreams).toHaveBeenCalledWith(
+			'tt11280740:2:5',
+			'en-user',
+			1,
+			15,
+			true
+		);
+		const payload = JSON.stringify(res._getData());
+		expect(payload).toContain('Mine.2160p');
+		expect(payload).toContain('Other.1080p');
+		expect(payload).not.toContain('Other.UHD');
+		expect(JSON.stringify(mockGone.mock.calls)).not.toContain('Other.UHD');
+	});
+
 	it('lists own casts, then other casts, then search hits, each as a play link', async () => {
 		const own = 'severance.2022.s02e05.multi.2160p.web.h265-higgsboson';
 		const other = 'Severance.S02E05.1080p.WEB.H264-GRP';

@@ -1,5 +1,6 @@
 import type { EasynewsCredentials } from '@/services/easynews';
 import { getLocalStorageBoolean, getLocalStorageItemOrDefault } from '@/utils/browserStorage';
+import { readHide4k } from '@/utils/castResolution';
 import { saveEasynewsCastProfile, updateEasynewsCastSettings } from '@/utils/easynewsCastApiClient';
 import { easynewsCastKey } from '@/utils/easynewsCastKey';
 import { defaultEpisodeSize, defaultMovieSize, defaultOtherStreamsLimit } from '@/utils/settings';
@@ -58,6 +59,7 @@ export function useEasynewsCastToken({ enroll = false }: UseEasynewsCastTokenOpt
 						)
 					),
 					hideCastOption: getLocalStorageBoolean('settings:hideCastOption', false),
+					hide4k: readHide4k('en'),
 				};
 
 				// A key we have never synced has to go through the full save so the

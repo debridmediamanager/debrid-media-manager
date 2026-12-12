@@ -1,4 +1,5 @@
 import { getLocalStorageBoolean, getLocalStorageItemOrDefault } from '@/utils/browserStorage';
+import { readHide4k } from '@/utils/castResolution';
 import {
 	savePremiumizeCastProfile,
 	updatePremiumizeCastSettings,
@@ -55,6 +56,7 @@ export function usePremiumizeCastToken({ enroll = false }: UsePremiumizeCastToke
 						)
 					),
 					hideCastOption: getLocalStorageBoolean('settings:hideCastOption', false),
+					hide4k: readHide4k('pm'),
 				};
 
 				// A key we have never synced has to go through the full save so the

@@ -111,6 +111,7 @@ export interface AllDebridCastSettings {
 	episodeMaxSize?: number;
 	otherStreamsLimit?: number;
 	hideCastOption?: boolean;
+	hide4k?: boolean;
 }
 
 const settingsBody = (settings: AllDebridCastSettings) => ({
@@ -120,6 +121,7 @@ const settingsBody = (settings: AllDebridCastSettings) => ({
 		otherStreamsLimit: settings.otherStreamsLimit,
 	}),
 	...(settings.hideCastOption !== undefined && { hideCastOption: settings.hideCastOption }),
+	...(settings.hide4k !== undefined && { hide4k: settings.hide4k }),
 });
 
 /**

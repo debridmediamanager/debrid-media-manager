@@ -282,6 +282,7 @@ describe('DebridLinkCastService', () => {
 			episodeMaxSize: true,
 			otherStreamsLimit: true,
 			hideCastOption: true,
+			hide4k: true,
 		});
 	});
 

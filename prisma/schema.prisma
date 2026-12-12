@@ -269,6 +269,7 @@ model CastProfile {
   episodeMaxSize    Float    @default(0)
   otherStreamsLimit Int      @default(5)
   hideCastOption    Boolean  @default(false)
+  hide4k            Boolean  @default(false)
 }
 
 model TorBoxCast {
@@ -295,6 +296,7 @@ model TorBoxCastProfile {
   episodeMaxSize    Float    @default(0)
   otherStreamsLimit Int      @default(5)
   hideCastOption    Boolean  @default(false)
+  hide4k            Boolean  @default(false)
 }
 
 model AllDebridCast {
@@ -344,6 +346,7 @@ model PremiumizeCastProfile {
   episodeMaxSize    Float    @default(0)
   otherStreamsLimit Int      @default(5)
   hideCastOption    Boolean  @default(false)
+  hide4k            Boolean  @default(false)
 }
 
 model EasynewsCast {
@@ -372,6 +375,7 @@ model EasynewsCastProfile {
   episodeMaxSize    Float    @default(0)
   otherStreamsLimit Int      @default(5)
   hideCastOption    Boolean  @default(false)
+  hide4k            Boolean  @default(false)
 }
 
 model OffcloudCast {
@@ -397,6 +401,7 @@ model OffcloudCastProfile {
   episodeMaxSize    Float    @default(0)
   otherStreamsLimit Int      @default(5)
   hideCastOption    Boolean  @default(false)
+  hide4k            Boolean  @default(false)
 }
 
 // Debrid-Link casts store a hash and a file path like their siblings, and one
@@ -450,6 +455,7 @@ model DebridLinkCastProfile {
   episodeMaxSize    Float    @default(0)
   otherStreamsLimit Int      @default(5)
   hideCastOption    Boolean  @default(false)
+  hide4k            Boolean  @default(false)
 }
 
 model AllDebridCastProfile {
@@ -460,6 +466,7 @@ model AllDebridCastProfile {
   episodeMaxSize    Float    @default(0)
   otherStreamsLimit Int      @default(5)
   hideCastOption    Boolean  @default(false)
+  hide4k            Boolean  @default(false)
 }
 
 model Titles {

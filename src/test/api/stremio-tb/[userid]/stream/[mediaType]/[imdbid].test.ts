@@ -151,6 +151,7 @@ describe('/api/stremio-tb/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				0,
+				undefined,
 				undefined
 			);
 
@@ -174,6 +175,7 @@ describe('/api/stremio-tb/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				limit,
+				undefined,
 				undefined
 			);
 		});
@@ -194,6 +196,7 @@ describe('/api/stremio-tb/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				10,
+				undefined,
 				undefined
 			);
 		});
@@ -213,6 +216,7 @@ describe('/api/stremio-tb/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				0,
+				undefined,
 				undefined
 			);
 		});
@@ -232,6 +236,7 @@ describe('/api/stremio-tb/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				5,
+				undefined,
 				undefined
 			);
 		});
@@ -251,7 +256,8 @@ describe('/api/stremio-tb/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				5,
-				15
+				15,
+				undefined
 			);
 		});
 
@@ -270,7 +276,8 @@ describe('/api/stremio-tb/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111:1:2',
 				'user1',
 				5,
-				3
+				3,
+				undefined
 			);
 		});
 
@@ -289,6 +296,7 @@ describe('/api/stremio-tb/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				5,
+				undefined,
 				undefined
 			);
 		});
@@ -393,7 +401,8 @@ describe('/api/stremio-tb/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				2,
-				30
+				30,
+				undefined
 			);
 
 			const payload = (res.json as Mock).mock.calls[0][0];
@@ -471,6 +480,31 @@ describe('/api/stremio-tb/[userid]/stream/[mediaType]/[imdbid]', () => {
 			createMockRequest({
 				query: { userid: 'user1', mediaType: 'movie', imdbid: 'tt12042730' },
 			});
+
+		it('leaves 4K suggestions out of both the SQL query and the cache probe', async () => {
+			setup({ hide4k: true, otherStreamsLimit: 2, movieMaxSize: 0 });
+			mockRepository.getTorBoxUserCastStreams = vi.fn().mockResolvedValue([]);
+			mockRepository.getTorBoxOtherStreams = vi.fn().mockResolvedValue([]);
+			mockRepository.getAllScrapedTrueResults = vi.fn().mockResolvedValue([
+				{ hash: T1, title: 'Film.4K.WEB', fileSize: 8000 },
+				{ hash: T2, title: 'Film.1080p.WEB', fileSize: 4000 },
+			]);
+			mockCheckCachedStatus.mockResolvedValue({
+				success: true,
+				data: { [T2]: { id: 2 } },
+			} as any);
+			const res = createMockResponse();
+			await handler(requestTrove(), res);
+			expect(mockRepository.getTorBoxOtherStreams).toHaveBeenCalledWith(
+				'tt12042730',
+				'user1',
+				2,
+				undefined,
+				true
+			);
+			expect(JSON.stringify(mockCheckCachedStatus.mock.calls)).not.toContain(T1);
+			expect(JSON.stringify(mockCheckCachedStatus.mock.calls)).toContain(T2);
+		});
 
 		it('offers cache-confirmed releases in the slots other casts leave open', async () => {
 			setup();

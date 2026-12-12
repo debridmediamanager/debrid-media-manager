@@ -1,3 +1,4 @@
+import { exclude4k } from '@/utils/castResolution';
 import { cachedRecordCutoff } from '@/utils/rdLinkRot';
 import { isFilmFile } from '@/utils/selectable';
 import { parseImdbId } from './cast';
@@ -46,7 +47,8 @@ export class DebridLinkCastService extends DatabaseClient {
 		hideCastOption?: boolean,
 		// Last, so the signature still lines up with the sibling services. Only a
 		// device-flow login has one; a pasted API token has nothing to refresh.
-		refreshToken?: string | null
+		refreshToken?: string | null,
+		hide4k?: boolean
 	) {
 		return this.prisma.debridLinkCastProfile.upsert({
 			where: { userId },
@@ -60,6 +62,7 @@ export class DebridLinkCastService extends DatabaseClient {
 				...(episodeMaxSize !== undefined && { episodeMaxSize }),
 				...(otherStreamsLimit !== undefined && { otherStreamsLimit }),
 				...(hideCastOption !== undefined && { hideCastOption }),
+				...(hide4k !== undefined && { hide4k }),
 				updatedAt: new Date(),
 			},
 			create: {
@@ -70,6 +73,7 @@ export class DebridLinkCastService extends DatabaseClient {
 				episodeMaxSize: episodeMaxSize ?? 0,
 				otherStreamsLimit: otherStreamsLimit ?? 5,
 				hideCastOption: hideCastOption ?? false,
+				hide4k: hide4k ?? false,
 				updatedAt: new Date(),
 			},
 		});
@@ -87,7 +91,8 @@ export class DebridLinkCastService extends DatabaseClient {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	): Promise<boolean> {
 		const { count } = await this.prisma.debridLinkCastProfile.updateMany({
 			where: { userId },
@@ -96,6 +101,7 @@ export class DebridLinkCastService extends DatabaseClient {
 				...(episodeMaxSize !== undefined && { episodeMaxSize }),
 				...(otherStreamsLimit !== undefined && { otherStreamsLimit }),
 				...(hideCastOption !== undefined && { hideCastOption }),
+				...(hide4k !== undefined && { hide4k }),
 				updatedAt: new Date(),
 			},
 		});
@@ -109,6 +115,7 @@ export class DebridLinkCastService extends DatabaseClient {
 		episodeMaxSize: number;
 		otherStreamsLimit?: number;
 		hideCastOption?: boolean;
+		hide4k?: boolean;
 	} | null> {
 		return this.prisma.debridLinkCastProfile.findUnique({
 			where: { userId },
@@ -119,6 +126,7 @@ export class DebridLinkCastService extends DatabaseClient {
 				episodeMaxSize: true,
 				otherStreamsLimit: true,
 				hideCastOption: true,
+				hide4k: true,
 			},
 		});
 	}
@@ -237,13 +245,14 @@ export class DebridLinkCastService extends DatabaseClient {
 		imdbId: string,
 		userId: string,
 		limit: number = 5,
-		maxSize?: number
+		maxSize?: number,
+		hide4k?: boolean
 	): Promise<DebridLinkCastStream[]> {
 		if (limit <= 0) {
 			return [];
 		}
 
-		const recorded = await this.getRecordedReleaseStreams(imdbId, limit, maxSize);
+		const recorded = await this.getRecordedReleaseStreams(imdbId, limit, maxSize, hide4k);
 		if (recorded.length >= limit) return recorded;
 		const offered = new Set(recorded.map((item) => item.hash.toLowerCase()));
 		limit -= recorded.length;
@@ -252,6 +261,7 @@ export class DebridLinkCastService extends DatabaseClient {
 		const maxSizeCastLimit = hasMaxSize ? BigInt(Math.round(maxSize * 1024)) : undefined;
 
 		const where = {
+			...(hide4k && { NOT: exclude4k.url }),
 			imdbId,
 			size: { gt: 10, ...(maxSizeCastLimit !== undefined && { lte: maxSizeCastLimit }) },
 			userId: { not: userId },
@@ -308,7 +318,8 @@ export class DebridLinkCastService extends DatabaseClient {
 	private async getRecordedReleaseStreams(
 		imdbId: string,
 		limit: number,
-		maxSize?: number
+		maxSize?: number,
+		hide4k?: boolean
 	): Promise<DebridLinkCastStream[]> {
 		const { baseImdbId, season, episode } = parseImdbId(imdbId);
 		const maxBytes =
@@ -317,6 +328,7 @@ export class DebridLinkCastService extends DatabaseClient {
 				: undefined;
 		const files = await this.prisma.availableDlFile.findMany({
 			where: {
+				...(hide4k && { NOT: exclude4k.path }),
 				availableDl: { imdbId: baseImdbId, updatedAt: { gt: cachedRecordCutoff() } },
 				bytes: { gt: MIN_FILE_BYTES, ...(maxBytes !== undefined && { lte: maxBytes }) },
 				season,

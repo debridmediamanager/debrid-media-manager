@@ -84,12 +84,13 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 				castKey,
 				userid,
 				otherStreamsLimit,
-				maxSize > 0 ? maxSize : undefined
+				maxSize > 0 ? maxSize : undefined,
+				profile.hide4k
 			),
 			// The scraped pool behind the DMM detail page: every release for the
 			// title, offered once Offcloud confirms the hash is cached. This is
 			// the same probe the page runs to paint its green tokens.
-			target.trove(maxSize > 0 ? maxSize : undefined),
+			target.trove(maxSize > 0 ? maxSize : undefined, profile.hide4k),
 		]);
 
 		// Offcloud can answer "will this actually play?" before offering it:

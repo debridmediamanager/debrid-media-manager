@@ -59,6 +59,7 @@ export interface PremiumizeCastSettings {
 	episodeMaxSize?: number;
 	otherStreamsLimit?: number;
 	hideCastOption?: boolean;
+	hide4k?: boolean;
 }
 
 export const savePremiumizeCastProfile = async (

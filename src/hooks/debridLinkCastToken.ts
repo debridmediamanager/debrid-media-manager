@@ -1,4 +1,5 @@
 import { getLocalStorageBoolean, getLocalStorageItemOrDefault } from '@/utils/browserStorage';
+import { readHide4k } from '@/utils/castResolution';
 import {
 	saveDebridLinkCastProfile,
 	updateDebridLinkCastSettings,
@@ -62,6 +63,7 @@ export function useDebridLinkCastToken({ enroll = false }: UseDebridLinkCastToke
 						)
 					),
 					hideCastOption: getLocalStorageBoolean('settings:hideCastOption', false),
+					hide4k: readHide4k('dl'),
 				};
 
 				// A credential we have never synced has to go through the full save

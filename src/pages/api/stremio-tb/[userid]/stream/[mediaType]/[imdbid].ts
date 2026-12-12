@@ -115,12 +115,13 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 				castKey,
 				userid,
 				otherStreamsLimit,
-				maxSize > 0 ? maxSize : undefined
+				maxSize > 0 ? maxSize : undefined,
+				profile.hide4k
 			),
 			// The scraped pool behind the DMM detail page - same data the page
 			// paints its TorBox tokens from. Only cache-confirmed releases are
 			// offered; the probe runs below.
-			target.trove(maxSize > 0 ? maxSize : undefined),
+			target.trove(maxSize > 0 ? maxSize : undefined, profile.hide4k),
 		]);
 
 		// Another user's web download can't be resolved with this user's key —

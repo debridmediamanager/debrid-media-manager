@@ -1061,7 +1061,8 @@ export class Repository {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.castService.saveCastProfile(
 			userId,
@@ -1069,7 +1070,8 @@ export class Repository {
 			movieMaxSize,
 			episodeMaxSize,
 			otherStreamsLimit,
-			hideCastOption
+			hideCastOption,
+			hide4k
 		);
 	}
 
@@ -1120,9 +1122,15 @@ export class Repository {
 		return this.castService.getUserCastStreams(imdbId, userId, limit);
 	}
 
-	public async getOtherStreams(imdbId: string, userId: string, limit?: number, maxSize?: number) {
+	public async getOtherStreams(
+		imdbId: string,
+		userId: string,
+		limit?: number,
+		maxSize?: number,
+		hide4k?: boolean
+	) {
 		return withoutBlockedHashes(
-			await this.castService.getOtherStreams(imdbId, userId, limit, maxSize)
+			await this.castService.getOtherStreams(imdbId, userId, limit, maxSize, hide4k)
 		);
 	}
 
@@ -1133,7 +1141,8 @@ export class Repository {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.torboxCastService.saveCastProfile(
 			userId,
@@ -1141,7 +1150,8 @@ export class Repository {
 			movieMaxSize,
 			episodeMaxSize,
 			otherStreamsLimit,
-			hideCastOption
+			hideCastOption,
+			hide4k
 		);
 	}
 
@@ -1207,10 +1217,11 @@ export class Repository {
 		imdbId: string,
 		userId: string,
 		limit?: number,
-		maxSize?: number
+		maxSize?: number,
+		hide4k?: boolean
 	) {
 		return withoutBlockedHashes(
-			await this.torboxCastService.getOtherStreams(imdbId, userId, limit, maxSize)
+			await this.torboxCastService.getOtherStreams(imdbId, userId, limit, maxSize, hide4k)
 		);
 	}
 
@@ -1221,7 +1232,8 @@ export class Repository {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.allDebridCastService.saveCastProfile(
 			userId,
@@ -1229,7 +1241,8 @@ export class Repository {
 			movieMaxSize,
 			episodeMaxSize,
 			otherStreamsLimit,
-			hideCastOption
+			hideCastOption,
+			hide4k
 		);
 	}
 
@@ -1238,14 +1251,16 @@ export class Repository {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.allDebridCastService.updateCastSettings(
 			userId,
 			movieMaxSize,
 			episodeMaxSize,
 			otherStreamsLimit,
-			hideCastOption
+			hideCastOption,
+			hide4k
 		);
 	}
 
@@ -1310,7 +1325,8 @@ export class Repository {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.premiumizeCastService.saveCastProfile(
 			userId,
@@ -1318,7 +1334,8 @@ export class Repository {
 			movieMaxSize,
 			episodeMaxSize,
 			otherStreamsLimit,
-			hideCastOption
+			hideCastOption,
+			hide4k
 		);
 	}
 
@@ -1327,14 +1344,16 @@ export class Repository {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.premiumizeCastService.updateCastSettings(
 			userId,
 			movieMaxSize,
 			episodeMaxSize,
 			otherStreamsLimit,
-			hideCastOption
+			hideCastOption,
+			hide4k
 		);
 	}
 
@@ -1377,10 +1396,11 @@ export class Repository {
 		imdbId: string,
 		userId: string,
 		limit?: number,
-		maxSize?: number
+		maxSize?: number,
+		hide4k?: boolean
 	) {
 		return withoutBlockedHashes(
-			await this.premiumizeCastService.getOtherStreams(imdbId, userId, limit, maxSize)
+			await this.premiumizeCastService.getOtherStreams(imdbId, userId, limit, maxSize, hide4k)
 		);
 	}
 
@@ -1391,7 +1411,8 @@ export class Repository {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.easynewsCastService.saveCastProfile(
 			userId,
@@ -1399,7 +1420,8 @@ export class Repository {
 			movieMaxSize,
 			episodeMaxSize,
 			otherStreamsLimit,
-			hideCastOption
+			hideCastOption,
+			hide4k
 		);
 	}
 
@@ -1408,14 +1430,16 @@ export class Repository {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.easynewsCastService.updateCastSettings(
 			userId,
 			movieMaxSize,
 			episodeMaxSize,
 			otherStreamsLimit,
-			hideCastOption
+			hideCastOption,
+			hide4k
 		);
 	}
 
@@ -1458,9 +1482,10 @@ export class Repository {
 		imdbId: string,
 		userId: string,
 		limit?: number,
-		maxSize?: number
+		maxSize?: number,
+		hide4k?: boolean
 	) {
-		return this.easynewsCastService.getOtherStreams(imdbId, userId, limit, maxSize);
+		return this.easynewsCastService.getOtherStreams(imdbId, userId, limit, maxSize, hide4k);
 	}
 
 	// Offcloud Cast Methods
@@ -1470,7 +1495,8 @@ export class Repository {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.offcloudCastService.saveCastProfile(
 			userId,
@@ -1478,7 +1504,8 @@ export class Repository {
 			movieMaxSize,
 			episodeMaxSize,
 			otherStreamsLimit,
-			hideCastOption
+			hideCastOption,
+			hide4k
 		);
 	}
 
@@ -1487,14 +1514,16 @@ export class Repository {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.offcloudCastService.updateCastSettings(
 			userId,
 			movieMaxSize,
 			episodeMaxSize,
 			otherStreamsLimit,
-			hideCastOption
+			hideCastOption,
+			hide4k
 		);
 	}
 
@@ -1537,10 +1566,11 @@ export class Repository {
 		imdbId: string,
 		userId: string,
 		limit?: number,
-		maxSize?: number
+		maxSize?: number,
+		hide4k?: boolean
 	) {
 		return withoutBlockedHashes(
-			await this.offcloudCastService.getOtherStreams(imdbId, userId, limit, maxSize)
+			await this.offcloudCastService.getOtherStreams(imdbId, userId, limit, maxSize, hide4k)
 		);
 	}
 
@@ -1552,7 +1582,8 @@ export class Repository {
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
 		hideCastOption?: boolean,
-		refreshToken?: string | null
+		refreshToken?: string | null,
+		hide4k?: boolean
 	) {
 		return this.debridLinkCastService.saveCastProfile(
 			userId,
@@ -1561,7 +1592,8 @@ export class Repository {
 			episodeMaxSize,
 			otherStreamsLimit,
 			hideCastOption,
-			refreshToken
+			refreshToken,
+			hide4k
 		);
 	}
 
@@ -1570,14 +1602,16 @@ export class Repository {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.debridLinkCastService.updateCastSettings(
 			userId,
 			movieMaxSize,
 			episodeMaxSize,
 			otherStreamsLimit,
-			hideCastOption
+			hideCastOption,
+			hide4k
 		);
 	}
 
@@ -1629,10 +1663,11 @@ export class Repository {
 		imdbId: string,
 		userId: string,
 		limit?: number,
-		maxSize?: number
+		maxSize?: number,
+		hide4k?: boolean
 	) {
 		return withoutBlockedHashes(
-			await this.debridLinkCastService.getOtherStreams(imdbId, userId, limit, maxSize)
+			await this.debridLinkCastService.getOtherStreams(imdbId, userId, limit, maxSize, hide4k)
 		);
 	}
 
@@ -1661,10 +1696,11 @@ export class Repository {
 		imdbId: string,
 		userId: string,
 		limit?: number,
-		maxSize?: number
+		maxSize?: number,
+		hide4k?: boolean
 	) {
 		return withoutBlockedHashes(
-			await this.allDebridCastService.getOtherStreams(imdbId, userId, limit, maxSize)
+			await this.allDebridCastService.getOtherStreams(imdbId, userId, limit, maxSize, hide4k)
 		);
 	}
 

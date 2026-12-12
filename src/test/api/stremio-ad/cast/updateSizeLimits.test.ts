@@ -145,7 +145,8 @@ describe('API /api/stremio-ad/cast/updateSizeLimits', () => {
 			5000,
 			2000,
 			3,
-			false
+			false,
+			undefined
 		);
 		expect(res._getStatusCode()).toBe(200);
 		expect(res._getData()).toEqual({
@@ -195,7 +196,8 @@ describe('API /api/stremio-ad/cast/updateSizeLimits', () => {
 				5000,
 				2000,
 				3,
-				true
+				true,
+				undefined
 			);
 			expect(res._getStatusCode()).toBe(200);
 		});

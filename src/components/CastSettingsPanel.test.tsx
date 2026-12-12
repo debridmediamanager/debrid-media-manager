@@ -110,9 +110,30 @@ describe('CastSettingsPanel', () => {
 
 	it('updates hide cast option and saves to localStorage', () => {
 		render(<CastSettingsPanel service="rd" accentColor="green" />);
-		const checkbox = screen.getByRole('checkbox');
+		const checkbox = screen.getByRole('checkbox', { name: /Hide .*Cast a file/ });
 		fireEvent.click(checkbox);
 		expect(mockLocalStorage['settings:hideCastOption']).toBe('true');
+	});
+
+	it('saves Hide 4K for suggestions separately from hiding the cast action', async () => {
+		mockLocalStorage['tb:apiKey'] = '"tb-key"';
+		render(<CastSettingsPanel service="tb" accentColor="purple" />);
+		const toggle = screen.getByRole('checkbox', { name: 'Hide 4K suggestions' });
+		expect(toggle).not.toBeChecked();
+		for (const on of [true, false]) {
+			fireEvent.click(toggle);
+			expect(mockLocalStorage['settings:hide4k:tb']).toBe(String(on));
+			await waitFor(() =>
+				expect(updateTorBoxSizeLimits).toHaveBeenLastCalledWith(
+					'tb-key',
+					undefined,
+					undefined,
+					undefined,
+					undefined,
+					on
+				)
+			);
+		}
 	});
 
 	it('calls fetch API for rd service when castToken is present', async () => {
@@ -221,6 +242,7 @@ describe('CastSettingsPanel', () => {
 			expect(updateTorBoxSizeLimits).toHaveBeenCalledWith(
 				'tb-key',
 				5,
+				undefined,
 				undefined,
 				undefined,
 				undefined

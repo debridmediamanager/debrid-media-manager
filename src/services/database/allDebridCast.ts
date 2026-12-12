@@ -1,4 +1,5 @@
 import { isAllDebridLockedLink } from '@/utils/allDebridLockedLink';
+import { exclude4k } from '@/utils/castResolution';
 import { cachedRecordCutoff } from '@/utils/rdLinkRot';
 import { isFilmFile } from '@/utils/selectable';
 import { AD_EVICTED_PREFIX } from './availability';
@@ -22,7 +23,8 @@ export class AllDebridCastService extends DatabaseClient {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		return this.prisma.allDebridCastProfile.upsert({
 			where: {
@@ -34,6 +36,7 @@ export class AllDebridCastService extends DatabaseClient {
 				...(episodeMaxSize !== undefined && { episodeMaxSize }),
 				...(otherStreamsLimit !== undefined && { otherStreamsLimit }),
 				...(hideCastOption !== undefined && { hideCastOption }),
+				...(hide4k !== undefined && { hide4k }),
 				updatedAt: new Date(),
 			},
 			create: {
@@ -43,6 +46,7 @@ export class AllDebridCastService extends DatabaseClient {
 				episodeMaxSize: episodeMaxSize ?? 0,
 				otherStreamsLimit: otherStreamsLimit ?? 5,
 				hideCastOption: hideCastOption ?? false,
+				hide4k: hide4k ?? false,
 				updatedAt: new Date(),
 			},
 		});
@@ -61,7 +65,8 @@ export class AllDebridCastService extends DatabaseClient {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	): Promise<boolean> {
 		const { count } = await this.prisma.allDebridCastProfile.updateMany({
 			where: { userId },
@@ -70,6 +75,7 @@ export class AllDebridCastService extends DatabaseClient {
 				...(episodeMaxSize !== undefined && { episodeMaxSize }),
 				...(otherStreamsLimit !== undefined && { otherStreamsLimit }),
 				...(hideCastOption !== undefined && { hideCastOption }),
+				...(hide4k !== undefined && { hide4k }),
 				updatedAt: new Date(),
 			},
 		});
@@ -133,6 +139,7 @@ export class AllDebridCastService extends DatabaseClient {
 		episodeMaxSize: number;
 		otherStreamsLimit?: number;
 		hideCastOption?: boolean;
+		hide4k?: boolean;
 	} | null> {
 		const profile = await this.prisma.allDebridCastProfile.findUnique({
 			where: { userId },
@@ -142,6 +149,7 @@ export class AllDebridCastService extends DatabaseClient {
 				episodeMaxSize: true,
 				otherStreamsLimit: true,
 				hideCastOption: true,
+				hide4k: true,
 			},
 		});
 		return profile;
@@ -431,7 +439,8 @@ export class AllDebridCastService extends DatabaseClient {
 		imdbId: string,
 		userId: string,
 		limit: number = 5,
-		maxSize?: number
+		maxSize?: number,
+		hide4k?: boolean
 	): Promise<
 		{
 			url: string;
@@ -449,7 +458,7 @@ export class AllDebridCastService extends DatabaseClient {
 			return [];
 		}
 
-		const cached = await this.getCachedReleaseStreams(imdbId, limit, maxSize);
+		const cached = await this.getCachedReleaseStreams(imdbId, limit, maxSize, hide4k);
 		if (cached.length >= limit) {
 			return cached;
 		}
@@ -462,6 +471,7 @@ export class AllDebridCastService extends DatabaseClient {
 			normalizedMaxSizeMb !== undefined ? BigInt(normalizedMaxSizeMb) : undefined;
 
 		const where = {
+			...(hide4k && { NOT: exclude4k.url }),
 			imdbId: imdbId,
 			link: {
 				not: null,
@@ -549,7 +559,12 @@ export class AllDebridCastService extends DatabaseClient {
 	 * (measured 12/12 on links up to 19 days old, 2026-10-31). Biggest file of each release first,
 	 * held to 30 days without a fresh sighting (`cachedRecordCutoff`); `debridio:` markers carry no link and are skipped.
 	 */
-	private async getCachedReleaseStreams(imdbId: string, limit: number, maxSize?: number) {
+	private async getCachedReleaseStreams(
+		imdbId: string,
+		limit: number,
+		maxSize?: number,
+		hide4k?: boolean
+	) {
 		const { baseImdbId, season, episode } = parseImdbId(imdbId);
 		const maxBytes =
 			typeof maxSize === 'number' && maxSize > 0
@@ -557,6 +572,7 @@ export class AllDebridCastService extends DatabaseClient {
 				: undefined;
 		const files = await this.prisma.availableAdFile.findMany({
 			where: {
+				...(hide4k && { NOT: exclude4k.path }),
 				availableAd: {
 					imdbId: baseImdbId,
 					status: 'Ready',

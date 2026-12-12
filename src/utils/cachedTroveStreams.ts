@@ -1,5 +1,6 @@
 import type { ScrapeSearchResult } from '@/services/mediasearch';
 import { repository } from '@/services/repository';
+import { is4kRelease } from '@/utils/castResolution';
 import { isCyrillicLed } from '@/utils/cyrillicLed';
 import { MAX_SIZE_MB, MIN_SIZE_MB } from '@/utils/releaseSize';
 import {
@@ -21,6 +22,7 @@ export interface TroveCandidateOptions {
 	imdbId: string;
 	/** Cast-setting ceiling in GB, matching `settings:movieMaxSize` and the profile columns; 0 or unset means unbounded. */
 	maxSizeGb?: number;
+	hide4k?: boolean;
 	/** Upper bound on candidates returned. They are the only hashes probed, so this is also the cost bound. */
 	maxCount?: number;
 }
@@ -72,7 +74,7 @@ const PARTIAL_SEASON_RELEASE = /\b(?:part|pt)\.?\s*\d+\b/i;
  */
 export function filterTroveCandidates(
 	rows: ScrapeSearchResult[] | null | undefined,
-	{ mediaType, imdbId, maxSizeGb, maxCount = DEFAULT_MAX_COUNT }: TroveCandidateOptions
+	{ mediaType, imdbId, maxSizeGb, hide4k, maxCount = DEFAULT_MAX_COUNT }: TroveCandidateOptions
 ): TroveStreamCandidate[] {
 	if (!rows || rows.length === 0) return [];
 
@@ -91,7 +93,7 @@ export function filterTroveCandidates(
 	const candidates: TroveStreamCandidate[] = [];
 	const seenSizes = new Set<number>();
 	for (const row of rows) {
-		if (!passesRowHygiene(row, ceilingMb)) continue;
+		if (!passesRowHygiene(row, ceilingMb) || (hide4k && is4kRelease(row.title))) continue;
 		const sizeMb = row.fileSize;
 
 		if (season !== undefined && episode !== undefined) {

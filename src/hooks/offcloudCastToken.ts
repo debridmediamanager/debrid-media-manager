@@ -1,4 +1,5 @@
 import { getLocalStorageBoolean, getLocalStorageItemOrDefault } from '@/utils/browserStorage';
+import { readHide4k } from '@/utils/castResolution';
 import { saveOffcloudCastProfile, updateOffcloudCastSettings } from '@/utils/offcloudCastApiClient';
 import { defaultEpisodeSize, defaultMovieSize, defaultOtherStreamsLimit } from '@/utils/settings';
 import { useEffect, useRef } from 'react';
@@ -52,6 +53,7 @@ export function useOffcloudCastToken({ enroll = false }: UseOffcloudCastTokenOpt
 						)
 					),
 					hideCastOption: getLocalStorageBoolean('settings:hideCastOption', false),
+					hide4k: readHide4k('oc'),
 				};
 
 				// A key we have never synced has to go through the full save so the

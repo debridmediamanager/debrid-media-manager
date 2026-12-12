@@ -74,6 +74,7 @@ describe('/api/stremio-tb/cast/saveProfile', () => {
 			undefined,
 			undefined,
 			undefined,
+			undefined,
 			undefined
 		);
 		expect(res.status).toHaveBeenCalledWith(200);
@@ -88,13 +89,22 @@ describe('/api/stremio-tb/cast/saveProfile', () => {
 				episodeMaxSize: 3,
 				otherStreamsLimit: 2,
 				hideCastOption: true,
+				hide4k: true,
 			},
 		});
 		const res = createMockResponse();
 
 		await handler(req, res);
 
-		expect(mockSaveCastProfile).toHaveBeenCalledWith('tb-user-1', 'tb-key', 15, 3, 2, true);
+		expect(mockSaveCastProfile).toHaveBeenCalledWith(
+			'tb-user-1',
+			'tb-key',
+			15,
+			3,
+			2,
+			true,
+			true
+		);
 		expect(res.status).toHaveBeenCalledWith(200);
 	});
 
@@ -175,6 +185,7 @@ describe('/api/stremio-tb/cast/saveProfile', () => {
 			undefined,
 			undefined,
 			0,
+			undefined,
 			undefined
 		);
 	});
@@ -195,6 +206,7 @@ describe('/api/stremio-tb/cast/saveProfile', () => {
 			undefined,
 			undefined,
 			5,
+			undefined,
 			undefined
 		);
 	});

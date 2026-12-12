@@ -171,7 +171,8 @@ describe('Stremio manage page poster integration', () => {
 				0, // movieMaxSize default
 				0, // episodeMaxSize default
 				5, // otherStreamsLimit default
-				false // hideCastOption default
+				false,
+				undefined // hideCastOption default
 			);
 		});
 

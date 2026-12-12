@@ -23,6 +23,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			episodeMaxSize,
 			otherStreamsLimit,
 			hideCastOption,
+			hide4k,
 		} = req.body;
 
 		// Either credential is a complete Real-Debrid session: the device-code
@@ -77,7 +78,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			movieMaxSize !== undefined ? Number(movieMaxSize) : undefined,
 			episodeMaxSize !== undefined ? Number(episodeMaxSize) : undefined,
 			otherStreamsLimit !== undefined ? Number(otherStreamsLimit) : undefined,
-			hideCastOption !== undefined ? Boolean(hideCastOption) : undefined
+			hideCastOption !== undefined ? Boolean(hideCastOption) : undefined,
+			typeof hide4k === 'boolean' ? hide4k : undefined
 		);
 
 		await recordOtherStreamsGrant(
@@ -97,6 +99,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			episodeMaxSize: profile.episodeMaxSize,
 			otherStreamsLimit: profile.otherStreamsLimit,
 			hideCastOption: profile.hideCastOption,
+			hide4k: profile.hide4k,
 		});
 	} catch (error) {
 		console.error('Error saving cast profile:', error);

@@ -16,7 +16,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return;
 	}
 
-	const { apiKey, movieMaxSize, episodeMaxSize, otherStreamsLimit, hideCastOption } = req.body;
+	const { apiKey, movieMaxSize, episodeMaxSize, otherStreamsLimit, hideCastOption, hide4k } =
+		req.body;
 
 	if (!apiKey || typeof apiKey !== 'string') {
 		res.status(400).json({
@@ -60,7 +61,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			typeof movieMaxSize === 'number' ? movieMaxSize : undefined,
 			typeof episodeMaxSize === 'number' ? episodeMaxSize : undefined,
 			typeof otherStreamsLimit === 'number' ? otherStreamsLimit : undefined,
-			hideCastOption !== undefined ? Boolean(hideCastOption) : undefined
+			hideCastOption !== undefined ? Boolean(hideCastOption) : undefined,
+			typeof hide4k === 'boolean' ? hide4k : undefined
 		);
 
 		await recordOtherStreamsGrant(
@@ -78,6 +80,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 				episodeMaxSize: profile.episodeMaxSize,
 				otherStreamsLimit: profile.otherStreamsLimit,
 				hideCastOption: profile.hideCastOption,
+				hide4k: profile.hide4k,
 			},
 		});
 	} catch (error) {

@@ -217,7 +217,8 @@ describe('/api/stremio/[userid]/stream/[mediaType]/[imdbid]', () => {
 			'tt7654321:2:3',
 			'user123',
 			5,
-			3
+			3,
+			undefined
 		);
 	});
 
@@ -526,6 +527,7 @@ describe('/api/stremio/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				0,
+				undefined,
 				undefined
 			);
 
@@ -555,6 +557,7 @@ describe('/api/stremio/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				10,
+				undefined,
 				undefined
 			);
 		});
@@ -574,6 +577,7 @@ describe('/api/stremio/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				3,
+				undefined,
 				undefined
 			);
 		});
@@ -593,6 +597,7 @@ describe('/api/stremio/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				limit,
+				undefined,
 				undefined
 			);
 		});
@@ -613,6 +618,7 @@ describe('/api/stremio/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				10,
+				undefined,
 				undefined
 			);
 		});
@@ -632,6 +638,7 @@ describe('/api/stremio/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				0,
+				undefined,
 				undefined
 			);
 		});
@@ -651,6 +658,7 @@ describe('/api/stremio/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				5,
+				undefined,
 				undefined
 			);
 		});
@@ -666,7 +674,13 @@ describe('/api/stremio/[userid]/stream/[mediaType]/[imdbid]', () => {
 			const res = createMockResponse();
 			await handler(req, res);
 
-			expect(mockRepository.getOtherStreams).toHaveBeenCalledWith('tt111', 'user1', 5, 15);
+			expect(mockRepository.getOtherStreams).toHaveBeenCalledWith(
+				'tt111',
+				'user1',
+				5,
+				15,
+				undefined
+			);
 		});
 
 		it('uses episodeMaxSize for shows', async () => {
@@ -680,7 +694,13 @@ describe('/api/stremio/[userid]/stream/[mediaType]/[imdbid]', () => {
 			const res = createMockResponse();
 			await handler(req, res);
 
-			expect(mockRepository.getOtherStreams).toHaveBeenCalledWith('tt111:1:2', 'user1', 5, 3);
+			expect(mockRepository.getOtherStreams).toHaveBeenCalledWith(
+				'tt111:1:2',
+				'user1',
+				5,
+				3,
+				undefined
+			);
 		});
 
 		it('passes undefined maxSize when movieMaxSize is 0 (biggest available)', async () => {
@@ -698,6 +718,7 @@ describe('/api/stremio/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111',
 				'user1',
 				5,
+				undefined,
 				undefined
 			);
 		});
@@ -717,6 +738,7 @@ describe('/api/stremio/[userid]/stream/[mediaType]/[imdbid]', () => {
 				'tt111:1:1',
 				'user1',
 				5,
+				undefined,
 				undefined
 			);
 		});
@@ -792,7 +814,13 @@ describe('/api/stremio/[userid]/stream/[mediaType]/[imdbid]', () => {
 			await handler(req, res);
 
 			expect(mockRepository.getUserCastStreams).toHaveBeenCalledWith('tt111', 'user1', 5);
-			expect(mockRepository.getOtherStreams).toHaveBeenCalledWith('tt111', 'user1', 2, 30);
+			expect(mockRepository.getOtherStreams).toHaveBeenCalledWith(
+				'tt111',
+				'user1',
+				2,
+				30,
+				undefined
+			);
 
 			const payload = (res.json as Mock).mock.calls[0][0];
 			// cast option + 1 user + 1 other = 3

@@ -1,4 +1,5 @@
 import type { RdCastCredentials } from '@/utils/castRdToken';
+import { exclude4k } from '@/utils/castResolution';
 import { RD_DOWNLOAD_LINK_PREFIX } from '@/utils/rdCastLink';
 import { rdLinkCutoff } from '@/utils/rdLinkRot';
 import { isFilmFile } from '@/utils/selectable';
@@ -142,7 +143,8 @@ export class CastService extends DatabaseClient {
 		movieMaxSize?: number,
 		episodeMaxSize?: number,
 		otherStreamsLimit?: number,
-		hideCastOption?: boolean
+		hideCastOption?: boolean,
+		hide4k?: boolean
 	) {
 		const clientId = credentials.clientId ?? null;
 		const clientSecret = credentials.clientSecret ?? null;
@@ -162,6 +164,7 @@ export class CastService extends DatabaseClient {
 				...(episodeMaxSize !== undefined && { episodeMaxSize }),
 				...(otherStreamsLimit !== undefined && { otherStreamsLimit }),
 				...(hideCastOption !== undefined && { hideCastOption }),
+				...(hide4k !== undefined && { hide4k }),
 				updatedAt: new Date(),
 			},
 			create: {
@@ -174,6 +177,7 @@ export class CastService extends DatabaseClient {
 				episodeMaxSize: episodeMaxSize ?? 0,
 				otherStreamsLimit: otherStreamsLimit ?? 5,
 				hideCastOption: hideCastOption ?? false,
+				hide4k: hide4k ?? false,
 				updatedAt: new Date(),
 			},
 		});
@@ -241,6 +245,7 @@ export class CastService extends DatabaseClient {
 		episodeMaxSize: number;
 		otherStreamsLimit?: number;
 		hideCastOption?: boolean;
+		hide4k?: boolean;
 	} | null> {
 		const profile = await this.prisma.castProfile.findUnique({
 			where: { userId },
@@ -253,6 +258,7 @@ export class CastService extends DatabaseClient {
 				episodeMaxSize: true,
 				otherStreamsLimit: true,
 				hideCastOption: true,
+				hide4k: true,
 			},
 		});
 		return profile;
@@ -483,7 +489,8 @@ export class CastService extends DatabaseClient {
 		imdbId: string,
 		userId: string,
 		limit: number = 5,
-		maxSize?: number
+		maxSize?: number,
+		hide4k?: boolean
 	): Promise<
 		{
 			url: string;
@@ -523,6 +530,7 @@ export class CastService extends DatabaseClient {
 
 		const availableFileResults = await this.prisma.availableFile.findMany({
 			where: {
+				...(hide4k && { NOT: exclude4k.path }),
 				available: {
 					imdbId: baseImdbId,
 					status: 'downloaded',
@@ -574,6 +582,16 @@ export class CastService extends DatabaseClient {
 
 		const availableItems = await this.prisma.available.findMany({
 			where: {
+				...(hide4k && {
+					NOT: exclude4k.filename,
+					files: {
+						some: {
+							link: rdLinkOnly,
+							bytes: { gt: MIN_FILE_BYTES },
+							NOT: exclude4k.path,
+						},
+					},
+				}),
 				imdbId: baseImdbId,
 				status: 'downloaded',
 				updatedAt: { gt: linkCutoff },
@@ -585,7 +603,11 @@ export class CastService extends DatabaseClient {
 				hash: true,
 				filename: true,
 				files: {
-					where: { link: rdLinkOnly, bytes: { gt: MIN_FILE_BYTES } },
+					where: {
+						...(hide4k && { NOT: exclude4k.path }),
+						link: rdLinkOnly,
+						bytes: { gt: MIN_FILE_BYTES },
+					},
 					select: {
 						link: true,
 						path: true,
@@ -643,6 +665,7 @@ export class CastService extends DatabaseClient {
 
 		const remainingLimit = limit - combinedAvailable.length;
 		const castWhere = {
+			...(hide4k && { NOT: exclude4k.url }),
 			imdbId: imdbId,
 			link: {
 				not: null,

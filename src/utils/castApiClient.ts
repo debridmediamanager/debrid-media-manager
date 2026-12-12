@@ -78,15 +78,15 @@ export const handleCastTvShow = async (
  * or the other, never both.
  */
 export type RdCastCredentialsInput =
-	| { clientId: string; clientSecret: string; refreshToken: string }
-	| { apiKey: string };
+	{ clientId: string; clientSecret: string; refreshToken: string } | { apiKey: string };
 
 export const saveCastProfile = async (
 	credentials: RdCastCredentialsInput,
 	movieMaxSize?: number,
 	episodeMaxSize?: number,
 	otherStreamsLimit?: number,
-	hideCastOption?: boolean
+	hideCastOption?: boolean,
+	hide4k?: boolean
 ) => {
 	try {
 		await axios.post(
@@ -97,6 +97,7 @@ export const saveCastProfile = async (
 				...(episodeMaxSize !== undefined && { episodeMaxSize }),
 				...(otherStreamsLimit !== undefined && { otherStreamsLimit }),
 				...(hideCastOption !== undefined && { hideCastOption }),
+				...(hide4k !== undefined && { hide4k }),
 			},
 			{ headers: sponsorHeaders() }
 		);

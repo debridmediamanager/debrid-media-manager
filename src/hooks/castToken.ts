@@ -1,6 +1,7 @@
 import { getLocalStorageBoolean, getLocalStorageItemOrDefault } from '@/utils/browserStorage';
 import { saveCastProfile, type RdCastCredentialsInput } from '@/utils/castApiClient';
 import { isLegacyToken } from '@/utils/castApiHelpers';
+import { readHide4k } from '@/utils/castResolution';
 import { defaultEpisodeSize, defaultMovieSize, defaultOtherStreamsLimit } from '@/utils/settings';
 import { useEffect } from 'react';
 import toast from 'react-hot-toast';
@@ -50,7 +51,8 @@ export function useCastToken({ enroll = false }: UseCastTokenOptions = {}) {
 			movieMaxSize,
 			episodeMaxSize,
 			otherStreamsLimit,
-			hideCastOption
+			hideCastOption,
+			readHide4k('rd')
 		);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [clientId, clientSecret, refreshToken, accessToken, enroll]);

@@ -139,7 +139,8 @@ describe('useCastToken enrolment', () => {
 			expect.any(Number),
 			expect.any(Number),
 			expect.any(Number),
-			false
+			false,
+			undefined
 		);
 		expect(global.fetch).not.toHaveBeenCalled();
 	});
@@ -153,7 +154,8 @@ describe('useCastToken enrolment', () => {
 			expect.any(Number),
 			expect.any(Number),
 			expect.any(Number),
-			false
+			false,
+			undefined
 		);
 		expect(global.fetch).toHaveBeenCalledWith('/api/stremio/id', {
 			headers: { Authorization: 'Bearer rd-key' },
