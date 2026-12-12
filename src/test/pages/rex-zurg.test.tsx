@@ -10,11 +10,84 @@ import {
 } from '@/utils/rexCompose';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { strFromU8, unzipSync } from 'fflate';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const stack = { ...initialStack, lan: '192.168.10.2', port: '32600' };
 
 describe('rex + zurg project', () => {
+	afterEach(() => {
+		window.history.replaceState(null, '', '/');
+		vi.unstubAllGlobals();
+	});
+
+	it('restores a four-source draft, the preview and open settings from the address bar', async () => {
+		const { props } = await getStaticProps();
+		window.history.replaceState({ key: 'kept' }, '', '/rex-zurg?ref=guide');
+		const length = history.length;
+		const { unmount } = render(<RexZurgPage {...props} />);
+		fireEvent.click(screen.getByRole('button', { name: /four-source/ }));
+		fireEvent.change(screen.getByLabelText('rex’s LAN IP'), { target: { value: stack.lan } });
+		fireEvent.change(screen.getByLabelText('TorBox port'), { target: { value: '8888' } });
+		fireEvent.change(screen.getByLabelText('Preview file'), {
+			target: { value: 'templates/zurg-usenet.yml' },
+		});
+		const settings = screen.getByText('Playback, libraries and sync').closest('details')!;
+		fireEvent.click(settings.querySelector('summary')!);
+		fireEvent(settings, new Event('toggle'));
+		fireEvent.change(screen.getByLabelText('Transcoding'), { target: { value: 'gpu' } });
+		expect(location.hash).toContain('8888');
+		expect(location.search).toBe('?ref=guide');
+		expect(history.state.key).toBe('kept');
+		expect(history.length).toBe(length);
+		expect(location.hash).not.toContain('news.example.com');
+		unmount();
+		render(<RexZurgPage {...props} />);
+		expect(screen.getByLabelText('rex’s LAN IP')).toHaveValue(stack.lan);
+		expect(screen.getByLabelText('TorBox port')).toHaveValue('8888');
+		expect(screen.getByLabelText('NNTP hostname')).toHaveValue('');
+		expect(screen.getByLabelText('Preview file')).toHaveValue('templates/zurg-usenet.yml');
+		expect(screen.getByLabelText('Transcoding')).toHaveValue('gpu');
+		expect(screen.getByText('Playback, libraries and sync').closest('details')).toHaveAttribute(
+			'open'
+		);
+		expect(screen.getByRole('button', { name: /Download rex-zurg/ })).toBeDisabled();
+	});
+
+	it('copies only the setup and follows a different link opened in the same tab', async () => {
+		const { props } = await getStaticProps();
+		const writeText = vi.fn().mockResolvedValue(undefined);
+		vi.stubGlobal('navigator', { clipboard: { writeText } });
+		history.replaceState(null, '', '/rex-zurg?ref=ignored#apikey=ignored');
+		render(<RexZurgPage {...props} />);
+		fireEvent.click(screen.getByRole('radio', { name: /Plex Media Server/ }));
+		fireEvent.click(screen.getByLabelText('Allow devices on my trusted LAN'));
+		fireEvent.click(screen.getByRole('button', { name: 'Copy setup link' }));
+		expect(await screen.findByText(/Link copied/i)).toBeInTheDocument();
+		expect(writeText).toHaveBeenCalledWith(location.origin + '/rex-zurg' + location.hash);
+		expect(writeText.mock.calls[0][0]).not.toContain('ignored');
+		const shared = location.hash;
+		history.replaceState(null, '', '/rex-zurg');
+		fireEvent(window, new Event('hashchange'));
+		expect(screen.getByRole('radio', { name: /2\.x/ })).toBeChecked();
+		history.replaceState(null, '', shared);
+		fireEvent(window, new Event('popstate'));
+		expect(screen.getByLabelText('Allow devices on my trusted LAN')).toBeChecked();
+	});
+
+	it('offers a manual copy when the browser blocks clipboard access', async () => {
+		const { props } = await getStaticProps();
+		vi.stubGlobal('navigator', {
+			clipboard: { writeText: vi.fn().mockRejectedValue(new Error('blocked')) },
+		});
+		history.replaceState(null, '', '/rex-zurg#setup=2&version=unknown');
+		render(<RexZurgPage {...props} />);
+		expect(screen.getByRole('alert')).toHaveTextContent('invalid');
+		fireEvent.click(screen.getByRole('radio', { name: /1\.x.*rex \+ Plex/ }));
+		expect(screen.queryByRole('alert')).toBeNull();
+		fireEvent.click(screen.getByRole('button', { name: 'Copy setup link' }));
+		expect(await screen.findByLabelText('Copy this link manually')).toHaveValue(location.href);
+	});
+
 	it('identifies the GitHub account for the sponsor image on both surfaces', async () => {
 		const { props } = await getStaticProps();
 		render(<RexZurgPage {...props} />);

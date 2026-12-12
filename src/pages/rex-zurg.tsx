@@ -2,7 +2,6 @@ import { Logo } from '@/components/Logo';
 import { sponsorUrl } from '@/utils/gatekeeper';
 import {
 	githubLogin,
-	initialStack,
 	plexAddress,
 	previewStack,
 	projectFiles,
@@ -18,6 +17,7 @@ import {
 	type Source,
 	type Stack,
 } from '@/utils/rexCompose';
+import { initialForm, readSetupHash, setupHash, type ComposeForm } from '@/utils/rexComposeLink';
 import {
 	ArrowLeft,
 	ArrowRight,
@@ -26,13 +26,14 @@ import {
 	Download,
 	FileCode2,
 	Layers,
+	Link2,
 	LockKeyhole,
 	Server,
 } from 'lucide-react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { readFile } from 'node:fs/promises';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export async function getStaticProps() {
 	return {
@@ -131,8 +132,15 @@ function Toggle({
 	);
 }
 
-function Preview({ files }: { files: Record<string, string> }) {
-	const [selected, select] = useState('compose.yaml');
+function Preview({
+	files,
+	selected,
+	select,
+}: {
+	files: Record<string, string>;
+	selected: string;
+	select: (file: string) => void;
+}) {
 	const file = Object.hasOwn(files, selected) ? selected : 'compose.yaml';
 	return (
 		<div className="overflow-hidden rounded-lg border border-gray-700 bg-gray-950">
@@ -173,15 +181,86 @@ function Preview({ files }: { files: Record<string, string> }) {
 	);
 }
 
+function ShareSetup({ hash }: { hash: string }) {
+	const [result, setResult] = useState<'copied' | 'manual'>();
+	useEffect(() => {
+		if (result !== 'copied') return;
+		const timer = window.setTimeout(() => setResult(undefined), 2500);
+		return () => window.clearTimeout(timer);
+	}, [result]);
+	const link = () => window.location.origin + window.location.pathname + hash;
+	async function copy() {
+		try {
+			await navigator.clipboard.writeText(link());
+			setResult('copied');
+		} catch {
+			setResult('manual');
+		}
+	}
+	return (
+		<div className="flex flex-col items-start gap-1.5 sm:items-end">
+			<button
+				type="button"
+				onClick={copy}
+				className="inline-flex items-center gap-2 rounded-lg border border-cyan-600/70 px-3 py-2 text-sm font-medium text-cyan-200 hover:bg-cyan-900/40"
+			>
+				{result === 'copied' ? (
+					<Check size={16} aria-hidden />
+				) : (
+					<Link2 size={16} aria-hidden />
+				)}
+				<span aria-live="polite">
+					{result === 'copied' ? 'Link copied' : 'Copy setup link'}
+				</span>
+			</button>
+			<p className="text-xs text-gray-400">
+				Shares all settings, including hidden fields, LAN IP and hostnames.
+			</p>
+			{result === 'manual' && (
+				<label className="grid w-full gap-1 text-xs text-cyan-200">
+					Copy this link manually
+					<input
+						readOnly
+						value={link()}
+						onFocus={(e) => e.target.select()}
+						className={field}
+					/>
+				</label>
+			)}
+		</div>
+	);
+}
+
 export default function RexZurgPage(helpers: Helpers) {
-	const [stack, setStack] = useState(initialStack);
+	const [form, setForm] = useState<ComposeForm | null>(initialForm);
+	useEffect(() => {
+		const restore = () => setForm(readSetupHash(window.location.hash));
+		restore();
+		window.addEventListener('hashchange', restore);
+		window.addEventListener('popstate', restore);
+		return () => {
+			window.removeEventListener('hashchange', restore);
+			window.removeEventListener('popstate', restore);
+		};
+	}, []);
+	const current = form ?? initialForm;
+	const { stack } = current;
+	const hash = setupHash(current);
+	function update(patch: Partial<ComposeForm>) {
+		const next = { ...current, ...patch };
+		setForm(next);
+		// Keep edits in one history entry and preserve Next's route on Back.
+		const as = location.pathname + location.search + setupHash(next);
+		const state = history.state;
+		history.replaceState(state?.__N ? { ...state, as } : state, '', as);
+	}
 	const { lan, port, sources, news } = stack;
 	const plex = stack.version === '1.x-plex';
 	const addon = stack.version === '1.x-rex';
 	const legacy = stack.version !== '2.x';
 	const name = projectName(stack);
 	const ids = sourceIds.filter((id) => sources[id] !== undefined);
-	const change = (patch: Partial<Stack>) => setStack({ ...stack, ...patch });
+	const change = (patch: Partial<Stack>) => update({ stack: { ...stack, ...patch } });
 	const editNews = (patch: Partial<Stack['news']>) => change({ news: { ...news, ...patch } });
 	function toggle(id: Source) {
 		const next = { ...sources };
@@ -231,9 +310,17 @@ export default function RexZurgPage(helpers: Helpers) {
 						<Layers size={16} aria-hidden />
 						Docker Compose
 					</div>
-					<h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-						{plex ? 'Set up Plex Media Server + zurg' : 'Set up rex + zurg'}
-					</h1>
+					<div className="flex flex-wrap items-center justify-between gap-3">
+						<h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+							{plex ? 'Set up Plex Media Server + zurg' : 'Set up rex + zurg'}
+						</h1>
+						<ShareSetup key={hash} hash={hash} />
+					</div>
+					{!form && (
+						<p role="alert" className="mt-3 text-sm text-amber-300">
+							This setup link is invalid or unsupported. Showing the default settings.
+						</p>
+					)}
 					<fieldset className="mt-5 grid gap-2 md:grid-cols-3">
 						<legend className="sr-only">Choose your server and zurg version</legend>
 						{(
@@ -375,7 +462,15 @@ export default function RexZurgPage(helpers: Helpers) {
 										Use the Linux host’s private IPv4 address. Port 32500 leaves
 										32400 free for Plex Media Server.
 									</p>
-									<details className="mt-4 border-t border-gray-700 pt-3">
+									<details
+										className="mt-4 border-t border-gray-700 pt-3"
+										open={current.serverOpen}
+										onToggle={(event) => {
+											const open = event.currentTarget.open;
+											if (open !== current.serverOpen)
+												update({ serverOpen: open });
+										}}
+									>
 										<summary className="cursor-pointer text-sm font-medium text-cyan-200">
 											Server name, discovery and remote access
 										</summary>
@@ -598,7 +693,14 @@ export default function RexZurgPage(helpers: Helpers) {
 								)}
 							</>
 						)}
-						<details className={panel}>
+						<details
+							className={panel}
+							open={current.libraryOpen}
+							onToggle={(event) => {
+								const open = event.currentTarget.open;
+								if (open !== current.libraryOpen) update({ libraryOpen: open });
+							}}
+						>
 							<summary className="cursor-pointer text-sm font-medium text-cyan-200">
 								{plex
 									? 'Library and repair settings'
@@ -760,15 +862,20 @@ export default function RexZurgPage(helpers: Helpers) {
 								)}
 							</span>
 						</div>
-						{files && <Preview files={files} />}
+						{files && (
+							<Preview
+								files={files}
+								selected={current.file}
+								select={(file) => update({ file })}
+							/>
+						)}
 						<p className="flex items-start gap-2 text-sm leading-5 text-gray-300">
 							<LockKeyhole
 								className="mt-0.5 shrink-0 text-cyan-300"
 								size={16}
 								aria-hidden
 							/>
-							Enter credentials on the server. The ZIP contains templates and a Python
-							helper that creates the private configs.
+							Check the hostnames before setup. Enter credentials only on your server.
 						</p>
 						<div>
 							<button
