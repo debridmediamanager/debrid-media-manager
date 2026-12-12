@@ -1,4 +1,5 @@
 import type { MediaType, StoredRequest } from '@/utils/contentRequest';
+import type { Prisma } from '@prisma/client';
 import { DatabaseClient } from './client';
 
 /**
@@ -11,6 +12,23 @@ import { DatabaseClient } from './client';
  * release, with no way to give the loser theirs back.
  */
 export class ContentRequestService extends DatabaseClient {
+	// With relationMode="prisma", updateMany can select IDs first and then
+	// write by ID alone. Lock the row before Prisma evaluates the condition.
+	// A competing transaction then sees the state left by the previous writer.
+	private withLockedRequest<T>(
+		id: string,
+		run: (tx: Prisma.TransactionClient) => Promise<T>
+	): Promise<T> {
+		return this.prisma.$transaction(async (tx) => {
+			await tx.$queryRaw`SELECT id FROM ContentRequest WHERE id = ${id} FOR UPDATE`;
+			return run(tx);
+		});
+	}
+
+	private updateRequest(args: Prisma.ContentRequestUpdateManyArgs & { where: { id: string } }) {
+		return this.withLockedRequest(args.where.id, (tx) => tx.contentRequest.updateMany(args));
+	}
+
 	/**
 	 * File a request, or hand back the one already there.
 	 *
@@ -45,7 +63,7 @@ export class ContentRequestService extends DatabaseClient {
 		// ask is waiting on exactly this: the asker coming back signed in. An
 		// expired ask is one the asker is saying they still want.
 		if (!['cancelled', 'stalled', 'expired'].includes(row.status)) return row;
-		const { count } = await this.prisma.contentRequest.updateMany({
+		const { count } = await this.updateRequest({
 			where: { id: row.id, status: row.status },
 			data: { status: 'open', fulfillerId: null, error: null },
 		});
@@ -165,23 +183,16 @@ export class ContentRequestService extends DatabaseClient {
 		});
 	}
 
-	/**
-	 * Take a request, if it is still there to take.
-	 *
-	 * The status is part of the `where`, so the database decides the race and
-	 * the loser gets `null` rather than a second transfer. `updateMany` is what
-	 * makes that possible — `update` throws on a miss, which cannot be told
-	 * apart from the row having been deleted.
-	 *
-	 * @returns the claimed row, or `null` if somebody else got there first.
-	 */
+	/** Only the winning helper receives the claim and may start a transfer. */
 	public async claimRequest(id: string, fulfillerId: string): Promise<StoredRequest | null> {
-		const { count } = await this.prisma.contentRequest.updateMany({
-			where: { id, status: { in: ['open', 'failed'] } },
-			data: { status: 'claimed', fulfillerId, error: null },
+		return this.withLockedRequest(id, async (tx) => {
+			const { count } = await tx.contentRequest.updateMany({
+				where: { id, status: { in: ['open', 'failed'] } },
+				// Until attachJob runs, a previous job must not settle this claim.
+				data: { status: 'claimed', fulfillerId, error: null, jobId: null, jobHost: null },
+			});
+			return count === 0 ? null : tx.contentRequest.findUnique({ where: { id } });
 		});
-		if (count === 0) return null;
-		return this.getRequest(id);
 	}
 
 	/**
@@ -195,7 +206,7 @@ export class ContentRequestService extends DatabaseClient {
 	 * `releaseRequest` move the row on once the job has actually ended.
 	 */
 	public async attachJob(id: string, jobId: string, jobHost: string): Promise<void> {
-		await this.prisma.contentRequest.updateMany({
+		await this.updateRequest({
 			where: { id, status: 'claimed' },
 			data: { jobId, jobHost, tries: { increment: 1 } },
 		});
@@ -283,11 +294,11 @@ export class ContentRequestService extends DatabaseClient {
 
 	/** Take asks nobody has sent since `before` off the board. */
 	public async expireStale(before: Date): Promise<number> {
-		const { count } = await this.prisma.contentRequest.updateMany({
-			where: { status: { in: ['open', 'failed'] }, createdAt: { lt: before } },
-			data: { status: 'expired' },
-		});
-		return count;
+		// Keep the predicate on the write itself, including for a whole batch.
+		return this.prisma.$executeRaw`
+   UPDATE ContentRequest SET status = 'expired', updatedAt = ${new Date()}
+   WHERE status IN ('open', 'failed') AND createdAt < ${before}
+  `;
 	}
 
 	/**
@@ -297,7 +308,7 @@ export class ContentRequestService extends DatabaseClient {
 	 * earlier attempt cannot close a request somebody has since claimed again.
 	 */
 	public async settleDelivered(id: string, jobId: string): Promise<boolean> {
-		const { count } = await this.prisma.contentRequest.updateMany({
+		const { count } = await this.updateRequest({
 			where: { id, status: 'claimed', jobId },
 			data: { status: 'fulfilled', error: null, fulfilledAt: new Date() },
 		});
@@ -310,7 +321,7 @@ export class ContentRequestService extends DatabaseClient {
 	 * on the board moves, so this cannot overwrite a running claim.
 	 */
 	public async markDelivered(id: string): Promise<boolean> {
-		const { count } = await this.prisma.contentRequest.updateMany({
+		const { count } = await this.updateRequest({
 			where: { id, status: { in: ['open', 'failed'] } },
 			data: { status: 'fulfilled', error: null },
 		});
@@ -330,7 +341,7 @@ export class ContentRequestService extends DatabaseClient {
 	}
 
 	public async touchClaimed(id: string): Promise<void> {
-		await this.prisma.contentRequest.updateMany({
+		await this.updateRequest({
 			where: { id, status: 'claimed' },
 			data: { updatedAt: new Date() },
 		});
@@ -346,7 +357,7 @@ export class ContentRequestService extends DatabaseClient {
 	 * that has since been delivered or withdrawn.
 	 */
 	public async releaseRequest(id: string, error: string, jobId?: string): Promise<boolean> {
-		const { count } = await this.prisma.contentRequest.updateMany({
+		const { count } = await this.updateRequest({
 			where: { id, status: 'claimed', ...(jobId ? { jobId } : {}) },
 			data: { status: 'failed', fulfillerId: null, error: error.slice(0, 500) },
 		});
@@ -363,7 +374,7 @@ export class ContentRequestService extends DatabaseClient {
 	 * `open`.
 	 */
 	public async stallRequest(id: string, error: string): Promise<boolean> {
-		const { count } = await this.prisma.contentRequest.updateMany({
+		const { count } = await this.updateRequest({
 			where: { id, status: 'claimed' },
 			data: { status: 'stalled', fulfillerId: null, error: error.slice(0, 500) },
 		});
@@ -376,7 +387,7 @@ export class ContentRequestService extends DatabaseClient {
 	 * wrong, so it goes back as `open` with no failure recorded against it.
 	 */
 	public async returnClaim(id: string): Promise<boolean> {
-		const { count } = await this.prisma.contentRequest.updateMany({
+		const { count } = await this.updateRequest({
 			where: { id, status: 'claimed' },
 			data: { status: 'open', fulfillerId: null },
 		});
@@ -427,7 +438,7 @@ export class ContentRequestService extends DatabaseClient {
 	 * `where` like a cancel, and only a send somebody made can be thanked.
 	 */
 	public async thankRequest(id: string, requesterId: string): Promise<string | null> {
-		const { count } = await this.prisma.contentRequest.updateMany({
+		const { count } = await this.updateRequest({
 			where: {
 				id,
 				requesterId,
@@ -514,10 +525,10 @@ export class ContentRequestService extends DatabaseClient {
 				return false;
 			}
 		}
-		const { count } = await this.prisma.sponsorEarned.updateMany({
-			where: { shortId, creditedBlocks: paidBlocks },
-			data: { creditedBlocks: blocks, earnedUntil },
-		});
+		const count = await this.prisma.$executeRaw`
+   UPDATE SponsorEarned SET creditedBlocks = ${blocks}, earnedUntil = ${earnedUntil}, updatedAt = ${new Date()}
+   WHERE shortId = ${shortId} AND creditedBlocks = ${paidBlocks}
+  `;
 		return count > 0;
 	}
 
@@ -529,7 +540,7 @@ export class ContentRequestService extends DatabaseClient {
 	 * cancel somebody else's row by guessing an id.
 	 */
 	public async cancelRequest(id: string, requesterId: string): Promise<boolean> {
-		const { count } = await this.prisma.contentRequest.updateMany({
+		const { count } = await this.updateRequest({
 			where: { id, requesterId, status: { in: ['open', 'failed', 'stalled'] } },
 			data: { status: 'cancelled' },
 		});

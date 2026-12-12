@@ -21,6 +21,8 @@ vi.mock('@prisma/client', () => ({
 			fulfillerLink: { upsert: vi.fn(), updateMany: vi.fn(), findMany: vi.fn() },
 			sponsorEarned: { create: vi.fn(), updateMany: vi.fn(), findUnique: vi.fn() },
 			$transaction: vi.fn(),
+			$queryRaw: vi.fn(),
+			$executeRaw: vi.fn(),
 			$disconnect: vi.fn(),
 		};
 	}),
@@ -58,6 +60,9 @@ describe('ContentRequestService', () => {
 		vi.clearAllMocks();
 		service = new ContentRequestService();
 		prisma = (service as any).prisma;
+		prisma.$transaction.mockImplementation((arg: unknown) =>
+			typeof arg === 'function' ? arg(prisma) : Promise.all(arg as Promise<unknown>[])
+		);
 	});
 
 	describe('createRequest', () => {
@@ -147,7 +152,13 @@ describe('ContentRequestService', () => {
 
 			expect(prisma.contentRequest.updateMany).toHaveBeenCalledWith({
 				where: { id: 'req-1', status: { in: ['open', 'failed'] } },
-				data: { status: 'claimed', fulfillerId: 'helper', error: null },
+				data: {
+					status: 'claimed',
+					fulfillerId: 'helper',
+					error: null,
+					jobId: null,
+					jobHost: null,
+				},
 			});
 		});
 
@@ -410,12 +421,16 @@ describe('ContentRequestService', () => {
 
 		// Two settles in one tick must not both pay the same block.
 		it('pays only if no one has paid since the count was read', async () => {
-			prisma.sponsorEarned.updateMany.mockResolvedValue({ count: 0 });
+			prisma.$executeRaw.mockResolvedValue(0);
 			expect(await service.payEarned('ZP1M', 1, 2, until)).toBe(false);
-			expect(prisma.sponsorEarned.updateMany).toHaveBeenCalledWith({
-				where: { shortId: 'ZP1M', creditedBlocks: 1 },
-				data: { creditedBlocks: 2, earnedUntil: until },
-			});
+			expect(prisma.$executeRaw).toHaveBeenCalledWith(
+				expect.any(Array),
+				2,
+				until,
+				expect.any(Date),
+				'ZP1M',
+				1
+			);
 		});
 
 		it('creates the first payment, and loses a race to create quietly', async () => {
@@ -442,6 +457,9 @@ describe('ContentRequestService attempts and expiry', () => {
 		vi.clearAllMocks();
 		service = new ContentRequestService();
 		prisma = (service as any).prisma;
+		prisma.$transaction.mockImplementation((arg: unknown) =>
+			typeof arg === 'function' ? arg(prisma) : Promise.all(arg as Promise<unknown>[])
+		);
 	});
 
 	it('records a try from the moment its job exists', async () => {
@@ -511,13 +529,14 @@ describe('ContentRequestService attempts and expiry', () => {
 	});
 
 	it('takes asks older than the cutoff off the board', async () => {
-		prisma.contentRequest.updateMany.mockResolvedValue({ count: 1629 });
+		prisma.$executeRaw.mockResolvedValue(1629);
 		const before = new Date('2026-09-05T00:00:00Z');
 		expect(await service.expireStale(before)).toBe(1629);
-		expect(prisma.contentRequest.updateMany).toHaveBeenCalledWith({
-			where: { status: { in: ['open', 'failed'] }, createdAt: { lt: before } },
-			data: { status: 'expired' },
-		});
+		expect(prisma.$executeRaw).toHaveBeenCalledWith(
+			expect.any(Array),
+			expect.any(Date),
+			before
+		);
 	});
 
 	// Asking again is the asker saying they still want it.
