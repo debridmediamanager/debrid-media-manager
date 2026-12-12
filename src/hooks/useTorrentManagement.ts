@@ -23,6 +23,7 @@ import {
 	submitAvailability,
 	submitAvailabilityAd,
 } from '@/utils/availability';
+import { getLocalStorageBoolean } from '@/utils/browserStorage';
 import {
 	createDebridUploaderJob,
 	findJoinableTransfer,
@@ -529,27 +530,38 @@ export function useTorrentManagement(
 			// seasons has the row in hand instead - see `AddRdOptions`.
 			const torrentResult = opts?.row ?? searchResults.find((r) => r.hash === hash);
 			const wasMarkedAvailable = torrentResult?.tbAvailable || false;
+			// Opt-in (Settings): TorBox refuses the add unless it already holds the
+			// release, so nothing this button does can start a download.
+			const cacheOnly = getLocalStorageBoolean('settings:tbCacheOnly', false);
 
-			await handleAddAsMagnetInTb(
-				torboxKey,
-				hash,
-				async (userTorrent: UserTorrent) => {
-					await torrentDB.add(userTorrent);
-					addToCache(userTorrent); // Update global cache
+			try {
+				await handleAddAsMagnetInTb(
+					torboxKey,
+					hash,
+					async (userTorrent: UserTorrent) => {
+						await torrentDB.add(userTorrent);
+						addToCache(userTorrent); // Update global cache
 
-					// Immediately update hashAndProgress state for this torrent
-					setHashAndProgress((prev) => ({
-						...prev,
-						[`${userTorrent.id.substring(0, 3)}${userTorrent.hash}`]:
-							wasMarkedAvailable || userTorrent.status === UserTorrentStatus.finished
-								? 100
-								: userTorrent.progress,
-					}));
+						// Immediately update hashAndProgress state for this torrent
+						setHashAndProgress((prev) => ({
+							...prev,
+							[`${userTorrent.id.substring(0, 3)}${userTorrent.hash}`]:
+								wasMarkedAvailable ||
+								userTorrent.status === UserTorrentStatus.finished
+									? 100
+									: userTorrent.progress,
+						}));
 
-					await fetchHashAndProgress();
-				},
-				!!opts?.silent
-			);
+						await fetchHashAndProgress();
+					},
+					!!opts?.silent,
+					{ cacheOnly }
+				);
+			} catch (error) {
+				// The handler has already said so; a miss is an answer, not a failure.
+				if (error instanceof TorBoxNotCachedError) return;
+				throw error;
+			}
 		},
 		[torboxKey, fetchHashAndProgress, addToCache, searchResults]
 	);

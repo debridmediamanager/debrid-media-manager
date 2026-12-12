@@ -3,6 +3,7 @@ import dune from '@/test/fixtures/scraped/dune-part-two-results-2026-11-14.json'
 import { isCyrillicLed } from '@/utils/cyrillicLed';
 import { describe, expect, it } from 'vitest';
 import {
+	addButtonTitle,
 	borderColor,
 	btnColor,
 	btnIcon,
@@ -513,5 +514,29 @@ describe('results utils', () => {
 			expect(isAvailable(row({ dlAvailable: true } as Partial<SearchResult>))).toBe(true);
 			expect(isAvailable(row())).toBe(false);
 		});
+	});
+});
+
+describe('addButtonTitle', () => {
+	it('names the account and says a cached add is ready, quoting where the claim came from', () => {
+		expect(addButtonTitle('TB', true)).toBe(
+			'Adds this to your TorBox account. TorBox reports it cached, so it should be ready right away.'
+		);
+		expect(addButtonTitle('RD', true)).toContain('DMM has seen Real-Debrid serve it');
+	});
+
+	it('says an uncached add downloads on the account', () => {
+		expect(addButtonTitle('TB', false)).toBe(
+			'Adds this to your TorBox account. TorBox does not report it cached, so adding starts a download on your TorBox account.'
+		);
+		expect(addButtonTitle('AD', false)).toContain('AllDebrid has no cache check');
+		expect(addButtonTitle('AD', false)).toContain('may start a download');
+	});
+
+	it('says a cache-only add downloads nothing', () => {
+		const title = addButtonTitle('TB', false, { cacheOnly: true });
+		expect(title).toContain('nothing is downloaded');
+		expect(title).not.toContain('starts a download');
+		expect(btnLabel(false, 'TB', false, true)).toBe('TB if cached');
 	});
 });

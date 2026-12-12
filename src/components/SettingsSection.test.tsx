@@ -134,6 +134,19 @@ describe('SettingsSection', () => {
 		expect(localStorage.getItem('settings:defaultResultsTab')).toBe('usenet');
 	});
 
+	it('turns TorBox cache-only adds on, off by default', async () => {
+		render(<SettingsSection />);
+		const box = screen.getByLabelText(
+			'TorBox: add only releases TorBox already has cached'
+		) as HTMLInputElement;
+		expect(box.checked).toBe(false);
+
+		await userEvent.setup().click(box);
+
+		expect(box.checked).toBe(true);
+		expect(localStorage.getItem('settings:tbCacheOnly')).toBe('true');
+	});
+
 	it('leaves the subtitle-flags box unticked when the browser refuses to save it', async () => {
 		render(<SettingsSection />);
 		const box = screen.getByLabelText(

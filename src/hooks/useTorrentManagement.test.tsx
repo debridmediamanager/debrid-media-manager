@@ -5,7 +5,7 @@ import { TorBoxNotCachedError } from '@/utils/addMagnet';
 import { findJoinableTransfer, followTransferToRd } from '@/utils/debridUploader';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import toast from 'react-hot-toast';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useTorrentManagement } from './useTorrentManagement';
 
 const {
@@ -699,10 +699,46 @@ describe('useTorrentManagement', () => {
 			'tb-key',
 			'hash-tb',
 			expect.any(Function),
-			false
+			false,
+			{ cacheOnly: false }
 		);
 		expect(mockAddTorrentToCache).toHaveBeenCalled();
 		expect(result.current.hashAndProgress['tb:hash-tb']).toBe(40);
+	});
+
+	describe('with TorBox cache-only adds turned on in settings', () => {
+		beforeEach(() => localStorage.setItem('settings:tbCacheOnly', 'true'));
+		afterEach(() => localStorage.removeItem('settings:tbCacheOnly'));
+
+		it('asks TorBox to add only what it has cached', async () => {
+			const { result } = renderManagementHook();
+
+			await act(async () => {
+				await result.current.addTb('hash-tb');
+			});
+
+			expect(mockHandleAddAsMagnetInTb).toHaveBeenCalledWith(
+				'tb-key',
+				'hash-tb',
+				expect.any(Function),
+				false,
+				{ cacheOnly: true }
+			);
+		});
+
+		it('takes a miss as nothing added, without another add or a removal', async () => {
+			mockHandleAddAsMagnetInTb.mockRejectedValue(new TorBoxNotCachedError());
+			const { result } = renderManagementHook();
+
+			await act(async () => {
+				await result.current.addTb('hash-tb');
+			});
+
+			expect(mockHandleAddAsMagnetInTb).toHaveBeenCalledTimes(1);
+			expect(mockHandleDeleteTbTorrent).not.toHaveBeenCalled();
+			expect(mockAddTorrentToCache).not.toHaveBeenCalled();
+			expect(result.current.hashAndProgress['tb:hash-tb']).toBeUndefined();
+		});
 	});
 
 	it('addTb takes its row and stays quiet for a bulk caller', async () => {
@@ -720,7 +756,8 @@ describe('useTorrentManagement', () => {
 			'tb-key',
 			'hash-tb',
 			expect.any(Function),
-			true
+			true,
+			{ cacheOnly: false }
 		);
 		// The row said cached, so the entry lands at 100 rather than at whatever
 		// progress TorBox reports for a torrent it has only just accepted.

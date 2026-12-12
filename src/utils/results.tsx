@@ -54,14 +54,60 @@ export const btnIcon = (avail: boolean) =>
 
 // `archiveOnly`: the provider lists this hash as a .zip/.rar with no video in
 // it, so adding it there yields an archive to unpack rather than a playable file.
-export const btnLabel = (avail: boolean, debridService: string, archiveOnly = false) =>
+// `cacheOnly`: the add asks the provider to refuse it unless already cached, so a
+// row it does not report cached adds nothing rather than downloading.
+export const btnLabel = (
+	avail: boolean,
+	debridService: string,
+	archiveOnly = false,
+	cacheOnly = false
+) =>
 	avail ? (
 		<b>Instant {debridService}</b>
+	) : cacheOnly ? (
+		`${debridService} if cached`
 	) : archiveOnly ? (
 		`DL with ${debridService} (archive)`
 	) : (
 		`DL with ${debridService}`
 	);
+
+const ADD_DESTINATION = {
+	RD: 'Real-Debrid',
+	AD: 'AllDebrid',
+	TB: 'TorBox',
+	PM: 'Premiumize',
+	OC: 'Offcloud',
+} as const;
+
+/**
+ * What an add button does, before anyone presses it: where the release goes,
+ * where the "cached" claim came from, and whether the add can start a download
+ * on the account. Real-Debrid and AllDebrid have no cache check, so their claim
+ * is DMM's record of earlier adds; the others answer for their own cache. A yes
+ * is a claim either way: providers have answered cached for releases they then
+ * failed to serve.
+ */
+export const addButtonTitle = (
+	service: keyof typeof ADD_DESTINATION,
+	avail: boolean,
+	{ cacheOnly = false }: { cacheOnly?: boolean } = {}
+): string => {
+	const name = ADD_DESTINATION[service];
+	const recordsOnly = service === 'RD' || service === 'AD';
+	const destination = `Adds this to your ${name} account.`;
+	if (avail) {
+		return recordsOnly
+			? `${destination} DMM has seen ${name} serve it at once before, so it should be ready right away.`
+			: `${destination} ${name} reports it cached, so it should be ready right away.`;
+	}
+	if (cacheOnly) {
+		return `${destination} ${name} does not report it cached. Cache-only adds are on, so ${name} adds it only if it has it and nothing is downloaded otherwise.`;
+	}
+	return recordsOnly
+		? `${destination} ${name} has no cache check and DMM has no record of it there, so adding may start a download on your ${name} account.`
+		: `${destination} ${name} does not report it cached, so adding starts a download on your ${name} account.`;
+};
 
 /**
  * Whether any service the user holds can play this row right now.

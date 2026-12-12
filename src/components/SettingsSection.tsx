@@ -287,6 +287,21 @@ export const SettingsSection = () => {
 		setShowSubtitleFlags(checked);
 	};
 
+	const [tbCacheOnly, setTbCacheOnly] = useState(() =>
+		getLocalStorageBoolean('settings:tbCacheOnly', false)
+	);
+	const handleTbCacheOnlyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const checked = e.target.checked;
+		// Show what was saved: the add reads the stored value, not this box.
+		try {
+			localStorage.setItem('settings:tbCacheOnly', String(checked));
+		} catch {
+			toast.error('Your browser did not save this setting.');
+			return;
+		}
+		setTbCacheOnly(checked);
+	};
+
 	const handleHideRdBlockedTorrentsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const checked = e.target.checked;
 		setHideRdBlockedTorrents(checked);
@@ -755,6 +770,26 @@ export const SettingsSection = () => {
 									<code>subs:el</code> for Greek or another language code. Packs
 									must match every episode in the selected season unless you
 									include partial matches.
+								</p>
+							</div>
+
+							<div className="flex flex-col gap-1">
+								<div className="flex items-center gap-2">
+									<input
+										id="dmm-tb-cache-only"
+										type="checkbox"
+										className="h-5 w-5 rounded border-gray-600 bg-gray-800"
+										checked={tbCacheOnly}
+										onChange={handleTbCacheOnlyChange}
+									/>
+									<label htmlFor="dmm-tb-cache-only" className="font-semibold">
+										TorBox: add only releases TorBox already has cached
+									</label>
+								</div>
+								<p className="mt-1 text-xs text-gray-400">
+									A release TorBox does not have is then not added at all, so
+									nothing starts downloading on your TorBox account. Each refusal
+									still counts toward TorBox&apos;s 60 uncached adds an hour.
 								</p>
 							</div>
 

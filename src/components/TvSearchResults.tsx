@@ -1,11 +1,13 @@
 import SubtitleFlags from '@/components/SubtitleFlags';
 import type { DebridService } from '@/hooks/useAvailabilityCheck';
 import { FileData, SearchResult } from '@/services/mediasearch';
+import { getLocalStorageBoolean } from '@/utils/browserStorage';
 import { oneFilePerEpisode, showEpisodeOf } from '@/utils/castLibraryPlan';
 import { downloadMagnetFile } from '@/utils/downloadMagnet';
 import { getEpisodeCountClass, getEpisodeCountLabel } from '@/utils/episodeUtils';
 import { canReportWith, reporterIdFor } from '@/utils/reporterId';
 import {
+	addButtonTitle,
 	borderColor,
 	btnColor,
 	btnIcon,
@@ -174,6 +176,8 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 }) => {
 	const episodesOf = typeof seasonEpisodes === 'number' ? () => seasonEpisodes : seasonEpisodes;
 	const [loadingHashes, setLoadingHashes] = useState<Set<string>>(new Set());
+	// Read at render, like the page's other settings: the add reads it again at click time.
+	const tbCacheOnly = getLocalStorageBoolean('settings:tbCacheOnly', false);
 	const [sendingToRdHashes, setSendingToRdHashes] = useState<Set<string>>(new Set());
 	const [castingHashes, setCastingHashes] = useState<Set<string>>(new Set());
 	const [castingTbHashes, setCastingTbHashes] = useState<Set<string>>(new Set());
@@ -639,6 +643,7 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 													<button
 														className={`border-2 border-${rdColor}-500 bg-${rdColor}-900/30 text-${rdColor}-100 hover:bg-${rdColor}-800/50 haptic-sm inline rounded px-1 text-xs transition-colors ${isLoading ? 'cursor-not-allowed opacity-50' : ''}`}
 														onClick={() => handleAddRd(r.hash)}
+														title={addButtonTitle('RD', r.rdAvailable)}
 														disabled={isLoading}
 													>
 														{isLoading ? (
@@ -768,6 +773,7 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 													<button
 														className={`border-2 border-${adColor}-500 bg-${adColor}-900/30 text-${adColor}-100 hover:bg-${adColor}-800/50 haptic-sm inline rounded px-1 text-xs transition-colors ${isLoading ? 'cursor-not-allowed opacity-50' : ''}`}
 														onClick={() => handleAddAd(r.hash)}
+														title={addButtonTitle('AD', r.adAvailable)}
 														disabled={isLoading}
 													>
 														{isLoading ? (
@@ -864,6 +870,9 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 													<button
 														className={`border-2 border-${tbColor}-500 bg-${tbColor}-900/30 text-${tbColor}-100 hover:bg-${tbColor}-800/50 haptic-sm inline rounded px-1 text-xs transition-colors ${isLoading ? 'cursor-not-allowed opacity-50' : ''}`}
 														onClick={() => addTb(r.hash)}
+														title={addButtonTitle('TB', r.tbAvailable, {
+															cacheOnly: tbCacheOnly,
+														})}
 														disabled={isLoading}
 													>
 														{isLoading ? (
@@ -878,7 +887,8 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 															: btnLabel(
 																	r.tbAvailable,
 																	'TB',
-																	r.archiveOnly?.tb
+																	r.archiveOnly?.tb,
+																	tbCacheOnly
 																)}
 													</button>
 												)}
@@ -964,6 +974,7 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 													<button
 														className={`border-2 border-${btnColor(r.pmAvailable, r.noVideos)}-500 bg-${btnColor(r.pmAvailable, r.noVideos)}-900/30 text-${btnColor(r.pmAvailable, r.noVideos)}-100 hover:bg-${btnColor(r.pmAvailable, r.noVideos)}-800/50 haptic-sm inline rounded px-1 text-xs transition-colors ${isLoading ? 'cursor-not-allowed opacity-50' : ''}`}
 														onClick={() => addPm(r.hash)}
+														title={addButtonTitle('PM', r.pmAvailable)}
 														disabled={isLoading}
 													>
 														{isLoading ? (
@@ -1042,6 +1053,7 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 													<button
 														className={`haptic-sm inline rounded border-2 px-1 text-xs transition-colors ${addButtonClass(r.ocAvailable, r.noVideos)} ${isLoading ? 'cursor-not-allowed opacity-50' : ''}`}
 														onClick={() => addOc(r.hash)}
+														title={addButtonTitle('OC', r.ocAvailable)}
 														disabled={isLoading}
 													>
 														{isLoading ? (
