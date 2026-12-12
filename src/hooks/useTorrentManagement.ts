@@ -23,7 +23,7 @@ import {
 	submitAvailability,
 	submitAvailabilityAd,
 } from '@/utils/availability';
-import { getLocalStorageBoolean } from '@/utils/browserStorage';
+import { getLocalStorageBoolean, getLocalStorageString } from '@/utils/browserStorage';
 import {
 	createDebridUploaderJob,
 	findJoinableTransfer,
@@ -523,13 +523,19 @@ export function useTorrentManagement(
 		[adKey, setSearchResults, imdbId, fetchHashAndProgress, addToCache, searchResults]
 	);
 
-	const currentTbKey = useRef(torboxKey);
+	const currentTbKey = useRef<string | null | undefined>(torboxKey);
 	useEffect(() => {
 		currentTbKey.current = torboxKey;
 		return () => {
-			currentTbKey.current = null;
+			// Navigation stops storage notifications for this hook. A pending
+			// add must still verify the signed-in account after the page closes.
+			currentTbKey.current = undefined;
 		};
 	}, [torboxKey]);
+	const sameTbAccount = useCallback((key: string) => {
+		const current = currentTbKey.current;
+		return (current === undefined ? getLocalStorageString('tb:apiKey') : current) === key;
+	}, []);
 	const addTb = useCallback(
 		async (hash: string, opts?: AddTbOptions) => {
 			if (!torboxKey) return;
@@ -564,7 +570,7 @@ export function useTorrentManagement(
 						await fetchHashAndProgress();
 					},
 					!!opts?.silent,
-					{ cacheOnly, accountCurrent: () => currentTbKey.current === torboxKey }
+					{ cacheOnly, accountCurrent: () => sameTbAccount(torboxKey) }
 				);
 			} catch (error) {
 				// The handler has already said so; a miss is an answer, not a failure.
@@ -572,7 +578,7 @@ export function useTorrentManagement(
 				throw error;
 			}
 		},
-		[torboxKey, fetchHashAndProgress, addToCache, searchResults]
+		[torboxKey, fetchHashAndProgress, addToCache, searchResults, sameTbAccount]
 	);
 
 	const addPm = useCallback(
@@ -1053,7 +1059,7 @@ export function useTorrentManagement(
 				if (service === 'tb')
 					await handleAddAsMagnetInTb(key, hash, capture, true, {
 						cacheOnly: true,
-						accountCurrent: () => currentTbKey.current === key,
+						accountCurrent: () => sameTbAccount(key),
 					});
 				else if (service === 'pm') await handleAddAsMagnetInPm(key, hash, capture, true);
 				else await handleAddAsMagnetInOc(key, hash, capture, true);
@@ -1088,7 +1094,7 @@ export function useTorrentManagement(
 			if (!opts?.silent) toast.success(`Added to ${label}.`);
 			return true;
 		},
-		[torboxKey, premiumizeKey, offcloudKey, addToCache]
+		[torboxKey, premiumizeKey, offcloudKey, addToCache, sameTbAccount]
 	);
 
 	/**

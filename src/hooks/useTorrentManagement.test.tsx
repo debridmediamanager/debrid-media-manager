@@ -741,6 +741,23 @@ describe('useTorrentManagement', () => {
 		});
 	});
 
+	it('distinguishes navigation from a signed-out or switched TorBox account during a strict add', async () => {
+		localStorage.setItem('tb:apiKey', JSON.stringify('tb-key'));
+		try {
+			const { result, unmount } = renderManagementHook();
+			await act(async () => result.current.addTb('hash-tb', { onlyIfCached: true }));
+			const { accountCurrent } = mockHandleAddAsMagnetInTb.mock.calls[0][4];
+			expect(accountCurrent()).toBe(true);
+			unmount();
+			expect(accountCurrent()).toBe(true);
+			localStorage.setItem('tb:apiKey', JSON.stringify('other-key'));
+			expect(accountCurrent()).toBe(false);
+			localStorage.removeItem('tb:apiKey');
+			expect(accountCurrent()).toBe(false);
+		} finally {
+			localStorage.removeItem('tb:apiKey');
+		}
+	});
 	it('forwards cache-only intent from a single result', async () => {
 		const { result } = renderManagementHook();
 		await act(async () => result.current.addTb('hash-tb', { onlyIfCached: true }));
