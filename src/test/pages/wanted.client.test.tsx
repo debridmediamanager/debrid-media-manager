@@ -68,6 +68,10 @@ describe('/wanted', () => {
 		expect(await screen.findByText('The Matrix')).toBeInTheDocument();
 		expect(screen.getByText(/has not read this list yet/)).toBeInTheDocument();
 		expect(screen.getByText('dmm_api_key')).toBeInTheDocument();
+		expect(screen.getByRole('link', { name: /Docker Compose/ })).toHaveAttribute(
+			'href',
+			'/rex-zurg'
+		);
 	});
 
 	// Live on 2026-11-10: zurg read the TEST list every minute, but with nothing on it
@@ -86,6 +90,7 @@ describe('/wanted', () => {
 		render(<WantedPage />);
 		expect(await screen.findByText(/^zurg read it /)).toBeInTheDocument();
 		expect(screen.queryByText(/has not read this list yet/)).toBeNull();
+		expect(screen.queryByRole('link', { name: /Docker Compose/ })).toBeNull();
 	});
 
 	// YGYE's 1,099 titles rendered 1,099 posters at once.
@@ -152,6 +157,10 @@ describe('/wanted', () => {
 		const alert = await screen.findByRole('alert');
 		expect(alert).toHaveTextContent(/nothing on this list is being fetched/i);
 		expect(alert).toHaveTextContent(/no zurg has read it yet/i);
+		expect(screen.getByRole('link', { name: /Docker Compose/ })).toHaveAttribute(
+			'href',
+			'/rex-zurg'
+		);
 		expect(
 			screen.getByRole('link', { name: /set up zurg for your wanted list/i })
 		).toHaveAttribute('href', 'https://notes.debridmediamanager.com/zurg/guides/dmm-wanted/');

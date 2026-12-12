@@ -12,6 +12,9 @@ describe('ZurgBanner', () => {
 	it('links to the zurg site in a new tab', () => {
 		render(<ZurgBanner />);
 
+		expect(
+			screen.getByRole('link', { name: /rex or Plex with Docker Compose/i })
+		).toHaveAttribute('href', '/rex-zurg');
 		const cta = screen.getByRole('link', { name: 'Get zurg' });
 		expect(cta.getAttribute('href')).toBe(ZURG_SITE_URL);
 		expect(cta.getAttribute('target')).toBe('_blank');

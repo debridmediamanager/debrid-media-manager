@@ -855,14 +855,24 @@ const ChooseYourSetupPage: NextPage & { disableLibraryProvider?: boolean } = () 
 						Pick a screen to see what plays there, what needs to stay on and which
 						accounts you need. You can compare options before signing in.
 					</p>
-					<a
-						href={SETUP_GUIDE_URL}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="mt-3 inline-block text-sm text-cyan-200 underline underline-offset-2 hover:text-white"
-					>
-						Read the full setup guide
-					</a>
+					<div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-cyan-200">
+						<a
+							href={SETUP_GUIDE_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="underline underline-offset-2 hover:text-white"
+						>
+							Read the full setup guide
+						</a>
+						{!recommendation && currentStep === 0 && (
+							<Link
+								href="/rex-zurg"
+								className="underline underline-offset-2 hover:text-white"
+							>
+								Set up zurg with rex or Plex using Docker Compose
+							</Link>
+						)}
+					</div>
 				</header>
 
 				{!recommendation && currentStep === 0 && <DeviceSetup />}

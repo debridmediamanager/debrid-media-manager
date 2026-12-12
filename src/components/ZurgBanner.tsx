@@ -1,4 +1,5 @@
 import { FolderTree, X } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 export const ZURG_BANNER_DISMISS_KEY = 'zurg_banner_dismissed';
@@ -46,10 +47,13 @@ export function ZurgBanner() {
 			</div>
 
 			<p className="mt-0.5 text-xs text-sky-100/80">
-				Plex and Jellyfin read it like a normal drive.
+				Plex and Jellyfin read it like a normal drive.{' '}
+				<span className="text-xs text-sky-200/70">
+					<b className="text-sky-100">4.4x</b> faster to open a file
+				</span>
 			</p>
 
-			<div className="mt-2 flex items-center gap-3">
+			<div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
 				<a
 					href={ZURG_SITE_URL}
 					target="_blank"
@@ -58,9 +62,12 @@ export function ZurgBanner() {
 				>
 					Get zurg
 				</a>
-				<span className="text-xs text-sky-200/70">
-					<b className="text-sky-100">4.4x</b> faster to open a file
-				</span>
+				<Link
+					href="/rex-zurg"
+					className="haptic-sm text-xs font-medium text-sky-200 underline underline-offset-2 hover:text-white"
+				>
+					Set up rex or Plex with Docker Compose
+				</Link>
 			</div>
 		</div>
 	);

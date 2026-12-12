@@ -13,6 +13,7 @@ describe('SiteLinks', () => {
 			'https://zurg.debridmediamanager.com/',
 			'https://zurg.debridmediamanager.com/download.html',
 			'https://rex.debridmediamanager.com/',
+			'/rex-zurg',
 			'https://notes.debridmediamanager.com/',
 			'/choose-your-setup',
 			'https://gatekeeper.debridmediamanager.com/?ref=dmm/nav',

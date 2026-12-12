@@ -24,7 +24,7 @@ export interface Helpers {
 	plexSetup: string;
 }
 export interface Stack {
-	version: '1.x' | '1.x-rex' | '1.x-plex' | '2.x';
+	version: '1.x-rex' | '1.x-plex' | '2.x';
 	plexPort: string;
 	addonPort: string;
 	webdav: { share: boolean; port: string; repair: boolean };
@@ -94,16 +94,12 @@ function port(value: string, min = 1024) {
 }
 
 export function stackError(stack: Stack) {
-	const plex = stack.version === '1.x-plex';
-	if (stack.version === '1.x' || plex) {
-		if ((plex || stack.webdav.share) && !privateAddress(stack.lan))
-			return 'Enter the Linux host’s private LAN IPv4 address.';
-		if (plex && !port(stack.plexPort)) return 'Use a Plex port from 1024 to 65535.';
-		if (plex && stack.plexPort === stack.webdav.port)
-			return 'Plex and WebDAV need different ports.';
+	if (!privateAddress(stack.lan)) return 'Enter the Linux host’s private LAN IPv4 address.';
+	if (stack.version === '1.x-plex') {
+		if (!port(stack.plexPort)) return 'Use a Plex port from 1024 to 65535.';
+		if (stack.plexPort === stack.webdav.port) return 'Plex and WebDAV need different ports.';
 		return port(stack.webdav.port) ? '' : 'Use a WebDAV port from 1024 to 65535.';
 	}
-	if (!privateAddress(stack.lan)) return 'Enter the Linux host’s private LAN IPv4 address.';
 	if (
 		stack.name.trim() &&
 		!/^[\p{L}\p{N}][\p{L}\p{M}\p{N} ._’'()&-]{0,63}$/u.test(stack.name.trim())
@@ -237,7 +233,7 @@ acquisition:
 ${library(stack, id)}`;
 }
 
-export function webdavAddress(stack: Stack) {
+function webdavAddress(stack: Stack) {
 	return `${stack.webdav.share ? stack.lan : '127.0.0.1'}:${stack.webdav.port}`;
 }
 
@@ -285,39 +281,7 @@ rclone_extra_args: ["--read-only"]`
 			: 'false'
 	}
 enable_repair: ${stack.webdav.repair}
-${stack.version !== '1.x-rex' && stack.webdav.share ? 'username: @WEBDAV_USERNAME@\npassword: @WEBDAV_PASSWORD@\n' : ''}${library(stack, 'rd')}`;
-}
-
-function webdavFiles(stack: Stack, helper: string) {
-	const address = webdavAddress(stack);
-	return {
-		'compose.yaml': `services:
-${publicService(address)}`,
-		'templates/zurg-rd.yml': publicTemplate(stack),
-		'setup.py': helper,
-		'README.txt': `zurg 1.x · Real-Debrid WebDAV for Linux
-=====================================
-
-Extract into a new private folder on the Docker host. Use Docker Engine
-with Compose v2 and Python 3.8+. Keep Real-Debrid on one public IP.
-Get your Real-Debrid API token from https://real-debrid.com/apitoken.
-In the extracted zurg-webdav directory run
-
-python3 setup.py
-docker compose config --quiet
-docker compose up -d
-docker compose ps
-
-WebDAV     http://${address}/dav/
-Dashboard  http://${address}/
-${stack.webdav.share ? 'Use the new WebDAV login you created during setup. HTTP is unencrypted.\nUse a trusted LAN only and never forward this port.' : 'Only clients on this Docker host can connect.'}
-
-This public image serves Real-Debrid directly. For Plex apps, generate
-a separate project with rex and the zurg 1.x addon or the native zurg 2.x feed. Keep zurg-rd/ private. Setup preserves
-existing configs. Edit zurg-rd/config.yml and restart with docker compose restart.
-${publicReference}
-`,
-	};
+${stack.version === '1.x-plex' && stack.webdav.share ? 'username: @WEBDAV_USERNAME@\npassword: @WEBDAV_PASSWORD@\n' : ''}${library(stack, 'rd')}`;
 }
 
 export function plexAddress(stack: Stack) {
@@ -439,7 +403,6 @@ export function projectFiles(stack: Stack, helpers: Helpers): Record<string, str
 	const error = stackError(stack);
 	if (error) throw new Error(error);
 	if (stack.version === '1.x-plex') return plexFiles(stack, helpers);
-	if (stack.version === '1.x') return webdavFiles(stack, helpers.webdavSetup);
 	const addon = stack.version === '1.x-rex';
 	const helper = helpers.setup.replace('@PORT@', stack.port).replace('@LAN@', stack.lan);
 	const ids = sourceIds.filter((id) => stack.sources[id] !== undefined);
@@ -537,8 +500,7 @@ in compose.yaml, then run docker compose pull and docker compose up -d.
 }
 
 export function projectName(stack: Stack) {
-	if (stack.version === '1.x-plex') return 'plex-zurg';
-	return stack.version === '1.x' ? 'zurg-webdav' : 'rex-zurg';
+	return stack.version === '1.x-plex' ? 'plex-zurg' : 'rex-zurg';
 }
 export function projectZip(files: Record<string, string>, name: string) {
 	return zipSync(

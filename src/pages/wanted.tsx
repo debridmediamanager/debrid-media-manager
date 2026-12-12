@@ -29,6 +29,18 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast, Toaster } from 'react-hot-toast';
 
+function WantedComposeLink() {
+	return (
+		<p className="mt-2">
+			New server?{' '}
+			<Link href="/rex-zurg" className="underline hover:text-white">
+				Set up zurg 2.x and rex with Docker Compose
+			</Link>{' '}
+			and choose a source under “Fetch titles from DMM Wanted”.
+		</p>
+	);
+}
+
 const when = (iso: string) => new Date(iso).toLocaleString();
 
 /** Posters a page shows: a whole number of rows at 3, 4, 6 and 8 columns. */
@@ -378,6 +390,7 @@ export default function WantedPage() {
 								>
 									Set up zurg for your wanted list
 								</a>
+								{unread.never && <WantedComposeLink />}
 							</div>
 						) : lastPolled ? (
 							<p className="mb-3 text-xs text-gray-400" title={when(lastPolled)}>
@@ -397,6 +410,7 @@ export default function WantedPage() {
 									>
 										The guide
 									</a>
+									<WantedComposeLink />
 								</div>
 							)
 						)}

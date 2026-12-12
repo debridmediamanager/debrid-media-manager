@@ -53,6 +53,13 @@ function expectUnavailable(card: HTMLElement) {
 }
 
 describe('choose your setup page', () => {
+	it('links straight to Compose before the questionnaire', () => {
+		render(<ChooseYourSetupPage />);
+		expect(screen.getByRole('link', { name: /Docker Compose/ })).toHaveAttribute(
+			'href',
+			'/rex-zurg'
+		);
+	});
 	it('uses explicit next steps and shows a useful recommendation', () => {
 		reachStremioRecommendation();
 

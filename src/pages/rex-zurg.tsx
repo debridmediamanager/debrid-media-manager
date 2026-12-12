@@ -12,7 +12,6 @@ import {
 	rexReference,
 	sourceIds,
 	stackError,
-	webdavAddress,
 	zurgReference,
 	type Helpers,
 	type Source,
@@ -177,7 +176,6 @@ export default function RexZurgPage(helpers: Helpers) {
 	const [stack, setStack] = useState(initialStack);
 	const { lan, port, sources, news } = stack;
 	const plex = stack.version === '1.x-plex';
-	const standalone = stack.version === '1.x' || plex;
 	const addon = stack.version === '1.x-rex';
 	const legacy = stack.version !== '2.x';
 	const name = projectName(stack);
@@ -194,7 +192,7 @@ export default function RexZurgPage(helpers: Helpers) {
 		});
 	}
 	const error = stackError(stack);
-	const example = !lan && (!standalone || plex || stack.webdav.share);
+	const example = !lan;
 	const preview = { ...stack, lan: lan || '192.168.1.20' };
 	const files = stackError(preview) ? null : projectFiles(preview, helpers);
 	function download() {
@@ -212,7 +210,9 @@ export default function RexZurgPage(helpers: Helpers) {
 	return (
 		<main className="min-h-screen bg-gray-900 px-4 py-6 text-gray-100 sm:py-10">
 			<Head>
-				<title>rex + zurg · Docker Compose | Debrid Media Manager</title>
+				<title>
+					zurg with rex or Plex Media Server · Docker Compose | Debrid Media Manager
+				</title>
 			</Head>
 			<div className="mx-auto max-w-6xl">
 				<Link
@@ -229,13 +229,9 @@ export default function RexZurgPage(helpers: Helpers) {
 						Docker Compose
 					</div>
 					<h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-						{plex
-							? 'Set up Plex Media Server + zurg'
-							: standalone
-								? 'Set up zurg WebDAV'
-								: 'Set up rex + zurg'}
+						{plex ? 'Set up Plex Media Server + zurg' : 'Set up rex + zurg'}
 					</h1>
-					<fieldset className="mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+					<fieldset className="mt-5 grid gap-2 md:grid-cols-3">
 						<legend className="sr-only">Choose your server and zurg version</legend>
 						{(
 							[
@@ -253,11 +249,6 @@ export default function RexZurgPage(helpers: Helpers) {
 									'1.x-plex',
 									'zurg 1.x · Plex Media Server',
 									'Public release · Real-Debrid via rclone',
-								],
-								[
-									'1.x',
-									'zurg 1.x · WebDAV only',
-									'Real-Debrid for Infuse, Kodi or rclone',
 								],
 							] as const
 						).map(([version, title, subtitle]) => (
@@ -282,11 +273,9 @@ export default function RexZurgPage(helpers: Helpers) {
 					</fieldset>
 					<p className="mt-3 max-w-3xl text-sm leading-6 text-gray-300">
 						{plex ? (
-							'Run the official Plex Media Server with zurg. Its built-in rclone makes Real-Debrid files appear as folders that Plex can scan. This setup runs without rex.'
+							'Run the official Plex Media Server without rex. zurg mounts your Real-Debrid files as folders that Plex can scan.'
 						) : addon ? (
 							'The zurg 1.x addon scans Real-Debrid every ten minutes and streams videos to rex. It uses filenames and IMDb IDs when available. Choose 2.x for more providers or Usenet.'
-						) : standalone ? (
-							'Connect Infuse, Kodi or another WebDAV client directly to your Real-Debrid files. This option runs zurg alone.'
 						) : (
 							<>
 								Run one rex server and one zurg per source on Linux. The zurg 2.x
@@ -301,40 +290,34 @@ export default function RexZurgPage(helpers: Helpers) {
 				</header>
 				<div className="grid items-start gap-5 lg:grid-cols-[1.15fr_1fr]">
 					<div className="grid min-w-0 gap-5">
-						{standalone ? (
+						{plex ? (
 							<>
-								{plex && (
-									<section className={panel}>
-										<h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
-											<Server
-												className="text-cyan-300"
-												size={20}
-												aria-hidden
-											/>
-											Plex Media Server
-										</h2>
-										<div className="grid grid-cols-[minmax(0,1fr)_6.5rem] gap-3 sm:grid-cols-[2fr_1fr]">
-											<Input
-												label="Docker host’s LAN IP"
-												value={lan}
-												onChange={(lan) => change({ lan: lan.trim() })}
-												placeholder="192.168.1.20"
-											/>
-											<Input
-												label="Plex port"
-												value={stack.plexPort}
-												numeric
-												onChange={(plexPort) => change({ plexPort })}
-											/>
-										</div>
-										<p className="mt-3 text-xs leading-5 text-gray-300">
-											Creates a new Plex server. Use a free port if you
-											already run Plex. On Linux, zurg needs /dev/fuse,
-											SYS_ADMIN and shared mount propagation. Plex receives
-											read-only access to the media.
-										</p>
-									</section>
-								)}
+								<section className={panel}>
+									<h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
+										<Server className="text-cyan-300" size={20} aria-hidden />
+										Plex Media Server
+									</h2>
+									<div className="grid grid-cols-[minmax(0,1fr)_6.5rem] gap-3 sm:grid-cols-[2fr_1fr]">
+										<Input
+											label="Docker host’s LAN IP"
+											value={lan}
+											onChange={(lan) => change({ lan: lan.trim() })}
+											placeholder="192.168.1.20"
+										/>
+										<Input
+											label="Plex port"
+											value={stack.plexPort}
+											numeric
+											onChange={(plexPort) => change({ plexPort })}
+										/>
+									</div>
+									<p className="mt-3 text-xs leading-5 text-gray-300">
+										Creates a new Plex server. Use a free port if you already
+										run Plex. On Linux, zurg needs /dev/fuse, SYS_ADMIN and
+										shared mount propagation. Plex receives read-only access to
+										the media.
+									</p>
+								</section>
 								<section className={panel}>
 									<h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
 										<Server className="text-cyan-300" size={20} aria-hidden />
@@ -356,14 +339,6 @@ export default function RexZurgPage(helpers: Helpers) {
 												change({ webdav: { ...stack.webdav, share } })
 											}
 										/>
-										{!plex && stack.webdav.share && (
-											<Input
-												label="Docker host’s LAN IP"
-												value={lan}
-												onChange={(lan) => change({ lan: lan.trim() })}
-												placeholder="192.168.1.20"
-											/>
-										)}
 										<p className="text-xs leading-5 text-gray-300">
 											{stack.webdav.share
 												? 'Setup asks you to create a WebDAV username and password. HTTP is unencrypted. Never forward this port.'
@@ -617,12 +592,12 @@ export default function RexZurgPage(helpers: Helpers) {
 						)}
 						<details className={panel}>
 							<summary className="cursor-pointer text-sm font-medium text-cyan-200">
-								{standalone
+								{plex
 									? 'Library and repair settings'
 									: 'Playback, libraries and sync'}
 							</summary>
 							<div className="mt-4 grid gap-3">
-								{!standalone && (
+								{!plex && (
 									<>
 										<Choice
 											label="Transcoding"
@@ -747,7 +722,7 @@ export default function RexZurgPage(helpers: Helpers) {
 									>
 										zurg documentation
 									</a>
-									{!standalone && (
+									{!plex && (
 										<>
 											{' '}
 											and the{' '}
@@ -769,8 +744,6 @@ export default function RexZurgPage(helpers: Helpers) {
 									'zurg → rclone → Plex'
 								) : addon ? (
 									'zurg → addon → rex → Plex'
-								) : standalone ? (
-									'Real-Debrid → WebDAV'
 								) : (
 									<>
 										{ids.length} zurg <ArrowRight size={14} aria-hidden /> rex{' '}
@@ -861,39 +834,6 @@ export default function RexZurgPage(helpers: Helpers) {
 								</code>
 							</li>
 						</ol>
-					) : standalone ? (
-						<div className="mt-3 grid gap-4 text-sm leading-6 text-gray-300 md:grid-cols-3">
-							<p>
-								Extract the ZIP into a private folder on Linux. In zurg-webdav, run
-								setup and enter your{' '}
-								<a className={link} href="https://real-debrid.com/apitoken">
-									Real-Debrid API token
-								</a>
-								. Use the account on one public IP.
-							</p>
-							<code className="rounded bg-gray-950 p-3 text-cyan-200">
-								python3 setup.py
-								<br />
-								docker compose up -d
-								<br />
-								docker compose ps
-							</code>
-							<p>
-								{error ? (
-									'Complete the server settings to see your WebDAV address.'
-								) : (
-									<>
-										Connect a WebDAV client to{' '}
-										<code className="block break-all text-cyan-200">
-											http://{webdavAddress(stack)}/dav/
-										</code>
-										{stack.webdav.share
-											? 'Use the new WebDAV login you created during setup.'
-											: 'Use a client on this host.'}
-									</>
-								)}
-							</p>
-						</div>
 					) : (
 						<ol className="mt-3 grid gap-5 text-sm leading-6 text-gray-300 md:grid-cols-3">
 							{addon ? (
