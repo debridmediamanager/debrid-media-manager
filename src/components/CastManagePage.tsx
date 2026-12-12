@@ -425,6 +425,15 @@ export function CastManagePage({
 		);
 	}
 
+	const backLink = (
+		<Link
+			href={config.castPath}
+			className="haptic-sm inline-flex min-h-11 items-center rounded border-2 border-cyan-500 bg-cyan-900/30 px-4 py-2 text-sm font-medium text-cyan-100 transition-colors hover:bg-cyan-800/50"
+		>
+			Back to Stremio{config.label ? ` ${config.label}` : ''}
+		</Link>
+	);
+
 	return (
 		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
 			<Head>
@@ -433,7 +442,7 @@ export function CastManagePage({
 			<Toaster position={toasterPosition()} />
 
 			{selectedLinks.size > 0 && (
-				<div className="fixed top-0 right-0 left-0 z-50 flex justify-center bg-gray-900/95 p-4 backdrop-blur">
+				<div className="sticky top-0 z-50 flex w-full justify-center bg-gray-900/95 p-4 backdrop-blur">
 					<button
 						onClick={handleDeleteSelected}
 						className="haptic-sm rounded bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
@@ -443,6 +452,7 @@ export function CastManagePage({
 				</div>
 			)}
 
+			<div className="mb-4">{backLink}</div>
 			<h1 className="mb-4 text-xl font-bold text-white">Casted links</h1>
 
 			{loading ? (
@@ -577,12 +587,7 @@ export function CastManagePage({
 				</div>
 			)}
 
-			<Link
-				href={config.castPath}
-				className="haptic-sm mt-6 rounded border-2 border-cyan-500 bg-cyan-900/30 px-4 py-2 text-sm font-medium text-cyan-100 transition-colors hover:bg-cyan-800/50"
-			>
-				Back to Stremio{config.label ? ` ${config.label}` : ''}
-			</Link>
+			<div className="mt-6">{backLink}</div>
 		</div>
 	);
 }

@@ -135,8 +135,16 @@ describe('AllDebridManagePage', () => {
 		const { AllDebridManagePage } = await import('@/pages/stremio-alldebrid/manage');
 		render(<AllDebridManagePage />);
 
-		const backLink = await screen.findByText('Back to Stremio AllDebrid');
-		expect(backLink).toHaveAttribute('href', '/stremio-alldebrid');
+		const empty = await screen.findByText('No casted links found');
+		const backLinks = screen.getAllByRole('link', { name: 'Back to Stremio AllDebrid' });
+		expect(backLinks).toHaveLength(2);
+		for (const link of backLinks) expect(link).toHaveAttribute('href', '/stremio-alldebrid');
+		expect(
+			backLinks[0].compareDocumentPosition(empty) & Node.DOCUMENT_POSITION_FOLLOWING
+		).toBeTruthy();
+		expect(
+			backLinks[1].compareDocumentPosition(empty) & Node.DOCUMENT_POSITION_PRECEDING
+		).toBeTruthy();
 	});
 
 	it('should render grouped links', async () => {

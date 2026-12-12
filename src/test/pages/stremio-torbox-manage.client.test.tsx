@@ -140,8 +140,16 @@ describe('TorBoxManagePage', () => {
 		const { TorBoxManagePage } = await import('@/pages/stremio-torbox/manage');
 		render(<TorBoxManagePage />);
 
-		const backLink = await screen.findByText('Back to Stremio TorBox');
-		expect(backLink).toHaveAttribute('href', '/stremio-torbox');
+		const empty = await screen.findByText('No casted links found');
+		const backLinks = screen.getAllByRole('link', { name: 'Back to Stremio TorBox' });
+		expect(backLinks).toHaveLength(2);
+		for (const link of backLinks) expect(link).toHaveAttribute('href', '/stremio-torbox');
+		expect(
+			backLinks[0].compareDocumentPosition(empty) & Node.DOCUMENT_POSITION_FOLLOWING
+		).toBeTruthy();
+		expect(
+			backLinks[1].compareDocumentPosition(empty) & Node.DOCUMENT_POSITION_PRECEDING
+		).toBeTruthy();
 	});
 
 	it('should render grouped links', async () => {
