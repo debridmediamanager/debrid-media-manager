@@ -93,6 +93,15 @@ function port(value: string, min = 1024) {
 	return /^[1-9]\d{0,4}$/.test(value) && Number(value) >= min && Number(value) <= 65535;
 }
 
+// Use examples while addresses are incomplete. Validate and download the original stack.
+export function previewStack(stack: Stack): Stack {
+	return {
+		...stack,
+		lan: privateAddress(stack.lan) ? stack.lan : '192.168.1.20',
+		news: hostname(stack.news.host) ? stack.news : { ...stack.news, host: 'news.example.com' },
+	};
+}
+
 export function stackError(stack: Stack) {
 	if (!privateAddress(stack.lan)) return 'Enter the Linux host’s private LAN IPv4 address.';
 	if (stack.version === '1.x-plex') {

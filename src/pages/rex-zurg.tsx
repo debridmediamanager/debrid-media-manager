@@ -4,6 +4,7 @@ import {
 	githubLogin,
 	initialStack,
 	plexAddress,
+	previewStack,
 	projectFiles,
 	projectName,
 	projectZip,
@@ -192,12 +193,14 @@ export default function RexZurgPage(helpers: Helpers) {
 		});
 	}
 	const error = stackError(stack);
-	const example = !lan;
-	const preview = { ...stack, lan: lan || '192.168.1.20' };
+	const preview = previewStack(stack);
 	const files = stackError(preview) ? null : projectFiles(preview, helpers);
+	const example = !!error && !!files;
+	const needsNewsHost =
+		!legacy && sources.usenet !== undefined && preview.news.host !== news.host;
 	function download() {
-		if (error || !files) return;
-		const zip = projectZip(files, name);
+		if (error) return;
+		const zip = projectZip(projectFiles(stack, helpers), name);
 		const url = URL.createObjectURL(
 			new Blob([new Uint8Array(zip)], { type: 'application/zip' })
 		);
@@ -553,6 +556,11 @@ export default function RexZurgPage(helpers: Helpers) {
 														onChange={(host) => editNews({ host })}
 														placeholder="news.example.com"
 													/>
+													<p className="mt-1.5 text-xs leading-5 text-gray-400">
+														Use the server name from your Usenet
+														provider. If you don’t use Usenet, deselect
+														it above.
+													</p>
 												</div>
 												<Input
 													label="NNTP port"
@@ -776,8 +784,10 @@ export default function RexZurgPage(helpers: Helpers) {
 								role="status"
 								className={`mt-2 text-center text-xs leading-5 ${error && !example ? 'text-amber-300' : 'text-gray-400'}`}
 							>
-								{example && files && 'Example preview. '}
-								{error || 'Linux · Docker Compose v2 · Python 3.8+'}
+								{example && 'Example preview. '}
+								{example && needsNewsHost && preview.lan !== lan
+									? 'Enter your LAN IP and your Usenet provider’s NNTP hostname.'
+									: error || 'Linux · Docker Compose v2 · Python 3.8+'}
 							</p>
 						</div>
 					</aside>

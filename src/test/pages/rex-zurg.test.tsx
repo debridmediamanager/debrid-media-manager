@@ -255,6 +255,35 @@ describe('rex + zurg project', () => {
 			).toThrow();
 		expect(stackError({ ...stack, lan: '172.31.5.1' })).toBe('');
 	});
+	it('keeps the four-source Compose preview visible while the addresses are incomplete', async () => {
+		const { props } = await getStaticProps();
+		render(<RexZurgPage {...props} />);
+		const download = screen.getByRole('button', { name: /Download rex-zurg/ });
+		const change = (label: string, value: string) =>
+			fireEvent.change(screen.getByLabelText(label), { target: { value } });
+		fireEvent.click(screen.getByRole('button', { name: /four-source/ }));
+		expect(screen.getByLabelText('Preview file')).toHaveValue('compose.yaml');
+		for (const id of ['rd', 'ad', 'tb', 'usenet'])
+			expect(screen.getByLabelText('File contents')).toHaveTextContent(`zurg-${id}:`);
+		expect(download).toBeDisabled();
+		expect(screen.getByLabelText('NNTP hostname')).toHaveValue('');
+		expect(screen.getByRole('status')).toHaveTextContent(/Example preview.*LAN IP.*NNTP/);
+		change('rex’s LAN IP', '192.168.');
+		expect(screen.getByLabelText('File contents')).toHaveTextContent('zurg-usenet:');
+		change('rex’s LAN IP', stack.lan);
+		expect(screen.getByLabelText('File contents')).toHaveTextContent(stack.lan);
+		change('Preview file', 'templates/zurg-usenet.yml');
+		for (const host of ['', 'news.', 'bad"host']) {
+			change('NNTP hostname', host);
+			expect(screen.getByLabelText('File contents')).toHaveTextContent('news.example.com');
+			expect(screen.getByRole('status')).toHaveTextContent(/Example preview.*NNTP/);
+			expect(download).toBeDisabled();
+		}
+		change('NNTP hostname', 'news.example.org');
+		expect(screen.getByLabelText('File contents')).toHaveTextContent('news.example.org');
+		expect(screen.getByRole('status')).not.toHaveTextContent('Example preview');
+		expect(download).toBeEnabled();
+	});
 	it('previews the preset, requires a valid NNTP host and blocks duplicate ports', async () => {
 		const { props } = await getStaticProps();
 		render(<RexZurgPage {...props} />);
@@ -267,6 +296,7 @@ describe('rex + zurg project', () => {
 		expect(screen.getByLabelText('File contents')).not.toHaveTextContent('/dev/dri');
 		fireEvent.click(screen.getByRole('button', { name: /four-source/ }));
 		expect(download).toBeDisabled();
+		expect(screen.getByLabelText('File contents')).toHaveTextContent('zurg-usenet:');
 		change('NNTP hostname', 'news.example.org');
 		expect(download).toBeEnabled();
 		change('Preview file', 'templates/zurg-usenet.yml');
