@@ -86,7 +86,10 @@ describe('EasynewsResults', () => {
 			const user = userEvent.setup();
 			localStorage.setItem('en:account', JSON.stringify(ACCOUNT));
 			localStorage.setItem('en:sendToZurg', JSON.stringify(send));
-			const results = toResults(bear.data, { title: 'Cocaine Bear', year: '2023' });
+			const results = toResults(bear.data, { title: 'Cocaine Bear', year: '2023' }).slice(
+				0,
+				2
+			);
 			mockApi().mockResolvedValueOnce({ ok: true, json: async () => ({ results }) });
 			render(
 				<EasynewsResults
@@ -99,9 +102,11 @@ describe('EasynewsResults', () => {
 			await screen.findByText(results[0].title);
 			const hint = screen.getByText(/your browser saves the \.nzb file/i);
 			expect(hint).toHaveTextContent(/SABnzbd or NZBGet/);
-			expect(
-				screen.getAllByRole('button', { name: /Download NZB for/ })[0]
-			).toHaveAccessibleDescription(hint.textContent!);
+			const downloads = screen.getAllByRole('button', { name: /Download NZB for/ });
+			expect(downloads).toHaveLength(2);
+			for (const download of downloads) {
+				expect(download).toHaveAccessibleDescription(hint.textContent!);
+			}
 			await user.click(screen.getByRole('button', { name: /Download from Easynews/ }));
 			expect(hint).not.toBeInTheDocument();
 		}
