@@ -1,3 +1,4 @@
+import recorded from '@/services/__fixtures__/wantedLists/trakt-list-giladg-latest-4k-releases-p1.json';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -139,8 +140,8 @@ describe('TraktMyLists page', () => {
 
 		render(<TraktMyListsPage />);
 
-		await waitFor(() => expect(fetchListItemsMock).toHaveBeenCalledTimes(2));
-		expect(screen.getByRole('option', { name: 'Community Picks' })).toBeInTheDocument();
+		await screen.findByRole('option', { name: 'Community Picks' });
+		expect(fetchListItemsMock).not.toHaveBeenCalled();
 
 		const select = screen.getByRole('combobox');
 		fireEvent.change(select, { target: { value: 'Community Picks' } });
@@ -148,6 +149,60 @@ describe('TraktMyLists page', () => {
 		await waitFor(() => expect(screen.getByText('tt999:friend Show')).toBeInTheDocument());
 		fireEvent.change(select, { target: { value: 'Favorites' } });
 		await waitFor(() => expect(screen.getByText('tt123:Favorite Movie')).toBeInTheDocument());
+		expect(fetchListItemsMock.mock.calls).toEqual([
+			['token123', 'friend', 2],
+			['token123', 'user-slug', 1],
+		]);
+		fireEvent.change(select, { target: { value: 'Community Picks' } });
+		await screen.findByText('tt999:friend Show');
+		expect(fetchListItemsMock).toHaveBeenCalledTimes(2);
+	});
+
+	it('keeps the picker usable during a slow request and ignores its late response', async () => {
+		storedValues.set('trakt:accessToken', 'token');
+		storedValues.set('trakt:userSlug', 'me');
+		personalListsMock.mockResolvedValue([
+			{ name: 'Slow', ids: { trakt: 3 } },
+			{ name: 'Empty', ids: { trakt: 4 } },
+		]);
+		likedListsMock.mockResolvedValue([]);
+		const slow = Promise.withResolvers<typeof recorded>();
+		fetchListItemsMock.mockReturnValueOnce(slow.promise).mockResolvedValueOnce([]);
+		render(<TraktMyListsPage />);
+		await screen.findByRole('option', { name: 'Slow' });
+		const picker = screen.getByRole('combobox');
+		fireEvent.change(picker, { target: { value: 'Slow' } });
+		await waitFor(() => expect(fetchListItemsMock).toHaveBeenCalledTimes(1));
+		fireEvent.change(picker, { target: { value: 'Empty' } });
+		await screen.findByText('This list is empty.');
+		await act(async () => slow.resolve(recorded.slice(0, 1)));
+		expect(screen.queryByTestId('poster')).toBeNull();
+		expect(screen.getByText('This list is empty.')).toBeVisible();
+	});
+
+	it('keeps same-name lists separate and retries only the failed selection', async () => {
+		storedValues.set('trakt:accessToken', 'token');
+		storedValues.set('trakt:userSlug', 'me');
+		personalListsMock.mockResolvedValue([{ name: 'Picks', ids: { trakt: 1 } }]);
+		likedListsMock.mockResolvedValue([
+			{ list: { name: 'Picks', ids: { trakt: 2 }, user: { ids: { slug: 'giladg' } } } },
+		]);
+		fetchListItemsMock
+			.mockRejectedValueOnce(new Error('offline'))
+			.mockResolvedValueOnce(recorded.slice(0, 1));
+		render(<TraktMyListsPage />);
+		const liked = await screen.findByRole('option', { name: 'Picks (giladg)' });
+		expect(screen.getByRole('option', { name: 'Picks (me)' })).toBeVisible();
+		fireEvent.change(screen.getByRole('combobox'), {
+			target: { value: liked.getAttribute('value') },
+		});
+		fireEvent.click(await screen.findByRole('button', { name: 'Retry' }));
+		expect(await screen.findByTestId('poster')).toHaveTextContent(recorded[0].movie.ids.imdb);
+		expect(fetchListItemsMock.mock.calls).toEqual([
+			['token', 'giladg', 2],
+			['token', 'giladg', 2],
+		]);
+		expect(personalListsMock).toHaveBeenCalledTimes(1);
 	});
 
 	it('returns from a title to the selected list, including punctuation in its name', async () => {
