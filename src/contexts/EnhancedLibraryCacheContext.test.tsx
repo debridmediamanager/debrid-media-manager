@@ -175,8 +175,15 @@ describe('EnhancedLibraryCacheContext refreshLibrary', () => {
 		expect(fetchLibraryMock).toHaveBeenCalledWith('putio', 'pt-token', expect.anything());
 		await waitFor(() => expect(result.current.ptLibrary.map((t) => t.id)).toEqual(['pt:1']));
 
-		act(() => result.current.replaceLibrary([...result.current.libraryItems]));
+		// The combined list updates in an effect after the provider list changes.
 		await waitFor(() => expect(result.current.libraryItems.map((t) => t.id)).toEqual(['pt:1']));
+		const replacement = result.current.libraryItems.map((row) => ({
+			...row,
+			filename: 'updated',
+		}));
+		act(() => result.current.replaceLibrary(replacement));
+		await waitFor(() => expect(result.current.libraryItems).toEqual(replacement));
+		expect(result.current.ptLibrary).toEqual(replacement);
 		expect(result.current.stats.ptItems).toBe(1);
 	});
 
