@@ -2,6 +2,7 @@ import { AxiosError, AxiosHeaders } from 'axios';
 import toast from 'react-hot-toast';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import notCached from '../test/fixtures/torbox/createtorrent-not-cached-2026-09-18.json';
+import notCached404 from '../test/fixtures/torbox/createtorrent-not-cached-404-2026-12-12.json';
 import { handleAddAsMagnetInTb, TorBoxNotCachedError } from './addMagnet';
 
 const mocks = vi.hoisted(() => ({
@@ -32,14 +33,22 @@ vi.mock('react-hot-toast', () => ({
 
 // TorBox's answer to an uncached add_only_if_cached, recorded 2026-09-18
 // (docs/providers/torbox.md): a 400 that created nothing.
-const refusal = () =>
-	new AxiosError('Request failed with status code 400', 'ERR_BAD_REQUEST', undefined, undefined, {
-		status: notCached.status,
-		statusText: 'Bad Request',
-		data: notCached.body,
-		headers: new AxiosHeaders(notCached.headers),
-		config: { headers: new AxiosHeaders() },
-	});
+// The same refusal came back as a 404 from debridmediamanager.com on 2026-12-12, so the
+// miss is recognized by TorBox's error name, never by the status.
+const refusal = (recorded: { status: number; body: unknown } = notCached) =>
+	new AxiosError(
+		`Request failed with status code ${recorded.status}`,
+		'ERR_BAD_REQUEST',
+		undefined,
+		undefined,
+		{
+			status: recorded.status,
+			statusText: '',
+			data: recorded.body,
+			headers: new AxiosHeaders(),
+			config: { headers: new AxiosHeaders() },
+		}
+	);
 
 const HASH = 'a'.repeat(40);
 
@@ -70,6 +79,19 @@ describe('a cache-only TorBox add', () => {
 		expect(mocks.getTorrentList).not.toHaveBeenCalled();
 		expect(callback).not.toHaveBeenCalled();
 		// Not TorBox's own wording, which tells the user to turn the flag off.
+		expect(toast.error).toHaveBeenCalledWith(
+			'TorBox does not have this cached, so nothing was added.',
+			expect.anything()
+		);
+	});
+
+	it('reads the 404 TorBox answered with on 2026-12-12 as the same miss', async () => {
+		mocks.createTorrent.mockRejectedValue(refusal(notCached404));
+
+		await expect(
+			handleAddAsMagnetInTb('tb-key', HASH, undefined, false, { cacheOnly: true })
+		).rejects.toBeInstanceOf(TorBoxNotCachedError);
+		expect(mocks.createTorrent).toHaveBeenCalledTimes(1);
 		expect(toast.error).toHaveBeenCalledWith(
 			'TorBox does not have this cached, so nothing was added.',
 			expect.anything()

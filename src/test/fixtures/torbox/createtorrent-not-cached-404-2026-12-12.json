@@ -1,0 +1,9 @@
+{
+	"body": {
+		"success": false,
+		"error": "DOWNLOAD_NOT_CACHED",
+		"detail": "Torrent not found in cache. Disable the add only if cached parameter to add the download.",
+		"data": null
+	},
+	"status": 404
+}
