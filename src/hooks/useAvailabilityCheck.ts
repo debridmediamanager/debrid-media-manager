@@ -336,7 +336,7 @@ export function useAvailabilityCheck(
 								if (!resp.success || !resp.data || Array.isArray(resp.data))
 									throw new Error('Invalid TorBox response');
 								const cached = resp.data as TorBoxCachedResponse | null;
-								const entry = cached?.[result.hash];
+								const entry = cached?.[result.hash.toLowerCase()];
 								const isCachedInTB =
 									!!entry && Array.isArray(entry.files) && entry.files.length > 0;
 								return { addTbResponse: null, isCachedInTB };
@@ -654,6 +654,7 @@ export function useAvailabilityCheck(
 			torboxKey,
 			premiumizeKey,
 			offcloudKey,
+			debridLinkKey,
 			searchResults,
 			setSearchResults,
 			hashAndProgress,
@@ -971,7 +972,7 @@ export function useAvailabilityCheck(
 								}
 
 								return tbTargets.map((result) => {
-									const entry = allCached[result.hash];
+									const entry = allCached[result.hash.toLowerCase()];
 									const isCachedInTB =
 										!!entry &&
 										Array.isArray(entry.files) &&
@@ -1478,6 +1479,7 @@ export function useAvailabilityCheck(
 			torboxKey,
 			premiumizeKey,
 			offcloudKey,
+			debridLinkKey,
 			setSearchResults,
 			hashAndProgress,
 			addRd,

@@ -746,6 +746,9 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 															<>
 																<SearchIcon className="mr-1 inline-block h-3 w-3 text-yellow-400" />
 																Check RD
+																<span className="ml-1">
+																	· Temporary add · may fetch
+																</span>
 															</>
 														)}
 													</button>
@@ -848,6 +851,9 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 															<>
 																<SearchIcon className="mr-1 inline-block h-3 w-3 text-orange-400" />
 																Check AD
+																<span className="ml-1">
+																	· Temporary add · may fetch
+																</span>
 															</>
 														)}
 													</button>

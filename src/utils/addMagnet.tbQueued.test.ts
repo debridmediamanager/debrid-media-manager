@@ -94,6 +94,33 @@ describe('TorBox strict cache-only submission', () => {
 		});
 		expect(mocks.getTorrentList).toHaveBeenCalledExactlyOnceWith('secret', { id: 1 });
 	});
+	it('accepts a strict queue acknowledgement without claiming a library entry', async () => {
+		mocks.checkCachedStatus.mockResolvedValue(cache.hit);
+		mocks.createTorrent.mockResolvedValue(queuedReply);
+		await submit();
+		expect(mocks.createTorrent).toHaveBeenCalledTimes(1);
+		expect(mocks.getTorrentList).not.toHaveBeenCalled();
+		expect(toast.success).toHaveBeenCalledWith(
+			expect.stringMatching(/Queued on TorBox/),
+			expect.anything()
+		);
+		expect(toast.error).not.toHaveBeenCalled();
+	});
+	it('reports a completed submission to the previous account without mixing libraries', async () => {
+		mocks.checkCachedStatus.mockResolvedValue(cache.hit);
+		mocks.createTorrent.mockResolvedValue(cache.create);
+		mocks.getTorrentList.mockResolvedValue({ success: true, data: cache.listing });
+		const callback = vi.fn();
+		await handleAddAsMagnetInTb('secret', hash, callback, false, {
+			cacheOnly: true,
+			accountCurrent: vi.fn().mockReturnValueOnce(true).mockReturnValue(false),
+		});
+		expect(callback).not.toHaveBeenCalled();
+		expect(toast.success).toHaveBeenCalledWith(
+			expect.stringMatching(/previous TorBox account/),
+			expect.anything()
+		);
+	});
 	it('stops if the signed-in account changed during the check', async () => {
 		mocks.checkCachedStatus.mockResolvedValue(cache.hit);
 		await expect(

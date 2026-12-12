@@ -969,6 +969,9 @@ const MovieSearchResults = ({
 														<span className="inline-flex items-center">
 															<Send className="mr-1 h-3 w-3 text-indigo-400" />
 															TB → RD
+															<span className="ml-1">
+																Via DMM · may fetch
+															</span>
 														</span>
 													)}
 												</button>

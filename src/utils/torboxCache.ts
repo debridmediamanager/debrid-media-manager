@@ -109,3 +109,16 @@ export async function torboxCachedHashesReusing(
 	}
 	return cached;
 }
+
+/**
+ * TorBox refused a cache-only add because it does not hold the release. It
+ * created nothing: no torrent, no download, no slot. Measured 2026-09-18
+ * (docs/providers/torbox.md): `400 DOWNLOAD_NOT_CACHED`, which still spends one
+ * of the account's 60 uncached adds an hour, so it is never retried.
+ */
+export class TorBoxNotCachedError extends Error {
+	constructor() {
+		super('TorBox does not have this release cached');
+		this.name = 'TorBoxNotCachedError';
+	}
+}

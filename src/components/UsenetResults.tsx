@@ -254,7 +254,7 @@ const UsenetResults = ({
 	// to say plan 2; any other plan, or no answer, keeps it hidden.
 	const now = useCacheClock();
 	const [lookup, setLookup] = useState<CacheCheck>();
-	const generation = useRef(0);
+	const generation = useRef<symbol | null>(null);
 	const [tbPlan, setTbPlan] = useState<{ key: string; plan: number | null } | null>(null);
 	useEffect(() => {
 		setTbPlan(null);
@@ -273,7 +273,8 @@ const UsenetResults = ({
 	const [transferred, setTransferred] = useState<Map<string, Nzb2rdTransferSummary>>(new Map());
 
 	const fetchResults = useCallback(async () => {
-		const search = ++generation.current;
+		const search = Symbol();
+		generation.current = search;
 		setLookup(undefined);
 		setTransferred(new Map());
 		setIsLoading(true);
@@ -329,7 +330,7 @@ const UsenetResults = ({
 	useEffect(() => {
 		if (imdbId) fetchResults();
 		return () => {
-			generation.current++;
+			generation.current = null;
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [imdbId, seasonNum]);

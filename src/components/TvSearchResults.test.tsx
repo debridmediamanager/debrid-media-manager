@@ -275,7 +275,9 @@ describe('TvSearchResults', () => {
 			hashAndProgress: { 'rd:tv-hash': 50 },
 		});
 
-		await userEvent.click(screen.getByRole('button', { name: /Check RD/i }));
+		await userEvent.click(
+			screen.getByRole('button', { name: /Check RD.*Temporary add · may fetch/i })
+		);
 		await waitFor(() => expect(props.checkServiceAvailability).toHaveBeenCalled());
 	});
 

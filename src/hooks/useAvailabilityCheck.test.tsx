@@ -1,5 +1,6 @@
 import { SearchResult } from '@/services/mediasearch';
 import retest from '@/test/fixtures/realdebrid/rd-add-name-retest-2026-10-13.json';
+import cache from '@/test/fixtures/torbox/cache-only-2026-12-12.json';
 import rateLimit from '@/test/fixtures/torbox/ratelimit-2026-11-02.json';
 import { isRdBlockedName } from '@/utils/deInfringe';
 import { act, renderHook } from '@testing-library/react';
@@ -726,6 +727,20 @@ describe('useAvailabilityCheck', () => {
 			expect(mockCheckDatabaseAvailabilityTb).toHaveBeenCalled();
 		});
 
+		it.each(['single', 'bulk'])(
+			'matches mixed-case hashes to a recorded %s hit',
+			async (mode) => {
+				searchResults = [createSearchResult({ hash: cache.listing.hash.toUpperCase() })];
+				mockCheckCachedStatus.mockResolvedValueOnce(cache.hit);
+				const { result } = renderAvailabilityHook({ rdKey: null, adKey: null });
+				await act(async () => {
+					if (mode === 'bulk')
+						await result.current.checkServiceAvailabilityBulk(searchResults, ['TB']);
+					else await result.current.checkServiceAvailability(searchResults[0], ['TB']);
+				});
+				expect(searchResults[0].cacheChecks?.tb?.state).toBe('hit');
+			}
+		);
 		it.each(['refused', 'thrown'])(
 			'records a %s TorBox batch as failed without reporting a miss',
 			async (mode) => {

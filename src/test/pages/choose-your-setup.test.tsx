@@ -1230,7 +1230,7 @@ describe('Device-first setup before sign-in', () => {
 		expect(guide.getAllByText(new RegExp(requirement)).length).toBeGreaterThan(0);
 		if (goal === 'Serve other screens' && device === 'Fire TV') {
 			expect(guide.getByText(/public APK.*GitHub.*invite.*engine/)).toBeInTheDocument();
-			expect(guide.getByText(/Vega OS/)).toBeInTheDocument();
+			expect(guide.getAllByText(/Vega OS/)).toHaveLength(2);
 			expect(guide.getByRole('link', { name: 'rex for Android guide' })).toBeInTheDocument();
 			expect(
 				guide.getByText(/TorBox Pro hosted NZBs require a computer/)

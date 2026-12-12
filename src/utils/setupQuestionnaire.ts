@@ -1807,12 +1807,17 @@ export function deviceSetups(device: WatchDevice, goal: WatchGoal): DeviceSetupR
 			},
 		];
 	if (goal === 'Serve other screens') {
+		const fireHostWarning =
+			device === 'Fire TV'
+				? ' Fire TV needs Fire OS. Vega OS cannot install Android apps. Use a separate host instead.'
+				: '';
 		const routes: DeviceSetupRoute[] = [
 			{
 				title: 'Use an addon with rex',
 				client: 'A Plex app on each screen.',
 				host: android
-					? 'Keep rex for Android running on an Android 8 or newer device while watching.'
+					? 'Keep rex for Android running on an Android 8 or newer device while watching.' +
+						fireHostWarning
 					: 'Run rex and an addon on a computer that stays on while you watch.',
 				requirements:
 					'rex is free for personal use. Claim it with a fresh Plex account. The addon supplies the library and may need its own account.',
@@ -1833,9 +1838,7 @@ export function deviceSetups(device: WatchDevice, goal: WatchGoal): DeviceSetupR
 				client: 'A Plex app on this device or another screen.',
 				host:
 					'The Android device runs zurg+rex. Keep it online and allow background activity.' +
-					(device === 'Fire TV'
-						? ' Fire TV needs Fire OS. Vega OS cannot install Android apps. Use a separate host instead.'
-						: ''),
+					fireHostWarning,
 				requirements:
 					'On Android 8 or newer, sideload the free public APK. Link GitHub to your sponsorship, accept the invite and sign in to install the engine. Connect a debrid or Usenet account. Usenet requires a 64-bit Android system. TorBox Pro hosted NZBs require a computer or NAS instead. Claim rex with a fresh Plex account.',
 				next: ANDROID,

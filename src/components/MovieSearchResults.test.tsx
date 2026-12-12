@@ -1,4 +1,5 @@
 import type { SearchResult } from '@/services/mediasearch';
+import { TorBoxNotCachedError } from '@/utils/torboxCache';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
@@ -152,7 +153,9 @@ describe('MovieSearchResults', () => {
 				filteredResults: [tbCachedResult],
 			});
 
-			await userEvent.click(screen.getByRole('button', { name: /TB → RD/i }));
+			await userEvent.click(
+				screen.getByRole('button', { name: /TB → RD.*Via DMM · may fetch/i })
+			);
 			await waitFor(() => expect(sendTbToRd).toHaveBeenCalledWith('hash1'));
 		});
 
@@ -815,6 +818,18 @@ describe('MovieSearchResults', () => {
 
 describe('TorBox submission choices', () => {
 	afterEach(cleanup);
+	it('shows a confirmed miss instead of the earlier hit and retains the archive label', async () => {
+		const add = vi.fn().mockRejectedValue(new TorBoxNotCachedError());
+		renderComponent({
+			torboxKey: 'fixture',
+			addTb: add,
+			filteredResults: [{ ...baseResult, tbAvailable: true, archiveOnly: { tb: true } }],
+		});
+		const strict = screen.getByRole('button', { name: /TorBox.*cache only/i });
+		await userEvent.click(strict);
+		expect(strict).toHaveTextContent(/Cache miss.*just now.*archive/i);
+		expect(add).toHaveBeenCalledTimes(1);
+	});
 	it('hides the fetch action when cache-only is required in settings', async () => {
 		localStorage.setItem('settings:tbCacheOnly', 'true');
 		try {

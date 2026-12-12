@@ -66,7 +66,7 @@ describe('a cache-only TorBox add', () => {
 
 		await expect(
 			handleAddAsMagnetInTb('tb-key', HASH, undefined, true, { cacheOnly: true })
-		).rejects.toThrow(/unconfirmed/);
+		).resolves.toBeUndefined();
 		await handleAddAsMagnetInTb('tb-key', HASH, undefined, true);
 
 		expect(mocks.createTorrent.mock.calls[0][1]).toMatchObject({ add_only_if_cached: true });

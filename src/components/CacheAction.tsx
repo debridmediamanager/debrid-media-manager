@@ -1,5 +1,5 @@
 import type { CacheCheck, SearchResult } from '@/services/mediasearch';
-import { CACHE_ANSWER_TTL_MS } from '@/utils/torboxCache';
+import { CACHE_ANSWER_TTL_MS, TorBoxNotCachedError } from '@/utils/torboxCache';
 import { useEffect, useRef, useState } from 'react';
 
 // One timer per result list. Age changes never trigger a provider request.
@@ -77,26 +77,34 @@ export function TorBoxActions({
 }) {
 	const busy = useRef(false);
 	const [pending, setPending] = useState(false);
-	const [stopped, setStopped] = useState(false);
+	const [stopped, setStopped] = useState<{ hash: string; at: number; miss: boolean }>();
 	const submit = async (strict: boolean) => {
 		if (busy.current || disabled) return;
 		busy.current = true;
 		setPending(true);
-		setStopped(false);
+		setStopped(undefined);
 		try {
 			if (strict) await add(row.hash, { onlyIfCached: true });
 			else await add(row.hash);
-		} catch {
+		} catch (error) {
 			// The handler shows the reason. A refused strict request never becomes a regular add.
-			setStopped(strict);
+			if (strict)
+				setStopped({
+					hash: row.hash,
+					at: Date.now(),
+					miss: error instanceof TorBoxNotCachedError,
+				});
 		} finally {
 			busy.current = false;
 			setPending(false);
 		}
 	};
-	const evidence = stopped
-		? 'Cache unconfirmed'
-		: evidenceLabel(row.cacheChecks?.tb, row.tbAvailable, now);
+	const evidence =
+		stopped?.hash === row.hash && stopped.at >= (row.cacheChecks?.tb?.at ?? 0)
+			? stopped.miss
+				? evidenceLabel({ state: 'miss', at: stopped.at }, false, now)
+				: 'Cache unconfirmed'
+			: evidenceLabel(row.cacheChecks?.tb, row.tbAvailable, now);
 	return (
 		<>
 			<button
@@ -107,7 +115,10 @@ export function TorBoxActions({
 				title="Recheck the hash and send the magnet only for a cached copy. TorBox may count a refused add."
 			>
 				<b>TorBox · Cache only</b>
-				<span className="block">{evidence}</span>
+				<span className="block">
+					{evidence}
+					{row.archiveOnly?.tb ? ' · archive' : ''}
+				</span>
 			</button>
 			{!cacheOnly && (
 				<button
