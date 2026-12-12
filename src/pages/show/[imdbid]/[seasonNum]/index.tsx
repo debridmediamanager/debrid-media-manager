@@ -94,6 +94,7 @@ import {
 	defaultShowSeasonFilter,
 } from '@/utils/settings';
 import { getStremioDetailUrl } from '@/utils/stremioLinks';
+import { subtitleCoverage, subtitleStats } from '@/utils/subtitleCoverage';
 import { hasSubsToken, withoutSubsTokens } from '@/utils/subtitleLanguages';
 import { castToastOptions, searchToastOptions, toasterPosition } from '@/utils/toastOptions';
 import { generateTokenAndHash } from '@/utils/token';
@@ -1282,20 +1283,42 @@ const TvSearch: FunctionComponent = () => {
 	// when the user shows the flags or filters with subs: (opt in).
 	const filteringBySubs = hasSubsToken(query);
 	const resultHashes = useMemo(() => searchResults.map((r) => r.hash), [searchResults]);
-	const { languages: subtitleLanguages, checking: checkingSubtitles } = useSubtitleLanguages(
+	const { files: subtitleFiles, checking: checkingSubtitles } = useSubtitleLanguages(
 		resultHashes,
 		showSubtitleFlags || filteringBySubs
+	);
+
+	const [includePartial, setIncludePartial] = useState(false);
+	const subtitleLanguages = useMemo(
+		() =>
+			subtitleCoverage(
+				searchResults,
+				subtitleFiles,
+				episodeReader
+					? {
+							read: episodeReader,
+							filter: episodeFilter,
+							seasonSize: showInfo?.season_episode_counts?.[chipSeason] ?? 0,
+						}
+					: null
+			),
+		[searchResults, subtitleFiles, episodeReader, episodeFilter, showInfo, chipSeason]
 	);
 
 	const resultsFor = useCallback(
 		(q: string) => {
 			let results = searchResults;
 			if (episodeFilter !== null && episodeReader) {
-				results = results.filter((r) =>
-					matchesTvEpisodeFilter(episodeReader(r.title), episodeFilter)
+				results = results.filter(
+					(r) =>
+						matchesTvEpisodeFilter(episodeReader(r.title), episodeFilter) ||
+						(filteringBySubs &&
+							typeof episodeFilter === 'number' &&
+							episodeReader(r.title).kind === 'pack' &&
+							subtitleLanguages.has(r.hash.toLowerCase()))
 				);
 			}
-			results = quickSearch(q, results, subtitleLanguages);
+			results = quickSearch(q, results, subtitleLanguages, includePartial);
 			if (hideRdBlockedTorrents) results = results.filter(shownBySettings);
 			return results;
 		},
@@ -1306,6 +1329,8 @@ const TvSearch: FunctionComponent = () => {
 			hideRdBlockedTorrents,
 			shownBySettings,
 			subtitleLanguages,
+			includePartial,
+			filteringBySubs,
 		]
 	);
 	const countFor = useCallback((q: string) => resultsFor(q).length, [resultsFor]);
@@ -1317,13 +1342,13 @@ const TvSearch: FunctionComponent = () => {
 		return resultsFor(query);
 	}, [query, searchResults, resultsFor]);
 
-	// Under a subs: filter, the releases the other terms keep whose subtitles are unknown.
-	const subtitleUnknownCount = useMemo(() => {
-		if (!filteringBySubs) return 0;
-		return resultsFor(withoutSubsTokens(query)).filter(
-			(r) => !subtitleLanguages.has(r.hash.toLowerCase())
-		).length;
-	}, [filteringBySubs, query, resultsFor, subtitleLanguages]);
+	const subtitleCounts = useMemo(
+		() =>
+			filteringBySubs
+				? subtitleStats(query, resultsFor(withoutSubsTokens(query)), subtitleLanguages)
+				: { unknown: 0, partial: 0 },
+		[filteringBySubs, query, resultsFor, subtitleLanguages]
+	);
 
 	const totalUncachedCount = useMemo(() => {
 		return filteredResults.filter(
@@ -2426,7 +2451,9 @@ const TvSearch: FunctionComponent = () => {
 					{filteringBySubs && searchResults.length > 0 && (
 						<SubtitleFilterSummary
 							matches={filteredResults.length}
-							unknown={subtitleUnknownCount}
+							{...subtitleCounts}
+							includePartial={includePartial}
+							onIncludePartial={setIncludePartial}
 							checking={checkingSubtitles}
 						/>
 					)}

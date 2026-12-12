@@ -1,52 +1,80 @@
 import { languageEmojis } from '@/components/showInfo/languages';
+import type { SubtitleCoverage } from '@/utils/subtitleCoverage';
 
-interface SubtitleFlagsProps {
-	/** The release's tagged subtitle languages; undefined when it has no stored probe. */
-	languages: readonly string[] | undefined;
-	/** More than one video file: a flag then means one probed file had the track. */
-	isPack: boolean;
-}
-
-/** The embedded subtitle languages of one search result, as flags. Nothing when unknown. */
-export default function SubtitleFlags({ languages, isPack }: SubtitleFlagsProps) {
-	if (!languages?.length) return null;
-	const title = `Embedded subtitles: ${languages.join(', ')}${
-		isPack ? ' (in at least one probed file of this pack)' : ''
-	}`;
+export default function SubtitleFlags({ coverage }: { coverage?: SubtitleCoverage }) {
+	if (!coverage) return null;
+	const { counts, total, unit, unknown } = coverage;
+	const languages = Object.keys(counts).sort();
+	if (!languages.length && !unknown) return null;
 	return (
-		<div className="text-xs text-gray-300" title={title} data-testid="subtitle-flags">
-			<span className="mr-1">Subs:</span>
-			{languages.map((language) => (
-				<span key={language} className="mr-1" aria-label={language}>
-					{languageEmojis[language] ?? language}
+		<div className="flex flex-wrap gap-x-2 text-xs text-gray-300" data-testid="subtitle-flags">
+			<span>Subs:</span>
+			{languages.map((code) => {
+				const description =
+					total > 1 ? `${code} in ${counts[code]} of ${total} ${unit}s` : code;
+				return (
+					<span key={code} title={description} aria-label={description}>
+						{languageEmojis[code] ?? code}
+						{total > 1 && ' ' + counts[code] + '/' + total}
+					</span>
+				);
+			})}
+			{!!unknown && (
+				<span title="Missing video probes or untagged subtitle tracks">
+					{unknown} uncertain
 				</span>
-			))}
+			)}
 		</div>
 	);
 }
 
 interface SubtitleFilterSummaryProps {
 	matches: number;
+	partial: number;
 	unknown: number;
 	checking: boolean;
+	includePartial: boolean;
+	onIncludePartial: (value: boolean) => void;
 }
 
-/** "3 matches, 24 unknown" under a `subs:` filter, so an empty result is not read as "none have it". */
-export function SubtitleFilterSummary({ matches, unknown, checking }: SubtitleFilterSummaryProps) {
+export function SubtitleFilterSummary({
+	matches,
+	partial,
+	unknown,
+	checking,
+	includePartial,
+	onIncludePartial,
+}: SubtitleFilterSummaryProps) {
+	const complete = matches - (includePartial ? partial : 0);
 	return (
 		<div
-			className="mb-2 text-xs text-gray-400"
+			className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-300"
 			data-testid="subtitle-filter-summary"
-			role="status"
 		>
-			{matches} {matches === 1 ? 'match' : 'matches'}, {unknown} unknown
-			{checking && ' (checking subtitles…)'}
-			<span
-				className="ml-1 cursor-help underline decoration-dotted"
-				title="Only releases some zurg user has analyzed have known subtitles. Untagged tracks and external .srt files are not counted."
-			>
-				why unknown?
+			<span role="status">
+				{complete} {complete === 1 ? 'match' : 'matches'}, {partial} partial, {unknown}{' '}
+				unknown{checking && ' (checking subtitles…)'}
 			</span>
+			{(partial > 0 || includePartial) && (
+				<label className="flex cursor-pointer items-center gap-1">
+					<input
+						type="checkbox"
+						checked={includePartial}
+						onChange={(event) => onIncludePartial(event.target.checked)}
+					/>
+					Include partial matches
+				</label>
+			)}
+			<details>
+				<summary className="cursor-pointer underline decoration-dotted">
+					How are subtitles counted?
+				</summary>
+				<p className="mt-1 max-w-prose">
+					Partial matches have the language on some videos. Missing scans and untagged
+					tracks can leave a language unknown. External files, commentary and signs-only
+					tracks do not count.
+				</p>
+			</details>
 		</div>
 	);
 }

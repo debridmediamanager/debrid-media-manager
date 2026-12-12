@@ -110,10 +110,16 @@ describe('quickSearch subs:', () => {
 		{ title: 'Probed, no tagged subs', hash: 'ccc', videoCount: 1 },
 		{ title: 'Never probed', hash: 'ddd', videoCount: 1 },
 	];
-	const subtitles = new Map<string, string[]>([
-		['aaa', ['eng', 'gre']],
-		['bbb', ['eng']],
-		['ccc', []],
+	const video = (...codes: string[]) => ({
+		total: 1,
+		unit: 'video' as const,
+		unknown: 0,
+		counts: Object.fromEntries(codes.map((code) => [code, 1])),
+	});
+	const subtitles = new Map([
+		['aaa', video('eng', 'gre')],
+		['bbb', video('eng')],
+		['ccc', video()],
 	]);
 	const titles = (query: string) => quickSearch(query, data, subtitles).map((r) => r.title);
 
@@ -144,9 +150,9 @@ describe('quickSearch subs:', () => {
 			{ title: 'French', hash: 'h3', videoCount: 1 },
 		] as any[];
 		const known = new Map([
-			['h1', [normalizeLanguage('ht')!]],
-			['h2', [normalizeLanguage('hat')!]],
-			['h3', ['fre']],
+			['h1', video(normalizeLanguage('ht')!)],
+			['h2', video(normalizeLanguage('hat')!)],
+			['h3', video('fre')],
 		]);
 		for (const q of ['subs:ht', 'subs:hat']) {
 			expect(quickSearch(q, haitian, known).map((r) => r.title)).toEqual([

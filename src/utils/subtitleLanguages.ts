@@ -191,33 +191,59 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-/**
- * The tagged subtitle languages across every probed file of one release, as
- * /api/library/mediainfo answers it (`releases[hash]`). A pack is the union of its
- * files: a flag means at least one probed file carries that track, not every episode.
- * Untagged tracks name no language and are left out.
- *
- * Only a file with a video track counts. zurg probes media files alone, but a probe
- * a sponsor's app sent may be of a sidecar (`captions.srt`), with or without a name,
- * and its track is an external subtitle, not an embedded one.
- */
-export function subtitleLanguagesOfRelease(release: unknown): string[] {
-	const languages = new Set<string>();
+/** Search needs one small record per video, never the download URL or raw probe. */
+export interface SubtitleFile {
+	name: string;
+	bytes: number;
+	seconds: number;
+	languages: string[];
+	untagged: boolean;
+}
+
+// As in zurg's acquisition rules, the forced flag alone does not mean signs
+// only. Some remuxes mark the full translation forced.
+function limitedTrack(stream: Record<string, unknown>, tags: Record<string, unknown>) {
+	const disposition = isRecord(stream.disposition) ? stream.disposition : {};
+	return (
+		disposition.comment === 1 ||
+		/commentary|\b(forced|signs|songs|forzad\w*|forcé)/i.test(String(tags.title ?? ''))
+	);
+}
+
+export function subtitleFilesOfRelease(release: unknown): SubtitleFile[] {
+	const videos: SubtitleFile[] = [];
 	const files = isRecord(release) && isRecord(release.files) ? release.files : {};
 	for (const file of Object.values(files)) {
-		const streams =
-			isRecord(file) && isRecord(file.MediaInfo) && Array.isArray(file.MediaInfo.streams)
-				? file.MediaInfo.streams
-				: [];
-		if (!streams.some((stream) => isRecord(stream) && stream.codec_type === 'video')) continue;
+		if (!isRecord(file) || !isRecord(file.MediaInfo)) continue;
+		const { streams, format } = file.MediaInfo;
+		if (!Array.isArray(streams)) continue;
+		const video = streams.find(
+			(s) =>
+				isRecord(s) &&
+				s.codec_type === 'video' &&
+				!(isRecord(s.disposition) && s.disposition.attached_pic === 1)
+		);
+		if (!video) continue;
+		const languages = new Set<string>();
+		let untagged = false;
 		for (const stream of streams) {
 			if (!isRecord(stream) || stream.codec_type !== 'subtitle') continue;
-			const tag = isRecord(stream.tags) ? stream.tags.language : undefined;
-			const language = typeof tag === 'string' ? normalizeLanguage(tag) : null;
+			const tags = isRecord(stream.tags) ? stream.tags : {};
+			if (limitedTrack(stream, tags)) continue;
+			const language =
+				typeof tags.language === 'string' ? normalizeLanguage(tags.language) : null;
 			if (language) languages.add(language);
+			else untagged = true;
 		}
+		videos.push({
+			name: typeof file.path === 'string' ? (file.path.split(/[\\/]/).pop() ?? '') : '',
+			bytes: typeof file.bytes === 'number' ? file.bytes : 0,
+			seconds: Number(isRecord(format) && format.duration) || Number(video.duration) || 0,
+			languages: [...languages].sort(),
+			untagged,
+		});
 	}
-	return [...languages].sort();
+	return videos;
 }
 
 const SUBS_TOKEN = /^-?subs:/i;
@@ -234,10 +260,3 @@ export function withoutSubsTokens(query: string): string {
 		.filter((term) => term && !SUBS_TOKEN.test(term))
 		.join(' ');
 }
-
-/**
- * Known subtitle languages by lowercase hash. A hash absent from the map is
- * unknown: no zurg user has posted a probe of it, which says nothing about
- * whether it has subtitles. A hash mapped to [] was probed and has no tagged track.
- */
-export type SubtitleLanguageMap = ReadonlyMap<string, readonly string[]>;

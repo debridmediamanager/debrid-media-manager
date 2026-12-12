@@ -12,7 +12,7 @@ import {
 	isAvailable,
 	totalFileSize,
 } from '@/utils/results';
-import type { SubtitleLanguageMap } from '@/utils/subtitleLanguages';
+import type { SubtitleLanguageMap } from '@/utils/subtitleCoverage';
 import {
 	getBiggestVideoFile,
 	openWatch,
@@ -642,8 +642,7 @@ const MovieSearchResults = ({
 								{r.title}
 							</h2>
 							<SubtitleFlags
-								languages={subtitleLanguages?.get(r.hash.toLowerCase())}
-								isPack={r.videoCount > 1}
+								coverage={subtitleLanguages?.get(r.hash.toLowerCase())}
 							/>
 
 							{r.videoCount > 0 ? (

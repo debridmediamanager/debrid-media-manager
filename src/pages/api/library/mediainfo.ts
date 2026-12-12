@@ -14,7 +14,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
 	if (!(await validateLibraryCaller(req, res))) return;
-	return mediaInfoHandler(req, res);
+	return mediaInfoHandler(req, res, req.body?.view === 'subtitles');
 }
 
 export default withIpRateLimit(handler, RATE_LIMIT_CONFIGS.libraryMediaInfo);

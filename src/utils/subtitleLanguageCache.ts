@@ -1,4 +1,4 @@
-import { subtitleLanguagesOfRelease } from '@/utils/subtitleLanguages';
+import { subtitleFilesOfRelease, type SubtitleFile } from '@/utils/subtitleLanguages';
 
 // The subtitle languages of search results, asked of /api/library/mediainfo (the
 // stored probes a DMM page may read without a provider login) for the hashes on
@@ -16,10 +16,12 @@ export const HIT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 export const MISS_TTL_MS = 12 * 60 * 60 * 1000;
 /** Entries kept; past it the soonest to expire are dropped first. */
 export const MAX_ENTRIES = 5000;
-export const STORAGE_KEY = 'dmm:subtitleLanguages';
+// A few large series can fill localStorage long before the hash limit.
+const MAX_CACHE_CHARS = 1_000_000;
+export const STORAGE_KEY = 'dmm:subtitleFiles:v2';
 
 /** languages (null when the hash has no stored probe) and when the entry expires. */
-type Entry = [string[] | null, number];
+type Entry = [SubtitleFile[] | null, number];
 type Store = Record<string, Entry>;
 
 export interface CacheDeps {
@@ -34,6 +36,25 @@ function storageOf(deps: CacheDeps) {
 	} catch {
 		return null;
 	}
+}
+
+function validFiles(value: unknown): value is SubtitleFile[] {
+	return (
+		Array.isArray(value) &&
+		value.length > 0 &&
+		value.every(
+			(f) =>
+				f &&
+				typeof f.name === 'string' &&
+				Number.isFinite(f.bytes) &&
+				Number.isFinite(f.seconds) &&
+				typeof f.untagged === 'boolean' &&
+				Array.isArray(f.languages) &&
+				f.languages.every(
+					(code: unknown) => typeof code === 'string' && /^[a-z]{3}$/.test(code)
+				)
+		)
+	);
 }
 
 function readStore(deps: CacheDeps): Store {
@@ -55,10 +76,16 @@ function writeStore(store: Store, deps: CacheDeps) {
 		([, entry]) => Array.isArray(entry) && entry[1] > now
 	);
 	if (entries.length > MAX_ENTRIES) {
-		entries = entries.sort((a, b) => b[1][1] - a[1][1]).slice(0, MAX_ENTRIES);
+		entries = entries.sort((a, b) => a[1][1] - b[1][1]).slice(-MAX_ENTRIES);
 	}
 	try {
-		storageOf(deps)?.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(entries)));
+		let serialized = JSON.stringify(Object.fromEntries(entries));
+		while (serialized.length > MAX_CACHE_CHARS) {
+			// New hashes are appended at the end. Evict old batches first.
+			entries = entries.slice(Math.ceil(entries.length / 2));
+			serialized = JSON.stringify(Object.fromEntries(entries));
+		}
+		storageOf(deps)?.setItem(STORAGE_KEY, serialized);
 	} catch {
 		// a full or blocked storage only costs asking again next visit
 	}
@@ -72,21 +99,22 @@ function writeStore(store: Store, deps: CacheDeps) {
 export function cachedSubtitleLanguages(hashes: string[], deps: CacheDeps = {}) {
 	const now = (deps.now ?? Date.now)();
 	const store = readStore(deps);
-	const known = new Map<string, string[]>();
+	const known = new Map<string, SubtitleFile[]>();
 	const unknown = new Set<string>();
 	const missing: string[] = [];
 	for (const hash of hashes) {
 		const entry = store[hash];
 		if (!Array.isArray(entry) || !(entry[1] > now)) missing.push(hash);
-		else if (Array.isArray(entry[0])) known.set(hash, entry[0]);
-		else unknown.add(hash);
+		else if (validFiles(entry[0])) known.set(hash, entry[0]);
+		else if (entry[0] === null) unknown.add(hash);
+		else missing.push(hash);
 	}
 	return { known, unknown, missing };
 }
 
 /** Keep each asked hash's answer: its languages, or null when it had no stored probe. */
 export function cacheSubtitleLanguages(
-	answers: Map<string, string[] | null>,
+	answers: Map<string, SubtitleFile[] | null>,
 	deps: CacheDeps = {}
 ) {
 	if (!answers.size) return;
@@ -115,7 +143,7 @@ export interface FetchDeps extends CacheDeps {
  */
 export async function fetchSubtitleLanguages(
 	hashes: string[],
-	onBatch: (answers: Map<string, string[] | null>) => void,
+	onBatch: (answers: Map<string, SubtitleFile[] | null>) => void,
 	deps: FetchDeps = {}
 ): Promise<void> {
 	const post = deps.post ?? fetch;
@@ -128,7 +156,7 @@ export async function fetchSubtitleLanguages(
 				const response = await post(ROUTE, {
 					method: 'POST',
 					headers: { 'content-type': 'application/json' },
-					body: JSON.stringify({ hashes: batch }),
+					body: JSON.stringify({ hashes: batch, view: 'subtitles' }),
 					signal: deps.signal,
 				});
 				if (response.status === 429) {
@@ -137,13 +165,16 @@ export async function fetchSubtitleLanguages(
 					continue;
 				}
 				if (!response.ok) break;
-				const { releases } = (await response.json()) as {
+				const { subtitles, releases } = (await response.json()) as {
+					subtitles?: Record<string, unknown>;
 					releases?: Record<string, unknown>;
 				};
-				const answers = new Map<string, string[] | null>();
+				if (deps.signal?.aborted) return;
+				const answers = new Map<string, SubtitleFile[] | null>();
 				for (const hash of batch) {
-					const release = releases?.[hash];
-					answers.set(hash, release ? subtitleLanguagesOfRelease(release) : null);
+					// An older replica can still return full probes during a rolling deploy.
+					const files = subtitles?.[hash] ?? subtitleFilesOfRelease(releases?.[hash]);
+					answers.set(hash, validFiles(files) ? files : null);
 				}
 				cacheSubtitleLanguages(answers, deps);
 				onBatch(answers);

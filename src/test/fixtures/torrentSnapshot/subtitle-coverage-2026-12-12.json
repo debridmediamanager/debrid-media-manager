@@ -1,0 +1,405 @@
+{
+	"mixed": [
+		{
+			"path": "Breaking Bad.S01E01.Dub.BluRay.1080p.HEVC.mkv",
+			"bytes": 870409303,
+			"MediaInfo": {
+				"streams": [
+					{
+						"codec_type": "video",
+						"tags": {}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Forced"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Full"
+						}
+					}
+				],
+				"format": {
+					"duration": "3486.538"
+				}
+			}
+		},
+		{
+			"path": "Breaking Bad.S01E02.Dub.BluRay.1080p.HEVC.mkv",
+			"bytes": 717757226,
+			"MediaInfo": {
+				"streams": [
+					{
+						"codec_type": "video",
+						"tags": {}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Forced"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Full"
+						}
+					}
+				],
+				"format": {
+					"duration": "2892.959"
+				}
+			}
+		},
+		{
+			"path": "Breaking Bad.S01E03.Dub.BluRay.1080p.HEVC.mkv",
+			"bytes": 719445310,
+			"MediaInfo": {
+				"streams": [
+					{
+						"codec_type": "video",
+						"tags": {}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Forced"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Full"
+						}
+					}
+				],
+				"format": {
+					"duration": "2891.978"
+				}
+			}
+		},
+		{
+			"path": "Breaking Bad.S01E04.Dub.BluRay.1080p.HEVC.mkv",
+			"bytes": 722730432,
+			"MediaInfo": {
+				"streams": [
+					{
+						"codec_type": "video",
+						"tags": {}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Forced"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Full"
+						}
+					}
+				],
+				"format": {
+					"duration": "2895.775"
+				}
+			}
+		},
+		{
+			"path": "Breaking Bad.S01E05.Dub.BluRay.1080p.HEVC.mkv",
+			"bytes": 755352617,
+			"MediaInfo": {
+				"streams": [
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "eng"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "eng"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "ara"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "spa"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "spa"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "fre"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "fre"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "ger"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "hin"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "dut"
+						}
+					},
+					{
+						"codec_type": "video",
+						"tags": {}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Forced"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Full"
+						}
+					}
+				],
+				"format": {
+					"duration": "2891.977"
+				}
+			}
+		},
+		{
+			"path": "Breaking Bad.S01E06.Dub.BluRay.1080p.HEVC.mkv",
+			"bytes": 719443794,
+			"MediaInfo": {
+				"streams": [
+					{
+						"codec_type": "video",
+						"tags": {}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Forced"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Full"
+						}
+					}
+				],
+				"format": {
+					"duration": "2884.938"
+				}
+			}
+		},
+		{
+			"path": "Breaking Bad.S01E07.Dub.BluRay.1080p.HEVC.mkv",
+			"bytes": 716135377,
+			"MediaInfo": {
+				"streams": [
+					{
+						"codec_type": "video",
+						"tags": {}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Forced"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "rus",
+							"title": "Full"
+						}
+					}
+				],
+				"format": {
+					"duration": "2862.922"
+				}
+			}
+		}
+	],
+	"otherSeason": [
+		{
+			"path": "GoT S01E01 Winter Is Coming (1080p x265 10bit Joy) (subs) (1).mkv",
+			"bytes": 783705825,
+			"MediaInfo": {
+				"streams": [
+					{
+						"codec_type": "video",
+						"tags": {}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "eng",
+							"title": "Forced"
+						}
+					}
+				],
+				"format": {
+					"duration": "3697.156000"
+				}
+			}
+		},
+		{
+			"path": "Game Of Thrones S04E07 Mockingbird (1080p x265 10bit Joy).mkv",
+			"bytes": 819354417,
+			"MediaInfo": {
+				"streams": [
+					{
+						"codec_type": "video",
+						"tags": {}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "eng"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "fre"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "spa"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "cze"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "pol"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "por"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "dut"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "dan"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "fin"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "nob"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "swe"
+						}
+					}
+				],
+				"format": {
+					"duration": "3065.299000"
+				}
+			}
+		}
+	],
+	"untagged": [
+		{
+			"path": "The Matrix (1999) Remux-2160p Proper.mkv",
+			"bytes": 55660784586,
+			"MediaInfo": {
+				"streams": [
+					{
+						"codec_type": "video",
+						"tags": {}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "eng"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {
+							"language": "ita"
+						}
+					},
+					{
+						"codec_type": "subtitle",
+						"tags": {}
+					}
+				],
+				"format": {
+					"duration": "8178.671000"
+				}
+			}
+		}
+	]
+}

@@ -71,6 +71,23 @@ describe('/api/library/mediainfo from the DMM Mobile app', () => {
 		expect(vi.mocked(verifyIdentity).mock.calls[0][0]).toEqual(GOOD);
 	});
 
+	it('projects only per-video search fields when requested, behind the same caller check', async () => {
+		const body = { hashes: [HASH], view: 'subtitles' };
+		expect((await call(libraryHandler, body, NATIVE))._getStatusCode()).toBe(403);
+		const res = await call(libraryHandler, { ...body, identity: GOOD }, NATIVE);
+		const videos = (res._getData() as { subtitles: Record<string, object[]> }).subtitles[HASH];
+		expect(videos.length).toBeGreaterThan(0);
+		expect(Object.keys(videos[0]).sort()).toEqual([
+			'bytes',
+			'languages',
+			'name',
+			'seconds',
+			'untagged',
+		]);
+		expect(JSON.stringify(videos).length).toBeLessThan(
+			JSON.stringify(stored.SelectedFiles).length / 5
+		);
+	});
 	it('still refuses a native caller with no login, as the page route did in production', async () => {
 		const res = await call(libraryHandler, { hashes: [HASH] }, NATIVE);
 

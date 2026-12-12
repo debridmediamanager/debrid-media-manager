@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
 	cachedSubtitleLanguages,
+	cacheSubtitleLanguages,
 	fetchSubtitleLanguages,
 	HIT_TTL_MS,
 	MAX_ENTRIES,
@@ -49,14 +50,14 @@ describe('fetchSubtitleLanguages', () => {
 		expect(post).toHaveBeenCalledTimes(2);
 		expect(post.mock.calls[0][0]).toBe('/api/library/mediainfo');
 		expect(JSON.parse(String(post.mock.calls[0][1]?.body)).hashes).toHaveLength(100);
-		expect(onBatch.mock.calls[0][0].get(hash(0))).toEqual(['gre']);
+		expect(onBatch.mock.calls[0][0].get(hash(0))?.[0].languages).toEqual(['gre']);
 		expect(onBatch.mock.calls[0][0].get(hash(1))).toBeNull();
 
 		const cached = cachedSubtitleLanguages([hash(0), hash(1), hash(999)], {
 			storage,
 			now: () => 1,
 		});
-		expect(cached.known.get(hash(0))).toEqual(['gre']);
+		expect(cached.known.get(hash(0))?.[0].languages).toEqual(['gre']);
 		expect(cached.unknown.has(hash(1))).toBe(true);
 		expect(cached.missing).toEqual([hash(999)]);
 	});
@@ -131,4 +132,42 @@ describe('fetchSubtitleLanguages', () => {
 		});
 		expect(Object.keys(JSON.parse(storage.data.get(STORAGE_KEY)!))).toHaveLength(MAX_ENTRIES);
 	});
+});
+
+it('uses the compact view for 101 hashes and keeps the answer when storage is denied', async () => {
+	const hashes = Array.from({ length: 101 }, (_, i) => hash(i));
+	const files = [{ name: 'a.mkv', seconds: 60, bytes: 1024, languages: ['spa'], untagged: true }];
+	const post = vi.fn(async (_url: unknown, init?: RequestInit) => {
+		const body = JSON.parse(String(init?.body));
+		return ok({ subtitles: { [body.hashes[0]]: files } });
+	});
+	const received = vi.fn();
+	const denied = () => {
+		throw new Error('denied');
+	};
+	await fetchSubtitleLanguages(hashes, received, {
+		post,
+		storage: { getItem: denied, setItem: denied },
+	});
+	expect(post.mock.calls.map(([, init]) => JSON.parse(String(init?.body)))).toEqual([
+		{ hashes: hashes.slice(0, 100), view: 'subtitles' },
+		{ hashes: hashes.slice(100), view: 'subtitles' },
+	]);
+	expect(received.mock.calls[1][0].get(hash(100))).toEqual(files);
+});
+
+it('keeps recent lookups within the storage budget even for large packs', () => {
+	const storage = memoryStorage();
+	const pack = Array.from({ length: 500 }, (_, i) => ({
+		name: 'Show.S01E' + i + '.mkv',
+		seconds: 1200,
+		bytes: i,
+		languages: ['spa'],
+		untagged: false,
+	}));
+	cacheSubtitleLanguages(new Map(Array.from({ length: 30 }, (_, i) => [hash(i), pack])), {
+		storage,
+	});
+	expect(storage.data.get(STORAGE_KEY)!.length).toBeLessThanOrEqual(1_000_000);
+	expect(cachedSubtitleLanguages([hash(29)], { storage }).known.get(hash(29))).toEqual(pack);
 });

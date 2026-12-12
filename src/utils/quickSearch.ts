@@ -1,6 +1,6 @@
 import { SearchResult } from '@/services/mediasearch';
 import { UserTorrent } from '@/torrent/userTorrent';
-import { normalizeLanguage, type SubtitleLanguageMap } from '@/utils/subtitleLanguages';
+import { subtitleVerdict, type SubtitleLanguageMap } from '@/utils/subtitleCoverage';
 
 // given a list, filter by query and paginate
 export function quickSearchLibrary(query: string, unfiltered: UserTorrent[]) {
@@ -32,11 +32,12 @@ export function quickSearchLibrary(query: string, unfiltered: UserTorrent[]) {
 export function quickSearch(
 	query: string,
 	unfiltered: SearchResult[],
-	subtitles?: SubtitleLanguageMap
+	subtitles?: SubtitleLanguageMap,
+	includePartial = false
 ) {
 	if (!query) return unfiltered;
 	return unfiltered.filter((t) =>
-		query.split(' ').every((subquery) => {
+		query.split(/\s+/).every((subquery) => {
 			// Skip if the term is just a hyphen
 			if (subquery === '-') return true;
 
@@ -66,14 +67,9 @@ export function quickSearch(
 				return false;
 			}
 
-			// Embedded subtitle language (subs:el, subs:ell, subs:gre). A release with
-			// no stored probe is unknown, so it matches neither subs:X nor -subs:X.
 			if (q.startsWith('subs:')) {
-				const language = normalizeLanguage(q.substring(5));
-				const known = subtitles?.get(t.hash.toLowerCase());
-				if (!language || !known) return false;
-				const has = known.includes(language);
-				return isExclusion ? !has : has;
+				const verdict = subtitleVerdict(subquery, subtitles?.get(t.hash.toLowerCase()));
+				return verdict === 'match' || (includePartial && verdict === 'partial');
 			}
 
 			// Handle debrid availability queries

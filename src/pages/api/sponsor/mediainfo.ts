@@ -1,6 +1,7 @@
 import { validateDmmApiKeyHeader } from '@/pages/api/zurg/auth';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
+import { subtitleFilesOfRelease, type SubtitleFile } from '@/utils/subtitleLanguages';
 import { storedProbes, withContributedProbes } from '@/utils/torrentSnapshot';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
@@ -17,7 +18,11 @@ const INFO_HASH = /^[a-f0-9]{40}$/;
  * the route: a sponsor's key here, a DMM page or the DMM Mobile app on
  * /api/library/mediainfo.
  */
-export async function mediaInfoHandler(req: NextApiRequest, res: NextApiResponse) {
+export async function mediaInfoHandler(
+	req: NextApiRequest,
+	res: NextApiResponse,
+	subtitlesOnly = false
+) {
 	const hashes = (req.body as { hashes?: unknown } | undefined)?.hashes;
 	const wanted = Array.isArray(hashes)
 		? hashes.map((h) => (typeof h === 'string' ? h.toLowerCase() : ''))
@@ -30,6 +35,7 @@ export async function mediaInfoHandler(req: NextApiRequest, res: NextApiResponse
 
 	try {
 		const releases: Record<string, { files: ReturnType<typeof storedProbes> }> = {};
+		const subtitles: Record<string, SubtitleFile[]> = {};
 		const [snapshots, contributed] = await Promise.all([
 			db.getSnapshotsByHashes(wanted),
 			db.getContributedProbes(wanted),
@@ -40,9 +46,12 @@ export async function mediaInfoHandler(req: NextApiRequest, res: NextApiResponse
 				snapshotFiles.get(hash) ?? {},
 				contributed.filter((row) => row.hash === hash)
 			);
-			if (Object.keys(files).length) releases[hash] = { files };
+			if (subtitlesOnly) {
+				const videos = subtitleFilesOfRelease({ files });
+				if (videos.length) subtitles[hash] = videos;
+			} else if (Object.keys(files).length) releases[hash] = { files };
 		}
-		return res.status(200).json({ releases });
+		return res.status(200).json(subtitlesOnly ? { subtitles } : { releases });
 	} catch (error) {
 		console.error('Failed to read stored media info', error);
 		return res.status(500).json({ error: 'Internal server error' });

@@ -751,8 +751,10 @@ export const SettingsSection = () => {
 									</label>
 								</div>
 								<p className="mt-1 text-xs text-gray-400">
-									Only for releases some zurg user has analyzed. Filter with{' '}
-									<code>subs:el</code> (or any language code) in the search box.
+									Uses videos analyzed by zurg or contributing apps. Filter with{' '}
+									<code>subs:el</code> for Greek or another language code. Packs
+									must match every episode in the selected season unless you
+									include partial matches.
 								</p>
 							</div>
 

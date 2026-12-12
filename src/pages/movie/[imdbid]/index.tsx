@@ -72,6 +72,7 @@ import {
 	defaultPlayer,
 } from '@/utils/settings';
 import { getStremioDetailUrl } from '@/utils/stremioLinks';
+import { subtitleCoverage, subtitleStats } from '@/utils/subtitleCoverage';
 import { hasSubsToken, withoutSubsTokens } from '@/utils/subtitleLanguages';
 import { castToastOptions, searchToastOptions, toasterPosition } from '@/utils/toastOptions';
 import { generateTokenAndHash } from '@/utils/token';
@@ -801,14 +802,23 @@ const MovieSearch: FunctionComponent = () => {
 	// when the user shows the flags or filters with subs: (opt in).
 	const filteringBySubs = hasSubsToken(query);
 	const resultHashes = useMemo(() => searchResults.map((r) => r.hash), [searchResults]);
-	const { languages: subtitleLanguages, checking: checkingSubtitles } = useSubtitleLanguages(
+	const { files: subtitleFiles, checking: checkingSubtitles } = useSubtitleLanguages(
 		resultHashes,
 		showSubtitleFlags || filteringBySubs
 	);
 
+	const [includePartial, setIncludePartial] = useState(false);
+	const subtitleLanguages = useMemo(
+		() => subtitleCoverage(searchResults, subtitleFiles),
+		[searchResults, subtitleFiles]
+	);
+
 	const resultsFor = useCallback(
-		(q: string) => quickSearch(q, searchResults, subtitleLanguages).filter(shownBySettings),
-		[searchResults, shownBySettings, subtitleLanguages]
+		(q: string) =>
+			quickSearch(q, searchResults, subtitleLanguages, includePartial).filter(
+				shownBySettings
+			),
+		[searchResults, shownBySettings, subtitleLanguages, includePartial]
 	);
 	const countFor = useCallback((q: string) => resultsFor(q).length, [resultsFor]);
 
@@ -819,13 +829,13 @@ const MovieSearch: FunctionComponent = () => {
 		return resultsFor(query);
 	}, [query, searchResults, resultsFor]);
 
-	// Under a subs: filter, the releases the other terms keep whose subtitles are unknown.
-	const subtitleUnknownCount = useMemo(() => {
-		if (!filteringBySubs) return 0;
-		return resultsFor(withoutSubsTokens(query)).filter(
-			(r) => !subtitleLanguages.has(r.hash.toLowerCase())
-		).length;
-	}, [filteringBySubs, query, resultsFor, subtitleLanguages]);
+	const subtitleCounts = useMemo(
+		() =>
+			filteringBySubs
+				? subtitleStats(query, resultsFor(withoutSubsTokens(query)), subtitleLanguages)
+				: { unknown: 0, partial: 0 },
+		[filteringBySubs, query, resultsFor, subtitleLanguages]
+	);
 
 	const totalUncachedCount = useMemo(() => {
 		return filteredResults.filter(
@@ -1236,7 +1246,9 @@ const MovieSearch: FunctionComponent = () => {
 					{!noTorrents && filteringBySubs && searchResults.length > 0 && (
 						<SubtitleFilterSummary
 							matches={filteredResults.length}
-							unknown={subtitleUnknownCount}
+							{...subtitleCounts}
+							includePartial={includePartial}
+							onIncludePartial={setIncludePartial}
 							checking={checkingSubtitles}
 						/>
 					)}

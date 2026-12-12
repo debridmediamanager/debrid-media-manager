@@ -4,7 +4,7 @@ import {
 	TWO_LETTER_TO_BIBLIOGRAPHIC,
 	hasSubsToken,
 	normalizeLanguage,
-	subtitleLanguagesOfRelease,
+	subtitleFilesOfRelease,
 	withoutSubsTokens,
 } from './subtitleLanguages';
 
@@ -45,7 +45,7 @@ describe('normalizeLanguage', () => {
 	});
 });
 
-describe('subtitleLanguagesOfRelease', () => {
+describe('subtitleFilesOfRelease', () => {
 	const video = { codec_type: 'video', codec_name: 'hevc' };
 	const file = (streams: unknown[], path = '/f.mkv') => ({
 		path,
@@ -53,7 +53,7 @@ describe('subtitleLanguagesOfRelease', () => {
 		MediaInfo: { streams: [video, ...streams] },
 	});
 
-	it('unions the tagged subtitle tracks of every probed file', () => {
+	it('keeps languages and uncertainty separate for every video', () => {
 		const release = {
 			files: {
 				1: file([
@@ -68,7 +68,10 @@ describe('subtitleLanguagesOfRelease', () => {
 				]),
 			},
 		};
-		expect(subtitleLanguagesOfRelease(release)).toEqual(['eng', 'gre']);
+		expect(subtitleFilesOfRelease(release)).toMatchObject([
+			{ languages: ['eng', 'gre'], untagged: false },
+			{ languages: ['gre'], untagged: true },
+		]);
 	});
 
 	it('leaves out a probed file with no video track, such as a sidecar a sponsor sent', () => {
@@ -81,13 +84,31 @@ describe('subtitleLanguagesOfRelease', () => {
 		const release = {
 			files: { 1: file([]), 'contributed:2': sidecar, 'contributed:3': nameless },
 		};
-		expect(subtitleLanguagesOfRelease(release)).toEqual([]);
+		expect(subtitleFilesOfRelease(release)).toMatchObject([{ languages: [], untagged: false }]);
+		expect(subtitleFilesOfRelease({ files: { sidecar, nameless } })).toEqual([]);
 	});
 
-	it('gives [] for a release with no tagged subtitles and survives bad shapes', () => {
-		expect(subtitleLanguagesOfRelease({ files: { 1: file([]) } })).toEqual([]);
-		expect(subtitleLanguagesOfRelease(null)).toEqual([]);
-		expect(subtitleLanguagesOfRelease({ files: { 1: { MediaInfo: 'x' } } })).toEqual([]);
+	it('ignores commentary, signs-only tracks and cover art but keeps full translations flagged forced', () => {
+		const videoFile = file([
+			{ codec_type: 'subtitle', tags: { language: 'rus', title: 'Forced' } },
+			{ codec_type: 'subtitle', tags: { language: 'fre', title: 'Signs & Songs' } },
+			{ codec_type: 'subtitle', tags: { language: 'spa', title: 'Director commentary' } },
+			{ codec_type: 'subtitle', tags: { language: 'ger' }, disposition: { comment: 1 } },
+			{ codec_type: 'subtitle', tags: { language: 'eng' }, disposition: { forced: 1 } },
+		]);
+		const cover = {
+			MediaInfo: { streams: [{ codec_type: 'video', disposition: { attached_pic: 1 } }] },
+		};
+		expect(subtitleFilesOfRelease({ files: { videoFile, cover } })).toMatchObject([
+			{ languages: ['eng'], untagged: false },
+		]);
+	});
+	it('distinguishes video with no subtitles from unreadable data', () => {
+		expect(subtitleFilesOfRelease({ files: { 1: file([]) } })).toMatchObject([
+			{ languages: [], untagged: false },
+		]);
+		expect(subtitleFilesOfRelease(null)).toEqual([]);
+		expect(subtitleFilesOfRelease({ files: { 1: { MediaInfo: 'x' } } })).toEqual([]);
 	});
 });
 
