@@ -25,11 +25,13 @@ describe('Newznab rate limit configs', () => {
 		});
 		expect(RATE_LIMIT_CONFIGS.newznabGrab).toEqual({
 			name: 'newznabGrab',
+			countRefused: false,
 			rateLimit: 15,
 			windowSeconds: 60,
 		});
 		expect(RATE_LIMIT_CONFIGS.newznabGrabDay).toEqual({
 			name: 'newznabGrabDay',
+			countRefused: false,
 			rateLimit: 250,
 			windowSeconds: 86400,
 		});

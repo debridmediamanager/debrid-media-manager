@@ -4,13 +4,19 @@ import {
 	newznabBudgetId,
 	resolveNewznabSponsor,
 } from '@/services/newznab/auth';
-import { loadUpstreamIndexers } from '@/services/newznab/indexers';
+import { isMissing, markMissing, replacementFor } from '@/services/newznab/grabRecovery';
+import { loadUpstreamIndexers, type UpstreamIndexer } from '@/services/newznab/indexers';
 import { decryptReleaseId, hasTokenSecret } from '@/services/newznab/opaqueId';
 import { isSearchType, runSearch } from '@/services/newznab/search';
 import { getStoredNzb, putStoredNzb } from '@/services/newznab/store';
 import { getUpstreamLimiter } from '@/services/newznab/upstreamLimiter';
 import { capsXml, newznabErrorXml, searchRssXml } from '@/services/newznab/xml';
-import { fetchNzbFrom, nativeReleaseId, qualifyReleaseId } from '@/services/nzb2rd';
+import {
+	fetchNzbFrom,
+	MissingNzbError,
+	nativeReleaseId,
+	qualifyReleaseId,
+} from '@/services/nzb2rd';
 import { getClientIp } from '@/services/rateLimit/middlewareRateLimiter';
 import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/withRateLimit';
 import { isNzbBlocked } from '@/services/takedown/blocklist';
@@ -187,23 +193,61 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 	// then applies to the copy as if it had been asked for.
 	const requested = qualifyReleaseId(release.prefix, release.nativeId);
 	const copies = await orderCopies(requested);
-	const upstreams = new Set((await loadUpstreamIndexers()).map((indexer) => indexer.prefix));
+	const indexers = await loadUpstreamIndexers();
+	const upstreams = new Set(indexers.map((indexer) => indexer.prefix));
+	const postings = [copies.id, ...copies.alternates];
 	const served =
-		[copies.id, ...copies.alternates].find(
+		postings.find(
 			(posting) =>
 				posting === requested || upstreams.has(posting.slice(0, posting.indexOf(':')))
 		) ?? requested;
-	if (served !== requested) {
-		console.log(`Newznab grab: ${requested} is known dead, serving its copy ${served}`);
-		release.prefix = served.slice(0, served.indexOf(':'));
-		release.nativeId = served.slice(served.indexOf(':') + 1);
+	if (served !== requested) console.log('Newznab grab: serving a copy of a known dead posting');
+	return servePosting(res, link, served, postings, indexers, true);
+}
+
+// Retry at most once, without recharging the sponsor. The replacement still
+// uses its own stored NZB, upstream allowance, sanitation and takedown checks.
+async function servePosting(
+	res: NextApiResponse,
+	link: GrabLink,
+	served: string,
+	postings: string[],
+	indexers: UpstreamIndexer[],
+	canRetry: boolean
+): Promise<void> {
+	const split = served.indexOf(':');
+	const release = { prefix: served.slice(0, split), nativeId: served.slice(split + 1) };
+	async function unavailable(capped: boolean) {
+		if (canRetry) {
+			const other = await replacementFor(
+				served,
+				new Set(indexers.map((i) => i.prefix)),
+				capped
+			);
+			if (other) {
+				console.log(
+					'Newznab grab: trying an exact copy after',
+					capped ? 'upstream limit' : 'missing posting'
+				);
+				return servePosting(
+					res,
+					link,
+					other,
+					postings.filter((id) => id !== served && id !== other),
+					indexers,
+					false
+				);
+			}
+		}
+		res.setHeader('X-DMM-Grab', capped ? 'upstream-limit' : 'upstream-failed');
+		return sendError(res, 200, 300, 'That release could not be downloaded');
 	}
 	// The posting served and the other postings, dead ones last, ride out in the
 	// NZB for nzb2rd's SABnzbd addfile to report and fall back to. Never in what is
 	// stored.
 	const [servedToken, ...alternates] = asTokens([
 		served,
-		...[copies.id, ...copies.alternates].filter((posting) => posting !== served),
+		...postings.filter((posting) => posting !== served),
 	]);
 
 	// The store is where a re-grab of the same release costs nothing: an NZB is
@@ -253,12 +297,12 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 		}
 	}
 
-	const indexer = (await loadUpstreamIndexers()).find(
-		(candidate) => candidate.prefix === release.prefix
-	);
+	const indexer = indexers.find((candidate) => candidate.prefix === release.prefix);
 	// A token minted before an indexer was removed from the config. Nothing can
 	// serve it any more, which is exactly what 300 means.
 	if (!indexer) return sendError(res, 200, 300, 'No such item');
+
+	if (await isMissing(served)) return unavailable(false);
 
 	// The indexer's shared download allowance, spent here and nowhere earlier:
 	// a store hit above never reached it. Over the cap is a 300, not a 429. A
@@ -273,9 +317,8 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 			countRefused: false,
 		});
 		if (!success) {
-			res.setHeader('X-DMM-Grab', 'upstream-limit');
 			console.warn(`Newznab: refusing a grab from ${indexer.name}, over its grab limit`);
-			return sendError(res, 200, 300, 'That release could not be downloaded');
+			return unavailable(true);
 		}
 	}
 
@@ -286,8 +329,12 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 		// Logged with the indexer's name; answered without it. `fetchNzbFrom`
 		// names the server in its message, and that name is the one thing this
 		// endpoint exists to keep out of a client's hands.
-		res.setHeader('X-DMM-Grab', 'upstream-failed');
 		console.error('Newznab grab failed upstream:', error);
+		if (error instanceof MissingNzbError) {
+			await markMissing(served);
+			return unavailable(false);
+		}
+		res.setHeader('X-DMM-Grab', 'upstream-failed');
 		return sendError(res, 200, 300, 'That release could not be downloaded');
 	}
 

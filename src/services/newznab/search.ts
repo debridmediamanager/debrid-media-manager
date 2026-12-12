@@ -27,6 +27,7 @@ import { repository as db } from '@/services/repository';
 import { withoutBlockedReleases } from '@/services/takedown/blocklist';
 import { recordCopies } from '@/services/usenetCopies';
 import type { NextApiRequest } from 'next';
+import { rememberCopies } from './grabRecovery';
 import { withoutIgnoredIds } from './ignoredIds';
 import { loadUpstreamIndexers, UpstreamIndexer } from './indexers';
 import { encryptReleaseId } from './opaqueId';
@@ -334,15 +335,15 @@ function toRssItem(result: CachedUsenetResult, apiKey: string): NewznabRssItem |
 	return item;
 }
 
-function toPage(
+async function toPage(
 	results: CachedUsenetResult[],
 	apiKey: string,
 	{ limit, offset, targeted }: { limit: number; offset: number; targeted: boolean }
-): SearchPage {
+): Promise<SearchPage> {
 	// An RSS sync is read as "what is new", so only a targeted search is reordered.
-	const items = (targeted ? cleanNamesFirst(results) : results)
-		.slice(offset, offset + limit)
-		.flatMap((result) => toRssItem(result, apiKey) ?? []);
+	const page = (targeted ? cleanNamesFirst(results) : results).slice(offset, offset + limit);
+	await rememberCopies(results, page);
+	const items = page.flatMap((result) => toRssItem(result, apiKey) ?? []);
 	return { items, offset, total: results.length };
 }
 

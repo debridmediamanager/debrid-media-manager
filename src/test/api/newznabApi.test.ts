@@ -5,6 +5,7 @@ import {
 	isFresh,
 	ttlForResults,
 } from '@/services/database/newznabApiCache';
+import { _resetGrabRecoveryForTest } from '@/services/newznab/grabRecovery';
 import { _resetUpstreamIndexersForTest } from '@/services/newznab/indexers';
 import { _resetTokenSecretForTest, encryptReleaseId } from '@/services/newznab/opaqueId';
 import {
@@ -25,6 +26,7 @@ import { WANTED_NZB_PREFIX } from '@/services/wantedHistory';
 import cocaineBear from '@/test/fixtures/easynews/nzb2rd-search-cocaine-bear-2023-2026-11-08.json';
 import althubMovie from '@/test/fixtures/newznab-fresh/althub-movie-2026-10-31.json';
 import drunkenslugMovie from '@/test/fixtures/newznab-fresh/drunkenslug-movie-2026-10-31.json';
+import recovery from '@/test/fixtures/newznab/grab-recovery-2026-12-12.json';
 import nzbgeekMovie from '@/test/fixtures/newznab/nzbgeek-movie-2026-11-01.json';
 import tvIdAnswers from '@/test/fixtures/newznab/tv-id-search-answers-2026-11-15.json';
 import upstreamCapsCorpus from '@/test/fixtures/newznab/upstream-caps-2026-11-16.json';
@@ -292,6 +294,7 @@ beforeEach(() => {
 	delete process.env.NEWZNAB_PUBLIC_BASE;
 	setIndexers(INDEXERS);
 	_resetUpstreamLimiterForTest();
+	_resetGrabRecoveryForTest();
 	_resetUpstreamCapsForTest();
 	tvdbByImdb.clear();
 
@@ -939,6 +942,104 @@ describe('GET /api/newznab/api sets missing an upstream', () => {
 		expect(itemTitles(await run(query))).toEqual(['Some.Release.2160p.WEB']);
 		expect(fetchMock).not.toHaveBeenCalled();
 		expect(mockRepo.setCachedNewznabApiSearch).not.toHaveBeenCalled();
+	});
+});
+
+describe('Newznab grab recovery', () => {
+	const [primary, rounded, exact] = recovery.postings;
+	const token = (id: string) => encryptReleaseId(...(id.split(':') as [string, string]));
+	const grab = (id: string) => run({ t: 'get', id: token(id), apikey: SPONSOR_KEY });
+	const limit = { rateLimit: 1, windowSeconds: 86400 };
+	const upstream = {
+		...INDEXERS[0],
+		prefix: 'tm',
+		name: recovery.limit.split('from ')[1].split(',')[0],
+		grabLimit: limit,
+	};
+	const copy = { ...INDEXERS[1], prefix: 'nl', grabLimit: limit };
+	async function list(rows: CachedUsenetResult[]) {
+		cacheStore.set('search:', rows);
+		await run({ t: 'search', limit: '1', apikey: SPONSOR_KEY });
+	}
+
+	it('recovers a capped feed-only posting from the exact copy beyond the page, under its own cap', async () => {
+		setIndexers([upstream, { ...INDEXERS[0], prefix: 'ng' }, copy]);
+		await list(recovery.postings);
+		await grab('tm:spend');
+		fetchMock.mockClear();
+		const res = await grab(primary.id);
+		expect(body(res)).toContain('first-article@news');
+		expect(body(res)).toContain('<meta type="x-dmm-id">' + token(exact.id) + '</meta>');
+		expect(body(res)).not.toContain(SECOND_KEY);
+		expect(mockPutStored).toHaveBeenLastCalledWith('nl', 'sample-2', expect.any(String));
+		expect(body(await grab(primary.id))).toContain('code="300"');
+		expect(fetchedUrls()).toHaveLength(1);
+	});
+
+	it('will not substitute a different size or an article set reported dead', async () => {
+		setIndexers([upstream, { ...INDEXERS[0], prefix: 'ng' }, copy]);
+		const id = 'tm:dead-copy';
+		await list([{ ...primary, id }, rounded, exact]);
+		mockRepo.getUsenetDead.mockResolvedValue([exact.id]);
+		await grab('tm:spend');
+		fetchMock.mockClear();
+		expect(body(await grab(id))).toContain('code="300"');
+		expect(fetchedUrls()).toEqual([]);
+	});
+
+	it('uses a stored copy on a missing GUID and remembers that refusal across grabs', async () => {
+		const id = 'ds:missing-replay';
+		await list([
+			{ ...primary, id },
+			{ ...exact, id: 'ah:stored' },
+		]);
+		mockGetStored.mockImplementation(async (prefix) =>
+			prefix === 'ah' ? CURRENT_STORED_NZB : null
+		);
+		const [, description, code] = recovery.missing.match(
+			/refused the NZB: (.*) \(code (\d+)\)/
+		)!;
+		nzbBody = '<error code="' + code + '" description="' + description + '"/>';
+		for (let i = 0; i < 2; i++) {
+			const res = await grab(id);
+			expect(res._getHeaders()['X-DMM-Grab']).toBe('stored');
+			expect(body(res)).toContain(token('ah:stored'));
+		}
+		expect(fetchedUrls()).toHaveLength(1);
+		mockGetStored.mockResolvedValue(CURRENT_STORED_NZB);
+		expect(body(await grab(id))).toContain(token(id));
+	});
+
+	it('expires the missing marker and tries only one replacement, even when both are missing', async () => {
+		const id = 'ds:retry-later';
+		await list([
+			{ ...primary, id },
+			{ ...exact, id: 'ah:second' },
+			{ ...exact, id: 'ah:third' },
+		]);
+		nzbBody = ERROR_ENVELOPE;
+		expect(body(await grab(id))).toContain('code="300"');
+		expect(fetchedUrls()).toHaveLength(2);
+		const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 3601000);
+		try {
+			nzbBody = RAW_NZB;
+			expect(body(await grab(id))).toContain(token(id));
+			expect(fetchedUrls()).toHaveLength(3);
+		} finally {
+			clock.mockRestore();
+		}
+	});
+
+	it('does not remember or fan out transient upstream failures', async () => {
+		const id = 'ds:timeout-replay';
+		await list([
+			{ ...primary, id },
+			{ ...exact, id: 'ah:other' },
+		]);
+		fetchMock.mockRejectedValueOnce(new Error('timeout'));
+		expect(body(await grab(id))).toContain('code="300"');
+		expect(body(await grab(id))).toContain('first-article@news');
+		expect(fetchedUrls().every((url) => url.startsWith(FIRST_HOST))).toBe(true);
 	});
 });
 

@@ -647,6 +647,8 @@ export function newznabError(body: string): string | null {
 	return match ? `${match[2]} (code ${match[1]})` : null;
 }
 
+export class MissingNzbError extends Error {}
+
 /**
  * Download one NZB from a named indexer, by that indexer's own release id.
  * Returns the raw XML.
@@ -671,7 +673,11 @@ export async function fetchNzbFrom(indexer: Indexer, nativeId: string): Promise<
 	if (!response.ok) throw new Error(`${indexer.name} NZB download returned ${response.status}`);
 	const body = await response.text();
 	const failed = newznabError(body);
-	if (failed) throw new Error(`${indexer.name} refused the NZB: ${failed}`);
+	if (failed) {
+		const message = `${indexer.name} refused the NZB: ${failed}`;
+		if (failed.endsWith('(code 300)')) throw new MissingNzbError(message);
+		throw new Error(message);
+	}
 	return body;
 }
 

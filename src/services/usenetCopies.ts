@@ -81,6 +81,19 @@ async function deadRead<T>(read: () => Promise<T[]>): Promise<T[]> {
 	}
 }
 
+export async function deadPostings(postings: string[]): Promise<Set<string>> {
+	const [markers, reported] = await Promise.all([
+		deadRead(() => db.getNzb2rdTransfers(postings)),
+		deadRead(() => db.getUsenetDead(postings)),
+	]);
+	return new Set([
+		...markers
+			.filter((m) => m.status === 'failed' && m.error?.includes(MISSING_ARTICLES))
+			.map((m) => m.releaseId.toLowerCase()),
+		...reported,
+	]);
+}
+
 /**
  * `id` and its copies in the order to try them: postings known dead go last, the
  * rest keep their order. Dead is an earlier nzb2rd job of DMM's that found the
@@ -91,16 +104,7 @@ async function deadRead<T>(read: () => Promise<T[]>): Promise<T[]> {
 export async function orderCopies(id: string): Promise<{ id: string; alternates: string[] }> {
 	const postings = [id, ...(await copiesOf(id))];
 	if (postings.length === 1) return { id, alternates: [] };
-	const [markers, reported] = await Promise.all([
-		deadRead(() => db.getNzb2rdTransfers(postings)),
-		deadRead(() => db.getUsenetDead(postings)),
-	]);
-	const dead = new Set([
-		...markers
-			.filter((m) => m.status === 'failed' && m.error?.includes(MISSING_ARTICLES))
-			.map((m) => m.releaseId.toLowerCase()),
-		...reported,
-	]);
+	const dead = await deadPostings(postings);
 	const isDead = (posting: string) => dead.has(posting.toLowerCase());
 	const [first, ...alternates] = [
 		...postings.filter((posting) => !isDead(posting)),

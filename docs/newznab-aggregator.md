@@ -98,8 +98,10 @@ answers `{ grabs: { used, limit, windowSeconds, freesAt } }` for `newznabGrabDay
 with `peekRateLimitFor`, which counts what `check` keeps and writes nothing. `/newznab`
 shows it as "N of 250 grabs used in the last 24 hours". The window rolls, so `freesAt`
 (when a full budget next admits a grab) comes from the member that has to age out, not
-from midnight. The bucket counts refused grabs too, so `used` can exceed `limit`; the
-page clamps it.
+from midnight. A rejection by the burst or daily grab bucket takes no slot in that
+bucket. The burst check still runs first. The refusing bucket reports when the next
+slot opens in `Retry-After` and `X-RateLimit-Reset`. Previously recorded retries expire
+with their original window.
 
 ## Opaque release ids
 
@@ -270,7 +272,8 @@ before, and the stale fallback is unchanged.
    it the grab answers error 300, not 429: a `Request limit reached` benches all of
    DMM in an \*arr when only one upstream is out, while a failed release sends it on
    to the next. Refusals take no slot (`countRefused: false`), so the cap reopens as
-   admitted grabs age out; store hits never touch it.
+   admitted grabs age out. Before returning 300 the handler can try one matching
+   posting on another enabled upstream under that upstream's own cap.
 5. `fetchNzbFrom` (keeps the HTTP-200
    error-envelope check and redirect-following from `services/nzb2rd.ts`), sanitize,
    write the cleaned XML to the store best-effort (a write failure logs and still
@@ -285,6 +288,22 @@ before, and the stale fallback is unchanged.
    drops it. Grab failures answer error 300 with a generic description —
    the underlying error names the upstream, which is exactly what this endpoint
    withholds; the real message is logged server-side.
+
+### Recovery on a missing posting or exhausted upstream
+
+For each item on a served page, `services/newznab/grabRecovery.ts` remembers up to
+eight other postings with the **same title and positive byte count** from the full
+filtered answer, including cached answers. These mappings last one hour in Redis
+with a local memory fallback. They are separate from the uploader's list of
+postings because the Newznab feed can query more indexers.
+
+An upstream Newznab error 300 marks that posting missing for an hour. A stored
+NZB still takes priority. Timeouts and other errors do not set a marker. A missing
+posting or a full upstream grab budget allows one replacement attempt, skipping
+disabled, known dead and recently missing postings. A full budget also excludes
+that upstream. The attempt uses the replacement's store key, identifier, allowance,
+cleaning and takedown checks. The sponsor spends one grab for the request.
+Without a usable copy, the client still gets the usual error 300.
 
 The store is an object store reached over Backblaze B2's native HTTP API (hand-rolled
 over `fetch`, no SDK dependency — token auth, no request signing). Objects are keyed

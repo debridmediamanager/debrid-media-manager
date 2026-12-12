@@ -1,5 +1,7 @@
+import grabs from '@/test/fixtures/newznab/grab-recovery-2026-12-12.json';
 import fixture from '@/test/fixtures/stremioStreamRateLimit/npm-access-log.json';
 import torznabTraffic from '@/test/fixtures/torznabRateLimit/zurg-acquisition-2026-10-06.json';
+import { createMockResponse } from '@/test/utils/api';
 import { castStreamRequest, parseNpmAccessLine } from '@/test/utils/npmAccessLog';
 import Redis from 'ioredis';
 import { GenericContainer, StartedTestContainer } from 'testcontainers';
@@ -164,6 +166,50 @@ describe.skipIf(!dockerAvailable)('Redis Rate Limiter Integration Tests', () => 
 			// would keep a busy caller locked out long after those two expire.
 			expect(await redis.zcard('ratelimit:redis-uncounted:uncounted')).toBe(2);
 		});
+
+		it.each([RATE_LIMIT_CONFIGS.newznabGrabDay, RATE_LIMIT_CONFIGS.newznabGrab])(
+			'keeps rejected retries out of $name and reports the first available slot',
+			async (config) => {
+				const limiter = new RedisRateLimiter(redis);
+				const id = 'replay-' + config.name;
+				const key = 'ratelimit:' + id + ':' + config.name;
+				const now = Math.floor(Date.now() / 1000);
+				const times =
+					config.windowSeconds === 86400
+						? grabs.seconds.slice(0, 250)
+						: Array.from({ length: 15 }, (_, i) => i);
+				const start = now - times[times.length - 1] - 5;
+				await redis.zadd(key, ...times.flatMap((time, i) => [start + time, String(i)]));
+				const { checkRateLimitFor } =
+					await vi.importActual<typeof import('./withRateLimit')>('./withRateLimit');
+				const check = vi
+					.spyOn(HybridRateLimiter.prototype, 'check')
+					.mockImplementation(limiter.check.bind(limiter));
+				const peek = vi
+					.spyOn(HybridRateLimiter.prototype, 'peek')
+					.mockImplementation(limiter.peek.bind(limiter));
+				try {
+					for (let i = 250; i < grabs.seconds.length; i++) {
+						const res = createMockResponse();
+						expect(await checkRateLimitFor(id, config, res)).toBe(false);
+						expect(await redis.zcard(key)).toBe(config.rateLimit);
+						expect(Number(res._getHeaders()['X-RateLimit-Reset'])).toBe(
+							(start + config.windowSeconds) * 1000
+						);
+						expect(Number(res._getHeaders()['Retry-After'])).toBeLessThan(
+							config.windowSeconds
+						);
+					}
+					expect(await redis.zcard(key)).toBe(config.rateLimit);
+					await redis.zrem(key, '0');
+					expect((await limiter.check(id, config)).success).toBe(true);
+				} finally {
+					check.mockRestore();
+					peek.mockRestore();
+					await redis.del(key);
+				}
+			}
+		);
 
 		it('should handle concurrent requests correctly', async () => {
 			const limiter = new RedisRateLimiter(redis);

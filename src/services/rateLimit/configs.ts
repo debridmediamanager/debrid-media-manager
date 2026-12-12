@@ -178,8 +178,14 @@ export const RATE_LIMIT_CONFIGS = {
 	// Note what these do NOT bound: a per-key budget times 466 keys is not an
 	// aggregate. If the fleet total keeps doubling weekly, the metered upstream
 	// needs a real fleet-wide counter, not a bigger per-key one.
-	newznabGrab: { name: 'newznabGrab', rateLimit: 15, windowSeconds: 60 },
-	newznabGrabDay: { name: 'newznabGrabDay', rateLimit: 250, windowSeconds: 86400 },
+	// A refused retry must not keep an exhausted window full indefinitely.
+	newznabGrab: { name: 'newznabGrab', rateLimit: 15, windowSeconds: 60, countRefused: false },
+	newznabGrabDay: {
+		name: 'newznabGrabDay',
+		rateLimit: 250,
+		windowSeconds: 86400,
+		countRefused: false,
+	},
 	// The /newznab page's grab counter: one read per page load, so this only
 	// stops a script polling it. Its own bucket so it never eats into the
 	// sponsor-status refresh the same page may fire.

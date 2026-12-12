@@ -71,7 +71,13 @@ async function applyRateLimit(
 	const limiter = getRateLimiter();
 	const now = Date.now();
 
-	const { success, remaining, reset, limit } = await limiter.check(identifier, config);
+	const { success, remaining, reset: windowEnd, limit } = await limiter.check(identifier, config);
+	// A rejected retry that took no slot can retry when a previous request
+	// expires. Redis check() otherwise reports a full window from now.
+	const reset =
+		!success && config.countRefused === false
+			? ((await limiter.peek(identifier, config)).freesAt ?? windowEnd)
+			: windowEnd;
 
 	// Add rate limit headers
 	res.setHeader('X-RateLimit-Limit', String(limit));
@@ -79,7 +85,7 @@ async function applyRateLimit(
 	res.setHeader('X-RateLimit-Reset', String(reset));
 
 	if (!success) {
-		res.setHeader('Retry-After', String(Math.ceil((reset - now) / 1000)));
+		res.setHeader('Retry-After', String(Math.max(1, Math.ceil((reset - now) / 1000))));
 		return false;
 	}
 
