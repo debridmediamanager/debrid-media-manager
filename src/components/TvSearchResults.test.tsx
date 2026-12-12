@@ -2,7 +2,7 @@ import type { SearchResult } from '@/services/mediasearch';
 import layout from '@/test/fixtures/search-card-layout.json';
 import myLoveEunDong from '@/test/fixtures/torbox/my-love-eun-dong-checkcached.json';
 import { OUTER_LIMITS, outerLimitsVideos } from '@/test/utils/internetArchiveFixtures';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -97,7 +97,7 @@ describe('TvSearchResults', () => {
 	});
 
 	// Names, displayed sizes, video counts and RD states from the two reported screenshots.
-	it('keeps cache evidence outside the action labels and the secondary tools together', () => {
+	it('keeps provider actions and tools together in the compact release card', () => {
 		const rows = layout.season;
 		renderTv({
 			filteredResults: rows.map((row) => ({
@@ -109,25 +109,21 @@ describe('TvSearchResults', () => {
 			requestContent: vi.fn(),
 		});
 		for (const row of rows) {
-			const card = screen.getByRole('heading', { name: row.title }).closest('article')!;
+			const heading = screen.getByRole('heading', { name: row.title });
+			const card = heading.closest('.result-grid > div')!;
+			expect(card).toBeTruthy();
 			const rd = card.querySelector('[data-action-group="rd"]')!;
 			const add = rd.querySelector('button')!;
 			const evidence = row.rdAvailable ? 'Reported cached' : 'Cache unknown';
 			expect(add).not.toHaveTextContent(evidence);
 			expect(add).toHaveAccessibleDescription(new RegExp(evidence));
-			expect(rd).toHaveTextContent(/may fetch/i);
-			expect(card.querySelector('footer')).toHaveTextContent('Copy');
-			const more = card.querySelector('button[aria-expanded]')!;
-			expect(more).toHaveAttribute('aria-expanded', 'false');
-
-			const panel = card.querySelector('[hidden]')!;
-			expect(panel).not.toBeVisible();
-			fireEvent.click(more);
-			expect(more).toHaveAttribute('aria-expanded', 'true');
+			expect(add.title).toMatch(/may fetch/i);
+			expect(rd).not.toHaveClass('w-full');
+			expect(card.querySelector('[aria-expanded]')).toBeNull();
+			expect(card).toHaveTextContent('Copy');
 			if (!row.rdAvailable) {
-				expect(panel).toBeVisible();
-				expect(panel).toHaveTextContent(/temporary add/i);
-				expect(panel).toHaveTextContent('Request');
+				expect(rd).toHaveTextContent('Check RD');
+				expect(card).toHaveTextContent('Request');
 			}
 		}
 	});
@@ -312,7 +308,6 @@ describe('TvSearchResults', () => {
 			hashAndProgress: { 'rd:tv-hash': 50 },
 		});
 
-		await userEvent.click(screen.getByRole('button', { name: 'More' }));
 		await userEvent.click(
 			screen.getByRole('button', { name: /Check RD.*Temporary add · may fetch/i })
 		);
@@ -500,7 +495,6 @@ describe('TvSearchResults', () => {
 				filteredResults: [{ ...baseTvResult, rdAvailable: false, pmAvailable: false }],
 			});
 
-			fireEvent.click(screen.getByRole('button', { name: 'More' }));
 			expect(screen.queryByRole('button', { name: /Check PM/i })).toBeNull();
 			expect(screen.getByRole('button', { name: /Check RD/i })).toBeTruthy();
 		});
@@ -606,7 +600,6 @@ describe('TvSearchResults', () => {
 				filteredResults: [{ ...baseTvResult, rdAvailable: false, ocAvailable: false }],
 			});
 
-			fireEvent.click(screen.getByRole('button', { name: 'More' }));
 			expect(screen.queryByRole('button', { name: /Check OC/i })).toBeNull();
 			expect(screen.getByRole('button', { name: /Check RD/i })).toBeTruthy();
 		});

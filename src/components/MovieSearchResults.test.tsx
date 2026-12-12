@@ -1,7 +1,7 @@
 import type { SearchResult } from '@/services/mediasearch';
 import layout from '@/test/fixtures/search-card-layout.json';
 import { TorBoxNotCachedError } from '@/utils/torboxCache';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -92,8 +92,9 @@ describe('MovieSearchResults', () => {
 	});
 
 	// Names, displayed sizes, video counts and RD states from the two reported screenshots.
-	it('keeps cache evidence outside the action labels and the secondary tools together', () => {
-		const rows = [layout.movie];
+	it('keeps provider actions and tools together in the compact release card', () => {
+		// Four connected providers and release names from the December 12 layout report.
+		const rows = [...layout.multiProvider, layout.movie];
 		renderComponent({
 			filteredResults: rows.map((row) => ({
 				...baseResult,
@@ -101,28 +102,32 @@ describe('MovieSearchResults', () => {
 				fileSize: row.sizeGB * 1024,
 				hash: row.title,
 			})),
+			movieMaxSize: '0',
+			adKey: 'ad',
+			torboxKey: 'tb',
+			premiumizeKey: 'pm',
 			requestContent: vi.fn(),
 		});
 		for (const row of rows) {
-			const card = screen.getByRole('heading', { name: row.title }).closest('article')!;
+			const heading = screen.getByRole('heading', { name: row.title });
+			const card = heading.closest('.result-grid > div')!;
+			expect(card).toBeTruthy();
 			const rd = card.querySelector('[data-action-group="rd"]')!;
 			const add = rd.querySelector('button')!;
 			const evidence = row.rdAvailable ? 'Reported cached' : 'Cache unknown';
 			expect(add).not.toHaveTextContent(evidence);
 			expect(add).toHaveAccessibleDescription(new RegExp(evidence));
-			expect(rd).toHaveTextContent(/may fetch/i);
-			expect(card.querySelector('footer')).toHaveTextContent('Copy');
-			const more = card.querySelector('button[aria-expanded]')!;
-			expect(more).toHaveAttribute('aria-expanded', 'false');
-
-			const panel = card.querySelector('[hidden]')!;
-			expect(panel).not.toBeVisible();
-			fireEvent.click(more);
-			expect(more).toHaveAttribute('aria-expanded', 'true');
+			expect(add.title).toMatch(/may fetch/i);
+			expect(rd).not.toHaveClass('w-full');
+			expect(card.querySelectorAll('[data-action-group]')).toHaveLength(4);
+			expect(card.querySelector('[data-action-group="pm"]')).toHaveTextContent(
+				/^DL with PM$/
+			);
+			expect(card.querySelector('[aria-expanded]')).toBeNull();
+			expect(card).toHaveTextContent('Copy');
 			if (!row.rdAvailable) {
-				expect(panel).toBeVisible();
-				expect(panel).toHaveTextContent(/temporary add/i);
-				expect(panel).toHaveTextContent('Request');
+				expect(rd).toHaveTextContent('Check RD');
+				expect(card).toHaveTextContent('Request');
 			}
 		}
 	});
@@ -162,7 +167,6 @@ describe('MovieSearchResults', () => {
 		await userEvent.click(screen.getByRole('button', { name: /RD \(75%\)/i }));
 		await waitFor(() => expect(props.deleteRd).toHaveBeenCalledWith('hash2'));
 
-		await userEvent.click(screen.getByRole('button', { name: 'More' }));
 		await userEvent.click(screen.getByRole('button', { name: /Check RD/i }));
 		await waitFor(() => expect(props.checkServiceAvailability).toHaveBeenCalled());
 	});
@@ -508,7 +512,6 @@ describe('MovieSearchResults', () => {
 				filteredResults: [{ ...baseResult, rdAvailable: false, pmAvailable: false }],
 			});
 
-			fireEvent.click(screen.getByRole('button', { name: 'More' }));
 			expect(screen.queryByRole('button', { name: /Check PM/i })).toBeNull();
 			expect(screen.getByRole('button', { name: /Check RD/i })).toBeTruthy();
 		});
@@ -569,7 +572,6 @@ describe('MovieSearchResults', () => {
 				filteredResults: [{ ...baseResult, rdAvailable: false, ocAvailable: false }],
 			});
 
-			fireEvent.click(screen.getByRole('button', { name: 'More' }));
 			expect(screen.queryByRole('button', { name: /Check OC/i })).toBeNull();
 			expect(screen.getByRole('button', { name: /Check RD/i })).toBeTruthy();
 		});

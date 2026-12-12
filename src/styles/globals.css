@@ -141,7 +141,13 @@
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
 }
 
-/* Opening More should not stretch the controls on neighboring cards. */
-.result-grid:has(footer > button[aria-expanded='true']) {
-	align-items: start;
+.result-grid .haptic-sm {
+	min-height: 1.5rem;
+	max-width: 100%;
+}
+
+@media (pointer: coarse) {
+	.result-grid .haptic-sm {
+		min-height: 2rem;
+	}
 }
