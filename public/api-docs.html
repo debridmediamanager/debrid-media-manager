@@ -34,7 +34,7 @@
 				// the card's grid column grew to the code's width, sliding copy buttons off a phone
 				customCss: `
 					.scalar-card-content { grid-template-columns: minmax(0, 1fr); }
-					@media (max-width: 639px) {
+					@media (width < 1024px) {
 						.endpoints .endpoint-path { white-space: normal; overflow-wrap: anywhere; }
 						/* Select Auth Type and the code sample client picker */
 						.scalar-button.h-fit.w-full, .client-libraries__select {

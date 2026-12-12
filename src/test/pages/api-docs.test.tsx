@@ -142,6 +142,8 @@ describe('/api-docs page', () => {
 		expect(html).toContain('min-height: 36px');
 	});
 	it('sizes auth badges, code language controls and status tabs for touch', () => {
+		// Chrome reported 639.33 CSS pixels at the nominal 639px breakpoint.
+		expect(html).toContain('@media (width < 1024px)');
 		expect(html).toContain('.security-requirement-badge');
 		expect(html).toContain('.scalar-button.h-full.w-fit');
 		expect(html).toContain('.tab-list button.tab');
