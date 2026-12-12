@@ -171,6 +171,11 @@ function SetupGuide({
 						</div>
 					))}
 				</div>
+				<p className="mt-3 text-sm text-gray-300">
+					Sonarr rejects multi-season packs for automatic downloads. Choose a single
+					season instead, or grab the full pack in DMM or Prowlarr and import the
+					downloaded episodes manually in Sonarr.
+				</p>
 				<p className="mt-3 text-xs text-gray-400">
 					A title nobody has looked up yet is scraped while your search waits, so an empty
 					first answer is worth repeating once before blaming the indexer.

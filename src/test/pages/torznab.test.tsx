@@ -54,6 +54,18 @@ beforeEach(() => {
 	});
 });
 
+it.each([
+	['a visitor', asVisitor],
+	['a linked sponsor', asLinkedSponsor],
+] as const)('explains multi-season packs alongside TV search for %s', (_user, setup) => {
+	setup();
+	render(<TorznabSetupPage />);
+	const guidance = screen.getByText(/Sonarr rejects multi-season packs for automatic downloads/);
+	expect(guidance).toHaveTextContent(/single season/i);
+	expect(guidance).toHaveTextContent(/DMM or Prowlarr/);
+	expect(guidance).toHaveTextContent(/import/i);
+});
+
 describe('Torznab setup page, for a sponsor', () => {
 	// The URL has to follow the instance the page is served from, or a
 	// self-hosted DMM is handed the public host and every search leaves the box.
