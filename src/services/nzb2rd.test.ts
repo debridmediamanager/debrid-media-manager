@@ -2,6 +2,8 @@ import { getStoredNzb } from '@/services/newznab/store';
 import althubMovie from '@/test/fixtures/newznab-fresh/althub-movie-2026-10-31.json';
 import drunkenslugMovie from '@/test/fixtures/newznab-fresh/drunkenslug-movie-2026-10-31.json';
 import nzbgeekMovie from '@/test/fixtures/newznab/nzbgeek-movie-2026-11-01.json';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	buildPackQueries,
@@ -1023,6 +1025,42 @@ describe('fetchNzbFrom', () => {
 		url: 'https://althub.test/api',
 		apiKey: 'althub-key',
 	};
+
+	const animeTosho = {
+		prefix: 'tosho',
+		name: 'AnimeTosho',
+		url: 'https://feed.animetosho.net/api/newznab',
+		apiKey: '',
+	};
+
+	it('grabs the NZB advertised by an AnimeTosho movie result without using t=get', async () => {
+		// First item, trimmed from the 2026-12-12 IMDb 0245429 response.
+		const rss = readFileSync(
+			join(__dirname, '../test/fixtures/newznab/animetosho-movie-2026-12-12.xml'),
+			'utf8'
+		);
+		const enclosure = rss.match(/<enclosure url="([^"]+)"/)?.[1];
+		const request = vi
+			.fn()
+			.mockResolvedValueOnce(
+				new Response(rss, { headers: { 'Content-Type': 'application/rss+xml' } })
+			)
+			.mockResolvedValueOnce(new Response('<nzb/>'));
+		vi.stubGlobal('fetch', request);
+		const { lists } = await fanOut((i) => i.url + '?t=movie&imdbid=0245429', 'movie', [
+			animeTosho,
+		]);
+		expect(lists[0][0]).toMatchObject({ id: 'tosho:446755', size: 2058965655 });
+		await fetchNzbFrom(animeTosho, lists[0][0].id.split(':')[1]);
+		expect(request.mock.calls[1][0]).toBe(enclosure);
+	});
+
+	it('rejects non-numeric AnimeTosho paths before fetching', async () => {
+		const request = vi.fn().mockResolvedValue(new Response('<nzb/>'));
+		vi.stubGlobal('fetch', request);
+		await expect(fetchNzbFrom(animeTosho, '../other')).rejects.toThrow(/invalid/i);
+		expect(request).not.toHaveBeenCalled();
+	});
 
 	it('asks the indexer it was handed, with that indexer key and a native id', async () => {
 		const fetchMock = vi.fn().mockResolvedValue({ ok: true, text: async () => '<nzb/>' });

@@ -184,7 +184,7 @@ function buildUpstreamUrl(
 		extended: '1',
 		limit: String(UPSTREAM_LIMIT),
 	});
-	// A keyless entry (AnimeTosho's .org mirror) has an empty apiKey, and sending
+	// A keyless entry (AnimeTosho) has an empty apiKey, and sending
 	// `apikey=` is not the same as sending nothing on every server.
 	if (!indexer.keyless) search.set('apikey', indexer.apiKey);
 	for (const [name, value] of Object.entries(params)) search.set(name, value);

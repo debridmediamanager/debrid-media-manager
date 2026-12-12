@@ -365,6 +365,10 @@ the `NEWZNAB_INDEXERS` env JSON applies, so the first row saved replaces that wh
   origin needs the key typed again (a keyless indexer drops its stored key instead), and
   URLs must be `https`, since the key rides in every request's query string.
 
+For AnimeTosho, use `https://feed.animetosho.net/api/newznab` with `keyless` enabled.
+Its generic `/api` feed also lists torrent-only entries. The dedicated endpoint lists
+NZBs and serves them at `/nzb/<numeric id>`. The usual `t=get` returns error 203.
+
 ## Environment
 
 `ADMIN_TOKEN` (every admin page's bearer token; unset ⇒ the admin APIs answer 401),

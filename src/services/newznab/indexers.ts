@@ -30,7 +30,7 @@ import {
  */
 export interface UpstreamIndexer extends Indexer {
 	/**
-	 * Set when the server searches without a key (AnimeTosho's `.org` mirror).
+	 * Set when the server searches without a key (AnimeTosho).
 	 * Without it an entry with an empty `apiKey` is dropped, which is what keeps
 	 * a half-filled config from silently querying a server as an anonymous user.
 	 */

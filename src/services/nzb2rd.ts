@@ -649,6 +649,21 @@ export function newznabError(body: string): string | null {
 
 export class MissingNzbError extends Error {}
 
+function nzbDownloadUrl(indexer: Indexer, nativeId: string): string {
+	// AnimeTosho's Newznab endpoint returns error 203 for t=get. Rebuild the
+	// advertised NZB path from the numeric GUID, never follow an arbitrary feed URL.
+	if (indexer.url === 'https://feed.animetosho.net/api/newznab') {
+		if (!/^\d+$/.test(nativeId)) throw new Error('Invalid AnimeTosho release id');
+		return `https://feed.animetosho.net/nzb/${nativeId}`;
+	}
+	const params = new URLSearchParams({
+		t: 'get',
+		id: nativeId,
+		apikey: indexer.apiKey,
+	});
+	return `${indexer.url}?${params}`;
+}
+
 /**
  * Download one NZB from a named indexer, by that indexer's own release id.
  * Returns the raw XML.
@@ -662,12 +677,7 @@ export class MissingNzbError extends Error {}
  * refuse ids for indexers `getIndexers()` does not list.
  */
 export async function fetchNzbFrom(indexer: Indexer, nativeId: string): Promise<string> {
-	const params = new URLSearchParams({
-		t: 'get',
-		id: nativeId,
-		apikey: indexer.apiKey,
-	});
-	const response = await fetch(`${indexer.url}?${params}`, {
+	const response = await fetch(nzbDownloadUrl(indexer, nativeId), {
 		signal: AbortSignal.timeout(30000),
 	});
 	if (!response.ok) throw new Error(`${indexer.name} NZB download returned ${response.status}`);
