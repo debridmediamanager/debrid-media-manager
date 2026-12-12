@@ -862,18 +862,41 @@ export const handleRestartTbTorrent = async (tbKey: string, id: string) => {
 	}
 };
 
+/**
+ * TorBox refused a cache-only add because it does not hold the release. It
+ * created nothing: no torrent, no download, no slot. Measured 2026-09-18
+ * (docs/providers/torbox.md): `400 DOWNLOAD_NOT_CACHED`, which still spends one
+ * of the account's 60 uncached adds an hour, so it is never retried.
+ */
+export class TorBoxNotCachedError extends Error {
+	constructor() {
+		super('TorBox does not have this release cached');
+		this.name = 'TorBoxNotCachedError';
+	}
+}
+
+const isTbNotCached = (error: unknown) =>
+	error instanceof AxiosError && error.response?.data?.error === 'DOWNLOAD_NOT_CACHED';
+
 export const handleAddAsMagnetInTb = async (
 	tbKey: string,
 	hash: string,
 	callback?: (torrent: UserTorrent) => Promise<void>,
 	/** Suppress the per-add toasts; a bulk caller reports its own progress. */
-	silent: boolean = false
+	silent: boolean = false,
+	/**
+	 * `cacheOnly` asks TorBox to add the release only if it already holds it, so
+	 * an uncached one starts no download on the account. A miss throws
+	 * TorBoxNotCachedError and is never retried without the flag.
+	 */
+	options: { cacheOnly?: boolean } = {}
 ) => {
 	try {
 		// TorBox requires a full magnet URI, not a bare info hash
 		const magnet = /^magnet:/i.test(hash) ? hash : `magnet:?xt=urn:btih:${hash}`;
 		const response = await createTorrent(tbKey, {
 			magnet,
+			...(options.cacheOnly ? { add_only_if_cached: true } : {}),
 		});
 		if (response.data?.torrent_id) {
 			const torrentInfo = await getTorrentList(tbKey, { id: response.data.torrent_id });
@@ -890,6 +913,16 @@ export const handleAddAsMagnetInTb = async (
 			toast.error('Torrent added without an ID.', magnetToastOptions);
 		}
 	} catch (error: any) {
+		if (isTbNotCached(error)) {
+			// TorBox's own detail tells the user to turn the flag off, which is
+			// the one thing this add must not do on its own.
+			if (!silent)
+				toast.error(
+					'TorBox does not have this cached, so nothing was added.',
+					magnetToastOptions
+				);
+			throw new TorBoxNotCachedError();
+		}
 		console.error(
 			'Error adding torrent:',
 			error instanceof Error ? error.message : 'Unknown error'

@@ -1,0 +1,13 @@
+{
+	"body": {
+		"success": false,
+		"error": "DOWNLOAD_NOT_CACHED",
+		"detail": "Torrent not found in cache. Disable the add only if cached parameter to add the download."
+	},
+	"headers": {
+		"x-ratelimit-limit": "60",
+		"x-ratelimit-remaining": "59",
+		"retry-after": "3600"
+	},
+	"status": 400
+}

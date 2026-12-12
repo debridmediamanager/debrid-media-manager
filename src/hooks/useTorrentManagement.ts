@@ -15,6 +15,7 @@ import {
 	handleAddAsMagnetInRd,
 	handleAddAsMagnetInTb,
 	handleAddCachedInDl,
+	TorBoxNotCachedError,
 } from '@/utils/addMagnet';
 import {
 	removeAvailability,
@@ -1025,10 +1026,18 @@ export function useTorrentManagement(
 			// before the verdict below, and then the add may be removed again.
 			// Their failure toasts are lost with it, so this says it instead.
 			try {
-				if (service === 'tb') await handleAddAsMagnetInTb(key, hash, capture, true);
+				// TorBox refuses an uncached add outright when asked, so a miss never
+				// becomes a download on the account (the first fetch TorBox's notice
+				// process counts) that this then has to remove.
+				if (service === 'tb')
+					await handleAddAsMagnetInTb(key, hash, capture, true, { cacheOnly: true });
 				else if (service === 'pm') await handleAddAsMagnetInPm(key, hash, capture, true);
 				else await handleAddAsMagnetInOc(key, hash, capture, true);
 			} catch (error) {
+				if (error instanceof TorBoxNotCachedError) {
+					if (!opts?.silent) toast.error(`Not cached on ${label}; nothing was added.`);
+					return false;
+				}
 				if (!opts?.silent) toast.error(`${label} refused the add.`);
 				throw error;
 			}

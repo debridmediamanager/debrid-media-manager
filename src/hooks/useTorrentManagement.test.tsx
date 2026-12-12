@@ -1,6 +1,7 @@
 import { recordRdAddPause, resetRdThrottleTracking } from '@/services/realDebrid';
 import adRegression from '@/test/fixtures/allDebridAvailable/regressed-magnet-2026-11-05.json';
 import { UserTorrentStatus } from '@/torrent/userTorrent';
+import { TorBoxNotCachedError } from '@/utils/addMagnet';
 import { findJoinableTransfer, followTransferToRd } from '@/utils/debridUploader';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import toast from 'react-hot-toast';
@@ -82,6 +83,7 @@ vi.mock('@/torrent/db', () => ({
 }));
 
 vi.mock('@/utils/addMagnet', () => ({
+	TorBoxNotCachedError: class TorBoxNotCachedError extends Error {},
 	handleAddAsMagnetInRd: mockHandleAddAsMagnetInRd,
 	handleAddAsMagnetInAd: mockHandleAddAsMagnetInAd,
 	handleAddAsMagnetInTb: mockHandleAddAsMagnetInTb,
@@ -1155,7 +1157,9 @@ describe('useTorrentManagement', () => {
 				`${service}-key`,
 				'hash-9',
 				expect.any(Function),
-				true
+				true,
+				// TorBox can refuse an uncached add outright; the others cannot.
+				...(service === 'tb' ? [{ cacheOnly: true }] : [])
 			);
 			expect(mockDb.add).toHaveBeenCalledWith(
 				expect.objectContaining({ id: `${service}:42` })
@@ -1186,6 +1190,31 @@ describe('useTorrentManagement', () => {
 				expect(mockDb.add).not.toHaveBeenCalled();
 			}
 		);
+
+		// An uncached TorBox add is a real download on the user's account, the
+		// first fetch TorBox's notice process counts, even when it is removed a
+		// moment later. add_only_if_cached makes TorBox refuse it instead.
+		it('asks TorBox to add only what it has cached, and removes nothing on a miss', async () => {
+			mockHandleAddAsMagnetInTb.mockRejectedValue(new TorBoxNotCachedError());
+			const { result } = renderManagementHook();
+
+			let added: boolean | undefined;
+			await act(async () => {
+				added = await result.current.addCached('tb', 'hash-9', { silent: true });
+			});
+
+			expect(added).toBe(false);
+			expect(mockHandleAddAsMagnetInTb).toHaveBeenCalledTimes(1);
+			expect(mockHandleAddAsMagnetInTb).toHaveBeenCalledWith(
+				'tb-key',
+				'hash-9',
+				expect.any(Function),
+				true,
+				{ cacheOnly: true }
+			);
+			expect(mockHandleDeleteTbTorrent).not.toHaveBeenCalled();
+			expect(mockDb.add).not.toHaveBeenCalled();
+		});
 
 		it('answers false rather than throwing when the add is refused', async () => {
 			mockHandleAddAsMagnetInPm.mockRejectedValue(new Error('refused'));
