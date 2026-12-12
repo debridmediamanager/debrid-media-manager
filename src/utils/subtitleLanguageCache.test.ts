@@ -171,3 +171,25 @@ it('keeps recent lookups within the storage budget even for large packs', () => 
 	expect(storage.data.get(STORAGE_KEY)!.length).toBeLessThanOrEqual(1_000_000);
 	expect(cachedSubtitleLanguages([hash(29)], { storage }).known.get(hash(29))).toEqual(pack);
 });
+
+it('round trips regional evidence and discards malformed cached variants', () => {
+	const storage = memoryStorage();
+	const file = {
+		name: 'movie.mkv',
+		bytes: 5,
+		seconds: 10,
+		languages: ['spa'],
+		untagged: false,
+		variants: { spa: ['es-ES', null] },
+	};
+	cacheSubtitleLanguages(
+		new Map([
+			[hash(1), [file]],
+			[hash(2), [{ ...file, variants: { spa: ['pt-BR'] } }]],
+		]),
+		{ storage }
+	);
+	const cached = cachedSubtitleLanguages([hash(1), hash(2)], { storage });
+	expect(cached.known.get(hash(1))).toEqual([file]);
+	expect(cached.missing).toEqual([hash(2)]);
+});

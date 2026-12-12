@@ -83,7 +83,15 @@ describe('/api/library/mediainfo from the DMM Mobile app', () => {
 			'name',
 			'seconds',
 			'untagged',
+			'variants',
 		]);
+		expect(videos[0]).toMatchObject({
+			variants: {
+				chi: ['zh-Hans', 'zh-Hant'],
+				spa: ['es-ES', 'es-419'],
+				por: [null, 'pt-BR'],
+			},
+		});
 		expect(JSON.stringify(videos).length).toBeLessThan(
 			JSON.stringify(stored.SelectedFiles).length / 5
 		);

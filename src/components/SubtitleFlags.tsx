@@ -72,7 +72,11 @@ export function SubtitleFilterSummary({
 				<p className="mt-1 max-w-prose">
 					Partial matches have the language on some videos. Missing scans and untagged
 					tracks can leave a language unknown. External files, commentary and signs-only
-					tracks do not count.
+					tracks do not count. Use a language such as <code>subs:es</code> for any region.
+					For a specific region or script, use <code>es-419</code>, <code>es-ES</code>,{' '}
+					<code>pt-BR</code>, <code>pt-PT</code>, <code>fr-CA</code>, <code>fr-FR</code>,{' '}
+					<code>zh-Hans</code> or <code>zh-Hant</code> after <code>subs:</code>.
+					Unspecified variants stay unknown.
 				</p>
 			</details>
 		</div>

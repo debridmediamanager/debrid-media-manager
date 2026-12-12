@@ -767,9 +767,10 @@ export const SettingsSection = () => {
 								</div>
 								<p className="mt-1 text-xs text-gray-400">
 									Uses videos analyzed by zurg or contributing apps. Filter with{' '}
-									<code>subs:el</code> for Greek or another language code. Packs
-									must match every episode in the selected season unless you
-									include partial matches.
+									<code>subs:el</code> for Greek, <code>subs:es-419</code> for
+									Latin American Spanish or <code>subs:zh-Hant</code> for
+									Traditional Chinese. Packs must match every episode in the
+									selected season unless you include partial matches.
 								</p>
 							</div>
 

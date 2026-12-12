@@ -1,0 +1,253 @@
+{
+	"chi Chinese (Mandarin Traditional)": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "chi",
+			"title": "Chinese (Mandarin Traditional)"
+		}
+	},
+	"chi Chinese (Traditional) (Commentary)": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 1,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "chi",
+			"title": "Chinese (Traditional) (Commentary)"
+		}
+	},
+	"dut Spanish (Castilian)": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "dut",
+			"title": "Spanish (Castilian)"
+		}
+	},
+	"eng English (Foreign)": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "eng",
+			"title": "English (Foreign)"
+		}
+	},
+	"eng English SDH": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "eng",
+			"title": "English SDH"
+		}
+	},
+	"fre French (Canadian)": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "fre",
+			"title": "French (Canadian)"
+		}
+	},
+	"fre French (Parisian)": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "fre",
+			"title": "French (Parisian)"
+		}
+	},
+	"ita Cartelli": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 1,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "ita",
+			"title": "Cartelli"
+		}
+	},
+	"ita Forzati": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 1,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "ita",
+			"title": "Forzati"
+		}
+	},
+	"por FORÇADA PT-BR": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 1,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "por",
+			"title": "FORÇADA PT-BR"
+		}
+	},
+	"por Portuguese (Brazilian)": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "por",
+			"title": "Portuguese (Brazilian)"
+		}
+	},
+	"por Portuguese (Iberian)": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "por",
+			"title": "Portuguese (Iberian)"
+		}
+	},
+	"rus Форсированные": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "rus",
+			"title": "Форсированные"
+		}
+	},
+	"spa Spanish": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "spa",
+			"title": "Spanish"
+		}
+	},
+	"spa Spanish (Castilian)": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "spa",
+			"title": "Spanish (Castilian)"
+		}
+	},
+	"spa Spanish (Latin America) [Forced]": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 1,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "spa",
+			"title": "Spanish (Latin America) [Forced]"
+		}
+	},
+	"spa Spanish (Latin American)": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "spa",
+			"title": "Spanish (Latin American)"
+		}
+	},
+	"ukr Форсированные": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "ukr",
+			"title": "Форсированные"
+		}
+	},
+	"ukr форсовані *.srt": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "ukr",
+			"title": "форсовані *.srt"
+		}
+	},
+	"und English SDH": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"title": "English SDH"
+		}
+	},
+	"zho 中文（简体）": {
+		"codec_type": "subtitle",
+		"disposition": {
+			"comment": 0,
+			"forced": 0,
+			"hearing_impaired": 0
+		},
+		"tags": {
+			"language": "zho",
+			"title": "中文（简体）"
+		}
+	}
+}

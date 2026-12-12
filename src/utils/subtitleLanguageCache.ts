@@ -1,4 +1,9 @@
-import { subtitleFilesOfRelease, type SubtitleFile } from '@/utils/subtitleLanguages';
+import {
+	normalizeLanguage,
+	subtitleFilesOfRelease,
+	subtitleQueryCode,
+	type SubtitleFile,
+} from '@/utils/subtitleLanguages';
 
 // The subtitle languages of search results, asked of /api/library/mediainfo (the
 // stored probes a DMM page may read without a provider login) for the hashes on
@@ -18,7 +23,7 @@ export const MISS_TTL_MS = 12 * 60 * 60 * 1000;
 export const MAX_ENTRIES = 5000;
 // A few large series can fill localStorage long before the hash limit.
 const MAX_CACHE_CHARS = 1_000_000;
-export const STORAGE_KEY = 'dmm:subtitleFiles:v2';
+export const STORAGE_KEY = 'dmm:subtitleFiles:v3';
 
 /** languages (null when the hash has no stored probe) and when the entry expires. */
 type Entry = [SubtitleFile[] | null, number];
@@ -38,6 +43,28 @@ function storageOf(deps: CacheDeps) {
 	}
 }
 
+function validVariants(value: unknown) {
+	if (value === undefined) return true;
+	return (
+		!!value &&
+		typeof value === 'object' &&
+		!Array.isArray(value) &&
+		Object.entries(value).every(
+			([language, codes]) =>
+				Array.isArray(codes) &&
+				new Set(codes).size === codes.length &&
+				codes.every(
+					(code: unknown) =>
+						code === null ||
+						(typeof code === 'string' &&
+							code !== language &&
+							normalizeLanguage(code) === language &&
+							subtitleQueryCode(language, code) === code)
+				)
+		)
+	);
+}
+
 function validFiles(value: unknown): value is SubtitleFile[] {
 	return (
 		Array.isArray(value) &&
@@ -49,6 +76,7 @@ function validFiles(value: unknown): value is SubtitleFile[] {
 				Number.isFinite(f.bytes) &&
 				Number.isFinite(f.seconds) &&
 				typeof f.untagged === 'boolean' &&
+				validVariants(f.variants) &&
 				Array.isArray(f.languages) &&
 				f.languages.every(
 					(code: unknown) => typeof code === 'string' && /^[a-z]{3}$/.test(code)

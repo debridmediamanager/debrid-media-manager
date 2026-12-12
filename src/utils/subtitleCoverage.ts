@@ -1,6 +1,6 @@
 import type { SearchResult } from '@/services/mediasearch';
 import { isVideo } from './selectable';
-import { normalizeLanguage, type SubtitleFile } from './subtitleLanguages';
+import { normalizeLanguage, subtitleQueryCode, type SubtitleFile } from './subtitleLanguages';
 import type { TvEpisodeFilter, TvEpisodeMatch } from './tvEpisodes';
 
 export interface SubtitleScope {
@@ -14,6 +14,7 @@ export interface SubtitleCoverage {
 	total: number;
 	unknown: number;
 	counts: Record<string, number>;
+	unspecified?: Set<string>;
 }
 
 export type SubtitleLanguageMap = ReadonlyMap<string, SubtitleCoverage>;
@@ -24,12 +25,20 @@ function countTracks(
 	unit: SubtitleCoverage['unit']
 ): SubtitleCoverage {
 	const counts: Record<string, number> = {};
+	const unspecified = new Set<string>();
 	let unknown = total - files.length;
 	for (const file of files) {
 		if (file.untagged) unknown++;
-		for (const code of file.languages) counts[code] = (counts[code] ?? 0) + 1;
+		for (const code of file.languages) {
+			counts[code] = (counts[code] ?? 0) + 1;
+			const variants = file.variants?.[code];
+			if (!variants?.length || variants.includes(null)) unspecified.add(code);
+			for (const variant of variants ?? []) {
+				if (variant) counts[variant] = (counts[variant] ?? 0) + 1;
+			}
+		}
 	}
-	return { unit, total, unknown, counts };
+	return { unit, total, unknown, counts, unspecified };
 }
 
 function movieCoverage(result: SearchResult, files: SubtitleFile[]) {
@@ -120,18 +129,24 @@ export function subtitleVerdict(query: string, coverage?: SubtitleCoverage) {
 		unknown = false;
 	for (const term of query.toLowerCase().split(/\s+/)) {
 		if (!/^-?subs:/.test(term)) continue;
-		const code = normalizeLanguage(term.slice(term.indexOf(':') + 1));
-		if (!code) return 'no';
+		const tag = term.slice(term.indexOf(':') + 1);
+		const language = normalizeLanguage(tag);
+		if (!language) return 'no';
 		if (!coverage) {
 			unknown = true;
 			continue;
 		}
-		const count = coverage.counts[code] ?? 0;
+		const code = subtitleQueryCode(language, tag);
+		const count = code ? (coverage.counts[code] ?? 0) : 0;
+		const uncertain =
+			coverage.unknown ||
+			(code !== language &&
+				(coverage.unspecified?.has(language) || (!code && coverage.counts[language])));
 		if (term.startsWith('-')) {
 			if (count) return 'no';
-			if (coverage.unknown) unknown = true;
+			if (uncertain) unknown = true;
 		} else if (!count) {
-			if (!coverage.unknown) return 'no';
+			if (!uncertain) return 'no';
 			unknown = true;
 		} else if (count < coverage.total) partial = true;
 	}

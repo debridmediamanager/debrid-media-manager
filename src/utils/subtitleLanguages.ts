@@ -198,6 +198,70 @@ export interface SubtitleFile {
 	seconds: number;
 	languages: string[];
 	untagged: boolean;
+	// A null alongside a known variant means another track is unspecified.
+	variants?: Record<string, (string | null)[]>;
+}
+
+// Track titles from stored probes. Matroska often exposes only the legacy
+// three-letter language to ffprobe. Use the same regional cues as zurg, but
+// never infer a subtitle variant from the release name, audio or disc source.
+const variantCues: Record<string, Record<string, RegExp>> = {
+	spa: {
+		'es-419':
+			/\b(?:lat(?:in[oa]?(?:am[eé]rican?[oa]?)?|am)?|m[eé]xico|es[-_ ]?(?:419|mx|la))\b/i,
+		'es-ES': /\b(?:castilian|castellano|espa[ñn]a|spain|iberian|european|es[-_ ]?es)\b/i,
+	},
+	por: {
+		'pt-BR': /\b(?:bra[sz]il(?:ian|eiro)?|pt[-_ ]?br)\b/i,
+		'pt-PT': /\b(?:portugal|iberian|european|pt[-_ ]?pt)\b/i,
+	},
+	fre: {
+		'fr-CA': /\b(?:canad(?:a|ian|ien)|qu[eé]bec|vfq|fr[-_ ]?ca)\b/i,
+		'fr-FR': /\b(?:france|parisian|european|vff|fr[-_ ]?fr)\b/i,
+	},
+	chi: {
+		'zh-Hans': /\b(?:simplified|chs|zh[-_ ]?hans)\b|[简簡]/i,
+		'zh-Hant': /\b(?:traditional|cht|zh[-_ ]?hant)\b|繁/i,
+	},
+};
+
+// Only read an unambiguous language label, never a partial word or a name
+// buried in credits. SDH is a full caption track.
+const titleLanguages: Record<string, string> = {
+	english: 'eng',
+	spanish: 'spa',
+	portuguese: 'por',
+	french: 'fre',
+	chinese: 'chi',
+	german: 'ger',
+	japanese: 'jpn',
+	italian: 'ita',
+	korean: 'kor',
+	russian: 'rus',
+};
+function languageFromTitle(title: string) {
+	const label =
+		/^([a-z]+)(?:\s+(?:\[?sdh\]?|\((?:sdh|castilian|latin american|brazilian|iberian|canadian|parisian|simplified|traditional)\)))?$/i.exec(
+			title.trim()
+		);
+	const name = label?.[1].toLowerCase();
+	return name && Object.hasOwn(titleLanguages, name) ? titleLanguages[name] : null;
+}
+
+export function subtitleQueryCode(language: string, tag: string) {
+	const parts = tag.toLowerCase().split(/[-_]/);
+	if (parts.length === 1) return language;
+	return Object.keys(variantCues[language] ?? {}).find(
+		(code) => code.split('-')[1].toLowerCase() === parts.slice(1).join('-')
+	);
+}
+
+function trackVariant(language: string, tag: string, title: string) {
+	const cues = variantCues[language];
+	if (!cues) return null;
+	const explicit = subtitleQueryCode(language, tag.split(/[-_]/).slice(0, 2).join('-'));
+	const matches = Object.keys(cues).filter((code) => code === explicit || cues[code].test(title));
+	return matches.length === 1 ? matches[0] : null;
 }
 
 // As in zurg's acquisition rules, the forced flag alone does not mean signs
@@ -206,7 +270,9 @@ function limitedTrack(stream: Record<string, unknown>, tags: Record<string, unkn
 	const disposition = isRecord(stream.disposition) ? stream.disposition : {};
 	return (
 		disposition.comment === 1 ||
-		/commentary|\b(forced|signs|songs|forzad\w*|forcé)/i.test(String(tags.title ?? ''))
+		/commentary|\b(?:forced|signs|songs|forzad\w*|forcé|forzat[ioae]|forçad[oa]s?|cartelli\b)|форс(?:ирован|ован|\.)|\((?:ASS )?Foreign\)/i.test(
+			String(tags.title ?? '')
+		)
 	);
 }
 
@@ -225,21 +291,39 @@ export function subtitleFilesOfRelease(release: unknown): SubtitleFile[] {
 		);
 		if (!video) continue;
 		const languages = new Set<string>();
+		const variants = new Map<string, Set<string | null>>();
 		let untagged = false;
 		for (const stream of streams) {
 			if (!isRecord(stream) || stream.codec_type !== 'subtitle') continue;
 			const tags = isRecord(stream.tags) ? stream.tags : {};
 			if (limitedTrack(stream, tags)) continue;
-			const language =
-				typeof tags.language === 'string' ? normalizeLanguage(tags.language) : null;
-			if (language) languages.add(language);
-			else untagged = true;
+			const tag = typeof tags.language === 'string' ? tags.language.trim() : '';
+			const title = typeof tags.title === 'string' ? tags.title : '';
+			const tagged = normalizeLanguage(tag);
+			const named = languageFromTitle(title);
+			const language = tagged ?? named;
+			if (!language || (tagged && named && tagged !== named)) {
+				untagged = true;
+				continue;
+			}
+			languages.add(language);
+			const variant = trackVariant(language, tag, title);
+			const seen = variants.get(language) ?? new Set<string | null>();
+			seen.add(variant);
+			variants.set(language, seen);
 		}
+		// A language with only unspecified tracks needs no extra wire data.
+		const details = Object.fromEntries(
+			[...variants]
+				.filter(([, seen]) => seen.size > 1 || !seen.has(null))
+				.map(([language, seen]) => [language, [...seen]])
+		);
 		videos.push({
 			name: typeof file.path === 'string' ? (file.path.split(/[\\/]/).pop() ?? '') : '',
 			bytes: typeof file.bytes === 'number' ? file.bytes : 0,
 			seconds: Number(isRecord(format) && format.duration) || Number(video.duration) || 0,
 			languages: [...languages].sort(),
+			...(Object.keys(details).length ? { variants: details } : {}),
 			untagged,
 		});
 	}
