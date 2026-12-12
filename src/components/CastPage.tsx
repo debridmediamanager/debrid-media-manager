@@ -3,7 +3,7 @@ import { AlertTriangle, Cast, ClipboardList, EyeOff, Globe, Wand2 } from 'lucide
 import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ComponentProps, ReactNode, useState } from 'react';
+import { ComponentProps, ReactNode, useEffect, useState } from 'react';
 
 // Tailwind classes stay complete literals in each provider's config so the
 // build can see them.
@@ -25,6 +25,41 @@ export interface CastPageConfig {
 		alertBox: string;
 	};
 	notice?: ReactNode;
+}
+
+function CastLoading({ config }: { config: CastPageConfig }) {
+	const [delayed, setDelayed] = useState(false);
+
+	// Provider hooks can finish without a token after a transient error. A late
+	// token still opens the installer, and only the user can retry enrollment.
+	useEffect(() => {
+		const timer = window.setTimeout(() => setDelayed(true), 8000);
+		return () => window.clearTimeout(timer);
+	}, []);
+
+	return (
+		<div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 p-4 text-center text-white">
+			<h1 role="status" className="text-xl">
+				{delayed
+					? `DMM Cast for ${config.name} isn’t ready yet.`
+					: 'Debrid Media Manager is loading...'}
+			</h1>
+			{delayed && (
+				<div className="mt-4 flex flex-wrap items-center justify-center gap-4">
+					<button
+						type="button"
+						className={`rounded border-2 px-4 py-2 ${config.theme.button} ${config.theme.buttonText}`}
+						onClick={() => window.location.reload()}
+					>
+						Try again
+					</button>
+					<Link href="/" className="underline">
+						Back to dashboard
+					</Link>
+				</div>
+			)}
+		</div>
+	);
 }
 
 export function CastPage({
@@ -63,15 +98,7 @@ export function CastPage({
 		);
 	}
 
-	if (!dmmCastToken) {
-		return (
-			<div className="flex min-h-screen flex-col items-center justify-center bg-gray-900">
-				<h1 className="text-center text-xl text-white">
-					Debrid Media Manager is loading...
-				</h1>
-			</div>
-		);
-	}
+	if (!dmmCastToken) return <CastLoading config={config} />;
 
 	const manifest = `${window.location.origin}/api/${config.apiPrefix}/${dmmCastToken}`;
 	const stremioManifest = manifest.replace(/^https?:\/\//, 'stremio://');
