@@ -136,7 +136,7 @@ export function AdminLayout({
 				) : gated ? (
 					<button
 						onClick={() => setChangingToken(true)}
-						className="self-start text-sm text-cyan-300 underline hover:text-cyan-200"
+						className="min-h-9 self-start text-sm text-cyan-300 underline hover:text-cyan-200"
 					>
 						Change token
 					</button>

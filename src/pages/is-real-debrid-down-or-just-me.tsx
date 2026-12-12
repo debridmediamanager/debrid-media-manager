@@ -257,7 +257,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 							</div>
 							<button
 								onClick={() => loadStats()}
-								className="flex items-center gap-1.5 transition-colors hover:text-slate-300"
+								className="flex min-h-9 items-center gap-1.5 transition-colors hover:text-slate-300"
 								title="Refresh status"
 							>
 								<RefreshCw className="h-3.5 w-3.5" />

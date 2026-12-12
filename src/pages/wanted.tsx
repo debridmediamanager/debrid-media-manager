@@ -401,140 +401,145 @@ export default function WantedPage() {
 							)
 						)}
 
-						<div className="mb-3 rounded border border-gray-700 bg-gray-800/60 p-3 text-xs text-gray-300">
-							<p className="mb-2">
-								Moving from Radarr or Sonarr? Import a backup (System → Backup, or
-								the zip in its <code>Backups</code> folder) and everything it is
-								still searching for is added: its monitored films without a file,
-								and the seasons of its monitored shows with aired episodes missing.
-								A show it monitors new seasons of keeps getting them.
-							</p>
-							<label className="haptic-sm inline-flex cursor-pointer items-center rounded border-2 border-rose-500 bg-rose-900/30 px-2 py-1 text-rose-100 transition-colors hover:bg-rose-800/50">
-								{importing ? (
-									<Loader2 className="mr-1 h-4 w-4 animate-spin" />
-								) : (
-									<Upload className="mr-1 h-4 w-4" />
-								)}
-								Import a Radarr or Sonarr backup
-								<input
-									type="file"
-									accept=".zip,application/zip"
-									className="hidden"
-									disabled={importing}
-									onChange={(e) => {
-										const file = e.target.files?.[0];
-										e.target.value = '';
-										if (file) importBackup(file);
-									}}
-								/>
-							</label>
-							{imported && <p className="mt-2 text-gray-200">{imported}</p>}
-						</div>
-
-						<div className="mb-3 rounded border border-gray-700 bg-gray-800/60 p-3 text-xs text-gray-300">
-							<p className="mb-2">
-								Follow a Trakt, MDBList, TMDB or Simkl list and its titles are
-								wanted, new ones included: the list is read again every six hours. A
-								title you remove here stays removed, and unfollowing keeps what was
-								added. For an IMDb or Letterboxd list, make an MDBList list of it
-								first. A Simkl list needs you{' '}
-								<Link href="/simkl/mylists" className="text-cyan-300 underline">
-									signed in to Simkl
-								</Link>{' '}
-								here, and Simkl shows lists only to PRO and VIP members.
-							</p>
-							<form
-								className="flex flex-wrap gap-2"
-								onSubmit={(e) => {
-									e.preventDefault();
-									if (listUrl.trim()) follow(listUrl.trim());
-								}}
-							>
-								<input
-									type="url"
-									value={listUrl}
-									onChange={(e) => setListUrl(e.target.value)}
-									placeholder="https://trakt.tv/users/<user>/lists/<list>, https://mdblist.com/lists/<user>/<list> or https://www.themoviedb.org/list/<id>"
-									aria-label="List URL"
-									disabled={following !== null}
-									className="min-w-0 flex-1 rounded border border-gray-600 bg-gray-900 px-2 py-1 text-gray-100 placeholder-gray-500"
-								/>
-								<button
-									type="submit"
-									disabled={following !== null || !listUrl.trim()}
-									className="haptic-sm inline-flex items-center rounded border-2 border-rose-500 bg-rose-900/30 px-2 py-1 text-rose-100 transition-colors hover:bg-rose-800/50 disabled:cursor-not-allowed disabled:opacity-50"
-								>
-									{following === 'new' ? (
+						<details className="mb-3 rounded border border-gray-700 bg-gray-800/60">
+							<summary className="cursor-pointer p-3 text-sm font-medium text-gray-100">
+								Import a backup or follow a list
+								{lists.length > 0 && ` (${lists.length} followed)`}
+							</summary>
+							<div className="border-t border-gray-700 p-3 text-xs text-gray-300">
+								<p className="mb-2">
+									Moving from Radarr or Sonarr? Import a backup (System → Backup,
+									or the zip in its <code>Backups</code> folder) and everything it
+									is still searching for is added: its monitored films without a
+									file, and the seasons of its monitored shows with aired episodes
+									missing. A show it monitors new seasons of keeps getting them.
+								</p>
+								<label className="haptic-sm inline-flex cursor-pointer items-center rounded border-2 border-rose-500 bg-rose-900/30 px-2 py-1 text-rose-100 transition-colors hover:bg-rose-800/50">
+									{importing ? (
 										<Loader2 className="mr-1 h-4 w-4 animate-spin" />
 									) : (
-										<ListPlus className="mr-1 h-4 w-4" />
+										<Upload className="mr-1 h-4 w-4" />
 									)}
-									Follow
-								</button>
-							</form>
-							{followed && <p className="mt-2 text-gray-200">{followed}</p>}
-							{lists.length > 0 && (
-								<ul className="mt-3 divide-y divide-gray-700">
-									{lists.map((list) => (
-										<li
-											key={list.id}
-											className="flex flex-wrap items-center gap-2 py-2"
-										>
-											<div className="min-w-0 flex-1">
-												<a
-													href={list.url}
-													target="_blank"
-													rel="noreferrer"
-													className="block truncate font-medium text-gray-100 hover:underline"
-												>
-													{list.name}
-												</a>
-												<span className="text-gray-400">
-													{list.count.toLocaleString()} title
-													{list.count === 1 ? '' : 's'} ·{' '}
-													{list.added.toLocaleString()} added so far ·{' '}
-													{list.error ? (
-														<span className="text-red-300">
-															{list.error}
-														</span>
-													) : list.syncedAt ? (
-														<span title={when(list.syncedAt)}>
-															read {timeAgo(list.syncedAt)}
-														</span>
-													) : (
-														'not read yet'
-													)}
-												</span>
-											</div>
-											<button
-												onClick={() => follow(list.url, list.id)}
-												disabled={following !== null}
-												className="haptic-sm inline-flex items-center rounded border-2 border-indigo-500 bg-indigo-900/30 px-2 py-1 text-indigo-100 transition-colors hover:bg-indigo-800/50 disabled:opacity-50"
-												title="Read the list now"
-											>
-												{following === list.id ? (
-													<Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
-												) : (
-													<RefreshCw className="mr-1 h-3.5 w-3.5" />
-												)}
-												Read again
-											</button>
-											<button
-												onClick={() => unfollow(list)}
-												disabled={following !== null}
-												className="haptic-sm inline-flex items-center rounded border-2 border-red-600 bg-red-900/40 px-2 py-1 text-red-100 transition-colors hover:bg-red-800/60 disabled:opacity-50"
-												title="Stop following; what it added stays wanted"
-												aria-label={`Unfollow ${list.name}`}
-											>
-												<Trash2 className="mr-1 h-3.5 w-3.5" />
-												Unfollow
-											</button>
-										</li>
-									))}
-								</ul>
-							)}
-						</div>
+									Import a Radarr or Sonarr backup
+									<input
+										type="file"
+										accept=".zip,application/zip"
+										className="hidden"
+										disabled={importing}
+										onChange={(e) => {
+											const file = e.target.files?.[0];
+											e.target.value = '';
+											if (file) importBackup(file);
+										}}
+									/>
+								</label>
+								{imported && <p className="mt-2 text-gray-200">{imported}</p>}
+							</div>
 
+							<div className="border-t border-gray-700 p-3 text-xs text-gray-300">
+								<p className="mb-2">
+									Follow a Trakt, MDBList, TMDB or Simkl list and its titles are
+									wanted, new ones included: the list is read again every six
+									hours. A title you remove here stays removed, and unfollowing
+									keeps what was added. For an IMDb or Letterboxd list, make an
+									MDBList list of it first. A Simkl list needs you{' '}
+									<Link href="/simkl/mylists" className="text-cyan-300 underline">
+										signed in to Simkl
+									</Link>{' '}
+									here, and Simkl shows lists only to PRO and VIP members.
+								</p>
+								<form
+									className="flex flex-wrap gap-2"
+									onSubmit={(e) => {
+										e.preventDefault();
+										if (listUrl.trim()) follow(listUrl.trim());
+									}}
+								>
+									<input
+										type="url"
+										value={listUrl}
+										onChange={(e) => setListUrl(e.target.value)}
+										placeholder="https://trakt.tv/users/<user>/lists/<list>, https://mdblist.com/lists/<user>/<list> or https://www.themoviedb.org/list/<id>"
+										aria-label="List URL"
+										disabled={following !== null}
+										className="min-w-0 flex-1 rounded border border-gray-600 bg-gray-900 px-2 py-1 text-gray-100 placeholder-gray-500"
+									/>
+									<button
+										type="submit"
+										disabled={following !== null || !listUrl.trim()}
+										className="haptic-sm inline-flex items-center rounded border-2 border-rose-500 bg-rose-900/30 px-2 py-1 text-rose-100 transition-colors hover:bg-rose-800/50 disabled:cursor-not-allowed disabled:opacity-50"
+									>
+										{following === 'new' ? (
+											<Loader2 className="mr-1 h-4 w-4 animate-spin" />
+										) : (
+											<ListPlus className="mr-1 h-4 w-4" />
+										)}
+										Follow
+									</button>
+								</form>
+								{followed && <p className="mt-2 text-gray-200">{followed}</p>}
+								{lists.length > 0 && (
+									<ul className="mt-3 divide-y divide-gray-700">
+										{lists.map((list) => (
+											<li
+												key={list.id}
+												className="flex flex-wrap items-center gap-2 py-2"
+											>
+												<div className="min-w-0 flex-1">
+													<a
+														href={list.url}
+														target="_blank"
+														rel="noreferrer"
+														className="block truncate font-medium text-gray-100 hover:underline"
+													>
+														{list.name}
+													</a>
+													<span className="text-gray-400">
+														{list.count.toLocaleString()} title
+														{list.count === 1 ? '' : 's'} ·{' '}
+														{list.added.toLocaleString()} added so far ·{' '}
+														{list.error ? (
+															<span className="text-red-300">
+																{list.error}
+															</span>
+														) : list.syncedAt ? (
+															<span title={when(list.syncedAt)}>
+																read {timeAgo(list.syncedAt)}
+															</span>
+														) : (
+															'not read yet'
+														)}
+													</span>
+												</div>
+												<button
+													onClick={() => follow(list.url, list.id)}
+													disabled={following !== null}
+													className="haptic-sm inline-flex items-center rounded border-2 border-indigo-500 bg-indigo-900/30 px-2 py-1 text-indigo-100 transition-colors hover:bg-indigo-800/50 disabled:opacity-50"
+													title="Read the list now"
+												>
+													{following === list.id ? (
+														<Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
+													) : (
+														<RefreshCw className="mr-1 h-3.5 w-3.5" />
+													)}
+													Read again
+												</button>
+												<button
+													onClick={() => unfollow(list)}
+													disabled={following !== null}
+													className="haptic-sm inline-flex items-center rounded border-2 border-red-600 bg-red-900/40 px-2 py-1 text-red-100 transition-colors hover:bg-red-800/60 disabled:opacity-50"
+													title="Stop following; what it added stays wanted"
+													aria-label={`Unfollow ${list.name}`}
+												>
+													<Trash2 className="mr-1 h-3.5 w-3.5" />
+													Unfollow
+												</button>
+											</li>
+										))}
+									</ul>
+								)}
+							</div>
+						</details>
 						{error && (
 							<div className="mb-3 rounded border-2 border-red-600 bg-red-900/20 p-3 text-xs text-red-200">
 								Could not load your wanted list: {error}

@@ -963,6 +963,11 @@ describe('UsenetResults — TorBox', () => {
 	it('explains both destinations before any grab or write', async () => {
 		await openPanel('rd-key', 'tb-key');
 		await waitFor(() => expect(tbButtons()).toHaveLength(RESULTS.length));
+		expect(screen.getByText(/Cache status is unknown unless shown/)).toBeInTheDocument();
+		expect(screen.queryAllByText(/^Cache unknown/)).toHaveLength(0);
+		expect(screen.getAllByRole('button', { name: /download clean nzb/i })[0]).toHaveClass(
+			'min-h-9'
+		);
 		expect(tbButtons()[0]).toHaveTextContent(/NZB.*may fetch/i);
 		expect(screen.getAllByText(/DMM → Real-Debrid.*may fetch/i).length).toBeGreaterThan(0);
 		expect(screen.getAllByText(/NZB to device/i).length).toBeGreaterThan(0);

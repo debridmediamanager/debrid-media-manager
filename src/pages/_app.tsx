@@ -104,10 +104,7 @@ export default function App({ Component, pageProps }: AppWithProvidersProps) {
 	const AppContent = (
 		<>
 			<Head>
-				<meta
-					name="viewport"
-					content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
-				/>
+				<meta name="viewport" content="width=device-width, initial-scale=1" />
 				<meta name="theme-color" content="#1a1a1a" />
 				<meta name="apple-mobile-web-app-capable" content="yes" />
 				<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

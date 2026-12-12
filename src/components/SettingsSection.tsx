@@ -38,6 +38,7 @@ export const SettingsSection = () => {
 	// A guest has no debrid account, so settings that only act through one are
 	// left out; whatever still changes a guest's search results stays.
 	const isGuest = useGuestMode();
+	const [accountsOpen, setAccountsOpen] = useState(false);
 	const [isMagnetHandlerEnabled, setIsMagnetHandlerEnabled] = useState(() =>
 		getLocalStorageBoolean('settings:magnetHandlerEnabled', defaultMagnetHandlerEnabled)
 	);
@@ -489,12 +490,82 @@ export const SettingsSection = () => {
 			<div className="text-sm text-gray-200">
 				{/* One column on phones; two balanced columns from 1024px, each group kept whole. */}
 				<div className="*:mb-4 *:break-inside-avoid lg:columns-2 lg:gap-4">
-					<SponsorPanel />
+					<button
+						type="button"
+						aria-expanded={accountsOpen}
+						onClick={() => setAccountsOpen(!accountsOpen)}
+						className="flex w-full items-center justify-between rounded border border-gray-600 bg-gray-800 p-3 text-left lg:hidden"
+					>
+						<span>Accounts &amp; sync{isSponsor ? ' · Sponsor' : ''}</span>
+						<span>{accountsOpen ? 'Hide' : 'Show'}</span>
+					</button>
+					<div
+						className={
+							accountsOpen
+								? 'contents *:mb-4 *:break-inside-avoid'
+								: 'hidden *:mb-4 *:break-inside-avoid lg:contents'
+						}
+					>
+						<SponsorPanel />
 
-					<SyncAcrossDevicesPanel />
+						<SyncAcrossDevicesPanel />
 
-					<EasynewsAccountPanel />
+						<EasynewsAccountPanel />
+					</div>
+					{!isGuest && (
+						<div className="rounded border-2 border-gray-500/30 p-4">
+							<div className="mb-2 text-sm font-semibold text-gray-200">Playback</div>
 
+							<div className="flex flex-col gap-1">
+								<label className="font-semibold">Video player</label>
+								<select
+									id="dmm-player"
+									className="w-full rounded bg-gray-800 px-2 py-2.5 text-gray-200"
+									value={storedPlayer}
+									onChange={handlePlayerChange}
+								>
+									<optgroup label="Web">
+										<option value="web/rd">Real-Debrid Stream</option>
+									</optgroup>
+									<optgroup label="Android">
+										<option value="android/chooser">App chooser</option>
+										<option value="android/org.videolan.vlc">VLC</option>
+										<option value="android/com.mxtech.videoplayer.ad">
+											MX Player
+										</option>
+										<option value="android/com.mxtech.videoplayer.pro">
+											MX Player Pro
+										</option>
+										<option value="android/com.brouken.player">
+											JustPlayer
+										</option>
+									</optgroup>
+									<optgroup label="iOS">
+										<option value="ios2/open-vidhub">VidHub</option>
+										<option value="ios/infuse">Infuse</option>
+										<option value="ios/vlc">VLC</option>
+										<option value="ios/outplayer">Outplayer</option>
+										<option value="ios3/senplayer">SenPlayer</option>
+										<option value="ios3/aether">Aether</option>
+									</optgroup>
+									<optgroup label="MacOS">
+										<option value="mac4/open-vidhub">VidHub</option>
+										<option value="mac/infuse">Infuse</option>
+										<option value="mac2/iina">IINA</option>
+										<option value="mac2/omniplayer">OmniPlayer</option>
+										<option value="mac2/figplayer">Fig Player</option>
+										<option value="mac3/nplayer-mac">nPlayer</option>
+										<option value="mac5/senplayer">SenPlayer</option>
+										<option value="mac5/aether">Aether</option>
+									</optgroup>
+									<optgroup label="Windows">
+										<option value="windows/vlc">VLC</option>
+										<option value="windows/potplayer">PotPlayer</option>
+									</optgroup>
+								</select>
+							</div>
+						</div>
+					)}
 					<div className="rounded border-2 border-yellow-500/30 p-4">
 						<div className="mb-4 flex items-center justify-center text-center text-sm font-medium text-yellow-200">
 							<AlertTriangle className="mr-2 inline-block h-4 w-4 text-yellow-400" />
@@ -623,61 +694,6 @@ export const SettingsSection = () => {
 								<p className="-mt-2 text-xs text-gray-400">
 									When enabled, the cast option will not appear in Stremio streams
 								</p>
-							</div>
-						</div>
-					)}
-
-					{!isGuest && (
-						<div className="rounded border-2 border-gray-500/30 p-4">
-							<div className="mb-2 text-sm font-semibold text-gray-200">Playback</div>
-
-							<div className="flex flex-col gap-1">
-								<label className="font-semibold">Video player</label>
-								<select
-									id="dmm-player"
-									className="w-full rounded bg-gray-800 px-2 py-2.5 text-gray-200"
-									value={storedPlayer}
-									onChange={handlePlayerChange}
-								>
-									<optgroup label="Web">
-										<option value="web/rd">Real-Debrid Stream</option>
-									</optgroup>
-									<optgroup label="Android">
-										<option value="android/chooser">App chooser</option>
-										<option value="android/org.videolan.vlc">VLC</option>
-										<option value="android/com.mxtech.videoplayer.ad">
-											MX Player
-										</option>
-										<option value="android/com.mxtech.videoplayer.pro">
-											MX Player Pro
-										</option>
-										<option value="android/com.brouken.player">
-											JustPlayer
-										</option>
-									</optgroup>
-									<optgroup label="iOS">
-										<option value="ios2/open-vidhub">VidHub</option>
-										<option value="ios/infuse">Infuse</option>
-										<option value="ios/vlc">VLC</option>
-										<option value="ios/outplayer">Outplayer</option>
-										<option value="ios3/senplayer">SenPlayer</option>
-										<option value="ios3/aether">Aether</option>
-									</optgroup>
-									<optgroup label="MacOS">
-										<option value="mac4/open-vidhub">VidHub</option>
-										<option value="mac/infuse">Infuse</option>
-										<option value="mac2/iina">IINA</option>
-										<option value="mac2/omniplayer">OmniPlayer</option>
-										<option value="mac2/figplayer">Fig Player</option>
-										<option value="mac3/nplayer-mac">nPlayer</option>
-										<option value="mac5/senplayer">SenPlayer</option>
-										<option value="mac5/aether">Aether</option>
-									</optgroup>
-									<optgroup label="Windows">
-										<option value="windows/vlc">VLC</option>
-										<option value="windows/potplayer">PotPlayer</option>
-									</optgroup>
-								</select>
 							</div>
 						</div>
 					)}

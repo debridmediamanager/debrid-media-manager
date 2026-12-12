@@ -147,7 +147,10 @@ export default function NowPlayingPanel({
 
 	const playing = (
 		<div className="flex flex-col gap-4">
-			<div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-lg bg-gray-800 shadow-music-2xl">
+			<div
+				style={sheet ? { maxWidth: 'clamp(0px, calc(100dvh - 21rem), 24rem)' } : undefined}
+				className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-lg bg-gray-800 shadow-music-2xl"
+			>
 				<div className="flex h-full w-full items-center justify-center">
 					<Disc3 className="h-16 w-16 text-gray-500" />
 				</div>
@@ -171,14 +174,14 @@ export default function NowPlayingPanel({
 					<button
 						type="button"
 						onClick={() => go(artistRoute(item.album))}
-						className="block max-w-full truncate text-left text-sm text-gray-300 hover:text-white hover:underline"
+						className="block min-h-6 max-w-full truncate text-left text-sm text-gray-300 hover:text-white hover:underline"
 					>
 						{item.album.artist}
 					</button>
 					<button
 						type="button"
 						onClick={() => go({ name: 'album', hash: item.album.hash })}
-						className="block max-w-full truncate text-left text-sm text-gray-400 hover:text-white hover:underline"
+						className="block min-h-6 max-w-full truncate text-left text-sm text-gray-400 hover:text-white hover:underline"
 					>
 						{item.album.album}
 					</button>

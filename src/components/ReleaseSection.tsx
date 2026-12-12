@@ -130,7 +130,7 @@ export function ReleaseSection<T extends ReleaseRow>({
 											<button
 												type="button"
 												onClick={() => changeSort('title')}
-												className="font-medium hover:text-gray-100"
+												className="min-h-7 font-medium hover:text-gray-100"
 											>
 												Release{sortArrow('title')}
 											</button>
@@ -139,7 +139,7 @@ export function ReleaseSection<T extends ReleaseRow>({
 											<button
 												type="button"
 												onClick={() => changeSort('size')}
-												className="font-medium hover:text-gray-100"
+												className="min-h-7 font-medium hover:text-gray-100"
 											>
 												Size{sortArrow('size')}
 											</button>

@@ -5,6 +5,7 @@ import {
 	libraryToastOptions,
 	magnetToastOptions,
 	searchToastOptions,
+	showSearchCounts,
 	toasterPosition,
 } from './toastOptions';
 
@@ -40,11 +41,13 @@ describe('toasterPosition', () => {
 	// Along the bottom of a phone the toasts sat on the result buttons.
 	it('puts toasts at the top on phones', () => {
 		stubWidth(true);
+		expect(showSearchCounts()).toBe(false);
 		expect(toasterPosition()).toBe('top-center');
 	});
 
 	it('keeps toasts bottom-right on wider screens', () => {
 		stubWidth(false);
+		expect(showSearchCounts()).toBe(true);
 		expect(toasterPosition()).toBe('bottom-right');
 	});
 });

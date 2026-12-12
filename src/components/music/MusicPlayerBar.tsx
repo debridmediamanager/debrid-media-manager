@@ -114,7 +114,7 @@ export default function MusicPlayerBar({
 					</button>
 
 					{/* Core controls */}
-					<div className="flex items-center gap-3">
+					<div className="flex items-center gap-0.5 [&>button]:inline-flex [&>button]:size-9 [&>button]:items-center [&>button]:justify-center">
 						{heart('h-5 w-5')}
 						<button
 							type="button"

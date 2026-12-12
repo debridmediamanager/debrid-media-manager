@@ -90,6 +90,7 @@ describe('CalendarPage for a sponsor', () => {
 		fireEvent.click(screen.getByRole('button', { name: 'My wanted shows' }));
 
 		await waitFor(() => expect(screen.queryByText('Other Show')).not.toBeInTheDocument());
+		expect(screen.queryAllByText(/\b1 episodes\b/)).toHaveLength(0);
 		expect(screen.getAllByText('Followed Show').length).toBeGreaterThan(0);
 		expect(screen.getByRole('button', { name: 'My wanted shows' })).toHaveAttribute(
 			'aria-pressed',

@@ -78,7 +78,10 @@ def build(out):
     links = '\n'.join('<a href="%s">%s</a><br>' % (n, n) for n in top + ['addons.xml', 'addons.xml.md5'])
     # The base keeps a browser's links under /repo/: Next.js 308s /repo/ to /repo. Kodi ignores it.
     with open(os.path.join(out, 'index.html'), 'w') as f:
-        f.write('<!doctype html>\n<html><head><meta charset="utf-8"><base href="/repo/"><title>DMM Kodi repository</title>'
+        f.write('<!doctype html>\n<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
+                '<style>body {font: 1rem system-ui; padding: 1rem; overflow-wrap: anywhere} '
+                'a {display: inline-block; line-height: 2.75rem}</style>\n'
+                '<base href="/repo/"><title>DMM Kodi repository</title>'
                 '<meta name="robots" content="noindex, nofollow"></head>\n<body>\n%s\n</body></html>\n' % links)
 
 

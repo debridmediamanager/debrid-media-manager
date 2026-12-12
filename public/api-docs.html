@@ -32,7 +32,12 @@
 				hideDarkModeToggle: true,
 				defaultOpenAllTags: true,
 				// the card's grid column grew to the code's width, sliding copy buttons off a phone
-				customCss: '.scalar-card-content { grid-template-columns: minmax(0, 1fr); }',
+				customCss: `
+                    .scalar-card-content { grid-template-columns: minmax(0, 1fr); }
+                    @media (max-width: 639px) {
+                        .endpoints .endpoint-path { white-space: normal; overflow-wrap: anywhere; }
+                    }
+                `,
 			});
 		</script>
 	</body>

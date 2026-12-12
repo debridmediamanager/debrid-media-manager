@@ -2,6 +2,26 @@
 @import './palette.css';
 @source "../";
 
+/* Keep small form fields readable without triggering iOS focus zoom. */
+@media (width < 40rem) {
+	:where(
+		input:not(
+			[type='checkbox'],
+			[type='radio'],
+			[type='range'],
+			[type='file'],
+			[type='hidden'],
+			[type='submit'],
+			[type='button']
+		),
+		textarea,
+		select
+	) {
+		min-width: 0;
+		font-size: max(1rem, 16px);
+	}
+}
+
 /* Keep the existing interaction semantics on touch and hybrid devices. */
 @custom-variant hover (&:hover);
 

@@ -80,6 +80,7 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 	ratingHref,
 }) => {
 	const isAnime = mediaType === 'anime';
+	const [showSynopsis, setShowSynopsis] = useState(false);
 	const [showTrailer, setShowTrailer] = useState(false);
 	// A poster URL is no promise of an image: Cinemeta's metahub URLs and OMDb's
 	// m.media-amazon.com ones can answer 404, which drew a broken-image icon. The
@@ -109,11 +110,11 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 				className="grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] items-start gap-2"
 				style={backdropStyle}
 			>
-				<div className="relative col-start-1 row-start-1 aspect-[2/3] w-[34vw] shrink-0 self-start shadow-lg sm:row-span-3 sm:w-[200px]">
+				<div className="relative col-start-1 row-start-1 aspect-[2/3] w-[25vw] shrink-0 self-start shadow-lg sm:row-span-3 sm:w-[200px]">
 					{posterUrl ? (
 						<Image
 							fill
-							sizes="(max-width: 640px) 34vw, 200px"
+							sizes="(max-width: 640px) 25vw, 200px"
 							src={posterUrl}
 							alt={`${mediaType === 'movie' ? 'Movie' : isAnime ? 'Anime' : 'Show'} poster`}
 							className="object-cover"
@@ -135,7 +136,7 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 					</div>
 
 					<div className="flex min-w-0 flex-wrap items-center gap-2">
-						<h2 className="min-w-0 text-[1.05rem] leading-snug font-bold [text-shadow:_0_2px_0_rgb(0_0_0_/_80%)] sm:text-xl sm:leading-7">
+						<h2 className="min-w-0 text-[1.05rem] leading-snug font-bold [overflow-wrap:anywhere] [text-shadow:_0_2px_0_rgb(0_0_0_/_80%)] sm:text-xl sm:leading-7">
 							{displayTitle}
 						</h2>
 						{!isAnime && (
@@ -165,38 +166,58 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 						{titleExtra}
 					</div>
 
-					<div
-						className="h-fit w-fit bg-slate-900/75 px-1 py-0.5 text-sm leading-snug sm:p-0 sm:text-base sm:leading-normal"
-						onClick={onDescToggle}
-						data-testid="media-description"
-					>
-						{/* Only a description the limit cuts is marked as cut. An anime entry
+					<div className="flex flex-wrap items-center gap-x-2 text-sm sm:block sm:text-base">
+						{description && (
+							<button
+								type="button"
+								className="min-h-9 rounded border border-gray-500 bg-slate-900/75 px-2 text-xs sm:hidden"
+								aria-expanded={showSynopsis}
+								onClick={() => setShowSynopsis(!showSynopsis)}
+							>
+								{showSynopsis ? 'Hide synopsis' : 'Synopsis'}
+							</button>
+						)}
+						<div
+							className="contents sm:block sm:bg-slate-900/75"
+							data-testid="media-description"
+						>
+							<span
+								className={
+									showSynopsis
+										? 'order-last w-full bg-slate-900/75 [overflow-wrap:anywhere] sm:inline'
+										: 'hidden sm:inline'
+								}
+								onClick={onDescToggle}
+							>
+								{/* Only a description the limit cuts is marked as cut. An anime entry
 						    with no metadata has none, and its header read a lone '..'. */}
-						{descLimit > 0 && description.length > descLimit
-							? description.substring(0, descLimit) + '..'
-							: description}{' '}
-						{imdbScore > 0 && isAnime && (
-							<div className="inline text-yellow-100">
-								{ratingHref ? (
-									<Link href={ratingHref} target="_blank">
-										Rating: {imdbScore}
+								{descLimit > 0 && description.length > descLimit
+									? description.substring(0, descLimit) + '..'
+									: description}{' '}
+							</span>
+							{imdbScore > 0 && isAnime && (
+								<div className="inline text-yellow-100">
+									{ratingHref ? (
+										<Link href={ratingHref} target="_blank">
+											Rating: {imdbScore}
+										</Link>
+									) : (
+										<>Rating: {imdbScore}</>
+									)}
+								</div>
+							)}
+							{imdbScore > 0 && !isAnime && (
+								<div className="inline text-yellow-100">
+									<Link
+										href={`https://www.imdb.com/title/${imdbId}/`}
+										target="_blank"
+									>
+										IMDB Score: {imdbScore < 10 ? imdbScore : imdbScore / 10}
 									</Link>
-								) : (
-									<>Rating: {imdbScore}</>
-								)}
-							</div>
-						)}
-						{imdbScore > 0 && !isAnime && (
-							<div className="inline text-yellow-100">
-								<Link
-									href={`https://www.imdb.com/title/${imdbId}/`}
-									target="_blank"
-								>
-									IMDB Score: {imdbScore < 10 ? imdbScore : imdbScore / 10}
-								</Link>
-							</div>
-						)}
-						{scoreSuffix}
+								</div>
+							)}
+							{scoreSuffix}
+						</div>
 					</div>
 				</div>
 

@@ -51,7 +51,7 @@ function Shelf({
 					<button
 						type="button"
 						onClick={onShowAll}
-						className="shrink-0 text-sm font-bold text-gray-400 transition-colors hover:text-white hover:underline"
+						className="min-h-8 shrink-0 text-sm font-bold text-gray-400 transition-colors hover:text-white hover:underline"
 					>
 						Show all
 					</button>

@@ -23,7 +23,8 @@ describe('LibraryButton', () => {
 	it('defaults to sm size', () => {
 		const { container } = render(<LibraryButton variant="orange">Sm</LibraryButton>);
 		const button = container.querySelector('button')!;
-		expect(button.className).toContain('text-[0.6rem]');
+		expect(button.className).toContain('text-sm');
+		expect(button.className).toContain('max-sm:min-h-9');
 	});
 
 	it('applies xs size classes', () => {

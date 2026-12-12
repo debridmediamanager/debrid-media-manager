@@ -1,3 +1,4 @@
+import releases from '@/test/fixtures/search-card-layout.json';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -23,6 +24,28 @@ describe('ModalContext', () => {
 		(window as any).closePopup = undefined;
 	});
 
+	it('wraps long release names inside the scrollable phone panel', async () => {
+		const modal = await renderWithProvider();
+		const title = releases.season[2].title;
+		void modal.fire({
+			html: '<h1>' + title + '</h1>',
+			showConfirmButton: false,
+			showCancelButton: false,
+		});
+		const heading = await screen.findByText(title);
+		expect(heading.closest('.overflow-auto')).toHaveClass('[overflow-wrap:anywhere]');
+	});
+	it('keeps long confirmations scrollable on short landscape screens', async () => {
+		const modal = await renderWithProvider();
+		void modal.fire({
+			title: 'Add all seasons to RD?',
+			text: 'Only cached releases are added, and the filter box is ignored.',
+			showCancelButton: true,
+		});
+		expect(
+			(await screen.findByRole('button', { name: 'OK' })).closest('.overflow-y-auto')
+		).toHaveClass('max-h-[95dvh]');
+	});
 	it('fires confirm dialog and resolves when confirmed', async () => {
 		const modal = await renderWithProvider();
 		const promise = modal.fire({

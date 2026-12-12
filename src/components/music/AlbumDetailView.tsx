@@ -197,7 +197,7 @@ export default function AlbumDetailView({
 						<button
 							type="button"
 							onClick={() => navigate(artistRoute(album))}
-							className="mt-3 max-w-full truncate text-sm font-bold text-white hover:underline"
+							className="mt-2 min-h-8 max-w-full truncate text-sm font-bold text-white hover:underline"
 						>
 							{album.artist}
 						</button>

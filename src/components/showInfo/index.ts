@@ -162,7 +162,7 @@ export const showInfoForRD = async (
 	let html = `<h1 class="text-lg font-bold mt-3 mb-2 text-gray-100">${escapeHtml(info.filename)}</h1>
     ${libraryActions}
     <hr class="border-gray-600"/>
-    <div class="text-sm max-h-60 mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
             <table class="table-auto">
                 <tbody>
@@ -755,7 +755,7 @@ export const showInfoForAD = async (
     <div class="text-sm text-gray-200">
         ${renderInfoTable(allInfoRows)}
     </div>
-    <div class="text-sm max-h-60 mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
             <table class="table-auto">
                 <tbody>
@@ -1056,7 +1056,7 @@ export const showInfoForTB = async (
     <div class="text-sm text-gray-200">
         ${renderInfoTable(infoRows)}
     </div>
-    <div class="text-sm max-h-60 mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
             <table class="table-auto">
                 <tbody>
@@ -1271,7 +1271,7 @@ export const showInfoForPM = async (
     <div class="text-sm text-gray-200">
         ${renderInfoTable(infoRows)}
     </div>
-    <div class="text-sm max-h-60 mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
             <table class="table-auto">
                 <tbody>
@@ -1527,7 +1527,7 @@ export const showInfoForOC = async (
     <div class="text-sm text-gray-200">
         ${renderInfoTable(infoRows)}
     </div>
-    <div class="text-sm max-h-60 mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
             <table class="table-auto">
                 <tbody>
@@ -1733,7 +1733,7 @@ export const showInfoForDL = async (
     <div class="text-sm text-gray-200">
         ${renderInfoTable(infoRows)}
     </div>
-    <div class="text-sm max-h-60 mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
             <table class="table-auto">
                 <tbody>
@@ -1941,7 +1941,7 @@ export const showInfoForPT = async (
     <div class="text-sm text-gray-200">
         ${renderInfoTable(infoRows)}
     </div>
-    <div class="text-sm max-h-60 mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
             <table class="table-auto">
                 <tbody>

@@ -463,7 +463,9 @@ const DayColumn = memo(function DayColumn({
 						</span>
 					)}
 				</div>
-				<span className="text-xs text-gray-400">{items.length} episodes</span>
+				<span className="text-xs text-gray-400">
+					{items.length} {items.length === 1 ? 'episode' : 'episodes'}
+				</span>
 			</div>
 
 			<div ref={containerRef} className="mt-3">
@@ -852,7 +854,7 @@ function CalendarPage() {
 							<h1 className="text-xl font-semibold text-white">Episode Calendar</h1>
 							<p className="text-xs text-gray-400">
 								{calendarWindow
-									? `${calendarWindow} · ${totalLinkableEpisodes} episodes · local times`
+									? `${calendarWindow} · ${totalLinkableEpisodes} ${totalLinkableEpisodes === 1 ? 'episode' : 'episodes'} · local times`
 									: 'Loading calendar window...'}
 							</p>
 						</div>

@@ -10,6 +10,11 @@ const globalToastOptions = {
 	},
 };
 
+// The results and cache counts are already on screen. Keep notices about hidden results.
+export function showSearchCounts() {
+	return toasterPosition() !== 'top-center';
+}
+
 export const searchToastOptions = {
 	...globalToastOptions,
 };

@@ -269,7 +269,7 @@ export default function LibraryPane({
 							<button
 								type="button"
 								onClick={() => setSort(sort === 'recent' ? 'name' : 'recent')}
-								className="shrink-0 text-xs text-gray-400 transition-colors hover:text-white"
+								className="min-h-9 shrink-0 text-xs text-gray-400 transition-colors hover:text-white"
 								title="Change the order"
 							>
 								{sort === 'recent' ? 'Recents' : 'Alphabetical'}

@@ -65,7 +65,7 @@ function Section({
 }
 
 const picture = (url: string | null, round: boolean, Fallback: typeof Disc3) => (
-	<div
+	<span
 		className={`relative flex aspect-square w-full shrink-0 items-center justify-center overflow-hidden bg-gradient-to-br from-gray-700 to-gray-800 shadow-lg ${
 			round ? 'rounded-full' : 'rounded-md'
 		}`}
@@ -83,7 +83,7 @@ const picture = (url: string | null, round: boolean, Fallback: typeof Disc3) => 
 				}}
 			/>
 		)}
-	</div>
+	</span>
 );
 
 const grid = 'grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] sm:gap-5';
@@ -189,49 +189,44 @@ export default function SearchView({
 			<div className="grid gap-x-6 @3xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
 				{top && (
 					<Section title="Top result">
-						<div
-							role="button"
-							tabIndex={0}
-							onClick={() =>
-								navigate(
-									artist
-										? { name: 'artist', mbid: artist.mbid }
-										: { name: 'album', hash: albums[0].hash }
-								)
-							}
-							onKeyDown={(e) => {
-								if (e.key === 'Enter') e.currentTarget.click();
-							}}
-							aria-label={`Open ${artist ? artist.name : albums[0].album}`}
-							className="group relative flex cursor-pointer flex-col gap-4 rounded-lg bg-white/5 p-5 transition-colors hover:bg-white/10"
-						>
-							<div className="w-24">
-								{artist
-									? picture(artist.coverUrl, true, UserRound)
-									: picture(albums[0].coverUrl, false, Disc3)}
-							</div>
-							<div className="min-w-0">
-								<p className="truncate text-3xl font-black text-white">
-									{artist ? artist.name : albums[0].album}
-								</p>
-								<p className="mt-1 truncate text-sm text-gray-400">
-									<span className="mr-2 rounded-full bg-black/40 px-2 py-0.5 text-xs font-bold text-white">
-										{artist ? 'Artist' : (albums[0].primaryType ?? 'Album')}
-									</span>
+						<div className="flex items-end gap-3 rounded-lg bg-white/5 p-4 transition-colors hover:bg-white/10">
+							<button
+								type="button"
+								onClick={() =>
+									navigate(
+										artist
+											? { name: 'artist', mbid: artist.mbid }
+											: { name: 'album', hash: albums[0].hash }
+									)
+								}
+								aria-label={`Open ${artist ? artist.name : albums[0].album}`}
+								className="flex min-w-0 flex-1 flex-col gap-3 text-left"
+							>
+								<span className="w-24">
 									{artist
-										? `${artist.albumCount} ${artist.albumCount === 1 ? 'album' : 'albums'}`
-										: albums[0].artist}
-								</p>
-							</div>
+										? picture(artist.coverUrl, true, UserRound)
+										: picture(albums[0].coverUrl, false, Disc3)}
+								</span>
+								<span className="w-full min-w-0">
+									<span className="line-clamp-2 text-xl font-black [overflow-wrap:anywhere] text-white @lg:text-3xl">
+										{artist ? artist.name : albums[0].album}
+									</span>
+									<span className="mt-1 block truncate text-sm text-gray-400">
+										<span className="mr-2 rounded-full bg-black/40 px-2 py-0.5 text-xs font-bold text-white">
+											{artist ? 'Artist' : (albums[0].primaryType ?? 'Album')}
+										</span>
+										{artist
+											? `${artist.albumCount} ${artist.albumCount === 1 ? 'album' : 'albums'}`
+											: albums[0].artist}
+									</span>
+								</span>
+							</button>
 							{!artist && (
 								<button
 									type="button"
-									onClick={(e) => {
-										e.stopPropagation();
-										onPlayAlbum(albums[0]);
-									}}
+									onClick={() => onPlayAlbum(albums[0])}
 									aria-label={`Play ${albums[0].album}`}
-									className="absolute right-4 bottom-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-500 text-black shadow-lg transition-transform hover:scale-105 hover:bg-green-400"
+									className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-500 text-black shadow-lg transition-transform hover:scale-105 hover:bg-green-400"
 								>
 									<Play className="h-6 w-6 pl-0.5" fill="currentColor" />
 								</button>
@@ -248,7 +243,7 @@ export default function SearchView({
 								<button
 									type="button"
 									onClick={() => setShowAllSongs((all) => !all)}
-									className="shrink-0 text-sm font-bold text-gray-400 hover:text-white hover:underline"
+									className="min-h-8 shrink-0 text-sm font-bold text-gray-400 hover:text-white hover:underline"
 								>
 									{showAllSongs ? 'Show less' : 'Show all'}
 								</button>

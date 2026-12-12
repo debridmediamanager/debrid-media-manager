@@ -642,7 +642,7 @@ export function EnhancedLibraryCacheProvider({ children }: { children: ReactNode
 
 	// Refresh library for a specific service or all
 	const refreshLibrary = useCallback(
-		async (service?: LibraryService, force: boolean = false) => {
+		async (service?: LibraryService, force: boolean = false, announce = true) => {
 			type Service = LibraryService;
 			const tokens: Record<Service, string | undefined> = {
 				realdebrid:
@@ -747,7 +747,8 @@ export function EnhancedLibraryCacheProvider({ children }: { children: ReactNode
 					setStats((prev) => ({ ...prev, lastSync: syncCompletedAt }));
 					persistServiceLastSync(target, syncCompletedAt);
 
-					toast.success(`${target} library refreshed (${torrents.length}).`);
+					if (announce)
+						toast.success(`${target} library refreshed (${torrents.length}).`);
 				} catch (error: any) {
 					const errorTime = Date.now() - startTime;
 					console.error(
@@ -809,7 +810,7 @@ export function EnhancedLibraryCacheProvider({ children }: { children: ReactNode
 				// A staleness sweep goes through the fetcher's short-lived cache, so
 				// several tabs or mounts waking at once collapse into one fetch. A new
 				// token, or an explicit user refresh, always bypasses it.
-				await refreshLibrary(target, reason !== 'stale');
+				await refreshLibrary(target, reason !== 'stale', false);
 			} catch (error) {
 				console.error('[LibraryCache] Auto refresh failed', { target, error });
 				initialRefreshDoneRef.current[

@@ -33,7 +33,7 @@ export function SearchBox({
 				<button
 					type="button"
 					onClick={() => onSearch('')}
-					className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-0.5 text-gray-400 transition-colors hover:text-white"
+					className="absolute top-1/2 right-1 -translate-y-1/2 rounded-full p-2.5 text-gray-400 transition-colors hover:text-white"
 					aria-label="Clear search"
 					title="Clear search"
 				>

@@ -42,6 +42,11 @@ describe('Kodi addon', () => {
 		}
 	});
 
+	it('opens the repository at device width on phones', () => {
+		expect(readFileSync(path.join(root, 'public/repo/index.html'), 'utf8')).toContain(
+			'name="viewport" content="width=device-width'
+		);
+	});
 	it('ships a repository built from the current sources', () => {
 		expect(() => python('scripts/build-kodi-repo.py', '--check')).not.toThrow();
 	});

@@ -52,13 +52,13 @@ export default function EpisodeChips<F extends string | number>({
 						aria-pressed={isSelected}
 						disabled={disabled}
 						title={title}
-						className={`min-h-8 rounded-md border px-2 text-xs whitespace-nowrap ${base} ${unaired ? 'border-dashed' : ''}`}
+						className={`relative min-h-8 rounded-md border px-2 text-xs whitespace-nowrap ${base} ${unaired ? 'border-dashed' : ''}`}
 					>
 						{label}
 						{count !== undefined && (
 							<>
 								{' '}
-								<span className="opacity-75">({count})</span>
+								<span className={count ? 'opacity-75' : 'sr-only'}>({count})</span>
 							</>
 						)}
 					</button>

@@ -87,9 +87,11 @@ describe('MediaHeader', () => {
 		const imdbLink = screen.getByRole('link', { name: /IMDB Score: 8.5/i });
 		expect(imdbLink).toHaveAttribute('href', `https://www.imdb.com/title/${props.imdbId}/`);
 
-		const descriptionNode = screen.getByText(
-			(_, element) => element?.textContent?.startsWith('A dream with') ?? false
-		);
+		const synopsis = screen.getByRole('button', { name: 'Synopsis' });
+		expect(synopsis).toHaveAttribute('aria-expanded', 'false');
+		await userEvent.click(synopsis);
+		expect(synopsis).toHaveAttribute('aria-expanded', 'true');
+		const descriptionNode = screen.getByText(/^A dream with/);
 		await userEvent.click(descriptionNode);
 		expect(props.onDescToggle).toHaveBeenCalledTimes(1);
 		expect(screen.getByTestId('actions').parentElement).toHaveClass(

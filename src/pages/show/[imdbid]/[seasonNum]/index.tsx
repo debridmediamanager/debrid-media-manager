@@ -92,7 +92,12 @@ import {
 import { getStremioDetailUrl } from '@/utils/stremioLinks';
 import { subtitleCoverage, subtitleStats } from '@/utils/subtitleCoverage';
 import { hasSubsToken, withoutSubsTokens } from '@/utils/subtitleLanguages';
-import { castToastOptions, searchToastOptions, toasterPosition } from '@/utils/toastOptions';
+import {
+	castToastOptions,
+	searchToastOptions,
+	showSearchCounts,
+	toasterPosition,
+} from '@/utils/toastOptions';
 import { generateTokenAndHash } from '@/utils/token';
 import { handleCastTvShowTorBox } from '@/utils/torboxCastApiClient';
 import { getMultipleTrackerStats } from '@/utils/trackerStats';
@@ -1376,7 +1381,8 @@ const TvSearch: FunctionComponent = () => {
 		// Show search results toast (only if this is not an availability-only update)
 		if (!isAvailabilityOnly) {
 			const hidden = searchResults.filter((r) => !shownBySettings(r)).length;
-			toast(foundTorrentsMessage(finalResults, hidden), searchToastOptions);
+			if (hidden || showSearchCounts())
+				toast(foundTorrentsMessage(finalResults, hidden), searchToastOptions);
 		}
 
 		// Show availability toast and/or auto-trigger availability check per service
@@ -1397,7 +1403,7 @@ const TvSearch: FunctionComponent = () => {
 				servicesWithCache.push(`DL: ${dlAvailableCount}`);
 
 			// Show toast for cached torrents if any found
-			if (totalAvailableCount > 0) {
+			if (totalAvailableCount > 0 && showSearchCounts()) {
 				const message =
 					servicesWithCache.length > 0
 						? `${totalAvailableCount} cached (${servicesWithCache.join(', ')})`

@@ -450,7 +450,7 @@ export function CastManagePage({
 			) : Object.keys(groupedLinks).length === 0 ? (
 				<p className="text-white">No casted links found</p>
 			) : (
-				<div className="grid w-full max-w-6xl items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+				<div className="grid w-full max-w-6xl grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
 					{Object.entries(groupedLinks).map(([imdbId, links]) => {
 						const allSelected = links.every((link) => selectedLinks.has(link.url));
 						const someSelected = links.some((link) => selectedLinks.has(link.url));
@@ -462,19 +462,19 @@ export function CastManagePage({
 							links.some((link) => link.imdbId.split(':').length === 3);
 						return (
 							<div key={imdbId} className="rounded-lg bg-gray-800 p-3">
-								<div className="mb-2 flex items-center gap-3">
+								<div className="mb-2 flex items-center gap-3 max-sm:flex-col max-sm:items-stretch">
 									{/* The thumbnail and title stay the card's select-all toggle */}
 									<button
 										type="button"
 										onClick={() => toggleGroupSelection(imdbId)}
 										aria-pressed={allSelected}
 										aria-label={`Toggle selection for ${isShowGroup ? 'show' : 'movie'} ${displayTitle}`}
-										className="group flex min-w-0 flex-1 items-center gap-3 text-left focus:outline-hidden"
+										className="group flex min-w-0 flex-1 items-center gap-3 text-left focus:outline-hidden max-sm:flex-none"
 									>
 										<span className="block w-14 shrink-0">
 											<Poster imdbId={imdbId} title={displayTitle} />
 										</span>
-										<span className="min-w-0 text-base font-semibold text-gray-100 group-hover:text-white">
+										<span className="min-w-0 text-base font-semibold [overflow-wrap:anywhere] text-gray-100 group-hover:text-white">
 											{displayTitle}
 										</span>
 									</button>
@@ -486,7 +486,7 @@ export function CastManagePage({
 													: `/movie/${imdbId}/usenet`
 												: `/x/${imdbId}`
 										}
-										className={`haptic-sm shrink-0 rounded px-3 py-1 text-sm text-white ${theme.castButton}`}
+										className={`haptic-sm shrink-0 rounded px-3 py-1 text-center text-sm text-white max-sm:py-2 ${theme.castButton}`}
 										title={`${castOtherLabel} for ${displayTitle}`}
 										aria-label={`${castOtherLabel} for ${displayTitle}`}
 									>

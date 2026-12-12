@@ -54,7 +54,7 @@ import {
 	defaultTorrentsFilter as defaultFilterSetting,
 	defaultPlayer,
 } from '@/utils/settings';
-import { searchToastOptions, toasterPosition } from '@/utils/toastOptions';
+import { searchToastOptions, showSearchCounts, toasterPosition } from '@/utils/toastOptions';
 import { generateTokenAndHash } from '@/utils/token';
 import { getMultipleTrackerStats } from '@/utils/trackerStats';
 import { withAuth } from '@/utils/withAuth';
@@ -310,7 +310,7 @@ const AnimePage: FunctionComponent = () => {
 			if (pendingChecks > 0 || !isMounted.current) return;
 			setSearchResults((prev) => sortPacks([...prev]));
 			const total = cached.rd + cached.ad + cached.tb + cached.pm + cached.oc + cached.dl;
-			if (total > 0) {
+			if (total > 0 && showSearchCounts()) {
 				const parts = (
 					[
 						['RD', cached.rd],
@@ -394,7 +394,8 @@ const AnimePage: FunctionComponent = () => {
 			);
 			setSearchState('loaded');
 			if (page === 0) {
-				toast(foundTorrentsMessage(resultCount, hiddenCount), searchToastOptions);
+				if (hiddenCount || showSearchCounts())
+					toast(foundTorrentsMessage(resultCount, hiddenCount), searchToastOptions);
 			}
 
 			if (hashesToCheck.length > 0) {

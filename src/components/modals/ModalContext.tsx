@@ -212,7 +212,7 @@ const ConfirmDialog: React.FC<FireOptions & BaseModalProps> = ({
 			onClick={handleBackdropClick}
 		>
 			<div
-				className="w-full max-w-md rounded-lg bg-gray-900 p-6 shadow-xl"
+				className="max-h-[95dvh] w-full max-w-md overflow-y-auto rounded-lg bg-gray-900 p-6 [overflow-wrap:anywhere] shadow-xl max-sm:p-4"
 				onClick={(e) => e.stopPropagation()}
 			>
 				{icon && (
@@ -230,7 +230,7 @@ const ConfirmDialog: React.FC<FireOptions & BaseModalProps> = ({
 					<h2 className="mb-2 text-center text-xl font-bold text-gray-100">{title}</h2>
 				)}
 				{text && <p className="mb-6 text-center text-gray-300">{text}</p>}
-				<div className="sibling-space-x-3 flex justify-center">
+				<div className="flex flex-wrap justify-center gap-3">
 					<button
 						onClick={() => onClose({ isConfirmed: true })}
 						className="rounded bg-cyan-700 px-4 py-2 font-semibold text-white hover:bg-cyan-800 focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
@@ -296,7 +296,7 @@ const ChoiceDialog: React.FC<FireOptions & BaseModalProps> = ({
 			onClick={handleBackdropClick}
 		>
 			<div
-				className="w-full max-w-md rounded-lg bg-gray-900 p-6 shadow-xl"
+				className="max-h-[95dvh] w-full max-w-md overflow-y-auto rounded-lg bg-gray-900 p-6 [overflow-wrap:anywhere] shadow-xl max-sm:p-4"
 				onClick={(e) => e.stopPropagation()}
 			>
 				{icon && (
@@ -314,7 +314,7 @@ const ChoiceDialog: React.FC<FireOptions & BaseModalProps> = ({
 					<h2 className="mb-2 text-center text-xl font-bold text-gray-100">{title}</h2>
 				)}
 				{text && <p className="mb-6 text-center text-gray-300">{text}</p>}
-				<div className="sibling-space-x-3 flex justify-center">
+				<div className="flex flex-wrap justify-center gap-3">
 					<button
 						onClick={() => onClose({ isConfirmed: true, isDenied: false })}
 						className="rounded bg-cyan-700 px-4 py-2 font-semibold text-white hover:bg-cyan-800 focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
@@ -380,11 +380,13 @@ const InputDialog: React.FC<FireOptions & BaseModalProps> = ({
 			onClick={handleBackdropClick}
 		>
 			<div
-				className="w-full max-w-md rounded-lg bg-gray-900 p-6 shadow-xl"
+				className="max-h-[95dvh] w-full max-w-md overflow-y-auto rounded-lg bg-gray-900 p-6 [overflow-wrap:anywhere] shadow-xl max-sm:p-4"
 				onClick={(e) => e.stopPropagation()}
 			>
 				{title && (
-					<h2 className="mb-4 text-center text-xl font-bold text-gray-100">{title}</h2>
+					<h2 className="mb-4 px-7 text-center text-xl font-bold text-gray-100">
+						{title}
+					</h2>
 				)}
 				<form onSubmit={handleSubmit}>
 					<input
@@ -395,7 +397,7 @@ const InputDialog: React.FC<FireOptions & BaseModalProps> = ({
 						className="mb-6 w-full rounded border border-gray-700 bg-gray-800 p-2 text-gray-100 placeholder-gray-500 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 focus:outline-hidden"
 						autoFocus
 					/>
-					<div className="sibling-space-x-3 flex justify-center">
+					<div className="flex flex-wrap justify-center gap-3">
 						<button
 							type="submit"
 							className="rounded bg-cyan-700 px-4 py-2 font-semibold text-white hover:bg-cyan-800 focus:ring-2 focus:ring-cyan-500 focus:outline-hidden"
@@ -499,9 +501,9 @@ const CustomHtmlDialog: React.FC<FireOptions & BaseModalProps> = ({
 						<X className="h-5 w-5" />
 					</button>
 				)}
-				<div className="max-h-[90vh] overflow-auto rounded-lg bg-gray-900 p-6 shadow-xl">
+				<div className="max-h-[90dvh] overflow-auto rounded-lg bg-gray-900 p-6 [overflow-wrap:anywhere] shadow-xl max-sm:px-4">
 					{title && (
-						<h2 className="mb-4 text-center text-xl font-bold text-gray-100">
+						<h2 className="mb-4 px-7 text-center text-xl font-bold text-gray-100">
 							{title}
 						</h2>
 					)}
@@ -516,12 +518,12 @@ const CustomHtmlDialog: React.FC<FireOptions & BaseModalProps> = ({
 					)}
 					{html && (
 						<div
-							className="mb-6 text-gray-100"
+							className="mb-6 text-gray-100 [&>h1:first-child]:pr-8"
 							dangerouslySetInnerHTML={{ __html: html }}
 						/>
 					)}
 					{(showConfirmButton || showDenyButton || showCancelButton) && (
-						<div className="sibling-space-x-3 flex justify-center">
+						<div className="flex flex-wrap justify-center gap-3">
 							{showConfirmButton && (
 								<button
 									onClick={handleConfirm}

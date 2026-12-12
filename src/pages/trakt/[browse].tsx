@@ -126,8 +126,10 @@ export const TraktBrowse: FunctionComponent = () => {
 			</Head>
 			<Toaster position={toasterPosition()} />
 
-			<div className="mb-2 flex items-center justify-between">
-				<h1 className="text-xl font-bold text-white">Trakt - {title}</h1>
+			<div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+				<h1 className="min-w-0 text-xl font-bold [overflow-wrap:anywhere] text-white">
+					Trakt - {title}
+				</h1>
 				<Link
 					href="/"
 					className="shrink-0 rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-1 text-sm whitespace-nowrap text-cyan-100 transition-colors hover:bg-cyan-800/50"

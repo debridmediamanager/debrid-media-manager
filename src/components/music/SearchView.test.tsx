@@ -138,7 +138,10 @@ describe('SearchView', () => {
 		await settle();
 		const top = screen.getByRole('region', { name: 'Top result' });
 		expect(top).toHaveTextContent('¡Tré!');
-		fireEvent.click(within(top).getByRole('button', { name: 'Play ¡Tré!' }));
+		const play = within(top).getByRole('button', { name: 'Play ¡Tré!' });
+		expect(play.parentElement?.closest('button,[role="button"]')).toBeNull();
+		expect(play).not.toHaveClass('absolute');
+		fireEvent.click(play);
 		expect(p.onPlayAlbum).toHaveBeenCalledWith(expect.objectContaining({ hash: 'h1' }));
 		expect(p.navigate).not.toHaveBeenCalled();
 	});

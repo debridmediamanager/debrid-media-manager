@@ -43,6 +43,11 @@ describe('LibraryActionButtons', () => {
 		);
 
 		const user = userEvent.setup();
+		const more = screen.getByRole('button', { name: 'More' });
+		expect(more).toHaveAttribute('aria-expanded', 'false');
+		await user.click(more);
+		expect(more).toHaveAttribute('aria-expanded', 'true');
+		expect(screen.getByText('Backup').parentElement).not.toHaveClass('hidden');
 
 		await user.click(screen.getByRole('button', { name: /Select Shown/i }));
 		expect(handlers.onSelectShown).toHaveBeenCalledTimes(1);

@@ -26,7 +26,7 @@ export default function LibraryTableHeader({
 		// Below lg: the column headings become a row of sort controls; Actions has nothing to sort.
 		<tr className="border-b border-gray-700 text-xs whitespace-nowrap max-lg:flex max-lg:flex-wrap max-lg:gap-x-3 max-lg:px-1 max-lg:[&>th]:w-auto max-lg:[&>th]:max-w-none max-lg:[&>th]:min-w-0 max-lg:[&>th:last-child]:hidden">
 			<th
-				className={`w-8 max-w-8 min-w-8 px-0.5 py-1 ${sortableClass('id')}`}
+				className={`w-auto px-0.5 py-2 whitespace-nowrap ${sortableClass('id')}`}
 				onClick={() => onSort('id')}
 				role="button"
 				aria-sort={

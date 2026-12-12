@@ -66,8 +66,8 @@ function TraktMyLists() {
 			</Head>
 			<Toaster position={toasterPosition()} />
 
-			<div className="mb-4 flex items-center justify-between">
-				<h1 className="text-xl font-bold text-white">
+			<div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+				<h1 className="min-w-0 text-xl font-bold [overflow-wrap:anywhere] text-white">
 					Trakt - <List className="mr-1 inline-block h-5 w-5 text-green-400" />{' '}
 					{traktUserSlug}&apos;s lists
 				</h1>

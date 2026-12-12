@@ -593,13 +593,12 @@ const UsenetResults = ({
 				<>
 					{kept.length > 0 && !isLoading && !error && (
 						<p className="px-2 py-2 text-xs text-gray-300">
-							Saving an NZB grabs the file through DMM. Your device handles playback
-							or import.
+							Save an NZB through DMM for playback or import on your device.
 							{rdKey &&
-								' DMM sends the release ID and account authorization to its conversion service. A previous job does not guarantee a cache hit.'}
+								' For Real-Debrid (RD), DMM sends the release ID and account authorization to its conversion service. A previous job does not guarantee a cache hit.'}
 							{torboxKey && ' Your browser sends the cleaned NZB to TorBox.'}
 							{(rdKey || torboxKey) &&
-								' Sends can start a fetch, even after a previous transfer.'}
+								' Cache status is unknown unless shown. Sends can start a fetch, even after a previous transfer.'}
 						</p>
 					)}
 					{isLoading && (
@@ -653,13 +652,13 @@ const UsenetResults = ({
 				const state = buttonState(result.id, sendingIds, sentIds, transferred, addedIds);
 				const record = transferred.has(result.id);
 				const evidence =
-					lookup && results && checkedIds.has(result.id)
+					lookup && (record || lookup.state !== 'unknown') && checkedIds.has(result.id)
 						? evidenceLabel(
 								record ? { ...lookup, state: 'record' } : lookup,
 								false,
 								now
 							)
-						: 'Cache unknown';
+						: null;
 				return (
 					<div className="flex w-full flex-wrap gap-1 max-lg:flex-col">
 						{rdKey && (
@@ -668,7 +667,7 @@ const UsenetResults = ({
 								onClick={() => send(result)}
 								disabled={state.disabled}
 								title={state.title}
-								className={`haptic flex min-w-0 flex-1 flex-col items-start gap-0.5 rounded border px-2 py-1 text-left leading-tight transition-colors duration-200 disabled:cursor-not-allowed ${
+								className={`haptic relative flex min-h-9 min-w-0 flex-1 flex-wrap items-center justify-center gap-1 rounded border px-2 py-1 text-left leading-tight transition-colors duration-200 disabled:cursor-not-allowed ${
 									// Green covers both halves of a finished
 									// fetch — the live "Add to RD" and the
 									// "Added" it becomes — so the colour tracks
@@ -697,11 +696,16 @@ const UsenetResults = ({
 									)}
 									{state.label}{' '}
 								</span>
-								<span className="text-xs opacity-90">
+								<span className="sr-only">
 									DMM → Real-Debrid{!state.disabled && ' · may fetch '}
 								</span>
-								{!state.disabled && (
-									<span className="text-xs opacity-80">{evidence}</span>
+								<span aria-hidden="true" className="text-xs opacity-90">
+									RD{!state.disabled && ' · may fetch'}
+								</span>
+								{!state.disabled && evidence && (
+									<span className="w-full text-center text-xs opacity-80">
+										{evidence}
+									</span>
 								)}
 								{/* Place in line, or how far through the current
 														    stage — the thing that tells a waiting user
@@ -731,7 +735,7 @@ const UsenetResults = ({
 								disabled={tbSending.has(result.id) || tbSent.has(result.id)}
 								title="Send to your TorBox Usenet downloads (needs a TorBox Pro plan)"
 								aria-label={`Send ${result.title} to TorBox`}
-								className={`haptic flex items-center gap-1 rounded border px-2 py-1 transition-colors duration-200 disabled:cursor-not-allowed ${
+								className={`haptic flex min-h-9 items-center justify-center gap-1 rounded border px-2 py-1 transition-colors duration-200 disabled:cursor-not-allowed ${
 									tbSent.has(result.id)
 										? 'border-green-500 bg-green-900/30 text-green-100 disabled:opacity-60'
 										: 'border-gray-500 bg-gray-800/60 text-gray-100 hover:bg-gray-700/50 disabled:opacity-60'
@@ -745,8 +749,7 @@ const UsenetResults = ({
 									<Send className="h-3 w-3 shrink-0" />
 								)}
 								<span>
-									TorBox<span className="block text-xs">NZB · may fetch</span>
-									<span className="block text-xs">Cache unknown</span>
+									TorBox <span className="text-xs">NZB · may fetch</span>
 								</span>
 							</button>
 						)}
@@ -759,7 +762,7 @@ const UsenetResults = ({
 							disabled={downloadingIds.has(result.id)}
 							title="Download the NZB, cleaned of the indexer’s watermark"
 							aria-label={`Download clean NZB for ${result.title}`}
-							className={`haptic flex items-center gap-1 rounded border border-gray-500 bg-gray-800/60 px-2 text-gray-100 transition-colors duration-200 hover:bg-gray-700/50 disabled:cursor-not-allowed disabled:opacity-60 ${
+							className={`haptic flex min-h-9 items-center justify-center gap-1 rounded border border-gray-500 bg-gray-800/60 px-2 text-gray-100 transition-colors duration-200 hover:bg-gray-700/50 disabled:cursor-not-allowed disabled:opacity-60 ${
 								rdKey || torboxKey ? 'shrink-0' : 'flex-1 py-1'
 							}`}
 						>

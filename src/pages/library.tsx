@@ -1830,10 +1830,11 @@ function TorrentsPage() {
 					)}
 					<div className="mb-2 flex items-center border-b-2 border-gray-600 py-0">
 						<input
-							className="mr-3 w-full appearance-none border-none bg-transparent px-2 py-0.5 text-xs leading-tight text-gray-100 focus:outline-hidden"
+							className="mr-3 w-full appearance-none border-none bg-transparent px-2 py-0.5 text-xs leading-tight text-gray-100 focus:outline-hidden max-sm:min-h-10"
 							type="text"
 							id="query"
-							placeholder="search by filename/hash/id, supports regex"
+							aria-label="Search by filename, hash or ID. Supports regex."
+							placeholder="Search filename, hash or ID"
 							value={query}
 							onChange={(e) => {
 								setCurrentPage(1);
