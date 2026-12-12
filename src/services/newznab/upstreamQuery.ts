@@ -15,6 +15,7 @@
 import { TMDB_TV_APPEND } from '@/services/metadata';
 import { getMetadataCache } from '@/services/metadataCache';
 import type { UpstreamIndexer } from './indexers';
+import { upstreamHeaders } from './requests';
 
 type Mode = 'search' | 'tvsearch' | 'movie';
 
@@ -106,7 +107,10 @@ export async function upstreamCaps(indexer: UpstreamIndexer): Promise<UpstreamCa
 	try {
 		const query = new URLSearchParams({ t: 'caps' });
 		if (!indexer.keyless) query.set('apikey', indexer.apiKey);
-		const res = await fetch(`${indexer.url}?${query}`, { signal: AbortSignal.timeout(10_000) });
+		const res = await fetch(`${indexer.url}?${query}`, {
+			headers: upstreamHeaders(indexer.url),
+			signal: AbortSignal.timeout(10_000),
+		});
 		caps = res.ok ? parseCaps(await res.text()) : null;
 	} catch {
 		caps = null;

@@ -27,6 +27,7 @@ import cocaineBear from '@/test/fixtures/easynews/nzb2rd-search-cocaine-bear-202
 import althubMovie from '@/test/fixtures/newznab-fresh/althub-movie-2026-10-31.json';
 import drunkenslugMovie from '@/test/fixtures/newznab-fresh/drunkenslug-movie-2026-10-31.json';
 import recovery from '@/test/fixtures/newznab/grab-recovery-2026-12-12.json';
+import finderMovie from '@/test/fixtures/newznab/nzbfinder-movie-2026-12-12.json';
 import nzbgeekMovie from '@/test/fixtures/newznab/nzbgeek-movie-2026-11-01.json';
 import tvIdAnswers from '@/test/fixtures/newznab/tv-id-search-answers-2026-11-15.json';
 import upstreamCapsCorpus from '@/test/fixtures/newznab/upstream-caps-2026-11-16.json';
@@ -453,6 +454,39 @@ describe('GET /api/newznab/api authentication', () => {
 });
 
 describe('GET /api/newznab/api search', () => {
+	it('requests XML from NZB Finder on the first attempt and keeps JSON for other servers', async () => {
+		// 2026-12-12: the same movie query in both formats. The RSS capture is
+		// trimmed to the first result and its release id is replaced.
+		const finder = { ...INDEXERS[0], url: 'https://nzbfinder.ws/api', prefix: 'nf' };
+		setIndexers([finder, INDEXERS[1]]);
+		fetchMock.mockImplementation(async (input: string) => {
+			const params = new URL(input).searchParams;
+			if (params.get('t') === 'caps') return textResponse('<caps/>');
+			if (!input.startsWith(finder.url)) return jsonResponse(SECOND_RESPONSE);
+			const response = params.get('o') === 'xml' ? finderMovie.xml : finderMovie.json;
+			return new Response(response.body, {
+				status: response.status,
+				headers: { 'Content-Type': 'text/xml; charset=utf-8' },
+			});
+		});
+
+		const res = await run({ t: 'movie', imdbid: finderMovie.imdbid, apikey: SPONSOR_KEY });
+		expect(itemTitles(res)).toHaveLength(2);
+		expect(body(res)).toContain('4804885425');
+		expect(body(res)).not.toContain('nzbfinder.ws');
+		expect(body(res)).not.toContain(FIRST_KEY);
+		expect(fetchedUrls().map((url) => new URL(url).searchParams.get('o'))).toEqual([
+			'xml',
+			'json',
+		]);
+		for (const [url, init] of fetchMock.mock.calls) {
+			if (!url.startsWith(finder.url)) continue;
+			const headers = new Headers(init.headers);
+			expect(headers.get('user-agent')).toContain('DebridMediaManager');
+			if (url.includes('t=movie')) expect(headers.get('accept')).toContain('xml');
+		}
+	});
+
 	it('names no upstream anywhere in the response', async () => {
 		const res = await run({ t: 'search', q: 'some release', apikey: SPONSOR_KEY });
 		const xml = body(res);

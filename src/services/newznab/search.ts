@@ -32,6 +32,7 @@ import { withoutIgnoredIds } from './ignoredIds';
 import { loadUpstreamIndexers, UpstreamIndexer } from './indexers';
 import { encryptReleaseId } from './opaqueId';
 import { cleanNamesFirst } from './order';
+import { searchOutput } from './requests';
 import { getUpstreamLimiter } from './upstreamLimiter';
 import { upstreamPlan } from './upstreamQuery';
 import { MAX_LIMIT, NewznabRssItem } from './xml';
@@ -180,7 +181,7 @@ function buildUpstreamUrl(
 ): string {
 	const search = new URLSearchParams({
 		t,
-		o: 'json',
+		o: searchOutput(indexer.url),
 		extended: '1',
 		limit: String(UPSTREAM_LIMIT),
 	});

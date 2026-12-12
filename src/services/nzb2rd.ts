@@ -15,6 +15,7 @@
 
 import { EASYNEWS_NZB_PREFIX } from '@/services/easynews';
 import { loadIndexerRows } from '@/services/newznab/indexerTable';
+import { searchOutput, upstreamHeaders } from '@/services/newznab/requests';
 import { getStoredNzb } from '@/services/newznab/store';
 import { isVideo } from '@/utils/selectable';
 import { addHashAsMagnet, getTorrentInfo, selectFiles } from './realDebrid';
@@ -452,7 +453,7 @@ export function buildSearchUrl(
 ): string {
 	const params = new URLSearchParams({
 		apikey: indexer.apiKey,
-		o: 'json',
+		o: searchOutput(indexer.url),
 		extended: '1',
 		limit: String(limit),
 	});
@@ -493,7 +494,7 @@ export function buildTextSearchUrl(
 ): string {
 	const params = new URLSearchParams({
 		apikey: indexer.apiKey,
-		o: 'json',
+		o: searchOutput(indexer.url),
 		extended: '1',
 		limit: String(limit),
 		t: 'search',
@@ -505,7 +506,10 @@ export function buildTextSearchUrl(
 
 async function fetchResults(url: string, indexer: Indexer): Promise<UsenetResult[]> {
 	const response = await fetch(url, {
-		headers: { Accept: 'application/json' },
+		headers: {
+			...upstreamHeaders(indexer.url),
+			Accept: `application/${searchOutput(indexer.url)}`,
+		},
 		signal: AbortSignal.timeout(20000),
 	});
 	if (!response.ok) throw new Error(`${indexer.name} returned ${response.status}`);
@@ -678,6 +682,7 @@ function nzbDownloadUrl(indexer: Indexer, nativeId: string): string {
  */
 export async function fetchNzbFrom(indexer: Indexer, nativeId: string): Promise<string> {
 	const response = await fetch(nzbDownloadUrl(indexer, nativeId), {
+		headers: upstreamHeaders(indexer.url),
 		signal: AbortSignal.timeout(30000),
 	});
 	if (!response.ok) throw new Error(`${indexer.name} NZB download returned ${response.status}`);

@@ -1,4 +1,10 @@
-import { fanOut, Indexer } from '@/services/nzb2rd';
+import {
+	buildSearchUrl,
+	buildTextSearchUrl,
+	fanOut,
+	fetchNzbFrom,
+	Indexer,
+} from '@/services/nzb2rd';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -28,6 +34,18 @@ function answer(body: string, contentType = 'application/xml; charset=UTF-8') {
 afterEach(() => vi.restoreAllMocks());
 
 describe('an upstream that answers Newznab XML instead of JSON', () => {
+	it('uses the same NZB Finder format for title and pack searches and identifies the downloader', async () => {
+		const finder = { ...upstream('nf'), url: 'https://nzbfinder.ws/api' };
+		const movie = buildSearchUrl({ imdbId: 'tt0245429' }, finder);
+		const pack = buildTextSearchUrl('Frieren S01', 100, finder);
+		for (const url of [movie, pack]) expect(new URL(url).searchParams.get('o')).toBe('xml');
+		answer('<nzb/>');
+		await fetchNzbFrom(finder, 'example-release-id');
+		const [url, init] = vi.mocked(fetch).mock.calls[0];
+		expect(new URL(String(url)).searchParams.get('t')).toBe('get');
+		expect(new Headers(init?.headers).get('user-agent')).toContain('DebridMediaManager');
+	});
+
 	it('is read, not counted as a failure', async () => {
 		answer(indexerA);
 		const { ok, lists, answered } = await fanOut(() => 'https://xa.example/api', 'search', [
