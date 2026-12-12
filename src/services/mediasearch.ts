@@ -73,6 +73,7 @@ export interface HashlistTorrent {
 }
 
 export interface EnrichedHashlistTorrent extends HashlistTorrent {
+	seasonPack?: boolean;
 	title: string;
 	score: number;
 	mediaType: 'movie' | 'tv';

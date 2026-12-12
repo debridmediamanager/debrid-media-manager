@@ -71,9 +71,11 @@ import {
 import { getMediaId } from '@/utils/mediaId';
 import { getTypeByName } from '@/utils/mediaType';
 import getReleaseTags from '@/utils/score';
+import { namedSeasons } from '@/utils/seasonNaming';
 import { fetchBlockedHashes } from '@/utils/takedownClient';
 import { genericToastOptions, toasterPosition } from '@/utils/toastOptions';
 import { generateTokenAndHash } from '@/utils/token';
+import { parseTvEpisode } from '@/utils/tvEpisodes';
 import { uniqueByHash } from '@/utils/uniqueByHash';
 import {
 	CheckCircle,
@@ -117,6 +119,17 @@ async function confirmBulkAdd(count: number, service: string) {
 	return isConfirmed;
 }
 
+// A mixed list has no selected show. Require a named season so that a
+// movie labelled "Complete" cannot qualify. "Series 1.2of5" is one episode.
+function isSeasonPack(filename: string) {
+	const season = namedSeasons(filename).values().next().value;
+	if (season === undefined || /\b\d+of\d+\b/i.test(filename)) return false;
+	return (
+		parseTvEpisode(filename, { season, episodeCounts: {}, seasonCount: 0, anime: false })
+			.kind === 'pack'
+	);
+}
+
 // Parsing a filename costs ~0.15 ms, so a 176k-item list took ~27 s of main
 // thread in one go; with the page frozen that long Chrome offers to kill it.
 function enrichHashlistTorrent(torrent: HashlistTorrent): EnrichedHashlistTorrent {
@@ -141,6 +154,7 @@ function enrichHashlistTorrent(torrent: HashlistTorrent): EnrichedHashlistTorren
 		noVideos: false,
 		files: [],
 		...torrent,
+		seasonPack: isSeasonPack(torrent.filename),
 	} as EnrichedHashlistTorrent;
 }
 
@@ -193,6 +207,7 @@ function HashlistPage() {
 		[filteredList]
 	);
 	const [showOnlyAvailable, setShowOnlyAvailable] = useState(true);
+	const [packsOnly, setPacksOnly] = useState(false);
 	const [byTitle, setByTitle] = useState(false);
 	const [sortBy, setSortBy] = useState<SortBy>({ column: 'hash', direction: 'asc' });
 
@@ -482,7 +497,9 @@ function HashlistPage() {
 		const notYetDownloaded = await filterOutAlreadyDownloaded(userTorrentsList);
 		if (pass !== filterPassRef.current) return;
 		// userTorrentsList is already unique by hash; see fetchUserTorrentsList
-		let tmpList = notYetDownloaded;
+		let tmpList = packsOnly
+			? notYetDownloaded.filter((row) => row.seasonPack)
+			: notYetDownloaded;
 
 		// Filter for instantly available torrents if enabled and keys are present
 		if (showOnlyAvailable && anyDebridKey) {
@@ -526,6 +543,7 @@ function HashlistPage() {
 		userTorrentsList,
 		grouping,
 		router.query,
+		packsOnly,
 		showOnlyAvailable,
 	]);
 
@@ -1332,6 +1350,21 @@ function HashlistPage() {
 					}}
 				>
 					One per title
+				</button>
+				<button
+					className={`mr-2 mb-2 rounded border-2 ${
+						packsOnly
+							? 'border-green-500 bg-green-900/30 text-green-100'
+							: 'border-gray-500 bg-gray-900/30 text-gray-100'
+					} px-2 py-1 transition-colors`}
+					aria-pressed={packsOnly}
+					title="Show single-season and multi-season packs identified by filename"
+					onClick={() => {
+						setPacksOnly(!packsOnly);
+						setCurrentPage(1);
+					}}
+				>
+					Season packs only
 				</button>
 				{mounted && anyDebridKey && (
 					<button

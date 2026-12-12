@@ -1,4 +1,5 @@
 import paid from '@/test/fixtures/putio/recorded-paid-2026-11-15.json';
+import names from '@/test/fixtures/seasonNaming/hashlist-names-2026-11-11.json';
 import type { UserTorrent } from '@/torrent/userTorrent';
 import { convertToPutioUserTorrent } from '@/utils/fetchTorrents';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -199,6 +200,42 @@ describe('HashlistPage', () => {
 		).not.toBeInTheDocument();
 
 		vi.mocked(usePutioAccessToken).mockReturnValue(null);
+	});
+
+	it('filters recorded hashlist names to whole seasons before bulk actions and quick search', async () => {
+		const { usePutioAccessToken } = await import('@/hooks/auth');
+		const lz = (await import('lz-string')).default;
+		const rows = names.cases.slice(0, 10).map(({ name }, i) => ({
+			filename: name,
+			hash: (i + 1).toString(16).repeat(40),
+			bytes: 1024 ** 3,
+		}));
+		vi.mocked(lz.decompressFromEncodedURIComponent).mockReturnValue(JSON.stringify(rows));
+		vi.mocked(usePutioAccessToken).mockReturnValue('pt-token');
+		window.location.hash = '#list';
+		const HashlistPage = (await import('@/pages/hashlist')).default;
+		try {
+			render(<HashlistPage />);
+			await screen.findByText('PT Download (10)');
+			const packs = screen.getByRole('button', { name: 'Season packs only', pressed: false });
+			fireEvent.click(packs);
+			await screen.findByText('PT Download (6)');
+			for (const [i, row] of rows.entries()) {
+				expect(screen.queryAllByText(row.filename).length > 0).toBe(
+					[1, 3, 4, 6, 8, 9].includes(i)
+				);
+			}
+			fireEvent.change(screen.getByPlaceholderText(/quick search/), {
+				target: { value: 'Scrubs|Romulus' },
+			});
+			await screen.findByText('PT Download (1)');
+			fireEvent.click(packs);
+			await screen.findByText('PT Download (2)');
+		} finally {
+			vi.mocked(usePutioAccessToken).mockReturnValue(null);
+			vi.mocked(lz.decompressFromEncodedURIComponent).mockReturnValue('[]');
+			window.location.hash = '';
+		}
 	});
 
 	it('updates the shared row when put.io loads, finishes, or removes its transfer', async () => {
