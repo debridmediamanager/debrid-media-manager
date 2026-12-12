@@ -256,13 +256,20 @@ describe('IndexPage indexer entries', () => {
 	});
 
 	// Indexers first, torrent before Usenet as everywhere else in DMM, then the
-	// media server plugins.
-	it('lists the sponsor features indexers first, then plugins', () => {
+	// media server tools.
+	it('lists the sponsor features indexers first, then server tools', () => {
 		render(<IndexPage />);
 
 		const hrefs = Array.from(
 			screen.getByText('Sponsor features').closest('details')!.querySelectorAll('a')
 		).map((link) => link.getAttribute('href'));
-		expect(hrefs).toEqual(['/torznab', '/newznab', '/jellyfin', '/emby', '/wanted']);
+		expect(hrefs).toEqual([
+			'/torznab',
+			'/newznab',
+			'/rex-zurg',
+			'/jellyfin',
+			'/emby',
+			'/wanted',
+		]);
 	});
 });

@@ -620,6 +620,17 @@ function RecommendationView({
 					Setup steps
 				</h3>
 				<div className="flex flex-col items-start gap-2">
+					{recommendation.setupLinks.some(
+						(link) =>
+							link.href === 'https://notes.debridmediamanager.com/rex/with-zurg/'
+					) && (
+						<Link
+							href="/rex-zurg"
+							className="text-sm text-cyan-200 underline decoration-cyan-400/60 underline-offset-2 hover:text-white"
+						>
+							Configure rex + zurg with Docker Compose on Linux
+						</Link>
+					)}
 					{recommendation.setupLinks.map((link) => (
 						<a
 							key={link.href}

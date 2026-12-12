@@ -37,7 +37,7 @@ const PROFILE_WAIT_MS = 5000;
 export const SPONSOR_FEATURES_OPEN_KEY = 'dmm:sponsorFeaturesOpen';
 
 // Indexers first, torrent before Usenet as everywhere else in DMM, then the
-// media server plugins, then the wanted list zurg fetches.
+// media server tools, then the wanted list zurg fetches.
 const sponsorLinks = [
 	{
 		href: '/torznab',
@@ -50,6 +50,12 @@ const sponsorLinks = [
 		label: 'Usenet Indexer',
 		description: 'Prowlarr-compatible endpoint for sponsors',
 		color: 'border-violet-500 bg-violet-900/30 text-violet-100 hover:bg-violet-800/50',
+	},
+	{
+		href: '/rex-zurg',
+		label: 'rex + zurg',
+		description: 'Build a Docker Compose setup for Plex apps',
+		color: 'border-cyan-500 bg-cyan-900/30 text-cyan-100 hover:bg-cyan-800/50',
 	},
 	{
 		href: '/jellyfin',

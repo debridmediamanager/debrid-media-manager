@@ -871,6 +871,9 @@ describe('choose your setup page', () => {
 		expect(
 			within(screen.getByTestId('sponsorship-section')).getByText(footnote)
 		).toBeInTheDocument();
+		const compose = screen.queryByRole('link', { name: /Docker Compose on Linux/ });
+		if (source.test('My own Usenet')) expect(compose).toHaveAttribute('href', '/rex-zurg');
+		else expect(compose).not.toBeInTheDocument();
 	});
 
 	it('requires the conditional Plex choice before continuing', () => {
