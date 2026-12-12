@@ -151,6 +151,11 @@ describe('/api-docs page', () => {
 		expect(html).toContain('min-width: 32px');
 	});
 
+	it('leaves room to tap each sidebar group toggle', () => {
+		expect(html).toContain('button.text-sidebar-c-2');
+		expect(html).toContain('min-width: 24px');
+		expect(html).toContain('min-height: 24px');
+	});
 	it('is what /api-docs serves', async () => {
 		const config = await loadConfig();
 		if (!config.rewrites) throw new Error('Expected Next rewrite configuration');

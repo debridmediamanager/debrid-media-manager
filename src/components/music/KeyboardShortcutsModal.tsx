@@ -31,27 +31,30 @@ export default function KeyboardShortcutsModal({ onClose }: KeyboardShortcutsMod
 			aria-labelledby="music-shortcuts-title"
 		>
 			<div
-				className="relative mx-4 w-full max-w-sm rounded-2xl border border-white/10 bg-gray-900 p-6 shadow-2xl"
+				className="relative mx-4 max-h-[95dvh] w-full max-w-sm min-w-0 overflow-y-auto rounded-2xl border border-white/10 bg-gray-900 p-6 shadow-2xl max-sm:p-4"
 				onClick={(e) => e.stopPropagation()}
 			>
 				<button
 					type="button"
 					onClick={onClose}
 					aria-label="Close keyboard shortcuts"
-					className="absolute top-4 right-4 text-gray-400 transition-colors hover:text-white"
+					className="absolute top-2 right-2 p-2 text-gray-400 transition-colors hover:text-white"
 				>
 					<X className="h-5 w-5" />
 				</button>
 
-				<h2 id="music-shortcuts-title" className="mb-5 text-lg font-bold text-white">
+				<h2 id="music-shortcuts-title" className="mb-4 pr-8 text-lg font-bold text-white">
 					Keyboard Shortcuts
 				</h2>
 
 				<div className="flex flex-col gap-2.5">
 					{SHORTCUTS.map(({ key, description }) => (
-						<div key={key + description} className="flex items-center justify-between">
+						<div
+							key={key + description}
+							className="flex items-center justify-between gap-2"
+						>
 							<span className="text-sm text-gray-300">{description}</span>
-							<kbd className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-xs text-gray-300">
+							<kbd className="shrink-0 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-xs text-gray-300">
 								{key}
 							</kbd>
 						</div>

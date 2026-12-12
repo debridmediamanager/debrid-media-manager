@@ -14,6 +14,14 @@ describe('KeyboardShortcutsModal', () => {
 		expect(screen.getByText('Keyboard Shortcuts')).toBeInTheDocument();
 	});
 
+	it('keeps the shortcut list scrollable when the keyboard opens it on a short screen', () => {
+		render(<KeyboardShortcutsModal onClose={mockOnClose} />);
+		expect(screen.getByRole('dialog').firstElementChild).toHaveClass(
+			'max-h-[95dvh]',
+			'overflow-y-auto'
+		);
+		expect(screen.getByRole('button', { name: 'Close keyboard shortcuts' })).toHaveClass('p-2');
+	});
 	it('renders all shortcut entries', () => {
 		render(<KeyboardShortcutsModal onClose={mockOnClose} />);
 		expect(screen.getByText('Play / Pause')).toBeInTheDocument();
