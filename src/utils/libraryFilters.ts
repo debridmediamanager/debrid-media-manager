@@ -83,6 +83,12 @@ export const filterLibraryItems = ({
 			(torrent) => grouping.titleGroupsById[torrent.id].count > 1
 		);
 	}
+	if (statusValue === 'uniquetitle') {
+		filteredList = filteredList.filter(
+			(torrent) => grouping.titleGroupsById[torrent.id].count === 1
+		);
+		nextHelpText = 'Titles with one copy across all providers in your library.';
+	}
 	if (statusValue === 'samehash') {
 		filteredList = filteredList.filter(
 			(torrent) => (grouping.hashCounts.get(providerHashKey(torrent)) ?? 0) > 1

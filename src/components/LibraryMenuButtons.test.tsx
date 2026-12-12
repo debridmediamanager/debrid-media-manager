@@ -118,12 +118,29 @@ describe('LibraryMenuButtons', () => {
 
 	it('shows Same title link when sameTitleSize > sameHashSize', () => {
 		render(<LibraryMenuButtons {...defaultProps} sameHashSize={2} sameTitleSize={5} />);
-		expect(findLinkByText('title')).not.toBeNull();
+		expect(screen.queryByRole('link', { name: /Same\s+title/i })).not.toBeNull();
 	});
 
 	it('hides Same title link when sameTitleSize equals sameHashSize', () => {
 		render(<LibraryMenuButtons {...defaultProps} sameHashSize={3} sameTitleSize={3} />);
-		expect(findLinkByText('title')).toBeNull();
+		expect(screen.queryByRole('link', { name: /Same\s+title/i })).toBeNull();
+	});
+
+	it('toggles Unique titles independently of hash duplicates and keeps the provider and media filters', () => {
+		const props = {
+			...defaultProps,
+			currentPage: 3,
+			activeMediaType: 'movie',
+			activeService: 'tb',
+			sameTitleSize: 1,
+			sameHashSize: 1,
+		};
+		const { rerender } = render(<LibraryMenuButtons {...props} activeStatus="samehash" />);
+		const target = '/library?page=1&mediaType=movie&service=tb';
+		const link = () => screen.getByRole('link', { name: 'Unique titles' });
+		expect(link()).toHaveAttribute('href', target + '&status=uniquetitle');
+		rerender(<LibraryMenuButtons {...props} sameTitleSize={0} activeStatus="uniquetitle" />);
+		expect(link()).toHaveAttribute('href', target);
 	});
 
 	it('shows Selected link with count when selectedTorrentsSize > 0', () => {
@@ -154,7 +171,7 @@ describe('LibraryMenuButtons', () => {
 	it('hides all conditional links when counts are 0', () => {
 		render(<LibraryMenuButtons {...defaultProps} />);
 		expect(findLinkByText('hash')).toBeNull();
-		expect(findLinkByText('title')).toBeNull();
+		expect(screen.queryByRole('link', { name: /Same\s+title/i })).toBeNull();
 		expect(findLinkByText('Selected')).toBeNull();
 		expect(findLinkByText('progress')).toBeNull();
 		expect(findLinkByText('seeds')).toBeNull();

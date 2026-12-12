@@ -43,6 +43,27 @@ const createTorrent = (override: Partial<UserTorrent>): UserTorrent => ({
 });
 
 describe('filterLibraryItems', () => {
+	it('counts titles across providers before filtering and skips unresolved magnets', () => {
+		const only = createTorrent({ id: 'tb:a', title: 'Arrival', hash: 'a' });
+		const torrents = [
+			only,
+			createTorrent({ id: 'tb:b', title: 'Dune', hash: 'b' }),
+			createTorrent({ id: 'rd:c', title: 'Dune', hash: 'c' }),
+			createTorrent({ id: 'rd:d', title: 'Arrival', mediaType: 'tv', hash: 'd' }),
+			createTorrent({ id: 'tb:e', title: 'Magnet pending', hash: 'e' }),
+		];
+		expect(filterLibraryItems({ torrents, status: 'uniquetitle' }).list).toEqual([
+			only,
+			torrents[3],
+		]);
+		expect(filterLibraryItems({ torrents, status: 'uniquetitle', service: 'tb' }).list).toEqual(
+			[only]
+		);
+		expect(filterLibraryItems({ torrents, status: 'sametitle' }).list).toEqual(
+			torrents.slice(1, 3)
+		);
+	});
+
 	it('filters slow torrents', () => {
 		const slowTorrent = createTorrent({ id: 'slow', title: 'Slow', hash: 'h1' });
 		const normalTorrent = createTorrent({ id: 'normal', title: 'Normal', hash: 'h2' });

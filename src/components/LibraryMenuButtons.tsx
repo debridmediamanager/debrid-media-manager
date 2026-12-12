@@ -225,6 +225,16 @@ export default function LibraryMenuButtons({
 				</LibraryLinkButton>
 			)}
 
+			<LibraryLinkButton
+				href={buildHref({ status: 'uniquetitle' })}
+				deactivateHref={buildHref({ status: undefined })}
+				variant="teal"
+				size="sm"
+				active={activeStatus === 'uniquetitle'}
+			>
+				<Eye className="mr-1 inline-block h-4 w-4 text-teal-400" />
+				Unique titles
+			</LibraryLinkButton>
 			{selectedTorrentsSize > 0 && (
 				<LibraryLinkButton
 					href={buildHref({ status: 'selected' })}
