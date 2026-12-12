@@ -1,3 +1,5 @@
+import { toResults } from '@/services/easynews';
+import bear from '@/test/fixtures/easynews/search-cocaine-bear-2023-2026-10-25.json';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -77,6 +79,33 @@ describe('EasynewsResults', () => {
 		expect(screen.queryByLabelText('Easynews password')).not.toBeInTheDocument();
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
+
+	it.each([true, false])(
+		'explains where the NZB goes with Send to zurg set to %s',
+		async (send) => {
+			const user = userEvent.setup();
+			localStorage.setItem('en:account', JSON.stringify(ACCOUNT));
+			localStorage.setItem('en:sendToZurg', JSON.stringify(send));
+			const results = toResults(bear.data, { title: 'Cocaine Bear', year: '2023' });
+			mockApi().mockResolvedValueOnce({ ok: true, json: async () => ({ results }) });
+			render(
+				<EasynewsResults
+					title="Cocaine Bear"
+					imdbId="tt14209916"
+					kind="movie"
+					year="2023"
+				/>
+			);
+			await screen.findByText(results[0].title);
+			const hint = screen.getByText(/your browser saves the \.nzb file/i);
+			expect(hint).toHaveTextContent(/SABnzbd or NZBGet/);
+			expect(
+				screen.getAllByRole('button', { name: /Download NZB for/ })[0]
+			).toHaveAccessibleDescription(hint.textContent!);
+			await user.click(screen.getByRole('button', { name: /Download from Easynews/ }));
+			expect(hint).not.toBeInTheDocument();
+		}
+	);
 
 	it('searches once with the saved login', async () => {
 		localStorage.setItem('en:account', JSON.stringify(ACCOUNT));

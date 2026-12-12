@@ -14,7 +14,7 @@ import { castToastOptions } from '@/utils/toastOptions';
 import { openWatchWith } from '@/utils/watchService';
 import { Cast, Eye, FileDown, Loader2, Send } from 'lucide-react';
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
 
 type EasynewsResultsProps = {
@@ -77,6 +77,7 @@ const EasynewsResults = ({
 	rowFilter,
 }: EasynewsResultsProps) => {
 	const { isSponsor } = useSponsor();
+	const downloadHintId = useId();
 	const [wanted, setWanted] = useState<WantedItemResponse | null>(null);
 	// What the sponsor's zurg said it can take; null until it says, or for a zurg that does not.
 	const [takes, setTakes] = useState<WantedListResponse['takes']>(null);
@@ -304,6 +305,13 @@ const EasynewsResults = ({
 						</div>
 					)}
 
+					{!isLoading && !error && shown.length > 0 && (
+						<p id={downloadHintId} className="px-2 py-3 text-sm text-gray-300">
+							When you choose Download NZB, your browser saves the .nzb file to your
+							device. Open it in SABnzbd or NZBGet to download the video.
+						</p>
+					)}
+
 					{!isLoading && !error && results?.length === 0 && (
 						<p className="px-2 py-3 text-sm text-gray-400">
 							No Easynews results found.
@@ -376,6 +384,7 @@ const EasynewsResults = ({
 							onClick={() => downloadNzb(result)}
 							disabled={fetchingNzb !== null}
 							title="Download NZB"
+							aria-describedby={downloadHintId}
 							aria-label={`Download NZB for ${result.title}`}
 							className={showSend ? ICON_BUTTON : MAIN_BUTTON}
 						>
