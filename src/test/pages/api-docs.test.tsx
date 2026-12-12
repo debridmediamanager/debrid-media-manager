@@ -153,6 +153,7 @@ describe('/api-docs page', () => {
 
 	it('leaves room to tap each sidebar group toggle', () => {
 		expect(html).toContain('button.text-sidebar-c-2');
+		expect(html).toContain('.client-libraries__select, button.security-requirement-badge');
 		expect(html).toContain('min-width: 24px');
 		expect(html).toContain('min-height: 24px');
 	});

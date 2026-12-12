@@ -363,7 +363,7 @@ describe('IndexPage', () => {
 		expect(refreshButton.className).toBe(clearCacheButton.className);
 		expect(logoutButton.className).toBe(refreshButton.className);
 		// One text row like the footer, not three full-width buttons
-		expect(refreshButton).toHaveClass('underline');
+		expect(refreshButton).toHaveClass('underline', 'min-h-9');
 
 		const container = refreshButton.parentElement;
 		expect(container).not.toBeNull();

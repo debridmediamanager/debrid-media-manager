@@ -34,7 +34,8 @@
 				// the card's grid column grew to the code's width, sliding copy buttons off a phone
 				customCss: `
 					.scalar-card-content { grid-template-columns: minmax(0, 1fr); }
-					button.text-sidebar-c-2 {
+					button.text-sidebar-c-2, .scalar-button.h-fit.w-full, .scalar-button.h-full.w-fit,
+					.client-libraries__select, button.security-requirement-badge, .tab-list button.tab {
 						min-width: 24px;
 						min-height: 24px;
 					}

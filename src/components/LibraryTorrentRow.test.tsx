@@ -185,7 +185,7 @@ describe('LibraryTorrentRow Reinsert Functionality', () => {
 			const { container } = render(<LibraryTorrentRow {...pmProps()} />);
 			const actions = container.querySelectorAll('td button[title]');
 			expect(actions.length).toBeGreaterThan(0);
-			actions.forEach((b) => expect(b).toHaveClass('p-2.5', 'sm:p-0'));
+			actions.forEach((b) => expect(b).toHaveClass('p-2.5', 'lg:p-1'));
 		});
 
 		// A row whose transfer record was cleared reports no info hash, and

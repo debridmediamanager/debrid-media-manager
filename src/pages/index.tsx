@@ -270,7 +270,7 @@ function IndexPage() {
 	};
 
 	const actionButtonGroupClasses = 'grid w-full max-w-md gap-3 sm:grid-cols-2 md:grid-cols-3';
-	const maintenanceLinkClasses = 'haptic-sm max-sm:min-h-9 underline hover:text-gray-200';
+	const maintenanceLinkClasses = 'haptic-sm min-h-9 underline hover:text-gray-200';
 	const actionButtonClasses =
 		'haptic-sm w-full rounded border-2 border-gray-500 bg-gray-800/30 px-4 py-2 text-sm font-medium text-gray-100 transition-colors hover:bg-gray-700/50';
 

@@ -184,7 +184,7 @@ export default function MusicPlayerBar({
 			</div>
 
 			{/* Desktop layout */}
-			<div className="mx-auto hidden max-w-screen-2xl items-center gap-4 md:flex">
+			<div className="mx-auto hidden max-w-screen-2xl items-center gap-4 md:flex [&_button]:inline-flex [&_button]:min-h-8 [&_button]:min-w-8 [&_button]:items-center [&_button]:justify-center">
 				{/* Track info */}
 				<div className="flex w-72 items-center gap-4">
 					<div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-gray-800 shadow-lg">
@@ -218,7 +218,7 @@ export default function MusicPlayerBar({
 
 				{/* Player controls */}
 				<div className="flex flex-1 flex-col items-center gap-2">
-					<div className="flex items-center gap-6">
+					<div className="flex items-center gap-3">
 						<button
 							type="button"
 							onClick={onToggleShuffle}

@@ -110,6 +110,10 @@ describe('MusicPlayerBar', () => {
 		const props = defaultProps();
 		render(<MusicPlayerBar {...props} />);
 		const queueButtons = screen.getAllByTitle('Queue');
+		expect(queueButtons[1].closest('.md\\:flex')).toHaveClass(
+			'[&_button]:min-h-8',
+			'[&_button]:min-w-8'
+		);
 		await userEvent.setup().click(queueButtons[0]);
 		expect(props.onToggleQueue).toHaveBeenCalled();
 	});
