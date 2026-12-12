@@ -255,6 +255,22 @@ describe('Newznab setup page, for a sponsor', () => {
 // Asked for in #dmm-support on 2026-12-03: how many of the day's grabs a key
 // has left, without tripping the limit to find out.
 describe('Newznab setup page, grab counter', () => {
+	it('explains both blocking budgets without a grab', async () => {
+		asSponsor();
+		fetchMock.mockResolvedValue({
+			ok: true,
+			json: async () => ({
+				grabs: { used: 250, limit: 250, freesAt: 2000000000000 },
+				burst: { used: 16, limit: 15, freesAt: 1900000000000 },
+			}),
+		});
+		render(<NewznabSetupPage />);
+		const counter = await screen.findByTestId('grab-counter');
+		expect(counter).toHaveTextContent('15 of 15');
+		expect(counter).toHaveTextContent('Both DMM limits reached');
+		expect(counter.querySelector('time')?.dateTime).toBe(new Date(2000000000000).toISOString());
+		expect(fetchMock).toHaveBeenCalledTimes(1);
+	});
 	it("shows a sponsor how many of the day's grabs the key has spent", async () => {
 		asSponsor();
 		answerUsage({ used: 37, limit: 250, windowSeconds: 86400, freesAt: null });

@@ -93,14 +93,14 @@ interface GrabUsage {
  * guide, and an error box there would only suggest the indexer is broken.
  */
 function GrabCounter() {
-	const [usage, setUsage] = useState<GrabUsage | null>(null);
+	const [data, setUsage] = useState<{ grabs: GrabUsage; burst?: GrabUsage } | null>(null);
 
 	useEffect(() => {
 		let cancelled = false;
 		fetch('/api/newznab/usage', { headers: sponsorHeaders() })
 			.then((res) => (res.ok ? res.json() : null))
 			.then((data) => {
-				if (!cancelled && data?.grabs) setUsage(data.grabs);
+				if (!cancelled && data?.grabs) setUsage(data);
 			})
 			.catch(() => {});
 		return () => {
@@ -108,7 +108,16 @@ function GrabCounter() {
 		};
 	}, []);
 
-	if (!usage) return null;
+	if (!data) return null;
+	const { grabs: usage, burst } = data;
+	const dailyFull = usage.used >= usage.limit;
+	const burstFull = burst && burst.used >= burst.limit;
+	const blocked = dailyFull || burstFull;
+	const retry =
+		(dailyFull && !usage.freesAt) || (burstFull && !burst?.freesAt)
+			? null
+			: Math.max(usage.freesAt ?? 0, burst?.freesAt ?? 0);
+
 	// A budget that counts refused grabs can read over its limit; the overflow
 	// is retries, not downloads, so it is not shown as such.
 	const used = Math.min(usage.used, usage.limit);
@@ -117,19 +126,44 @@ function GrabCounter() {
 			<strong>
 				{used} of {usage.limit}
 			</strong>{' '}
-			grabs used in the last 24 hours.
-			{usage.freesAt ? (
-				<span className="text-gray-400">
-					{' '}
-					The next one frees up at{' '}
-					{new Date(usage.freesAt).toLocaleString(undefined, {
-						weekday: 'short',
-						hour: '2-digit',
-						minute: '2-digit',
-					})}
-					.
+			grabs used in the last 24 hours.{' '}
+			{burst && (
+				<>
+					<strong>
+						{Math.min(burst.used, burst.limit)} of {burst.limit}
+					</strong>{' '}
+					in the last minute.{' '}
+				</>
+			)}
+			{blocked && (
+				<span className="block text-amber-200">
+					{dailyFull && burstFull
+						? 'Both DMM limits reached.'
+						: dailyFull
+							? 'DMM daily limit reached.'
+							: 'DMM minute limit reached.'}{' '}
+					{retry ? (
+						<>
+							The next one frees up at{' '}
+							<time dateTime={new Date(retry).toISOString()}>
+								{new Date(retry).toLocaleString(undefined, {
+									weekday: 'short',
+									hour: '2-digit',
+									minute: '2-digit',
+									second: '2-digit',
+								})}
+							</time>{' '}
+							if no more requests arrive.
+						</>
+					) : (
+						'Retry time unknown.'
+					)}
 				</span>
-			) : null}
+			)}
+			<span className="block text-gray-400">
+				Stored NZBs still count against DMM limits. They skip the upstream download.
+				Upstream limits are separate and their remaining quota is unknown.
+			</span>
 		</p>
 	);
 }

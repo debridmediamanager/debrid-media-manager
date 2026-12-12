@@ -1122,6 +1122,7 @@ describe('GET /api/newznab/api grab', () => {
 
 		const res = await run({ t: 'get', id: token(), apikey: SPONSOR_KEY });
 
+		expect(res._getHeaders()['X-DMM-Grab']).toBe('burst');
 		expect(res._getStatusCode()).toBe(429);
 		expect(body(res)).toContain('<error code="500"');
 		expect(Number(res._getHeaders()['Retry-After'])).toBeGreaterThan(0);
@@ -1156,7 +1157,16 @@ describe('GET /api/newznab/api grab', () => {
 				res as any
 			);
 			expect(res._getStatusCode()).toBe(200);
-			return (res._getData() as { grabs: Record<string, unknown> }).grabs;
+			const { grabs, burst } = res._getData() as {
+				grabs: Record<string, unknown>;
+				burst: Record<string, unknown>;
+			};
+			expect(burst).toMatchObject({
+				used: grabs.used,
+				limit: RATE_LIMIT_CONFIGS.newznabGrab.rateLimit,
+				windowSeconds: 60,
+			});
+			return grabs;
 		};
 
 		expect(await usage()).toMatchObject({ used: 0, limit: 250 });
@@ -1206,6 +1216,7 @@ describe('GET /api/newznab/api grab', () => {
 		// 300, not the 429 a spent sponsor budget gets: a Request limit reached
 		// benches the whole of DMM in an *arr for a day, and only one upstream
 		// is out. The client moves on to another release instead.
+		expect(refused._getHeaders()['X-DMM-Grab']).toBe('upstream-limit');
 		expect(refused._getStatusCode()).toBe(200);
 		expect(body(refused)).toContain('<error code="300"');
 		expect(body(refused)).not.toContain('First Upstream');
@@ -1223,9 +1234,9 @@ describe('GET /api/newznab/api grab', () => {
 		setIndexers([{ ...INDEXERS[0], grabLimit: { rateLimit: 1, windowSeconds: 86400 } }]);
 
 		mockGetStored.mockResolvedValueOnce(CURRENT_STORED_NZB);
-		expect(body(await run({ t: 'get', id: token(), apikey: SPONSOR_KEY }))).toBe(
-			withAlternatesMeta(CURRENT_STORED_NZB, [], token())
-		);
+		const hit = await run({ t: 'get', id: token(), apikey: SPONSOR_KEY });
+		expect(hit._getHeaders()['X-DMM-Grab']).toBe('stored');
+		expect(body(hit)).toBe(withAlternatesMeta(CURRENT_STORED_NZB, [], token()));
 
 		await run({ t: 'get', id: token(), apikey: SPONSOR_KEY });
 		expect(fetchedUrls().filter((url) => url.includes('t=get'))).toHaveLength(1);

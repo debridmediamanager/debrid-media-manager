@@ -160,9 +160,11 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 	// check runs first so a client hammering it does not also burn the day's.
 	const identifier = newznabBudgetId(auth.sponsor.shortId);
 	if (!(await checkRateLimitFor(identifier, RATE_LIMIT_CONFIGS.newznabGrab, res))) {
+		res.setHeader('X-DMM-Grab', 'burst');
 		return sendRateLimited(res);
 	}
 	if (!(await checkRateLimitFor(identifier, RATE_LIMIT_CONFIGS.newznabGrabDay, res))) {
+		res.setHeader('X-DMM-Grab', 'daily');
 		return sendRateLimited(res);
 	}
 
@@ -239,6 +241,7 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 					}
 				);
 			}
+			res.setHeader('X-DMM-Grab', 'stored');
 			return sendNzb(
 				res,
 				link,
@@ -270,6 +273,7 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 			countRefused: false,
 		});
 		if (!success) {
+			res.setHeader('X-DMM-Grab', 'upstream-limit');
 			console.warn(`Newznab: refusing a grab from ${indexer.name}, over its grab limit`);
 			return sendError(res, 200, 300, 'That release could not be downloaded');
 		}
@@ -282,6 +286,7 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 		// Logged with the indexer's name; answered without it. `fetchNzbFrom`
 		// names the server in its message, and that name is the one thing this
 		// endpoint exists to keep out of a client's hands.
+		res.setHeader('X-DMM-Grab', 'upstream-failed');
 		console.error('Newznab grab failed upstream:', error);
 		return sendError(res, 200, 300, 'That release could not be downloaded');
 	}
@@ -304,6 +309,7 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 		console.error('Newznab NZB store write failed:', error);
 	});
 
+	res.setHeader('X-DMM-Grab', 'fetched');
 	return sendNzb(res, link, cleaned.xml, cleaned.removed.join('; '), alternates, servedToken);
 }
 
