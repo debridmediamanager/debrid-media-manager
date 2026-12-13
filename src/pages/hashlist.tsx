@@ -12,13 +12,6 @@ import {
 import { deleteMagnetAd, getMagnetStatus, uploadMagnet } from '@/services/allDebrid';
 import { EnrichedHashlistTorrent, Hashlist, HashlistTorrent } from '@/services/mediasearch';
 import { RD_BULK_ADD_SPACING_MS } from '@/services/realDebrid';
-import {
-	checkCachedStatus,
-	createTorrent,
-	getTorrentList,
-	TorBoxRateLimitError,
-} from '@/services/torbox';
-import { TorBoxTorrentInfo } from '@/services/types';
 import UserTorrentDB from '@/torrent/db';
 import {
 	describeAdAddError,
@@ -27,6 +20,7 @@ import {
 	handleAddAsMagnetInPm,
 	handleAddAsMagnetInPt,
 	handleAddAsMagnetInRd,
+	handleAddAsMagnetInTb,
 	handleAddMultipleHashesInDl,
 	handleAddMultipleHashesInPt,
 } from '@/utils/addMagnet';
@@ -40,11 +34,7 @@ import {
 	handleDeleteRdTorrent,
 	handleDeleteTbTorrent,
 } from '@/utils/deleteTorrent';
-import {
-	convertToAllDebridUserTorrent,
-	convertToTbUserTorrent,
-	convertToUserTorrent,
-} from '@/utils/fetchTorrents';
+import { convertToAllDebridUserTorrent, convertToUserTorrent } from '@/utils/fetchTorrents';
 import { filenameParse } from '@/utils/filenameParse';
 import { bestPerTitle, groupHashlist } from '@/utils/hashlistGrouping';
 import {
@@ -70,11 +60,13 @@ import {
 } from '@/utils/libraryIdentify';
 import { getMediaId } from '@/utils/mediaId';
 import { getTypeByName } from '@/utils/mediaType';
+import { removeProviderRows } from '@/utils/removeProviderRows';
 import getReleaseTags from '@/utils/score';
 import { fansubShaped, namedSeasons, SPANISH_CHAPTER } from '@/utils/seasonNaming';
 import { fetchBlockedHashes } from '@/utils/takedownClient';
 import { genericToastOptions, toasterPosition } from '@/utils/toastOptions';
 import { generateTokenAndHash } from '@/utils/token';
+import { TorBoxNotCachedError } from '@/utils/torboxCache';
 import { FANSUB_SEASON, parseTvEpisode } from '@/utils/tvEpisodes';
 import { uniqueByHash } from '@/utils/uniqueByHash';
 import {
@@ -205,7 +197,19 @@ function HashlistPage() {
 	}, [query]);
 
 	const [hashlistTitle, setHashlistTitle] = useState<string>('');
-	const [userTorrentsList, setUserTorrentsList] = useState<EnrichedHashlistTorrent[]>([]);
+	// The checks return their counts as soon as they apply their rows. React may
+	// defer a state updater or run it twice, so merge each batch once here and
+	// give React the resulting snapshot. Concurrent providers share the same list.
+	const latestRows = useRef<EnrichedHashlistTorrent[]>([]);
+	const [userTorrentsList, renderList] = useState<EnrichedHashlistTorrent[]>([]);
+	const setUserTorrentsList = useCallback(
+		(update: React.SetStateAction<EnrichedHashlistTorrent[]>) => {
+			const rows = typeof update === 'function' ? update(latestRows.current) : update;
+			latestRows.current = rows;
+			renderList(rows);
+		},
+		[]
+	);
 	const [filteredList, setFilteredList] = useState<EnrichedHashlistTorrent[]>([]);
 	const rdBulkCandidates = useMemo(
 		() => filteredList.filter((t) => t.rdAvailable),
@@ -359,7 +363,9 @@ function HashlistPage() {
 			fetchBlockedHashes(),
 		]);
 		const unblocked = (torrents: HashlistTorrent[]) =>
-			torrents.filter((torrent) => !blocked.has(torrent.hash?.toLowerCase()));
+			torrents
+				.filter((torrent) => !blocked.has(torrent.hash?.toLowerCase()))
+				.map((t) => ({ ...t, hash: t.hash.toLowerCase() }));
 		// No #fragment means no list was shared, not that reading one failed.
 		if (!jsonString) return [];
 		if (jsonString.charAt(0) !== '[') {
@@ -448,7 +454,7 @@ function HashlistPage() {
 				setUserTorrentsList
 			);
 		});
-	}, [listHashes, rdKey, adKey, tbKey, pmKey, ocKey, dlKey]);
+	}, [listHashes, rdKey, adKey, tbKey, pmKey, ocKey, dlKey, setUserTorrentsList]);
 
 	const [hashAndProgress, setHashAndProgress] = useState<Record<string, number>>({});
 	async function fetchHashAndProgress(hash?: string) {
@@ -519,10 +525,6 @@ function HashlistPage() {
 			);
 		}
 
-		if (Object.keys(router.query).length === 0) {
-			setFilteredList(applyQuickSearch(tmpList));
-			return;
-		}
 		const { filter: titleFilter, mediaType } = router.query;
 		if (titleFilter) {
 			const decodedTitleFilter = decodeURIComponent(titleFilter as string);
@@ -532,12 +534,11 @@ function HashlistPage() {
 					grouping.keyOf.get(t.hash) === decodedTitleFilter ||
 					t.title === decodedTitleFilter
 			);
-			setFilteredList(applyQuickSearch(tmpList));
 		}
 		if (mediaType) {
 			tmpList = tmpList.filter((t) => mediaType === grouping.kindOf.get(t.hash));
-			setFilteredList(applyQuickSearch(tmpList));
 		}
+		setFilteredList(applyQuickSearch(tmpList));
 	}
 	useEffect(() => {
 		filterList();
@@ -699,106 +700,34 @@ function HashlistPage() {
 		}
 	}
 
-	function wrapDownloadFilesInAdFn(t: EnrichedHashlistTorrent) {
-		return async () => await addAd(t.hash);
-	}
-	async function downloadNonDupeTorrentsInAd() {
+	type AddOutcome = 'added' | 'queued' | 'skipped' | 'failed';
+	async function downloadMissing(
+		provider: string,
+		add: (hash: string, bulk: boolean) => Promise<AddOutcome>
+	) {
 		const libraryHashes = await torrentDB.hashes();
-		const yetToDownload = filteredList
+		const tasks = filteredList
 			.filter((t) => !libraryHashes.has(t.hash))
-			.map(wrapDownloadFilesInAdFn);
-		if (yetToDownload.length === 0) {
-			toast.custom(
-				(t) => (
-					<div className="flex items-center rounded-lg bg-gray-800 px-4 py-3 text-white shadow-lg">
-						<CheckCircle className="mr-2 h-5 w-5 text-green-500" />
-						<span>Everything already downloaded</span>
-					</div>
-				),
-				genericToastOptions
-			);
+			.map((t) => () => add(t.hash, true));
+		if (!tasks.length) {
+			toast('Everything already downloaded', genericToastOptions);
 			return;
 		}
-		if (!(await confirmBulkAdd(yetToDownload.length, 'AllDebrid'))) return;
-
-		const progressToast = toast.loading(`Downloading 0/${yetToDownload.length} torrents...`);
-
-		const [results, errors] = await runConcurrentFunctions(
-			yetToDownload,
-			4,
-			0,
-			(completed, total, errorCount) => {
-				const message =
-					errorCount > 0
-						? `Downloading ${completed}/${total} torrents (${errorCount} errors)...`
-						: `Downloading ${completed}/${total} torrents...`;
-				toast.loading(message, { id: progressToast });
-			}
-		);
-
-		// Update the progress toast to show final result
-		if (errors.length && results.length) {
-			toast.error(`Downloaded ${results.length}; ${errors.length} failed.`, {
-				id: progressToast,
-			});
-		} else if (errors.length) {
-			toast.error(`Failed to download ${errors.length} torrents.`, { id: progressToast });
-		} else if (results.length) {
-			toast.success(`Started ${results.length} downloads.`, { id: progressToast });
-		} else {
-			toast.dismiss(progressToast);
-		}
-	}
-
-	function wrapDownloadFilesInTbFn(t: EnrichedHashlistTorrent) {
-		return async () => await addTb(t.hash);
-	}
-	async function downloadNonDupeTorrentsInTb() {
-		const libraryHashes = await torrentDB.hashes();
-		const yetToDownload = filteredList
-			.filter((t) => !libraryHashes.has(t.hash))
-			.map(wrapDownloadFilesInTbFn);
-		if (yetToDownload.length === 0) {
-			toast.custom(
-				(t) => (
-					<div className="flex items-center rounded-lg bg-gray-800 px-4 py-3 text-white shadow-lg">
-						<CheckCircle className="mr-2 h-5 w-5 text-green-500" />
-						<span>Everything already downloaded</span>
-					</div>
-				),
-				genericToastOptions
-			);
-			return;
-		}
-		if (!(await confirmBulkAdd(yetToDownload.length, 'TorBox'))) return;
-
-		const progressToast = toast.loading(`Downloading 0/${yetToDownload.length} torrents...`);
-
-		const [results, errors] = await runConcurrentFunctions(
-			yetToDownload,
-			4,
-			0,
-			(completed, total, errorCount) => {
-				const message =
-					errorCount > 0
-						? `Downloading ${completed}/${total} torrents (${errorCount} errors)...`
-						: `Downloading ${completed}/${total} torrents...`;
-				toast.loading(message, { id: progressToast });
-			}
-		);
-
-		// Update the progress toast to show final result
-		if (errors.length && results.length) {
-			toast.error(`Downloaded ${results.length}; ${errors.length} failed.`, {
-				id: progressToast,
-			});
-		} else if (errors.length) {
-			toast.error(`Failed to download ${errors.length} torrents.`, { id: progressToast });
-		} else if (results.length) {
-			toast.success(`Started ${results.length} downloads.`, { id: progressToast });
-		} else {
-			toast.dismiss(progressToast);
-		}
+		if (!(await confirmBulkAdd(tasks.length, provider))) return;
+		const id = toast.loading(`Adding 0/${tasks.length} torrents...`);
+		const [results, errors] = await runConcurrentFunctions(tasks, 4, 0, (done, total) => {
+			toast.loading(`Adding ${done}/${total} torrents...`, { id });
+		});
+		const counts = { added: 0, queued: 0, skipped: 0, failed: errors.length };
+		for (const outcome of results) counts[outcome]++;
+		const message =
+			Object.entries(counts)
+				.filter(([, n]) => n)
+				.map(([label, n]) => n + ' ' + label)
+				.join(', ') + '.';
+		const notify =
+			counts.failed || (!counts.added && !counts.queued) ? toast.error : toast.success;
+		notify(message, { ...genericToastOptions, id });
 	}
 
 	async function addRd(hash: string, filename: string) {
@@ -827,159 +756,134 @@ function HashlistPage() {
 		);
 	}
 
-	async function addAd(hash: string) {
+	async function addAd(hash: string, bulk = false): Promise<AddOutcome> {
 		try {
-			// AllDebrid removed /magnet/instant, so the upload *is* the cache
-			// probe: `ready` tells us whether it was already cached, and a miss
-			// has to be deleted again because uploading added it to the account.
-			const magnetUri = hash.startsWith('magnet:?') ? hash : `magnet:?xt=urn:btih:${hash}`;
-			const resp = await uploadMagnet(adKey!, [magnetUri]);
-			if (resp.magnets.length === 0 || resp.magnets[0].error) {
+			// The upload is the AD probe. Clean up a miss before reporting a skip.
+			const { magnets } = await uploadMagnet(adKey!, [`magnet:?xt=urn:btih:${hash}`]);
+			const magnet = magnets[0];
+			if (!magnet?.id || magnet.error) {
+				if (!bulk)
+					toast.error(
+						describeAdAddError(magnet?.error, 'Failed to add hash to AD.'),
+						genericToastOptions
+					);
+				return 'failed';
+			}
+			if (!magnet.ready) {
+				await deleteMagnetAd(adKey!, magnet.id);
+				if (!bulk) toast.error('Torrent not instant in AD. Skipped.', genericToastOptions);
+				return 'skipped';
+			}
+			const status = await getMagnetStatus(adKey!, String(magnet.id));
+			const row = status.data?.magnets?.[0];
+			if (!row) throw new Error('AllDebrid did not confirm the transfer.');
+			const userTorrent = convertToAllDebridUserTorrent(row);
+			await torrentDB.addAll([userTorrent]);
+			addToCache(userTorrent);
+			await fetchHashAndProgress(hash);
+			if (!bulk) toast.success('Torrent added to AD.', genericToastOptions);
+			return 'added';
+		} catch (error) {
+			if (!bulk)
 				toast.error(
-					describeAdAddError(resp.magnets[0]?.error, 'Failed to add hash to AD.'),
+					describeAdAddError(error, 'Failed to add hash to AD.'),
 					genericToastOptions
 				);
-				return;
-			}
-			if (!resp.magnets[0].ready) {
-				if (resp.magnets[0].id) {
-					await deleteMagnetAd(adKey!, resp.magnets[0].id).catch(() => {});
-				}
-				toast.error('Torrent not instant in AD; skipped.', genericToastOptions);
-				return;
-			}
-			if (resp.magnets[0].id) {
-				const statusResp = await getMagnetStatus(adKey!, String(resp.magnets[0].id));
-				if (statusResp.data?.magnets?.[0]) {
-					const userTorrent = convertToAllDebridUserTorrent(statusResp.data.magnets[0]);
-					await torrentDB.addAll([userTorrent]);
-					addToCache(userTorrent);
-					await fetchHashAndProgress(hash);
-					toast.success('Torrent added to AD.', genericToastOptions);
-				}
-			}
-		} catch (error) {
-			console.error('Error adding magnet to AllDebrid:', error);
-			toast.error(
-				describeAdAddError(error, 'Failed to add hash to AD.'),
-				genericToastOptions
-			);
+			return 'failed';
 		}
 	}
 
 	async function deleteRd(hash: string) {
-		const torrents = await torrentDB.getAllByHash(hash);
-		for (const t of torrents) {
-			if (!t.id.startsWith('rd:')) continue;
-			await handleDeleteRdTorrent(rdKey!, t.id);
-			await torrentDB.deleteByHash('rd', hash);
-			removeFromCache(t.id); // Update global cache
-			setHashAndProgress((prev) => {
-				const newHashAndProgress = { ...prev };
-				delete newHashAndProgress[`rd:${hash}`];
-				return newHashAndProgress;
-			});
-		}
+		await removeProviderRows(
+			torrentDB,
+			'rd',
+			hash,
+			(id) => handleDeleteRdTorrent(rdKey!, id),
+			removeFromCache,
+			setHashAndProgress
+		);
 	}
 
 	async function deleteAd(hash: string) {
-		const torrents = await torrentDB.getAllByHash(hash);
-		for (const t of torrents) {
-			if (!t.id.startsWith('ad:')) continue;
-			await handleDeleteAdTorrent(adKey!, t.id);
-			await torrentDB.deleteByHash('ad', hash);
-			removeFromCache(t.id); // Update global cache
-			setHashAndProgress((prev) => {
-				const newHashAndProgress = { ...prev };
-				delete newHashAndProgress[`ad:${hash}`];
-				return newHashAndProgress;
-			});
-		}
+		await removeProviderRows(
+			torrentDB,
+			'ad',
+			hash,
+			(id) => handleDeleteAdTorrent(adKey!, id),
+			removeFromCache,
+			setHashAndProgress
+		);
 	}
 
-	async function addTb(hash: string) {
+	async function addTb(hash: string, bulk = false): Promise<AddOutcome> {
+		let queued = false;
 		try {
-			// Check if instant first
-			const instantResp = await checkCachedStatus(
-				{ hash: [hash], format: 'object', list_files: true },
-				tbKey!
+			await handleAddAsMagnetInTb(
+				tbKey!,
+				hash,
+				async (userTorrent) => {
+					await torrentDB.addAll([userTorrent]);
+					addToCache(userTorrent);
+					await fetchHashAndProgress(hash);
+				},
+				bulk,
+				{
+					cacheOnly: true,
+					onQueued: () => {
+						queued = true;
+					},
+				}
 			);
-			const cachedData = instantResp.data as any;
-			if (!cachedData?.[hash]) {
-				toast.error('Torrent not instant in TorBox; skipped.', genericToastOptions);
-				return;
-			}
-
-			// Add the magnet
-			const magnetUri = hash.startsWith('magnet:?') ? hash : `magnet:?xt=urn:btih:${hash}`;
-			const resp = await createTorrent(tbKey!, { magnet: magnetUri });
-			if (!resp.success || !resp.data?.torrent_id) {
-				toast.error('Failed to add hash to TorBox.', genericToastOptions);
-				return;
-			}
-
-			const torrentInfo = await getTorrentList(tbKey!, { id: resp.data.torrent_id });
-			if (torrentInfo.success && torrentInfo.data) {
-				const info = torrentInfo.data as TorBoxTorrentInfo;
-				const userTorrent = convertToTbUserTorrent(info);
-				await torrentDB.addAll([userTorrent]);
-				addToCache(userTorrent);
-				await fetchHashAndProgress(hash);
-				toast.success('Torrent added to TorBox.', genericToastOptions);
-			}
+			return queued ? 'queued' : 'added';
 		} catch (error) {
-			console.error('Error adding magnet to TorBox:', error);
-			if (error instanceof TorBoxRateLimitError) {
-				toast.error(
-					'TorBox rate limit exceeded. Please wait and try again.',
-					genericToastOptions
+			if (error instanceof TorBoxNotCachedError) {
+				setUserTorrentsList((rows) =>
+					rows.map((row) => (row.hash === hash ? { ...row, tbAvailable: false } : row))
 				);
-			} else {
-				toast.error('Failed to add hash to TorBox.', genericToastOptions);
+				return 'skipped';
 			}
+			return 'failed';
 		}
 	}
 
 	async function deleteTb(hash: string) {
-		const torrents = await torrentDB.getAllByHash(hash);
-		for (const t of torrents) {
-			if (!t.id.startsWith('tb:')) continue;
-			await handleDeleteTbTorrent(tbKey!, t.id);
-			await torrentDB.deleteByHash('tb', hash);
-			removeFromCache(t.id); // Update global cache
-			setHashAndProgress((prev) => {
-				const newHashAndProgress = { ...prev };
-				delete newHashAndProgress[`tb:${hash}`];
-				return newHashAndProgress;
-			});
-		}
+		await removeProviderRows(
+			torrentDB,
+			'tb',
+			hash,
+			(id) => handleDeleteTbTorrent(tbKey!, id),
+			removeFromCache,
+			setHashAndProgress
+		);
 	}
 
-	async function addPm(hash: string) {
+	async function addPm(hash: string, bulk = false): Promise<AddOutcome> {
 		try {
-			await handleAddAsMagnetInPm(pmKey!, hash, async (userTorrent) => {
-				await torrentDB.addAll([userTorrent]);
-				addToCache(userTorrent);
-				await fetchHashAndProgress(hash);
-			});
+			await handleAddAsMagnetInPm(
+				pmKey!,
+				hash,
+				async (userTorrent) => {
+					await torrentDB.addAll([userTorrent]);
+					addToCache(userTorrent);
+					await fetchHashAndProgress(hash);
+				},
+				bulk
+			);
+			return 'added';
 		} catch {
-			// handleAddAsMagnetInPm reports its own failure
+			return 'failed';
 		}
 	}
 
 	async function deletePm(hash: string) {
-		const torrents = await torrentDB.getAllByHash(hash);
-		for (const t of torrents) {
-			if (!t.id.startsWith('pm:')) continue;
-			await handleDeletePmTorrent(pmKey!, t.id);
-			await torrentDB.deleteByHash('pm', hash);
-			removeFromCache(t.id);
-			setHashAndProgress((prev) => {
-				const newHashAndProgress = { ...prev };
-				delete newHashAndProgress[`pm:${hash}`];
-				return newHashAndProgress;
-			});
-		}
+		await removeProviderRows(
+			torrentDB,
+			'pm',
+			hash,
+			(id) => handleDeletePmTorrent(pmKey!, id),
+			removeFromCache,
+			setHashAndProgress
+		);
 	}
 
 	/**
@@ -1004,20 +908,14 @@ function HashlistPage() {
 	}
 
 	async function deleteDl(hash: string) {
-		const torrents = await torrentDB.getAllByHash(hash);
-		for (const t of torrents) {
-			if (!t.id.startsWith('dl:')) continue;
-			// Debrid-Link's remove never reports a failure, so the local row goes
-			// either way and the next library listing is what settles it.
-			await handleDeleteDlTorrent(dlKey!, t.id);
-			await torrentDB.deleteByHash('dl', hash);
-			removeFromCache(t.id);
-			setHashAndProgress((prev) => {
-				const newHashAndProgress = { ...prev };
-				delete newHashAndProgress[`dl:${hash}`];
-				return newHashAndProgress;
-			});
-		}
+		await removeProviderRows(
+			torrentDB,
+			'dl',
+			hash,
+			(id) => handleDeleteDlTorrent(dlKey!, id),
+			removeFromCache,
+			setHashAndProgress
+		);
 	}
 
 	/**
@@ -1091,111 +989,33 @@ function HashlistPage() {
 		});
 	}
 
-	async function addOc(hash: string) {
+	async function addOc(hash: string, bulk = false): Promise<AddOutcome> {
 		try {
-			await handleAddAsMagnetInOc(ocKey!, hash, async (userTorrent) => {
-				await torrentDB.addAll([userTorrent]);
-				addToCache(userTorrent);
-				await fetchHashAndProgress(hash);
-			});
+			await handleAddAsMagnetInOc(
+				ocKey!,
+				hash,
+				async (userTorrent) => {
+					await torrentDB.addAll([userTorrent]);
+					addToCache(userTorrent);
+					await fetchHashAndProgress(hash);
+				},
+				bulk
+			);
+			return 'added';
 		} catch {
-			// handleAddAsMagnetInOc reports its own failure
+			return 'failed';
 		}
 	}
 
 	async function deleteOc(hash: string) {
-		const torrents = await torrentDB.getAllByHash(hash);
-		for (const t of torrents) {
-			if (!t.id.startsWith('oc:')) continue;
-			await handleDeleteOcTorrent(ocKey!, t.id);
-			await torrentDB.deleteByHash('oc', hash);
-			removeFromCache(t.id);
-			setHashAndProgress((prev) => {
-				const newHashAndProgress = { ...prev };
-				delete newHashAndProgress[`oc:${hash}`];
-				return newHashAndProgress;
-			});
-		}
-	}
-
-	function wrapDownloadFilesInOcFn(t: EnrichedHashlistTorrent) {
-		return async () => await addOc(t.hash);
-	}
-
-	async function downloadNonDupeTorrentsInOc() {
-		const libraryHashes = await torrentDB.hashes();
-		const yetToDownload = filteredList
-			.filter((t) => !libraryHashes.has(t.hash))
-			.map(wrapDownloadFilesInOcFn);
-		if (yetToDownload.length === 0) {
-			toast('Everything already downloaded', genericToastOptions);
-			return;
-		}
-		if (!(await confirmBulkAdd(yetToDownload.length, 'Offcloud'))) return;
-
-		const progressToast = toast.loading(`Downloading 0/${yetToDownload.length} torrents...`);
-		const [results, errors] = await runConcurrentFunctions(
-			yetToDownload,
-			4,
-			0,
-			(completed, total, errorCount) => {
-				toast.loading(
-					`Downloading ${completed}/${total} torrents...` +
-						(errorCount ? ` (${errorCount} failed)` : ''),
-					{ id: progressToast }
-				);
-			}
+		await removeProviderRows(
+			torrentDB,
+			'oc',
+			hash,
+			(id) => handleDeleteOcTorrent(ocKey!, id),
+			removeFromCache,
+			setHashAndProgress
 		);
-		toast.dismiss(progressToast);
-		if (errors.length) {
-			toast.error(`Error downloading ${errors.length} torrents`, genericToastOptions);
-		}
-		if (results.length) {
-			toast.success(
-				`Successfully downloaded ${results.length} torrents`,
-				genericToastOptions
-			);
-		}
-	}
-
-	function wrapDownloadFilesInPmFn(t: EnrichedHashlistTorrent) {
-		return async () => await addPm(t.hash);
-	}
-
-	async function downloadNonDupeTorrentsInPm() {
-		const libraryHashes = await torrentDB.hashes();
-		const yetToDownload = filteredList
-			.filter((t) => !libraryHashes.has(t.hash))
-			.map(wrapDownloadFilesInPmFn);
-		if (yetToDownload.length === 0) {
-			toast('Everything already downloaded', genericToastOptions);
-			return;
-		}
-		if (!(await confirmBulkAdd(yetToDownload.length, 'Premiumize'))) return;
-
-		const progressToast = toast.loading(`Downloading 0/${yetToDownload.length} torrents...`);
-		const [results, errors] = await runConcurrentFunctions(
-			yetToDownload,
-			4,
-			0,
-			(completed, total, errorCount) => {
-				toast.loading(
-					`Downloading ${completed}/${total} torrents...` +
-						(errorCount ? ` (${errorCount} failed)` : ''),
-					{ id: progressToast }
-				);
-			}
-		);
-		toast.dismiss(progressToast);
-		if (errors.length) {
-			toast.error(`Error downloading ${errors.length} torrents`, genericToastOptions);
-		}
-		if (results.length) {
-			toast.success(
-				`Successfully downloaded ${results.length} torrents`,
-				genericToastOptions
-			);
-		}
 	}
 
 	const handlePrevPage = useCallback(() => {
@@ -1409,7 +1229,7 @@ function HashlistPage() {
 									? 'cursor-not-allowed opacity-60'
 									: ''
 							}`}
-							onClick={downloadNonDupeTorrentsInAd}
+							onClick={() => downloadMissing('AllDebrid', addAd)}
 							disabled={filteredList.length === 0 || !adKey}
 						>
 							AD Download ({filteredList.length})
@@ -1424,7 +1244,7 @@ function HashlistPage() {
 									? 'cursor-not-allowed opacity-60'
 									: ''
 							}`}
-							onClick={downloadNonDupeTorrentsInTb}
+							onClick={() => downloadMissing('TorBox', addTb)}
 							disabled={filteredList.length === 0 || !tbKey}
 						>
 							TB Download ({filteredList.length})
@@ -1437,7 +1257,7 @@ function HashlistPage() {
 						className={`mr-2 mb-2 rounded border-2 border-[#aa0000] bg-[#aa0000]/30 px-2 py-1 text-red-100 transition-colors hover:bg-[#aa0000]/50 ${
 							filteredList.length === 0 ? 'cursor-not-allowed opacity-60' : ''
 						}`}
-						onClick={downloadNonDupeTorrentsInPm}
+						onClick={() => downloadMissing('Premiumize', addPm)}
 						disabled={filteredList.length === 0}
 					>
 						PM Download ({filteredList.length})
@@ -1449,7 +1269,7 @@ function HashlistPage() {
 						className={`mr-2 mb-2 rounded border-2 border-[#f97316] bg-[#f97316]/30 px-2 py-1 text-orange-100 transition-colors hover:bg-[#f97316]/50 ${
 							filteredList.length === 0 ? 'cursor-not-allowed opacity-60' : ''
 						}`}
-						onClick={downloadNonDupeTorrentsInOc}
+						onClick={() => downloadMissing('Offcloud', addOc)}
 						disabled={filteredList.length === 0}
 					>
 						OC Download ({filteredList.length})

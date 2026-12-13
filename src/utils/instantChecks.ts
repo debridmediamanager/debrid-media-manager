@@ -395,7 +395,13 @@ const processTbInstantCheck = async <T extends SearchResult | EnrichedHashlistTo
 	await runConcurrentFunctions(funcs, 2, 200);
 	if (sortFn) markChecks(setTorrentList, 'tb', checks);
 
-	if (Object.keys(allCachedData).length === 0) return 0;
+	// Search cards carry their own failure state. Shared lists have one
+	// notification, so keep successful batches visible and report incomplete checks.
+	const incomplete = !sortFn && [...checks.values()].some((check) => check.state === 'failed');
+	if (Object.keys(allCachedData).length === 0) {
+		if (incomplete) throw new Error('TorBox check failed');
+		return 0;
+	}
 
 	setTorrentList((prevSearchResults) => {
 		const newSearchResults = [...prevSearchResults];
@@ -421,6 +427,7 @@ const processTbInstantCheck = async <T extends SearchResult | EnrichedHashlistTo
 		return sortFn ? sortFn(newSearchResults) : newSearchResults;
 	});
 
+	if (incomplete) throw new Error('Incomplete TorBox check');
 	return instantCount;
 };
 

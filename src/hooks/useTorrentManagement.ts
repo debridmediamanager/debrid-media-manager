@@ -47,6 +47,7 @@ import {
 } from '@/utils/deleteTorrent';
 import { shareDlAnswer } from '@/utils/dlAvailability';
 import { convertToUserTorrent } from '@/utils/fetchTorrents';
+import { removeProviderRows } from '@/utils/removeProviderRows';
 import { generateTokenAndHash } from '@/utils/token';
 import { TRANSFER_LABELS, TRANSFER_STEP_TOAST_MS, TRANSFER_TOAST_MS } from '@/utils/transferPhase';
 import { exceedsTransferSizeCap, tooLargeMessage } from '@/utils/transferSize';
@@ -905,18 +906,14 @@ export function useTorrentManagement(
 		async (hash: string) => {
 			if (!rdKey) return;
 
-			const torrents = await torrentDB.getAllByHash(hash);
-			for (const t of torrents) {
-				if (!t.id.startsWith('rd:')) continue;
-				await handleDeleteRdTorrent(rdKey, t.id);
-				await torrentDB.deleteByHash('rd', hash);
-				removeFromCache(t.id); // Update global cache
-				setHashAndProgress((prev) => {
-					const newHashAndProgress = { ...prev };
-					delete newHashAndProgress[`rd:${hash}`];
-					return newHashAndProgress;
-				});
-			}
+			await removeProviderRows(
+				torrentDB,
+				'rd',
+				hash,
+				(id) => handleDeleteRdTorrent(rdKey, id),
+				removeFromCache,
+				setHashAndProgress
+			);
 		},
 		[rdKey, removeFromCache]
 	);
@@ -925,18 +922,14 @@ export function useTorrentManagement(
 		async (hash: string) => {
 			if (!adKey) return;
 
-			const torrents = await torrentDB.getAllByHash(hash);
-			for (const t of torrents) {
-				if (!t.id.startsWith('ad:')) continue;
-				await handleDeleteAdTorrent(adKey, t.id);
-				await torrentDB.deleteByHash('ad', hash);
-				removeFromCache(t.id); // Update global cache
-				setHashAndProgress((prev) => {
-					const newHashAndProgress = { ...prev };
-					delete newHashAndProgress[`ad:${hash}`];
-					return newHashAndProgress;
-				});
-			}
+			await removeProviderRows(
+				torrentDB,
+				'ad',
+				hash,
+				(id) => handleDeleteAdTorrent(adKey, id),
+				removeFromCache,
+				setHashAndProgress
+			);
 		},
 		[adKey, removeFromCache]
 	);
@@ -945,18 +938,14 @@ export function useTorrentManagement(
 		async (hash: string) => {
 			if (!torboxKey) return;
 
-			const torrents = await torrentDB.getAllByHash(hash);
-			for (const t of torrents) {
-				if (!t.id.startsWith('tb:')) continue;
-				await handleDeleteTbTorrent(torboxKey, t.id);
-				await torrentDB.deleteByHash('tb', hash);
-				removeFromCache(t.id); // Update global cache
-				setHashAndProgress((prev) => {
-					const newHashAndProgress = { ...prev };
-					delete newHashAndProgress[`tb:${hash}`];
-					return newHashAndProgress;
-				});
-			}
+			await removeProviderRows(
+				torrentDB,
+				'tb',
+				hash,
+				(id) => handleDeleteTbTorrent(torboxKey, id),
+				removeFromCache,
+				setHashAndProgress
+			);
 		},
 		[torboxKey, removeFromCache]
 	);
@@ -965,18 +954,14 @@ export function useTorrentManagement(
 		async (hash: string) => {
 			if (!premiumizeKey) return;
 
-			const torrents = await torrentDB.getAllByHash(hash);
-			for (const t of torrents) {
-				if (!t.id.startsWith('pm:')) continue;
-				await handleDeletePmTorrent(premiumizeKey, t.id);
-				await torrentDB.deleteByHash('pm', hash);
-				removeFromCache(t.id);
-				setHashAndProgress((prev) => {
-					const newHashAndProgress = { ...prev };
-					delete newHashAndProgress[`pm:${hash}`];
-					return newHashAndProgress;
-				});
-			}
+			await removeProviderRows(
+				torrentDB,
+				'pm',
+				hash,
+				(id) => handleDeletePmTorrent(premiumizeKey, id),
+				removeFromCache,
+				setHashAndProgress
+			);
 		},
 		[premiumizeKey, removeFromCache]
 	);
@@ -985,45 +970,30 @@ export function useTorrentManagement(
 		async (hash: string) => {
 			if (!offcloudKey) return;
 
-			const torrents = await torrentDB.getAllByHash(hash);
-			for (const t of torrents) {
-				if (!t.id.startsWith('oc:')) continue;
-				await handleDeleteOcTorrent(offcloudKey, t.id);
-				await torrentDB.deleteByHash('oc', hash);
-				removeFromCache(t.id);
-				setHashAndProgress((prev) => {
-					const newHashAndProgress = { ...prev };
-					delete newHashAndProgress[`oc:${hash}`];
-					return newHashAndProgress;
-				});
-			}
+			await removeProviderRows(
+				torrentDB,
+				'oc',
+				hash,
+				(id) => handleDeleteOcTorrent(offcloudKey, id),
+				removeFromCache,
+				setHashAndProgress
+			);
 		},
 		[offcloudKey, removeFromCache]
 	);
 
-	/**
-	 * Removes the Debrid-Link rows for a hash.
-	 *
-	 * Debrid-Link's removal never reports a failure — it echoes back whatever id
-	 * it was asked about — so the local row goes either way and the truth comes
-	 * from the next library listing.
-	 */
 	const deleteDl = useCallback(
 		async (hash: string) => {
 			if (!debridLinkKey) return;
 
-			const torrents = await torrentDB.getAllByHash(hash);
-			for (const t of torrents) {
-				if (!t.id.startsWith('dl:')) continue;
-				await handleDeleteDlTorrent(debridLinkKey, t.id);
-				await torrentDB.deleteByHash('dl', hash);
-				removeFromCache(t.id);
-				setHashAndProgress((prev) => {
-					const newHashAndProgress = { ...prev };
-					delete newHashAndProgress[`dl:${hash}`];
-					return newHashAndProgress;
-				});
-			}
+			await removeProviderRows(
+				torrentDB,
+				'dl',
+				hash,
+				(id) => handleDeleteDlTorrent(debridLinkKey, id),
+				removeFromCache,
+				setHashAndProgress
+			);
 		},
 		[debridLinkKey, removeFromCache]
 	);

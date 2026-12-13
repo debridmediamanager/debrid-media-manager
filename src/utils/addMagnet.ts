@@ -883,22 +883,36 @@ export const handleAddAsMagnetInTb = async (
 	{
 		cacheOnly: onlyIfCached = false,
 		accountCurrent = () => true,
-	}: { cacheOnly?: boolean; accountCurrent?: () => boolean } = {}
+		prechecked,
+		onQueued,
+	}: {
+		cacheOnly?: boolean;
+		accountCurrent?: () => boolean;
+		prechecked?: ReadonlySet<string>;
+		onQueued?: () => void;
+	} = {}
 ) => {
 	let failure = 'TorBox cache check failed. Nothing submitted.';
 	try {
 		if (onlyIfCached) {
-			if (!/^[a-f0-9]{40}$/i.test(hash)) throw new Error(failure);
-			const key = hash.toLowerCase();
-			const reply = await checkCachedStatus(
-				{ hash: key, format: 'object', list_files: false },
-				tbKey
-			);
-			if (!reply.success || !reply.data || Array.isArray(reply.data))
-				throw new Error(failure);
-			if (reply.data[key]?.hash?.toLowerCase() !== key) {
-				if (reply.data[key]) throw new Error(failure);
-				throw new TorBoxNotCachedError();
+			const key = /^magnet:/i.test(hash)
+				? extractTorrentInputs(hash)[0]?.hash
+				: /^[a-f0-9]{40}$/i.test(hash)
+					? hash.toLowerCase()
+					: undefined;
+			if (!key) throw new Error(failure);
+			// A restore has already checked a batch. Keep the final provider guard either way.
+			if (!prechecked?.has(key)) {
+				const reply = await checkCachedStatus(
+					{ hash: key, format: 'object', list_files: false },
+					tbKey
+				);
+				if (!reply.success || !reply.data || Array.isArray(reply.data))
+					throw new Error(failure);
+				if (reply.data[key]?.hash?.toLowerCase() !== key) {
+					if (reply.data[key]) throw new Error(failure);
+					throw new TorBoxNotCachedError();
+				}
 			}
 			if (!accountCurrent()) {
 				failure = 'TorBox account changed. Nothing submitted.';
@@ -933,6 +947,7 @@ export const handleAddAsMagnetInTb = async (
 			if (callback) await callback(userTorrent);
 			if (!silent) toast.success('Torrent added.', magnetToastOptions);
 		} else if (response.data?.queued_id) {
+			onQueued?.();
 			// No torrent exists yet to read: mylist without an id answers with the whole
 			// library. The next library refresh picks it up once TorBox starts it.
 			if (!silent)
@@ -956,6 +971,14 @@ export const handleAddAsMagnetInTb = async (
 			throw new TorBoxNotCachedError();
 		}
 		if (onlyIfCached) {
+			if (error instanceof TorBoxRateLimitError) {
+				if (!silent)
+					toast.error(
+						'TorBox rate limit exceeded. Please wait and try again.',
+						magnetToastOptions
+					);
+				throw error;
+			}
 			if (!silent) toast.error(failure, magnetToastOptions);
 			throw new Error(failure);
 		}
@@ -984,18 +1007,26 @@ export const handleAddAsMagnetInTb = async (
 export const handleAddMultipleHashesInTb = async (
 	tbKey: string,
 	hashes: string[],
-	callback?: () => Promise<void>
+	callback?: () => Promise<void>,
+	cacheOnly = false
 ) => {
-	let success = 0;
-	let errorCount = 0;
+	let success = 0,
+		queued = 0;
+
 	let rateLimited = false;
 	for (let i = 0; i < hashes.length; i++) {
 		if (i > 0) await delay(TB_BATCH_MAGNET_DELAY);
 		try {
-			await handleAddAsMagnetInTb(tbKey, hashes[i]);
-			success++;
+			let isQueued = false;
+			await handleAddAsMagnetInTb(tbKey, hashes[i], undefined, false, {
+				cacheOnly,
+				onQueued: () => {
+					isQueued = true;
+				},
+			});
+			if (isQueued) queued++;
+			else success++;
 		} catch (error) {
-			errorCount++;
 			console.error(
 				'Error adding hash in TB:',
 				error instanceof Error ? error.message : 'Unknown error'
@@ -1004,11 +1035,11 @@ export const handleAddMultipleHashesInTb = async (
 				rateLimited = true;
 				break; // Stop processing if rate limited
 			}
-			const tbError = getTbError(error);
-			toast.error(tbError ? `TorBox error: ${tbError}` : 'Failed to add hash.');
+			// The individual add already reported the reason.
 		}
 	}
 	if (callback) await callback();
+	if (queued) toast(`${queued} queued on TorBox until a slot is free.`, magnetToastOptions);
 	if (rateLimited) {
 		if (success > 0) {
 			toast(
@@ -1027,16 +1058,25 @@ export const handleAddMultipleHashesInTb = async (
 export const handleAddMultipleTorrentFilesInTb = async (
 	tbKey: string,
 	files: File[],
-	callback?: () => Promise<void>
+	callback?: () => Promise<void>,
+	cacheOnly = false
 ) => {
-	let success = 0;
+	let success = 0,
+		queued = 0;
 	let errors = 0;
 	let rateLimited = false;
 	for (let i = 0; i < files.length; i++) {
 		if (i > 0) await delay(TB_BATCH_MAGNET_DELAY);
 		try {
-			const resp = await createTorrent(tbKey, { file: files[i] });
-			const id = resp?.data?.torrent_id ?? resp?.data?.queued_id;
+			const resp = await createTorrent(tbKey, {
+				file: files[i],
+				...(cacheOnly && { add_only_if_cached: true, seed: '3' as const }),
+			});
+			if (!resp.data?.torrent_id && resp.data?.queued_id) {
+				queued++;
+				continue;
+			}
+			const id = resp?.data?.torrent_id;
 			if (!id) throw new Error('no_id_returned');
 			// Fetch info and convert to UserTorrent for cache/DB layers that may listen elsewhere
 			try {
@@ -1060,11 +1100,12 @@ export const handleAddMultipleTorrentFilesInTb = async (
 				rateLimited = true;
 				break; // Stop processing if rate limited
 			}
-			const tbError = getTbError(error);
+			const tbError = isTbNotCached(error) ? 'Not cached. Nothing added.' : getTbError(error);
 			toast.error(tbError ? `TorBox error: ${tbError}` : 'Failed to add torrent file.');
 		}
 	}
 	if (callback) await callback();
+	if (queued) toast(`${queued} queued on TorBox until a slot is free.`, magnetToastOptions);
 	if (rateLimited) {
 		toast.error('TorBox rate limit exceeded. Please wait and try again.', magnetToastOptions);
 	} else {
@@ -1173,10 +1214,7 @@ export const handleAddAsMagnetInPm = async (
 	const sourceHash = extractTorrentInputs(hash)[0]?.hash ?? hash.toLowerCase();
 	try {
 		const created = await createPremiumizeTransfer(pmKey, toMagnetUri(hash));
-		if (!created.id) {
-			if (!silent) toast.error('Transfer added without an ID.', magnetToastOptions);
-			return;
-		}
+		if (!created.id) throw new Error('Missing transfer ID');
 
 		if (callback) {
 			const [transfers, root] = await Promise.all([
@@ -1311,10 +1349,7 @@ export const handleAddAsMagnetInOc = async (
 		// reports cached content as uncached when handed a bare hash, so the
 		// magnet form is the house rule for every Offcloud call that takes a url.
 		const added = await addOffcloudCloud(ocKey, toMagnetUri(hash));
-		if (!added.requestId) {
-			if (!silent) toast.error('Offcloud added it without an ID.', magnetToastOptions);
-			return;
-		}
+		if (!added.requestId) throw new Error('Missing transfer ID');
 
 		// The hash is known here - it is what was just submitted - so the row is
 		// built with it rather than re-derived from Offcloud's rewritten

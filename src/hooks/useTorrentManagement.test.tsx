@@ -250,11 +250,11 @@ describe('useTorrentManagement', () => {
 		mockGenerateTokenAndHash.mockResolvedValue(['token-ts', 'token-hash']);
 		mockSubmitAvailability.mockResolvedValue(undefined);
 		mockRemoveAvailability.mockResolvedValue(undefined);
-		mockHandleDeleteRdTorrent.mockResolvedValue(undefined);
-		mockHandleDeleteAdTorrent.mockResolvedValue(undefined);
-		mockHandleDeleteTbTorrent.mockResolvedValue(undefined);
-		mockHandleDeleteOcTorrent.mockResolvedValue(undefined);
-		mockHandleDeleteDlTorrent.mockResolvedValue(undefined);
+		mockHandleDeleteRdTorrent.mockResolvedValue(true);
+		mockHandleDeleteAdTorrent.mockResolvedValue(true);
+		mockHandleDeleteTbTorrent.mockResolvedValue(true);
+		mockHandleDeleteOcTorrent.mockResolvedValue(true);
+		mockHandleDeleteDlTorrent.mockResolvedValue(true);
 	});
 
 	const renderManagementHook = () =>
@@ -820,6 +820,23 @@ describe('useTorrentManagement', () => {
 		expect(result.current.hashAndProgress['tb:hash-tb']).toBe(100);
 	});
 
+	it('retains the failed transfer when two IDs share one hash', async () => {
+		const rows = [
+			makeUserTorrent({ id: 'rd:one', hash: 'hash-1', progress: 40 }),
+			makeUserTorrent({ id: 'rd:two', hash: 'hash-1', progress: 100 }),
+		];
+		mockDb.all.mockResolvedValue(rows);
+		mockDb.getAllByHash.mockResolvedValue(rows);
+		mockHandleDeleteRdTorrent.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+		const { result } = renderManagementHook();
+		await act(async () => {
+			await result.current.fetchHashAndProgress();
+			await result.current.deleteRd('hash-1');
+		});
+		expect(mockDb.deleteById.mock.calls).toEqual([['rd:two']]);
+		expect(mockRemoveTorrentFromCache.mock.calls).toEqual([['rd:two']]);
+		expect(result.current.hashAndProgress['rd:hash-1']).toBe(40);
+	});
 	it('deletes RD torrents and removes them from cache', async () => {
 		mockDb.getAllByHash.mockResolvedValue([
 			makeUserTorrent({ id: 'rd:hash-1', hash: 'hash-1' }),
@@ -831,7 +848,7 @@ describe('useTorrentManagement', () => {
 		});
 
 		expect(mockHandleDeleteRdTorrent).toHaveBeenCalledWith('rd-key', 'rd:hash-1');
-		expect(mockDb.deleteByHash).toHaveBeenCalledWith('rd', 'hash-1');
+		expect(mockDb.deleteById).toHaveBeenCalledWith('rd:hash-1');
 		expect(mockRemoveTorrentFromCache).toHaveBeenCalledWith('rd:hash-1');
 	});
 
@@ -846,7 +863,7 @@ describe('useTorrentManagement', () => {
 		});
 
 		expect(mockHandleDeleteAdTorrent).toHaveBeenCalledWith('ad-key', 'ad:hash-ad');
-		expect(mockDb.deleteByHash).toHaveBeenCalledWith('ad', 'hash-ad');
+		expect(mockDb.deleteById).toHaveBeenCalledWith('ad:hash-ad');
 		expect(mockRemoveTorrentFromCache).toHaveBeenCalledWith('ad:hash-ad');
 	});
 
@@ -861,7 +878,7 @@ describe('useTorrentManagement', () => {
 		});
 
 		expect(mockHandleDeleteTbTorrent).toHaveBeenCalledWith('tb-key', 'tb:hash-tb');
-		expect(mockDb.deleteByHash).toHaveBeenCalledWith('tb', 'hash-tb');
+		expect(mockDb.deleteById).toHaveBeenCalledWith('tb:hash-tb');
 		expect(mockRemoveTorrentFromCache).toHaveBeenCalledWith('tb:hash-tb');
 	});
 
@@ -1025,7 +1042,7 @@ describe('useTorrentManagement', () => {
 
 			expect(mockHandleDeleteOcTorrent).toHaveBeenCalledTimes(1);
 			expect(mockHandleDeleteOcTorrent).toHaveBeenCalledWith('oc-key', 'oc:req-1');
-			expect(mockDb.deleteByHash).toHaveBeenCalledWith('oc', 'hash-1');
+			expect(mockDb.deleteById).toHaveBeenCalledWith('oc:req-1');
 		});
 
 		it('does nothing at all without an Offcloud key', async () => {
@@ -1099,7 +1116,7 @@ describe('useTorrentManagement', () => {
 
 			expect(mockHandleDeleteDlTorrent).toHaveBeenCalledTimes(1);
 			expect(mockHandleDeleteDlTorrent).toHaveBeenCalledWith('dl-key', 'dl:seed-1');
-			expect(mockDb.deleteByHash).toHaveBeenCalledWith('dl', 'hash-1');
+			expect(mockDb.deleteById).toHaveBeenCalledWith('dl:seed-1');
 		});
 
 		it('does nothing at all without a Debrid-Link credential', async () => {

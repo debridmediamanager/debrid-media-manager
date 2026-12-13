@@ -51,6 +51,7 @@ import {
 import { checkAvailabilityByHashes, fetchRdNamesOnRecord } from '@/utils/availability';
 import type { AsyncFunction } from '@/utils/batch';
 import { runConcurrentFunctions } from '@/utils/batch';
+import { getLocalStorageBoolean } from '@/utils/browserStorage';
 import { canReinsert, NOT_REINSERTABLE } from '@/utils/canReinsert';
 import { deleteFilteredTorrents } from '@/utils/deleteList';
 import {
@@ -86,6 +87,7 @@ import { getRdExportLinks } from '@/utils/rdExportLinks';
 import { isFailed, isInProgress, isSlowOrNoLinks } from '@/utils/slow';
 import { libraryToastOptions, magnetToastOptions, toasterPosition } from '@/utils/toastOptions';
 import { generateTokenAndHash } from '@/utils/token';
+import { TorBoxNotCachedError } from '@/utils/torboxCache';
 import {
 	handleShowInfoForAD,
 	handleShowInfoForDL,
@@ -106,6 +108,34 @@ import { toast, Toaster } from 'react-hot-toast';
 import Modal from '../components/modals/modal';
 
 const ITEMS_PER_PAGE = 100;
+
+const tbCacheOnly = () => getLocalStorageBoolean('settings:tbCacheOnly', false);
+
+// Keep confirmed batches if a later request fails. An unanswered hash must not
+// be described as a cache miss, or submitted in a cached-only restore.
+async function checkTbRestore(hashes: string[], key: string) {
+	const cached = new Set<string>();
+	const unknown = new Set<string>();
+	for (let i = 0; i < hashes.length; i += 100) {
+		const batch = hashes.slice(i, i + 100).map((hash) => hash.toLowerCase());
+		try {
+			const { success, data } = await checkCachedStatus(
+				{ hash: batch, format: 'object' },
+				key
+			);
+			if (!success || !data || Array.isArray(data))
+				throw new Error('Invalid TorBox cache response');
+			for (const hash of batch) {
+				if (!data[hash]) continue;
+				if (data[hash].hash?.toLowerCase() === hash) cached.add(hash);
+				else unknown.add(hash);
+			}
+		} catch {
+			for (const hash of batch) unknown.add(hash);
+		}
+	}
+	return { cached, unknown };
+}
 
 const torrentAdders = {
 	rd: { files: handleAddMultipleTorrentFilesInRd, sources: handleAddMultipleHashesInRd },
@@ -416,9 +446,15 @@ function TorrentsPage() {
 			promises.push(
 				(async () => {
 					try {
-						await handleAddAsMagnetInTb(tbKey, source, async (userTorrent) => {
-							addTorrent(userTorrent);
-						});
+						await handleAddAsMagnetInTb(
+							tbKey,
+							source,
+							async (userTorrent) => {
+								addTorrent(userTorrent);
+							},
+							false,
+							{ cacheOnly: tbCacheOnly() }
+						);
 					} catch (error) {
 						console.error('Error adding magnet to TorBox:', error);
 					}
@@ -1287,30 +1323,10 @@ function TorrentsPage() {
 								const statusEl = document.getElementById('cached-status');
 								if (statusEl) statusEl.textContent = '(checking availability...)';
 
-								try {
-									const availableSet = new Set<string>();
-									for (let i = 0; i < newHashes.length; i += 100) {
-										const batch = newHashes.slice(i, i + 100);
-										const resp = await checkCachedStatus(
-											{ hash: batch, format: 'object' },
-											tbKey
-										);
-										if (resp?.data) {
-											Object.entries(resp.data).forEach(
-												([hash, data]: [string, any]) => {
-													if (data) availableSet.add(hash);
-												}
-											);
-										}
-									}
-									const cachedCount = availableSet.size;
-									const uncachedCount = newHashes.length - cachedCount;
-									if (statusEl)
-										statusEl.textContent = `(${cachedCount} cached, ${uncachedCount} uncached)`;
-								} catch {
-									const statusEl = document.getElementById('cached-status');
-									if (statusEl) statusEl.textContent = '(check failed)';
-								}
+								const { cached, unknown } = await checkTbRestore(newHashes, tbKey);
+								const uncachedCount = newHashes.length - cached.size - unknown.size;
+								if (statusEl)
+									statusEl.textContent = `(${cached.size} cached, ${uncachedCount} uncached${unknown.size ? ', ' + unknown.size + ' unchecked' : ''})`;
 							}
 						} catch {
 							document.getElementById('restore-stats')?.classList.remove('hidden');
@@ -1364,6 +1380,8 @@ function TorrentsPage() {
 		// RD refuses some releases by name, and only the name tells that 451 from
 		// the account's pause.
 		const recordedNames = new Map<string, string[]>();
+		let checkedTb: ReadonlySet<string> | undefined;
+		let queued = 0;
 		const addMagnet = (hash: string) => {
 			if (rdKey && debridService === 'rd')
 				return handleAddAsMagnetInRd(
@@ -1379,7 +1397,17 @@ function TorrentsPage() {
 				);
 			if (adKey && debridService === 'ad')
 				return handleAddAsMagnetInAd(adKey, hash, undefined, cachedOnly, true, true);
-			if (tbKey && debridService === 'tb') return handleAddAsMagnetInTb(tbKey, hash);
+			if (tbKey && debridService === 'tb')
+				return handleAddAsMagnetInTb(tbKey, hash.toLowerCase(), undefined, true, {
+					cacheOnly: cachedOnly,
+					prechecked: checkedTb,
+					onQueued: () => {
+						queued++;
+					},
+				}).catch((error) => {
+					if (error instanceof TorBoxNotCachedError) return 'not_cached';
+					throw error;
+				});
 			if (pmKey && debridService === 'pm')
 				return handleAddAsMagnetInPm(pmKey, hash, undefined, true);
 			if (ocKey && debridService === 'oc')
@@ -1401,6 +1429,7 @@ function TorrentsPage() {
 		const processingPromise = (async (): Promise<{
 			success: number;
 			notCached: number;
+			queued?: number;
 			error: number;
 		}> => {
 			const newHashes = files
@@ -1411,6 +1440,8 @@ function TorrentsPage() {
 				return { success: 0, notCached: 0, error: 0 };
 			}
 
+			let skipped = 0,
+				unchecked = 0;
 			let availableHashes: string[] = [];
 			let unavailableHashes: string[] = [];
 
@@ -1445,26 +1476,17 @@ function TorrentsPage() {
 							(h) => !recordedNames.has(h.toLowerCase())
 						);
 					} else if (tbKey && debridService === 'tb') {
-						const availableSet = new Set<string>();
-
-						for (let i = 0; i < newHashes.length; i += 100) {
-							const batch = newHashes.slice(i, i + 100);
-							const resp = await checkCachedStatus(
-								{
-									hash: batch,
-									format: 'object',
-								},
-								tbKey
-							);
-							if (resp?.data) {
-								Object.entries(resp.data).forEach(([hash, data]: [string, any]) => {
-									if (data) availableSet.add(hash);
-								});
-							}
+						const { cached, unknown } = await checkTbRestore(newHashes, tbKey);
+						checkedTb = cached;
+						availableHashes = newHashes.filter((h) => cached.has(h.toLowerCase()));
+						unavailableHashes = newHashes.filter((h) => !cached.has(h.toLowerCase()));
+						if (cachedOnly) {
+							unchecked = unavailableHashes.filter((h) =>
+								unknown.has(h.toLowerCase())
+							).length;
+							skipped = unavailableHashes.length - unchecked;
+							unavailableHashes = [];
 						}
-
-						availableHashes = newHashes.filter((h) => availableSet.has(h));
-						unavailableHashes = newHashes.filter((h) => !availableSet.has(h));
 					}
 
 					toast.dismiss('database-check');
@@ -1490,7 +1512,8 @@ function TorrentsPage() {
 				unavailableHashes = newHashes;
 			}
 
-			if (tbKey && debridService === 'tb' && cachedOnly) {
+			if (debridService === 'tb' && cachedOnly) {
+				unchecked += unavailableHashes.length;
 				unavailableHashes = [];
 			}
 
@@ -1501,7 +1524,7 @@ function TorrentsPage() {
 			const totalToAdd = toAddAvailable.length + toAddUnavailable.length;
 
 			if (totalToAdd === 0) {
-				return { success: 0, notCached: 0, error: 0 };
+				return { success: 0, notCached: skipped, error: unchecked };
 			}
 
 			// RD pauses an account's adds after a few in a row, so a restore to RD
@@ -1556,14 +1579,15 @@ function TorrentsPage() {
 					console.error(error);
 				}
 			}
-			// AD answers these without adding anything, so they are not restored
+			// Both AD and TB can report a miss after submission.
 			const notCached = allResults.filter(
 				(r) => r === 'not_cached' || r === 'no_peers'
 			).length;
 			return {
-				success: allResults.length - notCached,
-				notCached,
-				error: allErrors.length,
+				success: allResults.length - notCached - queued,
+				...(queued ? { queued } : {}),
+				notCached: notCached + skipped,
+				error: allErrors.length + unchecked,
 			};
 		})().finally(() => {
 			toast.dismiss('restore-progress');
@@ -1574,12 +1598,12 @@ function TorrentsPage() {
 			processingPromise,
 			{
 				loading: `Restoring ${files.length} downloads...`,
-				success: ({ success, notCached, error }) => {
+				success: ({ success, notCached, error, queued }) => {
 					setTimeout(() => location.reload(), 10000);
 					const skipped = notCached
-						? `, ${notCached} not cached on AllDebrid (skipped)`
+						? `, ${notCached} not cached on ${debridService === 'tb' ? 'TorBox' : 'AllDebrid'} (skipped)`
 						: '';
-					return `Restored ${success}${skipped}; ${error} failed in ${debridService.toUpperCase()} library. Refreshing in 10s.`;
+					return `Restored ${success}${queued ? ', ' + queued + ' queued' : ''}${skipped}; ${error} failed in ${debridService.toUpperCase()} library. Refreshing in 10s.`;
 				},
 				error: 'Restore failed. Refresh your library before trying again.',
 			},
@@ -1726,7 +1750,11 @@ function TorrentsPage() {
 
 		// Keep one account's batches sequential so native uploads and magnets
 		// cannot bypass each other's provider pacing.
-		if (torrentFiles.length > 0) await adders.files(key, torrentFiles, refresh);
+		const guarded = service === 'tb' && tbCacheOnly();
+		if (torrentFiles.length > 0) {
+			if (guarded) await handleAddMultipleTorrentFilesInTb(key, torrentFiles, refresh, true);
+			else await adders.files(key, torrentFiles, refresh);
+		}
 		if (service === 'dl') {
 			if (pastedMagnets.length > 0) {
 				await handleAddMultipleMagnetsInDl(key, pastedMagnets, refresh);
@@ -1736,7 +1764,8 @@ function TorrentsPage() {
 				await adders.sources(key, standaloneHashes, refresh);
 			}
 		} else if (torrentSources.length > 0) {
-			await adders.sources(key, torrentSources, refresh);
+			if (guarded) await handleAddMultipleHashesInTb(key, torrentSources, refresh, true);
+			else await adders.sources(key, torrentSources, refresh);
 		}
 		if (service === 'tb' && webDownloadLinks.length > 0) {
 			await handleAddMultipleWebDownloadsInTb(key, webDownloadLinks, refresh);
