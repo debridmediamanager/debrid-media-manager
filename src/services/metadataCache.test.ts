@@ -1,6 +1,7 @@
 import shawshankCinemeta from '@/test/fixtures/metadata/cinemeta-tt0111161-the-shawshank-redemption.json';
 import wednesdayCinemeta from '@/test/fixtures/metadata/cinemeta-tt13443470-wednesday.json';
 import thundermansCinemeta from '@/test/fixtures/metadata/cinemeta-tt37752275-clash-of-the-thundermans.json';
+import giftSeoul from '@/test/fixtures/placement/gift-seoul-busters.json';
 import { RECENT_METADATA_TTL } from '@/utils/metadataFreshness';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MetadataCacheService, getMetadataCache } from './metadataCache';
@@ -138,6 +139,33 @@ describe('MetadataCacheService fetchWithCache', () => {
 		const service = new MetadataCacheService();
 		await expect(service.fetchWithCache('url', 'key', 'type')).resolves.toEqual({ ok: true });
 		expect(cacheFactory.current.set).toHaveBeenCalled();
+	});
+});
+
+describe('TMDB lookup by IMDb id', () => {
+	beforeEach(() => vi.stubEnv('TMDB_KEY', 'tmdb'));
+	afterEach(() => vi.unstubAllEnvs());
+	const empty = giftSeoul.answers.find.tt47963072;
+	it('refreshes an empty find after a day when TMDB has since added Gift', async () => {
+		cacheFactory.current!.getWithMetadata.mockResolvedValue({
+			data: empty,
+			updatedAt: new Date(Date.now() - 25 * 3600000),
+		});
+		axiosMocks.get.mockResolvedValue({ data: giftSeoul.refreshed });
+		expect(await new MetadataCacheService().searchTmdbByImdb('tt47963072')).toEqual(
+			giftSeoul.refreshed
+		);
+	});
+	it.each([
+		[empty, 1],
+		[giftSeoul.refreshed, 25],
+	] as const)('reuses a cached find %o after %i hours', async (data, hours) => {
+		cacheFactory.current!.getWithMetadata.mockResolvedValue({
+			data,
+			updatedAt: new Date(Date.now() - hours * 3600000),
+		});
+		expect(await new MetadataCacheService().searchTmdbByImdb('tt47963072')).toEqual(data);
+		expect(axiosMocks.get).not.toHaveBeenCalled();
 	});
 });
 

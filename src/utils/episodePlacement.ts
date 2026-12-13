@@ -1865,7 +1865,11 @@ export function titleOf(
 	numbers: FileNumbers,
 	names?: string[]
 ): { whole: string; first: string } | null {
-	return titleText(titleRest(file, numbers), names);
+	const title = titleText(titleRest(file, numbers), names);
+	// S01E01.Episode.1 repeats the number. It cannot distinguish two shows that
+	// both call their first episode "Episode 1" (Seoul Busters and City Hunter).
+	const repeated = /^(?:episode|ep) (\d+)$/.exec(title?.whole ?? '');
+	return repeated && Number(repeated[1]) === numbers.episode ? null : title;
 }
 
 // A word that numbers a part of the show, not an episode: `JoJo's Bizarre Adventure Part 6 - Stone Ocean`.

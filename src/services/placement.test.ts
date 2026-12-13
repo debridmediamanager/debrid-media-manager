@@ -48,6 +48,7 @@ import filmsTitledApart from '@/test/fixtures/placement/films-titled-apart.json'
 import filmsBeforeColons from '@/test/fixtures/placement/films-titled-before-a-colon.json';
 import filmsTitledByShow from '@/test/fixtures/placement/films-titled-by-show.json';
 import firefly from '@/test/fixtures/placement/firefly-1437.json';
+import giftSeoul from '@/test/fixtures/placement/gift-seoul-busters.json';
 import heartTitle from '@/test/fixtures/placement/heart-in-title.json';
 import spelled from '@/test/fixtures/placement/identifier-titles-spelled.json';
 import imdbSeries from '@/test/fixtures/placement/imdb-series.json';
@@ -226,8 +227,59 @@ const recordedSources = (r: any): PlacementSources => ({
 			: null,
 	tvdbEpisodes: async (id, order) =>
 		r.tvdbEpisodes?.[order ? `${id}/${order}` : id]?.data.episodes ?? null,
-	findTvdbEpisode: async (id) => r.findTvdbEpisode?.[id] ?? null,
+	findTvdb: async (id) => r.findTvdbEpisode?.[id] ?? r.findTvdbSeries?.[id] ?? null,
 	searchTvdb: async (query, year) => r.searchTvdb?.[`${query}|${year}`] ?? null,
+});
+
+describe('IMDb series missing from TMDB find', () => {
+	const data = giftSeoul.answers;
+	const index = buildAnimeIndex(
+		buildFranchiseIndex(data.anime.fribb as FribbAnimeEntry[]),
+		data.anime.titles
+	);
+	const from = { ...recordedSources(data), anime: async () => index };
+	// 2026-12-13. Gift's reported release stem with a reconstructed .mkv suffix,
+	// and all twenty paths from the XEBEC pack. The cached finds were both empty.
+	it.each([
+		[302987, giftSeoul.requests[0], 'Gift', 2026, 473943],
+		[239005, giftSeoul.requests[1], 'Seoul Busters', 2024, 436706],
+	] as const)('places TMDB show %i via TVDB', async (tmdbId, request, title, year, tvdbId) => {
+		const {
+			releases: [placed],
+		} = await place([request], Infinity, from);
+		expect(await titled(placed, from)).toMatchObject({
+			kind: 'tv',
+			imdbId: request.imdbId,
+			tmdbId,
+			title,
+			year,
+			tvdbId,
+		});
+		const episodes = data.season[`${tmdbId}/1` as const].episodes;
+		expect(placed.files.map((f) => [f.season, f.episode, f.tmdbEpisodeId])).toEqual(
+			request.files.map((_, i) => [1, i + 1, episodes[i].id])
+		);
+	});
+	it('does not follow an ambiguous TVDB link', async () => {
+		const request = giftSeoul.requests[1];
+		const {
+			releases: [placed],
+		} = await place([request], Infinity, {
+			...from,
+			tvdbSeriesOf: async () => [436706, 473943],
+		});
+		expect(placed).toMatchObject({ imdbId: request.imdbId, tmdbId: null });
+	});
+
+	it.each(giftSeoul.requests)('keeps $imdbId when TVDB is unavailable', async (request) => {
+		const {
+			releases: [placed],
+		} = await place([request], Infinity, { ...from, tvdbSeriesOf: async () => null });
+		expect(placed).toMatchObject({ kind: 'tv', imdbId: request.imdbId, tmdbId: null });
+		expect(placed.files.map((f) => [f.season, f.episode])).toEqual(
+			request.files.map((_, i) => [1, i + 1])
+		);
+	});
 });
 
 describe('a daily show named by its air date', () => {

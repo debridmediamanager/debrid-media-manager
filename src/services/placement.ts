@@ -72,7 +72,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
  * releases they discarded). A caller that starts reading a field decides for itself whether to
  * ask again (zurg's placementReader). Deploys that place nothing differently keep it.
  */
-export const PLACEMENT_RULES = '2026-12-07.1';
+export const PLACEMENT_RULES = '2026-12-13.1';
 
 export interface PlaceRequest {
 	name: string;
@@ -234,8 +234,8 @@ export interface PlacementSources {
 	searchTvdb?(query: string, year: number): Promise<any[] | null>;
 	/** A TheTVDB series' episodes in its default (aired) order, which Plex numbers by, or its DVD or alternate one. */
 	tvdbEpisodes?(tvdbId: number, order?: 'dvd' | 'alternate'): Promise<any[] | null>;
-	/** TMDB's `/find` for a TheTVDB episode id; absent or null where it cannot be asked. */
-	findTvdbEpisode?(tvdbEpisodeId: number): Promise<any | null>;
+	/** TMDB's `/find` for a TheTVDB episode or series id; absent or null where it cannot be asked. */
+	findTvdb?(tvdbId: number): Promise<any | null>;
 	/** One Pace's list; absent, the list DMM holds now. */
 	onePace?(): OnePaceCatalogue;
 }
@@ -614,7 +614,7 @@ async function revivalLook(
 		placed.tmdbId === null ||
 		placesFiles(placed) ||
 		!sources.tvdbEpisodes ||
-		!sources.findTvdbEpisode
+		!sources.findTvdb
 	)
 		return placed;
 	const numbered = releaseNumbers(release).flatMap((numbers, at) =>
@@ -640,7 +640,7 @@ async function revivalLook(
 				(row) => row?.seasonNumber === n.season && row?.number === n.episode
 			);
 			const hit = Number.isInteger(tvdb?.id)
-				? (await sources.findTvdbEpisode!(tvdb.id))?.tv_episode_results?.[0]
+				? (await sources.findTvdb!(tvdb.id))?.tv_episode_results?.[0]
 				: null;
 			return Number.isInteger(hit?.show_id) && Number.isInteger(hit?.id) ? hit : null;
 		})
@@ -693,7 +693,7 @@ async function ownSeriesLook(
 		placed.tmdbId === null ||
 		!placed.imdbId ||
 		!sources.tvdbEpisodes ||
-		!sources.findTvdbEpisode ||
+		!sources.findTvdb ||
 		!sources.tvdbSeriesOf
 	)
 		return placed;
@@ -718,7 +718,7 @@ async function ownSeriesLook(
 				(row) => row?.seasonNumber === n.season && row?.number === n.episode
 			);
 			const hit = Number.isInteger(tvdb?.id)
-				? (await sources.findTvdbEpisode!(tvdb.id))?.tv_episode_results?.[0]
+				? (await sources.findTvdb!(tvdb.id))?.tv_episode_results?.[0]
 				: null;
 			return Number.isInteger(hit?.show_id) && Number.isInteger(hit?.id) ? hit : null;
 		})
@@ -1906,6 +1906,19 @@ async function placeRelease(
 	const listed = title?.listed
 		? await placeOnImdb(release, { ...title, listed: title.listed }, anime)
 		: null;
+	if (
+		listed &&
+		placesFiles(listed) &&
+		title?.listed?.title &&
+		letters(title.listed.title) === letters(parseName(release.name).title)
+	) {
+		const linked = await linkedSeries(release, listed, title.listed.title, sources, anime);
+		if (linked) return linked;
+		// "gift" is also the alias of a .hack special. A match to a special alone
+		// does not move an ordinary season off the series IMDb already numbered.
+		if (hit?.target.season === 0 && listed.files.some((file) => (file.season ?? 0) > 0))
+			return listed;
+	}
 	if (indexed) {
 		const there = await placeOnShow(release, indexed, true, sources, anime);
 		if (!listed || !placesFiles(listed)) return there;
@@ -1945,6 +1958,46 @@ async function placeRelease(
 	if (!other || other.tmdbId === title.tmdbId) return placed;
 	const there = await placeOnShow(release, other, true, sources, anime);
 	return there.files.some((file) => file.season !== null) ? there : placed;
+}
+
+/**
+ * TMDB lists Seoul Busters under a retired IMDb id. Follow the current id through
+ * TVDB only when both links are unique, the show points back to that TVDB series,
+ * and its name and episode numbers agree with IMDb. Keep the current IMDb id.
+ */
+async function linkedSeries(
+	release: PlaceRequest,
+	listed: PlacedRelease,
+	name: string,
+	sources: PlacementSources,
+	anime: AnimeIndex | null
+): Promise<PlacedRelease | null> {
+	if (!listed.imdbId || !sources.tvdbSeriesOf || !sources.findTvdb) return null;
+	const series = await sources.tvdbSeriesOf(listed.imdbId);
+	if (series?.length !== 1) return null;
+	const hits = (await sources.findTvdb(series[0]))?.tv_results;
+	if (hits?.length !== 1 || typeof hits[0]?.id !== 'number') return null;
+	const tmdbId = hits[0].id;
+	const show = await sources.show(tmdbId);
+	if (show?.external_ids?.tvdb_id !== series[0] || letters(show.name) !== letters(name))
+		return null;
+	const there = await placeOnShow(
+		release,
+		{ kind: 'tv', imdbId: listed.imdbId, tmdbId },
+		false,
+		sources,
+		anime
+	);
+	return !there.skipped &&
+		listed.files.every(
+			(file, i) =>
+				file.season === null ||
+				(there.files[i].season === file.season &&
+					there.files[i].episode === file.episode &&
+					there.files[i].episodeEnd === file.episodeEnd)
+		)
+		? there
+		: null;
 }
 
 /** A release's files on one TMDB show; `hit` when the anime index named the show. */
@@ -3191,7 +3244,7 @@ export const cachedSources: PlacementSources = {
 			)
 		).then((answer) => answer && (answer.data ?? [])),
 	onePace: () => onePaceCatalogue(),
-	findTvdbEpisode: (id) =>
+	findTvdb: (id) =>
 		getTmdbAuth()
 			? settle(() =>
 					getMetadataCache().getTmdbPassthrough(`find/${id}`, {

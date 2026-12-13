@@ -86,6 +86,7 @@ export class MetadataCacheService {
 		// when the synopsis is a placeholder and the poster is a teaser. Without an
 		// expiry that pre-release snapshot is served forever.
 		MOVIE: 2592000000, // 30 days
+		TMDB_FIND_MISS: 86400000, // 1 day
 		// Id-to-id mappings barely move, but a title TVmaze does not know yet may
 		// be added, so a miss is remembered for a week rather than forever.
 		ID_MAPPING: 2592000000, // 30 days
@@ -368,7 +369,11 @@ export class MetadataCacheService {
 			cacheKey,
 			'tmdb_find',
 			tmdbRequestConfig(auth),
-			this.CACHE_DURATIONS.MOVIE
+			// A lookup before a show's premiere can be empty for weeks after TMDB adds it.
+			(cached) =>
+				Object.values(cached ?? {}).some((rows) => Array.isArray(rows) && rows.length)
+					? this.CACHE_DURATIONS.ID_MAPPING
+					: this.CACHE_DURATIONS.TMDB_FIND_MISS
 		);
 	}
 
