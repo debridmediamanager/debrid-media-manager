@@ -1,12 +1,14 @@
 import handler from '@/pages/api/wanted/index';
 import { checkRateLimitFor } from '@/services/rateLimit/withRateLimit';
 import { repository } from '@/services/repository';
+import { wantedPolled } from '@/services/wantedPolled';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
 import { activeSponsor, sponsorshipLapsed } from '@/test/utils/sponsor';
 import { SPONSOR_HEADER } from '@/utils/requireSponsor';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/repository');
+vi.mock('@/services/wantedPolled', () => ({ wantedPolled: vi.fn() }));
 vi.mock('@/services/rateLimit/withRateLimit', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/services/rateLimit/withRateLimit')>()),
 	checkRateLimitFor: vi.fn(),
@@ -41,8 +43,7 @@ describe('/api/wanted', () => {
 
 	it("lists the sponsor's titles with dates as ISO strings", async () => {
 		mockRepository.listWanted = vi.fn().mockResolvedValue([stored]);
-		mockRepository.wantedPolledAt = vi.fn().mockResolvedValue(null);
-		mockRepository.wantedTakes = vi.fn().mockResolvedValue(null);
+		vi.mocked(wantedPolled).mockResolvedValue({ at: null, takes: null });
 		const res = createMockResponse();
 		await handler(call('GET'), res);
 		expect(res.status).toHaveBeenCalledWith(200);
@@ -56,8 +57,10 @@ describe('/api/wanted', () => {
 
 	it('says when zurg last read the list, empty or not, and what it takes', async () => {
 		mockRepository.listWanted = vi.fn().mockResolvedValue([]);
-		mockRepository.wantedPolledAt = vi.fn().mockResolvedValue(new Date('2026-11-10T15:00:00Z'));
-		mockRepository.wantedTakes = vi.fn().mockResolvedValue(['torrent']);
+		vi.mocked(wantedPolled).mockResolvedValue({
+			at: new Date('2026-11-10T15:00:00Z'),
+			takes: ['torrent'],
+		});
 		const res = createMockResponse();
 		await handler(call('GET'), res);
 		expect(vi.mocked(res.json).mock.calls[0][0]).toEqual({
@@ -86,8 +89,7 @@ describe('/api/wanted', () => {
 			},
 			stored,
 		]);
-		mockRepository.wantedPolledAt = vi.fn().mockResolvedValue(read);
-		mockRepository.wantedTakes = vi.fn().mockResolvedValue(null);
+		vi.mocked(wantedPolled).mockResolvedValue({ at: read, takes: null });
 		const res = createMockResponse();
 		await handler(call('GET'), res);
 		const items = vi.mocked(res.json).mock.calls[0][0].items;

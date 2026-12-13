@@ -7,6 +7,9 @@ import { SPONSOR_HEADER } from '@/utils/requireSponsor';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/repository');
+vi.mock('@/services/wantedPolled', () => ({
+	wantedPolled: vi.fn().mockResolvedValue({ at: null, takes: null }),
+}));
 vi.mock('@/services/rateLimit/withRateLimit', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/services/rateLimit/withRateLimit')>()),
 	checkRateLimitFor: vi.fn(),

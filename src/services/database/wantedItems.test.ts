@@ -1,17 +1,6 @@
-import { fakeRedis } from '@/test/utils/fakeIoredis';
 import { Prisma } from '@prisma/client';
-import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
-import {
-	MAX_WANTED_ITEMS,
-	MAX_WANTED_ROWS,
-	POLLED_FLUSH_SECONDS,
-	WantedItemsService,
-} from './wantedItems';
-
-vi.mock('ioredis', async () => ({
-	default: (await import('@/test/utils/fakeIoredis')).FakeIoredis,
-}));
-vi.stubEnv('REDIS_URL', 'redis://fake:6379');
+import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+import { MAX_WANTED_ITEMS, MAX_WANTED_ROWS, WantedItemsService } from './wantedItems';
 
 const prismaMock = vi.hoisted(() => ({
 	wantedItem: {
@@ -402,67 +391,14 @@ describe('WantedItemsService', () => {
 	// A sponsor who set zurg up before wanting anything was told no zurg read the list
 	// (live, 2026-11-10): the read was recorded only on rows, and there were none.
 	it('records a read of an empty list', async () => {
-		await service.touchPolled('ZP1M');
+		await service.savePolled('ZP1M', { at: '2026-11-10T15:00:00.000Z', takes: null });
 		const value = prismaMock.cache.upsert.mock.calls[0][0].create;
 		expect(value.key).toBe('wanted:polled:v1:ZP1M');
+		expect(prismaMock.wantedItem.updateMany).not.toHaveBeenCalled();
 		prismaMock.cache.findUnique.mockResolvedValue({ value: value.value });
-		await expect(service.polledAt('ZP1M')).resolves.toEqual(new Date(value.value.at));
-	});
-
-	// 2026-12-13: every zurg poll stamped lastPolledAt on each row of the list, 684k of
-	// the ~700k row events in a 1 GB binlog, 55 GB of binlog a day, and dmm's disk
-	// reached 89%. A poll now writes no row, and MySQL once an hour per sponsor.
-	describe('poll records', () => {
-		beforeEach(() => fakeRedis.reset());
-		afterEach(() => vi.useRealTimers());
-
-		it('writes no WantedItem row however often the list is read', async () => {
-			for (let i = 0; i < 60; i++) await service.touchPolled('YLG0', ['nzb', 'torrent']);
-			expect(prismaMock.wantedItem.updateMany).not.toHaveBeenCalled();
-			expect(prismaMock.cache.upsert).toHaveBeenCalledTimes(1);
-		});
-
-		it('answers the latest read from Redis without asking MySQL', async () => {
-			await service.touchPolled('YLG0', ['nzb']);
-			await service.touchPolled('YLG0', ['nzb']);
-			const stored = JSON.parse(fakeRedis.values.get('wanted:polled:v1:YLG0')!.value);
-			prismaMock.cache.findUnique.mockClear();
-			await expect(service.polledAt('YLG0')).resolves.toEqual(new Date(stored.at));
-			await expect(service.takes('YLG0')).resolves.toEqual(['nzb']);
-			expect(prismaMock.cache.findUnique).not.toHaveBeenCalled();
-		});
-
-		it('writes MySQL at once when what the zurg takes changes', async () => {
-			await service.touchPolled('YLG0', ['torrent']);
-			await service.touchPolled('YLG0', ['torrent']);
-			await service.touchPolled('YLG0', ['nzb', 'torrent']);
-			expect(prismaMock.cache.upsert).toHaveBeenCalledTimes(2);
-			expect(prismaMock.cache.upsert.mock.calls[1][0].update.value.takes).toEqual([
-				'nzb',
-				'torrent',
-			]);
-		});
-
-		it('writes MySQL again once the hour is up', async () => {
-			vi.useFakeTimers({ toFake: ['Date'] });
-			await service.touchPolled('YLG0');
-			vi.setSystemTime(Date.now() + (POLLED_FLUSH_SECONDS - 1) * 1000);
-			await service.touchPolled('YLG0');
-			expect(prismaMock.cache.upsert).toHaveBeenCalledTimes(1);
-			vi.setSystemTime(Date.now() + 2000);
-			await service.touchPolled('YLG0');
-			expect(prismaMock.cache.upsert).toHaveBeenCalledTimes(2);
-		});
-
-		// allkeys-lru on dmm-01's Redis can evict a read; MySQL still has it.
-		it('falls back to MySQL when Redis has no read', async () => {
-			prismaMock.cache.findUnique.mockResolvedValue({
-				value: { at: '2026-12-13T14:00:00.000Z', takes: ['torrent'] },
-			});
-			await expect(service.polledAt('J6VN')).resolves.toEqual(
-				new Date('2026-12-13T14:00:00.000Z')
-			);
-			await expect(service.takes('J6VN')).resolves.toEqual(['torrent']);
+		await expect(service.polledRecord('ZP1M')).resolves.toEqual({
+			at: new Date('2026-11-10T15:00:00.000Z'),
+			takes: null,
 		});
 	});
 
@@ -472,10 +408,9 @@ describe('WantedItemsService', () => {
 			_min: { createdAt: null },
 			_max: { lastPolledAt: null },
 		});
-		prismaMock.cache.findUnique.mockResolvedValue({
-			value: { at: '2026-11-10T15:00:00.000Z' },
-		});
-		await expect(service.summary('ZP1M')).resolves.toMatchObject({
+		await expect(
+			service.summary('ZP1M', new Date('2026-11-10T15:00:00.000Z'))
+		).resolves.toMatchObject({
 			count: 0,
 			lastPolledAt: new Date('2026-11-10T15:00:00.000Z'),
 		});

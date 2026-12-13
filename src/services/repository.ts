@@ -2070,20 +2070,16 @@ export class Repository {
 		return this.wantedItemsService.markFulfilled(shortId, id, fulfilled, band);
 	}
 
-	public wantedSummary(shortId: string) {
-		return this.wantedItemsService.summary(shortId);
+	public wantedSummary(shortId: string, polledAt: Date | null) {
+		return this.wantedItemsService.summary(shortId, polledAt);
 	}
 
-	public wantedPolledAt(shortId: string) {
-		return this.wantedItemsService.polledAt(shortId);
+	public wantedPolledRecord(shortId: string) {
+		return this.wantedItemsService.polledRecord(shortId);
 	}
 
-	public touchWantedPolled(shortId: string, takes: WantedTakes[] | null = null) {
-		return this.wantedItemsService.touchPolled(shortId, takes);
-	}
-
-	public wantedTakes(shortId: string) {
-		return this.wantedItemsService.takes(shortId);
+	public saveWantedPolled(shortId: string, value: { at: string; takes: WantedTakes[] | null }) {
+		return this.wantedItemsService.savePolled(shortId, value);
 	}
 
 	// Followed lists: Trakt, MDBList, TMDB and Simkl lists whose new titles join the wanted list

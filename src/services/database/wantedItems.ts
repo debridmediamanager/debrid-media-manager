@@ -1,4 +1,3 @@
-import { RedisWithMemory } from '@/services/torznab/redisWithMemory';
 import { Prisma } from '@prisma/client';
 import { DatabaseClient } from './client';
 
@@ -77,22 +76,12 @@ export const MAX_WANTED_ITEMS = 10000;
 export const MAX_WANTED_ROWS = 20000;
 
 /** Polled-at for a sponsor, kept beside the rows so an empty list still records it. */
-const polledKey = (shortId: string) => `wanted:polled:v1:${shortId}`;
-/** Set while this sponsor's read is already in MySQL for the hour. */
-const polledFlushKey = (shortId: string) => `wanted:polled-flush:v1:${shortId}`;
-
-/**
- * Each zurg reads its list about once a minute. That read used to stamp
- * `lastPolledAt` on every row of the list, 30k-40k row updates a minute across the
- * fleet, which on 2026-12-13 was 97% of the MySQL binlog (55 GB a day) and filled
- * dmm's disk. A read now goes to the Redis the replicas share; MySQL's `Cache` row
- * is written at most once per `POLLED_FLUSH_SECONDS` per sponsor, or at once when
- * what the zurg takes changes, so a read survives a Redis that evicted or lost it.
- */
-export const POLLED_FLUSH_SECONDS = 60 * 60;
-const POLLED_TTL_SECONDS = 30 * 24 * 60 * 60;
-let polledStore: RedisWithMemory | null = null;
-const polledCache = () => (polledStore ??= new RedisWithMemory(process.env.REDIS_URL, 1000));
+export const polledKey = (shortId: string) => `wanted:polled:v1:${shortId}`;
+/** What a zurg's last read said: when, and what it takes (`null` when it did not say). */
+export interface WantedPolled {
+	at: Date | null;
+	takes: WantedTakes[] | null;
+}
 
 /** What a zurg can take: an NZB needs a Usenet account there, a torrent a debrid account. */
 export const WANTED_TAKES = ['nzb', 'torrent'] as const;
@@ -340,9 +329,13 @@ export class WantedItemsService extends DatabaseClient {
 		return true;
 	}
 
-	/** How many titles are wanted, since when, and when a zurg last read the list. */
+	/**
+	 * How many titles are wanted, since when, and when a zurg last read the list:
+	 * `polledAt` (see services/wantedPolled), or the rows' stamp from before 2026-12-13.
+	 */
 	public async summary(
-		shortId: string
+		shortId: string,
+		polledAt: Date | null
 	): Promise<{ count: number; since: Date | null; lastPolledAt: Date | null }> {
 		const r = await this.prisma.wantedItem.aggregate({
 			where: { shortId },
@@ -350,76 +343,49 @@ export class WantedItemsService extends DatabaseClient {
 			_min: { createdAt: true },
 			_max: { lastPolledAt: true },
 		});
-		const polled = await this.polledAt(shortId);
 		const rowsPolled = r._max.lastPolledAt ?? null;
 		return {
 			count: r._count._all,
 			since: r._min.createdAt ?? null,
-			lastPolledAt: polled && (!rowsPolled || polled > rowsPolled) ? polled : rowsPolled,
+			lastPolledAt:
+				polledAt && (!rowsPolled || polledAt > rowsPolled) ? polledAt : rowsPolled,
 		};
 	}
 
-	/** When the sponsor's zurg last read the list, empty or not; null before the first read was recorded. */
-	public async polledAt(shortId: string): Promise<Date | null> {
-		return (await this.polled(shortId)).at;
-	}
-
 	/**
-	 * What the sponsor's zurg said it can take when it last read the list (`nzb`,
-	 * `torrent`), null when it did not say: a zurg from before 2026-11-24, or none yet.
+	 * The last read MySQL holds. Each read goes to Redis first and reaches MySQL at
+	 * most hourly (services/wantedPolled), so read through that module, not this.
 	 */
-	public async takes(shortId: string): Promise<WantedTakes[] | null> {
-		return (await this.polled(shortId)).takes;
+	public async polledRecord(shortId: string): Promise<WantedPolled> {
+		const row = await this.prisma.cache.findUnique({ where: { key: polledKey(shortId) } });
+		return parsePolled(row?.value);
 	}
 
-	private async polled(
-		shortId: string
-	): Promise<{ at: Date | null; takes: WantedTakes[] | null }> {
-		const [cached] = await polledCache().get([polledKey(shortId)]);
-		let value: { at?: string; takes?: unknown } | null = null;
-		if (cached) {
-			try {
-				value = JSON.parse(cached);
-			} catch {
-				value = null;
-			}
-		}
-		if (!value?.at) {
-			const row = await this.prisma.cache.findUnique({ where: { key: polledKey(shortId) } });
-			value = row?.value as typeof value;
-		}
-		const takes = Array.isArray(value?.takes)
-			? value.takes.filter((t): t is WantedTakes => WANTED_TAKES.includes(t as WantedTakes))
-			: null;
-		return { at: value?.at ? new Date(value.at) : null, takes };
-	}
-
-	/**
-	 * Records that the sponsor's zurg read the list, for the page's "last checked", and
-	 * what it said it takes, so Send to zurg is offered only where an NZB can be played.
-	 * `takes` null is a zurg that did not say, and replaces what an earlier one said.
-	 * Writes no `WantedItem` row (see `POLLED_FLUSH_SECONDS`).
-	 */
-	public async touchPolled(shortId: string, takes: WantedTakes[] | null = null): Promise<void> {
-		const value = { at: new Date().toISOString(), takes };
-		const store = polledCache();
-		const [previous] = await store.get([polledKey(shortId)]);
-		await store.set([[polledKey(shortId), JSON.stringify(value), POLLED_TTL_SECONDS]]);
-		let takesChanged = true;
-		if (previous) {
-			try {
-				takesChanged =
-					JSON.stringify(JSON.parse(previous).takes ?? null) !== JSON.stringify(takes);
-			} catch {
-				takesChanged = true;
-			}
-		}
-		const due = await store.setIfAbsent(polledFlushKey(shortId), '1', POLLED_FLUSH_SECONDS);
-		if (!due && !takesChanged) return;
+	/** Writes a read to MySQL; never a `WantedItem` row. */
+	public async savePolled(
+		shortId: string,
+		value: { at: string; takes: WantedTakes[] | null }
+	): Promise<void> {
 		await this.prisma.cache.upsert({
 			where: { key: polledKey(shortId) },
 			update: { value },
 			create: { key: polledKey(shortId), value },
 		});
 	}
+}
+
+/** A stored read, from MySQL's JSON or Redis's string. */
+export function parsePolled(raw: unknown): WantedPolled {
+	let value = raw as { at?: unknown; takes?: unknown } | null | undefined;
+	if (typeof raw === 'string') {
+		try {
+			value = JSON.parse(raw);
+		} catch {
+			value = null;
+		}
+	}
+	const takes = Array.isArray(value?.takes)
+		? value.takes.filter((t): t is WantedTakes => WANTED_TAKES.includes(t as WantedTakes))
+		: null;
+	return { at: typeof value?.at === 'string' ? new Date(value.at) : null, takes };
 }

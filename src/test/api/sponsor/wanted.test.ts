@@ -5,10 +5,12 @@ import { checkRateLimitFor } from '@/services/rateLimit/withRateLimit';
 import { repository } from '@/services/repository';
 import { resolveWantedReused } from '@/services/wanted';
 import { wantedHints } from '@/services/wantedHints';
+import { touchWantedPolled } from '@/services/wantedPolled';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/repository');
+vi.mock('@/services/wantedPolled', () => ({ touchWantedPolled: vi.fn() }));
 vi.mock('@/services/wanted', () => ({ resolveWantedReused: vi.fn() }));
 vi.mock('@/services/wantedHints', () => ({ wantedHints: vi.fn() }));
 vi.mock('@/services/rateLimit/withRateLimit', async (importOriginal) => ({
@@ -48,7 +50,6 @@ const TOOK = {
 describe('/api/sponsor/wanted', () => {
 	beforeEach(() => {
 		mockRepository.getSponsorByDmmApiKey = vi.fn().mockResolvedValue(ACTIVE);
-		mockRepository.touchWantedPolled = vi.fn().mockResolvedValue(undefined);
 		mockRepository.newznabFreshPosts = vi.fn().mockResolvedValue(new Map());
 		vi.mocked(checkRateLimitFor).mockResolvedValue(true);
 		vi.mocked(resolveWantedReused).mockImplementation(async (r) => ({
@@ -224,7 +225,7 @@ describe('/api/sponsor/wanted', () => {
 		// Without the have/missing snapshots, which zurg never reads back.
 		expect(mockRepository.listWanted).toHaveBeenCalledWith('ZP1M', undefined, false);
 		// A zurg that does not say what it takes (before 2026-11-24) records that.
-		expect(mockRepository.touchWantedPolled).toHaveBeenCalledWith('ZP1M', null);
+		expect(vi.mocked(touchWantedPolled)).toHaveBeenCalledWith('ZP1M', null);
 	});
 
 	// A torrent-only zurg cannot take a pinned NZB (measured 2026-11-23: it took a torrent
@@ -239,10 +240,10 @@ describe('/api/sponsor/wanted', () => {
 			const res = createMockResponse();
 			await listHandler(asked({ takes: 'torrent' }), res);
 			expect(res.status).toHaveBeenCalledWith(200);
-			expect(mockRepository.touchWantedPolled).toHaveBeenCalledWith('ZP1M', ['torrent']);
+			expect(vi.mocked(touchWantedPolled)).toHaveBeenCalledWith('ZP1M', ['torrent']);
 
 			await listHandler(asked({ takes: 'nzb,torrent,nzb' }), createMockResponse());
-			expect(mockRepository.touchWantedPolled).toHaveBeenLastCalledWith('ZP1M', [
+			expect(vi.mocked(touchWantedPolled)).toHaveBeenLastCalledWith('ZP1M', [
 				'nzb',
 				'torrent',
 			]);
@@ -253,7 +254,7 @@ describe('/api/sponsor/wanted', () => {
 			const res = createMockResponse();
 			await listHandler(asked({ takes: 'nzb,magnet' }), res);
 			expect(res.status).toHaveBeenCalledWith(400);
-			expect(mockRepository.touchWantedPolled).not.toHaveBeenCalled();
+			expect(vi.mocked(touchWantedPolled)).not.toHaveBeenCalled();
 		});
 	});
 

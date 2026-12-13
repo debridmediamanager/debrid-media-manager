@@ -8,6 +8,7 @@ import {
 } from '@/services/database/wantedItems';
 import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
+import { wantedPolled } from '@/services/wantedPolled';
 import { requireSponsor } from '@/utils/requireSponsor';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
@@ -79,10 +80,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			// Read beside the rows, so a list zurg reads while it is empty says so too.
 			// `takes` is what that zurg said it can take (`nzb`, `torrent`), null when it
 			// did not say: the Easynews rows offer Send to zurg only where an NZB plays.
-			const [rows, polled, takes] = await Promise.all([
+			const [rows, { at: polled, takes }] = await Promise.all([
 				db.listWanted(payload.shortId, one),
-				db.wantedPolledAt(payload.shortId),
-				one ? null : db.wantedTakes(payload.shortId),
+				wantedPolled(payload.shortId),
 			]);
 			// Since 2026-12-13 a read is no longer stamped on each row; a row zurg has read
 			// since it was added carries the list's read, which Kodi shows per title.

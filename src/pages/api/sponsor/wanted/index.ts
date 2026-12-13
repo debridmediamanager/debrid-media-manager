@@ -11,6 +11,7 @@ import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/with
 import { repository as db } from '@/services/repository';
 import { resolveWantedReused, type WantedForZurg } from '@/services/wanted';
 import { wantedHints, type WantedHints } from '@/services/wantedHints';
+import { touchWantedPolled } from '@/services/wantedPolled';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 /** TMDB lookups in flight at once; each is a metadata-cache read almost every time. */
@@ -179,7 +180,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 				))
 			);
 		}
-		await db.touchWantedPolled(sponsor.shortId, takes);
+		await touchWantedPolled(sponsor.shortId, takes);
 		res.setHeader('Cache-Control', 'private, no-store');
 		return res.status(200).json({ items });
 	} catch (error) {

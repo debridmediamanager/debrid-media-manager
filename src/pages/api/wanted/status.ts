@@ -1,5 +1,6 @@
 import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
+import { wantedPolled } from '@/services/wantedPolled';
 import { requireSponsor } from '@/utils/requireSponsor';
 import type { WantedSummary } from '@/utils/wantedUnread';
 import type { NextApiRequest, NextApiResponse } from 'next';
@@ -26,7 +27,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return res.status(429).json({ error: 'Rate limit exceeded' });
 	}
 	try {
-		const summary = await db.wantedSummary(payload.shortId);
+		const summary = await db.wantedSummary(
+			payload.shortId,
+			(await wantedPolled(payload.shortId)).at
+		);
 		const body: WantedSummary = {
 			count: summary.count,
 			since: summary.since?.toISOString() ?? null,
