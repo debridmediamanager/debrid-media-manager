@@ -401,7 +401,7 @@ describe('MovieSearchResults', () => {
 			const labels = labelsInOrder(container);
 			const rd = indexOfLabel(labels, 'DL with RD');
 			const ad = indexOfLabel(labels, 'Instant AD');
-			const tb = indexOfLabel(labels, 'TorBox · Cache only');
+			const tb = indexOfLabel(labels, 'Instant TB');
 			const tbToRd = indexOfLabel(labels, 'TB \u2192 RD');
 			const watch = indexOfLabel(labels, 'Watch');
 			const copy = indexOfLabel(labels, 'Copy');
@@ -860,6 +860,44 @@ describe('MovieSearchResults', () => {
 
 describe('TorBox submission choices', () => {
 	afterEach(cleanup);
+
+	// December 13 report and a nearby miss from the same TorBox check.
+	it('distinguishes a playable TorBox hit from a miss and keeps Instant TB strict', async () => {
+		const { props, container } = renderComponent({
+			torboxKey: 'tb',
+			filteredResults: layout.torbox.map((row) => ({
+				...baseResult,
+				...row,
+				hash: row.title,
+				fileSize: row.sizeGB * 1024,
+				cacheChecks: { tb: { state: row.tbAvailable ? 'hit' : 'miss', at: Date.now() } },
+			})),
+		});
+		const [hit, miss] = container.querySelectorAll(
+			'[data-action-group="tb"] button:first-child'
+		);
+		expect(hit).toHaveTextContent('Instant TB');
+		expect(hit).toHaveClass('border-green-500');
+		expect(hit.querySelector('.lucide-zap')).toBeTruthy();
+		expect(miss).toHaveTextContent('TB if cached');
+		expect(miss).not.toHaveClass('border-green-500');
+		await userEvent.click(hit);
+		expect(props.addTb).toHaveBeenCalledExactlyOnceWith(layout.torbox[0].title, {
+			onlyIfCached: true,
+		});
+		await userEvent.click(screen.getAllByRole('button', { name: /TorBox.*May fetch/i })[1]);
+		expect(props.addTb).toHaveBeenLastCalledWith(layout.torbox[1].title);
+	});
+
+	it('shows progress for the selected action while neither action can be repeated', async () => {
+		renderComponent({ torboxKey: 'tb', addTb: vi.fn(() => new Promise<void>(() => {})) });
+		const strict = screen.getByRole('button', { name: /TB if cached/i });
+		await userEvent.click(strict);
+		expect(strict).toBeDisabled();
+		expect(strict).toHaveTextContent('Adding');
+		expect(screen.getByRole('button', { name: /TorBox.*may fetch/i })).toBeDisabled();
+	});
+
 	it('shows a confirmed miss instead of the earlier hit and retains the archive label', async () => {
 		const add = vi.fn().mockRejectedValue(new TorBoxNotCachedError());
 		renderComponent({
@@ -867,7 +905,7 @@ describe('TorBox submission choices', () => {
 			addTb: add,
 			filteredResults: [{ ...baseResult, tbAvailable: true, archiveOnly: { tb: true } }],
 		});
-		const strict = screen.getByRole('button', { name: /TorBox.*cache only/i });
+		const strict = screen.getByRole('button', { name: /TB if cached/i });
 		await userEvent.click(strict);
 		expect(strict).toHaveAccessibleDescription(/Cache miss.*just now.*archive/i);
 		expect(add).toHaveBeenCalledTimes(1);
@@ -877,7 +915,7 @@ describe('TorBox submission choices', () => {
 		try {
 			const { props } = renderComponent({ torboxKey: 'fixture' });
 			expect(screen.queryByRole('button', { name: /TorBox.*may fetch/i })).toBeNull();
-			await userEvent.click(screen.getByRole('button', { name: /TorBox.*cache only/i }));
+			await userEvent.click(screen.getByRole('button', { name: /TB if cached/i }));
 			expect(props.addTb).toHaveBeenCalledExactlyOnceWith('hash1', { onlyIfCached: true });
 		} finally {
 			localStorage.removeItem('settings:tbCacheOnly');
@@ -890,14 +928,14 @@ describe('TorBox submission choices', () => {
 		expect(
 			screen.getByRole('button', { name: /TorBox.*may fetch/i })
 		).toHaveAccessibleDescription(/unknown/i);
-		const strict = screen.getByRole('button', { name: /TorBox.*cache only/i });
+		const strict = screen.getByRole('button', { name: /TB if cached/i });
 		await userEvent.click(strict);
 		expect(props.addTb).toHaveBeenCalledExactlyOnceWith('hash1', { onlyIfCached: true });
 	});
 	it('ignores a second tap and blocks switching to a fetch while a check runs', async () => {
 		const add = vi.fn(() => new Promise<void>(() => {}));
 		renderComponent({ torboxKey: 'secret', addTb: add });
-		await userEvent.dblClick(screen.getByRole('button', { name: /TorBox.*cache only/i }));
+		await userEvent.dblClick(screen.getByRole('button', { name: /TB if cached/i }));
 		expect(add).toHaveBeenCalledTimes(1);
 		expect(screen.getByRole('button', { name: /TorBox.*may fetch/i })).toBeDisabled();
 	});
@@ -912,8 +950,8 @@ describe('TorBox submission choices', () => {
 				},
 			],
 		});
-		expect(
-			screen.getByRole('button', { name: /TorBox.*cache only/i })
-		).toHaveAccessibleDescription(/stale.*11m/i);
+		expect(screen.getByRole('button', { name: /TB if cached/i })).toHaveAccessibleDescription(
+			/stale.*11m/i
+		);
 	});
 });

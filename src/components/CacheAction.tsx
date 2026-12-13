@@ -135,13 +135,13 @@ export function TorBoxActions({
 }) {
 	const description = useId();
 	const busy = useRef(false);
-	const [pending, setPending] = useState(false);
+	const [pending, setPending] = useState<'strict' | 'fetch'>();
 	const [stopped, setStopped] = useState<{ hash: string; at: number; miss: boolean }>();
 	const submit = async (strict: boolean) => {
 		if (busy.current || disabled) return;
 		busy.current = true;
-		setPending(true);
-		setStopped(undefined);
+		setPending(strict ? 'strict' : 'fetch');
+
 		try {
 			if (strict) await add(row.hash, { onlyIfCached: true });
 			else await add(row.hash);
@@ -155,45 +155,70 @@ export function TorBoxActions({
 				});
 		} finally {
 			busy.current = false;
-			setPending(false);
+			setPending(undefined);
 		}
 	};
-	const evidence =
-		stopped?.hash === row.hash && stopped.at >= (row.cacheChecks?.tb?.at ?? 0)
-			? stopped.miss
-				? evidenceLabel({ state: 'miss', at: stopped.at }, false, now)
-				: 'Cache unconfirmed'
-			: evidenceLabel(row.cacheChecks?.tb, row.tbAvailable, now);
+	const check = row.cacheChecks?.tb;
+	const refusal =
+		stopped?.hash === row.hash && stopped.at >= (check?.at ?? 0) ? stopped : undefined;
+	const stale = check && now - check.at >= CACHE_ANSWER_TTL_MS;
+	// A cached archive has no playable video. A more recent refusal also
+	// supersedes the earlier listing, even while the parent is updating.
+	const instant =
+		row.tbAvailable &&
+		!row.archiveOnly?.tb &&
+		!refusal &&
+		!stale &&
+		(!check || check.state === 'hit');
+	const evidence = refusal
+		? refusal.miss
+			? evidenceLabel({ state: 'miss', at: refusal.at }, false, now)
+			: 'Cache unconfirmed'
+		: evidenceLabel(check, row.tbAvailable, now);
+	const style = instant
+		? 'border-green-500 bg-green-900/30 text-green-100 hover:bg-green-800'
+		: 'border-teal-500 bg-teal-900/30 text-teal-100 hover:bg-teal-800/50';
+	const adding = (
+		<>
+			<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
+			Adding...
+		</>
+	);
 	return (
 		<>
 			<button
 				type="button"
-				className="haptic-sm rounded border-2 border-teal-500 bg-teal-900/30 px-1 text-xs text-teal-100 hover:bg-teal-800/50 disabled:opacity-50"
+				className={`haptic-sm rounded border-2 px-1 text-xs disabled:opacity-50 ${style}`}
 				onClick={() => submit(true)}
-				disabled={disabled || pending}
+				disabled={disabled || !!pending}
 				aria-describedby={description}
-				title={`Recheck the hash and send the magnet only for a cached copy. TorBox may count a refused add.\n${evidence}`}
+				title={`Recheck TorBox and add only if cached. No download starts on a miss. TorBox may count a refused add.\n${evidence}`}
 			>
-				<b>TorBox · Cache only</b>
+				{pending === 'strict' ? (
+					adding
+				) : (
+					<>
+						{instant && btnIcon(true)}
+						{btnLabel(instant, 'TB', false, true)}
+					</>
+				)}
 			</button>
 			{!cacheOnly && (
 				<button
 					type="button"
 					className="haptic-sm rounded border-2 border-gray-500 px-1 text-xs hover:bg-gray-700 disabled:opacity-50"
 					onClick={() => submit(false)}
-					disabled={disabled || pending}
+					disabled={disabled || !!pending}
 					aria-describedby={description}
 					title={`Allow TorBox to download the magnet if it is missing.\n${evidence}`}
 				>
-					TorBox · May fetch
+					{pending === 'fetch' ? adding : 'TorBox · May fetch'}
 				</button>
 			)}
 			<span
 				id={description}
 				className={
-					stopped?.hash === row.hash ||
-					row.archiveOnly?.tb ||
-					row.cacheChecks?.tb?.state === 'failed'
+					refusal || stale || row.archiveOnly?.tb || check?.state === 'failed'
 						? 'basis-full text-xs text-gray-300'
 						: 'sr-only'
 				}

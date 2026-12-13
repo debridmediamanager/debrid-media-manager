@@ -138,6 +138,26 @@ describe('TvSearchResults', () => {
 		expect(heading.className).not.toMatch(/line-clamp|truncate|text-ellipsis/);
 	});
 
+	it('keeps Instant TB on a playable season even with cache-only adds required', async () => {
+		localStorage.setItem('settings:tbCacheOnly', 'true');
+		const { hash, name } = myLoveEunDong.torrent;
+		const { props } = renderTv({
+			torboxKey: 'tb',
+			filteredResults: [
+				{
+					...baseTvResult,
+					title: name,
+					hash,
+					tbAvailable: true,
+					cacheChecks: { tb: { state: 'hit', at: Date.now() } },
+				},
+			],
+		});
+		expect(screen.queryByRole('button', { name: /may fetch/i })).toBeNull();
+		await userEvent.click(screen.getByRole('button', { name: 'Instant TB' }));
+		expect(props.addTb).toHaveBeenCalledExactlyOnceWith(hash, { onlyIfCached: true });
+	});
+
 	it('identifies a TorBox-only reporter, which the report endpoint requires', () => {
 		// It sent an empty id, and `/api/report` answers that with a 400.
 		renderTv({ rdKey: null, torboxKey: 'tb-key' });
@@ -405,7 +425,7 @@ describe('TvSearchResults', () => {
 			const labels = labelsInOrder(container);
 			const rd = indexOfLabel(labels, 'DL with RD');
 			const ad = indexOfLabel(labels, 'Instant AD');
-			const tb = indexOfLabel(labels, 'TorBox · Cache only');
+			const tb = indexOfLabel(labels, 'Instant TB');
 			const tbToRd = indexOfLabel(labels, 'TB \u2192 RD');
 			const watch = indexOfLabel(labels, 'Watch');
 			const copy = indexOfLabel(labels, 'Copy');

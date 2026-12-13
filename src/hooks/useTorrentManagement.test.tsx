@@ -1,5 +1,6 @@
 import { recordRdAddPause, resetRdThrottleTracking } from '@/services/realDebrid';
 import adRegression from '@/test/fixtures/allDebridAvailable/regressed-magnet-2026-11-05.json';
+import cache from '@/test/fixtures/torbox/cache-only-2026-12-12.json';
 import { UserTorrentStatus } from '@/torrent/userTorrent';
 import { TorBoxNotCachedError } from '@/utils/addMagnet';
 import { findJoinableTransfer, followTransferToRd } from '@/utils/debridUploader';
@@ -758,6 +759,33 @@ describe('useTorrentManagement', () => {
 			localStorage.removeItem('tb:apiKey');
 		}
 	});
+
+	it('withdraws an earlier TorBox hit from filters and casting after a confirmed miss', async () => {
+		const { hash } = cache.listing;
+		currentResults = [
+			createSearchResult({
+				hash,
+				tbAvailable: true,
+				rdAvailable: true,
+				tbFiles: cache.listing.files,
+				cacheChecks: { tb: { state: 'hit', at: 1 } },
+			}),
+		];
+		mockHandleAddAsMagnetInTb.mockRejectedValueOnce(new TorBoxNotCachedError());
+		const { result } = renderManagementHook();
+		await act(async () => {
+			await expect(result.current.addTb(hash, { onlyIfCached: true })).rejects.toBeInstanceOf(
+				TorBoxNotCachedError
+			);
+		});
+		expect(currentResults[0]).toMatchObject({
+			tbAvailable: false,
+			rdAvailable: true,
+			cacheChecks: { tb: { state: 'miss' } },
+		});
+		expect(currentResults[0]).not.toHaveProperty('tbFiles', expect.anything());
+	});
+
 	it('forwards cache-only intent from a single result', async () => {
 		const { result } = renderManagementHook();
 		await act(async () => result.current.addTb('hash-tb', { onlyIfCached: true }));

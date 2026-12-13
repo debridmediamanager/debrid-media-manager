@@ -574,11 +574,38 @@ export function useTorrentManagement(
 				);
 			} catch (error) {
 				// The handler has already said so; a miss is an answer, not a failure.
-				if (error instanceof TorBoxNotCachedError && !opts?.onlyIfCached) return;
+				if (error instanceof TorBoxNotCachedError) {
+					if (sameTbAccount(torboxKey)) {
+						const at = Date.now();
+						setSearchResults((rows) =>
+							rows.map((row) =>
+								row.hash === hash
+									? {
+											...row,
+											tbAvailable: false,
+											tbFiles: undefined,
+											cacheChecks: {
+												...row.cacheChecks,
+												tb: { state: 'miss', at },
+											},
+										}
+									: row
+							)
+						);
+					}
+					if (!opts?.onlyIfCached) return;
+				}
 				throw error;
 			}
 		},
-		[torboxKey, fetchHashAndProgress, addToCache, searchResults, sameTbAccount]
+		[
+			torboxKey,
+			fetchHashAndProgress,
+			addToCache,
+			searchResults,
+			sameTbAccount,
+			setSearchResults,
+		]
 	);
 
 	const addPm = useCallback(

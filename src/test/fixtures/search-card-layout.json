@@ -62,5 +62,17 @@
 			"videoCount": 2,
 			"rdAvailable": true
 		}
+	],
+	"torbox": [
+		{
+			"title": "Star Wars 4 1977 Remastered Bonus BR EAC3 VFF ENG 1080p x265 10Bits T0M",
+			"sizeGB": 6.66,
+			"tbAvailable": true
+		},
+		{
+			"title": "Star.Wars.Episodio.IV.Una.Nuova.Ssperanza.1977.REMASTERED.iTALiAN.MULTi.720p.BluRay.x264-ROMEO",
+			"sizeGB": 6.64,
+			"tbAvailable": false
+		}
 	]
 }
