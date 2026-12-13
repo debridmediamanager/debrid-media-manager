@@ -111,15 +111,22 @@ describe.skipIf(!docker)('Request board contention on MySQL (Integration)', () =
 		expect(await service.settleDelivered(id, 'new')).toBe(true);
 	});
 
-	it('never expires a request another worker has claimed', async () => {
-		const { id } = await ask('3');
-		const [claim, expired] = await contended(request(id), () =>
-			Promise.all([
-				service.claimRequest(id, 'helper'),
-				service.expireStale(new Date(Date.now() + 60_000)),
-			])
-		);
-		expect(Number(Boolean(claim)) + expired).toBe(1);
-		expect((await service.getRequest(id))?.status).toBe(claim ? 'claimed' : 'expired');
-	});
+	// The expiry scan can lock a status index entry while the claim has
+	// locked the primary key. Queue both behind a held row and vary which
+	// arrives first. Either may win, but neither caller should see a deadlock.
+	it.each(['3', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'])(
+		'never expires a request another worker has claimed (%s)',
+		async (digit) => {
+			const { id } = await ask(digit);
+			const [claim, expired] = await contended(request(id), () => {
+				const claim = service.claimRequest(id, 'helper');
+				const expiry = delay(parseInt(digit, 16) % 2 ? 25 : 0).then(() =>
+					service.expireStale(new Date(Date.now() + 60_000))
+				);
+				return Promise.all([claim, expiry]);
+			});
+			expect(Number(Boolean(claim)) + expired).toBe(1);
+			expect((await service.getRequest(id))?.status).toBe(claim ? 'claimed' : 'expired');
+		}
+	);
 });

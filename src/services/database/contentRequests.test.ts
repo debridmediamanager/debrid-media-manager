@@ -1,7 +1,9 @@
+import { Prisma } from '@prisma/client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ContentRequestService } from './contentRequests';
 
-vi.mock('@prisma/client', () => ({
+vi.mock('@prisma/client', async (importOriginal) => ({
+	...(await importOriginal<typeof import('@prisma/client')>()),
 	PrismaClient: vi.fn(function () {
 		return {
 			contentRequest: {
@@ -27,6 +29,13 @@ vi.mock('@prisma/client', () => ({
 		};
 	}),
 }));
+
+const conflict = (code: string, mysql?: string) =>
+	new Prisma.PrismaClientKnownRequestError('transaction aborted', {
+		code,
+		clientVersion: 'test',
+		meta: mysql ? { code: mysql } : undefined,
+	});
 
 const HASH = 'a'.repeat(40);
 
@@ -141,6 +150,44 @@ describe('ContentRequestService', () => {
 			expect(prisma.contentRequest.findUnique).not.toHaveBeenCalled();
 			expect(result.status).toBe('cancelled');
 		});
+	});
+
+	describe('request write conflicts', () => {
+		it('locks and checks the status again after losing a claim to expiry', async () => {
+			prisma.contentRequest.updateMany
+				.mockRejectedValueOnce(conflict('P2034'))
+				.mockResolvedValueOnce({ count: 0 });
+			expect(await service.claimRequest('req-1', 'helper')).toBeNull();
+			expect(prisma.$transaction).toHaveBeenCalledTimes(2);
+			expect(prisma.$queryRaw).toHaveBeenCalledTimes(2);
+			expect(prisma.contentRequest.findUnique).not.toHaveBeenCalled();
+		});
+
+		it('retries an aborted expiry with the same cutoff', async () => {
+			const cutoff = new Date();
+			prisma.$executeRaw
+				.mockRejectedValueOnce(conflict('P2010', '1213'))
+				.mockResolvedValueOnce(0);
+			expect(await service.expireStale(cutoff)).toBe(0);
+			expect(prisma.$executeRaw).toHaveBeenCalledTimes(2);
+			expect(prisma.$executeRaw.mock.calls[1][2]).toBe(cutoff);
+		});
+
+		it('propagates persistent conflicts after three attempts', async () => {
+			const deadlock = conflict('P2034');
+			prisma.$transaction.mockRejectedValue(deadlock);
+			await expect(service.claimRequest('req-1', 'helper')).rejects.toBe(deadlock);
+			expect(prisma.$transaction).toHaveBeenCalledTimes(3);
+		});
+
+		it.each([conflict('P2010', '1062'), new Error('connection lost')])(
+			'never repeats another failure (%s)',
+			async (error) => {
+				prisma.$transaction.mockRejectedValueOnce(error);
+				await expect(service.claimRequest('req-1', 'helper')).rejects.toBe(error);
+				expect(prisma.$transaction).toHaveBeenCalledTimes(1);
+			}
+		);
 	});
 
 	describe('claimRequest', () => {

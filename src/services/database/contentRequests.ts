@@ -1,6 +1,24 @@
 import type { MediaType, StoredRequest } from '@/utils/contentRequest';
-import type { Prisma } from '@prisma/client';
+import { Prisma } from '@prisma/client';
 import { DatabaseClient } from './client';
+
+// Claiming a row and expiring stale requests can deadlock on the primary
+// key and the status index. Only replay writes InnoDB rolled back. Retry
+// the whole transaction so the condition sees the other writer's result.
+async function retryRequestConflict<T>(write: () => Promise<T>): Promise<T> {
+	for (let attempt = 1; ; attempt++) {
+		try {
+			return await write();
+		} catch (error) {
+			if (attempt >= 3 || !(error instanceof Prisma.PrismaClientKnownRequestError))
+				throw error;
+			const deadlock =
+				error.code === 'P2034' ||
+				(error.code === 'P2010' && String(error.meta?.code) === '1213');
+			if (!deadlock) throw error;
+		}
+	}
+}
 
 /**
  * Storage for the request board.
@@ -19,10 +37,12 @@ export class ContentRequestService extends DatabaseClient {
 		id: string,
 		run: (tx: Prisma.TransactionClient) => Promise<T>
 	): Promise<T> {
-		return this.prisma.$transaction(async (tx) => {
-			await tx.$queryRaw`SELECT id FROM ContentRequest WHERE id = ${id} FOR UPDATE`;
-			return run(tx);
-		});
+		return retryRequestConflict(() =>
+			this.prisma.$transaction(async (tx) => {
+				await tx.$queryRaw`SELECT id FROM ContentRequest WHERE id = ${id} FOR UPDATE`;
+				return run(tx);
+			})
+		);
 	}
 
 	private updateRequest(args: Prisma.ContentRequestUpdateManyArgs & { where: { id: string } }) {
@@ -295,10 +315,12 @@ export class ContentRequestService extends DatabaseClient {
 	/** Take asks nobody has sent since `before` off the board. */
 	public async expireStale(before: Date): Promise<number> {
 		// Keep the predicate on the write itself, including for a whole batch.
-		return this.prisma.$executeRaw`
+		return retryRequestConflict(
+			() => this.prisma.$executeRaw`
    UPDATE ContentRequest SET status = 'expired', updatedAt = ${new Date()}
    WHERE status IN ('open', 'failed') AND createdAt < ${before}
-  `;
+  `
+		);
 	}
 
 	/**
