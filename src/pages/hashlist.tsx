@@ -71,11 +71,11 @@ import {
 import { getMediaId } from '@/utils/mediaId';
 import { getTypeByName } from '@/utils/mediaType';
 import getReleaseTags from '@/utils/score';
-import { namedSeasons } from '@/utils/seasonNaming';
+import { fansubShaped, namedSeasons, SPANISH_CHAPTER } from '@/utils/seasonNaming';
 import { fetchBlockedHashes } from '@/utils/takedownClient';
 import { genericToastOptions, toasterPosition } from '@/utils/toastOptions';
 import { generateTokenAndHash } from '@/utils/token';
-import { parseTvEpisode } from '@/utils/tvEpisodes';
+import { FANSUB_SEASON, parseTvEpisode } from '@/utils/tvEpisodes';
 import { uniqueByHash } from '@/utils/uniqueByHash';
 import {
 	CheckCircle,
@@ -123,7 +123,12 @@ async function confirmBulkAdd(count: number, service: string) {
 // movie labelled "Complete" cannot qualify. "Series 1.2of5" is one episode.
 function isSeasonPack(filename: string) {
 	const season = namedSeasons(filename).values().next().value;
-	if (season === undefined || /\b\d+of\d+\b/i.test(filename)) return false;
+	if (season === undefined || /\b\d+of\d+\b/i.test(filename) || SPANISH_CHAPTER.test(filename))
+		return false;
+	// A fansub's "S2 - 15" is one episode. Keep its explicit batches
+	// ("3rd Season - 01 ~ 12") and ordinary ranges ("Season 1 - 26").
+	const fansub = fansubShaped(filename) && FANSUB_SEASON.exec(filename);
+	if (fansub && !fansub[4]) return false;
 	return (
 		parseTvEpisode(filename, { season, episodeCounts: {}, seasonCount: 0, anime: false })
 			.kind === 'pack'

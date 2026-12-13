@@ -22,9 +22,11 @@
  */
 import type { FranchiseIndex } from '@/services/anime/animeFranchise';
 import { parseAnimeEpisode } from '@/utils/animeEpisodes';
-import { namedEpisodes, namedSeasons } from '@/utils/seasonNaming';
+import { fansubShaped, namedEpisodes, namedSeasons, SPANISH_CHAPTER } from '@/utils/seasonNaming';
 import { FANSUB_SEASON } from '@/utils/tvEpisodes';
 import ptt from 'parse-torrent-title';
+
+export { fansubShaped } from '@/utils/seasonNaming';
 
 export type PlacementRule =
 	| 'tmdb'
@@ -136,10 +138,7 @@ export function normalizeTitle(title: string): string {
 		.join(' ');
 }
 
-// `[Erai-raws] …`, `[SubsPlease] …`, `… [8FAE9300].mkv`: what fansubs name and scene releases do not.
-const SHAPED = /^\s*\[[^\]]+\]|[[(][0-9A-F]{8}[\])]/i;
 const CRC32 = /[[(][0-9A-F]{8}[\])]/gi;
-export const fansubShaped = (name: string) => SHAPED.test(name);
 const LEADING_GROUPS = /^\s*(?:\[[^\]]*\][\s._-]*)+/;
 const FIRST_GROUP = /^\s*\[[^\]]*\][\s._-]*/;
 // `[ANi] 入間同學入魔了！第四季 - 20`, `犯罪心理 [第15季]`: a Chinese season, which ptt leaves in the title.
@@ -342,9 +341,6 @@ const RESOLUTIONS = new Set([480, 576, 720, 1080, 2160]);
 // `Spider-Man and His Amazing Friends - s01x01 - …`: `3x04` with an `s` before it.
 const S_NXM = /(?<![a-z\d])s(?=\d{1,2}x\d)/gi;
 const NXM_TOKEN = /(?<![a-z\d])\d{1,2}x\d{1,3}(?![a-z\d])/gi;
-// Spanish scene's chapter, its season before its episode: `The Boys [4k 2160p][Cap.507]` is S5E7, `Los
-// Simpson - Temporada 23 [HDTV][Cap 2302]` S23E2; never a pack's range (`[Cap. 101_113]`)
-const CHAPTER = /\[cap[.\s]?(\d{1,2})(\d{2})\]/i;
 // An episode token written another way: with a Cyrillic look-alike, The Eternaut's `S01Е06` (an `Е`)
 // and Scrubs' `3х10` (an `х`, which Real-Debrid lists as `3õ10`); run into the show's name,
 // `StrangerThingsS03x03`; Portuguese, `T01E02` (temporada). Two digits after the `х`: a dub
@@ -596,7 +592,7 @@ export function fileNumbers(
 		(found.season === null && season !== null ? { ...found, season, borrowed: true } : found);
 	// a chapter of another season than the release or its folder names is none of its
 	const chapter = (name: string): FileNumbers | null => {
-		const found = CHAPTER.exec(name);
+		const found = SPANISH_CHAPTER.exec(name);
 		const episode = positive(found?.[2]);
 		return found && episode && (season === null || season === Number(found[1]))
 			? { season: Number(found[1]), episode, end: null }

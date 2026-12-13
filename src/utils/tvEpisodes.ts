@@ -105,7 +105,7 @@ const CJK_RANGE = /第?\s?(\d{1,4})\s?[-~～]\s?(\d{1,4})\s?[話话集]/;
  * as episode 3), so they are spelled `Season N`, which it knows is not one.
  */
 const FOREIGN_SEASON_WORD =
-	/(?:stagion[ei]|sezon[ae]?|temporadas?|saisons?|staffel|сезон[а-я]*)[\s._:]*(\d{1,2})(?![0-9])/gi;
+	/(?:stagion[ei]|sezon[ae]?|série|temporadas?|saisons?|staffel|сезон[а-я]*)[\s._:]*(\d{1,2})(?![0-9])/gi;
 const FOREIGN_SEASON_WORD_AFTER =
 	/(\d{1,2})(?:st|nd|rd|th|ª|°)?[\s._]*(?:temporadas?|saisons?|stagion[ei]|staffel|sezon[ae]?)/gi;
 const CJK_SEASON = /第\s?(\d{1,2})\s?季/g;

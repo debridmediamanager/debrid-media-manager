@@ -196,9 +196,10 @@ describe('HashlistPage', () => {
 	it('filters recorded hashlist names to whole seasons before bulk actions and quick search', async () => {
 		const { usePutioAccessToken } = await import('@/hooks/auth');
 		const lz = (await import('lz-string')).default;
-		const rows = names.cases.slice(0, 10).map(({ name }, i) => ({
+		const cases = names.cases.filter((row) => row.seasonPack !== undefined);
+		const rows = cases.map(({ name }, i) => ({
 			filename: name,
-			hash: (i + 1).toString(16).repeat(40),
+			hash: (i + 1).toString(16).padStart(40, '0'),
 			bytes: 1024 ** 3,
 		}));
 		vi.mocked(lz.decompressFromEncodedURIComponent).mockReturnValue(JSON.stringify(rows));
@@ -207,15 +208,18 @@ describe('HashlistPage', () => {
 		const HashlistPage = (await import('@/pages/hashlist')).default;
 		try {
 			render(<HashlistPage />);
-			await screen.findByText('PT Download (10)');
+			await screen.findByText(`PT Download (${cases.length})`);
 			const packs = screen.getByRole('button', { name: 'Season packs only', pressed: false });
 			fireEvent.click(packs);
-			await screen.findByText('PT Download (6)');
-			for (const [i, row] of rows.entries()) {
-				expect(screen.queryAllByText(row.filename).length > 0).toBe(
-					[1, 3, 4, 6, 8, 9].includes(i)
-				);
+			await waitFor(() => expect(screen.queryByText(rows[0].filename)).toBeNull());
+			for (const { name, seasonPack } of cases) {
+				expect
+					.soft(screen.queryAllByText(name.replace(/\s+/g, ' ')).length > 0, name)
+					.toBe(seasonPack);
 			}
+			expect(
+				screen.getByText(`PT Download (${cases.filter((row) => row.seasonPack).length})`)
+			).toBeInTheDocument();
 			fireEvent.change(screen.getByPlaceholderText(/quick search/), {
 				target: { value: 'Scrubs|Romulus' },
 			});

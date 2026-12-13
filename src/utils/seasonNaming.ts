@@ -26,6 +26,14 @@
  * the right answer for an unattended add.
  */
 
+// `[Erai-raws] …`, `[SubsPlease] …`, `… [8FAE9300].mkv`: what fansubs name and scene releases do not.
+const SHAPED = /^\s*\[[^\]]+\]|[[(][0-9A-F]{8}[\])]/i;
+export const fansubShaped = (name: string) => SHAPED.test(name);
+
+// Spanish scene's chapter, its season before its episode: `The Boys [4k 2160p][Cap.507]` is S5E7, `Los
+// Simpson - Temporada 23 [HDTV][Cap 2302]` S23E2; never a pack's range (`[Cap. 101_113]`)
+export const SPANISH_CHAPTER = /\[cap[.\s]?(\d{1,2})(\d{2})\]/i;
+
 /**
  * Separators release names put between tokens. `_` is in here because
  * `The Wire_S02` is a real shape and a plain word boundary does not see the
