@@ -352,9 +352,7 @@ describe('handleReinsertTorrentinRd with a narrower selection', () => {
 
 	it('keeps the cached torrent when RD starts the subset as a new download', async () => {
 		const subsetInfo = (
-			await import(
-				'@/test/fixtures/realdebrid/torrent-info-subset-of-cached-downloading-2026-10-22.json'
-			)
+			await import('@/test/fixtures/realdebrid/torrent-info-subset-of-cached-downloading-2026-10-22.json')
 		).default;
 		mockAddHashAsMagnet.mockResolvedValueOnce('RAXBEBAUV4QTK');
 		mockSelectFiles.mockResolvedValueOnce({} as any);
@@ -400,6 +398,7 @@ describe('handleReinsertTorrentinRd with a narrower selection', () => {
 		} as unknown as TorrentInfoResponse;
 		mockAddHashAsMagnet.mockResolvedValueOnce(replacement.id);
 		mockSelectFiles.mockResolvedValueOnce(undefined);
+		mockHandleDeleteRdTorrent.mockResolvedValue(true);
 		mockGetTorrentInfo.mockImplementation(async (_key, id) =>
 			id === replacement.id ? replacement : cached
 		);

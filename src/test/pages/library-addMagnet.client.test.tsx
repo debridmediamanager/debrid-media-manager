@@ -1001,6 +1001,95 @@ describe('Library bulk duplicate actions', () => {
 		expect(mockLibraryCache.removeTorrents).not.toHaveBeenCalled();
 	});
 
+	it('keeps every duplicate out of overlapping replacements while merging by hash', async () => {
+		mockRouter.query = { status: 'samehash' };
+		mockModalFire.mockResolvedValue({ isConfirmed: true });
+		vi.spyOn(UserTorrentDB.prototype, 'deleteById').mockResolvedValue();
+		vi.spyOn(deleteTorrent, 'handleDeleteRdTorrent').mockResolvedValue(true);
+		let finish!: () => void;
+		const pending = new Promise<string>((resolve) => {
+			finish = () => resolve('rd:new');
+		});
+		const reinsert = vi.mocked(handleReinsertTorrentinRd).mockReturnValue(pending);
+		mockLibraryCache.libraryItems = ['rd:one', 'rd:two'].map(original);
+		render(<LibraryPage />);
+		fireEvent.click(await screen.findByRole('button', { name: 'Hash' }));
+		await waitFor(() => expect(reinsert).toHaveBeenCalledTimes(1));
+		try {
+			const button = screen.getByRole('button', { name: /Reinsert List/ });
+			await act(async () => {
+				fireEvent.click(button);
+			});
+			expect(reinsert).toHaveBeenCalledTimes(1);
+			expect(reinsert.mock.calls[0][4]).toEqual(expect.objectContaining({ bulk: true }));
+		} finally {
+			await act(async () => {
+				finish();
+			});
+			reinsert.mockReset();
+		}
+	});
+
+	it('reinserts Real-Debrid rows as a paced bulk run', async () => {
+		mockModalFire.mockResolvedValue({ isConfirmed: true });
+		vi.spyOn(UserTorrentDB.prototype, 'deleteById').mockResolvedValue();
+		const reinsert = vi
+			.mocked(handleReinsertTorrentinRd)
+			.mockImplementation(async (_key, row) => `${row.id}-new`);
+		mockLibraryCache.libraryItems = ['rd:one', 'rd:two'].map(original);
+		render(<LibraryPage />);
+		fireEvent.click(await screen.findByRole('button', { name: /Reinsert List/ }));
+		await waitFor(() =>
+			expect(mockToast.success).toHaveBeenCalledWith(
+				'Reinserted 2 torrents.',
+				expect.anything()
+			)
+		);
+		expect(reinsert.mock.calls.map(([, row]) => row.id).sort()).toEqual(['rd:one', 'rd:two']);
+		for (const call of reinsert.mock.calls) {
+			expect(call[2]).toBe(true);
+			expect(call[4]).toEqual(expect.objectContaining({ bulk: true }));
+		}
+		reinsert.mockReset();
+	});
+
+	it('does not reinsert rows again while they are still being reinserted', async () => {
+		mockModalFire.mockResolvedValue({ isConfirmed: true });
+		vi.spyOn(UserTorrentDB.prototype, 'deleteById').mockResolvedValue();
+		const pending: (() => void)[] = [];
+		const reinsert = vi.mocked(handleReinsertTorrentinRd).mockImplementation(
+			(_key, row) =>
+				new Promise<string>((resolve) => {
+					pending.push(() => resolve(`${row.id}-new`));
+				})
+		);
+		mockLibraryCache.libraryItems = ['rd:one', 'rd:two'].map(original);
+		render(<LibraryPage />);
+		const button = await screen.findByRole('button', { name: /Reinsert List/ });
+		fireEvent.click(button);
+		await waitFor(() => expect(reinsert).toHaveBeenCalledTimes(2));
+		// Even after one finishes, the UI shows both until the batch settles.
+		await act(async () => {
+			pending.shift()!();
+		});
+		await act(async () => {
+			fireEvent.click(button);
+		});
+
+		expect(reinsert).toHaveBeenCalledTimes(2);
+		await act(async () => {
+			for (const resume of pending) resume();
+		});
+		await waitFor(() =>
+			expect(mockToast.success).toHaveBeenCalledWith(
+				'Reinserted 2 torrents.',
+				expect.anything()
+			)
+		);
+		expect(reinsert).toHaveBeenCalledTimes(2);
+		reinsert.mockReset();
+	});
+
 	it('keeps put.io files when no reinsert operation exists for the provider', async () => {
 		mockRouter.query = { status: 'samehash' };
 		mockCredentials.pt = 'fixture';

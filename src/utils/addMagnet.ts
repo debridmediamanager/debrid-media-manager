@@ -490,18 +490,23 @@ export const handleAddMultipleHashesInRd = async (
 	toast(`Added ${hashes.length - errorCount} hashes.`, magnetToastOptions);
 };
 
+/** Selects the videos of an RD torrent, or every file when it has none. */
+const selectDefaultFilesInRd = async (rdKey: string, id: string, bare: boolean = false) => {
+	const response = await getTorrentInfo(rdKey, id.substring(3), bare);
+	if (response.files.length === 0) throw new Error('no_files_for_selection');
+
+	let selectedFiles = response.files.filter(isVideo).map((file) => `${file.id}`);
+	if (selectedFiles.length === 0) {
+		// select all files if no videos
+		selectedFiles = response.files.map((file) => `${file.id}`);
+	}
+
+	await selectFiles(rdKey, id.substring(3), selectedFiles, bare);
+};
+
 export const handleSelectFilesInRd = async (rdKey: string, id: string, bare: boolean = false) => {
 	try {
-		const response = await getTorrentInfo(rdKey, id.substring(3), bare);
-		if (response.files.length === 0) throw new Error('no_files_for_selection');
-
-		let selectedFiles = response.files.filter(isVideo).map((file) => `${file.id}`);
-		if (selectedFiles.length === 0) {
-			// select all files if no videos
-			selectedFiles = response.files.map((file) => `${file.id}`);
-		}
-
-		await selectFiles(rdKey, id.substring(3), selectedFiles, bare);
+		await selectDefaultFilesInRd(rdKey, id, bare);
 	} catch (error) {
 		if (error instanceof Error && error.message !== 'no_files_for_selection') {
 			// Pass a second string argument to align with test expectations while keeping TS happy
@@ -514,7 +519,12 @@ export const handleReinsertTorrentinRd = async (
 	rdKey: string,
 	torrent: UserTorrent,
 	forceDeleteOld: boolean,
-	selectedFileIds?: string[]
+	selectedFileIds?: string[],
+	/**
+	 * `bulk`: one of many in a Library run. Its add is paced on the account and
+	 * a 451 gets one more try after the hold rather than five minutes of them.
+	 */
+	{ bulk = false }: { bulk?: boolean } = {}
 ): Promise<string> => {
 	const oldId = torrent.id;
 	try {
@@ -543,8 +553,12 @@ export const handleReinsertTorrentinRd = async (
 		// pause far more often than a verdict: try again through it. Unless its
 		// name is one RD blocks now, which no wait changes.
 		const newId = await retryRdAddThroughPause(
-			() => addHashAsMagnet(rdKey, torrent.hash, false, { names: [torrent.filename] }),
-			interactiveRdPauseRetries(rdKey)
+			() =>
+				addHashAsMagnet(rdKey, torrent.hash, false, {
+					names: [torrent.filename],
+					...(bulk && { paced: true }),
+				}),
+			bulk ? bulkRdPauseRetries : interactiveRdPauseRetries(rdKey)
 		);
 		console.log('[rdReinsert] added magnet', {
 			oldId,
@@ -552,12 +566,19 @@ export const handleReinsertTorrentinRd = async (
 			selectionCount: fileIdsToSelect?.length ?? 0,
 		});
 
-		// Use the determined file selection
-		if (fileIdsToSelect && fileIdsToSelect.length > 0) {
-			await selectFiles(rdKey, newId, fileIdsToSelect);
-		} else {
-			// Fallback to default video selection if no files were previously selected
-			await handleSelectFilesInRd(rdKey, `rd:${newId}`);
+		try {
+			if (fileIdsToSelect && fileIdsToSelect.length > 0) {
+				await selectFiles(rdKey, newId, fileIdsToSelect);
+			} else {
+				// Fallback to default video selection if no files were previously selected
+				await selectDefaultFilesInRd(rdKey, `rd:${newId}`);
+			}
+		} catch (error) {
+			if (!(error instanceof Error && error.message === 'no_files_for_selection')) {
+				// The replacement is unusable without a selection; the original stays.
+				await handleDeleteRdTorrent(rdKey, `rd:${newId}`, true);
+				throw error;
+			}
 		}
 
 		if (!forceDeleteOld) {
@@ -594,7 +615,9 @@ export const handleReinsertTorrentinRd = async (
 				}
 			}
 		}
-		await handleDeleteRdTorrent(rdKey, oldId, true);
+		if (!(await handleDeleteRdTorrent(rdKey, oldId, true))) {
+			throw new Error(`added as rd:${newId}, but the original could not be removed`);
+		}
 		console.log('[rdReinsert] old torrent removed', { oldId, newId: `rd:${newId}` });
 		toast.success(`Torrent reinserted (${oldId} -> ${newId}).`, magnetToastOptions);
 		return `rd:${newId}`;

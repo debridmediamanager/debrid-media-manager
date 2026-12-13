@@ -109,6 +109,8 @@ import Modal from '../components/modals/modal';
 
 const ITEMS_PER_PAGE = 100;
 
+const ALREADY_REINSERTING = 'These torrents are already being reinserted.';
+
 const tbCacheOnly = () => getLocalStorageBoolean('settings:tbCacheOnly', false);
 
 // Keep confirmed batches if a later request fails. An unanswered hash must not
@@ -215,6 +217,8 @@ function TorrentsPage() {
 	const askedIdentify = useRef(new Set<string>());
 	// one report at a time: each identified batch waits for the one before
 	const reporting = useRef<Promise<void>>(Promise.resolve());
+	// Real-Debrid rows a Reinsert or Merge run has taken and not yet finished
+	const reinsertingIds = useRef(new Set<string>());
 	const [rdKey] = useRealDebridAccessToken();
 	const adKey = useAllDebridApiKey();
 	const dlKey = useDebridLinkCredential();
@@ -711,11 +715,31 @@ function TorrentsPage() {
 		? userTorrentsList.filter((t) => selectedTorrents.has(t.id))
 		: sortedData;
 
+	// The rows stay visible until the batch settles. Reserve the entire merge
+	// group, including the duplicates whose deletion depends on its replacement.
+	function claimReinsert(rows: UserTorrent[], claimedIds: string[]) {
+		if (!rows.length) return false;
+		if (!rdKey || !rows[0].id.startsWith('rd:')) return true;
+		if (rows.some((t) => reinsertingIds.current.has(t.id))) return false;
+		for (const { id } of rows) {
+			reinsertingIds.current.add(id);
+			claimedIds.push(id);
+		}
+		return true;
+	}
+
+	function releaseReinserts(ids: string[]) {
+		for (const id of ids) reinsertingIds.current.delete(id);
+	}
+
 	async function handleReinsertTorrents() {
-		const reinsertable = relevantList.filter(canReinsert);
-		const skipped = relevantList.length - reinsertable.length;
+		const isRunning = (t: UserTorrent) => reinsertingIds.current.has(t.id);
+		const inFlight = relevantList.filter(isRunning).length;
+		const reinsertable = relevantList.filter((t) => canReinsert(t) && !isRunning(t));
+		const skipped = relevantList.length - reinsertable.length - inFlight;
 		if (reinsertable.length === 0) {
-			if (relevantList.length > 0) toast(NOT_REINSERTABLE, magnetToastOptions);
+			if (inFlight > 0) toast(ALREADY_REINSERTING, magnetToastOptions);
+			else if (relevantList.length > 0) toast(NOT_REINSERTABLE, magnetToastOptions);
 			return;
 		}
 		if (
@@ -724,6 +748,7 @@ function TorrentsPage() {
 					title: 'Reinsert shown',
 					text:
 						`This will reinsert ${reinsertable.length} of the ${relevantList.length} torrents shown.` +
+						(inFlight ? ` ${inFlight} are already being reinserted.` : '') +
 						(skipped
 							? ` ${skipped} cannot be reinserted and will be left alone.`
 							: '') +
@@ -743,7 +768,14 @@ function TorrentsPage() {
 			).isConfirmed
 		)
 			return;
-		const toReinsert = reinsertable.map(wrapReinsertFn);
+		// Another run may have taken some of these while the dialog was open.
+		const claimedIds: string[] = [];
+		const claimed = reinsertable.filter((t) => claimReinsert([t], claimedIds));
+		if (claimed.length === 0) {
+			toast(ALREADY_REINSERTING, magnetToastOptions);
+			return;
+		}
+		const toReinsert = claimed.map(wrapReinsertFn);
 
 		const progressToast = toast.loading(
 			`Reinserting 0/${toReinsert.length} torrents...`,
@@ -761,7 +793,7 @@ function TorrentsPage() {
 						: `Reinserting ${completed}/${total} torrents...`;
 				toast.loading(message, { id: progressToast });
 			}
-		);
+		).finally(() => releaseReinserts(claimedIds));
 
 		const removedIds = results.filter((id): id is string => !!id);
 		if (removedIds.length > 0) {
@@ -886,7 +918,7 @@ function TorrentsPage() {
 			return async (): Promise<string | undefined> => {
 				const oldId = t.id;
 				if (rdKey && t.id.startsWith('rd:')) {
-					await handleReinsertTorrentinRd(rdKey, t, true);
+					await handleReinsertTorrentinRd(rdKey, t, true, undefined, { bulk: true });
 					await torrentDB.deleteById(oldId);
 					return oldId;
 				}
@@ -1015,7 +1047,13 @@ function TorrentsPage() {
 		)
 			return;
 		const toReinsertAndDelete: AsyncFunction<string | undefined>[] = [];
+		const claimedIds: string[] = [];
+		let alreadyRunning = 0;
 		dupeHashes.forEach((sameHashTorrents: UserTorrent[]) => {
+			if (!claimReinsert(sameHashTorrents, claimedIds)) {
+				alreadyRunning++;
+				return;
+			}
 			const reinsert = sameHashTorrents.pop();
 			if (reinsert) {
 				// Each deletion depends on its own group's replacement succeeding.
@@ -1031,7 +1069,9 @@ function TorrentsPage() {
 		});
 		if (toReinsertAndDelete.length === 0) {
 			toast(
-				'No completed copies can be reinserted with your connected providers. You can compare duplicates by size or date instead.',
+				alreadyRunning
+					? ALREADY_REINSERTING
+					: 'No completed copies can be reinserted with your connected providers. You can compare duplicates by size or date instead.',
 				libraryToastOptions
 			);
 			return;
@@ -1053,7 +1093,7 @@ function TorrentsPage() {
 						: `Merging ${completed}/${total} operations...`;
 				toast.loading(message, { id: progressToast });
 			}
-		);
+		).finally(() => releaseReinserts(claimedIds));
 
 		const removedIds = results.filter((id): id is string => !!id);
 		if (removedIds.length > 0) {
