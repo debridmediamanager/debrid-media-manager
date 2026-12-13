@@ -6,7 +6,7 @@ import { isOfficialDmm } from '@/utils/officialDmm';
 import { isRdAddRefusal, RD_ADD_PAUSE_MS, RdNameRefusedError } from '@/utils/rdAddPause';
 import { readRdOAuthCredentials, writeAccessToken } from '@/utils/rdTokenStorage';
 import { torrentNameOf } from '@/utils/torrentFile';
-import axios, { InternalAxiosRequestConfig } from 'axios';
+import axios, { type AxiosError, AxiosRequestConfig, InternalAxiosRequestConfig } from 'axios';
 import getConfig from 'next/config';
 import qs from 'qs';
 import { recordRdAddOutcome } from './rdAddOutcomes';
@@ -65,6 +65,9 @@ type RdAddAccountState = {
 	addAttempts: number[];
 	/** Adds on this token wait until then; see `recordRdAddPause`. */
 	pausedUntil: number;
+	/** The earliest start for this token's next paced add; see `RD_PACED_ADD_SPACING_MS`. */
+	nextPacedAddAt: number;
+	pacedAdd?: Promise<void>;
 };
 
 const rdAddAccounts = new Map<string, RdAddAccountState>();
@@ -78,7 +81,7 @@ function rdAddAccount(token: string): RdAddAccountState {
 	let state = rdAddAccounts.get(token);
 	if (!state) {
 		if (rdAddAccounts.size >= MAX_TRACKED_RD_ACCOUNTS) pruneRdAddAccounts();
-		state = { rateLimitedAt: 0, addAttempts: [], pausedUntil: 0 };
+		state = { rateLimitedAt: 0, addAttempts: [], pausedUntil: 0, nextPacedAddAt: 0 };
 		rdAddAccounts.set(token, state);
 	}
 	return state;
@@ -90,6 +93,8 @@ function pruneRdAddAccounts(): void {
 		const live =
 			now - state.rateLimitedAt < RATE_LIMIT_WINDOW_MS ||
 			state.pausedUntil > now ||
+			state.pacedAdd ||
+			state.nextPacedAddAt > now ||
 			state.addAttempts.some((at) => now - at < ADD_RATE_WINDOW_MS);
 		if (!live) rdAddAccounts.delete(token);
 	}
@@ -144,6 +149,21 @@ const ADD_RATE_WINDOW_MS = 60_000;
  * (`rdAddPause.ts`). Adds a user clicks one at a time are not spaced.
  */
 export const RD_BULK_ADD_SPACING_MS = 60_000;
+
+/**
+ * Spacing between paced adds on one account (`RdAddOptions.paced`): a Library
+ * reinsertion, which re-adds hashes the account already holds. Half the add
+ * budget, so the user's own clicks and other apps on the same account still
+ * fit beside it.
+ */
+export const RD_PACED_ADD_SPACING_MS = 2 * RD_ADD_MIN_SPACING_MS;
+
+/** How long a 429 on an add holds the account's adds when RD sends no Retry-After. */
+export const RD_ADD_RATE_LIMIT_HOLD_MS = RATE_LIMIT_WINDOW_MS;
+/** A longer Retry-After is more likely a bad header than RD's real wait. */
+const RD_ADD_RATE_LIMIT_MAX_HOLD_MS = 24 * 60 * 60_000;
+/** An add refused with 429 is sent once more only if its wait is no longer than this. */
+const RD_ADD_RATE_LIMIT_RETRY_MAX_MS = 2 * RD_ADD_RATE_LIMIT_HOLD_MS;
 
 /** One attempted add on this token, whatever it answered: RD counts refusals too. */
 export function recordRdAddAttempt(token: string): void {
@@ -202,6 +222,42 @@ export async function waitOutRdAddPause(token: string): Promise<number> {
 		remaining = rdAddPauseRemainingMs(token);
 	}
 	return Date.now() - started;
+}
+
+// Keep one replacement per token in flight. Reserving future start times lets
+// expired timers or a backlog of reads release several adds together.
+function runPacedRdAdd<T>(token: string, send: () => Promise<T>): Promise<T> {
+	const state = rdAddAccount(token);
+	const previous = state.pacedAdd ?? Promise.resolve();
+	const result = previous.then(async () => {
+		await delayWithMessageChannel(state.nextPacedAddAt - Date.now());
+		return send();
+	});
+	const finish = () => {
+		state.nextPacedAddAt = Date.now() + RD_PACED_ADD_SPACING_MS;
+		if (state.pacedAdd === done) state.pacedAdd = undefined;
+	};
+	const done = result.then(finish, finish);
+	state.pacedAdd = done;
+	return result;
+}
+
+/** HTTP 429, or RD's `too_many_requests` (`error_code` 34) behind another status. */
+function isRdRateLimit(error: unknown): boolean {
+	const response = (error as AxiosError<{ error_code?: number }> | null)?.response;
+	return !!response && (response.status === 429 || response.data?.error_code === 34);
+}
+
+/** Retry-After from delta-seconds or an HTTP date, in milliseconds; null when absent. */
+function retryAfterMs(error: unknown): number | null {
+	const headers = (error as AxiosError | null)?.response?.headers;
+	const value =
+		typeof headers?.get === 'function' ? headers.get('retry-after') : headers?.['retry-after'];
+	if (typeof value !== 'string' && typeof value !== 'number') return null;
+	const text = String(value).trim();
+	if (/^\d+(\.\d+)?$/.test(text)) return Math.round(Number(text) * 1000);
+	const at = Date.parse(text);
+	return Number.isNaN(at) ? null : Math.max(0, at - Date.now());
 }
 
 /**
@@ -268,7 +324,15 @@ interface ExtendedAxiosRequestConfig extends InternalAxiosRequestConfig {
 	__retryCount?: number;
 	/** set once a 401 on this request has already triggered a token renewal */
 	__didRefreshAuth?: boolean;
+	/** an add, which `sendRdAdd` retries itself and only after a 429 */
+	__rdAdd?: boolean;
 }
+
+/** Request config for an add, which the response interceptor never replays. */
+const rdAddRequest = (headers: Record<string, string>): AxiosRequestConfig & { __rdAdd: true } => ({
+	headers,
+	__rdAdd: true,
+});
 
 let inflightStorageRefresh: Promise<string | null> | null = null;
 let lastRefreshFailureAt = 0;
@@ -380,6 +444,12 @@ realDebridAxios.interceptors.response.use(
 				} as typeof originalConfig.headers;
 				return realDebridAxios(originalConfig);
 			}
+			return Promise.reject(error);
+		}
+
+		// A 5xx may come after RD created the torrent, and a replayed 429 skips
+		// the account's hold: `sendRdAdd` decides whether an add goes again.
+		if (originalConfig.__rdAdd) {
 			return Promise.reject(error);
 		}
 
@@ -851,6 +921,11 @@ export type RdAddOptions = {
 	 * caller with nothing but the hash passes the names DMM stores for it.
 	 */
 	names?: readonly (string | null | undefined)[];
+	/**
+	 * Part of a bulk run on this account: space replacements across
+	 * overlapping runs in this client.
+	 */
+	paced?: boolean;
 };
 
 /**
@@ -859,6 +934,11 @@ export type RdAddOptions = {
  * RD answers with a 451 the name does not explain, and log the answer so a
  * refusal that has lasted hours is not called a pause (`rdAddOutcomes.ts`).
  * A 451 the name does explain becomes `RdNameRefusedError`.
+ *
+ * A 429 holds the account's adds for its Retry-After (`RD_ADD_RATE_LIMIT_HOLD_MS`
+ * without one) and the add is sent once more after it, unless that wait is
+ * long. No other failure is sent again: after a 5xx or a timeout RD may
+ * already have created the torrent.
  */
 async function sendRdAdd<T>(
 	accessToken: string,
@@ -866,24 +946,34 @@ async function sendRdAdd<T>(
 	send: () => Promise<T>
 ): Promise<T> {
 	const nameIsBlocked = names.some((name) => !!name && isRdBlockedName(name));
-	await waitOutRdAddPause(accessToken);
-	// Counted before the call, and counted whatever comes back: RD's budget is
-	// spent by refused requests too, so a burst that is already being turned away
-	// still has to read as a burst.
-	recordRdAddAttempt(accessToken);
-	let result: T;
-	try {
-		result = await send();
-	} catch (error) {
-		if (isRdAddRefusal(error)) {
-			if (nameIsBlocked) throw new RdNameRefusedError(error);
-			recordRdAddPause(accessToken);
-			recordRdAddOutcome(accessToken, false);
+	for (let attempt = 0; ; attempt++) {
+		await waitOutRdAddPause(accessToken);
+		// Counted before the call, and counted whatever comes back: RD's budget is
+		// spent by refused requests too, so a burst that is already being turned away
+		// still has to read as a burst.
+		recordRdAddAttempt(accessToken);
+		let result: T;
+		try {
+			result = await send();
+		} catch (error) {
+			if (isRdAddRefusal(error)) {
+				if (nameIsBlocked) throw new RdNameRefusedError(error);
+				recordRdAddPause(accessToken);
+				recordRdAddOutcome(accessToken, false);
+			} else if (isRdRateLimit(error)) {
+				const holdMs = Math.min(
+					Math.max(RD_ADD_RATE_LIMIT_HOLD_MS, retryAfterMs(error) ?? 0),
+					RD_ADD_RATE_LIMIT_MAX_HOLD_MS
+				);
+				recordRdRateLimit(accessToken);
+				recordRdAddPause(accessToken, holdMs);
+				if (attempt === 0 && holdMs <= RD_ADD_RATE_LIMIT_RETRY_MAX_MS) continue;
+			}
+			throw error;
 		}
-		throw error;
+		recordRdAddOutcome(accessToken, true);
+		return result;
 	}
-	recordRdAddOutcome(accessToken, true);
-	return result;
 }
 
 export const addHashAsMagnet = async (
@@ -901,17 +991,15 @@ export const addHashAsMagnet = async (
 	const magnet = toMagnetUri(source);
 	const dn = isMagnet ? new URLSearchParams(source.slice('magnet:?'.length)).get('dn') : null;
 
-	return sendRdAdd(accessToken, [...(options.names ?? []), dn], async () => {
+	const send = async () => {
 		try {
 			const response = await realDebridAxios.post(
 				`${bare ? 'https://app.real-debrid.com' : getProxyUrl(config.authProxy) + config.realDebridHostname}/rest/1.0/torrents/addMagnet`,
 				qs.stringify({ magnet }),
-				{
-					headers: {
-						'Content-Type': 'application/x-www-form-urlencoded',
-						Authorization: `Bearer ${accessToken}`,
-					},
-				}
+				rdAddRequest({
+					'Content-Type': 'application/x-www-form-urlencoded',
+					Authorization: `Bearer ${accessToken}`,
+				})
 			);
 			if (response.status !== 201) {
 				recordRdOperationEvent('POST /torrents/addMagnet', response.status);
@@ -924,7 +1012,9 @@ export const addHashAsMagnet = async (
 			recordRdOperationEvent('POST /torrents/addMagnet', status);
 			throw error;
 		}
-	});
+	};
+	const add = () => sendRdAdd(accessToken, [...(options.names ?? []), dn], send);
+	return options.paced ? runPacedRdAdd(accessToken, add) : add();
 };
 
 export const addTorrentFile = async (
@@ -938,12 +1028,10 @@ export const addTorrentFile = async (
 		const response = await realDebridAxios.put(
 			`${bare ? 'https://app.real-debrid.com' : getProxyUrl(config.authProxy) + config.realDebridHostname}/rest/1.0/torrents/addTorrent`,
 			arrayBuffer,
-			{
-				headers: {
-					'Content-Type': 'application/octet-stream',
-					Authorization: `Bearer ${accessToken}`,
-				},
-			}
+			rdAddRequest({
+				'Content-Type': 'application/octet-stream',
+				Authorization: `Bearer ${accessToken}`,
+			})
 		);
 		if (response.status !== 201) {
 			throw new Error('Failed to add torrent file, status: ' + response.status);
