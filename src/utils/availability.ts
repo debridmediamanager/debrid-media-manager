@@ -21,6 +21,21 @@ export async function postAvailability(
 	}
 }
 
+// Writes share one IP budget. A background reporter can pause its whole
+// queue without replaying a submission or changing manual check behavior.
+export class AvailabilityWriteLimit extends Error {
+	constructor(readonly retryAfterMs: number) {
+		super('Availability write rate limit exceeded');
+	}
+}
+function checkWriteLimit(response: Response) {
+	if (response.status !== 429) return;
+	const seconds = Number(response.headers.get('retry-after'));
+	throw new AvailabilityWriteLimit(
+		Number.isFinite(seconds) && seconds > 0 ? seconds * 1000 : 60000
+	);
+}
+
 /**
  * Record a torrent of the user's own as cached on Real-Debrid. Only the token and the
  * torrent's id travel: DMM reads the torrent from RD itself and records what RD says.
@@ -38,6 +53,7 @@ export async function submitAvailability(
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({ rdKey, torrentId, imdbId, dmmProblemKey, solution }),
 		});
+		checkWriteLimit(response);
 		if (!response.ok) {
 			const error = await response.json().catch(() => ({}));
 			throw new Error(error.error || 'Failed to submit availability');
@@ -226,6 +242,7 @@ export async function submitAvailabilityAd(
 			}),
 		});
 
+		checkWriteLimit(response);
 		if (!response.ok) {
 			const error = await response.json();
 			throw new Error(error.error || 'Failed to submit AllDebrid availability');
@@ -408,6 +425,7 @@ export async function submitAvailabilityDl(
 			solution,
 		}),
 	});
+	checkWriteLimit(response);
 	if (!response.ok) {
 		const error = await response.json().catch(() => ({}));
 		throw new Error(error.error || 'Failed to submit Debrid-Link availability');

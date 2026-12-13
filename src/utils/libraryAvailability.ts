@@ -1,6 +1,7 @@
 import { flattenMagnetFiles, getMagnetFiles } from '@/services/allDebrid';
 import { type UserTorrent, UserTorrentStatus } from '@/torrent/userTorrent';
 import {
+	AvailabilityWriteLimit,
 	checkAvailabilityAdByHashes,
 	checkAvailabilityByHashes,
 	checkAvailabilityDl,
@@ -135,29 +136,51 @@ export async function reportLibraryAvailability(
 	const ad = keys.ad ? named.filter((t) => cachedOn(t) === 'ad') : [];
 	const dl = keys.dl ? named.filter((t) => cachedOn(t) === 'dl') : [];
 
-	// side by side: each provider would otherwise wait out another's paced run
+	// Pace starts across providers, not responses. A slow RD info lookup
+	// must not block AD. On a refusal, hold the shared queue through Retry-After.
+	let next: Promise<unknown> = Promise.resolve();
+	let cooldown: Promise<unknown> | undefined;
+	const submit: Submit = async (send) => {
+		const turn = next.then(async () => {
+			while (cooldown) {
+				const hold = cooldown;
+				await hold;
+				if (hold === cooldown) cooldown = undefined;
+			}
+		});
+		next = turn.then(() => deps.wait(PACE_MS));
+		await turn;
+		try {
+			await send();
+		} catch (error) {
+			if (error instanceof AvailabilityWriteLimit) {
+				cooldown = Promise.all([cooldown, deps.wait(error.retryAfterMs)]);
+				await cooldown;
+			}
+			// A later library visit can contribute the missing release.
+		}
+	};
 	await Promise.all([
-		reportRd(rd, found, keys.rd!, deps),
-		reportAd(ad, found, keys.ad!, deps),
-		reportDl(dl, found, deps),
+		reportRd(rd, found, keys.rd!, deps, submit),
+		reportAd(ad, found, keys.ad!, deps, submit),
+		reportDl(dl, found, deps, submit),
 	]);
+	await next;
 }
+
+type Submit = (send: () => Promise<unknown>) => Promise<void>;
 
 /** DMM asks Debrid-Link itself for each new release (`/api/availability/dl`). */
 async function reportDl(
 	dl: LibraryItem[],
 	found: Record<string, LibraryIdentification>,
-	deps: ReportDeps
+	deps: ReportDeps,
+	submit: Submit
 ): Promise<void> {
 	if (dl.length === 0) return;
 	try {
 		for (const t of await unrecorded(dl, deps.dlRecorded, deps.token)) {
-			try {
-				await deps.dlRecord(found[t.id].imdbId, t.hash);
-			} catch {
-				// a release DMM could not confirm stays unrecorded; a later visit asks again
-			}
-			await deps.wait(PACE_MS);
+			await submit(() => deps.dlRecord(found[t.id].imdbId, t.hash));
 		}
 	} catch {
 		// the check itself failed: nothing is sent rather than duplicates
@@ -168,20 +191,16 @@ async function reportRd(
 	rd: LibraryItem[],
 	found: Record<string, LibraryIdentification>,
 	rdKey: string,
-	deps: ReportDeps
+	deps: ReportDeps,
+	submit: Submit
 ): Promise<void> {
 	if (rd.length === 0) return;
 	try {
 		for (const t of await unrecorded(rd, deps.rdRecorded, deps.token)) {
-			try {
+			await submit(async () => {
 				const [key, solution] = await deps.token();
-				// DMM reads the torrent from RD and refuses anything not downloaded, partly
-				// expired or mostly not video
-				await deps.rdSubmit(key, solution, rdKey, t.id.slice(3), found[t.id].imdbId);
-			} catch {
-				// a release RD no longer answers for, or refused, stays unrecorded
-			}
-			await deps.wait(PACE_MS);
+				return deps.rdSubmit(key, solution, rdKey, t.id.slice(3), found[t.id].imdbId);
+			});
 		}
 	} catch {
 		// the check itself failed: nothing is sent rather than duplicates
@@ -192,7 +211,8 @@ async function reportAd(
 	ad: LibraryItem[],
 	found: Record<string, LibraryIdentification>,
 	adKey: string,
-	deps: ReportDeps
+	deps: ReportDeps,
+	submit: Submit
 ): Promise<void> {
 	if (ad.length === 0) return;
 	try {
@@ -213,9 +233,9 @@ async function reportAd(
 						.filter((f) => f.n && f.s)
 						.map((f) => ({ n: f.n, s: f.s!, l: f.l || '' }));
 					if (!mostlyVideo(files.map((f) => ({ path: f.n, bytes: f.s })))) continue;
-					const [key, solution] = await deps.token();
-					await deps
-						.adSubmit(key, solution, {
+					await submit(async () => {
+						const [key, solution] = await deps.token();
+						return deps.adSubmit(key, solution, {
 							hash: t.hash.toLowerCase(),
 							imdbId: found[t.id].imdbId,
 							filename: status.filename,
@@ -224,8 +244,8 @@ async function reportAd(
 							statusCode: status.statusCode,
 							completionDate: status.completionDate || 0,
 							files,
-						})
-						.catch(() => undefined);
+						});
+					});
 				}
 			} catch {
 				// this batch stays unrecorded; a later visit asks again

@@ -7,6 +7,7 @@ import rdMovie from '@/test/fixtures/libraryAvailability/rdinfo_movie.json';
 import rdTv from '@/test/fixtures/libraryAvailability/rdinfo_tv.json';
 import { UserTorrentStatus } from '@/torrent/userTorrent';
 import { describe, expect, it, vi } from 'vitest';
+import { submitAvailabilityAd } from './availability';
 import {
 	cachedOn,
 	reportLibraryAvailability,
@@ -222,4 +223,47 @@ describe('library refresh', () => {
 			['key', 'solution', 'dl', 'dlkey'],
 		]);
 	});
+});
+
+it('paces AD writes and stops sending through a 429', async () => {
+	const d = deps();
+	const rows = [0, 1, 2, 3].map((i) => ({
+		...adItem,
+		id: 'ad:' + (adStatus.id + i),
+		hash: (i + 1).toString(16).padStart(40, '0'),
+	}));
+	d.adFiles = vi.fn(async () => ({
+		magnets: rows.map((row) => ({ ...adFiles.data.magnets[0], id: row.id.slice(3) })),
+	})) as any;
+	d.adSubmit = submitAvailabilityAd;
+	let elapsed = 0;
+	d.wait = async (ms) => {
+		elapsed += ms;
+	};
+	const times: number[] = [];
+	vi.stubGlobal(
+		'fetch',
+		vi.fn(async () => {
+			times.push(elapsed);
+			if (times.length === 2)
+				return Response.json(
+					{ error: 'Rate limit exceeded' },
+					{ status: 429, headers: { 'Retry-After': '60' } }
+				);
+			return Response.json({ success: true });
+		})
+	);
+	try {
+		await reportLibraryAvailability(
+			rows,
+			Object.fromEntries(rows.map((row) => [row.id, named('tt1234567')])),
+			{ ad: 'test' },
+			d
+		);
+		expect(times.length).toBeGreaterThanOrEqual(2);
+		expect(times[1] - times[0]).toBeGreaterThanOrEqual(1000);
+		if (times.length > 2) expect(times[2] - times[1]).toBeGreaterThanOrEqual(60000);
+	} finally {
+		vi.unstubAllGlobals();
+	}
 });
