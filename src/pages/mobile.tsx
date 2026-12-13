@@ -9,15 +9,14 @@ import {
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-const PLAY_GROUP = 'https://groups.google.com/g/dmm-mobile-beta';
-const PLAY_OPT_IN = 'https://play.google.com/apps/testing/com.debridmediamanager.library';
+const PLAY_LISTING = 'https://play.google.com/store/apps/details?id=com.debridmediamanager.library';
 const AMAZON_LISTING = 'https://www.amazon.com/dp/B0HRQBCR4M';
 
 const ADD_SOURCE = `source?url=${encodeURIComponent(MOBILE_ALTSTORE_SOURCE)}`;
 const BUTTON =
 	'mt-1 inline-block rounded bg-cyan-700 px-4 py-2 font-semibold !text-white !no-underline hover:bg-cyan-600';
 
-/** Where to get DMM Mobile: the APK from GitHub, the Google Play test or the Amazon Appstore, and the iOS build for AltStore or SideStore. */
+/** Where to get DMM Mobile: the APK from GitHub, Google Play or the Amazon Appstore, and the iOS build for AltStore or SideStore. */
 export default function MobilePage() {
 	// The release page until GitHub names the newest files.
 	const [apks, setApks] = useState({ arm64: MOBILE_RELEASES_URL, armv7: MOBILE_RELEASES_URL });
@@ -64,10 +63,9 @@ export default function MobilePage() {
 			<section>
 				<h2>Google Play</h2>
 				<p>
-					DMM Mobile is a closed test on Google Play for now. Join the{' '}
-					<a href={PLAY_GROUP}>dmm-mobile-beta group</a>, then open the{' '}
-					<a href={PLAY_OPT_IN}>test page</a> with the same Google account and tap Become
-					a tester.
+					On an Android phone, tablet or TV, install{' '}
+					<a href={PLAY_LISTING}>DMM Mobile on Google Play</a>, or search Google Play for
+					DMM Mobile. Google Play keeps it updated.
 				</p>
 				<p>
 					The Play build and the downloaded file are signed differently, so one does not
