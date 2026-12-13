@@ -130,6 +130,11 @@ describe('SearchTokens', () => {
 		);
 
 		const token = container.querySelector('button');
-		expect(token).toHaveClass('whitespace-nowrap', 'min-h-8', 'rounded-md');
+		expect(token).toHaveClass(
+			'whitespace-nowrap',
+			'border-blue-500',
+			'bg-blue-900/30',
+			'py-0.5'
+		);
 	});
 });

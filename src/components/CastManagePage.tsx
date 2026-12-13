@@ -425,15 +425,6 @@ export function CastManagePage({
 		);
 	}
 
-	const backLink = (
-		<Link
-			href={config.castPath}
-			className="haptic-sm inline-flex min-h-11 items-center rounded border-2 border-cyan-500 bg-cyan-900/30 px-4 py-2 text-sm font-medium text-cyan-100 transition-colors hover:bg-cyan-800/50"
-		>
-			Back to Stremio{config.label ? ` ${config.label}` : ''}
-		</Link>
-	);
-
 	return (
 		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
 			<Head>
@@ -452,7 +443,6 @@ export function CastManagePage({
 				</div>
 			)}
 
-			<div className="mb-4">{backLink}</div>
 			<h1 className="mb-4 text-xl font-bold text-white">Casted links</h1>
 
 			{loading ? (
@@ -472,14 +462,14 @@ export function CastManagePage({
 							links.some((link) => link.imdbId.split(':').length === 3);
 						return (
 							<div key={imdbId} className="rounded-lg bg-gray-800 p-3">
-								<div className="mb-2 flex items-center gap-3 max-sm:flex-col max-sm:items-stretch">
+								<div className="mb-2 flex items-center gap-3">
 									{/* The thumbnail and title stay the card's select-all toggle */}
 									<button
 										type="button"
 										onClick={() => toggleGroupSelection(imdbId)}
 										aria-pressed={allSelected}
 										aria-label={`Toggle selection for ${isShowGroup ? 'show' : 'movie'} ${displayTitle}`}
-										className="group flex min-w-0 flex-1 items-center gap-3 text-left focus:outline-hidden max-sm:flex-none"
+										className="group flex min-w-0 flex-1 items-center gap-3 text-left focus:outline-hidden"
 									>
 										<span className="block w-14 shrink-0">
 											<Poster imdbId={imdbId} title={displayTitle} />
@@ -496,7 +486,7 @@ export function CastManagePage({
 													: `/movie/${imdbId}/usenet`
 												: `/x/${imdbId}`
 										}
-										className={`haptic-sm shrink-0 rounded px-3 py-1 text-center text-sm text-white max-sm:py-2 ${theme.castButton}`}
+										className={`haptic-sm shrink-0 rounded px-3 py-1 text-center text-sm text-white max-sm:max-w-[45%] max-sm:px-1.5 ${theme.castButton}`}
 										title={`${castOtherLabel} for ${displayTitle}`}
 										aria-label={`${castOtherLabel} for ${displayTitle}`}
 									>
@@ -587,7 +577,12 @@ export function CastManagePage({
 				</div>
 			)}
 
-			<div className="mt-6">{backLink}</div>
+			<Link
+				href={config.castPath}
+				className="haptic-sm mt-6 rounded border-2 border-cyan-500 bg-cyan-900/30 px-4 py-2 text-sm font-medium text-cyan-100 transition-colors hover:bg-cyan-800/50"
+			>
+				Back to Stremio{config.label ? ` ${config.label}` : ''}
+			</Link>
 		</div>
 	);
 }

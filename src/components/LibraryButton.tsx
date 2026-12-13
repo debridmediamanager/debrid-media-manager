@@ -31,12 +31,12 @@ export default function LibraryButton({
 	disabled,
 	...props
 }: LibraryButtonProps) {
-	const sizeClasses = size === 'xs' ? 'text-xs' : 'text-sm';
+	const sizeClasses = size === 'xs' ? 'text-xs' : 'text-[0.6rem]';
 	const disabledClasses = disabled ? 'cursor-not-allowed opacity-60' : '';
 
 	return (
 		<button
-			className={`mr-2 mb-1 shrink-0 rounded border-2 px-1 py-0.5 whitespace-nowrap max-sm:min-h-9 ${sizeClasses} ${variantStyles[variant]} transition-colors ${disabledClasses} ${className}`}
+			className={`mr-2 mb-1 shrink-0 rounded border-2 px-1 py-0.5 whitespace-nowrap ${sizeClasses} ${variantStyles[variant]} transition-colors ${disabledClasses} ${className}`}
 			disabled={disabled}
 			{...props}
 		>

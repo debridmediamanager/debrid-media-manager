@@ -47,6 +47,7 @@ describe('SearchControls', () => {
 		fireEvent.change(input, { target: { value: 'HDR' } });
 		expect(onQueryChange).toHaveBeenCalledWith('hdr');
 
+		expect(screen.getByTitle(/Reset search/i)).toHaveClass('bg-yellow-900');
 		fireEvent.click(screen.getByTitle(/Reset search/i));
 		expect(onQueryChange).toHaveBeenCalledWith('');
 	});

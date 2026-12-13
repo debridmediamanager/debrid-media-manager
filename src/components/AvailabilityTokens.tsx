@@ -125,7 +125,7 @@ const AvailabilityTokens: FC<AvailabilityTokensProps> = ({
 						onClick={() => onQueryChange(toggleAvailabilityToken(query, token))}
 						title={title}
 						aria-pressed={isActive}
-						className={`min-h-8 rounded-md border px-2 py-0.5 text-xs whitespace-nowrap transition-colors ${
+						className={`cursor-pointer rounded border px-2 py-0.5 text-xs whitespace-nowrap transition-colors ${
 							isActive ? style.active : style.idle
 						}`}
 					>

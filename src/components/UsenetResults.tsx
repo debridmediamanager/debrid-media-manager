@@ -566,7 +566,12 @@ const UsenetResults = ({
 				// Without Real-Debrid or TorBox the only thing a row can do is save the NZB.
 				rdKey && torboxKey ? (
 					<>
-						Send to <span className="whitespace-nowrap">Real-Debrid</span> or TorBox
+						Send to{' '}
+						<span className="whitespace-nowrap max-sm:sr-only">Real-Debrid</span>
+						<span className="sm:hidden" aria-hidden="true">
+							RD
+						</span>{' '}
+						or TorBox
 					</>
 				) : torboxKey ? (
 					'Send to TorBox'
@@ -589,18 +594,22 @@ const UsenetResults = ({
 						: `(${results.length})`
 			}
 			isLoading={isLoading}
+			help={
+				kept.length > 0 &&
+				!isLoading &&
+				!error && (
+					<p className="px-2 py-2 text-xs text-gray-300">
+						Save an NZB through DMM for playback or import on your device.
+						{rdKey &&
+							' For Real-Debrid (RD), DMM sends the release ID and account authorization to its conversion service. A previous job does not guarantee a cache hit.'}
+						{torboxKey && ' Your browser sends the cleaned NZB to TorBox.'}
+						{(rdKey || torboxKey) &&
+							' Cache status is unknown unless shown. Sends can start a fetch, even after a previous transfer.'}
+					</p>
+				)
+			}
 			status={
 				<>
-					{kept.length > 0 && !isLoading && !error && (
-						<p className="px-2 py-2 text-xs text-gray-300">
-							Save an NZB through DMM for playback or import on your device.
-							{rdKey &&
-								' For Real-Debrid (RD), DMM sends the release ID and account authorization to its conversion service. A previous job does not guarantee a cache hit.'}
-							{torboxKey && ' Your browser sends the cleaned NZB to TorBox.'}
-							{(rdKey || torboxKey) &&
-								' Cache status is unknown unless shown. Sends can start a fetch, even after a previous transfer.'}
-						</p>
-					)}
 					{isLoading && (
 						<p className="px-2 py-3 text-sm text-gray-400">Searching Usenet…</p>
 					)}
@@ -660,14 +669,14 @@ const UsenetResults = ({
 							)
 						: null;
 				return (
-					<div className="flex w-full flex-wrap gap-1 max-lg:flex-col">
+					<div className="flex w-full items-stretch gap-1 text-xs">
 						{rdKey && (
 							<button
 								type="button"
 								onClick={() => send(result)}
 								disabled={state.disabled}
-								title={state.title}
-								className={`haptic relative flex min-h-9 min-w-0 flex-1 flex-wrap items-center justify-center gap-1 rounded border px-2 py-1 text-left leading-tight transition-colors duration-200 disabled:cursor-not-allowed ${
+								title={state.disabled ? state.title : state.title + ' · may fetch'}
+								className={`haptic relative flex min-w-0 flex-1 flex-wrap items-center justify-center gap-1 rounded border px-1 py-1 text-left leading-tight transition-colors duration-200 disabled:cursor-not-allowed ${
 									// Green covers both halves of a finished
 									// fetch — the live "Add to RD" and the
 									// "Added" it becomes — so the colour tracks
@@ -694,13 +703,21 @@ const UsenetResults = ({
 									) : (
 										<Send className="h-3 w-3 shrink-0" />
 									)}
-									{state.label}{' '}
+									{state.kind === 'send' ? (
+										<>
+											<span
+												className={torboxKey ? 'max-lg:sr-only' : undefined}
+											>
+												{state.label}
+											</span>
+											<span aria-hidden="true">RD</span>
+										</>
+									) : (
+										state.label
+									)}{' '}
 								</span>
 								<span className="sr-only">
 									DMM → Real-Debrid{!state.disabled && ' · may fetch '}
-								</span>
-								<span aria-hidden="true" className="text-xs opacity-90">
-									RD{!state.disabled && ' · may fetch'}
 								</span>
 								{!state.disabled && evidence && (
 									<span className="w-full text-center text-xs opacity-80">
@@ -733,9 +750,9 @@ const UsenetResults = ({
 								type="button"
 								onClick={() => sendToTorBox(result)}
 								disabled={tbSending.has(result.id) || tbSent.has(result.id)}
-								title="Send to your TorBox Usenet downloads (needs a TorBox Pro plan)"
+								title="Send NZB to TorBox Pro · may fetch"
 								aria-label={`Send ${result.title} to TorBox`}
-								className={`haptic flex min-h-9 items-center justify-center gap-1 rounded border px-2 py-1 transition-colors duration-200 disabled:cursor-not-allowed ${
+								className={`haptic flex items-center justify-center gap-1 rounded border px-1 py-1 transition-colors duration-200 disabled:cursor-not-allowed ${
 									tbSent.has(result.id)
 										? 'border-green-500 bg-green-900/30 text-green-100 disabled:opacity-60'
 										: 'border-gray-500 bg-gray-800/60 text-gray-100 hover:bg-gray-700/50 disabled:opacity-60'
@@ -748,9 +765,7 @@ const UsenetResults = ({
 								) : (
 									<Send className="h-3 w-3 shrink-0" />
 								)}
-								<span>
-									TorBox <span className="text-xs">NZB · may fetch</span>
-								</span>
+								TorBox
 							</button>
 						)}
 						{/* Always live, unlike Send: a release someone else already
@@ -760,9 +775,9 @@ const UsenetResults = ({
 							type="button"
 							onClick={() => download(result)}
 							disabled={downloadingIds.has(result.id)}
-							title="Download the NZB, cleaned of the indexer’s watermark"
+							title="Download the cleaned NZB to your device"
 							aria-label={`Download clean NZB for ${result.title}`}
-							className={`haptic flex min-h-9 items-center justify-center gap-1 rounded border border-gray-500 bg-gray-800/60 px-2 text-gray-100 transition-colors duration-200 hover:bg-gray-700/50 disabled:cursor-not-allowed disabled:opacity-60 ${
+							className={`haptic flex items-center justify-center gap-1 rounded border border-gray-500 bg-gray-800/60 px-1 text-gray-100 transition-colors duration-200 hover:bg-gray-700/50 disabled:cursor-not-allowed disabled:opacity-60 ${
 								rdKey || torboxKey ? 'shrink-0' : 'flex-1 py-1'
 							}`}
 						>
@@ -771,8 +786,7 @@ const UsenetResults = ({
 							) : (
 								<FileDown className="h-3.5 w-3.5" />
 							)}
-							{/* The row's only button then, so it says what it is. */}
-							<span className="text-xs">NZB to device</span>
+							{rdKey || torboxKey ? 'NZB' : 'NZB to device'}
 						</button>
 					</div>
 				);

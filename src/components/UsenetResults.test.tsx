@@ -963,14 +963,21 @@ describe('UsenetResults — TorBox', () => {
 	it('explains both destinations before any grab or write', async () => {
 		await openPanel('rd-key', 'tb-key');
 		await waitFor(() => expect(tbButtons()).toHaveLength(RESULTS.length));
+		const help = screen.getByRole('button', { name: 'About Usenet actions' });
+		expect(help).toHaveAttribute('aria-expanded', 'false');
+		expect(screen.queryByText(/Cache status is unknown unless shown/)).not.toBeInTheDocument();
+		await userEvent.setup().click(help);
 		expect(screen.getByText(/Cache status is unknown unless shown/)).toBeInTheDocument();
 		expect(screen.queryAllByText(/^Cache unknown/)).toHaveLength(0);
-		expect(screen.getAllByRole('button', { name: /download clean nzb/i })[0]).toHaveClass(
-			'min-h-9'
-		);
-		expect(tbButtons()[0]).toHaveTextContent(/NZB.*may fetch/i);
+		const download = screen.getAllByRole('button', { name: /download clean nzb/i })[0];
+		expect(download).toHaveTextContent(/^NZB$/);
+		expect(screen.getAllByText('Send')[0]).toHaveClass('max-lg:sr-only');
+		expect(download).not.toHaveClass('min-h-9');
+		expect(tbButtons()[0]).toHaveTextContent(/^TorBox$/);
+		expect(tbButtons()[0]).toHaveAttribute('title', expect.stringMatching(/may fetch/i));
+		expect(tbButtons()[0].parentElement).toBe(download.parentElement);
+		expect(download.parentElement).not.toHaveClass('max-lg:flex-col');
 		expect(screen.getAllByText(/DMM → Real-Debrid.*may fetch/i).length).toBeGreaterThan(0);
-		expect(screen.getAllByText(/NZB to device/i).length).toBeGreaterThan(0);
 		expect(sendNzbToTorBoxMock).not.toHaveBeenCalled();
 		expect(downloadCleanNzbMock).not.toHaveBeenCalled();
 		expect(

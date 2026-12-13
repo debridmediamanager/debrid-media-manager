@@ -132,11 +132,6 @@
 	-webkit-tap-highlight-color: transparent;
 }
 
-.result-tool {
-	@apply inline-flex min-h-8 max-w-full items-center justify-center rounded-md px-2 text-xs transition-colors active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
-	-webkit-tap-highlight-color: transparent;
-}
-
 .result-grid {
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
 }

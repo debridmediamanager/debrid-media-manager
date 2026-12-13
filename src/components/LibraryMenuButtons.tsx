@@ -80,7 +80,7 @@ export default function LibraryMenuButtons({
 		return `/library?${new URLSearchParams(base).toString()}`;
 	};
 	return (
-		<div className="relative mb-0 flex items-center overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)]">
+		<div className="relative mb-0 flex overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)]">
 			<LibraryButton
 				variant="indigo"
 				aria-label="Previous page"
@@ -90,7 +90,7 @@ export default function LibraryMenuButtons({
 			>
 				<ChevronLeft className="h-4 w-4 text-indigo-400" />
 			</LibraryButton>
-			<span className="min-w-10 shrink-0 text-center">
+			<span className="w-16 shrink-0 text-center">
 				{currentPage}/{maxPages}
 			</span>
 			<LibraryButton

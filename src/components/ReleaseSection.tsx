@@ -1,5 +1,5 @@
 import useLocalStorage from '@/hooks/localStorage';
-import { ChevronDown, Loader2 } from 'lucide-react';
+import { ChevronDown, Info, Loader2 } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 
 export type SortKey = 'title' | 'size';
@@ -27,6 +27,7 @@ export function sortResults<T extends ReleaseRow>(results: T[], key: SortKey, di
 
 type ReleaseSectionProps<T extends ReleaseRow> = {
 	heading: ReactNode;
+	help?: ReactNode;
 	/**
 	 * Where the collapsed state lives. One key per section, not per title, so a
 	 * section folded away on one movie stays folded on every movie and show.
@@ -52,6 +53,7 @@ type ReleaseSectionProps<T extends ReleaseRow> = {
 // it means the same thing. Both sections share this so they read and sort alike.
 export function ReleaseSection<T extends ReleaseRow>({
 	heading,
+	help,
 	collapsedKey,
 	count,
 	isLoading,
@@ -61,6 +63,7 @@ export function ReleaseSection<T extends ReleaseRow>({
 	actions,
 	note,
 }: ReleaseSectionProps<T>) {
+	const [showHelp, setShowHelp] = useState(false);
 	const [collapsed, setCollapsed] = useLocalStorage<boolean>(collapsedKey, false);
 	const [sortKey, setSortKey] = useState<SortKey>('size');
 	const [sortDir, setSortDir] = useState<SortDir>('desc');
@@ -93,6 +96,18 @@ export function ReleaseSection<T extends ReleaseRow>({
 					{count && <span className="text-sm text-gray-400">{count}</span>}
 					{isLoading && <Loader2 className="h-4 w-4 animate-spin text-gray-400" />}
 				</button>
+				{!collapsed && help && (
+					<button
+						type="button"
+						className="haptic-sm mr-1 rounded p-1.5 text-cyan-300 hover:bg-gray-700"
+						aria-expanded={showHelp}
+						title="About Usenet actions"
+						aria-label="About Usenet actions"
+						onClick={() => setShowHelp(!showHelp)}
+					>
+						<Info className="h-4 w-4" />
+					</button>
+				)}
 				{/* Phones drop the column header row; the same two sorts sit here. */}
 				{!collapsed && sorted.length > 0 && (
 					<span className="flex shrink-0 gap-1 pr-2 text-xs text-gray-400 sm:hidden">
@@ -118,6 +133,7 @@ export function ReleaseSection<T extends ReleaseRow>({
 
 			{!collapsed && (
 				<div className="border-t border-gray-700 px-2 pb-2 max-sm:px-0">
+					{showHelp && help}
 					{status}
 					{sorted.length > 0 && (
 						<div className="overflow-x-auto">

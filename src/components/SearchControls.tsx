@@ -57,7 +57,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 }) => {
 	return (
 		<>
-			<div className="mx-2 flex flex-wrap items-center gap-2 border-b border-gray-700 py-2 focus-within:border-blue-400">
+			<div className="mx-2 flex flex-wrap items-center gap-2 border-b-2 border-gray-600 py-1 focus-within:border-blue-400">
 				<Search className="h-4 w-4 shrink-0 text-gray-400" />
 				<input
 					className="min-w-0 flex-1 appearance-none border-none bg-transparent py-1 text-sm text-gray-100 focus:outline-hidden"
@@ -70,7 +70,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 				/>
 				<button
 					type="button"
-					className="result-tool text-gray-300 hover:bg-gray-700 disabled:opacity-30"
+					className="haptic-sm inline-flex cursor-pointer items-center rounded bg-yellow-900 px-2.5 py-0.5 text-xs font-medium text-yellow-300 hover:bg-yellow-800"
 					onClick={() => onQueryChange('')}
 					title="Reset search"
 					aria-label="Reset search"
@@ -147,7 +147,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 								<button
 									type="button"
 									key={scale.label}
-									className={`${episodeChipClasses[scale.color]} min-h-8 rounded-md px-2 py-1 text-xs whitespace-nowrap text-gray-100`}
+									className={`${episodeChipClasses[scale.color]} cursor-pointer rounded px-2 py-1 text-xs whitespace-nowrap text-gray-100`}
 									onClick={() => onQueryChange(next)}
 								>
 									{scale.label}
@@ -161,7 +161,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 						<button
 							type="button"
 							key={token.label}
-							className="min-h-8 rounded-md bg-emerald-900 px-2 py-1 text-xs whitespace-nowrap text-emerald-100"
+							className="cursor-pointer rounded bg-emerald-900 px-2 py-1 text-xs whitespace-nowrap text-emerald-100"
 							onClick={() => {
 								const nextQuery = query ? `${query} ${token.query}` : token.query;
 								onQueryChange(nextQuery);
