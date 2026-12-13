@@ -301,6 +301,9 @@ function* parseFiles(
 		let scanned = 0;
 		for (const segment of scanElements(file.body, 'segment')) {
 			if (++scanned % SEGMENTS_PER_STEP === 0) yield;
+			// Anonymization removes data that could identify the downloader or link
+			// a grab to their account. An indexer domain alone identifies only the
+			// service. Downloaders need the full Message-ID, including its domain.
 			const messageId = decodeEntities(segment.body)
 				.trim()
 				.replace(/^<+/, '')
