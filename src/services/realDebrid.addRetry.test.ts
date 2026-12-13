@@ -1,5 +1,6 @@
 // @vitest-environment-options {"url":"https://debridmediamanager.com/"}
 import accountPause from '@/test/fixtures/realdebrid/rd-add-account-pause-2026-10-05.json';
+import burst from '@/test/fixtures/realdebrid/rd-add-burst-2026-12-13.json';
 import { AxiosError, AxiosHeaders, type InternalAxiosRequestConfig } from 'axios';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -308,4 +309,35 @@ it('accounts for waiting behind unrelated reads when spacing actual add requests
 	for (let i = 1; i < starts.length; i++) {
 		expect(starts[i] - starts[i - 1]).toBeGreaterThanOrEqual(RD_ADD_MIN_SPACING_MS);
 	}
+});
+
+it('paces a recorded burst of refusals and still completes accepted replacements', async () => {
+	// First 14 addMagnet response statuses in a two-minute proxy sample.
+	// The log does not identify individual transfers. Replay the sequence
+	// against seven queued adds, each allowed at most one retry.
+	answerAdds(
+		TOKEN,
+		...burst.map((status, i) => (status === 201 ? created(String(i)) : { status, data: '' }))
+	);
+	const adds = accepted
+		.slice(0, 7)
+		.map(({ hash }) => settle(addHashAsMagnet(TOKEN, hash, false, { paced: true })));
+	await vi.advanceTimersByTimeAsync(15 * 60_000);
+
+	const attempts = addsOf(TOKEN);
+	expect(attempts).toHaveLength(burst.length);
+	for (let i = 1; i < attempts.length; i++) {
+		const gap = attempts[i].at - attempts[i - 1].at;
+		expect(gap).toBeGreaterThanOrEqual(burst[i - 1] === 429 ? 30_000 : 4_000);
+	}
+	expect(adds.every((add) => add.done)).toBe(true);
+	expect(adds.map((add) => add.error?.response.status ?? add.value)).toEqual([
+		429,
+		'3',
+		429,
+		429,
+		429,
+		429,
+		'13',
+	]);
 });
