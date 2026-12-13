@@ -1,3 +1,4 @@
+import { RedisWithMemory } from '@/services/torznab/redisWithMemory';
 import { Prisma } from '@prisma/client';
 import { DatabaseClient } from './client';
 
@@ -77,6 +78,21 @@ export const MAX_WANTED_ROWS = 20000;
 
 /** Polled-at for a sponsor, kept beside the rows so an empty list still records it. */
 const polledKey = (shortId: string) => `wanted:polled:v1:${shortId}`;
+/** Set while this sponsor's read is already in MySQL for the hour. */
+const polledFlushKey = (shortId: string) => `wanted:polled-flush:v1:${shortId}`;
+
+/**
+ * Each zurg reads its list about once a minute. That read used to stamp
+ * `lastPolledAt` on every row of the list, 30k-40k row updates a minute across the
+ * fleet, which on 2026-12-13 was 97% of the MySQL binlog (55 GB a day) and filled
+ * dmm's disk. A read now goes to the Redis the replicas share; MySQL's `Cache` row
+ * is written at most once per `POLLED_FLUSH_SECONDS` per sponsor, or at once when
+ * what the zurg takes changes, so a read survives a Redis that evicted or lost it.
+ */
+export const POLLED_FLUSH_SECONDS = 60 * 60;
+const POLLED_TTL_SECONDS = 30 * 24 * 60 * 60;
+let polledStore: RedisWithMemory | null = null;
+const polledCache = () => (polledStore ??= new RedisWithMemory(process.env.REDIS_URL, 1000));
 
 /** What a zurg can take: an NZB needs a Usenet account there, a torrent a debrid account. */
 export const WANTED_TAKES = ['nzb', 'torrent'] as const;
@@ -359,8 +375,19 @@ export class WantedItemsService extends DatabaseClient {
 	private async polled(
 		shortId: string
 	): Promise<{ at: Date | null; takes: WantedTakes[] | null }> {
-		const row = await this.prisma.cache.findUnique({ where: { key: polledKey(shortId) } });
-		const value = row?.value as { at?: string; takes?: unknown } | null;
+		const [cached] = await polledCache().get([polledKey(shortId)]);
+		let value: { at?: string; takes?: unknown } | null = null;
+		if (cached) {
+			try {
+				value = JSON.parse(cached);
+			} catch {
+				value = null;
+			}
+		}
+		if (!value?.at) {
+			const row = await this.prisma.cache.findUnique({ where: { key: polledKey(shortId) } });
+			value = row?.value as typeof value;
+		}
 		const takes = Array.isArray(value?.takes)
 			? value.takes.filter((t): t is WantedTakes => WANTED_TAKES.includes(t as WantedTakes))
 			: null;
@@ -371,17 +398,28 @@ export class WantedItemsService extends DatabaseClient {
 	 * Records that the sponsor's zurg read the list, for the page's "last checked", and
 	 * what it said it takes, so Send to zurg is offered only where an NZB can be played.
 	 * `takes` null is a zurg that did not say, and replaces what an earlier one said.
+	 * Writes no `WantedItem` row (see `POLLED_FLUSH_SECONDS`).
 	 */
 	public async touchPolled(shortId: string, takes: WantedTakes[] | null = null): Promise<void> {
-		const now = new Date();
-		const value = { at: now.toISOString(), takes };
-		await Promise.all([
-			this.prisma.wantedItem.updateMany({ where: { shortId }, data: { lastPolledAt: now } }),
-			this.prisma.cache.upsert({
-				where: { key: polledKey(shortId) },
-				update: { value },
-				create: { key: polledKey(shortId), value },
-			}),
-		]);
+		const value = { at: new Date().toISOString(), takes };
+		const store = polledCache();
+		const [previous] = await store.get([polledKey(shortId)]);
+		await store.set([[polledKey(shortId), JSON.stringify(value), POLLED_TTL_SECONDS]]);
+		let takesChanged = true;
+		if (previous) {
+			try {
+				takesChanged =
+					JSON.stringify(JSON.parse(previous).takes ?? null) !== JSON.stringify(takes);
+			} catch {
+				takesChanged = true;
+			}
+		}
+		const due = await store.setIfAbsent(polledFlushKey(shortId), '1', POLLED_FLUSH_SECONDS);
+		if (!due && !takesChanged) return;
+		await this.prisma.cache.upsert({
+			where: { key: polledKey(shortId) },
+			update: { value },
+			create: { key: polledKey(shortId), value },
+		});
 	}
 }

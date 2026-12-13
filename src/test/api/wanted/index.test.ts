@@ -67,6 +67,37 @@ describe('/api/wanted', () => {
 		});
 	});
 
+	// Since 2026-12-13 a poll no longer stamps each row, so new rows keep a null
+	// lastPolledAt; Kodi's wanted list showed those as "waiting for zurg" forever.
+	it("carries the list's read onto rows added before it, not after", async () => {
+		const read = new Date('2026-12-13T15:00:00Z');
+		mockRepository.listWanted = vi.fn().mockResolvedValue([
+			{
+				...stored,
+				imdbId: 'tt0133093',
+				createdAt: new Date('2026-12-13T14:00:00Z'),
+				lastPolledAt: null,
+			},
+			{
+				...stored,
+				imdbId: 'tt0083944',
+				createdAt: new Date('2026-12-13T15:30:00Z'),
+				lastPolledAt: null,
+			},
+			stored,
+		]);
+		mockRepository.wantedPolledAt = vi.fn().mockResolvedValue(read);
+		mockRepository.wantedTakes = vi.fn().mockResolvedValue(null);
+		const res = createMockResponse();
+		await handler(call('GET'), res);
+		const items = vi.mocked(res.json).mock.calls[0][0].items;
+		expect(items.map((i: { lastPolledAt: string | null }) => i.lastPolledAt)).toEqual([
+			'2026-12-13T15:00:00.000Z',
+			null,
+			'2026-12-13T15:00:00.000Z',
+		]);
+	});
+
 	// A title page's button asks about its title, not the whole list.
 	it('lists one title for ?imdbId=, and refuses one that is not an IMDb id', async () => {
 		mockRepository.listWanted = vi.fn().mockResolvedValue([stored]);

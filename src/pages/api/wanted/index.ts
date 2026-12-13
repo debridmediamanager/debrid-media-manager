@@ -76,15 +76,26 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			if (one !== undefined && !IMDB_ID.test(one)) {
 				return res.status(400).json({ error: 'Expected ?imdbId=tt…' });
 			}
-			const items = (await db.listWanted(payload.shortId, one)).map(toResponse);
-			if (one) return res.status(200).json({ items });
 			// Read beside the rows, so a list zurg reads while it is empty says so too.
 			// `takes` is what that zurg said it can take (`nzb`, `torrent`), null when it
 			// did not say: the Easynews rows offer Send to zurg only where an NZB plays.
-			const [polled, takes] = await Promise.all([
+			const [rows, polled, takes] = await Promise.all([
+				db.listWanted(payload.shortId, one),
 				db.wantedPolledAt(payload.shortId),
-				db.wantedTakes(payload.shortId),
+				one ? null : db.wantedTakes(payload.shortId),
 			]);
+			// Since 2026-12-13 a read is no longer stamped on each row; a row zurg has read
+			// since it was added carries the list's read, which Kodi shows per title.
+			const items = rows
+				.map((row) =>
+					polled &&
+					polled >= row.createdAt &&
+					(!row.lastPolledAt || polled > row.lastPolledAt)
+						? { ...row, lastPolledAt: polled }
+						: row
+				)
+				.map(toResponse);
+			if (one) return res.status(200).json({ items });
 			return res
 				.status(200)
 				.json({ items, lastPolledAt: polled?.toISOString() ?? null, takes });
