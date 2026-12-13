@@ -49,10 +49,15 @@ export class MdblistCacheService extends DatabaseClient {
 	}
 
 	/**
-	 * Save MDBList data to cache
+	 * Save data to the cache. A refresh that fetched exactly what the row already
+	 * holds only moves `updatedAt`: on 2026-12-13 most refreshes changed nothing
+	 * (95% of TVDB's, 57% of TMDB's), yet each upsert rewrote the whole payload,
+	 * which with the binlog logging every changed column made this table 84% of it.
+	 * MySQL compares JSON by value, so the key order of a refetch does not matter.
 	 */
 	async set(id: string, type: string, data: any): Promise<void> {
 		try {
+			if (await this.touchIfUnchanged(id, type, data)) return;
 			await this.prisma.mdblistCache.upsert({
 				where: { id },
 				update: {
@@ -67,6 +72,21 @@ export class MdblistCacheService extends DatabaseClient {
 			});
 		} catch (error) {
 			console.error('Error setting MDBList cache:', error);
+		}
+	}
+
+	/** Moves `updatedAt` alone when the row already holds `data`; false when it does not. */
+	private async touchIfUnchanged(id: string, type: string, data: unknown): Promise<boolean> {
+		if (data === undefined) return false;
+		try {
+			const changed = await this.prisma.$executeRaw(Prisma.sql`
+				UPDATE MdblistCache SET updatedAt = ${new Date()}
+				WHERE id = ${id} AND type = ${type} AND data = CAST(${JSON.stringify(data)} AS JSON)
+			`);
+			return changed > 0;
+		} catch {
+			// The upsert still writes it.
+			return false;
 		}
 	}
 

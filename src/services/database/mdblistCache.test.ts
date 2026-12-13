@@ -10,6 +10,7 @@ vi.mock('@prisma/client', () => ({
 				upsert: vi.fn(),
 			},
 			$queryRaw: vi.fn(),
+			$executeRaw: vi.fn().mockResolvedValue(0),
 			$disconnect: vi.fn(),
 		};
 	}),
@@ -27,6 +28,7 @@ describe('MdblistCacheService', () => {
 		vi.clearAllMocks();
 		service = new MdblistCacheService();
 		mockPrisma = (service as any).prisma;
+		mockPrisma.$executeRaw.mockResolvedValue(0);
 	});
 
 	describe('getTitles', () => {
@@ -226,6 +228,22 @@ describe('MdblistCacheService', () => {
 			);
 
 			consoleErrorSpy.mockRestore();
+		});
+
+		it('only moves updatedAt when the row already holds the data', async () => {
+			mockPrisma.$executeRaw.mockResolvedValue(1);
+			await service.set('tt123', 'movie', { title: 'Same' });
+			const sql = mockPrisma.$executeRaw.mock.calls[0][0].strings.join('?');
+			expect(sql).toMatch(
+				/UPDATE MdblistCache SET updatedAt = \?\s+WHERE id = \? AND type = \? AND data = CAST\(\? AS JSON\)/
+			);
+			expect(mockPrisma.mdblistCache.upsert).not.toHaveBeenCalled();
+		});
+
+		it('still upserts when the unchanged check fails', async () => {
+			mockPrisma.$executeRaw.mockRejectedValue(new Error('Invalid JSON text'));
+			await service.set('tt123', 'movie', { title: 'New' });
+			expect(mockPrisma.mdblistCache.upsert).toHaveBeenCalled();
 		});
 
 		it('updates existing entry', async () => {

@@ -93,3 +93,11 @@ request DMM made on the day named:
 | `tmdb-tv-84773-the-rings-of-power-season-3.json`                                                | `https://api.themoviedb.org/3/tv/84773/season/3`                                                 | Two episodes a week: E07 and E08 share a date, so `next_episode_to_air` alone names only the first. TMDB re-dated both 2026-11-24 later.                                                         |
 
 API keys are query parameters and appear in no response body; these files carry none.
+
+The file below was captured 2026-12-13 for the `MdblistCache` binlog volume. It is a row of DMM's
+production metadata cache that a refresh at 14:27 UTC rewrote with identical data (the binlog's
+before and after images matched; only `updatedAt` moved from 2026-12-07 to 2026-12-13):
+
+| File                                                          | Request                                                             | Why it is here                                                                                            |
+| ------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `tvdb-series-174991-skins-us-episodes-cached-2026-12-13.json` | `https://api4.thetvdb.com/v4/series/174991/episodes/default?page=0` | 16 KB that an unchanged refresh logged twice in full; 95% of TVDB refreshes in that hour changed nothing. |
