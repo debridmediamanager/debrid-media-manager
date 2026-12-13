@@ -66,8 +66,8 @@ describe('filenameFromDisposition', () => {
 
 describe('parseRemoved', () => {
 	it('splits the list the server sent', () => {
-		expect(parseRemoved('<meta type="tag"> (abc); DOCTYPE; post dates')).toEqual([
-			'<meta type="tag"> (abc)',
+		expect(parseRemoved('<meta type="tag">; DOCTYPE; post dates')).toEqual([
+			'<meta type="tag">',
 			'DOCTYPE',
 			'post dates',
 		]);
@@ -86,7 +86,7 @@ describe('downloadCleanNzb', () => {
 			response({
 				headers: {
 					'Content-Disposition': 'attachment; filename="My.Release.nzb"',
-					'X-Nzb-Removed': '<meta type="tag"> (abc); DOCTYPE',
+					'X-Nzb-Removed': '<meta type="tag">; DOCTYPE',
 				},
 			})
 		);
@@ -99,7 +99,7 @@ describe('downloadCleanNzb', () => {
 		);
 		expect(result).toEqual({
 			name: 'My.Release.nzb',
-			removed: ['<meta type="tag"> (abc)', 'DOCTYPE'],
+			removed: ['<meta type="tag">', 'DOCTYPE'],
 		});
 		expect(clicked).toHaveLength(1);
 		expect(clicked[0].download).toBe('My.Release.nzb');

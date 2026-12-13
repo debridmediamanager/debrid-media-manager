@@ -1,3 +1,4 @@
+import removedMetadata from '@/test/fixtures/newznab/removed-metadata-2026-12-13.json';
 import { readFileSync } from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
@@ -539,6 +540,34 @@ const SLUG_A = `<nzb xmlns="http://www.newzbin.com/DTD/2003/nzb">
 const SLUG_B = SLUG_A.replace('aBcDeF123Xy45]', 'GhIjKl123Xy45]');
 
 describe('sanitizeNzb per-download watermarks', () => {
+	// We kept only the field order from live response headers. Unknown names
+	// were classified as "other" and no values were retained. Replay those
+	// sequences with the redacted token shapes from the paired grabs above.
+	it.each(removedMetadata.map((fields) => ({ fields })))(
+		'keeps metadata values and private field names out of the report for sample %# ($fields)',
+		({ fields }) => {
+			const head = fields
+				.map((field, i) => {
+					const type = field === 'other' ? `private-field-${i}` : field;
+					const value =
+						field === 'title' || field === 'password'
+							? '40682s15d3d0S71d6s2E8r5r29140'
+							: 'private-value';
+					return `<meta type="${type}">${value}</meta>`;
+				})
+				.join('');
+			const source = DRUNKENSLUG.replace(/<head>[^]*?<\/head>/, `<head>${head}</head>`);
+			const report = sanitizeNzb(source).removed;
+			expect(report.join('; ')).not.toMatch(/private-|40682s15/);
+			for (const type of fields) {
+				if (type !== 'other') expect(report).toContain(`<meta type="${type}">`);
+			}
+			expect(report.filter((item) => item === 'additional metadata')).toHaveLength(
+				fields.includes('other') ? 1 : 0
+			);
+		}
+	);
+
 	// The whole point of an anonymized NZB: two people who grabbed the same
 	// release publish the same bytes, so nothing in it says which one it was.
 	it.each([
@@ -563,8 +592,12 @@ describe('sanitizeNzb per-download watermarks', () => {
 			'date=',
 		];
 		for (const source of [GEEK_A, GEEK_B, LIFE_A, LIFE_B, SLUG_A, SLUG_B]) {
-			const { xml } = sanitizeNzb(source);
-			for (const token of forbidden) expect(xml).not.toContain(token);
+			const { xml, removed } = sanitizeNzb(source);
+			for (const token of forbidden) {
+				expect(xml).not.toContain(token);
+				expect(removed.join('; ')).not.toContain(token);
+			}
+			expect(removed.join('; ')).not.toMatch(/SomeIndexer|qT5nWx8Lp|Rb7yVn2/);
 			expect(xml.match(/<group>[^<]*<\/group>/g)?.length).toBe(xml.match(/<file\b/g)?.length);
 		}
 		expect(sanitizeNzb(LIFE_A).xml).toContain(
@@ -671,10 +704,7 @@ describe('withAlternatesMeta', () => {
 		// A stored copy is always a sanitized one, and that pass drops both metas.
 		expect(sanitizeNzb(served).xml).toBe(cleaned);
 		expect(sanitizeNzb(served).removed).toEqual(
-			expect.arrayContaining([
-				`<meta type="x-dmm-id"> (${ID.slice(0, 40)})`,
-				expect.stringMatching(/^<meta type="x-dmm-alternates">/),
-			])
+			expect.arrayContaining(['<meta type="x-dmm-id">', '<meta type="x-dmm-alternates">'])
 		);
 	});
 

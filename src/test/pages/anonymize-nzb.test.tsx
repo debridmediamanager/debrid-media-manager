@@ -117,9 +117,8 @@ describe('Anonymize NZB page', () => {
 		choose(nzbFile('Some.Release.S01E01.1080p.nzb', TAGGED));
 
 		const result = await screen.findByTestId('nzb-result');
-		expect(
-			within(result).getByText(/<meta type="tag"> \(0a624180\.27889905291\)/)
-		).toBeTruthy();
+		expect(within(result).getByText('<meta type="tag">')).toBeTruthy();
+		expect(result.textContent).not.toContain('0a624180.27889905291');
 		expect(within(result).getByText('DOCTYPE')).toBeTruthy();
 		expect(within(result).getByText('post dates')).toBeTruthy();
 

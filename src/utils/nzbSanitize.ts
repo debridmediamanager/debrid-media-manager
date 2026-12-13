@@ -341,6 +341,18 @@ function* parseFiles(
 	return { files, droppedSegments };
 }
 
+// This report goes into X-Nzb-Removed. Both the value and the field name
+// can be unique to a download. Only use fixed labels in client responses.
+const REPORTABLE_META_TYPES = new Set([
+	'tag',
+	'name',
+	'title',
+	'category',
+	'password',
+	'x-dmm-id',
+	'x-dmm-alternates',
+]);
+
 function describeStripped(
 	xml: string,
 	metas: Record<string, string>,
@@ -349,12 +361,13 @@ function describeStripped(
 ): string[] {
 	const removed: string[] = [];
 
-	// First, because it is the only field here that is per-download rather than
-	// per-release: DrunkenSlug's `tag` is what a leaked NZB would be traced by.
-	for (const [type, value] of Object.entries(metas)) {
+	let hasOtherMetadata = false;
+	for (const type of Object.keys(metas)) {
 		if (kept.includes(type)) continue;
-		removed.push(`<meta type="${type}"> (${value.slice(0, 40)})`);
+		if (REPORTABLE_META_TYPES.has(type)) removed.push(`<meta type="${type}">`);
+		else hasOtherMetadata = true;
 	}
+	if (hasOtherMetadata) removed.push('additional metadata');
 
 	const stamped = files.filter((file) => file.stamped).length;
 	if (stamped > 0) removed.push(`account stamp on ${stamped} subject${stamped > 1 ? 's' : ''}`);

@@ -1104,6 +1104,7 @@ describe('GET /api/newznab/api grab', () => {
 			'filename="Some.Release.2160p.WEB.nzb"'
 		);
 		expect(res._getHeaders()['X-Nzb-Removed']).toContain('<meta type="tag">');
+		expect(res._getHeaders()['X-Nzb-Removed']).not.toContain('0a624180.27889905291');
 	});
 
 	it('stores what it served, so the next grab of it is free', async () => {
@@ -1166,7 +1167,12 @@ describe('GET /api/newznab/api grab', () => {
 	});
 
 	it('cleans a stored copy written under older rules before serving it', async () => {
-		mockGetStored.mockResolvedValue(STALE_STORED_NZB);
+		mockGetStored.mockResolvedValue(
+			STALE_STORED_NZB.replace(
+				'</head>',
+				'<meta type="private-field">private-value</meta></head>'
+			)
+		);
 
 		const res = await run({ t: 'get', id: token(), apikey: SPONSOR_KEY });
 
@@ -1179,6 +1185,7 @@ describe('GET /api/newznab/api grab', () => {
 		expect(xml).toContain('first-article@news');
 		expect(xml).toContain('<meta type="name">Some.Release.2160p.WEB</meta>');
 		expect(res._getHeaders()['X-Nzb-Removed']).toContain('newsgroups');
+		expect(res._getHeaders()['X-Nzb-Removed']).not.toContain('private-');
 		// And the stale object is replaced, so the next grab of it is current.
 		expect(mockPutStored).toHaveBeenCalledWith('ds', 'first-native-id', sanitizeNzb(xml).xml);
 		expect(xml).toBe(withAlternatesMeta(sanitizeNzb(xml).xml, [], token()));

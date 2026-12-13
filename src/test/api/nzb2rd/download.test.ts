@@ -77,6 +77,7 @@ describe('GET /api/nzb2rd/download', () => {
 		expect(headers['Content-Disposition']).toContain('filename="My.Release.1080p.nzb"');
 		expect(headers['Content-Disposition']).toContain("filename*=UTF-8''My.Release.1080p.nzb");
 		expect(headers['X-Nzb-Removed']).toContain('<meta type="tag">');
+		expect(headers['X-Nzb-Removed']).not.toContain('0a624180.27889905291');
 		expect(headers['X-Nzb-Removed']).toContain('DOCTYPE');
 	});
 

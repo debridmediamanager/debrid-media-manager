@@ -81,6 +81,15 @@ describe('POST /api/easynews/nzb', () => {
 		expect(vi.mocked(putStoredNzb).mock.calls[0].slice(0, 2)).toEqual(['en', HASH]);
 	});
 
+	it('does not echo stripped metadata in download headers', async () => {
+		vi.mocked(fetchEasynewsNzb).mockResolvedValue(
+			NZB.replace('<file ', '<head><meta type="tag">private-value</meta></head><file ')
+		);
+		const report = header(await run(row), 'X-Nzb-Removed');
+		expect(report).toContain('<meta type="tag">');
+		expect(report).not.toContain('private-value');
+	});
+
 	it('still hands the NZB over when it cannot be kept', async () => {
 		vi.mocked(isStoreConfigured).mockReturnValue(false);
 		const res = await run({ ...row, imdbId: undefined });

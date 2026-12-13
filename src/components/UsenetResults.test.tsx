@@ -876,7 +876,7 @@ describe('UsenetResults NZB download', () => {
 	it('names what was stripped, which is the point of the button', async () => {
 		downloadCleanNzbMock.mockResolvedValue({
 			name: 'Alpha.Release.2160p.nzb',
-			removed: ['<meta type="tag"> (0a624180.278)', 'DOCTYPE'],
+			removed: ['<meta type="tag">', 'DOCTYPE'],
 		});
 		await openPanel();
 
@@ -884,7 +884,7 @@ describe('UsenetResults NZB download', () => {
 
 		await waitFor(() =>
 			expect(toastSuccess).toHaveBeenCalledWith(
-				expect.stringContaining('<meta type="tag"> (0a624180.278)'),
+				expect.stringContaining('<meta type="tag">'),
 				expect.anything()
 			)
 		);
