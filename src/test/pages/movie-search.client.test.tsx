@@ -189,6 +189,8 @@ vi.mock('@/utils/instantChecks', () => ({
 	checkDatabaseAvailabilityDl: vi.fn().mockResolvedValue(0),
 	checkDatabaseAvailabilityAd: vi.fn().mockResolvedValue(0),
 	checkDatabaseAvailabilityTb: vi.fn().mockResolvedValue(0),
+	checkAvailabilityPm: vi.fn().mockResolvedValue(0),
+	checkAvailabilityOc: vi.fn().mockResolvedValue(0),
 }));
 
 vi.mock('@/utils/results', async (importOriginal) => ({
@@ -254,6 +256,10 @@ vi.mock('react-hot-toast', () => ({
 	Toaster: () => null,
 }));
 
+import { checkCachedStatus } from '@/services/torbox';
+import cache from '@/test/fixtures/torbox/cache-only-2026-12-12.json';
+vi.mock('@/services/torbox', () => ({ checkCachedStatus: vi.fn() }));
+
 import { showInfoForAD, showInfoForRD, showInfoForTB } from '@/components/showInfo';
 import MovieSearchPage from '@/pages/movie/[imdbid]/index';
 import castFailures from '@/test/fixtures/castMovieFailures/production-2026-10-14.json';
@@ -261,7 +267,7 @@ import recorded from '@/test/fixtures/scraped/cyrillic-led-pages-2026-10-07.json
 import { handleCastMovieAllDebrid } from '@/utils/allDebridCastApiClient';
 import { handleCastMovie } from '@/utils/castApiClient';
 import { handleCastMovieDebridLink } from '@/utils/debridLinkCastApiClient';
-import { checkDatabaseAvailabilityRd } from '@/utils/instantChecks';
+import { checkDatabaseAvailabilityRd, checkDatabaseAvailabilityTb } from '@/utils/instantChecks';
 import { handleCastMovieOffcloud } from '@/utils/offcloudCastApiClient';
 import { handleCastMoviePremiumize } from '@/utils/premiumizeCastApiClient';
 import { handleCastMovieTorBox } from '@/utils/torboxCastApiClient';
@@ -343,6 +349,30 @@ describe('Movie search page across client-side navigation', () => {
 
 			return Promise.resolve({ status: 200, headers: {}, data: {} });
 		});
+	});
+
+	it('counts TorBox hits when React batches cache evidence and playable files', async () => {
+		authKeys.tb = 'tb';
+		authKeys.rd = null;
+		const actual =
+			await vi.importActual<typeof import('@/utils/instantChecks')>('@/utils/instantChecks');
+		vi.mocked(checkDatabaseAvailabilityTb).mockImplementationOnce(
+			actual.checkDatabaseAvailabilityTb
+		);
+		vi.mocked(checkCachedStatus).mockResolvedValueOnce(
+			cache.hit as unknown as Awaited<ReturnType<typeof checkCachedStatus>>
+		);
+		torrentResults.push({
+			hash: cache.listing.hash,
+			title: cache.listing.name,
+			fileSize: cache.listing.size / 1024 / 1024,
+		});
+		render(<MovieSearchPage />);
+		await waitFor(() =>
+			expect(toastMock).toHaveBeenCalledWith('1 unique torrents found', expect.anything())
+		);
+		expect(searchResultsProps.current.filteredResults[0].tbAvailable).toBe(true);
+		expect(toastMock).toHaveBeenCalledWith('1 cached (TB: 1)', expect.anything());
 	});
 
 	it('replaces the year prefilter instead of stacking it on the previous movie', async () => {

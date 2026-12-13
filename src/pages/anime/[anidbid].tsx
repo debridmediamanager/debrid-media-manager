@@ -30,17 +30,10 @@ import { getLocalStorageItemOrDefault, hideRdBlockedTorrentsDefault } from '@/ut
 import { handleCopyOrDownloadMagnet } from '@/utils/copyMagnet';
 import { markTransferredHashes } from '@/utils/debridUploader';
 import { getColorScale, getQueryForEpisodeCount } from '@/utils/episodeUtils';
-import {
-	checkAvailabilityOc,
-	checkAvailabilityPm,
-	checkDatabaseAvailabilityAd,
-	checkDatabaseAvailabilityDl,
-	checkDatabaseAvailabilityRd,
-	checkDatabaseAvailabilityTb,
-} from '@/utils/instantChecks';
 import { quickSearch } from '@/utils/quickSearch';
 import { foundTorrentsMessage, isRdBlockedFilename } from '@/utils/rdFilenameFilter';
 import { sortByMedian } from '@/utils/results';
+import { cachedResultsMessage, checkSearchBatch } from '@/utils/searchAvailability';
 import { showInfoForSearchResult } from '@/utils/searchResultInfo';
 import {
 	DMM_SOURCE,
@@ -276,6 +269,32 @@ const AnimePage: FunctionComponent = () => {
 		};
 	}, [pageSlug, anidbId]);
 
+	const [searchCompleted, setSearchCompleted] = useState(false);
+	useEffect(() => {
+		if (!searchCompleted) return;
+		if (showSearchCounts()) {
+			const message = cachedResultsMessage(searchResults, {
+				rdKey,
+				adKey,
+				torboxKey,
+				premiumizeKey,
+				offcloudKey,
+				debridLinkKey,
+			});
+			if (message) toast(message, searchToastOptions);
+		}
+		setSearchCompleted(false);
+	}, [
+		searchCompleted,
+		searchResults,
+		rdKey,
+		adKey,
+		torboxKey,
+		premiumizeKey,
+		offcloudKey,
+		debridLinkKey,
+	]);
+
 	async function fetchData(slug: string, episode: AnimeEpisodeFilter | null, page: number) {
 		let tokenWithTimestamp: string;
 		let tokenHash: string;
@@ -299,45 +318,8 @@ const AnimePage: FunctionComponent = () => {
 		// season and episode, which an AniDB entry does not have.
 		setSourceStates(initSourceStates([]));
 
-		let pendingChecks = 0;
 		let resultCount = 0;
 		let hiddenCount = 0;
-		const cached = { rd: 0, ad: 0, tb: 0, pm: 0, oc: 0, dl: 0 };
-		// Availability answers only mark rows; the list is sorted once, when every
-		// check is in, so rows do not jump back and forth while they land (#370)
-		const keepOrder = (results: SearchResult[]) => results;
-		const finish = () => {
-			if (pendingChecks > 0 || !isMounted.current) return;
-			setSearchResults((prev) => sortPacks([...prev]));
-			const total = cached.rd + cached.ad + cached.tb + cached.pm + cached.oc + cached.dl;
-			if (total > 0 && showSearchCounts()) {
-				const parts = (
-					[
-						['RD', cached.rd],
-						['AD', cached.ad],
-						['TB', cached.tb],
-						['PM', cached.pm],
-						['OC', cached.oc],
-						['DL', cached.dl],
-					] as const
-				)
-					.filter(([, n]) => n > 0)
-					.map(([label, n]) => `${label}: ${n}`);
-				toast(`${total} cached (${parts.join(', ')})`, searchToastOptions);
-			}
-		};
-		const track = (promise: Promise<number>, service: keyof typeof cached) => {
-			pendingChecks++;
-			promise
-				.then((count) => {
-					cached[service] += count;
-				})
-				.catch((error) => console.error(`${service} availability check failed:`, error))
-				.finally(() => {
-					pendingChecks--;
-					finish();
-				});
-		};
 
 		try {
 			const params = new URLSearchParams({
@@ -399,89 +381,21 @@ const AnimePage: FunctionComponent = () => {
 			}
 
 			if (hashesToCheck.length > 0) {
-				// `''` makes the RD and AD lookups ask by hash alone: the same
-				// hashes are filed under whichever show page added them.
-				if (rdKey) {
-					track(
-						generateTokenAndHash().then(([t, h]) =>
-							checkDatabaseAvailabilityRd(
-								t,
-								h,
-								'',
-								hashesToCheck,
-								setSearchResults,
-								keepOrder
-							)
-						),
-						'rd'
-					);
-				}
-				if (adKey) {
-					track(
-						generateTokenAndHash().then(([t, h]) =>
-							checkDatabaseAvailabilityAd(
-								t,
-								h,
-								'',
-								hashesToCheck,
-								setSearchResults,
-								keepOrder
-							)
-						),
-						'ad'
-					);
-				}
-				if (debridLinkKey) {
-					track(
-						generateTokenAndHash().then(([t, h]) =>
-							checkDatabaseAvailabilityDl(
-								t,
-								h,
-								'',
-								hashesToCheck,
-								setSearchResults,
-								keepOrder
-							)
-						),
-						'dl'
-					);
-				}
-				if (premiumizeKey) {
-					track(
-						checkAvailabilityPm(
-							premiumizeKey,
-							hashesToCheck,
-							setSearchResults,
-							keepOrder
-						),
-						'pm'
-					);
-				}
-				if (offcloudKey) {
-					track(
-						checkAvailabilityOc(
-							offcloudKey,
-							hashesToCheck,
-							setSearchResults,
-							keepOrder
-						),
-						'oc'
-					);
-				}
-				if (torboxKey) {
-					track(
-						checkDatabaseAvailabilityTb(
-							torboxKey,
-							hashesToCheck,
-							setSearchResults,
-							keepOrder
-						),
-						'tb'
-					);
-				}
+				// Anime entries look up availability by hash alone, without an IMDb scope.
+				const checks = checkSearchBatch('', hashesToCheck, setSearchResults, {
+					rdKey,
+					adKey,
+					torboxKey,
+					premiumizeKey,
+					offcloudKey,
+					debridLinkKey,
+				});
 				if (rdKey && torboxKey) markTransferredHashes(hashesToCheck, setSearchResults);
+				await checks;
+				if (!isMounted.current) return;
+				setSearchResults((prev) => sortPacks([...prev]));
+				setSearchCompleted(true);
 			}
-			finish();
 		} catch (error) {
 			console.error(
 				'Error fetching torrents:',

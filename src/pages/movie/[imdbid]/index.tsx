@@ -9,7 +9,6 @@ import SearchSourceProgress from '@/components/SearchSourceProgress';
 import { SubtitleFilterSummary } from '@/components/SubtitleFlags';
 import UsenetResults from '@/components/UsenetResults';
 import WantedButton from '@/components/WantedButton';
-import { useLibraryCache } from '@/contexts/LibraryCacheContext';
 import {
 	useAllDebridApiKey,
 	useDebridLinkCredential,
@@ -40,14 +39,6 @@ import { handleCopyOrDownloadMagnet } from '@/utils/copyMagnet';
 import { isCyrillicLed } from '@/utils/cyrillicLed';
 import { handleCastMovieDebridLink } from '@/utils/debridLinkCastApiClient';
 import { markTransferredHashes } from '@/utils/debridUploader';
-import {
-	checkAvailabilityOc,
-	checkAvailabilityPm,
-	checkDatabaseAvailabilityAd,
-	checkDatabaseAvailabilityDl,
-	checkDatabaseAvailabilityRd,
-	checkDatabaseAvailabilityTb,
-} from '@/utils/instantChecks';
 import { isMovieDigitallyReleased, upcomingDigitalRelease } from '@/utils/movieReleaseDates';
 import { handleCastMovieOffcloud } from '@/utils/offcloudCastApiClient';
 import { handleCastMoviePremiumize } from '@/utils/premiumizeCastApiClient';
@@ -55,6 +46,7 @@ import { quickSearch } from '@/utils/quickSearch';
 import { foundTorrentsMessage, isRdBlockedFilename } from '@/utils/rdFilenameFilter';
 import { isAvailable, sortByBiggest } from '@/utils/results';
 import { opensOnUsenet, usenetRouteFor } from '@/utils/resultsTab';
+import { cachedResultsMessage, checkSearchBatch } from '@/utils/searchAvailability';
 import { searchStateFromStatusHeader } from '@/utils/searchNotice';
 import { showInfoForSearchResult } from '@/utils/searchResultInfo';
 import {
@@ -192,19 +184,7 @@ const MovieSearch: FunctionComponent = () => {
 	const [currentPage, setCurrentPage] = useState(0);
 	const [hasMoreResults, setHasMoreResults] = useState(true);
 	const [sourceStates, setSourceStates] = useState<SearchSourceStates>({});
-	const [searchCompleteInfo, setSearchCompleteInfo] = useState<{
-		finalResults: number;
-		totalAvailableCount: number;
-		rdAvailableCount?: number;
-		adAvailableCount?: number;
-		tbAvailableCount?: number;
-		pmAvailableCount?: number;
-		ocAvailableCount?: number;
-		dlAvailableCount?: number;
-		allSourcesCompleted: boolean;
-		pendingAvailabilityChecks: number;
-		isAvailabilityOnly?: boolean;
-	} | null>(null);
+	const [searchCompleted, setSearchCompleted] = useState(false);
 
 	// Auth keys
 	const [rdKey] = useRealDebridAccessToken();
@@ -265,9 +245,6 @@ const MovieSearch: FunctionComponent = () => {
 		},
 		[rdKey, imdbid]
 	);
-
-	// Library sync status - used to prevent auto-availability check while library is still loading
-	const { isFetching: isLibrarySyncing } = useLibraryCache();
 
 	const [shouldDownloadMagnets] = useState(
 		() =>
@@ -501,16 +478,9 @@ const MovieSearch: FunctionComponent = () => {
 
 		let completedSources = 0;
 		let totalSources = 1 + enabledSources.length; // DMM + external addons
-		let rdAvailableCount = 0;
-		let adAvailableCount = 0;
-		let tbAvailableCount = 0;
-		let pmAvailableCount = 0;
-		let ocAvailableCount = 0;
-		let dlAvailableCount = 0;
 		let pendingAvailabilityChecks = 0;
 		let allSourcesCompleted = false;
-		let finalResultCount = 0;
-		let latestResultCount = 0;
+
 		let toastShown = false;
 
 		// Helper to check if everything is done and show toast only once
@@ -520,29 +490,8 @@ const MovieSearch: FunctionComponent = () => {
 
 			toastShown = true;
 			setSearchResults((prev) => sortByBiggest([...prev]));
-			setSearchCompleteInfo({
-				finalResults: finalResultCount,
-				totalAvailableCount:
-					rdAvailableCount +
-					adAvailableCount +
-					tbAvailableCount +
-					pmAvailableCount +
-					ocAvailableCount +
-					dlAvailableCount,
-				rdAvailableCount,
-				adAvailableCount,
-				tbAvailableCount,
-				pmAvailableCount,
-				ocAvailableCount,
-				dlAvailableCount,
-				allSourcesCompleted: true,
-				pendingAvailabilityChecks: 0,
-			});
+			setSearchCompleted(true);
 		};
-
-		// Availability answers land for up to ~30 s; re-sorting on each one made
-		// rows jump back and forth (#370), so they only mark rows until the end
-		const keepOrder = (results: SearchResult[]) => results;
 
 		const titleStartsWithYear = /^\d{4}\b/.test(movieInfo.title);
 
@@ -553,7 +502,7 @@ const MovieSearch: FunctionComponent = () => {
 			completedSources++;
 			if (completedSources < totalSources) return;
 			allSourcesCompleted = true;
-			finalResultCount = latestResultCount;
+
 			// keep the "processing" notice if the API returned one
 			setSearchState((prev) => (prev === 'processing' ? prev : 'loaded'));
 			checkAndShowFinalToast();
@@ -579,7 +528,6 @@ const MovieSearch: FunctionComponent = () => {
 					);
 
 					if (newUniqueResults.length === 0) {
-						latestResultCount = prevResults.length;
 						return prevResults;
 					}
 
@@ -599,7 +547,7 @@ const MovieSearch: FunctionComponent = () => {
 						.map((r) => r.hash);
 
 					addedCount = newUniqueResults.length;
-					latestResultCount = sorted.length;
+
 					return sorted;
 				});
 			});
@@ -610,104 +558,18 @@ const MovieSearch: FunctionComponent = () => {
 
 			// Fire availability checks outside the state updater
 			if (hashesToCheck.length > 0) {
-				if (rdKey) {
-					pendingAvailabilityChecks++;
-					generateTokenAndHash().then(async ([tokenWithTimestamp, tokenHash]) => {
-						const count = await checkDatabaseAvailabilityRd(
-							tokenWithTimestamp,
-							tokenHash,
-							imdbId,
-							hashesToCheck,
-							setSearchResults,
-							keepOrder
-						);
-						rdAvailableCount += count;
-						pendingAvailabilityChecks--;
-						checkAndShowFinalToast();
-					});
-				}
-
-				if (adKey) {
-					pendingAvailabilityChecks++;
-					generateTokenAndHash().then(async ([tokenWithTimestamp, tokenHash]) => {
-						const count = await checkDatabaseAvailabilityAd(
-							tokenWithTimestamp,
-							tokenHash,
-							imdbId,
-							hashesToCheck,
-							setSearchResults,
-							keepOrder
-						);
-						adAvailableCount += count;
-						pendingAvailabilityChecks--;
-						checkAndShowFinalToast();
-					});
-				}
-
-				if (debridLinkKey) {
-					pendingAvailabilityChecks++;
-					generateTokenAndHash().then(async ([tokenWithTimestamp, tokenHash]) => {
-						const count = await checkDatabaseAvailabilityDl(
-							tokenWithTimestamp,
-							tokenHash,
-							imdbId,
-							hashesToCheck,
-							setSearchResults,
-							keepOrder
-						);
-						dlAvailableCount += count;
-						pendingAvailabilityChecks--;
-						checkAndShowFinalToast();
-					});
-				}
-
-				if (premiumizeKey) {
-					pendingAvailabilityChecks++;
-					// One request for the whole batch, and nothing is added to the
-					// account - the cheapest availability check of the four.
-					checkAvailabilityPm(
-						premiumizeKey,
-						hashesToCheck,
-						setSearchResults,
-						keepOrder
-					).then((count) => {
-						pmAvailableCount += count;
-						pendingAvailabilityChecks--;
-						checkAndShowFinalToast();
-					});
-				}
-
-				if (offcloudKey) {
-					pendingAvailabilityChecks++;
-					// One batch POST, nothing added to the account. Offcloud serves
-					// Premiumize's cache, so this and the check above almost always
-					// agree - they stay two requests because the keys, the accounts
-					// and the outages are separate.
-					checkAvailabilityOc(
-						offcloudKey,
-						hashesToCheck,
-						setSearchResults,
-						keepOrder
-					).then((count) => {
-						ocAvailableCount += count;
-						pendingAvailabilityChecks--;
-						checkAndShowFinalToast();
-					});
-				}
-
-				if (torboxKey) {
-					pendingAvailabilityChecks++;
-					checkDatabaseAvailabilityTb(
-						torboxKey,
-						hashesToCheck,
-						setSearchResults,
-						keepOrder
-					).then((count) => {
-						tbAvailableCount += count;
-						pendingAvailabilityChecks--;
-						checkAndShowFinalToast();
-					});
-				}
+				pendingAvailabilityChecks++;
+				checkSearchBatch(imdbId, hashesToCheck, setSearchResults, {
+					rdKey,
+					adKey,
+					torboxKey,
+					premiumizeKey,
+					offcloudKey,
+					debridLinkKey,
+				}).then(() => {
+					pendingAvailabilityChecks--;
+					checkAndShowFinalToast();
+				});
 
 				// Suppress the redundant "TB → RD" button on rows already transferred
 				// to RD by any user (content lives in RD under a rewritten hash).
@@ -876,73 +738,32 @@ const MovieSearch: FunctionComponent = () => {
 
 	// Handle toast notifications when search completes
 	useEffect(() => {
-		if (!searchCompleteInfo) return;
-
-		const {
-			finalResults,
-			totalAvailableCount,
-			rdAvailableCount,
-			adAvailableCount,
-			tbAvailableCount,
-			pmAvailableCount,
-			ocAvailableCount,
-			dlAvailableCount,
-			allSourcesCompleted,
-			pendingAvailabilityChecks,
-			isAvailabilityOnly,
-		} = searchCompleteInfo;
-
-		// Show search results toast (only if this is not an availability-only update)
-		if (!isAvailabilityOnly) {
-			const hidden = searchResults.filter((r) => !shownBySettings(r)).length;
-			if (hidden || showSearchCounts())
-				toast(foundTorrentsMessage(finalResults, hidden), searchToastOptions);
+		if (!searchCompleted) return;
+		const hidden = searchResults.filter((r) => !shownBySettings(r)).length;
+		if (hidden || showSearchCounts())
+			toast(foundTorrentsMessage(searchResults.length, hidden), searchToastOptions);
+		if (showSearchCounts()) {
+			const message = cachedResultsMessage(searchResults, {
+				rdKey,
+				adKey,
+				torboxKey,
+				premiumizeKey,
+				offcloudKey,
+				debridLinkKey,
+			});
+			if (message) toast(message, searchToastOptions);
 		}
-
-		// Show availability toast and/or auto-trigger availability check per service
-		if (allSourcesCompleted && pendingAvailabilityChecks === 0) {
-			// Build service-specific availability message
-			const servicesWithCache = [];
-			if (rdKey && (rdAvailableCount ?? 0) > 0)
-				servicesWithCache.push(`RD: ${rdAvailableCount}`);
-			if (adKey && (adAvailableCount ?? 0) > 0)
-				servicesWithCache.push(`AD: ${adAvailableCount}`);
-			if (torboxKey && (tbAvailableCount ?? 0) > 0)
-				servicesWithCache.push(`TB: ${tbAvailableCount}`);
-			if (premiumizeKey && (pmAvailableCount ?? 0) > 0)
-				servicesWithCache.push(`PM: ${pmAvailableCount}`);
-			if (offcloudKey && (ocAvailableCount ?? 0) > 0)
-				servicesWithCache.push(`OC: ${ocAvailableCount}`);
-			if (debridLinkKey && (dlAvailableCount ?? 0) > 0)
-				servicesWithCache.push(`DL: ${dlAvailableCount}`);
-
-			// Show toast for cached torrents if any found
-			if (totalAvailableCount > 0 && showSearchCounts()) {
-				const message =
-					servicesWithCache.length > 0
-						? `${totalAvailableCount} cached (${servicesWithCache.join(', ')})`
-						: `${totalAvailableCount} cached torrents available`;
-				toast(message, searchToastOptions);
-			}
-		}
-
-		// Clear the info after handling
-		setSearchCompleteInfo(null);
+		setSearchCompleted(false);
 	}, [
-		searchCompleteInfo,
+		searchCompleted,
+		searchResults,
+		shownBySettings,
 		rdKey,
 		adKey,
 		torboxKey,
 		premiumizeKey,
 		offcloudKey,
 		debridLinkKey,
-		isAnyChecking,
-		isLibrarySyncing,
-		checkServiceAvailabilityBulk,
-		filteredResults,
-		searchResults,
-		shownBySettings,
-		imdbid,
 	]);
 
 	const handleShowInfo = (result: SearchResult) => {

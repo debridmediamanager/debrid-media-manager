@@ -1,4 +1,6 @@
+import type { SearchResult } from '@/services/mediasearch';
 /* oxlint-disable nextjs/no-img-element */
+import myLoveEunDong from '@/test/fixtures/torbox/my-love-eun-dong-checkcached.json';
 import { render, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -267,6 +269,29 @@ describe('Show page availability checks', () => {
 		vi.clearAllMocks();
 	});
 
+	it('reports the playable season after another service times out', async () => {
+		const { name, hash, size } = myLoveEunDong.torrent;
+		axiosGetMock.mockImplementation(async (url: string) =>
+			url.startsWith('/api/info/show')
+				? showInfoResponse
+				: {
+						status: 200,
+						headers: {},
+						data: { results: [{ hash, title: name, fileSize: size / 1024 / 1024 }] },
+					}
+		);
+		checkDatabaseAvailabilityAdMock.mockRejectedValueOnce(new Error('timeout'));
+		checkDatabaseAvailabilityTbMock.mockImplementationOnce(async (_key, _hashes, setRows) => {
+			setRows((rows: SearchResult[]) => rows.map((row) => ({ ...row, tbAvailable: true })));
+			return 1;
+		});
+		render(<ShowSeasonPage />);
+		await waitFor(() => expect(checkDatabaseAvailabilityTbMock).toHaveBeenCalled());
+		await waitFor(
+			() => expect(toastMock).toHaveBeenCalledWith('1 cached (TB: 1)', expect.anything()),
+			{ timeout: 1000 }
+		);
+	});
 	it('fires availability check after torrent results load', async () => {
 		axiosGetMock.mockImplementation((url: string) => {
 			if (url.startsWith('/api/info/show')) {

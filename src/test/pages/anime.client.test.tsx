@@ -83,7 +83,7 @@ vi.mock('@/components/TvSearchResults', () => ({
 vi.mock('@/hooks/auth', () => ({
 	useRealDebridAccessToken: () => ['rd-token'],
 	useAllDebridApiKey: () => null,
-	useTorBoxAccessToken: () => null,
+	useTorBoxAccessToken: vi.fn(() => null),
 	usePremiumizeCredential: () => null,
 	useOffcloudApiKey: () => null,
 	useDebridLinkCredential: () => null,
@@ -184,9 +184,15 @@ vi.mock('next/link', () => ({
 }));
 vi.mock('react-hot-toast', () => ({ __esModule: true, default: toastMock, Toaster: () => null }));
 
+import { useTorBoxAccessToken } from '@/hooks/auth';
 import AnimePage from '@/pages/anime/[anidbid]';
 import franchiseRoute from '@/pages/api/anime/franchise';
 import torrentsRoute from '@/pages/api/torrents/anime';
+import { checkCachedStatus } from '@/services/torbox';
+import tbHit from '@/test/fixtures/torbox/anime-checkcached-2026-12-13.json';
+import { checkDatabaseAvailabilityTb } from '@/utils/instantChecks';
+vi.mock('@/services/torbox', () => ({ checkCachedStatus: vi.fn() }));
+vi.mock('@/utils/debridUploader', () => ({ markTransferredHashes: vi.fn() }));
 
 /** A route's answer as axios hands it over, throwing on an error status. */
 async function callRoute(handler: any, url: string) {
@@ -226,6 +232,31 @@ describe('/anime/[anidbid]', () => {
 		});
 	});
 
+	it('reports the TorBox hit after the anime availability updates render', async () => {
+		// The actual file listing for one of the first 50 results in the Frieren corpus.
+		const actual =
+			await vi.importActual<typeof import('@/utils/instantChecks')>('@/utils/instantChecks');
+		vi.mocked(checkDatabaseAvailabilityTb).mockImplementationOnce(
+			actual.checkDatabaseAvailabilityTb
+		);
+		vi.mocked(checkCachedStatus).mockResolvedValueOnce(
+			tbHit as unknown as Awaited<ReturnType<typeof checkCachedStatus>>
+		);
+		vi.mocked(useTorBoxAccessToken).mockReturnValue('tb');
+		try {
+			await openEntry('17617');
+			await waitFor(() =>
+				expect(
+					resultsProps
+						.at(-1)
+						?.filteredResults.some((r: { tbAvailable: boolean }) => r.tbAvailable)
+				).toBe(true)
+			);
+			expect(toastMock).toHaveBeenCalledWith('1 cached (TB: 1)', expect.anything());
+		} finally {
+			vi.mocked(useTorBoxAccessToken).mockReturnValue(null);
+		}
+	});
 	it("renders Frieren with its seasons, its IMDb show page and every episode's releases", async () => {
 		await openEntry('17617');
 
