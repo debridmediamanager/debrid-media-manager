@@ -178,6 +178,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 						torboxKey={torboxKey}
 						premiumizeKey={premiumizeKey}
 						offcloudKey={offcloudKey}
+						debridLinkKey={debridLinkKey}
 						countFor={countFor}
 					/>
 				</div>

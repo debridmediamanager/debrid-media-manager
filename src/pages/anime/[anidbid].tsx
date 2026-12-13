@@ -32,7 +32,7 @@ import { markTransferredHashes } from '@/utils/debridUploader';
 import { getColorScale, getQueryForEpisodeCount } from '@/utils/episodeUtils';
 import { quickSearch } from '@/utils/quickSearch';
 import { foundTorrentsMessage, isRdBlockedFilename } from '@/utils/rdFilenameFilter';
-import { sortByMedian } from '@/utils/results';
+import { isAvailable, sortByMedian } from '@/utils/results';
 import { cachedResultsMessage, checkSearchBatch } from '@/utils/searchAvailability';
 import { showInfoForSearchResult } from '@/utils/searchResultInfo';
 import {
@@ -86,8 +86,7 @@ const PAGE_SIZE = 50;
 
 const torrentDB = new UserTorrentDB();
 
-const unavailable = (r: SearchResult) =>
-	!r.rdAvailable && !r.adAvailable && !r.tbAvailable && !r.pmAvailable && !r.ocAvailable;
+const unavailable = (r: SearchResult) => !isAvailable(r);
 
 /**
  * An AniDB entry's page: the anime equivalent of `/show/[imdbid]/[seasonNum]`.

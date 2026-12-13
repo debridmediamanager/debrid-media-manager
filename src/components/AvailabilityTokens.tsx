@@ -9,6 +9,7 @@ interface AvailabilityTokensProps {
 	torboxKey?: string | null;
 	premiumizeKey?: string | null;
 	offcloudKey?: string | null;
+	debridLinkKey?: string | null;
 	// How many results a query would show; each button shows the count it filters to
 	countFor?: (query: string) => number;
 }
@@ -39,6 +40,10 @@ const SERVICE_STYLES = {
 		active: 'border-[#f97316] bg-[#f97316] text-black',
 		idle: 'border-[#f97316] bg-[#f97316]/10 text-[#f97316] hover:bg-[#f97316]/25',
 	},
+	dl: {
+		active: 'border-cyan-400 bg-cyan-400 text-black',
+		idle: 'border-cyan-400 bg-cyan-400/10 text-cyan-200 hover:bg-cyan-400/25',
+	},
 	// "any" is not a service, so it stays neutral rather than borrowing a colour
 	any: {
 		active: 'border-gray-300 bg-gray-200 text-black',
@@ -54,6 +59,7 @@ const AvailabilityTokens: FC<AvailabilityTokensProps> = ({
 	torboxKey,
 	premiumizeKey,
 	offcloudKey,
+	debridLinkKey,
 	countFor,
 }) => {
 	// Availability is only ever checked for services the user has a key for, so a
@@ -93,6 +99,13 @@ const AvailabilityTokens: FC<AvailabilityTokensProps> = ({
 			title: 'Show only results cached in Offcloud',
 			style: SERVICE_STYLES.oc,
 			key: offcloudKey,
+		},
+		{
+			token: 'is:dl',
+			label: 'DL',
+			title: 'Show only results cached in Debrid-Link',
+			style: SERVICE_STYLES.dl,
+			key: debridLinkKey,
 		},
 	].filter((service) => !!service.key);
 

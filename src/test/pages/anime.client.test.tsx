@@ -86,7 +86,7 @@ vi.mock('@/hooks/auth', () => ({
 	useTorBoxAccessToken: vi.fn(() => null),
 	usePremiumizeCredential: () => null,
 	useOffcloudApiKey: () => null,
-	useDebridLinkCredential: () => null,
+	useDebridLinkCredential: vi.fn(() => null),
 	usePutioAccessToken: () => null,
 }));
 vi.mock('@/hooks/useAvailabilityCheck', () => ({
@@ -184,7 +184,7 @@ vi.mock('next/link', () => ({
 }));
 vi.mock('react-hot-toast', () => ({ __esModule: true, default: toastMock, Toaster: () => null }));
 
-import { useTorBoxAccessToken } from '@/hooks/auth';
+import { useDebridLinkCredential, useTorBoxAccessToken } from '@/hooks/auth';
 import AnimePage from '@/pages/anime/[anidbid]';
 import franchiseRoute from '@/pages/api/anime/franchise';
 import torrentsRoute from '@/pages/api/torrents/anime';
@@ -232,6 +232,29 @@ describe('/anime/[anidbid]', () => {
 		});
 	});
 
+	it('includes a DL-only result in the anime cached counter', async () => {
+		const { checkDatabaseAvailabilityDl } = await import('@/utils/instantChecks');
+		vi.mocked(checkDatabaseAvailabilityDl).mockImplementationOnce(
+			async (_k, _s, _id, hashes, setRows) => {
+				expect(hashes.length).toBeGreaterThan(0);
+				setRows((rows) => rows.map((r, i) => (i === 0 ? { ...r, dlAvailable: true } : r)));
+				return 1;
+			}
+		);
+		vi.mocked(useDebridLinkCredential).mockReturnValue('dl');
+		try {
+			await openEntry('17617');
+			await waitFor(() =>
+				expect(toastMock).toHaveBeenCalledWith('1 cached (DL: 1)', expect.anything())
+			);
+			const rows = resultsProps.at(-1)?.filteredResults;
+			expect(rows.filter((r: any) => r.dlAvailable)).toHaveLength(1);
+			const counter = screen.getByTitle('Cached / matching results').textContent;
+			expect(counter).toBe('1/' + rows.length);
+		} finally {
+			vi.mocked(useDebridLinkCredential).mockReturnValue(null);
+		}
+	});
 	it('reports the TorBox hit after the anime availability updates render', async () => {
 		// The actual file listing for one of the first 50 results in the Frieren corpus.
 		const actual =
