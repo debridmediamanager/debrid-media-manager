@@ -38,6 +38,12 @@ export function AnimeHome() {
 			<Toaster position={toasterPosition()} />
 			<div className="mb-2 flex items-center justify-between">
 				<h1 className="text-xl font-bold">Anime</h1>
+				<Link
+					href="/"
+					className="rounded bg-cyan-800 px-2 py-1 text-sm text-white hover:bg-cyan-700"
+				>
+					Go Home
+				</Link>
 			</div>
 			<form onSubmit={search} className="mb-3 flex gap-2">
 				<input

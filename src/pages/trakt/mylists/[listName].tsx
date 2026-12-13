@@ -81,6 +81,12 @@ function TraktMyLists() {
 				</h1>
 				<div className="flex shrink-0 items-center gap-2">
 					{data?.url && <FollowListButton url={data.url} />}
+					<Link
+						href="/"
+						className="shrink-0 rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-1 text-sm whitespace-nowrap text-cyan-100 transition-colors hover:bg-cyan-800/50"
+					>
+						Go Home
+					</Link>
 				</div>
 			</div>
 

@@ -95,6 +95,18 @@ describe('HashlistsPage', () => {
 		expect(buttons.length).toBe(3);
 	});
 
+	it('should render home link', async () => {
+		fetchSpy.mockReturnValue(new Promise(() => {}));
+
+		const HashlistsPage = (await import('@/pages/hashlists')).default;
+		render(<HashlistsPage />);
+
+		const homeLinks = screen
+			.getAllByRole('link')
+			.filter((el) => el.getAttribute('href') === '/');
+		expect(homeLinks.length).toBeGreaterThan(0);
+	});
+
 	// GitHub's contents API answers with the first 1,000 entries and no more: on
 	// 2026-11-14 it stopped at 0f6a0203-….html while the repo held 15,274 lists,
 	// so Random and Next never left that first 1,000.

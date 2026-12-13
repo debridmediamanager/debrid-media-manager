@@ -78,6 +78,7 @@ describe('MediaHeader', () => {
 		render(<MediaHeader {...props} />);
 
 		expect(screen.getByRole('heading', { name: 'Inception (2010)' })).toBeInTheDocument();
+		expect(screen.getByRole('link', { name: /Go Home/i })).toHaveAttribute('href', '/');
 		const posterImage = screen.getByRole('img', { name: /Movie poster/i });
 		expect(posterImage).toHaveAttribute('src', props.poster);
 		expect(posterImage).toHaveClass('object-cover');

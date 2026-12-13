@@ -30,6 +30,12 @@ function RecentlyUpdated() {
 			<Toaster position={toasterPosition()} />
 			<div className="mb-2 flex items-center justify-between">
 				<h1 className="text-xl font-bold">Recently Updated</h1>
+				<Link
+					href="/"
+					className="rounded bg-cyan-800 px-2 py-1 text-sm text-white hover:bg-cyan-700"
+				>
+					Go Home
+				</Link>
 			</div>
 			{loading && searchResults.length === 0 && (
 				<div className="mt-4 flex items-center justify-center">

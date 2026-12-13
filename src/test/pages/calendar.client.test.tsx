@@ -133,6 +133,7 @@ describe('CalendarPage', () => {
 
 		expect(screen.getByText('Episode Calendar')).toBeInTheDocument();
 		expect(screen.getByText('Jump to Today')).toBeInTheDocument();
+		expect(screen.getByText('Go Home')).toBeInTheDocument();
 	});
 
 	it('should render search input', async () => {
@@ -173,6 +174,16 @@ describe('CalendarPage', () => {
 
 		const emptyMessage = await screen.findByText('No episodes scheduled in this window.');
 		expect(emptyMessage).toBeInTheDocument();
+	});
+
+	it('should have Go Home link pointing to root', async () => {
+		fetchSpy.mockReturnValue(new Promise(() => {}));
+
+		const CalendarPage = (await import('@/pages/calendar')).default;
+		render(<CalendarPage />);
+
+		const homeLink = screen.getByText('Go Home');
+		expect(homeLink).toHaveAttribute('href', '/');
 	});
 
 	it('should render mobile Today button', async () => {
@@ -273,7 +284,7 @@ describe('CalendarPage west of UTC', () => {
 		render(<CalendarPage />);
 
 		await screen.findAllByText('Afternoon');
-		await waitFor(() => expect(Element.prototype.scrollTo).toHaveBeenCalledTimes(1));
+		expect(Element.prototype.scrollTo).toHaveBeenCalledTimes(1);
 	});
 });
 

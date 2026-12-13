@@ -97,8 +97,9 @@ import {
 } from '@/utils/torrentInfo';
 import { withAuth } from '@/utils/withAuth';
 import { saveAs } from 'file-saver';
-import { BookOpen } from 'lucide-react';
+import { BookOpen, Home } from 'lucide-react';
 import Head from 'next/head';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast, Toaster } from 'react-hot-toast';
@@ -1807,6 +1808,14 @@ function TorrentsPage() {
 								</button>
 							</div>
 						</div>
+						<Link
+							href="/"
+							className="rounded border-2 border-cyan-500 bg-cyan-900/30 p-1 text-cyan-100 transition-colors hover:bg-cyan-800/50"
+							title="Go Home"
+							aria-label="Go Home"
+						>
+							<Home className="h-4 w-4" />
+						</Link>
 					</div>
 					{cacheError && (
 						<div className="mb-2 flex items-center gap-2 rounded border border-red-500/50 bg-red-900/20 px-3 py-1.5 text-xs text-red-300">

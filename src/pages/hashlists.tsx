@@ -1,6 +1,7 @@
 import { hashlistFileUrl } from '@/utils/hashlistSource';
-import { ChevronLeft, ChevronRight, Shuffle } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Home, Shuffle } from 'lucide-react';
 import Head from 'next/head';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -105,6 +106,14 @@ export default function HashlistsPage() {
 				<h1 className="text-xl font-bold text-white">Hash Lists Browser</h1>
 
 				<div className="flex items-center gap-2">
+					<Link
+						href="/"
+						className="rounded border-2 border-cyan-500 bg-cyan-900/30 p-2 text-cyan-100 transition-colors hover:bg-cyan-800/50"
+						title="Go Home"
+						aria-label="Go Home"
+					>
+						<Home className="h-4 w-4" />
+					</Link>
 					<button
 						onClick={handlePrevious}
 						disabled={currentIndex <= 0 || loading || loadingHash}

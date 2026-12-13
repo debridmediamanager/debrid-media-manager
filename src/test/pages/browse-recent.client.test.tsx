@@ -57,6 +57,7 @@ describe('RecentlyUpdated page', () => {
 
 		await waitFor(() => expect(screen.getByTestId('poster')).toBeInTheDocument());
 		expect(fetchMock).toHaveBeenCalledWith('/api/browse/recent');
+		expect(screen.getByRole('link', { name: /Go Home/i })).toHaveAttribute('href', '/');
 	});
 
 	it('uses the external search hostname when configured', async () => {

@@ -28,6 +28,7 @@ import {
 	ChevronLeft,
 	ChevronRight,
 	ChevronsLeft,
+	Home,
 	Loader2,
 	RefreshCw,
 	RotateCcw,
@@ -406,6 +407,14 @@ export default function TransfersPage() {
 								className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`}
 							/>
 						</button>
+						<Link
+							href="/"
+							className="haptic-sm rounded border-2 border-cyan-500 bg-cyan-900/30 p-2 text-cyan-100 transition-colors hover:bg-cyan-800/50"
+							title="Go Home"
+							aria-label="Go Home"
+						>
+							<Home className="h-4 w-4" />
+						</Link>
 					</div>
 				</div>
 
