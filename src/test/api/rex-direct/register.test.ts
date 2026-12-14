@@ -52,6 +52,10 @@ beforeEach(() => {
 	vi.stubEnv('REXDIRECT_CF_ZONE', 'zone1');
 	vi.stubEnv('REXDIRECT_BASE', 'rex-direct.debridmediamanager.com');
 	vi.mocked(plexServerOwner).mockResolvedValue({ accountId: '316687974' });
+	// Optional so these tests also run, and fail for their own reasons, against a
+	// handler from before the owner check.
+	db.rexDirectOwner?.mockResolvedValue(null);
+	db.rexDirectRenameForNewOwner?.mockResolvedValue(undefined);
 	db.rexDirectExists.mockResolvedValue(true);
 	db.rexDirectCountByPlexAccount.mockResolvedValue(1);
 	db.rexDirectGetOrAssignHash.mockResolvedValue({ hash: 'h1', created: false });
@@ -232,6 +236,75 @@ describe('rex-direct register, retired sponsor-key path', () => {
 		expect(db.rexDirectGetOrAssignHash).toHaveBeenCalledWith(MACHINE, {
 			plexAccountId: '316687974',
 		});
+	});
+});
+
+// plex.tv says only that the calling account lists a server with this id; ids are
+// public, and whether a second account can list someone else's was never tested. On
+// 2026-12-12 a real server moved accounts: same public and LAN IP, new Plex account.
+describe('rex-direct register, a name claimed on another Plex account', () => {
+	const NAME = 'h1.rex-direct.debridmediamanager.com';
+	const held = (lastIp: string, silentFor: number) =>
+		db.rexDirectOwner?.mockResolvedValue({
+			hash: 'h0',
+			plexAccountId: '100000001',
+			lastIp,
+			updatedAt: new Date(Date.now() - silentFor),
+		});
+
+	it('refuses an account calling from elsewhere while the owner still calls', async () => {
+		held('198.51.100.20', 3600_000);
+		const res = await call({ 'x-plex-token': 'tok' }, { lanIp: '192.168.0.12' });
+		expect(res.code).toBe(409);
+		expect(Object.keys(res.body)).toEqual(['error']);
+		expect(db.rexDirectGetOrAssignHash).not.toHaveBeenCalled();
+		expect(db.rexDirectRenameForNewOwner).not.toHaveBeenCalled();
+		expect(db.rexDirectServerCert).not.toHaveBeenCalled();
+		expect(upsertRexDirectRecord).not.toHaveBeenCalled();
+		expect(removeRexDirectRecords).not.toHaveBeenCalled();
+		expect(issueRexDirectCert).not.toHaveBeenCalled();
+	});
+
+	it('lets the server move to a new account from the address its name points at, keeping the name', async () => {
+		held('203.0.113.7', 3600_000);
+		db.rexDirectServerCert.mockResolvedValue({
+			certificate: 'OWN',
+			privateKey: 'OWNKEY',
+			expiresAt: new Date(Date.now() + 80 * DAY),
+		});
+		const res = await call({ 'x-plex-token': 'tok' });
+		expect(res.code).toBe(200);
+		expect(db.rexDirectRenameForNewOwner).not.toHaveBeenCalled();
+		expect(removeRexDirectRecords).not.toHaveBeenCalled();
+		expect(db.rexDirectGetOrAssignHash).toHaveBeenCalledWith(MACHINE, {
+			plexAccountId: '316687974',
+		});
+	});
+
+	it('hands a name silent for a week to an account elsewhere only under a new hash', async () => {
+		held('198.51.100.20', 8 * DAY);
+		const res = await call({ 'x-plex-token': 'tok' });
+		expect(vi.mocked(removeRexDirectRecords).mock.calls).toEqual([
+			['h0.rex-direct.debridmediamanager.com', 'A'],
+			['lan.h0.rex-direct.debridmediamanager.com', 'A'],
+			['h0.rex-direct.debridmediamanager.com', 'AAAA'],
+		]);
+		expect(db.rexDirectRenameForNewOwner).toHaveBeenCalledWith(MACHINE, 'h0');
+		expect(res.code).toBe(202);
+		expect(res.body.hostname).toBe(NAME);
+		expect(res.body).not.toHaveProperty('privateKey');
+	});
+
+	it('does not stand in the way of the account that holds the name', async () => {
+		db.rexDirectOwner?.mockResolvedValue({
+			hash: 'h1',
+			plexAccountId: '316687974',
+			lastIp: '198.51.100.20',
+			updatedAt: new Date(),
+		});
+		const res = await call({ 'x-plex-token': 'tok' });
+		expect(res.code).toBe(202);
+		expect(db.rexDirectRenameForNewOwner).not.toHaveBeenCalled();
 	});
 });
 

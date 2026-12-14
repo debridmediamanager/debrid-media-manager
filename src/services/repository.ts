@@ -1896,6 +1896,14 @@ export class Repository {
 		return this.rexDirectService.getOrAssignHash(machineIdentifier, owner);
 	}
 
+	public rexDirectOwner(machineIdentifier: string) {
+		return this.rexDirectService.owner(machineIdentifier);
+	}
+
+	public rexDirectRenameForNewOwner(machineIdentifier: string, oldHash: string) {
+		return this.rexDirectService.renameForNewOwner(machineIdentifier, oldHash);
+	}
+
 	public rexDirectExists(machineIdentifier: string) {
 		return this.rexDirectService.exists(machineIdentifier);
 	}

@@ -70,6 +70,40 @@ export class RexDirectService extends DatabaseClient {
 		throw new Error('rex-direct: could not assign a unique hash');
 	}
 
+	/** Who holds a machine's name, where it points and when its server last called. */
+	public async owner(machineIdentifier: string): Promise<{
+		hash: string;
+		plexAccountId: string | null;
+		lastIp: string | null;
+		updatedAt: Date;
+	} | null> {
+		return this.prisma.rexDirectName.findUnique({
+			where: { machineIdentifier },
+			select: { hash: true, plexAccountId: true, lastIp: true, updatedAt: true },
+		});
+	}
+
+	/**
+	 * Give a machine taken over by another Plex account from elsewhere a new hash, and
+	 * drop everything the old name had: its IPs and its certificate and key. Only from
+	 * `oldHash`, so two takeovers at once rename it once. `getOrAssignHash` then records
+	 * the new account.
+	 */
+	public async renameForNewOwner(machineIdentifier: string, oldHash: string): Promise<void> {
+		await this.prisma.rexDirectName.updateMany({
+			where: { machineIdentifier, hash: oldHash },
+			data: {
+				hash: randomBytes(16).toString('hex'),
+				lastIp: null,
+				lastLanIp: null,
+				certificate: null,
+				privateKey: null,
+				certExpiresAt: null,
+				issuingSince: null,
+			},
+		});
+	}
+
 	/** The IP the A record was last set to, so an unchanged heartbeat skips the DNS write. */
 	public async lastIp(machineIdentifier: string): Promise<string | null> {
 		const row = await this.prisma.rexDirectName.findUnique({

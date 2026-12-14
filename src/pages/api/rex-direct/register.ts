@@ -51,6 +51,8 @@ import { NextApiRequest, NextApiResponse } from 'next';
 const MAX_NAMES_PER_ACCOUNT = 10;
 const RENEW_BEFORE_MS = 30 * 24 * 3600_000;
 const RETRY_AFTER_S = 60;
+/** How long a name's Plex account must have been silent before another account elsewhere may take it. */
+export const OWNER_SILENT_MS = 7 * 24 * 3600_000;
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 	if (req.method !== 'POST') {
@@ -86,6 +88,32 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	const ip = getClientIpFromRequest(req);
 	if (!/^[0-9.]{7,15}$/.test(ip) && !ip.includes(':')) {
 		return res.status(400).json({ error: 'Could not determine a source IP' });
+	}
+
+	// plex.tv vouches only that this account lists a server with this id, and ids are
+	// public (`/identity`, GDM); whether a second account can list someone else's was
+	// never tested, because faking server identities once had plex.tv reset a whole
+	// account. So a name stays with its Plex account unless the server moved there
+	// itself: a call from the address the name points at (as on 2026-12-12, when a
+	// server was re-claimed on a new account from the same home IP), or after a week in
+	// which the old account never called. A takeover from elsewhere gets a new hash and
+	// no certificate, so it never learns the old name or receives its key.
+	const current = await db.rexDirectOwner(machineIdentifier);
+	if (current?.plexAccountId && current.plexAccountId !== plexAccountId) {
+		const sameAddress = current.lastIp === ip;
+		const silent = current.updatedAt.getTime() < Date.now() - OWNER_SILENT_MS;
+		if (!sameAddress && !silent) {
+			return res
+				.status(409)
+				.json({ error: "This server's rex-direct name belongs to another Plex account" });
+		}
+		if (!sameAddress) {
+			const oldHostname = rexDirectHostname(current.hash);
+			await removeRexDirectRecords(oldHostname, 'A');
+			await removeRexDirectRecords(rexDirectLanHostname(current.hash), 'A');
+			await removeRexDirectRecords(oldHostname, 'AAAA');
+			await db.rexDirectRenameForNewOwner(machineIdentifier, current.hash);
+		}
 	}
 
 	// A free Plex account can claim any number of servers, so cap the names one

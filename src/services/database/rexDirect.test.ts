@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { RexDirectService } from './rexDirect';
 
 const prismaMock = vi.hoisted(() => ({
-	rexDirectName: { findMany: vi.fn(), update: vi.fn() },
+	rexDirectName: { findMany: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
 }));
 
 vi.mock('./client', () => ({
@@ -40,6 +40,21 @@ describe('RexDirectService sweep queries', () => {
 		expect(prismaMock.rexDirectName.update).toHaveBeenCalledWith({
 			where: { machineIdentifier: 'a'.repeat(40) },
 			data: { lastIp: null, lastLanIp: null, updatedAt: lastSeen },
+		});
+	});
+
+	it('renames a taken-over machine only from its old hash, dropping the old IPs, certificate and key', async () => {
+		await service.renameForNewOwner('a'.repeat(40), 'h0');
+		const { where, data } = (prismaMock.rexDirectName.updateMany as Mock).mock.calls[0][0];
+		expect(where).toEqual({ machineIdentifier: 'a'.repeat(40), hash: 'h0' });
+		expect(data.hash).toMatch(/^[0-9a-f]{32}$/);
+		expect(data).toMatchObject({
+			lastIp: null,
+			lastLanIp: null,
+			certificate: null,
+			privateKey: null,
+			certExpiresAt: null,
+			issuingSince: null,
 		});
 	});
 });
