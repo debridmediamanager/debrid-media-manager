@@ -124,8 +124,23 @@ const MOVIE_YEAR_SLACK = 3;
 // confident as the film 2016: the service reads a yearless name's range as its title.
 const YEAR_RANGE = /\b((?:19|20)\d{2})\s*-\s*((?:19|20)\d{2})\b/;
 
+// `Сталеві Акули / Steel Sharks (1997) WEB-DL 1080p Ukr/Eng` (Mazepa, 2026-12-14): the service
+// reads a name with a slash as a path and titles it by the last segment, here the language list's
+// `Eng`. DMM then took E.N.G. (1989) as the twin of Eng for 11 of 19 such names. A real title that
+// is a language code (the film Eng, 2017) comes with its year and is not after a slash.
+const LANGUAGE_TAG =
+	/^(?:eng|rus|ukr|ita|esp|spa|fre|fra|ger|deu|jpn|jap|kor|chi|chs|cht|hin|tam|tel|mal|kan|pol|por|tur|ara|heb|hun|cze|ces|dut|nld|swe|nor|dan|fin|gre|tha|vie|ind)$/i;
+
+/** The answer's title is a language tag the name lists after a slash, read as a path. */
+function languageTagAsTitle(filename: string, answer: IdentifierResult): boolean {
+	const title = answer.parsedTitle?.trim() ?? '';
+	if (answer.parsedYear || !LANGUAGE_TAG.test(title)) return false;
+	return new RegExp(`/\\s*${title}\\b`, 'i').test(filename);
+}
+
 /** Whether no answer for this name should be shown, however sure the service is. */
 export function refused(filename: string, answer: IdentifierResult): boolean {
+	if (languageTagAsTitle(filename, answer)) return true;
 	if (answer.kind === 'tv') return false;
 	const year = answer.parsedYear;
 	const top = answer.matches[0];

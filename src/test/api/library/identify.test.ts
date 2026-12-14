@@ -3,6 +3,7 @@ import { identifyFilenames, type IdentifierResult } from '@/services/contentIden
 import { cachedSources } from '@/services/placement';
 import { repository } from '@/services/repository';
 import dateRange from '@/test/fixtures/contentIdentifier/date-range-2026-11-05.json';
+import languageTag from '@/test/fixtures/contentIdentifier/language-tag-2026-12-14.json';
 import guards from '@/test/fixtures/contentIdentifier/library-guards-2026-10-12.json';
 import sameTitle from '@/test/fixtures/contentIdentifier/same-title-2026-10-18.json';
 import onePiece from '@/test/fixtures/contentIdentifier/same-title-one-piece-2026-10-18.json';
@@ -505,6 +506,25 @@ describe('/api/library/identify', () => {
 				confident: true,
 			}),
 		]);
+	});
+
+	// Mazepa topic titles, 2026-12-14: the service read `... Ukr/Eng` as a path ending in `Eng`,
+	// and knownTwin took E.N.G. (1989), the one of E.N.G. and Eng that TMDB knows, for every one
+	it('does not take a language list read as a path for the title', async () => {
+		mockIdentify.mockResolvedValue(
+			languageTag.items.map((i) => i.answer as unknown as IdentifierResult)
+		);
+		const finds = languageTag.find as Record<string, unknown>;
+		mockFind.mockImplementation(async (imdbId) => finds[imdbId] ?? null);
+		const res = await call({ items: languageTag.items.map((i) => ({ filename: i.filename })) });
+
+		const { results } = vi.mocked(res.json).mock.calls[0][0];
+		expect(results.slice(0, 11)).toEqual(Array(11).fill(null));
+		expect(results.some((r: { imdbId?: string } | null) => r?.imdbId === 'tt0098784')).toBe(false);
+		// the controls: the language tag alone, a Cyrillic name, a tag before the title, the film Eng
+		expect(results[11]).toMatchObject({ imdbId: 'tt0117738', kind: 'movie' });
+		expect(results[12]).toMatchObject({ imdbId: 'tt31510819', kind: 'tv', seasons: [2] });
+		expect(results[13]).toMatchObject({ imdbId: 'tt31289994', kind: 'tv' });
 	});
 
 	// zurg-usenet on fun, 2026-10-18: TMDB has both the 1999 anime and the 2023 live action,

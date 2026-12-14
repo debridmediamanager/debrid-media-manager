@@ -1,0 +1,656 @@
+{
+	"_comment": "content-identifier's answers on dmm-01, 2026-12-14 (POST /identify/batch, kind auto). The first 11 are Mazepa topic titles ('Ukr/Eng' language list): the service read the title as 'Eng' and DMM's knownTwin promoted E.N.G. (tt0098784) to confident. The last four are controls. `find` is TMDB's /find for the two leading matches (E.N.G. tt0098784, Eng tt6235026), same day: only E.N.G. is on TMDB, so knownTwin took it.",
+	"items": [
+		{
+			"filename": "Алі Джи: Хто я? / Ali G: Who Iz I? (2026) WEB-DL 1080p Ukr/Eng",
+			"answer": {
+				"confident": false,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0098784",
+						"score": -0.8551,
+						"title": "E.N.G.",
+						"year": 1989
+					},
+					{
+						"imdbId": "tt6235026",
+						"score": -1.3227,
+						"title": "Eng",
+						"year": 2016
+					},
+					{
+						"imdbId": "tt0112064",
+						"score": -2.3481,
+						"title": "The Mask",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt27031470",
+						"score": -3.0275,
+						"title": "Deceitful Love",
+						"year": 2024
+					},
+					{
+						"imdbId": "tt9131136",
+						"score": -3.1022,
+						"title": "Cheat",
+						"year": 2019
+					}
+				],
+				"parsedTitle": "Eng",
+				"parsedYear": null,
+				"probability": 0.0631
+			}
+		},
+		{
+			"filename": "Вінтер / Winter (Сезон 1) (2026) WEB-DL 1080p Ukr/Eng",
+			"answer": {
+				"confident": false,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0098784",
+						"score": -0.8551,
+						"title": "E.N.G.",
+						"year": 1989
+					},
+					{
+						"imdbId": "tt6235026",
+						"score": -1.3227,
+						"title": "Eng",
+						"year": 2016
+					},
+					{
+						"imdbId": "tt0112064",
+						"score": -2.3481,
+						"title": "The Mask",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt27031470",
+						"score": -3.0275,
+						"title": "Deceitful Love",
+						"year": 2024
+					},
+					{
+						"imdbId": "tt9131136",
+						"score": -3.1022,
+						"title": "Cheat",
+						"year": 2019
+					}
+				],
+				"parsedTitle": "Eng",
+				"parsedYear": null,
+				"probability": 0.2299
+			}
+		},
+		{
+			"filename": "Зільс-Марія / Clouds of Sils Maria (2014) BDRip 1080p H.265 Ukr/Eng",
+			"answer": {
+				"confident": false,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0098784",
+						"score": -0.8551,
+						"title": "E.N.G.",
+						"year": 1989
+					},
+					{
+						"imdbId": "tt6235026",
+						"score": -1.3227,
+						"title": "Eng",
+						"year": 2016
+					},
+					{
+						"imdbId": "tt0112064",
+						"score": -2.3481,
+						"title": "The Mask",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt27031470",
+						"score": -3.0275,
+						"title": "Deceitful Love",
+						"year": 2024
+					},
+					{
+						"imdbId": "tt9131136",
+						"score": -3.1022,
+						"title": "Cheat",
+						"year": 2019
+					}
+				],
+				"parsedTitle": "Eng",
+				"parsedYear": null,
+				"probability": 0.0631
+			}
+		},
+		{
+			"filename": "Сталеві Акули / Steel Sharks (1997) WEB-DL 1080p Ukr/Eng",
+			"answer": {
+				"confident": false,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0098784",
+						"score": -0.8551,
+						"title": "E.N.G.",
+						"year": 1989
+					},
+					{
+						"imdbId": "tt6235026",
+						"score": -1.3227,
+						"title": "Eng",
+						"year": 2016
+					},
+					{
+						"imdbId": "tt0112064",
+						"score": -2.3481,
+						"title": "The Mask",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt27031470",
+						"score": -3.0275,
+						"title": "Deceitful Love",
+						"year": 2024
+					},
+					{
+						"imdbId": "tt9131136",
+						"score": -3.1022,
+						"title": "Cheat",
+						"year": 2019
+					}
+				],
+				"parsedTitle": "Eng",
+				"parsedYear": null,
+				"probability": 0.0631
+			}
+		},
+		{
+			"filename": "Моє життя без мене / My Life Without Me (2003) BDRemux 1080p Ukr/Eng",
+			"answer": {
+				"confident": false,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0098784",
+						"score": -0.8551,
+						"title": "E.N.G.",
+						"year": 1989
+					},
+					{
+						"imdbId": "tt6235026",
+						"score": -1.3227,
+						"title": "Eng",
+						"year": 2016
+					},
+					{
+						"imdbId": "tt0112064",
+						"score": -2.3481,
+						"title": "The Mask",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt27031470",
+						"score": -3.0275,
+						"title": "Deceitful Love",
+						"year": 2024
+					},
+					{
+						"imdbId": "tt9131136",
+						"score": -3.1022,
+						"title": "Cheat",
+						"year": 2019
+					}
+				],
+				"parsedTitle": "Eng",
+				"parsedYear": null,
+				"probability": 0.0631
+			}
+		},
+		{
+			"filename": "Кожен новий день / Every Day (2018) BDRip 1080p H.265 Ukr/Eng",
+			"answer": {
+				"confident": false,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0098784",
+						"score": -0.8551,
+						"title": "E.N.G.",
+						"year": 1989
+					},
+					{
+						"imdbId": "tt6235026",
+						"score": -1.3227,
+						"title": "Eng",
+						"year": 2016
+					},
+					{
+						"imdbId": "tt0112064",
+						"score": -2.3481,
+						"title": "The Mask",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt27031470",
+						"score": -3.0275,
+						"title": "Deceitful Love",
+						"year": 2024
+					},
+					{
+						"imdbId": "tt9131136",
+						"score": -3.1022,
+						"title": "Cheat",
+						"year": 2019
+					}
+				],
+				"parsedTitle": "Eng",
+				"parsedYear": null,
+				"probability": 0.0631
+			}
+		},
+		{
+			"filename": "Практична магія 2 / Practical Magic 2 (2026) BDRip 1080p H265 Ukr/Eng",
+			"answer": {
+				"confident": false,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0098784",
+						"score": -0.8551,
+						"title": "E.N.G.",
+						"year": 1989
+					},
+					{
+						"imdbId": "tt6235026",
+						"score": -1.3227,
+						"title": "Eng",
+						"year": 2016
+					},
+					{
+						"imdbId": "tt0112064",
+						"score": -2.3481,
+						"title": "The Mask",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt27031470",
+						"score": -3.0275,
+						"title": "Deceitful Love",
+						"year": 2024
+					},
+					{
+						"imdbId": "tt9131136",
+						"score": -3.1022,
+						"title": "Cheat",
+						"year": 2019
+					}
+				],
+				"parsedTitle": "Eng",
+				"parsedYear": null,
+				"probability": 0.0631
+			}
+		},
+		{
+			"filename": "Маестро брехні / The Wizard Of Lies (2017) BDRip 1080p H.265 2xUkr/Eng",
+			"answer": {
+				"confident": false,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0098784",
+						"score": -0.8551,
+						"title": "E.N.G.",
+						"year": 1989
+					},
+					{
+						"imdbId": "tt6235026",
+						"score": -1.3227,
+						"title": "Eng",
+						"year": 2016
+					},
+					{
+						"imdbId": "tt0112064",
+						"score": -2.3481,
+						"title": "The Mask",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt27031470",
+						"score": -3.0275,
+						"title": "Deceitful Love",
+						"year": 2024
+					},
+					{
+						"imdbId": "tt9131136",
+						"score": -3.1022,
+						"title": "Cheat",
+						"year": 2019
+					}
+				],
+				"parsedTitle": "Eng",
+				"parsedYear": null,
+				"probability": 0.0631
+			}
+		},
+		{
+			"filename": "Соціальна розплата / The Social Reckoning (2026) WEB-DL 1080p Ukr/Eng",
+			"answer": {
+				"confident": false,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0098784",
+						"score": -0.8551,
+						"title": "E.N.G.",
+						"year": 1989
+					},
+					{
+						"imdbId": "tt6235026",
+						"score": -1.3227,
+						"title": "Eng",
+						"year": 2016
+					},
+					{
+						"imdbId": "tt0112064",
+						"score": -2.3481,
+						"title": "The Mask",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt27031470",
+						"score": -3.0275,
+						"title": "Deceitful Love",
+						"year": 2024
+					},
+					{
+						"imdbId": "tt9131136",
+						"score": -3.1022,
+						"title": "Cheat",
+						"year": 2019
+					}
+				],
+				"parsedTitle": "Eng",
+				"parsedYear": null,
+				"probability": 0.0631
+			}
+		},
+		{
+			"filename": "Нові пригоди Попелюшки / Happily N'Ever After (2006) BDRip 1080p 2xUkr/Eng",
+			"answer": {
+				"confident": false,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0098784",
+						"score": -0.8551,
+						"title": "E.N.G.",
+						"year": 1989
+					},
+					{
+						"imdbId": "tt6235026",
+						"score": -1.3227,
+						"title": "Eng",
+						"year": 2016
+					},
+					{
+						"imdbId": "tt0112064",
+						"score": -2.3481,
+						"title": "The Mask",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt27031470",
+						"score": -3.0275,
+						"title": "Deceitful Love",
+						"year": 2024
+					},
+					{
+						"imdbId": "tt9131136",
+						"score": -3.1022,
+						"title": "Cheat",
+						"year": 2019
+					}
+				],
+				"parsedTitle": "Eng",
+				"parsedYear": null,
+				"probability": 0.0631
+			}
+		},
+		{
+			"filename": "Втеча з Лос-Анжелеса / Escape from L.A. (1996) BDRemux 1080p 2xUkr/Eng",
+			"answer": {
+				"confident": false,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0098784",
+						"score": -0.8551,
+						"title": "E.N.G.",
+						"year": 1989
+					},
+					{
+						"imdbId": "tt6235026",
+						"score": -1.3227,
+						"title": "Eng",
+						"year": 2016
+					},
+					{
+						"imdbId": "tt0112064",
+						"score": -2.3481,
+						"title": "The Mask",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt27031470",
+						"score": -3.0275,
+						"title": "Deceitful Love",
+						"year": 2024
+					},
+					{
+						"imdbId": "tt9131136",
+						"score": -3.1022,
+						"title": "Cheat",
+						"year": 2019
+					}
+				],
+				"parsedTitle": "Eng",
+				"parsedYear": null,
+				"probability": 0.0631
+			}
+		},
+		{
+			"filename": "Steel Sharks (1997) WEB-DL 1080p Eng",
+			"answer": {
+				"confident": true,
+				"kind": "movie",
+				"matches": [
+					{
+						"imdbId": "tt0117738",
+						"score": 4.6987,
+						"title": "Steel Sharks",
+						"year": 1997
+					},
+					{
+						"imdbId": "tt0120207",
+						"score": -0.006,
+						"title": "Steel",
+						"year": 1997
+					},
+					{
+						"imdbId": "tt0143614",
+						"score": -3.4664,
+						"title": "Marie Baie des Anges",
+						"year": 1997
+					},
+					{
+						"imdbId": "tt0119263",
+						"score": -4.429,
+						"title": "The River",
+						"year": 1997
+					},
+					{
+						"imdbId": "tt0400538",
+						"score": -4.4586,
+						"title": "The Collector",
+						"year": 2004
+					}
+				],
+				"parsedTitle": "Steel Sharks",
+				"parsedYear": 1997,
+				"probability": 0.9862
+			}
+		},
+		{
+			"filename": "Гангстерленд.2026.S02.WEB-DLRip-AVC.seleZen",
+			"answer": {
+				"confident": true,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt31510819",
+						"score": 1.8264,
+						"title": "MobLand",
+						"year": 2025
+					},
+					{
+						"imdbId": "tt5025394",
+						"score": -2.2296,
+						"title": "Gangsta.",
+						"year": 2015
+					},
+					{
+						"imdbId": "tt23056928",
+						"score": -2.5649,
+						"title": "Flus",
+						"year": 2022
+					},
+					{
+						"imdbId": "tt0164258",
+						"score": -4.4396,
+						"title": "Gangsters",
+						"year": 1976
+					},
+					{
+						"imdbId": "tt51217088",
+						"score": -6.7201,
+						"title": "Gangster",
+						"year": 2026
+					}
+				],
+				"parsedTitle": "Гангстерленд",
+				"parsedYear": 2026,
+				"probability": 0.9639
+			}
+		},
+		{
+			"filename": "Rus/Eng The.Lowdown.2025.S01.WEB-DL",
+			"answer": {
+				"confident": true,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt31289994",
+						"score": 3.2654,
+						"title": "The Lowdown",
+						"year": 2025
+					},
+					{
+						"imdbId": "tt1512807",
+						"score": -3.3848,
+						"title": "Lowdown",
+						"year": 2010
+					},
+					{
+						"imdbId": "tt1362868",
+						"score": -5.6864,
+						"title": "The Lowdown",
+						"year": 2000
+					},
+					{
+						"imdbId": "tt21798020",
+						"score": -5.9144,
+						"title": "The Lowdown",
+						"year": 2020
+					},
+					{
+						"imdbId": "tt2531394",
+						"score": -6.7789,
+						"title": "The Lowdown",
+						"year": 1988
+					}
+				],
+				"parsedTitle": "Eng The Lowdown",
+				"parsedYear": 2025,
+				"probability": 0.9825
+			}
+		},
+		{
+			"filename": "Eng (2017) 1080p WEB-DL",
+			"answer": {
+				"confident": false,
+				"kind": "movie",
+				"matches": [
+					{
+						"imdbId": "tt6953100",
+						"score": -3.4177,
+						"title": "2017",
+						"year": 2017
+					},
+					{
+						"imdbId": "tt4379536",
+						"score": -4.1542,
+						"title": "Slam",
+						"year": 2016
+					},
+					{
+						"imdbId": "tt6318728",
+						"score": -5.0298,
+						"title": "Angel",
+						"year": 2018
+					},
+					{
+						"imdbId": "tt15561204",
+						"score": -5.7371,
+						"title": "Web",
+						"year": 2023
+					},
+					{
+						"imdbId": "tt21334894",
+						"score": -6.2745,
+						"title": "2017",
+						"year": 2022
+					}
+				],
+				"parsedTitle": "Eng",
+				"parsedYear": 2017,
+				"probability": 0.1336
+			}
+		}
+	],
+	"find": {
+		"tt0098784": {
+			"movie_results": [],
+			"person_results": [],
+			"tv_results": [
+				{
+					"id": 11158,
+					"name": "E.N.G."
+				}
+			],
+			"tv_episode_results": [],
+			"tv_season_results": []
+		},
+		"tt6235026": {
+			"movie_results": [],
+			"person_results": [],
+			"tv_results": [],
+			"tv_episode_results": [],
+			"tv_season_results": []
+		}
+	}
+}
