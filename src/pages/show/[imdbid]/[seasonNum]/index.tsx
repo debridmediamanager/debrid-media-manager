@@ -359,8 +359,15 @@ const TvSearch: FunctionComponent = () => {
 
 	/** The episode chip picked, from `?episode=` so back and forward walk the chips. */
 	const episodeFilter = parseTvEpisodeFilter(router.query.episode);
-	/** The chip DMM's pages were last read for; undefined before the first read. */
-	const dmmEpisodeFilterRef = useRef<TvEpisodeFilter | null | undefined>(undefined);
+	/**
+	 * DMM's reads of this season so far, by chip and by whether the show read as
+	 * anime (the server reads names by both): the last page read and whether
+	 * there is more. A chip already read is never read again; its "Show More
+	 * Results" goes on from where it stopped.
+	 */
+	const dmmReadsRef = useRef(new Map<string, { page: number; hasMore: boolean }>());
+	const dmmReadKey = (filter: TvEpisodeFilter | null, anime: boolean) =>
+		`${anime ? 'anime:' : ''}${filter ?? 'all'}`;
 
 	/**
 	 * Usenet rows, once that section has been opened and searched. Keyed by
@@ -786,6 +793,12 @@ const TvSearch: FunctionComponent = () => {
 		setQuery(storedTorrentsFilter);
 		setCurrentPage(0);
 		setHasMoreResults(true);
+		// Now, not once the read below starts: the chip effect runs in this same
+		// commit and must not read the new season's chip a second time.
+		dmmReadsRef.current = new Map([
+			[dmmReadKey(episodeFilter, animeLinks.length > 0), { page: 0, hasMore: true }],
+		]);
+		setSearchState('loading');
 
 		const initializeData = async () => {
 			await torrentDB.initializeDB();
@@ -799,21 +812,28 @@ const TvSearch: FunctionComponent = () => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [imdbid, seasonNum, infoImdbId, storedTorrentsFilter]);
 
-	// A new episode chip reads DMM's first page for that chip into the list, so
-	// the chip shows its episode's largest releases, not the few the season's
-	// first page happened to hold. Once the running search is done, since a read
-	// resets the source states it reports.
+	// A chip not read yet reads DMM's first page for that chip into the list, so
+	// it shows its episode's largest releases, not the few the season's first
+	// page happened to hold. So does the anime lookup answering after the first
+	// read, which read fansub names as another season's. Only once the running
+	// search is done, since a read resets the source states it reports; clicks
+	// made meanwhile end in one read, for the chip picked last.
+	const readsAsAnime = animeLinks.length > 0;
 	useEffect(() => {
 		if (!imdbid || !seasonNum || usenetTab || searchState !== 'loaded') return;
-		if (dmmEpisodeFilterRef.current === undefined) return;
-		if (dmmEpisodeFilterRef.current === episodeFilter) return;
 		const parsedSeason = parseInt(seasonNum as string, 10);
 		if (isNaN(parsedSeason)) return;
+		const read = dmmReadsRef.current.get(dmmReadKey(episodeFilter, readsAsAnime));
+		if (read) {
+			setCurrentPage(read.page);
+			setHasMoreResults(read.hasMore);
+			return;
+		}
 		setCurrentPage(0);
 		setHasMoreResults(true);
 		fetchData(imdbid as string, parsedSeason, 0, { append: true });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [episodeFilter, searchState, imdbid, seasonNum, usenetTab]);
+	}, [episodeFilter, readsAsAnime, searchState, imdbid, seasonNum, usenetTab]);
 
 	// Apply season prefilter when the season loads. Keyed on show + season so it
 	// reapplies when switching to another show at the same season number.
@@ -852,7 +872,10 @@ const TvSearch: FunctionComponent = () => {
 		// DMM pages the season by this chip (seasonPaging), so its first page holds
 		// the chip's largest releases rather than the season's.
 		const dmmEpisodeFilter = episodeFilter;
-		dmmEpisodeFilterRef.current = dmmEpisodeFilter;
+		const readKey = dmmReadKey(dmmEpisodeFilter, isAnimeShow);
+		const recordRead = (hasMore: boolean) =>
+			dmmReadsRef.current.set(readKey, { page, hasMore });
+		recordRead(true);
 		// The search token is minted by the server now, so obtaining it can fail
 		// where the old client-side computation could not. This is the first await in
 		// the function and `initializeData` does not catch, so an unguarded rejection
@@ -868,6 +891,9 @@ const TvSearch: FunctionComponent = () => {
 				error instanceof Error ? error.message : 'Unknown error'
 			);
 			setErrorMessage('There was an error searching for the query. Please try again later.');
+			// A failed read counts as read: forgetting it would have the chip effect
+			// read again on every failure. Reloading the page tries again.
+			recordRead(false);
 			setSearchState('loaded');
 			setHasMoreResults(false);
 			return;
@@ -1065,12 +1091,14 @@ const TvSearch: FunctionComponent = () => {
 				// 204 carries no results, but DMM still has to count as done or the
 				// external sources never complete
 				setSearchState(searchStateFromStatusHeader(response.headers.status));
+				recordRead(false);
 				setHasMoreResults(false);
 				markSourceComplete(DMM_SOURCE);
 				return;
 			}
 
 			const dmmResults = response.data.results || [];
+			recordRead(dmmResults.length > 0);
 			setHasMoreResults(dmmResults.length > 0);
 
 			// Always process DMM results through processSourceResults for consistency
@@ -1091,6 +1119,7 @@ const TvSearch: FunctionComponent = () => {
 				'Error fetching torrents:',
 				error instanceof Error ? error.message : 'Unknown error'
 			);
+			recordRead(false);
 			if ((error as AxiosError).response?.status === 403) {
 				setErrorMessage(
 					'Please check the time in your device. If it is correct, please try again.'

@@ -404,8 +404,10 @@ describe('episode chips on /show/[imdbid]/[seasonNum]', { timeout: 30000 }, () =
 		// pages by episode (seasonPaging), and nothing else: the addons are not
 		// searched again and no title was read a second time. (The sort that
 		// follows the read counts the episodes inside packs from their file names.)
+		// One read for episode 17; going back to All and forward to 17 again
+		// read neither a second time.
 		const reads = torrentsUrls().slice(requestsBefore);
-		expect(reads.length).toBeGreaterThan(0);
+		expect(reads).toHaveLength(1);
 		expect(reads[0]).toMatch(/[?&]page=0&/);
 		expect(new URLSearchParams(reads[0].split('?')[1]).get('episode')).toBe('17');
 		expect(fetchMock.mock.calls.length).toBe(addonCallsBefore);
@@ -437,6 +439,50 @@ describe('episode chips on /show/[imdbid]/[seasonNum]', { timeout: 30000 }, () =
 		expect(shownTitles()).toContain(
 			'Friends S01-S10 COMPLETE 1080p BluRay Remux AVC AC3-WhaleHu'
 		);
+	});
+
+	it('reads a new season once when the season changes under a picked chip', async () => {
+		const id = 'tt0108778-s10';
+		routerState.query = {};
+		serve(id);
+		routerState.query = { imdbid: 'tt0108778', seasonNum: '10', episode: '18' };
+		const view = render(<ShowSeasonPage />);
+		await waitFor(() => expect(chip('18')).toHaveAttribute('aria-pressed', 'true'));
+		await waitFor(() => expect(torrentsCalls()).toBe(1));
+		const params = (url: string) => new URLSearchParams(url.split('?')[1]);
+		expect(params(torrentsUrls()[0]).get('episode')).toBe('18');
+		expect(params(torrentsUrls()[0]).get('counts')).toMatch(/(^|,)10:18(,|$)/);
+
+		navigate(view, { imdbid: 'tt0108778', seasonNum: '9' });
+		await waitFor(() => expect(torrentsCalls()).toBe(2));
+		await new Promise((resolve) => setTimeout(resolve, 300));
+		expect(torrentsCalls()).toBe(2);
+		const nine = params(torrentsUrls()[1]);
+		expect(nine.get('seasonNum')).toBe('9');
+		expect(nine.get('page')).toBe('0');
+		expect(nine.get('episode')).toBeNull();
+	});
+
+	// On the zen rig a token minted under an older secret was refused (403) on
+	// every read, and the chip effect read again after each refusal: 92
+	// requests from one open tab. A failed read is read; reloading tries again.
+	it('reads a refused season once, not again after each refusal', async () => {
+		const id = 'tt0108778-s10';
+		serve(id);
+		const served = axiosGetMock.getMockImplementation()!;
+		axiosGetMock.mockImplementation(async (url: string) => {
+			if (url.startsWith('/api/torrents/tv?')) {
+				throw Object.assign(new Error('Request failed with status code 403'), {
+					response: { status: 403 },
+				});
+			}
+			return served(url);
+		});
+		routerState.query = { imdbid: 'tt0108778', seasonNum: '10', episode: '18' };
+		render(<ShowSeasonPage />);
+		await screen.findByText(/check the time in your device/);
+		await new Promise((resolve) => setTimeout(resolve, 500));
+		expect(torrentsCalls()).toBe(1);
 	});
 
 	it('counts only the rows a Real-Debrid-only account is shown, so a chip opens what it says', async () => {
@@ -525,6 +571,13 @@ describe('episode chips on /show/[imdbid]/[seasonNum]', { timeout: 30000 }, () =
 
 		const before = summarizeTvEpisodes(deeper, read);
 		expect(chip('13')).toHaveTextContent(`13 (${before.episodes.get(13)})`);
+
+		// The server reads the names as anime too, so its pages place `- 38` here.
+		const reads = torrentsUrls().map((url) => new URLSearchParams(url.split('?')[1]));
+		expect(reads.some((q) => q.get('anime') === '1' && q.get('page') === '0')).toBe(true);
+		expect(reads.filter((q) => q.get('anime') === '1' && q.get('page') === '0')).toHaveLength(
+			1
+		);
 	});
 
 	// Usenet is its own tab: its chips count the Usenet rows alone, the chip
