@@ -120,6 +120,10 @@ export function ProviderCheck({
 	);
 }
 
+// One TorBox add button, like every other provider. A row TorBox reports
+// cached is added strictly, so a cache that has since gone is refused instead of
+// starting a download and the row turns into a plain "DL with TB". Any other row
+// is a plain add that may download, unless cache-only adds are on in Settings.
 export function TorBoxActions({
 	row,
 	now,
@@ -135,29 +139,8 @@ export function TorBoxActions({
 }) {
 	const description = useId();
 	const busy = useRef(false);
-	const [pending, setPending] = useState<'strict' | 'fetch'>();
+	const [pending, setPending] = useState(false);
 	const [stopped, setStopped] = useState<{ hash: string; at: number; miss: boolean }>();
-	const submit = async (strict: boolean) => {
-		if (busy.current || disabled) return;
-		busy.current = true;
-		setPending(strict ? 'strict' : 'fetch');
-
-		try {
-			if (strict) await add(row.hash, { onlyIfCached: true });
-			else await add(row.hash);
-		} catch (error) {
-			// The handler shows the reason. A refused strict request never becomes a regular add.
-			if (strict)
-				setStopped({
-					hash: row.hash,
-					at: Date.now(),
-					miss: error instanceof TorBoxNotCachedError,
-				});
-		} finally {
-			busy.current = false;
-			setPending(undefined);
-		}
-	};
 	const check = row.cacheChecks?.tb;
 	const refusal =
 		stopped?.hash === row.hash && stopped.at >= (check?.at ?? 0) ? stopped : undefined;
@@ -170,6 +153,27 @@ export function TorBoxActions({
 		!refusal &&
 		!stale &&
 		(!check || check.state === 'hit');
+	const strict = instant || cacheOnly;
+	const submit = async () => {
+		if (busy.current || disabled) return;
+		busy.current = true;
+		setPending(true);
+		try {
+			if (strict) await add(row.hash, { onlyIfCached: true });
+			else await add(row.hash);
+		} catch (error) {
+			// The handler shows the reason. A refused strict add never becomes a regular add.
+			if (strict)
+				setStopped({
+					hash: row.hash,
+					at: Date.now(),
+					miss: error instanceof TorBoxNotCachedError,
+				});
+		} finally {
+			busy.current = false;
+			setPending(false);
+		}
+	};
 	const evidence = refusal
 		? refusal.miss
 			? evidenceLabel({ state: 'miss', at: refusal.at }, false, now)
@@ -177,44 +181,34 @@ export function TorBoxActions({
 		: evidenceLabel(check, row.tbAvailable, now);
 	const style = instant
 		? 'border-green-500 bg-green-900/30 text-green-100 hover:bg-green-800'
-		: 'border-teal-500 bg-teal-900/30 text-teal-100 hover:bg-teal-800/50';
-	const adding = (
-		<>
-			<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
-			Adding...
-		</>
-	);
+		: cacheOnly
+			? 'border-teal-500 bg-teal-900/30 text-teal-100 hover:bg-teal-800/50'
+			: 'border-blue-500 bg-blue-900/30 text-blue-100 hover:bg-blue-800';
+	const title = instant
+		? `${addButtonTitle('TB', true)} If it is no longer cached, nothing is added.`
+		: addButtonTitle('TB', false, { cacheOnly });
 	return (
 		<>
 			<button
 				type="button"
 				className={`haptic-sm rounded border-2 px-1 text-xs disabled:opacity-50 ${style}`}
-				onClick={() => submit(true)}
-				disabled={disabled || !!pending}
+				onClick={submit}
+				disabled={disabled || pending}
 				aria-describedby={description}
-				title={`Recheck TorBox and add only if cached. No download starts on a miss. TorBox may count a refused add.\n${evidence}`}
+				title={`${title}\n${evidence}`}
 			>
-				{pending === 'strict' ? (
-					adding
+				{pending ? (
+					<>
+						<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
+						Adding...
+					</>
 				) : (
 					<>
-						{instant && btnIcon(true)}
-						{btnLabel(instant, 'TB', false, true)}
+						{btnIcon(instant)}
+						{btnLabel(instant, 'TB', !!row.archiveOnly?.tb, cacheOnly)}
 					</>
 				)}
 			</button>
-			{!cacheOnly && (
-				<button
-					type="button"
-					className="haptic-sm rounded border-2 border-gray-500 px-1 text-xs hover:bg-gray-700 disabled:opacity-50"
-					onClick={() => submit(false)}
-					disabled={disabled || !!pending}
-					aria-describedby={description}
-					title={`Allow TorBox to download the magnet if it is missing.\n${evidence}`}
-				>
-					{pending === 'fetch' ? adding : 'TorBox · May fetch'}
-				</button>
-			)}
 			<span
 				id={description}
 				className={
