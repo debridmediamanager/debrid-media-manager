@@ -32,6 +32,7 @@ import {
 	type SeasonAdderService,
 	type SeasonRunState,
 } from '@/hooks/useSeasonPackAdder';
+import { sponsorHeaders, useSponsor } from '@/hooks/useSponsor';
 import { useSubtitleLanguages } from '@/hooks/useSubtitleLanguages';
 import { useTorrentManagement } from '@/hooks/useTorrentManagement';
 import { SearchApiResponse, SearchResult, hasSubstantialTitle } from '@/services/mediasearch';
@@ -359,6 +360,7 @@ const TvSearch: FunctionComponent = () => {
 
 	/** The episode chip picked, from `?episode=` so back and forward walk the chips. */
 	const episodeFilter = parseTvEpisodeFilter(router.query.episode);
+	const { isSponsor } = useSponsor();
 	/**
 	 * DMM's reads of this season so far, by chip and by whether the show read as
 	 * anime (the server reads names by both): the last page read and whether
@@ -796,7 +798,10 @@ const TvSearch: FunctionComponent = () => {
 		// Now, not once the read below starts: the chip effect runs in this same
 		// commit and must not read the new season's chip a second time.
 		dmmReadsRef.current = new Map([
-			[dmmReadKey(episodeFilter, animeLinks.length > 0), { page: 0, hasMore: true }],
+			[
+				dmmReadKey(isSponsor ? episodeFilter : null, animeLinks.length > 0),
+				{ page: 0, hasMore: true },
+			],
 		]);
 		setSearchState('loading');
 
@@ -820,6 +825,9 @@ const TvSearch: FunctionComponent = () => {
 	// made meanwhile end in one read, for the chip picked last.
 	const readsAsAnime = animeLinks.length > 0;
 	useEffect(() => {
+		// Paging by episode is a sponsor perk; for everyone else a chip filters
+		// the rows already loaded, as it always did.
+		if (!isSponsor) return;
 		if (!imdbid || !seasonNum || usenetTab || searchState !== 'loaded') return;
 		const parsedSeason = parseInt(seasonNum as string, 10);
 		if (isNaN(parsedSeason)) return;
@@ -833,7 +841,7 @@ const TvSearch: FunctionComponent = () => {
 		setHasMoreResults(true);
 		fetchData(imdbid as string, parsedSeason, 0, { append: true });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [episodeFilter, readsAsAnime, searchState, imdbid, seasonNum, usenetTab]);
+	}, [episodeFilter, readsAsAnime, isSponsor, searchState, imdbid, seasonNum, usenetTab]);
 
 	// Apply season prefilter when the season loads. Keyed on show + season so it
 	// reapplies when switching to another show at the same season number.
@@ -871,7 +879,8 @@ const TvSearch: FunctionComponent = () => {
 		const firstLoad = page === 0 && !append;
 		// DMM pages the season by this chip (seasonPaging), so its first page holds
 		// the chip's largest releases rather than the season's.
-		const dmmEpisodeFilter = episodeFilter;
+		// Only a sponsor's reads go by chip; the server checks the token too.
+		const dmmEpisodeFilter = isSponsor ? episodeFilter : null;
 		const readKey = dmmReadKey(dmmEpisodeFilter, isAnimeShow);
 		const recordRead = (hasMore: boolean) =>
 			dmmReadsRef.current.set(readKey, { page, hasMore });
@@ -1019,12 +1028,17 @@ const TvSearch: FunctionComponent = () => {
 		try {
 			// Start DMM fetch
 			const dmmPromise = axiosWithRetry.get<SearchApiResponse>(
-				`/api/torrents/tv?imdbId=${imdbId}&seasonNum=${seasonNum}&dmmProblemKey=${tokenWithTimestamp}&solution=${tokenHash}&onlyTrusted=${onlyTrustedTorrents}&maxSize=${episodeMaxSize}&page=${page}&${seasonPagingParams(
-					showInfo?.season_episode_counts,
-					showInfo?.season_count,
-					isAnimeShow,
-					dmmEpisodeFilter
-				)}`
+				`/api/torrents/tv?imdbId=${imdbId}&seasonNum=${seasonNum}&dmmProblemKey=${tokenWithTimestamp}&solution=${tokenHash}&onlyTrusted=${onlyTrustedTorrents}&maxSize=${episodeMaxSize}&page=${page}${
+					isSponsor
+						? `&${seasonPagingParams(
+								showInfo?.season_episode_counts,
+								showInfo?.season_count,
+								isAnimeShow,
+								dmmEpisodeFilter
+							)}`
+						: ''
+				}`,
+				...(isSponsor ? [{ headers: sponsorHeaders() }] : [])
 			);
 
 			// Start external sources if first page

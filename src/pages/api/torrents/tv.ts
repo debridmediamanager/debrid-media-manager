@@ -13,6 +13,7 @@ import {
 	refreshDebridioAvailabilityInBackground,
 } from '@/utils/debridioBackfill';
 import { validateProblemToken } from '@/utils/problemToken';
+import { isSponsorRequest } from '@/utils/requireSponsor';
 import { parseSeasonPaging } from '@/utils/seasonPaging';
 import { NextApiHandler } from 'next';
 
@@ -56,9 +57,12 @@ const handler: NextApiHandler = async (req, res) => {
 		const maxSizeInGB = maxSize ? parseInt(maxSize.toString()) : 0;
 		const pageNum = page ? parseInt(page.toString()) : 0;
 		// The season page sends its episode context and chip; a read without
-		// them keeps the plain size-ordered pages.
+		// them keeps the plain size-ordered pages. Paging by episode is a sponsor
+		// perk: it reads the whole season row on every page, so it is checked
+		// against the live sponsorship, and anyone else gets the plain pages.
+		const requested = parseSeasonPaging(parseInt(seasonNum.toString().trim(), 10), req.query);
 		const season =
-			parseSeasonPaging(parseInt(seasonNum.toString().trim(), 10), req.query) ?? undefined;
+			requested && (await isSponsorRequest(req, 'season-paging')) ? requested : undefined;
 
 		const promises = [
 			// A trusted release under its Russian title is this title's own, so the

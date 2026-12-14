@@ -43,7 +43,8 @@ export type LapsedSurface =
 	| 'rex-direct'
 	| 'kodi'
 	| 'link'
-	| 'browser-state';
+	| 'browser-state'
+	| 'season-paging';
 
 export const LAPSED_HITS_TTL_SECONDS = 30 * 24 * 60 * 60;
 /** Writes per sponsorship per minute, per DMM instance; hits beyond it are dropped. */

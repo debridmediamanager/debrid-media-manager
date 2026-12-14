@@ -36,6 +36,9 @@ const {
 	mockCleanInBackground: vi.fn().mockResolvedValue(undefined),
 }));
 
+const { mockIsSponsorRequest } = vi.hoisted(() => ({ mockIsSponsorRequest: vi.fn() }));
+vi.mock('@/utils/requireSponsor', () => ({ isSponsorRequest: mockIsSponsorRequest }));
+
 vi.mock('@/utils/problemToken', () => ({
 	validateProblemToken: mockValidateProblemToken,
 }));
@@ -76,6 +79,7 @@ describe('/api/torrents/tv', () => {
 		mockGetScrapedTrueResults.mockResolvedValue([{ title: 'Season Pack', hash: 'hash-1' }]);
 		mockGetScrapedResults.mockResolvedValue([{ title: 'Reported', hash: 'hash-2' }]);
 		mockGetReportedHashes.mockResolvedValue(['hash-2']);
+		mockIsSponsorRequest.mockResolvedValue(true);
 	});
 
 	const baseQuery = {
@@ -156,6 +160,31 @@ describe('/api/torrents/tv', () => {
 			season,
 		});
 		expect(mockGetScrapedResults).toHaveBeenCalledWith('tv:tt7654321:2', 0, 1, { season });
+	});
+
+	it("pages a non-sponsor's read by size even when it sends episode context", async () => {
+		mockIsSponsorRequest.mockResolvedValue(false);
+		const req = createMockRequest({
+			query: { ...baseQuery, counts: '1:13,2:20', seasonCount: '2', episode: '9' },
+		});
+		const res = createMockResponse();
+
+		await handler(req, res);
+
+		expect(mockIsSponsorRequest).toHaveBeenCalledWith(req, 'season-paging');
+		expect(mockGetScrapedTrueResults).toHaveBeenCalledWith('tv:tt7654321:2', 0, 0, {
+			showCyrillicLed: true,
+			season: undefined,
+		});
+		expect(mockGetScrapedResults).toHaveBeenCalledWith('tv:tt7654321:2', 0, 0, {
+			season: undefined,
+		});
+	});
+
+	it('does not look up a sponsorship for a read without episode context', async () => {
+		const req = createMockRequest({ query: baseQuery });
+		await handler(req, createMockResponse());
+		expect(mockIsSponsorRequest).not.toHaveBeenCalled();
 	});
 
 	it('does not queue a scrape when an episode chip has no releases yet', async () => {

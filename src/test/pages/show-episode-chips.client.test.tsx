@@ -47,7 +47,7 @@ const {
 	resultsProps: [] as { filteredResults: SearchResult[] }[],
 	fetchMock: vi.fn(),
 	parsedNames: [] as string[],
-	settings: { hideRdBlocked: false, resultsTab: 'torrents' },
+	settings: { hideRdBlocked: false, resultsTab: 'torrents', isSponsor: true },
 }));
 
 // Counts how often a name is read, to show the chips parse each title once.
@@ -103,6 +103,12 @@ vi.mock('@/hooks/auth', () => ({
 	useOffcloudApiKey: () => null,
 	useDebridLinkCredential: () => null,
 	usePutioAccessToken: () => null,
+}));
+// Paging by episode is a sponsor perk; these cases run as a sponsor unless one says otherwise.
+vi.mock('@/hooks/useSponsor', async (importOriginal) => ({
+	...(await importOriginal<typeof import('@/hooks/useSponsor')>()),
+	useSponsor: () => ({ isSponsor: settings.isSponsor }),
+	sponsorHeaders: () => (settings.isSponsor ? { 'x-dmm-sponsor': 'sponsor-token' } : {}),
 }));
 vi.mock('@/hooks/useAvailabilityCheck', () => ({
 	useAvailabilityCheck: () => ({
@@ -302,6 +308,7 @@ beforeEach(() => {
 	vi.stubGlobal('fetch', fetchMock);
 	routerState.pathname = '/show/[imdbid]/[seasonNum]';
 	settings.resultsTab = 'torrents';
+	settings.isSponsor = true;
 });
 
 afterEach(() => {
@@ -461,6 +468,24 @@ describe('episode chips on /show/[imdbid]/[seasonNum]', { timeout: 30000 }, () =
 		expect(nine.get('seasonNum')).toBe('9');
 		expect(nine.get('page')).toBe('0');
 		expect(nine.get('episode')).toBeNull();
+	});
+
+	it("keeps a non-sponsor's chips to the rows already loaded, with no read of their own", async () => {
+		settings.isSponsor = false;
+		const id = 'tt0108778-s10';
+		const view = await openSeason(id);
+		const [first] = axiosGetMock.mock.calls.filter(([url]) =>
+			String(url).startsWith('/api/torrents/tv?')
+		);
+		const query = new URLSearchParams(String(first[0]).split('?')[1]);
+		expect(query.get('counts')).toBeNull();
+		expect(query.get('episode')).toBeNull();
+		expect(first[1]?.headers ?? {}).not.toHaveProperty('x-dmm-sponsor');
+
+		fireEvent.click(chip('17'));
+		navigate(view, { imdbid: 'tt0108778', seasonNum: '10', episode: '17' });
+		await new Promise((resolve) => setTimeout(resolve, 300));
+		expect(torrentsCalls()).toBe(1);
 	});
 
 	// On the zen rig a token minted under an older secret was refused (403) on
