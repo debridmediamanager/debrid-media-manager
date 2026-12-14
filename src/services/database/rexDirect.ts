@@ -1,7 +1,12 @@
 import { randomBytes } from 'crypto';
 import { DatabaseClient } from './client';
 
-export type RexDirectOwner = { plexAccountId: string } | { shortId: string };
+/**
+ * The Plex account a server is claimed on. Rows from the retired sponsor-key path
+ * also carry a `shortId`; it is left as it is, a record of which names that path
+ * ever touched.
+ */
+export type RexDirectOwner = { plexAccountId: string };
 
 export interface RexDirectRegistration {
 	hash: string;
@@ -22,9 +27,9 @@ export interface RexDirectRegistration {
  */
 export class RexDirectService extends DatabaseClient {
 	/**
-	 * The stored hash for a machine, assigning one on first sight. The owner (a
-	 * Plex account, or a sponsorship on the old sponsor-key path) is recorded so a
-	 * name can be traced back, and refreshed on every call in case it moved.
+	 * The stored hash for a machine, assigning one on first sight. The Plex account
+	 * is recorded so a name can be traced back, and refreshed on every call in case
+	 * it moved.
 	 */
 	public async getOrAssignHash(
 		machineIdentifier: string,
@@ -159,23 +164,6 @@ export class RexDirectService extends DatabaseClient {
 		await this.prisma.rexDirectName.update({
 			where: { machineIdentifier },
 			data: { issuingSince: new Date(Date.now() + 15 * 60_000) },
-		});
-	}
-
-	/** The current wildcard cert, or null before the renewal cron has stored one. */
-	public async getCert(): Promise<{ fullchain: string; privkey: string } | null> {
-		const row = await this.prisma.rexDirectCert.findUnique({
-			where: { id: 'current' },
-			select: { fullchain: true, privkey: true },
-		});
-		return row ?? null;
-	}
-
-	public async setCert(fullchain: string, privkey: string): Promise<void> {
-		await this.prisma.rexDirectCert.upsert({
-			where: { id: 'current' },
-			update: { fullchain, privkey },
-			create: { id: 'current', fullchain, privkey },
 		});
 	}
 }

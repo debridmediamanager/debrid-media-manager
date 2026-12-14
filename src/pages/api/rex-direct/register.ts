@@ -1,4 +1,3 @@
-import { recordLapsedKeyHit } from '@/services/lapsedKeyHits';
 import { repository as db } from '@/services/repository';
 import { getClientIpFromRequest } from '@/utils/clientIp';
 import { plexServerOwner } from '@/utils/plexServerOwner';
@@ -32,9 +31,12 @@ import { NextApiRequest, NextApiResponse } from 'next';
  * the background while the old one is still answered, and `lanHostname` is returned
  * only once the answered certificate covers it.
  *
- * The sponsor-key path (`x-api-key`) is what rex builds before 2026-10-19 send;
- * they get the shared wildcard as before and no LAN name. The public A record is
- * always the request's source IP, never a caller-supplied one. The LAN record is
+ * There is no other way in. Builds from before 2026-10-19 sent a sponsor key
+ * (`x-api-key`) instead and got the shared wildcard certificate; a key proves no
+ * ownership of the machineIdentifier, which `/identity` and GDM hand out to anyone,
+ * so that path let any sponsor move any server's name and serve it with a valid
+ * certificate. It is refused with the same 401 a lapsed key always got. The public A
+ * record is always the request's source IP, never a caller-supplied one. The LAN record is
  * caller-supplied, which is safe only because it must be an RFC 1918 address: those
  * are not routable, so nobody can aim our domain at a public host through it. A
  * server only ever touches its own hash.
@@ -65,29 +67,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	}
 
 	const plexToken = req.headers['x-plex-token'];
-	const apiKey = req.headers['x-api-key'];
-	let plexAccountId: string | null = null;
-	let shortId: string | null = null;
-	if (plexToken && typeof plexToken === 'string') {
-		const owner = await plexServerOwner(plexToken, machineIdentifier);
-		if ('error' in owner) return res.status(owner.status).json({ error: owner.error });
-		plexAccountId = owner.accountId;
-	} else if (apiKey && typeof apiKey === 'string') {
-		const sponsor = await db.getSponsorByDmmApiKey(apiKey);
-		if (!sponsor) return res.status(401).json({ error: 'Invalid API key' });
-		if (!sponsor.isSponsor) {
-			recordLapsedKeyHit(sponsor, 'rex-direct');
-			return res.status(401).json({ error: 'Sponsorship is no longer active' });
-		}
-		shortId = sponsor.shortId;
-	} else {
-		return res
-			.status(401)
-			.json({ error: 'Missing X-Plex-Token header: claim the server first' });
+	if (!plexToken || typeof plexToken !== 'string') {
+		return res.status(401).json({
+			error: req.headers['x-api-key']
+				? 'Sponsor keys no longer register rex-direct names: update rex and claim the server'
+				: 'Missing X-Plex-Token header: claim the server first',
+		});
 	}
+	const owner = await plexServerOwner(plexToken, machineIdentifier);
+	if ('error' in owner) return res.status(owner.status).json({ error: owner.error });
+	const plexAccountId = owner.accountId;
 
-	// Only a claimed server gets a LAN name; the sponsor-key path ignores lanIp.
-	const lanIp = plexAccountId && typeof req.body?.lanIp === 'string' ? req.body.lanIp : '';
+	const lanIp = typeof req.body?.lanIp === 'string' ? req.body.lanIp : '';
 	if (lanIp && !isRfc1918Ipv4(lanIp)) {
 		return res.status(400).json({ error: 'Invalid lanIp' });
 	}
@@ -100,7 +91,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	// A free Plex account can claim any number of servers, so cap the names one
 	// account holds: each is a record under our domain with a valid certificate.
 	if (
-		plexAccountId &&
 		!(await db.rexDirectExists(machineIdentifier)) &&
 		(await db.rexDirectCountByPlexAccount(plexAccountId)) >= MAX_NAMES_PER_ACCOUNT
 	) {
@@ -109,18 +99,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			.json({ error: `At most ${MAX_NAMES_PER_ACCOUNT} servers per Plex account` });
 	}
 
-	const wildcard = shortId ? await db.rexDirectGetCert() : null;
-	if (shortId && !wildcard) {
-		// The renewal cron has not stored the wildcard cert yet; without it a name
-		// would resolve to a server with no cert to serve, so refuse rather than
-		// hand out a half-working setup.
-		return res.status(503).json({ error: 'rex-direct certificate not provisioned yet' });
-	}
-
-	const { hash } = await db.rexDirectGetOrAssignHash(
-		machineIdentifier,
-		plexAccountId ? { plexAccountId } : { shortId: shortId! }
-	);
+	const { hash } = await db.rexDirectGetOrAssignHash(machineIdentifier, { plexAccountId });
 	const hostname = rexDirectHostname(hash);
 
 	// Only write DNS when the IP actually changed; an unchanged heartbeat (every
@@ -135,9 +114,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		await db.rexDirectRecordLanIp(machineIdentifier, lanIp);
 	}
 
-	// Only a claimed server gets an AAAA, and only where it answers as itself.
+	// An AAAA only where the server answers as itself.
 	let ipv6: string | null = null;
-	if (plexAccountId && typeof req.body?.publicIpv6 === 'string') {
+	if (typeof req.body?.publicIpv6 === 'string') {
 		const candidate = req.body.publicIpv6.trim();
 		const port = Number(req.body?.port);
 		const reaches =
@@ -152,16 +131,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		} else {
 			await removeRexDirectRecords(hostname, 'AAAA');
 		}
-	}
-
-	if (wildcard) {
-		return res.status(200).json({
-			hostname,
-			hash,
-			ip,
-			certificate: wildcard.fullchain,
-			privateKey: wildcard.privkey,
-		});
 	}
 
 	const cert = await db.rexDirectServerCert(machineIdentifier);

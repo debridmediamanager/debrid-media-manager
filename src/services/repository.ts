@@ -1941,14 +1941,6 @@ export class Repository {
 		return this.rexDirectService.recordLanIp(machineIdentifier, lanIp);
 	}
 
-	public rexDirectGetCert() {
-		return this.rexDirectService.getCert();
-	}
-
-	public rexDirectSetCert(fullchain: string, privkey: string) {
-		return this.rexDirectService.setCert(fullchain, privkey);
-	}
-
 	public getCastSponsorGrant(service: string, userId: string) {
 		return this.sponsorsService.getCastGrant(service, userId);
 	}

@@ -1,6 +1,5 @@
 import handler from '@/pages/api/rex-direct/register';
 import { repository } from '@/services/repository';
-import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
 import { plexServerOwner } from '@/utils/plexServerOwner';
 import { issueRexDirectCert } from '@/utils/rexDirectAcme';
 import { removeRexDirectRecords, upsertRexDirectRecord } from '@/utils/rexDirectDns';
@@ -69,8 +68,6 @@ beforeEach(() => {
 	});
 });
 
-const lapsedHits = spyOnLapsedKeyHits();
-
 describe('rex-direct register, open to claimed servers', () => {
 	it('refuses a caller with neither a Plex token nor a key', async () => {
 		const res = await call({});
@@ -93,7 +90,6 @@ describe('rex-direct register, open to claimed servers', () => {
 			retryAfter: 60,
 		});
 		expect(res.body.privateKey).toBeUndefined();
-		expect(db.rexDirectGetCert).not.toHaveBeenCalled();
 		expect(db.rexDirectGetOrAssignHash).toHaveBeenCalledWith(MACHINE, {
 			plexAccountId: '316687974',
 		});
@@ -167,25 +163,75 @@ describe('rex-direct register, open to claimed servers', () => {
 		expect(res.code).toBe(429);
 		expect(db.rexDirectGetOrAssignHash).not.toHaveBeenCalled();
 	});
+});
 
-	it('still answers rex builds that send the sponsor key the wildcard', async () => {
-		db.getSponsorByDmmApiKey.mockResolvedValue({ isSponsor: true, shortId: 'ZP1M' } as any);
-		db.rexDirectGetCert.mockResolvedValue({ fullchain: 'WILD', privkey: 'WILDKEY' });
-		const res = await call({ 'x-api-key': 'k' });
-		expect(res.code).toBe(200);
-		expect(res.body).toMatchObject({ certificate: 'WILD', privateKey: 'WILDKEY' });
-		expect(db.rexDirectGetOrAssignHash).toHaveBeenCalledWith(MACHINE, { shortId: 'ZP1M' });
+// A sponsor key proves nothing about who owns a machineIdentifier, and those ids are
+// public (`/identity`, GDM). Rex builds from before 2026-10-19 sent one and got the
+// shared wildcard certificate, which let any sponsor take any server's name.
+describe('rex-direct register, retired sponsor-key path', () => {
+	const PRIVATE_DETAILS = ['hash', 'hostname', 'ip', 'certificate', 'privateKey'];
+
+	function expectNothingTouched(res: any) {
+		expect(res.code).toBe(401);
+		expect(Object.keys(res.body)).toEqual(['error']);
+		for (const key of PRIVATE_DETAILS) expect(res.body).not.toHaveProperty(key);
+		expect(db.getSponsorByDmmApiKey).not.toHaveBeenCalled();
+		expect(db.rexDirectGetOrAssignHash).not.toHaveBeenCalled();
+		expect(db.rexDirectLastIp).not.toHaveBeenCalled();
+		expect(db.rexDirectRecordIp).not.toHaveBeenCalled();
+		expect(db.rexDirectServerCert).not.toHaveBeenCalled();
+		expect(upsertRexDirectRecord).not.toHaveBeenCalled();
+		expect(removeRexDirectRecords).not.toHaveBeenCalled();
+		expect(answersAsMachine).not.toHaveBeenCalled();
 		expect(issueRexDirectCert).not.toHaveBeenCalled();
+	}
+
+	beforeEach(() => {
+		db.getSponsorByDmmApiKey.mockResolvedValue({ isSponsor: true, shortId: 'ZP1M' } as any);
+		(db as any).rexDirectGetCert?.mockResolvedValue({ fullchain: 'WILD', privkey: 'WILDKEY' });
 	});
 
-	it("refuses a lapsed sponsor's key, and records it", async () => {
-		db.getSponsorByDmmApiKey.mockResolvedValue({ isSponsor: false, shortId: 'ZP1M' } as any);
+	it("never moves or reveals another account's server for an active sponsor's key", async () => {
 		const res = await call({ 'x-api-key': 'k' });
-		expect(res.code).toBe(401);
-		expect(lapsedHits).toHaveBeenCalledWith(
-			expect.objectContaining({ shortId: 'ZP1M' }),
-			'rex-direct'
+		expectNothingTouched(res);
+		expect(res.body.error).toMatch(/update rex and claim the server/);
+	});
+
+	it('hands out nothing for a machineIdentifier never seen before', async () => {
+		db.rexDirectExists.mockResolvedValue(false);
+		const res = await call(
+			{ 'x-api-key': 'k' },
+			{
+				machineIdentifier: 'f'.repeat(40),
+				lanIp: '192.168.1.2',
+				publicIpv6: '2a01:4f8::1',
+				port: 1,
+			}
 		);
+		expectNothingTouched(res);
+	});
+
+	it('does not fall back to the sponsor key when the Plex token is refused', async () => {
+		vi.mocked(plexServerOwner).mockResolvedValue({ status: 403, error: 'not owned' });
+		const res = await call({ 'x-plex-token': 'tok', 'x-api-key': 'k' });
+		expect(res.code).toBe(403);
+		expect(db.getSponsorByDmmApiKey).not.toHaveBeenCalled();
+		expect(db.rexDirectGetOrAssignHash).not.toHaveBeenCalled();
+		expect(upsertRexDirectRecord).not.toHaveBeenCalled();
+	});
+
+	it('serves a claimed server its own certificate even when a sponsor key comes along', async () => {
+		db.rexDirectServerCert.mockResolvedValue({
+			certificate: 'OWN',
+			privateKey: 'OWNKEY',
+			expiresAt: new Date(Date.now() + 80 * DAY),
+		});
+		const res = await call({ 'x-plex-token': 'tok', 'x-api-key': 'k' });
+		expect(res.code).toBe(200);
+		expect(res.body).toMatchObject({ certificate: 'OWN', privateKey: 'OWNKEY' });
+		expect(db.rexDirectGetOrAssignHash).toHaveBeenCalledWith(MACHINE, {
+			plexAccountId: '316687974',
+		});
 	});
 });
 
@@ -292,17 +338,6 @@ describe('rex-direct register, LAN name', () => {
 		expect(res.body).not.toHaveProperty('lanHostname');
 		expect(issueRexDirectCert).toHaveBeenCalledTimes(1);
 	});
-
-	it('ignores lanIp on the sponsor-key path', async () => {
-		db.getSponsorByDmmApiKey.mockResolvedValue({ isSponsor: true, shortId: 'ZP1M' } as any);
-		db.rexDirectGetCert.mockResolvedValue({ fullchain: 'WILD', privkey: 'WILDKEY' });
-		const res = await call({ 'x-api-key': 'k' }, { lanIp: 'not an ip' });
-		expect(res.code).toBe(200);
-		expect(res.body).not.toHaveProperty('lanHostname');
-		expect(res.body).not.toHaveProperty('lanIp');
-		expect(db.rexDirectLastLanIp).not.toHaveBeenCalled();
-		expect(upsertRexDirectRecord).not.toHaveBeenCalled();
-	});
 });
 
 describe('rex-direct register, IPv6 for connections without a public IPv4', () => {
@@ -356,14 +391,6 @@ describe('rex-direct register, IPv6 for connections without a public IPv4', () =
 
 	it('leaves the AAAA alone for a server that sends no publicIpv6 key', async () => {
 		await call({ 'x-plex-token': 'tok' });
-		expect(answersAsMachine).not.toHaveBeenCalled();
-		expect(removeRexDirectRecords).not.toHaveBeenCalled();
-	});
-
-	it('gives the sponsor-key path no AAAA', async () => {
-		db.getSponsorByDmmApiKey.mockResolvedValue({ shortId: 'S1', isSponsor: true } as any);
-		db.rexDirectGetCert.mockResolvedValue({ fullchain: 'W', privkey: 'WK' } as any);
-		await call({ 'x-api-key': 'k' }, { publicIpv6: V6, port: 32400 });
 		expect(answersAsMachine).not.toHaveBeenCalled();
 		expect(removeRexDirectRecords).not.toHaveBeenCalled();
 	});
