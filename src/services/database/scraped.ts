@@ -1,5 +1,6 @@
 import { isExecutableRelease } from '@/utils/executableRelease';
 import { MAX_SIZE_MB } from '@/utils/releaseSize';
+import { seasonPage, type SeasonPaging } from '@/utils/seasonPaging';
 import { Prisma } from '@prisma/client';
 import {
 	ScrapeSearchResult,
@@ -61,7 +62,21 @@ export interface ScrapedTrueEntry {
 export type ScrapedTrueReadOptions = {
 	/** Keep Cyrillic-led releases. The title pages do, zurg's search does not. */
 	showCyrillicLed?: boolean;
+	/** Page a season by episode, as the season page asks (see `seasonPaging`). */
+	season?: SeasonPaging;
 };
+
+export type ScrapedReadOptions = Pick<ScrapedTrueReadOptions, 'season'>;
+
+/**
+ * The paging clause of a library read. A season read by episode pages in
+ * `seasonPage` instead, over every row the SQL keeps.
+ */
+const pageClause = (offset: number, season: SeasonPaging | undefined) =>
+	season ? Prisma.empty : Prisma.sql`LIMIT 50 OFFSET ${offset}`;
+
+const pagedBy = <T>(value: T | undefined, season: SeasonPaging | undefined, page: number) =>
+	season ? (seasonPage((value ?? []) as any[], season, page) as T) : value;
 
 /**
  * The append branch below launders results through flattenAndRemoveDuplicates,
@@ -310,7 +325,7 @@ export class ScrapedService extends DatabaseClient {
 		key: string,
 		maxSizeGB?: number,
 		page: number = 0,
-		{ showCyrillicLed = false }: ScrapedTrueReadOptions = {}
+		{ showCyrillicLed = false, season }: ScrapedTrueReadOptions = {}
 	): Promise<T | undefined> {
 		// Input Validation
 		if (!key || typeof key !== 'string') {
@@ -351,13 +366,12 @@ export class ScrapedService extends DatabaseClient {
         ${maxSizeMB ? Prisma.sql`AND ${plausibleFileSize()} <= ${maxSizeMB}` : Prisma.empty}
         ${showCyrillicLed ? Prisma.empty : cyrillicLedDropped()}
         ORDER BY ${plausibleFileSize()} DESC
-        LIMIT 50
-        OFFSET ${offset}
+        ${pageClause(offset, season)}
       ) AS jt`;
 
 		try {
 			const result = await this.prisma.$queryRaw<{ value: T }[]>(query);
-			return result.length > 0 ? result[0].value : undefined;
+			return pagedBy(result.length > 0 ? result[0].value : undefined, season, page);
 		} catch (error) {
 			console.error(
 				'Database query failed:',
@@ -370,7 +384,8 @@ export class ScrapedService extends DatabaseClient {
 	public async getScrapedResults<T>(
 		key: string,
 		maxSizeGB?: number,
-		page: number = 0
+		page: number = 0,
+		{ season }: ScrapedReadOptions = {}
 	): Promise<T | undefined> {
 		// Input Validation
 		if (!key || typeof key !== 'string') {
@@ -414,13 +429,12 @@ export class ScrapedService extends DatabaseClient {
         ${maxSizeMB ? Prisma.sql`AND ${plausibleFileSize()} <= ${maxSizeMB}` : Prisma.empty}
         ${cyrillicLedDropped()}
         ORDER BY ${plausibleFileSize()} DESC
-        LIMIT 50
-        OFFSET ${offset}
+        ${pageClause(offset, season)}
       ) AS jt`;
 
 		try {
 			const result = await this.prisma.$queryRaw<{ value: T }[]>(query);
-			return result.length > 0 ? result[0].value : undefined;
+			return pagedBy(result.length > 0 ? result[0].value : undefined, season, page);
 		} catch (error) {
 			console.error(
 				'Database query failed:',

@@ -128,12 +128,50 @@ describe('/api/torrents/tv', () => {
 
 		expect(mockGetScrapedTrueResults).toHaveBeenCalledWith('tv:tt7654321:2', 0, 0, {
 			showCyrillicLed: true,
+			season: undefined,
 		});
-		expect(mockGetScrapedResults).toHaveBeenCalledWith('tv:tt7654321:2', 0, 0);
+		expect(mockGetScrapedResults).toHaveBeenCalledWith('tv:tt7654321:2', 0, 0, {
+			season: undefined,
+		});
 		expect(res.status).toHaveBeenCalledWith(200);
 		expect(res.json).toHaveBeenCalledWith({
 			results: [{ title: 'Season Pack', hash: 'hash-1' }],
 		});
+	});
+
+	it("pages both tables by the season page's episode chip and context", async () => {
+		const req = createMockRequest({
+			query: { ...baseQuery, page: '1', counts: '1:13,2:20', seasonCount: '2', episode: '9' },
+		});
+		const res = createMockResponse();
+
+		await handler(req, res);
+
+		const season = {
+			ctx: { season: 2, episodeCounts: { 1: 13, 2: 20 }, seasonCount: 2, anime: false },
+			filter: 9,
+		};
+		expect(mockGetScrapedTrueResults).toHaveBeenCalledWith('tv:tt7654321:2', 0, 1, {
+			showCyrillicLed: true,
+			season,
+		});
+		expect(mockGetScrapedResults).toHaveBeenCalledWith('tv:tt7654321:2', 0, 1, { season });
+	});
+
+	it('does not queue a scrape when an episode chip has no releases yet', async () => {
+		mockGetScrapedTrueResults.mockResolvedValue([]);
+		mockGetScrapedResults.mockResolvedValue([]);
+		const req = createMockRequest({
+			query: { ...baseQuery, counts: '1:13,2:20', seasonCount: '2', episode: '20' },
+		});
+		const res = createMockResponse();
+
+		await handler(req, res);
+
+		expect(mockSaveScrapedResults).not.toHaveBeenCalled();
+		expect(mockBackfillDebridio).not.toHaveBeenCalled();
+		expect(res.status).toHaveBeenCalledWith(200);
+		expect(res.json).toHaveBeenCalledWith({ results: [] });
 	});
 
 	it('serves renderable releases from the captured Grand Tour response with a null title', async () => {

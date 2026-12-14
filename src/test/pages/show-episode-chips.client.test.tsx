@@ -270,8 +270,11 @@ const shownTitles = () => resultsProps.at(-1)!.filteredResults.map((r) => r.titl
 const chipRow = () => within(screen.getByTestId('season-episode-nav'));
 const chip = (label: string) => chipRow().getByRole('button', { name: new RegExp(`^${label}\\b`) });
 
-const torrentsCalls = () =>
-	axiosGetMock.mock.calls.filter(([url]) => String(url).startsWith('/api/torrents/tv')).length;
+const torrentsUrls = () =>
+	axiosGetMock.mock.calls
+		.map(([url]) => String(url))
+		.filter((url) => url.startsWith('/api/torrents/tv?'));
+const torrentsCalls = () => torrentsUrls().length;
 
 /** Renders the season and waits until DMM and both addons have landed. */
 async function openSeason(id: SeasonFixtureId) {
@@ -342,6 +345,7 @@ describe('episode chips on /show/[imdbid]/[seasonNum]', { timeout: 30000 }, () =
 		// with it first so only the page's reads are left to count.
 		all.forEach(read);
 		const requestsBefore = torrentsCalls();
+		const addonCallsBefore = fetchMock.mock.calls.length;
 		const parsesBefore = parsedNames.length;
 
 		fireEvent.click(chip('17'));
@@ -396,9 +400,16 @@ describe('episode chips on /show/[imdbid]/[seasonNum]', { timeout: 30000 }, () =
 			{ shallow: true, scroll: false }
 		);
 
-		// None of that fetched the season again or read a title a second time.
-		expect(torrentsCalls()).toBe(requestsBefore);
-		expect(parsedNames.length).toBe(parsesBefore);
+		// The chip asked DMM for its own episode's first page, which the server
+		// pages by episode (seasonPaging), and nothing else: the addons are not
+		// searched again and no title was read a second time. (The sort that
+		// follows the read counts the episodes inside packs from their file names.)
+		const reads = torrentsUrls().slice(requestsBefore);
+		expect(reads.length).toBeGreaterThan(0);
+		expect(reads[0]).toMatch(/[?&]page=0&/);
+		expect(new URLSearchParams(reads[0].split('?')[1]).get('episode')).toBe('17');
+		expect(fetchMock.mock.calls.length).toBe(addonCallsBefore);
+		expect(parsedNames.slice(parsesBefore).filter((name) => all.includes(name))).toEqual([]);
 	});
 
 	it('opens on the episode a link names, and on the packs', async () => {

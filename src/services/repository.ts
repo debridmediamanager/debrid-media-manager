@@ -1,7 +1,7 @@
 import type { AnimeIdSource } from '@/services/database/anime';
 import type { AvailabilityUpsert } from '@/services/database/availability';
 import type { RexDirectOwner } from '@/services/database/rexDirect';
-import type { ScrapedTrueReadOptions } from '@/services/database/scraped';
+import type { ScrapedReadOptions, ScrapedTrueReadOptions } from '@/services/database/scraped';
 import type { SnapshotPost } from '@/services/database/torrentSnapshot';
 import type { RdCastCredentials } from '@/utils/castRdToken';
 import { isExecutableRelease } from '@/utils/executableRelease';
@@ -956,10 +956,15 @@ export class Repository {
 		return entries.filter((entry) => kept.has(entry.result));
 	}
 
-	public async getScrapedResults<T>(key: string, maxSizeGB?: number, page?: number) {
+	public async getScrapedResults<T>(
+		key: string,
+		maxSizeGB?: number,
+		page?: number,
+		options?: ScrapedReadOptions
+	) {
 		return this.withoutExecutables(
 			await withoutBlockedHashes(
-				await this.scrapedService.getScrapedResults<T>(key, maxSizeGB, page)
+				await this.scrapedService.getScrapedResults<T>(key, maxSizeGB, page, options)
 			)
 		);
 	}

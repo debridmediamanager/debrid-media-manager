@@ -76,6 +76,7 @@ import {
 	markSourceStatus,
 } from '@/utils/searchSources';
 import { buildSeasonRegex } from '@/utils/seasonFilter';
+import { seasonPagingParams } from '@/utils/seasonPaging';
 import {
 	defaultEpisodeSize,
 	defaultTorrentsFilter as defaultFilterSetting,
@@ -358,6 +359,8 @@ const TvSearch: FunctionComponent = () => {
 
 	/** The episode chip picked, from `?episode=` so back and forward walk the chips. */
 	const episodeFilter = parseTvEpisodeFilter(router.query.episode);
+	/** The chip DMM's pages were last read for; undefined before the first read. */
+	const dmmEpisodeFilterRef = useRef<TvEpisodeFilter | null | undefined>(undefined);
 
 	/**
 	 * Usenet rows, once that section has been opened and searched. Keyed by
@@ -796,6 +799,22 @@ const TvSearch: FunctionComponent = () => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [imdbid, seasonNum, infoImdbId, storedTorrentsFilter]);
 
+	// A new episode chip reads DMM's first page for that chip into the list, so
+	// the chip shows its episode's largest releases, not the few the season's
+	// first page happened to hold. Once the running search is done, since a read
+	// resets the source states it reports.
+	useEffect(() => {
+		if (!imdbid || !seasonNum || usenetTab || searchState !== 'loaded') return;
+		if (dmmEpisodeFilterRef.current === undefined) return;
+		if (dmmEpisodeFilterRef.current === episodeFilter) return;
+		const parsedSeason = parseInt(seasonNum as string, 10);
+		if (isNaN(parsedSeason)) return;
+		setCurrentPage(0);
+		setHasMoreResults(true);
+		fetchData(imdbid as string, parsedSeason, 0, { append: true });
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [episodeFilter, searchState, imdbid, seasonNum, usenetTab]);
+
 	// Apply season prefilter when the season loads. Keyed on show + season so it
 	// reapplies when switching to another show at the same season number.
 	const hasAppliedSeasonFilter = useRef<string | null>(null);
@@ -818,7 +837,22 @@ const TvSearch: FunctionComponent = () => {
 		};
 	}, []);
 
-	async function fetchData(imdbId: string, seasonNum: number, page: number = 0) {
+	/**
+	 * Reads one page of results. Page 0 starts the search over: it clears the
+	 * list and asks the external sources too. `append` reads DMM alone into the
+	 * list as it stands, as "Show More Results" and a new episode chip do.
+	 */
+	async function fetchData(
+		imdbId: string,
+		seasonNum: number,
+		page: number = 0,
+		{ append = false }: { append?: boolean } = {}
+	) {
+		const firstLoad = page === 0 && !append;
+		// DMM pages the season by this chip (seasonPaging), so its first page holds
+		// the chip's largest releases rather than the season's.
+		const dmmEpisodeFilter = episodeFilter;
+		dmmEpisodeFilterRef.current = dmmEpisodeFilter;
 		// The search token is minted by the server now, so obtaining it can fail
 		// where the old client-side computation could not. This is the first await in
 		// the function and `initializeData` does not catch, so an unguarded rejection
@@ -838,7 +872,7 @@ const TvSearch: FunctionComponent = () => {
 			setHasMoreResults(false);
 			return;
 		}
-		if (page === 0) {
+		if (firstLoad) {
 			setSearchResults([]);
 		}
 		setErrorMessage('');
@@ -847,7 +881,7 @@ const TvSearch: FunctionComponent = () => {
 		hasLoadedTrackerStats.current = false;
 
 		// External addons only run on the first page; "Show More Results" is DMM only
-		const enabledSources = page === 0 ? getEnabledSources() : [];
+		const enabledSources = firstLoad ? getEnabledSources() : [];
 		setSourceStates(initSourceStates(enabledSources));
 
 		// Track completion
@@ -959,7 +993,12 @@ const TvSearch: FunctionComponent = () => {
 		try {
 			// Start DMM fetch
 			const dmmPromise = axiosWithRetry.get<SearchApiResponse>(
-				`/api/torrents/tv?imdbId=${imdbId}&seasonNum=${seasonNum}&dmmProblemKey=${tokenWithTimestamp}&solution=${tokenHash}&onlyTrusted=${onlyTrustedTorrents}&maxSize=${episodeMaxSize}&page=${page}`
+				`/api/torrents/tv?imdbId=${imdbId}&seasonNum=${seasonNum}&dmmProblemKey=${tokenWithTimestamp}&solution=${tokenHash}&onlyTrusted=${onlyTrustedTorrents}&maxSize=${episodeMaxSize}&page=${page}&${seasonPagingParams(
+					showInfo?.season_episode_counts,
+					showInfo?.season_count,
+					isAnimeShow,
+					dmmEpisodeFilter
+				)}`
 			);
 
 			// Start external sources if first page
@@ -2242,7 +2281,8 @@ const TvSearch: FunctionComponent = () => {
 								fetchData(
 									imdbid as string,
 									parseInt(seasonNum as string),
-									currentPage + 1
+									currentPage + 1,
+									{ append: true }
 								);
 							}}
 						>

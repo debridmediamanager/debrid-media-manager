@@ -181,7 +181,7 @@ describe('Repository', () => {
 				method: 'getScrapedResults',
 				service: 'scraped',
 				serviceMethod: 'getScrapedResults',
-				args: ['key', 10, 1],
+				args: ['key', 10, 1, { season: undefined }],
 				value: [],
 			},
 			{

@@ -13,6 +13,7 @@ import {
 	refreshDebridioAvailabilityInBackground,
 } from '@/utils/debridioBackfill';
 import { validateProblemToken } from '@/utils/problemToken';
+import { parseSeasonPaging } from '@/utils/seasonPaging';
 import { NextApiHandler } from 'next';
 
 // returns scraped results or marks the imdb id as requested
@@ -54,6 +55,10 @@ const handler: NextApiHandler = async (req, res) => {
 	try {
 		const maxSizeInGB = maxSize ? parseInt(maxSize.toString()) : 0;
 		const pageNum = page ? parseInt(page.toString()) : 0;
+		// The season page sends its episode context and chip; a read without
+		// them keeps the plain size-ordered pages.
+		const season =
+			parseSeasonPaging(parseInt(seasonNum.toString().trim(), 10), req.query) ?? undefined;
 
 		const promises = [
 			// A trusted release under its Russian title is this title's own, so the
@@ -62,7 +67,7 @@ const handler: NextApiHandler = async (req, res) => {
 				`tv:${imdbId.toString().trim()}:${parseInt(seasonNum.toString().trim(), 10)}`,
 				maxSizeInGB,
 				pageNum,
-				{ showCyrillicLed: true }
+				{ showCyrillicLed: true, season }
 			),
 		];
 		if (onlyTrusted !== 'true') {
@@ -70,7 +75,8 @@ const handler: NextApiHandler = async (req, res) => {
 				db.getScrapedResults<any[]>(
 					`tv:${imdbId.toString().trim()}:${parseInt(seasonNum.toString().trim(), 10)}`,
 					maxSizeInGB,
-					pageNum
+					pageNum,
+					{ season }
 				)
 			);
 		}
@@ -80,8 +86,10 @@ const handler: NextApiHandler = async (req, res) => {
 
 		// An empty page only means "never scraped" when nothing narrowed the query.
 		// Later pages run out by design, and maxSize/onlyTrusted can filter a
-		// well-scraped season down to nothing - neither should queue a scrape.
-		const isUnfilteredFirstPage = pageNum === 0 && maxSizeInGB === 0 && onlyTrusted !== 'true';
+		// well-scraped season down to nothing - neither should queue a scrape,
+		// and neither should an episode chip with no releases yet.
+		const isUnfilteredFirstPage =
+			pageNum === 0 && maxSizeInGB === 0 && onlyTrusted !== 'true' && !season?.filter;
 
 		const trimmedImdbId = imdbId.toString().trim();
 		const trimmedSeasonNum = parseInt(seasonNum.toString().trim(), 10);
