@@ -4,7 +4,13 @@ import {
 	newznabBudgetId,
 	resolveNewznabSponsor,
 } from '@/services/newznab/auth';
-import { isMissing, markMissing, replacementFor } from '@/services/newznab/grabRecovery';
+import {
+	failedUntil,
+	isMissing,
+	markFailed,
+	markMissing,
+	replacementFor,
+} from '@/services/newznab/grabRecovery';
 import { loadUpstreamIndexers, type UpstreamIndexer } from '@/services/newznab/indexers';
 import { decryptReleaseId, hasTokenSecret } from '@/services/newznab/opaqueId';
 import { isSearchType, runSearch } from '@/services/newznab/search';
@@ -18,7 +24,12 @@ import {
 	qualifyReleaseId,
 } from '@/services/nzb2rd';
 import { getClientIp } from '@/services/rateLimit/middlewareRateLimiter';
-import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/withRateLimit';
+import {
+	checkRateLimitFor,
+	RATE_LIMIT_CONFIGS,
+	refuseIfSpent,
+	spendRateLimitFor,
+} from '@/services/rateLimit/withRateLimit';
 import { isNzbBlocked } from '@/services/takedown/blocklist';
 import { asTokens, orderCopies } from '@/services/usenetCopies';
 import { nzbAttachment, safeNzbName } from '@/utils/nzbName';
@@ -97,11 +108,14 @@ async function sendNzb(
 	removed: string,
 	alternates: string[],
 	served: string
-) {
+): Promise<boolean> {
 	// A grab token names no release, so a takedown is judged on the file itself.
 	// "No such item" is what an *arr reads as gone, and it moves on. The title
 	// below comes from the link, so it names the file and judges nothing.
-	if (await isNzbBlocked(xml)) return sendError(res, 200, 300, 'No such item');
+	if (await isNzbBlocked(xml)) {
+		sendError(res, 200, 300, 'No such item');
+		return false;
+	}
 	// The title the feed listed the release under, when the link carries one,
 	// else the NZB's own name: a file named by the token is what a watch folder
 	// then calls the release. The token only when there is neither.
@@ -114,7 +128,8 @@ async function sendNzb(
 	res.setHeader('X-Nzb-Removed', removed.replace(/[^\x20-\x7e]/g, '') || '-');
 	res.setHeader('Content-Type', 'application/x-nzb; charset=utf-8');
 	res.setHeader('Content-Disposition', nzbAttachment(name));
-	return res.status(200).send(withAlternatesMeta(named, alternates, served));
+	res.status(200).send(withAlternatesMeta(named, alternates, served));
+	return true;
 }
 
 /** HTTP 429 with a body a Newznab client can actually read. */
@@ -161,16 +176,12 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 		);
 	}
 
-	// Both budgets, in order: a grab spends a real download from the shared
-	// upstream account, so it carries a burst limit and a day-long one. The burst
-	// check runs first so a client hammering it does not also burn the day's.
+	// The burst limit counts every ask, so a client hammering the endpoint is
+	// slowed whatever it gets back. The day budgets are only read here and charged
+	// once the outcome is known, below.
 	const identifier = newznabBudgetId(auth.sponsor.shortId);
 	if (!(await checkRateLimitFor(identifier, RATE_LIMIT_CONFIGS.newznabGrab, res))) {
 		res.setHeader('X-DMM-Grab', 'burst');
-		return sendRateLimited(res);
-	}
-	if (!(await checkRateLimitFor(identifier, RATE_LIMIT_CONFIGS.newznabGrabDay, res))) {
-		res.setHeader('X-DMM-Grab', 'daily');
 		return sendRateLimited(res);
 	}
 
@@ -202,7 +213,45 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 				posting === requested || upstreams.has(posting.slice(0, posting.indexOf(':')))
 		) ?? requested;
 	if (served !== requested) console.log('Newznab grab: serving a copy of a known dead posting');
-	return servePosting(res, link, served, postings, indexers, true);
+
+	// A release that just failed fails again for a while, so a retry is answered
+	// from memory: no upstream call, nothing charged, and a Retry-After saying when
+	// asking again is worth it. A client that tries another release moves on.
+	const until = await failedUntil(identifier, requested);
+	if (until) {
+		res.setHeader('X-DMM-Grab', 'failed-recently');
+		res.setHeader('Retry-After', String(Math.max(1, Math.ceil((until - Date.now()) / 1000))));
+		return sendError(res, 200, 300, 'That release could not be downloaded');
+	}
+
+	// Read, not spent: the day's grabs count NZBs delivered, and failed grabs that
+	// still reached an upstream count against their own, smaller budget. The day's
+	// budget is read last, so its X-RateLimit-* headers are the ones a grab carries.
+	if (!(await refuseIfSpent(identifier, RATE_LIMIT_CONFIGS.newznabGrabFailedDay, res))) {
+		res.setHeader('X-DMM-Grab', 'failed-daily');
+		return sendRateLimited(res);
+	}
+	if (!(await refuseIfSpent(identifier, RATE_LIMIT_CONFIGS.newznabGrabDay, res))) {
+		res.setHeader('X-DMM-Grab', 'daily');
+		return sendRateLimited(res);
+	}
+
+	const trip: GrabTrip = { reachedUpstream: false, transient: false };
+	if (await servePosting(res, link, served, postings, indexers, true, trip)) {
+		await spendRateLimitFor(identifier, RATE_LIMIT_CONFIGS.newznabGrabDay);
+		return;
+	}
+	await markFailed(identifier, requested, trip.transient);
+	if (trip.reachedUpstream) {
+		await spendRateLimitFor(identifier, RATE_LIMIT_CONFIGS.newznabGrabFailedDay);
+	}
+}
+
+/** What one grab did on its way to an answer, across a retry on another copy. */
+interface GrabTrip {
+	reachedUpstream: boolean;
+	/** The last failure may clear on its own: an upstream error or a spent upstream cap. */
+	transient: boolean;
 }
 
 // Retry at most once, without recharging the sponsor. The replacement still
@@ -213,11 +262,12 @@ async function servePosting(
 	served: string,
 	postings: string[],
 	indexers: UpstreamIndexer[],
-	canRetry: boolean
-): Promise<void> {
+	canRetry: boolean,
+	trip: GrabTrip
+): Promise<boolean> {
 	const split = served.indexOf(':');
 	const release = { prefix: served.slice(0, split), nativeId: served.slice(split + 1) };
-	async function unavailable(capped: boolean) {
+	async function unavailable(capped: boolean): Promise<boolean> {
 		if (canRetry) {
 			const other = await replacementFor(
 				served,
@@ -235,12 +285,15 @@ async function servePosting(
 					other,
 					postings.filter((id) => id !== served && id !== other),
 					indexers,
-					false
+					false,
+					trip
 				);
 			}
 		}
+		trip.transient = capped;
 		res.setHeader('X-DMM-Grab', capped ? 'upstream-limit' : 'upstream-failed');
-		return sendError(res, 200, 300, 'That release could not be downloaded');
+		sendError(res, 200, 300, 'That release could not be downloaded');
+		return false;
 	}
 	// The posting served and the other postings, dead ones last, ride out in the
 	// NZB for nzb2rd's SABnzbd addfile to report and fall back to. Never in what is
@@ -300,7 +353,10 @@ async function servePosting(
 	const indexer = indexers.find((candidate) => candidate.prefix === release.prefix);
 	// A token minted before an indexer was removed from the config. Nothing can
 	// serve it any more, which is exactly what 300 means.
-	if (!indexer) return sendError(res, 200, 300, 'No such item');
+	if (!indexer) {
+		sendError(res, 200, 300, 'No such item');
+		return false;
+	}
 
 	if (await isMissing(served)) return unavailable(false);
 
@@ -323,6 +379,7 @@ async function servePosting(
 	}
 
 	let raw: string;
+	trip.reachedUpstream = true;
 	try {
 		raw = await fetchNzbFrom(indexer, release.nativeId);
 	} catch (error) {
@@ -334,8 +391,10 @@ async function servePosting(
 			await markMissing(served);
 			return unavailable(false);
 		}
+		trip.transient = true;
 		res.setHeader('X-DMM-Grab', 'upstream-failed');
-		return sendError(res, 200, 300, 'That release could not be downloaded');
+		sendError(res, 200, 300, 'That release could not be downloaded');
+		return false;
 	}
 
 	let cleaned;
@@ -345,7 +404,8 @@ async function servePosting(
 		if (error instanceof NzbSanitizeError) {
 			// Describes the NZB, never the server it came from — safe to pass on,
 			// and SABnzbd shows it.
-			return sendError(res, 200, 300, error.message);
+			sendError(res, 200, 300, error.message);
+			return false;
 		}
 		throw error;
 	}

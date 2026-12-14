@@ -8,6 +8,7 @@ let cache: RedisWithMemory | undefined;
 const store = () => (cache ??= new RedisWithMemory(process.env.REDIS_URL, 500));
 const missingKey = (id: string) => 'newznab:missing:' + id;
 const copiesKey = (id: string) => 'newznab:copies:' + id;
+const failedKey = (budget: string, id: string) => `newznab:failed:${budget}:${id}`;
 const HOUR = 3600;
 
 // Match the ID that toRssItem hands to the client, including old cached GUID URLs.
@@ -46,6 +47,39 @@ export async function rememberCopies(results: UsenetResult[], page: UsenetResult
 
 export async function markMissing(id: string) {
 	await store().set([[missingKey(id), '1', HOUR]]);
+}
+
+/**
+ * A grab that failed is answered from memory for a while, so a client retrying
+ * it every few seconds (one did 73 times in 5 minutes on 2026-12-14) reaches no
+ * upstream and spends nothing. A release that is gone stays failed for the
+ * longest wait. An upstream error or a spent upstream cap may clear on its own,
+ * so it is held briefly at first and longer each time it fails again.
+ *
+ * Per sponsorship: one sponsor's failure never holds back another's grab of the
+ * same release, which still tries the upstream (or the copies) as before.
+ */
+export const FAILED_GRAB_MAX_SECONDS = 600;
+const TRANSIENT_FIRST_SECONDS = 30;
+
+export async function markFailed(budget: string, id: string, transient: boolean) {
+	const [raw] = await store().get([failedKey(budget, id)]);
+	const failures = (Number(raw?.split('|')[1]) || 0) + 1;
+	const seconds = transient
+		? Math.min(FAILED_GRAB_MAX_SECONDS, TRANSIENT_FIRST_SECONDS * 2 ** (failures - 1))
+		: FAILED_GRAB_MAX_SECONDS;
+	const until = Date.now() + seconds * 1000;
+	// Remembered past its own wait, so a failure right after it counts as a repeat.
+	await store().set([
+		[failedKey(budget, id), `${until}|${failures}`, FAILED_GRAB_MAX_SECONDS * 2],
+	]);
+}
+
+/** When a recent failure of this posting stops being answered from memory, if one is. */
+export async function failedUntil(budget: string, id: string): Promise<number | undefined> {
+	const [raw] = await store().get([failedKey(budget, id)]);
+	const until = Number(raw?.split('|')[0]);
+	return until > Date.now() ? until : undefined;
 }
 
 export async function isMissing(id: string) {

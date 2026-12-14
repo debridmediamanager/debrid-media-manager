@@ -186,6 +186,18 @@ export const RATE_LIMIT_CONFIGS = {
 		windowSeconds: 86400,
 		countRefused: false,
 	},
+	// The day budget above counts only grabs that delivered an NZB (2026-12-14: a
+	// client retrying failed releases every 3 s spent 166 of it on 9 NZBs, most of
+	// the failures an upstream's shared grab cap). A failed grab that still reached an upstream is counted here
+	// instead, so a client cycling through dead releases cannot spend the upstream
+	// accounts for free. A retry of the same failed release reaches no upstream and
+	// is counted nowhere.
+	newznabGrabFailedDay: {
+		name: 'newznabGrabFailedDay',
+		rateLimit: 100,
+		windowSeconds: 86400,
+		countRefused: false,
+	},
 	// The /newznab page's grab counter: one read per page load, so this only
 	// stops a script polling it. Its own bucket so it never eats into the
 	// sponsor-status refresh the same page may fire.

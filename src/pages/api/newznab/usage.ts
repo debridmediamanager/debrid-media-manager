@@ -28,13 +28,14 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	if (!sponsor) return;
 
 	const id = newznabBudgetId(sponsor.shortId);
-	const [grabs, burst] = await Promise.all([
+	const [grabs, burst, failed] = await Promise.all([
 		peekRateLimitFor(id, RATE_LIMIT_CONFIGS.newznabGrabDay),
 		peekRateLimitFor(id, RATE_LIMIT_CONFIGS.newznabGrab),
+		peekRateLimitFor(id, RATE_LIMIT_CONFIGS.newznabGrabFailedDay),
 	]);
 
 	res.setHeader('Cache-Control', 'no-store');
-	return res.status(200).json({ grabs, burst });
+	return res.status(200).json({ grabs, burst, failed });
 }
 
 export default withIpRateLimit(handler, RATE_LIMIT_CONFIGS.newznabUsage);

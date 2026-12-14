@@ -1,0 +1,705 @@
+{
+	"bursts": {
+		"retried-alone": [
+			{
+				"second": 0,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 6,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 9,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 12,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 15,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 18,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 22,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 25,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 29,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 33,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 36,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 40,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 44,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 100,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 105,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 109,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 114,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 117,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 121,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 124,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 127,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 130,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 133,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 136,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 139,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 142,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 145,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 148,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 151,
+				"posting": 0,
+				"status": 429,
+				"bytes": 94
+			},
+			{
+				"second": 161,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 164,
+				"posting": 0,
+				"status": 429,
+				"bytes": 94
+			},
+			{
+				"second": 167,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 170,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 174,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 177,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 179,
+				"posting": 0,
+				"status": 429,
+				"bytes": 94
+			},
+			{
+				"second": 182,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 186,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 188,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 191,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 194,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 196,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 199,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 201,
+				"posting": 0,
+				"status": 429,
+				"bytes": 94
+			},
+			{
+				"second": 204,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 207,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 211,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 213,
+				"posting": 0,
+				"status": 429,
+				"bytes": 94
+			},
+			{
+				"second": 223,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 226,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 229,
+				"posting": 0,
+				"status": 429,
+				"bytes": 94
+			},
+			{
+				"second": 232,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 235,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 238,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 241,
+				"posting": 0,
+				"status": 429,
+				"bytes": 94
+			},
+			{
+				"second": 244,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 247,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 250,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 253,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 257,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 260,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 263,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 266,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 269,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 272,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 275,
+				"posting": 0,
+				"status": 429,
+				"bytes": 94
+			},
+			{
+				"second": 284,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 287,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 290,
+				"posting": 0,
+				"status": 429,
+				"bytes": 94
+			},
+			{
+				"second": 293,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 295,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 298,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 301,
+				"posting": 0,
+				"status": 429,
+				"bytes": 94
+			}
+		],
+		"retried-beside-a-served-copy": [
+			{
+				"second": 0,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 5,
+				"posting": 1,
+				"status": 200,
+				"bytes": 674166
+			},
+			{
+				"second": 9,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 11,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 15,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 18,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 20,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 90,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 93,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 96,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 98,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 101,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 104,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 108,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 110,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 113,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 115,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 118,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 121,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 123,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 127,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 130,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 132,
+				"posting": 0,
+				"status": 429,
+				"bytes": 94
+			},
+			{
+				"second": 152,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 154,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 157,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 160,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 163,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 166,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 168,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 171,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 174,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 177,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 180,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 183,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 186,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 188,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 191,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 194,
+				"posting": 0,
+				"status": 429,
+				"bytes": 94
+			},
+			{
+				"second": 219,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 228,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 231,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			},
+			{
+				"second": 240,
+				"posting": 0,
+				"status": 200,
+				"bytes": 109
+			}
+		]
+	},
+	"source": "Production access log, 2026-12-14: one client's requests for two releases, reduced to timing and outcome. posting = distinct grab token, in order of first request. bytes 109 = the 300 'That release could not be downloaded' error, 94 = the 429 'Request limit reached' error, larger = an NZB. The application log for both windows shows the upstream's shared grab cap spent ('refusing a grab ... over its grab limit') and the upstream's own 429s."
+}

@@ -207,7 +207,7 @@ describe('Newznab setup page, for a sponsor', () => {
 			screen.getByText(`${RATE_LIMIT_CONFIGS.newznabGrabDay.rateLimit} grabs`)
 		).toBeTruthy();
 		expect(screen.getAllByText('per minute')).toHaveLength(2);
-		expect(screen.getByText('per day')).toBeTruthy();
+		expect(screen.getByText('per day, failed grabs not counted')).toBeTruthy();
 		expect(screen.getByText(/counted against your DMM API key, not your IP/)).toBeTruthy();
 	});
 
@@ -271,6 +271,40 @@ describe('Newznab setup page, grab counter', () => {
 		expect(counter.querySelector('time')?.dateTime).toBe(new Date(2000000000000).toISOString());
 		expect(fetchMock).toHaveBeenCalledTimes(1);
 	});
+	// A client refused for failed grabs must see why, not "12 of 250" and nothing blocked.
+	it('names the failed-grab budget when it is what blocks the key', async () => {
+		asSponsor();
+		fetchMock.mockResolvedValue({
+			ok: true,
+			json: async () => ({
+				grabs: { used: 12, limit: 250, freesAt: null },
+				burst: { used: 1, limit: 15, freesAt: null },
+				failed: { used: 100, limit: 100, freesAt: 2000000000000 },
+			}),
+		});
+		render(<NewznabSetupPage />);
+		const counter = await screen.findByTestId('grab-counter');
+		expect(counter).toHaveTextContent('12 of 250');
+		expect(counter).toHaveTextContent('100 of 100 failed grabs that reached an indexer');
+		expect(counter).toHaveTextContent('DMM failed-grab limit reached');
+		expect(counter.querySelector('time')?.dateTime).toBe(new Date(2000000000000).toISOString());
+	});
+
+	it('leaves failed grabs out of the counter while there are none', async () => {
+		asSponsor();
+		fetchMock.mockResolvedValue({
+			ok: true,
+			json: async () => ({
+				grabs: { used: 3, limit: 250, freesAt: null },
+				failed: { used: 0, limit: 100, freesAt: null },
+			}),
+		});
+		render(<NewznabSetupPage />);
+		const counter = await screen.findByTestId('grab-counter');
+		expect(counter).not.toHaveTextContent('failed grabs that reached');
+		expect(counter).toHaveTextContent('Failed grabs do not count against the daily limit');
+	});
+
 	it("shows a sponsor how many of the day's grabs the key has spent", async () => {
 		asSponsor();
 		answerUsage({ used: 37, limit: 250, windowSeconds: 86400, freesAt: null });

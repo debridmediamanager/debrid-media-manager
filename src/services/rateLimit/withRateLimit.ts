@@ -118,6 +118,35 @@ export async function checkRateLimitFor(
 }
 
 /**
+ * Refuses, with the same headers `checkRateLimitFor` writes, when a budget is
+ * already spent, and spends nothing either way: for a budget charged only once
+ * the request has turned out to be worth charging (see `spendRateLimitFor`).
+ * Requests in flight together can overshoot it by as many as are in flight.
+ */
+export async function refuseIfSpent(
+	identifier: string,
+	config: RateLimitConfig,
+	res: NextApiResponse
+): Promise<boolean> {
+	if (getWhitelistedIps().has(identifier)) return true;
+	const { used, limit, freesAt } = await getRateLimiter().peek(identifier, config);
+	const now = Date.now();
+	const reset = freesAt ?? now + config.windowSeconds * 1000;
+	res.setHeader('X-RateLimit-Limit', String(limit));
+	res.setHeader('X-RateLimit-Remaining', String(Math.max(0, limit - used)));
+	res.setHeader('X-RateLimit-Reset', String(reset));
+	if (used < limit) return true;
+	res.setHeader('Retry-After', String(Math.max(1, Math.ceil((reset - now) / 1000))));
+	return false;
+}
+
+/** Spends one slot of a budget after the fact, writing no headers. */
+export async function spendRateLimitFor(identifier: string, config: RateLimitConfig) {
+	if (getWhitelistedIps().has(identifier)) return;
+	await getRateLimiter().check(identifier, config);
+}
+
+/**
  * What an identifier has spent of a budget, without spending any of it: for a
  * page that shows a caller how close it is to a limit.
  */

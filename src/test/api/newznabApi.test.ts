@@ -20,12 +20,14 @@ import { getUpstreamLimiter } from '@/services/newznab/upstreamLimiter';
 import { _resetUpstreamCapsForTest } from '@/services/newznab/upstreamQuery';
 import { parseNewznabResponse } from '@/services/nzb2rd';
 import { RATE_LIMIT_CONFIGS, RedisRateLimiter } from '@/services/rateLimit/middlewareRateLimiter';
+import { peekRateLimitFor } from '@/services/rateLimit/withRateLimit';
 import { repository } from '@/services/repository';
 import { setBlocklistForTests } from '@/services/takedown/blocklist';
 import { WANTED_NZB_PREFIX } from '@/services/wantedHistory';
 import cocaineBear from '@/test/fixtures/easynews/nzb2rd-search-cocaine-bear-2023-2026-11-08.json';
 import althubMovie from '@/test/fixtures/newznab-fresh/althub-movie-2026-10-31.json';
 import drunkenslugMovie from '@/test/fixtures/newznab-fresh/drunkenslug-movie-2026-10-31.json';
+import failedRetries from '@/test/fixtures/newznab/failed-grab-retries-2026-12-14.json';
 import recovery from '@/test/fixtures/newznab/grab-recovery-2026-12-12.json';
 import finderMovie from '@/test/fixtures/newznab/nzbfinder-movie-2026-12-12.json';
 import nzbgeekMovie from '@/test/fixtures/newznab/nzbgeek-movie-2026-11-01.json';
@@ -1064,15 +1066,20 @@ describe('Newznab grab recovery', () => {
 		}
 	});
 
-	it('does not remember or fan out transient upstream failures', async () => {
+	it('does not mark a transient upstream failure missing or fan it out, and holds a retry only briefly', async () => {
 		const id = 'ds:timeout-replay';
 		await list([
 			{ ...primary, id },
 			{ ...exact, id: 'ah:other' },
 		]);
+		vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-12T12:00:00Z') });
 		fetchMock.mockRejectedValueOnce(new Error('timeout'));
 		expect(body(await grab(id))).toContain('code="300"');
+		// Held only briefly, then asked again of the same upstream.
+		expect((await grab(id))._getHeaders()['X-DMM-Grab']).toBe('failed-recently');
+		vi.setSystemTime(new Date('2026-12-12T12:00:31Z'));
 		expect(body(await grab(id))).toContain('first-article@news');
+		vi.useRealTimers();
 		expect(fetchedUrls().every((url) => url.startsWith(FIRST_HOST))).toBe(true);
 	});
 });
@@ -2320,5 +2327,181 @@ describe('GET /api/newznab/api names the NZB it serves after the release', () =>
 
 		expect(filenameStar(res)).toBe(`${'A'.repeat(198)}🎬.nzb`);
 		expect(disposition(res)).toContain(`filename="${'A'.repeat(198)}__.nzb"`);
+	});
+});
+
+// On 2026-12-14 one client asked for a release DMM could not serve 73 times in
+// five minutes, and for another one 42 times while a copy of it had already been
+// served. Most of those failed on an upstream's shared grab cap, and each failed
+// ask spent one of the sponsor's 250 daily grabs. The replay below is that log's
+// timing and order, with the upstream failing each way it can: its shared cap
+// spent, a server error, or the release gone.
+describe('GET /api/newznab/api repeated grabs of a release that failed', () => {
+	const daily = () => peekRateLimitFor(`sponsor:${shortId}`, RATE_LIMIT_CONFIGS.newznabGrabDay);
+	const upstreamGets = () => fetchedUrls().filter((url) => url.includes('t=get')).length;
+	const start = Date.parse('2026-12-14T09:18:02Z');
+	/** Answers as another sponsorship from here on; `daily()` follows it. */
+	function asSponsor(id: string) {
+		shortId = id;
+		mockRepo.getSponsorByDmmApiKey = vi.fn().mockResolvedValue({
+			isSponsor: true,
+			sources: ['github'],
+			shortId: id,
+			githubUsername: 'someone',
+			keyVersion: 1,
+		});
+	}
+
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	async function replay(requests: { second: number; posting: number }[], tokens: string[]) {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		const answers: MockResponse[] = [];
+		for (const { second, posting } of requests) {
+			vi.setSystemTime(start + second * 1000);
+			answers.push(await run({ t: 'get', id: tokens[posting], apikey: SPONSOR_KEY }));
+		}
+		return answers;
+	}
+
+	const finnish = failedRetries.bursts['retried-alone'];
+	const murder = failedRetries.bursts['retried-beside-a-served-copy'];
+
+	it.each([
+		['an upstream server error', 4, () => ({ ok: false, status: 503, text: async () => '' })],
+		['a release the upstream no longer has', 1, () => textResponse(ERROR_ENVELOPE)],
+	])('backs off the upstream and charges no daily grab after %s', async (_, gets, failure) => {
+		fetchMock.mockImplementation(async (input: unknown) => {
+			const url = String(input);
+			if (url.includes('t=get')) return failure();
+			return jsonResponse(FIRST_RESPONSE);
+		});
+
+		const answers = await replay(finnish, [encryptReleaseId('ds', 'dead-posting')]);
+
+		// Gone: asked once. An upstream error: asked again after 30 s, 1 min and
+		// 2 min of backoff, against 65 asks in the recorded five minutes.
+		expect(upstreamGets()).toBe(gets);
+		expect((await daily()).used).toBe(0);
+		// Every answer still says the release failed, so the client moves on.
+		for (const answer of answers) {
+			expect(body(answer)).toMatch(/<error code="(300|500)"/);
+		}
+		const retried = answers.find(
+			(answer) => answer._getHeaders()['X-DMM-Grab'] === 'failed-recently'
+		);
+		expect(Number(retried?._getHeaders()['Retry-After'])).toBeGreaterThan(0);
+	});
+
+	it("charges nothing while the upstream's shared grab cap is spent, as on 2026-12-14", async () => {
+		setIndexers([{ ...INDEXERS[0], grabLimit: { rateLimit: 1, windowSeconds: 86400 } }]);
+		const failedBudget = () =>
+			peekRateLimitFor(`sponsor:${shortId}`, RATE_LIMIT_CONFIGS.newznabGrabFailedDay);
+		// Another sponsor spends the upstream's whole allowance first.
+		const owner = shortId;
+		asSponsor('Zfirst');
+		expect(
+			body(await run({ t: 'get', id: encryptReleaseId('ds', 'other'), apikey: SPONSOR_KEY }))
+		).toContain('first-article@news');
+		asSponsor(owner);
+		fetchMock.mockClear();
+
+		const answers = await replay(finnish, [encryptReleaseId('ds', 'capped-posting')]);
+
+		expect(upstreamGets()).toBe(0);
+		expect((await daily()).used).toBe(0);
+		expect((await failedBudget()).used).toBe(0);
+		const outcomes = answers.map((answer) => answer._getHeaders()['X-DMM-Grab']);
+		expect(outcomes[0]).toBe('upstream-limit');
+		expect(outcomes).toContain('failed-recently');
+	});
+
+	it('holds a failure for the sponsor who met it, not for another asking the same release', async () => {
+		fetchMock.mockImplementation(async (input: unknown) =>
+			String(input).includes('t=get')
+				? { ok: false, status: 503, text: async () => '' }
+				: jsonResponse(FIRST_RESPONSE)
+		);
+		const id = encryptReleaseId('ds', 'flaky-posting');
+		await run({ t: 'get', id, apikey: SPONSOR_KEY });
+		expect((await run({ t: 'get', id, apikey: SPONSOR_KEY }))._getHeaders()['X-DMM-Grab']).toBe(
+			'failed-recently'
+		);
+
+		asSponsor('Zsomeone-else');
+		fetchMock.mockImplementation(async (input: unknown) =>
+			String(input).includes('t=get') ? textResponse(RAW_NZB) : jsonResponse(FIRST_RESPONSE)
+		);
+		const other = await run({ t: 'get', id, apikey: SPONSOR_KEY });
+		expect(other._getHeaders()['X-DMM-Grab']).toBe('fetched');
+	});
+
+	it('reports the day budget, not the failed-grab one, in the headers of a delivered NZB', async () => {
+		const res = await run({
+			t: 'get',
+			id: encryptReleaseId('ds', 'fine'),
+			apikey: SPONSOR_KEY,
+		});
+
+		expect(res._getHeaders()['X-DMM-Grab']).toBe('fetched');
+		expect(res._getHeaders()['X-RateLimit-Limit']).toBe(
+			String(RATE_LIMIT_CONFIGS.newznabGrabDay.rateLimit)
+		);
+		expect((await daily()).used).toBe(1);
+	});
+
+	it('stops a client cycling through different failing releases at the failed-grab budget', async () => {
+		fetchMock.mockImplementation(async (input: unknown) =>
+			String(input).includes('t=get')
+				? { ok: false, status: 503, text: async () => '' }
+				: jsonResponse(FIRST_RESPONSE)
+		);
+		const cap = RATE_LIMIT_CONFIGS.newznabGrabFailedDay.rateLimit;
+		vi.useFakeTimers({ toFake: ['Date'] });
+		for (let i = 0; i < cap; i++) {
+			// Spaced past the burst limit, so only the day budgets are in play.
+			vi.setSystemTime(start + i * 5000);
+			await run({ t: 'get', id: encryptReleaseId('ds', `dead-${i}`), apikey: SPONSOR_KEY });
+		}
+		expect(upstreamGets()).toBe(cap);
+
+		vi.setSystemTime(start + cap * 5000);
+		const refused = await run({
+			t: 'get',
+			id: encryptReleaseId('ds', 'one-more'),
+			apikey: SPONSOR_KEY,
+		});
+
+		expect(upstreamGets()).toBe(cap);
+		expect(refused._getStatusCode()).toBe(429);
+		expect(refused._getHeaders()['X-DMM-Grab']).toBe('failed-daily');
+		expect((await daily()).used).toBe(0);
+	});
+
+	it('charges the one grab that delivered an NZB, not the retries of the dead posting beside it', async () => {
+		fetchMock.mockImplementation(async (input: unknown) => {
+			const url = String(input);
+			if (url.includes('t=get')) {
+				return url.includes('id=dead-posting')
+					? { ok: false, status: 503, text: async () => '' }
+					: textResponse(RAW_NZB);
+			}
+			return jsonResponse(FIRST_RESPONSE);
+		});
+
+		const answers = await replay(murder, [
+			encryptReleaseId('ds', 'dead-posting'),
+			encryptReleaseId('ah', 'working-copy'),
+		]);
+
+		// The dead posting is asked at 0 s, then at 90 s (the client paused from 20 s
+		// to 90 s) and at 152 s, each after its backoff ran out; the copy once.
+		const upstream = murder.map((_, i) => answers[i]._getHeaders()['X-DMM-Grab']);
+		expect(upstream.filter((grab) => grab === 'upstream-failed')).toHaveLength(3);
+		expect(upstream.filter((grab) => grab === 'fetched')).toHaveLength(1);
+		expect(upstreamGets()).toBe(3 + 1);
+		expect((await daily()).used).toBe(1);
 	});
 });

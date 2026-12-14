@@ -46,7 +46,11 @@ const API_PATH = '/api';
 const LIMITS = [
 	{ label: `${RATE_LIMIT_CONFIGS.newznabSearch.rateLimit} searches`, per: 'per minute' },
 	{ label: `${RATE_LIMIT_CONFIGS.newznabGrab.rateLimit} grabs`, per: 'per minute' },
-	{ label: `${RATE_LIMIT_CONFIGS.newznabGrabDay.rateLimit} grabs`, per: 'per day' },
+	// Only grabs that delivered an NZB count against the day; see configs.ts.
+	{
+		label: `${RATE_LIMIT_CONFIGS.newznabGrabDay.rateLimit} grabs`,
+		per: 'per day, failed grabs not counted',
+	},
 ];
 
 const CATEGORIES = [
@@ -93,7 +97,11 @@ interface GrabUsage {
  * guide, and an error box there would only suggest the indexer is broken.
  */
 function GrabCounter() {
-	const [data, setUsage] = useState<{ grabs: GrabUsage; burst?: GrabUsage } | null>(null);
+	const [data, setUsage] = useState<{
+		grabs: GrabUsage;
+		burst?: GrabUsage;
+		failed?: GrabUsage;
+	} | null>(null);
 
 	useEffect(() => {
 		let cancelled = false;
@@ -109,14 +117,21 @@ function GrabCounter() {
 	}, []);
 
 	if (!data) return null;
-	const { grabs: usage, burst } = data;
+	const { grabs: usage, burst, failed } = data;
 	const dailyFull = usage.used >= usage.limit;
 	const burstFull = burst && burst.used >= burst.limit;
-	const blocked = dailyFull || burstFull;
+	const failedFull = failed && failed.used >= failed.limit;
+	const blocked = dailyFull || burstFull || failedFull;
 	const retry =
-		(dailyFull && !usage.freesAt) || (burstFull && !burst?.freesAt)
+		(dailyFull && !usage.freesAt) ||
+		(burstFull && !burst?.freesAt) ||
+		(failedFull && !failed?.freesAt)
 			? null
-			: Math.max(usage.freesAt ?? 0, burst?.freesAt ?? 0);
+			: Math.max(
+					dailyFull ? (usage.freesAt ?? 0) : 0,
+					burstFull ? (burst?.freesAt ?? 0) : 0,
+					failedFull ? (failed?.freesAt ?? 0) : 0
+				);
 
 	// A budget that counts refused grabs can read over its limit; the overflow
 	// is retries, not downloads, so it is not shown as such.
@@ -135,13 +150,23 @@ function GrabCounter() {
 					in the last minute.{' '}
 				</>
 			)}
+			{failed && failed.used > 0 && (
+				<>
+					<strong>
+						{Math.min(failed.used, failed.limit)} of {failed.limit}
+					</strong>{' '}
+					failed grabs that reached an indexer.{' '}
+				</>
+			)}
 			{blocked && (
 				<span className="block text-amber-200">
-					{dailyFull && burstFull
-						? 'Both DMM limits reached.'
-						: dailyFull
-							? 'DMM daily limit reached.'
-							: 'DMM minute limit reached.'}{' '}
+					{failedFull
+						? 'DMM failed-grab limit reached.'
+						: dailyFull && burstFull
+							? 'Both DMM limits reached.'
+							: dailyFull
+								? 'DMM daily limit reached.'
+								: 'DMM minute limit reached.'}{' '}
 					{retry ? (
 						<>
 							The next one frees up at{' '}
@@ -161,8 +186,10 @@ function GrabCounter() {
 				</span>
 			)}
 			<span className="block text-gray-400">
-				Stored NZBs still count against DMM limits. They skip the upstream download.
-				Upstream limits are separate and their remaining quota is unknown.
+				Stored NZBs still count against DMM limits. They skip the upstream download. Failed
+				grabs do not count against the daily limit, and asking again for a release that just
+				failed gets the same answer for a few minutes without trying again. Upstream limits
+				are separate and their remaining quota is unknown.
 			</span>
 		</p>
 	);
