@@ -111,8 +111,11 @@ export async function upsertRexDirectRecord(
 	}
 }
 
-/** Drop `name`'s records of `type`: an AAAA whose address no longer reaches the server. */
-export async function removeRexDirectRecords(name: string, type: 'AAAA'): Promise<void> {
+/**
+ * Drop `name`'s records of `type`: an AAAA whose address no longer reaches the server,
+ * or every record of a name nobody has asked about in a month (`rexDirectDnsSweep`).
+ */
+export async function removeRexDirectRecords(name: string, type: 'A' | 'AAAA'): Promise<void> {
 	const { token, zone } = config();
 	const list = await cf(
 		`/zones/${zone}/dns_records?type=${type}&name=${encodeURIComponent(name)}`,

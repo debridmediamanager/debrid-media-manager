@@ -44,6 +44,10 @@ vi.mock('@/services/scrapedVerdicts/sweep', () => trashSweepMocks);
 const wantedListMocks = vi.hoisted(() => ({ syncDueWantedLists: vi.fn() }));
 vi.mock('@/services/wantedLists', () => wantedListMocks);
 
+// Calls Cloudflare; `rexDirectDnsSweep.test.ts` drives the real one.
+const rexDirectSweepMocks = vi.hoisted(() => ({ sweepIdleRexDirectRecords: vi.fn() }));
+vi.mock('@/services/rexDirectDnsSweep', () => rexDirectSweepMocks);
+
 import handler from '@/pages/api/observability/cron';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
 
@@ -56,6 +60,7 @@ beforeEach(() => {
 	trashSweepMocks.sweepWrittenBackTrash.mockResolvedValue(undefined);
 	markerMocks.reconcileNzb2rdMarkers.mockResolvedValue(undefined);
 	wantedListMocks.syncDueWantedLists.mockResolvedValue({ synced: 0, failed: 0 });
+	rexDirectSweepMocks.sweepIdleRexDirectRecords.mockResolvedValue(undefined);
 });
 
 describe('API /api/observability/cron', () => {
@@ -298,6 +303,36 @@ describe('API /api/observability/cron', () => {
 
 		expect(res.status).toHaveBeenCalledWith(200);
 		expect(res._getData()).toMatchObject({ success: true, transferFilings: undefined });
+	});
+
+	it('gives back the DNS records of rex-direct names gone for a month on every tick', async () => {
+		process.env.CRON_SECRET = 'test-secret';
+		healthMocks.runHealthCheckNow.mockResolvedValue(null);
+		torrentioMocks.runTorrentioHealthCheckNow.mockResolvedValue(undefined);
+		rexDirectSweepMocks.sweepIdleRexDirectRecords.mockResolvedValue({ removed: 3, failed: 0 });
+
+		const res = createMockResponse();
+		await handler(createMockRequest({ method: 'POST', query: { secret: 'test-secret' } }), res);
+
+		expect(rexDirectSweepMocks.sweepIdleRexDirectRecords).toHaveBeenCalledTimes(1);
+		expect(res._getData()).toMatchObject({
+			success: true,
+			rexDirectSwept: { removed: 3, failed: 0 },
+		});
+	});
+
+	it('keeps the tick when sweeping rex-direct records throws', async () => {
+		process.env.CRON_SECRET = 'test-secret';
+		healthMocks.runHealthCheckNow.mockResolvedValue(null);
+		torrentioMocks.runTorrentioHealthCheckNow.mockResolvedValue(undefined);
+		rexDirectSweepMocks.sweepIdleRexDirectRecords.mockRejectedValue(new Error('db down'));
+		vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+		const res = createMockResponse();
+		await handler(createMockRequest({ method: 'POST', query: { secret: 'test-secret' } }), res);
+
+		expect(res.status).toHaveBeenCalledWith(200);
+		expect(res._getData()).toMatchObject({ success: true, rexDirectSwept: undefined });
 	});
 
 	it('settles Usenet markers and waiter lists on every tick and reports what it did', async () => {

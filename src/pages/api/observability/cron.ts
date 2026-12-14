@@ -13,6 +13,7 @@ import { sweepFreshPosts } from '@/services/newznab/search';
 import { reconcileNzb2rdMarkers, type MarkerReconcileResult } from '@/services/nzb2rdMarkers';
 import { repository } from '@/services/repository';
 import { deliverFreeRequests } from '@/services/requestDelivery';
+import { sweepIdleRexDirectRecords, type RexDirectSweepResult } from '@/services/rexDirectDnsSweep';
 import { sweepWrittenBackTrash, type SweepResult } from '@/services/scrapedVerdicts/sweep';
 import { fileCompletedTransfers, type FilingSweepResult } from '@/services/transferFilingSweep';
 import { syncDueWantedLists } from '@/services/wantedLists';
@@ -52,6 +53,7 @@ interface CronResponse {
 	usenetDeadPruned?: number;
 	wantedEventsPruned?: number;
 	wantedNzbsPruned?: number;
+	rexDirectSwept?: RexDirectSweepResult;
 	error?: string;
 }
 
@@ -233,6 +235,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 			console.error('[Cron] Pruning unreferenced wanted NZBs failed:', e);
 		}
 
+		// rex-direct names hold DNS records in a zone with a fixed quota; a server gone
+		// for a month gives its records back so new servers can still get a name.
+		let rexDirectSwept: RexDirectSweepResult | undefined;
+		try {
+			rexDirectSwept = await sweepIdleRexDirectRecords();
+		} catch (e) {
+			console.error('[Cron] Sweeping idle rex-direct records failed:', e);
+		}
+
 		return res.status(200).json({
 			success: true,
 			timestamp: new Date().toISOString(),
@@ -261,6 +272,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 			usenetDeadPruned,
 			wantedEventsPruned,
 			wantedNzbsPruned,
+			rexDirectSwept,
 		});
 	} catch (error) {
 		console.error('[Cron] Job failed:', error);

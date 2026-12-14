@@ -102,6 +102,37 @@ export class RexDirectService extends DatabaseClient {
 		});
 	}
 
+	/**
+	 * Names that still hold DNS records but whose server has not called since `before`.
+	 * Every heartbeat refreshes `updatedAt`, so it is the server's last call.
+	 */
+	public async idleWithRecords(
+		before: Date,
+		limit: number
+	): Promise<{ machineIdentifier: string; hash: string; updatedAt: Date }[]> {
+		return this.prisma.rexDirectName.findMany({
+			where: {
+				updatedAt: { lt: before },
+				OR: [{ lastIp: { not: null } }, { lastLanIp: { not: null } }],
+			},
+			select: { machineIdentifier: true, hash: true, updatedAt: true },
+			orderBy: { updatedAt: 'asc' },
+			take: limit,
+		});
+	}
+
+	/**
+	 * After the sweep removed a name's records: forget the IPs they pointed at, so the
+	 * server's next call writes them again (`register` skips an unchanged IP), and keep
+	 * `updatedAt` as the server's last call rather than the time of the sweep.
+	 */
+	public async forgetRecords(machineIdentifier: string, lastSeen: Date): Promise<void> {
+		await this.prisma.rexDirectName.update({
+			where: { machineIdentifier },
+			data: { lastIp: null, lastLanIp: null, updatedAt: lastSeen },
+		});
+	}
+
 	/** Whether this machine already has a name: a new one counts against its account's cap. */
 	public async exists(machineIdentifier: string): Promise<boolean> {
 		return (await this.prisma.rexDirectName.count({ where: { machineIdentifier } })) > 0;
