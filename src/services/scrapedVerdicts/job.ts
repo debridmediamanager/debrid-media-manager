@@ -10,7 +10,7 @@ import { getSiteSetting } from '@/services/siteSettings';
 import { namedEpisodes, namedSeasons } from '@/utils/seasonNaming';
 import { identifiedAnswers, identifiedShowVerdicts } from './identified';
 import { classifyFilenames, modelKey, type ModelAnswer } from './model';
-import { adultTagged, decide, decideWithoutModel, foundTitles, type Verdict } from './rules';
+import { adultTagged, decide, decideWithoutModel, fold, foundTitles, type Verdict } from './rules';
 
 /**
  * Keeps movie pages free of results that are not the movie. A page view hides
@@ -296,8 +296,13 @@ export async function judgeShowPage(
 		}
 		const titles = [...new Set(pairs.map((p) => p.title))];
 		// An adult show's own releases are adult content: the check would empty its pages.
+		// A release named only by a title the show dropped is the other work going by it.
 		const tagged = new Set(
-			show.adult ? [] : titles.filter((title) => adultTagged(title, show.titles))
+			titles.filter(
+				(title) =>
+					(!show.adult && adultTagged(title, show.titles)) ||
+					namedAsDroppedTitle(title, show)
+			)
 		);
 		const unjudged = titles.filter(
 			(title) => !byTitle.has(titleKeyOf(title)) && !tagged.has(title)
@@ -492,6 +497,29 @@ async function adultShowVerdicts(
 }
 
 /** A release of the show itself: one of its titles with a season or episode named. */
+/**
+ * Named by a working title the show dropped that another work goes by, and by none
+ * of the show's own titles. Nocturne was made as "Lazarus": `Lazarus.S01E08.Unforgettable.Fire`
+ * on its page is the 2025 anime, which content-identifier could not tell from Harlan
+ * Coben's Lazarus, so it never named either with confidence. On the first pages of 45
+ * popular shows and 120 random ones, and every season of 24, made as "24 Hours"
+ * (2026-12-15), this matched 215 names, all another work: 207 Lazarus releases on
+ * Nocturne and 8 of the anime Mechanical Marie on Silo, made as "Mechanical". A name
+ * holding a title of the show's own is never one, though shorter than foundTitles reads:
+ * `24.Hours.In.A.And.E` stays on 24's page for the identifier to judge.
+ */
+export function namedAsDroppedTitle(
+	title: string,
+	show: { titles: string[]; droppedTitles?: string[] }
+): boolean {
+	const dropped = show.droppedTitles ?? [];
+	if (dropped.length === 0 || foundTitles(title, dropped).length === 0) return false;
+	// foundTitles passes over a title shorter than three letters, as 24 is
+	const folded = fold(title);
+	const own = show.titles.map(fold).filter((t) => t.trim().length >= 2);
+	return !own.some((t) => folded.includes(t)) && foundTitles(title, show.titles).length === 0;
+}
+
 export function ownRelease(title: string, showTitles: string[]): boolean {
 	return (
 		foundTitles(title, showTitles).length > 0 &&

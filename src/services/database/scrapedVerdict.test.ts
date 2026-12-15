@@ -1,3 +1,4 @@
+import nocturne from '@/services/scrapedVerdicts/__fixtures__/nocturne-working-title-2026-12-15.json';
 import starWarsImdb from '@/test/fixtures/metadata/imdb-tt0076759-star-wars.json';
 import qosImdb from '@/test/fixtures/metadata/imdb-tt0830515-quantum-of-solace.json';
 import qosFind from '@/test/fixtures/metadata/tmdb-find-tt0830515-quantum-of-solace.json';
@@ -16,7 +17,7 @@ const tx = vi.hoisted(() => ({
 }));
 
 const prismaMock = vi.hoisted(() => ({
-	imdbTitleBasics: { findUnique: vi.fn() },
+	imdbTitleBasics: { findUnique: vi.fn(), findMany: vi.fn() },
 	imdbTitleAkas: { findMany: vi.fn() },
 	scrapedTrue: { findUnique: vi.fn(), findMany: vi.fn() },
 	scraped: { findUnique: vi.fn(), findMany: vi.fn() },
@@ -107,6 +108,47 @@ describe('ScrapedVerdictService', () => {
 		it('fails rather than judging the page without TMDB’s titles', async () => {
 			tmdbMock.getTmdbTvInfo.mockRejectedValue(new Error('TMDB 503'));
 			await expect(service.getShowTitles('tt3590338')).rejects.toThrow('TMDB 503');
+		});
+
+		it('leaves out a working title another work goes by, and names it', async () => {
+			// Nocturne's akas as dmmdb held them on 2026-12-15: "Lazarus" (US) is its
+			// working title, and the primary title of two other shows
+			prismaMock.imdbTitleBasics.findUnique.mockResolvedValue(nocturne.basics);
+			prismaMock.imdbTitleAkas.findMany.mockResolvedValue(nocturne.akas);
+			prismaMock.imdbTitleBasics.findMany.mockImplementation(async ({ where }: any) =>
+				nocturne.otherWorksTitled
+					.filter((t) => where.primaryTitle.in.includes(t))
+					.map((primaryTitle) => ({ primaryTitle }))
+			);
+			tmdbMock.searchTmdbByImdb.mockResolvedValue({ movie_results: [], tv_results: [] });
+
+			const show = await service.getShowTitles('tt26598805');
+			expect(show?.titles).toEqual(
+				expect.arrayContaining(['Nocturne', 'Nocturno', 'Ноктюрн'])
+			);
+			expect(show?.titles).not.toContain('Lazarus');
+			expect(show?.droppedTitles).toEqual(['Lazarus']);
+			// a working title no other work goes by stays one of the show's titles
+			expect(show?.titles).toContain('Untitled Tim Van Patten/Liev Schreiber Project');
+			expect(prismaMock.imdbTitleBasics.findMany).toHaveBeenCalledWith(
+				expect.objectContaining({
+					where: expect.objectContaining({
+						primaryTitle: {
+							in: ['Lazarus', 'Untitled Tim Van Patten/Liev Schreiber Project'],
+						},
+						tconst: { not: 'tt26598805' },
+						titleType: { in: expect.arrayContaining(['movie', 'tvSeries']) },
+					}),
+				})
+			);
+			const types = prismaMock.imdbTitleBasics.findMany.mock.calls[0][0].where.titleType.in;
+			expect(types).not.toContain('tvEpisode');
+		});
+
+		it('asks about no other work when the show has no working title', async () => {
+			const show = await service.getShowTitles('tt3590338');
+			expect(show?.droppedTitles).toEqual([]);
+			expect(prismaMock.imdbTitleBasics.findMany).not.toHaveBeenCalled();
 		});
 
 		it('keeps IMDb’s titles alone when TMDB has no record', async () => {

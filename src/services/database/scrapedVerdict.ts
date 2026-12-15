@@ -2,7 +2,7 @@ import { TMDB_MOVIE_APPEND, TMDB_TV_APPEND } from '@/services/metadata';
 import { getMetadataCache } from '@/services/metadataCache';
 import type { MovieContext, Verdict } from '@/services/scrapedVerdicts/rules';
 import { fold } from '@/services/scrapedVerdicts/rules';
-import { isMovieTitleType } from '@/utils/imdbTitleTypes';
+import { isMovieTitleType, MOVIE_TITLE_TYPES, SHOW_TITLE_TYPES } from '@/utils/imdbTitleTypes';
 import { getTmdbAuth } from '@/utils/tmdbAuth';
 import { tmdbTranslatedTitles } from '@/utils/tmdbTranslations';
 import { Prisma } from '@prisma/client';
@@ -221,10 +221,21 @@ export class ScrapedVerdictService extends DatabaseClient {
 		};
 	}
 
-	/** A series' titles in every language and its start year, for judging a report on it. */
-	public async getShowTitles(
-		imdbId: string
-	): Promise<{ name: string; titles: string[]; year: number; adult: boolean } | null> {
+	/**
+	 * A show's name, year and every title it is known by, in every language. A working
+	 * title IMDb lists (`types` `working`) that a film or another show goes by is left
+	 * out of `titles` and named in `droppedTitles`: Nocturne (tt26598805) was made as
+	 * "Lazarus", so on 2026-12-15 its season page held 207 releases of the anime Lazarus
+	 * and of Harlan Coben's Lazarus, kept as the show's own because the name was one
+	 * of its titles. Every other working title stays, as before.
+	 */
+	public async getShowTitles(imdbId: string): Promise<{
+		name: string;
+		titles: string[];
+		droppedTitles: string[];
+		year: number;
+		adult: boolean;
+	} | null> {
 		const basics = await this.prisma.imdbTitleBasics.findUnique({
 			where: { tconst: imdbId },
 			select: {
@@ -241,10 +252,46 @@ export class ScrapedVerdictService extends DatabaseClient {
 		const [akas, translated] = await Promise.all([
 			this.prisma.imdbTitleAkas.findMany({
 				where: { titleId: imdbId },
-				select: { title: true },
+				select: { title: true, types: true },
 			}),
 			tmdbTitlesOf(imdbId, 'tv'),
 		]);
+		const foldOf = (title: string) => fold(title).trim() || title;
+		const known = new Set(
+			[
+				basics.primaryTitle,
+				basics.originalTitle,
+				...akas.filter((a) => a.types !== 'working').map((a) => a.title),
+				...translated,
+			]
+				.filter((t): t is string => !!t && t.trim().length > 0)
+				.map(foldOf)
+		);
+		const working = [
+			...new Set(
+				akas
+					.filter((a) => a.types === 'working')
+					.map((a) => a.title)
+					.filter((t): t is string => !!t && t.trim().length > 0 && !known.has(foldOf(t)))
+			),
+		];
+		const droppedTitles =
+			working.length === 0
+				? []
+				: (
+						await this.prisma.imdbTitleBasics.findMany({
+							where: {
+								primaryTitle: { in: working },
+								tconst: { not: imdbId },
+								titleType: { in: [...MOVIE_TITLE_TYPES, ...SHOW_TITLE_TYPES] },
+							},
+							select: { primaryTitle: true },
+							distinct: ['primaryTitle'],
+						})
+					)
+						.map((b) => b.primaryTitle)
+						.filter((t): t is string => !!t);
+		const dropped = new Set(droppedTitles.map(foldOf));
 		const byFold = new Map<string, string>();
 		for (const title of [
 			basics.primaryTitle,
@@ -254,12 +301,13 @@ export class ScrapedVerdictService extends DatabaseClient {
 		]
 			.filter((t): t is string => !!t && t.trim().length > 0)
 			.sort()) {
-			const folded = fold(title).trim() || title;
-			if (!byFold.has(folded)) byFold.set(folded, title);
+			const folded = foldOf(title);
+			if (!byFold.has(folded) && !dropped.has(folded)) byFold.set(folded, title);
 		}
 		return {
 			name: basics.primaryTitle,
 			titles: [...byFold.values()],
+			droppedTitles,
 			year: basics.startYear,
 			adult: basics.isAdult === true,
 		};
