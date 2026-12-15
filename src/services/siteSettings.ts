@@ -28,6 +28,17 @@ export const SITE_SETTINGS = {
 				: { error: 'The budget is a whole number of tokens above 0' };
 		},
 	},
+	verdictsShowDailyTokens: {
+		label: 'Verdict model budget for show pages, tokens per UTC day',
+		help: "The share of the verdict budget the adult-content check on show pages may spend, so a backlog of season pages never takes the movie pages' share. Unset: 3,000,000, within the 5,200,000 day.",
+		env: 'SCRAPED_VERDICTS_SHOW_DAILY_TOKENS',
+		parse(raw) {
+			const value = Number(raw.trim().replace(/[,_ ]/g, ''));
+			return Number.isInteger(value) && value >= 0 && value <= 10_000_000_000
+				? { value: String(value) }
+				: { error: 'The budget is a whole number of tokens, 0 to turn the check off' };
+		},
+	},
 	torznabSponsorLimits: {
 		label: 'Torznab searches per minute, per sponsor',
 		help: 'One SHORTID=N per line, to slow down a key that sweeps the library around the clock. Only ever lowers the usual limit.',

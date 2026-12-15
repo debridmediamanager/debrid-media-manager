@@ -4,12 +4,13 @@ import {
 	titleKeyOf,
 	type NewVerdict,
 	type StoredPair,
+	type VerdictUpdate,
 } from '@/services/database/scrapedVerdict';
 import { getSiteSetting } from '@/services/siteSettings';
-import { namedSeasons } from '@/utils/seasonNaming';
+import { namedEpisodes, namedSeasons } from '@/utils/seasonNaming';
 import { identifiedAnswers, identifiedShowVerdicts } from './identified';
-import { classifyFilenames, modelKey } from './model';
-import { decide, decideWithoutModel, type Verdict } from './rules';
+import { classifyFilenames, modelKey, type ModelAnswer } from './model';
+import { adultTagged, decide, decideWithoutModel, foundTitles, type Verdict } from './rules';
 
 /**
  * Keeps movie pages free of results that are not the movie. A page view hides
@@ -34,10 +35,11 @@ const LOCK_STALE_MS = 15 * 60 * 1000;
 const DEFAULT_DAILY_TOKENS = 5_200_000;
 
 /**
- * The show-page pass: content-identifier and the season reader, no model. Bump
- * it when either rule changes so every season page is checked again.
+ * The show-page pass: content-identifier, the season reader and the adult check
+ * (the XXX tag, then the model for names nothing else settled). Bump it when a
+ * rule changes so every season page is checked again.
  */
-export const SHOW_ENGINE = 'show-v1+identified';
+export const SHOW_ENGINE = 'show-v2+identified+adult';
 
 const inFlight = new Set<string>();
 let service: ScrapedVerdictService | undefined;
@@ -283,42 +285,112 @@ export async function judgeShowPage(
 		const seasons = await db.getShowSeasons(imdbId);
 
 		const stored = await db.getVerdicts(imdbId);
-		const byTitle = new Map(stored.map((v) => [v.titleKey, v.verdict]));
-		const unjudged = [...new Set(pairs.map((p) => p.title))].filter(
-			(title) => !byTitle.has(titleKeyOf(title))
+		const byTitle = new Map<string, Verdict>();
+		const storedVerdicts = new Map<string, Verdict>();
+		// filenames the model has answered for, whatever decided the verdict
+		const modelAsked = new Set<string>();
+		for (const v of stored) {
+			if (byTitle.get(v.titleKey) !== 'trash') byTitle.set(v.titleKey, v.verdict);
+			storedVerdicts.set(`${v.hash.toLowerCase()}:${v.titleKey}`, v.verdict);
+			if (v.media) modelAsked.add(v.titleKey);
+		}
+		const titles = [...new Set(pairs.map((p) => p.title))];
+		// An adult show's own releases are adult content: the check would empty its pages.
+		const tagged = new Set(
+			show.adult ? [] : titles.filter((title) => adultTagged(title, show.titles))
+		);
+		const unjudged = titles.filter(
+			(title) => !byTitle.has(titleKeyOf(title)) && !tagged.has(title)
 		);
 		// null when content-identifier could not be asked; either way, and while
 		// names wait for a later pass, the page stays due
 		const asked = await identifiedShowVerdicts({ imdbId, ...show }, unjudged);
 		const identified = asked?.verdicts ?? new Map<string, Verdict>();
-		const done = asked !== null && asked.deferred.size === 0;
+		let done = asked !== null && asked.deferred.size === 0;
+
+		// Asked about every name nothing trashed yet, content-identifier's own included:
+		// it names `Peep Show #3, Scene 1` and 72 Sex Education porn releases as the show.
+		// A name that carries the show's title and a season or episode is its own.
+		const adult = await adultShowVerdicts(
+			show,
+			titles.filter((title) => {
+				if (show.adult) return false;
+				const key = titleKeyOf(title);
+				return (
+					asked !== null &&
+					!tagged.has(title) &&
+					!asked.deferred.has(title) &&
+					byTitle.get(key) !== 'trash' &&
+					identified.get(title) !== 'trash' &&
+					!modelAsked.has(key) &&
+					!ownRelease(title, show.titles)
+				);
+			}),
+			db
+		);
+		if (adult.left > 0) done = false;
+		const engine = adult.model ? `${SHOW_ENGINE}/${adult.model}` : SHOW_ENGINE;
+		const isAdult = (title: string) => adult.answers.get(title)?.media === 'ADULT';
 
 		const recorded = new Set<string>();
 		const newVerdicts: NewVerdict[] = [];
+		const updates: VerdictUpdate[] = [];
 		for (const pair of pairs) {
-			const verdict = identified.get(pair.title);
+			const key = titleKeyOf(pair.title);
 			const id = pairKeyOf(pair.hash, pair.title);
-			if (!verdict || recorded.has(id)) continue;
+			if (recorded.has(id)) continue; // the same pair in both tables
 			recorded.add(id);
+			const answer = adult.answers.get(pair.title);
+			if (storedVerdicts.has(id)) {
+				if (tagged.has(pair.title) && storedVerdicts.get(id) !== 'trash') {
+					updates.push({ ...pair, engine, verdict: 'trash', rule: 'rules' });
+				} else if (answer) {
+					updates.push({
+						hash: pair.hash,
+						title: pair.title,
+						media: answer.media,
+						titleMatch: answer.titleMatch,
+						engine,
+						...(isAdult(pair.title) ? { verdict: 'trash', rule: 'jev' } : {}),
+					});
+				}
+				continue;
+			}
+			const identifiedAs = identified.get(pair.title);
+			let verdict: Verdict | undefined;
+			let rule: NewVerdict['rule'] = 'jev';
+			if (tagged.has(pair.title)) [verdict, rule] = ['trash', 'rules'];
+			else if (isAdult(pair.title)) verdict = 'trash';
+			else if (identifiedAs) [verdict, rule] = [identifiedAs, 'identified'];
+			else if (answer) verdict = 'keep';
+			if (!verdict) continue;
 			newVerdicts.push({
 				imdbId,
 				hash: pair.hash,
 				title: pair.title,
 				verdict,
-				rule: 'identified',
-				media: null,
-				titleMatch: null,
-				engine: SHOW_ENGINE,
+				rule,
+				media: answer?.media ?? null,
+				titleMatch: answer?.titleMatch ?? null,
+				engine,
 			});
 		}
 		await db.saveVerdicts(newVerdicts);
+		if (updates.length > 0) await db.updateVerdicts(imdbId, updates);
 
 		const toTrash: (StoredPair & { rule: string })[] = [];
 		for (const pair of pairs) {
+			// adult content goes whatever else was said about the release: content-identifier
+			// named `XXX Peep Show - 2003 Pitbull.scr` as Peep Show itself
+			if (tagged.has(pair.title)) {
+				toTrash.push({ ...pair, rule: 'rules' });
+				continue;
+			}
 			const known = byTitle.get(titleKeyOf(pair.title));
 			const verdict = known ?? identified.get(pair.title);
 			if (verdict === 'trash')
 				toTrash.push({ ...pair, rule: known ? 'reused' : 'identified' });
+			else if (isAdult(pair.title)) toTrash.push({ ...pair, rule: 'jev' });
 			else if (namesOnlyOtherSeasons(pair.title, season, seasons)) {
 				toTrash.push({ ...pair, rule: 'season' });
 			}
@@ -332,15 +404,99 @@ export async function judgeShowPage(
 
 		if (done) await db.setCheckpoint(pageKey, SHOW_ENGINE, startedAt);
 		const progress = asked
-			? `${identified.size} identified, ${asked.deferred.size} left for later`
+			? `${identified.size} identified, ${adult.answers.size} asked of the model, ${asked.deferred.size + adult.left} left for later`
 			: 'identifier unreachable';
 		console.log(
-			`[verdicts] ${pageKey}: judged ${newVerdicts.length} (${progress}), trashed ${trashed}`
+			`[verdicts] ${pageKey}: judged ${newVerdicts.length} (${progress}), trashed ${trashed}, ${adult.tokens} tokens`
 		);
 		return { status: 'done', judged: newVerdicts.length, trashed };
 	} finally {
 		await db.releaseLock(pageKey).catch(() => {});
 	}
+}
+
+/**
+ * The show pages' share of the day's model budget. A season page sends the model
+ * about a third of its names once (233 of Peep Show's 467, 246 of Sex Education's
+ * 953, about 50 tokens each), and 1,679 season pages were viewed on 2026-12-14:
+ * a backlog that would take the movie pages' share, which spent 1.0 to 1.7
+ * million tokens a day from 2026-12-11 to 12-14. This leaves them room under the
+ * 5.2 million day while the backlog drains over a week or two.
+ */
+const DEFAULT_SHOW_DAILY_TOKENS = 3_000_000;
+const SHOW_TOKENS_DAY = (day: string) => `shows:${day}`;
+
+/**
+ * Names one view sends the model, five requests: a big season page waits for
+ * later views rather than holding one of the instance's two job slots for 25
+ * requests, and a failed request loses less.
+ */
+export const MODEL_PER_PASS = 200;
+
+/** `off` when the show share is set to 0: pages are then checked without the model. */
+async function showBudget(db: ScrapedVerdictService): Promise<'off' | 'spent' | 'open'> {
+	const setting = await getSiteSetting('verdictsShowDailyTokens');
+	const limit = setting === '' ? DEFAULT_SHOW_DAILY_TOKENS : Number(setting);
+	if (!(limit > 0)) return 'off';
+	if ((await db.getTokensSpent(SHOW_TOKENS_DAY(utcDay()))) >= limit) return 'spent';
+	return (await underBudget(db)) ? 'open' : 'spent';
+}
+
+/**
+ * The model's one question on a show page: is this release adult content? Asked
+ * about each name once, never about a release that names the show with a season
+ * or episode, nor on a show IMDb lists as adult. On Peep Show's first season
+ * (2026-12-15) it answered ADULT for 194 of 467 names: Brazzers' "Peep Show And
+ * Tell", "So Young So Sexy P.O.V." (P.O.V. is one of the show's titles) and the
+ * like, all porn by their names but `Peep Show**`, 963 MB and in no cache to
+ * look inside. On Sex and the City, Masters of Sex and Sex Education it called
+ * none of the 1,855 releases naming the show with a season or episode adult. It
+ * also calls real season packs a game now and then, so no other answer removes
+ * anything. `left` counts the names the budget, the per-view cap or a failure
+ * left for a later view.
+ */
+async function adultShowVerdicts(
+	show: { titles: string[]; year: number },
+	names: string[],
+	db: ScrapedVerdictService
+): Promise<{
+	answers: Map<string, ModelAnswer>;
+	model: string | null;
+	tokens: number;
+	left: number;
+}> {
+	const answers = new Map<string, ModelAnswer>();
+	const key = modelKey();
+	if (!key || names.length === 0) return { answers, model: null, tokens: 0, left: 0 };
+	const later = Math.max(0, names.length - MODEL_PER_PASS);
+	names = names.slice(0, MODEL_PER_PASS);
+	const budget = await showBudget(db);
+	if (budget === 'off') return { answers, model: null, tokens: 0, left: 0 };
+	if (budget === 'spent') return { answers, model: null, tokens: 0, left: names.length + later };
+	try {
+		const result = await classifyFilenames(key, show, names);
+		await db.addTokensSpent(utcDay(), result.tokens);
+		await db.addTokensSpent(SHOW_TOKENS_DAY(utcDay()), result.tokens);
+		names.forEach((name, i) => {
+			const answer = result.answers[i];
+			if (answer) answers.set(name, answer);
+		});
+		return { answers, model: result.model, tokens: result.tokens, left: later };
+	} catch (error) {
+		console.warn(
+			`[verdicts] show model failed, ${names.length} names left for later:`,
+			error instanceof Error ? error.message : error
+		);
+		return { answers, model: null, tokens: 0, left: names.length + later };
+	}
+}
+
+/** A release of the show itself: one of its titles with a season or episode named. */
+export function ownRelease(title: string, showTitles: string[]): boolean {
+	return (
+		foundTitles(title, showTitles).length > 0 &&
+		(namedSeasons(title).size > 0 || namedEpisodes(title).size > 0)
+	);
 }
 
 /** Fire-and-forget from the show route, as `cleanMovieResultsInBackground` is. */

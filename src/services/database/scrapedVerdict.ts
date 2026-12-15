@@ -24,6 +24,25 @@ export type StoredVerdict = {
 	hash: string;
 	titleKey: string;
 	verdict: Verdict;
+	/** How it was reached; "jev" when the model's answers decided it. */
+	rule?: string;
+	/** The model's media answer, null until the model was asked about the filename. */
+	media?: string | null;
+};
+
+/**
+ * A change to a pair's stored verdict: the model's answers where it was asked,
+ * and the verdict they or the XXX tag change it to.
+ */
+export type VerdictUpdate = {
+	hash: string;
+	title: string;
+	engine: string;
+	media?: string;
+	titleMatch?: string;
+	/** Set when the stored verdict is overruled. */
+	verdict?: Verdict;
+	rule?: NewVerdict['rule'];
 };
 
 export type NewVerdict = {
@@ -205,10 +224,16 @@ export class ScrapedVerdictService extends DatabaseClient {
 	/** A series' titles in every language and its start year, for judging a report on it. */
 	public async getShowTitles(
 		imdbId: string
-	): Promise<{ name: string; titles: string[]; year: number } | null> {
+	): Promise<{ name: string; titles: string[]; year: number; adult: boolean } | null> {
 		const basics = await this.prisma.imdbTitleBasics.findUnique({
 			where: { tconst: imdbId },
-			select: { primaryTitle: true, originalTitle: true, startYear: true, titleType: true },
+			select: {
+				primaryTitle: true,
+				originalTitle: true,
+				startYear: true,
+				titleType: true,
+				isAdult: true,
+			},
 		});
 		if (!basics?.primaryTitle || !basics.startYear || isMovieTitleType(basics.titleType)) {
 			return null;
@@ -232,7 +257,12 @@ export class ScrapedVerdictService extends DatabaseClient {
 			const folded = fold(title).trim() || title;
 			if (!byFold.has(folded)) byFold.set(folded, title);
 		}
-		return { name: basics.primaryTitle, titles: [...byFold.values()], year: basics.startYear };
+		return {
+			name: basics.primaryTitle,
+			titles: [...byFold.values()],
+			year: basics.startYear,
+			adult: basics.isAdult === true,
+		};
 	}
 
 	/** The season numbers IMDb lists episodes under for a show (idx_parent). */
@@ -325,9 +355,38 @@ export class ScrapedVerdictService extends DatabaseClient {
 	public async getVerdicts(imdbId: string): Promise<StoredVerdict[]> {
 		const rows = await this.prisma.scrapedVerdict.findMany({
 			where: { imdbId },
-			select: { hash: true, titleKey: true, verdict: true },
+			select: { hash: true, titleKey: true, verdict: true, rule: true, media: true },
 		});
 		return rows.map((r) => ({ ...r, verdict: r.verdict as Verdict }));
+	}
+
+	/**
+	 * Changes verdicts already stored. A pair holds one verdict, so the model's
+	 * answers go into its row, and a release content-identifier kept that the model
+	 * reads as adult content, or that is tagged XXX, becomes a trash verdict.
+	 */
+	public async updateVerdicts(imdbId: string, updates: VerdictUpdate[]): Promise<void> {
+		for (let i = 0; i < updates.length; i += 100) {
+			await this.prisma.$transaction(
+				updates.slice(i, i + 100).map((u) =>
+					this.prisma.scrapedVerdict.updateMany({
+						where: {
+							imdbId,
+							hash: u.hash.toLowerCase(),
+							titleKey: titleKeyOf(u.title),
+						},
+						data: {
+							engine: u.engine,
+							...(u.media
+								? { media: u.media, titleMatch: u.titleMatch ?? null }
+								: {}),
+							...(u.verdict ? { verdict: u.verdict } : {}),
+							...(u.rule ? { rule: u.rule } : {}),
+						},
+					})
+				)
+			);
+		}
 	}
 
 	public async saveVerdicts(verdicts: NewVerdict[]): Promise<void> {

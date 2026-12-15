@@ -145,6 +145,14 @@ function packWordIn(filename: string, words: RegExp, titles: string[]): boolean 
 }
 
 const ADULT_TAG = /\bxxx\b/i;
+
+/**
+ * A release tagged XXX is adult content, wherever it turns up. A show or film
+ * whose own title carries the word is left to the other rules.
+ */
+export function adultTagged(filename: string, titles: string[]): boolean {
+	return ADULT_TAG.test(filename) && !titles.some((t) => ADULT_TAG.test(t));
+}
 /**
  * Four digits that read as a year but are not one: the BT.2020 / Rec.2020 HDR
  * colour space, either side of a resolution (1920x1080, 2048 x 858) and sizes
