@@ -44,6 +44,7 @@ const {
 	takedown,
 	stream,
 	titleSearch,
+	mcp,
 } = RATE_LIMIT_CONFIGS;
 
 const perAddress = per(RATE_LIMIT_CONFIGS.default, 'requests');
@@ -651,6 +652,25 @@ export const openApiDocument = {
 							},
 						}
 					),
+					...errors('400', '401', '429'),
+				},
+			},
+		},
+		'/api/mcp': {
+			post: {
+				tags: ['Sponsors'],
+				operationId: 'mcp',
+				summary: 'MCP server for AI assistants',
+				description: `A [Model Context Protocol](https://modelcontextprotocol.io) server (Streamable HTTP, one JSON-RPC message per POST, no sessions) for Claude, Cursor and other MCP clients, also served at \`/mcp\`, the address to give a client. Tools search DMM's releases, check cached availability and manage your Real-Debrid, TorBox or AllDebrid library. Debrid keys go in the \`x-rd-key\`, \`x-tb-key\` and \`x-ad-key\` headers, never in the URL.\n\n**Limit:** ${per(mcp, 'requests')}; searches also count against the key's Torznab budget of ${per(torznabSearch, 'searches')}.`,
+				externalDocs: { url: `${REPO}/mcp.md`, description: 'MCP server' },
+				security: sponsorKey,
+				requestBody: body(
+					{ type: 'object', required: ['jsonrpc', 'method'] },
+					{ jsonrpc: '2.0', id: 1, method: 'tools/list' }
+				),
+				responses: {
+					'200': ok('JSON-RPC response', { type: 'object' }),
+					'202': { description: 'Notification accepted' },
 					...errors('400', '401', '429'),
 				},
 			},

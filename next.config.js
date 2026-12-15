@@ -26,6 +26,8 @@ const nextConfig = {
 			beforeFiles: [],
 			afterFiles: [
 				{ source: '/anticors', destination: '/api/anticors' },
+				// The MCP server (docs/mcp.md): clients are configured with debridmediamanager.com/mcp.
+				{ source: '/mcp', destination: '/api/mcp' },
 				{ source: '/api-docs', destination: '/api-docs.html' },
 				// The Kodi repository (scripts/build-kodi-repo.py): Kodi browses it as a file source.
 				{ source: '/repo', destination: '/repo/index.html' },

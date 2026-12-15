@@ -236,6 +236,9 @@ export const RATE_LIMIT_CONFIGS = {
 	// is what still stops one address from hammering.
 	torznabSearch: { name: 'torznabSearch', rateLimit: 20, windowSeconds: 60, countRefused: false },
 	torznabIp: { name: 'torznabIp', rateLimit: 20, windowSeconds: 10 },
+	// /mcp, per address. A model calls tools in quick runs; searches also spend the
+	// sponsorship's torznabSearch budget, and provider calls are paced per key.
+	mcp: { name: 'mcp', rateLimit: 120, windowSeconds: 60 },
 	// /api/info/anime and /api/search/anime answer by asking the community
 	// Stremio addon and kitsu.io, so an unlimited client could drive both
 	// upstreams through dmm-01's address until one of them blocked it. A person

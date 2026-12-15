@@ -1,10 +1,10 @@
 import { newznabAuthMessage, resolveNewznabSponsor } from '@/services/newznab/auth';
 import { getClientIp } from '@/services/rateLimit/middlewareRateLimiter';
 import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/withRateLimit';
-import { getSiteSetting } from '@/services/siteSettings';
 import { MissingProviderKeyError, ProviderProbeError } from '@/services/torznab/providerCache';
 import { isSearchType } from '@/services/torznab/resolve';
 import { parseFeedOptions, runSearch } from '@/services/torznab/search';
+import { torznabSearchBudget } from '@/services/torznab/searchBudget';
 import { capsXml, searchRssXml, torznabErrorXml } from '@/services/torznab/xml';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
@@ -45,24 +45,6 @@ const NO_PROVIDER_KEY = 203;
 function sendError(res: NextApiResponse, status: number, code: number, description: string) {
 	res.setHeader('Content-Type', XML_CONTENT_TYPE);
 	return res.status(status).send(torznabErrorXml(code, description));
-}
-
-/**
- * A smaller per-minute budget for named sponsors, from the `torznabSponsorLimits`
- * site setting (`SHORTID=5,SHORTID2=2`, else `TORZNAB_SPONSOR_LIMITS`). An
- * operator's lever for one key that sweeps the library around the clock, kept out
- * of the public code because it names sponsors. Only ever lowers the budget.
- */
-async function torznabSearchBudget(shortId: string) {
-	const config = RATE_LIMIT_CONFIGS.torznabSearch;
-	for (const entry of (await getSiteSetting('torznabSponsorLimits')).split(',')) {
-		const [id, perMinute] = entry.split('=').map((part) => part.trim());
-		const limit = Number(perMinute);
-		if (id === shortId && Number.isInteger(limit) && limit > 0 && limit < config.rateLimit) {
-			return { ...config, rateLimit: limit };
-		}
-	}
-	return config;
 }
 
 function firstValue(value: string | string[] | undefined): string {
