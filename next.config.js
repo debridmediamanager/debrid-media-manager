@@ -23,11 +23,20 @@ const nextConfig = {
 	},
 	async rewrites() {
 		return {
-			beforeFiles: [],
+			beforeFiles: [
+				// The MCP server (docs/mcp.md) and its page share /mcp: a browser asks for
+				// HTML and gets src/pages/mcp.tsx; an MCP client never does and reaches the API.
+				// `has: accept` keeps Next's client router, which sees no Accept header, from
+				// taking the page for this rewrite. MCP clients must send Accept.
+				{
+					source: '/mcp',
+					has: [{ type: 'header', key: 'accept' }],
+					missing: [{ type: 'header', key: 'accept', value: '.*text/html.*' }],
+					destination: '/api/mcp',
+				},
+			],
 			afterFiles: [
 				{ source: '/anticors', destination: '/api/anticors' },
-				// The MCP server (docs/mcp.md): clients are configured with debridmediamanager.com/mcp.
-				{ source: '/mcp', destination: '/api/mcp' },
 				{ source: '/api-docs', destination: '/api-docs.html' },
 				// The Kodi repository (scripts/build-kodi-repo.py): Kodi browses it as a file source.
 				{ source: '/repo', destination: '/repo/index.html' },

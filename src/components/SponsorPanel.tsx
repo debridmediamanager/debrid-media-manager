@@ -33,6 +33,11 @@ const PERKS: { href?: string; name: string; what: string }[] = [
 		what: "DMM's torrent library as a Torznab indexer. It has cached-only feeds for Real-Debrid, AllDebrid, Debrid-Link, TorBox, Premiumize and Offcloud. The last three need your linked service key",
 	},
 	{
+		href: '/mcp',
+		name: 'MCP server',
+		what: 'Claude Code and other AI assistants search DMM and add, trim or remove torrents on your Real-Debrid, TorBox or AllDebrid account',
+	},
+	{
 		href: '/wanted',
 		name: 'Wanted list',
 		what: 'films and shows zurg fetches for you, including new episodes and upgrades, from DMM, Kodi, Trakt, MDBList, TMDB and Simkl lists or a Radarr or Sonarr backup',

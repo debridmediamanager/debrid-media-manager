@@ -37,7 +37,7 @@ const PROFILE_WAIT_MS = 5000;
 export const SPONSOR_FEATURES_OPEN_KEY = 'dmm:sponsorFeaturesOpen';
 
 // Indexers first, torrent before Usenet as everywhere else in DMM, then the
-// media server tools, then the wanted list zurg fetches.
+// media server tools, then the wanted list zurg fetches, then the MCP server.
 const sponsorLinks = [
 	{
 		href: '/torznab',
@@ -70,6 +70,12 @@ const sponsorLinks = [
 		label: 'Wanted list',
 		description: 'Titles your zurg fetches, for sponsors',
 		color: 'border-amber-500 bg-amber-900/30 text-amber-100 hover:bg-amber-800/50',
+	},
+	{
+		href: '/mcp',
+		label: 'AI assistants (MCP)',
+		description: 'Claude and other assistants search and manage your library, for sponsors',
+		color: 'border-cyan-500 bg-cyan-900/30 text-cyan-100 hover:bg-cyan-800/50',
 	},
 ];
 

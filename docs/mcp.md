@@ -57,7 +57,9 @@ why (a refused key, a full slot list, a rate limit), which the assistant reads.
 ## Protocol
 
 Streamable HTTP without sessions or server-sent events: POST one JSON-RPC
-message, read the answer in the body. Batches are refused. A notification
+message, read the answer in the body. Send an `Accept` header, as the spec requires:
+`/mcp` shows the setup page to a request that asks for HTML or sends no
+`Accept`, and answers MCP otherwise (`/api/mcp` always answers MCP). Batches are refused. A notification
 answers `202` with no body; `GET` answers `405`. Protocol versions
 `2025-11-25`, `2025-06-18` and `2025-03-26` are accepted; any other is answered
 with the newest. CORS is open, since no cookie is read.
