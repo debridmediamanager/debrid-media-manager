@@ -436,6 +436,20 @@ describe('ScrapedVerdictService', () => {
 		});
 	});
 
+	it('reads every verdict under a title for a set of hashes, lowercased', async () => {
+		prismaMock.scrapedVerdict.findMany.mockResolvedValue([
+			{ hash: 'ABC', titleKey: titleKeyOf('Name'), verdict: 'trash' },
+		]);
+		await expect(service.getHashVerdicts('tt1', ['ABC', 'abc'])).resolves.toEqual([
+			{ hash: 'abc', titleKey: titleKeyOf('Name'), verdict: 'trash' },
+		]);
+		expect(prismaMock.scrapedVerdict.findMany.mock.calls.at(-1)![0].where).toEqual({
+			imdbId: 'tt1',
+			hash: { in: ['abc'] },
+		});
+		await expect(service.getHashVerdicts('tt1', [])).resolves.toEqual([]);
+	});
+
 	describe('restoreTrash', () => {
 		it('puts entries back without touching updatedAt and forgets their verdicts', async () => {
 			const refreshed = new Date('2026-09-21T14:41:34.273Z');

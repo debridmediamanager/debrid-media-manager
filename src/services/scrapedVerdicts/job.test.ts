@@ -47,6 +47,7 @@ function fakeDb(overrides: Partial<Record<keyof ScrapedVerdictService, any>> = {
 		trashPairs: vi.fn().mockImplementation(async (_k, _m, pairs) => pairs.length),
 		setCheckpoint: vi.fn().mockResolvedValue(undefined),
 		getTrashedPairKeys: vi.fn().mockResolvedValue(new Set()),
+		getHashVerdicts: vi.fn().mockResolvedValue([]),
 		getTokensSpent: vi.fn().mockResolvedValue(0),
 		addTokensSpent: vi.fn().mockResolvedValue(undefined),
 		...overrides,
@@ -340,7 +341,14 @@ describe('withoutTrashedResults', () => {
 
 	it('drops results whose hash and filename carry a trash verdict', async () => {
 		const db = fakeDb({
-			getTrashedPairKeys: vi.fn().mockResolvedValue(new Set([`h2:${titleKeyOf(EPISODE)}`])),
+			getHashVerdicts: vi.fn().mockResolvedValue([
+				{ hash: 'h2', titleKey: titleKeyOf(EPISODE), verdict: 'trash' },
+				{
+					hash: 'h2',
+					titleKey: titleKeyOf('A file of the pack that is the title'),
+					verdict: 'keep',
+				},
+			]),
 		});
 		const results = [
 			{ hash: 'H1', title: MOVIE },
@@ -351,12 +359,29 @@ describe('withoutTrashedResults', () => {
 			results[0],
 			results[2],
 		]);
-		expect(db.getTrashedPairKeys).toHaveBeenCalledWith('tt5177120', ['H1', 'H2', 'h2']);
+		expect(db.getHashVerdicts).toHaveBeenCalledWith('tt5177120', ['H1', 'H2', 'h2']);
+	});
+
+	it('drops a hash only ever judged trash under the title, under any filename', async () => {
+		const db = fakeDb({
+			getHashVerdicts: vi
+				.fn()
+				.mockResolvedValue([
+					{ hash: 'h2', titleKey: titleKeyOf(EPISODE), verdict: 'trash' },
+				]),
+		});
+		const results = [
+			{ hash: 'H1', title: MOVIE },
+			{ hash: 'H2', title: 'Another file of the trashed pack' },
+		];
+		await expect(withoutTrashedResults('tt5177120', results, db)).resolves.toEqual([
+			results[0],
+		]);
 	});
 
 	it('serves the results unfiltered when the lookup fails', async () => {
 		vi.spyOn(console, 'warn').mockImplementation(() => {});
-		const db = fakeDb({ getTrashedPairKeys: vi.fn().mockRejectedValue(new Error('db down')) });
+		const db = fakeDb({ getHashVerdicts: vi.fn().mockRejectedValue(new Error('db down')) });
 		const results = [{ hash: 'h1', title: MOVIE }];
 		await expect(withoutTrashedResults('tt5177120', results, db)).resolves.toBe(results);
 	});

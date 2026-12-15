@@ -518,8 +518,16 @@ export async function cleanShowResultsInBackground(imdbId: string, season: numbe
 
 /**
  * Hides results already judged trash, for the window between a verdict and the
- * move, and for trashed results a scraper wrote back. Serving never fails on
- * this: on any error the results pass through unfiltered.
+ * move, and for trashed results a scraper wrote back. A release is judged by
+ * hash and filename, but a scraper can write a trashed pack back under one of
+ * its other files' names: the "Law & Order SVU 1999 Season 26 Complete" pack
+ * was trashed off Law & Order's S26 page under five of its file names between
+ * 2026-11-07 and 12-01 and came back under a sixth, which the feed served and
+ * zurg grabbed for Law & Order. So a hash judged trash under this title and
+ * never kept under it is hidden whatever name it comes back under. A pack
+ * holding this title's files and another's (a crossover, a box of several
+ * shows) has keeps as well and is still judged file name by file name. Serving
+ * never fails on this: on any error the results pass through unfiltered.
  */
 export async function withoutTrashedResults<T extends { hash?: string; title?: string }>(
 	imdbId: string,
@@ -529,11 +537,23 @@ export async function withoutTrashedResults<T extends { hash?: string; title?: s
 	if (!modelKey() || results.length === 0) return results;
 	try {
 		const hashes = results.flatMap((r) => (r.hash ? [r.hash] : []));
-		const trashed = await db.getTrashedPairKeys(imdbId, hashes);
-		if (trashed.size === 0) return results;
-		return results.filter(
-			(r) => !(r.hash && r.title && trashed.has(pairKeyOf(r.hash, r.title)))
-		);
+		const rows = await db.getHashVerdicts(imdbId, hashes);
+		const trashedPairs = new Set<string>();
+		const trashedHashes = new Set<string>();
+		const keptHashes = new Set<string>();
+		for (const row of rows) {
+			if (row.verdict === 'trash') {
+				trashedPairs.add(`${row.hash}:${row.titleKey}`);
+				trashedHashes.add(row.hash);
+			} else if (row.verdict === 'keep') keptHashes.add(row.hash);
+		}
+		if (trashedHashes.size === 0) return results;
+		return results.filter((r) => {
+			if (!r.hash) return true;
+			const hash = r.hash.toLowerCase();
+			if (trashedHashes.has(hash) && !keptHashes.has(hash)) return false;
+			return !(r.title && trashedPairs.has(pairKeyOf(r.hash, r.title)));
+		});
 	} catch (error) {
 		console.warn(
 			'[verdicts] trash filter failed:',

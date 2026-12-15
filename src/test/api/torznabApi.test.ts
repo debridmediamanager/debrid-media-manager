@@ -1,6 +1,6 @@
 import handler from '@/pages/api/torznab/[...route]';
 import type { NewlyCachedRow, RdCachedNames } from '@/services/database/availability';
-import { pairKeyOf } from '@/services/database/scrapedVerdict';
+import { pairKeyOf, titleKeyOf } from '@/services/database/scrapedVerdict';
 import type { ScrapeSearchResult } from '@/services/mediasearch';
 import { RATE_LIMIT_CONFIGS } from '@/services/rateLimit/middlewareRateLimiter';
 import { repository } from '@/services/repository';
@@ -33,6 +33,7 @@ import {
 } from '@/services/torznab/search';
 import { DEFAULT_LIMIT, MAX_LIMIT, TorznabRssItem } from '@/services/torznab/xml';
 import rdNameFilterProbe from '@/test/fixtures/realdebrid/rd-name-filter-2026-10-14.json';
+import svuPackOnLawAndOrder from '@/test/fixtures/torznab/law-and-order-s26-svu-pack-2026-12-15.json';
 import rdRefusedNames from '@/test/fixtures/torznab/rd-refused-names-2026-10-03.json';
 import sonarrEpisodeSearch from '@/test/fixtures/torznab/sonarr-episode-search-2026-09-17.json';
 import { createMockRequest, createMockResponse, MockResponse } from '@/test/utils/api';
@@ -77,13 +78,30 @@ vi.mock('@/utils/debridioBackfill', () => ({
 
 // The verdicts' own lookup, answered from a recorded page; everything else in
 // the module is the real one, so the filter under test is the movie page's.
-const { trashedPairKeys } = vi.hoisted(() => ({ trashedPairKeys: vi.fn() }));
+const { trashedPairKeys, hashVerdicts } = vi.hoisted(() => ({
+	trashedPairKeys: vi.fn(),
+	hashVerdicts: vi.fn(),
+}));
 vi.mock('@/services/database/scrapedVerdict', async (importOriginal) => {
 	const actual = await importOriginal<typeof import('@/services/database/scrapedVerdict')>();
 	return {
 		...actual,
 		ScrapedVerdictService: class {
 			getTrashedPairKeys = (...args: unknown[]) => trashedPairKeys(...args);
+			// A test that records only trash pairs answers both lookups from them;
+			// one that records keeps as well sets hashVerdicts itself.
+			getHashVerdicts = async (imdbId: string, hashes: string[]) => {
+				if (hashVerdicts.getMockImplementation()) return hashVerdicts(imdbId, hashes);
+				const pairs: Set<string> = await trashedPairKeys(imdbId, hashes);
+				return [...(pairs ?? [])].map((key) => {
+					const at = key.indexOf(':');
+					return {
+						hash: key.slice(0, at),
+						titleKey: key.slice(at + 1),
+						verdict: 'trash',
+					};
+				});
+			};
 		},
 	};
 });
@@ -623,17 +641,86 @@ describe('releases the verdicts judged not to be the movie', () => {
 		vi.spyOn(console, 'warn').mockImplementation(() => {});
 		expect(await served()).toEqual(entries.map((e) => e.hash).sort());
 	});
+});
 
-	it('does not ask about a season page', async () => {
-		library.set(`tv:${SHOW_ID}:1`, {
-			results: [release('Show.S01E01.1080p.WEB', 900, hash('7'))],
-			updatedAt: PAGE_UPDATED_AT,
+// Law & Order S26 on 2026-12-15 (Discord thread 1582376983017558177): the verdict
+// pass identified the "Law & Order SVU 1999 Season 26 Complete" pack as SVU and
+// trashed it off this page under five of its file names, and a scraper wrote it
+// back under a sixth, "S26E05 - Economics of Shame.mkv". The feed served it, and
+// zurg's acquisition grabbed SVU for Law & Order.
+describe('a season page holding a release the verdicts judged another show', () => {
+	const fixture = svuPackOnLawAndOrder;
+	const SVU_PACK = '40c8f2fda6fe4950510942981dfa2579b5af2be9';
+	// every page of the answer: the feed serves at most 100 a request
+	const servedHashes = async () => {
+		const all: string[] = [];
+		for (let offset = 0; ; offset += 100) {
+			const res = await run({
+				t: 'tvsearch',
+				imdbid: fixture.imdbId,
+				season: String(fixture.season),
+				limit: '100',
+				offset: String(offset),
+				apikey: SPONSOR_KEY,
+			});
+			const page = attrValue(body(res), 'infohash');
+			all.push(...page);
+			if (page.length < 100) return all;
+		}
+	};
+
+	beforeEach(() => {
+		vi.stubEnv('OPENAI_VERDICTS_KEY', 'test-key');
+		library.set(fixture.key, {
+			results: fixture.entries,
+			updatedAt: new Date(fixture.updatedAt),
 		});
+		const asked = (hashes: string[]) => {
+			const wanted = new Set(hashes.map((h) => h.toLowerCase()));
+			return fixture.verdicts.filter((v) => wanted.has(v.hash.toLowerCase()));
+		};
+		trashedPairKeys.mockReset().mockImplementation(async (imdbId: string, hashes: string[]) =>
+			imdbId !== fixture.imdbId
+				? new Set()
+				: new Set(
+						asked(hashes)
+							.filter((v) => v.verdict === 'trash')
+							.map((v) => pairKeyOf(v.hash, v.title))
+					)
+		);
+		hashVerdicts.mockReset().mockImplementation(async (imdbId: string, hashes: string[]) =>
+			imdbId !== fixture.imdbId
+				? []
+				: asked(hashes).map((v) => ({
+						hash: v.hash.toLowerCase(),
+						titleKey: titleKeyOf(v.title),
+						verdict: v.verdict,
+					}))
+		);
+	});
+	afterEach(() => {
+		vi.unstubAllEnvs();
+		hashVerdicts.mockReset();
+	});
 
-		const res = await run({ t: 'tvsearch', imdbid: SHOW_ID, season: '1', apikey: SPONSOR_KEY });
+	it('leaves out the pack under a file name no verdict was given for', async () => {
+		vi.stubEnv('OPENAI_VERDICTS_KEY', '');
+		expect(await servedHashes()).toContain(SVU_PACK);
+		vi.stubEnv('OPENAI_VERDICTS_KEY', 'test-key');
+		const served = await servedHashes();
+		expect(served).not.toContain(SVU_PACK);
+	});
 
-		expect(attrValue(body(res), 'infohash')).toEqual([hash('7')]);
-		expect(trashedPairKeys).not.toHaveBeenCalled();
+	it('keeps every other release on the page', async () => {
+		const served = new Set(await servedHashes());
+		const others = new Set(
+			fixture.entries.map((e) => e.hash.toLowerCase()).filter((h) => h !== SVU_PACK)
+		);
+		// the feed drops what its own filters drop (names, sizes); none of that
+		// depends on the verdicts, so compare against an unfiltered run
+		vi.stubEnv('OPENAI_VERDICTS_KEY', '');
+		const unfiltered = new Set(await servedHashes());
+		expect([...unfiltered].filter((h) => others.has(h)).sort()).toEqual([...served].sort());
 	});
 });
 

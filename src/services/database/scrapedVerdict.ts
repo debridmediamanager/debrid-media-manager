@@ -541,6 +541,19 @@ export class ScrapedVerdictService extends DatabaseClient {
 		return restored;
 	}
 
+	/** Every verdict under this title for these hashes, hashes lowercased. */
+	public async getHashVerdicts(
+		imdbId: string,
+		hashes: string[]
+	): Promise<{ hash: string; titleKey: string; verdict: string }[]> {
+		if (hashes.length === 0) return [];
+		const rows = await this.prisma.scrapedVerdict.findMany({
+			where: { imdbId, hash: { in: [...new Set(hashes.map((h) => h.toLowerCase()))] } },
+			select: { hash: true, titleKey: true, verdict: true },
+		});
+		return rows.map((r) => ({ ...r, hash: r.hash.toLowerCase() }));
+	}
+
 	/** `hash:titleKey` for each of these results that already has a trash verdict. */
 	public async getTrashedPairKeys(imdbId: string, hashes: string[]): Promise<Set<string>> {
 		if (hashes.length === 0) return new Set();

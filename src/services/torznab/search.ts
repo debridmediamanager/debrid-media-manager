@@ -281,22 +281,24 @@ async function readTarget(target: TorznabTarget): Promise<LibraryRelease[]> {
 }
 
 /**
- * Leaves out a movie page's releases the scraped-result verdicts judged not to
- * be that movie, as the movie page does before it renders them.
+ * Leaves out a page's releases the scraped-result verdicts judged not to be
+ * that title, as the movie and show pages do before they render them.
  *
  * The verdict pass moves those releases off the page into ScrapedTrash, but a
  * scraper that finds one again merges it back, and until the pass or the cron's
  * sweep reaches the page again this feed served it: on 2026-10-04, 27 of 393
  * randomly drawn judged movie pages held 137 such releases, and every one
- * checked had been trashed once already. The filter reads the titles as stored, before
- * `toReleases` decodes them, because a verdict is keyed by the stored title. A
- * failure serves the page unfiltered, as the report filter does.
+ * checked had been trashed once already. Season pages were left out while
+ * nothing judged them; the show-page pass has since 2026-10-18, and on
+ * 2026-12-15 Law & Order's S26 page served an SVU pack it had trashed five
+ * times. The filter reads the titles as stored, before `toReleases` decodes
+ * them, because a verdict is keyed by the stored title. A failure serves the
+ * page unfiltered, as the report filter does.
  */
 function withoutJudgedTrash(
 	target: TorznabTarget,
 	results: ScrapeSearchResult[]
 ): Promise<ScrapeSearchResult[]> {
-	if (target.kind !== 'movie') return Promise.resolve(results);
 	return withoutTrashedResults(target.imdbId, results);
 }
 
