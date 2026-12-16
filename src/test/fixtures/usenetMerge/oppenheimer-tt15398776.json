@@ -1,0 +1,1571 @@
+{
+	"_note": "Live Usenet tab of /movie/tt15398776 (Oppenheimer), read 2026-12-16. indexer: /api/nzb2rd/search verbatim (id,title,size,indexer). easynews: the Easynews table as rendered (title and size to 0.01 GB); paths are stand-ins and no sig is kept.",
+	"easynews": [
+		{
+			"path": "85a553ea8ac92e312e063af2e7c78566b.mkv/Oppenheimer.2023.2160p.PROPER.IMAX.HYBRID.UHD.REMUX.DV.HDR10+.TrueHD.7.1.Atmos-jennaortegaUHD.mkv",
+			"title": "Oppenheimer.2023.2160p.PROPER.IMAX.HYBRID.UHD.REMUX.DV.HDR10+.TrueHD.7.1.Atmos-jennaortegaUHD",
+			"size": 126583423631
+		},
+		{
+			"path": "76f67672db3486740e3e183bb2c730c59.mkv/Oppenheimer 2023 2160p BluRay Remux DV HDR10+ DTS-HD MA 5.1 HEVC-tarunk9c.mkv",
+			"title": "Oppenheimer 2023 2160p BluRay Remux DV HDR10+ DTS-HD MA 5.1 HEVC-tarunk9c",
+			"size": 91461328568
+		},
+		{
+			"path": "b4e4972250ce8c63d26d2e82d9e0ddeaa.mkv/Oppenheimer.2023.BluRay.Remux.DV.HDR10+.HEVC.DTS-HD.MA.5.1-DepraveD.mkv",
+			"title": "Oppenheimer.2023.BluRay.Remux.DV.HDR10+.HEVC.DTS-HD.MA.5.1-DepraveD",
+			"size": 89206470738
+		},
+		{
+			"path": "9059db2e5a4f830422663e3cedc32ae53.mkv/Oppenheimer.2023.BluRay.2160p.DV.Hybrid.Remux.HEVC.DTS-HD.MA.5.1-DepraveD.mkv",
+			"title": "Oppenheimer.2023.BluRay.2160p.DV.Hybrid.Remux.HEVC.DTS-HD.MA.5.1-DepraveD",
+			"size": 89195733320
+		},
+		{
+			"path": "05be65dec80049a4559d470239d529b97.mkv/Oppenheimer.2023.UHD.BluRay.2160p.DTS-HD.MA.5.1.DV.HEVC.HYBRID.REMUX-FraMeSToR.mkv",
+			"title": "Oppenheimer.2023.UHD.BluRay.2160p.DTS-HD.MA.5.1.DV.HEVC.HYBRID.REMUX-FraMeSToR",
+			"size": 89099096556
+		},
+		{
+			"path": "e918f58fcb81c2369382e8e1cd5d72bd6.mkv/Oppenheimer.2023.2160p.Blu-ray.Remux.HEVC.HDR.DTS-HD.MA.5.1-CiNEPHiLES.mkv",
+			"title": "Oppenheimer.2023.2160p.Blu-ray.Remux.HEVC.HDR.DTS-HD.MA.5.1-CiNEPHiLES",
+			"size": 88615912735
+		},
+		{
+			"path": "4318f04a09db5311d1827bb8a330d7ea8.mkv/Oppenheimer.2023.2160p.UHD.Remux.HEVC.HDR.DTS-HD.MA.5.1-playBD.mkv",
+			"title": "Oppenheimer.2023.2160p.UHD.Remux.HEVC.HDR.DTS-HD.MA.5.1-playBD",
+			"size": 88615912735
+		},
+		{
+			"path": "c541ddae5208c0fbcdaf37c89e6ae20a6.mkv/Oppenheimer.2023.UHD.BluRay.2160p.DTS-HD.MA.5.1.HEVC.REMUX-FraMeSToR.mkv",
+			"title": "Oppenheimer.2023.UHD.BluRay.2160p.DTS-HD.MA.5.1.HEVC.REMUX-FraMeSToR",
+			"size": 88615912735
+		},
+		{
+			"path": "8e4a0b8c47a5903abf7db385a1b26f908.mkv/oppenheimer.2023.italian.multi.2160p.uhd.bluray.h265-romeo.mkv",
+			"title": "oppenheimer.2023.italian.multi.2160p.uhd.bluray.h265-romeo",
+			"size": 88594437898
+		},
+		{
+			"path": "8c4335ed81af135f40bb81602c2349796.mkv/Oppenheimer 2023 BluRay.2160p.UHD.REMUX.HEVC.(10bit).HDR.DTS-HD.MA.5.1-LEGi0N.mkv",
+			"title": "Oppenheimer 2023 BluRay.2160p.UHD.REMUX.HEVC.(10bit).HDR.DTS-HD.MA.5.1-LEGi0N",
+			"size": 88444114043
+		},
+		{
+			"path": "b027b62397967933874274fb552079747.mkv/Oppenheimer.2023.2160p.UHD.Bluray.REMUX.HDR10.HEVC.DTS-HD.MA.5.1-GHD.mkv",
+			"title": "Oppenheimer.2023.2160p.UHD.Bluray.REMUX.HDR10.HEVC.DTS-HD.MA.5.1-GHD",
+			"size": 88272315351
+		},
+		{
+			"path": "951e17e6cbb6e47eb286e7f438da27bb9.mkv/Oppenheimer.2023.2160p.UHD.Blu-ray.Remux.HDR.HEVC.DTS-HD.MA5.1-HDS.mkv",
+			"title": "Oppenheimer.2023.2160p.UHD.Blu-ray.Remux.HDR.HEVC.DTS-HD.MA5.1-HDS",
+			"size": 88143466332
+		},
+		{
+			"path": "7577634cb8bedbbf7e7309e1f660bc5fd.mkv/oppenheimer.2023.2160p.uhd.bluray.h265-gazprom.mkv",
+			"title": "oppenheimer.2023.2160p.uhd.bluray.h265-gazprom",
+			"size": 88089779241
+		},
+		{
+			"path": "e090a3b52d19b285e5647954980045fb1.mkv/Oppenheimer.2023.2160p.PROPER.IMAX.HYBRID.UHD.REMUX.DV.HDR10+.TrueHD.7.1.Atmos-jennaortegaUHD.mkv",
+			"title": "Oppenheimer.2023.2160p.PROPER.IMAX.HYBRID.UHD.REMUX.DV.HDR10+.TrueHD.7.1.Atmos-jennaortegaUHD",
+			"size": 84535693804
+		},
+		{
+			"path": "7b7d2b84f7c228c064b8b76755606571d.mkv/Oppenheimer (2023) 60fps (1).mkv",
+			"title": "Oppenheimer (2023) 60fps (1)",
+			"size": 60827474330
+		},
+		{
+			"path": "02bf6ba36f5492eba995506c86b2c3978.mkv/Oppenheimer.2023.German.DL.2160p.UHD.BluRay.x265-ENDSTATiON.mkv",
+			"title": "Oppenheimer.2023.German.DL.2160p.UHD.BluRay.x265-ENDSTATiON",
+			"size": 55533927137
+		},
+		{
+			"path": "741613f6c2a24a579e4c56834d78f03a1.mkv/oppenheimer.2023.multi.2160p.uhd.bluray.x265-seskapile.mkv",
+			"title": "oppenheimer.2023.multi.2160p.uhd.bluray.x265-seskapile",
+			"size": 55533927137
+		},
+		{
+			"path": "18300224baf07c041b62c329bf148cb74.mkv/oppenheimer.2023.italian.multi.2160p.uhd.bluray.x265-romeo.mkv",
+			"title": "oppenheimer.2023.italian.multi.2160p.uhd.bluray.x265-romeo",
+			"size": 55029268480
+		},
+		{
+			"path": "dff123560836378f33fe5dae0f7c8357d.mkv/Oppenheimer.2023.2160p.UHD.BluRay.DTS-HD.MA.5.1.HDR10.x265-W4NK3R.mkv",
+			"title": "Oppenheimer.2023.2160p.UHD.BluRay.DTS-HD.MA.5.1.HDR10.x265-W4NK3R",
+			"size": 53407918326
+		},
+		{
+			"path": "eec7df4f51117f46850044c9de99997d7.mkv/Oppenheimer.(2023).1080p.BluRay.ReMux.x264.24-bit.WAV-CREATiVE24.mkv",
+			"title": "Oppenheimer.(2023).1080p.BluRay.ReMux.x264.24-bit.WAV-CREATiVE24",
+			"size": 51614769480
+		},
+		{
+			"path": "03e83a421f83bdd7079c37c3208ea28f5.mkv/Oppenheimer.2023.German.DL.1080p.BluRay.AVC-UNTAVC.mkv",
+			"title": "Oppenheimer.2023.German.DL.1080p.BluRay.AVC-UNTAVC",
+			"size": 42928198124
+		},
+		{
+			"path": "f4d386aa723d827d245c41abd8065d89f.mkv/Oppenheimer.2023.1080p.Blu-ray.Remux.AVC.DTS-HD.MA.5.1-CiNEPHiLES.mkv",
+			"title": "Oppenheimer.2023.1080p.Blu-ray.Remux.AVC.DTS-HD.MA.5.1-CiNEPHiLES",
+			"size": 42606075576
+		},
+		{
+			"path": "429b1e842db50863ae2bc2c3181eabecb.mkv/Oppenheimer.2023.1080p.Remux.AVC.DTS-HD.MA.5.1-playBD.mkv",
+			"title": "Oppenheimer.2023.1080p.Remux.AVC.DTS-HD.MA.5.1-playBD",
+			"size": 42606075576
+		},
+		{
+			"path": "c7fddb6c3b4f826e237e593d970133ed9.mkv/Oppenheimer.2023.1080p.BluRay.REMUX.AVC.DTS-HD.MA.5.1-TRiToN.mkv",
+			"title": "Oppenheimer.2023.1080p.BluRay.REMUX.AVC.DTS-HD.MA.5.1-TRiToN",
+			"size": 42606075576
+		},
+		{
+			"path": "70f581f79e1554fe82cc195ca57f1c165.mkv/Oppenheimer.2023.BluRay.1080p.DTS-HD.MA.5.1.AVC.REMUX-FraMeSToR.mkv",
+			"title": "Oppenheimer.2023.BluRay.1080p.DTS-HD.MA.5.1.AVC.REMUX-FraMeSToR",
+			"size": 42606075576
+		},
+		{
+			"path": "21bc3f51e32da99e5a81656d4b7d3cfb8.mkv/Oppenheimer.2023.BluRay.1080p.mkv",
+			"title": "Oppenheimer.2023.BluRay.1080p",
+			"size": 42606075576
+		},
+		{
+			"path": "73646a70664dca9275d2b7b547adc2af3.mkv/Oppenheimer.2023.BluRay.1080p.REMUX.AVC.DTS-HD.MA.5.1-LEGi0N.mkv",
+			"title": "Oppenheimer.2023.BluRay.1080p.REMUX.AVC.DTS-HD.MA.5.1-LEGi0N",
+			"size": 42434276884
+		},
+		{
+			"path": "d7f3af67bb5bbcbffdb6c4d2c562bc482.mkv/Oppenheimer.2023.1080p.Bluray.REMUX.AVC.DTS-HD.MA.5.1-GHD.mkv",
+			"title": "Oppenheimer.2023.1080p.Bluray.REMUX.AVC.DTS-HD.MA.5.1-GHD",
+			"size": 42262478193
+		},
+		{
+			"path": "5fdd4467edd24981a88df4808ec2823ef.mkv/Oppenheimer.2023.1080p.Blu-ray.Remux.AVC.DTS-HD.MA.5.1-HDS.mkv",
+			"title": "Oppenheimer.2023.1080p.Blu-ray.Remux.AVC.DTS-HD.MA.5.1-HDS",
+			"size": 42155104010
+		},
+		{
+			"path": "a2ff606569a4e81470d12ae6d34291377.mkv/Oppenheimer.2023.2160p.BluRay.DTS-HD.MA.5.1.DV.HDR10.x265-MainFrame.mkv",
+			"title": "Oppenheimer.2023.2160p.BluRay.DTS-HD.MA.5.1.DV.HDR10.x265-MainFrame",
+			"size": 42036992410
+		},
+		{
+			"path": "071a1ca6eeeeaec806025a5e36069dbda.mkv/oppenheimer.2023.1080p.bluray.h264-pristine.mkv",
+			"title": "oppenheimer.2023.1080p.bluray.h264-pristine",
+			"size": 42004780155
+		},
+		{
+			"path": "4577520f191f696686986685e81a2c2a2.mkv/oppenheimer.2023.2160p.uhd.bluray.x265-b0mbardiers.mkv",
+			"title": "oppenheimer.2023.2160p.uhd.bluray.x265-b0mbardiers",
+			"size": 40168681636
+		},
+		{
+			"path": "6a655e301f3336ad25eaf1ee88d453f3e.mkv/Oppenheimer.(2023).1080p.BluRay.ReMux.x264.16-bit.STEREO.WAV.MP4-CREATiVE24.mkv",
+			"title": "Oppenheimer.(2023).1080p.BluRay.ReMux.x264.16-bit.STEREO.WAV.MP4-CREATiVE24",
+			"size": 39148626903
+		},
+		{
+			"path": "02dc52a681c8b9e97282996f82a4a6eaf.mkv/Oppenheimer.2023.2160p.MA.WEB-DL.DTS-HD.MA.5.1.DV.HDR.H.265-FLUX.mkv",
+			"title": "Oppenheimer.2023.2160p.MA.WEB-DL.DTS-HD.MA.5.1.DV.HDR.H.265-FLUX",
+			"size": 38719130173
+		},
+		{
+			"path": "aeb2bc547444b6c6214c05caf333dbc44.mkv/Oppenheimer.2023.2160p.MA.WEB-DL.DTS-HD.MA.5.1.H.265-FLUX.mkv",
+			"title": "Oppenheimer.2023.2160p.MA.WEB-DL.DTS-HD.MA.5.1.H.265-FLUX",
+			"size": 38686917919
+		},
+		{
+			"path": "47cdb0d1ff73d0c5909d32ac6182436fb.mkv/Oppenheimer 2023 2160p UHD BluRay DTS-HD MA 5.1 x265-LEGi0N.mkv",
+			"title": "Oppenheimer 2023 2160p UHD BluRay DTS-HD MA 5.1 x265-LEGi0N",
+			"size": 38536594063
+		},
+		{
+			"path": "0cb1654b3fdc554367b129ede687bf3ee.mkv/Oppenheimer.2023.2160p.MA.WEB-DL.DTS-HD.MA.5.1.DV.H.265-FLUX.mkv",
+			"title": "Oppenheimer.2023.2160p.MA.WEB-DL.DTS-HD.MA.5.1.DV.H.265-FLUX",
+			"size": 38439957299
+		},
+		{
+			"path": "bc9459fa4c0675177b77a480853f27db5.mkv/Oppenheimer.2023.IMAX.2160p.BluRay.x265.10bit.DTS-HD.MA.5.1-WiKi.mkv",
+			"title": "Oppenheimer.2023.IMAX.2160p.BluRay.x265.10bit.DTS-HD.MA.5.1-WiKi",
+			"size": 37409165148
+		},
+		{
+			"path": "648f5b3c2579279dff21b6ded249ca172.mkv/Oppenheimer (2023) IMAX (2160p UHD BluRay x265 DV HDR DDP 5.1 English - Weasley HONE).mkv",
+			"title": "Oppenheimer (2023) IMAX (2160p UHD BluRay x265 DV HDR DDP 5.1 English - Weasley HONE)",
+			"size": 35884451758
+		},
+		{
+			"path": "b9cfa1e2f9c9ff979ae1adb59e847daf9.mkv/Oppenheimer (2023) IMAX (2160p UHD BluRay x265 HDR DDP 5.1 English - Weasley HONE).mkv",
+			"title": "Oppenheimer (2023) IMAX (2160p UHD BluRay x265 HDR DDP 5.1 English - Weasley HONE)",
+			"size": 35401267937
+		},
+		{
+			"path": "39e93086e66ae0a00b4b555bac108bb01.mkv/Oppenheimer.2023.2160p.UHD.Blu-ray.HDR.x265.10bit.DTS-HD.MA.5.1-HDS.mkv",
+			"title": "Oppenheimer.2023.2160p.UHD.Blu-ray.HDR.x265.10bit.DTS-HD.MA.5.1-HDS",
+			"size": 35207994409
+		},
+		{
+			"path": "30872ae5547a40661baded55f9b9b0a72.mkv/Oppenheimer.2023.2160p.UHD.BluRay.HDR.x265.DTS-HD.MA5.1-HDChina.mkv",
+			"title": "Oppenheimer.2023.2160p.UHD.BluRay.HDR.x265.DTS-HD.MA5.1-HDChina",
+			"size": 35165044736
+		},
+		{
+			"path": "d0bb91c1abbebd890addb07ab0dac7c56.mkv/Oppenheimer.2023.Repack.IMAX.UHD.BluRay.2160p.10bit.HDR.2Audio.DTS-HD.MA.5.1.x265-beAst.mkv",
+			"title": "Oppenheimer.2023.Repack.IMAX.UHD.BluRay.2160p.10bit.HDR.2Audio.DTS-HD.MA.5.1.x265-beAst",
+			"size": 34370475786
+		},
+		{
+			"path": "634e16edbff6e93b05c857abcf555e901.mkv/Oppenheimer.(2023).1080p.BluRay.x264.DTS-HD.MA.A4.mkv",
+			"title": "Oppenheimer.(2023).1080p.BluRay.x264.DTS-HD.MA.A4",
+			"size": 29345364050
+		},
+		{
+			"path": "3fc3e2a6006dc3ed4aef864839619b5b2.mkv/Oppenheimer.2023.IMAX.UHD.BluRay.2160p.10bit.HDR.2Audio.DTS-HD.MA.5.1.x265-beAst.mkv",
+			"title": "Oppenheimer.2023.IMAX.UHD.BluRay.2160p.10bit.HDR.2Audio.DTS-HD.MA.5.1.x265-beAst",
+			"size": 29334626632
+		},
+		{
+			"path": "94fea76b30bebbbace6a0007ba100531d.mkv/Oppenheimer (2023).mkv",
+			"title": "Oppenheimer (2023)",
+			"size": 28819230556
+		},
+		{
+			"path": "77ba15ca11902ca13cfa03d169afdee24.mkv/Oppenheimer.2023.REPACK.IMAX.1080p.UHD.BluRay.DoVi.HDR10.DD+.5.1.x265-SPHD.mkv",
+			"title": "Oppenheimer.2023.REPACK.IMAX.1080p.UHD.BluRay.DoVi.HDR10.DD+.5.1.x265-SPHD",
+			"size": 26983132037
+		},
+		{
+			"path": "dc641ad817598570c9bba46d9c6ab8b7b.mkv/oppenheimer.2023.multi.1080p.bluray.x264-ulysse.mkv",
+			"title": "oppenheimer.2023.multi.1080p.bluray.x264-ulysse",
+			"size": 26757646254
+		},
+		{
+			"path": "1b2c84e2071c2b4359ccaa259bbb69242.mkv/oppenheimer.2023.multi.qc.1080p.bluray.x264-ukdhd.mkv",
+			"title": "oppenheimer.2023.multi.qc.1080p.bluray.x264-ukdhd",
+			"size": 26349624361
+		},
+		{
+			"path": "96e11ca8167f9abc6bb6ce99b8866571d.mkv/Oppenheimer.2023.1080p.BluRay.DTS-HDMA5.1.x264-FuzerHD.mkv",
+			"title": "Oppenheimer.2023.1080p.BluRay.DTS-HDMA5.1.x264-FuzerHD",
+			"size": 26210037924
+		},
+		{
+			"path": "c534f869a89330d4bdf7e69d20bcf9e8e.mkv/Oppenheimer 2023 BluRay 2160p UHD AV1 HDR10 DTS-HD MA 5.1 - PRL Waldek.mkv",
+			"title": "Oppenheimer 2023 BluRay 2160p UHD AV1 HDR10 DTS-HD MA 5.1 - PRL Waldek",
+			"size": 26102663741
+		},
+		{
+			"path": "4414e7113fd1afa941cc6e867ba5f3ae4.mkv/Oppenheimer (2023).mkv",
+			"title": "Oppenheimer (2023)",
+			"size": 25157770936
+		},
+		{
+			"path": "417ed37e864049f2cd2135ea64a54a955.mkv/oppenheimer.2023.proper.1080p.bluray.x264-pignus.mkv",
+			"title": "oppenheimer.2023.proper.1080p.bluray.x264-pignus",
+			"size": 25093346427
+		},
+		{
+			"path": "b873dc2e271680c9590fb4583873044ab.mkv/Oppenheimer.2023.1080p.DD5.1.BR-25-ISO.ABMJR.mkv",
+			"title": "Oppenheimer.2023.1080p.DD5.1.BR-25-ISO.ABMJR",
+			"size": 24760486461
+		},
+		{
+			"path": "37bed321c62895af16656fbb1aba6bf0d.mkv/Oppenheimer.2023.NORDiC.REPACK.1080p.BluRay.x264.DTS-HD.MA5.1-TWA.mkv",
+			"title": "Oppenheimer.2023.NORDiC.REPACK.1080p.BluRay.x264.DTS-HD.MA5.1-TWA",
+			"size": 24288040059
+		},
+		{
+			"path": "02895c6c50431c111c674b0081ef91801.mkv/Oppenheimer 2023 2160p UHD BluRay DV HDR10+ DDP 5.1 x265-BiTOR.mkv",
+			"title": "Oppenheimer 2023 2160p UHD BluRay DV HDR10+ DDP 5.1 x265-BiTOR",
+			"size": 23117661471
+		},
+		{
+			"path": "9696e22e42a783aacfdc1c18e8dd6669d.mkv/Oppenheimer.2023.IMAX.UHD.BluRay.2160p.DDP.5.1.DV.HDR.x265-hallowed.mkv",
+			"title": "Oppenheimer.2023.IMAX.UHD.BluRay.2160p.DDP.5.1.DV.HDR.x265-hallowed",
+			"size": 22741851832
+		},
+		{
+			"path": "f21b5027823a79907a0018c54d7c7a8e5.mkv/Oppenheimer.2023.1080p.UHD.BluRay.DDP.5.1.HDR10.x265-c0kE.mkv",
+			"title": "Oppenheimer.2023.1080p.UHD.BluRay.DDP.5.1.HDR10.x265-c0kE",
+			"size": 22602265395
+		},
+		{
+			"path": "8aba94dae6bc49e79d385ea75e65891b6.mkv/Oppenheimer.2023.1080p.UHD.BluRay.DDP.5.1.HDR10.x265-c0kE.mkv",
+			"title": "Oppenheimer.2023.1080p.UHD.BluRay.DDP.5.1.HDR10.x265-c0kE",
+			"size": 22602265395
+		},
+		{
+			"path": "969e33abbc3bc79356760d04e4d61d750.mkv/Oppenheimer.2023.UHD.BluRay.2160p.DD.5.1.DV.HDR.x265-BHDStudio.mkv",
+			"title": "Oppenheimer.2023.UHD.BluRay.2160p.DD.5.1.DV.HDR.x265-BHDStudio",
+			"size": 22527103468
+		},
+		{
+			"path": "fdda46bbad8dfdbcb0951051e4c7533ba.mkv/Oppenheimer.2023.1080p.BluRay.DD+5.1.x264-playHD.mkv",
+			"title": "Oppenheimer.2023.1080p.BluRay.DD+5.1.x264-playHD",
+			"size": 22280142848
+		},
+		{
+			"path": "dac5626c2b83136da5b5fe4ea9289f5f0.mkv/Oppenheimer.2023.WS.POLISH.DV.2160p.WEB.H265-FLAME.mkv",
+			"title": "Oppenheimer.2023.WS.POLISH.DV.2160p.WEB.H265-FLAME",
+			"size": 21324512625
+		},
+		{
+			"path": "28c1b361d3c02ee9398aa82f1e1051f73.mkv/Oppenheimer.(2023).IMAX.(1080p.DS4K.MA.WEBRip.Hybrid.x265.SDR.DDP.5.1.English.-.AnoZu).mkv",
+			"title": "Oppenheimer.(2023).IMAX.(1080p.DS4K.MA.WEBRip.Hybrid.x265.SDR.DDP.5.1.English.-.AnoZu)",
+			"size": 21313775206
+		},
+		{
+			"path": "a41c62c5a834437ae1491850053617327.mkv/Oppenheimer.2023.2160p.PCOK.WEB-DL.DDP.5.1.DV.HDR.H.265-PiRaTeS.mkv",
+			"title": "Oppenheimer.2023.2160p.PCOK.WEB-DL.DDP.5.1.DV.HDR.H.265-PiRaTeS",
+			"size": 20658792694
+		},
+		{
+			"path": "df752eee89cbfe3adf4e13b8dccfa93e1.mkv/Oppenheimer.2023.2160p.PCOK.WEB-DL.DDP.5.1.H.265-PiRaTeS.mkv",
+			"title": "Oppenheimer.2023.2160p.PCOK.WEB-DL.DDP.5.1.H.265-PiRaTeS",
+			"size": 20519206257
+		},
+		{
+			"path": "8fe3670659cf692e9b1831a88c2dfb072.mkv/Oppenheimer.2023.1080p.BluRay.DD5.1.x264-PTer.DUAL-C.A.A.mkv",
+			"title": "Oppenheimer.2023.1080p.BluRay.DD5.1.x264-PTer.DUAL-C.A.A",
+			"size": 19606525706
+		},
+		{
+			"path": "efa98626e448ecc20e105a8ede5b6fbd7.mkv/Oppenheimer.2023.REPACK.1080p.BluRay.DD+5.1.x264-PTer.mkv",
+			"title": "Oppenheimer.2023.REPACK.1080p.BluRay.DD+5.1.x264-PTer",
+			"size": 19252190904
+		},
+		{
+			"path": "1b84d122c8c62070273147c8e149041e4.mkv/Oppenheimer 2023 1080p BluRay DDP 5.1 x264-BiTOR.mkv",
+			"title": "Oppenheimer 2023 1080p BluRay DDP 5.1 x264-BiTOR",
+			"size": 18865643848
+		},
+		{
+			"path": "83502c61b11155dec6781ae50b669a497.mkv/Oppenheimer 2023 1080p BluRay DDP 5.1 x264-BiTOR.mkv",
+			"title": "Oppenheimer 2023 1080p BluRay DDP 5.1 x264-BiTOR",
+			"size": 18854906429
+		},
+		{
+			"path": "fb573e217381d8d3358244d5ddc3285a3.mkv/Oppenheimer-2023-2160p.BluRay.x265.HEVC.10bit.HDR.AAC.5.1.Tigole-.mkv",
+			"title": "Oppenheimer-2023-2160p.BluRay.x265.HEVC.10bit.HDR.AAC.5.1.Tigole-",
+			"size": 18253611008
+		},
+		{
+			"path": "506113e73743e33891039b351782d910d.mkv/Oppenheimer.(2023).720p.BluRay.x264.16-bit.STEREO.WAV.MP4-CREATiVE24.mkv",
+			"title": "Oppenheimer.(2023).720p.BluRay.x264.16-bit.STEREO.WAV.MP4-CREATiVE24",
+			"size": 18146236826
+		},
+		{
+			"path": "ce78fc8abe655e7cd585842906ce6aa9d.mkv/Oppenheimer 2023 BluRay 1080p DDP5.1 x265-LEGi0N.mkv",
+			"title": "Oppenheimer 2023 BluRay 1080p DDP5.1 x265-LEGi0N",
+			"size": 17942225879
+		},
+		{
+			"path": "0f5d725721a8f66358f258f1645bd2c5c.mkv/Oppenheimer (2023).mkv",
+			"title": "Oppenheimer (2023)",
+			"size": 17265768530
+		},
+		{
+			"path": "3a025d17b2700e6e36114240021606289.mkv/Oppenheimer.2023.IMAX.1080p.BluRay.x264.DTS-GP-M-NLSubs.mkv",
+			"title": "Oppenheimer.2023.IMAX.1080p.BluRay.x264.DTS-GP-M-NLSubs",
+			"size": 17051020165
+		},
+		{
+			"path": "f34d252cef2c23be61f699692850dca4e.mkv/Oppenheimer.2023.1080p.BluRay.x264-BRUTE.mkv",
+			"title": "Oppenheimer.2023.1080p.BluRay.x264-BRUTE",
+			"size": 16374562816
+		},
+		{
+			"path": "e3f3fc458d9842546e9dfd0db701f6915.mkv/Oppenheimer (2023) [4K MicroUHD][HDR10][Dual][HEVC][DTS 5.1][tt15398776].mkv",
+			"title": "Oppenheimer (2023) [4K MicroUHD][HDR10][Dual][HEVC][DTS 5.1][tt15398776]",
+			"size": 14849849426
+		},
+		{
+			"path": "f0fc74e19d0bfd854e19f36714110bb02.mkv/Oppenheimer.2023.IMAX.BluRay.1080p.DDP.5.1.x264-hallowed.mkv",
+			"title": "Oppenheimer.2023.IMAX.BluRay.1080p.DDP.5.1.x264-hallowed",
+			"size": 14452564951
+		},
+		{
+			"path": "dbaefe642d586b3019d17dfcf7007d6a1.mkv/Oppenheimer 2023 IMAX BluRay 1080p DDP 5 1 x264-hallowed.mkv",
+			"title": "Oppenheimer 2023 IMAX BluRay 1080p DDP 5 1 x264-hallowed",
+			"size": 14452564951
+		},
+		{
+			"path": "2038d8caa1596e244c821927317430237.mkv/Oppenheimer.2023.WS.POLISH.1080p.WEB.H264-FLAME.mkv",
+			"title": "Oppenheimer.2023.WS.POLISH.1080p.WEB.H264-FLAME",
+			"size": 12455405158
+		},
+		{
+			"path": "b4079cba2b0c1832890f18460074e9077.mkv/Oppenheimer (2023) IMAX (1080p BluRay x265 SDR DDP 5.1 English - Weasley HONE).mkv",
+			"title": "Oppenheimer (2023) IMAX (1080p BluRay x265 SDR DDP 5.1 English - Weasley HONE)",
+			"size": 12390980649
+		},
+		{
+			"path": "1d86ef48cbc15d8421dc23c116c659d98.mkv/Oppenheimer.2023.IMAX.1080p.BluRay.x265.SDR.DDP.5.1-GP-M-NLsubs.mkv",
+			"title": "Oppenheimer.2023.IMAX.1080p.BluRay.x265.SDR.DDP.5.1-GP-M-NLsubs",
+			"size": 12047383265
+		},
+		{
+			"path": "79a66776ff718f0ddb1031a132f065d59.mkv/Oppenheimer.2023.IMAX.2160p.UHD.HDR.BluRay.AV1.Opus.Multi4-dAV1nci.mkv",
+			"title": "Oppenheimer.2023.IMAX.2160p.UHD.HDR.BluRay.AV1.Opus.Multi4-dAV1nci",
+			"size": 12015171011
+		},
+		{
+			"path": "dae1a384ac0a6d50b18c82c4f0fc1abe6.mkv/Oppenheimer.2023.2160p.MA.WEB-DL.x265.HDR.DV.DD+5.1-3bdalr7man.mkv",
+			"title": "Oppenheimer.2023.2160p.MA.WEB-DL.x265.HDR.DV.DD+5.1-3bdalr7man",
+			"size": 11660836209
+		},
+		{
+			"path": "e753f7c5479c4430e0f4fef1b73221ed8.mkv/Oppenheimer.2023.2160p.MA.WEB-DL.x265.HDR.DV.DD+5.1-Pahe.in.mkv",
+			"title": "Oppenheimer.2023.2160p.MA.WEB-DL.x265.HDR.DV.DD+5.1-Pahe.in",
+			"size": 11660836209
+		},
+		{
+			"path": "a279942122ad8d630d14a4dd1a5f44568.mkv/Oppenheimer.2023.BluRay.1080p.DD.5.1.x264-BHDStudio.mkv",
+			"title": "Oppenheimer.2023.BluRay.1080p.DD.5.1.x264-BHDStudio",
+			"size": 11639361372
+		},
+		{
+			"path": "7a46d2187f87bc6cdf9462dfea567520c.mkv/Oppenheimer.2023.REPACK.BluRay.1080p.DD.5.1.x264-BHDStudio.mkv",
+			"title": "Oppenheimer.2023.REPACK.BluRay.1080p.DD.5.1.x264-BHDStudio",
+			"size": 11628623954
+		},
+		{
+			"path": "8fd038ec5dfb06be306103ee08be45368.mkv/Oppenheimer (2023) (1080p BDRip x265 10bit DTS-HD MA 5.1 English - JBENT)[TAoE].mkv",
+			"title": "Oppenheimer (2023) (1080p BDRip x265 10bit DTS-HD MA 5.1 English - JBENT)[TAoE]",
+			"size": 11607149117
+		},
+		{
+			"path": "b47ca982fdf6d98912e609fe97f1964fc.mkv/Oppenheimer.2023.2160p.UHD.BluRay.x265.HDR.DD+5.1-Pahe.in.mkv",
+			"title": "Oppenheimer.2023.2160p.UHD.BluRay.x265.HDR.DD+5.1-Pahe.in",
+			"size": 11403138171
+		},
+		{
+			"path": "cb10a65f4d99cf0d52cd0ed9441b42ecb.mkv/Oppenheimer 2023 720p BluRay DTS x264-FuzerHD.mkv",
+			"title": "Oppenheimer 2023 720p BluRay DTS x264-FuzerHD",
+			"size": 11285026570
+		},
+		{
+			"path": "f1f3d8635aa3bfc10209d778d4b600531.mkv/Oppenheimer.2023.720p.BluRay.DTS.x264-FuzerHD.mkv",
+			"title": "Oppenheimer.2023.720p.BluRay.DTS.x264-FuzerHD",
+			"size": 11285026570
+		},
+		{
+			"path": "ce581e595de1c6edb740c80d557d33b79.mkv/Oppenheimer.2023.720p.BluRay.DD5.1.x264-playHD.DUAL-C.A.A.mkv",
+			"title": "Oppenheimer.2023.720p.BluRay.DD5.1.x264-playHD.DUAL-C.A.A",
+			"size": 10973641441
+		},
+		{
+			"path": "306795f22205c654951050b6288ed3984.mkv/Oppenheimer.2023.1080p.PCOK.WEB-DL.DDP.5.1.H.264-PiRaTeS.mkv",
+			"title": "Oppenheimer.2023.1080p.PCOK.WEB-DL.DDP.5.1.H.264-PiRaTeS",
+			"size": 10758893076
+		},
+		{
+			"path": "db2009c1ff48989b5c8821a79e23c2ff0.mkv/Oppenheimer.2023.720p.BluRay.DD+5.1.x264-playHD.mkv",
+			"title": "Oppenheimer.2023.720p.BluRay.DD+5.1.x264-playHD",
+			"size": 10619306639
+		},
+		{
+			"path": "c53de54c42216594b01b703b31ef9d3fb.mkv/oppenheimer.2023.french.qc.720p.bluray.x264-ukdhd.mkv",
+			"title": "oppenheimer.2023.french.qc.720p.bluray.x264-ukdhd",
+			"size": 10286446674
+		},
+		{
+			"path": "925211e9b1f5d6ee5b48bca3a0c30b435.mkv/Oppenheimer.2023.MULTi.VFF.2160p.BluRay.EAC3.5.1.HEVC.mkv-Serpico.mkv",
+			"title": "Oppenheimer.2023.MULTi.VFF.2160p.BluRay.EAC3.5.1.HEVC.mkv-Serpico",
+			"size": 9835475108
+		},
+		{
+			"path": "8432a6d0c769738ec41748ca682ac63d9.mkv/Oppenheimer.2023.2160p.IMAX.UHD.BluRay.HDR10.10bit.x265.HEVC.DTS-HD.MA.5.1.PHOCiS.mkv",
+			"title": "Oppenheimer.2023.2160p.IMAX.UHD.BluRay.HDR10.10bit.x265.HEVC.DTS-HD.MA.5.1.PHOCiS",
+			"size": 9803262853
+		},
+		{
+			"path": "684e2cfd60514d53206fe5357a12d9cfd.mkv/Oppenheimer.2023.1080p.TS.HD-RIP.x264.AVC.(English AAC 320Kbps 2.0).Eng-Subs.ZER0ADS.mkv",
+			"title": "Oppenheimer.2023.1080p.TS.HD-RIP.x264.AVC.(English AAC 320Kbps 2.0).Eng-Subs.ZER0ADS",
+			"size": 9577777070
+		},
+		{
+			"path": "083604f8a390bd663d99af5307f4baced.mkv/Oppenheimer (2023) MULTi VF2 Custom 2160p BluRay 4KLight 10bits HDR EAC3 5.1 x265-Ifrit.mkv",
+			"title": "Oppenheimer (2023) MULTi VF2 Custom 2160p BluRay 4KLight 10bits HDR EAC3 5.1 x265-Ifrit",
+			"size": 9395240960
+		},
+		{
+			"path": "39c8922c02a0ff41b95effdf31af3271a.mkv/Oppenheimer (2023) (1080p BDRip x265 10bit DTS-HD MA 5.1 - DNU)[TAoE].mkv",
+			"title": "Oppenheimer (2023) (1080p BDRip x265 10bit DTS-HD MA 5.1 - DNU)[TAoE]",
+			"size": 9363028705
+		},
+		{
+			"path": "fd709204bd4fc118c2174c68a168e5f60.mkv/Oppenheimer.2023.2160p.4K.BluRay.x265.10bit.AAC5.1-LAMA.mkv",
+			"title": "Oppenheimer.2023.2160p.4K.BluRay.x265.10bit.AAC5.1-LAMA",
+			"size": 9352291287
+		},
+		{
+			"path": "e1b48df572b0fbd1b15a57b1d86c70186.mkv/oppenheimer.2023.german.dl.1080p.bluray.x264.rerip-details.mkv",
+			"title": "oppenheimer.2023.german.dl.1080p.bluray.x264.rerip-details",
+			"size": 9051643576
+		},
+		{
+			"path": "f4d3a4cf1352fb374fe3bb1feb450c400.mkv/Oppenheimer.2023.IMAX.Blu-ray.1080p.DS4K.10bit.HEVC.Org.Hindi.DDP5.1-English.DDP5.1.ESub-NmCT.mkv",
+			"title": "Oppenheimer.2023.IMAX.Blu-ray.1080p.DS4K.10bit.HEVC.Org.Hindi.DDP5.1-English.DDP5.1.ESub-NmCT",
+			"size": 8965744230
+		},
+		{
+			"path": "309669c3f5f3f8039590cdb21f5a2bee9.mkv/Oppenheimer.2023.German.DL.1080p.BluRay.x264-DETAiLS.mkv",
+			"title": "Oppenheimer.2023.German.DL.1080p.BluRay.x264-DETAiLS",
+			"size": 8793945539
+		},
+		{
+			"path": "77a7ff1aefce8aecebee38e972bbf17fa.mkv/oppenheimer.2023.720p.bluray.x264-pignus.mkv",
+			"title": "oppenheimer.2023.720p.bluray.x264-pignus",
+			"size": 8514772664
+		},
+		{
+			"path": "6419b5e1f9f733bb65db999ea154e5a69.mkv/Oppenheimer (2023) [1080p x265 DTS 5.1][4,4 Mbps] [ID 872585].mkv",
+			"title": "Oppenheimer (2023) [1080p x265 DTS 5.1][4,4 Mbps] [ID 872585]",
+			"size": 8493297828
+		},
+		{
+			"path": "6c33cf4576819919f930065649b62a026.mkv/Oppenheimer.2023.1080p.BluRay.x264-OFT.mkv",
+			"title": "Oppenheimer.2023.1080p.BluRay.x264-OFT",
+			"size": 8396661064
+		},
+		{
+			"path": "e0eefdae7236e58975907a4965ab64b11.mkv/Oppenheimer.2023.2160p.BluRay.HDR10.10bit.x265.HEVC.DTS-HD.MA.5.1.PHOCiS.mkv",
+			"title": "Oppenheimer.2023.2160p.BluRay.HDR10.10bit.x265.HEVC.DTS-HD.MA.5.1.PHOCiS",
+			"size": 8235599790
+		},
+		{
+			"path": "9be56f4e3f3f7fae0144f9f13b8501134.mkv/Oppenheimer.2023.IMAX.1080p.BluRay.10Bit.X265.DD.5.1-Chivaman.mkv",
+			"title": "Oppenheimer.2023.IMAX.1080p.BluRay.10Bit.X265.DD.5.1-Chivaman",
+			"size": 7924214661
+		},
+		{
+			"path": "8e29d3a64b617ed29c43567fdd342ab17.mkv/Oppenheimer (2023) (1080p BDRip x265 10bit EAC3 5.1 English - JBENT)[TAoE].mkv",
+			"title": "Oppenheimer (2023) (1080p BDRip x265 10bit EAC3 5.1 English - JBENT)[TAoE]",
+			"size": 7816840479
+		},
+		{
+			"path": "9a3655e645f434c69205d652ef8c441af.mkv/Oppenheimer (2023) [Micro-HD][Dual][AVC][DTS 5.1][tt15398776].mkv",
+			"title": "Oppenheimer (2023) [Micro-HD][Dual][AVC][DTS 5.1][tt15398776]",
+			"size": 7151120548
+		},
+		{
+			"path": "75657bf6fc89de5c36543cf45d16401ff.mkv/Oppenheimer.2023.WS.POLISH.720p.WEB.H264-FLAME.mkv",
+			"title": "Oppenheimer.2023.WS.POLISH.720p.WEB.H264-FLAME",
+			"size": 6936372183
+		},
+		{
+			"path": "c6283dc686207820ec38f79b817935dee.mkv/oppenheimer.2023.french.720p.bluray.x264-ulysse.mkv",
+			"title": "oppenheimer.2023.french.720p.bluray.x264-ulysse",
+			"size": 6871947674
+		},
+		{
+			"path": "1e655e51e19b93f89fbf9a0d343c16626.mkv/Oppenheimer [2023] 1080p 10bit BluRay AAC5.1 HEVC-Vyndros.mkv",
+			"title": "Oppenheimer [2023] 1080p 10bit BluRay AAC5.1 HEVC-Vyndros",
+			"size": 6098853560
+		},
+		{
+			"path": "7fa415e87aec97f63c045ca2a38c50fd0.mkv/Oppenheimer.2023.MULTi.VF2.1080p.HDLight.AC3.5.1.H264-LiHDL.mkv",
+			"title": "Oppenheimer.2023.MULTi.VF2.1080p.HDLight.AC3.5.1.H264-LiHDL",
+			"size": 5884105196
+		},
+		{
+			"path": "4c7276d9527b5530ab015ea0e259083ad.mkv/Oppenheimer (2023) (1080p BDRip x265 10bit AC3 5.1 - DNU)[TAoE].mkv",
+			"title": "Oppenheimer (2023) (1080p BDRip x265 10bit AC3 5.1 - DNU)[TAoE]",
+			"size": 5400921375
+		},
+		{
+			"path": "2143068129142f04e679b63f729a7bb35.mkv/Oppenheimer.2023.1080p.BluRay.x264.DD+5.1-Pahe.in.mkv",
+			"title": "Oppenheimer.2023.1080p.BluRay.x264.DD+5.1-Pahe.in",
+			"size": 5272072356
+		},
+		{
+			"path": "717f1883788ca0fc51a8c05b945b85bef.mkv/Oppenheimer 2023 BluRay IMAX 1080p Hindi English DD 5.1 x264 ESub - mkvCinemas.mkv",
+			"title": "Oppenheimer 2023 BluRay IMAX 1080p Hindi English DD 5.1 x264 ESub - mkvCinemas",
+			"size": 5153960755
+		},
+		{
+			"path": "f98b436a93c0888c6cd490733a46cb121.mkv/Oppenheimer.2023.1080p.UHD.BluRay.x264.DD 5.1-Pahe.in.mkv",
+			"title": "Oppenheimer.2023.1080p.UHD.BluRay.x264.DD 5.1-Pahe.in",
+			"size": 5003636900
+		},
+		{
+			"path": "ea316d9521282ed83353b3326e66b2a5c.mkv/Oppenheimer.2023.1080p.FDNG.WEB-DL.DDP.5.1.H.264-PiRaTeS.mkv",
+			"title": "Oppenheimer.2023.1080p.FDNG.WEB-DL.DDP.5.1.H.264-PiRaTeS",
+			"size": 4864050463
+		},
+		{
+			"path": "e9c15608cf5c9d9ba3506bd16048e4405.mkv/Oppenheimer 2023 1080P AMZN WEB-DL H265 DDP5.1 [HIN+ENG] ESUB-SHB931.mkv",
+			"title": "Oppenheimer 2023 1080P AMZN WEB-DL H265 DDP5.1 [HIN+ENG] ESUB-SHB931",
+			"size": 4617089843
+		},
+		{
+			"path": "6563eab2aad17b168bb7a52c9ee55c873.mkv/Oppenheimer.2023.1080p.NF.WEB-DL.DDP5.1.HEVC-Saon.mkv",
+			"title": "Oppenheimer.2023.1080p.NF.WEB-DL.DDP5.1.HEVC-Saon",
+			"size": 4456028570
+		},
+		{
+			"path": "ce6446d560a699c740b66ebfe04553ffe.mkv/Oppenheimer.2023.1080p.BluRay.X264.Will1869.mkv",
+			"title": "Oppenheimer.2023.1080p.BluRay.X264.Will1869",
+			"size": 4198330532
+		},
+		{
+			"path": "4f2b1f0710f3eeb6f6186e4c3c3990205.mkv/Oppenheimer.2023.1080p.HDTS.x264-C1NEM4.mkv",
+			"title": "Oppenheimer.2023.1080p.HDTS.x264-C1NEM4",
+			"size": 4166118277
+		},
+		{
+			"path": "5389045ee5214dfb340944db8d62fd95b.mkv/Oppenheimer.2023.1080p.HDCAM.English.1XBET.mkv",
+			"title": "Oppenheimer.2023.1080p.HDCAM.English.1XBET",
+			"size": 4166118277
+		},
+		{
+			"path": "5f6d27c8d1b3b67dfa99fee4a433b9b0c.mkv/Oppenheimer.2023.2160p.10bit.HDR.BluRay.6CH.x265.HEVC-PSA.mkv",
+			"title": "Oppenheimer.2023.2160p.10bit.HDR.BluRay.6CH.x265.HEVC-PSA",
+			"size": 4101693768
+		},
+		{
+			"path": "e686528f9c7b016765ab970b2a89fa804.mkv/- Oppenheimer (2023) 1080p BluRay - x264 - [Tel + Eng] - AAC - 3.5GB - ESub.mkv",
+			"title": "- Oppenheimer (2023) 1080p BluRay - x264 - [Tel + Eng] - AAC - 3.5GB - ESub",
+			"size": 3822520893
+		},
+		{
+			"path": "c7655dc2e28db7ddba0ad85316fd4c627.mkv/Oppenheimer.2023.1080p.BluRay.DDP5.1.x265.10bit-GalaxyRG265.mkv",
+			"title": "Oppenheimer.2023.1080p.BluRay.DDP5.1.x265.10bit-GalaxyRG265",
+			"size": 3672197038
+		},
+		{
+			"path": "a58d924ec9e3c1b61817db6490c1606e8.mkv/Oppenheimer.2023.V1.1080p.Cam.X264.Will1869.mkv",
+			"title": "Oppenheimer.2023.V1.1080p.Cam.X264.Will1869",
+			"size": 3661459620
+		},
+		{
+			"path": "82e51b448613940da9d7e493a84ba67b2.mkv/Oppenheimer 2023 1080p VFF EN X264 AC3-mHDgz.mkv",
+			"title": "Oppenheimer 2023 1080p VFF EN X264 AC3-mHDgz",
+			"size": 3500398346
+		},
+		{
+			"path": "8a1e20da15e5a3103f79f96a5125d6dba.mkv/Oppenheimer.2023.German.AC3.DL.1080p.BluRay.x265-FuN.mkv",
+			"title": "Oppenheimer.2023.German.AC3.DL.1080p.BluRay.x265-FuN",
+			"size": 3425236419
+		},
+		{
+			"path": "ec8ae0a4effd089631d6ef133996437bc.mkv/Oppenheimer.2023.1080p.BRRip.DDP.5.1.H.265.-iVy.mkv",
+			"title": "Oppenheimer.2023.1080p.BRRip.DDP.5.1.H.265.-iVy",
+			"size": 3307124818
+		},
+		{
+			"path": "e4ae472529668e1671310c778c48c1465.mkv/Oppenheimer.2023.1080p.BluRay.x265.10bit.AAC5.1-LAMA.mkv",
+			"title": "Oppenheimer.2023.1080p.BluRay.x265.10bit.AAC5.1-LAMA",
+			"size": 3231962890
+		},
+		{
+			"path": "dbd63bd0873dcb90d5ba30c0c5fa1520f.mkv/Oppenheimer.2023.2160p.HDR.Opus.AV1.mkv",
+			"title": "Oppenheimer.2023.2160p.HDR.Opus.AV1",
+			"size": 3167538381
+		},
+		{
+			"path": "b0568585e0596a0e36f55c4ee70e15570.mkv/Oppenheimer.2023.1080p.BluRay.DDP.5.1.H.265-iVy.mkv",
+			"title": "Oppenheimer.2023.1080p.BluRay.DDP.5.1.H.265-iVy",
+			"size": 2823940997
+		},
+		{
+			"path": "aec2d46b7411be2414d20a00c580523d8.mkv/Oppenheimer.2023.720p.HDCAM-C1NEM4.mkv",
+			"title": "Oppenheimer.2023.720p.HDCAM-C1NEM4",
+			"size": 2802466161
+		},
+		{
+			"path": "0a5952c9819629c48d2fb1a952cd45f9e.mkv/oppenheimer.2023.czech.720p.hdtv.x264-iczi.mkv",
+			"title": "oppenheimer.2023.czech.720p.hdtv.x264-iczi",
+			"size": 2759516488
+		},
+		{
+			"path": "c3bf5623e1fc36eec23b8992545cf6114.mkv/Oppenheimer 2023 720P AMZN WEB-DL H265 DDP5.1 [HIN+ENG] ESUB-SHB931.mkv",
+			"title": "Oppenheimer 2023 720P AMZN WEB-DL H265 DDP5.1 [HIN+ENG] ESUB-SHB931",
+			"size": 2555505541
+		},
+		{
+			"path": "1587eceb0fb2233f51a1c78e47c796c14.mkv/Oppenheimer.(2023).VFF.1080p..AC3.5.1.HEVC-Serpico.mkv",
+			"title": "Oppenheimer.(2023).VFF.1080p..AC3.5.1.HEVC-Serpico",
+			"size": 2448131359
+		},
+		{
+			"path": "85fc2c047d112072205cfc56638176281.mkv/Oppenheimer.2023.MULTI.VFF.1080p.Bluray.HDLight.AV1.10bit.HDR-2B1C.mkv",
+			"title": "Oppenheimer.2023.MULTI.VFF.1080p.Bluray.HDLight.AV1.10bit.HDR-2B1C",
+			"size": 2351494595
+		},
+		{
+			"path": "0851e0f62d01d8ca40c477ee45a64763e.mkv/Oppenheimer.2023.720p.CAM.X264.AC3-AOC.mkv",
+			"title": "Oppenheimer.2023.720p.CAM.X264.AC3-AOC",
+			"size": 2168958484
+		},
+		{
+			"path": "af5b1572b796d02215d7ee32f7eb3ac5f.mkv/Oppenheimer.2023.1080p.BluRay.DD5.1.x264-GP-M-NLsubs.mkv",
+			"title": "Oppenheimer.2023.1080p.BluRay.DD5.1.x264-GP-M-NLsubs",
+			"size": 2126008812
+		},
+		{
+			"path": "9ce0c6df9216507e2c8dbe89ba362c1eb.mkv/Oppenheimer.2023.1080p.10bit.BluRay.6CH.x265.HEVC-NL.mkv",
+			"title": "Oppenheimer.2023.1080p.10bit.BluRay.6CH.x265.HEVC-NL",
+			"size": 2115271393
+		},
+		{
+			"path": "04a47457cdf4d23562b1a84859f682b8c.mkv/Oppenheimer 2023 1080p 10bit BluRay 6CH x265 HEVC-PSA.mkv",
+			"title": "Oppenheimer 2023 1080p 10bit BluRay 6CH x265 HEVC-PSA",
+			"size": 2115271393
+		},
+		{
+			"path": "f9f94062076b177225eadd6c7be15fe0b.mkv/Oppenheimer.(2023).Blu-ray.1080p.h265.AAC.6ch.SWISHER.(tt15398776).mkv",
+			"title": "Oppenheimer.(2023).Blu-ray.1080p.h265.AAC.6ch.SWISHER.(tt15398776)",
+			"size": 2115271393
+		},
+		{
+			"path": "8967923dabfad2b153a8cbe63c0baf8c0.mkv/Oppenheimer.2023.bluray.sdr.movie.1080p.av1.2.0.opus.1900mb-Rosy.mkv",
+			"title": "Oppenheimer.2023.bluray.sdr.movie.1080p.av1.2.0.opus.1900mb-Rosy",
+			"size": 1997159793
+		},
+		{
+			"path": "80d92faf50e1cd14874122c8ddf04b264.mkv/Oppenheimer.2023.720p.UHD.BluRay.x264.6CH-Pahe.in.mkv",
+			"title": "Oppenheimer.2023.720p.UHD.BluRay.x264.6CH-Pahe.in",
+			"size": 1954210120
+		},
+		{
+			"path": "b85a1ad56beefc581d91ef12f122d66ec.mkv/Oppenheimer.2023.WS.POLISH.WEB.H264-FLAME.mkv",
+			"title": "Oppenheimer.2023.WS.POLISH.WEB.H264-FLAME",
+			"size": 1943472701
+		},
+		{
+			"path": "7ab29d8db03f2d44b727acdefa2c8abaa.mkv/Oppenheimer.2023.720p.BluRay.x264-Pahe.in.mkv",
+			"title": "Oppenheimer.2023.720p.BluRay.x264-Pahe.in",
+			"size": 1889785610
+		},
+		{
+			"path": "5f9343c1ce4f7a580a1eccc38e479b793.mkv/Oppenheimer.2023.720p.HDCAM.Hindi.Clean.DD.2.0.x264.HC.ESubs.Full4Movies.mkv",
+			"title": "Oppenheimer.2023.720p.HDCAM.Hindi.Clean.DD.2.0.x264.HC.ESubs.Full4Movies",
+			"size": 1750199173
+		},
+		{
+			"path": "c0189d0af37140b0606ce8c608255e66a.mkv/oppenheimer.2023.internal.czech.dual.bdrip.x264-iczi.mkv",
+			"title": "oppenheimer.2023.internal.czech.dual.bdrip.x264-iczi",
+			"size": 1589137900
+		},
+		{
+			"path": "4f1836b9d438a4ae76a40ae1734438a0f.mkv/Oppenheimer (2023) 720p 10bit BluRay x265 HEVC [Hindi AAC 5.1 + English AAC 5.1] ESub - Immortal [TipsMovieZ].mkv",
+			"title": "Oppenheimer (2023) 720p 10bit BluRay x265 HEVC [Hindi AAC 5.1 + English AAC 5.1] ESub - Immortal [TipsMovieZ]",
+			"size": 1546188227
+		},
+		{
+			"path": "a11e0c701f9e20fb8db36f7e9e0f2f167.mkv/oppenheimer.2023.french.qc.bdrip.x264-unskilled.mkv",
+			"title": "oppenheimer.2023.french.qc.bdrip.x264-unskilled",
+			"size": 1256277934
+		},
+		{
+			"path": "0475156a2826f7402fe53fbd82d0d206b.mkv/Oppenheimer.2023.720p.10bit.BluRay.6CH.x265.HEVC-PSA.mkv",
+			"title": "Oppenheimer.2023.720p.10bit.BluRay.6CH.x265.HEVC-PSA",
+			"size": 1116691497
+		},
+		{
+			"path": "08ef33a67a3c19ed2baad4c490c0520f1.mkv/oppenheimer.2023.czech.hdtv.x264-iczi.mkv",
+			"title": "oppenheimer.2023.czech.hdtv.x264-iczi",
+			"size": 977105060
+		},
+		{
+			"path": "3ace57f4739d2402c421b8b3813d31864.mkv/oppenheimer.2023.french.bdrip.x264-ulysse.mkv",
+			"title": "oppenheimer.2023.french.bdrip.x264-ulysse",
+			"size": 977105060
+		},
+		{
+			"path": "8ad55a378694603b0640de7c7e3e95b38.mkv/oppenheimer.2023.bdrip.x264-pignus.mkv",
+			"title": "oppenheimer.2023.bdrip.x264-pignus",
+			"size": 977105060
+		},
+		{
+			"path": "388954eef27b8ff5583d5a01a01ef5ec6.mkv/Oppenheimer.2023.BluRay.1080p.5.1.AV1.Opus.CD700-CAV1aR.mkv",
+			"title": "Oppenheimer.2023.BluRay.1080p.5.1.AV1.Opus.CD700-CAV1aR",
+			"size": 730144440
+		},
+		{
+			"path": "c9b1e9467e3b7dc4d7a6dc778b140789b.mkv/Oppenheimer (2023) [1080p x265 DTS 5.1][4,4 Mbps] [ID 872585]-trailer.mkv",
+			"title": "Oppenheimer (2023) [1080p x265 DTS 5.1][4,4 Mbps] [ID 872585]-trailer",
+			"size": 32212255
+		}
+	],
+	"indexer": [
+		{
+			"id": "ds:22df17d30b94b0d7a1ef02799c472c4a8dc1faec",
+			"title": "Oppenheimer.2023.MULTI.VFF.1080p.Bluray.HDLight.AV1.10bit.HDR-2B1C",
+			"size": 2568299536,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:581ce802cc44061aa3ae77cde7ae0ab179b87d31",
+			"title": "[01/10] - \"Oppenheimer.2023.MULTI.VFF.1080p.Bluray.HDLight.AV1.10bit.HDR-2B1C.mkv\"",
+			"size": 2555263569,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:5d6702bc63c1e2b4a54d78df011ecd7fd05a1eee",
+			"title": "Oppenheimer.2023.1080p.BRA.Blu-ray.AVC.DTS-HD.MA.5.1-BiOMA",
+			"size": 53426728096,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:519ee6106cf492f5726d4582b5f178d5028d78f5",
+			"title": "Oppenheimer.2023.REPACK.1080p.BluRay.DD_5.1.x264-PTer",
+			"size": 20865019178,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:44076af689bda397448c29863ee2f73953fde89d",
+			"title": "Oppenheimer.2023.German.DL.2160p.UHD.BluRay.x265-ENDSTATiON",
+			"size": 63359586622,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:f27af46ac8a48ee7435f41e384a627aadb7f2a64",
+			"title": "Oppenheimer.2023.1080p.Blu-ray.Remux.AVC.DTS-HD.MA.5.1-CiNEPHiLES",
+			"size": 46154249374,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:96894163db764b55e2801d5ea4830aeb48a15609",
+			"title": "[1/8] \"Oppenheimer.(2023).VFF.1080p..AC3.5.1.HEVC-Serpico.par2\"",
+			"size": 2577629976,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:5e08c6d0a54be07a45885d4844bd2bc66376f840",
+			"title": "Oppenheimer__2023__MULTi_VF2_Custom_2160p_BluRay_4KLight_10bits_HDR_EAC3_5.1_x265-Ifrit",
+			"size": 10055463682,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:92fe9400b2ae09b005cec07c1fc2431961f8be6d",
+			"title": "Oppenheimer.2023.2160p.PCOK.WEB-DL.DDP.5.1.H.265-PiRaTeS",
+			"size": 25408815096,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:b0ad971a9f4fdab25331971a5d02c3867e0bd840",
+			"title": "Oppenheimer.2023.1080p.FDNG.WEB-DL.DDP.5.1.H.264-PiRaTeS",
+			"size": 6026869401,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:adb07db2d663c569d095f783c67c8f0e36a73745",
+			"title": "Oppenheimer.2023.2160p.PCOK.WEB-DL.DDP.5.1.DV.H.265-PiRaTeS",
+			"size": 25482463907,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:20d26eb0ff68ad9728e2f4ad65970e9cbf97b9d8",
+			"title": "Oppenheimer.2023.2160p.PCOK.WEB-DL.DDP.5.1.DV.HDR.H.265-PiRaTeS",
+			"size": 25573157682,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:b33f34678d73d1c09385d3f9cc9e7034e226600a",
+			"title": "Oppenheimer 2023 BluRay IMAX 1080p Hindi English DD 5.1 x264 ESub - mkvCinemas",
+			"size": 5812553254,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:bdeb9577e2fddfe47c1fae69349086b1684d696f",
+			"title": "Oppenheimer 2023 1080P AMZN WEB-DL H265 DDP5.1 [HIN+ENG] ESUB-SHB931.mkv",
+			"size": 473756548,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:59499a645dfb3328964813e3dfe37a648639d3eb",
+			"title": "Oppenheimer.2023.1080p.NF.WEB-DL.DDP5.1.HEVC-Saon",
+			"size": 5025946349,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:2f65811da65f6865e32788da3e9cdb2e84214ee9",
+			"title": "Oppenheimer.2023.2160p.Blu-ray.Remux.HEVC.HDR.DTS-HD.MA.5.1-CiNEPHiLES",
+			"size": 96016790588,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:0eb72b5c338081e7691240d63f55a2b049b10ea8",
+			"title": "[01/99] \"Oppenheimer.2023.MULTi.VFF.2160p.BluRay.EAC3.5.1.HEVC.mkv-Serpico.part001.rar\"",
+			"size": 10151453019,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:dc18f10623a710d84d9c914e3aabc1a9b74dae18",
+			"title": "- Oppenheimer (2023) 1080p BluRay - x264 - [Tel + Eng] - AAC - 3.5GB - ESub",
+			"size": 4313368300,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:59e83d708b8f17670eb41dd8fd876b81e6857c69",
+			"title": "Oppenheimer.2023.IMAX.UHD.BluRay.2160p.DDP.5.1.DV.HDR.x265-hallowed",
+			"size": 24639778331,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:8042386e06892dd8f92f70be0b227fdc88d8d23f",
+			"title": "Oppenheimer.2023.UHD.BluRay.2160p.DTS-HD.MA.5.1.DV.HEVC.HYBRID.REMUX-FraMeSToR.DUAL-Rick.SD",
+			"size": 101882652546,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:f895cb6e09e22db8b2c61041eeaa02b06698fe51",
+			"title": "Oppenheimer 2023 720P AMZN WEB-DL H265 DDP5.1 [HIN+ENG] ESUB-SHB931.mkv",
+			"size": 262705378,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:7c7cb392186355cd78ed02bb11d5e20b17860004",
+			"title": "Oppenheimer (2023) 720p 10bit BluRay x265 HEVC [Hindi AAC 5.1 + English AAC 5.1] ESub - Immortal [TipsMovieZ]",
+			"size": 1747041224,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:cd427293b5d4ad78c6e276c2d386b8663ca75fb4",
+			"title": "Oppenheimer.2023.REPACK.IMAX.1080p.UHD.BluRay.DoVi.HDR10.DD_.5.1.x265-SPHD",
+			"size": 33403097479,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:8db81a245b2917b6a38fda8db3c0f000ec5ffa7b",
+			"title": "Oppenheimer.2023.IMAX.1080p.UHD.BluRay.DoVi.HDR10.DDP.5.1.x265-SPHD",
+			"size": 29234301776,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:b992ec1982266490bee12455a10e05f5cac45247",
+			"title": "Oppenheimer.2023.IMAX.1080p.AV1.10bit-DKong",
+			"size": 1211662872,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:75f9fd82bbaf05bbbe1323732b073d51aeed80c0",
+			"title": "Oppenheimer.2023.2160p.BluRayRip.Opus.5.1.DV.HDR.x265-Lootera",
+			"size": 11334236737,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:a5b2e64d760faf7356f438fc61b65301033b8bfb",
+			"title": "Oppenheimer.2023.UHD.BluRay.2160p.DTS-HD.MA.5.1.DV.HEVC.HYBRID.REMUX-FraMeSToR.D",
+			"size": 101881850209,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:3f36a4381f9176a2027107fff13be0e7d435df42",
+			"title": "Oppenheimer.2023.1080p.BluRay.DV.HDR10.x265-GeneMige",
+			"size": 7306839093,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:9f3d05f4f410b07f6289a349ced55f9702cd2440",
+			"title": "Oppenheimer.2023.2160p.UHD.BluRay.REMUX.HEVC.HDR10.10bit.DTS-HD.MA.5.1.DUAL-AUDIO.PT-BR-GuyZo",
+			"size": 97251282205,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:ec27437d1554f29c6c8c05c7f8cde29d2fb4a6e2",
+			"title": "Oppenheimer.2023.MULTi.VF2.1080p.HDLight.AC3.5.1.H264-LiHDL",
+			"size": 18994393569,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:a3b1ce1c65dee48df2aa52b9a9223a43d0ae0aa5",
+			"title": "Oppenheimer.2023.2160p.UHD.BluRay.HDR.DTS-HD.MA.5.1.x265-SPHD",
+			"size": 65305985458,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:cd8dcd056832a6dc9987d45fc5c3622b2656e661",
+			"title": "Oppenheimer.2023.720p.BluRay.DD+5.1.x264-playHD",
+			"size": 11505368658,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:3021c22e3ed5b2b7e0f370d469d2d754b2c9fe71",
+			"title": "Oppenheimer.2023.Hybrid.IMAX.1080p.UHD.BluRay.DD+5.1.DV.HDR.x265-HiDt",
+			"size": 25864887112,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:952f92db6718f94164561f6f3f2d854c4f1e9341",
+			"title": "Oppenheimer.2023.IMAX.BluRay.1080p.DTS.x264-PRoDJi",
+			"size": 19030999263,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:8515bb437284a167214ea071d77ab16056028103",
+			"title": "Oppenheimer.2023.IMAX.BluRay.1080p.DDP.5.1.x264-hallowed",
+			"size": 15675034915,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:5b446c1998f85b708e48f5a9c8a499025b44b100",
+			"title": "Oppenheimer.2023.2160p.MA.WEB-DL.x265.HDR.DV.DD+5.1-3bdalr7man",
+			"size": 12694765891,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:4fca564c21ba2e916b1e90f871f1768b1aaf754d",
+			"title": "Oppenheimer.2023.1080p.DB.WEB.DL.AAC2.0.AV1",
+			"size": 2711650313,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:f546e2c2636e83fa619c8114cc073a9dd8043b53",
+			"title": "Oppenheimer.2023.2160p.BluRayRip.EAC3.5.1.DV.HDR.x265-Lootera",
+			"size": 11707274655,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:e97769dc9655bb4b168edf3b31e178dd498baadf",
+			"title": "Oppenheimer.2023.2160p.UHD.BluRay.REMUX.HEVC.HDR10.10bit.DTS-HD.MA.5.1.Multi.PT-BR-GuyZo",
+			"size": 97251247113,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:f35981cb5b7074101a99753563752f043798541a",
+			"title": "Oppenheimer.2023.MULTi.VF2.1080p.HDR10.BluRay.IMAX.AC3.AV1-TiFou",
+			"size": 3839343030,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:5bc9f61a2375bb6628b3444e178dc10c7c523463",
+			"title": "Oppenheimer.2023.Multi.Truefrench.1080p.Bluray.DTS-HD.MA.5.1.AV1-SHADOW",
+			"size": 1710438062,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:1ef5f8f04945ecaf86df38a2b125d6d4fc414c29",
+			"title": "Oppenheimer.2023.Eng.Fre.Ger.Ita.Spa.Cze.Pol.2160p.BluRay.Remux.HDR.HEVC.DTS-HD.MA-SGF",
+			"size": 119858215414,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:93440f8a33967e6b2a40cc2142791613fd2cd624",
+			"title": "Oppenheimer__2023__Hybrid_IMAX_MULTi_VFF_2160p_10bit_4KLight_DV_HDR_BluRay_DDP_5.1_x265-QTZ",
+			"size": 10526969332,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:23fc11636598aa81746f276934e7dd2cf4d3f3df",
+			"title": "Oppenheimer.2023.BluRay.1080p.DTS-HD.MA.5.1.AVC.REMUX",
+			"size": 26833249646,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:dcedb02f30d6a262eb4c898c62c9f1e4b53ebb98",
+			"title": "(Oppenheimer) [01/56] - \"Oppenheimer 2023 1080p h265.par2\"",
+			"size": 3065680661,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:a65c6b05223d6471f7f8c55886e0c10b0ca5b6a4",
+			"title": "Oppenheimer.2023.1080p.Blu-ray.DD5.1.x265-Jadoo",
+			"size": 2165466166,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:8beb64f1e0ec6ff6e07e3d9ef30a1f90c52361ce",
+			"title": "Oppenheimer.2023.1080p.AMZN.WEB-DL.DDP5.1.H.264-GPRS",
+			"size": 13185374160,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:57f9452ca9ed790880ce140675a0ee5a4e70aeff",
+			"title": "Oppenheimer.2023.1080p.BluRay.OPUS.5.1.AV1-KIMJI",
+			"size": 3993702397,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:25ac64401041a1ca41122dc9e161a60df78d4ed0",
+			"title": "Oppenheimer.2023.Hybrid.IMAX.2160p.UHD.BluRay.DTS-HD.MA.5.1.DV.HDR.x265-HiDt",
+			"size": 52259659612,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:9187f1466e903f6a0c967ee853d1595ebdfa02a2",
+			"title": "Departed Unter Feinden German 2006 INTERNAL DVDRiP XviD-FmE",
+			"size": 6458051139,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:f2977e3c823262a1b5fb41090a4196b160a5c4b9",
+			"title": "Oppenheimer.2023.NORDiC.1080p.BluRay.x264.DDP.5.1-PIRATE",
+			"size": 17975607545,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:081d89a6779c9485e882fc793476655679e8b7c9",
+			"title": "Oppenheimer.2023.1080p.BluRay.x265-YAWNTiC",
+			"size": 10585542630,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:a865c9d30d573a3e9ca27183fb7a2dab462629a8",
+			"title": "Oppenheimer.2023.IMAX.1080p.UHD.BluRay.TrueHD.7.1.Atmos.DV.HDR.H.265-DRX",
+			"size": 46217587257,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:b3e74aa5c771ba979f250a98aaad05dd0b4a624d",
+			"title": "Oppenheimer.2023.IMAX.2160p.BluRay.REMUX.TrueHD.7.1.Atmos.DV.HDR.H.265-DRX",
+			"size": 100500625837,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:b31840a077abab845cd8c3a50848cc4129870e9f",
+			"title": "Oppenheimer.2023.2160p.UHDRemux.Hybrid.HDR.DV-TheEqualizer",
+			"size": 101466998149,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:26d07acec323fa72c6a4a12f146239b8fb828878",
+			"title": "Oppenheimer.2023.IMAX.UHD.BluRay.1080p.DD+Atmos.5.1.DoVi.HDR10.x265-SM737",
+			"size": 10555107919,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:a3505ec8a1b72bc1be35b087638a45d37c2c3a9f",
+			"title": "Oppenheimer.2023.2160p.PLAY.WEB-DL.DTS-HD.MA.5.1.VP9-DRX",
+			"size": 42817110895,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:834c12205a43b5cd53bb5ad9843cdb2f25cfc540",
+			"title": "Oppenheimer.2023.1080p.10bit.BluRay.6CH.x265.HEVC-PSA",
+			"size": 2406080489,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:0f6535dfeecd530609204d9d990ad3e6b3d6a0e1",
+			"title": "Oppenheimer 2023 720p BluRay DTS x264-FuzerHD",
+			"size": 12723869293,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:0e574b953c58d0ec01198a5ced72889182fb5f9e",
+			"title": "Oppenheimer-2023-2160p.BluRay.x265.HEVC.10bit.HDR.AAC.5.1.Tigole-",
+			"size": 19788839389,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:4749d6ef50c62c3568cdb98b28d2c2e813fa47e7",
+			"title": "Oppenheimer.2023.REPACK.BluRay.1080p.DD.5.1.x264-BHDStudio",
+			"size": 13205558858,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:111fcd9e0250a117080cde584b4edf4e38096948",
+			"title": "Oppenheimer.2023.1080p.PCOK.WEB-DL.DDP.5.1.H.264-PiRaTeS",
+			"size": 12213423182,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:bcf6959c96be1e92eb55fdaf16dd9895649b284d",
+			"title": "Oppenheimer.2023.1080p.BluRay.H264-PRiSTiNE",
+			"size": 45519526217,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:7efd74bbfa733c4753f4f4aa652a91c85ec510c2",
+			"title": "Oppenheimer.2023.1080p.BluRay.DTS-HDMA5.1.x264-FuzerHD",
+			"size": 28395819379,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:dec7dedd707371b05b6a80b4c5e768ab46e8bb7e",
+			"title": "Oppenheimer.2023.BluRay.2160p.HDR.DTS-HD.AC3.HEVC.NL-RetailSub.REMUX",
+			"size": 96379974496,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:236af07d2e93301f514aa06c45c09ec1ddbf9330",
+			"title": "Oppenheimer.2023.UHD.BluRay.2160p.DD.5.1.DV.HDR.x265-BHDStudio",
+			"size": 24408823941,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:40a82a0f2f4dea935ecb1ea158b454590695176c",
+			"title": "Oppenheimer.2023.BluRay.2160p.DV.Hybrid.Remux.HEVC.DTS-HD.MA.5.1-DepraveD",
+			"size": 96657242750,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:9fb04217d38ea1d34fac30fd858dcaaa234c4350",
+			"title": "Openheimer 2023 BluRay 1080p Dts-HDMa5.1 AVC-PiR8",
+			"size": 31727248628,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:34d190b56dcbaaa7c27bb626f7c1364bd0c57996",
+			"title": "Oppenheimer.2023.Repack.IMAX.UHD.BluRay.2160p.10bit.HDR.2Audio.DTS-HD.MA.5.1.x265-beAst",
+			"size": 37232231217,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:f6f5182e3bd7a8b86744e1cc8738bcfb8d5934c8",
+			"title": "Oppenheimer.2023.COMPLETE.BLURAY-BDA",
+			"size": 51920407361,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:b89c564e51d4e3c02748ea12f0fea685a6ccb1c5",
+			"title": "Openheimer.2023.1080p.BluRay.x265.10bit.DTS-HD-MA.5.1-UnKn0wn",
+			"size": 33331333098,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:db8a15b515194cbffafb0fcda5c300f87f4a623d",
+			"title": "Oppenheimer.2023.1080p.BluRay.REMUX.AVC.DTS-HD-MA.5.1-UnKn0wn",
+			"size": 47852603747,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:16c8ea6617310e27535d0f30ff36cf9e662f6396",
+			"title": "Oppenheimer.2023.2160p.UHD.BluRay.REMUX.HDR10.HEVC.DTS-HD-MA.5.1-UnKn0wn",
+			"size": 97714439621,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:285ba6ed0a082abaef27793ee50ba558af1a3d84",
+			"title": "Oppenheimer.2023.NORDiC.REMUX.2160p.DV.HDR.HYBRiD.UHD-BluRay.HEVC.DTS-HD.MA.5.1-CiUHD",
+			"size": 96060476481,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:44ed7cc9a8bc7c3c1bf2ce301d6c77bc8146f700",
+			"title": "Oppenheimer.2023.UHD.BluRay.2160p.DTS-HD.MA.5.1.DV.HEVC.HYBRID.REMUX-FraMeSToR",
+			"size": 96541438514,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:378f07198945ab6b51de07eb50a47f69c798b6e9",
+			"title": "Oppenheimer.2023.NORDiC.REPACK.1080p.BluRay.x264.DTS-HD.MA5.1-TWA",
+			"size": 26319096440,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:c201fe45f88fb15b3ca7d8e054b292c8d5aca059",
+			"title": "Oppenheimer.2023.1080p.BluRay.x265.HEVC.10bit.AAC.5.1.Vyndros",
+			"size": 6924248219,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:e335a0e7871f4ce2ca308b0033f6e6f976b89297",
+			"title": "Oppenheimer.2023.2160p.UHD.BluRay.Enhanced.IMAX.HDR10Plus.DoVi.HEVC.10Bit.TrueHD.5.1Ch.and.DTS-HD.MA.5.1Ch.-ShieldBearer",
+			"size": 31228315865,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:8b5f728adea3bd02d10f550f8dfa2a0893763095",
+			"title": "Oppenheimer.2023.2160p.IMAX.UHD.BluRay.UHD.HDR10.10bit.x265.HEVC.DTS-HD.MA.5.1.PHOCiS",
+			"size": 11123822761,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ds:726b34373850b3a48315db87b6cc5d7474317b4a",
+			"title": "Oppenheimer.2023.BluRay.2160p.UHD.AV1.HDR10.DTS-HD.MA.5.1.PRL.Waldek",
+			"size": 28266935628,
+			"indexer": "DrunkenSlug"
+		},
+		{
+			"id": "ah:80e9b1ccd64a6ac66f03635cf4a3916d",
+			"title": "Oppenheimer.2023.2160p.UHD.Remux.HEVC.HDR.DTS-HD.MA.5.1-playBD",
+			"size": 92706392573,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:71f0e9acefaeedc8e68762a6d740779a",
+			"title": "Oppenheimer.2023.2160p.PROPER.IMAX.HYBRID.UHD.REMUX.DV.HDR10+.TrueHD.7.1.Atmos-jennaortegaUHD",
+			"size": 139713697049,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:4b45ad0f8719a60334b17f902d6ed9e2",
+			"title": "Oppenheimer.2023.2160p.BluRay.DTS-HD.MA.5.1.DV.HDR10.x265-MainFrame",
+			"size": 44144741549,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:913bf1cc1a0b35a34651f058190c5bfe",
+			"title": "Oppenheimer.2023.IMAX.2160p.BluRay.x265.10bit.DTS-HD.MA.5.1-WiKi",
+			"size": 39317361184,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:bff33209c0c62f6706706930656258cf",
+			"title": "Oppenheimer.2023.2160p.MA.WEB-DL.DTS-HD.MA.5.1.DV.HDR.H.265-FLUX",
+			"size": 40687381011,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:453358168f8544e67ebb4a827492e5f9",
+			"title": "Oppenheimer 2023 2160p UHD BluRay DV HDR10+ DDP 5.1 x265-BiTOR",
+			"size": 24377464666,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:a1dd01c4f03757444e264a3262f3c1fb",
+			"title": "Oppenheimer.2023.UHD.BluRay.2160p.DTS-HD.MA.5.1.HEVC.REMUX-FraMeSToR",
+			"size": 92705947574,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:328c7dc744d4d72a136852f13c994875",
+			"title": "Oppenheimer.2023.2160p.MA.WEB-DL.DTS-HD.MA.5.1.H.265-FLUX",
+			"size": 40647523242,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:4529d7ba9008372a759f94bf0621ed3a",
+			"title": "Oppenheimer.2023.IMAX.4K.HDR.DV.2160p.BDRemux.Ita.Eng.x265-NAHOM",
+			"size": 110310600900,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:17c17166dc92d9437870d12b00e5d1e0",
+			"title": "Oppenheimer.2023.IMAX.4K.HDR.DV.2160p.BDRip.Ita.Eng.x265-NAHOM",
+			"size": 29206556302,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:4b2ba3382d333f47e3e639df9595e914",
+			"title": "Oppenheimer.2023.2160p.UHD.Blu-ray.Remux.HEVC.HDR.AVC.DTS-HD.MA.5.1-SPHD",
+			"size": 92865077114,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:392e202d6598602512c50f2c3dd7885a",
+			"title": "Oppenheimer.2023.IMAX.1080p.USA.Blu-ray.AVC.DTS-HD.MA.5.1-Xewdy",
+			"size": 50312124039,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:ec70b86d2063c6c150b452bd94bf6640",
+			"title": "Oppenheimer 2023 Bluray Remux 1080p AVC DTS-HD MA 5.1 - EFPG",
+			"size": 50123388878,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:d3761f97bdfc168a59045f0b94a82009",
+			"title": "Oppenheimer [2023] 1080p 10bit BluRay AAC5.1 HEVC-Vyndros",
+			"size": 6458588861,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:6c5c18b5286ef4c5a99af4ba471b763e",
+			"title": "Oppenheimer.2023.2160p.MA.WEB-DL",
+			"size": 12646869494,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:00a34312c7c8171d5fb8b6919c34636a",
+			"title": "Oppenheimer (2023) 2160p (UHD BluRay Enhanced IMAX HDR10Plus DoVi HEVC 10Bit DTS-HD.MA.5.1Ch)-ShieldBearer",
+			"size": 27191880045,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:6946aa1bcd5997e18324c103309c2163",
+			"title": "Oppenheimer.(2023).720p.BluRay.x264.16-bit.STEREO.WAV.MP4-CREATiVE24",
+			"size": 19071489171,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:b9c6487474f44e0dc0f03d122a4158a1",
+			"title": "Oppenheimer (2023) IMAX (2160p UHD BluRay x265 DV HDR DDP 5.1 English - Weasley HONE)",
+			"size": 37583002595,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:2b08579159a9901c0445b483875dafd0",
+			"title": "Oppenheimer.2023.1080p.UHD.BluRay.x264.DD 5.1-Pahe",
+			"size": 5425119164,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:b50578f426bede3cd7766e9c9579a63e",
+			"title": "Oppenheimer.2023.720p.UHD.BluRay.x264.6CH-Pahe",
+			"size": 2125603326,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:ff2f456caf748488f32fdabc1ef7d7a3",
+			"title": "Oppenheimer.2023.2160p.MA.WEB-DL.DTS-HD.MA.5.1.DV.H.265-FLUX",
+			"size": 40247945540,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:8a5aa126075b88d1ec6f8295e163aa7c",
+			"title": "Oppenheimer (2023) (2160p MA WEB-DL H265 SDR DDP 5.1 English - HONE)",
+			"size": 35992596159,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:afe307a2ffa334c16b93f92db4f4c197",
+			"title": "Oppenheimer (2023) (2160p MA WEB-DL Hybrid H265 DV HDR DDP 5.1 English - HONE)",
+			"size": 36032225478,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:fd92970487c60497df23b861b1eecf89",
+			"title": "Oppenheimer (2023) (1080p MA WEB-DL H265 SDR DDP 5.1 English - HONE)",
+			"size": 12138533352,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:b603fccbaf4a520f9f127b2e2be9affb",
+			"title": "Oppenheimer.2023.IMAX.UHD.BluRay.2160p.10bit.HDR.2Audio.DTS-HD.MA.5.1.x265-beAst",
+			"size": 30752326699,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:363e966ca5ffd24faae583d0fcdd7d0c",
+			"title": "Oppenheimer.2023.1080p.UHD.BluRay.DDP.5.1.HDR10.x265-c0kE",
+			"size": 23734721260,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:6c7d1d3ca0d000b102be0b60732abb63",
+			"title": "Oppenheimer.2023.2160p.UHD.BluRay.DTS-HD.MA.5.1.HDR10.x265-W4NK3R",
+			"size": 55834938321,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:0bd93a14c77c57c6a41042d2a31b8bea",
+			"title": "Oppenheimer.2023.2160p.UHD.BluRay.H265-GAZPROM",
+			"size": 92377225610,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:89a2dedbfed613733d83080dc6ae37c6",
+			"title": "Oppenheimer.2023.COMPLETE.UHD.BLURAY-B0MBARDiERS",
+			"size": 101781147528,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:2082454fb13f21a3e36c68b40d8ee6fb",
+			"title": "Oppenheimer.2023.2160p.UHD.BluRay.x265-B0MBARDiERS",
+			"size": 42234845411,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:25feef81f2d235a2237f2db4b2c017f8",
+			"title": "Oppenheimer.2023.1080p.UHD.BluRay.DD+5.1.HDR.x265-playHD",
+			"size": 20299021702,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:33ba58e1340975d6bf704e52b66a8dda",
+			"title": "Oppenheimer.2023.1080p.BluRay.x264-OFT",
+			"size": 8877429463,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:efe00f5c332b6ea73a7fd076dffe6eee",
+			"title": "Oppenheimer.2023.720p.BluRay.x264-PiGNUS",
+			"size": 9052079156,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:e6a650e892ef732fd7ea48a58748ce03",
+			"title": "Oppenheimer.2023.PROPER.1080p.BluRay.x264-PiGNUS",
+			"size": 26476130965,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:81340ebd80bab7b81c03deee10e454e2",
+			"title": "Oppenheimer 2023 BluRay 2160p UHD REMUX HEVC (10bit) HDR DTS-HD MA 5.1-LEGi0N",
+			"size": 92251212044,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:297cedc877b269fbeb475ac9a1937a9c",
+			"title": "Oppenheimer 2023 2160p BluRay Remux DV HDR10+ DTS-HD MA 5.1 HEVC-tarunk9c",
+			"size": 95379524128,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:2afce528749260a633a6a9673f702974",
+			"title": "Oppenheimer.2023.2160p.UHD.Blu-ray.HDR.x265.10bit.DTS-HD.MA.5.1-HDS",
+			"size": 36871095739,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:8277f563759fa6b3cf83f7ab383d01fd",
+			"title": "Oppenheimer 2023 2160p UHD BluRay DTS-HD MA 5.1 x265-LEGi0N",
+			"size": 40349484601,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:ceeee2f7a776b77c12c36b1754fe605b",
+			"title": "Oppenheimer.2023.2160p.UHD.Blu-ray.Remux.HDR.HEVC.DTS-HD.MA5.1-HDS",
+			"size": 91939560284,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:286f872d09c16612bc98b1f155546a48",
+			"title": "Oppenheimer.2023.2160p.10bit.HDR.BluRay.6CH.x265.HEVC-PSA",
+			"size": 4357150467,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:3969058fe3310637677a47b670a37a97",
+			"title": "Oppenheimer.2023.BluRay.Remux.DV.HDR10+.HEVC.DTS-HD.MA.5.1-DepraveD",
+			"size": 93039425427,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:56d9295625062cd2f9a74f80dd249a7b",
+			"title": "Oppenheimer.2023.2160p.BluRay.HDR10.10bit.x265.HEVC.DTS-HD.MA.5.1.PHOCiS",
+			"size": 8762676394,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:a8fd1a025189c2c13ae6b5dc21ba1ec1",
+			"title": "Oppenheimer (2023) IMAX (2160p UHD BluRay x265 HDR DDP 5.1 English - Weasley HONE)",
+			"size": 37075407194,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:c43c7d40a69fd50950c056e208e03954",
+			"title": "Oppenheimer.2023.2160p.UHD.Bluray.REMUX.HDR10.HEVC.DTS-HD.MA.5.1-GHD",
+			"size": 92068066776,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:dc9f33ffff98b2593ed41796ccaa90f3",
+			"title": "Oppenheimer 2023 2160p EUR UHD Blu-ray HDR10 HEVC DTS-HD MA 5.1-ESiR",
+			"size": 103016450792,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:3c585aeaad17ab6db1a02f7cc536110e",
+			"title": "Oppenheimer (2023) 2160p (BluRay Enhanced Upscale HDR10Plus DoVi HEVC 10Bit DTS-HD.MA.5.1Ch)-ShieldBearer",
+			"size": 18161063802,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:71cbf815e5515628809d02a180763cf1",
+			"title": "Oppenheimer.(2023).1080p.BluRay.ReMux.x264.16-bit.STEREO.WAV.MP4-CREATiVE24",
+			"size": 40979625497,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:1307909939e461f17ea20c71605b5140",
+			"title": "Oppenheimer (2023) (1080p BDRip x265 10bit DTS-HD MA 5.1 English - JBENT)[TAoE]",
+			"size": 12234221087,
+			"indexer": "altHUB"
+		},
+		{
+			"id": "ah:19bc0efb3271f245ef091ab65970bd92",
+			"title": "Oppenheimer (2023) (1080p BDRip x265 10bit EAC3 5.1 English - JBENT)[TAoE]",
+			"size": 8262190383,
+			"indexer": "altHUB"
+		}
+	]
+}

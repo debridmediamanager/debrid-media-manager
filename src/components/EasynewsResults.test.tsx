@@ -83,7 +83,6 @@ describe('EasynewsResults', () => {
 	it.each([true, false])(
 		'explains where the NZB goes with Send to zurg set to %s',
 		async (send) => {
-			const user = userEvent.setup();
 			localStorage.setItem('en:account', JSON.stringify(ACCOUNT));
 			localStorage.setItem('en:sendToZurg', JSON.stringify(send));
 			const results = toResults(bear.data, { title: 'Cocaine Bear', year: '2023' }).slice(
@@ -107,8 +106,6 @@ describe('EasynewsResults', () => {
 			for (const download of downloads) {
 				expect(download).toHaveAccessibleDescription(hint.textContent!);
 			}
-			await user.click(screen.getByRole('button', { name: /Download from Easynews/ }));
-			expect(hint).not.toBeInTheDocument();
 		}
 	);
 

@@ -43,6 +43,8 @@ type UsenetResultsProps = {
 	onResults?: (results: UsenetResult[]) => void;
 	/** Keeps only the rows whose title passes, e.g. the season page's episode chip. */
 	rowFilter?: (title: string) => boolean;
+	/** Inside the Usenet tab's merged table, which says itself when nothing was found. */
+	merged?: boolean;
 	/**
 	 * The season page's episode reader, so the badge marks exactly the rows its
 	 * Packs chip counts. The episode search returns whole-season releases too,
@@ -230,7 +232,7 @@ export function buttonState(
 // cached anywhere, so there is no availability to check and no reason to load it
 // for every visitor. It is its own tab (`ResultsTabs`) and searches once when that
 // tab opens; the indexer bills a daily API-call quota.
-const UsenetResults = ({
+export function useUsenetResults({
 	imdbId,
 	seasonNum,
 	title,
@@ -238,8 +240,9 @@ const UsenetResults = ({
 	torboxKey: torboxLogin = null,
 	onResults,
 	rowFilter,
+	merged = false,
 	episodeReader,
-}: UsenetResultsProps) => {
+}: UsenetResultsProps) {
 	const [results, setResults] = useState<UsenetResult[] | null>(null);
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
@@ -556,246 +559,249 @@ const UsenetResults = ({
 		}
 	};
 
-	// Both pages read the id straight off router.query, which is undefined on the
-	// first client render; searching then would ask for "undefined" and come back 400.
-	if (!imdbId) return null;
-
-	return (
-		<ReleaseSection
-			heading={
-				// Without Real-Debrid or TorBox the only thing a row can do is save the NZB.
-				rdKey && torboxKey ? (
-					<>
-						Send to{' '}
-						<span className="whitespace-nowrap max-sm:sr-only">Real-Debrid</span>
-						<span className="sm:hidden" aria-hidden="true">
-							RD
-						</span>{' '}
-						or TorBox
-					</>
-				) : torboxKey ? (
-					'Send to TorBox'
-				) : rdKey ? (
-					// The hyphen is a break opportunity, so a narrow screen would otherwise
-					// split the service name across two lines as "Real-" / "Debrid".
-					<>
-						Send to <span className="whitespace-nowrap">Real-Debrid</span>
-					</>
-				) : (
-					'Download NZB'
-				)
-			}
-			collapsedKey="settings:usenetSendCollapsed"
-			count={
-				results === null
-					? null
-					: rowFilter && kept.length !== results.length
-						? `(${kept.length} of ${results.length})`
-						: `(${results.length})`
-			}
-			isLoading={isLoading}
-			help={
-				kept.length > 0 &&
-				!isLoading &&
-				!error && (
-					<p className="px-2 py-2 text-xs text-gray-300">
-						Save an NZB through DMM for playback or import on your device.
-						{rdKey &&
-							' For Real-Debrid (RD), DMM sends the release ID and account authorization to its conversion service. A previous job does not guarantee a cache hit.'}
-						{torboxKey && ' Your browser sends the cleaned NZB to TorBox.'}
-						{(rdKey || torboxKey) &&
-							' Cache status is unknown unless shown. Sends can start a fetch, even after a previous transfer.'}
-					</p>
-				)
-			}
-			status={
+	return {
+		results,
+		kept,
+		error,
+		retry: fetchResults,
+		rdKey,
+		torboxKey,
+		heading:
+			// Without Real-Debrid or TorBox the only thing a row can do is save the NZB.
+			rdKey && torboxKey ? (
 				<>
-					{isLoading && (
-						<p className="px-2 py-3 text-sm text-gray-400">Searching Usenet…</p>
-					)}
-
-					{error && (
-						<div className="flex items-center gap-3 px-2 py-3 text-sm text-red-300">
-							<span>{error}</span>
-							<button
-								type="button"
-								onClick={fetchResults}
-								className="haptic rounded border border-gray-500 px-2 py-1 text-gray-100 hover:bg-gray-700/50"
-							>
-								Retry
-							</button>
-						</div>
-					)}
-
-					{!isLoading && !error && results !== null && results.length === 0 && (
-						<p className="px-2 py-3 text-sm text-gray-400">No Usenet results found.</p>
-					)}
-
-					{!isLoading && !error && !!results?.length && kept.length === 0 && (
-						<p className="px-2 py-3 text-sm text-gray-400">
-							None of the {results.length} Usenet results match the episode picked
-							above.
-						</p>
-					)}
-
-					{!rdKey && !torboxKey && kept.length > 0 && !isLoading && !error && (
-						<p className="px-2 py-2 text-sm text-gray-400">
-							<Link
-								href="/realdebrid/login"
-								className="text-blue-400 hover:underline"
-							>
-								Log in with Real-Debrid
-							</Link>{' '}
-							or{' '}
-							<Link href="/torbox/login" className="text-blue-400 hover:underline">
-								TorBox
-							</Link>{' '}
-							to send these to your library.
-						</p>
-					)}
+					Send to <span className="whitespace-nowrap max-sm:sr-only">Real-Debrid</span>
+					<span className="sm:hidden" aria-hidden="true">
+						RD
+					</span>{' '}
+					or TorBox
 				</>
-			}
-			rows={!isLoading && !error ? kept : []}
-			rowKey={(result) => result.id}
-			actions={(result) => {
-				const state = buttonState(result.id, sendingIds, sentIds, transferred, addedIds);
-				const record = transferred.has(result.id);
-				const evidence =
-					lookup && (record || lookup.state !== 'unknown') && checkedIds.has(result.id)
-						? evidenceLabel(
-								record ? { ...lookup, state: 'record' } : lookup,
-								false,
-								now
-							)
-						: null;
-				return (
-					<div className="flex w-full items-stretch gap-1 text-xs">
-						{rdKey && (
-							<button
-								type="button"
-								onClick={() => send(result)}
-								disabled={state.disabled}
-								title={state.disabled ? state.title : state.title + ' · may fetch'}
-								className={`haptic relative flex min-w-0 flex-1 flex-wrap items-center justify-center gap-1 rounded border px-1 py-1 text-left leading-tight transition-colors duration-200 disabled:cursor-not-allowed ${
-									// Green covers both halves of a finished
-									// fetch — the live "Add to RD" and the
-									// "Added" it becomes — so the colour tracks
-									// "this release exists" rather than
-									// whether the button is still clickable.
-									state.kind === 'cached' || state.kind === 'added'
-										? 'border-green-500 bg-green-900/30 text-green-100 hover:bg-green-900/60 disabled:opacity-60'
-										: state.kind === 'failed'
-											? 'border-red-500 bg-red-900/30 text-red-100 hover:bg-red-900/60'
-											: state.phase
-												? PHASE_STYLES[state.phase]
-												: 'border-gray-500 bg-gray-800/60 text-gray-100 hover:bg-gray-700/50 disabled:opacity-60'
-								}`}
-							>
-								<span className="flex items-center gap-1">
-									{state.kind === 'sending' || state.kind === 'running' ? (
-										<Loader2 className="h-3 w-3 shrink-0 animate-spin" />
-									) : state.kind === 'added' || state.kind === 'sent' ? (
-										<Check className="h-3 w-3 shrink-0" />
-									) : state.kind === 'cached' ? (
-										<Download className="h-3 w-3 shrink-0" />
-									) : state.kind === 'failed' ? (
-										<RotateCw className="h-3 w-3 shrink-0" />
-									) : (
-										<Send className="h-3 w-3 shrink-0" />
-									)}
-									{state.kind === 'send' ? (
-										<>
-											<span
-												className={torboxKey ? 'max-lg:sr-only' : undefined}
-											>
-												{state.label}
-											</span>
-											<span aria-hidden="true">RD</span>
-										</>
-									) : (
-										state.label
-									)}{' '}
-								</span>
-								<span className="sr-only">
-									DMM → Real-Debrid{!state.disabled && ' · may fetch '}
-								</span>
-								{!state.disabled && evidence && (
-									<span className="w-full text-center text-xs opacity-80">
-										{evidence}
-									</span>
-								)}
-								{/* Place in line, or how far through the current
-														    stage — the thing that tells a waiting user
-														    whether "not done yet" means minutes or days. */}
-								{state.detail && (
-									<span
-										className={`pl-4 text-xs opacity-70 ${
-											// A failure reason is a sentence, not
-											// a place in line: let it wrap, and cap
-											// it so one long message cannot stretch
-											// the row down the page. Phones show it
-											// on its own line under the buttons.
-											state.kind === 'failed'
-												? 'line-clamp-2 break-words whitespace-normal max-sm:hidden'
-												: ''
-										}`}
-									>
-										{state.detail}
-									</span>
-								)}
-							</button>
-						)}
-						{torboxKey && (
-							<button
-								type="button"
-								onClick={() => sendToTorBox(result)}
-								disabled={tbSending.has(result.id) || tbSent.has(result.id)}
-								title="Send NZB to TorBox Pro · may fetch"
-								aria-label={`Send ${result.title} to TorBox`}
-								className={`haptic flex items-center justify-center gap-1 rounded border px-1 py-1 transition-colors duration-200 disabled:cursor-not-allowed ${
-									tbSent.has(result.id)
-										? 'border-green-500 bg-green-900/30 text-green-100 disabled:opacity-60'
-										: 'border-gray-500 bg-gray-800/60 text-gray-100 hover:bg-gray-700/50 disabled:opacity-60'
-								} ${rdKey ? 'shrink-0' : 'flex-1'}`}
-							>
-								{tbSending.has(result.id) ? (
+			) : torboxKey ? (
+				'Send to TorBox'
+			) : rdKey ? (
+				// The hyphen is a break opportunity, so a narrow screen would otherwise
+				// split the service name across two lines as "Real-" / "Debrid".
+				<>
+					Send to <span className="whitespace-nowrap">Real-Debrid</span>
+				</>
+			) : (
+				'Download NZB'
+			),
+		count:
+			results === null
+				? null
+				: rowFilter && kept.length !== results.length
+					? `(${kept.length} of ${results.length})`
+					: `(${results.length})`,
+		isLoading: isLoading,
+		help: kept.length > 0 && !isLoading && !error && (
+			<p className="px-2 py-2 text-xs text-gray-300">
+				Save an NZB through DMM for playback or import on your device.
+				{rdKey &&
+					' For Real-Debrid (RD), DMM sends the release ID and account authorization to its conversion service. A previous job does not guarantee a cache hit.'}
+				{torboxKey && ' Your browser sends the cleaned NZB to TorBox.'}
+				{(rdKey || torboxKey) &&
+					' Cache status is unknown unless shown. Sends can start a fetch, even after a previous transfer.'}
+			</p>
+		),
+		status: (
+			<>
+				{isLoading && <p className="px-2 py-3 text-sm text-gray-400">Searching Usenet…</p>}
+
+				{error && (
+					<div className="flex items-center gap-3 px-2 py-3 text-sm text-red-300">
+						<span>{error}</span>
+						<button
+							type="button"
+							onClick={fetchResults}
+							className="haptic rounded border border-gray-500 px-2 py-1 text-gray-100 hover:bg-gray-700/50"
+						>
+							Retry
+						</button>
+					</div>
+				)}
+
+				{!merged && !isLoading && !error && results !== null && results.length === 0 && (
+					<p className="px-2 py-3 text-sm text-gray-400">No Usenet results found.</p>
+				)}
+
+				{!merged && !isLoading && !error && !!results?.length && kept.length === 0 && (
+					<p className="px-2 py-3 text-sm text-gray-400">
+						None of the {results.length} Usenet results match the episode picked above.
+					</p>
+				)}
+
+				{!rdKey && !torboxKey && kept.length > 0 && !isLoading && !error && (
+					<p className="px-2 py-2 text-sm text-gray-400">
+						<Link href="/realdebrid/login" className="text-blue-400 hover:underline">
+							Log in with Real-Debrid
+						</Link>{' '}
+						or{' '}
+						<Link href="/torbox/login" className="text-blue-400 hover:underline">
+							TorBox
+						</Link>{' '}
+						to send these to your library.
+					</p>
+				)}
+			</>
+		),
+		rows: !isLoading && !error ? kept : [],
+		actions: (result: UsenetResult) => {
+			const state = buttonState(result.id, sendingIds, sentIds, transferred, addedIds);
+			const record = transferred.has(result.id);
+			const evidence =
+				lookup && (record || lookup.state !== 'unknown') && checkedIds.has(result.id)
+					? evidenceLabel(record ? { ...lookup, state: 'record' } : lookup, false, now)
+					: null;
+			return (
+				<div className="flex w-full items-stretch gap-1 text-xs">
+					{rdKey && (
+						<button
+							type="button"
+							onClick={() => send(result)}
+							disabled={state.disabled}
+							title={state.disabled ? state.title : state.title + ' · may fetch'}
+							className={`haptic relative flex min-w-0 flex-1 flex-wrap items-center justify-center gap-1 rounded border px-1 py-1 text-left leading-tight transition-colors duration-200 disabled:cursor-not-allowed ${
+								// Green covers both halves of a finished
+								// fetch — the live "Add to RD" and the
+								// "Added" it becomes — so the colour tracks
+								// "this release exists" rather than
+								// whether the button is still clickable.
+								state.kind === 'cached' || state.kind === 'added'
+									? 'border-green-500 bg-green-900/30 text-green-100 hover:bg-green-900/60 disabled:opacity-60'
+									: state.kind === 'failed'
+										? 'border-red-500 bg-red-900/30 text-red-100 hover:bg-red-900/60'
+										: state.phase
+											? PHASE_STYLES[state.phase]
+											: 'border-gray-500 bg-gray-800/60 text-gray-100 hover:bg-gray-700/50 disabled:opacity-60'
+							}`}
+						>
+							<span className="flex items-center gap-1">
+								{state.kind === 'sending' || state.kind === 'running' ? (
 									<Loader2 className="h-3 w-3 shrink-0 animate-spin" />
-								) : tbSent.has(result.id) ? (
+								) : state.kind === 'added' || state.kind === 'sent' ? (
 									<Check className="h-3 w-3 shrink-0" />
+								) : state.kind === 'cached' ? (
+									<Download className="h-3 w-3 shrink-0" />
+								) : state.kind === 'failed' ? (
+									<RotateCw className="h-3 w-3 shrink-0" />
 								) : (
 									<Send className="h-3 w-3 shrink-0" />
 								)}
-								TorBox
-							</button>
-						)}
-						{/* Always live, unlike Send: a release someone else already
-											    fetched is still one this user can save, and no Real-Debrid
-											    login is involved either way. */}
+								{state.kind === 'send' ? (
+									<>
+										<span className={torboxKey ? 'max-lg:sr-only' : undefined}>
+											{state.label}
+										</span>
+										<span aria-hidden="true">RD</span>
+									</>
+								) : (
+									state.label
+								)}{' '}
+							</span>
+							<span className="sr-only">
+								DMM → Real-Debrid{!state.disabled && ' · may fetch '}
+							</span>
+							{!state.disabled && evidence && (
+								<span className="w-full text-center text-xs opacity-80">
+									{evidence}
+								</span>
+							)}
+							{/* Place in line, or how far through the current
+													    stage — the thing that tells a waiting user
+													    whether "not done yet" means minutes or days. */}
+							{state.detail && (
+								<span
+									className={`pl-4 text-xs opacity-70 ${
+										// A failure reason is a sentence, not
+										// a place in line: let it wrap, and cap
+										// it so one long message cannot stretch
+										// the row down the page. Phones show it
+										// on its own line under the buttons.
+										state.kind === 'failed'
+											? 'line-clamp-2 break-words whitespace-normal max-sm:hidden'
+											: ''
+									}`}
+								>
+									{state.detail}
+								</span>
+							)}
+						</button>
+					)}
+					{torboxKey && (
 						<button
 							type="button"
-							onClick={() => download(result)}
-							disabled={downloadingIds.has(result.id)}
-							title="Download the cleaned NZB to your device"
-							aria-label={`Download clean NZB for ${result.title}`}
-							className={`haptic flex items-center justify-center gap-1 rounded border border-gray-500 bg-gray-800/60 px-1 text-gray-100 transition-colors duration-200 hover:bg-gray-700/50 disabled:cursor-not-allowed disabled:opacity-60 ${
-								rdKey || torboxKey ? 'shrink-0' : 'flex-1 py-1'
-							}`}
+							onClick={() => sendToTorBox(result)}
+							disabled={tbSending.has(result.id) || tbSent.has(result.id)}
+							title="Send NZB to TorBox Pro · may fetch"
+							aria-label={`Send ${result.title} to TorBox`}
+							className={`haptic flex items-center justify-center gap-1 rounded border px-1 py-1 transition-colors duration-200 disabled:cursor-not-allowed ${
+								tbSent.has(result.id)
+									? 'border-green-500 bg-green-900/30 text-green-100 disabled:opacity-60'
+									: 'border-gray-500 bg-gray-800/60 text-gray-100 hover:bg-gray-700/50 disabled:opacity-60'
+							} ${rdKey ? 'shrink-0' : 'flex-1'}`}
 						>
-							{downloadingIds.has(result.id) ? (
-								<Loader2 className="h-3.5 w-3.5 animate-spin" />
+							{tbSending.has(result.id) ? (
+								<Loader2 className="h-3 w-3 shrink-0 animate-spin" />
+							) : tbSent.has(result.id) ? (
+								<Check className="h-3 w-3 shrink-0" />
 							) : (
-								<FileDown className="h-3.5 w-3.5" />
+								<Send className="h-3 w-3 shrink-0" />
 							)}
-							{rdKey || torboxKey ? 'NZB' : 'NZB to device'}
+							TorBox
 						</button>
-					</div>
-				);
-			}}
-			note={(result) => {
-				if (!rdKey) return null;
-				const state = buttonState(result.id, sendingIds, sentIds, transferred, addedIds);
-				return state.kind === 'failed' && state.detail ? state.detail : null;
-			}}
+					)}
+					{/* Always live, unlike Send: a release someone else already
+										    fetched is still one this user can save, and no Real-Debrid
+										    login is involved either way. */}
+					<button
+						type="button"
+						onClick={() => download(result)}
+						disabled={downloadingIds.has(result.id)}
+						title="Download the cleaned NZB to your device"
+						aria-label={`Download clean NZB for ${result.title}`}
+						className={`haptic flex items-center justify-center gap-1 rounded border border-gray-500 bg-gray-800/60 px-1 text-gray-100 transition-colors duration-200 hover:bg-gray-700/50 disabled:cursor-not-allowed disabled:opacity-60 ${
+							rdKey || torboxKey ? 'shrink-0' : 'flex-1 py-1'
+						}`}
+					>
+						{downloadingIds.has(result.id) ? (
+							<Loader2 className="h-3.5 w-3.5 animate-spin" />
+						) : (
+							<FileDown className="h-3.5 w-3.5" />
+						)}
+						{rdKey || torboxKey ? 'NZB' : 'NZB to device'}
+					</button>
+				</div>
+			);
+		},
+		note: (result: UsenetResult) => {
+			if (!rdKey) return null;
+			const state = buttonState(result.id, sendingIds, sentIds, transferred, addedIds);
+			return state.kind === 'failed' && state.detail ? state.detail : null;
+		},
+	};
+}
+
+export type UsenetResultsState = ReturnType<typeof useUsenetResults>;
+
+// The indexers' postings on their own, as a section: the Usenet tab merges them with
+// Easynews in UsenetReleases.
+const UsenetResults = (props: UsenetResultsProps) => {
+	const usenet = useUsenetResults(props);
+	// Both pages read the id straight off router.query, which is undefined on the
+	// first client render; searching then would ask for "undefined" and come back 400.
+	if (!props.imdbId) return null;
+	return (
+		<ReleaseSection
+			heading={usenet.heading}
+			count={usenet.count}
+			isLoading={usenet.isLoading}
+			help={usenet.help}
+			status={usenet.status}
+			rows={usenet.rows}
+			rowKey={(result) => result.id}
+			actions={usenet.actions}
+			note={usenet.note}
 		/>
 	);
 };

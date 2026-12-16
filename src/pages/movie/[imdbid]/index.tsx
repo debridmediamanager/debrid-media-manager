@@ -1,13 +1,12 @@
 import AnimeEntryLinks from '@/components/AnimeEntryLinks';
 import CheckAvailabilityButtons from '@/components/CheckAvailabilityButtons';
-import EasynewsResults from '@/components/EasynewsResults';
 import MediaHeader from '@/components/MediaHeader';
 import MovieSearchResults from '@/components/MovieSearchResults';
 import ResultsTabs, { NoTorrentsYet } from '@/components/ResultsTabs';
 import SearchControls from '@/components/SearchControls';
 import SearchSourceProgress from '@/components/SearchSourceProgress';
 import { SubtitleFilterSummary } from '@/components/SubtitleFlags';
-import UsenetResults from '@/components/UsenetResults';
+import UsenetReleases from '@/components/UsenetReleases';
 import WantedButton from '@/components/WantedButton';
 import {
 	useAllDebridApiKey,
@@ -1013,12 +1012,13 @@ const MovieSearch: FunctionComponent = () => {
 			/>
 			{usenetTab && (
 				<>
-					<UsenetResults imdbId={imdbid as string} rdKey={rdKey} torboxKey={torboxKey} />
-					<EasynewsResults
-						title={movieInfo.title}
+					<UsenetReleases
 						imdbId={imdbid as string}
 						kind="movie"
+						title={movieInfo.title}
 						year={movieInfo.year}
+						rdKey={rdKey}
+						torboxKey={torboxKey}
 					/>
 				</>
 			)}

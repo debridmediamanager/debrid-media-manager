@@ -30,6 +30,8 @@ type EasynewsResultsProps = {
 	countries?: string[];
 	/** Keeps only the rows whose title passes, e.g. the season page's episode chip. */
 	rowFilter?: (title: string) => boolean;
+	/** Inside the Usenet tab's merged table, which says itself when nothing was found. */
+	merged?: boolean;
 };
 
 export async function postEasynews<T>(
@@ -67,7 +69,7 @@ const MAIN_BUTTON =
 
 const hashOf = (path: string) => path.slice(0, path.indexOf('.'));
 
-const EasynewsResults = ({
+export function useEasynewsResults({
 	title,
 	imdbId,
 	kind,
@@ -75,7 +77,8 @@ const EasynewsResults = ({
 	seasonNum,
 	countries,
 	rowFilter,
-}: EasynewsResultsProps) => {
+	merged = false,
+}: EasynewsResultsProps) {
 	const { isSponsor } = useSponsor();
 	const downloadHintId = useId();
 	const [wanted, setWanted] = useState<WantedItemResponse | null>(null);
@@ -261,124 +264,130 @@ const EasynewsResults = ({
 		);
 	};
 
-	if (!title) return null;
+	// Without a login there is nothing to search, only the way to add one.
+	const prompt = !account ? (
+		<p className="px-2 py-2 text-sm text-gray-400">
+			Have an Easynews account?{' '}
+			<Link href="/settings" className="text-blue-400 hover:underline">
+				Add it in Settings
+			</Link>{' '}
+			to search it here too.
+		</p>
+	) : null;
 
-	if (!account) {
-		return (
-			<p className="mx-4 my-4 text-sm text-gray-400">
-				Have an Easynews account?{' '}
-				<Link href="/settings" className="text-blue-400 hover:underline">
-					Add it in Settings
-				</Link>{' '}
-				to search it here too.
-			</p>
-		);
-	}
+	return {
+		account,
+		results,
+		shown,
+		error,
+		prompt,
+		downloadHintId,
+		count:
+			results === null
+				? null
+				: rowFilter && shown.length !== results.length
+					? `(${shown.length} of ${results.length})`
+					: `(${results.length})`,
+		isLoading: isLoading,
+		status: (
+			<>
+				{error && (
+					<div className="flex items-center gap-3 px-2 py-3 text-sm text-red-300">
+						<span>{error}</span>
+						<button
+							type="button"
+							onClick={() => account && search(account)}
+							className="haptic rounded border border-gray-500 px-2 py-1 text-gray-100 hover:bg-gray-700/50"
+						>
+							Retry
+						</button>
+						<Link href="/settings" className="text-blue-400 hover:underline">
+							Easynews login
+						</Link>
+					</div>
+				)}
 
-	return (
-		<ReleaseSection
-			heading="Download from Easynews"
-			collapsedKey="settings:easynewsCollapsed"
-			count={
-				results === null
-					? null
-					: rowFilter && shown.length !== results.length
-						? `(${shown.length} of ${results.length})`
-						: `(${results.length})`
-			}
-			isLoading={isLoading}
-			status={
+				{!isLoading && !error && shown.length > 0 && (
+					<p id={downloadHintId} className="px-2 py-3 text-sm text-gray-300">
+						When you choose Download NZB, your browser saves the .nzb file to your
+						device. Open it in SABnzbd or NZBGet to download the video.
+					</p>
+				)}
+
+				{!merged && !isLoading && !error && results?.length === 0 && (
+					<p className="px-2 py-3 text-sm text-gray-400">No Easynews results found.</p>
+				)}
+
+				{!merged && !isLoading && !error && !!results?.length && shown.length === 0 && (
+					<p className="px-2 py-3 text-sm text-gray-400">
+						None of the {results.length} Easynews results match the episode picked
+						above.
+					</p>
+				)}
+			</>
+		),
+		rows: !isLoading && !error ? shown : [],
+		/**
+		 * The row's Easynews buttons. `withNzb` false leaves out Download NZB, for a row
+		 * whose indexer posting already offers the same post's NZB.
+		 */
+		actions: (result: EasynewsResult, withNzb = true) => {
+			const hash = hashOf(result.path);
+			const pin = wanted?.pins?.find((p) => p.id === hash);
+			const sent = !!pin;
+			const took = wanted?.fulfilled?.release ?? '';
+			const answered = sent && kind === 'movie' && !!wanted?.fulfilledAt;
+			const taken = answered && !!took && tookThePin(took, pin.release);
+			// zurg acknowledged the film with a release that is not the pin: it could
+			// not take the file and searched instead (its history on /wanted says why).
+			const other = answered && !taken;
+			return (
 				<>
-					{error && (
-						<div className="flex items-center gap-3 px-2 py-3 text-sm text-red-300">
-							<span>{error}</span>
-							<button
-								type="button"
-								onClick={() => search(account)}
-								className="haptic rounded border border-gray-500 px-2 py-1 text-gray-100 hover:bg-gray-700/50"
-							>
-								Retry
-							</button>
-							<Link href="/settings" className="text-blue-400 hover:underline">
-								Easynews login
-							</Link>
-						</div>
-					)}
-
-					{!isLoading && !error && shown.length > 0 && (
-						<p id={downloadHintId} className="px-2 py-3 text-sm text-gray-300">
-							When you choose Download NZB, your browser saves the .nzb file to your
-							device. Open it in SABnzbd or NZBGet to download the video.
-						</p>
-					)}
-
-					{!isLoading && !error && results?.length === 0 && (
-						<p className="px-2 py-3 text-sm text-gray-400">
-							No Easynews results found.
-						</p>
-					)}
-
-					{!isLoading && !error && !!results?.length && shown.length === 0 && (
-						<p className="px-2 py-3 text-sm text-gray-400">
-							None of the {results.length} Easynews results match the episode picked
-							above.
-						</p>
-					)}
-				</>
-			}
-			rows={!isLoading && !error ? shown : []}
-			rowKey={(result) => result.path}
-			actions={(result) => {
-				const hash = hashOf(result.path);
-				const pin = wanted?.pins?.find((p) => p.id === hash);
-				const sent = !!pin;
-				const took = wanted?.fulfilled?.release ?? '';
-				const answered = sent && kind === 'movie' && !!wanted?.fulfilledAt;
-				const taken = answered && !!took && tookThePin(took, pin.release);
-				// zurg acknowledged the film with a release that is not the pin: it could
-				// not take the file and searched instead (its history on /wanted says why).
-				const other = answered && !taken;
-				return (
-					<>
-						{!showSend ? null : isSponsor ? (
-							<button
-								type="button"
-								onClick={() => send(result)}
-								disabled={sending !== null || taken || noNzb}
-								title={
-									noNzb
-										? 'Your zurg has no Usenet account, so it cannot take an NZB'
-										: taken
-											? 'Your zurg grabbed this release'
-											: other
-												? `Your zurg could not take this file and took ${took || 'another release'} instead; its history on the wanted page says why`
-												: 'Your zurg grabs this exact release'
-								}
-								className={MAIN_BUTTON}
-							>
-								{sending === result.path ? (
-									<Loader2 className="h-3 w-3 shrink-0 animate-spin" />
-								) : (
-									<Send className="h-3 w-3 shrink-0" />
-								)}
-								{taken
-									? 'zurg took it'
-									: other
-										? 'zurg took another release'
-										: sent
-											? 'Sent to zurg'
-											: 'Send to zurg'}
-							</button>
-						) : (
-							<Link
-								href="/wanted"
-								title="Sponsors' zurg fetches titles from their wanted list"
-								className={MAIN_BUTTON}
-							>
+					{!showSend ? null : isSponsor ? (
+						<button
+							type="button"
+							onClick={() => send(result)}
+							disabled={sending !== null || taken || noNzb}
+							title={
+								noNzb
+									? 'Your zurg has no Usenet account, so it cannot take an NZB'
+									: taken
+										? 'Your zurg grabbed this release'
+										: other
+											? `Your zurg could not take this file and took ${took || 'another release'} instead; its history on the wanted page says why`
+											: 'Your zurg grabs this exact release'
+							}
+							className={MAIN_BUTTON}
+						>
+							{sending === result.path ? (
+								<Loader2 className="h-3 w-3 shrink-0 animate-spin" />
+							) : (
 								<Send className="h-3 w-3 shrink-0" />
-								Send to zurg
-							</Link>
-						)}
+							)}
+							{taken ? (
+								'zurg took it'
+							) : other ? (
+								'zurg took another release'
+							) : sent ? (
+								'Sent to zurg'
+							) : (
+								<>
+									{/* "zurg" alone on phones, where the row's four buttons share 192px. */}
+									<span className="max-sm:sr-only">Send to</span> zurg
+								</>
+							)}
+						</button>
+					) : (
+						<Link
+							href="/wanted"
+							title="Sponsors' zurg fetches titles from their wanted list"
+							className={MAIN_BUTTON}
+						>
+							<Send className="h-3 w-3 shrink-0" />
+							<span className="max-sm:sr-only">Send to</span> zurg
+						</Link>
+					)}
+					{withNzb && (
 						<button
 							type="button"
 							onClick={() => downloadNzb(result)}
@@ -395,34 +404,55 @@ const EasynewsResults = ({
 							)}
 							{!showSend && 'Download NZB'}
 						</button>
-						{/* The video player chosen under Settings, as the torrent rows' Watch opens it. */}
-						<button
-							type="button"
-							onClick={() => watch(result)}
-							disabled={linking !== null}
-							title="Watch in your video player"
-							aria-label={`Watch ${result.title}`}
-							className={ICON_BUTTON}
-						>
-							<Eye className="h-3.5 w-3.5" />
-						</button>
-						<button
-							type="button"
-							onClick={() => cast(result)}
-							disabled={casting !== null}
-							title="Cast to Stremio (DMM Cast for Easynews)"
-							aria-label={`Cast ${result.title} to Stremio`}
-							className={ICON_BUTTON}
-						>
-							{casting === result.path ? (
-								<Loader2 className="h-3.5 w-3.5 animate-spin" />
-							) : (
-								<Cast className="h-3.5 w-3.5 text-blue-400" />
-							)}
-						</button>
-					</>
-				);
-			}}
+					)}
+					{/* The video player chosen under Settings, as the torrent rows' Watch opens it. */}
+					<button
+						type="button"
+						onClick={() => watch(result)}
+						disabled={linking !== null}
+						title="Watch in your video player"
+						aria-label={`Watch ${result.title}`}
+						className={ICON_BUTTON}
+					>
+						<Eye className="h-3.5 w-3.5" />
+					</button>
+					<button
+						type="button"
+						onClick={() => cast(result)}
+						disabled={casting !== null}
+						title="Cast to Stremio (DMM Cast for Easynews)"
+						aria-label={`Cast ${result.title} to Stremio`}
+						className={ICON_BUTTON}
+					>
+						{casting === result.path ? (
+							<Loader2 className="h-3.5 w-3.5 animate-spin" />
+						) : (
+							<Cast className="h-3.5 w-3.5 text-blue-400" />
+						)}
+					</button>
+				</>
+			);
+		},
+	};
+}
+
+export type EasynewsResultsState = ReturnType<typeof useEasynewsResults>;
+
+// Easynews on its own, as a section: the Usenet tab merges it with the indexers'
+// postings in UsenetReleases.
+const EasynewsResults = (props: EasynewsResultsProps) => {
+	const easynews = useEasynewsResults(props);
+	if (!props.title) return null;
+	if (easynews.prompt) return <div className="mx-2 my-2">{easynews.prompt}</div>;
+	return (
+		<ReleaseSection
+			heading="Download from Easynews"
+			count={easynews.count}
+			isLoading={easynews.isLoading}
+			status={easynews.status}
+			rows={easynews.rows}
+			rowKey={(result) => result.path}
+			actions={(result) => easynews.actions(result)}
 		/>
 	);
 };

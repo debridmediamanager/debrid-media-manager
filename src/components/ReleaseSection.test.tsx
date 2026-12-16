@@ -8,11 +8,10 @@ const ROWS: ReleaseRow[] = [
 	{ title: 'Alpha.Release.2160p', size: 9 * 1024 ** 3, isPack: true },
 ];
 
-function Section({ heading, collapsedKey }: { heading: string; collapsedKey: string }) {
+function Section({ heading }: { heading: string }) {
 	return (
 		<ReleaseSection
 			heading={heading}
-			collapsedKey={collapsedKey}
 			count={`(${ROWS.length})`}
 			rows={ROWS}
 			rowKey={(r) => r.title}
@@ -30,12 +29,8 @@ const titles = () =>
 beforeEach(() => localStorage.clear());
 
 describe('ReleaseSection', () => {
-	it('starts open, biggest first, with the row actions and the pack badge', () => {
-		render(<Section heading="Send to Real-Debrid" collapsedKey="k:send" />);
-		expect(screen.getByRole('button', { name: /Send to Real-Debrid/ })).toHaveAttribute(
-			'aria-expanded',
-			'true'
-		);
+	it('shows biggest first, with the row actions and the pack badge', () => {
+		render(<Section heading="Usenet" />);
 		expect(titles()).toEqual(['Season packAlpha.Release.2160p', 'Bravo.Release.1080p']);
 		expect(
 			screen.getByRole('button', { name: 'Act on Bravo.Release.1080p' })
@@ -43,39 +38,20 @@ describe('ReleaseSection', () => {
 	});
 
 	it('sorts by the clicked column and flips on a second click', async () => {
-		render(<Section heading="Send to Real-Debrid" collapsedKey="k:send" />);
+		render(<Section heading="Usenet" />);
 		await userEvent.click(screen.getByRole('button', { name: /^release/i }));
 		expect(titles()).toEqual(['Season packAlpha.Release.2160p', 'Bravo.Release.1080p']);
 		await userEvent.click(screen.getByRole('button', { name: /^release/i }));
 		expect(titles()).toEqual(['Bravo.Release.1080p', 'Season packAlpha.Release.2160p']);
 	});
 
-	it('stays collapsed on the next title, and the other section stays open', async () => {
-		const first = render(<Section heading="Send to Real-Debrid" collapsedKey="k:send" />);
-		await userEvent.click(screen.getByRole('button', { name: /Send to Real-Debrid/ }));
-		expect(screen.queryByRole('table')).not.toBeInTheDocument();
-		// The count stays in the heading, so a folded section still says what it holds.
-		expect(screen.getByText('(2)')).toBeInTheDocument();
-		first.unmount();
-
-		// Another movie's page: a fresh mount reading the same key.
-		render(
-			<>
-				<Section heading="Send to Real-Debrid" collapsedKey="k:send" />
-				<Section heading="Download from Easynews" collapsedKey="k:easynews" />
-			</>
-		);
-		expect(screen.getByRole('button', { name: /Send to Real-Debrid/ })).toHaveAttribute(
-			'aria-expanded',
-			'false'
-		);
-		expect(screen.getByRole('button', { name: /Download from Easynews/ })).toHaveAttribute(
-			'aria-expanded',
-			'true'
-		);
-		expect(screen.getAllByRole('table')).toHaveLength(1);
-
-		await userEvent.click(screen.getByRole('button', { name: /Send to Real-Debrid/ }));
-		expect(screen.getAllByRole('table')).toHaveLength(2);
+	it('is always open, even where an older build stored a folded section', () => {
+		// Both keys read "true" in a real browser on 2026-12-16, from the old fold buttons.
+		localStorage.setItem('settings:usenetSendCollapsed', 'true');
+		localStorage.setItem('settings:easynewsCollapsed', 'true');
+		render(<Section heading="Usenet" />);
+		expect(screen.getByRole('table')).toBeInTheDocument();
+		expect(screen.queryByRole('button', { name: /Usenet/ })).not.toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: /Usenet/ })).toHaveTextContent('(2)');
 	});
 });

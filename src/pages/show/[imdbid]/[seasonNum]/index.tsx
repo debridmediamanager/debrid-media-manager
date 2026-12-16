@@ -1,6 +1,5 @@
 import AnimeEntryLinks from '@/components/AnimeEntryLinks';
 import CheckAvailabilityButtons from '@/components/CheckAvailabilityButtons';
-import EasynewsResults from '@/components/EasynewsResults';
 import EpisodeChips, { type EpisodeChipItem } from '@/components/EpisodeChips';
 import { showEpisodeSummary } from '@/components/EpisodeSummaryToast';
 import MediaHeader from '@/components/MediaHeader';
@@ -9,7 +8,7 @@ import SearchControls from '@/components/SearchControls';
 import SearchSourceProgress from '@/components/SearchSourceProgress';
 import { SubtitleFilterSummary } from '@/components/SubtitleFlags';
 import TvSearchResults from '@/components/TvSearchResults';
-import UsenetResults from '@/components/UsenetResults';
+import UsenetReleases from '@/components/UsenetReleases';
 import WantedButton from '@/components/WantedButton';
 import Modal from '@/components/modals/modal';
 import { useLibraryCache } from '@/contexts/LibraryCacheContext';
@@ -2184,23 +2183,17 @@ const TvSearch: FunctionComponent = () => {
 			{usenetTab && (
 				<>
 					{episodeNav && <div className="p-2">{episodeNav}</div>}
-					<UsenetResults
+					<UsenetReleases
 						imdbId={imdbId}
+						kind="show"
 						seasonNum={selectedSeason}
 						title={showInfo.title}
+						countries={showInfo.origin_country}
 						rdKey={rdKey}
 						torboxKey={torboxKey}
 						onResults={handleUsenetResults}
 						rowFilter={usenetRowFilter}
 						episodeReader={episodeReader}
-					/>
-					<EasynewsResults
-						title={showInfo.title}
-						imdbId={imdbId}
-						kind="show"
-						seasonNum={selectedSeason}
-						countries={showInfo.origin_country}
-						rowFilter={usenetRowFilter}
 					/>
 				</>
 			)}

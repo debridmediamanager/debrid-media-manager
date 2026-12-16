@@ -650,7 +650,7 @@ describe('UsenetResults', () => {
 		render(<UsenetResults imdbId="tt1418646" rdKey={null} />);
 		await waitFor(() => expect(screen.getByRole('table')).toBeInTheDocument());
 
-		expect(screen.getByRole('button', { name: /download nzb/i })).toBeInTheDocument();
+		expect(screen.getByRole('heading', { name: /download nzb/i })).toBeInTheDocument();
 		expect(screen.queryByText(/send to/i)).not.toBeInTheDocument();
 		expect(screen.queryByRole('button', { name: /^send\s*DMM/i })).not.toBeInTheDocument();
 		expect(screen.getByRole('link', { name: /log in with real-debrid/i })).toHaveAttribute(

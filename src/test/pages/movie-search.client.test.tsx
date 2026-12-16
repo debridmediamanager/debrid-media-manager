@@ -62,7 +62,7 @@ const {
 	};
 });
 
-vi.mock('@/components/UsenetResults', () => ({
+vi.mock('@/components/UsenetReleases', () => ({
 	__esModule: true,
 	default: ({ imdbId }: { imdbId: string }) => <div data-testid="usenet-results">{imdbId}</div>,
 }));
