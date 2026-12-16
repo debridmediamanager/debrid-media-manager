@@ -22,8 +22,10 @@ import {
 	type CachedUsenetResult,
 	newestPubDate,
 } from '@/services/database/newznabApiCache';
+import { UsenetSpotService } from '@/services/database/usenetSpots';
 import { fanOut, Indexer, nativeReleaseId, type UsenetResult } from '@/services/nzb2rd';
 import { repository as db } from '@/services/repository';
+import { spotResults, withSpots } from '@/services/spotnet/search';
 import { withoutBlockedReleases } from '@/services/takedown/blocklist';
 import { recordCopies } from '@/services/usenetCopies';
 import type { NextApiRequest } from 'next';
@@ -348,6 +350,12 @@ async function toPage(
 	return { items, offset, total: results.length };
 }
 
+let spotServiceInstance: UsenetSpotService | null = null;
+function spotService(): UsenetSpotService {
+	spotServiceInstance ??= new UsenetSpotService();
+	return spotServiceInstance;
+}
+
 /**
  * Runs one client search across every upstream indexer.
  *
@@ -377,12 +385,20 @@ export async function runSearch(t: string, query: NewznabQuery): Promise<SearchP
 	// reversal applies to entries already cached.
 	const byShowId =
 		t === 'tvsearch' && (params.imdbid !== undefined || params.tvdbid !== undefined);
-	const page = async (results: CachedUsenetResult[]) =>
-		toPage(
+	// DMM's own spots, read from its table on every search rather than cached with the
+	// upstream set: a local read, and a withdrawn spot must leave at once.
+	const spots = await spotResults(t, params, spotService()).catch((error) => {
+		console.error('Newznab: reading spots failed:', error);
+		return [];
+	});
+	const page = async (upstream: CachedUsenetResult[]) => {
+		const results = withSpots(upstream, spots, targeted);
+		return toPage(
 			await withoutBlockedReleases(byShowId ? withoutIgnoredIds(results) : results),
 			apiKey,
 			{ limit, offset, targeted }
 		);
+	};
 	if (cached?.isFresh) return page(cached.results);
 	if (cached && targeted && (await noNewPostSince(key, cached.updatedAt))) {
 		return page(await completed(t, params, key, cached));
@@ -397,6 +413,7 @@ export async function runSearch(t: string, query: NewznabQuery): Promise<SearchP
 		// Nothing answered — including the case where every indexer was over its
 		// pacing budget. Whatever is cached, however old, beats an empty feed.
 		if (cached) return page(cached.results);
+		if (spots.length > 0) return page([]);
 		return { items: [], offset, total: 0 };
 	}
 

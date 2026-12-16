@@ -701,6 +701,38 @@ model PlacementMiss {
   @@index([lastSeen])
 }
 
+/// A Spotnet spot (free.pt) served by DMM's own Newznab API under the `sp` prefix. Films and
+/// series only; pushed from the spot reader on sorrel (POST /api/newznab/spots). The NZB itself is
+/// fetched on first grab and kept in the B2 NZB store like any indexer's.
+model UsenetSpot {
+  /// The spot's own Message-ID without brackets, the native id behind `sp:`.
+  messageId    String    @id @db.VarChar(191)
+  postedAt     DateTime
+  title        String    @db.VarChar(512)
+  size         BigInt
+  /// `movie` or `show`, from the spot's `z00`/`z01` subcategory.
+  kind         String    @db.VarChar(8)
+  /// One Newznab category id, e.g. `2040`, `5045`.
+  category     String    @db.VarChar(8)
+  imdbId       String?   @db.VarChar(16)
+  season       Int?
+  episode      Int?
+  episodeEnd   Int?
+  /// The article ids holding the spot's compressed NZB, in order.
+  nzbSegments  Json
+  /// The spotter's RSA modulus: blacklisting acts on it.
+  spotterKey   String    @db.VarChar(400)
+  /// `website` (the spot's own IMDb link) or `identifier`; null until identified.
+  identifiedBy String?   @db.VarChar(16)
+  identifiedAt DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([imdbId, season, episode])
+  @@index([postedAt])
+  @@index([spotterKey(length: 64)])
+  @@index([identifiedAt])
+}
+
 model HashImdb {
   id        String   @id
   hash      String

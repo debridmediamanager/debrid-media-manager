@@ -22,6 +22,9 @@ import { parseNewznabResponse } from '@/services/nzb2rd';
 import { RATE_LIMIT_CONFIGS, RedisRateLimiter } from '@/services/rateLimit/middlewareRateLimiter';
 import { peekRateLimitFor } from '@/services/rateLimit/withRateLimit';
 import { repository } from '@/services/repository';
+import spotFixture from '@/services/spotnet/__fixtures__/spots-2026-12-16.json';
+import { prepareSpots } from '@/services/spotnet/ingest';
+import type { SpotIn } from '@/services/spotnet/spots';
 import { setBlocklistForTests } from '@/services/takedown/blocklist';
 import { WANTED_NZB_PREFIX } from '@/services/wantedHistory';
 import cocaineBear from '@/test/fixtures/easynews/nzb2rd-search-cocaine-bear-2023-2026-11-08.json';
@@ -63,6 +66,38 @@ vi.mock('@/services/rateLimit/withRateLimit', async (importOriginal) => {
 });
 
 vi.mock('@/services/repository');
+
+/** DMM's own Spotnet spots: what the UsenetSpot table holds, per test. */
+const spotTable = vi.hoisted(() => ({
+	rows: [] as import('@/services/database/usenetSpots').ListedSpot[],
+}));
+vi.mock('@/services/database/usenetSpots', () => ({
+	SPOT_SEARCH_LIMIT: 100,
+	UsenetSpotService: class {
+		async films(imdbId: string) {
+			return spotTable.rows.filter((r) => r.kind === 'movie' && r.imdbId === imdbId);
+		}
+		async episodes(imdbId: string, season?: number, episode?: number) {
+			return spotTable.rows.filter(
+				(r) =>
+					r.kind === 'show' &&
+					r.imdbId === imdbId &&
+					(season === undefined || r.season === season) &&
+					(episode === undefined ||
+						r.episode === episode ||
+						(r.episode !== null &&
+							r.episodeEnd !== null &&
+							r.episode <= episode &&
+							episode <= r.episodeEnd))
+			);
+		}
+		async newest(kinds: string[] | null) {
+			return spotTable.rows
+				.filter((r) => !kinds || kinds.includes(r.kind))
+				.sort((a, b) => b.postedAt.getTime() - a.postedAt.getTime());
+		}
+	},
+}));
 
 /** TMDB's TVDB id per IMDb id, for the TV searches that send one; empty = TMDB knows none. */
 const tvdbByImdb = new Map<string, number>();
@@ -2503,5 +2538,97 @@ describe('GET /api/newznab/api repeated grabs of a release that failed', () => {
 		expect(upstream.filter((grab) => grab === 'fetched')).toHaveLength(1);
 		expect(upstreamGets()).toBe(3 + 1);
 		expect((await daily()).used).toBe(1);
+	});
+});
+
+describe('GET /api/newznab/api Spotnet spots', () => {
+	const SORREL = 'http://sorrel.invalid:9871/api';
+	const SORREL_KEY = 'keyofthespotreader';
+	// Real spots of 2026-12-16 (services/spotnet/__fixtures__), made rows the way ingest makes them.
+	const spotOf = (title: string) =>
+		spotFixture.spots.find((s) => s.title.startsWith(title))! as SpotIn;
+	const CHAMPS = spotOf('The.Champs.2026.HDR.2160p');
+	const DEXTER = spotOf('Dexter Resurrection S2 Afl 6-7');
+
+	beforeEach(async () => {
+		process.env.SPOTNET_NZB_URL = SORREL;
+		process.env.SPOTNET_NZB_KEY = SORREL_KEY;
+		const dexter = { ...DEXTER, website: 'https://www.imdb.com/title/tt14492934/' };
+		const { rows } = await prepareSpots([CHAMPS, dexter]);
+		spotTable.rows = rows;
+	});
+	afterEach(() => {
+		delete process.env.SPOTNET_NZB_URL;
+		delete process.env.SPOTNET_NZB_KEY;
+		spotTable.rows = [];
+	});
+
+	it('answers a film search by IMDb id with the spot, next to the upstream results', async () => {
+		const res = await run({ t: 'movie', imdbid: 'tt39385923', apikey: SPONSOR_KEY });
+		expect(itemTitles(res)).toContain(CHAMPS.title);
+		expect(itemTitles(res)).toContain('Some.Release.2160p.WEB');
+		expect(body(res)).not.toContain(CHAMPS.messageId);
+		expect(body(res)).not.toContain('sorrel');
+	});
+
+	it('answers an episode inside a run of episodes, and not another one', async () => {
+		const seven = await run({
+			t: 'tvsearch',
+			imdbid: 'tt14492934',
+			season: '2',
+			ep: '7',
+			apikey: SPONSOR_KEY,
+		});
+		expect(itemTitles(seven)).toContain(DEXTER.title);
+		const eight = await run({
+			t: 'tvsearch',
+			imdbid: 'tt14492934',
+			season: '2',
+			ep: '8',
+			apikey: SPONSOR_KEY,
+		});
+		expect(itemTitles(eight)).not.toContain(DEXTER.title);
+	});
+
+	it('puts spots in an RSS sync, and leaves them out of a category not asked for', async () => {
+		const all = await run({ t: 'search', apikey: SPONSOR_KEY });
+		expect(itemTitles(all)).toEqual(expect.arrayContaining([CHAMPS.title, DEXTER.title]));
+		const shows = await run({ t: 'search', cat: '5000', apikey: SPONSOR_KEY });
+		expect(itemTitles(shows)).toContain(DEXTER.title);
+		expect(itemTitles(shows)).not.toContain(CHAMPS.title);
+	});
+
+	it('serves no spot while their NZBs cannot be fetched', async () => {
+		delete process.env.SPOTNET_NZB_URL;
+		const res = await run({ t: 'movie', imdbid: 'tt39385923', apikey: SPONSOR_KEY });
+		expect(itemTitles(res)).not.toContain(CHAMPS.title);
+	});
+
+	it('grabs a spot from the reader on sorrel by its message id, and stores it', async () => {
+		const id = encryptReleaseId('sp', CHAMPS.messageId);
+		const res = await run({ t: 'get', id, apikey: SPONSOR_KEY });
+
+		const url = new URL(fetchedUrls()[0]);
+		expect(url.origin + url.pathname).toBe(SORREL);
+		expect(url.searchParams.get('t')).toBe('get');
+		expect(url.searchParams.get('id')).toBe(CHAMPS.messageId);
+		expect(url.searchParams.get('apikey')).toBe(SORREL_KEY);
+		expect(body(res)).toContain('first-article@news');
+		expect(body(res)).not.toContain('sorrel');
+		const [prefix, nativeId] = mockPutStored.mock.calls[0];
+		expect([prefix, nativeId]).toEqual(['sp', CHAMPS.messageId]);
+	});
+
+	it('answers 300 when the spot NZB is gone, and 300 without asking when spots are off', async () => {
+		nzbBody = ERROR_ENVELOPE;
+		const id = encryptReleaseId('sp', CHAMPS.messageId);
+		const gone = await run({ t: 'get', id, apikey: SPONSOR_KEY });
+		expect(body(gone)).toContain('<error code="300"');
+
+		vi.clearAllMocks();
+		delete process.env.SPOTNET_NZB_URL;
+		const off = await run({ t: 'get', id, apikey: SPONSOR_KEY });
+		expect(body(off)).toContain('<error code="300"');
+		expect(fetchMock).not.toHaveBeenCalled();
 	});
 });

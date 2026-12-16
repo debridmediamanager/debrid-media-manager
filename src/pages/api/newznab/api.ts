@@ -30,6 +30,7 @@ import {
 	refuseIfSpent,
 	spendRateLimitFor,
 } from '@/services/rateLimit/withRateLimit';
+import { SPOT_PREFIX, spotIndexer } from '@/services/spotnet/search';
 import { isNzbBlocked } from '@/services/takedown/blocklist';
 import { asTokens, orderCopies } from '@/services/usenetCopies';
 import { nzbAttachment, safeNzbName } from '@/utils/nzbName';
@@ -350,7 +351,11 @@ async function servePosting(
 		}
 	}
 
-	const indexer = indexers.find((candidate) => candidate.prefix === release.prefix);
+	// `sp:` is DMM's own Spotnet spots: no indexer row, the spot reader on sorrel
+	// answers `t=get` for them (see services/spotnet/search).
+	const indexer =
+		indexers.find((candidate) => candidate.prefix === release.prefix) ??
+		(release.prefix === SPOT_PREFIX ? spotIndexer() : null);
 	// A token minted before an indexer was removed from the config. Nothing can
 	// serve it any more, which is exactly what 300 means.
 	if (!indexer) {
