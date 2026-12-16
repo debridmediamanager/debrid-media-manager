@@ -211,7 +211,7 @@
 			"spotterKey": "wpg4cE+4NTkh8PLmsgD9jQiItEIzfe+Q1WsWcfgK3MpaVlsb4CrafPQESi56+gOl"
 		},
 		{
-			"case": "show-seizoen",
+			"case": "too-small",
 			"number": 4465176,
 			"messageId": "T3FiJYkuMusA20hawQVPQ@spot.net",
 			"postedAt": 1797352709,
@@ -495,6 +495,84 @@
 			"website": null,
 			"nzbSegments": ["R9eLZjwlbiQo7eFTwAF4l@spot.net"],
 			"spotterKey": "z8mIHWgUPDzlMmdiCBkSnyXQMg8YuesqE4soH8P+7Orp1UENOOZ+Q+8UyPzpnliv"
+		},
+		{
+			"case": "too-small",
+			"number": 4465034,
+			"messageId": "ZFDTDxiK2DAFfcgawg53K@spot.net",
+			"postedAt": 1797322524,
+			"title": "The.Only.Living.Pickpocket.in.New.York.nl.srt",
+			"size": 1406406,
+			"category": 1,
+			"subcats": "01a09,01b03,01c01,01d07,01z00",
+			"website": null,
+			"nzbSegments": ["INEL1wgjk0wFscgawBp7b@spot.net"],
+			"spotterKey": "svh1zzjunIwA6+6138tgfrOz+Qi4IN98Obr80AaiphZYwje/tkEwfpKc6CPFA1cZ"
+		},
+		{
+			"case": "too-small",
+			"number": 4464587,
+			"messageId": "JEPQZs6tfGoGZsfaw1LrO@spot.net",
+			"postedAt": 1797233433,
+			"title": "David.Attenboroughs.Africa.1080p.BluRay.x264.DTS-SHORTBREHD (NL Subs ONLY)",
+			"size": 64051,
+			"category": 1,
+			"subcats": "01a09,01b04,01d11,01c06,01d06,01z01",
+			"website": null,
+			"nzbSegments": ["hrFvGlp5Cg8GZsfawWyyC@spot.net"],
+			"spotterKey": "nD6l4d7dY/an0uPpY8k05Xw3zqd/XwvA+MCmd46P/15z927A1CfqgMhp238qZyqV"
+		},
+		{
+			"case": "too-small",
+			"number": 4464583,
+			"messageId": "ji6Y1FpRIlkyJgfawrHnr@spot.net",
+			"postedAt": 1797232840,
+			"title": "David.Attenboroughs.Africa.1080p.BluRay.x264.DTS-SHORTBREHD (NL Subs ONLY)",
+			"size": 64051,
+			"category": 1,
+			"subcats": "01a09,01b03,01c06,01c10,01d06,01z00",
+			"website": null,
+			"nzbSegments": ["ZmItsiNhp1gyZgfawwPoQ@spot.net"],
+			"spotterKey": "nD6l4d7dY/an0uPpY8k05Xw3zqd/XwvA+MCmd46P/15z927A1CfqgMhp238qZyqV"
+		},
+		{
+			"case": "too-small",
+			"number": 4460318,
+			"messageId": "FXRPMIaIswQmngNaw5SlF@spot.net",
+			"postedAt": 1796044956,
+			"title": "Breaking bad Subs only S4 episode 8 - 9",
+			"size": 31388,
+			"category": 1,
+			"subcats": "01a15,01b04,01d11,01b03,01c06,01d00,01d05,01z01",
+			"website": null,
+			"nzbSegments": ["lI9EDt3gGL8m3gNawFw1R@spot.net"],
+			"spotterKey": "nD6l4d7dY/an0uPpY8k05Xw3zqd/XwvA+MCmd46P/15z927A1CfqgMhp238qZyqV"
+		},
+		{
+			"case": "too-small",
+			"number": 4457861,
+			"messageId": "aj3pZK6bWIEk2kEawjqsb@spot.net",
+			"postedAt": 1795451274,
+			"title": "Ondertitels Blood of my Blood Seizoen 2 E1-9",
+			"size": 157011,
+			"category": 1,
+			"subcats": "01a09,01b04,01d11,01b03,01c06,01d01,01d07,01d09,01d16,01d17,01z01",
+			"website": null,
+			"nzbSegments": ["pU5800KW35gk2kEaw9PB0@spot.net"],
+			"spotterKey": "mamhARxYFI4K7RBjfvaemI6I7BVQmFKZg1zh5BTMuw+292y3H3Av+bZazw8jck+d"
+		},
+		{
+			"case": "too-small",
+			"number": 4448917,
+			"messageId": "b5PF7Unl9FMYrjmagvfvM@spot.net",
+			"postedAt": 1793505380,
+			"title": "Ondertitels voor Oderbruch. s01",
+			"size": 3809577,
+			"category": 1,
+			"subcats": "01a09,01b04,01d11,01c01,01d05,01d07,01d15,01z01",
+			"website": null,
+			"nzbSegments": ["OvTSi6wuS0QY7jmag4U6I@spot.net"],
+			"spotterKey": "4JFBdnpR3wQvyGv0r37hFnRIgOSkgNe7oe1epFJBnSDwq3KxhrbMWzIUitFl+dW1"
 		}
 	]
 }

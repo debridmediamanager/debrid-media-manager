@@ -34,8 +34,13 @@ describe('prepareSpots', () => {
 	it('keeps the films and series of the whole fixture and counts what it drops', async () => {
 		identify.mockImplementation(async (names) => names.map(() => unsure));
 		const { rows, dropped } = await prepareSpots(spots);
-		expect(dropped).toEqual({ erotic: 3, 'not a film or series': 4, 'not video': 2 });
-		expect(rows).toHaveLength(spots.length - 9);
+		expect(dropped).toEqual({
+			erotic: 3,
+			'not a film or series': 4,
+			'not video': 2,
+			'too small for a release': 7,
+		});
+		expect(rows).toHaveLength(spots.length - 16);
 		expect(rows.every((r) => r.kind === 'movie' || r.kind === 'show')).toBe(true);
 	});
 

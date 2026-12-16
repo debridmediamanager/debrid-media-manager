@@ -70,9 +70,14 @@ describe('POST /api/newznab/spots', () => {
 		const answer = res._getData() as { identified: number };
 		expect(answer).toMatchObject({
 			received: spots.length,
-			kept: spots.length - 9,
-			added: spots.length - 9,
-			dropped: { erotic: 3, 'not a film or series': 4, 'not video': 2 },
+			kept: spots.length - 16,
+			added: spots.length - 16,
+			dropped: {
+				erotic: 3,
+				'not a film or series': 4,
+				'not video': 2,
+				'too small for a release': 7,
+			},
 			identifierReached: true,
 		});
 		expect(answer.identified).toBeGreaterThan(0);

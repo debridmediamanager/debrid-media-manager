@@ -40,6 +40,8 @@ describe('which spots DMM serves', () => {
 			audio: 'not video',
 			'old-2012-film': 'movie',
 			'old-2012-show': 'show',
+			// subtitles or archive passwords filed as the film or series they are for, 11 KB to 3.8 MB
+			'too-small': 'too small for a release',
 		});
 		// every spot of a case agrees with the first
 		for (const s of spots) {

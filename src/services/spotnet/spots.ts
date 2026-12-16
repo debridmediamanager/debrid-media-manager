@@ -32,6 +32,8 @@ export interface SpotIn {
 export type SpotKind = 'movie' | 'show';
 
 const VIDEO = 1;
+/** Below this a film or series spot is subtitles, a sample or a link, not the release. */
+const MIN_RELEASE_BYTES = 25_000_000;
 
 function subcatCodes(spot: Pick<SpotIn, 'subcats'>): string[] {
 	return (spot.subcats ?? '')
@@ -62,6 +64,10 @@ export function droppedBecause(spot: SpotIn): string | null {
 	if (types.has('00') && types.has('01')) return 'both film and series';
 	if (!spot.nzbSegments.length) return 'no NZB';
 	if (!(spot.size > 0)) return 'no size';
+	// Subtitle-only spots are filed as the film or series they are for: `….nl.srt` (1.4 MB),
+	// `… (NL Subs ONLY)` (64 KB), `Ondertitels voor Oderbruch. s01` (3.8 MB). Served as a
+	// release, a client would grab subtitles for a film. A real release is hundreds of MB.
+	if (spot.size < MIN_RELEASE_BYTES) return 'too small for a release';
 	return null;
 }
 
