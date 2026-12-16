@@ -125,6 +125,12 @@ async function viewUntilChecked(p: Page, db: ReturnType<typeof fakeDb>): Promise
 	for (let view = 0; view < 10 && !vi.mocked(db.setCheckpoint).mock.calls.length; view++) {
 		vi.mocked(classifyFilenames).mockClear();
 		await judgeShowPage(p.imdbId, 1, db);
+		// the show model: its one answer used here is ADULT
+		expect(
+			vi
+				.mocked(classifyFilenames)
+				.mock.calls.every(([, , , options]) => options?.page === 'show')
+		).toBe(true);
 		const calls = vi.mocked(classifyFilenames).mock.calls.map(([, , names]) => names);
 		expect(calls.every((names) => names.length <= MODEL_PER_PASS)).toBe(true);
 		asked.push(...calls.flat());
@@ -292,7 +298,7 @@ describe('judgeShowPage adult content', () => {
 	it("leaves the page due when the show pages' share of the budget is spent", async () => {
 		const p = page(PEEP_SHOW);
 		recordedAnswers(p);
-		const db = fakeDb(p, { getTokensSpent: vi.fn().mockResolvedValue(3_000_000) });
+		const db = fakeDb(p, { getTokensSpent: vi.fn().mockResolvedValue(6_000_000) });
 		await judgeShowPage(p.imdbId, 1, db);
 		expect(classifyFilenames).not.toHaveBeenCalled();
 		expect(db.setCheckpoint).not.toHaveBeenCalled();

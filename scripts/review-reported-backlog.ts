@@ -4,11 +4,12 @@
  * the release (unless an admin already decided it); a disputed one waits for review.
  * Only wrong-title and adult reports are judged, as for new reports.
  *
- * Runs the verdict model (GPT-6 Luna, reasoning off, 98.8% on the 600 labelled names)
- * and counts its tokens against the daily verdict budget, stopping when that is spent.
- * Until 2026-12-07 it ran DeepSeek v4.1 Flash through OpenRouter.
+ * Runs the verdict models (with OPENROUTER_VERDICTS_KEY, Decider v1.3 for movies and
+ * Liquid d1.3-ultra for shows, as the site does; with OPENAI_VERDICTS_KEY alone,
+ * GPT-6 Luna) and counts their billed tokens against the daily verdict budget,
+ * stopping when that is spent. Until 2026-12-07 it ran DeepSeek v4.1 Flash.
  *
- *   OPENAI_VERDICTS_KEY=… DATABASE_URL=… npx tsx scripts/review-reported-backlog.ts \
+ *   OPENROUTER_VERDICTS_KEY=… DATABASE_URL=… npx tsx scripts/review-reported-backlog.ts \
  *     [--apply] [--limit N] [--concurrency N]
  *
  * Without --apply it is a dry run: it asks about --limit titles (default 10), prints
@@ -18,7 +19,7 @@ import { PrismaClient } from '@prisma/client';
 import { ScrapedVerdictService } from '../src/services/database/scrapedVerdict';
 import { JEV_DISPUTED, JEV_REPORTER, type ReportType } from '../src/services/reporterId';
 import { underBudget } from '../src/services/scrapedVerdicts/job';
-import { MODEL } from '../src/services/scrapedVerdicts/model';
+import { DECISION_MODELS, MODEL, modelKey } from '../src/services/scrapedVerdicts/model';
 import {
 	AUTO_APPROVE_NOTE,
 	reviewReports,
@@ -65,7 +66,11 @@ async function waitingGroups(prisma: PrismaClient): Promise<Group[]> {
 }
 
 async function main() {
-	if (!process.env.OPENAI_VERDICTS_KEY) throw new Error('OPENAI_VERDICTS_KEY is not set');
+	const key = modelKey();
+	if (!key) throw new Error('OPENROUTER_VERDICTS_KEY or OPENAI_VERDICTS_KEY must be set');
+	const models = key.startsWith('sk-or-')
+		? [...DECISION_MODELS.movie, ...DECISION_MODELS.show].join(', ')
+		: MODEL;
 	const prisma = new PrismaClient();
 	const verdicts = new ScrapedVerdictService();
 	let tokens = 0;
@@ -86,7 +91,7 @@ async function main() {
 	const all = await waitingGroups(prisma);
 	const groups = all.slice(0, limit);
 	console.log(
-		`${apply ? 'APPLY' : 'DRY RUN'}: ${all.length} title/type groups, ${all.reduce((n, g) => n + g.hashes.length, 0)} releases waiting unjudged; doing ${groups.length} with ${MODEL}`
+		`${apply ? 'APPLY' : 'DRY RUN'}: ${all.length} title/type groups, ${all.reduce((n, g) => n + g.hashes.length, 0)} releases waiting unjudged; doing ${groups.length} with ${models}`
 	);
 
 	const filed = { confirmed: 0, disputed: 0 };

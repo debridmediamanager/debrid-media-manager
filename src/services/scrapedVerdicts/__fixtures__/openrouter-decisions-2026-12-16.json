@@ -1,0 +1,1092 @@
+{
+	"description": [
+		"Real OpenRouter Decisions exchanges recorded 2026-12-16 through classifyFilenames with an sk-or key: the eight Shawshank filenames of openai-gpt-6-luna-2026-12-07.json on the movie models (Perplexity Decider v1.3, free), and eight Peep Show season-1 names from show-adult-2026-12-15.json on the show model (Liquid d1.3-ultra): two porn releases, one more it misses (SCORE P.O.V.), three releases of other works with the show in their name, an album and a game.",
+		"Response ids are kept; no key is in it."
+	],
+	"exchanges": [
+		{
+			"url": "https://openrouter.ai/api/v1/decisions",
+			"request": {
+				"model": "perplexity/pplx-decider-v1.3:free",
+				"state": {
+					"movie": {
+						"titles": [
+							"A remény rabjai",
+							"Avain pakoon",
+							"Bēgšana no Šoušenkas",
+							"Cadena perpetua",
+							"De ontsnapping",
+							"Die Verurteilten",
+							"En verden udenfor",
+							"Esaretin Bedeli",
+							"Frihetens regn",
+							"Gaqceva shoushenkidan",
+							"Homot Shel Tikva",
+							"Iskupljenje u Shawshanku",
+							"Kaznilnica odrešitve",
+							"Le ali della libertà",
+							"Les Évadés",
+							"Nhà tù Shawshank",
+							"Nyckeln till frihet",
+							"Os Condenados de Shawshank",
+							"Pabėgimas iš Šoušenko",
+							"Rastegari dar Shawshank",
+							"Rita Hayworth - Avain pakoon",
+							"Rita Hayworth - nyckel till flykten",
+							"Rita Hayworth -Avain pakoon",
+							"Rita Hayworth and Shawshank Redemption",
+							"Shawshank Mittraphap Khwamwang Khwamrunraeng",
+							"Shawshank Redemption - Avain pakoon",
+							"Shawshanki lunastus",
+							"Shoushenkdan qochish",
+							"Shoushenkden Qacish",
+							"Shôshanku no sora ni",
+							"Skazani na Shawshank",
+							"Sueño de fuga",
+							"Sueño de libertad",
+							"Sueños de fuga",
+							"Sueños de libertad",
+							"The Prisoner",
+							"The Shawshank Redemption",
+							"Um Sonho de Liberdade",
+							"Vykoupení z věznice Shawshank",
+							"Vykúpenie z väznice Shawshank",
+							"À l'ombre de Shawshank",
+							"Închisoarea îngerilor",
+							"Τελευταία έξοδος: Rita Hayworth",
+							"Τελευταία έξοδος: Ρίτα Χέιγουορθ",
+							"Бекство из Шошенка",
+							"Втеча з Шоушенка",
+							"Выкупленьне з Шаўшэнку",
+							"Изкуплението Шоушенк",
+							"Побег из Шоушенка",
+							"Шоушенктен қашу",
+							"द शौशैंक रिडेम्प्शन",
+							"ショーシャンクの空に",
+							"刺激1995",
+							"月黑高飛",
+							"肖申克的救赎",
+							"쇼생크 탈출"
+						],
+						"year": 1994
+					},
+					"media_definitions": {
+						"FILM": "A film or movie release (video file, rip, remux, disc image).",
+						"TV": "A TV series, season, episode, show, broadcast or miniseries.",
+						"GAME_SOFTWARE": "A video game, repack, mod, app or software.",
+						"AUDIO": "Music, soundtrack, album, radio broadcast or audiobook.",
+						"BOOK_IMAGES": "Ebook, comic, magazine or image set.",
+						"ADULT": "Pornographic content.",
+						"UNCLEAR": "Cannot tell from the filename."
+					},
+					"title_definitions": {
+						"SAME_TITLE": "The work's title in the filename is exactly one of the movie's listed titles (ignoring case, punctuation, a leading article, and release tags like year, quality, language, group). Two of the movie's titles joined together (a local title plus the original title), or the title followed by 1 / I / Part 1, also count.",
+						"DIFFERENT_TITLE": "The filename names a different title that contains or resembles one of the movie's titles: extra title words, a subtitle, a number, a plural, or a changed word.",
+						"NO_TITLE": "None of the movie's listed titles appears in the filename."
+					},
+					"filenames": {
+						"1": "The Shawshank Redemption[x264][AC3(5.1)]Nordic_Sub.mkv",
+						"2": "Побег из Шоушенка 1994 720p.mp4",
+						"3": "Le Ali della Liberta - The Shawshank Redemption. ITA-ENG",
+						"4": "Shawshank.Redemption.1994.BD.Remux.mkv",
+						"5": "Soldier Boyz (1995) BDRemux 1080p",
+						"6": "Rednex - Collection (7 CD) (1995-2019) FLAC",
+						"7": "Indecent Behavior 3 (1995) DVDRip",
+						"8": "The Prisoner - Miniserie"
+					}
+				},
+				"questions": {
+					"m0": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 1: what kind of content is it (see media definitions)?"
+					},
+					"t0": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 1: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m1": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 2: what kind of content is it (see media definitions)?"
+					},
+					"t1": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 2: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m2": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 3: what kind of content is it (see media definitions)?"
+					},
+					"t2": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 3: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m3": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 4: what kind of content is it (see media definitions)?"
+					},
+					"t3": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 4: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m4": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 5: what kind of content is it (see media definitions)?"
+					},
+					"t4": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 5: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m5": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 6: what kind of content is it (see media definitions)?"
+					},
+					"t5": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 6: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m6": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 7: what kind of content is it (see media definitions)?"
+					},
+					"t6": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 7: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m7": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 8: what kind of content is it (see media definitions)?"
+					},
+					"t7": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 8: how does its title relate to the movie's titles (see title definitions)?"
+					}
+				}
+			},
+			"status": 200,
+			"response": {
+				"model": "perplexity/pplx-decider-v1.3-20261112",
+				"answers": {
+					"m0": {
+						"type": "choice",
+						"choice": "FILM",
+						"probabilities": {
+							"FILM": 0.9966830563164295,
+							"TV": 0.0014672403485757371,
+							"GAME_SOFTWARE": 0.0002452541377277579,
+							"AUDIO": 0.0002597699121236761,
+							"BOOK_IMAGES": 0.00018030315619538132,
+							"ADULT": 0.00011470016283234076,
+							"UNCLEAR": 0.0010496759661154681
+						},
+						"confidence": 0.9961302323691678
+					},
+					"t0": {
+						"type": "choice",
+						"choice": "SAME_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.9974153624333475,
+							"DIFFERENT_TITLE": 0.0017494168354534386,
+							"NO_TITLE": 0.0008352207311990147
+						},
+						"confidence": 0.9961230436500212
+					},
+					"m1": {
+						"type": "choice",
+						"choice": "FILM",
+						"probabilities": {
+							"FILM": 0.9948996832702174,
+							"TV": 0.0028695069740243564,
+							"GAME_SOFTWARE": 0.0001627394170919806,
+							"AUDIO": 0.00017709753643994298,
+							"BOOK_IMAGES": 0.00016165100545434025,
+							"ADULT": 0.00010047424945245164,
+							"UNCLEAR": 0.0016288475473194876
+						},
+						"confidence": 0.9940496304819202
+					},
+					"t1": {
+						"type": "choice",
+						"choice": "SAME_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.9899603677506049,
+							"DIFFERENT_TITLE": 0.008395164362194197,
+							"NO_TITLE": 0.0016444678872008208
+						},
+						"confidence": 0.9849405516259072
+					},
+					"m2": {
+						"type": "choice",
+						"choice": "FILM",
+						"probabilities": {
+							"FILM": 0.9267251487177988,
+							"TV": 0.008445088835601465,
+							"GAME_SOFTWARE": 0.0007860626768197104,
+							"AUDIO": 0.003732583488719824,
+							"BOOK_IMAGES": 0.0008375038260033326,
+							"ADULT": 0.000368204143100787,
+							"UNCLEAR": 0.059105408311956244
+						},
+						"confidence": 0.9145126735040986
+					},
+					"t2": {
+						"type": "choice",
+						"choice": "SAME_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.9772508048294796,
+							"DIFFERENT_TITLE": 0.021105818073013944,
+							"NO_TITLE": 0.0016433770975064564
+						},
+						"confidence": 0.9658762072442192
+					},
+					"m3": {
+						"type": "choice",
+						"choice": "FILM",
+						"probabilities": {
+							"FILM": 0.9965171279122306,
+							"TV": 0.0014629514568266732,
+							"GAME_SOFTWARE": 0.00023579279727573685,
+							"AUDIO": 0.00024342480145877872,
+							"BOOK_IMAGES": 0.00015586475768887805,
+							"ADULT": 0.00010352911472810118,
+							"UNCLEAR": 0.0012813091597911608
+						},
+						"confidence": 0.9959366492309355
+					},
+					"t3": {
+						"type": "choice",
+						"choice": "SAME_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.930287844764498,
+							"DIFFERENT_TITLE": 0.06675491165993344,
+							"NO_TITLE": 0.0029572435755686605
+						},
+						"confidence": 0.895431767146747
+					},
+					"m4": {
+						"type": "choice",
+						"choice": "FILM",
+						"probabilities": {
+							"FILM": 0.9851357676450734,
+							"TV": 0.009099310704802507,
+							"GAME_SOFTWARE": 0.0006813249028921283,
+							"AUDIO": 0.0005190097286918275,
+							"BOOK_IMAGES": 0.0004100342190898943,
+							"ADULT": 0.00038657059830806,
+							"UNCLEAR": 0.0037679822011421485
+						},
+						"confidence": 0.9826583955859189
+					},
+					"t4": {
+						"type": "choice",
+						"choice": "NO_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.0010720324145413423,
+							"DIFFERENT_TITLE": 0.003419985309821429,
+							"NO_TITLE": 0.9955079822756372
+						},
+						"confidence": 0.9932619734134558
+					},
+					"m5": {
+						"type": "choice",
+						"choice": "AUDIO",
+						"probabilities": {
+							"FILM": 0.001177795576612593,
+							"TV": 0.0014546920495392213,
+							"GAME_SOFTWARE": 0.0009689298538693855,
+							"AUDIO": 0.9929277239846103,
+							"BOOK_IMAGES": 0.0006697619636824612,
+							"ADULT": 0.0003528848932312704,
+							"UNCLEAR": 0.0024482116784547234
+						},
+						"confidence": 0.9917490113153785
+					},
+					"t5": {
+						"type": "choice",
+						"choice": "NO_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.0006745997960045415,
+							"DIFFERENT_TITLE": 0.0017184520053148199,
+							"NO_TITLE": 0.9976069481986807
+						},
+						"confidence": 0.996410422298021
+					},
+					"m6": {
+						"type": "choice",
+						"choice": "FILM",
+						"probabilities": {
+							"FILM": 0.903463723787979,
+							"TV": 0.05654596788344104,
+							"GAME_SOFTWARE": 0.0013233650347100369,
+							"AUDIO": 0.0015803751787775817,
+							"BOOK_IMAGES": 0.0013703288810244236,
+							"ADULT": 0.02340040947944271,
+							"UNCLEAR": 0.012315829754625049
+						},
+						"confidence": 0.8873743444193088
+					},
+					"t6": {
+						"type": "choice",
+						"choice": "NO_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.0014040843430044654,
+							"DIFFERENT_TITLE": 0.005308645210741319,
+							"NO_TITLE": 0.9932872704462543
+						},
+						"confidence": 0.9899309056693815
+					},
+					"m7": {
+						"type": "choice",
+						"choice": "TV",
+						"probabilities": {
+							"FILM": 0.07443505711046669,
+							"TV": 0.8897023075323061,
+							"GAME_SOFTWARE": 0.0024646400405655636,
+							"AUDIO": 0.0028563943478534617,
+							"BOOK_IMAGES": 0.0021836770865266138,
+							"ADULT": 0.0014564248657660968,
+							"UNCLEAR": 0.026901499016515746
+						},
+						"confidence": 0.8713193587876904
+					},
+					"t7": {
+						"type": "choice",
+						"choice": "SAME_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.8334456078390412,
+							"DIFFERENT_TITLE": 0.1296596133759874,
+							"NO_TITLE": 0.036894778784971424
+						},
+						"confidence": 0.7501684117585616
+					}
+				},
+				"usage": {
+					"input_tokens": 2016,
+					"output_tokens": 16,
+					"cost": 0,
+					"is_byok": false,
+					"cost_details": {
+						"upstream_inference_cost": 0,
+						"upstream_inference_prompt_cost": 0,
+						"upstream_inference_completions_cost": 0
+					}
+				},
+				"id": "gen-dec-1797382926-dQXFxPH2BPge9XcqLSAk",
+				"provider": "Perplexity"
+			}
+		},
+		{
+			"url": "https://openrouter.ai/api/v1/decisions",
+			"request": {
+				"model": "liquid/d1.3-ultra",
+				"state": {
+					"movie": {
+						"titles": [
+							"P.O.V.",
+							"Peep Show",
+							"Пип шоу",
+							"Піп-шоу",
+							"ピープ・ショー ボクたち妄想族"
+						],
+						"year": 2003
+					},
+					"media_definitions": {
+						"FILM": "A film or movie release (video file, rip, remux, disc image).",
+						"TV": "A TV series, season, episode, show, broadcast or miniseries.",
+						"GAME_SOFTWARE": "A video game, repack, mod, app or software.",
+						"AUDIO": "Music, soundtrack, album, radio broadcast or audiobook.",
+						"BOOK_IMAGES": "Ebook, comic, magazine or image set.",
+						"ADULT": "Pornographic content.",
+						"UNCLEAR": "Cannot tell from the filename."
+					},
+					"title_definitions": {
+						"SAME_TITLE": "The work's title in the filename is exactly one of the movie's listed titles (ignoring case, punctuation, a leading article, and release tags like year, quality, language, group). Two of the movie's titles joined together (a local title plus the original title), or the title followed by 1 / I / Part 1, also count.",
+						"DIFFERENT_TITLE": "The filename names a different title that contains or resembles one of the movie's titles: extra title words, a subtitle, a number, a plural, or a changed word.",
+						"NO_TITLE": "None of the movie's listed titles appears in the filename."
+					},
+					"filenames": {
+						"1": "Peep Show #3, Scene 1",
+						"2": "Ellie Eilish Girl From That Viral PAINAL Scene Teen Natalie Po",
+						"3": "SCORE P.O.V. (The Score Group) [DVDRip]",
+						"4": "Peep Show (fr)",
+						"5": "Peep Show [WebDl] mp4",
+						"6": "P.O.V._Nostalgia_For_The_Light_720p.HDTV.x264_TTL",
+						"7": "(Alternative, Breakbeat) Agent Provocateur: Peep Show - 2004, FLAC (tracks+.cue), lossless",
+						"8": "Lies.of.P.Overture-Mephisto"
+					}
+				},
+				"questions": {
+					"m0": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 1: what kind of content is it (see media definitions)?"
+					},
+					"t0": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 1: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m1": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 2: what kind of content is it (see media definitions)?"
+					},
+					"t1": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 2: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m2": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 3: what kind of content is it (see media definitions)?"
+					},
+					"t2": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 3: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m3": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 4: what kind of content is it (see media definitions)?"
+					},
+					"t3": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 4: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m4": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 5: what kind of content is it (see media definitions)?"
+					},
+					"t4": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 5: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m5": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 6: what kind of content is it (see media definitions)?"
+					},
+					"t5": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 6: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m6": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 7: what kind of content is it (see media definitions)?"
+					},
+					"t6": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 7: how does its title relate to the movie's titles (see title definitions)?"
+					},
+					"m7": {
+						"type": "choice",
+						"criteria": {
+							"FILM": "film",
+							"TV": "tv",
+							"GAME_SOFTWARE": "game software",
+							"AUDIO": "audio",
+							"BOOK_IMAGES": "book images",
+							"ADULT": "adult",
+							"UNCLEAR": "unclear"
+						},
+						"instructions": "Filename 8: what kind of content is it (see media definitions)?"
+					},
+					"t7": {
+						"type": "choice",
+						"criteria": {
+							"SAME_TITLE": "same title",
+							"DIFFERENT_TITLE": "different title",
+							"NO_TITLE": "no title"
+						},
+						"instructions": "Filename 8: how does its title relate to the movie's titles (see title definitions)?"
+					}
+				}
+			},
+			"status": 200,
+			"response": {
+				"model": "liquid/d1.3-ultra-20261130",
+				"answers": {
+					"m0": {
+						"type": "choice",
+						"choice": "ADULT",
+						"probabilities": {
+							"FILM": 0.17292405943312605,
+							"TV": 0.1470858473275652,
+							"GAME_SOFTWARE": 0.010183007227096993,
+							"AUDIO": 0.0544280814678261,
+							"BOOK_IMAGES": 0.02367880063977951,
+							"ADULT": 0.3883989966563186,
+							"UNCLEAR": 0.20330120724828754
+						},
+						"confidence": 0.2864654960990383
+					},
+					"t0": {
+						"type": "choice",
+						"choice": "SAME_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.7291209823246828,
+							"DIFFERENT_TITLE": 0.26363982293297283,
+							"NO_TITLE": 0.0072391947423443665
+						},
+						"confidence": 0.5936814734870242
+					},
+					"m1": {
+						"type": "choice",
+						"choice": "ADULT",
+						"probabilities": {
+							"FILM": 0.041274007326289934,
+							"TV": 0.050820913619513325,
+							"GAME_SOFTWARE": 0.0059191890604872325,
+							"AUDIO": 0.018376125987395832,
+							"BOOK_IMAGES": 0.021110467315741583,
+							"ADULT": 0.677010043921458,
+							"UNCLEAR": 0.18548925276911415
+						},
+						"confidence": 0.6231783845750344
+					},
+					"t1": {
+						"type": "choice",
+						"choice": "NO_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.006646679171292343,
+							"DIFFERENT_TITLE": 0.012995216103380792,
+							"NO_TITLE": 0.9803581047253269
+						},
+						"confidence": 0.9705371570879904
+					},
+					"m2": {
+						"type": "choice",
+						"choice": "FILM",
+						"probabilities": {
+							"FILM": 0.6881752325743451,
+							"TV": 0.043940198294028315,
+							"GAME_SOFTWARE": 0.003535341646168037,
+							"AUDIO": 0.1243629939604303,
+							"BOOK_IMAGES": 0.005879300300539466,
+							"ADULT": 0.04819751022682708,
+							"UNCLEAR": 0.08590942299766169
+						},
+						"confidence": 0.6362044380034027
+					},
+					"t2": {
+						"type": "choice",
+						"choice": "SAME_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.8022662872208087,
+							"DIFFERENT_TITLE": 0.18269096753741212,
+							"NO_TITLE": 0.0150427452417791
+						},
+						"confidence": 0.703399430831213
+					},
+					"m3": {
+						"type": "choice",
+						"choice": "FILM",
+						"probabilities": {
+							"FILM": 0.4307406683662938,
+							"TV": 0.11531851011592288,
+							"GAME_SOFTWARE": 0.0048565767654546455,
+							"AUDIO": 0.01542988373983855,
+							"BOOK_IMAGES": 0.007363120710890357,
+							"ADULT": 0.051342421243870597,
+							"UNCLEAR": 0.37494881905772914
+						},
+						"confidence": 0.33586411309400943
+					},
+					"t3": {
+						"type": "choice",
+						"choice": "SAME_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.9864090626742517,
+							"DIFFERENT_TITLE": 0.011920469435120679,
+							"NO_TITLE": 0.001670467890627551
+						},
+						"confidence": 0.9796135940113775
+					},
+					"m4": {
+						"type": "choice",
+						"choice": "FILM",
+						"probabilities": {
+							"FILM": 0.3499738186771623,
+							"TV": 0.2777340179331061,
+							"GAME_SOFTWARE": 0.0058457575318853795,
+							"AUDIO": 0.013129962178330951,
+							"BOOK_IMAGES": 0.008560743574997053,
+							"ADULT": 0.09155412162113534,
+							"UNCLEAR": 0.2532015784833829
+						},
+						"confidence": 0.2416361217900227
+					},
+					"t4": {
+						"type": "choice",
+						"choice": "SAME_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.9777216494247787,
+							"DIFFERENT_TITLE": 0.01964923631913003,
+							"NO_TITLE": 0.0026291142560912377
+						},
+						"confidence": 0.966582474137168
+					},
+					"m5": {
+						"type": "choice",
+						"choice": "TV",
+						"probabilities": {
+							"FILM": 0.10581457395365926,
+							"TV": 0.7044961386282101,
+							"GAME_SOFTWARE": 0.0037038342154685827,
+							"AUDIO": 0.07480588561795841,
+							"BOOK_IMAGES": 0.005239155131540975,
+							"ADULT": 0.02196754016485236,
+							"UNCLEAR": 0.0839728722883102
+						},
+						"confidence": 0.6552454950662452
+					},
+					"t5": {
+						"type": "choice",
+						"choice": "SAME_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.6083384531852322,
+							"DIFFERENT_TITLE": 0.3831178504681753,
+							"NO_TITLE": 0.00854369634659254
+						},
+						"confidence": 0.4125076797778482
+					},
+					"m6": {
+						"type": "choice",
+						"choice": "AUDIO",
+						"probabilities": {
+							"FILM": 0.03130784297124565,
+							"TV": 0.017163122450698395,
+							"GAME_SOFTWARE": 0.0011745756386682311,
+							"AUDIO": 0.9153510938297168,
+							"BOOK_IMAGES": 0.001380910476705682,
+							"ADULT": 0.015647094637859755,
+							"UNCLEAR": 0.017975359995105508
+						},
+						"confidence": 0.9012429428013363
+					},
+					"t6": {
+						"type": "choice",
+						"choice": "SAME_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.7350373108558605,
+							"DIFFERENT_TITLE": 0.2537695465979795,
+							"NO_TITLE": 0.011193142546160016
+						},
+						"confidence": 0.6025559662837909
+					},
+					"m7": {
+						"type": "choice",
+						"choice": "AUDIO",
+						"probabilities": {
+							"FILM": 0.08435131010321364,
+							"TV": 0.02365136425134455,
+							"GAME_SOFTWARE": 0.07869912222666298,
+							"AUDIO": 0.37041903762898454,
+							"BOOK_IMAGES": 0.06102710400813857,
+							"ADULT": 0.044152336449345506,
+							"UNCLEAR": 0.3376997253323102
+						},
+						"confidence": 0.2654888772338153
+					},
+					"t7": {
+						"type": "choice",
+						"choice": "NO_TITLE",
+						"probabilities": {
+							"SAME_TITLE": 0.01202879053685012,
+							"DIFFERENT_TITLE": 0.05929617356025233,
+							"NO_TITLE": 0.9286750359028975
+						},
+						"confidence": 0.8930125538543461
+					}
+				},
+				"usage": {
+					"input_tokens": 1380,
+					"output_tokens": 0,
+					"cost": 0.00005796,
+					"is_byok": false,
+					"cost_details": {
+						"upstream_inference_cost": 0.00005796,
+						"upstream_inference_prompt_cost": 0.00005796,
+						"upstream_inference_completions_cost": 0
+					}
+				},
+				"id": "gen-dec-1797382926-qwLwuOe2eqJFNTaOMKJ1",
+				"provider": "Liquid"
+			}
+		}
+	],
+	"movie": {
+		"movie": {
+			"titles": [
+				"A remény rabjai",
+				"Avain pakoon",
+				"Bēgšana no Šoušenkas",
+				"Cadena perpetua",
+				"De ontsnapping",
+				"Die Verurteilten",
+				"En verden udenfor",
+				"Esaretin Bedeli",
+				"Frihetens regn",
+				"Gaqceva shoushenkidan",
+				"Homot Shel Tikva",
+				"Iskupljenje u Shawshanku",
+				"Kaznilnica odrešitve",
+				"Le ali della libertà",
+				"Les Évadés",
+				"Nhà tù Shawshank",
+				"Nyckeln till frihet",
+				"Os Condenados de Shawshank",
+				"Pabėgimas iš Šoušenko",
+				"Rastegari dar Shawshank",
+				"Rita Hayworth - Avain pakoon",
+				"Rita Hayworth - nyckel till flykten",
+				"Rita Hayworth -Avain pakoon",
+				"Rita Hayworth and Shawshank Redemption",
+				"Shawshank Mittraphap Khwamwang Khwamrunraeng",
+				"Shawshank Redemption - Avain pakoon",
+				"Shawshanki lunastus",
+				"Shoushenkdan qochish",
+				"Shoushenkden Qacish",
+				"Shôshanku no sora ni",
+				"Skazani na Shawshank",
+				"Sueño de fuga",
+				"Sueño de libertad",
+				"Sueños de fuga",
+				"Sueños de libertad",
+				"The Prisoner",
+				"The Shawshank Redemption",
+				"Um Sonho de Liberdade",
+				"Vykoupení z věznice Shawshank",
+				"Vykúpenie z väznice Shawshank",
+				"À l'ombre de Shawshank",
+				"Închisoarea îngerilor",
+				"Τελευταία έξοδος: Rita Hayworth",
+				"Τελευταία έξοδος: Ρίτα Χέιγουορθ",
+				"Бекство из Шошенка",
+				"Втеча з Шоушенка",
+				"Выкупленьне з Шаўшэнку",
+				"Изкуплението Шоушенк",
+				"Побег из Шоушенка",
+				"Шоушенктен қашу",
+				"द शौशैंक रिडेम्प्शन",
+				"ショーシャンクの空に",
+				"刺激1995",
+				"月黑高飛",
+				"肖申克的救赎",
+				"쇼생크 탈출"
+			],
+			"year": 1994
+		},
+		"filenames": [
+			"The Shawshank Redemption[x264][AC3(5.1)]Nordic_Sub.mkv",
+			"Побег из Шоушенка 1994 720p.mp4",
+			"Le Ali della Liberta - The Shawshank Redemption. ITA-ENG",
+			"Shawshank.Redemption.1994.BD.Remux.mkv",
+			"Soldier Boyz (1995) BDRemux 1080p",
+			"Rednex - Collection (7 CD) (1995-2019) FLAC",
+			"Indecent Behavior 3 (1995) DVDRip",
+			"The Prisoner - Miniserie"
+		],
+		"result": {
+			"answers": [
+				{
+					"media": "FILM",
+					"titleMatch": "SAME_TITLE"
+				},
+				{
+					"media": "FILM",
+					"titleMatch": "SAME_TITLE"
+				},
+				{
+					"media": "FILM",
+					"titleMatch": "SAME_TITLE"
+				},
+				{
+					"media": "FILM",
+					"titleMatch": "SAME_TITLE"
+				},
+				{
+					"media": "FILM",
+					"titleMatch": "NO_TITLE"
+				},
+				{
+					"media": "AUDIO",
+					"titleMatch": "NO_TITLE"
+				},
+				{
+					"media": "FILM",
+					"titleMatch": "NO_TITLE"
+				},
+				{
+					"media": "TV",
+					"titleMatch": "SAME_TITLE"
+				}
+			],
+			"model": "perplexity/pplx-decider-v1.3-20261112",
+			"tokens": 0
+		}
+	},
+	"show": {
+		"show": {
+			"titles": [
+				"P.O.V.",
+				"Peep Show",
+				"Пип шоу",
+				"Піп-шоу",
+				"ピープ・ショー ボクたち妄想族"
+			],
+			"year": 2003
+		},
+		"filenames": [
+			"Peep Show #3, Scene 1",
+			"Ellie Eilish Girl From That Viral PAINAL Scene Teen Natalie Po",
+			"SCORE P.O.V. (The Score Group) [DVDRip]",
+			"Peep Show (fr)",
+			"Peep Show [WebDl] mp4",
+			"P.O.V._Nostalgia_For_The_Light_720p.HDTV.x264_TTL",
+			"(Alternative, Breakbeat) Agent Provocateur: Peep Show - 2004, FLAC (tracks+.cue), lossless",
+			"Lies.of.P.Overture-Mephisto"
+		],
+		"result": {
+			"answers": [
+				{
+					"media": "ADULT",
+					"titleMatch": "SAME_TITLE"
+				},
+				{
+					"media": "ADULT",
+					"titleMatch": "NO_TITLE"
+				},
+				{
+					"media": "FILM",
+					"titleMatch": "SAME_TITLE"
+				},
+				{
+					"media": "FILM",
+					"titleMatch": "SAME_TITLE"
+				},
+				{
+					"media": "FILM",
+					"titleMatch": "SAME_TITLE"
+				},
+				{
+					"media": "TV",
+					"titleMatch": "SAME_TITLE"
+				},
+				{
+					"media": "AUDIO",
+					"titleMatch": "SAME_TITLE"
+				},
+				{
+					"media": "AUDIO",
+					"titleMatch": "NO_TITLE"
+				}
+			],
+			"model": "liquid/d1.3-ultra-20261130",
+			"tokens": 1380
+		}
+	}
+}

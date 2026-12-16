@@ -28,11 +28,14 @@ const MAX_CONCURRENT_JOBS = 2;
 /** A lock this old belonged to a job that died. */
 const LOCK_STALE_MS = 15 * 60 * 1000;
 /**
- * About 85,000 filenames, $1.00, a day: GPT-6 Luna spends about 61 tokens
- * (47 in, 14 out) and $0.0000117 per filename. Days of a backlog stop here.
- * (11,000,000 held Gemma 4 26B to the same dollar until 2026-12-07.)
+ * Billed tokens a day; a free model's count nothing. On OpenRouter's decision
+ * models (since 2026-12-16) a filename takes about 150 input tokens and output is
+ * free: at most about $0.33 a day with the show share below spent on d1.3-ultra
+ * ($0.042 a million) and the rest on Decider v1.2 ($0.02) when the free model
+ * refuses. On GPT-6 Luna (61 tokens, $0.0000117 a filename, until 2026-12-16)
+ * 5,200,000 was $1.00; Gemma 4 26B was held to the same dollar with 11,000,000.
  */
-const DEFAULT_DAILY_TOKENS = 5_200_000;
+const DEFAULT_DAILY_TOKENS = 10_000_000;
 
 /**
  * The show-page pass: content-identifier, the season reader and the adult check
@@ -423,12 +426,13 @@ export async function judgeShowPage(
 /**
  * The show pages' share of the day's model budget. A season page sends the model
  * about a third of its names once (233 of Peep Show's 467, 246 of Sex Education's
- * 953, about 50 tokens each), and 1,679 season pages were viewed on 2026-12-14:
- * a backlog that would take the movie pages' share, which spent 1.0 to 1.7
- * million tokens a day from 2026-12-11 to 12-14. This leaves them room under the
- * 5.2 million day while the backlog drains over a week or two.
+ * 953), and 1,679 season pages were viewed on 2026-12-14: a backlog that would
+ * take the movie pages' share. 6,000,000 is about 40,000 names a day on
+ * d1.3-ultra (about 150 tokens each, $0.25), close to the 3,000,000 GPT-6 Luna
+ * tokens it replaced (about 50 each), so the backlog still drains over a week or
+ * two, leaving the movie pages 4,000,000 for when the free model refuses.
  */
-const DEFAULT_SHOW_DAILY_TOKENS = 3_000_000;
+const DEFAULT_SHOW_DAILY_TOKENS = 6_000_000;
 const SHOW_TOKENS_DAY = (day: string) => `shows:${day}`;
 
 /**
@@ -479,7 +483,7 @@ async function adultShowVerdicts(
 	if (budget === 'off') return { answers, model: null, tokens: 0, left: 0 };
 	if (budget === 'spent') return { answers, model: null, tokens: 0, left: names.length + later };
 	try {
-		const result = await classifyFilenames(key, show, names);
+		const result = await classifyFilenames(key, show, names, { page: 'show' });
 		await db.addTokensSpent(utcDay(), result.tokens);
 		await db.addTokensSpent(SHOW_TOKENS_DAY(utcDay()), result.tokens);
 		names.forEach((name, i) => {

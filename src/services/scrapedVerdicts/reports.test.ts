@@ -193,6 +193,45 @@ describe('reviewReports', () => {
 		expect(await reviewReports('tt1', ['dd'], 'wrong_imdb', db, file)).toEqual([]);
 	});
 
+	it("asks the show model about a show's porn report when the key is OpenRouter's", async () => {
+		vi.stubEnv('OPENROUTER_VERDICTS_KEY', 'sk-or-v1-test');
+		const models: string[] = [];
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async (url: string, init: RequestInit) => {
+				if (!String(url).includes('openrouter.ai')) return new Response(JSON.stringify({}));
+				const body = JSON.parse(init.body as string);
+				models.push(body.model);
+				return new Response(
+					JSON.stringify({
+						model: 'liquid/d1.3-ultra-20261130',
+						answers: {
+							m0: { type: 'choice', choice: 'ADULT' },
+							t0: { type: 'choice', choice: 'NO_TITLE' },
+						},
+						usage: { input_tokens: 170, cost: 0.00000714 },
+					})
+				);
+			})
+		);
+		const db = fakeDb({
+			getFilenames: vi.fn(async () => new Map([['ff', 'Peep Show #3, Scene 1']])),
+			getShowTitles: vi.fn(async () => ({ titles: ['Peep Show', 'P.O.V.'], year: 2003 })),
+		});
+
+		expect(
+			await reviewReports(
+				'tt0387764',
+				['ff'],
+				'porn',
+				db,
+				vi.fn(async () => {})
+			)
+		).toEqual(['ff']);
+		expect(models).toEqual(['liquid/d1.3-ultra']);
+		expect(db.addTokensSpent).toHaveBeenCalledWith(expect.any(String), 170);
+	});
+
 	it('leaves wrong_season and keyless instances to the two-reporter rule', async () => {
 		const fetchMock = jevAnswers('ADULT', 'NO_TITLE');
 		const db = fakeDb({});

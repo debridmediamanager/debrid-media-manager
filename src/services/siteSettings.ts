@@ -19,7 +19,7 @@ const SPONSOR_LIMIT = /^([A-Za-z0-9]{1,16})\s*=\s*(\d{1,6})$/;
 export const SITE_SETTINGS = {
 	verdictsDailyTokens: {
 		label: 'Verdict model budget, tokens per UTC day',
-		help: 'Spending cap for the model that judges scraped results and reports, across every instance. Unset: 5,200,000 (about $1 a day).',
+		help: "Spending cap for the model that judges scraped results and reports, across every instance. Billed tokens only, a free model's count nothing. Unset: 10,000,000 (at most about $0.33 a day on OpenRouter's decision models, about $1.90 on GPT-6 Luna).",
 		env: 'SCRAPED_VERDICTS_DAILY_TOKENS',
 		parse(raw) {
 			const value = Number(raw.trim().replace(/[,_ ]/g, ''));
@@ -30,7 +30,7 @@ export const SITE_SETTINGS = {
 	},
 	verdictsShowDailyTokens: {
 		label: 'Verdict model budget for show pages, tokens per UTC day',
-		help: "The share of the verdict budget the adult-content check on show pages may spend, so a backlog of season pages never takes the movie pages' share. Unset: 3,000,000, within the 5,200,000 day.",
+		help: "The share of the verdict budget the adult-content check on show pages may spend, so a backlog of season pages never takes the movie pages' share. Unset: 6,000,000, within the 10,000,000 day.",
 		env: 'SCRAPED_VERDICTS_SHOW_DAILY_TOKENS',
 		parse(raw) {
 			const value = Number(raw.trim().replace(/[,_ ]/g, ''));

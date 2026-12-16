@@ -113,7 +113,7 @@ export async function reviewReports(
 			key,
 			show,
 			reported.map(([, title]) => title),
-			options
+			{ ...options, page: 'show' }
 		);
 		await db.addTokensSpent(utcDay(), result.tokens);
 		reported.forEach(([hash], i) => {
