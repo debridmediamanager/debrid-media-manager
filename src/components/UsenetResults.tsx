@@ -661,7 +661,13 @@ export function useUsenetResults({
 							type="button"
 							onClick={() => send(result)}
 							disabled={state.disabled}
-							title={state.disabled ? state.title : state.title + ' · may fetch'}
+							// The cache note rides the tooltip, as on the torrent cards, so the
+							// label stays two words wide as the check ages.
+							title={
+								state.disabled
+									? state.title
+									: `${state.title}${evidence ? `\n${evidence}` : ''} · may fetch`
+							}
 							className={`${CARD_BUTTON} flex-wrap ${
 								// Green covers both halves of a finished fetch — the live
 								// "Add to RD" and the "Added" it becomes — so the colour tracks
@@ -695,11 +701,10 @@ export function useUsenetResults({
 							)}
 							<span className="sr-only">
 								{' '}
-								DMM → Real-Debrid{!state.disabled && ' · may fetch '}
+								DMM → Real-Debrid
+								{!state.disabled && evidence && ` · ${evidence}`}
+								{!state.disabled && ' · may fetch '}
 							</span>
-							{!state.disabled && evidence && (
-								<span className="ml-1 opacity-80">· {evidence}</span>
-							)}
 							{/* Place in line, how far through the current stage, or why the
 							    last attempt failed: whether "not done yet" means minutes or days. */}
 							{state.detail && (

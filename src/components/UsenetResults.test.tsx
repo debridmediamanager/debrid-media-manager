@@ -705,6 +705,25 @@ describe('UsenetResults', () => {
 		expect(screen.queryByRole('button', { name: /^send\s*DMM/i })).not.toBeInTheDocument();
 	});
 
+	// "Add to RD · DMM record · just now" made the card's green button run to a
+	// second line (2026-12-16). The torrent cards keep that note in the tooltip,
+	// so the label stays two words wide as the check ages.
+	it('keeps the cache note out of the Add to RD label', async () => {
+		mockSearch(RESULTS, [{ releaseId: 'b', status: 'completed', infoHash: 'h', jobId: 'j' }]);
+		render(<UsenetResults imdbId="tt1418646" rdKey="rd-key" />);
+		const add = await screen.findByRole('button', { name: /add to rd/i });
+		await waitFor(() =>
+			expect(add).toHaveAttribute('title', expect.stringMatching(/DMM record/))
+		);
+		expect(add).toHaveAccessibleName(expect.stringMatching(/DMM record/));
+		const visible = [...add.childNodes]
+			.filter((n) => !(n instanceof HTMLElement && n.classList.contains('sr-only')))
+			.map((n) => n.textContent)
+			.join('')
+			.trim();
+		expect(visible).toBe('Add to RD');
+	});
+
 	// The distinction the row exists to make: one of these is finished and one is
 	// sitting in a queue that has run eight days deep, and both used to read as a
 	// green-adjacent disabled button.
