@@ -544,7 +544,7 @@ describe('EasynewsResults', () => {
 			expect(screen.getAllByRole('button', { name: /Download NZB for/ })[0]).toBeEnabled();
 		});
 
-		it('makes Download NZB the main button when Send to zurg is switched off', async () => {
+		it('drops Send to zurg and keeps the NZB download when it is switched off', async () => {
 			localStorage.setItem('en:sendToZurg', 'false');
 			mockSponsorApi([]);
 			render(
@@ -559,7 +559,7 @@ describe('EasynewsResults', () => {
 			expect(screen.queryByRole('button', { name: 'Send to zurg' })).toBeNull();
 			expect(
 				screen.getAllByRole('button', { name: /^Download NZB for / })[0]
-			).toHaveTextContent('Download NZB');
+			).toHaveTextContent('NZB');
 		});
 	});
 });

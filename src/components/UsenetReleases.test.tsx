@@ -1,5 +1,6 @@
 import oppenheimer from '@/test/fixtures/usenetMerge/oppenheimer-tt15398776.json';
 import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import UsenetReleases from './UsenetReleases';
 
@@ -35,14 +36,16 @@ function mockApis(easynews: unknown[] = oppenheimer.easynews) {
 	return fetchMock;
 }
 
+const cards = () => screen.queryAllByTestId('usenet-card');
 const rowNamed = (name: string) =>
-	screen.getAllByRole('row').filter((row) => within(row).queryAllByText(name).length > 0);
+	cards().filter((card) => within(card).queryAllByText(name).length > 0);
+const counter = () => screen.getByLabelText('Matching / all results');
 
 beforeEach(() => localStorage.clear());
 afterEach(() => vi.unstubAllGlobals());
 
 describe('UsenetReleases', () => {
-	it('lists both sources in one always-open table, a post both carry once', async () => {
+	it('lists both sources as one grid of cards, a post both carry once', async () => {
 		// What the old fold buttons left in a real browser.
 		localStorage.setItem('settings:usenetSendCollapsed', 'true');
 		localStorage.setItem('settings:easynewsCollapsed', 'true');
@@ -58,15 +61,21 @@ describe('UsenetReleases', () => {
 			/>
 		);
 
-		await waitFor(() => expect(screen.getAllByRole('row')).toHaveLength(1 + 223));
-		expect(screen.getAllByRole('table')).toHaveLength(1);
-		expect(screen.getByRole('heading', { name: /Usenet/ })).toHaveTextContent('(223)');
-		expect(screen.queryByRole('button', { name: /^Usenet/ })).not.toBeInTheDocument();
+		await waitFor(() => expect(cards()).toHaveLength(223));
+		// Laid out as the torrent tab is: no table and no Usenet box to fold.
+		expect(screen.queryByRole('table')).not.toBeInTheDocument();
+		expect(screen.queryByRole('heading', { name: /^Usenet/ })).not.toBeInTheDocument();
+		expect(counter()).toHaveTextContent('223/223');
+		// Biggest first, as the torrent cards are.
+		expect(cards()[0]).toHaveTextContent('130.12 GB');
+		// Every button stands on its own, never inside another one.
+		expect(document.querySelector('button button, button a, a button')).toBeNull();
 
 		// One row, with Real-Debrid and the indexer's NZB beside Easynews's Watch and Cast.
 		const [saon] = rowNamed('Oppenheimer.2023.1080p.NF.WEB-DL.DDP5.1.HEVC-Saon');
 		expect(rowNamed('Oppenheimer.2023.1080p.NF.WEB-DL.DDP5.1.HEVC-Saon')).toHaveLength(1);
 		const buttons = within(saon);
+		expect(saon).toHaveTextContent('Indexer + Easynews');
 		expect(buttons.getByRole('button', { name: /DMM → Real-Debrid/ })).toBeInTheDocument();
 		expect(buttons.getByRole('button', { name: /Download clean NZB/ })).toBeInTheDocument();
 		expect(buttons.getByRole('button', { name: /^Watch / })).toBeInTheDocument();
@@ -99,7 +108,7 @@ describe('UsenetReleases', () => {
 			/>
 		);
 
-		await waitFor(() => expect(screen.getAllByRole('row')).toHaveLength(1 + 129));
+		await waitFor(() => expect(cards()).toHaveLength(129));
 		expect(screen.getByRole('link', { name: 'Add it in Settings' })).toBeInTheDocument();
 		expect(
 			fetchMock.mock.calls.some(([url]) => String(url).includes('/api/easynews/search'))
@@ -116,7 +125,40 @@ describe('UsenetReleases', () => {
 
 		expect(await screen.findByText('No Usenet results found.')).toBeInTheDocument();
 		expect(screen.queryByText('No Easynews results found.')).not.toBeInTheDocument();
-		expect(screen.queryByRole('table')).not.toBeInTheDocument();
+		expect(cards()).toHaveLength(0);
+	});
+
+	it('filters the cards as the torrent filter box does', async () => {
+		localStorage.setItem('en:account', JSON.stringify(ACCOUNT));
+		mockApis();
+		render(
+			<UsenetReleases
+				imdbId="tt15398776"
+				kind="movie"
+				title="Oppenheimer"
+				year="2023"
+				rdKey="rd"
+			/>
+		);
+		await waitFor(() => expect(cards()).toHaveLength(223));
+		const box = screen.getByRole('textbox', { name: 'Filter results' });
+
+		await userEvent.type(box, 'remux -2160p');
+		expect(cards().length).toBeGreaterThan(0);
+		for (const card of cards()) {
+			const name = card.querySelector('h2')!.textContent!;
+			expect(name).toMatch(/remux/i);
+			expect(name).not.toMatch(/2160p/i);
+		}
+		expect(counter()).toHaveTextContent(new RegExp(`^${cards().length}/223$`));
+
+		await userEvent.clear(box);
+		await userEvent.type(box, 'nosuchrelease');
+		expect(cards()).toHaveLength(0);
+		expect(screen.getByText('Nothing matches the filter.')).toBeInTheDocument();
+
+		await userEvent.click(screen.getByRole('button', { name: 'Reset search' }));
+		expect(cards()).toHaveLength(223);
 	});
 
 	describe('on a season page', () => {
@@ -173,12 +215,8 @@ describe('UsenetReleases', () => {
 
 		it('counts the episode chip rows against every post found and marks the pack', async () => {
 			renderSeason(firstEpisodeOrPack);
-			await waitFor(() =>
-				expect(screen.getByRole('heading', { name: /Usenet/ })).toHaveTextContent(
-					'(2 of 4)'
-				)
-			);
-			expect(screen.getAllByRole('row')).toHaveLength(1 + 2);
+			await waitFor(() => expect(counter()).toHaveTextContent('2/4'));
+			expect(cards()).toHaveLength(2);
 			const [episode] = rowNamed('Show.S01E01.1080p.WEB-DL-GRP');
 			expect(within(episode).getByRole('button', { name: /^Watch / })).toBeInTheDocument();
 			expect(screen.getByText('Season pack')).toBeInTheDocument();
@@ -191,13 +229,12 @@ describe('UsenetReleases', () => {
 					'None of the 4 Usenet results match the episode picked above.'
 				)
 			).toBeInTheDocument();
-			expect(screen.queryByRole('table')).not.toBeInTheDocument();
+			expect(cards()).toHaveLength(0);
 		});
 
-		it('gives no "of" count while another season is still loading', async () => {
+		it('gives no total while another season is still loading', async () => {
 			const view = renderSeason(firstEpisodeOrPack);
-			const heading = () => screen.getByRole('heading', { name: /Usenet/ });
-			await waitFor(() => expect(heading()).toHaveTextContent('(2 of 4)'));
+			await waitFor(() => expect(counter()).toHaveTextContent('2/4'));
 
 			// Season 2's searches have not answered yet.
 			vi.stubGlobal(
@@ -215,8 +252,8 @@ describe('UsenetReleases', () => {
 					episodeReader={reader}
 				/>
 			);
-			await waitFor(() => expect(heading()).not.toHaveTextContent('(2 of 4)'));
-			expect(heading()).not.toHaveTextContent(/ of /);
+			await waitFor(() => expect(counter()).not.toHaveTextContent('2/4'));
+			expect(counter()).not.toHaveTextContent('/');
 		});
 	});
 });

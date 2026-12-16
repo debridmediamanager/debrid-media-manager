@@ -118,3 +118,28 @@ export function mergeReleases(
 	}
 	return rows;
 }
+
+/**
+ * The torrent tab's filter box, for release names: every space-separated term must match
+ * (as a case-insensitive regex, or literally when it is not one), and a `-term` must not.
+ */
+export function filterReleases<T extends { title: string }>(query: string, rows: T[]): T[] {
+	const terms = query
+		.trim()
+		.split(/\s+/)
+		.filter((t) => t && t !== '-');
+	if (terms.length === 0) return rows;
+	const tests = terms.map((term) => {
+		const exclude = term.startsWith('-');
+		const q = exclude ? term.slice(1) : term;
+		let matches: (title: string) => boolean;
+		try {
+			const re = new RegExp(q, 'i');
+			matches = (title) => re.test(title);
+		} catch {
+			matches = (title) => title.toLowerCase().includes(q.toLowerCase());
+		}
+		return (title: string) => matches(title) !== exclude;
+	});
+	return rows.filter((row) => tests.every((test) => test(row.title)));
+}

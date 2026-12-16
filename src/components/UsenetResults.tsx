@@ -29,6 +29,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { evidenceLabel, useCacheClock } from './CacheAction';
+import { BUTTON_COLORS, CARD_BUTTON } from './usenetButtons';
 
 type UsenetResultsProps = {
 	imdbId: string;
@@ -654,76 +655,60 @@ export function useUsenetResults({
 					? evidenceLabel(record ? { ...lookup, state: 'record' } : lookup, false, now)
 					: null;
 			return (
-				<div className="flex w-full items-stretch gap-1 text-xs">
+				<>
 					{rdKey && (
 						<button
 							type="button"
 							onClick={() => send(result)}
 							disabled={state.disabled}
 							title={state.disabled ? state.title : state.title + ' · may fetch'}
-							className={`haptic relative flex min-w-0 flex-1 flex-wrap items-center justify-center gap-1 rounded border px-1 py-1 text-left leading-tight transition-colors duration-200 disabled:cursor-not-allowed ${
-								// Green covers both halves of a finished
-								// fetch — the live "Add to RD" and the
-								// "Added" it becomes — so the colour tracks
-								// "this release exists" rather than
-								// whether the button is still clickable.
+							className={`${CARD_BUTTON} flex-wrap ${
+								// Green covers both halves of a finished fetch — the live
+								// "Add to RD" and the "Added" it becomes — so the colour tracks
+								// "this release exists" rather than whether it is clickable.
 								state.kind === 'cached' || state.kind === 'added'
-									? 'border-green-500 bg-green-900/30 text-green-100 hover:bg-green-900/60 disabled:opacity-60'
+									? BUTTON_COLORS.ready
 									: state.kind === 'failed'
-										? 'border-red-500 bg-red-900/30 text-red-100 hover:bg-red-900/60'
+										? BUTTON_COLORS.failed
 										: state.phase
 											? PHASE_STYLES[state.phase]
-											: 'border-gray-500 bg-gray-800/60 text-gray-100 hover:bg-gray-700/50 disabled:opacity-60'
+											: BUTTON_COLORS.send
 							}`}
 						>
-							<span className="flex items-center gap-1">
-								{state.kind === 'sending' || state.kind === 'running' ? (
-									<Loader2 className="h-3 w-3 shrink-0 animate-spin" />
-								) : state.kind === 'added' || state.kind === 'sent' ? (
-									<Check className="h-3 w-3 shrink-0" />
-								) : state.kind === 'cached' ? (
-									<Download className="h-3 w-3 shrink-0" />
-								) : state.kind === 'failed' ? (
-									<RotateCw className="h-3 w-3 shrink-0" />
-								) : (
-									<Send className="h-3 w-3 shrink-0" />
-								)}
-								{state.kind === 'send' ? (
-									<>
-										<span className={torboxKey ? 'max-lg:sr-only' : undefined}>
-											{state.label}
-										</span>
-										<span aria-hidden="true">RD</span>
-									</>
-								) : (
-									state.label
-								)}{' '}
-							</span>
+							{state.kind === 'sending' || state.kind === 'running' ? (
+								<Loader2 className="mr-1 h-3 w-3 shrink-0 animate-spin" />
+							) : state.kind === 'added' || state.kind === 'sent' ? (
+								<Check className="mr-1 h-3 w-3 shrink-0" />
+							) : state.kind === 'cached' ? (
+								<Download className="mr-1 h-3 w-3 shrink-0" />
+							) : state.kind === 'failed' ? (
+								<RotateCw className="mr-1 h-3 w-3 shrink-0" />
+							) : (
+								<Send className="mr-1 h-3 w-3 shrink-0" />
+							)}
+							{state.kind === 'send' ? (
+								<>
+									Send<span aria-hidden="true">&nbsp;RD</span>
+								</>
+							) : (
+								state.label
+							)}
 							<span className="sr-only">
+								{' '}
 								DMM → Real-Debrid{!state.disabled && ' · may fetch '}
 							</span>
 							{!state.disabled && evidence && (
-								<span className="w-full text-center text-xs opacity-80">
-									{evidence}
-								</span>
+								<span className="ml-1 opacity-80">· {evidence}</span>
 							)}
-							{/* Place in line, or how far through the current
-													    stage — the thing that tells a waiting user
-													    whether "not done yet" means minutes or days. */}
+							{/* Place in line, how far through the current stage, or why the
+							    last attempt failed: whether "not done yet" means minutes or days. */}
 							{state.detail && (
 								<span
-									className={`pl-4 text-xs opacity-70 ${
-										// A failure reason is a sentence, not
-										// a place in line: let it wrap, and cap
-										// it so one long message cannot stretch
-										// the row down the page. Phones show it
-										// on its own line under the buttons.
-										state.kind === 'failed'
-											? 'line-clamp-2 break-words whitespace-normal max-sm:hidden'
-											: ''
+									className={`ml-1 opacity-70 ${
+										state.kind === 'failed' ? 'line-clamp-2 break-words' : ''
 									}`}
 								>
-									{state.detail}
+									· {state.detail}
 								</span>
 							)}
 						</button>
@@ -735,43 +720,38 @@ export function useUsenetResults({
 							disabled={tbSending.has(result.id) || tbSent.has(result.id)}
 							title="Send NZB to TorBox Pro · may fetch"
 							aria-label={`Send ${result.title} to TorBox`}
-							className={`haptic flex items-center justify-center gap-1 rounded border px-1 py-1 transition-colors duration-200 disabled:cursor-not-allowed ${
-								tbSent.has(result.id)
-									? 'border-green-500 bg-green-900/30 text-green-100 disabled:opacity-60'
-									: 'border-gray-500 bg-gray-800/60 text-gray-100 hover:bg-gray-700/50 disabled:opacity-60'
-							} ${rdKey ? 'shrink-0' : 'flex-1'}`}
+							className={`${CARD_BUTTON} ${
+								tbSent.has(result.id) ? BUTTON_COLORS.ready : BUTTON_COLORS.send
+							}`}
 						>
 							{tbSending.has(result.id) ? (
-								<Loader2 className="h-3 w-3 shrink-0 animate-spin" />
+								<Loader2 className="mr-1 h-3 w-3 shrink-0 animate-spin" />
 							) : tbSent.has(result.id) ? (
-								<Check className="h-3 w-3 shrink-0" />
+								<Check className="mr-1 h-3 w-3 shrink-0" />
 							) : (
-								<Send className="h-3 w-3 shrink-0" />
+								<Send className="mr-1 h-3 w-3 shrink-0" />
 							)}
 							TorBox
 						</button>
 					)}
-					{/* Always live, unlike Send: a release someone else already
-										    fetched is still one this user can save, and no Real-Debrid
-										    login is involved either way. */}
+					{/* Always live, unlike Send: a release someone else already fetched is
+					    still one this user can save, and no Real-Debrid login is involved. */}
 					<button
 						type="button"
 						onClick={() => download(result)}
 						disabled={downloadingIds.has(result.id)}
 						title="Download the cleaned NZB to your device"
 						aria-label={`Download clean NZB for ${result.title}`}
-						className={`haptic flex items-center justify-center gap-1 rounded border border-gray-500 bg-gray-800/60 px-1 text-gray-100 transition-colors duration-200 hover:bg-gray-700/50 disabled:cursor-not-allowed disabled:opacity-60 ${
-							rdKey || torboxKey ? 'shrink-0' : 'flex-1 py-1'
-						}`}
+						className={`${CARD_BUTTON} ${BUTTON_COLORS.file}`}
 					>
 						{downloadingIds.has(result.id) ? (
-							<Loader2 className="h-3.5 w-3.5 animate-spin" />
+							<Loader2 className="mr-1 h-3 w-3 animate-spin" />
 						) : (
-							<FileDown className="h-3.5 w-3.5" />
+							<FileDown className="mr-1 h-3 w-3" />
 						)}
 						{rdKey || torboxKey ? 'NZB' : 'NZB to device'}
 					</button>
-				</div>
+				</>
 			);
 		},
 		note: (result: UsenetResult) => {

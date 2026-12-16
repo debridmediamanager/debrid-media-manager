@@ -606,21 +606,24 @@ describe('episode chips on /show/[imdbid]/[seasonNum]', { timeout: 30000 }, () =
 	});
 
 	// Usenet is its own tab: its chips count the Usenet rows alone, the chip
-	// filters its table, and the torrent search is never run there.
+	// filters its cards, and the torrent search is never run there.
 	it('counts and filters the Usenet rows on the Usenet tab, without searching torrents', async () => {
 		const id = 'tt13706018-s3';
 		serve(id);
 		routerState.pathname = '/show/[imdbid]/[seasonNum]/usenet';
 		const view = render(<ShowSeasonPage />);
 		const read = readerFor(id);
-		await screen.findByRole('columnheader', { name: /Release/ });
+		await waitFor(() =>
+			expect(screen.queryAllByTestId('usenet-card').length).toBeGreaterThan(0)
+		);
 		const usenet = usenetFixture(id)!.map((r) => r.title);
 		const counts = summarizeTvEpisodes(usenet, read);
 		await waitFor(() =>
 			expect(chip('13')).toHaveTextContent(`13 (${counts.episodes.get(13)})`)
 		);
 		expect(torrentsCalls()).toBe(0);
-		expect(screen.queryByPlaceholderText(/filter results/)).not.toBeInTheDocument();
+		// The Usenet tab's own filter box, not the torrent tab's as well.
+		expect(screen.getAllByPlaceholderText(/filter results/)).toHaveLength(1);
 
 		fireEvent.click(chip('13'));
 		expect(pushMock).toHaveBeenCalledWith(
@@ -635,12 +638,10 @@ describe('episode chips on /show/[imdbid]/[seasonNum]', { timeout: 30000 }, () =
 			navigate(view, { imdbid: 'tt13706018', seasonNum: '3', episode: '13' });
 		});
 		const usenetThirteen = usenet.filter((t) => matchesTvEpisodeFilter(read(t), 13));
-		const table = screen.getByRole('table');
-		const rows = within(table).getAllByRole('row').slice(1);
-		expect(rows).toHaveLength(usenetThirteen.length);
-		expect(
-			screen.getByText(`(${usenetThirteen.length} of ${usenet.length})`)
-		).toBeInTheDocument();
+		expect(screen.getAllByTestId('usenet-card')).toHaveLength(usenetThirteen.length);
+		expect(screen.getByLabelText('Matching / all results')).toHaveTextContent(
+			`${usenetThirteen.length}/${usenet.length}`
+		);
 		expect(screen.getByRole('link', { name: /Torrents/ })).toHaveAttribute(
 			'href',
 			expect.stringContaining('/show/tt13706018/3')

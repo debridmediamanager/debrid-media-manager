@@ -16,6 +16,7 @@ import { Cast, Eye, FileDown, Loader2, Send } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
+import { BUTTON_COLORS, CARD_BUTTON } from './usenetButtons';
 
 type EasynewsResultsProps = {
 	/** The title searched for, and the wanted-list title "Send to zurg" files a pin under. */
@@ -62,10 +63,6 @@ export async function postEasynews<T>(
 /** Whether what zurg said it took is the pinned file: an NZB grab is named `<file>.nzb`. */
 export const tookThePin = (took: string, release: string) =>
 	took.toLowerCase().replace(/\.nzb$/, '') === release.toLowerCase();
-const ICON_BUTTON =
-	'haptic flex shrink-0 items-center rounded border border-gray-500 bg-gray-800/60 px-2 text-gray-100 hover:bg-gray-700/50 disabled:opacity-60';
-const MAIN_BUTTON =
-	'haptic flex flex-1 items-center gap-1 rounded border border-gray-500 bg-gray-800/60 px-2 py-1 text-gray-100 hover:bg-gray-700/50 disabled:opacity-60';
 
 const hashOf = (path: string) => path.slice(0, path.indexOf('.'));
 
@@ -309,8 +306,8 @@ export function useEasynewsResults({
 
 				{!isLoading && !error && shown.length > 0 && (
 					<p id={downloadHintId} className="px-2 py-3 text-sm text-gray-300">
-						When you choose Download NZB, your browser saves the .nzb file to your
-						device. Open it in SABnzbd or NZBGet to download the video.
+						When you choose NZB, your browser saves the .nzb file to your device. Open
+						it in SABnzbd or NZBGet to download the video.
 					</p>
 				)}
 
@@ -343,6 +340,55 @@ export function useEasynewsResults({
 			const other = answered && !taken;
 			return (
 				<>
+					{withNzb && (
+						<button
+							type="button"
+							onClick={() => downloadNzb(result)}
+							disabled={fetchingNzb !== null}
+							title="Download NZB"
+							aria-describedby={downloadHintId}
+							aria-label={`Download NZB for ${result.title}`}
+							className={`${CARD_BUTTON} ${BUTTON_COLORS.file}`}
+						>
+							{fetchingNzb === result.path ? (
+								<Loader2 className="mr-1 h-3 w-3 animate-spin" />
+							) : (
+								<FileDown className="mr-1 h-3 w-3" />
+							)}
+							NZB
+						</button>
+					)}
+					{/* The video player chosen under Settings, as the torrent cards' Watch opens it. */}
+					<button
+						type="button"
+						onClick={() => watch(result)}
+						disabled={linking !== null}
+						title="Watch in your video player"
+						aria-label={`Watch ${result.title}`}
+						className={`${CARD_BUTTON} ${BUTTON_COLORS.watch}`}
+					>
+						{linking === result.path ? (
+							<Loader2 className="mr-1 h-3 w-3 animate-spin" />
+						) : (
+							<Eye className="mr-1 h-3 w-3" />
+						)}
+						Watch
+					</button>
+					<button
+						type="button"
+						onClick={() => cast(result)}
+						disabled={casting !== null}
+						title="Cast to Stremio (DMM Cast for Easynews)"
+						aria-label={`Cast ${result.title} to Stremio`}
+						className={`${CARD_BUTTON} ${BUTTON_COLORS.cast}`}
+					>
+						{casting === result.path ? (
+							<Loader2 className="mr-1 h-3 w-3 animate-spin" />
+						) : (
+							<Cast className="mr-1 h-3 w-3" />
+						)}
+						Cast (EN)
+					</button>
 					{!showSend ? null : isSponsor ? (
 						<button
 							type="button"
@@ -357,79 +403,31 @@ export function useEasynewsResults({
 											? `Your zurg could not take this file and took ${took || 'another release'} instead; its history on the wanted page says why`
 											: 'Your zurg grabs this exact release'
 							}
-							className={MAIN_BUTTON}
+							className={`${CARD_BUTTON} ${BUTTON_COLORS.zurg}`}
 						>
 							{sending === result.path ? (
-								<Loader2 className="h-3 w-3 shrink-0 animate-spin" />
+								<Loader2 className="mr-1 h-3 w-3 shrink-0 animate-spin" />
 							) : (
-								<Send className="h-3 w-3 shrink-0" />
+								<Send className="mr-1 h-3 w-3 shrink-0" />
 							)}
-							{taken ? (
-								'zurg took it'
-							) : other ? (
-								'zurg took another release'
-							) : sent ? (
-								'Sent to zurg'
-							) : (
-								<>
-									{/* "zurg" alone on phones, where the row's four buttons share 192px. */}
-									<span className="max-sm:sr-only">Send to</span> zurg
-								</>
-							)}
+							{taken
+								? 'zurg took it'
+								: other
+									? 'zurg took another release'
+									: sent
+										? 'Sent to zurg'
+										: 'Send to zurg'}
 						</button>
 					) : (
 						<Link
 							href="/wanted"
 							title="Sponsors' zurg fetches titles from their wanted list"
-							className={MAIN_BUTTON}
+							className={`${CARD_BUTTON} ${BUTTON_COLORS.zurg}`}
 						>
-							<Send className="h-3 w-3 shrink-0" />
-							<span className="max-sm:sr-only">Send to</span> zurg
+							<Send className="mr-1 h-3 w-3 shrink-0" />
+							Send to zurg
 						</Link>
 					)}
-					{withNzb && (
-						<button
-							type="button"
-							onClick={() => downloadNzb(result)}
-							disabled={fetchingNzb !== null}
-							title="Download NZB"
-							aria-describedby={downloadHintId}
-							aria-label={`Download NZB for ${result.title}`}
-							className={showSend ? ICON_BUTTON : MAIN_BUTTON}
-						>
-							{fetchingNzb === result.path ? (
-								<Loader2 className="h-3.5 w-3.5 animate-spin" />
-							) : (
-								<FileDown className="h-3.5 w-3.5" />
-							)}
-							{!showSend && 'Download NZB'}
-						</button>
-					)}
-					{/* The video player chosen under Settings, as the torrent rows' Watch opens it. */}
-					<button
-						type="button"
-						onClick={() => watch(result)}
-						disabled={linking !== null}
-						title="Watch in your video player"
-						aria-label={`Watch ${result.title}`}
-						className={ICON_BUTTON}
-					>
-						<Eye className="h-3.5 w-3.5" />
-					</button>
-					<button
-						type="button"
-						onClick={() => cast(result)}
-						disabled={casting !== null}
-						title="Cast to Stremio (DMM Cast for Easynews)"
-						aria-label={`Cast ${result.title} to Stremio`}
-						className={ICON_BUTTON}
-					>
-						{casting === result.path ? (
-							<Loader2 className="h-3.5 w-3.5 animate-spin" />
-						) : (
-							<Cast className="h-3.5 w-3.5 text-blue-400" />
-						)}
-					</button>
 				</>
 			);
 		},
