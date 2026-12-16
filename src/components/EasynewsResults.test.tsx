@@ -81,7 +81,7 @@ describe('EasynewsResults', () => {
 	});
 
 	it.each([true, false])(
-		'explains where the NZB goes with Send to zurg set to %s',
+		'offers Download NZB without a help note with Send to zurg set to %s',
 		async (send) => {
 			localStorage.setItem('en:account', JSON.stringify(ACCOUNT));
 			localStorage.setItem('en:sendToZurg', JSON.stringify(send));
@@ -99,12 +99,14 @@ describe('EasynewsResults', () => {
 				/>
 			);
 			await screen.findByText(results[0].title);
-			const hint = screen.getByText(/your browser saves the \.nzb file/i);
-			expect(hint).toHaveTextContent(/SABnzbd or NZBGet/);
+			expect(
+				screen.queryByText(/your browser saves the \.nzb file/i)
+			).not.toBeInTheDocument();
+			expect(screen.queryByText(/SABnzbd or NZBGet/)).not.toBeInTheDocument();
 			const downloads = screen.getAllByRole('button', { name: /Download NZB for/ });
 			expect(downloads).toHaveLength(2);
 			for (const download of downloads) {
-				expect(download).toHaveAccessibleDescription(hint.textContent!);
+				expect(download).not.toHaveAttribute('aria-describedby');
 			}
 		}
 	);
