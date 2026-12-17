@@ -118,6 +118,7 @@ import siblingShows from '@/test/fixtures/placement/sibling-shows.json';
 import spanPastTitled from '@/test/fixtures/placement/span-past-titled-episode.json';
 import spanishChapters from '@/test/fixtures/placement/spanish-chapter-numbers.json';
 import specialsByTitle from '@/test/fixtures/placement/specials-by-title.json';
+import seasonNamedAsShow from '@/test/fixtures/placement/season-named-as-show.json';
 import spellingVariants from '@/test/fixtures/placement/spelling-variants.json';
 import splitShowGenericTitles from '@/test/fixtures/placement/split-show-generic-titles.json';
 import subtitledSpecials from '@/test/fixtures/placement/subtitled-specials.json';
@@ -4964,6 +4965,34 @@ describe('Stone Ocean packs that name the show in their own ways', () => {
 		const releases = await placeAll();
 		releases.forEach((release, at) =>
 			expect(release).toEqual(partBeforeEpisode.cases[at].expect)
+		);
+	});
+});
+
+describe('a first season TMDB names as the show', () => {
+	// rex-fun 2026-12-17: TMDB names Overlord's seasons "Overlord", "Overlord II"..., Chihayafuru's
+	// "Chihayafuru", "Chihayafuru 2"..., so a release titled by the show alone read as one named
+	// after its first season: YURASUKA's `Overlord.S04E01`-`E13` and cappybara's `Chihayafuru -
+	// S02E01`-`E25` were placed on S1E1-E13 and S1E1-E25. Overlord's release came with the id of
+	// TMDB's S1E1 (tt4875502), Chihayafuru's with the show's.
+	const data = seasonNamedAsShow;
+	const index = buildAnimeIndex(
+		buildFranchiseIndex(data.answers.anime.fribb as FribbAnimeEntry[]),
+		data.answers.anime.titles
+	);
+	const from = { ...recordedSources(data.answers), anime: async () => index };
+	it.each([
+		[0, 64196, 4],
+		[1, 45247, 2],
+	] as const)('keeps release %i on its own season', async (at, tmdbId, season) => {
+		const request = data.requests[at] as PlaceRequest;
+		const {
+			releases: [placed],
+		} = await place([{ ...request, parts: true, shows: true }], Infinity, from);
+		expect(placed.tmdbId).toBe(tmdbId);
+		const own = (path: string) => Number(/S0?(\d)E(\d{2})/i.exec(path)![2]);
+		expect(placed.files.map((f) => [f.season, f.episode])).toEqual(
+			request.files.map((f) => [season, own(f.path)])
 		);
 	});
 });

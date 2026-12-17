@@ -2084,7 +2084,12 @@ async function placeOnShow(
 	if (release.parts) placement.parts = true;
 	if (DUBBED.test(release.name)) placement.dubOrder = tvdbOrderLookup(showId, sources, DUB_ORDER);
 	placement.packOrder = await packOrderLookup(release, placement.seasons, showId, sources);
-	placement.namedRun = await namedRunLookup(release, placement.seasons, episodes);
+	placement.namedRun = await namedRunLookup(
+		release,
+		placement.seasons,
+		episodes,
+		placement.names
+	);
 	placement.continuous = await continuousLookup(release, placement.seasons, showId, sources);
 	placement.subtitled = subtitledLookup(release, details, showId, placement.seasons, sources);
 	const imdb = imdbId ? imdbLookup(imdbId, tmdbId, sources) : null;
@@ -2743,10 +2748,15 @@ function subtitledLookup(
 async function namedRunLookup(
 	release: PlaceRequest,
 	seasons: TmdbSeason[],
-	episodes: PlacementShow['episodes']
+	episodes: PlacementShow['episodes'],
+	names: string[]
 ): Promise<PlacementShow['namedRun'] | undefined> {
 	const title = letters(parseName(release.name).title);
 	if (title.length < 8) return undefined;
+	// a release titled by the show alone names no run of it, though TMDB name a season so: Overlord's
+	// first season is "Overlord" (its others "Overlord II"-"IV"), so YURASUKA's `Overlord.S04E01`
+	// was no S1E1, nor cappybara's `Chihayafuru - S02E01` of TMDB's season "Chihayafuru"
+	if (names.some((name) => letters(name) === title)) return undefined;
 	const single = release.files.length === 1;
 	const held = new Map<number, Set<number>>();
 	for (const file of release.files) {
