@@ -121,6 +121,7 @@ import spanPastTitled from '@/test/fixtures/placement/span-past-titled-episode.j
 import spanishChapters from '@/test/fixtures/placement/spanish-chapter-numbers.json';
 import specialsByTitle from '@/test/fixtures/placement/specials-by-title.json';
 import seasonNamedAsShow from '@/test/fixtures/placement/season-named-as-show.json';
+import seasonNamedInRelease from '@/test/fixtures/placement/season-named-in-release.json';
 import sequelNumeral from '@/test/fixtures/placement/sequel-numeral-in-pack.json';
 import showPrefixedTitles from '@/test/fixtures/placement/show-prefixed-titles.json';
 import showTitledLaterSeason from '@/test/fixtures/placement/show-titled-pack-later-season.json';
@@ -5130,5 +5131,30 @@ describe("a pack's arcs TMDB keeps among the specials", () => {
 			.filter((f) => f.path.startsWith(`[MTBB] ${arc} - `))
 			.sort((a, b) => a.path.localeCompare(b.path));
 		expect(files.map((f) => [f.season, f.episode])).toEqual(episodes.map((e) => [0, e]));
+	});
+});
+
+describe("a release naming the show, then a season TMDB names so, then a bare episode", () => {
+	// rex-fun 2026-12-17: `JoJos.Bizarre.Adventure.Steel.Ball.Run.E06` was placed on S1E6, though TMDB
+	// names JoJo's season 6 "STEEL BALL RUN". `Bleach.Thousand-Year.Blood.War.Part.4.E03`, TMDB's
+	// S2E43 by the anime index, is unchanged.
+	const data = seasonNamedInRelease;
+	const index = buildAnimeIndex(
+		buildFranchiseIndex(data.answers.anime.fribb as FribbAnimeEntry[]),
+		data.answers.anime.titles
+	);
+	const from = { ...recordedSources(data.answers), anime: async () => index };
+	it.each([
+		[0, 6, 6],
+		[1, 2, 43],
+	] as const)('places release %i on S%iE%i', async (at, season, episode) => {
+		const {
+			releases: [placed],
+		} = await place(
+			[{ ...(data.requests[at] as PlaceRequest), parts: true, shows: true }],
+			Infinity,
+			from
+		);
+		expect(placed.files.map((f) => [f.season, f.episode])).toEqual([[season, episode]]);
 	});
 });

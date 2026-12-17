@@ -2105,6 +2105,8 @@ const slice = eventLoopSlicer();
  */
 const ROMAN_SEQUEL: Record<string, number> = { ii: 2, iii: 3, iv: 4, v: 5 };
 // `<show> ii ep01`, `<show>.III.E05`: the show's name, a roman numeral of its sequel, then the episode
+// what comes before a bare episode token: `Steel.Ball.Run.E06`, `Steel Ball Run - 06`
+const BARE_EPISODE = /^(.+?)[\s._-]+(?:e|ep|episode)[\s._-]*0*(\d{1,3})(?![\d])/i;
 const SEQUEL_EPISODE = /^(.+?)[\s._-]+(ii|iii|iv|v)[\s._-]+(?:ep?|episode)?[\s._-]*(\d{1,3})(?![\d])/i;
 
 /**
@@ -2116,17 +2118,42 @@ const SEQUEL_EPISODE = /^(.+?)[\s._-]+(ii|iii|iv|v)[\s._-]+(?:ep?|episode)?[\s._
 function sequelSeasons(
 	release: PlaceRequest,
 	placement: PlacementShow,
-	numbers: (FileNumbers | null)[]
+	numbers: (FileNumbers | null)[],
+	anime: AnimeIndex | null
 ): (FileNumbers | null)[] {
 	const shows = placement.names.map(letters).filter(Boolean);
 	return numbers.map((own, at) => {
 		if (!own || own.season !== null || own.end !== null) return own;
 		const stem = (release.files[at].path.split('/').pop() ?? '').replace(/\.[a-z0-9]{2,4}$/i, '');
 		const m = SEQUEL_EPISODE.exec(stem);
-		if (!m || Number(m[3]) !== own.episode || !shows.includes(letters(m[1]))) return own;
-		const season = ROMAN_SEQUEL[m[2].toLowerCase()];
+		const sequel =
+			m && Number(m[3]) === own.episode && shows.includes(letters(m[1]))
+				? ROMAN_SEQUEL[m[2].toLowerCase()]
+				: undefined;
+		// or the show's name and then a season TMDB names so: `JoJos.Bizarre.Adventure.Steel.Ball.Run.E06`
+		// is JoJo's season 6, "STEEL BALL RUN"
+		const lead = BARE_EPISODE.exec(stem);
+		const rest =
+			lead && Number(lead[2]) === own.episode
+				? shows
+						.filter((show) => letters(lead[1]).startsWith(show))
+						.map((show) => letters(lead[1]).slice(show.length))
+						.find(Boolean)
+				: undefined;
+		const named =
+			rest && rest.length >= 6
+				? placement.seasons.filter((row) => row.season > 0 && letters(row.name ?? '') === rest)
+				: [];
+		// the anime index's own entry of that season places it already (`JoJo's Bizarre Adventure STONE
+		// OCEAN  Episode 13`)
+		const indexed = named.length === 1 && anime ? lookupAnime(anime, release.name, stem) : null;
+		const byIndex =
+			indexed?.numbered &&
+			indexed.target.tmdb === placement.tmdbId &&
+			indexed.target.season === named[0].season;
+		const season = sequel ?? (named.length === 1 && !byIndex ? named[0].season : undefined);
 		const listed = placement.seasons.find((row) => row.season === season);
-		return listed && own.episode <= listed.episodes ? { ...own, season } : own;
+		return listed && own.episode <= listed.episodes ? { ...own, season: season! } : own;
 	});
 }
 
@@ -2155,7 +2182,8 @@ async function placeFiles(
 	const numbers = sequelSeasons(
 		release,
 		placement,
-		stackedParts(absoluteFolders(read, placement.seasons))
+		stackedParts(absoluteFolders(read, placement.seasons)),
+		anime
 	);
 	await slice();
 	// a release's one file named by a hash is titled as the release: Usenet's

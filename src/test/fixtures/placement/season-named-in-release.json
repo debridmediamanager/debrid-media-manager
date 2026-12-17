@@ -1,0 +1,4277 @@
+{
+	"answers": {
+		"find": {
+			"tt2359704": {
+				"tv_results": [
+					{
+						"id": 45790,
+						"name": "JoJo's Bizarre Adventure",
+						"adult": false,
+						"overview": "Follow the intergenerational feud between the Joestar Family and various forces of evil, the most prominent of which is Dio Brando and his followers.",
+						"softcore": false,
+						"genre_ids": [16, 10759, 10765],
+						"media_type": "tv",
+						"popularity": 101.4618,
+						"vote_count": 1732,
+						"poster_path": "/ogAWwbh3frWtiTyyXrZaVFtqCgp.jpg",
+						"vote_average": 8.5,
+						"backdrop_path": "/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+						"original_name": "ジョジョの奇妙な冒険",
+						"first_air_date": "2012-10-06",
+						"origin_country": ["JP"],
+						"original_language": "ja"
+					}
+				],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			},
+			"tt0434665": {
+				"tv_results": [
+					{
+						"id": 30984,
+						"name": "Bleach",
+						"adult": false,
+						"overview": "For as long as he can remember, Ichigo Kurosaki has been able to see ghosts. But when he meets Rukia, a Soul Reaper who battles evil spirits known as Hollows, he finds his life is changed forever. Now, with a newfound wealth of spiritual energy, Ichigo discovers his true calling: to protect the living and the dead from evil.",
+						"softcore": false,
+						"genre_ids": [10759, 16, 10765],
+						"media_type": "tv",
+						"popularity": 150.3393,
+						"vote_count": 2351,
+						"poster_path": "/2EewmxXe72ogD0EaWM8gqa0ccIw.jpg",
+						"vote_average": 8.3,
+						"backdrop_path": "/o0NsbcIvsllg6CJX0FBFY8wWbsn.jpg",
+						"original_name": "BLEACH",
+						"first_air_date": "2004-10-05",
+						"origin_country": ["JP"],
+						"original_language": "ja"
+					}
+				],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"30984": {
+				"id": 30984,
+				"name": "Bleach",
+				"type": "Scripted",
+				"adult": false,
+				"genres": [
+					{
+						"id": 10759,
+						"name": "Action & Adventure"
+					},
+					{
+						"id": 16,
+						"name": "Animation"
+					},
+					{
+						"id": 10765,
+						"name": "Sci-Fi & Fantasy"
+					}
+				],
+				"status": "Ended",
+				"seasons": [
+					{
+						"id": 42575,
+						"name": "Specials",
+						"air_date": "2004-12-18",
+						"vote_average": 0,
+						"episode_count": 4,
+						"season_number": 0
+					},
+					{
+						"id": 42567,
+						"name": "Bleach",
+						"air_date": "2004-10-05",
+						"vote_average": 7.3,
+						"episode_count": 366,
+						"season_number": 1
+					},
+					{
+						"id": 295738,
+						"name": "Thousand-Year Blood War",
+						"air_date": "2022-10-11",
+						"vote_average": 7.4,
+						"episode_count": 50,
+						"season_number": 2
+					}
+				],
+				"tagline": "",
+				"homepage": "https://bleach-anime.com",
+				"keywords": {
+					"results": [
+						{
+							"id": 1400,
+							"name": "swordplay"
+						},
+						{
+							"id": 1908,
+							"name": "katana"
+						},
+						{
+							"id": 1938,
+							"name": "sword"
+						},
+						{
+							"id": 4613,
+							"name": "training"
+						},
+						{
+							"id": 6054,
+							"name": "friendship"
+						},
+						{
+							"id": 6152,
+							"name": "supernatural"
+						},
+						{
+							"id": 6270,
+							"name": "high school"
+						},
+						{
+							"id": 13141,
+							"name": "based on manga"
+						},
+						{
+							"id": 33910,
+							"name": "high school student"
+						},
+						{
+							"id": 34079,
+							"name": "death"
+						},
+						{
+							"id": 40884,
+							"name": "blade"
+						},
+						{
+							"id": 170362,
+							"name": "fantasy world"
+						},
+						{
+							"id": 207826,
+							"name": "shounen"
+						},
+						{
+							"id": 210024,
+							"name": "anime"
+						},
+						{
+							"id": 235790,
+							"name": "japanese high school"
+						},
+						{
+							"id": 242145,
+							"name": "shinigami"
+						},
+						{
+							"id": 243230,
+							"name": "parallel universe"
+						},
+						{
+							"id": 290492,
+							"name": "supernatural ability"
+						},
+						{
+							"id": 291980,
+							"name": "multiple realms"
+						},
+						{
+							"id": 298549,
+							"name": "urban fantasy"
+						},
+						{
+							"id": 319837,
+							"name": "exciting"
+						},
+						{
+							"id": 322942,
+							"name": "adventure"
+						},
+						{
+							"id": 325762,
+							"name": "adoring"
+						},
+						{
+							"id": 333977,
+							"name": "ghosts"
+						},
+						{
+							"id": 336530,
+							"name": "teen fantasy"
+						}
+					]
+				},
+				"softcore": false,
+				"languages": ["ja"],
+				"popularity": 158.0605,
+				"vote_count": 2363,
+				"poster_path": "/2EewmxXe72ogD0EaWM8gqa0ccIw.jpg",
+				"external_ids": {
+					"imdb_id": "tt0434665",
+					"tvdb_id": 74796,
+					"tvrage_id": null,
+					"twitter_id": "BLEACHanimation",
+					"facebook_id": null,
+					"freebase_id": null,
+					"wikidata_id": "Q5362638",
+					"freebase_mid": "/m/07tt9hk",
+					"instagram_id": "bleach_official_anime"
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "For as long as he can remember, Ichigo Kurosaki has been able to see ghosts. But when he meets Rukia, a Soul Reaper who battles evil spirits known as Hollows, he finds his life is changed forever. Now, with a newfound wealth of spiritual energy, Ichigo discovers his true calling: to protect the living and the dead from evil."
+							},
+							"name": "English",
+							"iso_639_1": "en",
+							"iso_3166_1": "US",
+							"english_name": "English"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "La serie narra las aventuras de Ichigo Kurosaki, un adolescente que tiene la facultad de interactuar con los espíritus. Una noche, Ichigo se encuentra con una shinigami —personificación japonesa del Dios de la muerte— llamada Rukia Kuchiki, quien se sorprende que pueda verla. Sin embargo, su conversación es interrumpida por la aparición de un hollow, un espíritu maligno. Después de que Rukia fuera gravemente herida al tratar de proteger a Ichigo, esta intenta traspasarle parte de sus poderes a Ichigo para que pueda enfrentarse al hollow en igualdad de condiciones. No obstante, Ichigo sin darse cuenta los absorbe casi por completo y logra vencer con facilidad al espíritu."
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "ES",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Adolescent de quinze ans, Ichigo Kurosaki possède un don particulier : celui de voir les esprits. Un jour, il croise la route d'une belle Shinigami (un être spirituel) en train de pourchasser une « âme perdue », un esprit maléfique qui hante notre monde et n'arrive pas à trouver le repos. Mise en difficulté par son ennemi, la jeune fille décide alors de prêter une partie de ses pouvoirs à Ichigo, mais ce dernier hérite finalement de toute la puissance du Shinigami. Contraint d'assumer son nouveau statut, Ichigo va devoir gérer ses deux vies : celle de lycéen ordinaire, et celle de chasseur de démons…"
+							},
+							"name": "français",
+							"iso_639_1": "fr",
+							"iso_3166_1": "FR",
+							"english_name": "French"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Ichigo Kurosaki é um estudante do ensino secundário comum, até que a sua família é atacada por um Hollow, um espírito corrupto que procura devorar almas humanas. É então que conhece uma Soul Reaper chamada Rukia Kuchiki, que fica ferida ao proteger a família de Ichigo do agressor. Para salvar a sua família, Ichigo aceita a oferta de Rukia de assumir os seus poderes e, torna-se um Soul Reaper. No entanto, como Rukia não consegue recuperar os seus poderes, a Ichigo é atribuída a difícil tarefa de caçar os Hollows que assolam a sua cidade. Contudo, ele não está sozinho nesta luta, pois mais tarde junta-se a ele o seu grupo de amigos, os colegas de turma Orihime Inoue, Yasutora Sado e Uryuu Ishida, cada um com as suas próprias habilidades únicas. À medida que Ichigo e os seus companheiros se habituam às suas novas funções e se apoiam mutuamente dentro e fora do campo de batalha, o jovem Soul Reaper depressa descobre que os Hollows não são a única ameaça real para o mundo humano."
+							},
+							"name": "Português",
+							"iso_639_1": "pt",
+							"iso_3166_1": "PT",
+							"english_name": "Portuguese"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "Bankai!",
+								"homepage": "",
+								"overview": "Der 15-jährige Schüler Ichigo Kurosaki kann seit seiner Kindheit Geister sehen. Doch damit nicht genug: Als er die Shinigami Rukia trifft, wird sein Leben noch einmal gehörig auf den Kopf gestellt. Während eines Kampfes in der Menschenwelt ist Rukia gezwungen, ihre Kräfte auf Ichigo zu übertragen, um ihrer beider Leben zu retten. Dank der neu gewonnenen spirituellen Kräfte entdeckt Ichigo seine wahre Berufung: die Lebenden wie die Toten um alles in der Welt vor dem Bösen zu beschützen."
+							},
+							"name": "Deutsch",
+							"iso_639_1": "de",
+							"iso_3166_1": "DE",
+							"english_name": "German"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Ichigo Kurosaki je tinejdžer koji je po mnogočemu drugačiji od ostalih tinejdžera, prvenstveno zbog toga što vidi duhove. Nakon što mu se u životu pojavi Soul Reaper - onaj koji upravlja protokom duša između ljudskog i zagrobnog života njegov život se drastično promjeni i on dobiva važnu ulogu u svijetu duhova i ljudi."
+							},
+							"name": "Bosanski",
+							"iso_639_1": "bs",
+							"iso_3166_1": "BS",
+							"english_name": "Bosnian"
+						},
+						{
+							"data": {
+								"name": "Блич",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Встреча с потусторонним переворачивает жизнь японского школьника Ичиго Куросаки. Он ввязывается в безумный круговорот событий и сам в итоге становится Синигами - проводником душ в загробный мир. Движимый желанием защитить дорогих ему людей, Ичиго не сразу осознаёт, какая сила в нём сокрыта…"
+							},
+							"name": "русский",
+							"iso_639_1": "ru",
+							"iso_3166_1": "RU",
+							"english_name": "Russian"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Kurosaki Ichigo 15 yaşında normal bir öğrencidir ancak ölülerle iletişim kurma becerisine sahiptir. Ichigo'nun babası ve kardeşleri aileye ait bir klinik işletmektedirler.\n\nÖlüm tanrısı olan Kuchiki Rukia, bir gün Ichigo'nun odasına camdan girer ve Ichigo'nun onu görebildiğine çok şaşırır. O anın kargaşasında orada bulunan kayıp ruh ile dövüşürlerken Rukia, güçlerini Ichigo'ya aktarır. Ölüm tanrısı güçlerine sahip olan Ichigo, Rukia ile beraber kayıp ruhları yok etmeye başlar."
+							},
+							"name": "Türkçe",
+							"iso_639_1": "tr",
+							"iso_3166_1": "TR",
+							"english_name": "Turkish"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "Bankai!",
+								"homepage": "",
+								"overview": "Ichigo Kurosaki, um adolescente de quinze anos, nunca pediu o dom de ver fantasmas — ele simplesmente nasceu com essa habilidade. Quando sua família é atacada por um Hollow, uma alma perdida e maligna, Ichigo conhece Rukia, uma Ceifeira de Almas que acaba lhe transferindo seus poderes. A partir desse momento, Ichigo passa a dedicar sua vida a proteger os inocentes e ajudar almas atormentadas a encontrar a paz."
+							},
+							"name": "Português",
+							"iso_639_1": "pt",
+							"iso_3166_1": "BR",
+							"english_name": "Portuguese"
+						},
+						{
+							"data": {
+								"name": "בליץ'",
+								"tagline": "",
+								"homepage": "",
+								"overview": "קורוסאקי איצ'יגו, נער בלתי רגיל בן 15, מותקף על ידי רוח נקמנית, שהייתה מצליחה להרוג אותו לולא ניצל על ידי נערה בשם רוקיה, אלת מוות שמעבירה אליו את כוחותיה. לרוע המזל היא מגלה שאינה יכולה לקחת אותם בחזרה. עכשיו איצ'יגו צריך להחליף אותה, ולמלא את תפקידה. הוא אינו מנוסה ולא מכיר את כל סודות הלחימה, אך יש לו כוחות מדהימים שאפילו רוקיה לא מצליחה להבין."
+							},
+							"name": "עברית",
+							"iso_639_1": "he",
+							"iso_3166_1": "IL",
+							"english_name": "Hebrew"
+						},
+						{
+							"data": {
+								"name": "블리치",
+								"tagline": "",
+								"homepage": "",
+								"overview": "'쿠로사키 이치고'는 유령을 볼 수 있는 15세의 남자다. 특수한 체질을 가지고도 평범한 생활을 하던 이치고에게 갑자기 스스로를 사신이라고 소개하는 소녀 '쿠치키 루키아'가 나타난다. 유아울러 산 사람, 죽은 사람 안 가리고 공격해서 영혼을 먹어치우는 나쁜 혼령 '호로'도 모습을 드러낸다. 그런데 호로로 인해 이치고의 가족이 쓰러져가는데..."
+							},
+							"name": "한국어",
+							"iso_639_1": "ko",
+							"iso_3166_1": "KR",
+							"english_name": "Korean"
+						},
+						{
+							"data": {
+								"name": "死神",
+								"tagline": "",
+								"homepage": "",
+								"overview": "高中生黑崎一护意外获得死神之力，从此卷入现世、尸魂界与虚圈之间的纷争。在守护同伴的战斗中，他逐渐揭开自己的身世，并迎来决定三界命运的最终决战。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "CN",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Ichigo Kurosaki ha 15 anni ed è uno studente delle superiori che possiede la straordinaria capacità di vedere i fantasmi. Quando incontra Rukia, una Shinigami che aiuta le anime perdute a trovare la pace, la sua vita non così normale diventa ancora più speciale."
+							},
+							"name": "Italiano",
+							"iso_639_1": "it",
+							"iso_3166_1": "IT",
+							"english_name": "Italian"
+						},
+						{
+							"data": {
+								"name": "Бліч",
+								"tagline": "Межа між світами тонша, ніж здається!",
+								"homepage": "",
+								"overview": "Головний герой - п'ятнадцятирічний японський школяр Ічіго Куросакі. Його життя непросте, він не має матері, виховує двох молодших сестер, а рідний батько постійно хоче його «вбити», щоправда, сам він називає це тренуваннями. Але, як не дивно, завдяки саме цьому, Ічіго все ще живий. Але, у хлопця є секрет - він може бачити привидів і розмовляти з ними. В один доленосний вечір до Ічіго приходить сам Бог Смерті..."
+							},
+							"name": "українська",
+							"iso_639_1": "uk",
+							"iso_3166_1": "UA",
+							"english_name": "Ukrainian"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "Un día Ichigo Kurosaki conoce a Rukia, una Segadora de Almas, y su vida cambiará para siempre…",
+								"homepage": "",
+								"overview": "La serie narra las aventuras de Ichigo Kurosaki, un adolescente que tiene la facultad de interactuar con los espíritus. Una noche, Ichigo se encuentra con una Cegador —personificación japonesa del Dios de la muerte— llamada Rukia Kuchiki, quien se sorprende que pueda verla. Sin embargo, su conversación es interrumpida por la aparición de un Hueco, un espíritu maligno. Después de que Rukia fuera gravemente herida al tratar de proteger a Ichigo, esta intenta traspasarle parte de sus poderes a Ichigo para que pueda enfrentarse al Hueco en igualdad de condiciones. No obstante, Ichigo sin darse cuenta los absorbe casi por completo y logra vencer con facilidad al espíritu."
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "MX",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "死神",
+								"tagline": "BLEACH 死神",
+								"homepage": "",
+								"overview": "在現世，死神朽木露琪亞突然闖進了從小就有強大靈力的少年—黑崎一護的臥室，緊接著一隻名為虛的怪物攻擊了一護的家人，一護和露琪亞一起投入了消滅虛的戰鬥中。露琪亞在戰鬥中受傷並無法行動，所以她只得把斬魄刀插進一護的身體裡，藉此把死神的靈力給一護，讓他變成一位死神。從此，擁有了「為了守護」所需力量的少年，他的生活，發生了翻天覆地的變化……"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "TW",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "BLEACH",
+								"tagline": "",
+								"homepage": "",
+								"overview": "У средишту заплета Блича је средњошколац Ичиго Куросаки, који од малена има необичну способност да око себе види духове. Као да му ово већ не чини живот довољно компликованим, он једнога дана упознаје Рукију,  девојку која обавља незахвални посао Анђела смрти (односно шинигамија, бића из јапанске митологије) што подразумева праћење душа са овог света на онај, као и упокојавање понеког одметнутог духа који је – било због негативних осећања који га још увек везују за свет живих, било из других разлога – постао лош и претворио у чудовиште. Стицајем околности, долази до незгоде у којој Рукија пребацује на Ичига све своје способности и моћи, те он бива принуђен да на себе преузме њене задатке, али и да помири дужности Анђела смрти са обавезама средњошколског живота."
+							},
+							"name": "српски",
+							"iso_639_1": "sr",
+							"iso_3166_1": "RS",
+							"english_name": "Serbian"
+						},
+						{
+							"data": {
+								"name": "المطهر",
+								"tagline": "",
+								"homepage": "",
+								"overview": "تحكي قصة الأنمي عن فتى في 15 من عمره يدعى كوروساكي إتشيغو لديه القدرة على رؤية الأشباح و الهولو و الشينيغاميين ….. ثم تبدأ الأحداث بمقابلة إتشيغو لروكيا كوتشيكي شينيغامية قادمة من مجتمع الأطياف ،، جاءت إلى العالم الحقيقي حتى تقضي على الأشباح التي تهاجم العالم الحقيقي ،، وجدت روكيا قوة كبيرة لدى إتشيغو فقامت بإعطائه القليل من قوتها حتى يستطيع إتشيغو استعمال طاقته الروحية  و تستمر الحلقات حتى تنشأ علاقة حميمة بين العالم الحقيقي و مجتمع الأطياف ،، و يظهر أعداء جدد و مفاجآت لا يمكن توقعها أبداً ،،"
+							},
+							"name": "العربية",
+							"iso_639_1": "ar",
+							"iso_3166_1": "SA",
+							"english_name": "Arabic"
+						},
+						{
+							"data": {
+								"name": "Sứ Mệnh Thần Chết",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Sau khi thiếu niên Kurosaki Ichigo có được siêu năng lực từ tử thần bị thương Kuchiki Rukia, hai người họ cùng hợp lực để thu thập những linh hồn đã mất."
+							},
+							"name": "Tiếng Việt",
+							"iso_639_1": "vi",
+							"iso_3166_1": "VN",
+							"english_name": "Vietnamese"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "幽霊が見える以外は普通の高校生、黒崎一護が死神・朽木ルキアと出会い、死神の力を譲渡されたことで死神代行として空座町にいる虚（ホロウ）退治を請け負うことに……死神の力を手にした一護は死神の世界・尸魂界（ソウル・ソサエティ）の動乱に巻き込まれ、熾烈な戦いの中劇的な成長を遂げていくのであった。"
+							},
+							"name": "日本語",
+							"iso_639_1": "ja",
+							"iso_3166_1": "JP",
+							"english_name": "Japanese"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Selama dia bisa ingat, Ichigo Kurosaki telah dapat melihat hantu. Tetapi ketika dia bertemu Rukia, Penuai Jiwa yang memerangi roh jahat yang dikenal sebagai Hollows, dia menemukan hidupnya berubah selamanya. Sekarang, dengan kekayaan energi spiritual yang baru ditemukan, Ichigo menemukan panggilan sejatinya: untuk melindungi yang hidup dan yang mati dari kejahatan."
+							},
+							"name": "Bahasa Indonesia",
+							"iso_639_1": "id",
+							"iso_3166_1": "ID",
+							"english_name": "Indonesian"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Από τότε που θυμάται τον εαυτό του, ο Ichigo Kurosaki μπορεί να βλέπει φαντάσματα. Όταν όμως συναντά τη Rukia, μια Shinigami που πολεμά τα μοχθηρά πνεύματα που είναι γνωστά ως Hollow, η ζωή του αλλάζει για πάντα. Έχοντας αποκτήσει τεράστια πνευματική δύναμη, ο Ichigo ανακαλύπτει τον πραγματικό του προορισμό: να προστατεύει τους ζωντανούς και τους νεκρούς από το κακό."
+							},
+							"name": "Ελληνικά",
+							"iso_639_1": "el",
+							"iso_3166_1": "GR",
+							"english_name": "Greek"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Zolang hij zich kan herinneren, kan Ichigo Kurosaki geesten zien. Maar wanneer hij Rukia ontmoet, een Soul Reaper die vecht tegen boze geesten die bekend staan ​​als Hollows, merkt hij dat zijn leven voor altijd is veranderd. Nu, met een hernieuwde rijkdom aan spirituele energie, ontdekt Ichigo zijn ware roeping: de levenden en de doden beschermen tegen het kwaad."
+							},
+							"name": "Nederlands",
+							"iso_639_1": "nl",
+							"iso_3166_1": "NL",
+							"english_name": "Dutch; Flemish"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Kurosaki Ichigo nem éppen átlagos gimnazista. Feltűnő hajszín, lökött család - és ha ez nem volna elég, a képesség, hogy lássa az evilágon rekedt lelkeket. Egyébként sem egyhangú élete gyökeresen felfordul, amikor megtudja, hogy léteznek gonosz lelkek - Lidércek -, és halálistenek, akik az embereket védik tőlük. Kuchiki Rukia is halálisten, és egy Ichigóra vadászó Lidércet jött elintézni, csakhogy megsérül a harcban. Utolsó esélyként Ichigóra ruházza képességeit, aki meglepő tehetséget mutat új szerepében."
+							},
+							"name": "magyar",
+							"iso_639_1": "hu",
+							"iso_3166_1": "HU",
+							"english_name": "Hungarian"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "La sèrie narra les aventures de l'Ichigo Kurosaki, un adolescent que té la facultat d'interactuar amb els esperits. Una nit, Ichigo es troba amb una shinigami -personificació japonesa de el Déu de la mort- anomenada Rukia Kuchiki, qui se sorprèn que pugui veure-la. No obstant això, la seva conversa és interrompuda per l'aparició d'un hollow, un esperit maligne. Després que Rukia fos greument ferida a l'intentar protegir a Ichigo, aquesta intenta traspassar part dels seus poders a Ichigo perquè pugui enfrontar-se a l'hollow en igualtat de condicions. No obstant això, Ichigo sense adonar-se'n els absorbeix gairebé del tot i aconsegueix vèncer amb facilitat a l'esperit."
+							},
+							"name": "català; valencià",
+							"iso_639_1": "ca",
+							"iso_3166_1": "ES",
+							"english_name": "Catalan; Valencian"
+						},
+						{
+							"data": {
+								"name": "เทพมรณะ",
+								"tagline": "",
+								"homepage": "",
+								"overview": "คุโรซากิ อิจิโกะ เด็กมัธยมปลายอายุ 15 ปีผู้มีความสามารถมองเห็นวิญญาณ อิจิโกะได้พบกับยมทูตหญิงชื่อ คุจิกิ ลูเคีย ในขณะที่เธอกำลังตามล่าฮอลโลว์ตัวหนึ่งลูเคียได้พลาดให้กับฮอลโลว๋ตัวนั้น ลูเคียจึงได้ถ่ายโอนส่วนหนึ่งของแรงดันวิญญาณ ของเธอไปให้อิจิโกะ เพื่อให้อิจิโกะทำหน้าที่ยมทูตแทนระหว่างที่เธอพักฟื้นพลังอยู่ในโลกมนุษย์ อุราฮาร่า คิสึเกะ เป็นผู้แนะนำการใช้ร่างเทียมและหลังจากเหตุการณ์นั้น ทาง \"โซลโซไซตี้\" (เมืองของวิญญาณและยมทูต) ได้ส่ง คุจิกิ เบียคุยะ และ อาบาราอิ เร็นจิ มาตาม ลูเคียกลับไปยังโซลโซไซตี้ แต่อิจิโกะ นั้นได้เข้ามาขัดขวางจึงทำให้เกิดการปะทะกันขึ้นในตอนแรก เรนจิแพ้ให้กับอิจิโกะ จากนั้นเบียคุยะได้ทำการเข้าโจมตี แต่ด้วยความต่างชั้นของประสบการณ์ เบียคุยะจึงสามารถเอาชนะอิจิโกะ พร้อมทั้งนำตัวลูเคียกลับโซลโซไซตี้ได้สำเร็จ (จบภาคโลกมนุยย์)"
+							},
+							"name": "ไทย",
+							"iso_639_1": "th",
+							"iso_3166_1": "TH",
+							"english_name": "Thai"
+						},
+						{
+							"data": {
+								"name": "BLEACH 漂靈",
+								"tagline": "",
+								"homepage": "",
+								"overview": "少年黑崎一護從受傷的死神朽木露琪亞得到超能力後，兩人便攜手合作圍捕亡靈。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "HK",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "بلیچ",
+								"tagline": "",
+								"homepage": "",
+								"overview": "بلیچ ماجراهای پسری دبیرستانی به نام \"ایچیگو کوروساکی\" است که توانایی دیدن ارواح را دارد. زندگی وی با برخورد با یک \"شینیگامی\" یا خدای مرگ که بر جریان گذر ارواح از دنیای انسانها به دنیای بعد از مرگ نظارت می‌کنند بکلی دگرگون می‌شود."
+							},
+							"name": "فارسی",
+							"iso_639_1": "fa",
+							"iso_3166_1": "IR",
+							"english_name": "Persian"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Kurosaki Ichigo je obyčejný středoškolák. Tedy pomineme-li jeho schopnost vidět různé nadpřirozené bytosti. Jeho osud se záhy proplete s životem dívky - šinigami (anděl smrti v japonském podání) jménem Kuchiki Rukia. Ta je během souboje s bytostí Hollow (jedna z běžných povinností šinigami) nucena převést své schopnosti na Ichiga. Jenomže už si je nedokáže vzít zpět. Kurosaki tak musí skloubit studia se službou šinigami. Rukiin čin je však mezi šinigami považován za zločin a tak jí unesou do jejich světa Seireitei, kde Rukia čeká na rozsudek, kterým může být i smrt. Ichigo je pevně rozhodnut jí navzdory všem šinigami zachránit."
+							},
+							"name": "čeština",
+							"iso_639_1": "cs",
+							"iso_3166_1": "CZ",
+							"english_name": "Czech"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Kurosaki Ichigo je obyčajný stredoškolák. Teda ak vynecháme jeho schopnosť vidieť rôzne nadprirodzené bytosti. Jeho osud sa čoskoro prepletie s životom dievčatá - šinigami (anjel smrti v japonskom podaní) v mene Kuchiki Rukia. Tá je počas súboja s bytosťou Hollow (jedna z bežných povinností šinigami) nútená previesť svoje schopnosti na Ichiga. Lenže už si ich nedokáže vziať späť. Kurosaki tak musí skĺbiť štúdia so službou šinigami. Rukiin čin je však medzi šinigami považovaný za zločin a tak jej unesú do ich sveta Seireitei, kde Rukia čaká na rozsudok, ktorým môže byť aj smrť. Ichigo je pevne rozhodnutý jej napriek všetkým šinigami zachrániť."
+							},
+							"name": "slovenčina",
+							"iso_639_1": "sk",
+							"iso_3166_1": "SK",
+							"english_name": "Slovak"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "ဇာတ်လမ်းအကျဉ်းကိုတော့ အရင်courကိုပဲပြန်ပြောပါမယ် အိချိဂိုဆိုတဲ့ကောင်လေးဟာ လူတကာကိုကူညီတတ်ပြီး မဟုတ်မခံစိတ်လည်းရှိသူပါ။ ဒါ့အပြင် သူဟာ မြင်အပ်မမြင်အပ် ပရလောကသား တွေကိုလည်းမြင်နိုင်စွမ်းရှိသူဖြစ် ပါတယ်။ တနေ့မှာတော့ သေမင်းကိုပါတွေ့ခဲ့ပြီး အဆိုပါသေမင်းကို ဟောလိုးလို့ခေါ်တဲ့ မကောင်းဆိုးဝါးတစ် ကောင် လက်ကနေ ကယ်ပေးလိုက်ရာကနေ သေမင်းရဲ့အစွမ်းတွေအားလုံးကိုပါ အိချိဂိုဟာ စုပ်ယူမိခဲ့သလိုဖြစ်သွား ပါတယ်။"
+							},
+							"name": "",
+							"iso_639_1": "my",
+							"iso_3166_1": "MY",
+							"english_name": "Burmese"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "După ce adolescentul Ichigo Kurosaki primește superputeri de la zeița morții Rukia Kuchiki, cei doi își unesc forțele pentru a aduna sufletele pierdute."
+							},
+							"name": "Română",
+							"iso_639_1": "ro",
+							"iso_3166_1": "RO",
+							"english_name": "Romanian"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Ichigo Kurosaki jest piętnastoletnim uczniem liceum. Odkąd pamięta, był w stanie dostrzec duchy, jednak nie potrafił odróżnić ich od żywych. Pewnego dnia spotyka Rukię, która wprowadza go w świat shinigami – bogów śmierci."
+							},
+							"name": "polski",
+							"iso_639_1": "pl",
+							"iso_3166_1": "PL",
+							"english_name": "Polish"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "dansk",
+							"iso_639_1": "da",
+							"iso_3166_1": "DK",
+							"english_name": "Danish"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "français",
+							"iso_639_1": "fr",
+							"iso_3166_1": "CA",
+							"english_name": "French"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Bleach kertoo Ichigo Kurosakista, 15-vuotiaasta pojasta, joka pystyy näkemään haamuja. Naispuolinen shinigami (Kuoleman jumala) Rukia Kuchiki törmää häneen eräänä päivänä metsästäessään hollow 'ksi kutsuttua olentoa. Rukia haavoittui taistellessaan tätä hollow'ta vastaan ja joutuu sen vuoksi luovuttamaan voimansa Ichigolle."
+							},
+							"name": "suomi",
+							"iso_639_1": "fi",
+							"iso_3166_1": "FI",
+							"english_name": "Finnish"
+						},
+						{
+							"data": {
+								"name": "Блийч",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Ичиго Куросаки е 15-годишно момче със способността да вижда духове. Животът му се променя, когато среща шинигамито Рукия Кучики и неочаквано получава нейните сили. Превърнал се в Бог на смъртта, Ичиго поема задачата да защитава хората от опасните Холоу – зли духове, които поглъщат човешки души."
+							},
+							"name": "Български",
+							"iso_639_1": "bg",
+							"iso_3166_1": "BG",
+							"english_name": "Bulgarian"
+						},
+						{
+							"data": {
+								"name": "ბლიჩი",
+								"tagline": "",
+								"homepage": "",
+								"overview": "მათეთრებელი"
+							},
+							"name": "ქართული",
+							"iso_639_1": "ka",
+							"iso_3166_1": "GE",
+							"english_name": "Georgian"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "SG",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "Bleach",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Så länge han kan minnas har Ichigo Kurosaki kunnat se spöken. Men när han träffar Rukia, en Soul Reaper som bekämpar onda andar som kallas Hollows, upptäcker han att hans liv har förändrats för alltid."
+							},
+							"name": "Svenska",
+							"iso_639_1": "sv",
+							"iso_3166_1": "SE",
+							"english_name": "Swedish"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Zolang hij zich kan herinneren, kan Ichigo Kurosaki geesten zien. Maar wanneer hij Rukia ontmoet, een Soul Reaper die vecht tegen boze geesten die bekend staan ​​als Hollows, merkt hij dat zijn leven voor altijd is veranderd. Nu, met een hernieuwde rijkdom aan spirituele energie, ontdekt Ichigo zijn ware roeping: de levenden en de doden beschermen tegen het kwaad."
+							},
+							"name": "Nederlands",
+							"iso_639_1": "nl",
+							"iso_3166_1": "BE",
+							"english_name": "Dutch; Flemish"
+						}
+					]
+				},
+				"vote_average": 8.345,
+				"backdrop_path": "/o0NsbcIvsllg6CJX0FBFY8wWbsn.jpg",
+				"in_production": false,
+				"last_air_date": "2026-10-27",
+				"original_name": "BLEACH",
+				"first_air_date": "2004-10-05",
+				"origin_country": ["JP"],
+				"episode_run_time": [24],
+				"spoken_languages": [
+					{
+						"name": "日本語",
+						"iso_639_1": "ja",
+						"english_name": "Japanese"
+					}
+				],
+				"number_of_seasons": 2,
+				"original_language": "ja",
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "Блийч",
+							"iso_3166_1": "BG"
+						},
+						{
+							"type": "",
+							"title": "Белина",
+							"iso_3166_1": "BG"
+						},
+						{
+							"type": "",
+							"title": "Блиич",
+							"iso_3166_1": "BG"
+						},
+						{
+							"type": "",
+							"title": "死神-BLEACH",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "second series",
+							"title": "BLEACH 千年血戦編",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "second series",
+							"title": "死神 千年血战篇",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "second series",
+							"title": "BLEACH 千年血战篇",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "second series",
+							"title": "BLEACH 死神 千年血战篇",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "",
+							"title": "死神千年血战诀别谭",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "",
+							"title": "死神 千年血战篇 第二季",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "second series",
+							"title": "Bleach : Thousand-Year Blood War",
+							"iso_3166_1": "FR"
+						},
+						{
+							"type": "",
+							"title": "ბლიჩი",
+							"iso_3166_1": "GE"
+						},
+						{
+							"type": "",
+							"title": "მათეთრებელი",
+							"iso_3166_1": "GE"
+						},
+						{
+							"type": "",
+							"title": "漂灵",
+							"iso_3166_1": "HK"
+						},
+						{
+							"type": "second series",
+							"title": "בליץ’: מלחמת הדם בת אלף השנים",
+							"iso_3166_1": "IL"
+						},
+						{
+							"type": "",
+							"title": "Bleach Sennen Kessen Hen",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "second series",
+							"title": "BLEACH 千年血戦篇",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "second series hepburn romazination",
+							"title": "Burīchi: Sennen Kessen-hen",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "first series",
+							"title": "ブリーチ",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "Romaji",
+							"title": "Bleach Sennen Kessen-hen",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "Bleach - Sennen Kessen-hen",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "Bleach - Sennen Kessen hen",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "second series",
+							"title": "BLEACH 千年血戦篇ー相剋譚ー",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "second series romaji",
+							"title": "BLEACH Sennen Kessen-hen: Kakahjuu-tan",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "s02",
+							"title": "BLEACH 千年血戦篇-禍進譚-",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "블리치 천년혈전 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 천년혈전 편: 결별담",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 사신대행 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 소울 소사이어티 잠입 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 소울 소사이어티 구출 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 바운트 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 바운트 소울 소사이어티 습격 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 아란칼 출현 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 웨코문도 돌입 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 신임 대장 아마가이 슈스케 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 아란칼 VS 사신 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 과거 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 아란칼 카라쿠라 결전 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 참백도 이문 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 도수(刀獣) 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 아란칼 멸망 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 호정 13대 침군 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 사신대행 소실 편",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "블리치 천년혈전 편: 화진담",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "Izbeljivač",
+							"iso_3166_1": "RS"
+						},
+						{
+							"type": "second series",
+							"title": "المطهر",
+							"iso_3166_1": "SA"
+						},
+						{
+							"type": "",
+							"title": "บลีช",
+							"iso_3166_1": "TH"
+						},
+						{
+							"type": "",
+							"title": "เทพมรณะออนไลน์",
+							"iso_3166_1": "TH"
+						},
+						{
+							"type": "second series",
+							"title": "BLEACH 死神",
+							"iso_3166_1": "TW"
+						},
+						{
+							"type": "second series part 1 title",
+							"title": "BLEACH 死神 千年血戰篇",
+							"iso_3166_1": "TW"
+						},
+						{
+							"type": "second series part 2 title",
+							"title": "BLEACH 死神 千年血戰篇-訣別譚-",
+							"iso_3166_1": "TW"
+						},
+						{
+							"type": "second series",
+							"title": "Bleach: Thousand-Year Blood War",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "second series part 2 title",
+							"title": "Bleach: Thousand-Year Blood War - The Separation",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "second series part 3 title",
+							"title": "Bleach: Thousand-Year Blood War - The Conflict",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "second series",
+							"title": "Bleach: TYBW",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "second series part 4 title",
+							"title": "Bleach: Thousand-Year Blood War - The Calamity",
+							"iso_3166_1": "US"
+						}
+					]
+				},
+				"number_of_episodes": 416,
+				"production_countries": [
+					{
+						"name": "Japan",
+						"iso_3166_1": "JP"
+					}
+				]
+			},
+			"45790": {
+				"id": 45790,
+				"name": "JoJo's Bizarre Adventure",
+				"type": "Scripted",
+				"adult": false,
+				"genres": [
+					{
+						"id": 16,
+						"name": "Animation"
+					},
+					{
+						"id": 10759,
+						"name": "Action & Adventure"
+					},
+					{
+						"id": 10765,
+						"name": "Sci-Fi & Fantasy"
+					}
+				],
+				"status": "Returning Series",
+				"seasons": [
+					{
+						"id": 62290,
+						"name": "Specials",
+						"air_date": "2017-09-20",
+						"vote_average": 0,
+						"episode_count": 7,
+						"season_number": 0
+					},
+					{
+						"id": 54261,
+						"name": "Phantom Blood & Battle Tendency",
+						"air_date": "2012-10-06",
+						"vote_average": 7.6,
+						"episode_count": 26,
+						"season_number": 1
+					},
+					{
+						"id": 62288,
+						"name": "Stardust Crusaders",
+						"air_date": "2014-04-05",
+						"vote_average": 7.3,
+						"episode_count": 48,
+						"season_number": 2
+					},
+					{
+						"id": 64407,
+						"name": "Diamond Is Unbreakable",
+						"air_date": "2016-04-02",
+						"vote_average": 6.9,
+						"episode_count": 39,
+						"season_number": 3
+					},
+					{
+						"id": 105428,
+						"name": "Golden Wind",
+						"air_date": "2018-10-06",
+						"vote_average": 8.6,
+						"episode_count": 39,
+						"season_number": 4
+					},
+					{
+						"id": 189107,
+						"name": "STONE OCEAN",
+						"air_date": "2022-01-08",
+						"vote_average": 8.4,
+						"episode_count": 38,
+						"season_number": 5
+					},
+					{
+						"id": 451151,
+						"name": "STEEL BALL RUN",
+						"air_date": "2026-03-19",
+						"vote_average": 8.3,
+						"episode_count": 24,
+						"season_number": 6
+					}
+				],
+				"tagline": "",
+				"homepage": "https://jojo-portal.com/anime/",
+				"keywords": {
+					"results": [
+						{
+							"id": 2343,
+							"name": "magic"
+						},
+						{
+							"id": 3133,
+							"name": "vampire"
+						},
+						{
+							"id": 13141,
+							"name": "based on manga"
+						},
+						{
+							"id": 175428,
+							"name": "adventurer"
+						},
+						{
+							"id": 194034,
+							"name": "globetrotting"
+						},
+						{
+							"id": 207826,
+							"name": "shounen"
+						},
+						{
+							"id": 210024,
+							"name": "anime"
+						},
+						{
+							"id": 211674,
+							"name": "muscles"
+						},
+						{
+							"id": 251513,
+							"name": "supernatural power"
+						},
+						{
+							"id": 312814,
+							"name": "bizarre"
+						},
+						{
+							"id": 322942,
+							"name": "adventure"
+						}
+					]
+				},
+				"softcore": false,
+				"languages": ["ja"],
+				"popularity": 104.5779,
+				"vote_count": 1735,
+				"poster_path": "/ogAWwbh3frWtiTyyXrZaVFtqCgp.jpg",
+				"external_ids": {
+					"imdb_id": "tt2359704",
+					"tvdb_id": 262954,
+					"tvrage_id": null,
+					"twitter_id": "anime_jojo",
+					"facebook_id": null,
+					"freebase_id": null,
+					"wikidata_id": "Q28930028",
+					"freebase_mid": "/m/0nddm15",
+					"instagram_id": "jojotheanimation"
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Follow the intergenerational feud between the Joestar Family and various forces of evil, the most prominent of which is Dio Brando and his followers."
+							},
+							"name": "English",
+							"iso_639_1": "en",
+							"iso_3166_1": "US",
+							"english_name": "English"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "\"Deux hommes regardent au travers des mêmes barreaux; l'un voit de la boue, et l'autre, les étoiles.\"  Frédérick Langbridge",
+								"homepage": "",
+								"overview": "L’histoire sur des décennies des aventures étranges de la famille Joestar, de leur destin lié à Dio, leur ennemi juré et l'héritage de ce dernier. Chaque illustre membre est surnommé Jojo, un nom composé de la contraction des mêmes syllabes de leur nom et prénom et possède un tatouage en forme d'étoile à la base du cou. Ils ont tous la particularité de développer des pouvoirs hors du commun, d’abord le hamon, puis le stand, la représentation physique de leur esprit combatif.\n\nA partir de Steel Ball Run, l’histoire repart à zéro et suit les aventures de Johnny Joestar, un jockey paraplégique qui concourt à la Steel Ball Run, une course reliant San Diego et New York afin de remporter le premier prix et de donner un sens à sa vie. Mais sa rencontre avec Gyro Zeppeli, un concurrent armé d'étranges sphères d’aciers bouleversera son existence. Surtout, la course cache un objectif plus grand qui les feront affronter des adversaires dotés de stands imprévisibles et dangereux."
+							},
+							"name": "français",
+							"iso_639_1": "fr",
+							"iso_3166_1": "FR",
+							"english_name": "French"
+						},
+						{
+							"data": {
+								"name": "Невероятные приключения ДжоДжо",
+								"tagline": "",
+								"homepage": "",
+								"overview": "В каждом поколении славной семьи Джостаров находится прямой или побочный отпрыск, чьё имя начинается с того же слога и, соответственно, потомок получает традиционное прозвище ДжоДжо. Начиная с бурного XIX века, удел каждого героя с таким прозвищем — борьба за выживание человечества против вампиров, зомби и прочих Джеков Потрошителей. А началось всё с того, что викторианский джентльмен Джордж Джостар по доброте душевной перепутал грабителя со спасителем, а потом ещё принял в семью сына этого достойного рыцаря большой дороги. Что ж, теперь его потомки избавлены от скуки минимум на сто лет!"
+							},
+							"name": "русский",
+							"iso_639_1": "ru",
+							"iso_3166_1": "RU",
+							"english_name": "Russian"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Im England des Jahres 1880 nimmt der Adlige George Joestar seinen neuen Adoptivsohn bei sich auf: den jungen Dio Brando, dessen Vater Georges Leben vor 12 Jahren gerettet hat. Doch statt friedlich in seinem neuen Heim einzuziehen, möchte der in Armut großgewordene Dio die Joestar-Familie zerstören und ihren Status für sich gewinnen. Was als simple Fehde mit Georges Sohn Jonathan beginnt, entwickelt sich bald zu einem Konflikt, welcher weit über 100 Jahre andauert und sämtliche Generationen der Joestars in den Kampf gegen Vampire, aztekische Gottheiten, Nazis und gewitzte Serienmörder schickt."
+							},
+							"name": "Deutsch",
+							"iso_639_1": "de",
+							"iso_3166_1": "DE",
+							"english_name": "German"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "O ano é 1868; o nobre inglês George Joestar e o seu filho Jonathan ficam endividados para com Dario Brando após serem resgatados de um incidente com uma carruagem. O que os Joestar não percebem, no entanto, é que Dario não tinha intenção de ajudá-los; ele acreditava que estavam mortos e estava tentando saquear os seus pertences. Depois da morte de Dario, 12 anos depois, George, na esperança de saldar a sua dívida, adota o seu filho, Dio. Enquanto ele adula publicamente o seu novo pai, Dio planeia secretamente roubar a fortuna Joestar. O seu primeiro passo é criar uma divisão entre George e Jonathan. Ao superá-lo constantemente, Dio firma o seu lugar na família Joestar. Mas quando Dio empurra Jonathan longe demais, Jonathan derrota-o numa luta. Anos depois, os dois parecem ser amigos próximos para o mundo exterior. Mas os problemas ressurgem quando George adoece, pois Jonathan suspeita que Dio está, de alguma forma, por trás do incidente, e parece que ele tem mais truques na manga."
+							},
+							"name": "Português",
+							"iso_639_1": "pt",
+							"iso_3166_1": "PT",
+							"english_name": "Portuguese"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "A saga que se inicia na Inglaterra do século XIX, contando a rivalidade entre Jonathan Joestar, um jovem aristocrata, e Dio Brando, um garoto plebeu que foi acolhido pelo pai de Jonathan quando tornou-se órfão. Insatisfeito com sua posição social, a ambição insaciável e o desejo de dominação de Dio o levam a estudar os poderes sobrenaturais de uma antiga máscara asteca de pedra presente na mansão dos Joestar - um artefato que mudará para sempre o destino de Dio e das futuras gerações dos Joestar."
+							},
+							"name": "Português",
+							"iso_639_1": "pt",
+							"iso_3166_1": "BR",
+							"english_name": "Portuguese"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "La trama se desarrolla en torno a la historia del linaje Joestar, una poderosa familia de origen británico destinada a combatir fuerzas sobrenaturales malvadas usando poderes adquiridos; la obra abarca varias generaciones de dicho linaje, las cuales son adaptadas en cada parte poniendo un descendiente como protagonista, empezando con Jonathan en el año 1880.  El nombre «JoJo», presente en el título de la obra, consiste en un juego de palabras compuesto por el nombre de los protagonistas de cada parte, los cuales pueden abreviarse como «Jojo» y usarse a forma de apodo; sin embargo, en las últimas partes de la obra se hacen juegos de palabras más complejos: por ejemplo, Josuke es un juego de palabras en japonés en que la sílaba «suke» (助) se puede leer también como «jo», y el diminutivo de Giorno Giovana (Gio. Gio.) tiene una pronunciación bastante similar a «Jojo». Todos los Joestar se identifican porque tienen una marca de nacimiento en forma de estrella de cinco puntas."
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "ES",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "مغامرات جوجو العجيبة",
+								"tagline": "",
+								"homepage": "",
+								"overview": "تواجه أجيال عديدة من عائلة \"جوستار\"، يحمل جميع أفرادها اللقب نفسه، أشرارًا قواهم خارقة للطبيعة على فترات من الزمن."
+							},
+							"name": "العربية",
+							"iso_639_1": "ar",
+							"iso_3166_1": "SA",
+							"english_name": "Arabic"
+						},
+						{
+							"data": {
+								"name": "JOJO的奇妙冒險",
+								"tagline": "",
+								"homepage": "",
+								"overview": "在一次意外中，喬納森（興津和幸配音）的父親喬斯達爵士（菅原正志配音）被陌生少年迪奧布蘭度（子安武人配音）所救，善良的爵士收留了自稱無依無靠的迪奧，後者則以養子的身份正式進入了喬斯達家族的大門。在他人的眼中，迪奧是一個優秀正直的少年，可是，只有經歷過迪奧殘酷欺辱的喬納森才知道，在迪奧光鮮的面具後面，隱藏著一顆邪惡的心。果不其然，隨著年齡的增長，迪奧開始覬覦起了喬斯達家族的龐大家產。無意間，迪奧發現了能夠使人變得強大的石鬼面具，為了獲得更多的財富和權力，迪奧毫不猶豫的帶上了面具。在成為了恐怖的吸血鬼后，迪奧開始了對喬斯達家族的瘋狂報復。為了替父親和整個家族報仇，喬納森開始修煉唯一能夠打敗吸血鬼的波紋氣功，面對著強大的敵人極其黨羽，喬納森能夠獲得最終的勝利嗎？"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "TW",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "JOJO的奇妙冒险",
+								"tagline": "",
+								"homepage": "",
+								"overview": "乔斯达家族的数代人都有一个相同的绰号“JOJO”，他们在不同的时代与各种拥有超自然力量的反派战斗不休。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "CN",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "ההרפתקה המוזרה של ג'וג'ו",
+								"tagline": "",
+								"homepage": "",
+								"overview": "באנגליה של מאה ה-19, אציל בשם ג'ונתן ג'וסטאר מוצא את עצמו ביריבות מרה עם דיו בראנדו, אדם שאביו לקח תחת חסותו. תשוקתו האין סופית של דיו להשיג שליטה מובילה אותו אל מסכת אבן אצטקית הנמצאת ברשותו של ג'ונתן – מה שישנה לעד את חיי השניים וצאציהם. 50 שנה לאחר מכן, בניו-יורק של שנת 1938, נכדו של ג'ונתן, ג'וזף ג'וסטאר, מתחייב לסיים את משימת סבו ולהתמחות ביכולות הדרושות להשמדת מסכת האבן ואת יוצריה רבי העוצמה שמאיימים על קיום האנושות."
+							},
+							"name": "עברית",
+							"iso_639_1": "he",
+							"iso_3166_1": "IL",
+							"english_name": "Hebrew"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "En la Gran Bretaña de finales del siglo XIX, el joven Jonathan Joestar conoce a su nuevo hermano adoptivo, Dio Brando, quien únicamente quiere usurparle el puesto de heredero de la familia Joestar a Jonathan. No obstante, su plan fracasa y decide usar una máscara de piedra de origen mesoamericano que lo convierte en un vampiro, obteniendo la inmortalidad y poderes sobrenaturales. Jonathan, junto a su maestro del Hamon Will A. Zeppeli y a un matón callejero llamado Robert E.O. Speedwagon, deberá detener y destruir a Dio ahora que su objetivo es dominar a todo el mundo. Serie basada en el famoso manga de mismo nombre. La primera temporada abarca dos arcos argumentales diferentes \"Phantom Blood\" y \"Battle Tendency\"."
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "MX",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "죠죠의 기묘한 모험",
+								"tagline": "",
+								"homepage": "",
+								"overview": "유서 깊은 죠스타 가문에 얽힌 기묘한 이야기를 아는가. 각기 다른 세상에서 애칭 '죠죠'를 공유하며 살아가는 주인공들. 시간적 공간적 배경은 달라도, 추구하는 가치는 다르지 않다. 악의 세력을 물리치고 정의가 이기는 세상을 만들라."
+							},
+							"name": "한국어",
+							"iso_639_1": "ko",
+							"iso_3166_1": "KR",
+							"english_name": "Korean"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "Bahasa Indonesia",
+							"iso_639_1": "id",
+							"iso_3166_1": "ID",
+							"english_name": "Indonesian"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "ジョースター一族と、邪悪な吸血鬼と化したディオやその後継者たちが、1世紀以上に亘って繰り広げる戦いを描く大河群像劇である。単独の人物を主人公としておらず、主人公が変わるごとに「第○部（○部分に数字）」と部数が進み、作品のサブタイトルも変わる形式を採用している。主人公が変わるだけでなく、作品の舞台やジャンルも各部ごとに変化している。現在までにPart1からPart8までの8部が発表されている。"
+							},
+							"name": "日本語",
+							"iso_639_1": "ja",
+							"iso_3166_1": "JP",
+							"english_name": "Japanese"
+						},
+						{
+							"data": {
+								"name": "Le bizzarre avventure di JoJo",
+								"tagline": "",
+								"homepage": "",
+								"overview": "La secolare ed epica saga della famiglia Joestar si snoda attraverso generazioni e diverse epoche storiche, seguendo i discendenti del casato contrassegnati dal soprannome \"JoJo\". Dagli scontri contro minacce vampiresche condotti tramite l'energia dell'Onde Magnetica fino alle battaglie tra manifestazioni spirituali note come Stand, ogni membro della stirpe affronterà forze oscure per proteggere il destino del mondo."
+							},
+							"name": "Italiano",
+							"iso_639_1": "it",
+							"iso_3166_1": "IT",
+							"english_name": "Italian"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Kolejne pokolenia rodziny Joestarów, w której wszyscy noszą ten sam przydomek, mierzą się z nadnaturalnymi przeciwnikami w różnych okresach historycznych. Ta wielotomowa seria otrzymała wiele wyróżnień, w tym główną nagrodę dla mangi na Japan Media Arts Festival."
+							},
+							"name": "polski",
+							"iso_639_1": "pl",
+							"iso_3166_1": "PL",
+							"english_name": "Polish"
+						},
+						{
+							"data": {
+								"name": "Неймовірні пригоди ДжоДжо",
+								"tagline": "Приготуйся до найхимернішої пригоди в житті!",
+								"homepage": "",
+								"overview": "Крізь покоління спадкоємці родини Джостар з однаковим прізвиськом протистоять лиходіям з надприродними силами."
+							},
+							"name": "українська",
+							"iso_639_1": "uk",
+							"iso_3166_1": "UA",
+							"english_name": "Ukrainian"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Jonathan Joestar zengin, asil, herkesin arzu edeceği hayata sahip bir çocuktur. Dio Brando ise babasının ölmesiyle JoJo ailesine evlatlık gelmiş hırslı ve yetenekli bir çocuktur. Hikaye, Jonathan Joestar ve Dio Brando'dan başlayarak iki ailenin birkaç nesil boyunca birbiri ile olan mücadelesini konu almaktadır."
+							},
+							"name": "Türkçe",
+							"iso_639_1": "tr",
+							"iso_3166_1": "TR",
+							"english_name": "Turkish"
+						},
+						{
+							"data": {
+								"name": "Η παράξενη περιπέτεια του ΤζόΤζο",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Γενιές και γενιές της οικογένειας Τζόσταρ -όλες με το ίδιο ψευδώνυμο- αντιμετωπίζουν κακούς με υπερφυσικές δυνάμεις σε διάφορες χρονικές περιόδους."
+							},
+							"name": "Ελληνικά",
+							"iso_639_1": "el",
+							"iso_3166_1": "GR",
+							"english_name": "Greek"
+						},
+						{
+							"data": {
+								"name": "Cuộc phiêu lưu kì lạ của JoJo",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Nhiều thế hệ của gia tộc Joestar – tất cả đều có chung một biệt danh – đối đầu với các thế lực thù địch siêu nhiên suốt bao thời kỳ."
+							},
+							"name": "Tiếng Việt",
+							"iso_639_1": "vi",
+							"iso_3166_1": "VN",
+							"english_name": "Vietnamese"
+						},
+						{
+							"data": {
+								"name": "โจโจ้ ล่าข้ามศตวรรษ",
+								"tagline": "",
+								"homepage": "",
+								"overview": "ครอบครัวโจสตาร์รุ่นแล้วรุ่นเล่าต่างมีชื่อเล่นเดียวกัน และพวกเขาทุกคนต้องต่อสู้กับเหล่าวายร้ายที่มีพลังเหนือธรรมชาติผ่านกาลเวลาหลายยุคหลายสมัย"
+							},
+							"name": "ไทย",
+							"iso_639_1": "th",
+							"iso_3166_1": "TH",
+							"english_name": "Thai"
+						},
+						{
+							"data": {
+								"name": "JoJo bizarr kalandja",
+								"tagline": "",
+								"homepage": "",
+								"overview": "A Joestar család több generációja – mind ugyanazzal a becenévvel – természetfeletti gazfickókkal csap össze különböző korokban."
+							},
+							"name": "magyar",
+							"iso_639_1": "hu",
+							"iso_3166_1": "HU",
+							"english_name": "Hungarian"
+						},
+						{
+							"data": {
+								"name": "JoJova prazvláštní dobrodružství",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Příslušníci několika generací rodiny Joestarů, kteří mají všichni stejnou přezdívku, bojují v několika časových rovinách proti zlým nadpřirozeným sílám."
+							},
+							"name": "čeština",
+							"iso_639_1": "cs",
+							"iso_3166_1": "CZ",
+							"english_name": "Czech"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Meerderde generaties van de familie Joestar, allen met dezelfde bijnaam, gaan doorheen een reeks tijdsperioden de strijd aan met bovennatuurlijke vijanden."
+							},
+							"name": "Nederlands",
+							"iso_639_1": "nl",
+							"iso_3166_1": "NL",
+							"english_name": "Dutch; Flemish"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "Română",
+							"iso_639_1": "ro",
+							"iso_3166_1": "RO",
+							"english_name": "Romanian"
+						},
+						{
+							"data": {
+								"name": "JoJo 奇妙冒險",
+								"tagline": "",
+								"homepage": "",
+								"overview": "喬斯達家族的好幾代子孫不僅擁有一模一樣的綽號，也都得在各個不同時期，對付超自然的壞蛋。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "HK",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Joestarin suvun jälkeläiset – jotka kaikki käyttävät samaa lempinimeä – ovat jo monessa polvessa taistelleet superkonnia vastaan eri aikakausina."
+							},
+							"name": "suomi",
+							"iso_639_1": "fi",
+							"iso_3166_1": "FI",
+							"english_name": "Finnish"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "Svenska",
+							"iso_639_1": "sv",
+							"iso_3166_1": "SE",
+							"english_name": "Swedish"
+						},
+						{
+							"data": {
+								"name": "مغامرات جوجو العجيبة",
+								"tagline": "",
+								"homepage": "",
+								"overview": "تواجه أجيال عديدة من عائلة \"جوستار\"، يحمل جميع أفرادها اللقب نفسه، أشرارًا قواهم خارقة للطبيعة على فترات من الزمن."
+							},
+							"name": "العربية",
+							"iso_639_1": "ar",
+							"iso_3166_1": "AE",
+							"english_name": "Arabic"
+						},
+						{
+							"data": {
+								"name": "JOJO 的奇妙冒险",
+								"tagline": "",
+								"homepage": "",
+								"overview": "乔斯达家族的数代人都有一个相同的绰号，他们在不同的时代与各种拥有超自然力量的反派战斗不休。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "SG",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Više generacija obitelji Joestar, svaka s istim nadimkom, bore se s natprirodnim zlikovcima kroz niz vremenskih razdoblja."
+							},
+							"name": "hrvatski",
+							"iso_639_1": "hr",
+							"iso_3166_1": "HR",
+							"english_name": "Croatian"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Adskillige generationer af familien Joestar – som alle har det samme kælenavn – konfronterer overnaturlige skurke i en række forskellige tidsperioder."
+							},
+							"name": "dansk",
+							"iso_639_1": "da",
+							"iso_3166_1": "DK",
+							"english_name": "Danish"
+						},
+						{
+							"data": {
+								"name": "Les aventures bizarres des JoJo",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Plusieurs générations de la famille Joestar – portant toutes le même surnom – affrontent des ennemis surnaturels à travers les époques."
+							},
+							"name": "français",
+							"iso_639_1": "fr",
+							"iso_3166_1": "CA",
+							"english_name": "French"
+						},
+						{
+							"data": {
+								"name": "जोजोज़ बिज़ार एडवेंचर",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "हिंदी",
+							"iso_639_1": "hi",
+							"iso_3166_1": "IN",
+							"english_name": "Hindi"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Berbilang generasi keluarga Joestar — semuanya dengan nama panggilan sama — bersemuka dengan penjahat berkuasa ghaib melalui satu siri tempoh masa."
+							},
+							"name": "Bahasa melayu",
+							"iso_639_1": "ms",
+							"iso_3166_1": "MY",
+							"english_name": "Malay"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Flere generasjoner av familien Joestar – alle med samme kallenavn – kjemper mot overnaturlige superhelter i løpet av flere tidsepoker."
+							},
+							"name": "Norsk",
+							"iso_639_1": "no",
+							"iso_3166_1": "NO",
+							"english_name": "Norwegian"
+						},
+						{
+							"data": {
+								"name": "JoJo's Bizarre Adventure",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "",
+							"iso_639_1": "tl",
+							"iso_3166_1": "PH",
+							"english_name": "Tagalog"
+						},
+						{
+							"data": {
+								"name": "ДжоДжо: Чудноватото приключение",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Проследете междупоколенческата вражда между семейство Джостар и различни сили на злото, най-известната от които е Дио Брандо и неговите последователи."
+							},
+							"name": "Български",
+							"iso_639_1": "bg",
+							"iso_3166_1": "BG",
+							"english_name": "Bulgarian"
+						},
+						{
+							"data": {
+								"name": "ماجراجویی عجیب و غریب جوجو",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "فارسی",
+							"iso_639_1": "fa",
+							"iso_3166_1": "IR",
+							"english_name": "Persian"
+						},
+						{
+							"data": {
+								"name": "Дзіўныя прыгоды Джоджо",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "Беларуская",
+							"iso_639_1": "be",
+							"iso_3166_1": "BY",
+							"english_name": "Belarusian"
+						},
+						{
+							"data": {
+								"name": "Жожоның таңғажайып хикаясы",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "қазақ",
+							"iso_639_1": "kk",
+							"iso_3166_1": "KZ",
+							"english_name": "Kazakh"
+						},
+						{
+							"data": {
+								"name": "ДжоДжо укмуштуу окуясы",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "??????",
+							"iso_639_1": "ky",
+							"iso_3166_1": "KG",
+							"english_name": "Kyrgyz"
+						},
+						{
+							"data": {
+								"name": "Periculum Prodigiosum IoIonis",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "Latin",
+							"iso_639_1": "la",
+							"iso_3166_1": "LA",
+							"english_name": "Latin"
+						},
+						{
+							"data": {
+								"name": "Неверојатните авантури на Џоџо",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "Македонски",
+							"iso_639_1": "mk",
+							"iso_3166_1": "MK",
+							"english_name": "Macedonian"
+						},
+						{
+							"data": {
+								"name": "ЖоЖогийн хачирхалтай адал явдал",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "Монгол",
+							"iso_639_1": "mn",
+							"iso_3166_1": "MN",
+							"english_name": "Mongolian"
+						},
+						{
+							"data": {
+								"name": "JoJo no Kimyo na Boken",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "shqip",
+							"iso_639_1": "sq",
+							"iso_3166_1": "AL",
+							"english_name": "Albanian"
+						},
+						{
+							"data": {
+								"name": "Джоджо",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "",
+							"iso_639_1": "tt",
+							"iso_3166_1": "TT",
+							"english_name": "Tatar"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Volg de intergenerationele vete tussen de familie Joestar en verschillende krachten van het kwaad, waarvan Dio Brando en zijn volgelingen de meest prominente zijn."
+							},
+							"name": "Nederlands",
+							"iso_639_1": "nl",
+							"iso_3166_1": "BE",
+							"english_name": "Dutch; Flemish"
+						},
+						{
+							"data": {
+								"name": "JoJoning gʻaroyib sarguzashtlari",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Joestarlar oilasining avlodlar osha davom etuvchi taqdiri, g‘ayritabiiy kuchlar va telba sarguzashtlar! Har bir avlod o‘z davrining xavfli dushmanlariga qarshi turib, taqdir, do‘stlik va iroda sinovlaridan o‘tadi. Kutilmagan burilishlar, noodatiy qobiliyatlar va unutilmas to‘qnashuvlarga boy bu hikoyada bir narsa aniq: bu oddiy sarguzasht emas, bu — JoJoning G‘aroyib Sarguzashtlari!"
+							},
+							"name": "ozbek",
+							"iso_639_1": "uz",
+							"iso_3166_1": "UZ",
+							"english_name": "Uzbek"
+						}
+					]
+				},
+				"vote_average": 8.5,
+				"backdrop_path": "/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+				"in_production": true,
+				"last_air_date": "2026-12-04",
+				"original_name": "ジョジョの奇妙な冒険",
+				"first_air_date": "2012-10-06",
+				"origin_country": ["JP"],
+				"episode_run_time": [24],
+				"spoken_languages": [
+					{
+						"name": "日本語",
+						"iso_639_1": "ja",
+						"english_name": "Japanese"
+					}
+				],
+				"number_of_seasons": 6,
+				"original_language": "ja",
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "Чудноватото приключение на Джоджо",
+							"iso_3166_1": "BG"
+						},
+						{
+							"type": "",
+							"title": "乔乔的奇妙冒险",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "season 5",
+							"title": "JOJO的奇妙冒险 石之海篇",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "season 4",
+							"title": "JOJO的奇妙冒险 黄金之风篇",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "season 3",
+							"title": "JOJO的奇妙冒险 不灭钻石篇",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "season 2",
+							"title": "JOJO的奇妙冒险 星尘斗士篇",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "season 1",
+							"title": "JOJO的奇妙冒险 幻影之血和战斗潮流篇",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "",
+							"title": "JOJO的奇妙冒险 特别篇",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "season 6",
+							"title": "飙马野郎 JOJO的奇妙冒险",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "",
+							"title": "JoJo's Bizarre Adventure : Golden Wind",
+							"iso_3166_1": "FR"
+						},
+						{
+							"type": "",
+							"title": "JoJo's Bizarre Adventure : Stardust Crusaders - Battle in Egypt",
+							"iso_3166_1": "FR"
+						},
+						{
+							"type": "",
+							"title": "JoJo's Bizarre Adventure : Stardust Crusaders",
+							"iso_3166_1": "FR"
+						},
+						{
+							"type": "",
+							"title": "JoJo's Bizarre Adventure : Diamond is Unbreakable",
+							"iso_3166_1": "FR"
+						},
+						{
+							"type": "season 6",
+							"title": "飆馬野郎 JOJO 的奇妙冒險",
+							"iso_3166_1": "HK"
+						},
+						{
+							"type": "romaji",
+							"title": "JoJo no Kimyō na Bōken",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "romaji",
+							"title": "JoJo no Kimyou na Bouken",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "season 2",
+							"title": "ジョジョの奇妙な冒険 スターダストクルセイダース",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "season 3",
+							"title": "ジョジョの奇妙な冒険ダイヤモンド は砕けない",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "season 4",
+							"title": "ジョジョの奇妙な冒険 黄金の風",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "season 5",
+							"title": "ジョジョの奇妙な冒険 ストーンオーシャン",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "season 5 part 2 romaji",
+							"title": "JoJo no Kimyou na Bouken Stone Ocean 2nd",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "season 6",
+							"title": "スティール・ボール・ラン ジョジョの奇妙な冒険",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "JoJo no Kimyou na Bouken - Steel Ball Run",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "Season 5",
+							"title": "죠죠의 기묘한 모험 스톤 오션",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "Season 1",
+							"title": "죠죠의 기묘한 모험 팬텀 블러드 & 전투조류",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "Season 2",
+							"title": "죠죠의 기묘한 모험 스타더스트 크루세이더즈",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "Season 3",
+							"title": "죠죠의 기묘한 모험 다이아몬드는 부서지지 않는다",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "Season 4",
+							"title": "죠죠의 기묘한 모험 황금의 바람",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "Season 6",
+							"title": "죠죠의 기묘한 모험 스틸 볼 런",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "Химерні пригоди ДжоДжо",
+							"iso_3166_1": "UA"
+						},
+						{
+							"type": "season 2 part 1",
+							"title": "JoJo's Bizarre Adventure: Stardust Crusaders",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "season 3",
+							"title": "JoJo's Bizarre Adventure: Diamond Is Unbreakable",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "season 2 part 2",
+							"title": "JoJo's Bizarre Adventure: Stardust Crusaders - Battle in Egypt",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "season 1 part 2",
+							"title": "JoJo's Bizarre Adventure: Battle Tendency",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "season 5",
+							"title": "JoJo's Bizarre Adventure STONE OCEAN",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "season 1 part 1",
+							"title": "JoJo's Bizarre Adventure: Phantom Blood",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "season 4",
+							"title": "JoJo's Bizarre Adventure: Golden Wind",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "season 6",
+							"title": "STEEL BALL RUN JoJo's Bizarre Adventure",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "Official Name",
+							"title": "Cuộc Phiêu Lưu Kì Bí của JoJo",
+							"iso_3166_1": "VN"
+						}
+					]
+				},
+				"number_of_episodes": 214,
+				"production_countries": [
+					{
+						"name": "Japan",
+						"iso_3166_1": "JP"
+					}
+				]
+			}
+		},
+		"season": {
+			"45790/1": {
+				"id": 54261,
+				"_id": "52596cf5760ee34661a111c6",
+				"name": "Phantom Blood & Battle Tendency",
+				"air_date": "2012-10-06",
+				"episodes": [
+					{
+						"id": 904520,
+						"name": "Dio the Invader",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2012-10-06",
+						"vote_count": 51,
+						"episode_type": "standard",
+						"vote_average": 7.1,
+						"season_number": 1,
+						"episode_number": 1,
+						"production_code": null
+					},
+					{
+						"id": 904517,
+						"name": "A Letter from the Past",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2012-10-13",
+						"vote_count": 31,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 2,
+						"production_code": null
+					},
+					{
+						"id": 904518,
+						"name": "Youth with Dio",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2012-10-20",
+						"vote_count": 23,
+						"episode_type": "standard",
+						"vote_average": 7.9,
+						"season_number": 1,
+						"episode_number": 3,
+						"production_code": null
+					},
+					{
+						"id": 904515,
+						"name": "Overdrive",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2012-10-27",
+						"vote_count": 20,
+						"episode_type": "standard",
+						"vote_average": 7.2,
+						"season_number": 1,
+						"episode_number": 4,
+						"production_code": null
+					},
+					{
+						"id": 904516,
+						"name": "The Dark Knights",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2012-11-03",
+						"vote_count": 22,
+						"episode_type": "standard",
+						"vote_average": 7.2,
+						"season_number": 1,
+						"episode_number": 5,
+						"production_code": null
+					},
+					{
+						"id": 904514,
+						"name": "Tomorrow's Courage",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2012-11-10",
+						"vote_count": 19,
+						"episode_type": "standard",
+						"vote_average": 7.3,
+						"season_number": 1,
+						"episode_number": 6,
+						"production_code": null
+					},
+					{
+						"id": 904521,
+						"name": "Sorrowful Successor",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2012-11-17",
+						"vote_count": 19,
+						"episode_type": "standard",
+						"vote_average": 7.2,
+						"season_number": 1,
+						"episode_number": 7,
+						"production_code": null
+					},
+					{
+						"id": 986250,
+						"name": "Bloody Battle! JoJo & Dio",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2012-11-24",
+						"vote_count": 19,
+						"episode_type": "standard",
+						"vote_average": 7.4,
+						"season_number": 1,
+						"episode_number": 8,
+						"production_code": null
+					},
+					{
+						"id": 904519,
+						"name": "The Final Ripple!",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2012-12-01",
+						"vote_count": 20,
+						"episode_type": "standard",
+						"vote_average": 7.8,
+						"season_number": 1,
+						"episode_number": 9,
+						"production_code": null
+					},
+					{
+						"id": 904513,
+						"name": "New York's JoJo",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2012-12-08",
+						"vote_count": 20,
+						"episode_type": "standard",
+						"vote_average": 7.6,
+						"season_number": 1,
+						"episode_number": 10,
+						"production_code": null
+					},
+					{
+						"id": 904525,
+						"name": "The Game Master",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2012-12-15",
+						"vote_count": 17,
+						"episode_type": "standard",
+						"vote_average": 7.7,
+						"season_number": 1,
+						"episode_number": 11,
+						"production_code": null
+					},
+					{
+						"id": 904512,
+						"name": "The Pillar Man",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2012-12-22",
+						"vote_count": 17,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 12,
+						"production_code": null
+					},
+					{
+						"id": 904503,
+						"name": "JoJo vs. the Ultimate Lifeform",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2013-01-05",
+						"vote_count": 17,
+						"episode_type": "standard",
+						"vote_average": 7.6,
+						"season_number": 1,
+						"episode_number": 13,
+						"production_code": null
+					},
+					{
+						"id": 904504,
+						"name": "Ultimate Warriors from Ancient Times",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2013-01-12",
+						"vote_count": 17,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 14,
+						"production_code": null
+					},
+					{
+						"id": 904522,
+						"name": "A Hero's Proof",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2013-01-19",
+						"vote_count": 17,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 15,
+						"production_code": null
+					},
+					{
+						"id": 904502,
+						"name": "Lisa Lisa, Hamon Coach",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2013-01-26",
+						"vote_count": 17,
+						"episode_type": "standard",
+						"vote_average": 7.2,
+						"season_number": 1,
+						"episode_number": 16,
+						"production_code": null
+					},
+					{
+						"id": 904501,
+						"name": "The Deeper Plan",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2013-02-02",
+						"vote_count": 17,
+						"episode_type": "standard",
+						"vote_average": 7.6,
+						"season_number": 1,
+						"episode_number": 17,
+						"production_code": null
+					},
+					{
+						"id": 904510,
+						"name": "Von Stroheim's Revenge",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2013-02-09",
+						"vote_count": 17,
+						"episode_type": "standard",
+						"vote_average": 7.2,
+						"season_number": 1,
+						"episode_number": 18,
+						"production_code": null
+					},
+					{
+						"id": 904511,
+						"name": "A Race Toward the Brink",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2013-02-16",
+						"vote_count": 16,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 19,
+						"production_code": null
+					},
+					{
+						"id": 904508,
+						"name": "Young Caesar",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2013-02-23",
+						"vote_count": 17,
+						"episode_type": "standard",
+						"vote_average": 8.2,
+						"season_number": 1,
+						"episode_number": 20,
+						"production_code": null
+					},
+					{
+						"id": 904509,
+						"name": "A Hundred Against Two",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2013-03-02",
+						"vote_count": 15,
+						"episode_type": "standard",
+						"vote_average": 7.3,
+						"season_number": 1,
+						"episode_number": 21,
+						"production_code": null
+					},
+					{
+						"id": 904523,
+						"name": "A True Warrior",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2013-03-09",
+						"vote_count": 15,
+						"episode_type": "standard",
+						"vote_average": 7.7,
+						"season_number": 1,
+						"episode_number": 22,
+						"production_code": null
+					},
+					{
+						"id": 904507,
+						"name": "The Warrior of Wind",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2013-03-16",
+						"vote_count": 16,
+						"episode_type": "standard",
+						"vote_average": 7.8,
+						"season_number": 1,
+						"episode_number": 23,
+						"production_code": null
+					},
+					{
+						"id": 904505,
+						"name": "The Ties That Bind JoJo",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2013-03-23",
+						"vote_count": 16,
+						"episode_type": "standard",
+						"vote_average": 7.7,
+						"season_number": 1,
+						"episode_number": 24,
+						"production_code": null
+					},
+					{
+						"id": 904506,
+						"name": "The Birth of a Superbeing",
+						"runtime": 24,
+						"show_id": 45790,
+						"air_date": "2013-03-30",
+						"vote_count": 17,
+						"episode_type": "standard",
+						"vote_average": 7.9,
+						"season_number": 1,
+						"episode_number": 25,
+						"production_code": null
+					},
+					{
+						"id": 904524,
+						"name": "The Ascendant One",
+						"runtime": 23,
+						"show_id": 45790,
+						"air_date": "2013-04-06",
+						"vote_count": 16,
+						"episode_type": "finale",
+						"vote_average": 8.4,
+						"season_number": 1,
+						"episode_number": 26,
+						"production_code": null
+					}
+				],
+				"networks": [
+					{
+						"id": 614,
+						"name": "TOKYO MX",
+						"logo_path": "/hSdroyVthq3CynxTIIY7lnS8w1.png",
+						"origin_country": "JP"
+					}
+				],
+				"vote_average": 7.6,
+				"season_number": 1
+			},
+			"30984/2": {
+				"id": 295738,
+				"_id": "629515df0f21c615394c7181",
+				"name": "Thousand-Year Blood War",
+				"air_date": "2022-10-11",
+				"episodes": [
+					{
+						"id": 3754381,
+						"name": "The Blood Warfare",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2022-10-11",
+						"vote_count": 64,
+						"episode_type": "standard",
+						"vote_average": 8.2,
+						"season_number": 2,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 3997306,
+						"name": "Foundation Stones",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2022-10-18",
+						"vote_count": 26,
+						"episode_type": "standard",
+						"vote_average": 7.8,
+						"season_number": 2,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 3997307,
+						"name": "March of the Starcross",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2022-10-25",
+						"vote_count": 25,
+						"episode_type": "standard",
+						"vote_average": 7.8,
+						"season_number": 2,
+						"episode_number": 3,
+						"production_code": ""
+					},
+					{
+						"id": 3997308,
+						"name": "Kill the Shadow",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2022-11-01",
+						"vote_count": 22,
+						"episode_type": "standard",
+						"vote_average": 8,
+						"season_number": 2,
+						"episode_number": 4,
+						"production_code": ""
+					},
+					{
+						"id": 3997309,
+						"name": "Wrath as a Lightning",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2022-11-08",
+						"vote_count": 23,
+						"episode_type": "standard",
+						"vote_average": 8.2,
+						"season_number": 2,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 3997310,
+						"name": "The Fire",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2022-11-15",
+						"vote_count": 29,
+						"episode_type": "standard",
+						"vote_average": 8.3,
+						"season_number": 2,
+						"episode_number": 6,
+						"production_code": ""
+					},
+					{
+						"id": 3997311,
+						"name": "Born in the Dark",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2022-11-22",
+						"vote_count": 25,
+						"episode_type": "standard",
+						"vote_average": 8.4,
+						"season_number": 2,
+						"episode_number": 7,
+						"production_code": ""
+					},
+					{
+						"id": 3997313,
+						"name": "The Shooting Star Project [Zero Mix]",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2022-11-29",
+						"vote_count": 19,
+						"episode_type": "standard",
+						"vote_average": 7.2,
+						"season_number": 2,
+						"episode_number": 8,
+						"production_code": ""
+					},
+					{
+						"id": 3997314,
+						"name": "The Drop",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2022-12-06",
+						"vote_count": 19,
+						"episode_type": "standard",
+						"vote_average": 7.7,
+						"season_number": 2,
+						"episode_number": 9,
+						"production_code": ""
+					},
+					{
+						"id": 3997315,
+						"name": "The Battle",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2022-12-13",
+						"vote_count": 20,
+						"episode_type": "standard",
+						"vote_average": 7.7,
+						"season_number": 2,
+						"episode_number": 10,
+						"production_code": ""
+					},
+					{
+						"id": 3997316,
+						"name": "Everything but the Rain",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2022-12-20",
+						"vote_count": 19,
+						"episode_type": "standard",
+						"vote_average": 7.7,
+						"season_number": 2,
+						"episode_number": 11,
+						"production_code": ""
+					},
+					{
+						"id": 3997317,
+						"name": "Everything but the Rain: June Truth",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2022-12-27",
+						"vote_count": 21,
+						"episode_type": "standard",
+						"vote_average": 8.3,
+						"season_number": 2,
+						"episode_number": 12,
+						"production_code": ""
+					},
+					{
+						"id": 3997318,
+						"name": "The Blade Is Me",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2022-12-27",
+						"vote_count": 21,
+						"episode_type": "mid_season",
+						"vote_average": 8.2,
+						"season_number": 2,
+						"episode_number": 13,
+						"production_code": ""
+					},
+					{
+						"id": 4486962,
+						"name": "The Last 9 Days",
+						"runtime": 25,
+						"show_id": 30984,
+						"air_date": "2023-07-08",
+						"vote_count": 20,
+						"episode_type": "standard",
+						"vote_average": 7.2,
+						"season_number": 2,
+						"episode_number": 14,
+						"production_code": ""
+					},
+					{
+						"id": 4572496,
+						"name": "PEACE FROM SHADOWS",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2023-07-15",
+						"vote_count": 17,
+						"episode_type": "standard",
+						"vote_average": 7.4,
+						"season_number": 2,
+						"episode_number": 15,
+						"production_code": ""
+					},
+					{
+						"id": 4584166,
+						"name": "THE FUNDAMENTAL VIRULENCE",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2023-07-22",
+						"vote_count": 17,
+						"episode_type": "standard",
+						"vote_average": 7.4,
+						"season_number": 2,
+						"episode_number": 16,
+						"production_code": ""
+					},
+					{
+						"id": 4584668,
+						"name": "HEART OF WOLF",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2023-07-29",
+						"vote_count": 18,
+						"episode_type": "standard",
+						"vote_average": 7.6,
+						"season_number": 2,
+						"episode_number": 17,
+						"production_code": ""
+					},
+					{
+						"id": 4584669,
+						"name": "RAGES AT RINGSIDE",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2023-08-05",
+						"vote_count": 18,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 2,
+						"episode_number": 18,
+						"production_code": ""
+					},
+					{
+						"id": 4584670,
+						"name": "THE WHITE HAZE",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2023-08-12",
+						"vote_count": 19,
+						"episode_type": "standard",
+						"vote_average": 7.8,
+						"season_number": 2,
+						"episode_number": 19,
+						"production_code": ""
+					},
+					{
+						"id": 4584671,
+						"name": "I AM THE EDGE",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2023-08-19",
+						"vote_count": 19,
+						"episode_type": "standard",
+						"vote_average": 8.2,
+						"season_number": 2,
+						"episode_number": 20,
+						"production_code": ""
+					},
+					{
+						"id": 4584672,
+						"name": "THE HEADLESS STAR",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2023-08-26",
+						"vote_count": 18,
+						"episode_type": "standard",
+						"vote_average": 7.8,
+						"season_number": 2,
+						"episode_number": 21,
+						"production_code": ""
+					},
+					{
+						"id": 4584673,
+						"name": "MARCHING OUT THE ZOMBIES",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2023-09-09",
+						"vote_count": 19,
+						"episode_type": "standard",
+						"vote_average": 7.4,
+						"season_number": 2,
+						"episode_number": 22,
+						"production_code": ""
+					},
+					{
+						"id": 4584674,
+						"name": "MARCHING OUT THE ZOMBIES 2",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2023-09-16",
+						"vote_count": 18,
+						"episode_type": "standard",
+						"vote_average": 7.4,
+						"season_number": 2,
+						"episode_number": 23,
+						"production_code": ""
+					},
+					{
+						"id": 4584675,
+						"name": "TOO EARLY TO WIN TOO LATE TO KNOW",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2023-09-23",
+						"vote_count": 18,
+						"episode_type": "standard",
+						"vote_average": 7.8,
+						"season_number": 2,
+						"episode_number": 24,
+						"production_code": ""
+					},
+					{
+						"id": 4584676,
+						"name": "THE MASTER",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2023-09-30",
+						"vote_count": 18,
+						"episode_type": "standard",
+						"vote_average": 7.9,
+						"season_number": 2,
+						"episode_number": 25,
+						"production_code": ""
+					},
+					{
+						"id": 4584677,
+						"name": "BLACK",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2023-09-30",
+						"vote_count": 28,
+						"episode_type": "mid_season",
+						"vote_average": 7.6,
+						"season_number": 2,
+						"episode_number": 26,
+						"production_code": "0"
+					},
+					{
+						"id": 5545060,
+						"name": "A",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2024-10-05",
+						"vote_count": 20,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 2,
+						"episode_number": 27,
+						"production_code": ""
+					},
+					{
+						"id": 5649783,
+						"name": "KILL THE KING",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2024-10-12",
+						"vote_count": 19,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 2,
+						"episode_number": 28,
+						"production_code": ""
+					},
+					{
+						"id": 5651935,
+						"name": "THE DARK ARM",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2024-10-19",
+						"vote_count": 17,
+						"episode_type": "standard",
+						"vote_average": 7.3,
+						"season_number": 2,
+						"episode_number": 29,
+						"production_code": ""
+					},
+					{
+						"id": 5651938,
+						"name": "THE BETRAYER",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2024-10-26",
+						"vote_count": 16,
+						"episode_type": "standard",
+						"vote_average": 7.1,
+						"season_number": 2,
+						"episode_number": 30,
+						"production_code": ""
+					},
+					{
+						"id": 5694467,
+						"name": "AGAINST THE JUDGEMENT",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2024-11-02",
+						"vote_count": 16,
+						"episode_type": "standard",
+						"vote_average": 7.4,
+						"season_number": 2,
+						"episode_number": 31,
+						"production_code": ""
+					},
+					{
+						"id": 5694468,
+						"name": "THE HOLY NEWBORN",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2024-11-09",
+						"vote_count": 15,
+						"episode_type": "standard",
+						"vote_average": 6.4,
+						"season_number": 2,
+						"episode_number": 32,
+						"production_code": ""
+					},
+					{
+						"id": 5694469,
+						"name": "GATE OF THE SUN",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2024-11-16",
+						"vote_count": 15,
+						"episode_type": "standard",
+						"vote_average": 7.4,
+						"season_number": 2,
+						"episode_number": 33,
+						"production_code": ""
+					},
+					{
+						"id": 5694470,
+						"name": "BABY, HOLD YOUR HAND",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2024-11-23",
+						"vote_count": 14,
+						"episode_type": "standard",
+						"vote_average": 7.2,
+						"season_number": 2,
+						"episode_number": 34,
+						"production_code": ""
+					},
+					{
+						"id": 5694471,
+						"name": "DON'T CHASE A SHADOW",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2024-11-30",
+						"vote_count": 15,
+						"episode_type": "standard",
+						"vote_average": 7.7,
+						"season_number": 2,
+						"episode_number": 35,
+						"production_code": ""
+					},
+					{
+						"id": 5694472,
+						"name": "BABY, HOLD YOUR HAND 2 [NEVER ENDING MY DREAM]",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2024-12-07",
+						"vote_count": 14,
+						"episode_type": "standard",
+						"vote_average": 7.2,
+						"season_number": 2,
+						"episode_number": 36,
+						"production_code": ""
+					},
+					{
+						"id": 5694473,
+						"name": "SHADOWS GONE",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2024-12-14",
+						"vote_count": 15,
+						"episode_type": "standard",
+						"vote_average": 7.1,
+						"season_number": 2,
+						"episode_number": 37,
+						"production_code": ""
+					},
+					{
+						"id": 5694474,
+						"name": "FRIEND",
+						"runtime": 26,
+						"show_id": 30984,
+						"air_date": "2024-12-21",
+						"vote_count": 15,
+						"episode_type": "standard",
+						"vote_average": 6.8,
+						"season_number": 2,
+						"episode_number": 38,
+						"production_code": ""
+					},
+					{
+						"id": 5694476,
+						"name": "THE VISIBLE ANSWER",
+						"runtime": 25,
+						"show_id": 30984,
+						"air_date": "2024-12-28",
+						"vote_count": 16,
+						"episode_type": "standard",
+						"vote_average": 6.9,
+						"season_number": 2,
+						"episode_number": 39,
+						"production_code": ""
+					},
+					{
+						"id": 5837774,
+						"name": "MY LAST WORDS",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2024-12-29",
+						"vote_count": 18,
+						"episode_type": "mid_season",
+						"vote_average": 6.6,
+						"season_number": 2,
+						"episode_number": 40,
+						"production_code": ""
+					},
+					{
+						"id": 7338204,
+						"name": "GOD OF THUNDER",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2026-07-25",
+						"vote_count": 13,
+						"episode_type": "standard",
+						"vote_average": 6.5,
+						"season_number": 2,
+						"episode_number": 41,
+						"production_code": ""
+					},
+					{
+						"id": 7470569,
+						"name": "SON OF DARKNESS",
+						"runtime": 25,
+						"show_id": 30984,
+						"air_date": "2026-08-01",
+						"vote_count": 18,
+						"episode_type": "standard",
+						"vote_average": 6.6,
+						"season_number": 2,
+						"episode_number": 42,
+						"production_code": ""
+					},
+					{
+						"id": 7470571,
+						"name": "BLOOD FOR MY BONE",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2026-08-08",
+						"vote_count": 16,
+						"episode_type": "standard",
+						"vote_average": 6.6,
+						"season_number": 2,
+						"episode_number": 43,
+						"production_code": ""
+					},
+					{
+						"id": 7470573,
+						"name": "THE PERFECT CRIMSON",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2026-08-15",
+						"vote_count": 18,
+						"episode_type": "standard",
+						"vote_average": 6.9,
+						"season_number": 2,
+						"episode_number": 44,
+						"production_code": ""
+					},
+					{
+						"id": 7470575,
+						"name": "DEFEND YOU",
+						"runtime": 27,
+						"show_id": 30984,
+						"air_date": "2026-08-22",
+						"vote_count": 26,
+						"episode_type": "standard",
+						"vote_average": 7.8,
+						"season_number": 2,
+						"episode_number": 45,
+						"production_code": ""
+					},
+					{
+						"id": 7470576,
+						"name": "THE END",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2026-08-29",
+						"vote_count": 12,
+						"episode_type": "standard",
+						"vote_average": 6,
+						"season_number": 2,
+						"episode_number": 46,
+						"production_code": ""
+					},
+					{
+						"id": 7470577,
+						"name": "THE END 2",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2026-09-05",
+						"vote_count": 11,
+						"episode_type": "standard",
+						"vote_average": 6.7,
+						"season_number": 2,
+						"episode_number": 47,
+						"production_code": ""
+					},
+					{
+						"id": 7470579,
+						"name": "THE END TWO WORLD",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2026-09-12",
+						"vote_count": 13,
+						"episode_type": "standard",
+						"vote_average": 6.8,
+						"season_number": 2,
+						"episode_number": 48,
+						"production_code": ""
+					},
+					{
+						"id": 7470583,
+						"name": "THE BLADE",
+						"runtime": 27,
+						"show_id": 30984,
+						"air_date": "2026-10-20",
+						"vote_count": 10,
+						"episode_type": "standard",
+						"vote_average": 6.9,
+						"season_number": 2,
+						"episode_number": 49,
+						"production_code": ""
+					},
+					{
+						"id": 7470587,
+						"name": "DEATH & STRAWBERRY",
+						"runtime": 24,
+						"show_id": 30984,
+						"air_date": "2026-10-27",
+						"vote_count": 7,
+						"episode_type": "finale",
+						"vote_average": 6.4,
+						"season_number": 2,
+						"episode_number": 50,
+						"production_code": ""
+					}
+				],
+				"networks": [
+					{
+						"id": 98,
+						"name": "TV Tokyo",
+						"logo_path": "/jnuO8pZNEBLEq5YaOP1f5OkmG91.png",
+						"origin_country": "JP"
+					},
+					{
+						"id": 3471,
+						"name": "BS TV Tokyo",
+						"logo_path": "/a19TItuT3En6OVTqQ7RQeIf4J7U.png",
+						"origin_country": "JP"
+					},
+					{
+						"id": 2064,
+						"name": "TSC",
+						"logo_path": "/qi4L1ffRabF5LJqVimCaaUYpeSj.png",
+						"origin_country": "JP"
+					},
+					{
+						"id": 252,
+						"name": "TV Aichi",
+						"logo_path": "/zFZ5KCuvx7K0vP9XgGcidfXjuUd.png",
+						"origin_country": "JP"
+					},
+					{
+						"id": 824,
+						"name": "TV Osaka",
+						"logo_path": "/6foQmoPac7WCDnDuDbuCZklmDuA.png",
+						"origin_country": "JP"
+					},
+					{
+						"id": 938,
+						"name": "TVh",
+						"logo_path": "/f12LLqBVFnDVIY8HidhWEitI77c.png",
+						"origin_country": "JP"
+					},
+					{
+						"id": 822,
+						"name": "TVQ",
+						"logo_path": "/gOlBe3BMo5WJHeUlWBBfKawgdiO.png",
+						"origin_country": "JP"
+					}
+				],
+				"vote_average": 7.4,
+				"season_number": 2
+			}
+		},
+		"episodeShow": {
+			"tt2359704": null,
+			"tt0434665": null
+		},
+		"seasonEpisodes": {},
+		"anime": {
+			"fribb": [
+				{
+					"type": "TV",
+					"anidb_id": 2369,
+					"anilist_id": 269,
+					"animecountdown_id": 41066,
+					"animenewsnetwork_id": 4240,
+					"anime-planet_id": "bleach",
+					"anisearch_id": 1078,
+					"imdb_id": ["tt0434665"],
+					"kitsu_id": 244,
+					"livechart_id": 3340,
+					"mal_id": 269,
+					"simkl_id": 41066,
+					"themoviedb_id": {
+						"tv": 30984
+					},
+					"tvdb_id": 74796,
+					"season": {
+						"tmdb": 1
+					}
+				},
+				{
+					"type": "TV",
+					"anidb_id": 9304,
+					"anilist_id": 14719,
+					"animecountdown_id": 38049,
+					"animenewsnetwork_id": 14445,
+					"anime-planet_id": "jojos-bizarre-adventure-2012",
+					"anisearch_id": 7946,
+					"imdb_id": ["tt2359704"],
+					"kitsu_id": 7158,
+					"livechart_id": 945,
+					"mal_id": 14719,
+					"simkl_id": 38049,
+					"themoviedb_id": {
+						"tv": 45790
+					},
+					"tvdb_id": 262954,
+					"season": {
+						"tvdb": 1,
+						"tmdb": 1
+					}
+				},
+				{
+					"type": "TV",
+					"anidb_id": 10206,
+					"anilist_id": 20474,
+					"animecountdown_id": 45984,
+					"animenewsnetwork_id": 15692,
+					"anime-planet_id": "jojos-bizarre-adventure-stardust-crusaders",
+					"anisearch_id": 9149,
+					"imdb_id": ["tt2359704"],
+					"kitsu_id": 8063,
+					"livechart_id": 280,
+					"mal_id": 20899,
+					"simkl_id": 45984,
+					"themoviedb_id": {
+						"tv": 45790
+					},
+					"tvdb_id": 262954,
+					"season": {
+						"tvdb": 2,
+						"tmdb": 2
+					}
+				},
+				{
+					"type": "TV",
+					"anidb_id": 10835,
+					"anilist_id": 20799,
+					"animecountdown_id": 419352,
+					"animenewsnetwork_id": 16303,
+					"anime-planet_id": "jojos-bizarre-adventure-stardust-crusaders-battle-in-egypt",
+					"anisearch_id": 10090,
+					"imdb_id": ["tt2359704"],
+					"kitsu_id": 8739,
+					"livechart_id": 739,
+					"mal_id": 26055,
+					"simkl_id": 419352,
+					"themoviedb_id": {
+						"tv": 45790
+					},
+					"tvdb_id": 262954,
+					"season": {
+						"tvdb": 2,
+						"tmdb": 2
+					},
+					"episode_offset": {
+						"tvdb": 24,
+						"tmdb": 24
+					}
+				},
+				{
+					"type": "TV",
+					"anidb_id": 11734,
+					"anilist_id": 21450,
+					"animecountdown_id": 532312,
+					"animenewsnetwork_id": 17832,
+					"anime-planet_id": "jojos-bizarre-adventure-diamond-is-unbreakable",
+					"anisearch_id": 10985,
+					"imdb_id": ["tt2359704"],
+					"kitsu_id": 11459,
+					"livechart_id": 1891,
+					"mal_id": 31933,
+					"simkl_id": 532312,
+					"themoviedb_id": {
+						"tv": 45790
+					},
+					"tvdb_id": 262954,
+					"season": {
+						"tvdb": 3,
+						"tmdb": 3
+					}
+				},
+				{
+					"type": "OVA",
+					"anidb_id": 13812,
+					"anilist_id": 21778,
+					"animecountdown_id": 767123,
+					"animenewsnetwork_id": 19775,
+					"anime-planet_id": "thus-spoke-kishibe-rohan",
+					"imdb_id": ["tt2359704"],
+					"kitsu_id": 12064,
+					"mal_id": 33191,
+					"simkl_id": 767123,
+					"themoviedb_id": {
+						"tv": 45790
+					},
+					"tvdb_id": 262954,
+					"season": {
+						"tvdb": 0,
+						"tmdb": 0
+					}
+				},
+				{
+					"type": "TV",
+					"anidb_id": 14173,
+					"anilist_id": 102883,
+					"animecountdown_id": 847427,
+					"animenewsnetwork_id": 21131,
+					"anime-planet_id": "jojos-bizarre-adventure-golden-wind",
+					"anisearch_id": 13699,
+					"imdb_id": ["tt2359704"],
+					"kitsu_id": 41410,
+					"livechart_id": 3345,
+					"mal_id": 37991,
+					"simkl_id": 847427,
+					"themoviedb_id": {
+						"tv": 45790
+					},
+					"tvdb_id": 262954,
+					"season": {
+						"tvdb": 4,
+						"tmdb": 4
+					}
+				},
+				{
+					"type": "TV",
+					"anidb_id": 15449,
+					"anilist_id": 116674,
+					"animecountdown_id": 1300367,
+					"animenewsnetwork_id": 25066,
+					"anime-planet_id": "bleach-thousand-year-blood-war",
+					"anisearch_id": 15085,
+					"imdb_id": ["tt0434665"],
+					"kitsu_id": 43078,
+					"livechart_id": 9844,
+					"mal_id": 41467,
+					"simkl_id": 1300367,
+					"themoviedb_id": {
+						"tv": 30984
+					},
+					"tvdb_id": 74796,
+					"season": {
+						"tvdb": 17,
+						"tmdb": 2
+					}
+				},
+				{
+					"type": "ONA",
+					"anidb_id": 16187,
+					"anilist_id": 131942,
+					"animecountdown_id": 1599907,
+					"anime-planet_id": "jojos-bizarre-adventure-stone-ocean",
+					"anisearch_id": 16162,
+					"imdb_id": ["tt2359704"],
+					"kitsu_id": 44294,
+					"livechart_id": 10512,
+					"mal_id": 48661,
+					"simkl_id": 1599907,
+					"themoviedb_id": {
+						"tv": 45790
+					},
+					"tvdb_id": 262954,
+					"season": {
+						"tvdb": 5,
+						"tmdb": 5
+					}
+				},
+				{
+					"type": "ONA",
+					"anidb_id": 17286,
+					"anilist_id": 146722,
+					"animecountdown_id": 1877780,
+					"anime-planet_id": "jojos-bizarre-adventure-stone-ocean-part-ii",
+					"anisearch_id": 17246,
+					"imdb_id": ["tt2359704"],
+					"kitsu_id": 46010,
+					"mal_id": 51367,
+					"simkl_id": 1877780,
+					"themoviedb_id": {
+						"tv": 45790
+					},
+					"tvdb_id": 262954,
+					"season": {
+						"tvdb": 5,
+						"tmdb": 5
+					},
+					"episode_offset": {
+						"tvdb": 12,
+						"tmdb": 12
+					}
+				},
+				{
+					"type": "ONA",
+					"anidb_id": 17664,
+					"animecountdown_id": 2007654,
+					"anime-planet_id": "jojos-bizarre-adventure-stone-ocean-part-iii",
+					"anisearch_id": 17775,
+					"imdb_id": ["tt2359704"],
+					"kitsu_id": 46598,
+					"mal_id": 53273,
+					"simkl_id": 2007654,
+					"themoviedb_id": {
+						"tv": 45790
+					},
+					"tvdb_id": 262954,
+					"season": {
+						"tvdb": 5,
+						"tmdb": 5
+					},
+					"episode_offset": {
+						"tvdb": 24,
+						"tmdb": 24
+					}
+				},
+				{
+					"type": "TV",
+					"anidb_id": 17765,
+					"anilist_id": 159322,
+					"animecountdown_id": 2056522,
+					"animenewsnetwork_id": 26771,
+					"anime-planet_id": "bleach-thousand-year-blood-war-part-ii-the-separation",
+					"anisearch_id": 17934,
+					"imdb_id": ["tt0434665"],
+					"kitsu_id": 46903,
+					"livechart_id": 11467,
+					"mal_id": 53998,
+					"simkl_id": 2056522,
+					"themoviedb_id": {
+						"tv": 30984
+					},
+					"tvdb_id": 74796,
+					"season": {
+						"tvdb": 17,
+						"tmdb": 2
+					},
+					"episode_offset": {
+						"tvdb": 13,
+						"tmdb": 13
+					}
+				},
+				{
+					"type": "TV",
+					"anidb_id": 18220,
+					"anilist_id": 169755,
+					"animecountdown_id": 2268810,
+					"animenewsnetwork_id": 30131,
+					"anime-planet_id": "bleach-thousand-year-blood-war-part-iii-the-conflict",
+					"anisearch_id": 18732,
+					"imdb_id": ["tt0434665"],
+					"kitsu_id": 48015,
+					"livechart_id": 11468,
+					"mal_id": 56784,
+					"simkl_id": 2268810,
+					"themoviedb_id": {
+						"tv": 30984
+					},
+					"tvdb_id": 74796,
+					"season": {
+						"tvdb": 17,
+						"tmdb": 2
+					},
+					"episode_offset": {
+						"tvdb": 26,
+						"tmdb": 26
+					}
+				},
+				{
+					"type": "TV",
+					"anidb_id": 19079,
+					"anilist_id": 185874,
+					"animecountdown_id": 2671730,
+					"animenewsnetwork_id": 34242,
+					"anime-planet_id": "bleach-thousand-year-blood-war-part-iv-the-calamity",
+					"anisearch_id": 20029,
+					"imdb_id": ["tt0434665"],
+					"kitsu_id": 49444,
+					"livechart_id": 11469,
+					"mal_id": 60636,
+					"simkl_id": 2671730,
+					"themoviedb_id": {
+						"tv": 30984
+					},
+					"tvdb_id": 74796,
+					"season": {
+						"tvdb": 17,
+						"tmdb": 2
+					},
+					"episode_offset": {
+						"tvdb": 40,
+						"tmdb": 40
+					}
+				},
+				{
+					"type": "ONA",
+					"anidb_id": 19287,
+					"anilist_id": 190327,
+					"animecountdown_id": 2754038,
+					"animenewsnetwork_id": 35638,
+					"anime-planet_id": "jojos-bizarre-adventure-steel-ball-run-1st-stage",
+					"anisearch_id": 20466,
+					"imdb_id": ["tt2359704"],
+					"kitsu_id": 49847,
+					"livechart_id": 13139,
+					"mal_id": 61469,
+					"simkl_id": 2754038,
+					"themoviedb_id": {
+						"tv": 45790
+					},
+					"tvdb_id": 262954,
+					"season": {
+						"tvdb": 6,
+						"tmdb": 6
+					}
+				}
+			],
+			"titles": [
+				{
+					"anidbId": 2369,
+					"names": [
+						"Bleach",
+						"Bleach",
+						"بليتش",
+						"بلیچ",
+						"`בליץ",
+						"BLEACH",
+						"블리치",
+						"Блич",
+						"Izbeljivač",
+						"บลีช เทพมรณะ",
+						"死神",
+						"Белина",
+						"BTV",
+						"境·界",
+						"Блиич",
+						"Блийч",
+						"ブリーチ",
+						"Отбеливатель",
+						"Бліч",
+						"bleach tv"
+					]
+				},
+				{
+					"anidbId": 9304,
+					"names": [
+						"JoJo no Kimyou na Bouken (2012)",
+						"JoJo no Kimyou na Bouken (2012)",
+						"مغامرات جوجو العجيبة",
+						"JoJova prazvláštní dobrodružství (2012)",
+						"JoJo`s Bizarre Adventure (2012)",
+						"Jojo`s Bizarre Adventure (2012)",
+						"JoJo bizarr kalandja (2012)",
+						"ジョジョの奇妙な冒険 (2012)",
+						"죠죠의 기묘한 모험 (2012)",
+						"Невероятные приключения ДжоДжо (2012)",
+						"โจโจ้ ล่าข้ามศตวรรษ (2012)",
+						"Cuộc phiêu lưu kì lạ của JoJo (2012)",
+						"JoJo的奇妙冒险 (2012)",
+						"JoJo的奇妙冒險 (2012)",
+						"جوجو 1",
+						"JJBA 2012",
+						"jojo1",
+						"Химерні пригоди ДжоДжо (2012)",
+						"JoJo 2012",
+						"jojo s1",
+						"(مغامرات جوجو العجيبة (2012",
+						"Невероятните приключения на Джо-Джо (2012)",
+						"ההרפתקה המוזרה של ג`וג`ו (2012)",
+						"Aventurile Bizare ale lui JoJo (2012)",
+						"Sângele Trecutului",
+						"Tendința Spre Luptă",
+						"Battle Tendency",
+						"Phantom Blood"
+					]
+				},
+				{
+					"anidbId": 10206,
+					"names": [
+						"JoJo no Kimyou na Bouken: Stardust Crusaders",
+						"JoJo no Kimyou na Bouken: Stardust Crusaders",
+						"JoJo`s Bizarre Adventure: Stardust Crusaders",
+						"ジョジョの奇妙な冒険 スターダストクルセイダース",
+						"JoJo的奇妙冒险 星尘斗士",
+						"JOJO 的奇妙冒險 星塵鬥士",
+						"جوجو 3",
+						"JJBA 2014",
+						"JJBASC",
+						"jojo2",
+						"JoJo 2014",
+						"jojo s2",
+						"jojosc",
+						"مغامرة جوجو الغريبة - ستاردست الصليبيين",
+						"Невероятните приключения на Джо-Джо и звездните кръстоносци",
+						"JoJo`s Bizarre Adventure Part 3",
+						"ההרפתקה המוזרה של ג`וג`ו: צלבני אבק הכוכבים",
+						"Jojo Paladinos Das Estrelas",
+						"Aventurile Bizare ale lui JoJo Partea 3: Vitejii Stelelor"
+					]
+				},
+				{
+					"anidbId": 10835,
+					"names": [
+						"JoJo no Kimyou na Bouken: Stardust Crusaders (2015)",
+						"JoJo no Kimyou na Bouken: Stardust Crusaders (2015)",
+						"JoJo`s Bizarre Adventure: Stardust Crusaders - Battle in Egypt",
+						"ジョジョの奇妙な冒険 スターダストクルセイダース (2015)",
+						"JoJo的奇妙冒险 星尘斗士 (2015)",
+						"JoJo的奇妙冒險 星塵鬥士 (2015)",
+						"جوجو 2",
+						"JJBASC2",
+						"jojo3",
+						"JJBA 2015",
+						"JoJo 2015",
+						"jojo s3",
+						"jojosc2",
+						"Невероятните приключения на Джо-Джо и звездните кръстоносци: Египет",
+						"JoJo Part III: Stardust Crusaders (2015)",
+						"JoJo`s Bizarre Adventure: Stardust Crusaders (2015)",
+						"JoJo`s Bizarre Adventure: Stardust Crusaders Egypt Arc",
+						"ההרפתקה המוזרה של ג`וג`ו: צלבני אבק הכוכבים - הקרב במצרים",
+						"ジョジョの奇妙な冒険 スターダストクルセイダース エジプト編",
+						"Jojo Paladinos Das Estrelas - Batalha do Egito",
+						"Aventurile Bizare ale lui JoJo Partea 3: Vitejii Stelelor - Lupta din Egipt",
+						"Невероятное приключение ДжоДжо: Рыцари звёздной пыли",
+						"JoJo no Kimyou na Bouken: Stardust Crusaders - Egypt Hen"
+					]
+				},
+				{
+					"anidbId": 11734,
+					"names": [
+						"JoJo no Kimyou na Bouken: Diamond wa Kudakenai",
+						"JoJo no Kimyou na Bouken: Diamond wa Kudakenai",
+						"JoJo`s Bizarre Adventure: Diamond Is Unbreakable",
+						"ジョジョの奇妙な冒険 ダイヤモンドは砕けない",
+						"JOJO的奇妙冒险 不灭钻石",
+						"JOJO 的奇妙冒險 不滅鑽石",
+						"جوجو الرابع",
+						"JJBA 2016",
+						"JJBADU",
+						"jojo4",
+						"JoJo 2016",
+						"jojo s4",
+						"jojodk",
+						"Невероятните приключения на Джо-Джо: Вечен диамант",
+						"Jojo`s Bizarre Adventure Part 4: Diamond is Unbreakable",
+						"JoJo`s Bizarre Adventure: Diamond Is Not Crash",
+						"ההרפתקה המוזרה של ג`וג`ו: היהלום בלתי שביר",
+						"Aventurile Bizare ale lui JoJo Partea 4: Diamant Indestructibil"
+					]
+				},
+				{
+					"anidbId": 13812,
+					"names": [
+						"Kishibe Rohan wa Ugokanai",
+						"Kishibe Rohan wa Ugokanai",
+						"Tak pravil Kišibe Rohan",
+						"Αυτά Είπε ο Ρόχαν Κίσιμπε",
+						"Thus Spoke Kishibe Rohan",
+						"Así habló Kishibe Rohan",
+						"Rohan Kishibe",
+						"כה אמר רוהאן קישיבה",
+						"Tako je govorio Kishibe Rohan",
+						"Így szólt Kishibe Rohan",
+						"岸辺露伴は動かない",
+						"키시베 로한은 움직이지 않는다",
+						"Assim Falava Kishibe Rohan",
+						"Astfel Grăi Kishibe Rohan",
+						"Так говорил Рохан Кисибэ",
+						"คิชิเบะ โรฮัง ไม่เคลื่อนไหว",
+						"Kishibe Rohan đã nói vậy",
+						"岸边露伴一动也不动",
+						"岸邊露伴一動也不動",
+						"على لسان كيشيبي روهان",
+						"jojo ova",
+						"كيشيبي روهان لا يتحرك"
+					]
+				},
+				{
+					"anidbId": 14173,
+					"names": [
+						"JoJo no Kimyou na Bouken: Ougon no Kaze",
+						"JoJo no Kimyou na Bouken: Ougon no Kaze",
+						"JoJo`s Bizarre Adventure: Golden Wind",
+						"ジョジョの奇妙な冒険 黄金の風",
+						"Невероятные приключения Джоджо: Золотой ветер",
+						"JOJO的奇妙冒险 黄金之风",
+						"JOJO 的奇妙冒險 黃金之風",
+						"جوجو 5",
+						"JJBA 2018",
+						"JJBAGW",
+						"jojo5",
+						"JoJo 2018",
+						"jojo s5",
+						"Невероятните приключения на Джо-Джо: Вятър от злато",
+						"ההרפתקה המוזרה של ג`וג`ו: רוח מוזהבת",
+						"Vento Aureo",
+						"Jojo Ventania Dourada",
+						"Aventurile Bizare ale lui JoJo Partea 5: Vântul de Aur"
+					]
+				},
+				{
+					"anidbId": 15449,
+					"names": [
+						"Bleach: Sennen Kessen Hen",
+						"Bleach: Sennen Kessen Hen",
+						"Bleach: Thousand-Year Blood War",
+						"BLEACH 千年血戦篇",
+						"死神 千年血战篇",
+						"BLEACH 死神 千年血戰篇",
+						"btv (2022)",
+						"Bleach: Хилядолетната кървава война",
+						"Bleach 2",
+						"블리치 천년혈전"
+					]
+				},
+				{
+					"anidbId": 16187,
+					"names": [
+						"JoJo no Kimyou na Bouken: Stone Ocean",
+						"JoJo no Kimyou na Bouken: Stone Ocean",
+						"JoJo`s Bizarre Adventure: Stone Ocean",
+						"ジョジョの奇妙な冒険 ストーンオーシャン",
+						"JOJO的奇妙冒险 石之海",
+						"jojo s6",
+						"jojo6",
+						"Aventurile Bizare ale lui JoJo Partea 6: Ocean de Piatră"
+					]
+				},
+				{
+					"anidbId": 17286,
+					"names": [
+						"JoJo no Kimyou na Bouken: Stone Ocean (Part 2)",
+						"JoJo no Kimyou na Bouken: Stone Ocean (Part 2)",
+						"JoJo`s Bizarre Adventure: Stone Ocean (Part 2)",
+						"ジョジョの奇妙な冒険 ストーンオーシャン (パート2)",
+						"JOJO的奇妙冒险 石之海 Part.2",
+						"jojo s6.2",
+						"JoJo 2022",
+						"jojo6"
+					]
+				},
+				{
+					"anidbId": 17664,
+					"names": [
+						"JoJo no Kimyou na Bouken: Stone Ocean (Part 3)",
+						"JoJo no Kimyou na Bouken: Stone Ocean (Part 3)",
+						"JoJo`s Bizarre Adventure: Stone Ocean (Part 3)",
+						"ジョジョの奇妙な冒険 ストーンオーシャン (パート3)",
+						"JOJO的奇妙冒险 石之海 Part.3",
+						"jojo s6.3"
+					]
+				},
+				{
+					"anidbId": 17765,
+					"names": [
+						"Bleach: Sennen Kessen Hen - Ketsubetsu Tan",
+						"Bleach: Sennen Kessen Hen - Ketsubetsu Tan",
+						"Bleach: Thousand-Year Blood War - The Separation",
+						"BLEACH 千年血戦篇-訣別譚-",
+						"BLEACH 死神 千年血战篇-诀别谭-",
+						"BLEACH 死神 千年血戰篇-訣別譚-"
+					]
+				},
+				{
+					"anidbId": 18220,
+					"names": [
+						"Bleach: Sennen Kessen Hen - Soukoku Tan",
+						"Bleach: Sennen Kessen Hen - Soukoku Tan",
+						"Bleach: Thousand-Year Blood War - The Conflict",
+						"BLEACH 千年血戦篇-相剋譚-",
+						"BLEACH 死神 千年血战篇 -相克谭-",
+						"BLEACH 死神 千年血戰篇 -相剋譚-"
+					]
+				},
+				{
+					"anidbId": 19079,
+					"names": [
+						"Bleach: Sennen Kessen Hen - Kashin Tan",
+						"Bleach: Sennen Kessen Hen - Kashin Tan",
+						"Bleach: Thousand-Year Blood War - The Calamity",
+						"BLEACH 千年血戦篇-禍進譚-",
+						"BLEACH 千年血戦篇 最終クール",
+						"Bleach: Sennen Kessen Hen Saishuu Cour",
+						"Bleach: Sennen Kessen-hen - Kashin-tan",
+						"Bleach: Thousand-Year Blood War - The Calamity Arc",
+						"Bleach: Thousand-Year Blood War Final Part"
+					]
+				},
+				{
+					"anidbId": 19287,
+					"names": [
+						"Steel Ball Run: JoJo no Kimyou na Bouken",
+						"Steel Ball Run: JoJo no Kimyou na Bouken",
+						"スティール・ボール・ラン ジョジョの奇妙な冒険",
+						"מרוץ סטיל בול: ההרפתקה המוזרה של ג`וג`ו",
+						"Steel Ball Run: JoJo’s Bizarre Adventure"
+					]
+				},
+				{
+					"anidbId": 2369,
+					"names": [
+						"Bleach",
+						"'בליץ",
+						"BLEACH",
+						"BLEACH - ブリーチ -",
+						"BTV",
+						"Izbeljivač",
+						"`בליץ",
+						"bleach tv",
+						"Белина",
+						"Блиич",
+						"Блийч",
+						"Блич",
+						"Бліч",
+						"Отбеливатель",
+						"بليتش",
+						"بليچ - Persian",
+						"بلیچ",
+						"บลีช เทพมรณะ",
+						"เทพมรณะ",
+						"ブリーチ",
+						"境·界",
+						"死神",
+						"漂靈",
+						"블리치"
+					]
+				},
+				{
+					"anidbId": 15449,
+					"names": [
+						"Bleach: Sennen Kessen-hen",
+						"BLEACH - ブリーチ - 千年血戦篇",
+						"BLEACH TYBW",
+						"BLEACH 千年血戦篇",
+						"BLEACH 死神 千年血戰篇",
+						"BLEACH: Sennen Kessen-hen",
+						"BLEACH: The Blood Warfare",
+						"BLEACH: Thousand-Year Blood War",
+						"BLEACH: Thousand-Year Blood War Part 1 - The Blood Warfare",
+						"Bleach 2",
+						"Bleach : Thousand-Year Blood War",
+						"Bleach Season 2",
+						"Bleach Sennen Kessen-hen",
+						"Bleach2",
+						"Bleach: Chitose Kessen Hen",
+						"Bleach: La guerre sanglante de mille ans",
+						"Bleach: Sennen Kessen Hen",
+						"Bleach: Thousand-Year Blood War",
+						"Bleach: Thousand-Year Blood War Arc",
+						"Bleach: Хилядолетната кървава война",
+						"btv (2022)",
+						"بليتش: حرب الألف سنة الدموية",
+						"บลีช เทพมรณะ สงครามเลือดพันปี",
+						"死神 千年血战篇",
+						"블리치 천년혈전"
+					]
+				},
+				{
+					"anidbId": 19079,
+					"names": [
+						"Bleach: Sennen Kessen-hen - Kashin-tan",
+						"BLEACH TYBW",
+						"BLEACH 千年血戦篇 第4クール",
+						"BLEACH 千年血戦篇-相剋譚-",
+						"BLEACH 千年血戦篇-禍進譚-",
+						"BLEACH 千年血戦篇ー禍進譚ー",
+						"BLEACH: Sennen Kessen-hen - Kashin-tan",
+						"BLEACH: Sennen Kessen-hen - Kashin-tan -",
+						"BLEACH: Thousand-Year Blood War - The Calamity",
+						"BLEACH: Thousand-Year Blood War - The Calamity -",
+						"BLEACH: Thousand-Year Blood War Final Part - The Calamity",
+						"BLEACH: Thousand-Year Blood War Part 4",
+						"BLEACH: Thousand-Year Blood War Part 4 - The Calamity",
+						"BLEACH: Thousand-Year Blood War The Final Part",
+						"BLEACH: Thousand-Year Blood War The Final Season",
+						"Bleach: Sennen Kessen Hen - Kashin Tan",
+						"Bleach: Sennen Kessen-hen - Kashin Tan",
+						"Bleach: Sennen Kessen-hen Part 4",
+						"Bleach: Sennen Kessen-hen: Part IV - Wazawai Suzumu-tan",
+						"Bleach: Thousand-Year Blood War - The Calamity",
+						"Bleach: Thousand-Year Blood War Part 4 - The Calamity",
+						"Bleach: Thousand-Year Blood War: Part IV - The Calamity"
+					]
+				},
+				{
+					"anidbId": 17765,
+					"names": [
+						"Bleach: Sennen Kessen-hen - Ketsubetsu-tan",
+						"BLEACH TYBW",
+						"BLEACH 千年血戦篇",
+						"BLEACH 千年血戦篇 2クール",
+						"BLEACH 千年血戦篇 第2クール",
+						"BLEACH 千年血戦篇-訣別譚-",
+						"BLEACH 死神 千年血战篇-诀别谭-",
+						"BLEACH 死神 千年血戰篇-訣別譚-",
+						"BLEACH: Sennen Kessen-hen - Ketsubetsu-tan",
+						"BLEACH: Sennen Kessen-hen - Ketsubetsu-tan -",
+						"BLEACH: Thousand Year Blood War Part 2",
+						"BLEACH: Thousand-Year Blood War - The Separation",
+						"BLEACH: Thousand-Year Blood War - The Separation -",
+						"BLEACH: Thousand-Year Blood War Part 2",
+						"BLEACH: Thousand-Year Blood War Part 2 - The Separation",
+						"Bleach 2 Part 2",
+						"Bleach : Thousand-Year Blood War - Partie 2",
+						"Bleach Season 3",
+						"Bleach Sennen Kessen-hen Ketsubetsutan",
+						"Bleach3",
+						"Bleach: Sennen Kessen Hen - Ketsubetsu Tan",
+						"Bleach: Sennen Kessen Hen Part 2",
+						"Bleach: Sennen Kessen-hen - Ketsubetsu Tan",
+						"Bleach: Thousand-Year Blood War",
+						"Bleach: Thousand-Year Blood War (2023)",
+						"Bleach: Thousand-Year Blood War - Part 2",
+						"Bleach: Thousand-Year Blood War - Parte 2",
+						"Bleach: Thousand-Year Blood War - Teil 2",
+						"Bleach: Thousand-Year Blood War - The Separation",
+						"Bleach: Thousand-Year Blood War Arc Part 2",
+						"Bleach: Thousand-Year Blood War Part 2",
+						"Bleach: Thousand-Year Blood War: Part II - The Separation",
+						"บลีช เทพมรณะ สงครามเลือดพันปี – การแยกจาก"
+					]
+				},
+				{
+					"anidbId": 18220,
+					"names": [
+						"Bleach: Sennen Kessen-hen - Soukoku-tan",
+						"BLEACH TYBW",
+						"BLEACH 千年血戦篇 3クール",
+						"BLEACH 千年血戦篇 第3クール",
+						"BLEACH 千年血戦篇-相剋譚-",
+						"BLEACH 死神 千年血战篇 -相克谭-",
+						"BLEACH 死神 千年血戰篇 -相剋譚-",
+						"BLEACH: Sennen Kessen-hen - Soukoku-tan",
+						"BLEACH: Sennen Kessen-hen - Soukoku-tan -",
+						"BLEACH: Thousand Year Blood War Part 3",
+						"BLEACH: Thousand-Year Blood War - The Conflict",
+						"BLEACH: Thousand-Year Blood War - The Conflict -",
+						"BLEACH: Thousand-Year Blood War Part 3",
+						"BLEACH: Thousand-Year Blood War Part 3 - The Conflict",
+						"BLEACH千年血戦篇-相剋譚-",
+						"Bleach 4",
+						"Bleach Season 4",
+						"Bleach Sennen Kessen-hen Sōkokutan",
+						"Bleach: Sennen Kessen Hen - Soukoku Tan",
+						"Bleach: Sennen Kessen Hen Part 3",
+						"Bleach: Sennen Kessen-hen - Sōkoku-tan",
+						"Bleach: Sennen Kessen-hen Part 3",
+						"Bleach: Thousand-Year Blood War - Saison 3",
+						"Bleach: Thousand-Year Blood War - Staffel 3",
+						"Bleach: Thousand-Year Blood War - Stagione 3",
+						"Bleach: Thousand-Year Blood War - Temporada 3",
+						"Bleach: Thousand-Year Blood War - The Conflict",
+						"Bleach: Thousand-Year Blood War Arc Part 3",
+						"Bleach: Thousand-Year Blood War Part 3",
+						"Bleach: Thousand-Year Blood War Part 3 - The Conflict",
+						"Bleach: Thousand-Year Blood War: Part III - The Conflict",
+						"บลีช เทพมรณะ สงครามเลือดพันปี – ความขัดแย้ง"
+					]
+				},
+				{
+					"anidbId": 9304,
+					"names": [
+						"JoJo no Kimyou na Bouken (TV)",
+						"(مغامرات جوجو العجيبة (2012",
+						"Aventurile Bizare ale lui JoJo (2012)",
+						"Battle Tendency",
+						"Cuộc phiêu lưu kì lạ của JoJo (2012)",
+						"JJBA",
+						"JJBA 2012",
+						"JoJo 2012",
+						"JoJo : Les Aventures Bizarre des Jojo",
+						"JoJo bizarr kalandja (2012)",
+						"JoJo no Kimyou na Bouken (2012)",
+						"JoJo no Kimyou na Bouken: Sentou Chouryuu",
+						"JoJo no Kimyō na Bōken",
+						"JoJo no Kimyō na Bōken (2012)",
+						"JoJo 奇妙冒險 (2012)",
+						"JoJo's Bizarre Adventure",
+						"JoJo's Bizarre Adventure (2012)",
+						"JoJo's Bizarre Adventure (TV)",
+						"JoJo's Bizarre Adventure The Animation",
+						"JoJo's Bizarre Adventure. Phantom Blood",
+						"JoJo's Bizarre Adventure: Battle Tendency",
+						"JoJo's Bizarre Adventure: Phantom Blood",
+						"JoJova prazvláštní dobrodružství (2012)",
+						"JoJo’s Bizarre Adventure",
+						"JoJo’s Bizarre Adventure (2012)",
+						"JoJo’s Bizarre Adventure Phantom Blood + Battle Tendency",
+						"JoJo的奇妙冒险",
+						"JoJo的奇妙冒险 (2012)",
+						"JoJo的奇妙冒險 (2012)",
+						"Jojo",
+						"Jojo’s Bizarre Adventure (2012)",
+						"Las Aventuras Bizarras de JoJo",
+						"Le Bizzarre Avventure di JoJo (2012)",
+						"Le bizzarre avventure di JoJo",
+						"Le bizzarre avventure di JoJo (2012)",
+						"Le bizzarre avventure di JoJo: Battle Tendency",
+						"Le bizzarre avventure di JoJo: Phantom Blood",
+						"Les Aventures Bizarres de JoJo",
+						"Les aventures bizarres des JoJo (2012)",
+						"Phantom Blood",
+						"Sentou Chouryuu",
+						"Sângele Trecutului",
+						"Tendința Spre Luptă",
+						"jojo s1",
+						"jojo1",
+						"Невероятните приключения на Джо-Джо (2012)",
+						"Невероятные приключения ДжоДжо (2012)",
+						"Невероятные приключения ДжоДжо: Призрачная кровь",
+						"Невероятные приключения ДжоДжо: Стремление к бою",
+						"Химерні пригоди ДжоДжо (2012)",
+						"Химерні пригоди ДжоДжо: Примарна кров",
+						"Химерні пригоди ДжоДжо: Тяжіння до бою",
+						"ההרפתקה המוזרה של ג`וג`ו (2012)",
+						"جوجو 1",
+						"مغامرات جوجو العجيبة",
+						"مغامرات جوجو العجيبة:الدماء الوهمية",
+						"مغامرات جوجو العجيبة:حمى القتال",
+						"जोजो के अनोखे कारनामे (2012)",
+						"โจโจ้ ล่าข้ามศตวรรษ (2012)",
+						"ジョジョの奇妙な冒険",
+						"ジョジョの奇妙な冒険 (2012)",
+						"ジョジョの奇妙な冒険 (TV)",
+						"ジョジョの奇妙な冒険 （2012）",
+						"죠죠의 기묘한 모험 (2012)",
+						"죠죠의 기묘한 모험 TV판"
+					]
+				},
+				{
+					"anidbId": 10206,
+					"names": [
+						"JoJo no Kimyou na Bouken Part 3: Stardust Crusaders",
+						"Aventurile Bizare ale lui JoJo Partea 3: Vitejii Stelelor",
+						"Dai San Bu Kujo Jotaro: Mirai e no Isan",
+						"Dai San Bu Kuujou Joutarou: Mirai e no Isan",
+						"JJBA 2014",
+						"JJBASC",
+						"JOJO 的奇妙冒險 星塵鬥士",
+						"JoJo 2014",
+						"JoJo no Kimyou na Bouken: Stardust Crusaders",
+						"JoJo no Kimyō na Bōken: Stardust Crusaders",
+						"JoJo's Bizarre Adventure Part 3",
+						"JoJo's Bizarre Adventure Part 3: Stardust Crusaders",
+						"JoJo's Bizarre Adventure: Los cruzados de polvo de estrellas",
+						"JoJo's Bizarre Adventure: Stardust Crusaders",
+						"JoJo's Bizzare Adventure: Stardust Crusaders",
+						"JoJo’s Bizarre Adventure : Stardust Crusaders",
+						"JoJo’s Bizarre Adventure Part 3",
+						"JoJo’s Bizarre Adventure Part 3: Stardust Crusaders",
+						"JoJo’s Bizarre Adventure: Stardust Crusaders",
+						"JoJo的奇妙冒险 星尘斗士",
+						"Jojo Paladinos Das Estrelas",
+						"Jojo´s Bizarre Adventure Stardust Crusaders",
+						"Le bizzarre avventure di JoJo: Stardust Crusaders",
+						"jojo s2",
+						"jojo2",
+						"jojosc",
+						"Невероятните приключения на Джо-Джо и звездните кръстоносци",
+						"Невероятные приключения ДжоДжо: Крестоносцы звездной пыли",
+						"ההרפתקה המוזרה של ג'וג'ו: צלבני אבק כוכבים",
+						"ההרפתקה המוזרה של ג`וג`ו: צלבני אבק הכוכבים",
+						"جوجو 3",
+						"مغامرات جوجو العجيبة : فرسان غبار النجم",
+						"مغامرة جوجو الغريبة - ستاردست الصليبيين",
+						"ジョジョの奇妙な冒険 スターダストクルセイダース"
+					]
+				},
+				{
+					"anidbId": 10835,
+					"names": [
+						"JoJo no Kimyou na Bouken Part 3: Stardust Crusaders - Egypt-hen",
+						"Aventurile Bizare ale lui JoJo Partea 3: Vitejii Stelelor - Lupta din Egipt",
+						"Dai San Bu Kujo Jotaro: Mirai e no Isan",
+						"JJBA 2015",
+						"JJBASC2",
+						"JoJo 2015",
+						"JoJo Part III: Stardust Crusaders (2015)",
+						"JoJo no Kimyou na Bouken 3",
+						"JoJo no Kimyou na Bouken 3rd Season",
+						"JoJo no Kimyou na Bouken Season 3",
+						"JoJo no Kimyou na Bouken: Stardust Crusaders (2015)",
+						"JoJo no Kimyou na Bouken: Stardust Crusaders - Egypt Hen",
+						"JoJo no Kimyou na Bouken: Stardust Crusaders - Egypt-hen",
+						"JoJo no Kimyou na Bouken: Stardust Crusaders 2nd Season",
+						"JoJo no Kimyō na Bōken: Stardust Crusaders - Egypt-hen",
+						"JoJo's Bizarre Adventure Part 3",
+						"JoJo's Bizarre Adventure Part 3: Stardust Crusaders - Battle in Egypt",
+						"JoJo's Bizarre Adventure: Stardust Crusaders - Battle in Egypt",
+						"JoJo's Bizarre Adventure: Stardust Crusaders - Egypt Arc",
+						"JoJo's Bizarre Adventure: Stardust Crusaders 2nd Season",
+						"JoJo’s Bizarre Adventure 3rd Season",
+						"JoJo’s Bizarre Adventure : Stardust Crusaders - Battle in Egypt",
+						"JoJo’s Bizarre Adventure Season 3",
+						"JoJo’s Bizarre Adventure: Stardust Crusaders (2015)",
+						"JoJo’s Bizarre Adventure: Stardust Crusaders - Battle in Egypt",
+						"JoJo’s Bizarre Adventure: Stardust Crusaders - Egypt Arc",
+						"JoJo’s Bizarre Adventure: Stardust Crusaders Egypt Arc",
+						"JoJo的奇妙冒险 星尘斗士",
+						"JoJo的奇妙冒险 星尘斗士 (2015)",
+						"JoJo的奇妙冒險 星塵鬥士 (2015)",
+						"Jojo Paladinos Das Estrelas - Batalha do Egito",
+						"Jojo's Bizarre Adventures. Stardust Crusaders: Battle in Egypt Temporada 2 Parte 3",
+						"Le bizzarre avventure di JoJo: Stardust Crusaders",
+						"jojo s3",
+						"jojo3",
+						"jojosc2",
+						"Невероятните приключения на Джо-Джо и звездните кръстоносци: Египет",
+						"Невероятное приключение ДжоДжо: Рыцари звёздной пыли",
+						"ההרפתקה המוזרה של ג`וג`ו: צלבני אבק הכוכבים - הקרב במצרים",
+						"جوجو 2",
+						"ジョジョの奇妙な冒険 スターダストクルセイダース",
+						"ジョジョの奇妙な冒険 スターダストクルセイダース (2015)",
+						"ジョジョの奇妙な冒険 スターダストクルセイダース エジプト編"
+					]
+				},
+				{
+					"anidbId": 11734,
+					"names": [
+						"JoJo no Kimyou na Bouken Part 4: Diamond wa Kudakenai",
+						"Aventurile Bizare ale lui JoJo Partea 4: Diamant Indestructibil",
+						"Diamond is not Crash",
+						"JJBA 2016",
+						"JJBADU",
+						"JOJO 的奇妙冒險 不滅鑽石",
+						"JOJO的奇妙冒险 不灭钻石",
+						"JoJo 2016",
+						"JoJo no Kimyou na Bouken: Diamond wa Kudakenai",
+						"JoJo no Kimyō na Bōken: Diamond wa Kudakenai",
+						"JoJo's Bizarre Adventure Part 4: Diamond is Unbreakable",
+						"JoJo's Bizarre Adventure: Diamond Is Unbreakable",
+						"JoJo's Bizarre Adventure: Diamond is Unbreakable",
+						"JoJo’s Bizarre Adventure : Diamond Is Unbreakable",
+						"JoJo’s Bizarre Adventure Part 4: Diamond Is Unbreakable",
+						"JoJo’s Bizarre Adventure: Diamond Is Not Crash",
+						"JoJo’s Bizarre Adventure: Diamond Is Unbreakable",
+						"JoJo’s Bizarre Adventure: Diamond is Unbreakable",
+						"Jojo's Bizarre Adventure: Diamond Is Unbreakable Temporada 3",
+						"Jojo’s Bizarre Adventure Part 4: Diamond is Unbreakable",
+						"Le bizzarre avventure di JoJo: Diamond is Unbreakable",
+						"jojo s4",
+						"jojo4",
+						"jojodk",
+						"Невероятните приключения на Джо-Джо: Вечен диамант",
+						"Невероятные приключения ДжоДжо: Diamond is Unbreakable",
+						"ההרפתקה המוזרה של ג`וג`ו: היהלום בלתי שביר",
+						"جوجو الرابع",
+						"مغامرات جوجو العجيبة: الألماس غير قابل للكسر",
+						"ジョジョの奇妙な冒険 ダイヤモンドは砕けない"
+					]
+				},
+				{
+					"anidbId": 14173,
+					"names": [
+						"JoJo no Kimyou na Bouken Part 5: Ougon no Kaze",
+						"Aventurile Bizare ale lui JoJo Partea 5: Vântul de Aur",
+						"JJBA 2018",
+						"JJBAGW",
+						"JOJO 的奇妙冒險 黃金之風",
+						"JOJO的奇妙冒险 黄金之风",
+						"JoJo 2018",
+						"JoJo no Kimyou na Bouken: Ougon no Kaze",
+						"JoJo no Kimyō na Bōken: Golden Wind",
+						"JoJo no Kimyō na Bōken: Ōgon no Kaze",
+						"JoJo's Bizarre Adventure Part 5",
+						"JoJo's Bizarre Adventure Part 5: Golden Wind",
+						"JoJo's Bizarre Adventure Part 5: Vento Aureo",
+						"JoJo's Bizarre Adventure: Golden Wind",
+						"JoJo's Bizarre Adventure: Vento Aureo",
+						"JoJo’s Bizarre Adventure Part 5: Golden Wind",
+						"JoJo’s Bizarre Adventure: Golden Wind",
+						"JoJo’s Bizarre Adventure: Vento Aureo",
+						"Jojo Ventania Dourada",
+						"Jojo's Bizarre Adventure Part 5: Golden Wind",
+						"Jojo's Bizarre Adventure: Golden Wind",
+						"Le Bizzarre Avventure Di GioGio Parte 5: Vento Aureo",
+						"Le Bizzarre Avventure Di GioGio: Vento Aureo",
+						"Vento Aureo",
+						"jojo s5",
+						"jojo5",
+						"Невероятните приключения на Джо-Джо: Вятър от злато",
+						"Невероятные приключения ДжоДжо: Золотой ветер",
+						"Невероятные приключения Джоджо: Золотой ветер",
+						"ההרפתקה המוזרה של ג`וג`ו: רוח מוזהבת",
+						"جوجو 5",
+						"مغامرات جوجو العجيبة: الرياح الذهبية",
+						"ジョジョの奇妙な冒険 黄金の風"
+					]
+				},
+				{
+					"anidbId": 16187,
+					"names": [
+						"JoJo no Kimyou na Bouken Part 6: Stone Ocean",
+						"Aventurile Bizare ale lui JoJo Partea 6: Ocean de Piatră",
+						"JOJO的奇妙冒险 石之海",
+						"JoJo no Kimyou na Bouken Part 6",
+						"JoJo no Kimyou na Bouken STONE OCEAN",
+						"JoJo no Kimyou na Bouken: Stone Ocean",
+						"JoJo no Kimyou na Bouken: Sutōn Ōshan",
+						"JoJo's Bizarre Adventure Part 6",
+						"JoJo's Bizarre Adventure Part 6: Stone Ocean",
+						"JoJo's Bizarre Adventure STONE OCEAN",
+						"JoJo's Bizarre Adventure: STONE OCEAN",
+						"JoJo's Bizarre Adventure: Stone Ocean",
+						"JoJo’s Bizarre Adventure : Stone Ocean",
+						"JoJo’s Bizarre Adventure Part 6: Stone Ocean",
+						"JoJo’s Bizarre Adventure: Stone Ocean",
+						"Jojo no Kimyou na Bouken: Stone Ocean",
+						"Jojo no Kimyō na Bōken: Stone Ocean",
+						"Jojo part 6",
+						"Le bizzarre avventure di JoJo: Stone Ocean",
+						"jojo s6",
+						"jojo6",
+						"Невероятные приключения ДжоДжо: Каменный океан",
+						"Химерні пригоди ДжоДжо: Кам'яний океан",
+						"ההרפתקה המוזרה של ג'וג'ו: אוקיינוס האבן",
+						"مغامرات جوجو العجيبة: محيط الأحجار",
+						"โจโจ้ ล่าข้ามศตวรรษ ภาค 6",
+						"โจโจ้ ล่าข้ามศตวรรษ: สโตนโอเชียน",
+						"ジョジョの奇妙な冒険 ストーンオーシャン",
+						"ジョジョの奇妙な冒険ストーンオーシャン"
+					]
+				},
+				{
+					"anidbId": 17286,
+					"names": [
+						"JoJo no Kimyou na Bouken Part 6: Stone Ocean Part 2",
+						"JOJO的奇妙冒险 石之海 Part.2",
+						"JoJo 2022",
+						"JoJo no Kimyou na Bouken Part 6 (Part 2)",
+						"JoJo no Kimyou na Bouken: Stone Ocean (Part 2)",
+						"JoJo no Kimyou na Bouken: Stone Ocean Part 2",
+						"JoJo's Bizarre Adventure Part 6 (Part 2)",
+						"JoJo's Bizarre Adventure: STONE OCEAN Part 2",
+						"JoJo's Bizarre Adventure: STONE OCEAN The Final Episodes",
+						"JoJo's Bizarre Adventure: Stone Ocean",
+						"JoJo's Bizarre Adventure: Stone Ocean (Part 2)",
+						"JoJo's Bizarre Adventure: Stone Ocean - Part II",
+						"JoJo's Bizarre Adventure: Stone Ocean Part 2",
+						"JoJo’s Bizarre Adventure : Stone Ocean (Partie 2)",
+						"JoJo’s Bizarre Adventure: Stone Ocean (Part 2)",
+						"JoJo’s Bizarre Adventure: Stone Ocean (Parte 2)",
+						"JoJo’s Bizarre Adventure: Stone Ocean (Teil 2)",
+						"Jojo no Kimyou na Bouken: Stone Ocean (2022)",
+						"Jojo no Kimyou na Bouken: Stone Ocean (Part 2)",
+						"Jojo no Kimyou na Bouken: Stone Ocean - Part II",
+						"Jojo no Kimyō na Bōken: Stone Ocean (Part 2)",
+						"Le bizzarre avventure di JoJo: Stone Ocean (Parte 2)",
+						"jojo s6.2",
+						"jojo6",
+						"ジョジョの奇妙な冒険 ストーンオーシャン",
+						"ジョジョの奇妙な冒険 ストーンオーシャン (パート2)",
+						"ジョジョの奇妙な冒険 ストーンオーシャン 2クール",
+						"ジョジョの奇妙な冒険 ストーンオーシャン （パート2）",
+						"ジョジョの奇妙な冒険ストーンオーシャン Part II"
+					]
+				},
+				{
+					"anidbId": 17664,
+					"names": [
+						"JoJo no Kimyou na Bouken Part 6: Stone Ocean Part 3",
+						"JOJO的奇妙冒险 石之海 Part.3",
+						"JoJo no Kimyou na Bouken: Stone Ocean (Part 3)",
+						"JoJo no Kimyou na Bouken: Stone Ocean Part 3",
+						"JoJo no Kimyō na Bōken: Stone Ocean (Part 3)",
+						"JoJo's Bizarre Adventure: Stone Ocean (Part 3)",
+						"JoJo's Bizarre Adventure: Stone Ocean - Part III",
+						"JoJo's Bizarre Adventure: Stone Ocean Part 3",
+						"JoJo’s Bizarre Adventure : Stone Ocean (Partie 3)",
+						"JoJo’s Bizarre Adventure: Stone Ocean (Part 3)",
+						"JoJo’s Bizarre Adventure: Stone Ocean (Parte 2)",
+						"JoJo’s Bizarre Adventure: Stone Ocean (Teil 3)",
+						"Jojo no Kimyou na Bouken: Stone Ocean - Part III",
+						"Le bizzarre avventure di JoJo: Stone Ocean (Parte 3)",
+						"jojo s6.3",
+						"ジョジョの奇妙な冒険 ストーンオーシャン",
+						"ジョジョの奇妙な冒険 ストーンオーシャン (パート3)",
+						"ジョジョの奇妙な冒険 ストーンオーシャン 3クール",
+						"ジョジョの奇妙な冒険 ストーンオーシャン （パート3）",
+						"ジョジョの奇妙な冒険ストーンオーシャン Part III"
+					]
+				},
+				{
+					"anidbId": 13812,
+					"names": [
+						"Kishibe Rohan wa Ugokanai",
+						"Assim Falava Kishibe Rohan",
+						"Astfel Grăi Kishibe Rohan",
+						"Así habló Kishibe Rohan",
+						"Così parlò Rohan Kishibe",
+						"Kishibe Rohan đã nói vậy",
+						"Rohan Kishibe",
+						"Rohan Kishibe Does Not Move",
+						"Tak pravil Kišibe Rohan",
+						"Tako je govorio Kishibe Rohan",
+						"Thus Spoke Kishibe Rohan",
+						"Thus Spoke Rohan Kishibe",
+						"jojo ova",
+						"Így szólt Kishibe Rohan",
+						"Αυτά Είπε ο Ρόχαν Κίσιμπε",
+						"Так говорив Кішібе Рохан",
+						"Так говорил Рохан Кисибэ",
+						"כה אמר רוהאן קישיבה",
+						"على لسان كيشيبي روهان",
+						"كيشيبي روهان لا يتحرك",
+						"คิชิเบะ โรฮัง ไม่เคลื่อนไหว",
+						"岸边露伴一动也不动",
+						"岸辺露伴は動かない",
+						"岸辺露伴は動かない 六壁坂",
+						"岸辺露伴は動かない 富豪村",
+						"岸邊露伴一動也不動",
+						"키시베 로한은 움직이지 않는다"
+					]
+				},
+				{
+					"anidbId": 19287,
+					"names": [
+						"Steel Ball Run: JoJo no Kimyou na Bouken",
+						"JoJo no Kimyou na Bouken Part 7: Steel Ball Run",
+						"JoJo no Kimyou na Bouken: Steel Ball Run",
+						"JoJo no Kimyou na Bouken: Steel Ball Run - 1st STAGE",
+						"JoJo's Bizarre Adventure Part 7: Steel Ball Run",
+						"JoJo's Bizarre Adventure: Part 7–Steel Ball Run",
+						"JoJo's Bizarre Adventure: Steel Ball Run",
+						"JoJo's Bizarre Adventure: Steel Ball Run - 1st Stage",
+						"JoJo’s Bizarre Adventure: Part 7",
+						"JoJo’s Bizarre Adventure: Steel Ball Run",
+						"Jojo no Kimyou na Bouken: Steel Ball Run - 1st Stage",
+						"SBR",
+						"STEEL BALL RUN JoJo no Kimyou na Bouken",
+						"STEEL BALL RUN JoJo's Bizarre Adventure",
+						"STEEL BALL RUN JoJo's Bizarre Adventure 1st STAGE",
+						"STEEL BALL RUN JoJo’s Bizarre Adventure",
+						"Steel Ball Run : Jojo’s Bizarre Adventure",
+						"Steel Ball Run: JoJo's Bizarre Adventure",
+						"Steel Ball Run: JoJo’s Bizarre Adventure",
+						"Steel Ball Run: Jojo no Kimyou na Bouken",
+						"Steel Ball Run: Jojo no Kimyō na Bōken",
+						"Steel Ball Run: Jojo’s Bizarre Adventure",
+						"Steel Ball Run: Le bizzarre avventure di Jojo",
+						"ГОНКА «СТАЛЬНОЙ ШАР»: Невероятные приключения ДжоДжо",
+						"Перегони «Сталева куля»: Химерні пригоди ДжоДжо",
+						"מרוץ סטיל בול: ההרפתקה המוזרה של ג`וג`ו",
+						"ジョジョの奇妙な冒険 STEEL BALL RUN - 1st Stage",
+						"ジョジョの奇妙な冒険 スティール・ボール・ラン",
+						"ジョジョの奇妙な冒険 スティール・ボール・ラン 1st STAGE",
+						"スティール・ボール・ラン ジョジョの奇妙な冒険"
+					]
+				}
+			]
+		}
+	},
+	"requests": [
+		{
+			"name": "JoJos.Bizarre.Adventure.Steel.Ball.Run.E06.MULTi.1080p.WEB.x264-AMB3R",
+			"imdbId": "tt2359704",
+			"files": [
+				{
+					"path": "jojos.bizarre.adventure.steel.ball.run.e06.multi.1080p.web.x264-amb3r.mkv",
+					"folder": ""
+				}
+			]
+		},
+		{
+			"name": "Bleach.Thousand-Year.Blood.War.Part.4.E03.MULTi.1080p.WEB.x264-AMB3R",
+			"imdbId": "tt0434665",
+			"files": [
+				{
+					"path": "bleach.thousand-year.blood.war.part.4.e03.multi.1080p.web.h264-amb3r.mkv",
+					"folder": ""
+				}
+			]
+		}
+	]
+}
