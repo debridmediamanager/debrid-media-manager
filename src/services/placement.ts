@@ -103,6 +103,13 @@ export interface PlacedFile {
 	 */
 	tmdbEpisodeId: number | null;
 	/**
+	 * TVDB's id for that episode, and IMDb's where it is known: Plex's agent lists no TMDB id on many
+	 * episodes (Animaniacs' S1E44-E47 carry only IMDb's and TVDB's), and its rows number as TVDB
+	 * does, so rex finds Plex's row by whichever of the three it lists. Absent where not known.
+	 */
+	tvdbEpisodeId?: number;
+	imdbEpisodeId?: string;
+	/**
 	 * The file's part of TMDB's episode (1, 2, …), where it holds only one: TVDB's S04E14 of Lost
 	 * is the second part of TMDB's S4E13. Null where the file is the whole episode; only for a
 	 * request that sends `parts`.
@@ -365,6 +372,7 @@ async function placeBatch(
 			if (!waits) out[at] = await spellingLook(release, out[at], sources);
 			if (!waits) out[at] = await otherShowLook(release, out[at], sources, anime);
 			if (!waits) out[at] = await taggedFilms(release, out[at], sources);
+			if (!waits) out[at] = await episodeIdsLook(out[at], sources);
 		}
 	};
 	await Promise.all(Array.from({ length: CONCURRENCY }, worker));
@@ -3217,6 +3225,144 @@ function tvdbListedLookup(details: any, sources: PlacementSources): PlacementSho
 		(listed ??= sources.tvdbEpisodes!(tvdbId)
 			.then((rows) => (rows ? listedEpisodes(rows, 'seasonNumber', 'number', 'aired') : null))
 			.catch(() => null));
+}
+
+/**
+ * Each placed episode's TVDB and IMDb ids beside TMDB's, from the lists placement reads anyway: TVDB's
+ * episode at TMDB's (`alignTvdb`, where the lists agree at the same numbers), and IMDb's episode
+ * titled as TMDB's alone in IMDb's list of the show. A file numbered by TVDB (`tvdbSeries`) is that
+ * episode of TVDB's series; one numbered by IMDb (`imdb`) is IMDb's at its numbers. Never guessed:
+ * an episode TVDB lists in parts or not at all, or IMDb titles alike twice, gets none.
+ */
+async function episodeIdsLook(
+	placed: PlacedRelease,
+	sources: PlacementSources
+): Promise<PlacedRelease> {
+	if (placed.skipped || placed.kind !== 'tv' || !placed.files.some((f) => f.season !== null))
+		return placed;
+	const shows = new Map<number, Promise<EpisodeIds | null>>();
+	const idsOf = (tmdbId: number) => {
+		if (!shows.has(tmdbId)) shows.set(tmdbId, showEpisodeIds(tmdbId, sources).catch(() => null));
+		return shows.get(tmdbId)!;
+	};
+	const tvdbRows = new Map<number, Promise<any[] | null>>();
+	const imdbAt = new Map<string, Promise<Map<number, string> | null>>();
+	const files = await Promise.all(
+		placed.files.map(async (file) => {
+			if (file.season === null || file.episode === null || file.kind === 'movie') return file;
+			const ids: { tvdbEpisodeId?: number; imdbEpisodeId?: string } = {};
+			if (file.how === 'imdb') {
+				const imdbId = file.imdbId ?? placed.imdbId;
+				if (!imdbId) return file;
+				const key = `${imdbId}/${file.season}`;
+				if (!imdbAt.has(key))
+					imdbAt.set(key, sources.seasonEpisodes(imdbId, file.season).catch(() => null));
+				const tconst = (await imdbAt.get(key))?.get(file.episode);
+				return tconst ? { ...file, imdbEpisodeId: tconst } : file;
+			}
+			if (file.how === 'tvdbSeries') {
+				const series = placed.tvdbId;
+				if (series && sources.tvdbEpisodes) {
+					if (!tvdbRows.has(series))
+						tvdbRows.set(series, sources.tvdbEpisodes(series).catch(() => null));
+					const row = ((await tvdbRows.get(series)) ?? []).find(
+						(r: any) => r?.seasonNumber === file.season && r?.number === file.episode
+					);
+					if (Number.isInteger(row?.id)) ids.tvdbEpisodeId = row.id;
+				}
+				return { ...file, ...ids };
+			}
+			const tmdbId = file.tmdbId ?? placed.tmdbId;
+			if (tmdbId === null || tmdbId === undefined || file.tmdbEpisodeId === null) return file;
+			const known = await idsOf(tmdbId);
+			const at = `${file.season}|${file.episode}`;
+			const tvdb = known?.tvdb.get(at);
+			const imdb = known?.imdb.get(at);
+			if (tvdb !== undefined) ids.tvdbEpisodeId = tvdb;
+			if (imdb !== undefined) ids.imdbEpisodeId = imdb;
+			return Object.keys(ids).length ? { ...file, ...ids } : file;
+		})
+	);
+	return { ...placed, files };
+}
+
+interface EpisodeIds {
+	tvdb: Map<string, number>;
+	imdb: Map<string, string>;
+}
+
+/** TVDB's and IMDb's ids of a TMDB show's episodes, keyed by TMDB's `season|episode`. */
+async function showEpisodeIds(tmdbId: number, sources: PlacementSources): Promise<EpisodeIds | null> {
+	const details = await sources.show(tmdbId);
+	if (!details || !Array.isArray(details.seasons)) return null;
+	const tvdb = new Map<string, number>();
+	const imdb = new Map<string, string>();
+	const tvdbId = Number(details.external_ids?.tvdb_id);
+	if (sources.tvdbEpisodes && tvdbId > 0) {
+		const rows: any[] = (await sources.tvdbEpisodes(tvdbId)) ?? [];
+		const alignment = await showAlignment(tmdbId, details, tvdbId, sources);
+		if (rows.length && alignment) {
+			const idAt = new Map<string, number>();
+			for (const row of rows)
+				if (Number.isInteger(row?.seasonNumber) && Number.isInteger(row?.number) && Number.isInteger(row?.id))
+					idAt.set(`${row.seasonNumber}|${row.number}`, row.id);
+			// TMDB's episode → the TVDB episodes alignment maps onto it
+			const onto = new Map<string, string[]>();
+			for (const [key, found] of alignment.aligned) {
+				if (!found) continue;
+				const whole = !found.part && (found.episodeEnd ?? null) === null;
+				const target = `${found.season}|${found.episode}`;
+				onto.set(target, [...(onto.get(target) ?? []), whole ? key : '']);
+			}
+			const tmdbRows = await Promise.all(
+				(details.seasons as any[])
+					.filter((row) => Number.isInteger(row?.season_number))
+					.map((row) => sources.season(tmdbId, row.season_number))
+			);
+			for (const list of tmdbRows)
+				for (const ep of (list?.episodes as any[]) ?? []) {
+					const at = `${ep?.season_number}|${ep?.episode_number}`;
+					const mapped = onto.get(at);
+					// one TVDB episode onto it whole, or none and TVDB's of the same numbers mapped nowhere else
+					const key =
+						mapped?.length === 1 && mapped[0]
+							? mapped[0]
+							: !mapped && !alignment.aligned.has(at)
+								? at
+								: null;
+					const id = key ? idAt.get(key) : undefined;
+					if (id !== undefined) tvdb.set(at, id);
+				}
+		}
+	}
+	const imdbId = details.external_ids?.imdb_id;
+	if (typeof imdbId === 'string' && /^tt\d{7,}$/.test(imdbId)) {
+		const series = await sources.imdbSeries?.(imdbId);
+		if (series?.episodes?.length) {
+			const titled = new Map<string, { season: number; episode: number }[]>();
+			for (const row of series.episodes as any[])
+				if (row?.season > 0 && row?.episode > 0 && typeof row?.name === 'string') {
+					const name = letters(row.name);
+					if (name.length >= 4) titled.set(name, [...(titled.get(name) ?? []), row]);
+				}
+			const tmdbRows = await Promise.all(
+				(details.seasons as any[])
+					.filter((row) => Number.isInteger(row?.season_number))
+					.map((row) => sources.season(tmdbId, row.season_number))
+			);
+			const lists = new Map<number, Promise<Map<number, string>>>();
+			for (const list of tmdbRows)
+				for (const ep of (list?.episodes as any[]) ?? []) {
+					const hits = titled.get(letters(ep?.name ?? ''));
+					if (hits?.length !== 1) continue;
+					const [hit] = hits;
+					if (!lists.has(hit.season)) lists.set(hit.season, sources.seasonEpisodes(imdbId, hit.season));
+					const tconst = (await lists.get(hit.season)!)?.get(hit.episode);
+					if (tconst) imdb.set(`${ep.season_number}|${ep.episode_number}`, tconst);
+				}
+		}
+	}
+	return { tvdb, imdb };
 }
 
 /**

@@ -17,9 +17,9 @@ import absoluteGroupPastSeason from '@/test/fixtures/placement/absolute-group-pa
 import accented from '@/test/fixtures/placement/accented-titles.json';
 import pastCour from '@/test/fixtures/placement/anime-past-cour.json';
 import answers from '@/test/fixtures/placement/answers.json';
-import arcSpecials from '@/test/fixtures/placement/arc-specials-in-pack.json';
 import arcCountParts from '@/test/fixtures/placement/arc-count-parts.json';
 import arcTitles from '@/test/fixtures/placement/arc-numbered-titles.json';
+import arcSpecials from '@/test/fixtures/placement/arc-specials-in-pack.json';
 import articleShows from '@/test/fixtures/placement/article-shows.json';
 import betweenTitled from '@/test/fixtures/placement/between-titled-files.json';
 import bleachSlots from '@/test/fixtures/placement/bleach-series-slots.json';
@@ -34,6 +34,7 @@ import dubStudio from '@/test/fixtures/placement/dub-studio-season.json';
 import e00Parts from '@/test/fixtures/placement/e00-parts-in-parentheses.json';
 import e00Pilot from '@/test/fixtures/placement/e00-pilot.json';
 import episodeCopies from '@/test/fixtures/placement/episode-copies-in-one-release.json';
+import episodeIdsBeside from '@/test/fixtures/placement/episode-ids-beside-tmdb.json';
 import tokensOtherwise from '@/test/fixtures/placement/episode-tokens-written-otherwise.json';
 import betweenPairs from '@/test/fixtures/placement/episodes-between-aligned-pairs.json';
 import episodesSentFilmIds from '@/test/fixtures/placement/episodes-sent-film-ids.json';
@@ -53,8 +54,8 @@ import firefly from '@/test/fixtures/placement/firefly-1437.json';
 import giftSeoul from '@/test/fixtures/placement/gift-seoul-busters.json';
 import heartTitle from '@/test/fixtures/placement/heart-in-title.json';
 import spelled from '@/test/fixtures/placement/identifier-titles-spelled.json';
-import imdbSeries from '@/test/fixtures/placement/imdb-series.json';
 import imdbSeriesSplit from '@/test/fixtures/placement/imdb-series-split-on-tmdb.json';
+import imdbSeries from '@/test/fixtures/placement/imdb-series.json';
 import kitchenNightmares from '@/test/fixtures/placement/kitchen-nightmares-tvdb.json';
 import lost from '@/test/fixtures/placement/lost-tvdb-order.json';
 import namesakes from '@/test/fixtures/placement/miniseries-namesake-films.json';
@@ -67,9 +68,9 @@ import numbersRestated from '@/test/fixtures/placement/numbers-restated-in-title
 import office from '@/test/fixtures/placement/office-tvdb-order.json';
 import oneSeasonComplete from '@/test/fixtures/placement/one-season-complete.json';
 import otherShows from '@/test/fixtures/placement/other-show-files.json';
-import partFigures from '@/test/fixtures/placement/part-figures.json';
 import filmsInParts from '@/test/fixtures/placement/pack-season-of-films-in-parts.json';
 import packSeasonsSized from '@/test/fixtures/placement/pack-seasons-sized-as-tmdb.json';
+import partFigures from '@/test/fixtures/placement/part-figures.json';
 import partBeforeEpisode from '@/test/fixtures/placement/part-number-before-episode.json';
 import partSpokenWrittenOut from '@/test/fixtures/placement/part-spoken-written-out.json';
 import partTitlesSpoken from '@/test/fixtures/placement/part-titles-spoken.json';
@@ -80,23 +81,25 @@ import qiNumberedSpecials from '@/test/fixtures/placement/qi-numbered-specials.j
 import releaseTags from '@/test/fixtures/placement/release-tags.json';
 import cases from '@/test/fixtures/placement/releases.json';
 import revival from '@/test/fixtures/placement/revival-seasons.json';
-import runningCountSeasons from '@/test/fixtures/placement/running-count-seasons.json';
-import romanTitles from '@/test/fixtures/placement/roman-numeral-titles.json';
 import fun1022 from '@/test/fixtures/placement/rex-fun-2026-10-22.json';
 import fun1023 from '@/test/fixtures/placement/rex-fun-2026-10-23.json';
 import fun1024 from '@/test/fixtures/placement/rex-fun-2026-10-24.json';
 import fun1025 from '@/test/fixtures/placement/rex-fun-2026-10-25.json';
 import fun1101 from '@/test/fixtures/placement/rex-fun-2026-11-01.json';
+import romanTitles from '@/test/fixtures/placement/roman-numeral-titles.json';
 import runByNumbersDoubles from '@/test/fixtures/placement/run-by-numbers-double-episodes.json';
 import runByNumbersFinale from '@/test/fixtures/placement/run-by-numbers-generic-title.json';
 import runByNumbersSegments from '@/test/fixtures/placement/run-by-numbers-segment-episodes.json';
 import runTogether from '@/test/fixtures/placement/run-together-segments.json';
+import runningCountSeasons from '@/test/fixtures/placement/running-count-seasons.json';
 import runningBeforeTitle from '@/test/fixtures/placement/running-number-before-title.json';
 import runningBeforeNumbered from '@/test/fixtures/placement/running-number-numbered-title.json';
 import sBeforeNxm from '@/test/fixtures/placement/s-before-nxm.json';
 import saga from '@/test/fixtures/placement/saga-titles.json';
 import seasonHashFolders from '@/test/fixtures/placement/season-hash-folders.json';
 import seasonHyphen from '@/test/fixtures/placement/season-hyphen-episode.json';
+import seasonNamedAsShow from '@/test/fixtures/placement/season-named-as-show.json';
+import seasonNamedInRelease from '@/test/fixtures/placement/season-named-in-release.json';
 import seasonNumberFolders from '@/test/fixtures/placement/season-number-folders.json';
 import seasonOvas from '@/test/fixtures/placement/season-ovas.json';
 import seasonSubtitles from '@/test/fixtures/placement/season-subtitles.json';
@@ -115,22 +118,20 @@ import segmentsDaysApart from '@/test/fixtures/placement/segments-days-apart.jso
 import joinedByAndSpelled from '@/test/fixtures/placement/segments-joined-by-and-spelled.json';
 import joinedByAnd from '@/test/fixtures/placement/segments-joined-by-and.json';
 import joinedByCommas from '@/test/fixtures/placement/segments-joined-by-commas.json';
+import sequelNumeral from '@/test/fixtures/placement/sequel-numeral-in-pack.json';
 import serialPack from '@/test/fixtures/placement/serial-in-show-pack.json';
 import sharedTitlePack from '@/test/fixtures/placement/shared-title-pack.json';
 import shortFilmsSent from '@/test/fixtures/placement/short-films-sent-for-features.json';
 import showNameFirst from '@/test/fixtures/placement/show-name-before-title.json';
 import showNamedTitles from '@/test/fixtures/placement/show-named-titles.json';
+import showPrefixedTitles from '@/test/fixtures/placement/show-prefixed-titles.json';
+import showTitledLaterSeason from '@/test/fixtures/placement/show-titled-pack-later-season.json';
 import showsByTitle from '@/test/fixtures/placement/shows-named-by-title.json';
 import byRuntime from '@/test/fixtures/placement/shows-told-apart-by-runtime.json';
 import siblingShows from '@/test/fixtures/placement/sibling-shows.json';
 import spanPastTitled from '@/test/fixtures/placement/span-past-titled-episode.json';
 import spanishChapters from '@/test/fixtures/placement/spanish-chapter-numbers.json';
 import specialsByTitle from '@/test/fixtures/placement/specials-by-title.json';
-import seasonNamedAsShow from '@/test/fixtures/placement/season-named-as-show.json';
-import seasonNamedInRelease from '@/test/fixtures/placement/season-named-in-release.json';
-import sequelNumeral from '@/test/fixtures/placement/sequel-numeral-in-pack.json';
-import showPrefixedTitles from '@/test/fixtures/placement/show-prefixed-titles.json';
-import showTitledLaterSeason from '@/test/fixtures/placement/show-titled-pack-later-season.json';
 import spellingVariants from '@/test/fixtures/placement/spelling-variants.json';
 import spinOffSpecials from '@/test/fixtures/placement/spin-off-specials.json';
 import splitShowGenericTitles from '@/test/fixtures/placement/split-show-generic-titles.json';
@@ -203,8 +204,25 @@ const sources: PlacementSources = {
 	imdbSeries: async (id) => recorded.imdbSeries?.[id] ?? null,
 };
 const identify: Identify = async (list) => list.map(({ name }) => recorded.identify[name] ?? null);
-const place = (requests: PlaceRequest[], deadline = Infinity, from = sources, ask = identify) =>
-	placeReleases(requests, ask, from, deadline);
+/**
+ * Each file's TVDB and IMDb episode ids (`episodeIdsLook`) are left out of the answers the cases below
+ * recorded before them; `placeWithIds` keeps them.
+ */
+const withoutIds = (placed: Awaited<ReturnType<typeof placeReleases>>) => ({
+	...placed,
+	releases: placed.releases.map((release) => ({
+		...release,
+		files: release.files.map(({ tvdbEpisodeId: _t, imdbEpisodeId: _i, ...file }) => file),
+	})),
+});
+const place = async (
+	requests: PlaceRequest[],
+	deadline = Infinity,
+	from = sources,
+	ask = identify
+) => withoutIds(await placeReleases(requests, ask, from, deadline));
+const placeWithIds = (requests: PlaceRequest[], from = sources) =>
+	placeReleases(requests, identify, from, Infinity);
 
 /** Sources answering what a fixture recorded, nothing else. */
 const recordedSources = (r: any): PlacementSources => ({
@@ -5027,7 +5045,10 @@ describe('a sequel numeral after the show in a pack', () => {
 		const byPath = new Map(placed.files.map((f) => [f.path, [f.season, f.episode]]));
 		for (const file of request.files) {
 			const [, ii, n] = /meteor_garden_(ii_)?ep(\d+)/.exec(file.path)!;
-			expect([file.path, byPath.get(file.path)]).toEqual([file.path, [ii ? 2 : 1, Number(n)]]);
+			expect([file.path, byPath.get(file.path)]).toEqual([
+				file.path,
+				[ii ? 2 : 1, Number(n)],
+			]);
 		}
 	});
 });
@@ -5082,16 +5103,23 @@ describe('episode titles TMDB begins with the show', () => {
 		}[];
 		const key = (text: string) => text.toLowerCase().replace(/[^a-z]/g, '');
 		const byTitle = new Map(
-			tmdb.map((row) => [key(row.name.replace(/^Octonauts and (the )?/i, '')), row.episode_number])
+			tmdb.map((row) => [
+				key(row.name.replace(/^Octonauts and (the )?/i, '')),
+				row.episode_number,
+			])
 		);
 		const season4 = placed.files.filter((f) => f.path.startsWith('S04E'));
 		expect(season4.length).toBe(24);
 		for (const f of season4) {
 			const title = key(/^S04E\d+ - (.*)\.mkv$/.exec(f.path)![1]);
 			const expected = byTitle.get(title);
-			if (expected !== undefined) expect([f.path, f.season, f.episode]).toEqual([f.path, 4, expected]);
+			if (expected !== undefined)
+				expect([f.path, f.season, f.episode]).toEqual([f.path, 4, expected]);
 		}
-		expect(season4.find((f) => f.path.includes('Baby Gator'))).toMatchObject({ season: 4, episode: 23 });
+		expect(season4.find((f) => f.path.includes('Baby Gator'))).toMatchObject({
+			season: 4,
+			episode: 23,
+		});
 	});
 });
 
@@ -5141,7 +5169,7 @@ describe("a pack's arcs TMDB keeps among the specials", () => {
 	});
 });
 
-describe("a release naming the show, then a season TMDB names so, then a bare episode", () => {
+describe('a release naming the show, then a season TMDB names so, then a bare episode', () => {
 	// rex-fun 2026-12-17: `JoJos.Bizarre.Adventure.Steel.Ball.Run.E06` was placed on S1E6, though TMDB
 	// names JoJo's season 6 "STEEL BALL RUN". `Bleach.Thousand-Year.Blood.War.Part.4.E03`, TMDB's
 	// S2E43 by the anime index, is unchanged.
@@ -5173,9 +5201,15 @@ describe('a series IMDb lists whole and TMDB as a show for each season', () => {
 	// and Erik Menendez Story (225634) and Monster: The Ed Gein Story (286801). IMDb's own id of each
 	// episode finds 225634's. zurg held the answer as unplaced, and rex kept the files as Digimon's.
 	it('places each file on the TMDB show its IMDb episode finds', async () => {
-		const ids = [4407525, 5538406, 5538407, 5538408, 5538409, 5538410, 5538411, 5538412, 5540912];
+		const ids = [
+			4407525, 5538406, 5538407, 5538408, 5538409, 5538410, 5538411, 5538412, 5540912,
+		];
 		const { releases } = await place(
-			imdbSeriesSplit.requests.map((r) => ({ ...(r as PlaceRequest), parts: true, shows: true })),
+			imdbSeriesSplit.requests.map((r) => ({
+				...(r as PlaceRequest),
+				parts: true,
+				shows: true,
+			})),
 			Infinity,
 			recordedSources(imdbSeriesSplit.answers)
 		);
@@ -5229,7 +5263,7 @@ describe("a pack whose seasons hold as many episodes as TMDB's", () => {
 	// `s03e01`-`s03e25`, as many as TMDB's Monster Rancher seasons 2 and 3 hold. The Fribb list files
 	// the second Japanese series on TMDB's season 3, so the `s02` files were placed on S3E1-E22 beside
 	// the pack's own `s03` ones.
-	it('places each season on TMDB\'s season of that number', async () => {
+	it("places each season on TMDB's season of that number", async () => {
 		const data = packSeasonsSized;
 		const index = buildAnimeIndex(
 			buildFranchiseIndex(data.answers.anime.fribb as FribbAnimeEntry[]),
@@ -5237,10 +5271,14 @@ describe("a pack whose seasons hold as many episodes as TMDB's", () => {
 		);
 		const {
 			releases: [placed],
-		} = await place([{ ...(data.requests[0] as PlaceRequest), parts: true, shows: true }], Infinity, {
-			...recordedSources(data.answers),
-			anime: async () => index,
-		});
+		} = await place(
+			[{ ...(data.requests[0] as PlaceRequest), parts: true, shows: true }],
+			Infinity,
+			{
+				...recordedSources(data.answers),
+				anime: async () => index,
+			}
+		);
 		const coded = placed.files.filter((f) => /s0[23]e\d{2}/.test(f.path));
 		expect(coded.length).toBe(47);
 		for (const f of coded) {
@@ -5309,7 +5347,7 @@ describe("a pack's files of another show its name dates years apart", () => {
 	});
 });
 
-describe('files of a spin-off TMDB keeps among the show\'s specials', () => {
+describe("files of a spin-off TMDB keeps among the show's specials", () => {
 	// rex-fun 2026-12-17: `audiobooks/QI/The QI Quickies - s05e01 - Engineering.wmv` to `s05e13` were
 	// placed on QI's S5E1-E13 beside the series' own files, their titles being the episodes' of
 	// series E; TMDB lists them as QI's specials 47-59, "QI Quickies - E01 Engineering" and on.
@@ -5327,19 +5365,21 @@ describe('files of a spin-off TMDB keeps among the show\'s specials', () => {
 			const n = Number(/s05e(\d{2})/.exec(f.path)![1]);
 			expect([f.path, f.season, f.episode]).toEqual([f.path, 0, 46 + n]);
 		}
-		expect(placed.files.find((f) => f.path.endsWith('QI - s05e01 - Engineering.mkv'))).toMatchObject({
+		expect(
+			placed.files.find((f) => f.path.endsWith('QI - s05e01 - Engineering.mkv'))
+		).toMatchObject({
 			season: 5,
 			episode: 1,
 		});
 	});
 });
 
-describe('a season TMDB numbers by the show\'s running count', () => {
+describe("a season TMDB numbers by the show's running count", () => {
 	// rex-fun 2026-12-17: Coalgirls' Hunter x Hunter numbers its run on through `001`-`062`,
 	// `s02e63`-`s02e136` and `s03e137`-`s03e148`, as TMDB's seasons do (S2 lists E63-E136). TVDB's
 	// season 2 counts from 1, so `s02e63` was aligned as TVDB's S2E63, TMDB's S2E121, beside the
 	// pack's own `s02e121`.
-	it('places each file on TMDB\'s episode of its own number', async () => {
+	it("places each file on TMDB's episode of its own number", async () => {
 		const data = runningCountSeasons;
 		const index = buildAnimeIndex(
 			buildFranchiseIndex(data.answers.anime.fribb as FribbAnimeEntry[]),
@@ -5347,15 +5387,47 @@ describe('a season TMDB numbers by the show\'s running count', () => {
 		);
 		const {
 			releases: [placed],
-		} = await place([{ ...(data.requests[0] as PlaceRequest), parts: true, shows: true }], Infinity, {
-			...recordedSources(data.answers),
-			anime: async () => index,
-		});
+		} = await place(
+			[{ ...(data.requests[0] as PlaceRequest), parts: true, shows: true }],
+			Infinity,
+			{
+				...recordedSources(data.answers),
+				anime: async () => index,
+			}
+		);
 		const coded = placed.files.filter((f) => /s0[23]e\d+/.test(f.path));
 		expect(coded.length).toBe(86);
 		for (const f of coded) {
 			const [, s, e] = /s0([23])e(\d+)/.exec(f.path)!;
 			expect([f.path, f.season, f.episode]).toEqual([f.path, Number(s), Number(e)]);
 		}
+	});
+});
+
+describe("each placed episode's TVDB id beside TMDB's", () => {
+	// rex-fun 2026-12-17: Plex's agent lists no TMDB id on Animaniacs' S1E44-E47, so rex could not
+	// find Plex's row by `tmdb_episode` and filed EDGE2020's `S01E44.Four.Score…` on Plex's S1E45
+	// "Wakko's America" by TMDB's numbers. Plex's rows carry TVDB's episode ids (series 72879).
+	it("answers TVDB's episode of each file", async () => {
+		const {
+			releases: [placed],
+		} = await placeWithIds(
+			[{ ...(episodeIdsBeside.requests[0] as PlaceRequest), parts: true, shows: true }],
+			recordedSources(episodeIdsBeside.answers)
+		);
+		const at = (title: string) => placed.files.find((f) => f.path.includes(title))!;
+		expect(
+			[
+				'S01E44.Four.Score',
+				'S01E45.Wakkos.America',
+				'S01E46.Davy.Omelette',
+				'S01E47.The.Flame',
+			].map((title) => [title, at(title).tmdbEpisodeId, at(title).tvdbEpisodeId])
+		).toEqual([
+			['S01E44.Four.Score', 1906438, 101963],
+			['S01E45.Wakkos.America', 1906437, 101964],
+			['S01E46.Davy.Omelette', 1906435, 101965],
+			['S01E47.The.Flame', 1004884, 4360683],
+		]);
 	});
 });
