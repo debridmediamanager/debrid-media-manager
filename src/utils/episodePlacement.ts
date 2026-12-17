@@ -874,6 +874,33 @@ export function lookupAnime(index: AnimeIndex, release: string, file: string): A
 		: { target: (own ?? found).target, numbered: false };
 }
 
+/**
+ * The special a file of the show's spin-off is: its name before its numbers holds the show's name and
+ * more (`The QI Quickies`), and TMDB titles one special of the show that name and the file's episode
+ * (`QI Quickies - E01 Engineering`). Null otherwise.
+ */
+async function spinOffSpecial(
+	show: PlacementShow,
+	numbers: FileNumbers,
+	file: string
+): Promise<[number, number] | null> {
+	const lead = parseName(file).title;
+	const bare = (text: string) =>
+		normalizeTitle(text)
+			.replace(/^(?:the|a|an) /, '')
+			.replace(/ /g, '');
+	const spin = bare(lead);
+	const names = show.names.map(bare).filter(Boolean);
+	if (spin.length < 6 || names.includes(spin) || !names.some((name) => spin.includes(name)))
+		return null;
+	const specials = (await show.episodes(0)) ?? [];
+	const hits = specials.filter((row) => {
+		const m = /^(.*?)\s*[-:–]\s*(?:e|ep|episode)\s*0*(\d{1,3})\b/i.exec(row.name);
+		return m && bare(m[1]) === spin && Number(m[2]) === numbers.episode;
+	});
+	return hits.length === 1 ? [0, hits[0].episode] : null;
+}
+
 const ROMAN_TITLE = /^[ivxlc]+$/;
 /**
  * A file's episode by the roman numeral its title opens with, in a season TMDB titles mostly by such a
@@ -1158,6 +1185,13 @@ async function placeByRules(
 	const file = path.split('/').pop() ?? path;
 	const mapped = anime?.byShow.has(show.tmdbId) ? anime : null;
 
+	// a spin-off of the show TMDB keeps among its specials by name and number: `The QI Quickies - s05e01
+	// - Engineering` is QI's S0E47 "QI Quickies - E01 Engineering", not S5E1 "Engineering"
+	const spun = await spinOffSpecial(show, numbers, file);
+	if (spun) {
+		const found = await placed(spun, 'tmdb');
+		if (found) return { ...found, titled: true };
+	}
 	// a file's own title outranks its numbers: Firefly's DVD-ordered `S01E01.Serenity` is TMDB's S1E11
 	const titledAt = byTitle ? await byName(show, numbers, file, release) : null;
 	// the part a title names of an episode TMDB lists whole: Family Ties' `S05E19 (A Battle of the Sexes

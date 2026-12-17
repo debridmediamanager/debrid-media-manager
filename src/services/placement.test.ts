@@ -131,6 +131,7 @@ import sequelNumeral from '@/test/fixtures/placement/sequel-numeral-in-pack.json
 import showPrefixedTitles from '@/test/fixtures/placement/show-prefixed-titles.json';
 import showTitledLaterSeason from '@/test/fixtures/placement/show-titled-pack-later-season.json';
 import spellingVariants from '@/test/fixtures/placement/spelling-variants.json';
+import spinOffSpecials from '@/test/fixtures/placement/spin-off-specials.json';
 import splitShowGenericTitles from '@/test/fixtures/placement/split-show-generic-titles.json';
 import subtitledSpecials from '@/test/fixtures/placement/subtitled-specials.json';
 import tagWordsInTitles from '@/test/fixtures/placement/tag-words-in-titles.json';
@@ -5298,6 +5299,31 @@ describe("a pack's files of another show its name dates years apart", () => {
 		}
 		expect(placed.files.find((f) => f.path.includes('1979 S01E01+E02'))).toMatchObject({
 			season: 1,
+			episode: 1,
+		});
+	});
+});
+
+describe('files of a spin-off TMDB keeps among the show\'s specials', () => {
+	// rex-fun 2026-12-17: `audiobooks/QI/The QI Quickies - s05e01 - Engineering.wmv` to `s05e13` were
+	// placed on QI's S5E1-E13 beside the series' own files, their titles being the episodes' of
+	// series E; TMDB lists them as QI's specials 47-59, "QI Quickies - E01 Engineering" and on.
+	it('places each on the special its show and number name', async () => {
+		const {
+			releases: [placed],
+		} = await place(
+			[{ ...(spinOffSpecials.requests[0] as PlaceRequest), parts: true, shows: true }],
+			Infinity,
+			recordedSources(spinOffSpecials.answers)
+		);
+		const quickies = placed.files.filter((f) => f.path.includes('The QI Quickies - s05e'));
+		expect(quickies.length).toBeGreaterThanOrEqual(12);
+		for (const f of quickies) {
+			const n = Number(/s05e(\d{2})/.exec(f.path)![1]);
+			expect([f.path, f.season, f.episode]).toEqual([f.path, 0, 46 + n]);
+		}
+		expect(placed.files.find((f) => f.path.endsWith('QI - s05e01 - Engineering.mkv'))).toMatchObject({
+			season: 5,
 			episode: 1,
 		});
 	});
