@@ -120,6 +120,7 @@ import spanishChapters from '@/test/fixtures/placement/spanish-chapter-numbers.j
 import specialsByTitle from '@/test/fixtures/placement/specials-by-title.json';
 import seasonNamedAsShow from '@/test/fixtures/placement/season-named-as-show.json';
 import sequelNumeral from '@/test/fixtures/placement/sequel-numeral-in-pack.json';
+import showTitledLaterSeason from '@/test/fixtures/placement/show-titled-pack-later-season.json';
 import spellingVariants from '@/test/fixtures/placement/spelling-variants.json';
 import splitShowGenericTitles from '@/test/fixtures/placement/split-show-generic-titles.json';
 import subtitledSpecials from '@/test/fixtures/placement/subtitled-specials.json';
@@ -5016,6 +5017,37 @@ describe('a sequel numeral after the show in a pack', () => {
 		for (const file of request.files) {
 			const [, ii, n] = /meteor_garden_(ii_)?ep(\d+)/.exec(file.path)!;
 			expect([file.path, byPath.get(file.path)]).toEqual([file.path, [ii ? 2 : 1, Number(n)]]);
+		}
+	});
+});
+
+describe("a fansub pack titled by the show, holding its later season's scene numbers", () => {
+	// rex-fun 2026-12-17: `[Okay-Subs] Fate Zero (BD 1080p)` holds `Fate Zero - 01`-`13` and
+	// `FateZero (2011) - s02e01`-`s02e12`. AniDB keeps the second cour on TVDB's season 1 at offset
+	// 13, TMDB lists it as season 2, and each `s02e` file was placed on season 1's episode of its
+	// number as a second copy of the first cour.
+	it('places the s02 files on TMDB season 2', async () => {
+		const data = showTitledLaterSeason;
+		const index = buildAnimeIndex(
+			buildFranchiseIndex(data.answers.anime.fribb as FribbAnimeEntry[]),
+			data.answers.anime.titles
+		);
+		const request = data.requests[0] as PlaceRequest;
+		const {
+			releases: [placed],
+		} = await place([{ ...request, parts: true, shows: true }], Infinity, {
+			...recordedSources(data.answers),
+			anime: async () => index,
+		});
+		expect(placed.tmdbId).toBe(45845);
+		for (const f of placed.files) {
+			const later = /s02e(\d{2})/.exec(f.path);
+			const first = /Fate Zero - (\d{2})/.exec(f.path);
+			expect([f.path, f.season, f.episode]).toEqual([
+				f.path,
+				later ? 2 : 1,
+				Number((later ?? first)![1]),
+			]);
 		}
 	});
 });

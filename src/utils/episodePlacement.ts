@@ -1244,7 +1244,22 @@ async function placeByRules(
 			: new Set(
 					mapped.byShow.get(show.tmdbId)!.flatMap((t) => (t.season > 0 ? [t.season] : []))
 				).size < 2;
-		if (hit?.numbered && hit.target.tmdb === show.tmdbId) {
+		// a pack titled by the show itself whose scene-numbered file names a later season TMDB lists is
+		// that season's, not the packer's own count of the show's first entry: `[Okay-Subs] Fate Zero`'s
+		// `FateZero (2011) - s02e01` is TMDB's S2E1, though AniDB keeps the second cour on TVDB's season 1
+		const laterListed =
+			hit?.numbered &&
+			season !== null &&
+			season > 1 &&
+			season !== hit.target.tvdbSeason &&
+			hit.target.season > 0 &&
+			hit.target.season < season &&
+			namedEpisodes(file).size > 0 &&
+			show.names.some(
+				(name) => normalizeTitle(name) === normalizeTitle(parseName(ownRelease).title)
+			) &&
+			(await fits(season, episode));
+		if (hit?.numbered && hit.target.tmdb === show.tmdbId && !laterListed) {
 			scene = false;
 			const found = await placed(animeNumbers(hit.target, season, episode), 'anime');
 			if (found) return found;

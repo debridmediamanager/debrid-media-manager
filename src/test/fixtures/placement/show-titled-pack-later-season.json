@@ -1,0 +1,2755 @@
+{
+	"answers": {
+		"find": {
+			"tt2051178": {
+				"tv_results": [
+					{
+						"id": 45845,
+						"name": "Fate/Zero",
+						"adult": false,
+						"overview": "The Fourth Holy Grail War has begun, and seven mages must summon heroes from history to battle each other to the death. Only one mage-and-hero pair will remain to claim the Grail and have their wishes granted! Kiritsugu Emiya was once an assassin but now fights in this war to save the world from those who would destroy it with the Grail’s power.",
+						"softcore": false,
+						"genre_ids": [10759, 16, 10765],
+						"media_type": "tv",
+						"popularity": 24.3297,
+						"vote_count": 411,
+						"poster_path": "/chUbHBiMX7buj8TzOEIjHHPCJfF.jpg",
+						"vote_average": 8,
+						"backdrop_path": "/oLOSjFRONzNmrZWb2U3muznu555.jpg",
+						"original_name": "Fate/Zero",
+						"first_air_date": "2011-10-02",
+						"origin_country": ["JP"],
+						"original_language": "ja"
+					}
+				],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"45845": {
+				"id": 45845,
+				"name": "Fate/Zero",
+				"type": "Scripted",
+				"adult": false,
+				"genres": [
+					{
+						"id": 10759,
+						"name": "Action & Adventure"
+					},
+					{
+						"id": 16,
+						"name": "Animation"
+					},
+					{
+						"id": 10765,
+						"name": "Sci-Fi & Fantasy"
+					}
+				],
+				"status": "Ended",
+				"seasons": [
+					{
+						"id": 66736,
+						"name": "Specials",
+						"air_date": "2012-03-25",
+						"vote_average": 0,
+						"episode_count": 8,
+						"season_number": 0
+					},
+					{
+						"id": 54286,
+						"name": "Season 1",
+						"air_date": "2011-10-02",
+						"vote_average": 8.1,
+						"episode_count": 13,
+						"season_number": 1
+					},
+					{
+						"id": 54285,
+						"name": "Season 2",
+						"air_date": "2012-04-08",
+						"vote_average": 8.6,
+						"episode_count": 12,
+						"season_number": 2
+					}
+				],
+				"tagline": "",
+				"homepage": "http://www.fate-zero.jp/",
+				"keywords": {
+					"results": [
+						{
+							"id": 113,
+							"name": "holy grail"
+						},
+						{
+							"id": 233,
+							"name": "japan"
+						},
+						{
+							"id": 782,
+							"name": "assassin"
+						},
+						{
+							"id": 1721,
+							"name": "fight"
+						},
+						{
+							"id": 2095,
+							"name": "anti hero"
+						},
+						{
+							"id": 2343,
+							"name": "magic"
+						},
+						{
+							"id": 6152,
+							"name": "supernatural"
+						},
+						{
+							"id": 9675,
+							"name": "prequel"
+						},
+						{
+							"id": 10410,
+							"name": "conspiracy"
+						},
+						{
+							"id": 10982,
+							"name": "king arthur"
+						},
+						{
+							"id": 14643,
+							"name": "battle"
+						},
+						{
+							"id": 177895,
+							"name": "dark fantasy"
+						},
+						{
+							"id": 188270,
+							"name": "epic battle"
+						},
+						{
+							"id": 210024,
+							"name": "anime"
+						},
+						{
+							"id": 273967,
+							"name": "war"
+						},
+						{
+							"id": 293198,
+							"name": "fantasy"
+						},
+						{
+							"id": 319900,
+							"name": "based on light novel"
+						}
+					]
+				},
+				"softcore": false,
+				"languages": ["ja"],
+				"popularity": 25.0109,
+				"vote_count": 411,
+				"poster_path": "/chUbHBiMX7buj8TzOEIjHHPCJfF.jpg",
+				"external_ids": {
+					"imdb_id": "tt2051178",
+					"tvdb_id": 275798,
+					"tvrage_id": null,
+					"twitter_id": "Fate_SN_Anime",
+					"facebook_id": "FatestaynightUSA",
+					"freebase_id": null,
+					"wikidata_id": "Q857823",
+					"freebase_mid": "/m/0ndrkbh",
+					"instagram_id": null
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "The Fourth Holy Grail War has begun, and seven mages must summon heroes from history to battle each other to the death. Only one mage-and-hero pair will remain to claim the Grail and have their wishes granted! Kiritsugu Emiya was once an assassin but now fights in this war to save the world from those who would destroy it with the Grail’s power."
+							},
+							"name": "English",
+							"iso_639_1": "en",
+							"iso_3166_1": "US",
+							"english_name": "English"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Después de tres batallas inconclusas por conseguir el Santo Grial, un artefacto capaz de conceder un milagro a quien lo posea, una cuarta guerra da comienzo. Precuela del anime \"Fate/stay night\"."
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "ES",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Fate/Zero se déroule dix ans avant les évènements de Fate/stay Night qui raconte en détails ce qui s'est passé lors de la quatrième guerre du Saint Graal dans la ville de Fuyuki. À la suite de trois guerres sans vainqueurs, la quatrième guerre débute enfin…\n\nCette guerre se fait affronter par les familles Einzbern, Matō, et Tōsaka depuis des siècles. Bien que Kiritsugu qui est au côté de Saber, ait longtemps désiré être un héros aux yeux de tous, il a définitivement abandonné le Saint Graal lorsqu'il a réalisé que ceci entraînait forcément la mort d'une autre vie. Pour le bien de l'humanité, il sera prêt à détruire quiconque se mettra en travers de la paix."
+							},
+							"name": "français",
+							"iso_639_1": "fr",
+							"iso_3166_1": "FR",
+							"english_name": "French"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Dies ist eine Geschichte über den Beginn und spielt 10 Jahre vor Fate/stay night. Dreimal wurde die Entscheidung hinausgezögert, doch nun im vierten Gralskrieg entfesselt sich in Fuyuki ein Kampf von sieben Meistermagiern, die nach der Macht des Grals streben und sieben Geister des Krieges beschwören, die in einem ultimativen Duell gegeneinander kämpfen..."
+							},
+							"name": "Deutsch",
+							"iso_639_1": "de",
+							"iso_3166_1": "DE",
+							"english_name": "German"
+						},
+						{
+							"data": {
+								"name": "Судьба: Начало",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Двести лет назад три могущественных клана создали в далекой Японии на землях городка Фуюки арену магической битвы за Святой Грааль. Смысл ритуала прост — семеро участников-магов, которых зовут Мастерами, по воле Грааля призывают себе из Акаши, мирового эфира, бойцов-Слуг — героев былого и грядущего. Дальше правил нет, и остаться должен только один. Ему и достанется величайший артефакт, который выполнит любое желание победителя. Вот только первые три войны окончились тотальным истреблением сторон и не достигли цели. Грядет Четвертая война, и на этот раз все знамения говорят — Святой Грааль будет явлен и обретет хозяина!"
+							},
+							"name": "русский",
+							"iso_639_1": "ru",
+							"iso_3166_1": "RU",
+							"english_name": "Russian"
+						},
+						{
+							"data": {
+								"name": "命运之夜 前传",
+								"tagline": "",
+								"homepage": "",
+								"overview": "这里是故事的原点（zero）——\n\n为了获得圣杯能实现奇迹的法力，七个魔术士召唤出七人的英灵，展开了一场直到剩下最后一个人为止的终极战争----圣杯战争。\n\n之前三次没有结果的战役不足以让这场战争结束，第四场战役如今有如弦上之箭，一触即发。\n\n寄托着必胜的信念，魔术师们来到了被称作“冬木”的战场。但是在他们当中有一个人却不知道自己是为何而战。他叫——言峰绮礼。\n\n命运的引导让绮礼逐渐失去了自己的判断力，他不明白为什么自己会被授予令咒。但是，命运很快地安排他遇到了一个命中注定的宿敌——卫宫切嗣。\n\n这个男人想要得到圣杯的欲望比任何人都要强烈，使用的手段也是最残忍的。\n\n在《Fate/stay night》中仅略有提到过的，十年前发生的“第四次圣杯战争”的真相。士郎的养父，凛的父亲，以及年轻气盛的言峰绮礼是如何参与这场战争的，真相即将浮出水面。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "CN",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "日本の地方都市・冬木市では、七組の魔術師（マスター）と使い魔（サーヴァント）による「聖杯戦争」が繰り返されている。1990年代の初秋、四度目の聖杯戦争が始まる。主人公・衛宮切嗣は、名家アインツベルンの委嘱を受け、セイバーのサーヴァントを召喚し聖杯戦争に身を投じる。彼の目的は聖杯による世界平和の実現であった。 英国からは二人の魔術師ケイネス・アーチボルトとウェイバー・ベルベットがランサーとライダーを、冬木からは遠坂時臣とその弟子・言峰綺礼がアーチャーとアサシンを、間桐雁夜がバーサーカーを、それぞれ召喚して参戦する。最後のサーヴァントであるキャスターは一般人・雨生龍之介によって召喚される。"
+							},
+							"name": "日本語",
+							"iso_639_1": "ja",
+							"iso_3166_1": "JP",
+							"english_name": "Japanese"
+						},
+						{
+							"data": {
+								"name": "페이트 / 제로",
+								"tagline": "",
+								"homepage": "",
+								"overview": "기적을 일으키는 만능의「성배」를 손에 넣기 위해 7명의 마술사가 서번트라 불리우는 7명의 「영령」을 소환하여 최후이 1명이 남을 때까지 벌이는 살육전을 다룬 애니메이션"
+							},
+							"name": "한국어",
+							"iso_639_1": "ko",
+							"iso_3166_1": "KR",
+							"english_name": "Korean"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Uma guerra é travada a cada 10 anos para obter o Santo Graal. São invocados sete espíritos heroicos que agem como servos durante essa batalha sagrada. Emiya Kiritsugu é um dos mestres envolvidos nessa guerra, ele deseja a paz mundial, mas seus métodos para consegui-la são frios e desvirtuados."
+							},
+							"name": "Português",
+							"iso_639_1": "pt",
+							"iso_3166_1": "BR",
+							"english_name": "Portuguese"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "A Guerra do Santo Graal é Uma batalha entre 7 magos (mestres) e seus epíritos heróicos (servos), cujo vencedor leva o lendário Santo Graal, que dizem possuir o poder de realizar milagres. Esta é a 4ª Guerra do Santo Graal. As três guerras anteriores acabaram sem ter um vencedor. Em busca de seus objectivos e ambições, os magos se reúnem em um lugar chamado Fuyuki. Eles farão qualquer coisa e cometerão qualquer atrocidade necessária para conseguir o Santo Graal. Todos, excepto um... Kotomine Kirei é um mago, mas não possui uma razão para lutar. Incapaz de se livrar do destino de batalhar, ele é arrastado para a guerra. Entretanto, um dos mestres rivais é um antigo inimigo, Enmiya Kiritsugu, um homem mais severo e impiedoso do que qualquer outro. Um homem que deseja os milagres oferecidos pelo Santo Graal."
+							},
+							"name": "Português",
+							"iso_639_1": "pt",
+							"iso_3166_1": "PT",
+							"english_name": "Portuguese"
+						},
+						{
+							"data": {
+								"name": "Fate/Zero",
+								"tagline": "",
+								"homepage": "",
+								"overview": "In questa serie vengono narrati gli avvenimenti occorsi durante la Quarta Guerra per il Sacro Graal nella città di Fuyuki. In questa guerra, sette maghi chiamati Master sono accompagnati da sette Spiriti di Eroi passati: i Servant. L'unico scopo è contendersi il Sacro Graal, che si dice possa esaudire un desiderio, qualunque esso sia, al vincitore. Gli Einzbern, fondati secoli prima dalle famiglie Einzbern, Matō e Tohsaka, dopo tre tentativi falliti desiderano a tutti i costi impadronirsi del Sacro Graal; decidono quindi di arruolare l'odiato magus killer, Kiritsugu Emiya, nonostante non siano ben visti i suoi discussi metodi d'azione e l'ormai consolidata reputazione di mercenario e assassino spietato: si dice che impieghi qualsiasi mezzo necessario per raggiungere i propri obbiettivi."
+							},
+							"name": "Italiano",
+							"iso_639_1": "it",
+							"iso_3166_1": "IT",
+							"english_name": "Italian"
+						},
+						{
+							"data": {
+								"name": "פייט זירו",
+								"tagline": "",
+								"homepage": "",
+								"overview": "מלחמת הגביע הקדוש – תחרות שבה קוסמים מזמנים נשמות הירואיות שנלחמות זו בזו בשביל הגביע. בשלוש המלחמות הקודמות אף אחד לא הצליח להגיע לגביע הקדוש, ומלחמה חדשה בפתח. כשהרצון לנצח ולקבל את המשאלה שלהם בוער בהם, שבעה קוסמים מגיעים לזירת הקרב שנקראת העיר פיוקי, אבל ביניהם, יש אדם שתמיד היה לבד, ולא יכול היה להבין את המשמעות מאחורי הקרבות. שמו קוטומינה קיריי. קיריי שלא סמך על ההדרכה של הגורל, תמיד איבד את הדרך, ותמיד שאל שאלות. למה מישהו כמוהו קיבל את חותם הפקודה? מולו עומד אמיה קיריטסוגו, האדם הכי נוקשה וחסר רחמים במלחמה הזאת, שמשתוקק למשאלה מהגביע הקדוש."
+							},
+							"name": "עברית",
+							"iso_639_1": "he",
+							"iso_3166_1": "IL",
+							"english_name": "Hebrew"
+						},
+						{
+							"data": {
+								"name": "Fate/Zero",
+								"tagline": "",
+								"homepage": "",
+								"overview": "تحكي عن أحداث الحرب الرابعه للكأس المقدس في مدينة [ فيوكي ] “الكأس المقدسة” تمنح المُعجزات ، وبسببها حصلت حروبٌ كثيره ، وهي أيضاً عبارة عن مسابقة ، التي فيها يَستدعى سبعة من المجوسِ ( الأسياد ) سبعةُ أرواحِ بطوليةِ لتَنَافُس للحصول عليه تلك المعركةِ التي خاتمتِها أُجّلتْ ثلاث مراتِ، الآن قد بدأت المعركة الرابعة مجدداً"
+							},
+							"name": "العربية",
+							"iso_639_1": "ar",
+							"iso_3166_1": "SA",
+							"english_name": "Arabic"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "10 évvel járunk a Fate/Stay Night eseményei előtt... a 4. Szent Grál Háború lassan kezdetét veszi Fuyuki városában. A Grál hét Mágust választott ki, kik hét Hősi Lelket idézhetnek meg. A feladatuk megszerezni a Szent Grált a többi Hősi Lélek és Mestereik likvidálásával, hogy a Grál teljesíthesse egyetlen vágyukat, kívánságukat. Eddig három háború zárult le eredménytelenül... s most ideje, hogy újra a fegyvereké legyen a szó...\n\nEbben a csatában mérkőzik meg Emiya Kiritsugu, aki ideáljától vezérelve igyekszik mindenkit megmenteni, annak ellenére, hogy foglalkozása szabadúszó merénylő és mágusgyilkos. Ő az Einzbern család képviseletében száll be a harcba Saberrel az oldalán. Ám hamarosan újonnan alapított családja - felesége, Irisviel von Einzbern és lánya Illyasviel von Einzbern - és a kegyetlen harcok közt elkezd őrlődni. Vajon sikerül a számára legveszélyesebbnek minősülő ellenfelet, Kotomine Kireit, az Egyház papját legyőznie?"
+							},
+							"name": "magyar",
+							"iso_639_1": "hu",
+							"iso_3166_1": "HU",
+							"english_name": "Hungarian"
+						},
+						{
+							"data": {
+								"name": "Доля/Початок",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Двісті років тому в Японії три впливових клани створили на землях містечка Фуюкі арену магічної битви за Святий Грааль. Зміст ритуалу простий — семеро учасників-магів, яких називають Господарями, за волею Граалю викликають із Акаші, світового етеру, бійців-Слуг — героїв минулого та майбутнього. Більше правил немає — лишитися має тільки один. Йому й дістанеться артефакт, який виконає будь-яке бажання володаря. От тільки перші три війни завершилися тотальним винищенням усіх сторін і не досягли кінцевої мети. Наближається Четверта війна, і цього разу усі вісники кажуть, що Святий Грааль нарешті знайде свого власника."
+							},
+							"name": "українська",
+							"iso_639_1": "uk",
+							"iso_3166_1": "UA",
+							"english_name": "Ukrainian"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Μετά από τρεις μάχες χωρίς αποτέλεσμα για το θαυματουργό Άγιο Δισκοπότηρο, ξεκινά ένας τέταρτος πόλεμος."
+							},
+							"name": "Ελληνικά",
+							"iso_639_1": "el",
+							"iso_3166_1": "GR",
+							"english_name": "Greek"
+						},
+						{
+							"data": {
+								"name": "Fate/zero",
+								"tagline": "",
+								"homepage": "",
+								"overview": "在虛構的日本地方都市・冬木市，有7組魔術師「御主」驅策各自召喚來的傳說中的人物（英靈）做為「從者」，週而復始地進行「聖杯戰爭」。過去歷經三次聖杯戰爭，從未出現能使用聖杯力量的人。\n\n1990年秋天，第四次聖杯戰爭開始。主角「衛宮切嗣」接受魔術師的名門愛因茲貝倫（アインツベルン）家族的徵召，召喚劍兵（セイバー，Saber）職階的從者，與妻子「愛麗絲菲爾·馮·愛因茲貝倫」、助手「久宇舞彌」一道投身聖杯戰爭。基於自身過去的經歷，切嗣欲以聖杯實現世界和平，迫切求勝的他奉行冷酷無情的行動方針。其他參戰的御主有：來自英國魔術師總部「時鐘塔」的「肯尼斯·艾爾梅洛伊·阿其波盧德」及其學生「維瓦·維爾維特」，分別操縱槍兵（ランサー，Lancer）、騎兵（ライダー，Rider）。定居於冬木市的「遠坂時臣」及其弟子「言峰綺禮」，分別操縱弓兵（アーチャー，Archer）、暗殺者（アサシン，Assassin）。痛恨遠坂的速成魔術師「間桐雁夜」操縱狂戰士（バーサーカー，Berserker）。最後參戰的是連續殺人魔「雨生龍之介」，操縱法師（キャスター，Caster）。\n\n切嗣主打牽制戰，運用槍械一類的熱兵器作戰，拒絕進行堂堂正正的魔術師對決。不擇手段的作風，使其主從關係相當惡劣，彼此信任蕩然。其後，他們與其他陣營合作打敗法師陣營，又解決了槍兵陣營。另一方面，遠坂陣營發生內亂，綺禮在弓兵的慫恿下殺害時臣，並與弓兵締結新契約。綺禮又唆使間桐陣營綁走聖杯的容器－人造人愛麗絲菲爾，舞彌則在反抗中遇害。\n\n其後，騎兵被弓兵擊敗，狂戰士被劍兵擊敗。切嗣與綺禮做為僅存的御主，展開對決。儘管切嗣贏得勝利並獲得聖杯，但聖杯的真相與他的想像相去甚遠。聖杯只能通過毀滅人類來實現世界和平。失望的切嗣命令劍兵摧毀聖杯，不料導致聖杯的力量化作污泥外溢，引發大火，燒毀大部分的冬木市，死傷枕藉。在切嗣尚未告知聖杯的本質、意義之前，劍兵也因為戰爭結束而消失。\n\n失去一切的切嗣，在火災中救出一名奄奄一息的男孩「士郎」，將他收為養子。另一方面，弓兵與綺禮受到聖杯污泥的影響，在現世原地復活。魔術師御三家－愛因茲貝倫、遠坂、間桐都錯過聖杯，靜靜地等待下次的機會。殘留的禍根與因緣，就這樣逐漸結成十年後第五次聖杯戰爭的惡果。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "TW",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "Fate/Zero",
+								"tagline": "",
+								"homepage": "",
+								"overview": "O tajemném svatém grálu, který svému držiteli přináší zázračné vlastnosti, svedli už tři bitvy bez jasného výsledku. A teď chystají čtvrtou. (Netflix)"
+							},
+							"name": "čeština",
+							"iso_639_1": "cs",
+							"iso_3166_1": "CZ",
+							"english_name": "Czech"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "slovenčina",
+							"iso_639_1": "sk",
+							"iso_3166_1": "SK",
+							"english_name": "Slovak"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Po trzech nierozstrzygniętych wojnach o cudowny artefakt, Świętego Graala, rozpoczyna się czwarta wojna."
+							},
+							"name": "polski",
+							"iso_639_1": "pl",
+							"iso_3166_1": "PL",
+							"english_name": "Polish"
+						},
+						{
+							"data": {
+								"name": "Cuộc Chiến Chén Thánh",
+								"tagline": "",
+								"homepage": "",
+								"overview": "\"Để theo đuổi sức mạnh của Chén Thánh - thứ có thể ban phép màu, bảy pháp sư (master) triệu hồi bảy linh (Servant), chiến đấu trong trận chiến Chén thánh cho đến khi chỉ còn lại duy nhất người cuối cùng. Sự thật về \"Cuộc chiến Chén Thánh lần thứ tư\" xảy ra 10 năm trước cuối cùng cũng được hé lộ! \""
+							},
+							"name": "Tiếng Việt",
+							"iso_639_1": "vi",
+							"iso_3166_1": "VN",
+							"english_name": "Vietnamese"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "Esa fue una historia de orígenes... y de desesperación.",
+								"homepage": "",
+								"overview": "Fate/Zero ocurre 10 años antes de los acontecimientos de Fate/stay night y relata los eventos de la Cuarta Guerra por el Santo Grial en la ciudad de Fuyuki. La Guerra por el Santo Grial es una competencia a muerte en la que siete magos (denominados \"Masters\") invocan a siete espíritus heroicos (\"Servants\") para luchar entre sí. El único equipo sobreviviente obtendrá el poder del Santo Grial, un artefacto capaz de conceder cualquier deseo. Tras tres guerras inconclusas sin un claro ganador, la cuarta contienda está a punto de comenzar."
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "MX",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "După trei bătălii nedecise pentru Sfântul Graal, un obiect mistic ce face miracole pentru deținătorii săi, începe și al patrulea război."
+							},
+							"name": "Română",
+							"iso_639_1": "ro",
+							"iso_3166_1": "RO",
+							"english_name": "Romanian"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Kutsal Kâse Savaşı... Ödülü, mucizevi olduğu söylenen efsanevi Kutsal Kâse olan 7 büyücü ve çağırdıkları 7 kahraman ruhun arasında ölümüne bir dövüş.\n\nArtık 4. Kutsal Kâse Savaşı'na başlıyoruz. Önceki 3 savaşta kazanan çıkmadı. Şahsi hedeflerinin ve hırslarının peşindeki büyücüler, Fuyuki'de çarpışıyor. Bütün büyücüler, Kutsal Kâse için her şeyi yapacaktır. Biri hariç.  Kotomine Kirei amacı olmayan bir büyücüdür. Kaderin ağlarından kurtulamayarak kendini isteksiz bir şekilde savaşın ortasında bulur fakat kader bu ya, rakiplerinden biri, eski bir düşmanı olan Emiya Kiritsugu çıkar. Herkesten daha acımasız ve sert bir insan. Kutsal Kâse'nin sunduğu mucizeleri arzulayan birisi."
+							},
+							"name": "Türkçe",
+							"iso_639_1": "tr",
+							"iso_3166_1": "TR",
+							"english_name": "Turkish"
+						},
+						{
+							"data": {
+								"name": "ปฐมบทสงครามจอกศักดิ์สิทธิ์",
+								"tagline": "",
+								"homepage": "",
+								"overview": "เพื่อที่จะได้รับพลังเวทย์ที่จะทำให้ปาฏิหาริย์เป็นจริงจากจอกศักดิ์สิทธิ์ จอมเวทย์ทั้งเจ็ดได้อัญเชิญวิญญาณวีรชนทั้งเจ็ดออกมาเพื่อเปิดสงครามจอกศักดิ์สิทธิ์ ที่ต้องต่อสู้จนเหลือเพียงคนสุดท้าย ความจริงของ “สงครามจอกศักดิ์สิทธิ์ครั้งที่ 4” ที่เกิดขึ้นเมื่อสิบปีก่อน พ่อเลี้ยงของเอมิยะ พ่อของริน รวมไปถึงโคโตมิเนะ คิเรที่มีความโอหังของวัยรุ่น เข้าร่วมสงครามครั้งนี้ได้อย่างไร ความจริงกำลังจะปรากฏขึ้น"
+							},
+							"name": "ไทย",
+							"iso_639_1": "th",
+							"iso_3166_1": "TH",
+							"english_name": "Thai"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "In de Heilige Graaloorlog moeten zeven door de Heilige Graal zelf gekozen magiërs zeven heroïsche geesten oproepen om te strijden om de almachtige Graal, een magisch apparaat dat de overwinnaar elke wens vervult die hij wenst. Na drie oorlogen zonder uitsluitsel is de lont nu voor de vierde keer aangestoken."
+							},
+							"name": "Nederlands",
+							"iso_639_1": "nl",
+							"iso_3166_1": "NL",
+							"english_name": "Dutch; Flemish"
+						},
+						{
+							"data": {
+								"name": "命運／零話",
+								"tagline": "",
+								"homepage": "",
+								"overview": "在虛構的日本地方都市・冬木市，有7組魔術師「御主」驅策各自召喚來的傳說中的人物（英靈）做為「從者」，週而復始地進行「聖杯戰爭」。過去歷經三次聖杯戰爭，從未出現能使用聖杯力量的人。\n\n1990年秋天，第四次聖杯戰爭開始。主角「衛宮切嗣」接受魔術師的名門愛因茲貝倫（アインツベルン）家族的徵召，召喚劍兵（セイバー，Saber）職階的從者，與妻子「愛麗絲菲爾·馮·愛因茲貝倫」、助手「久宇舞彌」一道投身聖杯戰爭。基於自身過去的經歷，切嗣欲以聖杯實現世界和平，迫切求勝的他奉行冷酷無情的行動方針。其他參戰的御主有：來自英國魔術師總部「時鐘塔」的「肯尼斯·艾爾梅洛伊·阿其波盧德」及其學生「維瓦·維爾維特」，分別操縱槍兵（ランサー，Lancer）、騎兵（ライダー，Rider）。定居於冬木市的「遠坂時臣」及其弟子「言峰綺禮」，分別操縱弓兵（アーチャー，Archer）、暗殺者（アサシン，Assassin）。痛恨遠坂的速成魔術師「間桐雁夜」操縱狂戰士（バーサーカー，Berserker）。最後參戰的是連續殺人魔「雨生龍之介」，操縱法師（キャスター，Caster）。\n\n切嗣主打牽制戰，運用槍械一類的熱兵器作戰，拒絕進行堂堂正正的魔術師對決。不擇手段的作風，使其主從關係相當惡劣，彼此信任蕩然。其後，他們與其他陣營合作打敗法師陣營，又解決了槍兵陣營。另一方面，遠坂陣營發生內亂，綺禮在弓兵的慫恿下殺害時臣，並與弓兵締結新契約。綺禮又唆使間桐陣營綁走聖杯的容器－人造人愛麗絲菲爾，舞彌則在反抗中遇害。\n\n其後，騎兵被弓兵擊敗，狂戰士被劍兵擊敗。切嗣與綺禮做為僅存的御主，展開對決。儘管切嗣贏得勝利並獲得聖杯，但聖杯的真相與他的想像相去甚遠。聖杯只能通過毀滅人類來實現世界和平。失望的切嗣命令劍兵摧毀聖杯，不料導致聖杯的力量化作污泥外溢，引發大火，燒毀大部分的冬木市，死傷枕藉。在切嗣尚未告知聖杯的本質、意義之前，劍兵也因為戰爭結束而消失。\n\n失去一切的切嗣，在火災中救出一名奄奄一息的男孩「士郎」，將他收為養子。另一方面，弓兵與綺禮受到聖杯污泥的影響，在現世原地復活。魔術師御三家－愛因茲貝倫、遠坂、間桐都錯過聖杯，靜靜地等待下次的機會。殘留的禍根與因緣，就這樣逐漸結成十年後第五次聖杯戰爭的惡果。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "HK",
+							"english_name": "Chinese"
+						}
+					]
+				},
+				"vote_average": 8,
+				"backdrop_path": "/oLOSjFRONzNmrZWb2U3muznu555.jpg",
+				"in_production": false,
+				"last_air_date": "2012-06-24",
+				"original_name": "Fate/Zero",
+				"first_air_date": "2011-10-02",
+				"origin_country": ["JP"],
+				"episode_run_time": [25],
+				"spoken_languages": [
+					{
+						"name": "日本語",
+						"iso_639_1": "ja",
+						"english_name": "Japanese"
+					}
+				],
+				"number_of_seasons": 2,
+				"original_language": "ja",
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "命运守护之夜前传",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "",
+							"title": "Fate 2 - Zero",
+							"iso_3166_1": "DE"
+						},
+						{
+							"type": "",
+							"title": "命运零话",
+							"iso_3166_1": "HK"
+						},
+						{
+							"type": "romaji",
+							"title": "Feito/Zero",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "Fate Zero",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "フェイト/ゼロ",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "페이트 제로",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "Доля: Початок",
+							"iso_3166_1": "UA"
+						},
+						{
+							"type": "",
+							"title": "Fate/Zero‌",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "",
+							"title": "Fate Zero",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "",
+							"title": "Cuộc chiến Chén Thánh",
+							"iso_3166_1": "VN"
+						}
+					]
+				},
+				"number_of_episodes": 25,
+				"production_countries": [
+					{
+						"name": "Japan",
+						"iso_3166_1": "JP"
+					}
+				]
+			}
+		},
+		"season": {
+			"45845/2": {
+				"id": 54285,
+				"_id": "52596d3b760ee34661a13314",
+				"name": "Season 2",
+				"air_date": "2012-04-08",
+				"episodes": [
+					{
+						"id": 1061698,
+						"name": "Bloody Battle on the Mion River",
+						"runtime": 23,
+						"show_id": 45845,
+						"air_date": "2012-04-08",
+						"vote_count": 14,
+						"episode_type": "standard",
+						"vote_average": 8,
+						"season_number": 2,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 1061699,
+						"name": "Golden Light",
+						"runtime": 23,
+						"show_id": 45845,
+						"air_date": "2012-04-15",
+						"vote_count": 11,
+						"episode_type": "standard",
+						"vote_average": 8.5,
+						"season_number": 2,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 1061700,
+						"name": "The End of Honor",
+						"runtime": 23,
+						"show_id": 45845,
+						"air_date": "2012-04-22",
+						"vote_count": 12,
+						"episode_type": "standard",
+						"vote_average": 9,
+						"season_number": 2,
+						"episode_number": 3,
+						"production_code": ""
+					},
+					{
+						"id": 1061701,
+						"name": "The Eighth Contract",
+						"runtime": 24,
+						"show_id": 45845,
+						"air_date": "2012-04-29",
+						"vote_count": 10,
+						"episode_type": "standard",
+						"vote_average": 8.8,
+						"season_number": 2,
+						"episode_number": 4,
+						"production_code": ""
+					},
+					{
+						"id": 1061702,
+						"name": "Distant Memories",
+						"runtime": 23,
+						"show_id": 45845,
+						"air_date": "2012-05-06",
+						"vote_count": 11,
+						"episode_type": "standard",
+						"vote_average": 8.6,
+						"season_number": 2,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 1061703,
+						"name": "Where Justice Dwells",
+						"runtime": 23,
+						"show_id": 45845,
+						"air_date": "2012-05-13",
+						"vote_count": 11,
+						"episode_type": "standard",
+						"vote_average": 8.9,
+						"season_number": 2,
+						"episode_number": 6,
+						"production_code": ""
+					},
+					{
+						"id": 1061704,
+						"name": "The Assassin Returns",
+						"runtime": 24,
+						"show_id": 45845,
+						"air_date": "2012-05-20",
+						"vote_count": 10,
+						"episode_type": "standard",
+						"vote_average": 8.2,
+						"season_number": 2,
+						"episode_number": 7,
+						"production_code": ""
+					},
+					{
+						"id": 1061705,
+						"name": "Knight on a Two-Wheeled Steed",
+						"runtime": 23,
+						"show_id": 45845,
+						"air_date": "2012-05-27",
+						"vote_count": 7,
+						"episode_type": "standard",
+						"vote_average": 8.4,
+						"season_number": 2,
+						"episode_number": 8,
+						"production_code": ""
+					},
+					{
+						"id": 1061706,
+						"name": "All the Evil in the World",
+						"runtime": 23,
+						"show_id": 45845,
+						"air_date": "2012-06-03",
+						"vote_count": 10,
+						"episode_type": "standard",
+						"vote_average": 8.6,
+						"season_number": 2,
+						"episode_number": 9,
+						"production_code": ""
+					},
+					{
+						"id": 1061707,
+						"name": "The Ocean at the End of the World",
+						"runtime": 23,
+						"show_id": 45845,
+						"air_date": "2012-06-10",
+						"vote_count": 11,
+						"episode_type": "standard",
+						"vote_average": 8.8,
+						"season_number": 2,
+						"episode_number": 10,
+						"production_code": ""
+					},
+					{
+						"id": 1061708,
+						"name": "The Final Command Spell",
+						"runtime": 25,
+						"show_id": 45845,
+						"air_date": "2012-06-17",
+						"vote_count": 10,
+						"episode_type": "standard",
+						"vote_average": 8.9,
+						"season_number": 2,
+						"episode_number": 11,
+						"production_code": ""
+					},
+					{
+						"id": 1061709,
+						"name": "Fate/Zero",
+						"runtime": 24,
+						"show_id": 45845,
+						"air_date": "2012-06-24",
+						"vote_count": 13,
+						"episode_type": "finale",
+						"vote_average": 8.5,
+						"season_number": 2,
+						"episode_number": 12,
+						"production_code": ""
+					}
+				],
+				"networks": [
+					{
+						"id": 614,
+						"name": "TOKYO MX",
+						"logo_path": "/hSdroyVthq3CynxTIIY7lnS8w1.png",
+						"origin_country": "JP"
+					},
+					{
+						"id": 343,
+						"name": "Gunma TV",
+						"logo_path": "/9rNqtDYAnD6yTOutvHI3synSEs2.png",
+						"origin_country": "JP"
+					}
+				],
+				"vote_average": 8.6,
+				"season_number": 2
+			},
+			"45845/1": {
+				"id": 54286,
+				"_id": "52596d3b760ee34661a1331f",
+				"name": "Season 1",
+				"air_date": "2011-10-02",
+				"episodes": [
+					{
+						"id": 1061685,
+						"name": "The Summoning of Heroes",
+						"runtime": 47,
+						"show_id": 45845,
+						"air_date": "2011-10-02",
+						"vote_count": 13,
+						"episode_type": "standard",
+						"vote_average": 8.2,
+						"season_number": 1,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 1061686,
+						"name": "The Fake First Shot",
+						"runtime": 25,
+						"show_id": 45845,
+						"air_date": "2011-10-09",
+						"vote_count": 14,
+						"episode_type": "standard",
+						"vote_average": 8.2,
+						"season_number": 1,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 1061687,
+						"name": "Fuyuki City",
+						"runtime": 24,
+						"show_id": 45845,
+						"air_date": "2011-10-16",
+						"vote_count": 13,
+						"episode_type": "standard",
+						"vote_average": 8.2,
+						"season_number": 1,
+						"episode_number": 3,
+						"production_code": ""
+					},
+					{
+						"id": 1061688,
+						"name": "Spearhead",
+						"runtime": 23,
+						"show_id": 45845,
+						"air_date": "2011-10-23",
+						"vote_count": 11,
+						"episode_type": "standard",
+						"vote_average": 8.3,
+						"season_number": 1,
+						"episode_number": 4,
+						"production_code": ""
+					},
+					{
+						"id": 1061689,
+						"name": "A Wicked Beast's Roar",
+						"runtime": 23,
+						"show_id": 45845,
+						"air_date": "2011-10-30",
+						"vote_count": 11,
+						"episode_type": "standard",
+						"vote_average": 8.6,
+						"season_number": 1,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 1061690,
+						"name": "A Night of Schemes",
+						"runtime": 24,
+						"show_id": 45845,
+						"air_date": "2011-11-06",
+						"vote_count": 10,
+						"episode_type": "standard",
+						"vote_average": 8,
+						"season_number": 1,
+						"episode_number": 6,
+						"production_code": ""
+					},
+					{
+						"id": 1061691,
+						"name": "Dark Forest",
+						"runtime": 24,
+						"show_id": 45845,
+						"air_date": "2011-11-13",
+						"vote_count": 10,
+						"episode_type": "standard",
+						"vote_average": 7.9,
+						"season_number": 1,
+						"episode_number": 7,
+						"production_code": ""
+					},
+					{
+						"id": 1061692,
+						"name": "The Mage-Slayer",
+						"runtime": 23,
+						"show_id": 45845,
+						"air_date": "2011-11-20",
+						"vote_count": 8,
+						"episode_type": "standard",
+						"vote_average": 8,
+						"season_number": 1,
+						"episode_number": 8,
+						"production_code": ""
+					},
+					{
+						"id": 1061693,
+						"name": "Master and Servant",
+						"runtime": 26,
+						"show_id": 45845,
+						"air_date": "2011-11-27",
+						"vote_count": 9,
+						"episode_type": "standard",
+						"vote_average": 7.9,
+						"season_number": 1,
+						"episode_number": 9,
+						"production_code": ""
+					},
+					{
+						"id": 1061694,
+						"name": "Rin's Big Adventure",
+						"runtime": 23,
+						"show_id": 45845,
+						"air_date": "2011-12-04",
+						"vote_count": 10,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 10,
+						"production_code": ""
+					},
+					{
+						"id": 1061695,
+						"name": "Discussing the Grail",
+						"runtime": 29,
+						"show_id": 45845,
+						"air_date": "2011-12-11",
+						"vote_count": 10,
+						"episode_type": "standard",
+						"vote_average": 8.8,
+						"season_number": 1,
+						"episode_number": 11,
+						"production_code": ""
+					},
+					{
+						"id": 1061696,
+						"name": "The Grail Beckons",
+						"runtime": 28,
+						"show_id": 45845,
+						"air_date": "2011-12-18",
+						"vote_count": 10,
+						"episode_type": "standard",
+						"vote_average": 8.2,
+						"season_number": 1,
+						"episode_number": 12,
+						"production_code": ""
+					},
+					{
+						"id": 1061697,
+						"name": "The Forbidden Feast of Madness",
+						"runtime": 26,
+						"show_id": 45845,
+						"air_date": "2011-12-25",
+						"vote_count": 10,
+						"episode_type": "finale",
+						"vote_average": 8.2,
+						"season_number": 1,
+						"episode_number": 13,
+						"production_code": ""
+					}
+				],
+				"networks": [
+					{
+						"id": 614,
+						"name": "TOKYO MX",
+						"logo_path": "/hSdroyVthq3CynxTIIY7lnS8w1.png",
+						"origin_country": "JP"
+					},
+					{
+						"id": 343,
+						"name": "Gunma TV",
+						"logo_path": "/9rNqtDYAnD6yTOutvHI3synSEs2.png",
+						"origin_country": "JP"
+					}
+				],
+				"vote_average": 8.1,
+				"season_number": 1
+			},
+			"45845/0": {
+				"id": 66736,
+				"_id": "5554c9cdc3a368208c002f0d",
+				"name": "Specials",
+				"air_date": "2012-03-25",
+				"episodes": [
+					{
+						"id": 1061710,
+						"name": "Fate/Zero Remix I",
+						"runtime": 25,
+						"show_id": 45845,
+						"air_date": "2012-03-25",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 1061711,
+						"name": "Fate/Zero Remix II",
+						"runtime": 25,
+						"show_id": 45845,
+						"air_date": "2012-04-01",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 1061712,
+						"name": "Please! Einzbern Consultation Room 1",
+						"runtime": 10,
+						"show_id": 45845,
+						"air_date": "2012-03-07",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 3,
+						"production_code": ""
+					},
+					{
+						"id": 1061713,
+						"name": "Please! Einzbern Consultation Room 2",
+						"runtime": 10,
+						"show_id": 45845,
+						"air_date": "2012-03-07",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 4,
+						"production_code": ""
+					},
+					{
+						"id": 1061714,
+						"name": "Please! Einzbern Consultation Room 3",
+						"runtime": 14,
+						"show_id": 45845,
+						"air_date": "2012-03-07",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 1061715,
+						"name": "Please! Einzbern Consultation Room 4",
+						"runtime": 14,
+						"show_id": 45845,
+						"air_date": "2012-09-19",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 6,
+						"production_code": ""
+					},
+					{
+						"id": 1061716,
+						"name": "Please! Einzbern Consultation Room 5",
+						"runtime": 11,
+						"show_id": 45845,
+						"air_date": "2012-09-19",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 7,
+						"production_code": ""
+					},
+					{
+						"id": 1061717,
+						"name": "Please! Einzbern Consultation Room 6",
+						"runtime": 29,
+						"show_id": 45845,
+						"air_date": "2012-09-19",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 8,
+						"production_code": ""
+					}
+				],
+				"networks": [
+					{
+						"id": 614,
+						"name": "TOKYO MX",
+						"logo_path": "/hSdroyVthq3CynxTIIY7lnS8w1.png",
+						"origin_country": "JP"
+					}
+				],
+				"vote_average": 0,
+				"season_number": 0
+			}
+		},
+		"episodeShow": {
+			"tt2051178": null
+		},
+		"seasonEpisodes": {},
+		"tvdbEpisodes": {
+			"275798": {
+				"data": {
+					"episodes": [
+						{
+							"id": 4725505,
+							"name": "Fate/Zero Remix I",
+							"year": "2012",
+							"aired": "2012-03-25",
+							"image": null,
+							"number": 1,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "First recap special to summarize the first 13 episodes of Fate/Zero.",
+							"seriesId": 275798,
+							"imageType": null,
+							"finaleType": null,
+							"lastUpdated": "2026-08-18 21:29:53",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"airsBeforeSeason": 1,
+							"nameTranslations": ["eng", "jpn", "kor", "rus"],
+							"airsBeforeEpisode": 14,
+							"overviewTranslations": ["eng", "jpn", "kor", "rus"]
+						},
+						{
+							"id": 4725506,
+							"name": "Fate/Zero Remix II",
+							"year": "2012",
+							"aired": "2012-04-01",
+							"image": null,
+							"number": 2,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "Second recap special to summarize the first 13 episodes of Fate/Zero.",
+							"seriesId": 275798,
+							"imageType": null,
+							"finaleType": null,
+							"lastUpdated": "2026-08-18 21:30:26",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"airsBeforeSeason": 1,
+							"nameTranslations": ["eng", "jpn", "kor", "rus"],
+							"airsBeforeEpisode": 14,
+							"overviewTranslations": ["eng", "jpn", "kor", "rus"]
+						},
+						{
+							"id": 4725507,
+							"name": "お願い！アインツベルン相談室 その1",
+							"year": "2012",
+							"aired": "2012-03-07",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725507.jpg",
+							"number": 3,
+							"isMovie": 0,
+							"runtime": 10,
+							"seasons": null,
+							"overview": null,
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2026-08-18 21:37:54",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"airsBeforeSeason": 1,
+							"nameTranslations": ["eng", "deu", "jpn", "kor", "rus"],
+							"airsBeforeEpisode": 14,
+							"overviewTranslations": ["eng", "kor"]
+						},
+						{
+							"id": 4725508,
+							"name": "お願い！アインツベルン相談室 その2",
+							"year": "2012",
+							"aired": "2012-03-07",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725508.jpg",
+							"number": 4,
+							"isMovie": 0,
+							"runtime": 10,
+							"seasons": null,
+							"overview": null,
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2026-08-18 22:41:09",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"airsBeforeSeason": 1,
+							"nameTranslations": ["eng", "deu", "jpn", "kor", "rus"],
+							"airsBeforeEpisode": 14,
+							"overviewTranslations": ["eng", "kor"]
+						},
+						{
+							"id": 4725509,
+							"name": "お願い！アインツベルン相談室 その3",
+							"year": "2012",
+							"aired": "2012-03-07",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725509.jpg",
+							"number": 5,
+							"isMovie": 0,
+							"runtime": 14,
+							"seasons": null,
+							"overview": null,
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2026-08-18 23:26:39",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"airsBeforeSeason": 1,
+							"nameTranslations": ["eng", "deu", "jpn", "kor", "rus"],
+							"airsBeforeEpisode": 14,
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4725510,
+							"name": "お願い！アインツベルン相談室 その4",
+							"year": "2012",
+							"aired": "2012-09-19",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725510.jpg",
+							"number": 6,
+							"isMovie": 0,
+							"runtime": 16,
+							"seasons": null,
+							"overview": null,
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2026-08-18 23:55:00",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"airsAfterSeason": 1,
+							"nameTranslations": ["eng", "deu", "jpn", "kor", "rus"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4725511,
+							"name": "お願い！アインツベルン相談室 その5",
+							"year": "2012",
+							"aired": "2012-09-19",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725511.jpg",
+							"number": 7,
+							"isMovie": 0,
+							"runtime": 11,
+							"seasons": null,
+							"overview": null,
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2026-08-19 00:46:03",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"airsAfterSeason": 1,
+							"nameTranslations": ["eng", "deu", "kor", "jpn", "rus"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4725512,
+							"name": "お願い！アインツベルン相談室 その6",
+							"year": "2012",
+							"aired": "2012-09-19",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725512.jpg",
+							"number": 8,
+							"isMovie": 0,
+							"runtime": 29,
+							"seasons": null,
+							"overview": null,
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": "season",
+							"lastUpdated": "2026-08-19 05:02:07",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"airsAfterSeason": 1,
+							"nameTranslations": ["eng", "deu", "kor", "jpn", "rus"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4725479,
+							"name": "第一話 「英霊召喚」",
+							"year": "2011",
+							"aired": "2011-10-02",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725479.jpg",
+							"number": 1,
+							"isMovie": 0,
+							"runtime": 48,
+							"seasons": null,
+							"overview": "奇跡を叶える『聖杯』の力を追い求め、七人の魔術師が七人の英霊を召喚し、\r\n最後の一人になるまで戦いを繰り広げる究極の決闘劇……聖杯戦争。\r\nその聖杯戦争の開幕に先駆けて、各地で参加者たちが選定が始まった。\r\n８年前。ドイツにあるアインツベルン家の居城で、ひとりの女子の産声があがった。\r\nイリヤスフィールと名付けられた娘を抱く父親・衛宮切嗣もその一人であった。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:44:59",
+							"seasonNumber": 1,
+							"absoluteNumber": 1,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725480,
+							"name": "第二話 「偽りの戦端」",
+							"year": "2011",
+							"aired": "2011-10-09",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725480.jpg",
+							"number": 2,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "アインツベルンの森の中で戯れる切嗣と娘のイリヤスフィール。\r\nその微笑ましい様子を城から見つめていたセイバーは、\r\n召喚された時から、一度も口をきこうとしない切嗣の人柄を理解できずにいた。\r\nまた、聖杯戦争の舞台となる冬木市では、7人目の英霊が召喚されようとしていた。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:45:23",
+							"seasonNumber": 1,
+							"absoluteNumber": 2,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725482,
+							"name": "第三話 「冬木の地」",
+							"year": "2011",
+							"aired": "2011-10-16",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725482.jpg",
+							"number": 3,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "遠坂邸に侵入したアサシンはアーチャーの猛攻の前に息絶えた。\r\nその事実は、使い魔を通じて各魔術師たちにも知れ渡ることに。\r\nまた、英霊を失ったアサシンの魔術師・言峰綺礼は、\r\n戦いから離脱するため、聖杯戦争の監督を務める聖堂教会に姿を現す。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:45:49",
+							"seasonNumber": 1,
+							"absoluteNumber": 3,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725483,
+							"name": "第四話 「魔槍の刃」",
+							"year": "2011",
+							"aired": "2011-10-23",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725483.jpg",
+							"number": 4,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "倉庫街でランサーと対峙したセイバー。\r\n両者間の緊張が高まる中、闘いの火蓋が切って落とされる。\r\n英霊同士の戦いを初めて目の当たりにするアイリスフィールは、\r\nその壮絶さに圧倒される。\r\n一方、両者の戦闘を見張りつつ敵マスターの動きを探る切嗣と舞弥だが…",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:52:04",
+							"seasonNumber": 1,
+							"absoluteNumber": 4,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725484,
+							"name": "第五話 「凶獣咆吼」",
+							"year": "2011",
+							"aired": "2011-10-30",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725484.jpg",
+							"number": 5,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "対峙するセイバーとランサーの前に、姿を現したライダー。\r\n突如として現れた介入者により、決闘を邪魔だてされたセイバーは憤りを感じていた。\r\nそんなことはつゆ知らず、ライダーは闇に紛れ戦いを監視する者たちへ呼びかける。\r\n彼らふたりの決闘に惹かれた英霊は、ライダーだけでは無かったのだ。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:47:06",
+							"seasonNumber": 1,
+							"absoluteNumber": 5,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725485,
+							"name": "第六話 「謀略の夜」",
+							"year": "2011",
+							"aired": "2011-11-06",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725485.jpg",
+							"number": 6,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "冬木市山中、月明かりが照らす道路を疾走する車が一台。意気揚揚と運転するのはアイリスフィール。そして、その運転に少々ひきつっているセイバー。\r\nそんなドライブ中の二人の前に、突如、怪しい人影が現れる。\r\n彼は、ある理由からセイバーに臣下の礼をとろうとするが、セイバーは全く身に覚えが無かった……",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:51:50",
+							"seasonNumber": 1,
+							"absoluteNumber": 6,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725486,
+							"name": "第七話 「魔境の森」",
+							"year": "2011",
+							"aired": "2011-11-13",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725486.jpg",
+							"number": 7,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "聖杯戦争は重大な危機に見舞われていた。\r\n冬木教会に集まった使い魔たちを前にして璃正は、連続誘拐ならびに殺人事件の下手人である雨生龍之介とそのサーヴァントであるキャスターを討ち取るため、各々の戦闘を一時中断する旨を伝達する。\r\nまた、殲滅を果たした者には褒章として、過去の聖杯戦争で使い残された令呪が寄贈されるという。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:47:47",
+							"seasonNumber": 1,
+							"absoluteNumber": 7,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"fra",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"zho",
+								"rus",
+								"fra",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725487,
+							"name": "第八話 「魔術師殺し」",
+							"year": "2011",
+							"aired": "2011-11-20",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725487.jpg",
+							"number": 8,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "アインツベルン城の各所で繰り広げられる攻防。\r\n魔力を込めた水銀を操るケイネスに対し、銃火器で応戦する切嗣。\r\nセイバーはランサーと共闘し、キャスターと彼に召喚された怪魔を殲滅すべく立ち向かう。 一方、舞弥と共に城から離れていたアイリは、新手の侵入者の気配を察知していた。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:48:28",
+							"seasonNumber": 1,
+							"absoluteNumber": 8,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725488,
+							"name": "第九話「主と従者」",
+							"year": "2011",
+							"aired": "2011-11-27",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725488.jpg",
+							"number": 9,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "切嗣たちの拠点で行われた攻防が収束を迎えた。\r\nランサーに救助されたケイネス。目覚めると寝台に寝かされていることに気づいた彼は、許嫁のソラウから、自分の置かれた絶望的状況と、とある提案を聞かされる。\r\n一方、切嗣は、キャスター討伐を優先すべきというセイバーの進言を無視し、ケイネスを仕留めるべく、追撃を開始する。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:48:54",
+							"seasonNumber": 1,
+							"absoluteNumber": 9,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725489,
+							"name": "第十話「凛の冒険」",
+							"year": "2011",
+							"aired": "2011-12-04",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725489.jpg",
+							"number": 10,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "冬木市で起きた連続殺人事件の犯人はいまだ見つからず、\r\n毎日のように子供がさらわれつづけていた。\r\nそんな中、時臣の娘・凛は、連絡が取れなくなった友人・コトネを捜しに\r\nひとりで夜の街へ出かける。\r\n商店街で子供を連れた不審な男を見つけた凛は、男の後をつけるが……。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:51:31",
+							"seasonNumber": 1,
+							"absoluteNumber": 10,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725490,
+							"name": "第十一話「聖杯問答」",
+							"year": "2011",
+							"aired": "2011-12-11",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725490.jpg",
+							"number": 11,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "切嗣が留守の折、彼らの拠点にライダーが乗り込んできた。\r\n正面から堂々とやってきたライダーに、警戒するセイバー。\r\nだがライダーは、王と呼ばれる者同士、一献交えようと申し出る。\r\nその場にアーチャーも現れ、王の名を冠する３人の英霊たちは酒を酌み交わしながら\r\n己の王道を語る。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:50:23",
+							"seasonNumber": 1,
+							"absoluteNumber": 11,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725491,
+							"name": "第十二話「聖杯の招き」",
+							"year": "2011",
+							"aired": "2011-12-18",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725491.jpg",
+							"number": 12,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "一人冬木市のホテルに潜みながら、各陣営の動向を追い続けていた切嗣。\r\n中でも、自分を追っていると思しき綺礼の動機が分からず、切嗣は苛立ちを募らせる。\r\n一方、アイリとセイバーは、市内の屋敷に拠点を移していた。\r\n日本風の家屋を興味津々で見て回るアイリ。\r\nセイバーは、そんなアイリの振る舞いの中にふとした違和感を覚える。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:50:43",
+							"seasonNumber": 1,
+							"absoluteNumber": 12,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725492,
+							"name": "第十三話「禁断の狂宴」",
+							"year": "2011",
+							"aired": "2011-12-24",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725492.jpg",
+							"number": 13,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "ライダーを連れて町に出たウェイバー。\r\n書店に入った彼は、ライダーの一生が書かれた伝記を手に取り、\r\nライダーが東の果てをめざした理由を知る。\r\n一方、徹底的に破壊された工房に戻っていたキャスターと龍之介。\r\n龍之介との会話から新たな啓示を得たキャスターは、狂気に駆られるまま、\r\nある魔術を行使しようとしていた。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:51:13",
+							"seasonNumber": 1,
+							"absoluteNumber": 13,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725493,
+							"name": "第十四話「未遠川血戦」",
+							"year": "2012",
+							"aired": "2012-04-08",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725493.jpg",
+							"number": 14,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "キャスターが召喚した巨大な海魔。新たな魔力源を得る前に排除しなければ、聖杯戦争の破綻どころか、冬木の、世界の危機となってしまう。\r\n ライダーの呼びかけによって、共闘することになったセイバー、ランサーら三人の英霊たち。しかし、無限再生を繰り返す不死の怪物を前に、セイバー達は苦戦を強いられる。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:53:03",
+							"seasonNumber": 1,
+							"absoluteNumber": 14,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725494,
+							"name": "第十五話「黄金の輝き」",
+							"year": "2012",
+							"aired": "2012-04-15",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725494.jpg",
+							"number": 15,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "キャスターが召喚した悪しき海魔と戦う英霊たち。\r\n その裏でもう一人、命を懸ける男がいた。間桐雁夜は遠坂葵や間桐桜の悲しみを生み出す原因になった「魔術」そのものに対する憎悪を遠坂時臣にぶつける。\r\n 目の前の敵と対峙し、己が信念を貫くとき、それぞれの戦いに見えるものは……。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:59:31",
+							"seasonNumber": 1,
+							"absoluteNumber": 15,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725495,
+							"name": "第十六話「栄誉の果て」",
+							"year": "2012",
+							"aired": "2012-04-22",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725495.jpg",
+							"number": 16,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "キャスター討伐の褒賞として令呪を得ることに成功したケイネス。\r\n これにより、再び聖杯戦争への復帰が叶う―そう思ったのもつかの間、何者かによってソラウを人質にとられた事を知り、激しくランサーを罵倒する。\r\n 主ケイネスに忠誠を誓い、騎士道を貫こうとすればするほど深まる溝にランサーは絶望する。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:53:53",
+							"seasonNumber": 1,
+							"absoluteNumber": 16,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725496,
+							"name": "第十七話「第八の契約」",
+							"year": "2012",
+							"aired": "2012-04-29",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725496.jpg",
+							"number": 17,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "徐々に脱落者が増え、大きく進展する聖杯戦争。\r\n 頂点を極める緊張感は、残る者たちそれぞれの胸中を改めて見直させる。\r\n そして、家族への遺言を残す者…。秘密裏に接触を謀る者…。\r\n その中で、セイバーたちも、意外な人物からの申し出を受けることになる。\r\n それぞれの思惑は、聖杯戦争を更に佳境へと推し進める。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:54:12",
+							"seasonNumber": 1,
+							"absoluteNumber": 17,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725497,
+							"name": "第十八話「遠い記憶」",
+							"year": "2012",
+							"aired": "2012-05-06",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725497.jpg",
+							"number": 18,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "南国の小さな島に暮らす少年、ケリィ。\r\n 家に閉じ込って不思議な研究をしている父、そしてその助手であり大好きな女の子シャーレイ。シャーレイは少年に聞いた。\r\n「ケリィはさ、どんな大人になりたいの？」\r\n\r\n これは少年ケリィこと、衛宮切嗣の原点の物語である。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:54:39",
+							"seasonNumber": 1,
+							"absoluteNumber": 18,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725498,
+							"name": "第十九話「正義の在処」",
+							"year": "2012",
+							"aired": "2012-05-13",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725498.jpg",
+							"number": 19,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "切嗣が選んだ『正義』は、まるで天秤のように代わりに大切なものを奪っていった。\r\n島を出てナタリアのもとで「狩人」として生きていく事を決めた衛宮切嗣は、様々な戦いの中に身を投じることになる。\r\n戦いの中で『正義』の残酷さに気が付きながらも、切嗣はまたナタリアと共に新たな戦いに向かう。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:55:02",
+							"seasonNumber": 1,
+							"absoluteNumber": 19,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725499,
+							"name": "第二十話「暗殺者の帰還」",
+							"year": "2012",
+							"aired": "2012-05-20",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725499.jpg",
+							"number": 20,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "佳境に近づく聖杯戦争。\r\nその影響は、聖杯の守り手であるアイリスフィールの身体に影響を及ぼしつつあった。                   \r\nアイリスフィールのもとを立ち去る切嗣は、かつて久宇舞弥と共に戦場に立っていた時の様な\r\n非情な表情へと戻る。\r\n一方、キャスターとの戦いで大幅に魔力を消費したライダーのため、ウェイバーはある場所へ向かう。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:55:26",
+							"seasonNumber": 1,
+							"absoluteNumber": 20,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725500,
+							"name": "第二十一話「双輪の騎士」",
+							"year": "2012",
+							"aired": "2012-05-27",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725500.jpg",
+							"number": 21,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "アイリスフィールを必ず連れ戻す、と舞弥と最期の約束を交わしたセイバー。\r\n アイリスフィールを連れ去ったというライダーを追い、決死の表情でV-MAXを走らせる。\r\n 一方、切嗣はこの状況に疑問を抱き、別の角度からアイリを追う。\r\n そこで、ある真相を知る。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:55:46",
+							"seasonNumber": 1,
+							"absoluteNumber": 21,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725501,
+							"name": "第二十二話「この世全ての悪（アンリマユ）」",
+							"year": "2012",
+							"aired": "2012-06-03",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725501.jpg",
+							"number": 22,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "未だ、アイリスフィールの消息がつかめず、憔悴しきった表情で冬木市を探し回るセイバー。しかし切嗣はセイバーに見向きもしない。\r\n 一方、戦う意義を得た綺礼は、切嗣を待ち受ける。\r\n 第四次聖杯戦争の最後の一日が幕を開けようとしている。\r\n そんな気配を感じ取ったウェイバーもまた、決意を固める。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:56:37",
+							"seasonNumber": 1,
+							"absoluteNumber": 22,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725502,
+							"name": "第二十三話「最果ての海」",
+							"year": "2012",
+							"aired": "2012-06-10",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725502.jpg",
+							"number": 23,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "綺礼が上げた狼煙を合図に、覚悟を決めた者たちが続々と集まる。\r\n ウェイバーと共に戦場に駆け付けたライダーの前には、アーチャーが立ちはだかる。\r\n 英雄王と征服王。王者の戦いの火ぶたが切られた。\r\n 時同じくして、セイバーもまた宿命の対決に挑むことになる。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:57:00",
+							"seasonNumber": 1,
+							"absoluteNumber": 23,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725503,
+							"name": "第二十四話「最後の令呪」",
+							"year": "2012",
+							"aired": "2012-06-17",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725503.jpg",
+							"number": 24,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "バーカーサーの正体、そして己に向けられる憎しみを知ったセイバーは絶望に打ちひしがれる。\r\n 戦意を喪失し、怨念に濡れた漆黒の剣を、ただ受け止めることしかできない。\r\n 一方、綺礼と切嗣はついに正面から対峙する。\r\nたがいに一歩も譲らず、苛烈に生死を競いあう。",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": null,
+							"lastUpdated": "2025-09-24 12:57:23",
+							"seasonNumber": 1,
+							"absoluteNumber": 24,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						},
+						{
+							"id": 4725504,
+							"name": "第二十五話「Fate/Zero」",
+							"year": "2012",
+							"aired": "2012-06-24",
+							"image": "https://artworks.thetvdb.com/banners/episodes/275798/4725504.jpg",
+							"number": 25,
+							"isMovie": 0,
+							"runtime": 25,
+							"seasons": null,
+							"overview": "始まり（ゼロ）に至る物語、第四次聖杯戦争、終焉へ――",
+							"seriesId": 275798,
+							"imageType": 11,
+							"finaleType": "series",
+							"lastUpdated": "2025-09-24 12:57:45",
+							"seasonNumber": 1,
+							"absoluteNumber": 25,
+							"nameTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"heb",
+								"ita",
+								"jpn",
+								"kor",
+								"por",
+								"spa",
+								"zho",
+								"rus",
+								"pol",
+								"zhtw"
+							],
+							"overviewTranslations": [
+								"deu",
+								"eng",
+								"fra",
+								"ita",
+								"jpn",
+								"kor",
+								"spa",
+								"rus",
+								"pol",
+								"zhtw"
+							]
+						}
+					]
+				}
+			}
+		},
+		"anime": {
+			"fribb": [
+				{
+					"type": "TV",
+					"anidb_id": 8160,
+					"anilist_id": 10087,
+					"animecountdown_id": 37739,
+					"animenewsnetwork_id": 12376,
+					"anime-planet_id": "fate-zero",
+					"anisearch_id": 6691,
+					"imdb_id": ["tt2051178"],
+					"kitsu_id": 6028,
+					"livechart_id": 1185,
+					"mal_id": 10087,
+					"simkl_id": 37739,
+					"themoviedb_id": {
+						"tv": 45845
+					},
+					"tvdb_id": 275798,
+					"season": {
+						"tvdb": 1,
+						"tmdb": 1
+					}
+				},
+				{
+					"type": "TV",
+					"anidb_id": 8880,
+					"anilist_id": 11741,
+					"animecountdown_id": 39838,
+					"animenewsnetwork_id": 14122,
+					"anime-planet_id": "fate-zero-2",
+					"anisearch_id": 7515,
+					"imdb_id": ["tt2051178"],
+					"kitsu_id": 7658,
+					"livechart_id": 1100,
+					"mal_id": 11741,
+					"simkl_id": 39838,
+					"themoviedb_id": {
+						"tv": 45845
+					},
+					"tvdb_id": 275798,
+					"season": {
+						"tvdb": 1,
+						"tmdb": 1
+					},
+					"episode_offset": {
+						"tvdb": 13,
+						"tmdb": 13
+					}
+				},
+				{
+					"type": "MOVIE",
+					"anidb_id": 9907,
+					"anilist_id": 19165,
+					"animecountdown_id": 43117,
+					"animenewsnetwork_id": 17615,
+					"anime-planet_id": "fate-zero-cafe",
+					"anisearch_id": 8762,
+					"imdb_id": ["tt2051178"],
+					"kitsu_id": 7873,
+					"livechart_id": 4619,
+					"mal_id": 19165,
+					"simkl_id": 43117,
+					"themoviedb_id": {
+						"tv": 45845
+					},
+					"tvdb_id": 275798,
+					"season": {
+						"tvdb": 0,
+						"tmdb": 0
+					}
+				}
+			],
+			"titles": [
+				{
+					"anidbId": 8160,
+					"names": [
+						"Fate/Zero",
+						"Fate/Zero",
+						"القدر/زيرو",
+						"فیت / زیرو",
+						"פייט/זירו",
+						"Судьба/Зиро",
+						"เฟทซีโร่ ปฐมบทสงครามจอกศักดิ์สิทธิ์",
+						"Fate/Zero: Cuộc chiến Chén Thánh",
+						"Fate Zero",
+						"Фатум 2011",
+						"f/z",
+						"fz",
+						"fz1",
+						"Нулева съдба",
+						"Съдба/Началото",
+						"FateZero",
+						"سرنوشت / صفر",
+						"フェイト/ゼロ",
+						"Судьба/Начало",
+						"Доля/Початок",
+						"Фатум/Початок",
+						"قسمت / صفر",
+						"Fate: Fate/Zero"
+					]
+				},
+				{
+					"anidbId": 8880,
+					"names": [
+						"Fate/Zero (2012)",
+						"Fate/Zero (2012)",
+						"פייט/זירו עונה 2",
+						"Fate Zero 第2季",
+						"Фатум 2012",
+						"f/z 2",
+						"f/z2",
+						"fz 2012",
+						"fz2",
+						"Съдба/Началото 2",
+						"Fate Zero 2",
+						"Fate/Zero II",
+						"Fate/Zero 2ndシーズン",
+						"フェイト/ゼロ 2ndシーズン",
+						"Доля/Початок II",
+						"Фатум/Початок II",
+						"(قسمت / صفر (2012",
+						"Fate Zero S2",
+						"Fate: Fate/Zero (2012)",
+						"Fate/Zero: 2nd Season",
+						"Fate/Zero: Second Season"
+					]
+				},
+				{
+					"anidbId": 9907,
+					"names": [
+						"Fate/Zero Cafe",
+						"Fate/Zero Cafe",
+						"Fate/ゼロカフェ",
+						"FZ Cafe",
+						"Fate: Fate/Zero Cafe"
+					]
+				},
+				{
+					"anidbId": 8160,
+					"names": [
+						"Fate/Zero",
+						"F/Z",
+						"Fate Zero",
+						"Fate/Zero (2011)",
+						"Fate/Zero: Cuộc chiến Chén Thánh",
+						"Fate: Fate/Zero",
+						"FateZero",
+						"f/z",
+						"fz",
+						"fz1",
+						"Доля/Початок",
+						"Нулева съдба",
+						"Судьба/Зиро",
+						"Судьба/Начало",
+						"Съдба/Началото",
+						"Фатум 2011",
+						"Фатум/Початок",
+						"פייט/זירו",
+						"القدر/زيرو",
+						"سرنوشت / صفر",
+						"فیت / زیرو",
+						"قسمت / صفر",
+						"เฟทซีโร่ ปฐมบทสงครามจอกศักดิ์สิทธิ์",
+						"フェイト/ゼロ",
+						"フェイト／ゼロ"
+					]
+				},
+				{
+					"anidbId": 8880,
+					"names": [
+						"Fate/Zero 2nd Season",
+						"(قسمت / صفر (2012",
+						"F/Z",
+						"Fate Zero 2",
+						"Fate Zero S2",
+						"Fate Zero Saison 2",
+						"Fate Zero 第2季",
+						"Fate/Zero",
+						"Fate/Zero (2012)",
+						"Fate/Zero (Staffel 2)",
+						"Fate/Zero 2",
+						"Fate/Zero 2ndシーズン",
+						"Fate/Zero II",
+						"Fate/Zero Season 2",
+						"Fate/Zero Second Season",
+						"Fate/Zero Staffel 2",
+						"Fate/Zero Temporada 2",
+						"Fate/Zero: 2nd Season",
+						"Fate/Zero: Saison 2",
+						"Fate/Zero: Second Season",
+						"Fate: Fate/Zero (2012)",
+						"f/z 2",
+						"f/z2",
+						"fz 2012",
+						"fz2",
+						"Доля/Початок II",
+						"Судьба/Начало 2",
+						"Съдба/Началото 2",
+						"Фатум 2012",
+						"Фатум/Початок II",
+						"פייט/זירו עונה 2",
+						"フェイト/ゼロ 2ndシーズン",
+						"フェイト／ゼロ （2012）"
+					]
+				},
+				{
+					"anidbId": 9907,
+					"names": [
+						"Fate/Zero Cafe",
+						"FZ Cafe",
+						"Fate/Zero Café",
+						"Fate/ゼロカフェ",
+						"Fate: Fate/Zero Cafe"
+					]
+				}
+			]
+		}
+	},
+	"requests": [
+		{
+			"name": "[Okay-Subs] Fate Zero (BD 1080p)",
+			"imdbId": "tt2051178",
+			"files": [
+				{
+					"path": "FateZero (2011) - s02e01 - [Okay-Subs][C7EAB101].mkv",
+					"folder": "",
+					"duration": 1422.1
+				},
+				{
+					"path": "FateZero (2011) - s02e02 - [Okay-Subs][6BEE1F43].mkv",
+					"folder": "",
+					"duration": 1422
+				},
+				{
+					"path": "FateZero (2011) - s02e03 - [Okay-Subs][E951D5EB].mkv",
+					"folder": "",
+					"duration": 1429.4
+				},
+				{
+					"path": "FateZero (2011) - s02e04 - [Okay-Subs][59FAB0E4].mkv",
+					"folder": "",
+					"duration": 1499.9
+				},
+				{
+					"path": "FateZero (2011) - s02e05 - [Okay-Subs][23F0D7FE].mkv",
+					"folder": "",
+					"duration": 1422.1
+				},
+				{
+					"path": "FateZero (2011) - s02e06 - [Okay-Subs][41705FBE].mkv",
+					"folder": "",
+					"duration": 1430.4
+				},
+				{
+					"path": "FateZero (2011) - s02e07 - [Okay-Subs][550EAB86].mkv",
+					"folder": "",
+					"duration": 1468.6
+				},
+				{
+					"path": "FateZero (2011) - s02e08 - [Okay-Subs][24B1C7A9].mkv",
+					"folder": "",
+					"duration": 1422
+				},
+				{
+					"path": "FateZero (2011) - s02e09 - [Okay-Subs][031F0DFA].mkv",
+					"folder": "",
+					"duration": 1429.4
+				},
+				{
+					"path": "FateZero (2011) - s02e10 - [Okay-Subs][FC0F0BD2].mkv",
+					"folder": "",
+					"duration": 1422.1
+				},
+				{
+					"path": "FateZero (2011) - s02e11 - [Okay-Subs][71ED3B1A].mkv",
+					"folder": "",
+					"duration": 1513.1
+				},
+				{
+					"path": "FateZero (2011) - s02e12 - [Okay-Subs][E32ADCA0].mkv",
+					"folder": "",
+					"duration": 1487.5
+				},
+				{
+					"path": "[Okay-Subs] Fate Zero - 01 [CB5EC3DA].mkv",
+					"folder": "",
+					"duration": 2873.9
+				},
+				{
+					"path": "[Okay-Subs] Fate Zero - 02 [621957C8].mkv",
+					"folder": "",
+					"duration": 1504
+				},
+				{
+					"path": "[Okay-Subs] Fate Zero - 03 [191D1D0C].mkv",
+					"folder": "",
+					"duration": 1475.9
+				},
+				{
+					"path": "[Okay-Subs] Fate Zero - 04 [73305118].mkv",
+					"folder": "",
+					"duration": 1428.9
+				},
+				{
+					"path": "[Okay-Subs] Fate Zero - 05 [A6FBC17D].mkv",
+					"folder": "",
+					"duration": 1423
+				},
+				{
+					"path": "[Okay-Subs] Fate Zero - 06 [403C47D3].mkv",
+					"folder": "",
+					"duration": 1475
+				},
+				{
+					"path": "[Okay-Subs] Fate Zero - 07 [301FFCB6].mkv",
+					"folder": "",
+					"duration": 1484.5
+				},
+				{
+					"path": "[Okay-Subs] Fate Zero - 08 [C2493325].mkv",
+					"folder": "",
+					"duration": 1423
+				},
+				{
+					"path": "[Okay-Subs] Fate Zero - 09 [ABC0A0EA].mkv",
+					"folder": "",
+					"duration": 1576.8
+				},
+				{
+					"path": "[Okay-Subs] Fate Zero - 10 [D24E9A49].mkv",
+					"folder": "",
+					"duration": 1429.4
+				},
+				{
+					"path": "[Okay-Subs] Fate Zero - 11 [F7743C74].mkv",
+					"folder": "",
+					"duration": 1772.8
+				},
+				{
+					"path": "[Okay-Subs] Fate Zero - 12 [E89A6B79].mkv",
+					"folder": "",
+					"duration": 1710.7
+				},
+				{
+					"path": "[Okay-Subs] Fate Zero - 13 [7F5CDAA2].mkv",
+					"folder": "",
+					"duration": 1614.6
+				}
+			]
+		}
+	]
+}
