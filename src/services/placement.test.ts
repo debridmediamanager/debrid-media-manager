@@ -77,6 +77,7 @@ import qiNumberedSpecials from '@/test/fixtures/placement/qi-numbered-specials.j
 import releaseTags from '@/test/fixtures/placement/release-tags.json';
 import cases from '@/test/fixtures/placement/releases.json';
 import revival from '@/test/fixtures/placement/revival-seasons.json';
+import romanTitles from '@/test/fixtures/placement/roman-numeral-titles.json';
 import fun1022 from '@/test/fixtures/placement/rex-fun-2026-10-22.json';
 import fun1023 from '@/test/fixtures/placement/rex-fun-2026-10-23.json';
 import fun1024 from '@/test/fixtures/placement/rex-fun-2026-10-24.json';
@@ -5180,5 +5181,40 @@ describe('a series IMDb lists whole and TMDB as a show for each season', () => {
 				[2, episode, ids[episode - 1]],
 			]);
 		}
+	});
+});
+
+describe('episodes TMDB titles with roman numerals alone', () => {
+	// rex-fun 2026-12-17: TMDB titles Samurai Jack's episodes "IV", "VII", "V"... by air date, and
+	// "The Trilogy" for I-III; BTN's `Samurai.Jack.S01E04.IV.Jack.the.Woolies…` was placed on S1E4
+	// "V" by its number, `S01E02.II.The.Samurai.Called.Jack` on S1E2 "IV". A numeral too short to
+	// read as a title named nothing.
+	it('places each file on the episode its numeral names, and none where none is', async () => {
+		const {
+			releases: [placed],
+		} = await place(
+			[{ ...(romanTitles.requests[0] as PlaceRequest), parts: true, shows: true }],
+			Infinity,
+			recordedSources(romanTitles.answers)
+		);
+		const at = (numeral: string) =>
+			placed.files.find((f) => new RegExp(`S01E\\d{2}\\.${numeral}\\.`).test(f.path))!;
+		const expected: [string, number | null][] = [
+			['IV', 2],
+			['V', 4],
+			['VI', 9],
+			['VII', 3],
+			['VIII', 7],
+			['IX', 5],
+			['X', 6],
+			['XI', 8],
+			['XII', 10],
+			['XIII', 11],
+			['I', null],
+			['II', null],
+			['III', null],
+		];
+		for (const [numeral, episode] of expected)
+			expect([numeral, at(numeral).episode]).toEqual([numeral, episode]);
 	});
 });

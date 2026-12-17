@@ -868,6 +868,31 @@ export function lookupAnime(index: AnimeIndex, release: string, file: string): A
 		: { target: (own ?? found).target, numbered: false };
 }
 
+const ROMAN_TITLE = /^[ivxlc]+$/;
+/**
+ * A file's episode by the roman numeral its title opens with, in a season TMDB titles mostly by such a
+ * numeral alone: the one of that name; false where none is and the episode at the file's number is
+ * another numeral's; null otherwise.
+ */
+async function romanTitled(
+	show: PlacementShow,
+	numbers: FileNumbers,
+	file: string
+): Promise<[number, number] | false | null> {
+	const own = titleOf(file, numbers)?.whole.split(' ')[0];
+	if (!own || !ROMAN_TITLE.test(own) || numbers.season === null) return null;
+	const listed = (await show.episodes(numbers.season)) ?? [];
+	const named = (name: string) => {
+		const text = words(name).join(' ');
+		return ROMAN_TITLE.test(text) ? text : null;
+	};
+	if (listed.filter((row) => named(row.name)).length * 2 <= listed.length) return null;
+	const hit = listed.filter((row) => named(row.name) === own);
+	if (hit.length === 1) return [numbers.season, hit[0].episode];
+	const at = listed.find((row) => row.episode === numbers.episode);
+	return hit.length === 0 && at && named(at.name) ? false : null;
+}
+
 /**
  * The specials TMDB titles after one arc (`Hanamonogatari: Suruga Devil (1)`-`(5)`), in order, by the
  * arc's name or, where only one arc of the show begins so, its first word (`Nekomonogatari (Black)`
@@ -1186,6 +1211,17 @@ async function placeByRules(
 			titled: true,
 		};
 	if (numbers.titledOnly) return null;
+	// a season TMDB titles by roman numerals alone: the file's title opening with one is the episode of
+	// that name, or none where none is (`Samurai.Jack.S01E04.IV.Jack.the.Woolies…` is S1E2 "IV", and
+	// `S01E02.II.…` no S1E2, TMDB keeping I-III as "The Trilogy")
+	if (byTitle && season !== null) {
+		const roman = await romanTitled(show, numbers, file);
+		if (roman === false) return null;
+		if (roman) {
+			const found = await placed(roman, 'tmdb');
+			if (found) return { ...found, titled: true };
+		}
+	}
 
 	// the show's name and the episode's own number where a title would be: the show's running
 	// number under another numbering's season. Hulu's `BLEACH.S02E22.Sub.Bleach.22` is Bleach's
