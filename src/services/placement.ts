@@ -3009,12 +3009,40 @@ async function packOrderLookup(
 				order.get(season)?.some(([s, e], at) => s !== season || e !== at + 1)
 		)
 	);
-	return async (season, episode) =>
-		used.has(season)
-			? (order.get(season)?.[episode - 1] ?? null)
-			: refused.has(season)
-				? false
-				: null;
+	// a refused season of k files to each of the group's entries there, every k of them running together
+	// as long as TMDB's entry, is those entries cut in parts: the Polish pack's `s06e01`-`s06e16`, 22
+	// minutes each, are the group's four films (TMDB's S0E1, S0E3, S0E5, S0E6, 88-90 minutes), four
+	// parts apiece
+	const durations = new Map<string, number>();
+	for (const file of release.files) {
+		const n = fileNumbers(release.name, file.folder, file.path, single);
+		if (n?.season != null && n.end === null && file.duration)
+			durations.set(`${n.season}|${n.episode}`, file.duration / 60);
+	}
+	const cut = new Map<number, number>();
+	for (const season of refused) {
+		const entries = order.get(season) ?? [];
+		const set = held.get(season)!;
+		const k = entries.length > 0 ? set.size / entries.length : 0;
+		if (!Number.isInteger(k) || k < 2 || k > 4 || Math.max(...set) !== set.size) continue;
+		let fits = true;
+		for (const [at, [s, e]] of entries.entries()) {
+			const runtime = (await sources.season(tmdbId, s))?.episodes?.find(
+				(row: any) => row?.episode_number === e
+			)?.runtime;
+			const parts = Array.from({ length: k }, (_, n) => durations.get(`${season}|${at * k + n + 1}`));
+			const total = parts.reduce<number>((sum, d) => sum + (d ?? NaN), 0);
+			if (!(runtime > 0) || !(Math.abs(total - runtime) <= runtime * 0.15)) fits = false;
+		}
+		if (fits) cut.set(season, k);
+	}
+	return async (season, episode) => {
+		if (used.has(season)) return order.get(season)?.[episode - 1] ?? null;
+		const k = cut.get(season);
+		const entry = k ? order.get(season)?.[Math.ceil(episode / k) - 1] : undefined;
+		if (k && entry) return [entry[0], entry[1], ((episode - 1) % k) + 1];
+		return refused.has(season) ? false : null;
+	};
 }
 
 /**

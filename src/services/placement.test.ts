@@ -67,6 +67,7 @@ import office from '@/test/fixtures/placement/office-tvdb-order.json';
 import oneSeasonComplete from '@/test/fixtures/placement/one-season-complete.json';
 import otherShows from '@/test/fixtures/placement/other-show-files.json';
 import partFigures from '@/test/fixtures/placement/part-figures.json';
+import filmsInParts from '@/test/fixtures/placement/pack-season-of-films-in-parts.json';
 import packSeasonsSized from '@/test/fixtures/placement/pack-seasons-sized-as-tmdb.json';
 import partBeforeEpisode from '@/test/fixtures/placement/part-number-before-episode.json';
 import partSpokenWrittenOut from '@/test/fixtures/placement/part-spoken-written-out.json';
@@ -5243,5 +5244,32 @@ describe("a pack whose seasons hold as many episodes as TMDB's", () => {
 			const [, s, e] = /s0([23])e(\d{2})/.exec(f.path)!;
 			expect([f.path, f.season, f.episode]).toEqual([f.path, Number(s), Number(e)]);
 		}
+	});
+});
+
+describe("a pack's season of the films an episode group lists, each cut in parts", () => {
+	// rex-fun 2026-12-17: `Futurama HD PL` numbers seasons as TMDB's "Digital Order" does, whose
+	// season 6 is the four films (TMDB's specials 1, 3, 5 and 6, 88-90 minutes); the pack's 16 `s06`
+	// files, 22 minutes each, are those films in four parts, and were left unplaced.
+	it('places each file as its part of the film', async () => {
+		const {
+			releases: [placed],
+		} = await place(
+			[{ ...(filmsInParts.requests[0] as PlaceRequest), parts: true, shows: true }],
+			Infinity,
+			recordedSources(filmsInParts.answers)
+		);
+		const films = [1, 3, 5, 6];
+		const s06 = placed.files
+			.filter((f) => f.path.includes('.s06e'))
+			.sort((a, b) => a.path.localeCompare(b.path));
+		expect(s06.map((f) => [f.season, f.episode, f.part])).toEqual(
+			Array.from({ length: 16 }, (_, n) => [0, films[Math.floor(n / 4)], (n % 4) + 1])
+		);
+		// the group's other seasons stay as they were: `s07e01` is TMDB's S6E1
+		expect(placed.files.find((f) => f.path.endsWith('s07e01.pl.mkv'))).toMatchObject({
+			season: 6,
+			episode: 1,
+		});
 	});
 });

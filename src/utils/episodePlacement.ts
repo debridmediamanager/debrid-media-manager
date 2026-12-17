@@ -95,7 +95,11 @@ export interface PlacementShow {
 	 * TMDB's episode for a pack's season and episode, by the episode group its seasons match; false
 	 * for a season of the pack that group numbers neither as the pack nor as TMDB does.
 	 */
-	packOrder?: (season: number, episode: number) => Promise<[number, number] | null | false>;
+	/** The episode a pack's number is in the order it follows, and the part of it where the pack cuts it in parts. */
+	packOrder?: (
+		season: number,
+		episode: number
+	) => Promise<[number, number] | [number, number, number] | null | false>;
 	/** TMDB's episode for a pack's season 1 number past TMDB's season 1, by the show's absolute group. */
 	continuous?: (episode: number) => Promise<[number, number] | null>;
 	/** TMDB's episode for a release's season and episode, by the run TMDB names after the release. */
@@ -1249,8 +1253,11 @@ async function placeByRules(
 	if (show.packOrder && season !== null && season > 0) {
 		const ordered = await show.packOrder(season, episode);
 		if (ordered === false) return null;
-		const found = ordered && (await placed(ordered, 'group'));
-		if (found) return found;
+		// a later part only for a caller that reads `part`: one that does not files it as a copy
+		const part = ordered?.[2];
+		if (part && part > 1 && !show.parts) return null;
+		const found = ordered && (await placed([ordered[0], ordered[1]], 'group'));
+		if (found) return part && show.parts ? { ...found, part } : found;
 	}
 
 	// a release numbered in the run of episodes TMDB names after it (smol's Monogatari arcs)
