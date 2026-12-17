@@ -17,6 +17,7 @@ import absoluteGroupPastSeason from '@/test/fixtures/placement/absolute-group-pa
 import accented from '@/test/fixtures/placement/accented-titles.json';
 import pastCour from '@/test/fixtures/placement/anime-past-cour.json';
 import answers from '@/test/fixtures/placement/answers.json';
+import arcSpecials from '@/test/fixtures/placement/arc-specials-in-pack.json';
 import arcCountParts from '@/test/fixtures/placement/arc-count-parts.json';
 import arcTitles from '@/test/fixtures/placement/arc-numbered-titles.json';
 import articleShows from '@/test/fixtures/placement/article-shows.json';
@@ -5099,5 +5100,35 @@ describe('a numbered repack tag after the title', () => {
 			recordedSources(numberedRepack.answers)
 		);
 		expect(placed.files.map((f) => [f.season, f.episode])).toEqual([[1, 14]]);
+	});
+});
+
+describe("a pack's arcs TMDB keeps among the specials", () => {
+	// rex-fun 2026-12-17: `[MTBB] Monogatari Series (BD 1080p)` holds `[MTBB] Hanamonogatari - 01v2`,
+	// `Tsukimonogatari - 01`, `Zoku Owarimonogatari - 01v2` and `Nekomonogatari (Black) - 01v2`, AniDB
+	// entries the Fribb list files on TMDB's specials with no offset, so each arc's first episode was
+	// placed on S0E1 "Ghostory (Monstory)". TMDB titles each arc's run among the specials.
+	it.each([
+		['Nekomonogatari (Black)', [6, 7, 8, 9]],
+		['Hanamonogatari', [13, 14, 15, 16, 17]],
+		['Tsukimonogatari', [18, 19, 20, 21]],
+		['Zoku Owarimonogatari', [42, 43, 44, 45, 46, 47]],
+	] as const)('places %s on its run of specials', async (arc, episodes) => {
+		const data = arcSpecials;
+		const index = buildAnimeIndex(
+			buildFranchiseIndex(data.answers.anime.fribb as FribbAnimeEntry[]),
+			data.answers.anime.titles
+		);
+		const {
+			releases: [placed],
+		} = await place(
+			[{ ...(data.requests[0] as PlaceRequest), parts: true, shows: true }],
+			Infinity,
+			{ ...recordedSources(data.answers), anime: async () => index }
+		);
+		const files = placed.files
+			.filter((f) => f.path.startsWith(`[MTBB] ${arc} - `))
+			.sort((a, b) => a.path.localeCompare(b.path));
+		expect(files.map((f) => [f.season, f.episode])).toEqual(episodes.map((e) => [0, e]));
 	});
 });

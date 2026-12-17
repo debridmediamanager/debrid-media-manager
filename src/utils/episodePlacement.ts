@@ -869,6 +869,27 @@ export function lookupAnime(index: AnimeIndex, release: string, file: string): A
 }
 
 /**
+ * The specials TMDB titles after one arc (`Hanamonogatari: Suruga Devil (1)`-`(5)`), in order, by the
+ * arc's name or, where only one arc of the show begins so, its first word (`Nekomonogatari (Black)`
+ * is TMDB's "Nekomonogatari Kuro"); a short extra among them (two minutes) aside. Null without one.
+ */
+async function specialsRun(show: PlacementShow, title: string): Promise<number[] | null> {
+	const own = words(title);
+	if (own.length === 0) return null;
+	const listed = (await show.episodes(0)) ?? [];
+	const arcOf = (name: string) => (name.includes(':') ? words(name.split(':')[0]) : null);
+	const arcs = new Set(listed.flatMap((row) => (arcOf(row.name) ? [arcOf(row.name)!.join(' ')] : [])));
+	const named = [...arcs].filter((arc) => arc === own.join(' '));
+	const first = [...arcs].filter((arc) => arc.split(' ')[0] === own[0]);
+	const arc = named.length === 1 ? named[0] : first.length === 1 ? first[0] : null;
+	if (!arc) return null;
+	const run = listed
+		.filter((row) => arcOf(row.name)?.join(' ') === arc && !((row.runtime ?? 25) < 5))
+		.map((row) => row.episode);
+	return run.length >= 2 ? run : null;
+}
+
+/**
  * TMDB's season and episode for an entry's episode: numbered within its cour (`Kashin Tan -
  * 01` is Bleach S2E41), already counted from the show's first cour (`Bleach 2 Sennen
  * Kessen-hen - 46`), or in TVDB's season (`S17E23`).
@@ -1261,6 +1282,16 @@ async function placeByRules(
 			(await fits(season, episode));
 		if (hit?.numbered && hit.target.tmdb === show.tmdbId && !laterListed) {
 			scene = false;
+			// an entry the dataset files among the specials with no offset is its run TMDB titles there:
+			// `[MTBB] Hanamonogatari - 01v2` is Monogatari's S0E13 "Hanamonogatari: Suruga Devil (1)"
+			const arc =
+				hit.target.season === 0 && hit.target.offset === 0 && season === null
+					? await specialsRun(show, parseName(ownFile).title)
+					: null;
+			if (arc && episode <= arc.length) {
+				const found = await placed([0, arc[episode - 1]], 'anime');
+				if (found) return found;
+			}
 			const found = await placed(animeNumbers(hit.target, season, episode), 'anime');
 			if (found) return found;
 		}
