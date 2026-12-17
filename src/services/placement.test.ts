@@ -27,6 +27,7 @@ import bracketedNumber from '@/test/fixtures/placement/bracketed-number.json';
 import bracketedNxm from '@/test/fixtures/placement/bracketed-nxm.json';
 import bracketed from '@/test/fixtures/placement/bracketed-titles.json';
 import cjkSeasons from '@/test/fixtures/placement/cjk-season-titles.json';
+import datedSerial from '@/test/fixtures/placement/dated-serial-in-pack.json';
 import datedTitleYear from '@/test/fixtures/placement/dated-title-year.json';
 import directorsCuts from '@/test/fixtures/placement/directors-cut-primes.json';
 import dubStudio from '@/test/fixtures/placement/dub-studio-season.json';
@@ -5269,6 +5270,34 @@ describe("a pack's season of the films an episode group lists, each cut in parts
 		// the group's other seasons stay as they were: `s07e01` is TMDB's S6E1
 		expect(placed.files.find((f) => f.path.endsWith('s07e01.pl.mkv'))).toMatchObject({
 			season: 6,
+			episode: 1,
+		});
+	});
+});
+
+describe("a pack's files of another show its name dates years apart", () => {
+	// rex-fun 2026-12-17: RD's `Buck Rogers in the 25th Century` holds the 1979 series and the 1939
+	// serial, `Buck Rogers 1939 E01 Tomorrow's World` to `E12`, which were left unplaced and filed as
+	// unmatched episodes of the 1979 show. TMDB keeps the serial as Buck Rogers (342652, 1939).
+	it('places each chapter its title names on the serial', async () => {
+		const {
+			releases: [placed],
+		} = await place(
+			[{ ...(datedSerial.requests[0] as PlaceRequest), parts: true, shows: true }],
+			Infinity,
+			recordedSources(datedSerial.answers)
+		);
+		const serial = placed.files.filter((f) => /(^|\/)Buck Rogers 1939 E/.test(f.path));
+		expect(serial.length).toBeGreaterThanOrEqual(12);
+		for (const f of serial) {
+			const n = Number(/1939 E(\d{2})/.exec(f.path)![1]);
+			// `E07 Primative Urge` names no chapter: TMDB's is "Primitive Urge"
+			expect([f.path, f.kind, f.tmdbId, f.season, f.episode]).toEqual(
+				n === 7 ? [f.path, undefined, undefined, null, null] : [f.path, 'tv', 342652, 1, n]
+			);
+		}
+		expect(placed.files.find((f) => f.path.includes('1979 S01E01+E02'))).toMatchObject({
+			season: 1,
 			episode: 1,
 		});
 	});

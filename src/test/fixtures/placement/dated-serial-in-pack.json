@@ -1,0 +1,3122 @@
+{
+	"answers": {
+		"find": {
+			"tt0078579": {
+				"tv_results": [
+					{
+						"id": 2443,
+						"name": "Buck Rogers in the 25th Century",
+						"adult": false,
+						"overview": "20th-century astronaut Buck Rogers awakens in the 25th century after a freak accident puts him in suspended animation for 500 years. Upon returning to Earth and discovering the planet is recovering from a nuclear war, Buck uses his combat skills and ingenuity to protect Earth and fight evil throughout the galaxy alongside starfighter pilot Colonel Wilma Deering and robot companion Twiki.",
+						"softcore": false,
+						"genre_ids": [10759, 10765],
+						"media_type": "tv",
+						"popularity": 23.1774,
+						"vote_count": 156,
+						"poster_path": "/1SgcheHtEcacQxRFKpIuP0jYw6u.jpg",
+						"vote_average": 7.064,
+						"backdrop_path": "/9hjHVwtHFt03Y6kS9yFXoBI4WK0.jpg",
+						"original_name": "Buck Rogers in the 25th Century",
+						"first_air_date": "1979-09-20",
+						"origin_country": ["US"],
+						"original_language": "en"
+					}
+				],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"2443": {
+				"id": 2443,
+				"name": "Buck Rogers in the 25th Century",
+				"type": "Scripted",
+				"adult": false,
+				"genres": [
+					{
+						"id": 10759,
+						"name": "Action & Adventure"
+					},
+					{
+						"id": 10765,
+						"name": "Sci-Fi & Fantasy"
+					}
+				],
+				"status": "Ended",
+				"seasons": [
+					{
+						"id": 7700,
+						"name": "Specials",
+						"air_date": "1979-09-20",
+						"vote_average": 0,
+						"episode_count": 3,
+						"season_number": 0
+					},
+					{
+						"id": 7698,
+						"name": "Season 1",
+						"air_date": "1979-09-20",
+						"vote_average": 6.8,
+						"episode_count": 24,
+						"season_number": 1
+					},
+					{
+						"id": 7699,
+						"name": "Season 2",
+						"air_date": "1981-01-15",
+						"vote_average": 6.7,
+						"episode_count": 13,
+						"season_number": 2
+					}
+				],
+				"tagline": "The original space man! The ultimate trip! Buck Rogers swings back to earth and lays it on the 25th Century!",
+				"homepage": "",
+				"keywords": {
+					"results": [
+						{
+							"id": 310,
+							"name": "artificial intelligence (a.i.)"
+						},
+						{
+							"id": 2902,
+							"name": "space battle"
+						},
+						{
+							"id": 2964,
+							"name": "future"
+						},
+						{
+							"id": 4379,
+							"name": "time travel"
+						},
+						{
+							"id": 9739,
+							"name": "extraterrestrial"
+						},
+						{
+							"id": 14544,
+							"name": "robot"
+						},
+						{
+							"id": 14909,
+							"name": "alien invasion"
+						},
+						{
+							"id": 161176,
+							"name": "space opera"
+						},
+						{
+							"id": 234345,
+							"name": "starfighter"
+						},
+						{
+							"id": 298554,
+							"name": "planetary romance"
+						},
+						{
+							"id": 328279,
+							"name": "nuclear war aftermath"
+						},
+						{
+							"id": 350775,
+							"name": "25th century"
+						}
+					]
+				},
+				"softcore": false,
+				"languages": ["en"],
+				"popularity": 24.8115,
+				"vote_count": 156,
+				"poster_path": "/1SgcheHtEcacQxRFKpIuP0jYw6u.jpg",
+				"external_ids": {
+					"imdb_id": "tt0078579",
+					"tvdb_id": 74523,
+					"tvrage_id": 2927,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": "/en/buck_rogers_in_the_25th_century",
+					"wikidata_id": "Q999370",
+					"freebase_mid": "/m/0806nm",
+					"instagram_id": null
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "",
+								"tagline": "The original space man! The ultimate trip! Buck Rogers swings back to earth and lays it on the 25th Century!",
+								"homepage": "",
+								"overview": "20th-century astronaut Buck Rogers awakens in the 25th century after a freak accident puts him in suspended animation for 500 years. Upon returning to Earth and discovering the planet is recovering from a nuclear war, Buck uses his combat skills and ingenuity to protect Earth and fight evil throughout the galaxy alongside starfighter pilot Colonel Wilma Deering and robot companion Twiki."
+							},
+							"name": "English",
+							"iso_639_1": "en",
+							"iso_3166_1": "US",
+							"english_name": "English"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Im Jahre 1987 wurde Astronaut Buck Rogers versehentlich eingefroren. Nach 500-jähriger Odysee kehrt er zur Erde zurück und findet diese völlig verändert vor: Nach einem Atomkrieg leben nur noch wenige Menschen und auch deren Existenz ist durch eine Invasion aus dem Weltall bedroht."
+							},
+							"name": "Deutsch",
+							"iso_639_1": "de",
+							"iso_3166_1": "DE",
+							"english_name": "German"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "Svenska",
+							"iso_639_1": "sv",
+							"iso_3166_1": "SE",
+							"english_name": "Swedish"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers in the 25th Century",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Buck Rogers in the 25th Century je američka znanstveno fantastična serija snimljena od strane Universal Studiosa. Serija se prikazivala od 1979. do 1981. Serija je nastavak na pilot film koji je izašao nekoliko mjeseci prije izlaska prve epizode. \n\nGlavni lik u seriji je kapetan William Anthony \"Buck\" Rogers. On je NASA-in pilot koji zapovijeda Rangerom 3, svemirskim šatlom koji je lansiran u svibnju 1987. godine. Uslijed kvara za održavanje života, Buck je slučajno zamrznut na 504 godine prije nego je napuštena letjelica pronađena kako pluta svemirom u 2491. godini. Kombinacija plinova koji su zamrznuli njegovo tijelo slučajno su slični formuli koja se često upotrebljava u 25. stoljeću za duboko smrzavanje i njegovi spasitelji su u mogućnosti oživjeti ga. Saznaje da je civilizacija na Zemlji ponovno izgrađena nakon razornog nuklearnog rata koji je počeo 22. studenog 1987. i da je pod zaštitom Obrambenog zemaljskog direktorata. "
+							},
+							"name": "Bosanski",
+							"iso_639_1": "bs",
+							"iso_3166_1": "BS",
+							"english_name": "Bosnian"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers, aventuras en el siglo 25",
+								"tagline": "",
+								"homepage": "",
+								"overview": "En 1987 la NASA envía al espacio profundo la nave de prueba Ranger III. Por una lluvia de meteoritos, la nave se desvía de la órbita planeada y queda a la deriva por quinientos años. Su único ocupante, el capitán William \"Buck\" Rogers, es hallado en animación suspendida por una nave del Imperio Draconiano, en el año 2491. Una vez descongelado, el confundido Buck se entera que los Draconianos, un pueblo belicoso, planea un ataque e invasión sorpresa a la Tierra. Buck escapa en el Ranger III y llega a nuestro futurista mundo, donde es recibido con cierta desconfianza por las autoridades, pues sospechan que sea un espía del Imperio Draconiano. Pero conforme se adapta a este mundo del siglo XXV, va ganando amigos que prestan oidos a sus advertencias, justo cuando la nave \"Draconia\" está orbitando el planeta Tierra."
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "ES",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers au XXVe siècle",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Pris dans une tempête cosmique à bord de son astronef, l'astronaute William \"Buck\" Rogers est cryogénisé. A son réveil, 500 ans plus tard, en l'an 2491, le monde n'est plus le même."
+							},
+							"name": "français",
+							"iso_639_1": "fr",
+							"iso_3166_1": "FR",
+							"english_name": "French"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "magyar",
+							"iso_639_1": "hu",
+							"iso_3166_1": "HU",
+							"english_name": "Hungarian"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers al Segle XXV",
+								"tagline": "",
+								"homepage": "",
+								"overview": "William \"Buck\" Rogers és un astronauta del segle XX. En una missió a bord de la Ranger 3, un accident imprevist el deixa en estat d'estasi i col·loca la seva nau en una òrbita solar llunyana que el torna a acostar a la Terra passats 500 anys. El planeta s'està recuperant d'una guerra atòmica i es troba sota l'atac de l'extraterrestre imperi draconià."
+							},
+							"name": "català; valencià",
+							"iso_639_1": "ca",
+							"iso_3166_1": "ES",
+							"english_name": "Catalan; Valencian"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Astronaut z 20. století se stává největším hrdinou Země v budoucnosti...\n\nV roce 1987 testuje kapitán Air Force, William \"Buck\" Rogers, raketoplán Ranger 3. Kapitánův let má trvat pouze 5 měsíců, ale zásah meteoritu do raketoplánu poškozí životně důležité podpůrné systémy raketoplánu a jeho zmrazí. Raketoplán je naveden na oběžnou dráhu Země, kde krouží bez povšimnutí. Na Zem se vrátí až za 500 let.\n\nZemě se mezitím zotavuje z jaderné války, ale to nejtěžší má teprve přijít. Země je napadena vesmírnými nepřátely z Drakonické říše.\n\nBuck Rogers je rozmražen, aby se stal hrdinou a zachránil Zemi před vetřelci..."
+							},
+							"name": "čeština",
+							"iso_639_1": "cs",
+							"iso_3166_1": "CZ",
+							"english_name": "Czech"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Il capitano William 'Buck' Rogers, astronauta risvegliatosi nel 2491 dopo una ibernazione nello spazio durata più di 500 anni, si ritrova in un universo molto diverso da quello che conosceva nel 1987."
+							},
+							"name": "Italiano",
+							"iso_639_1": "it",
+							"iso_3166_1": "IT",
+							"english_name": "Italian"
+						},
+						{
+							"data": {
+								"name": "巴克·羅傑斯在25世紀",
+								"tagline": "",
+								"homepage": "",
+								"overview": "《巴克·羅傑斯在25世紀》根據Philip Francis Nowlan在上世紀20年代創作的著名連環畫及短篇小說改編，劇中的主人公巴克·羅傑斯也即原著中的主人公。1932～1947年，CBS與Mutual廣播網聯合製作了一部關於該劇的廣播劇。在長達15年的時間裡，無數人每周都守候在廣播前等待這個節目的播出，巴克·羅傑斯成了美國最家喻戶曉的 「英雄」。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "TW",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "巴克·罗杰斯在25世纪",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "CN",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers no Século 25",
+								"tagline": "",
+								"homepage": "",
+								"overview": "O astronauta do século 20, Buck Rogers, acorda no século 25 depois que um acidente estranho o coloca em animação suspensa por 500 anos. Ao retornar à Terra e descobrir que o planeta está se recuperando de uma guerra nuclear, Buck usa suas habilidades de combate e engenhosidade para proteger a Terra e lutar contra o mal em toda a galáxia ao lado da piloto de caça estelar Coronel Wilma Deering e do companheiro robô Twiki."
+							},
+							"name": "Português",
+							"iso_639_1": "pt",
+							"iso_3166_1": "BR",
+							"english_name": "Portuguese"
+						},
+						{
+							"data": {
+								"name": "Бак Роджерс в 25 веке",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Бак Роджерс — пилот ВВС США из XX века — попадает в аварию во время полёта на космическом челноке. Его тело оказывается замороженным на пятьсот лет. В 2491 году люди будущего обнаруживают челнок Роджерса и возвращают пилота к жизни."
+							},
+							"name": "русский",
+							"iso_639_1": "ru",
+							"iso_3166_1": "RU",
+							"english_name": "Russian"
+						},
+						{
+							"data": {
+								"name": "별들의 전쟁",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "한국어",
+							"iso_639_1": "ko",
+							"iso_3166_1": "KR",
+							"english_name": "Korean"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Astronauten Buck Rogers fra det 20. århundrede bliver indefrosset i isen efter et styrt på Nordpolen. Han bliver optøet og vågner op i det 25. århundrede og opdager, at planeten er ved at komme sig efter en atomkrig. Buck bruger sine kampfærdigheder og opfindsomhed til at beskytte Jorden og bekæmpe det onde i hele galaksen sammen med starfighter-piloten oberst Wilma Deering og robotkammeraten Twiki."
+							},
+							"name": "dansk",
+							"iso_639_1": "da",
+							"iso_3166_1": "DK",
+							"english_name": "Danish"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers u 25. stoljeću",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Pet stotina godina nakon što se strmoglavio u ledenu tundru, astronaut iz 20. stoljeća Buck Rogers oživljen je iz svoje hladne grobnice kako bi se borio protiv strašnih neprijatelja iz 25. stoljeća i spasio Zemlju."
+							},
+							"name": "hrvatski",
+							"iso_639_1": "hr",
+							"iso_3166_1": "HR",
+							"english_name": "Croatian"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers w 25 wieku",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Kapitan Buck Rogers zostaje wystrzelony w przestrzeń kosmiczną. Niestety na skutek wypadku jego statek zostaje wytrącony z orbity i nie powróci w okolice ziemi przez co najmniej 500 lat. Sam kapitan na skutek wypadku zostaje zamrożony. Lata mijają i w końcu statek zbliża się ponownie do ziemi. Jednak ta już nie jest taka jak 500 lat wcześniej..."
+							},
+							"name": "polski",
+							"iso_639_1": "pl",
+							"iso_3166_1": "PL",
+							"english_name": "Polish"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers: El aventurero del espacio",
+								"tagline": "",
+								"homepage": "",
+								"overview": "En 1987 la NASA envía al espacio profundo la nave de prueba Ranger III. Por una lluvia de meteoritos, la nave se desvía de la órbita planeada y queda a la deriva por quinientos años. Su único ocupante, el capitán William \"Buck\" Rogers, es hallado en animación suspendida por una nave del Imperio Draconiano, en el año 2491. Una vez descongelado, el confundido Buck se entera que los Draconianos, un pueblo belicoso, planea un ataque e invasión sorpresa a la Tierra."
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "MX",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "1900-luvun astronautti syöksyy maahan ja jäätyy jäähän. Hänet elvytetään taistelemaan 2400-luvulla."
+							},
+							"name": "suomi",
+							"iso_639_1": "fi",
+							"iso_3166_1": "FI",
+							"english_name": "Finnish"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers în secolul XXV",
+								"tagline": "",
+								"homepage": "",
+								"overview": "La cinci sute de ani după ce s-a prăbușit în tundra înghețată, astronautul Buck Rogers este reanimat din cripta de gheață pentru a înfrunta inamici din secolul XXV care amenință planeta Pământ."
+							},
+							"name": "Română",
+							"iso_639_1": "ro",
+							"iso_3166_1": "RO",
+							"english_name": "Romanian"
+						},
+						{
+							"data": {
+								"name": "Buck Rogers au XXVe siècle",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Pris dans une tempête cosmique à bord de son astronef, l'astronaute William \"Buck\" Rogers est cryogénisé. À son réveil, 500 ans plus tard, en l'an 2491, le monde n'est plus le même."
+							},
+							"name": "français",
+							"iso_639_1": "fr",
+							"iso_3166_1": "CA",
+							"english_name": "French"
+						},
+						{
+							"data": {
+								"name": "巴克·羅傑斯在 25 世紀",
+								"tagline": "",
+								"homepage": "",
+								"overview": "《巴克·羅傑斯在 25 世紀》根據 Philip Francis Nowlan 在上世紀 20 年代創作的著名聯環畫及短篇小説改編，劇中的主人公巴克·羅傑斯也即原著中的主人公。1932～1947 年，CBS 與 Mutual 廣播網聯合製作了一部關於該劇的廣播劇。在長達 15 年的時間裏，無數人每週都守候在廣播前等待這個節目的播出，巴克·羅傑斯成了美國最家喻戶曉的 「英雄」。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "HK",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "スペース・レイダース",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "日本語",
+							"iso_639_1": "ja",
+							"iso_3166_1": "JP",
+							"english_name": "Japanese"
+						}
+					]
+				},
+				"vote_average": 7.064,
+				"backdrop_path": "/9hjHVwtHFt03Y6kS9yFXoBI4WK0.jpg",
+				"in_production": false,
+				"last_air_date": "1981-04-16",
+				"original_name": "Buck Rogers in the 25th Century",
+				"first_air_date": "1979-09-20",
+				"origin_country": ["US"],
+				"episode_run_time": [60],
+				"spoken_languages": [
+					{
+						"name": "English",
+						"iso_639_1": "en",
+						"english_name": "English"
+					}
+				],
+				"number_of_seasons": 2,
+				"original_language": "en",
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "Buck Rogers",
+							"iso_3166_1": "AT"
+						},
+						{
+							"type": "",
+							"title": "Buck Rogers",
+							"iso_3166_1": "CH"
+						},
+						{
+							"type": "",
+							"title": "Buck Rogers",
+							"iso_3166_1": "DE"
+						},
+						{
+							"type": "",
+							"title": "Buck Rogers Au 25ème Siècle",
+							"iso_3166_1": "FR"
+						},
+						{
+							"type": "",
+							"title": "25世紀の宇宙戦士キャプテン・ロジャース",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "25세기의 버크 로저스",
+							"iso_3166_1": "KR"
+						}
+					]
+				},
+				"number_of_episodes": 37,
+				"production_countries": [
+					{
+						"name": "United States",
+						"iso_3166_1": "US"
+					}
+				]
+			},
+			"342652": {
+				"id": 342652,
+				"name": "Buck Rogers",
+				"type": "Scripted",
+				"adult": false,
+				"genres": [],
+				"status": "Returning Series",
+				"seasons": [
+					{
+						"id": 558725,
+						"name": "Season 1",
+						"air_date": "1939-04-11",
+						"vote_average": 0,
+						"episode_count": 12,
+						"season_number": 1
+					}
+				],
+				"tagline": "",
+				"homepage": "",
+				"keywords": {
+					"results": []
+				},
+				"softcore": false,
+				"languages": [],
+				"popularity": 0.0684,
+				"vote_count": 0,
+				"poster_path": "/3KRQDqxnPuLRXOarBOuaI2qnsPS.jpg",
+				"external_ids": {
+					"imdb_id": null,
+					"tvdb_id": null,
+					"tvrage_id": null,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": null,
+					"wikidata_id": null,
+					"freebase_mid": null,
+					"instagram_id": null
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "A pilot and his young passenger crash-land on a mountaintop and are put into suspended animation by a strange gas. They awake 500 years later to discover that the Earth is now ruled by a tyrannical despot called Killer Kane, and they lead a fight to overthrow him."
+							},
+							"name": "English",
+							"iso_639_1": "en",
+							"iso_3166_1": "US",
+							"english_name": "English"
+						}
+					]
+				},
+				"vote_average": 0,
+				"backdrop_path": null,
+				"in_production": true,
+				"last_air_date": "1939-06-28",
+				"original_name": "Buck Rogers",
+				"first_air_date": "1939-04-11",
+				"origin_country": ["US"],
+				"episode_run_time": [],
+				"spoken_languages": [],
+				"number_of_seasons": 1,
+				"original_language": "en",
+				"alternative_titles": {
+					"results": []
+				},
+				"number_of_episodes": 12,
+				"production_countries": []
+			}
+		},
+		"season": {
+			"2443/0": {
+				"id": 7700,
+				"_id": "525738c4760ee3668d011c25",
+				"name": "Specials",
+				"air_date": "1979-09-20",
+				"episodes": [
+					{
+						"id": 3477608,
+						"name": "Bonus Episode: Awakening Original TV Pilot",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1979-09-20",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 2997014,
+						"name": "Star Gaze: Interview With Erin Gray",
+						"runtime": null,
+						"show_id": 2443,
+						"air_date": "2020-11-24",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 2997015,
+						"name": "Flight Of The Birdman: Interview With Thom Christopher",
+						"runtime": null,
+						"show_id": 2443,
+						"air_date": "2020-11-24",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 3,
+						"production_code": ""
+					}
+				],
+				"networks": [
+					{
+						"id": 6,
+						"name": "NBC",
+						"logo_path": "/cm111bsDVlYaC1foL0itvEI4yLG.png",
+						"origin_country": "US"
+					}
+				],
+				"vote_average": 0,
+				"season_number": 0
+			},
+			"2443/1": {
+				"id": 7698,
+				"_id": "525738c4760ee3668d011c06",
+				"name": "Season 1",
+				"air_date": "1979-09-20",
+				"episodes": [
+					{
+						"id": 183960,
+						"name": "Awakening (1)",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1979-09-20",
+						"vote_count": 6,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 183963,
+						"name": "Awakening (2)",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1979-09-20",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 8.3,
+						"season_number": 1,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 183966,
+						"name": "Planet of the Slave Girls (1)",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1979-09-27",
+						"vote_count": 5,
+						"episode_type": "standard",
+						"vote_average": 4.2,
+						"season_number": 1,
+						"episode_number": 3,
+						"production_code": ""
+					},
+					{
+						"id": 183964,
+						"name": "Planet of the Slave Girls (2)",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1979-09-27",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 1,
+						"episode_number": 4,
+						"production_code": ""
+					},
+					{
+						"id": 183965,
+						"name": "Vegas in Space",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1979-10-04",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 5.7,
+						"season_number": 1,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 183962,
+						"name": "The Plot to Kill a City (1)",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1979-10-11",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 1,
+						"episode_number": 6,
+						"production_code": ""
+					},
+					{
+						"id": 183967,
+						"name": "The Plot to Kill a City (2)",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1979-10-18",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 7,
+						"production_code": ""
+					},
+					{
+						"id": 183961,
+						"name": "Return of the Fighting 69th",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1979-10-25",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 6,
+						"season_number": 1,
+						"episode_number": 8,
+						"production_code": ""
+					},
+					{
+						"id": 183968,
+						"name": "Unchained Woman",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1979-11-01",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 6,
+						"season_number": 1,
+						"episode_number": 9,
+						"production_code": ""
+					},
+					{
+						"id": 183972,
+						"name": "Planet of the Amazon Women",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1979-11-08",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 1,
+						"episode_number": 10,
+						"production_code": ""
+					},
+					{
+						"id": 183970,
+						"name": "Cosmic Whiz Kid",
+						"runtime": 46,
+						"show_id": 2443,
+						"air_date": "1979-11-15",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 6.3,
+						"season_number": 1,
+						"episode_number": 11,
+						"production_code": ""
+					},
+					{
+						"id": 183971,
+						"name": "Escape From Wedded Bliss",
+						"runtime": 46,
+						"show_id": 2443,
+						"air_date": "1979-11-29",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 7.3,
+						"season_number": 1,
+						"episode_number": 12,
+						"production_code": ""
+					},
+					{
+						"id": 183969,
+						"name": "Cruise Ship to the Stars",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1979-12-27",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 7.3,
+						"season_number": 1,
+						"episode_number": 13,
+						"production_code": ""
+					},
+					{
+						"id": 183975,
+						"name": "Space Vampire",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1980-01-03",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 1,
+						"episode_number": 14,
+						"production_code": ""
+					},
+					{
+						"id": 183974,
+						"name": "Happy Birthday, Buck",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1980-01-10",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 1,
+						"episode_number": 15,
+						"production_code": ""
+					},
+					{
+						"id": 183976,
+						"name": "A Blast for Buck",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1980-01-17",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 1,
+						"episode_number": 16,
+						"production_code": ""
+					},
+					{
+						"id": 183978,
+						"name": "Ardala Returns",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1980-01-24",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 6.3,
+						"season_number": 1,
+						"episode_number": 17,
+						"production_code": ""
+					},
+					{
+						"id": 183973,
+						"name": "Twiki is Missing",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1980-01-31",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 6,
+						"season_number": 1,
+						"episode_number": 18,
+						"production_code": ""
+					},
+					{
+						"id": 183979,
+						"name": "Olympiad",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1980-02-07",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 1,
+						"episode_number": 19,
+						"production_code": ""
+					},
+					{
+						"id": 183977,
+						"name": "A Dream of Jennifer",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1980-02-14",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 20,
+						"production_code": ""
+					},
+					{
+						"id": 183980,
+						"name": "Space Rockers",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1980-02-21",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 21,
+						"production_code": ""
+					},
+					{
+						"id": 183981,
+						"name": "Buck's Duel to the Death",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1980-03-20",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 1,
+						"episode_number": 22,
+						"production_code": ""
+					},
+					{
+						"id": 183983,
+						"name": "Flight of the War Witch (1)",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1980-03-27",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 7.3,
+						"season_number": 1,
+						"episode_number": 23,
+						"production_code": ""
+					},
+					{
+						"id": 183982,
+						"name": "Flight of the War Witch (2)",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1980-03-27",
+						"vote_count": 1,
+						"episode_type": "finale",
+						"vote_average": 6,
+						"season_number": 1,
+						"episode_number": 24,
+						"production_code": ""
+					}
+				],
+				"networks": [
+					{
+						"id": 6,
+						"name": "NBC",
+						"logo_path": "/cm111bsDVlYaC1foL0itvEI4yLG.png",
+						"origin_country": "US"
+					}
+				],
+				"vote_average": 6.8,
+				"season_number": 1
+			},
+			"2443/2": {
+				"id": 7699,
+				"_id": "525738c4760ee3668d011c17",
+				"name": "Season 2",
+				"air_date": "1981-01-15",
+				"episodes": [
+					{
+						"id": 183986,
+						"name": "Time of the Hawk (1)",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1981-01-15",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 2,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 183988,
+						"name": "Time of the Hawk (2)",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1981-01-15",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 8,
+						"season_number": 2,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 183984,
+						"name": "Journey to Oasis (1)",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1981-01-22",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 2,
+						"episode_number": 3,
+						"production_code": ""
+					},
+					{
+						"id": 183987,
+						"name": "Journey to Oasis (2)",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1981-01-22",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 2,
+						"episode_number": 4,
+						"production_code": ""
+					},
+					{
+						"id": 183989,
+						"name": "The Guardians",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1981-01-29",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 2,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 183985,
+						"name": "Mark of the Saurian",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1981-02-05",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 2,
+						"episode_number": 6,
+						"production_code": ""
+					},
+					{
+						"id": 183993,
+						"name": "The Golden Man",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1981-02-19",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 5.5,
+						"season_number": 2,
+						"episode_number": 7,
+						"production_code": ""
+					},
+					{
+						"id": 183990,
+						"name": "The Crystals",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1981-03-05",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 6,
+						"season_number": 2,
+						"episode_number": 8,
+						"production_code": ""
+					},
+					{
+						"id": 183992,
+						"name": "The Satyr",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1981-03-12",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 5,
+						"season_number": 2,
+						"episode_number": 9,
+						"production_code": ""
+					},
+					{
+						"id": 183991,
+						"name": "Shgoratchx!",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1981-03-19",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 6.7,
+						"season_number": 2,
+						"episode_number": 10,
+						"production_code": ""
+					},
+					{
+						"id": 183995,
+						"name": "The Hand of the Goral",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1981-03-26",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 6,
+						"season_number": 2,
+						"episode_number": 11,
+						"production_code": ""
+					},
+					{
+						"id": 183994,
+						"name": "Testimony of a Traitor",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1981-04-09",
+						"vote_count": 2,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 2,
+						"episode_number": 12,
+						"production_code": ""
+					},
+					{
+						"id": 183996,
+						"name": "The Dorian Secret",
+						"runtime": 60,
+						"show_id": 2443,
+						"air_date": "1981-04-16",
+						"vote_count": 2,
+						"episode_type": "finale",
+						"vote_average": 6,
+						"season_number": 2,
+						"episode_number": 13,
+						"production_code": ""
+					}
+				],
+				"networks": [
+					{
+						"id": 6,
+						"name": "NBC",
+						"logo_path": "/cm111bsDVlYaC1foL0itvEI4yLG.png",
+						"origin_country": "US"
+					}
+				],
+				"vote_average": 6.7,
+				"season_number": 2
+			},
+			"342652/1": {
+				"id": 558725,
+				"_id": "6aff505972bfedb0724b21e4",
+				"name": "Season 1",
+				"air_date": "1939-04-11",
+				"episodes": [
+					{
+						"id": 8147819,
+						"name": "Tomorrow's World",
+						"runtime": 21,
+						"show_id": 342652,
+						"air_date": "1939-04-11",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 8147846,
+						"name": "Tragedy on Saturn",
+						"runtime": 21,
+						"show_id": 342652,
+						"air_date": "1939-04-18",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 8147850,
+						"name": "The Enemy's Stronghold",
+						"runtime": 20,
+						"show_id": 342652,
+						"air_date": "1939-04-25",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 3,
+						"production_code": ""
+					},
+					{
+						"id": 8147855,
+						"name": "The Sky Patrol",
+						"runtime": 20,
+						"show_id": 342652,
+						"air_date": "1939-05-02",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 4,
+						"production_code": ""
+					},
+					{
+						"id": 8147859,
+						"name": "The Phantom Plane",
+						"runtime": 20,
+						"show_id": 342652,
+						"air_date": "1939-05-09",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 8147863,
+						"name": "The Unknown Command",
+						"runtime": 18,
+						"show_id": 342652,
+						"air_date": "1939-05-16",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 6,
+						"production_code": ""
+					},
+					{
+						"id": 8147864,
+						"name": "Primitive Urge",
+						"runtime": 18,
+						"show_id": 342652,
+						"air_date": "1939-05-23",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 7,
+						"production_code": ""
+					},
+					{
+						"id": 8147866,
+						"name": "Revolt of the Zuggs",
+						"runtime": 18,
+						"show_id": 342652,
+						"air_date": "1939-05-30",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 8,
+						"production_code": ""
+					},
+					{
+						"id": 8147870,
+						"name": "Bodies Without Minds",
+						"runtime": 19,
+						"show_id": 342652,
+						"air_date": "1939-06-07",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 9,
+						"production_code": ""
+					},
+					{
+						"id": 8147874,
+						"name": "Broken Barriers",
+						"runtime": 17,
+						"show_id": 342652,
+						"air_date": "1939-06-14",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 10,
+						"production_code": ""
+					},
+					{
+						"id": 8147877,
+						"name": "A Prince in Bondage",
+						"runtime": 20,
+						"show_id": 342652,
+						"air_date": "1939-06-21",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 11,
+						"production_code": ""
+					},
+					{
+						"id": 8147881,
+						"name": "War of the Planets",
+						"runtime": 19,
+						"show_id": 342652,
+						"air_date": "1939-06-28",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 12,
+						"production_code": ""
+					}
+				],
+				"networks": [],
+				"vote_average": 0,
+				"season_number": 1
+			}
+		},
+		"episodeShow": {
+			"tt0078579": null
+		},
+		"seasonEpisodes": {},
+		"tvdbEpisodes": {
+			"74523": {
+				"data": {
+					"episodes": [
+						{
+							"id": 1162331,
+							"name": "Buck Rogers in the 25th Century (Theatrical Film Release)",
+							"year": "1979",
+							"aired": "1979-03-30",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/1162331.jpg",
+							"number": 1,
+							"isMovie": 0,
+							"runtime": 89,
+							"seasons": null,
+							"overview": "In the year 1987, NASA launched the last of America's deep space probes. Aboard this compact starship a lone astronaut, Captain William \"Buck\" Rogers, was to experience cosmic forces beyond all comprehension. In a freak mishap, his life-support systems were frozen by temperatures beyond imagination. Ranger III was blown out of its plan trajectory into an orbit 1,000 times more vast, an orbit which was to return Buck Rogers to earth 500 years later.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": "season",
+							"lastUpdated": "2021-02-03 04:10:11",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "fra"],
+							"overviewTranslations": ["deu", "eng", "fra"]
+						},
+						{
+							"id": 8215047,
+							"name": "Star Gaze: Interview With Erin Gray",
+							"year": "2020",
+							"aired": "2020-11-24",
+							"image": null,
+							"number": 2,
+							"isMovie": 0,
+							"runtime": 18,
+							"seasons": null,
+							"overview": "Interview with Co-Star Erin Gray",
+							"seriesId": 74523,
+							"imageType": null,
+							"finaleType": null,
+							"lastUpdated": "2021-03-01 17:09:40",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 8215065,
+							"name": "Flight of the Birdman: Interview with Thom Christopher",
+							"year": "2020",
+							"aired": "2020-11-24",
+							"image": null,
+							"number": 3,
+							"isMovie": 0,
+							"runtime": 9,
+							"seasons": null,
+							"overview": "Interview with Actor Thom Christopher (Hawk)",
+							"seriesId": 74523,
+							"imageType": null,
+							"finaleType": "season",
+							"lastUpdated": "2021-07-09 22:58:00",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 147881,
+							"name": "Awakening",
+							"year": "1979",
+							"aired": "1979-09-20",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147881.jpg",
+							"number": 1,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "In the year 1987, NASA launched space probe Ranger III, with astronaut William \"Buck\" Rogers, on a 5-month trip around the solar system. However, the craft runs into a meteor storm, which disrupts its life support system and sends it into a long elliptical orbit of the Earth. In the year 2491, Ranger III again approaches the Earth, and is intercepted by the alien flagship Draconia, which is on a peace mission to Earth. Aboard the Draconia, Buck is revived by Princess Ardala and her second-in-command, Kane, whose true plan is to attack and conquer Earth. Buck is sent to Earth with a hidden homing device, which is soon discovered by Earth's Defense Directorate. After Buck convinces the humans of his true identity -- a man from the past -- he helps them to repel the Draconians' attack, with the aid of the mechanoids Dr. Theopolis and Twiki.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2025-08-06 23:40:56",
+							"seasonNumber": 1,
+							"absoluteNumber": 1,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "fra", "ita"]
+						},
+						{
+							"id": 147882,
+							"name": "Awakening (2)",
+							"year": "1979",
+							"aired": "1979-09-20",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147882.jpg",
+							"number": 2,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": null,
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2025-08-06 23:41:23",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "ita"]
+						},
+						{
+							"id": 147883,
+							"name": "Planet of the Slave Girls",
+							"year": "1979",
+							"aired": "1979-09-27",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147883.jpg",
+							"number": 3,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Most of Earth's defense squadron becomes incapacitated after ingesting poisoned food discs. Buck travels to the planet of the food's origin, Vistula, with Wilma and flight instructor Duke Danton, an old boyfriend of Wilma's. On the planet, they trace the plot to a man named Kaleel who has been selling slaves to the planet's governor and secretly building an attack fleet. With so few fighter pilots, Earth's defense force is now outnumbered 10-to-1. Buck must rescue Wilma from Kaleel's mountain fortress and destroy the fleet before they can reach Earth. This episode was initially aired as a two hour special.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2025-08-06 23:41:51",
+							"seasonNumber": 1,
+							"absoluteNumber": 2,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "fra", "ita"]
+						},
+						{
+							"id": 147884,
+							"name": "Planet of the Slave Girls (2)",
+							"year": "1979",
+							"aired": "1979-09-27",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147884.jpg",
+							"number": 4,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Most of Earth's defense squadron becomes incapacitated after ingesting poisoned food discs. Buck travels to the planet of the food's origin, Vistula, with Wilma and flight instructor Duke Danton (Groh), an old boyfriend of Wilma's. On the planet, they trace the plot to a man named Kaleel (Palance) who has been selling slaves to the planet's governor (McDowall) and secretly building an attack fleet. With so few fighter pilots, Earth's defense force is now outnumbered 10-to-1. Buck must rescue Wilma from Kaleel's mountain fortress and destroy the fleet before they can reach Earth. This episode was initially aired as",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2025-08-06 23:42:35",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "fra", "ita"]
+						},
+						{
+							"id": 147885,
+							"name": "Vegas in Space",
+							"year": "1979",
+							"aired": "1979-10-04",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147885.jpg",
+							"number": 5,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Buck is sent to the gambling city Sinaloa with Directorate special agent Marla Landers to rescue a young woman who has been kidnapped by the city's ruler, Velosi. Velosi plans to extract some information from the woman's mind in order to destroy one of his competitors. The information involves plans for the Draconian Hatchet fighters, which have been plaguing Earth's defense forces.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:20:43",
+							"seasonNumber": 1,
+							"absoluteNumber": 3,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "fra", "ita"]
+						},
+						{
+							"id": 147886,
+							"name": "The Plot to Kill a City (1)",
+							"year": "1979",
+							"aired": "1979-10-11",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147886.jpg",
+							"number": 6,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "After a Defense Directorate agent kills a member of a group of interstellar assassins, they plot to take their revenge on the city of New Chicago. Buck masquerades as an assassin and joins the group, but is soon uncovered. He must now, not only escape from the assassins, but also stop them from detonating New Chicago's matter/antimatter energy plant.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:20:51",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "fra", "ita"]
+						},
+						{
+							"id": 147887,
+							"name": "The Plot to Kill a City (2)",
+							"year": "1979",
+							"aired": "1979-10-18",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147887.jpg",
+							"number": 7,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": null,
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:21:00",
+							"seasonNumber": 1,
+							"absoluteNumber": 5,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "fra", "ita"]
+						},
+						{
+							"id": 147888,
+							"name": "Return of the Fighting 69th",
+							"year": "1979",
+							"aired": "1979-10-25",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147888.jpg",
+							"number": 8,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Some time before Buck Roger's arrival, Col. Wilma Deering had set out to capture two interstellar gun runners. A fire in their spacecraft left them disfigured and they now set out to take their revenge on Wilma and Earth. Capturing a freighter with 20th Century chemical weapons, they plan to poison the planet's atmosphere. With the aid of retired members of the Earth Defense Directorate's 69th Squadron, Buck and Wilma attack the gun runners' base to destroy them and the chemical weapons.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:21:09",
+							"seasonNumber": 1,
+							"absoluteNumber": 6,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "fra", "ita"]
+						},
+						{
+							"id": 147889,
+							"name": "Unchained Woman",
+							"year": "1979",
+							"aired": "1979-11-01",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147889.jpg",
+							"number": 9,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Buck masquerades as a convict to break into a prison in an attempt to rescue Jen Burton, who took the blame for a murder her boyfriend, a shipping pirate, really committed. The Earth Defense Directorate believes that she can supply information to put the pirate in jail. Breaking out of the underground prison, Buck and the woman head for a nearby spaceport for return to Earth, but they are pursued by an indestructible android prison guard.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:21:18",
+							"seasonNumber": 1,
+							"absoluteNumber": 7,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "fra", "ita"]
+						},
+						{
+							"id": 147890,
+							"name": "Planet of the Amazon Women",
+							"year": "1979",
+							"aired": "1979-11-08",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147890.jpg",
+							"number": 10,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Kidnapped to the planet Zantia, Buck finds himself auctioned off to Ariela, the daughter of the planet's Prime Minister. Through her, Buck learns that the planet's male population are being held as prisoners of war of a people called the Ruathans. Buck agrees to help the women free their men in return for his own freedom.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:21:27",
+							"seasonNumber": 1,
+							"absoluteNumber": 8,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "fra", "ita"]
+						},
+						{
+							"id": 147891,
+							"name": "Cosmic Whiz Kid",
+							"year": "1979",
+							"aired": "1979-11-15",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147891.jpg",
+							"number": 11,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Hieronymous Fox, an 11-year-old child genius from the 20th Century is kidnapped for ransom by the sinister Roderick Zale. The boy is the President of the planet Genesia and his bodyguard fears that he will be killed because they cannot meet the ransom demand. Buck, Wilma, and the bodyguard then make separate attempts to rescue the boy.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:21:36",
+							"seasonNumber": 1,
+							"absoluteNumber": 9,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "fra", "ita"]
+						},
+						{
+							"id": 147892,
+							"name": "Escape from Wedded Bliss",
+							"year": "1979",
+							"aired": "1979-11-29",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147892.jpg",
+							"number": 12,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Princess Ardala returns to try to make Buck, who she considers the most genetically perfect male in the galaxy, her husband. With a powerful weapon poised in Earth orbit, she commands Earth's leaders to turn Buck Rogers over to her or else...",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:21:46",
+							"seasonNumber": 1,
+							"absoluteNumber": 10,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "fra", "ita"]
+						},
+						{
+							"id": 147893,
+							"name": "Cruise Ship to the Stars",
+							"year": "1979",
+							"aired": "1979-12-27",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147893.jpg",
+							"number": 13,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Murder and romance await Buck, Wilma, Theo and Twiki aboard the cruise ship Lyran Queen. Buck befriends a shy young girl (Beck) while investigating the attempted kidnapping of beauty queen Miss Cosmos (Stratten) by a woman (Noble) with superpowers. To his surprise, Buck learns the true identity of the mystery woman as he seeks the location of Miss Cosmos before a deadly dissection laser kills her.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:21:56",
+							"seasonNumber": 1,
+							"absoluteNumber": 11,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "fra", "ita"]
+						},
+						{
+							"id": 147894,
+							"name": "Space Vampire",
+							"year": "1980",
+							"aired": "1980-01-03",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147894.jpg",
+							"number": 14,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "No one believes that the Vorvon, who sneaks up on his victims and drains their living soul, is responsible for a series of deaths on Space Station Theta except Wilma -- his next intended victim.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:22:06",
+							"seasonNumber": 1,
+							"absoluteNumber": 12,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "fra", "ita"]
+						},
+						{
+							"id": 147895,
+							"name": "Happy Birthday, Buck",
+							"year": "1980",
+							"aired": "1980-01-10",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147895.jpg",
+							"number": 15,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "It's Buck Roger's 534th birthday, and Wilma and Dr. Huer plan a surprise party to cheer up the homesick astronaut. Wilma arranges to get Buck \"out of the way\" by having him accompany Dr. Huer's assistant to New Detroit with the doctor's business schedule. Meanwhile, a man who is plotting revenge against Huer attempts to gain access to the schedule from the assistant so that he can ambush and kill Dr. Huer.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:22:15",
+							"seasonNumber": 1,
+							"absoluteNumber": 13,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "fra", "ita"]
+						},
+						{
+							"id": 147896,
+							"name": "A Blast for Buck",
+							"year": "1980",
+							"aired": "1980-01-17",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147896.jpg",
+							"number": 16,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "To discover the secret behind a terrifying riddle presented to him, Buck subjects himself to a mind probe in an attempt to find out who is responsible for the mysterious objects being transported into the Defense Directorate's building.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:22:24",
+							"seasonNumber": 1,
+							"absoluteNumber": 14,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita"]
+						},
+						{
+							"id": 147897,
+							"name": "Ardala Returns",
+							"year": "1980",
+							"aired": "1980-01-24",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147897.jpg",
+							"number": 17,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Princess Ardala returns with another plan to snare the man from the 20th Century. This time, she captures Buck by luring him aboard a phoney 20th Century spaceship like his Ranger III. Once aboard the flagship Draconia, Kane creates four duplicate androids of Buck in an attempt to have them pilot the Draconian Hatchet fighters in an attack against Earth.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:22:33",
+							"seasonNumber": 1,
+							"absoluteNumber": 15,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita"]
+						},
+						{
+							"id": 147898,
+							"name": "Twiki is Missing",
+							"year": "1980",
+							"aired": "1980-01-31",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147898.jpg",
+							"number": 18,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Twiki is kidnapped by the evil ruler of a mining colony who, faced with an uprising of the mine workers, plans to make duplicates of the mechanoid to work the mines. While in the mines attempting to rescue Twiki, Buck discovers something that will help Earth destroy a 10-ton ice asteroid that is on a collision course with Earth.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:22:42",
+							"seasonNumber": 1,
+							"absoluteNumber": 16,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita"]
+						},
+						{
+							"id": 147899,
+							"name": "Olympiad",
+							"year": "1980",
+							"aired": "1980-02-07",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147899.jpg",
+							"number": 19,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Buck is invited to be the special guest of the 2492 Olympics. Shortly after arriving on the planet where they are being held, he is drawn into a game of political intrigue as an athlete from the planet Lozira attempts to defect to Earth.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:22:52",
+							"seasonNumber": 1,
+							"absoluteNumber": 17,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita"]
+						},
+						{
+							"id": 147900,
+							"name": "A Dream of Jennifer",
+							"year": "1980",
+							"aired": "1980-02-14",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147900.jpg",
+							"number": 20,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Buck is haunted by the appearance of a young woman who bears a striking resemblance to Jennifer, a woman who Buck left behind when he was propelled into the 25th Century. He follows her and soon discovers that she was made to look like Jennifer in order to lure Buck into a trap set by an alien who wants Buck to stop a space freighter from delivering weapons to a planet his people hope to conquer.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:23:01",
+							"seasonNumber": 1,
+							"absoluteNumber": 18,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita"]
+						},
+						{
+							"id": 147901,
+							"name": "Space Rockers",
+							"year": "1980",
+							"aired": "1980-02-21",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147901.jpg",
+							"number": 21,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "The evil Lars Mangros plans to broadcast a subliminal signal during the next performance of the rock group Andromeda that will cause the youth of the galaxy to riot. Buck infiltrates Musicworld, where the broadcast will originate, in an attempt to stop the madman from destroying the galaxy's cities.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:23:11",
+							"seasonNumber": 1,
+							"absoluteNumber": 19,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita"]
+						},
+						{
+							"id": 147902,
+							"name": "Buck's Duel to the Death",
+							"year": "1980",
+							"aired": "1980-03-20",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147902.jpg",
+							"number": 22,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Buck attempts to free a peaceful planet from the powerful grip of an evil warlord known as the Trebor. He leads a band of men into Trebor's fortress in the hope of freeing the women the alien has kidnapped, but Trebor has a few special powers that may end Buck's career at any moment.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:23:21",
+							"seasonNumber": 1,
+							"absoluteNumber": 20,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita"]
+						},
+						{
+							"id": 147903,
+							"name": "Flight of the War Witch (1)",
+							"year": "1980",
+							"aired": "1980-03-27",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147903.jpg",
+							"number": 23,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Buck journeys through a space warp into another universe, where he discovers that the peaceful planet Pendar is being threatened by the sinister war witch Zarina. The Pendarans enlist the aid of Buck and Princess Ardala, who had followed Buck through the space warp, and an unsteady alliance between the humans and Draconians is formed as Buck leads a combined fleet against Zarina's battlecruiser.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:23:30",
+							"seasonNumber": 1,
+							"absoluteNumber": 21,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita"]
+						},
+						{
+							"id": 147904,
+							"name": "Flight of the War Witch (2)",
+							"year": "1980",
+							"aired": "1980-03-27",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147904.jpg",
+							"number": 24,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": null,
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": "season",
+							"lastUpdated": "2026-09-02 12:23:39",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "fra", "ita", "cat"],
+							"overviewTranslations": ["deu", "ita"]
+						},
+						{
+							"id": 147905,
+							"name": "Time of the Hawk",
+							"year": "1981",
+							"aired": "1981-01-15",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147905.jpg",
+							"number": 1,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Buck, Wilma, and Twiki set off into deep space aboard the Searcher, a starship on a mission to find the lost tribes of Earth -- humans who fled to the stars after a nuclear holocaust that all but destroyed the planet. The Searcher encounters a severely-damaged spacecraft with one survivor, who tells them of a savage attack by a bird-man named Hawk. Searcher sets course for the planet where it is believed Hawk lives, and Buck soon becomes involved in a desperate battle of wits and piloting skills with Hawk. Hawk's mate, who was a passenger in Hawk's ship, is mortally wounded in the battle and Buck and Hawk form a shaky alliance to seek medical aid for her. Eventually, Hawk joins the crew of the Searcher, looking for others of his kind.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:23:48",
+							"seasonNumber": 2,
+							"absoluteNumber": 1,
+							"nameTranslations": ["deu", "eng", "ita", "fra", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita", "fra"]
+						},
+						{
+							"id": 147906,
+							"name": "Time of the Hawk (2)",
+							"year": "1981",
+							"aired": "1981-01-15",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147906.jpg",
+							"number": 2,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": null,
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:23:57",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "ita", "fra", "cat"],
+							"overviewTranslations": ["ita", "fra"]
+						},
+						{
+							"id": 147907,
+							"name": "Journey to Oasis",
+							"year": "1981",
+							"aired": "1981-01-22",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147907.jpg",
+							"number": 3,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Hawk's first mission among the humans is to join Buck, Wilma, and Dr. Goodfellow in escorting Ambassador Duvoe to a peace conference that could avert a terrible galactic war. Crisis strikes as their shuttle passes through an electric storm and crashes in the desert. With contact with Searcher impossible, the party must travel by foot to Oasis, encountering savage mutants and a mischievous gnome named ODX.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:24:06",
+							"seasonNumber": 2,
+							"absoluteNumber": 2,
+							"nameTranslations": ["deu", "eng", "ita", "fra", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita", "fra"]
+						},
+						{
+							"id": 147908,
+							"name": "Journey to Oasis (2)",
+							"year": "1981",
+							"aired": "1981-01-22",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147908.jpg",
+							"number": 4,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": null,
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:24:15",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "ita", "fra", "cat"],
+							"overviewTranslations": ["ita", "fra"]
+						},
+						{
+							"id": 147909,
+							"name": "The Guardians",
+							"year": "1981",
+							"aired": "1981-01-29",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147909.jpg",
+							"number": 5,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Buck finds himself entrusted with a bizarre glowing green box when he and Hawk find an old man near death on a remote planet. Back on the Searcher, the box creates a series of bizarre images in the minds of the crew members. In reality, the box has taken control of the Searcher and sent it at fantastic speeds toward an unknown destination.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:24:24",
+							"seasonNumber": 2,
+							"absoluteNumber": 3,
+							"nameTranslations": ["deu", "eng", "ita", "fra", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita", "fra"]
+						},
+						{
+							"id": 147910,
+							"name": "Mark of the Saurian",
+							"year": "1981",
+							"aired": "1981-02-05",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147910.jpg",
+							"number": 6,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "The Saurians plot to destroy the Searcher and start a galactic war by infiltrating the starship and a space station in human disguise. Only Buck, who has contracted a strange virus, is able to see the true form of the Saurians, but no one believes him. When the Suarians realize that Buck is a threat to them, he becomes the target of their assassination attempts.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:24:33",
+							"seasonNumber": 2,
+							"absoluteNumber": 4,
+							"nameTranslations": ["deu", "eng", "ita", "fra", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita", "fra"]
+						},
+						{
+							"id": 147911,
+							"name": "The Golden Man",
+							"year": "1981",
+							"aired": "1981-02-19",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147911.jpg",
+							"number": 7,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "The Searcher rescues a gold-skinned boy from an escape capsule in an asteroid field. When the ship collides with one of the asteroids, the boy displays his powers of molecular alteration by rescuing Admiral Asimov from beneath a fallen girder. The boy assures the crew of the Searcher that, with the help of his companion, who is on a nearby planet, he can dislodge the ship from the asteroid. But when Buck and Hawk go to the planet to get the companion, they find that he is being held captive by a man who wants to use the boy's powers for his own greedy purposes.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:24:42",
+							"seasonNumber": 2,
+							"absoluteNumber": 5,
+							"nameTranslations": ["deu", "eng", "ita", "fra", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita", "fra"]
+						},
+						{
+							"id": 147912,
+							"name": "The Crystals",
+							"year": "1981",
+							"aired": "1981-03-05",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147912.jpg",
+							"number": 8,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Buck, Wilma, and Hawk are confronted with a bizarre riddle on an alien planet they are exploring for crystals to power the Searcher. Part of the riddle is the connection between a young woman and an eerie, mummy-like creature they encounter on the planet. Meanwhile, on the Searcher, the android Crichton believes he has discovered the link -- one that is crucial to the success of their mission.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:24:51",
+							"seasonNumber": 2,
+							"absoluteNumber": 6,
+							"nameTranslations": ["deu", "eng", "ita", "fra", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita", "fra"]
+						},
+						{
+							"id": 147913,
+							"name": "The Satyr",
+							"year": "1981",
+							"aired": "1981-03-12",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147913.jpg",
+							"number": 9,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Buck and Twiki come across the survivors of a failed colony, a young widow and her son. The woman tells Buck that the other colonists all fled the planet as the result of a plague. Buck is confused by the woman's refusal to leave the planet despite being repeatedly being menaced by a goat-man named Pangor; but he soon discovers the truth about the plague when he contracts it and begins to turn into a goat-man himself.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:25:00",
+							"seasonNumber": 2,
+							"absoluteNumber": 7,
+							"nameTranslations": ["deu", "eng", "ita", "fra", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita", "fra"]
+						},
+						{
+							"id": 147914,
+							"name": "Shgoratchx!",
+							"year": "1981",
+							"aired": "1981-03-19",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147914.jpg",
+							"number": 10,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Buck is ordered to explore a derelict spaceship that the Searcher encounters, and finds it filled with solar bombs and crewed by seven little men. They are escorted back to the Searcher and Admiral Asimov takes their ship in tow to a place where the bombs can be safely detonated. Assuming the little men can cause no real harm, Buck places them in the care of Wilma; but the little men have never seen a woman before and are intent on finding out what all of the \"funny little bumps\" are.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:25:09",
+							"seasonNumber": 2,
+							"absoluteNumber": 8,
+							"nameTranslations": ["deu", "eng", "ita", "fra", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita", "fra"]
+						},
+						{
+							"id": 147915,
+							"name": "The Hand of the Goral",
+							"year": "1981",
+							"aired": "1981-03-26",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147915.jpg",
+							"number": 11,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "Buck, Wilma, and Hawk explore a strange planet and come across the wreckage of a spacecraft and its lone survivor. He is taken back to the Searcher by Wilma, while Buck and Hawk continue to explore. After some unexplained happenings on the planet, they return to the Searcher, where they find that everyone has undergone personality changes -- becoming the opposite of their real selves. Buck soon learns that he can not even trust Wilma and Hawk to help him solve the mystery of what has happened.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:25:18",
+							"seasonNumber": 2,
+							"absoluteNumber": 9,
+							"nameTranslations": ["deu", "eng", "ita", "fra", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita", "fra"]
+						},
+						{
+							"id": 147916,
+							"name": "Testimony of a Traitor",
+							"year": "1981",
+							"aired": "1981-04-09",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147916.jpg",
+							"number": 12,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "An ancient videotape is discovered that proves that Buck was involved in the nuclear holocaust that nearly destroyed the Earth hundreds of years before. Commissioner Bergstrom convenes a war crimes trial aboard the Searcher and, if Buck is found guilty, faces a death sentence. In a desperate attempt to clear himself, Buck agrees to another mind probe, but his memories seem to confirm the charges.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-09-02 12:25:27",
+							"seasonNumber": 2,
+							"absoluteNumber": 10,
+							"nameTranslations": ["deu", "eng", "ita", "fra", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita", "fra"]
+						},
+						{
+							"id": 147917,
+							"name": "The Dorian Secret",
+							"year": "1981",
+							"aired": "1981-04-16",
+							"image": "https://artworks.thetvdb.com/banners/episodes/74523/147917.jpg",
+							"number": 13,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "In this Series Finale: Buck and Hawk are sent to pick up the survivors of a planetary disaster and transport them to a new home. Before departing, Buck rescues a young woman from a group of Dorian thugs. Later, while enroute to the planet, the Searcher is attacked by a Dorian craft, which demands that the woman be returned for the murder of a warlord's son. As the Dorians persist and subject the Searcher to a severe pounding, the refugees begin to rebel, insisting that the woman be turned over. Eventually, Buck discovers that truth about the woman and the startling reason why the Dorians always wear what at first appear to be merely ceremonial face masks.",
+							"seriesId": 74523,
+							"imageType": 12,
+							"finaleType": "series",
+							"lastUpdated": "2026-09-02 12:25:36",
+							"seasonNumber": 2,
+							"absoluteNumber": 11,
+							"nameTranslations": ["deu", "eng", "ita", "fra", "cat"],
+							"overviewTranslations": ["deu", "eng", "ita", "fra"]
+						}
+					]
+				}
+			}
+		},
+		"seasonTranslations": {
+			"2443/1": {
+				"id": 7698,
+				"translations": [
+					{
+						"data": {
+							"name": "Season 1",
+							"overview": ""
+						},
+						"name": "English",
+						"iso_639_1": "en",
+						"iso_3166_1": "US",
+						"english_name": "English"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": "Der Astronaut Captain William ‚Buck‘ Rogers wird bei einem Unfall mit seinem Shuttle Ranger 3 eingefroren. 500 Jahre treibt er im All, bis er im Jahr 2491 von einem Raumschiff des Dracon-Imperiums aufgefangen und aufgetaut wird. Er darf zur Erde zurückkehren, aber ohne es zu wissen wird er dafür genutzt herauszufinden, wie man die Verteidigungslinien der Erde durchbrechen kann. Auf der Erde wird er zunächst für einen draconischen Spion gehalten, kann aber das Erd-Direktorat von seiner Unschuld überzeugen und kämpft mit ihnen zusammen erfolgreich gegen die Draconier. Seitdem hilft er der Pilotin Wilma Deering die Erde vor Gefahren zu beschützen."
+						},
+						"name": "Deutsch",
+						"iso_639_1": "de",
+						"iso_3166_1": "DE",
+						"english_name": "German"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Svenska",
+						"iso_639_1": "sv",
+						"iso_3166_1": "SE",
+						"english_name": "Swedish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Bosanski",
+						"iso_639_1": "bs",
+						"iso_3166_1": "BS",
+						"english_name": "Bosnian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Español",
+						"iso_639_1": "es",
+						"iso_3166_1": "ES",
+						"english_name": "Spanish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": "24 épisodes | Saison produite en 1979-1980 | 1ère diffusion : septembre 1979 sur NBC (U.S.A.)\n\nCette première saison produite par ses créateurs Glen A. Larson et Leslie Stevens se veut volontairement axée sur l'action et les jolies filles. Les ennemis sont excentriques et joués par de grands comédiens hollywoodiens. Un effort particulier a été mis sur les effets visuels avec un large choix de décors en studios mais aussi en extérieurs. En ce qui concerne la qualité des scénarios, les intrigues sont pour la plupart sommaires mais ce n'est pas le plus important. Ici, ce qui prime c'est l'humour et la légèreté ..."
+						},
+						"name": "français",
+						"iso_639_1": "fr",
+						"iso_3166_1": "FR",
+						"english_name": "French"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "magyar",
+						"iso_639_1": "hu",
+						"iso_3166_1": "HU",
+						"english_name": "Hungarian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "català; valencià",
+						"iso_639_1": "ca",
+						"iso_3166_1": "ES",
+						"english_name": "Catalan; Valencian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "čeština",
+						"iso_639_1": "cs",
+						"iso_3166_1": "CZ",
+						"english_name": "Czech"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Italiano",
+						"iso_639_1": "it",
+						"iso_3166_1": "IT",
+						"english_name": "Italian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"iso_3166_1": "TW",
+						"english_name": "Chinese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"iso_3166_1": "CN",
+						"english_name": "Chinese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Português",
+						"iso_639_1": "pt",
+						"iso_3166_1": "BR",
+						"english_name": "Portuguese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "русский",
+						"iso_639_1": "ru",
+						"iso_3166_1": "RU",
+						"english_name": "Russian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "한국어",
+						"iso_639_1": "ko",
+						"iso_3166_1": "KR",
+						"english_name": "Korean"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "dansk",
+						"iso_639_1": "da",
+						"iso_3166_1": "DK",
+						"english_name": "Danish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "hrvatski",
+						"iso_639_1": "hr",
+						"iso_3166_1": "HR",
+						"english_name": "Croatian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "polski",
+						"iso_639_1": "pl",
+						"iso_3166_1": "PL",
+						"english_name": "Polish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Español",
+						"iso_639_1": "es",
+						"iso_3166_1": "MX",
+						"english_name": "Spanish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "suomi",
+						"iso_639_1": "fi",
+						"iso_3166_1": "FI",
+						"english_name": "Finnish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Română",
+						"iso_639_1": "ro",
+						"iso_3166_1": "RO",
+						"english_name": "Romanian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": "En 1987, l'astronaute Buck Rogers est figé en animation suspendue. Il se réveille en 2491 sur une Terre post-apocalyptique, où il est aidé par la Colonelle Wilma Deering et le robot Twiki. Buck devient un héros, protégeant la Terre des menaces extraterrestres, notamment de la Princesse Ardala. La saison est légère et axée sur l'aventure."
+						},
+						"name": "français",
+						"iso_639_1": "fr",
+						"iso_3166_1": "CA",
+						"english_name": "French"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"iso_3166_1": "HK",
+						"english_name": "Chinese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "日本語",
+						"iso_639_1": "ja",
+						"iso_3166_1": "JP",
+						"english_name": "Japanese"
+					}
+				]
+			},
+			"2443/2": {
+				"id": 7699,
+				"translations": [
+					{
+						"data": {
+							"name": "Season 2",
+							"overview": ""
+						},
+						"name": "English",
+						"iso_639_1": "en",
+						"iso_3166_1": "US",
+						"english_name": "English"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": "In der zweiten Staffel hilft Buck, Wilma die Erde vor Gefahren zu beschützen. Dafür werden die beiden, zusammen mit ihrem neuen Gefährten Hawk, auf das Raumschiff Searcher versetzt. Begleitet wird Buck stets von dem Roboter ‚Twiki‘. Dieser trägt meist Dr. Theopolis umher, einer KI von übermenschlicher Intelligenz in einem runden durchsichtigen Korpus."
+						},
+						"name": "Deutsch",
+						"iso_639_1": "de",
+						"iso_3166_1": "DE",
+						"english_name": "German"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Svenska",
+						"iso_639_1": "sv",
+						"iso_3166_1": "SE",
+						"english_name": "Swedish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Bosanski",
+						"iso_639_1": "bs",
+						"iso_3166_1": "BS",
+						"english_name": "Bosnian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Español",
+						"iso_639_1": "es",
+						"iso_3166_1": "ES",
+						"english_name": "Spanish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": "13 épisodes | Saison produite en 1980-1981 | 1ère diffusion : janvier 1981 sur NBC (U.S.A.)\n\nCette seconde saison compte moins d'épisodes à la suite de la grève des acteurs d'Hollywood en cette rentrée 1980. La plupart des scripts ayant pris du retard, la chaîne NBC décida de repousser la diffusion au début de l'année 1981. De profonds changements ont émaillé la production. Tout d'abord, à la suite des plaintes des comédiens principaux, notamment Gil Gerard, qui trouvait la série beaucoup trop légère, le studio Universal décida de changer le concept : moins de bling bling et plus de sérieux. Les producteurs Glen A. Larson et Leslie Stevens furent remerciés et remplacés par John Mantley. Un adoucissement du personnage de Wilma intervint : plus féminine et moins rebelle dans son attitude et ses tenues. Des personnages importants comme le docteur Huer, le docteur Théopolis ainsi que la princesse Ardala disparurent sans explication. L'introduction de nouveaux personnages comme Hawk, l'homme faucon, le professeur Goodfellow, le robot Crichton et l'amiral Asimov a profondément changé l'équilibre des histoires..."
+						},
+						"name": "français",
+						"iso_639_1": "fr",
+						"iso_3166_1": "FR",
+						"english_name": "French"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "magyar",
+						"iso_639_1": "hu",
+						"iso_3166_1": "HU",
+						"english_name": "Hungarian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "català; valencià",
+						"iso_639_1": "ca",
+						"iso_3166_1": "ES",
+						"english_name": "Catalan; Valencian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "čeština",
+						"iso_639_1": "cs",
+						"iso_3166_1": "CZ",
+						"english_name": "Czech"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Italiano",
+						"iso_639_1": "it",
+						"iso_3166_1": "IT",
+						"english_name": "Italian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"iso_3166_1": "TW",
+						"english_name": "Chinese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"iso_3166_1": "CN",
+						"english_name": "Chinese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Português",
+						"iso_639_1": "pt",
+						"iso_3166_1": "BR",
+						"english_name": "Portuguese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "русский",
+						"iso_639_1": "ru",
+						"iso_3166_1": "RU",
+						"english_name": "Russian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "한국어",
+						"iso_639_1": "ko",
+						"iso_3166_1": "KR",
+						"english_name": "Korean"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "dansk",
+						"iso_639_1": "da",
+						"iso_3166_1": "DK",
+						"english_name": "Danish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "hrvatski",
+						"iso_639_1": "hr",
+						"iso_3166_1": "HR",
+						"english_name": "Croatian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "polski",
+						"iso_639_1": "pl",
+						"iso_3166_1": "PL",
+						"english_name": "Polish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Español",
+						"iso_639_1": "es",
+						"iso_3166_1": "MX",
+						"english_name": "Spanish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "suomi",
+						"iso_639_1": "fi",
+						"iso_3166_1": "FI",
+						"english_name": "Finnish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Română",
+						"iso_639_1": "ro",
+						"iso_3166_1": "RO",
+						"english_name": "Romanian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": "La saison 2 voit Buck, Wilma et Twiki à bord du vaisseau Searcher. Ils partent en mission pour retrouver les tribus perdues de la Terre ayant échappé à un holocauste nucléaire. Ils explorent l'espace, rencontrant de nouvelles races aliens, dont Hawk, un guerrier ailé qui devient un allié. Le ton est plus sérieux et exploratoire."
+						},
+						"name": "français",
+						"iso_639_1": "fr",
+						"iso_3166_1": "CA",
+						"english_name": "French"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"iso_3166_1": "HK",
+						"english_name": "Chinese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "日本語",
+						"iso_639_1": "ja",
+						"iso_3166_1": "JP",
+						"english_name": "Japanese"
+					}
+				]
+			},
+			"342652/1": {
+				"id": 558725,
+				"translations": [
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "English",
+						"iso_639_1": "en",
+						"iso_3166_1": "US",
+						"english_name": "English"
+					}
+				]
+			}
+		},
+		"searchTv": {
+			"Buck Rogers in the 25th Century": {
+				"page": 1,
+				"results": [
+					{
+						"id": 2443,
+						"name": "Buck Rogers in the 25th Century",
+						"adult": false,
+						"overview": "20th-century astronaut Buck Rogers awakens in the 25th century after a freak accident puts him in suspended animation for 500 years. Upon returning to Earth and discovering the planet is recovering from a nuclear war, Buck uses his combat skills and ingenuity to protect Earth and fight evil throughout the galaxy alongside starfighter pilot Colonel Wilma Deering and robot companion Twiki.",
+						"softcore": false,
+						"genre_ids": [10759, 10765],
+						"popularity": 22.4093,
+						"vote_count": 156,
+						"poster_path": "/1SgcheHtEcacQxRFKpIuP0jYw6u.jpg",
+						"vote_average": 7.064,
+						"backdrop_path": "/9hjHVwtHFt03Y6kS9yFXoBI4WK0.jpg",
+						"original_name": "Buck Rogers in the 25th Century",
+						"first_air_date": "1979-09-20",
+						"origin_country": ["US"],
+						"original_language": "en"
+					}
+				],
+				"total_pages": 1,
+				"total_results": 1
+			},
+			"Buck Rogers": {
+				"page": 1,
+				"results": [
+					{
+						"id": 2443,
+						"name": "Buck Rogers in the 25th Century",
+						"adult": false,
+						"overview": "20th-century astronaut Buck Rogers awakens in the 25th century after a freak accident puts him in suspended animation for 500 years. Upon returning to Earth and discovering the planet is recovering from a nuclear war, Buck uses his combat skills and ingenuity to protect Earth and fight evil throughout the galaxy alongside starfighter pilot Colonel Wilma Deering and robot companion Twiki.",
+						"softcore": false,
+						"genre_ids": [10759, 10765],
+						"popularity": 22.4093,
+						"vote_count": 156,
+						"poster_path": "/1SgcheHtEcacQxRFKpIuP0jYw6u.jpg",
+						"vote_average": 7.064,
+						"backdrop_path": "/9hjHVwtHFt03Y6kS9yFXoBI4WK0.jpg",
+						"original_name": "Buck Rogers in the 25th Century",
+						"first_air_date": "1979-09-20",
+						"origin_country": ["US"],
+						"original_language": "en"
+					},
+					{
+						"id": 5907,
+						"name": "Buck Rogers",
+						"adult": false,
+						"overview": "In the year 2430 in a secret lab in a cave behind Niagara Falls, Buck Rogers battles intergalactic troublemakers.",
+						"softcore": false,
+						"genre_ids": [10765],
+						"popularity": 3.4947,
+						"vote_count": 1,
+						"poster_path": "/tOt09D81sTjxSHRFcFBbdkjQaVl.jpg",
+						"vote_average": 8,
+						"backdrop_path": null,
+						"original_name": "Buck Rogers",
+						"first_air_date": "1950-04-15",
+						"origin_country": ["US"],
+						"original_language": "en"
+					},
+					{
+						"id": 342652,
+						"name": "Buck Rogers",
+						"adult": false,
+						"overview": "A pilot and his young passenger crash-land on a mountaintop and are put into suspended animation by a strange gas. They awake 500 years later to discover that the Earth is now ruled by a tyrannical despot called Killer Kane, and they lead a fight to overthrow him.",
+						"softcore": false,
+						"genre_ids": [],
+						"popularity": 0.0684,
+						"vote_count": 0,
+						"poster_path": "/3KRQDqxnPuLRXOarBOuaI2qnsPS.jpg",
+						"vote_average": 0,
+						"backdrop_path": null,
+						"original_name": "Buck Rogers",
+						"first_air_date": "1939-04-11",
+						"origin_country": ["US"],
+						"original_language": "en"
+					}
+				],
+				"total_pages": 1,
+				"total_results": 3
+			}
+		},
+		"anime": {
+			"fribb": [],
+			"titles": []
+		}
+	},
+	"requests": [
+		{
+			"name": "Buck Rogers in the 25th Century",
+			"imdbId": "tt0078579",
+			"files": [
+				{
+					"path": " Buck Rogers 1939 E01 Tomorrow's World.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1939 E02 Tragedy on Saturn.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1939 E03 The Enemy's Stronghold.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1939 E04 The Sky Patrol.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1939 E05 The Phantom Plane.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1939 E06 The Unknown Command.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1939 E07 Primative Urge.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1939 E08 Revolt of the Zuggs.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1939 E09 Bodies Without Minds.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1939 E10 Broken Barriers.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1939 E11 Prince in Bondage.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1939 E12 War of the Planets.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E01+E02 Awakening.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E03+E04 Planet of the Slave Girls.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E05 Vegas in Space.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E06 The Plot to Kill a City Pt 1.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E07 The Plot to Kill a City Pt 2.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E08 Return of the Fighting 69th.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E09 Unchained Woman.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E10 Planet of the Amazon Women.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E11 Cosmic Whiz Kid.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E12 Escape from Wedded Bliss.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E13 Cruise Ship to the Stars.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E14 Space Vampire.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E15 Happy Birthday, Buck.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E16 A Blast for Buck.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E17 Ardala Returns.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E18 Twiki is Missing.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E19 Olympiad.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E20 A Dream of Jennifer.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E21 Space Rockers.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E22 Buck's Duel to the Death.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S01E23+24 Flight of the War Witch.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S02E01+E02 Time of the Hawk.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S02E03+E04 Journey to Oasis.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S02E05 The Guardians.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S02E06 Mark of the Saurian.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S02E07 The Golden Man.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S02E08 The Crystals.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S02E09 The Satyr.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S02E10 Shgoratchx!.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S02E11 The Hand of the Goral.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S02E12 Testimony of a Traitor.mp4",
+					"folder": ""
+				},
+				{
+					"path": " Buck Rogers 1979 S02E13 The Dorian Secret.mp4",
+					"folder": ""
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1939 E01 Tomorrow's World.mp4",
+					"folder": "",
+					"duration": 1259.8
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1939 E02 Tragedy on Saturn.mp4",
+					"folder": "",
+					"duration": 1273.8
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1939 E03 The Enemy's Stronghold.mp4",
+					"folder": "",
+					"duration": 1247.1
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1939 E04 The Sky Patrol.mp4",
+					"folder": "",
+					"duration": 1218.7
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1939 E05 The Phantom Plane.mp4",
+					"folder": "",
+					"duration": 1203.7
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1939 E06 The Unknown Command.mp4",
+					"folder": "",
+					"duration": 1122.8
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1939 E07 Primative Urge.mp4",
+					"folder": "",
+					"duration": 1117.4
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1939 E08 Revolt of the Zuggs.mp4",
+					"folder": "",
+					"duration": 1134.3
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1939 E09 Bodies Without Minds.mp4",
+					"folder": "",
+					"duration": 1187.4
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1939 E10 Broken Barriers.mp4",
+					"folder": "",
+					"duration": 1062.9
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1939 E11 Prince in Bondage.mp4",
+					"folder": "",
+					"duration": 1243.5
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1939 E12 War of the Planets.mp4",
+					"folder": "",
+					"duration": 1188.7
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E01+E02 Awakening.mp4",
+					"folder": "",
+					"duration": 5337.1
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E03+E04 Planet of the Slave Girls.mp4",
+					"folder": "",
+					"duration": 5856.3
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E05 Vegas in Space.mp4",
+					"folder": "",
+					"duration": 2938.3
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E06 The Plot to Kill a City Pt 1.mp4",
+					"folder": "",
+					"duration": 2941.6
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E07 The Plot to Kill a City Pt 2.mp4",
+					"folder": "",
+					"duration": 2941
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E08 Return of the Fighting 69th.mp4",
+					"folder": "",
+					"duration": 2941.3
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E09 Unchained Woman.mp4",
+					"folder": "",
+					"duration": 2936.6
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E10 Planet of the Amazon Women.mp4",
+					"folder": "",
+					"duration": 2926.8
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E11 Cosmic Whiz Kid.mp4",
+					"folder": "",
+					"duration": 2932.8
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E12 Escape from Wedded Bliss.mp4",
+					"folder": "",
+					"duration": 2938.4
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E13 Cruise Ship to the Stars.mp4",
+					"folder": "",
+					"duration": 2941.5
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E14 Space Vampire.mp4",
+					"folder": "",
+					"duration": 2936.9
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E15 Happy Birthday, Buck.mp4",
+					"folder": "",
+					"duration": 2935.8
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E16 A Blast for Buck.mp4",
+					"folder": "",
+					"duration": 2928.7
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E17 Ardala Returns.mp4",
+					"folder": "",
+					"duration": 2931.8
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E18 Twiki is Missing.mp4",
+					"folder": "",
+					"duration": 2933.4
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E19 Olympiad.mp4",
+					"folder": "",
+					"duration": 2937.9
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E20 A Dream of Jennifer.mp4",
+					"folder": "",
+					"duration": 2927.6
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E21 Space Rockers.mp4",
+					"folder": "",
+					"duration": 2937.1
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E22 Buck's Duel to the Death.mp4",
+					"folder": "",
+					"duration": 2933.7
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S01E23+24 Flight of the War Witch.mp4",
+					"folder": "",
+					"duration": 5830
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S02E01+E02 Time of the Hawk.mp4",
+					"folder": "",
+					"duration": 5854
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S02E03+E04 Journey to Oasis.mp4",
+					"folder": "",
+					"duration": 5863.1
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S02E05 The Guardians.mp4",
+					"folder": "",
+					"duration": 2916
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S02E06 Mark of the Saurian.mp4",
+					"folder": "",
+					"duration": 2931
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S02E07 The Golden Man.mp4",
+					"folder": "",
+					"duration": 2925.9
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S02E08 The Crystals.mp4",
+					"folder": "",
+					"duration": 2928.5
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S02E09 The Satyr.mp4",
+					"folder": "",
+					"duration": 2930.1
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S02E10 Shgoratchx!.mp4",
+					"folder": "",
+					"duration": 2928.2
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S02E11 The Hand of the Goral.mp4",
+					"folder": "",
+					"duration": 2930.3
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S02E12 Testimony of a Traitor.mp4",
+					"folder": "",
+					"duration": 2926.8
+				},
+				{
+					"path": "buck rogers in the 25th century/Buck Rogers 1979 S02E13 The Dorian Secret.mp4",
+					"folder": "",
+					"duration": 2925.5
+				}
+			]
+		}
+	]
+}

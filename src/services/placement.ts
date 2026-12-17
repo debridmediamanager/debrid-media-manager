@@ -783,12 +783,13 @@ async function otherShowLook(
 				? fileNumbers(release.name, file.folder, file.path, single)
 				: null;
 		const stem = file.path.split('/').pop() ?? file.path;
-		const show = numbers ? parseName(stem).title : '';
+		const parsed = numbers ? parseName(stem) : null;
+		const show = parsed?.title ?? '';
 		const title = numbers && titleOf(stem, numbers);
 		// the name before the numbers, never the title after them (`s03e02 - Journey to the Red Centre`)
 		const named =
 			letters(show).length >= 4 && !(title && letters(show).includes(letters(title.first)));
-		return named ? [{ at, numbers: numbers!, show }] : [];
+		return named ? [{ at, numbers: numbers!, show, year: parsed?.year ?? null }] : [];
 	});
 	if (!left.length) return placed;
 	const found = new Map<number, { answer: PlacedRelease; file: PlacedFile }[]>();
@@ -818,10 +819,24 @@ async function otherShowLook(
 	const shows = new Set<number>();
 	const sent = release.imdbId ? await resolve(release.imdbId, 'tv', release, sources) : null;
 	if (sent?.kind === 'tv' && sent.tmdbId !== null) shows.add(sent.tmdbId);
-	for (const show of new Set(left.map((row) => row.show))) {
-		if (names(shown).some((name) => name.includes(letters(show)))) continue;
+	// a year the file's name gives, years apart from the release's show's first, is another show's of
+	// that name: the 1939 serial's `Buck Rogers 1939 E01 Tomorrow's World` in a pack of 1979's Buck
+	// Rogers in the 25th Century is TMDB's Buck Rogers (342652, 1939)
+	const yearOf = (date: unknown) =>
+		typeof date === 'string' && /^\d{4}/.test(date) ? Number(date.slice(0, 4)) : null;
+	const began = yearOf(shown?.first_air_date);
+	const apart = (year: number | null) =>
+		year !== null && began !== null && Math.abs(year - began) > 1 ? year : null;
+	for (const { show, year } of new Map(left.map((row) => [`${row.show}|${row.year}`, row])).values()) {
+		const other = apart(year);
+		if (!other && names(shown).some((name) => name.includes(letters(show)))) continue;
 		for (const row of ((await sources.searchTv(show))?.results ?? []).slice(0, 8))
-			if (names(row).includes(letters(show)) && typeof row.id === 'number') shows.add(row.id);
+			if (
+				names(row).includes(letters(show)) &&
+				typeof row.id === 'number' &&
+				(!other || yearOf(row.first_air_date) === other)
+			)
+				shows.add(row.id);
 	}
 	shows.delete(own);
 	const asked = part(left);
@@ -840,16 +855,20 @@ async function otherShowLook(
 		if (!there.skipped) take(left, there, (n) => byTitle[n] && there.files[n].season !== null);
 	}
 	const files = [...placed.files];
-	for (const { at, show } of left) {
+	for (const { at, show, year } of left) {
 		const hits = found.get(at) ?? [];
 		if (new Set(hits.map((hit) => hit.answer.tmdbId)).size !== 1) continue;
 		const [{ answer, file }] = hits;
 		const other = await sources.show(answer.tmdbId!);
 		// the file's own name names that show: one the release's show's name does not hold, the one
-		// the id sent names, or the one TVDB numbers as the release's series
+		// the id sent names, the one TVDB numbers as the release's series, or the one of the year it gives
 		const theirs = names(other).some((name) => name.includes(letters(show)));
 		const ours = names(shown).some((name) => name.includes(letters(show)));
-		if (!theirs || (ours && answer.tmdbId !== sent?.tmdbId && file.how !== 'tvdbSeries'))
+		const dated = apart(year) !== null && yearOf(other?.first_air_date) === year;
+		if (
+			!theirs ||
+			(ours && answer.tmdbId !== sent?.tmdbId && file.how !== 'tvdbSeries' && !dated)
+		)
 			continue;
 		files[at] = {
 			...file,
