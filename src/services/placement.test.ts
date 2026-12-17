@@ -53,6 +53,7 @@ import giftSeoul from '@/test/fixtures/placement/gift-seoul-busters.json';
 import heartTitle from '@/test/fixtures/placement/heart-in-title.json';
 import spelled from '@/test/fixtures/placement/identifier-titles-spelled.json';
 import imdbSeries from '@/test/fixtures/placement/imdb-series.json';
+import imdbSeriesSplit from '@/test/fixtures/placement/imdb-series-split-on-tmdb.json';
 import kitchenNightmares from '@/test/fixtures/placement/kitchen-nightmares-tvdb.json';
 import lost from '@/test/fixtures/placement/lost-tvdb-order.json';
 import namesakes from '@/test/fixtures/placement/miniseries-namesake-films.json';
@@ -5156,5 +5157,28 @@ describe("a release naming the show, then a season TMDB names so, then a bare ep
 			from
 		);
 		expect(placed.files.map((f) => [f.season, f.episode])).toEqual([[season, episode]]);
+	});
+});
+
+describe('a series IMDb lists whole and TMDB as a show for each season', () => {
+	// rex-fun 2026-12-17: Tyrell's `Monster.S02E01.Blame.It.on.the.Rain` to `E09`, sent with IMDb's
+	// Monster (tt13207736), came back numbered on IMDb's list with no TMDB show or episode: TMDB's
+	// find knows the series not at all, and keeps its seasons as DAHMER (113988), Monsters: The Lyle
+	// and Erik Menendez Story (225634) and Monster: The Ed Gein Story (286801). IMDb's own id of each
+	// episode finds 225634's. zurg held the answer as unplaced, and rex kept the files as Digimon's.
+	it('places each file on the TMDB show its IMDb episode finds', async () => {
+		const ids = [4407525, 5538406, 5538407, 5538408, 5538409, 5538410, 5538411, 5538412, 5540912];
+		const { releases } = await place(
+			imdbSeriesSplit.requests.map((r) => ({ ...(r as PlaceRequest), parts: true, shows: true })),
+			Infinity,
+			recordedSources(imdbSeriesSplit.answers)
+		);
+		for (const [at, placed] of releases.entries()) {
+			const episode = Number(/S02E(\d{2})/.exec(imdbSeriesSplit.requests[at].name)![1]);
+			expect(placed).toMatchObject({ kind: 'tv', imdbId: 'tt13207736', tmdbId: 225634 });
+			expect(placed.files.map((f) => [f.season, f.episode, f.tmdbEpisodeId])).toEqual([
+				[2, episode, ids[episode - 1]],
+			]);
+		}
 	});
 });

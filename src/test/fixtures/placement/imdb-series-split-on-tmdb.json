@@ -1,0 +1,3470 @@
+{
+	"answers": {
+		"find": {
+			"tt13207736": {
+				"tv_results": [],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			},
+			"tt27655087": {
+				"tv_results": [],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": [
+					{
+						"id": 4407525,
+						"name": "Blame It on the Rain",
+						"runtime": 58,
+						"show_id": 225634,
+						"air_date": "2024-09-19",
+						"overview": "Plagued by dark thoughts after the murders, Erik opens up to his therapist and shares disturbing details that put the doctor in a difficult position.",
+						"media_type": "tv_episode",
+						"still_path": "/oYTTaibqd6H7q7zzY5vlHqlafwQ.jpg",
+						"vote_count": 77,
+						"episode_type": "standard",
+						"vote_average": 7.448,
+						"season_number": 1,
+						"episode_number": 1,
+						"production_code": ""
+					}
+				]
+			},
+			"tt32401268": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 3,
+						"episode_type": "standard",
+						"id": 5538407,
+						"name": "Brother, Can You Spare a Dime?",
+						"overview": "The brothers navigate life behind bars after police receive a tip-off about the tapes. A new defense attorney prompts Erik to talk about the past.",
+						"production_code": "",
+						"runtime": 50,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/uUGrZ30VHHTefHPtL924o23Kojt.jpg",
+						"vote_average": 7.053,
+						"vote_count": 38,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"tt32401273": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 8,
+						"episode_type": "standard",
+						"id": 5538412,
+						"name": "Seismic Shifts",
+						"overview": "A captivating witness alters courtroom dynamics, and Erik's testimony causes a sibling rift. The Menendez pop-culture moment begins to fade.",
+						"production_code": "",
+						"runtime": 52,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/drUJ4HbpLowYtib79myFBHwjtn8.jpg",
+						"vote_average": 7,
+						"vote_count": 33,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"tt33203966": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 9,
+						"episode_type": "finale",
+						"id": 5540912,
+						"name": "Hang Men",
+						"overview": "At a second trial, the prosecution aims to prove that Erik and Lyle are cold-blooded killers. After the verdict, the brothers face a new reality.",
+						"production_code": "",
+						"runtime": 56,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/wum41oH8obN2W0uQ6YZW0ZeOK80.jpg",
+						"vote_average": 6.857,
+						"vote_count": 35,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"tt32401267": {
+				"tv_results": [],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": [
+					{
+						"id": 5538406,
+						"name": "Spree",
+						"runtime": 55,
+						"show_id": 225634,
+						"air_date": "2024-09-19",
+						"overview": "After throwing suspicion elsewhere during police questioning, Lyle and Erik go on a wild spending spree while waiting for Jose's will to be read.",
+						"media_type": "tv_episode",
+						"still_path": "/gSrKEqlikwbR0yYBpUW6xJACMeG.jpg",
+						"vote_count": 41,
+						"episode_type": "standard",
+						"vote_average": 7.268,
+						"season_number": 1,
+						"episode_number": 2,
+						"production_code": ""
+					}
+				]
+			},
+			"tt32401269": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 4,
+						"episode_type": "standard",
+						"id": 5538408,
+						"name": "Kill or Be Killed",
+						"overview": "Lyle shares painful memories of trying to live up to his father's expectations, detailing the timeline and impact of Jose's abuse and its effect on Erik.",
+						"production_code": "",
+						"runtime": 50,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/e8m4rbCrOTNrojoxgyO3UCrVFId.jpg",
+						"vote_average": 7.294,
+						"vote_count": 34,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"tt32401270": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 5,
+						"episode_type": "standard",
+						"id": 5538409,
+						"name": "The Hurt Man",
+						"overview": "During an emotional conversation with Leslie, Erik gives a harrowing account of the sexual abuse and torture he experienced throughout his childhood.",
+						"production_code": "",
+						"runtime": 37,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/gZuXwEenejCKlPxIwHcfUtlObxE.jpg",
+						"vote_average": 7.514,
+						"vote_count": 37,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"tt32401271": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 6,
+						"episode_type": "standard",
+						"id": 5538410,
+						"name": "Don't Dream It's Over",
+						"overview": "The trajectory of Jose and Kitty's relationship — from their courtship through their fracturing marriage — plays out against family therapy sessions.",
+						"production_code": "",
+						"runtime": 66,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/yMUXiBIV1b4lOgjGyt8ZFw02v8l.jpg",
+						"vote_average": 7.162,
+						"vote_count": 37,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"tt32401272": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 7,
+						"episode_type": "standard",
+						"id": 5538411,
+						"name": "Showtime",
+						"overview": "Lyle and Erik struggle to shape their defense before the trial. Then Menendez mania hits — from cheering crowds to fan mail and courtroom TV cameras.",
+						"production_code": "",
+						"runtime": 55,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/g8UzJObn9jBpwzapMFlXlX2hmw4.jpg",
+						"vote_average": 7.152,
+						"vote_count": 33,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			}
+		},
+		"show": {
+			"225634": {
+				"id": 225634,
+				"name": "Monsters: The Lyle and Erik Menendez Story",
+				"type": "Miniseries",
+				"adult": false,
+				"genres": [
+					{
+						"id": 18,
+						"name": "Drama"
+					},
+					{
+						"id": 80,
+						"name": "Crime"
+					}
+				],
+				"status": "Ended",
+				"seasons": [
+					{
+						"id": 339245,
+						"name": "Miniseries",
+						"air_date": "2024-09-19",
+						"vote_average": 7.2,
+						"episode_count": 9,
+						"season_number": 1
+					}
+				],
+				"tagline": "Are they monsters?",
+				"homepage": "https://www.netflix.com/title/81665094",
+				"keywords": {
+					"results": [
+						{
+							"id": 9672,
+							"name": "based on true story"
+						},
+						{
+							"id": 11162,
+							"name": "miniseries"
+						},
+						{
+							"id": 184950,
+							"name": "privileged life"
+						},
+						{
+							"id": 243959,
+							"name": "brother brother relationship"
+						},
+						{
+							"id": 262234,
+							"name": "parricide"
+						},
+						{
+							"id": 262325,
+							"name": "brothers"
+						},
+						{
+							"id": 324584,
+							"name": "abusive parent"
+						}
+					]
+				},
+				"softcore": false,
+				"languages": ["en"],
+				"popularity": 20.3698,
+				"vote_count": 591,
+				"poster_path": "/x9YC2rpXHUFMqI1hCekKDm9UE4w.jpg",
+				"external_ids": {
+					"imdb_id": "",
+					"tvdb_id": null,
+					"tvrage_id": null,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": null,
+					"wikidata_id": "",
+					"freebase_mid": null,
+					"instagram_id": null
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "",
+								"tagline": "Are they monsters?",
+								"homepage": "",
+								"overview": "The story of the Menéndez brothers, who were convicted in 1996 of murdering their parents José and Mary Louise \"Kitty\" Menéndez."
+							},
+							"name": "English",
+							"iso_639_1": "en",
+							"iso_3166_1": "US",
+							"english_name": "English"
+						},
+						{
+							"data": {
+								"name": "SZÖRNYETEGEK: A Lyle és Erik Menendez-sztori",
+								"tagline": "",
+								"homepage": "",
+								"overview": "1989. augusztus 20-án, a Los Angelesi Beverly Hillsen, egy tehetős testvérpár Lyle és Erik Menendez megölték szüleiket, José és Kitty Menendezt. Míg az ügyészség azzal érvelt, hogy a családi vagyon öröklésére törekedtek, a testvérek azt állították, hogy tetteik az életük során elszenvedett szexuális, fizikai és érzelmi bántalmazástól való félelemből fakadtak."
+							},
+							"name": "magyar",
+							"iso_639_1": "hu",
+							"iso_3166_1": "HU",
+							"english_name": "Hungarian"
+						},
+						{
+							"data": {
+								"name": "Canavarlar: Lyle ve Erik Menendez'in Hikâyesi",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Gerçek suç temalı bu sürükleyici drama, 1989'da Beverly Hills'te ebeveynlerini vahşice katletmekten hüküm giyen Menendez kardeşlerin hayatını derinlemesine inceliyor."
+							},
+							"name": "Türkçe",
+							"iso_639_1": "tr",
+							"iso_3166_1": "TR",
+							"english_name": "Turkish"
+						},
+						{
+							"data": {
+								"name": "Monstruos: La historia de Lyle y Erik Menendez",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Este estremecedor drama de crímenes reales investiga la vida de los hermanos Menendez, condenados por el brutal asesinato de sus padres en Beverly Hills en 1989."
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "ES",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "Monstruos: La historia de Lyle y Erik Menendez",
+								"tagline": "",
+								"homepage": "",
+								"overview": "La vida de los hermanos Menéndez, quienes fueron condenados por asesinar a sus padres José y Mary Louise “Kitty” Menéndez en Beverly Hills, 1996."
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "MX",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "Monstros: Irmãos Menendez: Assassinos dos Pais",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Esta série sobre um crime real examina as vidas dos irmãos Menendez, condenados pelo assassinato brutal dos pais em 1989."
+							},
+							"name": "Português",
+							"iso_639_1": "pt",
+							"iso_3166_1": "BR",
+							"english_name": "Portuguese"
+						},
+						{
+							"data": {
+								"name": "ปีศาจ: เรื่องราวของไลล์และเอริค เมเนนเดซ",
+								"tagline": "",
+								"homepage": "",
+								"overview": "ซีรีส์ดราม่าอาชญากรรมจากเรื่องจริงสุดระทึกขวัญนี้ ตีแผ่ชีวิตของพี่น้องตระกูลเมเนนเดซ ที่ต้องโทษฐานฆาตกรรมพ่อแม่อย่างโหดเหี้ยมในเบเวอร์ลีฮิลส์ ปี 1989"
+							},
+							"name": "ไทย",
+							"iso_639_1": "th",
+							"iso_3166_1": "TH",
+							"english_name": "Thai"
+						},
+						{
+							"data": {
+								"name": "MONSTERS: La storia di Lyle ed Erik Menendez",
+								"tagline": "Sono dei mostri?",
+								"homepage": "",
+								"overview": "Questa avvincente serie true crime esplora la vita dei fratelli Menendez, condannati per il brutale omicidio dei genitori avvenuto a Beverly Hills nel 1989."
+							},
+							"name": "Italiano",
+							"iso_639_1": "it",
+							"iso_3166_1": "IT",
+							"english_name": "Italian"
+						},
+						{
+							"data": {
+								"name": "Potwory: Historia Lyle'a i Erika Menendezów",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Ten trzymający w napięciu dramat kryminalny przedstawia życie braci Menendezów skazanych za brutalne morderstwo rodziców w Beverly Hills w 1989 roku."
+							},
+							"name": "polski",
+							"iso_639_1": "pl",
+							"iso_3166_1": "PL",
+							"english_name": "Polish"
+						},
+						{
+							"data": {
+								"name": "괴물: 메넨데즈 형제 이야기",
+								"tagline": "",
+								"homepage": "",
+								"overview": "범죄 실화를 바탕으로 한 강렬한 드라마 시리즈. 1989년 베벌리힐스에서 부모를 잔혹하게 살해한 혐의로 유죄 판결을 받은 메넨데즈 형제의 삶을 따라간다."
+							},
+							"name": "한국어",
+							"iso_639_1": "ko",
+							"iso_3166_1": "KR",
+							"english_name": "Korean"
+						},
+						{
+							"data": {
+								"name": "モンスターズ: メネンデス兄弟の物語",
+								"tagline": "",
+								"homepage": "",
+								"overview": "1989年、ビバリーヒルズの自宅で両親を惨殺し、有罪判決を受けたメネンデス兄弟の人生に迫る、実在の事件に基づく衝撃の犯罪ドラマシリーズ。"
+							},
+							"name": "日本語",
+							"iso_639_1": "ja",
+							"iso_3166_1": "JP",
+							"english_name": "Japanese"
+						},
+						{
+							"data": {
+								"name": "Чудовиська: Історія Лайла й Еріка Менендесів",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Захоплива кримінальна драма на основі реальних подій розповідає історію братів Менендесів, засуджених за жорстоке вбивство власних батьків у Беверлі-Гіллз у 1989 році."
+							},
+							"name": "українська",
+							"iso_639_1": "uk",
+							"iso_3166_1": "UA",
+							"english_name": "Ukrainian"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "这部扣人心弦的真实犯罪题材剧集讲述了梅内德斯兄弟的生平 — 他们因 1989 年在比弗利山庄残忍杀害了父母而被判罪。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "CN",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "Monstres : L'Histoire de Lyle et Erik Menendez",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Inspiré de faits réels, ce drame captivant retrace la vie des frères Menendez, condamnés pour le meurtre de leurs parents à Beverly Hills en 1989."
+							},
+							"name": "français",
+							"iso_639_1": "fr",
+							"iso_3166_1": "FR",
+							"english_name": "French"
+						},
+						{
+							"data": {
+								"name": "Monster: Die Geschichte von Lyle und Erik Menendez",
+								"tagline": "",
+								"homepage": "",
+								"overview": "In diesem packenden True-Crime-Drama wird das Leben der Brüder Menendez beleuchtet, die 1989 für den brutalen Mord an ihren Eltern in Beverly Hills verurteilt wurden."
+							},
+							"name": "Deutsch",
+							"iso_639_1": "de",
+							"iso_3166_1": "DE",
+							"english_name": "German"
+						},
+						{
+							"data": {
+								"name": "Quái vật: Câu chuyện về Lyle và Erik Menendez",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Bộ phim chính kịch tội phạm có thật hấp dẫn này tìm hiểu cuộc sống của anh em nhà Menendez, những kẻ bị kết tội sát hại tàn bạo bố mẹ ruột vào năm 1989 tại Beverly Hills."
+							},
+							"name": "Tiếng Việt",
+							"iso_639_1": "vi",
+							"iso_3166_1": "VN",
+							"english_name": "Vietnamese"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Dit meeslepende, waargebeurde misdaadverhaal gaat in op het leven van de broers Menendez, die zijn veroordeeld voor de brute moord op hun ouders in Beverly Hills in 1989."
+							},
+							"name": "Nederlands",
+							"iso_639_1": "nl",
+							"iso_3166_1": "NL",
+							"english_name": "Dutch; Flemish"
+						},
+						{
+							"data": {
+								"name": "Monstra: Příběh Lylea a Erika Menendezových",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Bratri Menendezovi z Beverly Hills za brutální vraždu svých rodičů v roce 1989 skončili za mřížemi."
+							},
+							"name": "čeština",
+							"iso_639_1": "cs",
+							"iso_3166_1": "CZ",
+							"english_name": "Czech"
+						},
+						{
+							"data": {
+								"name": "الوحوش: قصة لايل وإريك مينينديز",
+								"tagline": "",
+								"homepage": "",
+								"overview": "تتعمق دراما الجرائم الواقعية المشوّقة هذه في حياة الأخوين القاتلين \"مينينديز\" المدانين بجريمة قتل والديهما البشعة عام ١٩٨٩ في \"بيفيرلي هيلز\"."
+							},
+							"name": "العربية",
+							"iso_639_1": "ar",
+							"iso_3166_1": "AE",
+							"english_name": "Arabic"
+						},
+						{
+							"data": {
+								"name": "الوحوش: قصة لايل وإريك مينينديز",
+								"tagline": "",
+								"homepage": "",
+								"overview": "تتعمق دراما الجرائم الواقعية المشوّقة هذه في حياة الأخوين القاتلين \"مينينديز\" المدانين بجريمة قتل والديهما البشعة عام ١٩٨٩ في \"بيفيرلي هيلز\"."
+							},
+							"name": "العربية",
+							"iso_639_1": "ar",
+							"iso_3166_1": "SA",
+							"english_name": "Arabic"
+						},
+						{
+							"data": {
+								"name": "怪物：梅內德斯弒親兄弟檔",
+								"tagline": "",
+								"homepage": "",
+								"overview": "令人毛骨悚然的《怪物》系列影集推出新篇章，創作班底萊恩墨菲和伊恩布倫南繼《食人魔達默》後又一力作，講述一對兄弟冷血弒親的故事。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "HK",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "怪物：梅内德斯弑亲兄弟档",
+								"tagline": "",
+								"homepage": "",
+								"overview": "这部扣人心弦的真实犯罪题材剧集讲述了梅内德斯兄弟的生平 — 他们因 1989 年在比弗利山庄残忍杀害了父母而被判罪。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "SG",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "怪物：梅內德斯弒親兄弟檔",
+								"tagline": "",
+								"homepage": "",
+								"overview": "這部懸念不斷的真實罪案影集深入探討梅內德斯兄弟的人生，這兩個遭定罪的殺人犯於 1989 年在比佛利山辣手弒親。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "TW",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "ČUDOVIŠTA: Priča o Lyleu i Eriku Menendezu",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Ova uzbudljiva drama o istinitom zločinu istražuje živote braće Menendez, koja su osuđena za brutalna ubojstva svojih roditelja u Beverly Hillsu 1989."
+							},
+							"name": "hrvatski",
+							"iso_639_1": "hr",
+							"iso_3166_1": "HR",
+							"english_name": "Croatian"
+						},
+						{
+							"data": {
+								"name": "Monstre: Historien om Lyle og Erik Menendez",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Dette medrivende true crime-drama går tæt på brødrene Menendez, der blev dømt for de brutale mord på deres forældre i Beverly Hills i 1989."
+							},
+							"name": "dansk",
+							"iso_639_1": "da",
+							"iso_3166_1": "DK",
+							"english_name": "Danish"
+						},
+						{
+							"data": {
+								"name": "Hirviöt: Lyle ja Erik Menendezin tarina",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Kiehtova tosielämän rikosdraama kertoo Menendezin veljeksistä, jotka murhasivat vanhempansa raa'asti Beverly Hillsissä vuonna 1989."
+							},
+							"name": "suomi",
+							"iso_639_1": "fi",
+							"iso_3166_1": "FI",
+							"english_name": "Finnish"
+						},
+						{
+							"data": {
+								"name": "Monstres : L'Histoire de Lyle et Erik Menendez",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Ce drame captivant sur un crime véritable explore la vie des frères Menendez, qui ont été condamnés pour le meurtre violent de leurs parents, survenu en 1989 à Beverly Hills."
+							},
+							"name": "français",
+							"iso_639_1": "fr",
+							"iso_3166_1": "CA",
+							"english_name": "French"
+						},
+						{
+							"data": {
+								"name": "Τέρατα: Η Ιστορία των Λάιλ και Έρικ Μενέντεζ",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Ένα καθηλωτικό δράμα αληθινού εγκλήματος για τη ζωή των αδελφών Μενέντεζ που καταδικάστηκαν για τις βάναυσες δολοφονίες των γονιών τους το 1989 στο Μπέβερλι Χιλς."
+							},
+							"name": "Ελληνικά",
+							"iso_639_1": "el",
+							"iso_3166_1": "GR",
+							"english_name": "Greek"
+						},
+						{
+							"data": {
+								"name": "מפלצות: הסיפור של לייל ואריק מננדז",
+								"tagline": "",
+								"homepage": "",
+								"overview": "דרמת פשע אמיתי מרתקת הבוחנת את חייהם של האחים מננדז, שהורשעו ברצח האכזרי של הוריהם ב‑1989 בבוורלי הילס."
+							},
+							"name": "עברית",
+							"iso_639_1": "he",
+							"iso_3166_1": "IL",
+							"english_name": "Hebrew"
+						},
+						{
+							"data": {
+								"name": "मॉन्स्टर्स: लाइल और एरिक मेनेंडेज़ की कहानी",
+								"tagline": "",
+								"homepage": "",
+								"overview": "अपराध की सच्ची घटना पर बना यह दिलचस्प ड्रामा मेनेंडेज़ भाइयों की ज़िंदगी को करीब से दिखाता है, जिन्हें १९८९ में बेवर्ली हिल्स में अपने माता-पिता की क्रूर हत्या का दोषी पाया गया था।"
+							},
+							"name": "हिंदी",
+							"iso_639_1": "hi",
+							"iso_3166_1": "IN",
+							"english_name": "Hindi"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Drama kriminal nyata yang memikat ini menyingkap kehidupan Menendez bersaudara, terpidana pembunuhan brutal terhadap orang tua mereka di Beverly Hills pada tahun 1989."
+							},
+							"name": "Bahasa Indonesia",
+							"iso_639_1": "id",
+							"iso_3166_1": "ID",
+							"english_name": "Indonesian"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Drama jenayah sebenar yang memegunkan ini menyelami kehidupan Menendez bersaudara yang didakwa atas pembunuhan kejam ibu bapa mereka pada tahun 1989 di Beverly Hills."
+							},
+							"name": "Bahasa melayu",
+							"iso_639_1": "ms",
+							"iso_3166_1": "MY",
+							"english_name": "Malay"
+						},
+						{
+							"data": {
+								"name": "Monstre: Historien om Lyle og Erik Menendez",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Dette fengslende dramaet om en virkelig forbrytelse undersøker livet til Menendez-brødrene som ble dømt for de brutale mordene på foreldrene i Beverly Hills i 1989."
+							},
+							"name": "Norsk",
+							"iso_639_1": "no",
+							"iso_3166_1": "NO",
+							"english_name": "Norwegian"
+						},
+						{
+							"data": {
+								"name": "MONSTROS: A História de Lyle e Erik Menendez",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Este fascinante drama sobre crimes reais explora a vida dos irmãos Menendez, condenados pelos brutais homicídios dos pais em Beverly Hills, em 1989."
+							},
+							"name": "Português",
+							"iso_639_1": "pt",
+							"iso_3166_1": "PT",
+							"english_name": "Portuguese"
+						},
+						{
+							"data": {
+								"name": "Monștri: Povestea fraților Lyle și Erik Menendez",
+								"tagline": "Ei sunt monștri?",
+								"homepage": "",
+								"overview": "O dramă fascinantă despre crime reale, care analizează viețile fraților Menendez, condamnați pentru uciderea brutală a părinților lor în Beverly Hills, în 1989."
+							},
+							"name": "Română",
+							"iso_639_1": "ro",
+							"iso_3166_1": "RO",
+							"english_name": "Romanian"
+						},
+						{
+							"data": {
+								"name": "Монстры: история братьев Менендес",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Захватывающая криминальная драма на основе реальных событий, посвященная братьям Менендес, осужденным за жестокое убийство их родителей в Беверли-Хиллз в 1989 году."
+							},
+							"name": "русский",
+							"iso_639_1": "ru",
+							"iso_3166_1": "RU",
+							"english_name": "Russian"
+						},
+						{
+							"data": {
+								"name": "Monsters: Berättelsen om Lyle och Erik Menendez",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Det här verklighetsbaserade kriminaldramat handlar om bröderna Menendez, som fälldes för de brutala morden på sina föräldrar i Beverly Hills 1989."
+							},
+							"name": "Svenska",
+							"iso_639_1": "sv",
+							"iso_3166_1": "SE",
+							"english_name": "Swedish"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Siniyasat sa true-crime drama na ito ang buhay ng magkapatid na Menendez, na hinatulan sa salang pagpatay sa mga magulang nila sa Beverly Hills noong 1989."
+							},
+							"name": "",
+							"iso_639_1": "tl",
+							"iso_3166_1": "PH",
+							"english_name": "Tagalog"
+						},
+						{
+							"data": {
+								"name": "Monstres. La història de Lyle i Erik Menendez",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Aquest estremidor drama de crims reals investiga la vida dels germans Menendez, condemnats pel brutal assassinat dels seus pares a Beverly Hills el 1989."
+							},
+							"name": "català; valencià",
+							"iso_639_1": "ca",
+							"iso_3166_1": "ES",
+							"english_name": "Catalan; Valencian"
+						},
+						{
+							"data": {
+								"name": "هیولاها : داستان لایل و اریک منندز",
+								"tagline": "",
+								"homepage": "",
+								"overview": "داستان برادران منندز که در سال ۱۹۹۶ به جرم قتل والدین خود خوزه و مری لوئیز «کیتی» منندز محکوم شدند."
+							},
+							"name": "فارسی",
+							"iso_639_1": "fa",
+							"iso_3166_1": "IR",
+							"english_name": "Persian"
+						},
+						{
+							"data": {
+								"name": "ურჩხულები",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "ქართული",
+							"iso_639_1": "ka",
+							"iso_3166_1": "GE",
+							"english_name": "Georgian"
+						},
+						{
+							"data": {
+								"name": "Чудовища: Историята на Лайл и Ерик Менендес",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Историята на Лайл и Ерик Менендес се връща към шумното убийство на богатата двойка Менендес в Бевърли Хилс през 1989 г. Лайл (в ролята Купър Кох) и Ерик Менендес(Никълъс Александър Чавес), двама млади мъже от богати семейства, са обвинени в убийството на родителите си, Хосе и Кити Менендес. Последвалият съдебен процес разкрива поредица от шокиращи разкрития за семейната динамика и насилието, на което се твърди, че са били подложени братята. Тази поредица изследва сложните мотиви на двамата млади мъже, техните оправдания и медийното въздействие на процеса, който завладява Америка."
+							},
+							"name": "Български",
+							"iso_639_1": "bg",
+							"iso_3166_1": "BG",
+							"english_name": "Bulgarian"
+						},
+						{
+							"data": {
+								"name": "Monstrai",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Nors prokuroras teigė, kad jie siekė paveldėti šeimos turtą, broliai tvirtino (ir iki šiol tvirtai laikosi savo nuomonės, nes atlieka bausmę iki gyvos galvos be galimybės būti paleistiems lygtinai), kad jų veiksmai buvo nulemti baimės dėl visą gyvenimą trukusios fizinės, emocinės ir seksualinės prievartos iš tėvų pusės."
+							},
+							"name": "Lietuvių",
+							"iso_639_1": "lt",
+							"iso_3166_1": "LT",
+							"english_name": "Lithuanian"
+						},
+						{
+							"data": {
+								"name": "Чудовишта: Прича о Лајлу и Ерику Менендезу",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Прича о браћи Менендес, који су 1996. осуђени за убиство својих родитеља Хозеа и Мери Луиз „Кити” Менендес."
+							},
+							"name": "српски",
+							"iso_639_1": "sr",
+							"iso_3166_1": "RS",
+							"english_name": "Serbian"
+						},
+						{
+							"data": {
+								"name": "مونسٹرس: لائل اور ایرک مینینڈیز کی کہانی",
+								"tagline": "",
+								"homepage": "",
+								"overview": "ایک حقیقی جرائم کی کہانی پر مبنی، یہ گرفت کرنے والا ڈرامہ مینینڈیز بھائیوں کی زندگیوں کو قریب سے دیکھتا ہے، جنہیں ۱۹۸۹ میں بیورلی ہلز میں اپنے والدین کے وحشیانہ قتل کا مجرم قرار دیا گیا تھا۔"
+							},
+							"name": "اردو",
+							"iso_639_1": "ur",
+							"iso_3166_1": "PK",
+							"english_name": "Urdu"
+						}
+					]
+				},
+				"vote_average": 7.6,
+				"backdrop_path": "/is3ZdGCPEKTW7IyDe0khvE1nc6R.jpg",
+				"in_production": false,
+				"last_air_date": "2024-09-19",
+				"original_name": "Monsters: The Lyle and Erik Menendez Story",
+				"first_air_date": "2024-09-19",
+				"origin_country": ["US"],
+				"episode_run_time": [],
+				"spoken_languages": [
+					{
+						"name": "English",
+						"iso_639_1": "en",
+						"english_name": "English"
+					}
+				],
+				"number_of_seasons": 1,
+				"original_language": "en",
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "怪物：梅内德斯兄弟的故事",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "",
+							"title": "Monstres",
+							"iso_3166_1": "FR"
+						},
+						{
+							"type": "",
+							"title": "هیولاها",
+							"iso_3166_1": "IR"
+						},
+						{
+							"type": "",
+							"title": "The Lyle and Erik Menendez Story",
+							"iso_3166_1": "IT"
+						},
+						{
+							"type": "",
+							"title": "Monsters",
+							"iso_3166_1": "US"
+						}
+					]
+				},
+				"number_of_episodes": 9,
+				"production_countries": [
+					{
+						"name": "United States",
+						"iso_3166_1": "US"
+					}
+				]
+			}
+		},
+		"season": {
+			"225634/1": {
+				"id": 339245,
+				"_id": "644fe1ff52dc7f02efdb4bfc",
+				"name": "Miniseries",
+				"air_date": "2024-09-19",
+				"episodes": [
+					{
+						"id": 4407525,
+						"name": "Blame It on the Rain",
+						"runtime": 58,
+						"show_id": 225634,
+						"air_date": "2024-09-19",
+						"vote_count": 77,
+						"episode_type": "standard",
+						"vote_average": 7.448,
+						"season_number": 1,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 5538406,
+						"name": "Spree",
+						"runtime": 55,
+						"show_id": 225634,
+						"air_date": "2024-09-19",
+						"vote_count": 41,
+						"episode_type": "standard",
+						"vote_average": 7.268,
+						"season_number": 1,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 5538407,
+						"name": "Brother, Can You Spare a Dime?",
+						"runtime": 50,
+						"show_id": 225634,
+						"air_date": "2024-09-19",
+						"vote_count": 38,
+						"episode_type": "standard",
+						"vote_average": 7.053,
+						"season_number": 1,
+						"episode_number": 3,
+						"production_code": ""
+					},
+					{
+						"id": 5538408,
+						"name": "Kill or Be Killed",
+						"runtime": 50,
+						"show_id": 225634,
+						"air_date": "2024-09-19",
+						"vote_count": 34,
+						"episode_type": "standard",
+						"vote_average": 7.294,
+						"season_number": 1,
+						"episode_number": 4,
+						"production_code": ""
+					},
+					{
+						"id": 5538409,
+						"name": "The Hurt Man",
+						"runtime": 37,
+						"show_id": 225634,
+						"air_date": "2024-09-19",
+						"vote_count": 37,
+						"episode_type": "standard",
+						"vote_average": 7.514,
+						"season_number": 1,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 5538410,
+						"name": "Don't Dream It's Over",
+						"runtime": 66,
+						"show_id": 225634,
+						"air_date": "2024-09-19",
+						"vote_count": 37,
+						"episode_type": "standard",
+						"vote_average": 7.162,
+						"season_number": 1,
+						"episode_number": 6,
+						"production_code": ""
+					},
+					{
+						"id": 5538411,
+						"name": "Showtime",
+						"runtime": 55,
+						"show_id": 225634,
+						"air_date": "2024-09-19",
+						"vote_count": 33,
+						"episode_type": "standard",
+						"vote_average": 7.152,
+						"season_number": 1,
+						"episode_number": 7,
+						"production_code": ""
+					},
+					{
+						"id": 5538412,
+						"name": "Seismic Shifts",
+						"runtime": 52,
+						"show_id": 225634,
+						"air_date": "2024-09-19",
+						"vote_count": 33,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 1,
+						"episode_number": 8,
+						"production_code": ""
+					},
+					{
+						"id": 5540912,
+						"name": "Hang Men",
+						"runtime": 56,
+						"show_id": 225634,
+						"air_date": "2024-09-19",
+						"vote_count": 35,
+						"episode_type": "finale",
+						"vote_average": 6.857,
+						"season_number": 1,
+						"episode_number": 9,
+						"production_code": ""
+					}
+				],
+				"networks": [
+					{
+						"id": 213,
+						"name": "Netflix",
+						"logo_path": "/wwemzKWzjKYJFfCeiB57q3r4Bcm.png",
+						"origin_country": ""
+					}
+				],
+				"vote_average": 7.2,
+				"season_number": 1
+			}
+		},
+		"episodeShow": {
+			"tt13207736": null
+		},
+		"seasonEpisodes": {
+			"tt13207736/2": {
+				"1": "tt27655087",
+				"2": "tt32401267",
+				"3": "tt32401268",
+				"4": "tt32401269",
+				"5": "tt32401270",
+				"6": "tt32401271",
+				"7": "tt32401272",
+				"8": "tt32401273",
+				"9": "tt33203966"
+			}
+		},
+		"imdbSeries": {
+			"tt13207736": {
+				"titleType": "tvSeries",
+				"title": "Monster",
+				"episodes": [
+					{
+						"season": 1,
+						"episode": 1,
+						"name": "Bad Meat"
+					},
+					{
+						"season": 1,
+						"episode": 2,
+						"name": "Please Don't Go"
+					},
+					{
+						"season": 1,
+						"episode": 3,
+						"name": "Doin' a Dahmer"
+					},
+					{
+						"season": 1,
+						"episode": 4,
+						"name": "The Good Boy Box"
+					},
+					{
+						"season": 1,
+						"episode": 5,
+						"name": "Blood on Their Hands"
+					},
+					{
+						"season": 1,
+						"episode": 6,
+						"name": "Silenced"
+					},
+					{
+						"season": 1,
+						"episode": 7,
+						"name": "Cassandra"
+					},
+					{
+						"season": 1,
+						"episode": 8,
+						"name": "Lionel"
+					},
+					{
+						"season": 1,
+						"episode": 9,
+						"name": "The Bogeyman"
+					},
+					{
+						"season": 1,
+						"episode": 10,
+						"name": "God of Forgiveness, God of Vengeance"
+					},
+					{
+						"season": 2,
+						"episode": 1,
+						"name": "Blame It on the Rain"
+					},
+					{
+						"season": 2,
+						"episode": 2,
+						"name": "Spree"
+					},
+					{
+						"season": 2,
+						"episode": 3,
+						"name": "Brother, Can You Spare a Dime?"
+					},
+					{
+						"season": 2,
+						"episode": 4,
+						"name": "Kill or Be Killed"
+					},
+					{
+						"season": 2,
+						"episode": 5,
+						"name": "The Hurt Man"
+					},
+					{
+						"season": 2,
+						"episode": 6,
+						"name": "Don't Dream It's Over"
+					},
+					{
+						"season": 2,
+						"episode": 7,
+						"name": "Showtime"
+					},
+					{
+						"season": 2,
+						"episode": 8,
+						"name": "Seismic Shifts"
+					},
+					{
+						"season": 2,
+						"episode": 9,
+						"name": "Hang Men"
+					},
+					{
+						"season": 3,
+						"episode": 1,
+						"name": "Mother!"
+					},
+					{
+						"season": 3,
+						"episode": 2,
+						"name": "Sick as Your Secrets"
+					},
+					{
+						"season": 3,
+						"episode": 3,
+						"name": "The Babysitter"
+					},
+					{
+						"season": 3,
+						"episode": 4,
+						"name": "Green"
+					},
+					{
+						"season": 3,
+						"episode": 5,
+						"name": "Ice"
+					},
+					{
+						"season": 3,
+						"episode": 6,
+						"name": "Buxom Bird"
+					},
+					{
+						"season": 3,
+						"episode": 7,
+						"name": "Ham Radio"
+					},
+					{
+						"season": 3,
+						"episode": 8,
+						"name": "The Godfather"
+					},
+					{
+						"season": 4,
+						"episode": 1,
+						"name": "Bloodbath"
+					},
+					{
+						"season": 4,
+						"episode": 2,
+						"name": "Strong Kitty"
+					},
+					{
+						"season": 4,
+						"episode": 3,
+						"name": "Whack Job!"
+					},
+					{
+						"season": 4,
+						"episode": 4,
+						"name": "R.I.P. (Rest in Pestilence) Abby Borden"
+					},
+					{
+						"season": 4,
+						"episode": 5,
+						"name": "41"
+					},
+					{
+						"season": 4,
+						"episode": 6,
+						"name": "Bed and Breakfast"
+					},
+					{
+						"season": 4,
+						"episode": 7,
+						"name": "The Trial of the Century"
+					},
+					{
+						"season": 4,
+						"episode": 8,
+						"name": "Carnival"
+					},
+					{
+						"season": 5,
+						"episode": 1,
+						"name": "Episode #5.1"
+					}
+				]
+			}
+		},
+		"tvdbSeriesOf": {
+			"tt13207736": {
+				"data": [
+					{
+						"series": {
+							"id": 389492,
+							"name": "Monster (2022)"
+						}
+					}
+				]
+			}
+		},
+		"findTvdbEpisode": {
+			"389492": {
+				"tv_results": [],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			},
+			"10649169": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 1,
+						"episode_type": "standard",
+						"id": 4407525,
+						"name": "Blame It on the Rain",
+						"overview": "Plagued by dark thoughts after the murders, Erik opens up to his therapist and shares disturbing details that put the doctor in a difficult position.",
+						"production_code": "",
+						"runtime": 58,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/oYTTaibqd6H7q7zzY5vlHqlafwQ.jpg",
+						"vote_average": 7.448,
+						"vote_count": 77,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"10649170": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 2,
+						"episode_type": "standard",
+						"id": 5538406,
+						"name": "Spree",
+						"overview": "After throwing suspicion elsewhere during police questioning, Lyle and Erik go on a wild spending spree while waiting for Jose's will to be read.",
+						"production_code": "",
+						"runtime": 55,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/gSrKEqlikwbR0yYBpUW6xJACMeG.jpg",
+						"vote_average": 7.268,
+						"vote_count": 41,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"10649171": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 3,
+						"episode_type": "standard",
+						"id": 5538407,
+						"name": "Brother, Can You Spare a Dime?",
+						"overview": "The brothers navigate life behind bars after police receive a tip-off about the tapes. A new defense attorney prompts Erik to talk about the past.",
+						"production_code": "",
+						"runtime": 50,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/uUGrZ30VHHTefHPtL924o23Kojt.jpg",
+						"vote_average": 7.053,
+						"vote_count": 38,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"10649172": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 4,
+						"episode_type": "standard",
+						"id": 5538408,
+						"name": "Kill or Be Killed",
+						"overview": "Lyle shares painful memories of trying to live up to his father's expectations, detailing the timeline and impact of Jose's abuse and its effect on Erik.",
+						"production_code": "",
+						"runtime": 50,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/e8m4rbCrOTNrojoxgyO3UCrVFId.jpg",
+						"vote_average": 7.294,
+						"vote_count": 34,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"10649173": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 5,
+						"episode_type": "standard",
+						"id": 5538409,
+						"name": "The Hurt Man",
+						"overview": "During an emotional conversation with Leslie, Erik gives a harrowing account of the sexual abuse and torture he experienced throughout his childhood.",
+						"production_code": "",
+						"runtime": 37,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/gZuXwEenejCKlPxIwHcfUtlObxE.jpg",
+						"vote_average": 7.514,
+						"vote_count": 37,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"10649174": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 6,
+						"episode_type": "standard",
+						"id": 5538410,
+						"name": "Don't Dream It's Over",
+						"overview": "The trajectory of Jose and Kitty's relationship — from their courtship through their fracturing marriage — plays out against family therapy sessions.",
+						"production_code": "",
+						"runtime": 66,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/yMUXiBIV1b4lOgjGyt8ZFw02v8l.jpg",
+						"vote_average": 7.162,
+						"vote_count": 37,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"10649175": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 7,
+						"episode_type": "standard",
+						"id": 5538411,
+						"name": "Showtime",
+						"overview": "Lyle and Erik struggle to shape their defense before the trial. Then Menendez mania hits — from cheering crowds to fan mail and courtroom TV cameras.",
+						"production_code": "",
+						"runtime": 55,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/g8UzJObn9jBpwzapMFlXlX2hmw4.jpg",
+						"vote_average": 7.152,
+						"vote_count": 33,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"10649176": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 8,
+						"episode_type": "standard",
+						"id": 5538412,
+						"name": "Seismic Shifts",
+						"overview": "A captivating witness alters courtroom dynamics, and Erik's testimony causes a sibling rift. The Menendez pop-culture moment begins to fade.",
+						"production_code": "",
+						"runtime": 52,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/drUJ4HbpLowYtib79myFBHwjtn8.jpg",
+						"vote_average": 7,
+						"vote_count": 33,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			},
+			"10649177": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [],
+				"tv_episode_results": [
+					{
+						"air_date": "2024-09-19",
+						"episode_number": 9,
+						"episode_type": "finale",
+						"id": 5540912,
+						"name": "Hang Men",
+						"overview": "At a second trial, the prosecution aims to prove that Erik and Lyle are cold-blooded killers. After the verdict, the brothers face a new reality.",
+						"production_code": "",
+						"runtime": 56,
+						"season_number": 1,
+						"show_id": 225634,
+						"still_path": "/wum41oH8obN2W0uQ6YZW0ZeOK80.jpg",
+						"vote_average": 6.857,
+						"vote_count": 35,
+						"media_type": "tv_episode"
+					}
+				],
+				"tv_season_results": []
+			}
+		},
+		"searchTv": {
+			"Monsters: The Lyle and Erik Menendez Story": {
+				"page": 1,
+				"results": [
+					{
+						"id": 225634,
+						"name": "Monsters: The Lyle and Erik Menendez Story",
+						"adult": false,
+						"overview": "The story of the Menéndez brothers, who were convicted in 1996 of murdering their parents José and Mary Louise \"Kitty\" Menéndez.",
+						"softcore": false,
+						"genre_ids": [18, 80],
+						"popularity": 20.3698,
+						"vote_count": 591,
+						"poster_path": "/x9YC2rpXHUFMqI1hCekKDm9UE4w.jpg",
+						"vote_average": 7.6,
+						"backdrop_path": "/is3ZdGCPEKTW7IyDe0khvE1nc6R.jpg",
+						"original_name": "Monsters: The Lyle and Erik Menendez Story",
+						"first_air_date": "2024-09-19",
+						"origin_country": ["US"],
+						"original_language": "en"
+					}
+				],
+				"total_pages": 1,
+				"total_results": 1
+			}
+		},
+		"tvdbEpisodes": {
+			"389492": {
+				"data": {
+					"episodes": [
+						{
+							"id": 7974291,
+							"name": "Episode One",
+							"year": "2022",
+							"aired": "2022-09-21",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/7974291/screencap/632acd2585e82.jpg",
+							"number": 1,
+							"isMovie": 0,
+							"runtime": 49,
+							"seasons": null,
+							"overview": "After throwing his neighbor off the stench coming from his apartment, Jeff heads to a local bar, where a stranger takes him up on a tempting offer.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "Dahmer: The Jeffrey Dahmer Story",
+							"lastUpdated": "2026-09-22 01:05:04",
+							"seasonNumber": 1,
+							"absoluteNumber": 1,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							]
+						},
+						{
+							"id": 9333705,
+							"name": "Please Don't Go",
+							"year": "2022",
+							"aired": "2022-09-21",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/9333705/screencap/632acd3317548.jpg",
+							"number": 2,
+							"isMovie": 0,
+							"runtime": 52,
+							"seasons": null,
+							"overview": "A young Jeff contends with troubles at home and school. Years later, his strange behavior evolves into murderous deeds that slip past the police.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "Dahmer: The Jeffrey Dahmer Story",
+							"lastUpdated": "2025-11-15 00:40:54",
+							"seasonNumber": 1,
+							"absoluteNumber": 2,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							]
+						},
+						{
+							"id": 9333706,
+							"name": "Doin' A Dahmer",
+							"year": "2022",
+							"aired": "2022-09-21",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/9333706/screencap/632acd406e28a.jpg",
+							"number": 3,
+							"isMovie": 0,
+							"runtime": 53,
+							"seasons": null,
+							"overview": "Left to live alone after his parents' turbulent divorce, high school senior Jeff breaks routine when he invites a hitchhiker into his home.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "Dahmer: The Jeffrey Dahmer Story",
+							"lastUpdated": "2025-11-15 00:40:57",
+							"seasonNumber": 1,
+							"absoluteNumber": 3,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							]
+						},
+						{
+							"id": 9333707,
+							"name": "The Good Boy Box",
+							"year": "2022",
+							"aired": "2022-09-21",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/9333707/screencap/632acd4d98a1c.jpg",
+							"number": 4,
+							"isMovie": 0,
+							"runtime": 63,
+							"seasons": null,
+							"overview": "From high school to the Army, Jeff struggles to find stability. While living in his grandmother's house, Jeff begins targeting young men at gay bars.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "Dahmer: The Jeffrey Dahmer Story",
+							"lastUpdated": "2025-11-15 00:34:47",
+							"seasonNumber": 1,
+							"absoluteNumber": 4,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							]
+						},
+						{
+							"id": 9333708,
+							"name": "Blood On Their Hands",
+							"year": "2022",
+							"aired": "2022-09-21",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/9333708/screencap/632acd66474bc.jpg",
+							"number": 5,
+							"isMovie": 0,
+							"runtime": 60,
+							"seasons": null,
+							"overview": "Jeff's list of victims grows longer without a full police investigation. An encounter with a teen lands him in jail. Later, he gets his own apartment.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "Dahmer: The Jeffrey Dahmer Story",
+							"lastUpdated": "2025-11-15 00:34:51",
+							"seasonNumber": 1,
+							"absoluteNumber": 5,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							]
+						},
+						{
+							"id": 9333709,
+							"name": "Silenced",
+							"year": "2022",
+							"aired": "2022-09-21",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/9333709/screencap/632acd764b1a3.jpg",
+							"number": 6,
+							"isMovie": 0,
+							"runtime": 55,
+							"seasons": null,
+							"overview": "Aspiring model Tony moves to Madison and meets Jeff at a bar, beginning a relationship through handwritten notes that takes a dark turn.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "Dahmer: The Jeffrey Dahmer Story",
+							"lastUpdated": "2025-11-15 00:41:23",
+							"seasonNumber": 1,
+							"absoluteNumber": 6,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							]
+						},
+						{
+							"id": 9333710,
+							"name": "Cassandra",
+							"year": "2022",
+							"aired": "2022-09-21",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/9333710/screencap/632acd82d51f9.jpg",
+							"number": 7,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "A prominent activist meets with Glenda, who recounts her harrowing experiences living next door to Jeff and how her concerns went largely ignored.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "Dahmer: The Jeffrey Dahmer Story",
+							"lastUpdated": "2025-11-15 00:41:26",
+							"seasonNumber": 1,
+							"absoluteNumber": 7,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							]
+						},
+						{
+							"id": 9333711,
+							"name": "Lionel",
+							"year": "2022",
+							"aired": "2022-09-21",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/9333711/screencap/632acd9033962.jpg",
+							"number": 8,
+							"isMovie": 0,
+							"runtime": 48,
+							"seasons": null,
+							"overview": "As Jeff awaits trial, his father deals with his own demons, the Milwaukee police try to save face and the victims' families share their stories.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "Dahmer: The Jeffrey Dahmer Story",
+							"lastUpdated": "2025-11-15 00:35:45",
+							"seasonNumber": 1,
+							"absoluteNumber": 8,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							]
+						},
+						{
+							"id": 9333712,
+							"name": "The Bogeyman",
+							"year": "2022",
+							"aired": "2022-09-21",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/9333712/screencap/632acd9cdece4.jpg",
+							"number": 9,
+							"isMovie": 0,
+							"runtime": 49,
+							"seasons": null,
+							"overview": "Glenda, the victims and their families do their best to move forward despite haunting memories, while Jeff attracts fanfare from behind bars.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "Dahmer: The Jeffrey Dahmer Story",
+							"lastUpdated": "2025-11-15 00:41:44",
+							"seasonNumber": 1,
+							"absoluteNumber": 9,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							]
+						},
+						{
+							"id": 9333713,
+							"name": "God of Forgiveness, God of Vengeance",
+							"year": "2022",
+							"aired": "2022-09-21",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/9333713/screencap/632acdaa02420.jpg",
+							"number": 10,
+							"isMovie": 0,
+							"runtime": 55,
+							"seasons": null,
+							"overview": "In prison, Jeff's newfound fame makes him a target. His parents seek closure and Glenda pushes for a memorial on familiar grounds to honor the victims.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": "season",
+							"seasonName": "Dahmer: The Jeffrey Dahmer Story",
+							"lastUpdated": "2025-11-15 00:36:09",
+							"seasonNumber": 1,
+							"absoluteNumber": 10,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"ita",
+								"spa",
+								"tur",
+								"rus",
+								"deu",
+								"swe",
+								"hrv",
+								"por",
+								"pol",
+								"pt",
+								"ell",
+								"ces",
+								"sqi",
+								"zho"
+							]
+						},
+						{
+							"id": 10649169,
+							"name": "Blame It on the Rain",
+							"year": "2024",
+							"aired": "2024-09-19",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/10649169/screencap/66ec01eae6e2a.jpg",
+							"number": 1,
+							"isMovie": 0,
+							"runtime": 57,
+							"seasons": null,
+							"overview": "Plagued by dark thoughts after the murders, Erik opens up to his therapist and shares disturbing details that put the doctor in a difficult position.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lyle and Erik Menendez Story",
+							"lastUpdated": "2026-04-04 15:56:48",
+							"seasonNumber": 2,
+							"absoluteNumber": 11,
+							"nameTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"swe",
+								"deu",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							],
+							"overviewTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"swe",
+								"deu",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							]
+						},
+						{
+							"id": 10649170,
+							"name": "Spree",
+							"year": "2024",
+							"aired": "2024-09-19",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/10649170/screencap/66ec020814934.jpg",
+							"number": 2,
+							"isMovie": 0,
+							"runtime": 54,
+							"seasons": null,
+							"overview": "After throwing suspicion elsewhere during police questioning, Lyle and Erik go on a wild spending spree while waiting for Jose's will to be read.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lyle and Erik Menendez Story",
+							"lastUpdated": "2025-11-15 01:42:08",
+							"seasonNumber": 2,
+							"absoluteNumber": 12,
+							"nameTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							],
+							"overviewTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							]
+						},
+						{
+							"id": 10649171,
+							"name": "Brother, Can You Spare a Dime?",
+							"year": "2024",
+							"aired": "2024-09-19",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/10649171/screencap/66ec0220ed075.jpg",
+							"number": 3,
+							"isMovie": 0,
+							"runtime": 49,
+							"seasons": null,
+							"overview": "The brothers navigate life behind bars after police receive a tip-off about the tapes. A new defense attorney prompts Erik to talk about the past.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lyle and Erik Menendez Story",
+							"lastUpdated": "2025-11-15 01:08:54",
+							"seasonNumber": 2,
+							"absoluteNumber": 13,
+							"nameTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							],
+							"overviewTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							]
+						},
+						{
+							"id": 10649172,
+							"name": "Kill or Be Killed",
+							"year": "2024",
+							"aired": "2024-09-19",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/10649172/screencap/66ec02364dff9.jpg",
+							"number": 4,
+							"isMovie": 0,
+							"runtime": 49,
+							"seasons": null,
+							"overview": "Lyle shares painful memories of trying to live up to his father's expectations, detailing the timeline and impact of Jose's abuse and its effect on Erik.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lyle and Erik Menendez Story",
+							"lastUpdated": "2025-11-15 01:42:11",
+							"seasonNumber": 2,
+							"absoluteNumber": 14,
+							"nameTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							],
+							"overviewTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							]
+						},
+						{
+							"id": 10649173,
+							"name": "The Hurt Man",
+							"year": "2024",
+							"aired": "2024-09-19",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/10649173/screencap/66ec0251e77e6.jpg",
+							"number": 5,
+							"isMovie": 0,
+							"runtime": 36,
+							"seasons": null,
+							"overview": "During an emotional conversation with Leslie, Erik gives a harrowing account of the sexual abuse and torture he experienced throughout his childhood.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lyle and Erik Menendez Story",
+							"lastUpdated": "2025-11-15 00:50:54",
+							"seasonNumber": 2,
+							"absoluteNumber": 15,
+							"nameTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							],
+							"overviewTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							]
+						},
+						{
+							"id": 10649174,
+							"name": "Don't Dream It's Over",
+							"year": "2024",
+							"aired": "2024-09-19",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/10649174/screencap/66ec0266edf6c.jpg",
+							"number": 6,
+							"isMovie": 0,
+							"runtime": 65,
+							"seasons": null,
+							"overview": "The trajectory of Jose and Kitty's relationship — from their courtship through their fracturing marriage — plays out against family therapy sessions.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lyle and Erik Menendez Story",
+							"lastUpdated": "2025-11-15 01:42:14",
+							"seasonNumber": 2,
+							"absoluteNumber": 16,
+							"nameTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							],
+							"overviewTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							]
+						},
+						{
+							"id": 10649175,
+							"name": "Showtime",
+							"year": "2024",
+							"aired": "2024-09-19",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/10649175/screencap/66ec02800ac12.jpg",
+							"number": 7,
+							"isMovie": 0,
+							"runtime": 54,
+							"seasons": null,
+							"overview": "Lyle and Erik struggle to shape their defense before the trial. Then Menendez mania hits — from cheering crowds to fan mail and courtroom TV cameras.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lyle and Erik Menendez Story",
+							"lastUpdated": "2025-11-15 00:57:58",
+							"seasonNumber": 2,
+							"absoluteNumber": 17,
+							"nameTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							],
+							"overviewTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							]
+						},
+						{
+							"id": 10649176,
+							"name": "Seismic Shifts",
+							"year": "2024",
+							"aired": "2024-09-19",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/10649176/screencap/66ec02971fa33.jpg",
+							"number": 8,
+							"isMovie": 0,
+							"runtime": 51,
+							"seasons": null,
+							"overview": "A captivating witness alters courtroom dynamics, and Erik's testimony causes a sibling rift. The Menendez pop-culture moment begins to fade.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lyle and Erik Menendez Story",
+							"lastUpdated": "2025-11-15 00:51:42",
+							"seasonNumber": 2,
+							"absoluteNumber": 18,
+							"nameTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces",
+								"ces"
+							],
+							"overviewTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces",
+								"ces"
+							]
+						},
+						{
+							"id": 10649177,
+							"name": "Hang Men",
+							"year": "2024",
+							"aired": "2024-09-19",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/10649177/screencap/66ec02acccd26.jpg",
+							"number": 9,
+							"isMovie": 0,
+							"runtime": 55,
+							"seasons": null,
+							"overview": "At a second trial, the prosecution aims to prove that Erik and Lyle are cold-blooded killers. After the verdict, the brothers face a new reality.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": "season",
+							"seasonName": "The Lyle and Erik Menendez Story",
+							"lastUpdated": "2025-11-15 00:51:47",
+							"seasonNumber": 2,
+							"absoluteNumber": 19,
+							"nameTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							],
+							"overviewTranslations": [
+								"eng",
+								"por",
+								"pt",
+								"tur",
+								"spa",
+								"ita",
+								"fra",
+								"pol",
+								"deu",
+								"swe",
+								"rus",
+								"dan",
+								"ell",
+								"sqi",
+								"zho",
+								"ces"
+							]
+						},
+						{
+							"id": 11306715,
+							"name": "Mother!",
+							"year": "2025",
+							"aired": "2025-10-03",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11306715/screencap/68df7e3461c0d.jpg",
+							"number": 1,
+							"isMovie": 0,
+							"runtime": 53,
+							"seasons": null,
+							"overview": "On a remote Wisconsin farm, troubled loner Ed Gein's twisted bond with his domineering mother triggers a terrifying descent into madness.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Ed Gein Story",
+							"lastUpdated": "2026-02-16 19:38:59",
+							"seasonNumber": 3,
+							"absoluteNumber": 20,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"deu",
+								"ces",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"deu",
+								"ces",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							]
+						},
+						{
+							"id": 11309535,
+							"name": "Sick as Your Secrets",
+							"year": "2025",
+							"aired": "2025-10-03",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11309535/screencap/68df82a97031b.jpg",
+							"number": 2,
+							"isMovie": 0,
+							"runtime": 59,
+							"seasons": null,
+							"overview": "Tormented by horrific visions, Ed turns his fixation with death into a grisly hobby. Years later, fiction and reality collide on a Hollywood film set.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Ed Gein Story",
+							"lastUpdated": "2026-02-16 19:42:59",
+							"seasonNumber": 3,
+							"absoluteNumber": 21,
+							"nameTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							],
+							"overviewTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							]
+						},
+						{
+							"id": 11309536,
+							"name": "The Babysitter",
+							"year": "2025",
+							"aired": "2025-10-03",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11309536/screencap/68df9198dcafc.jpg",
+							"number": 3,
+							"isMovie": 0,
+							"runtime": 59,
+							"seasons": null,
+							"overview": "Ed's warped search for connection leads him from a late-night rendezvous to a grotesque magic show — and ignites a bitter grudge that's hard to shake.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Ed Gein Story",
+							"lastUpdated": "2026-02-16 19:45:30",
+							"seasonNumber": 3,
+							"absoluteNumber": 22,
+							"nameTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							],
+							"overviewTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							]
+						},
+						{
+							"id": 11309537,
+							"name": "Green",
+							"year": "2025",
+							"aired": "2025-10-03",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11309537/screencap/68df919a721d0.jpg",
+							"number": 4,
+							"isMovie": 0,
+							"runtime": 57,
+							"seasons": null,
+							"overview": "Ed finds himself torn between two very different women. As the Vietnam War rages, tales of a real-life bogeyman inspire a young Texas filmmaker.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Ed Gein Story",
+							"lastUpdated": "2026-02-16 19:48:01",
+							"seasonNumber": 3,
+							"absoluteNumber": 23,
+							"nameTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							],
+							"overviewTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							]
+						},
+						{
+							"id": 11309538,
+							"name": "Ice",
+							"year": "2025",
+							"aired": "2025-10-03",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11309538/screencap/68df91a58c836.jpg",
+							"number": 5,
+							"isMovie": 0,
+							"runtime": 48,
+							"seasons": null,
+							"overview": "Adeline's dreams of fame clash with the harsh realities of life in the big city. Consumed by his dark desires, Ed commits unconscionable acts.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Ed Gein Story",
+							"lastUpdated": "2026-02-16 19:49:54",
+							"seasonNumber": 3,
+							"absoluteNumber": 24,
+							"nameTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							],
+							"overviewTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							]
+						},
+						{
+							"id": 11309539,
+							"name": "Buxom Bird",
+							"year": "2025",
+							"aired": "2025-10-03",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11309539/screencap/68df91b08c6d1.jpg",
+							"number": 6,
+							"isMovie": 0,
+							"runtime": 45,
+							"seasons": null,
+							"overview": "When the authorities uncover a nightmarish crime scene, Ed's puzzling explanations raise deeper questions. Adeline steps into the spotlight.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Ed Gein Story",
+							"lastUpdated": "2026-02-16 19:54:48",
+							"seasonNumber": 3,
+							"absoluteNumber": 25,
+							"nameTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							],
+							"overviewTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							]
+						},
+						{
+							"id": 11309540,
+							"name": "Ham Radio",
+							"year": "2025",
+							"aired": "2025-10-03",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11309540/screencap/68df91bcc8890.jpg",
+							"number": 7,
+							"isMovie": 0,
+							"runtime": 58,
+							"seasons": null,
+							"overview": "Deputy Frank turns the Gein farmhouse into a sordid spectacle. Ed devises a unique method to communicate with his heroes in the outside world.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Ed Gein Story",
+							"lastUpdated": "2026-02-16 19:57:08",
+							"seasonNumber": 3,
+							"absoluteNumber": 26,
+							"nameTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							],
+							"overviewTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							]
+						},
+						{
+							"id": 11309541,
+							"name": "The Godfather",
+							"year": "2025",
+							"aired": "2025-10-03",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11309541/screencap/68df91be156da.jpg",
+							"number": 8,
+							"isMovie": 0,
+							"runtime": 65,
+							"seasons": null,
+							"overview": "Ed finds new purpose helping investigators crack a disturbing case. But as the past and present blur, his terrifying legacy looms larger than ever.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": "season",
+							"seasonName": "The Ed Gein Story",
+							"lastUpdated": "2026-02-16 19:58:16",
+							"seasonNumber": 3,
+							"absoluteNumber": 27,
+							"nameTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							],
+							"overviewTranslations": [
+								"eng",
+								"spa",
+								"pol",
+								"dan",
+								"tur",
+								"ita",
+								"fra",
+								"ces",
+								"deu",
+								"zho",
+								"swe",
+								"ell",
+								"rus",
+								"por",
+								"pt",
+								"sqi"
+							]
+						},
+						{
+							"id": 11934436,
+							"name": "Bloodbath",
+							"year": "2026",
+							"aired": "2026-09-17",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11934436/screencap/6aab924df23c7.jpg",
+							"number": 1,
+							"isMovie": 0,
+							"runtime": 54,
+							"seasons": null,
+							"overview": "Tormented by her sharp-tongued stepmother, Lizzie Borden sees her world open up when an unorthodox and provocative new maid joins her household.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lizzie Borden Story",
+							"lastUpdated": "2026-10-31 22:42:33",
+							"seasonNumber": 4,
+							"absoluteNumber": 0,
+							"nameTranslations": [
+								"eng",
+								"spa",
+								"fra",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"ukr",
+								"pol"
+							],
+							"overviewTranslations": [
+								"eng",
+								"spa",
+								"fra",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"ukr",
+								"pol"
+							]
+						},
+						{
+							"id": 11963721,
+							"name": "Strong Kitty",
+							"year": "2026",
+							"aired": "2026-09-17",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11963721/screencap/6aab9257dbe84.jpg",
+							"number": 2,
+							"isMovie": 0,
+							"runtime": 53,
+							"seasons": null,
+							"overview": "As she grows more intimate with Lizzie, Maggie is burdened with a painful reality. A gruesome act of cruelty by Abby pushes Lizzie over the edge.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lizzie Borden Story",
+							"lastUpdated": "2026-10-31 22:43:02",
+							"seasonNumber": 4,
+							"absoluteNumber": 0,
+							"nameTranslations": [
+								"eng",
+								"spa",
+								"fra",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"ukr",
+								"ukr",
+								"pol"
+							],
+							"overviewTranslations": [
+								"eng",
+								"spa",
+								"fra",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"ukr",
+								"ukr",
+								"pol"
+							]
+						},
+						{
+							"id": 11963722,
+							"name": "Whack Job!",
+							"year": "2026",
+							"aired": "2026-09-17",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11963722/screencap/6aab926486c67.jpg",
+							"number": 3,
+							"isMovie": 0,
+							"runtime": 48,
+							"seasons": null,
+							"overview": "A long-lost family member returns to pressure Andrew for a favor. Maggie endures a sadistic punishment as she and Lizzie revise their revenge plans.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lizzie Borden Story",
+							"lastUpdated": "2026-10-31 22:43:22",
+							"seasonNumber": 4,
+							"absoluteNumber": 0,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"pol"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"pol"
+							]
+						},
+						{
+							"id": 11963723,
+							"name": "R.I.P (Rest in Pestilence) Abby Borden",
+							"year": "2026",
+							"aired": "2026-09-17",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11963723/screencap/6aab92774239c.jpg",
+							"number": 4,
+							"isMovie": 0,
+							"runtime": 43,
+							"seasons": null,
+							"overview": "Abby searches for the remedy to her deep-seated dissatisfaction. Lizzie unleashes decades of frustration as a brutal plan swings into action.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lizzie Borden Story",
+							"lastUpdated": "2026-10-31 22:43:55",
+							"seasonNumber": 4,
+							"absoluteNumber": 0,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"ukr",
+								"pol"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"ukr",
+								"pol"
+							]
+						},
+						{
+							"id": 11963724,
+							"name": "41",
+							"year": "2026",
+							"aired": "2026-09-17",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11963724/screencap/6aab9283cef82.jpg",
+							"number": 5,
+							"isMovie": 0,
+							"runtime": 39,
+							"seasons": null,
+							"overview": "Andrew revisits the past as he grapples with marital issues in the present — and after a night of debauchery, encounters a new kind of female rage.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lizzie Borden Story",
+							"lastUpdated": "2026-10-31 22:44:15",
+							"seasonNumber": 4,
+							"absoluteNumber": 0,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"pol"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"pol"
+							]
+						},
+						{
+							"id": 11963725,
+							"name": "Bed and Breakfast",
+							"year": "2026",
+							"aired": "2026-09-17",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11963725/screencap/6aab928fd60fd.jpg",
+							"number": 6,
+							"isMovie": 0,
+							"runtime": 46,
+							"seasons": null,
+							"overview": "Lizzie and Maggie race to scrub the scene before their grisly crime comes to light. A shaky statement leads investigators to dig deeper.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lizzie Borden Story",
+							"lastUpdated": "2026-10-31 22:44:36",
+							"seasonNumber": 4,
+							"absoluteNumber": 0,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"ukr",
+								"pol"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"ukr",
+								"pol"
+							]
+						},
+						{
+							"id": 11963726,
+							"name": "The Trial of the Century",
+							"year": "2026",
+							"aired": "2026-09-17",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11963726/screencap/6aab929d08cbc.jpg",
+							"number": 7,
+							"isMovie": 0,
+							"runtime": 46,
+							"seasons": null,
+							"overview": "With the public transfixed by the lurid scandal, Lizzie must deliver a life-or-death performance, with help from an unexpected ally.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": null,
+							"seasonName": "The Lizzie Borden Story",
+							"lastUpdated": "2026-10-31 22:44:56",
+							"seasonNumber": 4,
+							"absoluteNumber": 0,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"pol"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"pol"
+							]
+						},
+						{
+							"id": 11963727,
+							"name": "Carnival",
+							"year": "2026",
+							"aired": "2026-09-17",
+							"image": "https://artworks.thetvdb.com/banners/v4/episode/11963727/screencap/6aab92aa2b970.jpg",
+							"number": 8,
+							"isMovie": 0,
+							"runtime": 63,
+							"seasons": null,
+							"overview": "As the burden of her monstrous legacy threatens to pull her under, Lizzie searches for meaning — and a way to move forward.",
+							"seriesId": 389492,
+							"imageType": 11,
+							"finaleType": "season",
+							"seasonName": "The Lizzie Borden Story",
+							"lastUpdated": "2026-10-31 22:45:15",
+							"seasonNumber": 4,
+							"absoluteNumber": 0,
+							"nameTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"pol"
+							],
+							"overviewTranslations": [
+								"eng",
+								"fra",
+								"spa",
+								"tur",
+								"deu",
+								"dan",
+								"ita",
+								"zho",
+								"por",
+								"ukr",
+								"pol"
+							]
+						}
+					]
+				}
+			}
+		},
+		"anime": {
+			"fribb": [],
+			"titles": []
+		}
+	},
+	"requests": [
+		{
+			"name": "Monster.S02E03.Brother.Can.You.Spare.a.Dime.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell",
+			"imdbId": "tt13207736",
+			"files": [
+				{
+					"path": "Monster.S02E03.Brother.Can.You.Spare.a.Dime.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell.mkv",
+					"folder": ""
+				}
+			]
+		},
+		{
+			"name": "Monster.S02E08.Seismic.Shifts.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell",
+			"imdbId": "tt13207736",
+			"files": [
+				{
+					"path": "Monster.S02E08.Seismic.Shifts.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell.mkv",
+					"folder": ""
+				}
+			]
+		},
+		{
+			"name": "Monster.S02E09.Hang.Men.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell",
+			"imdbId": "tt13207736",
+			"files": [
+				{
+					"path": "Monster.S02E09.Hang.Men.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell.mkv",
+					"folder": ""
+				}
+			]
+		},
+		{
+			"name": "Monster.S02E01.Blame.It.on.the.Rain.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell",
+			"imdbId": "tt13207736",
+			"files": [
+				{
+					"path": "Monster.S02E01.Blame.It.on.the.Rain.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell.mkv",
+					"folder": ""
+				}
+			]
+		},
+		{
+			"name": "Monster.S02E02.Spree.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell",
+			"imdbId": "tt13207736",
+			"files": [
+				{
+					"path": "Monster.S02E02.Spree.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell.mkv",
+					"folder": ""
+				}
+			]
+		},
+		{
+			"name": "Monster.S02E04.Kill.or.Be.Killed.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell",
+			"imdbId": "tt13207736",
+			"files": [
+				{
+					"path": "Monster.S02E04.Kill.or.Be.Killed.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell.mkv",
+					"folder": ""
+				}
+			]
+		},
+		{
+			"name": "Monster.S02E05.The.Hurt.Man.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell",
+			"imdbId": "tt13207736",
+			"files": [
+				{
+					"path": "Monster.S02E05.The.Hurt.Man.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell.mkv",
+					"folder": ""
+				}
+			]
+		},
+		{
+			"name": "Monster.S02E06.Dont.Dream.Its.Over.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell",
+			"imdbId": "tt13207736",
+			"files": [
+				{
+					"path": "Monster.S02E06.Dont.Dream.Its.Over.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell.mkv",
+					"folder": ""
+				}
+			]
+		},
+		{
+			"name": "Monster.S02E07.Showtime.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell",
+			"imdbId": "tt13207736",
+			"files": [
+				{
+					"path": "Monster.S02E07.Showtime.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265-Tyrell.mkv",
+					"folder": ""
+				}
+			]
+		}
+	]
+}

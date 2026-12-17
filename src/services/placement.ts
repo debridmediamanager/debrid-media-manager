@@ -1906,6 +1906,8 @@ async function placeRelease(
 	const listed = title?.listed
 		? await placeOnImdb(release, { ...title, listed: title.listed }, anime)
 		: null;
+	// an answer on IMDb's list alone, on the show TMDB keeps those episodes under where it has one
+	const onTmdb = async (answer: PlacedRelease) => (await splitSeries(answer, sources)) ?? answer;
 	if (
 		listed &&
 		placesFiles(listed) &&
@@ -1917,7 +1919,7 @@ async function placeRelease(
 		// "gift" is also the alias of a .hack special. A match to a special alone
 		// does not move an ordinary season off the series IMDb already numbered.
 		if (hit?.target.season === 0 && listed.files.some((file) => (file.season ?? 0) > 0))
-			return listed;
+			return onTmdb(listed);
 	}
 	if (indexed) {
 		const there = await placeOnShow(release, indexed, true, sources, anime);
@@ -1929,9 +1931,9 @@ async function placeRelease(
 		// the index's numbering stands (Thousand-Year Blood War's `S04E01` as Bleach's S2E41)
 		const titles = (answer: PlacedRelease) => titledFiles.get(answer) ?? 0;
 		const counted = there.files.every((file) => file.how === null || file.how === 'absolute');
-		return titles(listed) > titles(there) || counted ? listed : there;
+		return titles(listed) > titles(there) || counted ? onTmdb(listed) : there;
 	}
-	if (listed) return listed;
+	if (listed) return onTmdb(listed);
 	if (title?.kind !== 'tv' || title.tmdbId === null) {
 		return {
 			kind: title?.kind ?? null,
@@ -1998,6 +2000,68 @@ async function linkedSeries(
 		)
 		? there
 		: null;
+}
+
+/**
+ * A series IMDb lists whole whose seasons TMDB keeps as shows of their own, without the series' id:
+ * IMDb's Monster (tt13207736) is TMDB's DAHMER (113988), Monsters: The Lyle and Erik Menendez Story
+ * (225634) and Monster: The Ed Gein Story (286801), and TMDB's find knows the series not at all.
+ * Each file IMDb's list placed is the TMDB episode IMDb's own id of it finds, where every one of
+ * them finds an episode of one show: `Monster.S02E01.Blame.It.on.the.Rain` is 225634's S1E1.
+ */
+async function splitSeries(
+	listed: PlacedRelease,
+	sources: PlacementSources
+): Promise<PlacedRelease | null> {
+	if (!listed.imdbId || listed.tmdbId !== null) return null;
+	const imdbId = listed.imdbId;
+	const placed = listed.files.filter((file) => file.season !== null && file.episode !== null);
+	if (placed.length === 0 || placed.some((file) => file.episodeEnd !== null)) return null;
+	const seasons = new Map<number, Promise<Map<number, string>>>();
+	const found = await Promise.all(
+		placed.map(async (file) => {
+			if (!seasons.has(file.season!)) {
+				seasons.set(file.season!, sources.seasonEpisodes(imdbId, file.season!));
+			}
+			const tconst = (await seasons.get(file.season!)!)?.get(file.episode!);
+			const hit = tconst ? (await sources.find(tconst))?.tv_episode_results?.[0] : null;
+			return hit &&
+				typeof hit.show_id === 'number' &&
+				Number.isInteger(hit.season_number) &&
+				Number.isInteger(hit.episode_number)
+				? {
+						path: file.path,
+						show: hit.show_id as number,
+						season: hit.season_number as number,
+						episode: hit.episode_number as number,
+					}
+				: null;
+		})
+	);
+	if (found.some((hit) => !hit)) return null;
+	const shows = new Set(found.map((hit) => hit!.show));
+	if (shows.size !== 1) return null;
+	const [tmdbId] = shows;
+	if (deleted(await sources.show(tmdbId))) return null;
+	const at = new Map(found.map((hit) => [hit!.path, hit!]));
+	const files = await Promise.all(
+		listed.files.map(async (file) => {
+			const hit = at.get(file.path);
+			if (!hit) return file;
+			const id =
+				((await sources.season(tmdbId, hit.season))?.episodes as any[] | undefined)?.find(
+					(row) => row?.episode_number === hit.episode
+				)?.id ?? null;
+			return {
+				...file,
+				season: hit.season,
+				episode: hit.episode,
+				episodeEnd: null,
+				tmdbEpisodeId: Number.isInteger(id) ? (id as number) : null,
+			};
+		})
+	);
+	return { ...listed, tmdbId, files };
 }
 
 /** A release's files on one TMDB show; `hit` when the anime index named the show. */
