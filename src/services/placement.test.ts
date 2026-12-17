@@ -5293,10 +5293,14 @@ describe("a pack's files of another show its name dates years apart", () => {
 		expect(serial.length).toBeGreaterThanOrEqual(12);
 		for (const f of serial) {
 			const n = Number(/1939 E(\d{2})/.exec(f.path)![1]);
-			// `E07 Primative Urge` names no chapter: TMDB's is "Primitive Urge"
-			expect([f.path, f.kind, f.tmdbId, f.season, f.episode]).toEqual(
-				n === 7 ? [f.path, undefined, undefined, null, null] : [f.path, 'tv', 342652, 1, n]
-			);
+			// `E07 Primative Urge` is TMDB's E7 "Primitive Urge" but for a letter
+			expect([f.path, f.kind, f.tmdbId, f.season, f.episode]).toEqual([
+				f.path,
+				'tv',
+				342652,
+				1,
+				n,
+			]);
 		}
 		expect(placed.files.find((f) => f.path.includes('1979 S01E01+E02'))).toMatchObject({
 			season: 1,

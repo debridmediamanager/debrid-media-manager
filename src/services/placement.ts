@@ -852,7 +852,30 @@ async function otherShowLook(
 			anime
 		);
 		const byTitle = titledEach.get(there) ?? [];
-		if (!there.skipped) take(left, there, (n) => byTitle[n] && there.files[n].season !== null);
+		// or, on the show of the year the file's name gives, its own number's episode titled as the file
+		// is but for a letter or two: `Buck Rogers 1939 E07 Primative Urge` is the serial's E7 "Primitive
+		// Urge"
+		const near = await Promise.all(
+			left.map(async ({ numbers, year }, n) => {
+				const at = there.files[n];
+				if (byTitle[n] || at.season === null || !year) return false;
+				if (yearOf((await sources.show(tmdbId))?.first_air_date) !== apart(year)) return false;
+				if (at.episode !== numbers.episode) return false;
+				const stem = release.files[left[n].at].path.split('/').pop() ?? '';
+				const own = titleOf(stem, numbers)?.whole ?? '';
+				const name = (((await sources.season(tmdbId, at.season))?.episodes as any[]) ?? []).find(
+					(row) => row?.episode_number === at.episode
+				)?.name;
+				const theirs = titleText(typeof name === 'string' ? name : '')?.whole ?? '';
+				return (
+					own.replace(/ /g, '').length >= 8 &&
+					own.split(' ').length === theirs.split(' ').length &&
+					distance(own, theirs) <= 2
+				);
+			})
+		);
+		if (!there.skipped)
+			take(left, there, (n) => (byTitle[n] || near[n]) && there.files[n].season !== null);
 	}
 	const files = [...placed.files];
 	for (const { at, show, year } of left) {
