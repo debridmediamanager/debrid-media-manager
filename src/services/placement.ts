@@ -2243,12 +2243,21 @@ async function placeFiles(
 				fileNumbers(release.name, file.folder, file.path, release.files.length === 1),
 		});
 	}
-	const numbers = sequelSeasons(
+	const sequeled = sequelSeasons(
 		release,
 		placement,
 		stackedParts(absoluteFolders(read, placement.seasons)),
 		anime
 	);
+	const numbers = sequeled;
+	const packSeasons = new Map<number, Set<number>>();
+	for (const n of numbers)
+		if (n && n.season !== null && n.end === null)
+			packSeasons.set(n.season, (packSeasons.get(n.season) ?? new Set()).add(n.episode));
+	placement = {
+		...placement,
+		packSeasons: new Map([...packSeasons].map(([season, set]) => [season, set.size])),
+	};
 	await slice();
 	// a release's one file named by a hash is titled as the release: Usenet's
 	// `SpongeBob.SquarePants.1999.S10E25.Yeti.Krabs.…` holds `1501ec8cb21ed376ee71db04c4bb2dfb.mkv`

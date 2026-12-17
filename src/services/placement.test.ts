@@ -67,6 +67,7 @@ import office from '@/test/fixtures/placement/office-tvdb-order.json';
 import oneSeasonComplete from '@/test/fixtures/placement/one-season-complete.json';
 import otherShows from '@/test/fixtures/placement/other-show-files.json';
 import partFigures from '@/test/fixtures/placement/part-figures.json';
+import packSeasonsSized from '@/test/fixtures/placement/pack-seasons-sized-as-tmdb.json';
 import partBeforeEpisode from '@/test/fixtures/placement/part-number-before-episode.json';
 import partSpokenWrittenOut from '@/test/fixtures/placement/part-spoken-written-out.json';
 import partTitlesSpoken from '@/test/fixtures/placement/part-titles-spoken.json';
@@ -5216,5 +5217,31 @@ describe('episodes TMDB titles with roman numerals alone', () => {
 		];
 		for (const [numeral, episode] of expected)
 			expect([numeral, at(numeral).episode]).toEqual([numeral, episode]);
+	});
+});
+
+describe("a pack whose seasons hold as many episodes as TMDB's", () => {
+	// rex-fun 2026-12-17: Exiled-Destiny's `Monster Farm` pack numbers `s02e01`-`s02e22` and
+	// `s03e01`-`s03e25`, as many as TMDB's Monster Rancher seasons 2 and 3 hold. The Fribb list files
+	// the second Japanese series on TMDB's season 3, so the `s02` files were placed on S3E1-E22 beside
+	// the pack's own `s03` ones.
+	it('places each season on TMDB\'s season of that number', async () => {
+		const data = packSeasonsSized;
+		const index = buildAnimeIndex(
+			buildFranchiseIndex(data.answers.anime.fribb as FribbAnimeEntry[]),
+			data.answers.anime.titles
+		);
+		const {
+			releases: [placed],
+		} = await place([{ ...(data.requests[0] as PlaceRequest), parts: true, shows: true }], Infinity, {
+			...recordedSources(data.answers),
+			anime: async () => index,
+		});
+		const coded = placed.files.filter((f) => /s0[23]e\d{2}/.test(f.path));
+		expect(coded.length).toBe(47);
+		for (const f of coded) {
+			const [, s, e] = /s0([23])e(\d{2})/.exec(f.path)!;
+			expect([f.path, f.season, f.episode]).toEqual([f.path, Number(s), Number(e)]);
+		}
 	});
 });

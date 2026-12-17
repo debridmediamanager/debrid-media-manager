@@ -74,6 +74,8 @@ export interface PlacementShow {
 	imdbId: string | null;
 	/** TMDB's name and original name: a release named as one of them plus a subtitle is another series. */
 	names: string[];
+	/** How many episodes the release's files number in each season they name (`s02e01`-`s02e22`: 22). */
+	packSeasons?: Map<number, number>;
 	seasons: TmdbSeason[];
 	/**
 	 * The episodes TMDB lists in a season, ascending; null when the list could not be read.
@@ -1304,17 +1306,25 @@ async function placeByRules(
 		// a pack titled by the show itself whose scene-numbered file names a later season TMDB lists is
 		// that season's, not the packer's own count of the show's first entry: `[Okay-Subs] Fate Zero`'s
 		// `FateZero (2011) - s02e01` is TMDB's S2E1, though AniDB keeps the second cour on TVDB's season 1
+		// as is one whose season holds as many episodes as TMDB's of that number: Exiled-Destiny's
+		// `Monster Farm` `s02e01`-`s02e22` are Monster Rancher's S2, though the dataset files the second
+		// Japanese series on TMDB's season 3
+		const sized =
+			season !== null &&
+			(show.packSeasons?.get(season) ?? 0) >= 4 &&
+			show.packSeasons?.get(season) === counts.get(season);
 		const laterListed =
 			hit?.numbered &&
 			season !== null &&
 			season > 1 &&
 			season !== hit.target.tvdbSeason &&
 			hit.target.season > 0 &&
-			hit.target.season < season &&
 			namedEpisodes(file).size > 0 &&
-			show.names.some(
-				(name) => normalizeTitle(name) === normalizeTitle(parseName(ownRelease).title)
-			) &&
+			((hit.target.season < season &&
+				show.names.some(
+					(name) => normalizeTitle(name) === normalizeTitle(parseName(ownRelease).title)
+				)) ||
+				sized) &&
 			(await fits(season, episode));
 		if (hit?.numbered && hit.target.tmdb === show.tmdbId && !laterListed) {
 			scene = false;
