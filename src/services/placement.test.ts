@@ -80,6 +80,7 @@ import qiNumberedSpecials from '@/test/fixtures/placement/qi-numbered-specials.j
 import releaseTags from '@/test/fixtures/placement/release-tags.json';
 import cases from '@/test/fixtures/placement/releases.json';
 import revival from '@/test/fixtures/placement/revival-seasons.json';
+import runningCountSeasons from '@/test/fixtures/placement/running-count-seasons.json';
 import romanTitles from '@/test/fixtures/placement/roman-numeral-titles.json';
 import fun1022 from '@/test/fixtures/placement/rex-fun-2026-10-22.json';
 import fun1023 from '@/test/fixtures/placement/rex-fun-2026-10-23.json';
@@ -5326,5 +5327,31 @@ describe('files of a spin-off TMDB keeps among the show\'s specials', () => {
 			season: 5,
 			episode: 1,
 		});
+	});
+});
+
+describe('a season TMDB numbers by the show\'s running count', () => {
+	// rex-fun 2026-12-17: Coalgirls' Hunter x Hunter numbers its run on through `001`-`062`,
+	// `s02e63`-`s02e136` and `s03e137`-`s03e148`, as TMDB's seasons do (S2 lists E63-E136). TVDB's
+	// season 2 counts from 1, so `s02e63` was aligned as TVDB's S2E63, TMDB's S2E121, beside the
+	// pack's own `s02e121`.
+	it('places each file on TMDB\'s episode of its own number', async () => {
+		const data = runningCountSeasons;
+		const index = buildAnimeIndex(
+			buildFranchiseIndex(data.answers.anime.fribb as FribbAnimeEntry[]),
+			data.answers.anime.titles
+		);
+		const {
+			releases: [placed],
+		} = await place([{ ...(data.requests[0] as PlaceRequest), parts: true, shows: true }], Infinity, {
+			...recordedSources(data.answers),
+			anime: async () => index,
+		});
+		const coded = placed.files.filter((f) => /s0[23]e\d+/.test(f.path));
+		expect(coded.length).toBe(86);
+		for (const f of coded) {
+			const [, s, e] = /s0([23])e(\d+)/.exec(f.path)!;
+			expect([f.path, f.season, f.episode]).toEqual([f.path, Number(s), Number(e)]);
+		}
 	});
 });

@@ -1426,8 +1426,19 @@ async function placeByRules(
 				if (found) return { ...found, episodeEnd: end > first.episode ? end : null };
 			}
 		}
+		// nor a number TMDB lists itself in a season it numbers by the show's running count: Coalgirls'
+		// Hunter x Hunter `s02e63` is TMDB's S2E63 (its S2 lists E63-E136), not TVDB's S2E63, TMDB's S2E121
+		const running = ((await show.episodes(season)) ?? []) as { episode: number }[];
+		const counted =
+			running.length > 0 &&
+			running[0].episode > 1 &&
+			running.some((row) => row.episode === episode);
 		const aligned =
-			show.aligned && numbers.part === undefined && numbers.end === null && season < 1900
+			show.aligned &&
+			!counted &&
+			numbers.part === undefined &&
+			numbers.end === null &&
+			season < 1900
 				? await show.aligned(season, episode)
 				: undefined;
 		// a later part only for a caller that reads `part`: one that does not files it as a copy
