@@ -2103,6 +2103,33 @@ const slice = eventLoopSlicer();
  * A release's files on one show, by the rules in `@/utils/episodePlacement`, as `answer` reports
  * them; `how` rewrites each file's rule.
  */
+const ROMAN_SEQUEL: Record<string, number> = { ii: 2, iii: 3, iv: 4, v: 5 };
+// `<show> ii ep01`, `<show>.III.E05`: the show's name, a roman numeral of its sequel, then the episode
+const SEQUEL_EPISODE = /^(.+?)[\s._-]+(ii|iii|iv|v)[\s._-]+(?:ep?|episode)?[\s._-]*(\d{1,3})(?![\d])/i;
+
+/**
+ * A pack's file named as the show with a sequel's roman numeral before its episode, and no season of
+ * its own, is that sequel's season where TMDB lists it as one: `Meteor Garden Complete Series` holds
+ * `meteor_garden_ep01` and `meteor_garden_ii_ep01`, TMDB's Meteor Garden S1E1 and S2E1 (Meteor
+ * Garden II). Only a name the show's own is, so a title ending in a numeral is not read as one.
+ */
+function sequelSeasons(
+	release: PlaceRequest,
+	placement: PlacementShow,
+	numbers: (FileNumbers | null)[]
+): (FileNumbers | null)[] {
+	const shows = placement.names.map(letters).filter(Boolean);
+	return numbers.map((own, at) => {
+		if (!own || own.season !== null || own.end !== null) return own;
+		const stem = (release.files[at].path.split('/').pop() ?? '').replace(/\.[a-z0-9]{2,4}$/i, '');
+		const m = SEQUEL_EPISODE.exec(stem);
+		if (!m || Number(m[3]) !== own.episode || !shows.includes(letters(m[1]))) return own;
+		const season = ROMAN_SEQUEL[m[2].toLowerCase()];
+		const listed = placement.seasons.find((row) => row.season === season);
+		return listed && own.episode <= listed.episodes ? { ...own, season } : own;
+	});
+}
+
 async function placeFiles(
 	release: PlaceRequest,
 	placement: PlacementShow,
@@ -2125,7 +2152,11 @@ async function placeFiles(
 				fileNumbers(release.name, file.folder, file.path, release.files.length === 1),
 		});
 	}
-	const numbers = stackedParts(absoluteFolders(read, placement.seasons));
+	const numbers = sequelSeasons(
+		release,
+		placement,
+		stackedParts(absoluteFolders(read, placement.seasons))
+	);
 	await slice();
 	// a release's one file named by a hash is titled as the release: Usenet's
 	// `SpongeBob.SquarePants.1999.S10E25.Yeti.Krabs.…` holds `1501ec8cb21ed376ee71db04c4bb2dfb.mkv`

@@ -119,6 +119,7 @@ import spanPastTitled from '@/test/fixtures/placement/span-past-titled-episode.j
 import spanishChapters from '@/test/fixtures/placement/spanish-chapter-numbers.json';
 import specialsByTitle from '@/test/fixtures/placement/specials-by-title.json';
 import seasonNamedAsShow from '@/test/fixtures/placement/season-named-as-show.json';
+import sequelNumeral from '@/test/fixtures/placement/sequel-numeral-in-pack.json';
 import spellingVariants from '@/test/fixtures/placement/spelling-variants.json';
 import splitShowGenericTitles from '@/test/fixtures/placement/split-show-generic-titles.json';
 import subtitledSpecials from '@/test/fixtures/placement/subtitled-specials.json';
@@ -4994,5 +4995,27 @@ describe('a first season TMDB names as the show', () => {
 		expect(placed.files.map((f) => [f.season, f.episode])).toEqual(
 			request.files.map((f) => [season, own(f.path)])
 		);
+	});
+});
+
+describe('a sequel numeral after the show in a pack', () => {
+	// rex-fun 2026-12-17: `Meteor Garden Complete Series` holds `meteor_garden_epNN-[jem].avi` and
+	// `meteor_garden_ii_epNN-[jem].avi`; TMDB lists Meteor Garden II as the show's season 2, yet
+	// each `_ii_` file was placed on the first series' episode of its number, as a second copy.
+	it('places the second series on season 2', async () => {
+		const request = sequelNumeral.requests[0] as PlaceRequest;
+		const {
+			releases: [placed],
+		} = await place(
+			[{ ...request, parts: true, shows: true }],
+			Infinity,
+			recordedSources(sequelNumeral.answers)
+		);
+		expect(placed.tmdbId).toBe(8082);
+		const byPath = new Map(placed.files.map((f) => [f.path, [f.season, f.episode]]));
+		for (const file of request.files) {
+			const [, ii, n] = /meteor_garden_(ii_)?ep(\d+)/.exec(file.path)!;
+			expect([file.path, byPath.get(file.path)]).toEqual([file.path, [ii ? 2 : 1, Number(n)]]);
+		}
 	});
 });

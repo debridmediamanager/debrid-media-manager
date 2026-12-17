@@ -1,0 +1,1531 @@
+{
+	"answers": {
+		"find": {
+			"tt0885981": {
+				"tv_results": [
+					{
+						"id": 8082,
+						"name": "Meteor Garden",
+						"adult": false,
+						"overview": "Shan Cai, whose parents are far from wealthy, attends Ying De University, the private school established exclusively for rich students. Besides being looked down by rich classmates, she has angered the leader of F4, Dao Ming Si.",
+						"softcore": false,
+						"genre_ids": [18, 35, 10766],
+						"media_type": "tv",
+						"popularity": 13.2109,
+						"vote_count": 26,
+						"poster_path": "/88ucpY4QXb8E80Q1QoIlUoKE1Ct.jpg",
+						"vote_average": 7,
+						"backdrop_path": "/nhQx2xS2ng1Uo30uunqH9RK3bQs.jpg",
+						"original_name": "流星花園",
+						"first_air_date": "2001-04-21",
+						"origin_country": ["TW"],
+						"original_language": "zh"
+					}
+				],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"8082": {
+				"id": 8082,
+				"name": "Meteor Garden",
+				"type": "Scripted",
+				"adult": false,
+				"genres": [
+					{
+						"id": 18,
+						"name": "Drama"
+					},
+					{
+						"id": 35,
+						"name": "Comedy"
+					},
+					{
+						"id": 10766,
+						"name": "Soap"
+					}
+				],
+				"status": "Ended",
+				"seasons": [
+					{
+						"id": 18135,
+						"name": "Specials",
+						"air_date": "2001-09-27",
+						"vote_average": 0,
+						"episode_count": 8,
+						"season_number": 0
+					},
+					{
+						"id": 18133,
+						"name": "Season 1",
+						"air_date": "2001-04-21",
+						"vote_average": 0,
+						"episode_count": 29,
+						"season_number": 1
+					},
+					{
+						"id": 18134,
+						"name": "Season 2",
+						"air_date": "2002-11-11",
+						"vote_average": 0,
+						"episode_count": 31,
+						"season_number": 2
+					}
+				],
+				"tagline": "",
+				"homepage": "http://www.cts.com.tw/prog/drama/meteorgarden/",
+				"keywords": {
+					"results": [
+						{
+							"id": 128,
+							"name": "love triangle"
+						},
+						{
+							"id": 9840,
+							"name": "romance"
+						},
+						{
+							"id": 12541,
+							"name": "misunderstanding"
+						},
+						{
+							"id": 13141,
+							"name": "based on manga"
+						},
+						{
+							"id": 18087,
+							"name": "attempted rape"
+						},
+						{
+							"id": 189141,
+							"name": "rich man poor woman"
+						},
+						{
+							"id": 190327,
+							"name": "sexual assault"
+						},
+						{
+							"id": 295738,
+							"name": "school bullying"
+						}
+					]
+				},
+				"softcore": false,
+				"languages": ["zh"],
+				"popularity": 14.245,
+				"vote_count": 26,
+				"poster_path": "/88ucpY4QXb8E80Q1QoIlUoKE1Ct.jpg",
+				"external_ids": {
+					"imdb_id": "tt0885981",
+					"tvdb_id": 73293,
+					"tvrage_id": null,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": "/en/meteor_garden",
+					"wikidata_id": "Q545333",
+					"freebase_mid": "/m/02wklp",
+					"instagram_id": null
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Meteor Garden",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Shan Cai, whose parents are far from wealthy, attends Ying De University, the private school established exclusively for rich students. Besides being looked down by rich classmates, she has angered the leader of F4, Dao Ming Si."
+							},
+							"name": "English",
+							"iso_639_1": "en",
+							"iso_3166_1": "US",
+							"english_name": "English"
+						},
+						{
+							"data": {
+								"name": "流星花园",
+								"tagline": "",
+								"homepage": "",
+								"overview": "　　故事的起源在一所超级白金学院——英德学院，它是四大家族为培养优秀后代而创立的一所贵族大学。因此，身为四大家族之后的F4在学校里的地位可想而知，从幼稚园、国小、高中一直到大学，学校里没有人敢反抗F4这四个霸气的大男生。直到她的出现，搞乱了这看似控制得宜的局面。她，杉菜，一介平凡女子，带着父母要她飞上枝头变凤凰的梦想来到这里。好友李真不小心恼怒了F4的首领——道明寺，并引发了杉菜为友情出头，从此展开了她与F4之间的爱恨情仇。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "CN",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "本故事主要是圍繞在一個出身貧寒的杉菜被愛錢父母強迫就讀一間貴族學校，和她如何因故與個性跋扈的富家子弟道明寺墜入情網。故事背景是在一所由在政經界最具影響力的四大家族為培養優秀後代而創立的貴族學校：英德學院。四大家族的繼承人－道明寺、花澤類、西門、美作號稱F4（Flower 4、花之四人組）在學校有著各種特權。但沒想到他們囂張跋扈的行為在遇到出身貧寒的杉菜後有了轉變。杉菜不畏強權，一個人挺身挑戰F4，而身為F4之首的道明寺竟然因此欣賞上她、不顧家族反對與杉菜交往……"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "TW",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "日本語",
+							"iso_639_1": "ja",
+							"iso_3166_1": "JP",
+							"english_name": "Japanese"
+						},
+						{
+							"data": {
+								"name": "Vườn Sao Băng",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Sam Thái là một cô gái xinh đẹp nhà nghèo, nghĩa khí. Cha mẹ của Sam Thái cố gắng dành dụm tiền cho cô vào học trong một ngôi trường thượng lưu. Sam Thái đã đụng độ với bốn học sinh nam tự xưng danh là F4. Sau cuộc khai chiến của đôi bên, nhóm F4 không chịu thua vì đây là lần đầu tiên có học sinh trong trường dám chống lại họ và kế hoạch \"trù dập\" con nhỏ \"khó ưa\" Sam Thái bắt đầu được triển khai."
+							},
+							"name": "Tiếng Việt",
+							"iso_639_1": "vi",
+							"iso_3166_1": "VN",
+							"english_name": "Vietnamese"
+						},
+						{
+							"data": {
+								"name": "รักใสใส หัวใจ 4ดวง",
+								"tagline": "",
+								"homepage": "",
+								"overview": "ตงซานไช่ หญิงสาวธรรมดาที่เข้าเรียนมหาวิทยาลัยหรูแห่งหนึ่ง และได้ขัดแย้งกับกลุ่ม F4 ซึ่งเป็นกลุ่มลูกหลานมหาเศรษฐี โดยมี เต้าหมิงซื่อ หัวหน้ากลุ่มที่นิสัยเอาแต่ใจเป็นคนแรกที่ตกหลุมรักซานไช่ แต่เธอไม่ได้สนใจเขาและดันไปชอบ ฮวาเจ๋อเล่ย เพื่อนของเขาแทน ความรักที่ซับซ้อนระหว่างทั้งสามคนนี้ นำไปสู่ความขัดแย้งกับมารดาของเต้าหมิงซื่อที่พยายามทุกวิถีทางเพื่อกีดกันความสัมพันธ์"
+							},
+							"name": "ไทย",
+							"iso_639_1": "th",
+							"iso_3166_1": "TH",
+							"english_name": "Thai"
+						},
+						{
+							"data": {
+								"name": "流星花園",
+								"tagline": "",
+								"homepage": "",
+								"overview": "本故事主要是圍繞在一個出身貧寒的杉菜被愛錢父母強迫就讀一間貴族學校，和她如何因故與個性跋扈的富家子弟道明寺墜入情網。故事背景是在一所由在政經界最具影響力的四大家族為培養優秀後代而創立的貴族學校：英德學院。四大家族的繼承人－道明寺、花澤類、西門、美作號稱 F4（Flower 4、花之四人組）在學校有著各種特權。但沒想到他們囂張跋扈的行為在遇到出身貧寒的杉菜後有了轉變。杉菜不畏強權，一個人挺身挑戰 F4，而身為 F4 之首的道明寺竟然因此欣賞上她、不顧家族反對與杉菜交往……"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "HK",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "한국어",
+							"iso_639_1": "ko",
+							"iso_3166_1": "KR",
+							"english_name": "Korean"
+						},
+						{
+							"data": {
+								"name": "Meteor Garden",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Shan Cai, dont les parents sont loin d'être riches, fréquente la Ying De University, une université privée réservée exclusivement aux étudiants fortunés. Non seulement ses camarades de classe riches la méprisent, mais elle s'est également attiré les foudres du chef du groupe F4, Dao Ming Si."
+							},
+							"name": "français",
+							"iso_639_1": "fr",
+							"iso_3166_1": "FR",
+							"english_name": "French"
+						}
+					]
+				},
+				"vote_average": 7,
+				"backdrop_path": "/nhQx2xS2ng1Uo30uunqH9RK3bQs.jpg",
+				"in_production": false,
+				"last_air_date": "2002-12-25",
+				"original_name": "流星花園",
+				"first_air_date": "2001-04-21",
+				"origin_country": ["TW"],
+				"episode_run_time": [],
+				"spoken_languages": [
+					{
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"english_name": "Chinese"
+					}
+				],
+				"number_of_seasons": 2,
+				"original_language": "zh",
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "流星花园",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "",
+							"title": "유성화원",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "รักใสใสหัวใจสี่ดวง",
+							"iso_3166_1": "TH"
+						},
+						{
+							"type": "pinyin transliteration",
+							"title": "Liúxīng Huāyuán",
+							"iso_3166_1": "TW"
+						}
+					]
+				},
+				"number_of_episodes": 60,
+				"production_countries": [
+					{
+						"name": "Taiwan",
+						"iso_3166_1": "TW"
+					}
+				]
+			}
+		},
+		"season": {
+			"8082/1": {
+				"id": 18133,
+				"_id": "52578fbd760ee36aaa6bf6aa",
+				"name": "Season 1",
+				"air_date": "2001-04-21",
+				"episodes": [
+					{
+						"id": 393705,
+						"name": "Episode 1",
+						"runtime": 39,
+						"show_id": 8082,
+						"air_date": "2001-04-21",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 393703,
+						"name": "Episode 2",
+						"runtime": 44,
+						"show_id": 8082,
+						"air_date": "2001-04-22",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 393704,
+						"name": "Episode 3",
+						"runtime": 40,
+						"show_id": 8082,
+						"air_date": "2001-04-23",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 3,
+						"production_code": ""
+					},
+					{
+						"id": 393707,
+						"name": "Episode 4",
+						"runtime": 41,
+						"show_id": 8082,
+						"air_date": "2001-04-24",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 4,
+						"production_code": ""
+					},
+					{
+						"id": 393702,
+						"name": "Episode 5",
+						"runtime": 42,
+						"show_id": 8082,
+						"air_date": "2001-04-25",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 393706,
+						"name": "Episode 6",
+						"runtime": 41,
+						"show_id": 8082,
+						"air_date": "2001-04-26",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 6,
+						"production_code": ""
+					},
+					{
+						"id": 393708,
+						"name": "Episode 7",
+						"runtime": 41,
+						"show_id": 8082,
+						"air_date": "2001-04-27",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 7,
+						"production_code": ""
+					},
+					{
+						"id": 393712,
+						"name": "Episode 8",
+						"runtime": 42,
+						"show_id": 8082,
+						"air_date": "2001-04-28",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 8,
+						"production_code": ""
+					},
+					{
+						"id": 393710,
+						"name": "Episode 9",
+						"runtime": 42,
+						"show_id": 8082,
+						"air_date": "2001-04-29",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 9,
+						"production_code": ""
+					},
+					{
+						"id": 393709,
+						"name": "Episode 10",
+						"runtime": 42,
+						"show_id": 8082,
+						"air_date": "2001-04-30",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 10,
+						"production_code": ""
+					},
+					{
+						"id": 393714,
+						"name": "Episode 11",
+						"runtime": 41,
+						"show_id": 8082,
+						"air_date": "2001-05-01",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 11,
+						"production_code": ""
+					},
+					{
+						"id": 393713,
+						"name": "Episode 12",
+						"runtime": 43,
+						"show_id": 8082,
+						"air_date": "2001-05-02",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 12,
+						"production_code": ""
+					},
+					{
+						"id": 393711,
+						"name": "Episode 13",
+						"runtime": 41,
+						"show_id": 8082,
+						"air_date": "2001-05-03",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 13,
+						"production_code": ""
+					},
+					{
+						"id": 393718,
+						"name": "Episode 14",
+						"runtime": 43,
+						"show_id": 8082,
+						"air_date": "2001-05-04",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 14,
+						"production_code": ""
+					},
+					{
+						"id": 393716,
+						"name": "Episode 15",
+						"runtime": 43,
+						"show_id": 8082,
+						"air_date": "2001-05-05",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 15,
+						"production_code": ""
+					},
+					{
+						"id": 393719,
+						"name": "Episode 16",
+						"runtime": 44,
+						"show_id": 8082,
+						"air_date": "2001-05-06",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 16,
+						"production_code": ""
+					},
+					{
+						"id": 393720,
+						"name": "Episode 17",
+						"runtime": 44,
+						"show_id": 8082,
+						"air_date": "2001-05-07",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 17,
+						"production_code": ""
+					},
+					{
+						"id": 393715,
+						"name": "Episode 18",
+						"runtime": 43,
+						"show_id": 8082,
+						"air_date": "2001-05-08",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 18,
+						"production_code": ""
+					},
+					{
+						"id": 393717,
+						"name": "Episode 19",
+						"runtime": 42,
+						"show_id": 8082,
+						"air_date": "2001-05-09",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 19,
+						"production_code": ""
+					},
+					{
+						"id": 6452388,
+						"name": "Episode 20",
+						"runtime": 44,
+						"show_id": 8082,
+						"air_date": "2001-05-10",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 20,
+						"production_code": ""
+					},
+					{
+						"id": 6452394,
+						"name": "Episode 21",
+						"runtime": 45,
+						"show_id": 8082,
+						"air_date": "2001-05-11",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 21,
+						"production_code": ""
+					},
+					{
+						"id": 6452398,
+						"name": "Episode 22",
+						"runtime": 44,
+						"show_id": 8082,
+						"air_date": "2001-05-12",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 22,
+						"production_code": ""
+					},
+					{
+						"id": 6452403,
+						"name": "Episode 23",
+						"runtime": 45,
+						"show_id": 8082,
+						"air_date": "2001-05-13",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 23,
+						"production_code": ""
+					},
+					{
+						"id": 6452409,
+						"name": "Episode 24",
+						"runtime": 46,
+						"show_id": 8082,
+						"air_date": "2001-05-14",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 24,
+						"production_code": ""
+					},
+					{
+						"id": 6452415,
+						"name": "Episode 25",
+						"runtime": 43,
+						"show_id": 8082,
+						"air_date": "2001-05-15",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 25,
+						"production_code": ""
+					},
+					{
+						"id": 6452418,
+						"name": "Episode 26",
+						"runtime": 42,
+						"show_id": 8082,
+						"air_date": "2001-05-16",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 26,
+						"production_code": ""
+					},
+					{
+						"id": 6452421,
+						"name": "Episode 27",
+						"runtime": 43,
+						"show_id": 8082,
+						"air_date": "2001-05-17",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 27,
+						"production_code": ""
+					},
+					{
+						"id": 6452424,
+						"name": "Episode 28",
+						"runtime": 44,
+						"show_id": 8082,
+						"air_date": "2001-05-18",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 28,
+						"production_code": ""
+					},
+					{
+						"id": 6452428,
+						"name": "Episode 29",
+						"runtime": 43,
+						"show_id": 8082,
+						"air_date": "2001-05-19",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 1,
+						"episode_number": 29,
+						"production_code": ""
+					}
+				],
+				"networks": [
+					{
+						"id": 401,
+						"name": "CTS",
+						"logo_path": "/vYmVFpUIzodAYpVyUzkW62n9Dz.png",
+						"origin_country": "TW"
+					}
+				],
+				"vote_average": 0,
+				"season_number": 1
+			},
+			"8082/0": {
+				"id": 18135,
+				"_id": "52578fbd760ee36aaa6bf6c6",
+				"name": "Specials",
+				"air_date": "2001-09-27",
+				"episodes": [
+					{
+						"id": 393760,
+						"name": "Mei Zuo's Chapter",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2001-09-27",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 393761,
+						"name": "Xi Men's Chapter",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 393762,
+						"name": "Dao Ming Si's Chapter",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 3,
+						"production_code": ""
+					},
+					{
+						"id": 6422653,
+						"name": "Episode 4",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 4,
+						"production_code": ""
+					},
+					{
+						"id": 6422698,
+						"name": "Episode 5",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 6422727,
+						"name": "Episode 6",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 6,
+						"production_code": ""
+					},
+					{
+						"id": 6422728,
+						"name": "Episode 7",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 7,
+						"production_code": ""
+					},
+					{
+						"id": 7692722,
+						"name": "Episode 8",
+						"runtime": 7,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 8,
+						"production_code": ""
+					}
+				],
+				"networks": [
+					{
+						"id": 401,
+						"name": "CTS",
+						"logo_path": "/vYmVFpUIzodAYpVyUzkW62n9Dz.png",
+						"origin_country": "TW"
+					}
+				],
+				"vote_average": 0,
+				"season_number": 0
+			},
+			"8082/2": {
+				"id": 18134,
+				"_id": "52578fbd760ee36aaa6bf6b8",
+				"name": "Season 2",
+				"air_date": "2002-11-11",
+				"episodes": [
+					{
+						"id": 393732,
+						"name": "Episode 1",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-11-11",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 393730,
+						"name": "Episode 2",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-11-12",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 393731,
+						"name": "Episode 3",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-11-13",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 3,
+						"production_code": ""
+					},
+					{
+						"id": 393729,
+						"name": "Episode 4",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-11-14",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 4,
+						"production_code": ""
+					},
+					{
+						"id": 393733,
+						"name": "Episode 5",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-11-15",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 393734,
+						"name": "Episode 6",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-11-18",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 6,
+						"production_code": ""
+					},
+					{
+						"id": 393735,
+						"name": "Episode 7",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-11-19",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 7,
+						"production_code": ""
+					},
+					{
+						"id": 393736,
+						"name": "Episode 8",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-11-20",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 8,
+						"production_code": ""
+					},
+					{
+						"id": 393737,
+						"name": "Episode 9",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-11-21",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 9,
+						"production_code": ""
+					},
+					{
+						"id": 393738,
+						"name": "Episode 10",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-11-25",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 10,
+						"production_code": ""
+					},
+					{
+						"id": 393739,
+						"name": "Episode 11",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-11-26",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 11,
+						"production_code": ""
+					},
+					{
+						"id": 393741,
+						"name": "Episode 12",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-11-27",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 12,
+						"production_code": ""
+					},
+					{
+						"id": 393740,
+						"name": "Episode 13",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-11-28",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 13,
+						"production_code": ""
+					},
+					{
+						"id": 393742,
+						"name": "Episode 14",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-02",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 14,
+						"production_code": ""
+					},
+					{
+						"id": 393743,
+						"name": "Episode 15",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-03",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 15,
+						"production_code": ""
+					},
+					{
+						"id": 393744,
+						"name": "Episode 16",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-04",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 16,
+						"production_code": ""
+					},
+					{
+						"id": 393745,
+						"name": "Episode 17",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-05",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 17,
+						"production_code": ""
+					},
+					{
+						"id": 393746,
+						"name": "Episode 18",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-06",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 18,
+						"production_code": ""
+					},
+					{
+						"id": 393748,
+						"name": "Episode 19",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-09",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 19,
+						"production_code": ""
+					},
+					{
+						"id": 393747,
+						"name": "Episode 20",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-10",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 20,
+						"production_code": ""
+					},
+					{
+						"id": 393749,
+						"name": "Episode 21",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-11",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 21,
+						"production_code": ""
+					},
+					{
+						"id": 393750,
+						"name": "Episode 22",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-12",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 22,
+						"production_code": ""
+					},
+					{
+						"id": 393751,
+						"name": "Episode 23",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-13",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 23,
+						"production_code": ""
+					},
+					{
+						"id": 393753,
+						"name": "Episode 24",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-16",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 24,
+						"production_code": ""
+					},
+					{
+						"id": 393752,
+						"name": "Episode 25",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-17",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 25,
+						"production_code": ""
+					},
+					{
+						"id": 393755,
+						"name": "Episode 26",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-18",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 26,
+						"production_code": ""
+					},
+					{
+						"id": 393754,
+						"name": "Episode 27",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-19",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 27,
+						"production_code": ""
+					},
+					{
+						"id": 393756,
+						"name": "Episode 28",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-20",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 28,
+						"production_code": ""
+					},
+					{
+						"id": 393759,
+						"name": "Episode 29",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-23",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 29,
+						"production_code": ""
+					},
+					{
+						"id": 393757,
+						"name": "Episode 30",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-24",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 30,
+						"production_code": ""
+					},
+					{
+						"id": 393758,
+						"name": "Episode 31",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2002-12-25",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 2,
+						"episode_number": 31,
+						"production_code": ""
+					}
+				],
+				"networks": [
+					{
+						"id": 401,
+						"name": "CTS",
+						"logo_path": "/vYmVFpUIzodAYpVyUzkW62n9Dz.png",
+						"origin_country": "TW"
+					}
+				],
+				"vote_average": 0,
+				"season_number": 2
+			}
+		},
+		"episodeShow": {
+			"tt1162719": "tt0885981"
+		},
+		"seasonEpisodes": {},
+		"anime": {
+			"fribb": [],
+			"titles": []
+		}
+	},
+	"requests": [
+		{
+			"name": "Meteor Garden Complete Series",
+			"imdbId": "tt1162719",
+			"files": [
+				{
+					"path": "meteor_garden_ep01-[jem].avi",
+					"folder": "",
+					"duration": 2833.7
+				},
+				{
+					"path": "meteor_garden_ep02-[jem].avi",
+					"folder": "",
+					"duration": 2734.3
+				},
+				{
+					"path": "meteor_garden_ep03-[jem].avi",
+					"folder": "",
+					"duration": 2850
+				},
+				{
+					"path": "meteor_garden_ep04-[jem].avi",
+					"folder": "",
+					"duration": 2721.1
+				},
+				{
+					"path": "meteor_garden_ep05-[jem].avi",
+					"folder": "",
+					"duration": 2731.8
+				},
+				{
+					"path": "meteor_garden_ep06-[jem].avi",
+					"folder": "",
+					"duration": 2787.4
+				},
+				{
+					"path": "meteor_garden_ep07-[jem].avi",
+					"folder": "",
+					"duration": 2698.8
+				},
+				{
+					"path": "meteor_garden_ep08-[jem].avi",
+					"folder": "",
+					"duration": 2741.6
+				},
+				{
+					"path": "meteor_garden_ep09-[jem].avi",
+					"folder": "",
+					"duration": 2766.2
+				},
+				{
+					"path": "meteor_garden_ep10-[jem].avi",
+					"folder": "",
+					"duration": 2724.4
+				},
+				{
+					"path": "meteor_garden_ep11-[jem].avi",
+					"folder": "",
+					"duration": 2772.9
+				},
+				{
+					"path": "meteor_garden_ep12-[jem].avi",
+					"folder": "",
+					"duration": 2695.2
+				},
+				{
+					"path": "meteor_garden_ep13-[jem].avi",
+					"folder": "",
+					"duration": 2764.4
+				},
+				{
+					"path": "meteor_garden_ep14-[jem].avi",
+					"folder": "",
+					"duration": 2763.8
+				},
+				{
+					"path": "meteor_garden_ep15-[jem].avi",
+					"folder": "",
+					"duration": 2674.4
+				},
+				{
+					"path": "meteor_garden_ep16-[jem].avi",
+					"folder": "",
+					"duration": 2672.8
+				},
+				{
+					"path": "meteor_garden_ep17-[jem].avi",
+					"folder": "",
+					"duration": 2733.9
+				},
+				{
+					"path": "meteor_garden_ep18-[jem].avi",
+					"folder": "",
+					"duration": 2673.6
+				},
+				{
+					"path": "meteor_garden_ep19-[jem].avi",
+					"folder": "",
+					"duration": 2638.8
+				},
+				{
+					"path": "meteor_garden_ep20-[jem].avi",
+					"folder": "",
+					"duration": 2737
+				},
+				{
+					"path": "meteor_garden_ep21-[jem].avi",
+					"folder": "",
+					"duration": 2706.2
+				},
+				{
+					"path": "meteor_garden_ep22-[jem].avi",
+					"folder": "",
+					"duration": 2702.8
+				},
+				{
+					"path": "meteor_garden_ep23-[jem].avi",
+					"folder": "",
+					"duration": 2667.2
+				},
+				{
+					"path": "meteor_garden_ep24-[jem].avi",
+					"folder": "",
+					"duration": 2685.3
+				},
+				{
+					"path": "meteor_garden_ep25-[jem].avi",
+					"folder": "",
+					"duration": 2817.5
+				},
+				{
+					"path": "meteor_garden_ep26-[jem].avi",
+					"folder": "",
+					"duration": 2674.3
+				},
+				{
+					"path": "meteor_garden_ep27#[jem].avi",
+					"folder": "",
+					"duration": 3938.6
+				},
+				{
+					"path": "meteor_garden_ii_ep01-[jem].avi",
+					"folder": "",
+					"duration": 2870.1
+				},
+				{
+					"path": "meteor_garden_ii_ep02-[jem].avi",
+					"folder": "",
+					"duration": 2651
+				},
+				{
+					"path": "meteor_garden_ii_ep03-[jem].avi",
+					"folder": "",
+					"duration": 2758.4
+				},
+				{
+					"path": "meteor_garden_ii_ep04-[jem].avi",
+					"folder": "",
+					"duration": 2718.4
+				},
+				{
+					"path": "meteor_garden_ii_ep05-[jem].avi",
+					"folder": "",
+					"duration": 2653.9
+				},
+				{
+					"path": "meteor_garden_ii_ep06-[jem].avi",
+					"folder": "",
+					"duration": 2714.8
+				},
+				{
+					"path": "meteor_garden_ii_ep07-[jem].avi",
+					"folder": "",
+					"duration": 2789.2
+				},
+				{
+					"path": "meteor_garden_ii_ep08-[jem].avi",
+					"folder": "",
+					"duration": 2692.3
+				},
+				{
+					"path": "meteor_garden_ii_ep09-[jem].avi",
+					"folder": "",
+					"duration": 2780.9
+				},
+				{
+					"path": "meteor_garden_ii_ep10-[jem].avi",
+					"folder": "",
+					"duration": 2691.3
+				},
+				{
+					"path": "meteor_garden_ii_ep11-[jem].avi",
+					"folder": "",
+					"duration": 2680.2
+				},
+				{
+					"path": "meteor_garden_ii_ep12-[jem].avi",
+					"folder": "",
+					"duration": 2766.8
+				},
+				{
+					"path": "meteor_garden_ii_ep13-[jem].avi",
+					"folder": "",
+					"duration": 2555.3
+				},
+				{
+					"path": "meteor_garden_ii_ep14-[jem].avi",
+					"folder": "",
+					"duration": 2653.6
+				},
+				{
+					"path": "meteor_garden_ii_ep15-[jem].avi",
+					"folder": "",
+					"duration": 2738.2
+				},
+				{
+					"path": "meteor_garden_ii_ep16-[jem].avi",
+					"folder": "",
+					"duration": 2754.7
+				},
+				{
+					"path": "meteor_garden_ii_ep17-[jem].avi",
+					"folder": "",
+					"duration": 2780.8
+				},
+				{
+					"path": "meteor_garden_ii_ep18-[jem].avi",
+					"folder": "",
+					"duration": 2723.6
+				},
+				{
+					"path": "meteor_garden_ii_ep19-[jem].avi",
+					"folder": "",
+					"duration": 2721.8
+				},
+				{
+					"path": "meteor_garden_ii_ep20-[jem].avi",
+					"folder": "",
+					"duration": 2680.4
+				},
+				{
+					"path": "meteor_garden_ii_ep21-[jem].avi",
+					"folder": "",
+					"duration": 2786.8
+				},
+				{
+					"path": "meteor_garden_ii_ep22-[jem].avi",
+					"folder": "",
+					"duration": 2711.3
+				},
+				{
+					"path": "meteor_garden_ii_ep23-[jem].avi",
+					"folder": "",
+					"duration": 2792.3
+				},
+				{
+					"path": "meteor_garden_ii_ep24-[jem].avi",
+					"folder": "",
+					"duration": 2734.7
+				},
+				{
+					"path": "meteor_garden_ii_ep25-[jem].avi",
+					"folder": "",
+					"duration": 2787.3
+				},
+				{
+					"path": "meteor_garden_ii_ep26-[jem].avi",
+					"folder": "",
+					"duration": 2700.4
+				},
+				{
+					"path": "meteor_garden_ii_ep27-[jem].avi",
+					"folder": "",
+					"duration": 2764.9
+				},
+				{
+					"path": "meteor_garden_ii_ep28-[jem].avi",
+					"folder": "",
+					"duration": 2732.3
+				},
+				{
+					"path": "meteor_garden_ii_ep29-[jem].avi",
+					"folder": "",
+					"duration": 2784
+				}
+			]
+		}
+	]
+}
