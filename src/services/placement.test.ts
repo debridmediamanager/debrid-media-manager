@@ -120,6 +120,7 @@ import spanishChapters from '@/test/fixtures/placement/spanish-chapter-numbers.j
 import specialsByTitle from '@/test/fixtures/placement/specials-by-title.json';
 import seasonNamedAsShow from '@/test/fixtures/placement/season-named-as-show.json';
 import sequelNumeral from '@/test/fixtures/placement/sequel-numeral-in-pack.json';
+import showPrefixedTitles from '@/test/fixtures/placement/show-prefixed-titles.json';
 import showTitledLaterSeason from '@/test/fixtures/placement/show-titled-pack-later-season.json';
 import spellingVariants from '@/test/fixtures/placement/spelling-variants.json';
 import splitShowGenericTitles from '@/test/fixtures/placement/split-show-generic-titles.json';
@@ -5049,5 +5050,37 @@ describe("a fansub pack titled by the show, holding its later season's scene num
 				Number((later ?? first)![1]),
 			]);
 		}
+	});
+});
+
+describe('episode titles TMDB begins with the show', () => {
+	// rex-fun 2026-12-17: TMDB titles Octonauts' season 4 "Octonauts and the Baby Gator" and so on,
+	// in another order than the pack's `S04E11 - Baby Gator.mkv`, which was placed by its number
+	// on S4E11 "Octonauts and the Crawfish".
+	it('places each file on the episode its title names', async () => {
+		const request = showPrefixedTitles.requests[0] as PlaceRequest;
+		const {
+			releases: [placed],
+		} = await place(
+			[{ ...request, parts: true, shows: true }],
+			Infinity,
+			recordedSources(showPrefixedTitles.answers)
+		);
+		const tmdb = (showPrefixedTitles.answers.season as any)['37472/4'].episodes as {
+			episode_number: number;
+			name: string;
+		}[];
+		const key = (text: string) => text.toLowerCase().replace(/[^a-z]/g, '');
+		const byTitle = new Map(
+			tmdb.map((row) => [key(row.name.replace(/^Octonauts and (the )?/i, '')), row.episode_number])
+		);
+		const season4 = placed.files.filter((f) => f.path.startsWith('S04E'));
+		expect(season4.length).toBe(24);
+		for (const f of season4) {
+			const title = key(/^S04E\d+ - (.*)\.mkv$/.exec(f.path)![1]);
+			const expected = byTitle.get(title);
+			if (expected !== undefined) expect([f.path, f.season, f.episode]).toEqual([f.path, 4, expected]);
+		}
+		expect(season4.find((f) => f.path.includes('Baby Gator'))).toMatchObject({ season: 4, episode: 23 });
 	});
 });

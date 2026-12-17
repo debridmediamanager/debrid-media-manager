@@ -100571,77 +100571,13 @@
 					{
 						"path": "S04E11 - Baby Gator.mkv",
 						"season": 4,
-						"episode": 11,
+						"episode": 23,
 						"episodeEnd": null,
 						"how": "tmdb",
-						"tmdbEpisodeId": 1513792
+						"tmdbEpisodeId": 1513790
 					},
 					{
 						"path": "S04E12 - Bomber Worms.mkv",
-						"season": 4,
-						"episode": 12,
-						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 1513794
-					},
-					{
-						"path": "S04E13 - Crawfish.mkv",
-						"season": 4,
-						"episode": 13,
-						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 1513800
-					},
-					{
-						"path": "S04E14 - Surfing Snails.mkv",
-						"season": 4,
-						"episode": 14,
-						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 1513803
-					},
-					{
-						"path": "S04E15 - Flamingos.mkv",
-						"season": 4,
-						"episode": 15,
-						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 1513799
-					},
-					{
-						"path": "S04E16 - Operation Cooperation.mkv",
-						"season": 4,
-						"episode": 16,
-						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 1513793
-					},
-					{
-						"path": "S04E17 - Kelp Monster Mystery.mkv",
-						"season": 4,
-						"episode": 17,
-						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 1513797
-					},
-					{
-						"path": "S04E18 - Yellow-bellied Sea Snakes.mkv",
-						"season": 4,
-						"episode": 18,
-						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 1513801
-					},
-					{
-						"path": "S04E19 - Coconut Crisis.mkv",
-						"season": 4,
-						"episode": 19,
-						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 1513795
-					},
-					{
-						"path": "S04E20 - Coelacanth.mkv",
 						"season": 4,
 						"episode": 20,
 						"episodeEnd": null,
@@ -100649,7 +100585,39 @@
 						"tmdbEpisodeId": 1513791
 					},
 					{
-						"path": "S04E21 - Tiger Shark.mkv",
+						"path": "S04E13 - Crawfish.mkv",
+						"season": 4,
+						"episode": 11,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1513792
+					},
+					{
+						"path": "S04E14 - Surfing Snails.mkv",
+						"season": 4,
+						"episode": 16,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1513793
+					},
+					{
+						"path": "S04E15 - Flamingos.mkv",
+						"season": 4,
+						"episode": 12,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1513794
+					},
+					{
+						"path": "S04E16 - Operation Cooperation.mkv",
+						"season": 4,
+						"episode": 19,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1513795
+					},
+					{
+						"path": "S04E17 - Kelp Monster Mystery.mkv",
 						"season": 4,
 						"episode": 21,
 						"episodeEnd": null,
@@ -100657,7 +100625,15 @@
 						"tmdbEpisodeId": 1513796
 					},
 					{
-						"path": "S04E22 - Hippos.mkv",
+						"path": "S04E18 - Yellow-bellied Sea Snakes.mkv",
+						"season": 4,
+						"episode": 17,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1513797
+					},
+					{
+						"path": "S04E19 - Coconut Crisis.mkv",
 						"season": 4,
 						"episode": 22,
 						"episodeEnd": null,
@@ -100665,20 +100641,44 @@
 						"tmdbEpisodeId": 1513798
 					},
 					{
-						"path": "S04E23 - Spinner Dolphins.mkv",
+						"path": "S04E20 - Coelacanth.mkv",
 						"season": 4,
-						"episode": 23,
+						"episode": 15,
 						"episodeEnd": null,
 						"how": "tmdb",
-						"tmdbEpisodeId": 1513790
+						"tmdbEpisodeId": 1513799
 					},
 					{
-						"path": "S04E24 - Sunfish.mkv",
+						"path": "S04E21 - Tiger Shark.mkv",
+						"season": 4,
+						"episode": 13,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1513800
+					},
+					{
+						"path": "S04E22 - Hippos.mkv",
+						"season": 4,
+						"episode": 18,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1513801
+					},
+					{
+						"path": "S04E23 - Spinner Dolphins.mkv",
 						"season": 4,
 						"episode": 24,
 						"episodeEnd": null,
 						"how": "tmdb",
 						"tmdbEpisodeId": 1513802
+					},
+					{
+						"path": "S04E24 - Sunfish.mkv",
+						"season": 4,
+						"episode": 14,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1513803
 					}
 				]
 			}

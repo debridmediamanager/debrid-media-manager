@@ -1657,6 +1657,25 @@ export function titleText(
 }
 
 /**
+ * A season's episodes titled after the show's name and `and`/`and the` (`Octonauts and the Baby
+ * Gator`) with that lead cut, where most of the season is titled so; null otherwise.
+ */
+function unprefixed<T extends { name: string }>(show: PlacementShow, listed: T[]): T[] | null {
+	const leads = show.names.map((name) => words(name).join(' ')).filter(Boolean);
+	const cut = (name: string) => {
+		const text = words(name).join(' ');
+		for (const lead of leads) {
+			const m = new RegExp(`^${lead.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} and (?:the )?(.+)$`).exec(text);
+			if (m) return m[1];
+		}
+		return null;
+	};
+	const rows = listed.map((row) => ({ row, rest: cut(row.name) }));
+	if (rows.filter((r) => r.rest).length * 2 <= listed.length) return null;
+	return rows.map(({ row, rest }) => ({ ...row, name: rest ?? row.name }));
+}
+
+/**
  * The one candidate titled as the file is, word for word (so `The Beast that Shouted 'Love'`
  * is no "The Beast"): by its whole title, else by its first segment. Null when none is, or
  * two are (a "Pilot" in the specials and in season 1).
@@ -2252,6 +2271,11 @@ async function byName(
 	)
 		return [season!, episode];
 	if (inSeason) return [season!, inSeason.episode];
+	// or titled as TMDB titles the episode after the show's own name: Octonauts' `S04E11 - Baby Gator`
+	// is TMDB's S4E23 "Octonauts and the Baby Gator", where most of the season is titled so
+	const prefixed = listed && unprefixed(show, listed);
+	const bare = prefixed && titled(title, prefixed);
+	if (bare) return [season!, bare.episode];
 	// or the one title of three words or more its own ends with after a count or a label alone: ChucksMux's
 	// Clannad `S00E03.Episode.49.OVA2.Another.World.Kyou.Chapter` is S0E5 "Another World: Kyou Chapter",
 	// not S0E3 "The Event from One Year Before"
