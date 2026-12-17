@@ -59,6 +59,7 @@ import miraculousOrder from '@/test/fixtures/placement/miraculous-production-ord
 import misspelledSwapped from '@/test/fixtures/placement/misspelled-titles-swapped.json';
 import multiBeforeTags from '@/test/fixtures/placement/multi-before-tags.json';
 import mythbusters from '@/test/fixtures/placement/mythbusters-year-titles.json';
+import numberedRepack from '@/test/fixtures/placement/numbered-repack-tag.json';
 import numbersRestated from '@/test/fixtures/placement/numbers-restated-in-title.json';
 import office from '@/test/fixtures/placement/office-tvdb-order.json';
 import oneSeasonComplete from '@/test/fixtures/placement/one-season-complete.json';
@@ -5082,5 +5083,21 @@ describe('episode titles TMDB begins with the show', () => {
 			if (expected !== undefined) expect([f.path, f.season, f.episode]).toEqual([f.path, 4, expected]);
 		}
 		expect(season4.find((f) => f.path.includes('Baby Gator'))).toMatchObject({ season: 4, episode: 23 });
+	});
+});
+
+describe('a numbered repack tag after the title', () => {
+	// rex-fun 2026-12-17: `SpongeBob.SquarePants.S01E15.Hall.Monitor.REPACK2.1080p.AMZN.WEB-DL…`
+	// read its title as "Hall Monitor Repack2", which names no episode, so its number placed it on
+	// S1E15 "Jellyfish Jam"; TMDB's "Hall Monitor" is S1E14.
+	it('places the file on the episode its title names', async () => {
+		const {
+			releases: [placed],
+		} = await place(
+			[{ ...(numberedRepack.requests[0] as PlaceRequest), parts: true, shows: true }],
+			Infinity,
+			recordedSources(numberedRepack.answers)
+		);
+		expect(placed.files.map((f) => [f.season, f.episode])).toEqual([[1, 14]]);
 	});
 });
