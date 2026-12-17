@@ -72,7 +72,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
  * releases they discarded). A caller that starts reading a field decides for itself whether to
  * ask again (zurg's placementReader). Deploys that place nothing differently keep it.
  */
-export const PLACEMENT_RULES = '2026-12-13.1';
+export const PLACEMENT_RULES = '2026-12-17.1';
 
 export interface PlaceRequest {
 	name: string;
