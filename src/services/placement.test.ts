@@ -52,6 +52,7 @@ import filmsBeforeColons from '@/test/fixtures/placement/films-titled-before-a-c
 import filmsTitledByShow from '@/test/fixtures/placement/films-titled-by-show.json';
 import firefly from '@/test/fixtures/placement/firefly-1437.json';
 import giftSeoul from '@/test/fixtures/placement/gift-seoul-busters.json';
+import gluedSegments from '@/test/fixtures/placement/glued-segment-titles.json';
 import heartTitle from '@/test/fixtures/placement/heart-in-title.json';
 import spelled from '@/test/fixtures/placement/identifier-titles-spelled.json';
 import imdbSeriesByEpisodes from '@/test/fixtures/placement/imdb-series-tmdb-finds-by-episodes.json';
@@ -5532,5 +5533,30 @@ describe('a second title that places fewer of the files than the id sent', () =>
 		);
 		expect(placed.tmdbId).toBe(37799);
 		expect(placed.files.filter((f) => f.season === null)).toEqual([]);
+	});
+});
+
+describe('two segment titles a file glues together', () => {
+	// rex-fun 2026-12-18: JHS's SpongeBob season 12 numbers its own half-hours, each file naming its two
+	// segments with no mark between (`S12E03.FarmerBob.Gary.Spot`), where TMDB lists each segment
+	// on its own. `S12E03` was placed on TMDB's S12E3 "The Krusty Slammer" and `S12E08.Shell.Games.
+	// Senior.Discount` on S12E8 "Broken Alarm" by their numbers; three others came back unplaced.
+	it.each([
+		['S12E01.The.Krusty.Slammer.Pineapple.RV', 12, 3],
+		['S12E03.FarmerBob.Gary.Spot', 11, 48],
+		['S12E07.Broken.Alarm.Karens.Baby', 12, 8],
+		['S12E08.Shell.Games.Senior.Discount', 12, 30],
+		['Cabin.in.the.Kelp.The.Hankering', 12, 22],
+		// the episode at its number is one of the two: it stays there
+		['S12E04.Garys.Got.Legs.King.Plankton', 12, 4],
+	] as const)('places %s on its first segment', async (name, season, episode) => {
+		const {
+			releases: [placed],
+		} = await place(
+			[{ ...(gluedSegments.requests[0] as PlaceRequest), parts: true, shows: true }],
+			Infinity,
+			recordedSources(gluedSegments.answers)
+		);
+		expect(placed.files.find((f) => f.path.includes(name))).toMatchObject({ season, episode });
 	});
 });

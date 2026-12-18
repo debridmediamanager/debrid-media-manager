@@ -12988,11 +12988,11 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E05.Goofy.Scoopers.Pat.the.Dog.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
-						"season": null,
-						"episode": null,
+						"season": 13,
+						"episode": 19,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 3401928
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E06.Potato.Puff.There.Will.Be.Grease.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",

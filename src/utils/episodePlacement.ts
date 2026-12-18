@@ -901,6 +901,60 @@ async function spinOffSpecial(
 	return hits.length === 1 ? [0, hits[0].episode] : null;
 }
 
+/**
+ * The first of two segments a file's title glues together with no mark between, each the title of
+ * exactly one of the show's regular episodes (`Shell.Games.Senior.Discount`: "Shell Games" and
+ * "Senior Discount"), apart from each other, where the episode at the file's own number is neither.
+ * Null otherwise.
+ */
+async function gluedSegments(
+	show: PlacementShow,
+	numbers: FileNumbers,
+	file: string
+): Promise<[number, number] | null> {
+	const title = titleOf(file, numbers)?.whole;
+	if (!title || numbers.season === null) return null;
+	const key = (list: string[]) => {
+		const out = list.filter((word) => word !== 'and' && word !== '&');
+		while (out.length > 1 && /^(?:the|a|an)$/.test(out[0])) out.shift();
+		return out.join('');
+	};
+	const own = title.split(' ');
+	// only titles glued with no mark: a file that joins its segments with `&`, `and` or `+` is the
+	// segment rules' (two apart are left unplaced there: `Karen.2.0.and.InSpongeiac`)
+	const stem = file.split('/').pop() ?? file;
+	if (own.length < 3 || own.includes('and') || /[&+]|\s-\s/.test(stem)) return null;
+	const byKey = new Map<string, { season: number; episode: number }[]>();
+	for (const row of show.seasons.filter((r) => r.season > 0)) {
+		for (const ep of (await show.episodes(row.season)) ?? []) {
+			const k = key(words(ep.name));
+			if (k.length >= 5)
+				byKey.set(k, [
+					...(byKey.get(k) ?? []),
+					{ season: row.season, episode: ep.episode },
+				]);
+		}
+	}
+	const at = ((await show.episodes(numbers.season)) ?? []).find(
+		(ep) => ep.episode === numbers.episode
+	);
+	const atKey = at ? key(words(at.name)) : '';
+	for (let cut = 1; cut < own.length; cut++) {
+		const [a, b] = [key(own.slice(0, cut)), key(own.slice(cut))];
+		const [first, second] = [byKey.get(a), byKey.get(b)];
+		if (first?.length !== 1 || second?.length !== 1) continue;
+		if (atKey === a || atKey === b) return null;
+		// neighbours are a run, which the rules for runs place whole (`S04E03.First.Day.of.Med.School.&.…`)
+		if (
+			first[0].season === second[0].season &&
+			Math.abs(first[0].episode - second[0].episode) === 1
+		)
+			return null;
+		return [first[0].season, first[0].episode];
+	}
+	return null;
+}
+
 const ROMAN_TITLE = /^[ivxlc]+$/;
 /**
  * A file's episode by the roman numeral its title opens with, in a season TMDB titles mostly by such a
@@ -936,7 +990,9 @@ async function specialsRun(show: PlacementShow, title: string): Promise<number[]
 	if (own.length === 0) return null;
 	const listed = (await show.episodes(0)) ?? [];
 	const arcOf = (name: string) => (name.includes(':') ? words(name.split(':')[0]) : null);
-	const arcs = new Set(listed.flatMap((row) => (arcOf(row.name) ? [arcOf(row.name)!.join(' ')] : [])));
+	const arcs = new Set(
+		listed.flatMap((row) => (arcOf(row.name) ? [arcOf(row.name)!.join(' ')] : []))
+	);
 	const named = [...arcs].filter((arc) => arc === own.join(' '));
 	const first = [...arcs].filter((arc) => arc.split(' ')[0] === own[0]);
 	const arc = named.length === 1 ? named[0] : first.length === 1 ? first[0] : null;
@@ -1251,6 +1307,16 @@ async function placeByRules(
 			titled: true,
 		};
 	if (numbers.titledOnly) return null;
+	// two segments' titles a file glues together, each one of TMDB's: the first's episode, unless the
+	// one at the file's number is either (`S12E03.FarmerBob.Gary.Spot` is SpongeBob's S11E48
+	// "FarmerBob", not S12E3 "The Krusty Slammer")
+	if (byTitle && season !== null) {
+		const glued = await gluedSegments(show, numbers, file);
+		if (glued) {
+			const found = await placed(glued, 'tmdb');
+			if (found) return { ...found, titled: true };
+		}
+	}
 	// a season TMDB titles by roman numerals alone: the file's title opening with one is the episode of
 	// that name, or none where none is (`Samurai.Jack.S01E04.IV.Jack.the.Woolies…` is S1E2 "IV", and
 	// `S01E02.II.…` no S1E2, TMDB keeping I-III as "The Trilogy")
@@ -1795,7 +1861,9 @@ function unprefixed<T extends { name: string }>(show: PlacementShow, listed: T[]
 	const cut = (name: string) => {
 		const text = words(name).join(' ');
 		for (const lead of leads) {
-			const m = new RegExp(`^${lead.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} and (?:the )?(.+)$`).exec(text);
+			const m = new RegExp(
+				`^${lead.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} and (?:the )?(.+)$`
+			).exec(text);
 			if (m) return m[1];
 		}
 		return null;
