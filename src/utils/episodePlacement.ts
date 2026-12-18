@@ -2285,6 +2285,39 @@ function glued(rest: string, candidates: { name: string }[]): string[] | null {
 	const one = (part: string) =>
 		(keys.has(part.replace(/ /g, '')) || keys.has(plain(part))) &&
 		titled({ whole: part, first: part }, candidates, [0, 2]) !== null;
+	const exact = divide(list, one);
+	if (exact) return exact;
+	// or, where they divide no way so, two titles: one of one episode, the other one episode's title
+	// alone, of three words or more, but for two slips at most of its letters, one in six, no number
+	// among them (`slippedTitle`): the JHS SpongeBob pack's `S13E08.Food.PBFTT.Truck.Upturn.Girls`
+	// is TMDB's "Food PBBFT! Truck" and "Upturn Girls", its `S13E15.The.Flower.Plot.SpongeBob.on.Parade`
+	// "The Flower Plot" and "SpongeBob's on Parade"
+	const slipped = (part: string) =>
+		candidates.filter((item) => slippedTitle(part, item.name)).length === 1;
+	const loose = divide(list, (part) => one(part) || slipped(part));
+	// two titles alone: of three or more, a slip can as well hide where one ends (Animaniacs' `It, Dot - The
+	// Macadamia Nut & Bully for Skippy` read "It Dot the Macadamia Nut" as "Dot - The Macadamia Nut")
+	return loose?.length === 2 && loose.some(one) && !loose.every(one) ? loose : null;
+}
+
+/**
+ * Whether a run of words is an episode's title of three words or more but for two slips at most of
+ * its letters, one in six, inside it, no number among them (`glued`).
+ */
+function slippedTitle(part: string, name: string): boolean {
+	const other = words(name);
+	if (other.length < 3) return false;
+	const [own, theirs] = [part.replace(/ /g, ''), other.join('')];
+	if (own.replace(/\D/g, '') !== theirs.replace(/\D/g, '')) return false;
+	// within it, never at either end, where a slip can as well be another title's word: Animaniacs' `It,
+	// Dot - The Macadamia Nut` is two
+	if (own.slice(0, 3) !== theirs.slice(0, 3) || own.slice(-3) !== theirs.slice(-3)) return false;
+	const count = slips(own, theirs);
+	return count <= 2 && count * 6 <= Math.max(own.length, theirs.length);
+}
+
+/** The one way `list`'s words divide into runs each `one` takes, of two runs or more; null otherwise. */
+function divide(list: string[], one: (part: string) => boolean): string[] | null {
 	// the ways the words from each on divide, two at most: a second is as good as many
 	const ways: string[][][] = Array.from({ length: list.length + 1 }, () => []);
 	ways[list.length] = [[]];
@@ -2420,6 +2453,17 @@ async function bySegments(
 		parts.some((part, at) => !hits.some((hit) => hit.at === at) && !near(part, run[at]?.name))
 	)
 		return null;
+	// each segment titled as its episode, one but for its spelling: their titles place the run, however
+	// TMDB dates it (TMDB's SpongeBob S13E43 "The Flower Plot" a week before S13E44 "SpongeBob's on
+	// Parade", the JHS pack's `S13E15.The.Flower.Plot.SpongeBob.on.Parade`)
+	if (
+		hits.length < parts.length &&
+		parts.every(
+			(part, at) =>
+				hits.some((hit) => hit.at === at) || slippedTitle(part, run[at]?.name ?? '')
+		)
+	)
+		return [season, start, start + parts.length - 1];
 	// a day apart at most: TMDB dates Mickey Mouse Works' "Vending Machine" a day after the rest
 	const days = run.map((row) => dayOf(row?.airDate ?? null));
 	return days.every((day) => day !== null) &&

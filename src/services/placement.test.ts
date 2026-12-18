@@ -1266,6 +1266,8 @@ describe("segment titles naming a run that holds the file's own number (producti
 		expect(of('S04E03.First.Day.of.Med.School')).toBe('S4E2-3');
 		// S4E4 "Night Shift" and S4E5 "Check-Up Chilly"
 		expect(of('S04E04.Night.Shift')).toBe('S4E4-5');
+		// S4E33 "Lambie Stuffy Switcharoo" and S4E34 "The Sleepwalking King", the first spelled otherwise
+		expect(of('S04E19.Lambie.Stuffy.Switcheroo')).toBe('S4E33-34');
 	});
 });
 
@@ -3674,6 +3676,11 @@ describe('segment titles run together with no mark between them', () => {
 		expect(thirteen('S13E12.Welcome.to.Binary.Bottom')).toEqual([13, 34, 36]);
 		// on S13E10 "Squidward's Sick Daze" before
 		expect(thirteen('S13E10.Captain.Pipsqueak.Plane.to.Sea')).toEqual([13, 30, 31]);
+		// one title spelled otherwise beside one TMDB gives: TMDB's S13E26 "Food PBBFT! Truck" and S13E27
+		// "Upturn Girls", S13E43 "The Flower Plot" and S13E44 "SpongeBob's on Parade", whose title cards
+		// the files show (rex-fun 2026-12-18; a stray show of the release's name before)
+		expect(thirteen('S13E08.Food.PBFTT.Truck.Upturn.Girls')).toEqual([13, 26, 27]);
+		expect(thirteen('S13E15.The.Flower.Plot.SpongeBob.on.Parade')).toEqual([13, 43, 44]);
 	});
 });
 

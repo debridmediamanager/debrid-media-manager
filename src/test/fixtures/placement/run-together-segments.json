@@ -12843,11 +12843,11 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E08.Food.PBFTT.Truck.Upturn.Girls.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"season": 13,
+						"episode": 26,
+						"episodeEnd": 27,
+						"how": "tmdb",
+						"tmdbEpisodeId": 3672185
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E09.Say.Awww.Patrick.the.Mailman.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
@@ -12899,11 +12899,11 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E15.The.Flower.Plot.SpongeBob.on.Parade.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"season": 13,
+						"episode": 43,
+						"episodeEnd": 44,
+						"how": "tmdb",
+						"tmdbEpisodeId": 4117558
 					},
 					{
 						"path": "Spongebob.Squarepants.S13E16.Delivery.to.Monster.Island.Ride.Patrick.Ride.1080p.JHS.WEB-DL.English.AAC.2.0.H264-Rv.mkv",
