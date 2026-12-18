@@ -3533,6 +3533,24 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[], alternat
 				holdsBoth(a[t[0]].runtime, b[m[0]].runtime, b[m[1]].runtime)
 			)
 				found.push([t[0], m[0], { end: m[1] }]);
+			// one more on one side, aired on a day the other airs none, each other day one of each: that
+			// day's alone pair. TMDB lists Mister Rogers' Neighborhood's "Mister Rogers Talks to Parents
+			// About Discipline" (S12E1, 1982-02-28) the day before the week TVDB's S12E1-E5 and TMDB's
+			// S12E2-E6 air, one a day
+			else if (Math.abs(t.length - m.length) === 1) {
+				const days = new Map<number, { t: number[]; m: number[] }>();
+				for (const row of run) {
+					const at = days.get(row.day) ?? { t: [], m: [] };
+					(row.side === 0 ? at.t : at.m).push(row.n);
+					days.set(row.day, at);
+				}
+				const both = [...days.values()].filter((at) => at.t.length && at.m.length);
+				if (
+					[...days.values()].every((at) => at.t.length <= 1 && at.m.length <= 1) &&
+					both.length === Math.min(t.length, m.length)
+				)
+					for (const at of both) found.push([at.t[0], at.m[0], {}]);
+			}
 		}
 		// air dates in another order than both lists' pair nothing: TVDB dates Monster Rancher's
 		// E11 after its E13

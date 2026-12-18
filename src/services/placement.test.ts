@@ -167,6 +167,7 @@ import tvdbSplitBroadcast from '@/test/fixtures/placement/tvdb-split-broadcast.j
 import yearApart from '@/test/fixtures/placement/tvdb-title-a-year-apart.json';
 import tvdbTitlesApart from '@/test/fixtures/placement/tvdb-titles-dated-apart.json';
 import tvdbTitlesTmdbLacks from '@/test/fixtures/placement/tvdb-titles-tmdb-lacks.json';
+import tvdbWeekAfterSpecial from '@/test/fixtures/placement/tvdb-week-after-tmdb-special.json';
 import twoPartRange from '@/test/fixtures/placement/two-part-title-range.json';
 import unmarkedFirstParts from '@/test/fixtures/placement/unmarked-first-parts.json';
 import unnumberedParts from '@/test/fixtures/placement/unnumbered-parts-and-ranges.json';
@@ -5898,5 +5899,38 @@ describe("a film's release whose files each name another film", () => {
 		expect(film('Tsuzumi Mansion Arc')).toEqual(['movie', 'tt16492678']);
 		// TMDB titles no film so
 		expect(film('Tanjiro Kamado Unwavering Resolve Arc')).toEqual([null, null]);
+	});
+});
+
+describe("TVDB's week of episodes TMDB lists after a special the day before", () => {
+	// rex-fun 2026-12-18: TMDB opens Mister Rogers' Neighborhood's season 12 with "Mister Rogers Talks
+	// to Parents About Discipline" (S12E1, 1982-02-28), and lists two more such specials undated
+	// before its Pets and Make-Believe weeks; TVDB lists none of them, and the "Seasons 10-31" pack
+	// numbers as TVDB. The special aired the day before the week, its run counted 6 of TMDB's to TVDB's
+	// 5, nothing paired, and the pack's S12E01 (the content: how people make piano rolls, TVDB's
+	// S12E1) stood on the parents' special, each after it one episode early
+	it("pairs each of TVDB's with TMDB's aired that day", async () => {
+		const { releases } = await place(
+			tvdbWeekAfterSpecial.requests.map((r) => ({
+				...(r as PlaceRequest),
+				parts: true,
+				shows: true,
+			})),
+			Infinity,
+			recordedSources(tvdbWeekAfterSpecial.answers)
+		);
+		const at = (part: string) => {
+			const file = releases[0].files.find((f) => f.path.includes(part))!;
+			return [file.season, file.episode];
+		};
+		expect(at('S12E01 - Discipline Doing One Thing Well')).toEqual([12, 2]);
+		expect(at('S12E05 - Discipline What Kind')).toEqual([12, 6]);
+		expect(at('S12E06 - Pets Making Stuffed Animals')).toEqual([12, 8]);
+		expect(at('S12E10 - Pets A Visit with Real Pandas')).toEqual([12, 12]);
+		expect(at('S12E11 - Creativity Spoons')).toEqual([12, 14]);
+		expect(at('S12E15 - Creativity A Neighborhood Opera')).toEqual([12, 18]);
+		// the weeks TMDB already lists as TVDB stay where they were
+		expect(at('S11E01 - Divorce')).toEqual([11, 1]);
+		expect(at('S13E11 - Day Care')).toEqual([13, 12]);
 	});
 });
