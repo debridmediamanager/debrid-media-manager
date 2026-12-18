@@ -17,6 +17,7 @@ import onePaceFun from '@/test/fixtures/onepace/fun-releases-2026-11-09.json';
 import absoluteGroupPastSeason from '@/test/fixtures/placement/absolute-group-past-season.json';
 import accented from '@/test/fixtures/placement/accented-titles.json';
 import pastCour from '@/test/fixtures/placement/anime-past-cour.json';
+import animeSpecialPastTmdb from '@/test/fixtures/placement/anime-special-past-tmdb.json';
 import answers from '@/test/fixtures/placement/answers.json';
 import arcCountParts from '@/test/fixtures/placement/arc-count-parts.json';
 import arcTitles from '@/test/fixtures/placement/arc-numbered-titles.json';
@@ -5932,5 +5933,37 @@ describe("TVDB's week of episodes TMDB lists after a special the day before", ()
 		// the weeks TMDB already lists as TVDB stay where they were
 		expect(at('S11E01 - Divorce')).toEqual([11, 1]);
 		expect(at('S13E11 - Day Care')).toEqual([13, 12]);
+	});
+});
+
+describe("an anime special the dataset numbers past TMDB's specials", () => {
+	// rex-fun 2026-12-18: `[Holomux] Gintama° Love Potion Arc 01`/`02` are AniDB's OVA 11850, which the
+	// dataset files at the specials past 12, TVDB's S0E13-E14; TMDB lists eleven specials, and the
+	// files stood as a stray show. The content: 01 has Hotaru, Tsukuyo and "a rare medicine" in
+	// Yoshiwara; 02 shows 永遠の花 on screen, TVDB's S0E14 and TMDB's S0E9 "An Everlasting Flower"
+	it("places each on TMDB's special aired the day of TVDB's", async () => {
+		const { releases } = await placeReleases(
+			animeSpecialPastTmdb.requests.map((r) => ({
+				...(r as PlaceRequest),
+				parts: true,
+				shows: true,
+			})),
+			async () => [null],
+			{
+				...recordedSources(animeSpecialPastTmdb.answers),
+				anime: async () =>
+					buildAnimeIndex(
+						buildFranchiseIndex(
+							animeSpecialPastTmdb.answers.anime.fribb as FribbAnimeEntry[]
+						),
+						animeSpecialPastTmdb.answers.anime.titles
+					),
+			},
+			Infinity
+		);
+		expect(releases[0].files.map((f) => [f.season, f.episode, f.tmdbEpisodeId])).toEqual([
+			[0, 8, 1163755],
+			[0, 9, 1163756],
+		]);
 	});
 });

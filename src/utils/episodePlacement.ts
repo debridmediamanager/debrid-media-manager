@@ -1001,6 +1001,31 @@ async function romanTitled(
 }
 
 /**
+ * TMDB's special for an entry the dataset files among the specials at numbers TMDB's specials
+ * do not reach: TVDB's special at the entry's TVDB numbers, where TMDB lists one special alone
+ * aired that day. The dataset files Gintama°'s "Love Potion Arc" OVA (AniDB 11850) at the specials
+ * past 12 on both sides, TVDB's S0E13 "恋のない所に煙は立たない" (2016-08-04) and S0E14 "永遠の花"
+ * (2016-11-04); TMDB lists eleven specials, its S0E8 "A Heart Without Love Does Not Smoke" and
+ * S0E9 "An Everlasting Flower" aired those days.
+ */
+async function specialOfTvdbDay(
+	show: PlacementShow,
+	target: AnimeTarget,
+	season: number | null,
+	episode: number
+): Promise<number | null> {
+	if (target.season !== 0 || target.tvdbSeason !== 0 || season !== null) return null;
+	const at = target.tvdbOffset + episode;
+	const tvdb = ((await show.tvdbListed?.()) ?? []).filter(
+		(row) => row.season === 0 && row.episode === at
+	);
+	if (tvdb.length !== 1 || !tvdb[0].airDate) return null;
+	const day = tvdb[0].airDate;
+	const listed = ((await show.episodes(0)) ?? []).filter((row) => row.airDate === day);
+	return listed.length === 1 ? listed[0].episode : null;
+}
+
+/**
  * The specials TMDB titles after one arc (`Hanamonogatari: Suruga Devil (1)`-`(5)`), in order, by the
  * arc's name or, where only one arc of the show begins so, its first word (`Nekomonogatari (Black)`
  * is TMDB's "Nekomonogatari Kuro"); a short extra among them (two minutes) aside. Null without one.
@@ -1490,6 +1515,11 @@ async function placeByRules(
 			}
 			const found = await placed(animeNumbers(hit.target, season, episode), 'anime');
 			if (found) return found;
+			const special = await specialOfTvdbDay(show, hit.target, season, episode);
+			if (special) {
+				const found = await placed([0, special], 'anime');
+				if (found) return found;
+			}
 		}
 	}
 	// a pack named for TVDB's season whose files number the season TMDB keeps it as: `Season 17`'s
