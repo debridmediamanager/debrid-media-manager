@@ -58,6 +58,8 @@ export interface FileNumbers {
 	part?: number;
 	/** The numbers count only where the file's title names the episode (`S06P02E05`, a half's own count). */
 	titledOnly?: true;
+	/** The season is the one TMDB names as the file's name does (`Monogatari Series - 18`). */
+	seasonNamed?: true;
 }
 
 export interface TmdbSeason {
@@ -304,8 +306,9 @@ const JAPANESE_SEASON = new RegExp(
 // A fansub's name posted with dots for spaces, its episode joined to the title by a hyphen:
 // `[SubsPlease].Bungou.Stray.Dogs-38.1080p` is `[SubsPlease] Bungou Stray Dogs - 38 (1080p)`.
 const DOTTED_EPISODE = /(?<=\p{L})-(\d{2,4}(?:v\d)?)(?=[.[(]|$)/u;
-// `Title - 07`, `Title - 17v2`: a fansub's episode.
-const DASHED_NUMBER = /\s-\s\d{1,4}(?:v\d)?(?=\s|$)/g;
+// `Title - 07`, `Title - 17v2`: a fansub's episode, before a space, the end or an underscore
+// (`Monogatari Series - 18_[720x400p]`).
+const DASHED_NUMBER = /\s-\s\d{1,4}(?:v\d)?(?=[\s_]|$)/g;
 // A file of two to four of a run's episodes: `Swiss Family Robinson - 07+08 - English dub`,
 // `Detective_Conan_-_701-704_(Special)_-_The_Jet-Black_Mystery_Train`.
 const EPISODE_RANGE =
@@ -848,7 +851,21 @@ function lookup(index: AnimeIndex, name: string): AnimeHit | null {
  * War - S01E04` (TVDB's season 17) and `Shiguang Dailiren Season 3 - 01` (TVDB's season 4).
  */
 export function lookupAnime(index: AnimeIndex, release: string, file: string): AnimeHit | null {
-	const found = lookup(index, release) ?? lookup(index, file);
+	const named = lookup(index, release);
+	const mine = lookup(index, file);
+	// a file naming another entry of the show than its pack's is that entry's: `Monogatari
+	// (season1-4+SP+Movie)` names Bakemonogatari, and its `Nisemonogatari - 01` is Nisemonogatari's
+	// first, TMDB's S2E1. Never a file named less than its pack: `[Group] Bleach Sennen Kessen-hen`'s
+	// `Bleach - 01` stays the pack's entry
+	const fileTitle = normalizeTitle(parseName(file).title);
+	const narrower =
+		named &&
+		mine?.numbered &&
+		mine.target.tmdb === named.target.tmdb &&
+		mine.target.anidb !== named.target.anidb &&
+		fileTitle.length > 0 &&
+		!normalizeTitle(parseName(release).title).startsWith(fileTitle);
+	const found = narrower ? mine : (named ?? mine);
 	if (!found) return null;
 	const { season } = parseName(file);
 	if (season === null || season === found.target.tvdbSeason) return found;
@@ -912,7 +929,10 @@ async function gluedSegments(
 	numbers: FileNumbers,
 	file: string
 ): Promise<[number, number] | null> {
-	const title = titleOf(file, numbers)?.whole;
+	// glued inside a word too, the second's capital the only mark: the JHS packs'
+	// `S10E01.WhirlybrainsMermaidPants` ("Whirlybrains", "MermaidPants") and
+	// `S11E07.Spin.the.BottleTheres.a.Sponge.in.My.Soup`
+	const title = titleOf(file.replace(/(?<=\p{Ll})(?=\p{Lu})/gu, '.'), numbers)?.whole;
 	if (!title || numbers.season === null) return null;
 	const key = (list: string[]) => {
 		const out = list.filter((word) => word !== 'and' && word !== '&');
@@ -1378,10 +1398,27 @@ async function placeByRules(
 	// the show's. A release that names one is that entry's (`Monogatari (season1-4+SP+Movie)` is
 	// Bakemonogatari's), and its `Monogatari Series - 05` no episode of it.
 	const [ownRelease, ownFile] = [ungrouped(release, show), ungrouped(file, show)];
+	// or names an entry of the show other than its pack's: `Monogatari (season1-4+SP+Movie)`'s
+	// `Hanamonogatari - 01_[720x400p]`
+	const packEntry = mapped && lookup(mapped, ownRelease);
+	const fileEntry = mapped && lookup(mapped, ownFile);
+	const otherEntry = Boolean(
+		season === null &&
+		packEntry &&
+		fileEntry?.numbered &&
+		fileEntry.target.tmdb === packEntry.target.tmdb &&
+		fileEntry.target.anidb !== packEntry.target.anidb &&
+		normalizeTitle(parseName(ownFile).title) &&
+		!normalizeTitle(parseName(ownRelease).title).startsWith(
+			normalizeTitle(parseName(ownFile).title)
+		)
+	);
 	if (
 		mapped &&
+		!numbers.seasonNamed &&
 		(fansubShaped(release) ||
 			fansubShaped(file) ||
+			otherEntry ||
 			namesASubtitle(ownRelease, show) ||
 			(namesASubtitle(ownFile, show) && !lookup(mapped, ownRelease)))
 	) {
@@ -1620,8 +1657,20 @@ async function placeByRules(
 		const found = named !== null && (await placed([named, episode], 'tmdb'));
 		if (found) return found;
 	}
+	// a file named for an entry of the show other than the show itself numbers that entry alone:
+	// `Monogatari (season1-4+SP+Movie)`'s `Bakemonogatari - 13_[SP]` is past Bakemonogatari's twelve,
+	// and no Nisemonogatari episode
+	const entryAlone =
+		season === null &&
+		fileEntry?.numbered &&
+		fileEntry.target.tmdb === show.tmdbId &&
+		fileEntry.target.season > 0 &&
+		episode > (counts.get(fileEntry.target.season) ?? Infinity) &&
+		!show.names.some(
+			(name) => normalizeTitle(name) === normalizeTitle(parseName(ownFile).title)
+		);
 	const found =
-		counted && !numbers.fromStart
+		counted && !numbers.fromStart && !entryAlone
 			? await absolute(show, season, episode, Boolean(mapped), placed)
 			: null;
 	if (found || mapped || season !== 1 || !show.continuous) return found;
@@ -2137,7 +2186,7 @@ function titleRest(file: string, numbers: FileNumbers): string {
 	const number =
 		new RegExp(`(?<!\\d)0*${numbers.season}-0*${numbers.episode}(?!\\d)`).exec(stem) ??
 		bareNumber(stem, numbers.episode);
-	const rest = token
+	const raw = token
 		? stem
 				.slice(grouped + token.index + token[0].length)
 				.replace(MORE_EPISODES, '')
@@ -2153,6 +2202,10 @@ function titleRest(file: string, numbers: FileNumbers): string {
 			: number
 				? stem.slice(number.index + number[0].length)
 				: '';
+	// and the tags in brackets or braces after a title: Mickey Mouse Works' `2x04 (17) Mickey And The
+	// Seagull {cut} [VHSRip]` is "Mickey and the Seagull"
+	const untagged = raw.replace(/(?:[\s._-]*(?:\[[^[\]]*\]|\{[^{}]*\}))+[\s._-]*$/u, '');
+	const rest = /\p{L}/u.test(untagged) ? untagged : raw;
 	// a title in parentheses after the number is no group's tag: `Berenstain Bears - E53 (New Neighbors)`,
 	// nor one of two words or more in brackets: `ODDTAXI - S00E14 [Picture Drama]`
 	const bracketed = /^[\s._-]*\[([^[\]]*\p{L}[^[\]]*)\][\s._-]*$/u.exec(rest);
@@ -2273,6 +2326,24 @@ async function bySegments(
 		const found = titled({ whole: part, first: part }, candidates, [0, 2]);
 		return found ? [{ at, found }] : [];
 	});
+	// and a segment TMDB titles twice, at the episode the others' places put it: Mickey Mouse Works lists
+	// "Hansel and Gretel" at S2E2 and S2E25, and `1x09 (09) Rock Climbing;Hansel And Gretel; Donald On
+	// Ice; Mickey's Mechanical House` is S2E1-E4
+	const offsets = new Set(hits.map((hit) => `${hit.found.season}|${hit.found.episode - hit.at}`));
+	if (hits.length && offsets.size === 1) {
+		const { season } = hits[0].found;
+		const from = hits[0].found.episode - hits[0].at;
+		for (const [at, part] of parts.entries()) {
+			if (hits.some((hit) => hit.at === at)) continue;
+			const same = candidates.filter(
+				(row) => row.season === season && words(row.name).join(' ') === part
+			);
+			const found =
+				same.length > 1 ? same.find((row) => row.episode === from + at) : undefined;
+			if (found) hits.push({ at, found });
+		}
+		hits.sort((a, b) => a.at - b.at);
+	}
 	if (hits.length < least || new Set(hits.map((hit) => hit.found.season)).size > 1) return null;
 	const { season } = hits[0].found;
 	const episodes = hits.map((hit) => hit.found.episode);

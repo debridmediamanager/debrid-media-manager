@@ -1,29 +1,18 @@
 {
 	"answers": {
-		"episodeShow": {
-			"tt0600758": "tt0115200",
-			"tt0198181": null
-		},
+		"episodeShow": { "tt0600758": "tt0115200", "tt0198181": null },
 		"find": {
 			"tt0115200": {
 				"movie_results": [],
 				"tv_results": [
-					{
-						"id": 537,
-						"name": "Hey Arnold!",
-						"first_air_date": "1996-10-07"
-					}
+					{ "id": 537, "name": "Hey Arnold!", "first_air_date": "1996-10-07" }
 				],
 				"tv_episode_results": []
 			},
 			"tt0198181": {
 				"movie_results": [],
 				"tv_results": [
-					{
-						"id": 2330,
-						"name": "Mickey Mouse Works",
-						"first_air_date": "1999-05-01"
-					}
+					{ "id": 2330, "name": "Mickey Mouse Works", "first_air_date": "1999-05-01" }
 				],
 				"tv_episode_results": []
 			}
@@ -37,52 +26,21 @@
 				"original_language": "en",
 				"origin_country": ["US"],
 				"genres": [
-					{
-						"id": 16,
-						"name": "Animation"
-					},
-					{
-						"id": 35,
-						"name": "Comedy"
-					},
-					{
-						"id": 18,
-						"name": "Drama"
-					},
-					{
-						"id": 10751,
-						"name": "Family"
-					}
+					{ "id": 16, "name": "Animation" },
+					{ "id": 35, "name": "Comedy" },
+					{ "id": 18, "name": "Drama" },
+					{ "id": 10751, "name": "Family" }
 				],
 				"keywords": {
 					"results": [
-						{
-							"id": 6054,
-							"name": "friendship"
-						},
-						{
-							"id": 8102,
-							"name": "elementary school"
-						},
-						{
-							"id": 164246,
-							"name": "nostalgic"
-						}
+						{ "id": 6054, "name": "friendship" },
+						{ "id": 8102, "name": "elementary school" },
+						{ "id": 164246, "name": "nostalgic" }
 					]
 				},
-				"external_ids": {
-					"imdb_id": "tt0115200",
-					"tvdb_id": 72005
-				},
-				"networks": [
-					{
-						"id": 13,
-						"name": "Nickelodeon"
-					}
-				],
-				"alternative_titles": {
-					"results": []
-				},
+				"external_ids": { "imdb_id": "tt0115200", "tvdb_id": 72005 },
+				"networks": [{ "id": 13, "name": "Nickelodeon" }],
+				"alternative_titles": { "results": [] },
 				"seasons": [
 					{
 						"air_date": "1994-06-16",
@@ -130,35 +88,14 @@
 				"original_language": "en",
 				"origin_country": ["US"],
 				"genres": [
-					{
-						"id": 16,
-						"name": "Animation"
-					},
-					{
-						"id": 35,
-						"name": "Comedy"
-					},
-					{
-						"id": 10762,
-						"name": "Kids"
-					}
+					{ "id": 16, "name": "Animation" },
+					{ "id": 35, "name": "Comedy" },
+					{ "id": 10762, "name": "Kids" }
 				],
-				"keywords": {
-					"results": []
-				},
-				"external_ids": {
-					"imdb_id": "tt0198181",
-					"tvdb_id": 70958
-				},
-				"networks": [
-					{
-						"id": 2,
-						"name": "ABC"
-					}
-				],
-				"alternative_titles": {
-					"results": []
-				},
+				"keywords": { "results": [] },
+				"external_ids": { "imdb_id": "tt0198181", "tvdb_id": 70958 },
+				"networks": [{ "id": 2, "name": "ABC" }],
+				"alternative_titles": { "results": [] },
 				"seasons": [
 					{
 						"air_date": "1999-05-01",
@@ -4866,9 +4803,7 @@
 			}
 		},
 		"searchTv": {
-			"Mickey Mouse Works DVB,": {
-				"results": []
-			},
+			"Mickey Mouse Works DVB,": { "results": [] },
 			"Hey Arnold!": {
 				"results": [
 					{
@@ -5061,11 +4996,11 @@
 					},
 					{
 						"path": "[M-KV2501] Mickey Mouse Works 1x09 (09) Rock Climbing;Hansel And Gretel; Donald On Ice; Mickey's Mechanical House [DVB].mkv",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"season": 2,
+						"episode": 1,
+						"episodeEnd": 4,
+						"how": "tmdb",
+						"tmdbEpisodeId": 170819
 					},
 					{
 						"path": "[M-KV2501] Mickey Mouse Works 1x10 (10) Street Cleaner; Donald's Dinner Date; Brahms Lullabye; Hydro Squirter; Mickey's Piano Lesson [DVB].mkv",
@@ -5077,11 +5012,11 @@
 					},
 					{
 						"path": "[M-KV2501] Mickey Mouse Works 1x11 (11) Cages And Cannons; Mickey's Remedy; Wakeboarding; A Midsummer Night's Dream [VHSRip].mkv",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"season": 2,
+						"episode": 10,
+						"episodeEnd": 13,
+						"how": "tmdb",
+						"tmdbEpisodeId": 170827
 					},
 					{
 						"path": "[M-KV2501] Mickey Mouse Works 1x12 (12) Bubble Gum; Mickey Tries To Cook; Donald And The Big Nut; Topsy Turvy Town [VHSRip].mkv",
@@ -5117,11 +5052,11 @@
 					},
 					{
 						"path": "[M-KV2501] Mickey Mouse Works 2x04 (17) Mickey And The Seagull {cut} [VHSRip].mkv",
-						"season": null,
-						"episode": null,
+						"season": 2,
+						"episode": 39,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 3325690
 					},
 					{
 						"path": "[M-KV2501] Mickey Mouse Works 2x05 (18) Goofy's Radio; Car Washers; Pluto's Seal Deal [VHSRip].mkv",
@@ -5568,10 +5503,7 @@
 						"path": "Hey Arnold!_S05E15_A Day in the Life of a Classroom - Big Bob's Crisis.mkv",
 						"folder": "Hey Arnold! S05 576p"
 					},
-					{
-						"path": "Hey Arnold!_S05E16_Married.mkv",
-						"folder": "Hey Arnold! S05 576p"
-					},
+					{ "path": "Hey Arnold!_S05E16_Married.mkv", "folder": "Hey Arnold! S05 576p" },
 					{
 						"path": "Hey Arnold!_S05E17_Timberly Loves Arnold - Eugene, Eugene!.mkv",
 						"folder": "Hey Arnold! S05 576p"

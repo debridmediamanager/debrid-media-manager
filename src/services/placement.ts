@@ -2323,6 +2323,12 @@ const slice = eventLoopSlicer();
  * A release's files on one show, by the rules in `@/utils/episodePlacement`, as `answer` reports
  * them; `how` rewrites each file's rule.
  */
+// what comes before a bare number after a spaced hyphen: `Monogatari Series - 18_[720x400p]`
+const DASHED_EPISODE = /^(.+?)\s+-\s+0*(\d{1,3})(?=[\s._[(]|$)/;
+function dashedLead(stem: string, episode: number): string | null {
+	const m = DASHED_EPISODE.exec(stem);
+	return m && Number(m[2]) === episode ? letters(m[1]) || null : null;
+}
 const ROMAN_SEQUEL: Record<string, number> = { ii: 2, iii: 3, iv: 4, v: 5 };
 // `<show> ii ep01`, `<show>.III.E05`: the show's name, a roman numeral of its sequel, then the episode
 // what comes before a bare episode token: `Steel.Ball.Run.E06`, `Steel Ball Run - 06`
@@ -2382,6 +2388,16 @@ function sequelSeasons(
 ): (FileNumbers | null)[] {
 	const shows = placement.names.map(letters).filter(Boolean);
 	const regular = placement.seasons.filter((row) => row.season > 0);
+	const stemOf = (at: number) =>
+		(release.files[at].path.split('/').pop() ?? '').replace(/\.[a-z0-9]{2,4}$/i, '');
+	const leads = new Map<string, number>();
+	for (const [at, own] of numbers.entries()) {
+		const dashed =
+			own && own.season === null && own.end === null
+				? dashedLead(stemOf(at), own.episode)
+				: null;
+		if (dashed) leads.set(dashed, Math.max(leads.get(dashed) ?? 0, own!.episode));
+	}
 	return numbers.map((own, at) => {
 		if (!own) return unnumberedSeason(release, at, shows, placement, regular);
 		if (own.season !== null || own.end !== null) return own;
@@ -2419,7 +2435,22 @@ function sequelSeasons(
 			indexed.target.season === named[0].season;
 		const season = sequel ?? (named.length === 1 && !byIndex ? named[0].season : undefined);
 		const listed = placement.seasons.find((row) => row.season === season);
-		return listed && own.episode <= listed.episodes ? { ...own, season: season! } : own;
+		if (listed && own.episode <= listed.episodes) return { ...own, season: season! };
+		// or, before ` - NN`, a season's own name, or its name's start where one season alone that begins
+		// so holds the pack's every number after it: `Monogatari (season1-4+SP+Movie)`'s `Monogatari
+		// Series - 18` is S3E18, of "Monogatari Series: Second Season" (23), not of "MONOGATARI Series
+		// OFF & MONSTER Season" (15); its `Nisemonogatari - 01` S2E1, never the show's own name
+		const dashed = dashedLead(stem, own.episode);
+		if (!dashed || shows.includes(dashed)) return own;
+		const most = leads.get(dashed) ?? own.episode;
+		const exact = regular.filter((row) => letters(row.name ?? '') === dashed);
+		const begun = regular.filter(
+			(row) => letters(row.name ?? '').startsWith(dashed) && row.episodes >= most
+		);
+		const hit = exact.length === 1 ? exact[0] : begun.length === 1 ? begun[0] : null;
+		return hit && own.episode <= hit.episodes
+			? { ...own, season: hit.season, seasonNamed: true }
+			: own;
 	});
 }
 
@@ -2593,7 +2624,11 @@ async function placeFiles(
 			row.season > 0 && row.airDate ? [Number(row.airDate.slice(0, 4))] : []
 		)
 	);
-	const yielded = yieldToTitles(ordered).map((found, at) => {
+	const yielded: (Placement | null)[] = [];
+	for (const [at, found] of yieldToTitles(ordered).entries()) {
+		yielded.push(await keptTwin(found, at));
+	}
+	async function keptTwin(found: Placement | null, at: number): Promise<Placement | null> {
 		const own = numbers[at];
 		const was = ordered[at];
 		if (found || !was || !own || own.season === null || own.end !== null) return found;
@@ -2619,8 +2654,38 @@ async function placeFiles(
 				(numbers[n]!.end === null) === (other.episodeEnd === null) &&
 				!other.part
 		);
-		return twin ? was : found;
-	});
+		if (twin) return was;
+		// or numbered otherwise but alike: iAHD's My Hero Academia `S02E11` beside the pack's `[Episode 24]
+		// Fight on, Iida`, whose count TMDB's S2E11 is as well as its title
+		for (const [n, other] of ordered.entries()) {
+			const theirs = numbers[n];
+			if (
+				n === at ||
+				!other?.titled ||
+				other.part ||
+				other.episodeEnd !== null ||
+				!theirs ||
+				theirs.end !== null ||
+				theirs.titledOnly ||
+				other.season !== was.season ||
+				other.episode !== was.episode
+			)
+				continue;
+			await slice();
+			const path = titledAs(release.files[n].path);
+			const counted = await placeFile(
+				placement,
+				anime,
+				release.name,
+				path,
+				theirs,
+				imdb,
+				false
+			);
+			if (counted?.season === was.season && counted.episode === was.episode) return was;
+		}
+		return found;
+	}
 	// once a release's titled files show its numbers are not TMDB's (most of them), a file whose title placed it
 	// nowhere is not placed by its number either: the 2003 Berenstain Bears' `E53 (New Neighbors)`,
 	// a title TMDB lacks, counted to S2E26 "Count Their Blessings"
@@ -3406,7 +3471,7 @@ async function tvdbTitleLook(
 		const stem = file.path.split('/').pop() ?? file.path;
 		const title = numbers && titleOf(stem, numbers);
 		const name = title ? title.whole.replace(/ /g, '') : '';
-		return name.length >= 6 ? [{ at, name }] : [];
+		return name.length >= 6 ? [{ at, name, special: numbers!.season === 0 }] : [];
 	});
 	if (!asked.length) return placed;
 	const details = await sources.show(tmdbId);
@@ -3423,10 +3488,14 @@ async function tvdbTitleLook(
 	const tmdbTitles = new Set(
 		tmdbLists.flatMap((list) => ((list?.episodes as any[]) ?? []).map((ep) => key(ep?.name)))
 	);
-	const tmdbAt = new Set(
+	const tmdbAt = new Map<string, string>(
 		tmdbLists.flatMap((list) =>
 			((list?.episodes as any[]) ?? []).map(
-				(ep) => `${ep?.season_number}|${ep?.episode_number}`
+				(ep) =>
+					[`${ep?.season_number}|${ep?.episode_number}`, key(ep?.name)] as [
+						string,
+						string,
+					]
 			)
 		)
 	);
@@ -3436,15 +3505,27 @@ async function tvdbTitleLook(
 	);
 	const files = [...placed.files];
 	let changed = false;
-	for (const { at, name } of asked) {
-		const hits = rows.filter((row) => row?.seasonNumber > 0 && key(row?.name) === name);
+	const tvdbTitles = new Set(rows.map((row) => key(row?.name)).filter(Boolean));
+	for (const { at, name, special } of asked) {
+		// a special only for a file numbered as one: Invader ZIM's `S00E03 - The Unseen Seconds of The
+		// Most Horrible X-Mas Ever`, TVDB's S0E3, TMDB's specials lacking it
+		const hits = rows.filter(
+			(row) =>
+				(row?.seasonNumber > 0 || (special && row?.seasonNumber === 0)) &&
+				key(row?.name) === name
+		);
 		if (hits.length !== 1 || !Number.isInteger(hits[0].id)) continue;
 		const [hit] = hits;
 		const paired = alignment?.aligned.get(`${hit.seasonNumber}|${hit.number}`);
-		// TMDB lacks it: TVDB's pairing says so, or TMDB lists nothing at TVDB's numbers
+		// TMDB lacks it: TVDB's pairing says so, or TMDB lists nothing at TVDB's numbers, or an episode
+		// TVDB titles as another of its own: TMDB's As Told by Ginger S3E1 is "Wicked Game", TVDB's S3E4,
+		// so the pack's `S03E01.Far.From.Home.1` is TVDB's S3E1 "Far From Home (1)", which TMDB lacks;
+		// TMDB's Invader ZIM S0E3 "The Writers of Zim", TVDB's S0E6
+		const there = tmdbAt.get(`${hit.seasonNumber}|${hit.number}`);
 		const lacks =
 			paired === null ||
-			(paired === undefined && !tmdbAt.has(`${hit.seasonNumber}|${hit.number}`));
+			(paired === undefined && there === undefined) ||
+			(there !== undefined && there !== name && tvdbTitles.has(there));
 		// and titles it nowhere, whole or as one of the segments it joins (`A / B`)
 		const titled = [...tmdbTitles].some((own) => own.includes(name));
 		if (lacks && !titled) {

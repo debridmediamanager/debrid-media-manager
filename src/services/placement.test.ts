@@ -66,6 +66,7 @@ import miraculousOrder from '@/test/fixtures/placement/miraculous-production-ord
 import misspelledSwapped from '@/test/fixtures/placement/misspelled-titles-swapped.json';
 import multiBeforeTags from '@/test/fixtures/placement/multi-before-tags.json';
 import mythbusters from '@/test/fixtures/placement/mythbusters-year-titles.json';
+import numberedAlike from '@/test/fixtures/placement/numbered-alike-copies.json';
 import numberedRepack from '@/test/fixtures/placement/numbered-repack-tag.json';
 import numbersRestated from '@/test/fixtures/placement/numbers-restated-in-title.json';
 import office from '@/test/fixtures/placement/office-tvdb-order.json';
@@ -73,8 +74,8 @@ import oneSeasonComplete from '@/test/fixtures/placement/one-season-complete.jso
 import otherShows from '@/test/fixtures/placement/other-show-files.json';
 import filmsInParts from '@/test/fixtures/placement/pack-season-of-films-in-parts.json';
 import packSeasonsSized from '@/test/fixtures/placement/pack-seasons-sized-as-tmdb.json';
-import partFigures from '@/test/fixtures/placement/part-figures.json';
 import pairedPartList from '@/test/fixtures/placement/paired-codes-part-list.json';
+import partFigures from '@/test/fixtures/placement/part-figures.json';
 import partBeforeEpisode from '@/test/fixtures/placement/part-number-before-episode.json';
 import partSpokenWrittenOut from '@/test/fixtures/placement/part-spoken-written-out.json';
 import partTitlesSpoken from '@/test/fixtures/placement/part-titles-spoken.json';
@@ -149,6 +150,7 @@ import titleEpisodes from '@/test/fixtures/placement/title-episode-numbers.json'
 import titleNamesAnotherPart from '@/test/fixtures/placement/title-names-another-part.json';
 import titleNumbers from '@/test/fixtures/placement/title-numbers.json';
 import titleParts from '@/test/fixtures/placement/title-parts.json';
+import gluedInAWord from '@/test/fixtures/placement/titles-glued-in-a-word.json';
 import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parentheses.json';
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
@@ -161,6 +163,7 @@ import tvdbSpecialParts from '@/test/fixtures/placement/tvdb-special-in-parts.js
 import tvdbSplitBroadcast from '@/test/fixtures/placement/tvdb-split-broadcast.json';
 import yearApart from '@/test/fixtures/placement/tvdb-title-a-year-apart.json';
 import tvdbTitlesApart from '@/test/fixtures/placement/tvdb-titles-dated-apart.json';
+import tvdbTitlesTmdbLacks from '@/test/fixtures/placement/tvdb-titles-tmdb-lacks.json';
 import twoPartRange from '@/test/fixtures/placement/two-part-title-range.json';
 import unmarkedFirstParts from '@/test/fixtures/placement/unmarked-first-parts.json';
 import unnumberedParts from '@/test/fixtures/placement/unnumbered-parts-and-ranges.json';
@@ -3590,9 +3593,14 @@ describe("a segment title with an abbreviation's period", () => {
 		const mickey = await placed('[M-KV2501] Mickey Mouse Works');
 		expect(mickey('1x10 (10) Street Cleaner')).toEqual([2, 5, 9]);
 		expect(mickey('2x11 (24) Vending Machine')).toEqual([3, 10, 13]);
-		// "Hansel and Gretel" and "Mickey's Mechanical House" are each two of TMDB's season 2:
-		// one segment alone names no run elsewhere
-		expect(mickey('1x09 (09) Rock Climbing')).toEqual([null, null, null]);
+		// "Hansel and Gretel" and "Mickey's Mechanical House" are each two of TMDB's season 2, and count
+		// where "Donald on Ice" (S2E3) puts the run: S2E1-E4 (rex-fun 2026-12-18, on S1E9 under the
+		// 12-17 rules, null after)
+		expect(mickey('1x09 (09) Rock Climbing')).toEqual([2, 1, 4]);
+		// its last segment's title before the source's tag: "A Midsummer Night's Dream", not "… vhsrip"
+		expect(mickey('1x11 (11) Cages And Cannons')).toEqual([2, 10, 13]);
+		// and a title before a cut's note: "Mickey and the Seagull", S2E39
+		expect(mickey('2x04 (17) Mickey And The Seagull {cut}')).toEqual([2, 39, null]);
 		// the JHS pack's `S11E01.Spot.ReturnsThe.Check-Up` is TMDB's S10E17-E18
 		const c = runTogether.cases.find((c) =>
 			c.request.name.startsWith('Spongebob.Squarepants.S11')
@@ -3645,9 +3653,12 @@ describe('segment titles run together with no mark between them', () => {
 		const eleven = await placed('Spongebob.Squarepants.S11');
 		// TMDB's S11E20 "Drive Happy" and S11E21 "Old Man Patrick"
 		expect(eleven('S11E11.Drive.HappyOld.Man.Patrick')).toEqual([11, 20, 21]);
-		// TMDB's S11E13 "Cuddle E. Hugs" and S11E17 "Pat the Horse" are no run: by its number on
-		// S11E5 "Feral Friends" before
-		expect(eleven('S11E09.Cuddle.E.HugsPat.the.Horse')).toEqual([null, null, null]);
+		// TMDB's S11E13 "Cuddle E. Hugs" and S11E17 "Pat the Horse" are no run: the first, as for
+		// titles glued apart with no capital between (by its number on S11E5 "Feral Friends" before,
+		// then on none; rex-fun 2026-12-18)
+		expect(eleven('S11E09.Cuddle.E.HugsPat.the.Horse')).toEqual([11, 13, null]);
+		// `Spin.the.BottleTheres.a.Sponge.in.My.Soup`: S10E20 "Spin the Bottle", S11E12 its second
+		expect(eleven('S11E07.Spin.the.BottleTheres.a.Sponge.in.My.Soup')).toEqual([10, 20, null]);
 		// TMDB's S11E44 "Appointment TV" and S11E45 "Karen's Virus": `TVKarens` read as one word before
 		expect(eleven('S11E22.Appointment.TVKarens.Virus')).toEqual([11, 44, 45]);
 		const thirteen = await placed('Spongebob.Squarepants.S13');
@@ -5007,7 +5018,28 @@ describe('Stone Ocean packs that name the show in their own ways', () => {
 		const onFirst = releases[at].files.filter(
 			(file) => file.path.startsWith('Monogatari Series') && file.season === 1
 		);
-		expect(onFirst.map((file) => file.path)).toEqual(['Monogatari Series - 01_[720x400p].avi']);
+		expect(onFirst.map((file) => file.path)).toEqual([]);
+		// rex-fun 2026-12-18: the pack's `Monogatari Series - 01`-`23` are "Monogatari Series: Second
+		// Season", TMDB's S3E1-E23, the one season named so that holds 23; its `Nisemonogatari`,
+		// `Owarimonogatari` the seasons TMDB names so, and `Hanamonogatari`, `Nekomonogatari_(Kuro)`,
+		// `Tsukimonogatari` the specials TMDB titles after them, never Bakemonogatari's S1E1 on
+		const byName = (lead: string) =>
+			releases[at].files
+				.filter((file) => file.path.startsWith(`${lead} - `))
+				.sort((a, b) => a.path.localeCompare(b.path))
+				.map((file) => [file.season, file.episode]);
+		expect(byName('Monogatari Series')).toEqual(
+			Array.from({ length: 23 }, (_, n) => [3, n + 1])
+		);
+		expect(byName('Nisemonogatari')).toEqual(Array.from({ length: 11 }, (_, n) => [2, n + 1]));
+		expect(byName('Owarimonogatari')).toEqual(Array.from({ length: 12 }, (_, n) => [4, n + 1]));
+		expect(byName('Hanamonogatari')).toEqual([13, 14, 15, 16, 17].map((e) => [0, e]));
+		expect(byName('Nekomonogatari_(Kuro)')).toEqual([6, 7, 8, 9].map((e) => [0, e]));
+		expect(byName('Tsukimonogatari')).toEqual([18, 19, 20, 21].map((e) => [0, e]));
+		// and Bakemonogatari's web episodes past its twelve (`13_[SP]`) no Nisemonogatari
+		expect(
+			releases[at].files.filter((file) => file.path.includes('[SP]')).map((f) => f.season)
+		).toEqual([null, null, null]);
 	});
 
 	it('answers each pack as recorded', async () => {
@@ -5627,10 +5659,14 @@ describe('two codes joined by a plus and a title naming both parts', () => {
 		);
 		const {
 			releases: [placed],
-		} = await place([{ ...(data.requests[0] as PlaceRequest), parts: true, shows: true }], Infinity, {
-			...recordedSources(data.answers),
-			anime: async () => index,
-		});
+		} = await place(
+			[{ ...(data.requests[0] as PlaceRequest), parts: true, shows: true }],
+			Infinity,
+			{
+				...recordedSources(data.answers),
+				anime: async () => index,
+			}
+		);
 		expect(placed.files.find((f) => f.path.includes('807 + 808'))).toMatchObject({
 			season: 19,
 			episode: 807,
@@ -5643,5 +5679,91 @@ describe('two codes joined by a plus and a title naming both parts', () => {
 			[19, 807],
 			[19, 808],
 		]);
+	});
+});
+
+describe('a pack numbered two ways alike', () => {
+	// rex-fun 2026-12-18: the `My Hero Academia` pack holds `[Episode 01] Izuku Midoriya：Origin` to
+	// `[Episode 76]`, each titled and counted through the show, and iAHD's `My.Hero.Academia.S01E01`,
+	// `S02E11`, … second copies of some of them; the titled copy took each episode and the iAHD one,
+	// named only by the show and its code, was left on none (live: every file unplaced)
+	const placeIt = async () =>
+		(
+			await place(
+				numberedAlike.requests as PlaceRequest[],
+				Infinity,
+				recordedSources(numberedAlike.answers)
+			)
+		).releases[0];
+
+	it('keeps a code where the titled copy beside it counts to the same episode', async () => {
+		const release = await placeIt();
+		const at = (part: string) => {
+			const file = release.files.find((f) => f.path.includes(part))!;
+			return [file.season, file.episode];
+		};
+		expect(at('My.Hero.Academia.S01E01.')).toEqual([1, 1]);
+		expect(at('My.Hero.Academia.S02E11.')).toEqual([2, 11]);
+		expect(at('My.Hero.Academia.S02E16.')).toEqual([2, 16]);
+		expect(at('My.Hero.Academia.S03E18.')).toEqual([3, 18]);
+		expect(at('[Episode 24] Fight on, Iida')).toEqual([2, 11]);
+		// the films beside them are no episodes
+		expect(at('[Movie 02] Heroes Rising')).toEqual([null, null]);
+		expect(release.files.filter((f) => f.season !== null)).toHaveLength(103);
+	});
+});
+
+describe("a title TVDB lists where TMDB's numbers hold another of TVDB's", () => {
+	// rex-fun 2026-12-18: TMDB's As Told by Ginger S3E1 is "Wicked Game", TVDB's S3E4, so TMDB lacks
+	// TVDB's S3E1-E3 "Far From Home (1)"-"(3)" and S3E7 "No Turning Back (1)", which the EDGE2020 pack
+	// names; TMDB's Invader ZIM specials lack TVDB's S0E3 and S0E4, its own S0E3 being TVDB's S0E6
+	const placeAll = async () =>
+		(
+			await place(
+				tvdbTitlesTmdbLacks.requests as PlaceRequest[],
+				Infinity,
+				recordedSources(tvdbTitlesTmdbLacks.answers)
+			)
+		).releases;
+	const at = (release: PlacedRelease, part: string) => {
+		const file = release.files.find((f) => f.path.includes(part))!;
+		return [file.season, file.episode, file.how];
+	};
+
+	it("places each on TVDB's episode", async () => {
+		const [ginger, zim] = await placeAll();
+		expect(at(ginger, 'S03E01.Far.From.Home.1')).toEqual([3, 1, 'tvdbSeries']);
+		expect(at(ginger, 'S03E03.Far.From.Home.3')).toEqual([3, 3, 'tvdbSeries']);
+		expect(at(ginger, 'S03E07.No.Turning.Back.1')).toEqual([3, 7, 'tvdbSeries']);
+		expect(at(zim, 'S00E03 - The Unseen Seconds')).toEqual([0, 3, 'tvdbSeries']);
+		expect(at(zim, 'S00E04 - An Introduction to Kevin Manthei')).toEqual([0, 4, 'tvdbSeries']);
+	});
+
+	it("leaves TMDB's own titles on TMDB's episodes", async () => {
+		const [ginger, zim] = await placeAll();
+		expect(at(ginger, 'S03E04.Wicked.Game')).toEqual([3, 1, 'tmdb']);
+		expect(at(zim, 'S00E06 - The Writers of Zim')).toEqual([0, 3, 'tmdb']);
+	});
+});
+
+describe('two titles glued inside one word', () => {
+	// rex-fun 2026-12-18: the JHS packs glue a half-hour's two titles with no mark but the second's
+	// capital (`S10E01.WhirlybrainsMermaidPants`): TMDB's S9E43 "Whirlybrains" and S9E45
+	// "MermaidPants", apart, so the first, as for titles glued between words
+	it('places the file on the first title', async () => {
+		const { releases } = await place(
+			gluedInAWord.requests.map((r) => ({
+				...(r as PlaceRequest),
+				parts: true,
+				shows: true,
+			})),
+			Infinity,
+			recordedSources(gluedInAWord.answers),
+			async () => [null]
+		);
+		const file = releases[0].files.find((f) => f.path.includes('WhirlybrainsMermaidPants'))!;
+		expect([file.season, file.episode, file.episodeEnd]).toEqual([9, 43, null]);
+		const shrink = releases[0].files.find((f) => f.path.includes('Shrinking.SpongeSportz'))!;
+		expect([shrink.season, shrink.episode]).toEqual([11, 16]);
 	});
 });

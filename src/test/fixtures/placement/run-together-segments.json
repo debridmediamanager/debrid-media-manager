@@ -1,17 +1,11 @@
 {
 	"answers": {
-		"episodeShow": {
-			"tt0206512": null
-		},
+		"episodeShow": { "tt0206512": null },
 		"find": {
 			"tt0206512": {
 				"movie_results": [],
 				"tv_results": [
-					{
-						"id": 387,
-						"name": "SpongeBob SquarePants",
-						"first_air_date": "1999-05-01"
-					}
+					{ "id": 387, "name": "SpongeBob SquarePants", "first_air_date": "1999-05-01" }
 				],
 				"tv_episode_results": []
 			}
@@ -25,77 +19,27 @@
 				"original_language": "en",
 				"origin_country": ["US"],
 				"genres": [
-					{
-						"id": 16,
-						"name": "Animation"
-					},
-					{
-						"id": 35,
-						"name": "Comedy"
-					},
-					{
-						"id": 10751,
-						"name": "Family"
-					}
+					{ "id": 16, "name": "Animation" },
+					{ "id": 35, "name": "Comedy" },
+					{ "id": 10751, "name": "Family" }
 				],
 				"keywords": {
 					"results": [
-						{
-							"id": 990,
-							"name": "squirrel"
-						},
-						{
-							"id": 3015,
-							"name": "fast food restaurant"
-						},
-						{
-							"id": 9968,
-							"name": "squid"
-						},
-						{
-							"id": 9970,
-							"name": "crab"
-						},
-						{
-							"id": 14785,
-							"name": "underwater"
-						},
-						{
-							"id": 33781,
-							"name": "jellyfish"
-						},
-						{
-							"id": 191124,
-							"name": "starfish"
-						},
-						{
-							"id": 224052,
-							"name": "sea creature"
-						},
-						{
-							"id": 234849,
-							"name": "tiki culture"
-						},
-						{
-							"id": 248129,
-							"name": "boating"
-						},
-						{
-							"id": 279744,
-							"name": "job"
-						}
+						{ "id": 990, "name": "squirrel" },
+						{ "id": 3015, "name": "fast food restaurant" },
+						{ "id": 9968, "name": "squid" },
+						{ "id": 9970, "name": "crab" },
+						{ "id": 14785, "name": "underwater" },
+						{ "id": 33781, "name": "jellyfish" },
+						{ "id": 191124, "name": "starfish" },
+						{ "id": 224052, "name": "sea creature" },
+						{ "id": 234849, "name": "tiki culture" },
+						{ "id": 248129, "name": "boating" },
+						{ "id": 279744, "name": "job" }
 					]
 				},
-				"external_ids": {
-					"imdb_id": "tt0206512",
-					"tvdb_id": 75886
-				},
-				"networks": [
-					{
-						"id": 13,
-						"name": "Nickelodeon"
-					}
-				],
+				"external_ids": { "imdb_id": "tt0206512", "tvdb_id": 75886 },
+				"networks": [{ "id": 13, "name": "Nickelodeon" }],
 				"alternative_titles": {
 					"results": [
 						{
@@ -103,46 +47,18 @@
 							"title": "Vudus Bob Incusiine",
 							"type": "Siburian Dub"
 						},
-						{
-							"iso_3166_1": "BA",
-							"title": "Bob kvadratni gaćice",
-							"type": ""
-						},
-						{
-							"iso_3166_1": "CN",
-							"title": "海绵宝宝",
-							"type": ""
-						},
-						{
-							"iso_3166_1": "FR",
-							"title": "Bob l'Éponge",
-							"type": ""
-						},
+						{ "iso_3166_1": "BA", "title": "Bob kvadratni gaćice", "type": "" },
+						{ "iso_3166_1": "CN", "title": "海绵宝宝", "type": "" },
+						{ "iso_3166_1": "FR", "title": "Bob l'Éponge", "type": "" },
 						{
 							"iso_3166_1": "FR",
 							"title": "Un Bob à la mer",
 							"type": "older airings on Télétoon"
 						},
-						{
-							"iso_3166_1": "HK",
-							"title": "頑皮小海綿",
-							"type": ""
-						},
-						{
-							"iso_3166_1": "IL",
-							"title": "בובספוג",
-							"type": ""
-						},
-						{
-							"iso_3166_1": "IL",
-							"title": "בוב ספוג",
-							"type": ""
-						},
-						{
-							"iso_3166_1": "IR",
-							"title": "باب اسفنجی",
-							"type": ""
-						},
+						{ "iso_3166_1": "HK", "title": "頑皮小海綿", "type": "" },
+						{ "iso_3166_1": "IL", "title": "בובספוג", "type": "" },
+						{ "iso_3166_1": "IL", "title": "בוב ספוג", "type": "" },
+						{ "iso_3166_1": "IR", "title": "باب اسفنجی", "type": "" },
 						{
 							"iso_3166_1": "JP",
 							"title": "スポンジ・ボブ スクエアパソシ",
@@ -153,51 +69,15 @@
 							"title": "스폰지밥 네모바지",
 							"type": "Nickelodeon version"
 						},
-						{
-							"iso_3166_1": "KR",
-							"title": "보글보글 스폰지밥",
-							"type": ""
-						},
-						{
-							"iso_3166_1": "KR",
-							"title": "네모네모 스펀지송",
-							"type": "EBS title"
-						},
-						{
-							"iso_3166_1": "KR",
-							"title": "네모바지 스폰지밥",
-							"type": ""
-						},
-						{
-							"iso_3166_1": "RS",
-							"title": "Sunđer Bob Kockalone",
-							"type": ""
-						},
-						{
-							"iso_3166_1": "SK",
-							"title": "SpongeBob v nohaviciach",
-							"type": ""
-						},
-						{
-							"iso_3166_1": "TR",
-							"title": "SüngerBob KareŞort",
-							"type": ""
-						},
-						{
-							"iso_3166_1": "TW",
-							"title": "海綿寶寶",
-							"type": ""
-						},
-						{
-							"iso_3166_1": "VE",
-							"title": "Bob Esponja",
-							"type": ""
-						},
-						{
-							"iso_3166_1": "ZA",
-							"title": "Spongebob Groot broek",
-							"type": ""
-						}
+						{ "iso_3166_1": "KR", "title": "보글보글 스폰지밥", "type": "" },
+						{ "iso_3166_1": "KR", "title": "네모네모 스펀지송", "type": "EBS title" },
+						{ "iso_3166_1": "KR", "title": "네모바지 스폰지밥", "type": "" },
+						{ "iso_3166_1": "RS", "title": "Sunđer Bob Kockalone", "type": "" },
+						{ "iso_3166_1": "SK", "title": "SpongeBob v nohaviciach", "type": "" },
+						{ "iso_3166_1": "TR", "title": "SüngerBob KareŞort", "type": "" },
+						{ "iso_3166_1": "TW", "title": "海綿寶寶", "type": "" },
+						{ "iso_3166_1": "VE", "title": "Bob Esponja", "type": "" },
+						{ "iso_3166_1": "ZA", "title": "Spongebob Groot broek", "type": "" }
 					]
 				},
 				"seasons": [
@@ -325,39 +205,16 @@
 				"original_language": "en",
 				"origin_country": ["US"],
 				"genres": [
-					{
-						"id": 10762,
-						"name": "Kids"
-					},
-					{
-						"id": 9648,
-						"name": "Mystery"
-					},
-					{
-						"id": 35,
-						"name": "Comedy"
-					},
-					{
-						"id": 16,
-						"name": "Animation"
-					}
+					{ "id": 10762, "name": "Kids" },
+					{ "id": 9648, "name": "Mystery" },
+					{ "id": 35, "name": "Comedy" },
+					{ "id": 16, "name": "Animation" }
 				],
-				"keywords": {
-					"results": []
-				},
-				"external_ids": {
-					"imdb_id": "tt18951144",
-					"tvdb_id": null
-				},
+				"keywords": { "results": [] },
+				"external_ids": { "imdb_id": "tt18951144", "tvdb_id": null },
 				"networks": [
-					{
-						"id": 247,
-						"name": "YouTube"
-					},
-					{
-						"id": 1244,
-						"name": "Facebook"
-					}
+					{ "id": 247, "name": "YouTube" },
+					{ "id": 1244, "name": "Facebook" }
 				],
 				"alternative_titles": {
 					"results": [
@@ -403,45 +260,19 @@
 				"original_language": "en",
 				"origin_country": ["US"],
 				"genres": [
-					{
-						"id": 10763,
-						"name": "News"
-					},
-					{
-						"id": 16,
-						"name": "Animation"
-					},
-					{
-						"id": 35,
-						"name": "Comedy"
-					},
-					{
-						"id": 10762,
-						"name": "Kids"
-					}
+					{ "id": 10763, "name": "News" },
+					{ "id": 16, "name": "Animation" },
+					{ "id": 35, "name": "Comedy" },
+					{ "id": 10762, "name": "Kids" }
 				],
 				"keywords": {
 					"results": [
-						{
-							"id": 309974,
-							"name": "absurd"
-						},
-						{
-							"id": 325832,
-							"name": "joyful"
-						}
+						{ "id": 309974, "name": "absurd" },
+						{ "id": 325832, "name": "joyful" }
 					]
 				},
-				"external_ids": {
-					"imdb_id": null,
-					"tvdb_id": null
-				},
-				"networks": [
-					{
-						"id": 13,
-						"name": "Nickelodeon"
-					}
-				],
+				"external_ids": { "imdb_id": null, "tvdb_id": null },
+				"networks": [{ "id": 13, "name": "Nickelodeon" }],
 				"alternative_titles": {
 					"results": [
 						{
@@ -13332,11 +13163,11 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E07.Spin.the.BottleTheres.a.Sponge.in.My.Soup.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
-						"season": null,
-						"episode": null,
+						"season": 10,
+						"episode": 20,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 1953585
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E08.Squid.NoirScavenger.Pants.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
@@ -13348,11 +13179,11 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E09.Cuddle.E.HugsPat.the.Horse.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
-						"season": null,
-						"episode": null,
+						"season": 11,
+						"episode": 13,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 1392272
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E10.Chatterbox.GaryDont.Feed.the.Clowns.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
@@ -13396,11 +13227,11 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E15.Sanitation.InsanityBunny.Hunt.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
-						"season": null,
-						"episode": null,
+						"season": 11,
+						"episode": 29,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 1376931
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E16.My.LegInk.Lemonade.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
@@ -13428,11 +13259,11 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E19.Mustard.O.MineShopping.List.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
-						"season": null,
-						"episode": null,
+						"season": 11,
+						"episode": 32,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 1484630
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E20.Plankton.ParanoiaLibrary.Cards.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
@@ -13460,19 +13291,19 @@
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E23.BubbletownGirls.Night.Out.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
-						"season": null,
-						"episode": null,
+						"season": 11,
+						"episode": 43,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 1544254
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E24.Call.the.CopsSurf.N.Turf.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",
-						"season": null,
-						"episode": null,
+						"season": 11,
+						"episode": 40,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 1544248
 					},
 					{
 						"path": "Spongebob.Squarepants.S11E25.Squirrel.JellyThe.String.1080p.JHS.WEB-DL.Multi.Audio.AAC.2.0.H264-Rv.mkv",

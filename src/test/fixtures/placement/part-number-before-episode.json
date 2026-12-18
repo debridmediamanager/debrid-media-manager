@@ -1,9 +1,6 @@
 {
 	"answers": {
-		"episodeShow": {
-			"tt2359704": null,
-			"tt1480925": null
-		},
+		"episodeShow": { "tt2359704": null, "tt1480925": null },
 		"find": {
 			"tt2359704": {
 				"movie_results": [],
@@ -33,6 +30,521 @@
 			}
 		},
 		"show": {
+			"22974": {
+				"id": 22974,
+				"name": "Umi Monogatari",
+				"original_name": "うみものがたり ～あなたがいてくれたコト～",
+				"first_air_date": "2009-06-25",
+				"original_language": "ja",
+				"origin_country": ["JP"],
+				"genres": [
+					{ "id": 16, "name": "Animation" },
+					{ "id": 18, "name": "Drama" }
+				],
+				"keywords": { "results": [] },
+				"external_ids": {
+					"imdb_id": "tt1404654",
+					"tvdb_id": 102041,
+					"tvrage_id": 22975,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": null,
+					"wikidata_id": "Q618974",
+					"freebase_mid": "/m/07cf2yk",
+					"instagram_id": null
+				},
+				"networks": [
+					{
+						"id": 201,
+						"name": "CBC",
+						"logo_path": "/qNooLje0YQh1y3y9LUM2Y5QCtiF.png",
+						"origin_country": "JP"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "Umi Monogatari ~Anata ga Ite Kureta Koto~",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "Umi Monogatari: Anata ga Ite Kureta Koto",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "Umi monogatari: Anata ga itekureta koto",
+							"iso_3166_1": "JP"
+						},
+						{ "type": "", "title": "Sea Story", "iso_3166_1": "US" }
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Umi Monogatari",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Marin and Urin are sea folk, people who live in a peaceful underwater world surrounded by bright fish and colorful coral. But one day, a beautiful ring falls from the \"sky\" - that dangerous place above the water - and the two girls decide to return the lovely trinket to its owner.\n\nWhile the surface world holds amazing wonders for the pair, it also hides a great darkness... a darkness that Urin accidentally unleashes when she opens a stone box at a local shrine. Now it's up to Marin, Urin, and their new friend Kanon to set things right again before that darkness swallows the entire world!"
+							},
+							"name": "English",
+							"iso_639_1": "en",
+							"iso_3166_1": "US",
+							"english_name": "English"
+						},
+						{
+							"data": {
+								"name": "Umi Monogatari: Anata Ga Ite Kureta Koto",
+								"tagline": "",
+								"homepage": "",
+								"overview": "C'est l'histoire de deux jeunes filles qui vivent dans la mer aux côtés des poissons, Marin et Urin. Un jour alors qu'elles se promènent, elles récupèrent une magnifique bague qu'elles décident de rendre à leur propriétaire. C'est alors qu'elles vont devoir quitter le monde de l'eau pour rejoindre celui du \"ciel\" afin d'y retrouver Kanon, la lycéenne à qui appartient cet anneau, mais c'est loin d'être facile car la jeune fille semble avoir un sacré caractère."
+							},
+							"name": "français",
+							"iso_639_1": "fr",
+							"iso_3166_1": "FR",
+							"english_name": "French"
+						},
+						{
+							"data": {
+								"name": "Umi Monogatari: Anata ga Ite Kureta Koto",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Marin e Urin vivem no oceano, mas um dia encontram um anel. Decidem sair do mar para encontrar o dono desse anel e, então, conhecem Kanon, que parece ser a dona do anel, mas não o quer de volta por conta de uma desilusão amorosa. Kanon joga fora novamente o anel e as duas habitantes do mar começam a procurá-lo, pois acreditam que Kanon ainda sente algo pelo ex-namorado. Entretanto, enquanto procuram o anel, acabam quebrando um selo…"
+							},
+							"name": "Português",
+							"iso_639_1": "pt",
+							"iso_3166_1": "BR",
+							"english_name": "Portuguese"
+						},
+						{
+							"data": { "name": "", "tagline": "", "homepage": "", "overview": "" },
+							"name": "日本語",
+							"iso_639_1": "ja",
+							"iso_3166_1": "JP",
+							"english_name": "Japanese"
+						},
+						{
+							"data": {
+								"name": "Umi Monogatari ~Anata ga Ite Kureta Koto~",
+								"tagline": "",
+								"homepage": "",
+								"overview": "La historia se centra en Marin y Urin, dos hermanas \"puras\" que viven junto al pescado en el mar, pero se mueren de ganas de estar en el mundo más allá del agua y sobre la tierra. Un día, un toque(anillo) hermoso se cae en medio del mar, y Marin y Urin lo recupera. Los dos deciden dejar su mundo waterbound por primera vez para entregar el toque(anillo). Después de un viaje arduo, ellos encuentran por casualidad una isla aislada donde una muchacha de instituto llamó vidas de Kanon. El encuentro entre Marin y Kanon - la doncella del mar y la doncella de los cielos - despierta un poder ocultado como el mundo es amenazado por una oscuridad de envolvimiento."
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "ES",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "海物语",
+								"tagline": "海物语",
+								"homepage": "",
+								"overview": "《海物语～有你相伴～》是根据大人气柏青哥游戏《海物语》系列改编的TV动画，于2009年夏季与大家见面。作品会以《海物语》系列中的世界观和主要登场角色为核心，并会配合动画版加入原创角色和新的表现手法。以美丽的大海和小岛为舞台所展开的集战斗、变身、魔法于一体的幻想剧于今夏诞生！"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "CN",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "Sea Story",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Marin und Urin leben gemeinsam mit den Fischen im Meer, sehnen sich jedoch nach der Welt auf dem Land. Eines Tages fällt ein wunderschöner Ring ins Meer, der von den beiden gefunden wird. Nach einer beschwerlichen Reise gelangen sie auf eine isolierte Insel, wo das Highschool-Mädchen Kanon lebt. Das Treffen zwischen Marin und Kanon - ihres Zeichens die Jungfrau des Meeres bzw. der Himmel - erweckt in ihnen eine unbekannte Kraft, die auch benötigt wird, um sich der sich ausbreitenden und die Welt bedrohenden Dunkelheit entgegenstellen zu können."
+							},
+							"name": "Deutsch",
+							"iso_639_1": "de",
+							"iso_3166_1": "DE",
+							"english_name": "German"
+						},
+						{
+							"data": {
+								"name": "바다이야기 ~당신이 있어 주었기에~",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "한국어",
+							"iso_639_1": "ko",
+							"iso_3166_1": "KR",
+							"english_name": "Korean"
+						},
+						{
+							"data": {
+								"name": "Umi Monogatari ~Anata ga Ite Kureta Koto~",
+								"tagline": "",
+								"homepage": "",
+								"overview": "La historia se centra en Marin y Urin, dos hermanas \"puras\" que viven junto al pescado en el mar, pero se mueren de ganas de estar en el mundo más allá del agua y sobre la tierra. Un día, un toque(anillo) hermoso se cae en medio del mar, y Marin y Urin lo recupera. Los dos deciden dejar su mundo waterbound por primera vez para entregar el toque(anillo). Después de un viaje arduo, ellos encuentran por casualidad una isla aislada donde una muchacha de instituto llamó vidas de Kanon."
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "MX",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Marin en Urin leven in de zee met de vissen, maar verlangen naar de wereld aan land. Op een dag valt er een prachtige ring in zee en wordt door hen beiden gevonden. Na een moeizame reis belanden ze op een afgelegen eiland waar middelbare scholiere Kanon woont. De ontmoeting tussen Marin en Kanon - respectievelijk het meisje van de zee en de lucht - maakt een onbekende kracht in hen wakker, die ook nodig is om het hoofd te kunnen bieden aan de zich uitbreidende duisternis die de wereld bedreigt."
+							},
+							"name": "Nederlands",
+							"iso_639_1": "nl",
+							"iso_3166_1": "NL",
+							"english_name": "Dutch; Flemish"
+						},
+						{
+							"data": {
+								"name": "海物語",
+								"tagline": "",
+								"homepage": "",
+								"overview": "《海物語～有你相伴～》是根據大人氣柏青哥遊戲《海物語》系列改編的 TV 動畫，於 2009 年夏季與大家見面。作品會以《海物語》系列中的世界觀和主要登場角色為核心，並會配合動畫版加入原創角色和新的表現手法。以美麗的大海和小島為舞台所展開的集戰鬥、變身、魔法於一體的幻想劇於今夏誕生！"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "HK",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "Chuyện Biển Cả",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Marin và Urin là những người dân biển, những người sống trong thế giới dưới nước yên bình được bao quanh bởi những đàn cá sáng màu và san hô đầy màu sắc. Nhưng một ngày nọ, một chiếc nhẫn xinh đẹp rơi từ \"bầu trời\" - nơi nguy hiểm trên mặt nước - và hai cô gái quyết định trả lại món đồ trang sức xinh xắn cho chủ nhân của nó. Trong khi thế giới bề mặt chứa đựng những điều kỳ diệu đáng kinh ngạc đối với cặp đôi, nó cũng ẩn chứa một bóng tối lớn... bóng tối mà Urin vô tình giải phóng khi cô mở hộp đá tại một ngôi đền địa phương. Bây giờ, Marin, Urin và người bạn mới Kanon của họ phải sắp xếp lại mọi thứ trước khi bóng tối đó nuốt chửng cả thế giới!"
+							},
+							"name": "Tiếng Việt",
+							"iso_639_1": "vi",
+							"iso_3166_1": "VN",
+							"english_name": "Vietnamese"
+						}
+					]
+				},
+				"seasons": [
+					{
+						"id": 372363,
+						"name": "Specials",
+						"air_date": "2010-03-26",
+						"overview": "",
+						"poster_path": "/n9WK1piJ1hsizFCktGGGDR8k9VP.jpg",
+						"vote_average": 0,
+						"episode_count": 18,
+						"season_number": 0
+					},
+					{
+						"id": 32914,
+						"name": "Season 1",
+						"air_date": "2009-06-25",
+						"overview": "",
+						"poster_path": "/xWsHRTWca9wAIe7nq72D3IaVhgO.jpg",
+						"vote_average": 0,
+						"episode_count": 12,
+						"season_number": 1
+					}
+				],
+				"type": "Scripted",
+				"status": "Ended",
+				"last_air_date": "2009-09-17",
+				"episode_run_time": [24]
+			},
+			"23021": {
+				"id": 23021,
+				"name": "Kojika Monogatari",
+				"original_name": "子鹿物語 THE YEARLING",
+				"first_air_date": "1983-11-08",
+				"original_language": "ja",
+				"origin_country": ["JP"],
+				"genres": [
+					{ "id": 16, "name": "Animation" },
+					{ "id": 18, "name": "Drama" }
+				],
+				"keywords": { "results": [{ "id": 210024, "name": "anime" }] },
+				"external_ids": {
+					"imdb_id": "tt0305053",
+					"tvdb_id": 251915,
+					"tvrage_id": 12315,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": "/en/kojika_monogatari",
+					"wikidata_id": "Q2648165",
+					"freebase_mid": "/m/07cf3j9",
+					"instagram_id": null
+				},
+				"networks": [
+					{
+						"id": 2334,
+						"name": "NHK",
+						"logo_path": "/rioX0zGJHGnuEm9iGMVL6N9guA0.png",
+						"origin_country": "JP"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{ "type": "", "title": "Jody en het Hertejong", "iso_3166_1": "NL" }
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Kojika Monogatari",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "English",
+							"iso_639_1": "en",
+							"iso_3166_1": "US",
+							"english_name": "English"
+						},
+						{
+							"data": {
+								"name": "Alle meine Freunde",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Jody lebt mit seiner Familie auf einem Bauernhof in Hokkaido. Zusammen mit seinem Freund Frederic Forrester von der Nachbarsfarm, erlebt der Junge viele Abenteuer. Ihre Heimat ist größtenteils von Sumpf umgeben, weshalb es den beiden Jungs nicht oft möglich ist, in die Stadt und zur dortigen Schule zu fahren. Daher haben sie eine Privatlehrerin, mit der sie sich hin und wieder ihren Spaß erlauben.\n\nEines Tages wird Jodys Vater, bei der Jagd von einer Giftschlange gebissen und muss ein Reh erschießen. Denn dessen Leber zieht das Gift aus dem Körper. Hinterher stellt er betroffen fest, dass das Reh ein Kitz bei sich hatte. Weil er das nun zum Sterben verurteilte Kitz nicht zurücklassen kann, bringt er es mit nach Hause. Jody gewinnt das Kitz sofort lieb und freundet sich mit ihm an. Er tauft es auf den Namen „Fleck“."
+							},
+							"name": "Deutsch",
+							"iso_639_1": "de",
+							"iso_3166_1": "DE",
+							"english_name": "German"
+						},
+						{
+							"data": {
+								"name": "锦绣年华",
+								"tagline": "",
+								"homepage": "",
+								"overview": "这部动画的背景舞台是1807年的美国佛罗里达州，父母都是开拓者的12岁少年琼迪收养了一个失去亲人的流浪小鹿，而在经历了这个小鹿的死亡之后琼迪也成长了起来。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "CN",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "Il cucciolo",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Ambientato in una sperduta fattoria in una natura incontaminata della Florida alla fine del 1800., è la storia del protagonista Jody, che fa amicizia col cerbiatto di nome Ciuffetto, che ha scambiato il ragazzo per sua madre. Jody in compagnia del suo amico Toppa, vivono diverse avventure, accompagnati dalla maestra Twink."
+							},
+							"name": "Italiano",
+							"iso_639_1": "it",
+							"iso_3166_1": "IT",
+							"english_name": "Italian"
+						},
+						{
+							"data": {
+								"name": "Jody en het Hertejong",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Florida, jaren ’30. In een dorpje aan de rand van het bos woont Jody met zijn ouders op een kleine boerderij. Jody is een echte dagdromer en doet niets liever dan rondhangen in het bos met alle dieren die daar leven. Als hij op een dag diep in het bos bij een beekje aan het spelen is, komt er plots een hertenjong naar hem toe. Het diertje is vreselijk schuw en snel weer verdwenen, maar Jody is helemaal onder de indruk. Hij kan nog niet weten dat het hertenjong zijn beste vriendje zal worden, maar ook voor grote problemen zal zorgen…"
+							},
+							"name": "Nederlands",
+							"iso_639_1": "nl",
+							"iso_3166_1": "NL",
+							"english_name": "Dutch; Flemish"
+						},
+						{
+							"data": {
+								"name": "錦繡年華",
+								"tagline": "",
+								"homepage": "",
+								"overview": "這部動畫的背景舞台是 1807 年的美國佛羅裏達州，父母都是開拓者的 12 歲少年瓊迪收養了一個失去親人的流浪小鹿，而在經歷了這個小鹿的死亡之後瓊迪也成長了起來。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "HK",
+							"english_name": "Chinese"
+						}
+					]
+				},
+				"seasons": [
+					{
+						"id": 32978,
+						"name": "Season 1",
+						"air_date": "1983-11-08",
+						"overview": "",
+						"poster_path": "/1S8ATfw5iJh1ZVjWiA1BBxfZDJj.jpg",
+						"vote_average": 0,
+						"episode_count": 52,
+						"season_number": 1
+					}
+				],
+				"type": "Scripted",
+				"status": "Ended",
+				"last_air_date": "1985-01-22",
+				"episode_run_time": [30]
+			},
+			"23791": {
+				"id": 23791,
+				"name": "Popolocrois Monogatari",
+				"original_name": "ポポロクロイス物語",
+				"first_air_date": "1998-10-04",
+				"original_language": "ja",
+				"origin_country": ["JP"],
+				"genres": [
+					{ "id": 16, "name": "Animation" },
+					{ "id": 10765, "name": "Sci-Fi & Fantasy" },
+					{ "id": 10759, "name": "Action & Adventure" }
+				],
+				"keywords": { "results": [{ "id": 210024, "name": "anime" }] },
+				"external_ids": {
+					"imdb_id": "tt1190429",
+					"tvdb_id": 314921,
+					"tvrage_id": 12687,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": "/en/popolocrois_monogatari",
+					"wikidata_id": "Q6148736",
+					"freebase_mid": "/m/07cff2b",
+					"instagram_id": null
+				},
+				"networks": [
+					{
+						"id": 98,
+						"name": "TV Tokyo",
+						"logo_path": "/jnuO8pZNEBLEq5YaOP1f5OkmG91.png",
+						"origin_country": "JP"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{ "type": "", "title": "波波罗古洛伊斯物语", "iso_3166_1": "CN" },
+						{ "type": "", "title": "Popolocrois Monogatari", "iso_3166_1": "JP" }
+					]
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Popolocrois Monogatari",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Prince Pietro is the half-human, half-dragon prince of the kingdom of Popolocrois. After the evil GamiGami tries to take over the Kingdom, a mysterious girl named Hyuu appears in the forest near Popolocrois Castle, which is the beginning of an adventure for Pietro, his witch friend Narcia, and all their friends."
+							},
+							"name": "English",
+							"iso_639_1": "en",
+							"iso_3166_1": "US",
+							"english_name": "English"
+						},
+						{
+							"data": {
+								"name": "ポポロクロイス物語",
+								"tagline": "人と竜と風の織りなすタペストリー",
+								"homepage": "",
+								"overview": "むかしむかし、勇者や騎士や魔法使いが大活躍していた頃、あるところに、人々がのんびりと平和に暮らす、ポポロクロイスという王国がありました。その国の王様で、心優しいパウロは、種族の壁を乗り越えて竜族の娘サニアと結婚し、そして二人の間には、いわば人族と竜族の架け橋となる王子・ピエトロが生まれたのです…。"
+							},
+							"name": "日本語",
+							"iso_639_1": "ja",
+							"iso_3166_1": "JP",
+							"english_name": "Japanese"
+						},
+						{
+							"data": {
+								"name": "PoPoLoCrois Story",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Popolocrois Story narra le avventure del giovane principe Pietro Pakapuka, della strega del bosco Narcia (e della sua alter ego Kai, in cui si può trasformare) e della capricciosa esponente della Stirpe del Vento, Hyû. Ad essi si aggiungono il folle ed esagitato inventore GamiGamiMaô (\"re demoniaco Brontolone\", più o meno...), che mira al castello e al regno di Popolocrois, e l'integerrimo - a tratti comico - Shirokishi, il \"cavaliere bianco\", perennemente alla ricerca di una mitica spada."
+							},
+							"name": "Italiano",
+							"iso_639_1": "it",
+							"iso_3166_1": "IT",
+							"english_name": "Italian"
+						},
+						{
+							"data": {
+								"name": "波波罗王国物语",
+								"tagline": "",
+								"homepage": "",
+								"overview": "由于万年最佳反派卡米卡米魔王的转换机器失灵，而导致现在已经灭绝的远古时代的风之族的少女来到了现代，接下来她与波波罗克罗依斯的伙伴经历各种故事，最后成长起来的故事，当她唱起《风的魔法》时候，则是全剧最高潮的时刻，面对着别离，她轻声地用歌声向我们诉说，至少我们还在同一蓝天下，风儿会把我的祝福传递给你。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "CN",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "Popolocrois Monogatari",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Príncipe Pietro é o príncipe meio-humano, meio-dragão do reino de Popolocrois. Depois que o malvado GamiGami tenta dominar o Reino, uma misteriosa garota chamada Hyuu aparece na floresta perto do Castelo de Popolocrois, que é o começo de uma aventura para Pietro, sua amiga bruxa Narcia e todos os seus amigos."
+							},
+							"name": "Português",
+							"iso_639_1": "pt",
+							"iso_3166_1": "BR",
+							"english_name": "Portuguese"
+						},
+						{
+							"data": {
+								"name": "波波羅古洛伊斯物語",
+								"tagline": "",
+								"homepage": "",
+								"overview": "嘎米嘎米魔王正打算使用自己所發明的機器，企圖奪取波波羅古洛伊斯王國。但是，那部機器運作失敗，在機器開始暴走時，一名少女以及兩隻謎之生物穿越時空裂縫降臨。少女是來自「風族」的休休。其後，嘎米嘎米魔王奪取了皮多羅的龍之力，並強行佔領波波羅古洛伊斯王國。之後，皮多羅王子為了讓失去龍之力的自己變得更強，以及讓波波羅古洛伊斯王國和休休能夠回到原來的世界，而踏上了旅途。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "TW",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Prins Pietro is de half mens, half drakenprins van het koninkrijk Popolocrois. Nadat de kwaadaardige GamiGami het koninkrijk probeert over te nemen, verschijnt een mysterieus meisje genaamd Hyuu in het bos nabij Popolocrois Castle, wat het begin is van een avontuur voor Pietro, zijn heksenvriend Narcia en al hun vrienden."
+							},
+							"name": "Nederlands",
+							"iso_639_1": "nl",
+							"iso_3166_1": "NL",
+							"english_name": "Dutch; Flemish"
+						},
+						{
+							"data": {
+								"name": "波波羅古洛伊斯物語",
+								"tagline": "",
+								"homepage": "",
+								"overview": "嘎米嘎米魔王正打算使用自己所發明的機器，企圖奪取波波羅古洛伊斯王國。但是，那部機器運作失敗，在機器開始暴走時，一名少女以及兩隻謎之生物穿越時空裂縫降臨。少女是來自「風族」的休休。其後，嘎米嘎米魔王奪取了皮多羅的龍之力，並強行佔領波波羅古洛伊斯王國。之後，皮多羅王子為了讓失去龍之力的自己變得更強，以及讓波波羅古洛伊斯王國和休休能夠回到原來的世界，而踏上了旅途。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "HK",
+							"english_name": "Chinese"
+						}
+					]
+				},
+				"seasons": [
+					{
+						"id": 33828,
+						"name": "Season 1",
+						"air_date": "1998-10-04",
+						"overview": "",
+						"poster_path": "/n6p4vlE2mh4zRVt3DJjcrLfRScx.jpg",
+						"vote_average": 0,
+						"episode_count": 25,
+						"season_number": 1
+					},
+					{
+						"id": 33829,
+						"name": "Season 2",
+						"air_date": "2003-10-05",
+						"overview": "",
+						"poster_path": "/v8OCYtJnF9hlT515Q95yrFbdDAc.jpg",
+						"vote_average": 0,
+						"episode_count": 26,
+						"season_number": 2
+					}
+				],
+				"type": "Scripted",
+				"status": "Ended",
+				"last_air_date": "2004-03-28",
+				"episode_run_time": [25]
+			},
 			"45790": {
 				"id": 45790,
 				"name": "JoJo's Bizarre Adventure",
@@ -41,65 +553,23 @@
 				"original_language": "ja",
 				"origin_country": ["JP"],
 				"genres": [
-					{
-						"id": 16,
-						"name": "Animation"
-					},
-					{
-						"id": 10759,
-						"name": "Action & Adventure"
-					},
-					{
-						"id": 10765,
-						"name": "Sci-Fi & Fantasy"
-					}
+					{ "id": 16, "name": "Animation" },
+					{ "id": 10759, "name": "Action & Adventure" },
+					{ "id": 10765, "name": "Sci-Fi & Fantasy" }
 				],
 				"keywords": {
 					"results": [
-						{
-							"id": 2343,
-							"name": "magic"
-						},
-						{
-							"id": 3133,
-							"name": "vampire"
-						},
-						{
-							"id": 13141,
-							"name": "based on manga"
-						},
-						{
-							"id": 175428,
-							"name": "adventurer"
-						},
-						{
-							"id": 194034,
-							"name": "globetrotting"
-						},
-						{
-							"id": 207826,
-							"name": "shounen"
-						},
-						{
-							"id": 210024,
-							"name": "anime"
-						},
-						{
-							"id": 211674,
-							"name": "muscles"
-						},
-						{
-							"id": 251513,
-							"name": "supernatural power"
-						},
-						{
-							"id": 312814,
-							"name": "bizarre"
-						},
-						{
-							"id": 322942,
-							"name": "adventure"
-						}
+						{ "id": 2343, "name": "magic" },
+						{ "id": 3133, "name": "vampire" },
+						{ "id": 13141, "name": "based on manga" },
+						{ "id": 175428, "name": "adventurer" },
+						{ "id": 194034, "name": "globetrotting" },
+						{ "id": 207826, "name": "shounen" },
+						{ "id": 210024, "name": "anime" },
+						{ "id": 211674, "name": "muscles" },
+						{ "id": 251513, "name": "supernatural power" },
+						{ "id": 312814, "name": "bizarre" },
+						{ "id": 322942, "name": "adventure" }
 					]
 				},
 				"external_ids": {
@@ -140,11 +610,7 @@
 							"title": "Чудноватото приключение на Джоджо",
 							"iso_3166_1": "BG"
 						},
-						{
-							"type": "",
-							"title": "乔乔的奇妙冒险",
-							"iso_3166_1": "CN"
-						},
+						{ "type": "", "title": "乔乔的奇妙冒险", "iso_3166_1": "CN" },
 						{
 							"type": "season 5",
 							"title": "JOJO的奇妙冒险 石之海篇",
@@ -170,11 +636,7 @@
 							"title": "JOJO的奇妙冒险 幻影之血和战斗潮流篇",
 							"iso_3166_1": "CN"
 						},
-						{
-							"type": "",
-							"title": "JOJO的奇妙冒险 特别篇",
-							"iso_3166_1": "CN"
-						},
+						{ "type": "", "title": "JOJO的奇妙冒险 特别篇", "iso_3166_1": "CN" },
 						{
 							"type": "season 6",
 							"title": "飙马野郎 JOJO的奇妙冒险",
@@ -205,11 +667,7 @@
 							"title": "飆馬野郎 JOJO 的奇妙冒險",
 							"iso_3166_1": "HK"
 						},
-						{
-							"type": "romaji",
-							"title": "JoJo no Kimyō na Bōken",
-							"iso_3166_1": "JP"
-						},
+						{ "type": "romaji", "title": "JoJo no Kimyō na Bōken", "iso_3166_1": "JP" },
 						{
 							"type": "romaji",
 							"title": "JoJo no Kimyou na Bouken",
@@ -280,11 +738,7 @@
 							"title": "죠죠의 기묘한 모험 스틸 볼 런",
 							"iso_3166_1": "KR"
 						},
-						{
-							"type": "",
-							"title": "Химерні пригоди ДжоДжо",
-							"iso_3166_1": "UA"
-						},
+						{ "type": "", "title": "Химерні пригоди ДжоДжо", "iso_3166_1": "UA" },
 						{
 							"type": "season 2 part 1",
 							"title": "JoJo's Bizarre Adventure: Stardust Crusaders",
@@ -491,12 +945,7 @@
 							"english_name": "Korean"
 						},
 						{
-							"data": {
-								"name": "",
-								"tagline": "",
-								"homepage": "",
-								"overview": ""
-							},
+							"data": { "name": "", "tagline": "", "homepage": "", "overview": "" },
 							"name": "Bahasa Indonesia",
 							"iso_639_1": "id",
 							"iso_3166_1": "ID",
@@ -1013,579 +1462,6 @@
 				"last_air_date": "2026-11-27",
 				"episode_run_time": [24]
 			},
-			"22974": {
-				"id": 22974,
-				"name": "Umi Monogatari",
-				"original_name": "うみものがたり ～あなたがいてくれたコト～",
-				"first_air_date": "2009-06-25",
-				"original_language": "ja",
-				"origin_country": ["JP"],
-				"genres": [
-					{
-						"id": 16,
-						"name": "Animation"
-					},
-					{
-						"id": 18,
-						"name": "Drama"
-					}
-				],
-				"keywords": {
-					"results": []
-				},
-				"external_ids": {
-					"imdb_id": "tt1404654",
-					"tvdb_id": 102041,
-					"tvrage_id": 22975,
-					"twitter_id": null,
-					"facebook_id": null,
-					"freebase_id": null,
-					"wikidata_id": "Q618974",
-					"freebase_mid": "/m/07cf2yk",
-					"instagram_id": null
-				},
-				"networks": [
-					{
-						"id": 201,
-						"name": "CBC",
-						"logo_path": "/qNooLje0YQh1y3y9LUM2Y5QCtiF.png",
-						"origin_country": "JP"
-					}
-				],
-				"alternative_titles": {
-					"results": [
-						{
-							"type": "",
-							"title": "Umi Monogatari ~Anata ga Ite Kureta Koto~",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "Umi Monogatari: Anata ga Ite Kureta Koto",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "Umi monogatari: Anata ga itekureta koto",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "Sea Story",
-							"iso_3166_1": "US"
-						}
-					]
-				},
-				"translations": {
-					"translations": [
-						{
-							"data": {
-								"name": "Umi Monogatari",
-								"tagline": "",
-								"homepage": "",
-								"overview": "Marin and Urin are sea folk, people who live in a peaceful underwater world surrounded by bright fish and colorful coral. But one day, a beautiful ring falls from the \"sky\" - that dangerous place above the water - and the two girls decide to return the lovely trinket to its owner.\n\nWhile the surface world holds amazing wonders for the pair, it also hides a great darkness... a darkness that Urin accidentally unleashes when she opens a stone box at a local shrine. Now it's up to Marin, Urin, and their new friend Kanon to set things right again before that darkness swallows the entire world!"
-							},
-							"name": "English",
-							"iso_639_1": "en",
-							"iso_3166_1": "US",
-							"english_name": "English"
-						},
-						{
-							"data": {
-								"name": "Umi Monogatari: Anata Ga Ite Kureta Koto",
-								"tagline": "",
-								"homepage": "",
-								"overview": "C'est l'histoire de deux jeunes filles qui vivent dans la mer aux côtés des poissons, Marin et Urin. Un jour alors qu'elles se promènent, elles récupèrent une magnifique bague qu'elles décident de rendre à leur propriétaire. C'est alors qu'elles vont devoir quitter le monde de l'eau pour rejoindre celui du \"ciel\" afin d'y retrouver Kanon, la lycéenne à qui appartient cet anneau, mais c'est loin d'être facile car la jeune fille semble avoir un sacré caractère."
-							},
-							"name": "français",
-							"iso_639_1": "fr",
-							"iso_3166_1": "FR",
-							"english_name": "French"
-						},
-						{
-							"data": {
-								"name": "Umi Monogatari: Anata ga Ite Kureta Koto",
-								"tagline": "",
-								"homepage": "",
-								"overview": "Marin e Urin vivem no oceano, mas um dia encontram um anel. Decidem sair do mar para encontrar o dono desse anel e, então, conhecem Kanon, que parece ser a dona do anel, mas não o quer de volta por conta de uma desilusão amorosa. Kanon joga fora novamente o anel e as duas habitantes do mar começam a procurá-lo, pois acreditam que Kanon ainda sente algo pelo ex-namorado. Entretanto, enquanto procuram o anel, acabam quebrando um selo…"
-							},
-							"name": "Português",
-							"iso_639_1": "pt",
-							"iso_3166_1": "BR",
-							"english_name": "Portuguese"
-						},
-						{
-							"data": {
-								"name": "",
-								"tagline": "",
-								"homepage": "",
-								"overview": ""
-							},
-							"name": "日本語",
-							"iso_639_1": "ja",
-							"iso_3166_1": "JP",
-							"english_name": "Japanese"
-						},
-						{
-							"data": {
-								"name": "Umi Monogatari ~Anata ga Ite Kureta Koto~",
-								"tagline": "",
-								"homepage": "",
-								"overview": "La historia se centra en Marin y Urin, dos hermanas \"puras\" que viven junto al pescado en el mar, pero se mueren de ganas de estar en el mundo más allá del agua y sobre la tierra. Un día, un toque(anillo) hermoso se cae en medio del mar, y Marin y Urin lo recupera. Los dos deciden dejar su mundo waterbound por primera vez para entregar el toque(anillo). Después de un viaje arduo, ellos encuentran por casualidad una isla aislada donde una muchacha de instituto llamó vidas de Kanon. El encuentro entre Marin y Kanon - la doncella del mar y la doncella de los cielos - despierta un poder ocultado como el mundo es amenazado por una oscuridad de envolvimiento."
-							},
-							"name": "Español",
-							"iso_639_1": "es",
-							"iso_3166_1": "ES",
-							"english_name": "Spanish"
-						},
-						{
-							"data": {
-								"name": "海物语",
-								"tagline": "海物语",
-								"homepage": "",
-								"overview": "《海物语～有你相伴～》是根据大人气柏青哥游戏《海物语》系列改编的TV动画，于2009年夏季与大家见面。作品会以《海物语》系列中的世界观和主要登场角色为核心，并会配合动画版加入原创角色和新的表现手法。以美丽的大海和小岛为舞台所展开的集战斗、变身、魔法于一体的幻想剧于今夏诞生！"
-							},
-							"name": "汉语",
-							"iso_639_1": "zh",
-							"iso_3166_1": "CN",
-							"english_name": "Chinese"
-						},
-						{
-							"data": {
-								"name": "Sea Story",
-								"tagline": "",
-								"homepage": "",
-								"overview": "Marin und Urin leben gemeinsam mit den Fischen im Meer, sehnen sich jedoch nach der Welt auf dem Land. Eines Tages fällt ein wunderschöner Ring ins Meer, der von den beiden gefunden wird. Nach einer beschwerlichen Reise gelangen sie auf eine isolierte Insel, wo das Highschool-Mädchen Kanon lebt. Das Treffen zwischen Marin und Kanon - ihres Zeichens die Jungfrau des Meeres bzw. der Himmel - erweckt in ihnen eine unbekannte Kraft, die auch benötigt wird, um sich der sich ausbreitenden und die Welt bedrohenden Dunkelheit entgegenstellen zu können."
-							},
-							"name": "Deutsch",
-							"iso_639_1": "de",
-							"iso_3166_1": "DE",
-							"english_name": "German"
-						},
-						{
-							"data": {
-								"name": "바다이야기 ~당신이 있어 주었기에~",
-								"tagline": "",
-								"homepage": "",
-								"overview": ""
-							},
-							"name": "한국어",
-							"iso_639_1": "ko",
-							"iso_3166_1": "KR",
-							"english_name": "Korean"
-						},
-						{
-							"data": {
-								"name": "Umi Monogatari ~Anata ga Ite Kureta Koto~",
-								"tagline": "",
-								"homepage": "",
-								"overview": "La historia se centra en Marin y Urin, dos hermanas \"puras\" que viven junto al pescado en el mar, pero se mueren de ganas de estar en el mundo más allá del agua y sobre la tierra. Un día, un toque(anillo) hermoso se cae en medio del mar, y Marin y Urin lo recupera. Los dos deciden dejar su mundo waterbound por primera vez para entregar el toque(anillo). Después de un viaje arduo, ellos encuentran por casualidad una isla aislada donde una muchacha de instituto llamó vidas de Kanon."
-							},
-							"name": "Español",
-							"iso_639_1": "es",
-							"iso_3166_1": "MX",
-							"english_name": "Spanish"
-						},
-						{
-							"data": {
-								"name": "",
-								"tagline": "",
-								"homepage": "",
-								"overview": "Marin en Urin leven in de zee met de vissen, maar verlangen naar de wereld aan land. Op een dag valt er een prachtige ring in zee en wordt door hen beiden gevonden. Na een moeizame reis belanden ze op een afgelegen eiland waar middelbare scholiere Kanon woont. De ontmoeting tussen Marin en Kanon - respectievelijk het meisje van de zee en de lucht - maakt een onbekende kracht in hen wakker, die ook nodig is om het hoofd te kunnen bieden aan de zich uitbreidende duisternis die de wereld bedreigt."
-							},
-							"name": "Nederlands",
-							"iso_639_1": "nl",
-							"iso_3166_1": "NL",
-							"english_name": "Dutch; Flemish"
-						},
-						{
-							"data": {
-								"name": "海物語",
-								"tagline": "",
-								"homepage": "",
-								"overview": "《海物語～有你相伴～》是根據大人氣柏青哥遊戲《海物語》系列改編的 TV 動畫，於 2009 年夏季與大家見面。作品會以《海物語》系列中的世界觀和主要登場角色為核心，並會配合動畫版加入原創角色和新的表現手法。以美麗的大海和小島為舞台所展開的集戰鬥、變身、魔法於一體的幻想劇於今夏誕生！"
-							},
-							"name": "汉语",
-							"iso_639_1": "zh",
-							"iso_3166_1": "HK",
-							"english_name": "Chinese"
-						},
-						{
-							"data": {
-								"name": "Chuyện Biển Cả",
-								"tagline": "",
-								"homepage": "",
-								"overview": "Marin và Urin là những người dân biển, những người sống trong thế giới dưới nước yên bình được bao quanh bởi những đàn cá sáng màu và san hô đầy màu sắc. Nhưng một ngày nọ, một chiếc nhẫn xinh đẹp rơi từ \"bầu trời\" - nơi nguy hiểm trên mặt nước - và hai cô gái quyết định trả lại món đồ trang sức xinh xắn cho chủ nhân của nó. Trong khi thế giới bề mặt chứa đựng những điều kỳ diệu đáng kinh ngạc đối với cặp đôi, nó cũng ẩn chứa một bóng tối lớn... bóng tối mà Urin vô tình giải phóng khi cô mở hộp đá tại một ngôi đền địa phương. Bây giờ, Marin, Urin và người bạn mới Kanon của họ phải sắp xếp lại mọi thứ trước khi bóng tối đó nuốt chửng cả thế giới!"
-							},
-							"name": "Tiếng Việt",
-							"iso_639_1": "vi",
-							"iso_3166_1": "VN",
-							"english_name": "Vietnamese"
-						}
-					]
-				},
-				"seasons": [
-					{
-						"id": 372363,
-						"name": "Specials",
-						"air_date": "2010-03-26",
-						"overview": "",
-						"poster_path": "/n9WK1piJ1hsizFCktGGGDR8k9VP.jpg",
-						"vote_average": 0,
-						"episode_count": 18,
-						"season_number": 0
-					},
-					{
-						"id": 32914,
-						"name": "Season 1",
-						"air_date": "2009-06-25",
-						"overview": "",
-						"poster_path": "/xWsHRTWca9wAIe7nq72D3IaVhgO.jpg",
-						"vote_average": 0,
-						"episode_count": 12,
-						"season_number": 1
-					}
-				],
-				"type": "Scripted",
-				"status": "Ended",
-				"last_air_date": "2009-09-17",
-				"episode_run_time": [24]
-			},
-			"23021": {
-				"id": 23021,
-				"name": "Kojika Monogatari",
-				"original_name": "子鹿物語 THE YEARLING",
-				"first_air_date": "1983-11-08",
-				"original_language": "ja",
-				"origin_country": ["JP"],
-				"genres": [
-					{
-						"id": 16,
-						"name": "Animation"
-					},
-					{
-						"id": 18,
-						"name": "Drama"
-					}
-				],
-				"keywords": {
-					"results": [
-						{
-							"id": 210024,
-							"name": "anime"
-						}
-					]
-				},
-				"external_ids": {
-					"imdb_id": "tt0305053",
-					"tvdb_id": 251915,
-					"tvrage_id": 12315,
-					"twitter_id": null,
-					"facebook_id": null,
-					"freebase_id": "/en/kojika_monogatari",
-					"wikidata_id": "Q2648165",
-					"freebase_mid": "/m/07cf3j9",
-					"instagram_id": null
-				},
-				"networks": [
-					{
-						"id": 2334,
-						"name": "NHK",
-						"logo_path": "/rioX0zGJHGnuEm9iGMVL6N9guA0.png",
-						"origin_country": "JP"
-					}
-				],
-				"alternative_titles": {
-					"results": [
-						{
-							"type": "",
-							"title": "Jody en het Hertejong",
-							"iso_3166_1": "NL"
-						}
-					]
-				},
-				"translations": {
-					"translations": [
-						{
-							"data": {
-								"name": "Kojika Monogatari",
-								"tagline": "",
-								"homepage": "",
-								"overview": ""
-							},
-							"name": "English",
-							"iso_639_1": "en",
-							"iso_3166_1": "US",
-							"english_name": "English"
-						},
-						{
-							"data": {
-								"name": "Alle meine Freunde",
-								"tagline": "",
-								"homepage": "",
-								"overview": "Jody lebt mit seiner Familie auf einem Bauernhof in Hokkaido. Zusammen mit seinem Freund Frederic Forrester von der Nachbarsfarm, erlebt der Junge viele Abenteuer. Ihre Heimat ist größtenteils von Sumpf umgeben, weshalb es den beiden Jungs nicht oft möglich ist, in die Stadt und zur dortigen Schule zu fahren. Daher haben sie eine Privatlehrerin, mit der sie sich hin und wieder ihren Spaß erlauben.\n\nEines Tages wird Jodys Vater, bei der Jagd von einer Giftschlange gebissen und muss ein Reh erschießen. Denn dessen Leber zieht das Gift aus dem Körper. Hinterher stellt er betroffen fest, dass das Reh ein Kitz bei sich hatte. Weil er das nun zum Sterben verurteilte Kitz nicht zurücklassen kann, bringt er es mit nach Hause. Jody gewinnt das Kitz sofort lieb und freundet sich mit ihm an. Er tauft es auf den Namen „Fleck“."
-							},
-							"name": "Deutsch",
-							"iso_639_1": "de",
-							"iso_3166_1": "DE",
-							"english_name": "German"
-						},
-						{
-							"data": {
-								"name": "锦绣年华",
-								"tagline": "",
-								"homepage": "",
-								"overview": "这部动画的背景舞台是1807年的美国佛罗里达州，父母都是开拓者的12岁少年琼迪收养了一个失去亲人的流浪小鹿，而在经历了这个小鹿的死亡之后琼迪也成长了起来。"
-							},
-							"name": "汉语",
-							"iso_639_1": "zh",
-							"iso_3166_1": "CN",
-							"english_name": "Chinese"
-						},
-						{
-							"data": {
-								"name": "Il cucciolo",
-								"tagline": "",
-								"homepage": "",
-								"overview": "Ambientato in una sperduta fattoria in una natura incontaminata della Florida alla fine del 1800., è la storia del protagonista Jody, che fa amicizia col cerbiatto di nome Ciuffetto, che ha scambiato il ragazzo per sua madre. Jody in compagnia del suo amico Toppa, vivono diverse avventure, accompagnati dalla maestra Twink."
-							},
-							"name": "Italiano",
-							"iso_639_1": "it",
-							"iso_3166_1": "IT",
-							"english_name": "Italian"
-						},
-						{
-							"data": {
-								"name": "Jody en het Hertejong",
-								"tagline": "",
-								"homepage": "",
-								"overview": "Florida, jaren ’30. In een dorpje aan de rand van het bos woont Jody met zijn ouders op een kleine boerderij. Jody is een echte dagdromer en doet niets liever dan rondhangen in het bos met alle dieren die daar leven. Als hij op een dag diep in het bos bij een beekje aan het spelen is, komt er plots een hertenjong naar hem toe. Het diertje is vreselijk schuw en snel weer verdwenen, maar Jody is helemaal onder de indruk. Hij kan nog niet weten dat het hertenjong zijn beste vriendje zal worden, maar ook voor grote problemen zal zorgen…"
-							},
-							"name": "Nederlands",
-							"iso_639_1": "nl",
-							"iso_3166_1": "NL",
-							"english_name": "Dutch; Flemish"
-						},
-						{
-							"data": {
-								"name": "錦繡年華",
-								"tagline": "",
-								"homepage": "",
-								"overview": "這部動畫的背景舞台是 1807 年的美國佛羅裏達州，父母都是開拓者的 12 歲少年瓊迪收養了一個失去親人的流浪小鹿，而在經歷了這個小鹿的死亡之後瓊迪也成長了起來。"
-							},
-							"name": "汉语",
-							"iso_639_1": "zh",
-							"iso_3166_1": "HK",
-							"english_name": "Chinese"
-						}
-					]
-				},
-				"seasons": [
-					{
-						"id": 32978,
-						"name": "Season 1",
-						"air_date": "1983-11-08",
-						"overview": "",
-						"poster_path": "/1S8ATfw5iJh1ZVjWiA1BBxfZDJj.jpg",
-						"vote_average": 0,
-						"episode_count": 52,
-						"season_number": 1
-					}
-				],
-				"type": "Scripted",
-				"status": "Ended",
-				"last_air_date": "1985-01-22",
-				"episode_run_time": [30]
-			},
-			"23791": {
-				"id": 23791,
-				"name": "Popolocrois Monogatari",
-				"original_name": "ポポロクロイス物語",
-				"first_air_date": "1998-10-04",
-				"original_language": "ja",
-				"origin_country": ["JP"],
-				"genres": [
-					{
-						"id": 16,
-						"name": "Animation"
-					},
-					{
-						"id": 10765,
-						"name": "Sci-Fi & Fantasy"
-					},
-					{
-						"id": 10759,
-						"name": "Action & Adventure"
-					}
-				],
-				"keywords": {
-					"results": [
-						{
-							"id": 210024,
-							"name": "anime"
-						}
-					]
-				},
-				"external_ids": {
-					"imdb_id": "tt1190429",
-					"tvdb_id": 314921,
-					"tvrage_id": 12687,
-					"twitter_id": null,
-					"facebook_id": null,
-					"freebase_id": "/en/popolocrois_monogatari",
-					"wikidata_id": "Q6148736",
-					"freebase_mid": "/m/07cff2b",
-					"instagram_id": null
-				},
-				"networks": [
-					{
-						"id": 98,
-						"name": "TV Tokyo",
-						"logo_path": "/jnuO8pZNEBLEq5YaOP1f5OkmG91.png",
-						"origin_country": "JP"
-					}
-				],
-				"alternative_titles": {
-					"results": [
-						{
-							"type": "",
-							"title": "波波罗古洛伊斯物语",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "",
-							"title": "Popolocrois Monogatari",
-							"iso_3166_1": "JP"
-						}
-					]
-				},
-				"translations": {
-					"translations": [
-						{
-							"data": {
-								"name": "Popolocrois Monogatari",
-								"tagline": "",
-								"homepage": "",
-								"overview": "Prince Pietro is the half-human, half-dragon prince of the kingdom of Popolocrois. After the evil GamiGami tries to take over the Kingdom, a mysterious girl named Hyuu appears in the forest near Popolocrois Castle, which is the beginning of an adventure for Pietro, his witch friend Narcia, and all their friends."
-							},
-							"name": "English",
-							"iso_639_1": "en",
-							"iso_3166_1": "US",
-							"english_name": "English"
-						},
-						{
-							"data": {
-								"name": "ポポロクロイス物語",
-								"tagline": "人と竜と風の織りなすタペストリー",
-								"homepage": "",
-								"overview": "むかしむかし、勇者や騎士や魔法使いが大活躍していた頃、あるところに、人々がのんびりと平和に暮らす、ポポロクロイスという王国がありました。その国の王様で、心優しいパウロは、種族の壁を乗り越えて竜族の娘サニアと結婚し、そして二人の間には、いわば人族と竜族の架け橋となる王子・ピエトロが生まれたのです…。"
-							},
-							"name": "日本語",
-							"iso_639_1": "ja",
-							"iso_3166_1": "JP",
-							"english_name": "Japanese"
-						},
-						{
-							"data": {
-								"name": "PoPoLoCrois Story",
-								"tagline": "",
-								"homepage": "",
-								"overview": "Popolocrois Story narra le avventure del giovane principe Pietro Pakapuka, della strega del bosco Narcia (e della sua alter ego Kai, in cui si può trasformare) e della capricciosa esponente della Stirpe del Vento, Hyû. Ad essi si aggiungono il folle ed esagitato inventore GamiGamiMaô (\"re demoniaco Brontolone\", più o meno...), che mira al castello e al regno di Popolocrois, e l'integerrimo - a tratti comico - Shirokishi, il \"cavaliere bianco\", perennemente alla ricerca di una mitica spada."
-							},
-							"name": "Italiano",
-							"iso_639_1": "it",
-							"iso_3166_1": "IT",
-							"english_name": "Italian"
-						},
-						{
-							"data": {
-								"name": "波波罗王国物语",
-								"tagline": "",
-								"homepage": "",
-								"overview": "由于万年最佳反派卡米卡米魔王的转换机器失灵，而导致现在已经灭绝的远古时代的风之族的少女来到了现代，接下来她与波波罗克罗依斯的伙伴经历各种故事，最后成长起来的故事，当她唱起《风的魔法》时候，则是全剧最高潮的时刻，面对着别离，她轻声地用歌声向我们诉说，至少我们还在同一蓝天下，风儿会把我的祝福传递给你。"
-							},
-							"name": "汉语",
-							"iso_639_1": "zh",
-							"iso_3166_1": "CN",
-							"english_name": "Chinese"
-						},
-						{
-							"data": {
-								"name": "Popolocrois Monogatari",
-								"tagline": "",
-								"homepage": "",
-								"overview": "Príncipe Pietro é o príncipe meio-humano, meio-dragão do reino de Popolocrois. Depois que o malvado GamiGami tenta dominar o Reino, uma misteriosa garota chamada Hyuu aparece na floresta perto do Castelo de Popolocrois, que é o começo de uma aventura para Pietro, sua amiga bruxa Narcia e todos os seus amigos."
-							},
-							"name": "Português",
-							"iso_639_1": "pt",
-							"iso_3166_1": "BR",
-							"english_name": "Portuguese"
-						},
-						{
-							"data": {
-								"name": "波波羅古洛伊斯物語",
-								"tagline": "",
-								"homepage": "",
-								"overview": "嘎米嘎米魔王正打算使用自己所發明的機器，企圖奪取波波羅古洛伊斯王國。但是，那部機器運作失敗，在機器開始暴走時，一名少女以及兩隻謎之生物穿越時空裂縫降臨。少女是來自「風族」的休休。其後，嘎米嘎米魔王奪取了皮多羅的龍之力，並強行佔領波波羅古洛伊斯王國。之後，皮多羅王子為了讓失去龍之力的自己變得更強，以及讓波波羅古洛伊斯王國和休休能夠回到原來的世界，而踏上了旅途。"
-							},
-							"name": "汉语",
-							"iso_639_1": "zh",
-							"iso_3166_1": "TW",
-							"english_name": "Chinese"
-						},
-						{
-							"data": {
-								"name": "",
-								"tagline": "",
-								"homepage": "",
-								"overview": "Prins Pietro is de half mens, half drakenprins van het koninkrijk Popolocrois. Nadat de kwaadaardige GamiGami het koninkrijk probeert over te nemen, verschijnt een mysterieus meisje genaamd Hyuu in het bos nabij Popolocrois Castle, wat het begin is van een avontuur voor Pietro, zijn heksenvriend Narcia en al hun vrienden."
-							},
-							"name": "Nederlands",
-							"iso_639_1": "nl",
-							"iso_3166_1": "NL",
-							"english_name": "Dutch; Flemish"
-						},
-						{
-							"data": {
-								"name": "波波羅古洛伊斯物語",
-								"tagline": "",
-								"homepage": "",
-								"overview": "嘎米嘎米魔王正打算使用自己所發明的機器，企圖奪取波波羅古洛伊斯王國。但是，那部機器運作失敗，在機器開始暴走時，一名少女以及兩隻謎之生物穿越時空裂縫降臨。少女是來自「風族」的休休。其後，嘎米嘎米魔王奪取了皮多羅的龍之力，並強行佔領波波羅古洛伊斯王國。之後，皮多羅王子為了讓失去龍之力的自己變得更強，以及讓波波羅古洛伊斯王國和休休能夠回到原來的世界，而踏上了旅途。"
-							},
-							"name": "汉语",
-							"iso_639_1": "zh",
-							"iso_3166_1": "HK",
-							"english_name": "Chinese"
-						}
-					]
-				},
-				"seasons": [
-					{
-						"id": 33828,
-						"name": "Season 1",
-						"air_date": "1998-10-04",
-						"overview": "",
-						"poster_path": "/n6p4vlE2mh4zRVt3DJjcrLfRScx.jpg",
-						"vote_average": 0,
-						"episode_count": 25,
-						"season_number": 1
-					},
-					{
-						"id": 33829,
-						"name": "Season 2",
-						"air_date": "2003-10-05",
-						"overview": "",
-						"poster_path": "/v8OCYtJnF9hlT515Q95yrFbdDAc.jpg",
-						"vote_average": 0,
-						"episode_count": 26,
-						"season_number": 2
-					}
-				],
-				"type": "Scripted",
-				"status": "Ended",
-				"last_air_date": "2004-03-28",
-				"episode_run_time": [25]
-			},
 			"46195": {
 				"id": 46195,
 				"name": "Monogatari",
@@ -1594,73 +1470,25 @@
 				"original_language": "ja",
 				"origin_country": ["JP"],
 				"genres": [
-					{
-						"id": 16,
-						"name": "Animation"
-					},
-					{
-						"id": 35,
-						"name": "Comedy"
-					},
-					{
-						"id": 18,
-						"name": "Drama"
-					},
-					{
-						"id": 9648,
-						"name": "Mystery"
-					}
+					{ "id": 16, "name": "Animation" },
+					{ "id": 35, "name": "Comedy" },
+					{ "id": 18, "name": "Drama" },
+					{ "id": 9648, "name": "Mystery" }
 				],
 				"keywords": {
 					"results": [
-						{
-							"id": 3133,
-							"name": "vampire"
-						},
-						{
-							"id": 6152,
-							"name": "supernatural"
-						},
-						{
-							"id": 9840,
-							"name": "romance"
-						},
-						{
-							"id": 10873,
-							"name": "school"
-						},
-						{
-							"id": 162846,
-							"name": "ghost"
-						},
-						{
-							"id": 196509,
-							"name": "youkai"
-						},
-						{
-							"id": 207695,
-							"name": "japanese mythology"
-						},
-						{
-							"id": 210024,
-							"name": "anime"
-						},
-						{
-							"id": 235790,
-							"name": "japanese high school"
-						},
-						{
-							"id": 241662,
-							"name": "human vampire relationship"
-						},
-						{
-							"id": 319900,
-							"name": "based on light novel"
-						},
-						{
-							"id": 325765,
-							"name": "amused"
-						}
+						{ "id": 3133, "name": "vampire" },
+						{ "id": 6152, "name": "supernatural" },
+						{ "id": 9840, "name": "romance" },
+						{ "id": 10873, "name": "school" },
+						{ "id": 162846, "name": "ghost" },
+						{ "id": 196509, "name": "youkai" },
+						{ "id": 207695, "name": "japanese mythology" },
+						{ "id": 210024, "name": "anime" },
+						{ "id": 235790, "name": "japanese high school" },
+						{ "id": 241662, "name": "human vampire relationship" },
+						{ "id": 319900, "name": "based on light novel" },
+						{ "id": 325765, "name": "amused" }
 					]
 				},
 				"external_ids": {
@@ -1705,280 +1533,75 @@
 						"logo_path": "/2v82HpzoKRveJEJcGHkeTcktMRM.png",
 						"origin_country": "JP"
 					},
-					{
-						"id": 7812,
-						"name": "ABEMA Anime",
-						"logo_path": null,
-						"origin_country": "JP"
-					}
+					{ "id": 7812, "name": "ABEMA Anime", "logo_path": null, "origin_country": "JP" }
 				],
 				"alternative_titles": {
 					"results": [
-						{
-							"type": "season 1",
-							"title": "化物语",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 2",
-							"title": "伪物语",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 3",
-							"title": "猫物语(黑)",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 4",
-							"title": "猫物语(白)",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 5",
-							"title": "倾物语",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 6",
-							"title": "囮物语",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 7",
-							"title": "鬼物语",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 8",
-							"title": "恋物语",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 9",
-							"title": "花物语",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 10",
-							"title": "凭物语",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 11",
-							"title": "终物语",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 12",
-							"title": "历物语",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 13",
-							"title": "伤物语",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 15",
-							"title": "续·终物语",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "season 14",
-							"title": "终物语 下",
-							"iso_3166_1": "CN"
-						},
-						{
-							"type": "",
-							"title": "物语系列",
-							"iso_3166_1": "CN"
-						},
+						{ "type": "season 1", "title": "化物语", "iso_3166_1": "CN" },
+						{ "type": "season 2", "title": "伪物语", "iso_3166_1": "CN" },
+						{ "type": "season 3", "title": "猫物语(黑)", "iso_3166_1": "CN" },
+						{ "type": "season 4", "title": "猫物语(白)", "iso_3166_1": "CN" },
+						{ "type": "season 5", "title": "倾物语", "iso_3166_1": "CN" },
+						{ "type": "season 6", "title": "囮物语", "iso_3166_1": "CN" },
+						{ "type": "season 7", "title": "鬼物语", "iso_3166_1": "CN" },
+						{ "type": "season 8", "title": "恋物语", "iso_3166_1": "CN" },
+						{ "type": "season 9", "title": "花物语", "iso_3166_1": "CN" },
+						{ "type": "season 10", "title": "凭物语", "iso_3166_1": "CN" },
+						{ "type": "season 11", "title": "终物语", "iso_3166_1": "CN" },
+						{ "type": "season 12", "title": "历物语", "iso_3166_1": "CN" },
+						{ "type": "season 13", "title": "伤物语", "iso_3166_1": "CN" },
+						{ "type": "season 15", "title": "续·终物语", "iso_3166_1": "CN" },
+						{ "type": "season 14", "title": "终物语 下", "iso_3166_1": "CN" },
+						{ "type": "", "title": "物语系列", "iso_3166_1": "CN" },
 						{
 							"type": "season 5",
 							"title": "物语系列 第外季&第怪季",
 							"iso_3166_1": "CN"
 						},
-						{
-							"type": "romaji",
-							"title": "Bakemonogatari",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "romaji",
-							"title": "Nisemonogatari",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "偽物語",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "猫物語（黒）",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "romaji",
-							"title": "Koyomimonogatari",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "romaji",
-							"title": "Nekomonogatari (Kuro)",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "romaji",
-							"title": "Hanamonogatari",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "romaji",
-							"title": "Tsukimonogatari",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "romaji",
-							"title": "Owarimonogatari",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "romaji",
-							"title": "Zoku Owarimonogatari",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "続・終物語",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "終物語",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "暦物語",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "物語シリーズ",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "花物語",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "憑物語",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "終物語（下）",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "Kabukimonogatari",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "Otorimonogatari",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "Onimonogatari",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "",
-							"title": "Koimonogatari",
-							"iso_3166_1": "JP"
-						},
+						{ "type": "romaji", "title": "Bakemonogatari", "iso_3166_1": "JP" },
+						{ "type": "romaji", "title": "Nisemonogatari", "iso_3166_1": "JP" },
+						{ "type": "", "title": "偽物語", "iso_3166_1": "JP" },
+						{ "type": "", "title": "猫物語（黒）", "iso_3166_1": "JP" },
+						{ "type": "romaji", "title": "Koyomimonogatari", "iso_3166_1": "JP" },
+						{ "type": "romaji", "title": "Nekomonogatari (Kuro)", "iso_3166_1": "JP" },
+						{ "type": "romaji", "title": "Hanamonogatari", "iso_3166_1": "JP" },
+						{ "type": "romaji", "title": "Tsukimonogatari", "iso_3166_1": "JP" },
+						{ "type": "romaji", "title": "Owarimonogatari", "iso_3166_1": "JP" },
+						{ "type": "romaji", "title": "Zoku Owarimonogatari", "iso_3166_1": "JP" },
+						{ "type": "", "title": "続・終物語", "iso_3166_1": "JP" },
+						{ "type": "", "title": "終物語", "iso_3166_1": "JP" },
+						{ "type": "", "title": "暦物語", "iso_3166_1": "JP" },
+						{ "type": "", "title": "物語シリーズ", "iso_3166_1": "JP" },
+						{ "type": "", "title": "花物語", "iso_3166_1": "JP" },
+						{ "type": "", "title": "憑物語", "iso_3166_1": "JP" },
+						{ "type": "", "title": "終物語（下）", "iso_3166_1": "JP" },
+						{ "type": "", "title": "Kabukimonogatari", "iso_3166_1": "JP" },
+						{ "type": "", "title": "Otorimonogatari", "iso_3166_1": "JP" },
+						{ "type": "", "title": "Onimonogatari", "iso_3166_1": "JP" },
+						{ "type": "", "title": "Koimonogatari", "iso_3166_1": "JP" },
 						{
 							"type": "season 5",
 							"title": "〈物語〉シリーズ オフ&モンスターシーズン",
 							"iso_3166_1": "JP"
 						},
-						{
-							"type": "",
-							"title": "〈物語〉シリーズ",
-							"iso_3166_1": "JP"
-						},
-						{
-							"type": "season 1",
-							"title": "바케모노가타리",
-							"iso_3166_1": "KR"
-						},
-						{
-							"type": "season 2",
-							"title": "니세모노가타리",
-							"iso_3166_1": "KR"
-						},
-						{
-							"type": "season 3",
-							"title": "네코모노가타리 (흑)",
-							"iso_3166_1": "KR"
-						},
-						{
-							"type": "season 4",
-							"title": "네코모노가타리 (백)",
-							"iso_3166_1": "KR"
-						},
+						{ "type": "", "title": "〈物語〉シリーズ", "iso_3166_1": "JP" },
+						{ "type": "season 1", "title": "바케모노가타리", "iso_3166_1": "KR" },
+						{ "type": "season 2", "title": "니세모노가타리", "iso_3166_1": "KR" },
+						{ "type": "season 3", "title": "네코모노가타리 (흑)", "iso_3166_1": "KR" },
+						{ "type": "season 4", "title": "네코모노가타리 (백)", "iso_3166_1": "KR" },
 						{
 							"type": "season 5 / S02E06~E09@TMDB에 해당",
 							"title": "카부키모노가타리",
 							"iso_3166_1": "KR"
 						},
-						{
-							"type": "season 6",
-							"title": "오토리모노가타리",
-							"iso_3166_1": "KR"
-						},
-						{
-							"type": "season 7",
-							"title": "오니모노가타리",
-							"iso_3166_1": "KR"
-						},
-						{
-							"type": "season 8",
-							"title": "코이모노가타리",
-							"iso_3166_1": "KR"
-						},
-						{
-							"type": "season 9",
-							"title": "하나모노가타리",
-							"iso_3166_1": "KR"
-						},
-						{
-							"type": "season 10",
-							"title": "츠키모노가타리",
-							"iso_3166_1": "KR"
-						},
-						{
-							"type": "season 11",
-							"title": "오와리모노가타리",
-							"iso_3166_1": "KR"
-						},
-						{
-							"type": "season 12",
-							"title": "코요미모노가타리",
-							"iso_3166_1": "KR"
-						},
-						{
-							"type": "season 13",
-							"title": "속 오와리모노가타리",
-							"iso_3166_1": "KR"
-						},
+						{ "type": "season 6", "title": "오토리모노가타리", "iso_3166_1": "KR" },
+						{ "type": "season 7", "title": "오니모노가타리", "iso_3166_1": "KR" },
+						{ "type": "season 8", "title": "코이모노가타리", "iso_3166_1": "KR" },
+						{ "type": "season 9", "title": "하나모노가타리", "iso_3166_1": "KR" },
+						{ "type": "season 10", "title": "츠키모노가타리", "iso_3166_1": "KR" },
+						{ "type": "season 11", "title": "오와리모노가타리", "iso_3166_1": "KR" },
+						{ "type": "season 12", "title": "코요미모노가타리", "iso_3166_1": "KR" },
+						{ "type": "season 13", "title": "속 오와리모노가타리", "iso_3166_1": "KR" },
 						{
 							"type": "season 14",
 							"title": "모노가타리 시리즈 오프 & 몬스터 시즌",
@@ -2064,111 +1687,39 @@
 							"title": "모노가타리 시리즈: 세컨드 시즌",
 							"iso_3166_1": "KR"
 						},
-						{
-							"type": "",
-							"title": "Истории монстров",
-							"iso_3166_1": "RU"
-						},
-						{
-							"type": "",
-							"title": "โมโนกาตาริ",
-							"iso_3166_1": "TH"
-						},
+						{ "type": "", "title": "Истории монстров", "iso_3166_1": "RU" },
+						{ "type": "", "title": "โมโนกาตาริ", "iso_3166_1": "TH" },
 						{
 							"type": "season 5",
 							"title": "物語系列 第外季&第怪季",
 							"iso_3166_1": "TW"
 						},
-						{
-							"type": "season 4",
-							"title": "終物語",
-							"iso_3166_1": "TW"
-						},
-						{
-							"type": "",
-							"title": "傷物語",
-							"iso_3166_1": "TW"
-						},
-						{
-							"type": "",
-							"title": "暦物語",
-							"iso_3166_1": "TW"
-						},
-						{
-							"type": "",
-							"title": "憑物語",
-							"iso_3166_1": "TW"
-						},
-						{
-							"type": "season 3",
-							"title": "物語系列",
-							"iso_3166_1": "TW"
-						},
-						{
-							"type": "",
-							"title": "貓物語",
-							"iso_3166_1": "TW"
-						},
-						{
-							"type": "season 2",
-							"title": "偽物語",
-							"iso_3166_1": "TW"
-						},
-						{
-							"type": "",
-							"title": "Бакемоноґатарі",
-							"iso_3166_1": "UA"
-						},
-						{
-							"type": "",
-							"title": "Моноґатарі",
-							"iso_3166_1": "UA"
-						},
-						{
-							"type": "",
-							"title": "Ghostory",
-							"iso_3166_1": "US"
-						},
-						{
-							"type": "season 2",
-							"title": "Impostory",
-							"iso_3166_1": "US"
-						},
+						{ "type": "season 4", "title": "終物語", "iso_3166_1": "TW" },
+						{ "type": "", "title": "傷物語", "iso_3166_1": "TW" },
+						{ "type": "", "title": "暦物語", "iso_3166_1": "TW" },
+						{ "type": "", "title": "憑物語", "iso_3166_1": "TW" },
+						{ "type": "season 3", "title": "物語系列", "iso_3166_1": "TW" },
+						{ "type": "", "title": "貓物語", "iso_3166_1": "TW" },
+						{ "type": "season 2", "title": "偽物語", "iso_3166_1": "TW" },
+						{ "type": "", "title": "Бакемоноґатарі", "iso_3166_1": "UA" },
+						{ "type": "", "title": "Моноґатарі", "iso_3166_1": "UA" },
+						{ "type": "", "title": "Ghostory", "iso_3166_1": "US" },
+						{ "type": "season 2", "title": "Impostory", "iso_3166_1": "US" },
 						{
 							"type": "season 3",
 							"title": "Monogatari Series: Second Season",
 							"iso_3166_1": "US"
 						},
-						{
-							"type": "",
-							"title": "Owarimonogatari 2nd Season",
-							"iso_3166_1": "US"
-						},
-						{
-							"type": "",
-							"title": "Owarimonogatari 2",
-							"iso_3166_1": "US"
-						},
-						{
-							"type": "",
-							"title": "Nekomonogatari (Black)",
-							"iso_3166_1": "US"
-						},
-						{
-							"type": "",
-							"title": "Nekomonogatari Shiro",
-							"iso_3166_1": "US"
-						},
+						{ "type": "", "title": "Owarimonogatari 2nd Season", "iso_3166_1": "US" },
+						{ "type": "", "title": "Owarimonogatari 2", "iso_3166_1": "US" },
+						{ "type": "", "title": "Nekomonogatari (Black)", "iso_3166_1": "US" },
+						{ "type": "", "title": "Nekomonogatari Shiro", "iso_3166_1": "US" },
 						{
 							"type": "season 5",
 							"title": "MONOGATARI Series OFF & MONSTER Season",
 							"iso_3166_1": "US"
 						},
-						{
-							"type": "",
-							"title": "Zoku Owarimonogatari",
-							"iso_3166_1": "US"
-						}
+						{ "type": "", "title": "Zoku Owarimonogatari", "iso_3166_1": "US" }
 					]
 				},
 				"translations": {
@@ -2366,12 +1917,7 @@
 							"english_name": "Polish"
 						},
 						{
-							"data": {
-								"name": "",
-								"tagline": "",
-								"homepage": "",
-								"overview": ""
-							},
+							"data": { "name": "", "tagline": "", "homepage": "", "overview": "" },
 							"name": "Türkçe",
 							"iso_639_1": "tr",
 							"iso_3166_1": "TR",
@@ -2390,12 +1936,7 @@
 							"english_name": "Chinese"
 						},
 						{
-							"data": {
-								"name": "",
-								"tagline": "",
-								"homepage": "",
-								"overview": ""
-							},
+							"data": { "name": "", "tagline": "", "homepage": "", "overview": "" },
 							"name": "Bahasa Indonesia",
 							"iso_639_1": "id",
 							"iso_3166_1": "ID",
@@ -2438,12 +1979,7 @@
 							"english_name": "Thai"
 						},
 						{
-							"data": {
-								"name": "",
-								"tagline": "",
-								"homepage": "",
-								"overview": ""
-							},
+							"data": { "name": "", "tagline": "", "homepage": "", "overview": "" },
 							"name": "汉语",
 							"iso_639_1": "zh",
 							"iso_3166_1": "SG",
@@ -2525,22 +2061,11 @@
 				"first_air_date": "1974-10-03",
 				"original_language": "ja",
 				"origin_country": ["JP"],
-				"genres": [
-					{
-						"id": 18,
-						"name": "Drama"
-					}
-				],
+				"genres": [{ "id": 18, "name": "Drama" }],
 				"keywords": {
 					"results": [
-						{
-							"id": 10157,
-							"name": "zatoichi"
-						},
-						{
-							"id": 186753,
-							"name": "jidaigeki"
-						}
+						{ "id": 10157, "name": "zatoichi" },
+						{ "id": 186753, "name": "jidaigeki" }
 					]
 				},
 				"external_ids": {
@@ -2564,11 +2089,7 @@
 				],
 				"alternative_titles": {
 					"results": [
-						{
-							"type": "Zatoichi",
-							"title": "Shintarô Katsu",
-							"iso_3166_1": "JP"
-						}
+						{ "type": "Zatoichi", "title": "Shintarô Katsu", "iso_3166_1": "JP" }
 					]
 				},
 				"translations": {
@@ -2714,23 +2235,10 @@
 				"original_language": "ja",
 				"origin_country": ["CN", "JP"],
 				"genres": [
-					{
-						"id": 16,
-						"name": "Animation"
-					},
-					{
-						"id": 35,
-						"name": "Comedy"
-					}
+					{ "id": 16, "name": "Animation" },
+					{ "id": 35, "name": "Comedy" }
 				],
-				"keywords": {
-					"results": [
-						{
-							"id": 315535,
-							"name": "donghua"
-						}
-					]
-				},
+				"keywords": { "results": [{ "id": 315535, "name": "donghua" }] },
 				"external_ids": {
 					"imdb_id": "tt10755612",
 					"tvdb_id": null,
@@ -2758,11 +2266,7 @@
 				],
 				"alternative_titles": {
 					"results": [
-						{
-							"type": "",
-							"title": "Yin Yang Shi: Ping An Wu Yu",
-							"iso_3166_1": "JP"
-						}
+						{ "type": "", "title": "Yin Yang Shi: Ping An Wu Yu", "iso_3166_1": "JP" }
 					]
 				},
 				"translations": {
@@ -2804,12 +2308,7 @@
 							"english_name": "Dutch; Flemish"
 						},
 						{
-							"data": {
-								"name": "",
-								"tagline": "",
-								"homepage": "",
-								"overview": ""
-							},
+							"data": { "name": "", "tagline": "", "homepage": "", "overview": "" },
 							"name": "日本語",
 							"iso_639_1": "ja",
 							"iso_3166_1": "JP",
@@ -2873,26 +2372,12 @@
 				"first_air_date": "1973-01-07",
 				"original_language": "ja",
 				"origin_country": ["JP"],
-				"genres": [
-					{
-						"id": 18,
-						"name": "Drama"
-					}
-				],
+				"genres": [{ "id": 18, "name": "Drama" }],
 				"keywords": {
 					"results": [
-						{
-							"id": 6165,
-							"name": "historical figure"
-						},
-						{
-							"id": 186753,
-							"name": "jidaigeki"
-						},
-						{
-							"id": 302673,
-							"name": "taiga"
-						}
+						{ "id": 6165, "name": "historical figure" },
+						{ "id": 186753, "name": "jidaigeki" },
+						{ "id": 302673, "name": "taiga" }
 					]
 				},
 				"external_ids": {
@@ -2914,9 +2399,7 @@
 						"origin_country": "JP"
 					}
 				],
-				"alternative_titles": {
-					"results": []
-				},
+				"alternative_titles": { "results": [] },
 				"translations": {
 					"translations": [
 						{
@@ -3028,23 +2511,10 @@
 				"original_language": "ja",
 				"origin_country": ["JP"],
 				"genres": [
-					{
-						"id": 16,
-						"name": "Animation"
-					},
-					{
-						"id": 10762,
-						"name": "Kids"
-					}
+					{ "id": 16, "name": "Animation" },
+					{ "id": 10762, "name": "Kids" }
 				],
-				"keywords": {
-					"results": [
-						{
-							"id": 210024,
-							"name": "anime"
-						}
-					]
-				},
+				"keywords": { "results": [{ "id": 210024, "name": "anime" }] },
 				"external_ids": {
 					"imdb_id": null,
 					"tvdb_id": null,
@@ -3066,11 +2536,7 @@
 				],
 				"alternative_titles": {
 					"results": [
-						{
-							"type": "",
-							"title": "Manga Hajimete Monogatari",
-							"iso_3166_1": "JP"
-						}
+						{ "type": "", "title": "Manga Hajimete Monogatari", "iso_3166_1": "JP" }
 					]
 				},
 				"translations": {
@@ -3174,18 +2640,10 @@
 				"original_language": "ja",
 				"origin_country": ["JP"],
 				"genres": [
-					{
-						"id": 9648,
-						"name": "Mystery"
-					},
-					{
-						"id": 10765,
-						"name": "Sci-Fi & Fantasy"
-					}
+					{ "id": 9648, "name": "Mystery" },
+					{ "id": 10765, "name": "Sci-Fi & Fantasy" }
 				],
-				"keywords": {
-					"results": []
-				},
+				"keywords": { "results": [] },
 				"external_ids": {
 					"imdb_id": null,
 					"tvdb_id": null,
@@ -3198,9 +2656,7 @@
 					"instagram_id": null
 				},
 				"networks": [],
-				"alternative_titles": {
-					"results": []
-				},
+				"alternative_titles": { "results": [] },
 				"translations": {
 					"translations": [
 						{
@@ -3240,12 +2696,7 @@
 							"english_name": "Chinese"
 						},
 						{
-							"data": {
-								"name": "",
-								"tagline": "",
-								"homepage": "",
-								"overview": ""
-							},
+							"data": { "name": "", "tagline": "", "homepage": "", "overview": "" },
 							"name": "日本語",
 							"iso_639_1": "ja",
 							"iso_3166_1": "JP",
@@ -14271,12 +13722,7 @@
 						"title": "Kizumonogatari: Koyomi Vamp",
 						"year": 2024
 					},
-					{
-						"imdbId": "tt0046478",
-						"score": -4.7849,
-						"title": "Ugetsu",
-						"year": 1953
-					}
+					{ "imdbId": "tt0046478", "score": -4.7849, "title": "Ugetsu", "year": 1953 }
 				],
 				"parsedTitle": "Kizumonogatari",
 				"parsedYear": null,
@@ -14310,12 +13756,7 @@
 						"title": "Kizumonogatari: Koyomi Vamp",
 						"year": 2024
 					},
-					{
-						"imdbId": "tt0046478",
-						"score": -4.6884,
-						"title": "Ugetsu",
-						"year": 1953
-					}
+					{ "imdbId": "tt0046478", "score": -4.6884, "title": "Ugetsu", "year": 1953 }
 				],
 				"parsedTitle": "Kizumonogatari",
 				"parsedYear": null,
@@ -14349,12 +13790,7 @@
 						"title": "Kizumonogatari: Koyomi Vamp",
 						"year": 2024
 					},
-					{
-						"imdbId": "tt0046478",
-						"score": -4.7369,
-						"title": "Ugetsu",
-						"year": 1953
-					}
+					{ "imdbId": "tt0046478", "score": -4.7369, "title": "Ugetsu", "year": 1953 }
 				],
 				"parsedTitle": "Kizumonogatari",
 				"parsedYear": null,
@@ -15366,10 +14802,7 @@
 						"path": "JoJo's Bizarre Adventure STONE OCEAN  Episode 23.mkv",
 						"folder": ""
 					},
-					{
-						"path": "JoJo's Bizarre Adventure STONE OCEAN  Episode 24.mkv",
-						"folder": ""
-					}
+					{ "path": "JoJo's Bizarre Adventure STONE OCEAN  Episode 24.mkv", "folder": "" }
 				],
 				"imdbId": "tt2359704"
 			},
@@ -15989,7 +15422,7 @@
 						"season": 1,
 						"episode": 2,
 						"episodeEnd": null,
-						"how": "absolute",
+						"how": "tmdb",
 						"tmdbEpisodeId": 907791
 					},
 					{
@@ -15997,23 +15430,23 @@
 						"season": 1,
 						"episode": 5,
 						"episodeEnd": null,
-						"how": "absolute",
+						"how": "tmdb",
 						"tmdbEpisodeId": 907794
 					},
 					{
 						"path": "Bakemonogatari - 15_[SP]_[720x400p].avi",
-						"season": 2,
-						"episode": 3,
+						"season": null,
+						"episode": null,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907771
+						"how": null,
+						"tmdbEpisodeId": null
 					},
 					{
 						"path": "Bakemonogatari - 01_[720x400p].avi",
 						"season": 1,
 						"episode": 1,
 						"episodeEnd": null,
-						"how": "absolute",
+						"how": "tmdb",
 						"tmdbEpisodeId": 907790
 					},
 					{
@@ -16021,7 +15454,7 @@
 						"season": 1,
 						"episode": 9,
 						"episodeEnd": null,
-						"how": "absolute",
+						"how": "tmdb",
 						"tmdbEpisodeId": 907797
 					},
 					{
@@ -16029,7 +15462,7 @@
 						"season": 1,
 						"episode": 10,
 						"episodeEnd": null,
-						"how": "absolute",
+						"how": "tmdb",
 						"tmdbEpisodeId": 907798
 					},
 					{
@@ -16037,7 +15470,7 @@
 						"season": 1,
 						"episode": 7,
 						"episodeEnd": null,
-						"how": "absolute",
+						"how": "tmdb",
 						"tmdbEpisodeId": 907792
 					},
 					{
@@ -16045,39 +15478,39 @@
 						"season": 1,
 						"episode": 6,
 						"episodeEnd": null,
-						"how": "absolute",
+						"how": "tmdb",
 						"tmdbEpisodeId": 907802
 					},
 					{
 						"path": "Bakemonogatari - 14_[SP]_[720x400p].avi",
-						"season": 2,
-						"episode": 2,
+						"season": null,
+						"episode": null,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907772
+						"how": null,
+						"tmdbEpisodeId": null
 					},
 					{
 						"path": "Bakemonogatari - 12_[720x400p].avi",
 						"season": 1,
 						"episode": 12,
 						"episodeEnd": null,
-						"how": "absolute",
+						"how": "tmdb",
 						"tmdbEpisodeId": 907800
 					},
 					{
 						"path": "Bakemonogatari - 13_[SP]_[720x400p].avi",
-						"season": 2,
-						"episode": 1,
+						"season": null,
+						"episode": null,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907770
+						"how": null,
+						"tmdbEpisodeId": null
 					},
 					{
 						"path": "Bakemonogatari - 11_[720x400p].avi",
 						"season": 1,
 						"episode": 11,
 						"episodeEnd": null,
-						"how": "absolute",
+						"how": "tmdb",
 						"tmdbEpisodeId": 907793
 					},
 					{
@@ -16085,7 +15518,7 @@
 						"season": 1,
 						"episode": 3,
 						"episodeEnd": null,
-						"how": "absolute",
+						"how": "tmdb",
 						"tmdbEpisodeId": 907799
 					},
 					{
@@ -16093,7 +15526,7 @@
 						"season": 1,
 						"episode": 8,
 						"episodeEnd": null,
-						"how": "absolute",
+						"how": "tmdb",
 						"tmdbEpisodeId": 907796
 					},
 					{
@@ -16101,195 +15534,35 @@
 						"season": 1,
 						"episode": 4,
 						"episodeEnd": null,
-						"how": "absolute",
+						"how": "tmdb",
 						"tmdbEpisodeId": 907795
 					},
 					{
 						"path": "Nisemonogatari - 07_[720x400p].avi",
-						"season": 1,
+						"season": 2,
 						"episode": 7,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907792
+						"how": "tmdb",
+						"tmdbEpisodeId": 907775
 					},
 					{
 						"path": "Nisemonogatari - 06_[720x400p].avi",
-						"season": 1,
+						"season": 2,
 						"episode": 6,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907802
+						"how": "tmdb",
+						"tmdbEpisodeId": 907776
 					},
 					{
 						"path": "Nisemonogatari - 09_[720x400p].avi",
-						"season": 1,
+						"season": 2,
 						"episode": 9,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907797
+						"how": "tmdb",
+						"tmdbEpisodeId": 907780
 					},
 					{
 						"path": "Nisemonogatari - 02_[720x400p].avi",
-						"season": 1,
-						"episode": 2,
-						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907791
-					},
-					{
-						"path": "Nisemonogatari - 08_[720x400p].avi",
-						"season": 1,
-						"episode": 8,
-						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907796
-					},
-					{
-						"path": "Nisemonogatari - 01_[720x400p].avi",
-						"season": 1,
-						"episode": 1,
-						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907790
-					},
-					{
-						"path": "Nisemonogatari - 10_[720x400p].avi",
-						"season": 1,
-						"episode": 10,
-						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907798
-					},
-					{
-						"path": "Nisemonogatari - 04_[720x400p].avi",
-						"season": 1,
-						"episode": 4,
-						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907795
-					},
-					{
-						"path": "Nisemonogatari - 03_[720x400p].avi",
-						"season": 1,
-						"episode": 3,
-						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907799
-					},
-					{
-						"path": "Nisemonogatari - 11_[720x400p].avi",
-						"season": 1,
-						"episode": 11,
-						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907793
-					},
-					{
-						"path": "Nisemonogatari - 05_[720x400p].avi",
-						"season": 1,
-						"episode": 5,
-						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907794
-					},
-					{
-						"path": "Monogatari Series - 17_[720x400p].avi",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
-					},
-					{
-						"path": "Monogatari Series - 05_[720x400p].avi",
-						"season": 5,
-						"episode": 5,
-						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 5511286
-					},
-					{
-						"path": "Monogatari Series - 16_[720x400p].avi",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
-					},
-					{
-						"path": "Monogatari Series - 23_[720x400p].avi",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
-					},
-					{
-						"path": "Monogatari Series - 13_[720x400p].avi",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
-					},
-					{
-						"path": "Monogatari Series - 15_[720x400p].avi",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
-					},
-					{
-						"path": "Monogatari Series - 09_[720x400p].avi",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
-					},
-					{
-						"path": "Monogatari Series - 21_[720x400p].avi",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
-					},
-					{
-						"path": "Monogatari Series - 10_[720x400p].avi",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
-					},
-					{
-						"path": "Monogatari Series - 08_[720x400p].avi",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
-					},
-					{
-						"path": "Monogatari Series - 01_[720x400p].avi",
-						"season": 1,
-						"episode": 1,
-						"episodeEnd": null,
-						"how": "tmdb",
-						"tmdbEpisodeId": 907790
-					},
-					{
-						"path": "Monogatari Series - 06_[720x400p].avi",
-						"season": 5,
-						"episode": 6,
-						"episodeEnd": null,
-						"how": "tvdb",
-						"tmdbEpisodeId": 5514293
-					},
-					{
-						"path": "Monogatari Series - 02_[720x400p].avi",
 						"season": 2,
 						"episode": 2,
 						"episodeEnd": null,
@@ -16297,76 +15570,236 @@
 						"tmdbEpisodeId": 907772
 					},
 					{
-						"path": "Monogatari Series - 14_[720x400p].avi",
-						"season": null,
-						"episode": null,
+						"path": "Nisemonogatari - 08_[720x400p].avi",
+						"season": 2,
+						"episode": 8,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 907777
 					},
 					{
-						"path": "Monogatari Series - 07_[720x400p].avi",
-						"season": null,
-						"episode": null,
+						"path": "Nisemonogatari - 01_[720x400p].avi",
+						"season": 2,
+						"episode": 1,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 907770
 					},
 					{
-						"path": "Monogatari Series - 04_[720x400p].avi",
-						"season": 4,
+						"path": "Nisemonogatari - 10_[720x400p].avi",
+						"season": 2,
+						"episode": 10,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907779
+					},
+					{
+						"path": "Nisemonogatari - 04_[720x400p].avi",
+						"season": 2,
 						"episode": 4,
 						"episodeEnd": null,
 						"how": "tmdb",
-						"tmdbEpisodeId": 1112980
+						"tmdbEpisodeId": 907773
+					},
+					{
+						"path": "Nisemonogatari - 03_[720x400p].avi",
+						"season": 2,
+						"episode": 3,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907771
+					},
+					{
+						"path": "Nisemonogatari - 11_[720x400p].avi",
+						"season": 2,
+						"episode": 11,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907778
+					},
+					{
+						"path": "Nisemonogatari - 05_[720x400p].avi",
+						"season": 2,
+						"episode": 5,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907774
+					},
+					{
+						"path": "Monogatari Series - 17_[720x400p].avi",
+						"season": 3,
+						"episode": 17,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1029999
+					},
+					{
+						"path": "Monogatari Series - 05_[720x400p].avi",
+						"season": 3,
+						"episode": 5,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907765
+					},
+					{
+						"path": "Monogatari Series - 16_[720x400p].avi",
+						"season": 3,
+						"episode": 16,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1029998
+					},
+					{
+						"path": "Monogatari Series - 23_[720x400p].avi",
+						"season": 3,
+						"episode": 23,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1030005
+					},
+					{
+						"path": "Monogatari Series - 13_[720x400p].avi",
+						"season": 3,
+						"episode": 13,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907769
+					},
+					{
+						"path": "Monogatari Series - 15_[720x400p].avi",
+						"season": 3,
+						"episode": 15,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907767
+					},
+					{
+						"path": "Monogatari Series - 09_[720x400p].avi",
+						"season": 3,
+						"episode": 9,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907763
+					},
+					{
+						"path": "Monogatari Series - 21_[720x400p].avi",
+						"season": 3,
+						"episode": 21,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1030003
+					},
+					{
+						"path": "Monogatari Series - 10_[720x400p].avi",
+						"season": 3,
+						"episode": 10,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907762
+					},
+					{
+						"path": "Monogatari Series - 08_[720x400p].avi",
+						"season": 3,
+						"episode": 8,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907760
+					},
+					{
+						"path": "Monogatari Series - 01_[720x400p].avi",
+						"season": 3,
+						"episode": 1,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907757
+					},
+					{
+						"path": "Monogatari Series - 06_[720x400p].avi",
+						"season": 3,
+						"episode": 6,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907764
+					},
+					{
+						"path": "Monogatari Series - 02_[720x400p].avi",
+						"season": 3,
+						"episode": 2,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907758
+					},
+					{
+						"path": "Monogatari Series - 14_[720x400p].avi",
+						"season": 3,
+						"episode": 14,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907768
+					},
+					{
+						"path": "Monogatari Series - 07_[720x400p].avi",
+						"season": 3,
+						"episode": 7,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 907761
+					},
+					{
+						"path": "Monogatari Series - 04_[720x400p].avi",
+						"season": 3,
+						"episode": 4,
+						"episodeEnd": null,
+						"how": "tmdb",
+						"tmdbEpisodeId": 1029996
 					},
 					{
 						"path": "Monogatari Series - 20_[720x400p].avi",
-						"season": null,
-						"episode": null,
+						"season": 3,
+						"episode": 20,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 1030002
 					},
 					{
 						"path": "Monogatari Series - 12_[720x400p].avi",
-						"season": null,
-						"episode": null,
+						"season": 3,
+						"episode": 12,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 907759
 					},
 					{
 						"path": "Monogatari Series - 11_[720x400p].avi",
-						"season": null,
-						"episode": null,
+						"season": 3,
+						"episode": 11,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 907766
 					},
 					{
 						"path": "Monogatari Series - 22_[720x400p].avi",
-						"season": null,
-						"episode": null,
+						"season": 3,
+						"episode": 22,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 1030004
 					},
 					{
 						"path": "Monogatari Series - 18_[720x400p].avi",
-						"season": null,
-						"episode": null,
+						"season": 3,
+						"episode": 18,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 1030000
 					},
 					{
 						"path": "Monogatari Series - 19_[720x400p].avi",
-						"season": null,
-						"episode": null,
+						"season": 3,
+						"episode": 19,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 1030001
 					},
 					{
 						"path": "Monogatari Series - 03_[720x400p].avi",
@@ -16378,203 +15811,203 @@
 					},
 					{
 						"path": "Owarimonogatari - 01_[720x400p].avi",
-						"season": 1,
+						"season": 4,
 						"episode": 1,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907790
+						"how": "tmdb",
+						"tmdbEpisodeId": 1112711
 					},
 					{
 						"path": "Owarimonogatari - 07_[720x400p].avi",
-						"season": 1,
+						"season": 4,
 						"episode": 7,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907792
+						"how": "tmdb",
+						"tmdbEpisodeId": 1112983
 					},
 					{
 						"path": "Owarimonogatari - 11_[720x400p].avi",
-						"season": 1,
+						"season": 4,
 						"episode": 11,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907793
+						"how": "tmdb",
+						"tmdbEpisodeId": 1112987
 					},
 					{
 						"path": "Owarimonogatari - 10_[720x400p].avi",
-						"season": 1,
+						"season": 4,
 						"episode": 10,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907798
+						"how": "tmdb",
+						"tmdbEpisodeId": 1112986
 					},
 					{
 						"path": "Owarimonogatari - 09_[720x400p].avi",
-						"season": 1,
+						"season": 4,
 						"episode": 9,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907797
+						"how": "tmdb",
+						"tmdbEpisodeId": 1112985
 					},
 					{
 						"path": "Owarimonogatari - 04_[720x400p].avi",
-						"season": 1,
+						"season": 4,
 						"episode": 4,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907795
+						"how": "tmdb",
+						"tmdbEpisodeId": 1112980
 					},
 					{
 						"path": "Owarimonogatari - 06_[720x400p].avi",
-						"season": 1,
+						"season": 4,
 						"episode": 6,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907802
+						"how": "tmdb",
+						"tmdbEpisodeId": 1112982
 					},
 					{
 						"path": "Owarimonogatari - 08_[720x400p].avi",
-						"season": 1,
+						"season": 4,
 						"episode": 8,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907796
+						"how": "tmdb",
+						"tmdbEpisodeId": 1112984
 					},
 					{
 						"path": "Owarimonogatari - 05_[720x400p].avi",
-						"season": 1,
+						"season": 4,
 						"episode": 5,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907794
+						"how": "tmdb",
+						"tmdbEpisodeId": 1112981
 					},
 					{
 						"path": "Owarimonogatari - 02_[720x400p].avi",
-						"season": 1,
+						"season": 4,
 						"episode": 2,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907791
+						"how": "tmdb",
+						"tmdbEpisodeId": 1112978
 					},
 					{
 						"path": "Owarimonogatari - 03_[720x400p].avi",
-						"season": 1,
+						"season": 4,
 						"episode": 3,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907799
+						"how": "tmdb",
+						"tmdbEpisodeId": 1112979
 					},
 					{
 						"path": "Owarimonogatari - 12_[720x400p].avi",
-						"season": 1,
+						"season": 4,
 						"episode": 12,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907800
+						"how": "tmdb",
+						"tmdbEpisodeId": 1112988
 					},
 					{
 						"path": "Hanamonogatari - 01_[720x400p].avi",
-						"season": 1,
-						"episode": 1,
+						"season": 0,
+						"episode": 13,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907790
+						"how": "anime",
+						"tmdbEpisodeId": 1031146
 					},
 					{
 						"path": "Hanamonogatari - 05_[720x400p].avi",
-						"season": 1,
-						"episode": 5,
+						"season": 0,
+						"episode": 17,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907794
+						"how": "anime",
+						"tmdbEpisodeId": 1031150
 					},
 					{
 						"path": "Hanamonogatari - 04_[720x400p].avi",
-						"season": 1,
-						"episode": 4,
+						"season": 0,
+						"episode": 16,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907795
+						"how": "anime",
+						"tmdbEpisodeId": 1031149
 					},
 					{
 						"path": "Hanamonogatari - 02_[720x400p].avi",
-						"season": 1,
-						"episode": 2,
+						"season": 0,
+						"episode": 14,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907791
+						"how": "anime",
+						"tmdbEpisodeId": 1031147
 					},
 					{
 						"path": "Hanamonogatari - 03_[720x400p].avi",
-						"season": 1,
-						"episode": 3,
+						"season": 0,
+						"episode": 15,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907799
+						"how": "anime",
+						"tmdbEpisodeId": 1031148
 					},
 					{
 						"path": "Nekomonogatari_(Kuro) - 04_[720x400p].avi",
-						"season": 1,
-						"episode": 4,
+						"season": 0,
+						"episode": 9,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907795
+						"how": "anime",
+						"tmdbEpisodeId": 907786
 					},
 					{
 						"path": "Nekomonogatari_(Kuro) - 01_[720x400p].avi",
-						"season": 1,
-						"episode": 1,
+						"season": 0,
+						"episode": 6,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907790
+						"how": "anime",
+						"tmdbEpisodeId": 907785
 					},
 					{
 						"path": "Nekomonogatari_(Kuro) - 03_[720x400p].avi",
-						"season": 1,
-						"episode": 3,
+						"season": 0,
+						"episode": 8,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907799
+						"how": "anime",
+						"tmdbEpisodeId": 907784
 					},
 					{
 						"path": "Nekomonogatari_(Kuro) - 02_[720x400p].avi",
-						"season": 1,
-						"episode": 2,
+						"season": 0,
+						"episode": 7,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907791
+						"how": "anime",
+						"tmdbEpisodeId": 907783
 					},
 					{
 						"path": "Tsukimonogatari - 04_[720x400p].avi",
-						"season": 1,
-						"episode": 4,
+						"season": 0,
+						"episode": 21,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907795
+						"how": "anime",
+						"tmdbEpisodeId": 1031154
 					},
 					{
 						"path": "Tsukimonogatari - 01_[720x400p].avi",
-						"season": 1,
-						"episode": 1,
+						"season": 0,
+						"episode": 18,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907790
+						"how": "anime",
+						"tmdbEpisodeId": 1031151
 					},
 					{
 						"path": "Tsukimonogatari - 03_[720x400p].avi",
-						"season": 1,
-						"episode": 3,
+						"season": 0,
+						"episode": 20,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907799
+						"how": "anime",
+						"tmdbEpisodeId": 1031153
 					},
 					{
 						"path": "Tsukimonogatari - 02_[720x400p].avi",
-						"season": 1,
-						"episode": 2,
+						"season": 0,
+						"episode": 19,
 						"episodeEnd": null,
-						"how": "absolute",
-						"tmdbEpisodeId": 907791
+						"how": "anime",
+						"tmdbEpisodeId": 1031152
 					}
 				]
 			}

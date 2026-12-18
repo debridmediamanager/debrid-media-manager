@@ -21,87 +21,29 @@
 				"first_air_date": "1987-04-05",
 				"original_language": "en",
 				"origin_country": ["US"],
-				"genres": [
-					{
-						"id": 35,
-						"name": "Comedy"
-					}
-				],
+				"genres": [{ "id": 35, "name": "Comedy" }],
 				"keywords": {
 					"results": [
-						{
-							"id": 520,
-							"name": "chicago, illinois"
-						},
-						{
-							"id": 9253,
-							"name": "slapstick comedy"
-						},
-						{
-							"id": 10041,
-							"name": "dysfunctional family"
-						},
-						{
-							"id": 10235,
-							"name": "family relationships"
-						},
-						{
-							"id": 11514,
-							"name": "social satire"
-						},
-						{
-							"id": 18035,
-							"name": "family"
-						},
-						{
-							"id": 155294,
-							"name": "family conflict"
-						},
-						{
-							"id": 170569,
-							"name": "shoe salesman"
-						},
-						{
-							"id": 193171,
-							"name": "sitcom"
-						},
-						{
-							"id": 235636,
-							"name": "family life"
-						},
-						{
-							"id": 325765,
-							"name": "amused"
-						}
+						{ "id": 520, "name": "chicago, illinois" },
+						{ "id": 9253, "name": "slapstick comedy" },
+						{ "id": 10041, "name": "dysfunctional family" },
+						{ "id": 10235, "name": "family relationships" },
+						{ "id": 11514, "name": "social satire" },
+						{ "id": 18035, "name": "family" },
+						{ "id": 155294, "name": "family conflict" },
+						{ "id": 170569, "name": "shoe salesman" },
+						{ "id": 193171, "name": "sitcom" },
+						{ "id": 235636, "name": "family life" },
+						{ "id": 325765, "name": "amused" }
 					]
 				},
-				"external_ids": {
-					"imdb_id": "tt0092400",
-					"tvdb_id": 76385
-				},
-				"networks": [
-					{
-						"id": 19,
-						"name": "FOX"
-					}
-				],
+				"external_ids": { "imdb_id": "tt0092400", "tvdb_id": 76385 },
+				"networks": [{ "id": 19, "name": "FOX" }],
 				"alternative_titles": {
 					"results": [
-						{
-							"iso_3166_1": "CN",
-							"title": "凡夫俗妻妙寶貝",
-							"type": "prime"
-						},
-						{
-							"iso_3166_1": "ES",
-							"title": "Matrimonio con hijos.",
-							"type": ""
-						},
-						{
-							"iso_3166_1": "IR",
-							"title": "متاهل... دارای فرزند!",
-							"type": ""
-						}
+						{ "iso_3166_1": "CN", "title": "凡夫俗妻妙寶貝", "type": "prime" },
+						{ "iso_3166_1": "ES", "title": "Matrimonio con hijos.", "type": "" },
+						{ "iso_3166_1": "IR", "title": "متاهل... دارای فرزند!", "type": "" }
 					]
 				},
 				"seasons": [
@@ -6700,9 +6642,7 @@
 				"episode_count": 261
 			}
 		},
-		"episodeShow": {
-			"tt0642246": "tt0092400"
-		},
+		"episodeShow": { "tt0642246": "tt0092400" },
 		"tvdbEpisodes": {
 			"76385": {
 				"data": {
@@ -12326,10 +12266,10 @@
 					},
 					{
 						"path": "S00E08 - Biography Channel Documentary.mkv",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 8,
 						"episodeEnd": null,
-						"how": null,
+						"how": "tvdbSeries",
 						"tmdbEpisodeId": null
 					},
 					{
