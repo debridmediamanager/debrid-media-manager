@@ -2,6 +2,7 @@ import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRa
 import { turnstileSiteKey, verifyTurnstile } from '@/services/turnstile';
 import { validateOwnPageRequest } from '@/utils/ownPageRequest';
 import { getProblemSecret, mintProblemToken } from '@/utils/problemToken';
+import { isSponsorRequest, SPONSOR_HEADER } from '@/utils/requireSponsor';
 import type { NextApiHandler, NextApiRequest, NextApiResponse } from 'next';
 
 // Mints the token the availability and torrents endpoints ask for.
@@ -23,8 +24,14 @@ const handler: NextApiHandler = async (req: NextApiRequest, res: NextApiResponse
 
 	// The page proves it is a browser first (services/turnstile). 401 hands it the
 	// site key to run the widget with; a failed answer is 403 and the page asks again.
+	// A sponsor's tab skips it: the sponsorship is a known identity we can revoke,
+	// and the check kept interrupting sponsors on VPNs and hardened browsers.
 	const siteKey = turnstileSiteKey();
-	if (siteKey) {
+	const sponsor =
+		!!siteKey &&
+		!!req.headers[SPONSOR_HEADER] &&
+		(await isSponsorRequest(req, 'sponsor-token'));
+	if (siteKey && !sponsor) {
 		res.setHeader('Cache-Control', 'no-store, private');
 		const verdict = await verifyTurnstile(req);
 		if (verdict === 'unreachable') {

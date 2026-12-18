@@ -11,6 +11,7 @@
 // old version fetched a Real-Debrid timestamp (`getTimeISO`) on every single
 // call, once per row per service during a sweep.
 
+import { sponsorHeaders } from '@/hooks/useSponsor';
 import { solveTurnstile } from './turnstileClient';
 
 interface CachedToken {
@@ -64,18 +65,29 @@ let inFlight: Promise<[string, string]> | null = null;
 /** The site key /api/challenge last asked for, so later mints skip the 401 round trip. */
 let turnstileSiteKey: string | null = null;
 
+async function answerTurnstile(
+	siteKey: string,
+	sponsor: Record<string, string>
+): Promise<Response> {
+	const answer = await solveTurnstile(siteKey);
+	return fetch('/api/challenge', { headers: { ...sponsor, 'x-turnstile-token': answer } });
+}
+
+// A signed-in sponsor asks without the browser check first; the server skips it for
+// an active sponsorship and answers 401 with the site key otherwise.
 async function challenge(): Promise<Response> {
-	if (turnstileSiteKey) {
-		const answer = await solveTurnstile(turnstileSiteKey);
-		return fetch('/api/challenge', { headers: { 'x-turnstile-token': answer } });
-	}
-	const response = await fetch('/api/challenge');
+	const sponsor = sponsorHeaders();
+	const asSponsor = Object.keys(sponsor).length > 0;
+	if (turnstileSiteKey && !asSponsor) return answerTurnstile(turnstileSiteKey, sponsor);
+	const response = asSponsor
+		? await fetch('/api/challenge', { headers: sponsor })
+		: await fetch('/api/challenge');
 	if (response.status !== 401) return response;
 	// The server wants the browser check (services/turnstile): run it once and ask again.
 	const body = await response.json().catch(() => null);
 	if (typeof body?.turnstile !== 'string') return response;
 	turnstileSiteKey = body.turnstile;
-	return challenge();
+	return answerTurnstile(body.turnstile, sponsor);
 }
 
 async function fetchToken(): Promise<[string, string]> {
