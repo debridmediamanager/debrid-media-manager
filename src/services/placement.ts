@@ -3765,6 +3765,7 @@ async function showEpisodeIds(
 			// how many of a season's TVDB episodes air on each day
 			const sameDay = new Map<string, number>();
 			const nameAt = new Map<string, string>();
+			const onDay = new Map<string, string[]>();
 			for (const row of rows)
 				if (
 					Number.isInteger(row?.seasonNumber) &&
@@ -3779,6 +3780,10 @@ async function showEpisodeIds(
 						airedAt.set(`${row.seasonNumber}|${row.number}`, row.aired);
 						const day = `${row.seasonNumber}|${row.aired}`;
 						sameDay.set(day, (sameDay.get(day) ?? 0) + 1);
+						onDay.set(day, [
+							...(onDay.get(day) ?? []),
+							`${row.seasonNumber}|${row.number}`,
+						]);
 					}
 				}
 			// TMDB's episode → the TVDB episodes alignment maps onto it
@@ -3805,12 +3810,16 @@ async function showEpisodeIds(
 							: !mapped && !alignment.aligned.has(at)
 								? at
 								: null;
-					// TVDB's episode of these numbers a part of another of TMDB's: TMDB's own id decides
-					// (Samurai Jack's TMDB S1E2 "IV", TVDB's S1E2 part 2 of "The Trilogy")
-					const parted = !mapped && !key && Boolean(alignment.aligned.get(at)?.part);
-					if (parted && idAt.has(at)) {
-						const [season, episode] = at.split('|').map(Number);
-						tvdb.set(at, { id: idAt.get(at)!, season, episode, doubted: true });
+					// TVDB's episode of these numbers a part of another of TMDB's: the one TVDB episode of the
+					// season aired the day TMDB's did (Samurai Jack's TMDB S1E2 "IV", 2001-08-13, is TVDB's S1E4,
+					// TVDB's S1E2 being part 2 of "The Trilogy"); none where TVDB airs several or none that day
+					if (!mapped && !key && alignment.aligned.get(at)?.part) {
+						const that = typeof ep?.air_date === 'string' ? ep.air_date : '';
+						const aired = that ? (onDay.get(`${ep?.season_number}|${that}`) ?? []) : [];
+						if (aired.length === 1) {
+							const [season, episode] = aired[0].split('|').map(Number);
+							tvdb.set(at, { id: idAt.get(aired[0])!, season, episode });
+						}
 						continue;
 					}
 					const id = key ? idAt.get(key) : undefined;

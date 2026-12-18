@@ -5944,6 +5944,22 @@ describe("TVDB's id of an episode both title alike, TVDB airing another that day
 	});
 });
 
+describe("TVDB's ids of TMDB's episodes whose numbers TVDB gives a part of another", () => {
+	// Samurai Jack's TVDB S1E1-E3 are the parts of TMDB's S1E1 "The Trilogy": TMDB's S1E2 "IV" is TVDB's
+	// S1E4, the one TVDB episode aired that day (TMDB's own id, asked instead in the replay of
+	// 2026-12-19, gave Freakazoid's S1E6 "The Chip: Part 1" TVDB's S1E19 "The Cloud / Candle Jack")
+	it('answers the one TVDB episode aired that day', async () => {
+		const jack = await placeReleases(
+			[{ ...(romanTitles.requests[0] as PlaceRequest), parts: true, shows: true }],
+			async (list) => list.map(() => null),
+			recordedSources(romanTitles.answers),
+			Infinity
+		);
+		const iv = jack.releases[0].files.find((f) => /S01E04\.IV\./.test(f.path))!;
+		expect([iv.season, iv.episode, iv.tvdbEpisodeId]).toEqual([1, 2, 165913]);
+	});
+});
+
 describe("a film's release whose files each name another film", () => {
 	// rex-fun 2026-12-18: GJ.Y's Demon Slayer recaps, sent with the id of one, "Tsuzumi Mansion Arc",
 	// stood in Plex as that film five times
