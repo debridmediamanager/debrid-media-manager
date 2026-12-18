@@ -5835,6 +5835,49 @@ describe('a file naming an entry of the show its pack does not', () => {
 	});
 });
 
+describe("TVDB's ids of two episodes TVDB airs the same day", () => {
+	// rex-fun 2026-12-18: TMDB's JoJo S0E6 "Thus Spoke Kishibe Rohan #16: At a Confessional" and S0E7
+	// "#9: The Run" both aired 2020-03-25, which TVDB numbers the other way round (S0E6 "#09 ザ・ラン",
+	// S0E7 "#16 懺悔室"); the dates agreeing, the answer paired them by number, and rex put "#9: The
+	// Run" (the file's own subtitles: "EPISODE #09 — THE RUN") on Plex's "At a Confessional"
+	it("answers TMDB's own TVDB id for each", async () => {
+		const { releases } = await placeReleases(
+			entryNamedByFile.requests.map((r) => ({
+				...(r as PlaceRequest),
+				parts: true,
+				shows: true,
+			})),
+			async () => [null],
+			{
+				...recordedSources(entryNamedByFile.answers),
+				anime: async () =>
+					buildAnimeIndex(
+						buildFranchiseIndex(
+							entryNamedByFile.answers.anime.fribb as FribbAnimeEntry[]
+						),
+						entryNamedByFile.answers.anime.titles
+					),
+			},
+			Infinity
+		);
+		const ids = (part: string) => {
+			const file = releases[0].files.find((f) => f.path.includes(part))!;
+			return [file.season, file.episode, file.tmdbEpisodeId, file.tvdbEpisodeId];
+		};
+		expect(ids('Kishibe Rohan - 03')).toEqual([0, 6, 2211290, 7665422]);
+		expect(ids('Kishibe Rohan - 04')).toEqual([0, 7, 2211280, 7665421]);
+		// TMDB agreeing with the pairing: Golden Wind's last two, aired the same day
+		const at = (episode: number) =>
+			new Set(
+				releases[0].files
+					.filter((f) => f.season === 4 && f.episode === episode)
+					.map((f) => f.tvdbEpisodeId)
+			);
+		expect([...at(38)]).toEqual([6844909]);
+		expect([...at(39)]).toEqual([6844910]);
+	});
+});
+
 describe("a film's release whose files each name another film", () => {
 	// rex-fun 2026-12-18: GJ.Y's Demon Slayer recaps, sent with the id of one, "Tsuzumi Mansion Arc",
 	// stood in Plex as that film five times

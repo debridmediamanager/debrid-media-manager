@@ -3658,14 +3658,15 @@ async function episodeIdsLook(
 			const known = await idsOf(tmdbId);
 			const at = `${file.season}|${file.episode}`;
 			let tvdb = known?.tvdb.get(at);
-			// where TVDB's date doubts the pairing, TMDB's own id for the episode, or none
-			if (tvdb?.doubted) {
+			// where TVDB's date doubts the pairing, TMDB's own id for the episode, or none; where the
+			// date cannot tell it from another aired that day, TMDB's own id, or the pairing
+			if (tvdb?.doubted || tvdb?.ambiguous) {
 				const asked = sources.episodeIds
 					? await sources.episodeIds(tmdbId, file.season, file.episode).catch(() => null)
 					: null;
 				const own = Number(asked?.tvdb_id);
 				const there = Number.isInteger(own) ? known!.tvdbAt.get(own) : undefined;
-				tvdb = there ? { id: own, ...there } : undefined;
+				tvdb = there ? { id: own, ...there } : tvdb.ambiguous ? tvdb : undefined;
 			}
 			if (tvdb !== undefined)
 				Object.assign(ids, {
@@ -3683,8 +3684,14 @@ async function episodeIdsLook(
 }
 
 interface EpisodeIds {
-	/** `doubted` where TVDB dates its episode otherwise than TMDB: TMDB's own id for it decides */
-	tvdb: Map<string, { id: number; season: number; episode: number; doubted?: true }>;
+	/**
+	 * `doubted` where TVDB dates its episode otherwise than TMDB: TMDB's own id for it decides;
+	 * `ambiguous` where TVDB airs another of the season the same day: TMDB's own id, if it has one
+	 */
+	tvdb: Map<
+		string,
+		{ id: number; season: number; episode: number; doubted?: true; ambiguous?: true }
+	>;
 	/** TVDB's numbers of each of its episode ids */
 	tvdbAt: Map<number, { season: number; episode: number }>;
 	/** read on first ask: most files have TVDB's */
@@ -3717,7 +3724,10 @@ async function showEpisodeIds(
 ): Promise<EpisodeIds | null> {
 	const details = await sources.show(tmdbId);
 	if (!details || !Array.isArray(details.seasons)) return null;
-	const tvdb = new Map<string, { id: number; season: number; episode: number; doubted?: true }>();
+	const tvdb = new Map<
+		string,
+		{ id: number; season: number; episode: number; doubted?: true; ambiguous?: true }
+	>();
 	const tvdbAt = new Map<number, { season: number; episode: number }>();
 	const tvdbId = Number(details.external_ids?.tvdb_id);
 	if (sources.tvdbEpisodes && tvdbId > 0) {
@@ -3726,6 +3736,8 @@ async function showEpisodeIds(
 		if (rows.length && alignment) {
 			const idAt = new Map<string, number>();
 			const airedAt = new Map<string, string>();
+			// how many of a season's TVDB episodes air on each day
+			const sameDay = new Map<string, number>();
 			for (const row of rows)
 				if (
 					Number.isInteger(row?.seasonNumber) &&
@@ -3734,8 +3746,11 @@ async function showEpisodeIds(
 				) {
 					idAt.set(`${row.seasonNumber}|${row.number}`, row.id);
 					tvdbAt.set(row.id, { season: row.seasonNumber, episode: row.number });
-					if (typeof row.aired === 'string' && row.aired)
+					if (typeof row.aired === 'string' && row.aired) {
 						airedAt.set(`${row.seasonNumber}|${row.number}`, row.aired);
+						const day = `${row.seasonNumber}|${row.aired}`;
+						sameDay.set(day, (sameDay.get(day) ?? 0) + 1);
+					}
 				}
 			// TMDB's episode → the TVDB episodes alignment maps onto it
 			const onto = new Map<string, string[]>();
@@ -3774,11 +3789,20 @@ async function showEpisodeIds(
 								? Math.abs(Date.parse(aired) - Date.parse(ep.air_date)) / 86_400_000
 								: NaN;
 						const doubted = apart > 1;
+						// TVDB airs another of the season that day, so its date cannot tell the two
+						// apart: JoJo's Bizarre Adventure's TMDB S0E6 "Thus Spoke Kishibe Rohan #16: At a
+						// Confessional" and S0E7 "#9: The Run" both aired 2020-03-25, and TVDB numbers
+						// them the other way round (S0E6 "#09 ザ・ラン", S0E7 "#16 懺悔室")
+						const ambiguous =
+							!doubted &&
+							aired !== undefined &&
+							(sameDay.get(`${season}|${aired}`) ?? 0) > 1;
 						tvdb.set(at, {
 							id,
 							season,
 							episode,
 							...(doubted ? { doubted: true } : {}),
+							...(ambiguous ? { ambiguous: true } : {}),
 						});
 					}
 				}
