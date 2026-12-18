@@ -2822,6 +2822,9 @@ async function placeFiles(
 		yielded.map((found, at) =>
 			found &&
 			!found.titled &&
+			// a part of TMDB's episode TVDB's numbers name stays: Samurai Jack's `S01E02.II.The.Samurai.
+			// Called.Jack` is part 2 of "The Trilogy", in a pack its titles otherwise place
+			!found.part &&
 			((titles[at] && (moved || (byTitle && counted(at)))) || earlier(at))
 				? null
 				: found
@@ -3799,6 +3802,14 @@ async function showEpisodeIds(
 							: !mapped && !alignment.aligned.has(at)
 								? at
 								: null;
+					// TVDB's episode of these numbers a part of another of TMDB's: TMDB's own id decides
+					// (Samurai Jack's TMDB S1E2 "IV", TVDB's S1E2 part 2 of "The Trilogy")
+					const parted = !mapped && !key && Boolean(alignment.aligned.get(at)?.part);
+					if (parted && idAt.has(at)) {
+						const [season, episode] = at.split('|').map(Number);
+						tvdb.set(at, { id: idAt.get(at)!, season, episode, doubted: true });
+						continue;
+					}
 					const id = key ? idAt.get(key) : undefined;
 					if (key && id !== undefined) {
 						const [season, episode] = key.split('|').map(Number);

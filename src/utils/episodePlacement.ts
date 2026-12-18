@@ -1370,7 +1370,14 @@ async function placeByRules(
 	// `S01E02.II.…` no S1E2, TMDB keeping I-III as "The Trilogy")
 	if (byTitle && season !== null) {
 		const roman = await romanTitled(show, numbers, file);
-		if (roman === false) return null;
+		// unless TVDB's episode at its numbers is a part of TMDB's: `S01E02.II.The.Samurai.Called.Jack`
+		// is part 2 of "The Trilogy" (`alignTvdb`), placed as such below
+		const parted =
+			roman === false &&
+			numbers.end === null &&
+			numbers.part === undefined &&
+			Boolean((await show.aligned?.(season, numbers.episode))?.part);
+		if (roman === false && !parted) return null;
 		if (roman) {
 			const found = await placed(roman, 'tmdb');
 			if (found) return { ...found, titled: true };
@@ -1598,11 +1605,14 @@ async function placeByRules(
 			segments.some((name) => agrees(titled, name))
 		)
 			return null;
+		// or onto a later part of TMDB's episode at its own numbers: Samurai Jack's `S01E02.II.The.Samurai.
+		// Called.Jack` is part 2 of TMDB's S1E1 "The Trilogy"
 		if (
 			aligned &&
 			(aligned.season !== season ||
 				aligned.episode !== episode ||
-				aligned.episodeEnd !== null)
+				aligned.episodeEnd !== null ||
+				(aligned.part ?? 1) > 1)
 		) {
 			const found = await placed([aligned.season, aligned.episode], 'aligned');
 			if (found) return { ...found, episodeEnd: aligned.episodeEnd };
@@ -3462,6 +3472,13 @@ const holdsBoth = (whole: number | null, a: number | null, b: number | null) =>
 	Math.abs(whole! - (a! + b!)) <= 0.2 * (a! + b!) &&
 	whole! >= 1.5 * Math.max(a!, b!);
 
+/** One episode as long as several together: Samurai Jack's 72-minute "The Trilogy" on TMDB is TVDB's 24 + 24 + 24. */
+const holdsAll = (whole: number | null, parts: (number | null)[]) => {
+	if (!whole || parts.some((part) => !part)) return false;
+	const sum = (parts as number[]).reduce((x, y) => x + y, 0);
+	return Math.abs(whole - sum) <= 0.2 * sum && whole >= 1.5 * Math.max(...(parts as number[]));
+};
+
 /**
  * TMDB's episode for each of TVDB's that TMDB numbers otherwise, keyed `season|episode` by
  * TVDB's numbers: release groups number as TVDB does, and TMDB lists some seasons otherwise
@@ -3484,6 +3501,9 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[], alternat
 	// TVDB's index → TMDB's index, and the part or the last TMDB index it holds
 	const pairs = new Map<number, { at: number; part?: number; end?: number }>();
 	const taken = new Set<number>();
+	// TVDB's episodes paired as the parts of one long episode of TMDB's (`holdsAll`), mapped in a
+	// season whose other episodes pair not
+	const parted = new Set<string>();
 	const pair = (i: number, j: number, more: { part?: number; end?: number } = {}) => {
 		pairs.set(i, { at: j, ...more });
 		taken.add(j);
@@ -3616,6 +3636,8 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[], alternat
 				.map((j) => ({ side: 1, n: j, day: day(b[j])! })),
 		].sort((x, y) => x.day - y.day || x.side - y.side || x.n - y.n);
 		const found: [number, number, { part?: number; end?: number }][] = [];
+		// the parts of one long episode, which their runtimes and day pair however the rest are dated
+		const whole: [number, number, { part?: number; end?: number }][] = [];
 		for (let start = 0; start < all.length;) {
 			let end = start + 1;
 			while (end < all.length && all[end].day - all[end - 1].day <= 1) end++;
@@ -3631,6 +3653,19 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[], alternat
 				holdsBoth(b[m[0]].runtime, a[t[0]].runtime, a[t[1]].runtime)
 			)
 				found.push([t[0], m[0], { part: 1 }], [t[1], m[0], { part: 2 }]);
+			// three of TVDB's or more on one of TMDB's as long as all of them together, in order, are its
+			// parts: Samurai Jack's TMDB S1E1 "The Trilogy" (72 minutes) is TVDB's S1E1 "I: The
+			// Beginning", S1E2 "II: The Samurai Called Jack" and S1E3 "III: The First Fight", one day
+			else if (
+				t.length >= 3 &&
+				m.length === 1 &&
+				long(b[m[0]], 1) &&
+				holdsAll(
+					b[m[0]].runtime,
+					t.map((i) => a[i].runtime)
+				)
+			)
+				t.forEach((i, n) => whole.push([i, m[0], { part: n + 1 }]));
 			// TMDB's one episode titled by as many segments as TVDB lists that day: Freakazoid's S1E1 "Five
 			// Day Forecast / Dance of Doom / Hand Man" is TVDB's S1E1-E3, one part each
 			else if (
@@ -3671,6 +3706,11 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[], alternat
 		const sorted = [...found].sort((x, y) => x[0] - y[0]);
 		if (sorted.every((x, n) => n === 0 || x[1] >= sorted[n - 1][1]))
 			for (const [i, j, more] of found) pair(i, j, more);
+		// (Samurai Jack's TVDB dates its season 1 in another order than it numbers it)
+		for (const [i, j, more] of whole) {
+			pair(i, j, more);
+			parted.add(`${a[i].season}|${a[i].episode}`);
+		}
 	};
 	const ends = [[-1, -1], ...anchors, [a.length, b.length]];
 	for (let n = 1; n < ends.length; n++) {
@@ -3805,7 +3845,7 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[], alternat
 	const out = new Map<string, AlignedEpisode | null>();
 	const targets = new Set<string>();
 	for (const [at, aligned] of to) {
-		if (!mapped(Number(at.split('|')[0]))) continue;
+		if (!mapped(Number(at.split('|')[0])) && !parted.has(at)) continue;
 		targets.add(key(aligned));
 		if (at !== key(aligned) || aligned.part !== null || aligned.episodeEnd !== null)
 			out.set(at, aligned);

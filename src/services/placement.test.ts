@@ -5336,12 +5336,23 @@ describe('episodes TMDB titles with roman numerals alone', () => {
 			['XI', 8],
 			['XII', 10],
 			['XIII', 11],
-			['I', null],
-			['II', null],
-			['III', null],
 		];
 		for (const [numeral, episode] of expected)
 			expect([numeral, at(numeral).episode]).toEqual([numeral, episode]);
+		// and I-III the three parts of S1E1 "The Trilogy" (72 minutes), TVDB's S1E1-E3 of 24, 23 and 24
+		// minutes aired one day (rex-fun 2026-12-18: the files run 24:00, 23:43 and 24:00, II and III
+		// opening "Previously…"; Plex's own list is "The Trilogy" and IV at E2; unplaced before)
+		for (const [numeral, part] of [
+			['I', 1],
+			['II', 2],
+			['III', 3],
+		] as const)
+			expect([numeral, at(numeral).season, at(numeral).episode, at(numeral).part]).toEqual([
+				numeral,
+				1,
+				1,
+				part,
+			]);
 	});
 });
 
