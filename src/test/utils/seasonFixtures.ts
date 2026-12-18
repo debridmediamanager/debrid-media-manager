@@ -12,6 +12,7 @@ import path from 'path';
 const DIR = path.join(__dirname, '../fixtures/seasonEpisodes');
 
 export type SeasonFixtureId =
+	| 'tt0086817-s1'
 	| 'tt13706018-s3'
 	| 'tt22248376-s1'
 	| 'tt0121955-s29'
@@ -77,9 +78,7 @@ export function capturedTitles(id: SeasonFixtureId): Set<string> {
  * The page's merged torrent list, in the order the page builds it: DMM's first
  * page, every addon answer in episode order, then DMM's later pages as "Show
  * More Results" asks for them, dropping the titles `processSourceResults`
- * drops. Like the page, a batch is checked against the rows already held and
- * not against itself, so a hash an addon lists twice in one answer is kept
- * twice.
+ * drops. Like the page, a hash an addon lists twice in one answer is kept once.
  */
 export function mergedSeasonRows(
 	id: SeasonFixtureId,
@@ -89,14 +88,15 @@ export function mergedSeasonRows(
 	const merged: SearchResult[] = [];
 	const held = new Set<string>();
 	const take = (rows: SearchResult[]) => {
-		const fresh = rows.filter(
-			(row) =>
-				row.hash &&
-				!held.has(row.hash) &&
-				hasSubstantialTitle(row.title) &&
-				(titleStartsWithYear || !/^\d{4}\)/.test(row.title))
-		);
-		for (const row of fresh) {
+		for (const row of rows) {
+			if (
+				!row.hash ||
+				held.has(row.hash) ||
+				!hasSubstantialTitle(row.title) ||
+				(!titleStartsWithYear && /^\d{4}\)/.test(row.title))
+			) {
+				continue;
+			}
 			held.add(row.hash);
 			merged.push(row);
 		}

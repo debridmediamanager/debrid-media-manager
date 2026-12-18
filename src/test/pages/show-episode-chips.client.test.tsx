@@ -270,7 +270,7 @@ const readerFor = (id: SeasonFixtureId) => {
 	});
 };
 
-/** The rows the page hands its result list, duplicates included. */
+/** The rows the page hands its result list. */
 const shownTitles = () => resultsProps.at(-1)!.filteredResults.map((r) => r.title);
 
 const chipRow = () => within(screen.getByTestId('season-episode-nav'));
@@ -340,6 +340,27 @@ describe('episode chips on /show/[imdbid]/[seasonNum]', { timeout: 30000 }, () =
 		expect(titles).toContain(finale);
 		expect(readerFor(id)(finale)).toEqual({ kind: 'episodes', episodes: [17, 18] });
 	});
+
+	// Torrentio lists a pack once per file it holds, so one answer can name a hash
+	// many times: Transformers S1's episode 1 names `Les Transformers S01E01-S04E03`
+	// nine times. Each row is keyed by its hash, and a hash held twice left cards
+	// on screen that `videos:16` had filtered out (Discord, 2026-12-18).
+	it.each([
+		'tt0086817-s1',
+		'tt13706018-s3',
+		'tt22248376-s1',
+		'tt0108778-s10',
+		'tt0386676-s4',
+		'tt0121955-s29',
+	] as SeasonFixtureId[])(
+		'holds each hash once in %s, however often an addon names it',
+		async (id) => {
+			await openSeason(id);
+			const hashes = resultsProps.at(-1)!.filteredResults.map((r) => r.hash);
+			expect(hashes.length).toBeGreaterThan(0);
+			expect(hashes.filter((hash, i) => hashes.indexOf(hash) !== i)).toEqual([]);
+		}
+	);
 
 	it('filters to an episode through the URL, composes with the text filter, and walks back and forward', async () => {
 		const id = 'tt0108778-s10';

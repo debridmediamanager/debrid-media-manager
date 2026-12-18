@@ -961,14 +961,22 @@ const TvSearch: FunctionComponent = () => {
 
 			flushSync(() => {
 				setSearchResults((prevResults) => {
+					// An addon lists a pack once per file it holds, so one answer can
+					// name a hash many times. Rows are keyed by hash: a hash held twice
+					// left its cards on screen after the filter hid them.
 					const existingHashes = new Set(prevResults.map((r) => r.hash));
-					const newUniqueResults = sourceResults.filter(
-						(r) =>
-							r.hash &&
-							!existingHashes.has(r.hash) &&
-							hasSubstantialTitle(r.title) &&
-							(titleStartsWithYear || !/^\d{4}\)/.test(r.title))
-					);
+					const newUniqueResults = sourceResults.filter((r) => {
+						if (
+							!r.hash ||
+							existingHashes.has(r.hash) ||
+							!hasSubstantialTitle(r.title) ||
+							(!titleStartsWithYear && /^\d{4}\)/.test(r.title))
+						) {
+							return false;
+						}
+						existingHashes.add(r.hash);
+						return true;
+					});
 
 					if (newUniqueResults.length === 0) {
 						return prevResults;

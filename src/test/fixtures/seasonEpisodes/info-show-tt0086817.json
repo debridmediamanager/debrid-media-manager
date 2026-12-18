@@ -1,0 +1,26 @@
+{
+	"backdrop": "https://image.tmdb.org/t/p/w1920_and_h800_multi_faces/1XpTPpBDqMrP1USdJIiH2oBd7UU.jpg",
+	"description": "The Transformers is the first animated television series in the Transformers franchise. The series depicts a war among giant robots that can transform into vehicles and other objects.",
+	"has_specials": true,
+	"imdb_score": "8.0",
+	"last_episode_to_air": {
+		"first_aired": "1987-11-11T17:00:00+00:00",
+		"episode_number": 3,
+		"season_number": 4,
+		"name": "The Rebirth - pt. 3"
+	},
+	"origin_country": ["US"],
+	"poster": "https://image.tmdb.org/t/p/original/h0BLnOet7BtgrDpkU5KSSmiqQTg.jpg",
+	"season_count": 4,
+	"season_episode_counts": {
+		"0": 31,
+		"1": 16,
+		"2": 49,
+		"3": 30,
+		"4": 3
+	},
+	"season_names": ["Season 1", "Season 2", "Season 3", "Season 4"],
+	"status": "Ended",
+	"title": "The Transformers",
+	"trailer": "https://www.youtube.com/watch?v=q6Bf3Hui_LE"
+}
