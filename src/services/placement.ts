@@ -232,6 +232,8 @@ export interface PlacementSources {
 	movie?(tmdbId: number): Promise<any | null>;
 	/** TMDB's external ids of a movie (`movie/{id}/external_ids`); absent or null where it cannot be asked. */
 	movieIds?(tmdbId: number): Promise<any | null>;
+	/** TMDB's external ids of an episode (`tv/{id}/season/{n}/episode/{e}/external_ids`); absent or null where it cannot be asked. */
+	episodeIds?(tmdbId: number, season: number, episode: number): Promise<any | null>;
 	/** TMDB's other titles of a movie (`movie/{id}/alternative_titles`); absent or null where it cannot be asked. */
 	movieTitles?(tmdbId: number): Promise<any | null>;
 	/** A series and its episodes as IMDb lists them (dmmdb's imdb_title_*); null when IMDb has no such title. */
@@ -3607,7 +3609,16 @@ async function episodeIdsLook(
 			if (tmdbId === null || tmdbId === undefined || file.tmdbEpisodeId === null) return file;
 			const known = await idsOf(tmdbId);
 			const at = `${file.season}|${file.episode}`;
-			const tvdb = known?.tvdb.get(at);
+			let tvdb = known?.tvdb.get(at);
+			// where TVDB's date doubts the pairing, TMDB's own id for the episode, or none
+			if (tvdb?.doubted) {
+				const asked = sources.episodeIds
+					? await sources.episodeIds(tmdbId, file.season, file.episode).catch(() => null)
+					: null;
+				const own = Number(asked?.tvdb_id);
+				const there = Number.isInteger(own) ? known!.tvdbAt.get(own) : undefined;
+				tvdb = there ? { id: own, ...there } : undefined;
+			}
 			if (tvdb !== undefined)
 				Object.assign(ids, {
 					tvdbEpisodeId: tvdb.id,
@@ -3624,7 +3635,10 @@ async function episodeIdsLook(
 }
 
 interface EpisodeIds {
-	tvdb: Map<string, { id: number; season: number; episode: number }>;
+	/** `doubted` where TVDB dates its episode otherwise than TMDB: TMDB's own id for it decides */
+	tvdb: Map<string, { id: number; season: number; episode: number; doubted?: true }>;
+	/** TVDB's numbers of each of its episode ids */
+	tvdbAt: Map<number, { season: number; episode: number }>;
 	/** read on first ask: most files have TVDB's */
 	imdb: () => Promise<Map<string, string>>;
 }
@@ -3655,20 +3669,26 @@ async function showEpisodeIds(
 ): Promise<EpisodeIds | null> {
 	const details = await sources.show(tmdbId);
 	if (!details || !Array.isArray(details.seasons)) return null;
-	const tvdb = new Map<string, { id: number; season: number; episode: number }>();
+	const tvdb = new Map<string, { id: number; season: number; episode: number; doubted?: true }>();
+	const tvdbAt = new Map<number, { season: number; episode: number }>();
 	const tvdbId = Number(details.external_ids?.tvdb_id);
 	if (sources.tvdbEpisodes && tvdbId > 0) {
 		const rows: any[] = (await sources.tvdbEpisodes(tvdbId)) ?? [];
 		const alignment = await showAlignment(tmdbId, details, tvdbId, sources);
 		if (rows.length && alignment) {
 			const idAt = new Map<string, number>();
+			const airedAt = new Map<string, string>();
 			for (const row of rows)
 				if (
 					Number.isInteger(row?.seasonNumber) &&
 					Number.isInteger(row?.number) &&
 					Number.isInteger(row?.id)
-				)
+				) {
 					idAt.set(`${row.seasonNumber}|${row.number}`, row.id);
+					tvdbAt.set(row.id, { season: row.seasonNumber, episode: row.number });
+					if (typeof row.aired === 'string' && row.aired)
+						airedAt.set(`${row.seasonNumber}|${row.number}`, row.aired);
+				}
 			// TMDB's episode → the TVDB episodes alignment maps onto it
 			const onto = new Map<string, string[]>();
 			for (const [key, found] of alignment.aligned) {
@@ -3696,7 +3716,22 @@ async function showEpisodeIds(
 					const id = key ? idAt.get(key) : undefined;
 					if (key && id !== undefined) {
 						const [season, episode] = key.split('|').map(Number);
-						tvdb.set(at, { id, season, episode });
+						// TVDB's title paired them, its date another: Diners, Drive-Ins and Dives' TMDB
+						// S3E7 "American Classics" (2008-05-26) is TVDB's S3E9 by title (2008-05-12), and
+						// TMDB, and Plex after it, give it TVDB's S3E7 (2008-05-26)
+						const aired = airedAt.get(key);
+						// (a day apart is a time zone's)
+						const apart =
+							typeof ep?.air_date === 'string' && aired !== undefined
+								? Math.abs(Date.parse(aired) - Date.parse(ep.air_date)) / 86_400_000
+								: NaN;
+						const doubted = apart > 1;
+						tvdb.set(at, {
+							id,
+							season,
+							episode,
+							...(doubted ? { doubted: true } : {}),
+						});
 					}
 				}
 		}
@@ -3737,7 +3772,7 @@ async function showEpisodeIds(
 
 			return out;
 		})().catch(() => new Map<string, string>()));
-	return { tvdb, imdb };
+	return { tvdb, tvdbAt, imdb };
 }
 
 /**
@@ -3944,6 +3979,15 @@ export const cachedSources: PlacementSources = {
 	movieIds: (tmdbId) =>
 		getTmdbAuth()
 			? settle(() => getMetadataCache().getTmdbExternalIds(tmdbId, 'movie'))
+			: Promise.resolve(null),
+	episodeIds: (tmdbId, season, episode) =>
+		getTmdbAuth()
+			? settle(() =>
+					getMetadataCache().getTmdbPassthrough(
+						`tv/${tmdbId}/season/${season}/episode/${episode}/external_ids`,
+						{}
+					)
+				)
 			: Promise.resolve(null),
 	movieTitles: (tmdbId) =>
 		getTmdbAuth()

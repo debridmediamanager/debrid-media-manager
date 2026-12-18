@@ -155,6 +155,7 @@ import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parenth
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
 import tvdbAlternateOrder from '@/test/fixtures/placement/tvdb-alternate-order.json';
+import tvdbIdsDatedOtherwise from '@/test/fixtures/placement/tvdb-ids-dated-otherwise.json';
 import tvdbOnlyTitles from '@/test/fixtures/placement/tvdb-only-titles.json';
 import tvdbPartsPastTmdb from '@/test/fixtures/placement/tvdb-parts-past-tmdb.json';
 import tvdbRevivalSeasons from '@/test/fixtures/placement/tvdb-revival-seasons.json';
@@ -259,6 +260,7 @@ const recordedSources = (r: any): PlacementSources => ({
 	searchMovie: async (query, year) => r.searchMovie?.[`${query}|${year}`] ?? null,
 	movie: async (id) => r.movie?.[id] ?? null,
 	movieIds: async (id) => r.movieIds?.[id] ?? null,
+	episodeIds: async (id, n, e) => r.episodeIds?.[`${id}/${n}/${e}`] ?? null,
 	movieTitles: async (id) => r.movieTitles?.[id] ?? null,
 	imdbSeries: async (id) => r.imdbSeries?.[id] ?? null,
 	namesakeSeries: async (id) => r.namesakeSeries?.[id] ?? null,
@@ -5765,5 +5767,30 @@ describe('two titles glued inside one word', () => {
 		expect([file.season, file.episode, file.episodeEnd]).toEqual([9, 43, null]);
 		const shrink = releases[0].files.find((f) => f.path.includes('Shrinking.SpongeSportz'))!;
 		expect([shrink.season, shrink.episode]).toEqual([11, 16]);
+	});
+});
+
+describe("TVDB's id of an episode TVDB titles as another", () => {
+	// rex-fun 2026-12-18: TVDB titles Diners, Drive-Ins and Dives' S3E9 (2008-05-12) "American Classics",
+	// which TMDB titles its S3E7 (2008-05-26), and TMDB gives that episode TVDB's S3E7 (652571, dated
+	// 2008-05-26), as Plex does; the answer paired them by title, so rex took the file titled "American
+	// Classics" for TVDB's 652601, Plex's "The Memphis BBQ Tour"
+	it("answers TMDB's own TVDB id where TVDB dates its pairing otherwise", async () => {
+		const { releases } = await placeWithIds(
+			tvdbIdsDatedOtherwise.requests as PlaceRequest[],
+			recordedSources(tvdbIdsDatedOtherwise.answers)
+		);
+		const ids = (part: string) => {
+			const file = releases[0].files.find((f) => f.path.includes(part))!;
+			return [file.season, file.episode, file.tmdbEpisodeId, file.tvdbEpisodeId];
+		};
+		expect(ids('S03E09 American Classics')).toEqual([3, 7, 283798, 652571]);
+		expect(ids('S03E12 In the Family')).toEqual([3, 12, 283801, 652641]);
+		expect(ids('S04E05 Brain Freeze')).toEqual([4, 5, 283806, 652741]);
+		expect(ids('S04E04 Where the Locals Eat')).toEqual([4, 4, 283807, 652691]);
+		expect(ids('S03E07 The Memphis Barbecue Tour')).toEqual([3, 9, 283796, 652601]);
+		// TVDB's numbers of that id beside it
+		const classics = releases[0].files.find((f) => f.path.includes('American Classics'))!;
+		expect([classics.tvdbSeason, classics.tvdbEpisode]).toEqual([3, 7]);
 	});
 });
