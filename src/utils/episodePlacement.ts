@@ -923,7 +923,7 @@ async function gluedSegments(
 	// only titles glued with no mark: a file that joins its segments with `&`, `and` or `+` is the
 	// segment rules' (two apart are left unplaced there: `Karen.2.0.and.InSpongeiac`)
 	const stem = file.split('/').pop() ?? file;
-	if (own.length < 3 || own.includes('and') || /[&+]|\s-\s/.test(stem)) return null;
+	if (own.length < 3 || own.includes('and') || /[&+]|[\s._]-[\s._]/.test(stem)) return null;
 	const byKey = new Map<string, { season: number; episode: number }[]>();
 	for (const row of show.seasons.filter((r) => r.season > 0)) {
 		for (const ep of (await show.episodes(row.season)) ?? []) {
