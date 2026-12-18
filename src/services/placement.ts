@@ -381,6 +381,7 @@ async function placeBatch(
 			if (!waits) out[at] = await spellingLook(release, out[at], sources);
 			if (!waits) out[at] = await otherShowLook(release, out[at], sources, anime);
 			if (!waits) out[at] = await taggedFilms(release, out[at], sources);
+			if (!waits) out[at] = await filmsApart(release, out[at], sources);
 			if (!waits) out[at] = await tvdbTitleLook(release, out[at], sources);
 			// extra ids only within the time asked: a release past it is answered without them
 			if (!waits && Date.now() <= deadline) out[at] = await episodeIdsLook(out[at], sources);
@@ -534,6 +535,53 @@ async function taggedFilms(
 		files[at] = { ...file, kind: 'movie', imdbId, tmdbId: film.id };
 	}
 	return { ...placed, files };
+}
+
+/**
+ * A film's release whose files each name a work of their own after the franchise's name, fansub
+ * fashion, answered file by file: GJ.Y's `Demon Slayer (Kimetsu no Yaiba) - Recap Specials`, sent with
+ * the id of one, holds `… - Asakusa Arc`, `… - Mount Natagumo Arc`, `… - Sibling's Bond Arc`, `… -
+ * Tanjiro Kamado Unwavering Resolve Arc` and `… - Tsuzumi Mansion Arc`, five recaps, and all five
+ * stood in Plex as "Tsuzumi Mansion Arc" (rex-fun 2026-12-18). Each file whose words name one film
+ * TMDB's search finds is that film; where two films at least are found so, the release names none.
+ */
+async function filmsApart(
+	release: PlaceRequest,
+	placed: PlacedRelease,
+	sources: PlacementSources
+): Promise<PlacedRelease> {
+	if (placed.skipped || placed.kind !== 'movie' || release.files.length < 2) return placed;
+	if (!sources.searchMovie || !sources.movieIds) return placed;
+	const parts = release.files.map((file) => {
+		const stem = (file.path.split('/').pop() ?? file.path)
+			.replace(/\.[a-z0-9]{2,4}$/i, '')
+			.replace(/^\s*(?:\[[^\]]*\][\s._-]*)+/, '')
+			.replace(/(?:\s*[[(][^\])]*[\])])+\s*$/, '');
+		const dashed = fansubShaped(file.path) ? stem.split(' - ') : [];
+		return dashed.length === 2 ? { franchise: dashed[0], own: dashed[1] } : null;
+	});
+	if (parts.some((part) => !part)) return placed;
+	const franchises = new Set(parts.map((part) => letters(part!.franchise)));
+	const owns = new Set(parts.map((part) => letters(part!.own)));
+	if (franchises.size !== 1 || owns.size !== parts.length) return placed;
+	const franchise = parts[0]!.franchise;
+	const search = franchise.replace(/\([^()]*\)/g, ' ').trim();
+	const files = [...placed.files];
+	const films = new Set<string>();
+	for (const [at, part] of parts.entries()) {
+		const own = filmWords(part!.own, franchise);
+		if (letters(own).length < 4) continue;
+		const rows: any[] = (await sources.searchMovie(`${search} ${part!.own}`))?.results ?? [];
+		const found = rows.filter(
+			(row) => typeof row?.title === 'string' && filmWords(row.title, franchise) === own
+		);
+		if (found.length !== 1) continue;
+		const imdbId = (await sources.movieIds(found[0].id))?.imdb_id;
+		if (typeof imdbId !== 'string' || !/^tt\d{7,}$/.test(imdbId)) continue;
+		files[at] = { ...files[at], kind: 'movie', imdbId, tmdbId: found[0].id };
+		films.add(imdbId);
+	}
+	return films.size >= 2 ? { ...placed, kind: null, imdbId: null, tmdbId: null, files } : placed;
 }
 
 /**

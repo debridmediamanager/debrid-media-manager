@@ -1,0 +1,156 @@
+{
+	"answers": {
+		"find": {
+			"tt16492678": {
+				"tv_results": [],
+				"movie_results": [
+					{
+						"id": 895006,
+						"adult": false,
+						"title": "Demon Slayer: Kimetsu no Yaiba - Tsuzumi Mansion Arc",
+						"video": true,
+						"overview": "Tanjiro ventures to the south-southeast where he encounters a cowardly young man named Zenitsu Agatsuma, a fellow survivor from Final Selection. His sparrow asks Tanjiro to help keep him in line. A recap of Kimetsu no Yaiba episodes 11–14, with new footage and special end credits.",
+						"softcore": false,
+						"genre_ids": [16, 28, 14],
+						"media_type": "movie",
+						"popularity": 2.4447,
+						"vote_count": 194,
+						"poster_path": "/2yiDQCDj7hlq2SwLojV9xrFkCnr.jpg",
+						"release_date": "2022-09-15",
+						"vote_average": 7.4,
+						"backdrop_path": "/9PIc80qJRgb1oxrV03cNdFZnoGM.jpg",
+						"original_title": "鬼滅の刃 鼓屋敷編",
+						"original_language": "ja"
+					}
+				],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"show": {},
+		"season": {},
+		"episodeShow": {
+			"tt16492678": null
+		},
+		"seasonEpisodes": {},
+		"searchMovie": {
+			"Demon Slayer Asakusa Arc|undefined": {
+				"page": 1,
+				"results": [
+					{
+						"id": 895003,
+						"adult": false,
+						"title": "Demon Slayer: Kimetsu no Yaiba - Asakusa Arc",
+						"video": true,
+						"overview": "Tanjiro ventures to Asakusa for his second mission with the Demon Slayer Corps. A recap of Kimetsu no Yaiba episodes 6–10, with new footage and special end credits.",
+						"softcore": false,
+						"genre_ids": [16, 28, 14],
+						"popularity": 1.948,
+						"vote_count": 93,
+						"poster_path": "/t2w332ARBJxy1G65abj8C7VNjeW.jpg",
+						"release_date": "2022-08-25",
+						"vote_average": 7.565,
+						"backdrop_path": "/6EUCHkb3rmqy08EP07oMPZbjpZR.jpg",
+						"original_title": "鬼滅の刃 浅草編",
+						"original_language": "ja"
+					}
+				],
+				"total_pages": 1,
+				"total_results": 1
+			},
+			"Demon Slayer Mount Natagumo Arc|undefined": {
+				"page": 1,
+				"results": [],
+				"total_pages": 1,
+				"total_results": 0
+			},
+			"Demon Slayer Sibling's Bond Arc|undefined": {
+				"page": 1,
+				"results": [],
+				"total_pages": 1,
+				"total_results": 0
+			},
+			"Demon Slayer Tanjiro Kamado Unwavering Resolve Arc|undefined": {
+				"page": 1,
+				"results": [],
+				"total_pages": 1,
+				"total_results": 0
+			},
+			"Demon Slayer Tsuzumi Mansion Arc|undefined": {
+				"page": 1,
+				"results": [
+					{
+						"id": 895006,
+						"adult": false,
+						"title": "Demon Slayer: Kimetsu no Yaiba - Tsuzumi Mansion Arc",
+						"video": true,
+						"overview": "Tanjiro ventures to the south-southeast where he encounters a cowardly young man named Zenitsu Agatsuma, a fellow survivor from Final Selection. His sparrow asks Tanjiro to help keep him in line. A recap of Kimetsu no Yaiba episodes 11–14, with new footage and special end credits.",
+						"softcore": false,
+						"genre_ids": [16, 28, 14],
+						"popularity": 2.356,
+						"vote_count": 194,
+						"poster_path": "/2yiDQCDj7hlq2SwLojV9xrFkCnr.jpg",
+						"release_date": "2022-09-15",
+						"vote_average": 7.4,
+						"backdrop_path": "/9PIc80qJRgb1oxrV03cNdFZnoGM.jpg",
+						"original_title": "鬼滅の刃 鼓屋敷編",
+						"original_language": "ja"
+					}
+				],
+				"total_pages": 1,
+				"total_results": 1
+			}
+		},
+		"movieIds": {
+			"895003": {
+				"id": 895003,
+				"imdb_id": "tt16492636",
+				"twitter_id": null,
+				"facebook_id": null,
+				"wikidata_id": "Q130597904",
+				"instagram_id": null
+			},
+			"895006": {
+				"id": 895006,
+				"imdb_id": "tt16492678",
+				"twitter_id": null,
+				"facebook_id": null,
+				"wikidata_id": "Q130597906",
+				"instagram_id": null
+			}
+		},
+		"anime": {
+			"fribb": [],
+			"titles": []
+		}
+	},
+	"requests": [
+		{
+			"name": "Demon Slayer (Kimetsu no Yaiba) - Recap Specials (1080p HEVC AAC) [MultiSubs]",
+			"imdbId": "tt16492678",
+			"files": [
+				{
+					"path": "[GJ.Y] Demon Slayer (Kimetsu no Yaiba) - Asakusa Arc (B-Global 1920x1080 HEVC AAC MKV) [D91AD1DB].mkv",
+					"folder": ""
+				},
+				{
+					"path": "[GJ.Y] Demon Slayer (Kimetsu no Yaiba) - Mount Natagumo Arc (B-Global 1920x1080 HEVC AAC MKV) [139AFD45].mkv",
+					"folder": ""
+				},
+				{
+					"path": "[GJ.Y] Demon Slayer (Kimetsu no Yaiba) - Sibling's Bond Arc (B-Global 1920x1080 HEVC AAC MKV) [7554EE5C].mkv",
+					"folder": ""
+				},
+				{
+					"path": "[GJ.Y] Demon Slayer (Kimetsu no Yaiba) - Tanjiro Kamado Unwavering Resolve Arc (B-Global 1920x1080 HEVC AAC MKV) [18082B34].mkv",
+					"folder": ""
+				},
+				{
+					"path": "[GJ.Y] Demon Slayer (Kimetsu no Yaiba) - Tsuzumi Mansion Arc (B-Global 1920x1080 HEVC AAC MKV) [5043F8FA].mkv",
+					"folder": ""
+				}
+			]
+		}
+	]
+}

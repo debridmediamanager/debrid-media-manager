@@ -1009,7 +1009,10 @@ async function specialsRun(show: PlacementShow, title: string): Promise<number[]
 	const own = words(title);
 	if (own.length === 0) return null;
 	const listed = (await show.episodes(0)) ?? [];
-	const arcOf = (name: string) => (name.includes(':') ? words(name.split(':')[0]) : null);
+	// the arc's own number of a chapter aside: TMDB's JoJo specials "Thus Spoke Kishibe Rohan #5:
+	// Millionaire Village", "… #2: Mutsukabe Hill", "… #16: At a Confessional", "… #9: The Run"
+	const arcOf = (name: string) =>
+		name.includes(':') ? words(name.split(':')[0].replace(/\s*#\d+\s*$/, '')) : null;
 	const arcs = new Set(
 		listed.flatMap((row) => (arcOf(row.name) ? [arcOf(row.name)!.join(' ')] : []))
 	);
@@ -1406,7 +1409,7 @@ async function placeByRules(
 		season === null &&
 		packEntry &&
 		fileEntry?.numbered &&
-		fileEntry.target.tmdb === packEntry.target.tmdb &&
+		fileEntry.target.tmdb === show.tmdbId &&
 		fileEntry.target.anidb !== packEntry.target.anidb &&
 		normalizeTitle(parseName(ownFile).title) &&
 		!normalizeTitle(parseName(ownRelease).title).startsWith(
@@ -1422,7 +1425,10 @@ async function placeByRules(
 			namesASubtitle(ownRelease, show) ||
 			(namesASubtitle(ownFile, show) && !lookup(mapped, ownRelease)))
 	) {
-		const hit = lookupAnime(mapped, ownRelease, ownFile);
+		// an entry of this show the file names over another its pack names, of this show or not: Anime
+		// Time's JoJo pack names the 1993 OVA, and its `Thus Spoke Kishibe Rohan - 01` is the OVA TMDB
+		// lists among JoJo's specials, S0E1 "Thus Spoke Kishibe Rohan #5: Millionaire Village"
+		const hit = otherEntry ? fileEntry : lookupAnime(mapped, ownRelease, ownFile);
 		// A fansub cour whose numbers TMDB does not list is not counted through the show when
 		// its title found a special or a later cour: `[Holomux] Gintama° Love Potion Arc 01` is
 		// an OVA the dataset files as a special TMDB no longer lists, not Gintama's first episode.

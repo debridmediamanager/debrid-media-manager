@@ -34,6 +34,7 @@ import directorsCuts from '@/test/fixtures/placement/directors-cut-primes.json';
 import dubStudio from '@/test/fixtures/placement/dub-studio-season.json';
 import e00Parts from '@/test/fixtures/placement/e00-parts-in-parentheses.json';
 import e00Pilot from '@/test/fixtures/placement/e00-pilot.json';
+import entryNamedByFile from '@/test/fixtures/placement/entry-named-by-file.json';
 import episodeCopies from '@/test/fixtures/placement/episode-copies-in-one-release.json';
 import episodeIdsBeside from '@/test/fixtures/placement/episode-ids-beside-tmdb.json';
 import tokensOtherwise from '@/test/fixtures/placement/episode-tokens-written-otherwise.json';
@@ -45,6 +46,7 @@ import filmNumbered from '@/test/fixtures/placement/film-numbered-specials.json'
 import filmsBeforeShows from '@/test/fixtures/placement/films-before-shows.json';
 import filmsByTitle from '@/test/fixtures/placement/films-by-title.json';
 import filmsInShows from '@/test/fixtures/placement/films-in-show-releases.json';
+import filmsNamedApart from '@/test/fixtures/placement/films-named-apart.json';
 import filmsByIdInFile from '@/test/fixtures/placement/films-named-by-id-in-file.json';
 import filmsOfEpisodes from '@/test/fixtures/placement/films-of-imdb-episodes.json';
 import filmsOfSentEpisodeIds from '@/test/fixtures/placement/films-of-sent-episode-ids.json';
@@ -5792,5 +5794,66 @@ describe("TVDB's id of an episode TVDB titles as another", () => {
 		// TVDB's numbers of that id beside it
 		const classics = releases[0].files.find((f) => f.path.includes('American Classics'))!;
 		expect([classics.tvdbSeason, classics.tvdbEpisode]).toEqual([3, 7]);
+	});
+});
+
+describe('a file naming an entry of the show its pack does not', () => {
+	// rex-fun 2026-12-18: Anime Time's JoJo pack names the 1993 OVA, and its `Thus Spoke Kishibe Rohan -
+	// 01`-`04` were counted through the show onto S1E1-E4, beside Phantom Blood's own; the index files
+	// the Rohan OVA among JoJo's specials, which TMDB titles "Thus Spoke Kishibe Rohan #5: Millionaire
+	// Village", "#2: Mutsukabe Hill", "#16: At a Confessional", "#9: The Run"
+	it('places it on the specials TMDB titles after that entry', async () => {
+		const { releases } = await place(
+			entryNamedByFile.requests.map((r) => ({
+				...(r as PlaceRequest),
+				parts: true,
+				shows: true,
+			})),
+			Infinity,
+			{
+				...recordedSources(entryNamedByFile.answers),
+				// production's anime index, which files the pack's own name under the 1993 OVA
+				anime: async () =>
+					buildAnimeIndex(
+						buildFranchiseIndex(
+							entryNamedByFile.answers.anime.fribb as FribbAnimeEntry[]
+						),
+						entryNamedByFile.answers.anime.titles
+					),
+			},
+			async () => [null]
+		);
+		const rohan = releases[0].files
+			.filter((f) => f.path.includes('Kishibe Rohan'))
+			.map((f) => [f.season, f.episode]);
+		expect(rohan).toEqual([
+			[0, 1],
+			[0, 2],
+			[0, 6],
+			[0, 7],
+		]);
+	});
+});
+
+describe("a film's release whose files each name another film", () => {
+	// rex-fun 2026-12-18: GJ.Y's Demon Slayer recaps, sent with the id of one, "Tsuzumi Mansion Arc",
+	// stood in Plex as that film five times
+	it('answers each file found as its own film, and the release as none', async () => {
+		const { releases } = await place(
+			filmsNamedApart.requests as PlaceRequest[],
+			Infinity,
+			recordedSources(filmsNamedApart.answers),
+			async () => [null]
+		);
+		const [release] = releases;
+		expect([release.kind, release.imdbId]).toEqual([null, null]);
+		const film = (part: string) => {
+			const file = release.files.find((f) => f.path.includes(part))!;
+			return [file.kind ?? null, file.imdbId ?? null];
+		};
+		expect(film('Asakusa Arc')).toEqual(['movie', 'tt16492636']);
+		expect(film('Tsuzumi Mansion Arc')).toEqual(['movie', 'tt16492678']);
+		// TMDB titles no film so
+		expect(film('Tanjiro Kamado Unwavering Resolve Arc')).toEqual([null, null]);
 	});
 });
