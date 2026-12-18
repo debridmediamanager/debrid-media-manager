@@ -571,10 +571,33 @@ async function filmsApart(
 	for (const [at, part] of parts.entries()) {
 		const own = filmWords(part!.own, franchise);
 		if (letters(own).length < 4) continue;
-		const rows: any[] = (await sources.searchMovie(`${search} ${part!.own}`))?.results ?? [];
-		const found = rows.filter(
-			(row) => typeof row?.title === 'string' && filmWords(row.title, franchise) === own
-		);
+		let rows: any[] = (await sources.searchMovie(`${search} ${part!.own}`))?.results ?? [];
+		// TMDB's search reads its words as written: asked again without the word "Arc", a mount by its
+		// short form
+		const shorter = part!.own
+			.replace(/\s*\barc\b\s*/gi, ' ')
+			.replace(/\bmount\b/gi, 'Mt.')
+			.trim();
+		if (!rows.length && shorter !== part!.own)
+			rows = (await sources.searchMovie(`${search} ${shorter}`))?.results ?? [];
+		// the word "arc" and a mount's short form aside: GJ.Y's `Mount Natagumo Arc` is TMDB's "Demon
+		// Slayer: Kimetsu no Yaiba Mt. Natagumo Arc", its `Sibling's Bond Arc` "… - Sibling's Bond"
+		const loose = (text: string) =>
+			text
+				.split(' ')
+				.filter((word) => word !== 'arc')
+				.map((word) => (word === 'mt' ? 'mount' : word))
+				.join(' ');
+		const titled = (row: any) =>
+			typeof row?.title === 'string' && filmWords(row.title, franchise) === own;
+		const exact = rows.filter(titled);
+		const found = exact.length
+			? exact
+			: rows.filter(
+					(row) =>
+						typeof row?.title === 'string' &&
+						loose(filmWords(row.title, franchise)) === loose(own)
+				);
 		if (found.length !== 1) continue;
 		const imdbId = (await sources.movieIds(found[0].id))?.imdb_id;
 		if (typeof imdbId !== 'string' || !/^tt\d{7,}$/.test(imdbId)) continue;

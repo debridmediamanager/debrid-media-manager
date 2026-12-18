@@ -100,9 +100,79 @@
 				],
 				"total_pages": 1,
 				"total_results": 1
+			},
+			"Demon Slayer Mt. Natagumo|undefined": {
+				"page": 1,
+				"results": [
+					{
+						"id": 802401,
+						"adult": false,
+						"title": "Demon Slayer: Kimetsu no Yaiba Mt. Natagumo Arc",
+						"video": true,
+						"overview": "The special consists of the 15-21 episodes of the Kimetsu no Yaiba Season 1.",
+						"softcore": false,
+						"genre_ids": [16, 28, 14],
+						"popularity": 2.5041,
+						"vote_count": 264,
+						"poster_path": "/wq1UG5lPCKpOJgmgpKJszKvoMUe.jpg",
+						"release_date": "2021-11-17",
+						"vote_average": 7.739,
+						"backdrop_path": "/kRlqWz54iI9K1PjI15cwvtHjnSw.jpg",
+						"original_title": "鬼滅の刃 那田蜘蛛山編",
+						"original_language": "ja"
+					}
+				],
+				"total_pages": 1,
+				"total_results": 1
+			},
+			"Demon Slayer Sibling's Bond|undefined": {
+				"page": 1,
+				"results": [
+					{
+						"id": 820232,
+						"adult": false,
+						"title": "Demon Slayer: Kimetsu no Yaiba - Sibling's Bond",
+						"video": false,
+						"overview": "movie anime adaptation of Koyoharu Gotoge's Kimetsu no Yaiba by Ufotable. The movie consists of the first 5 episodes of the TV anime adaptation. A two-week theatrical release on 11 theaters began on March 29, 2019, a week before the premiere of the TV series.",
+						"softcore": false,
+						"genre_ids": [16, 28, 14, 12],
+						"popularity": 2.1329,
+						"vote_count": 265,
+						"poster_path": "/vJUDoYNNKvBqbEPUskgvzPXGEFz.jpg",
+						"release_date": "2019-03-29",
+						"vote_average": 7.9,
+						"backdrop_path": "/8NEvnVKeGMLEXG45MMNqxJLcM4y.jpg",
+						"original_title": "鬼滅の刃 兄妹の絆",
+						"original_language": "ja"
+					}
+				],
+				"total_pages": 1,
+				"total_results": 1
+			},
+			"Demon Slayer Tanjiro Kamado Unwavering Resolve|undefined": {
+				"page": 1,
+				"results": [],
+				"total_pages": 1,
+				"total_results": 0
 			}
 		},
 		"movieIds": {
+			"802401": {
+				"id": 802401,
+				"imdb_id": "tt14888874",
+				"twitter_id": "kimetsu_off",
+				"facebook_id": "DemonSlayer.anime",
+				"wikidata_id": "Q110118148",
+				"instagram_id": null
+			},
+			"820232": {
+				"id": 820232,
+				"imdb_id": "tt14888860",
+				"twitter_id": "kimetsu_off",
+				"facebook_id": "DemonSlayer.anime",
+				"wikidata_id": null,
+				"instagram_id": null
+			},
 			"895003": {
 				"id": 895003,
 				"imdb_id": "tt16492636",

@@ -5929,7 +5929,12 @@ describe("a film's release whose files each name another film", () => {
 		};
 		expect(film('Asakusa Arc')).toEqual(['movie', 'tt16492636']);
 		expect(film('Tsuzumi Mansion Arc')).toEqual(['movie', 'tt16492678']);
-		// TMDB titles no film so
+		// TMDB's "… Mt. Natagumo Arc" (138 minutes) and "… - Sibling's Bond", which its search finds only
+		// asked "Mt. Natagumo" and "Sibling's Bond" (the files' own subtitles name both; rex-fun
+		// 2026-12-18, a stray show of the release's name before)
+		expect(film('Mount Natagumo Arc')).toEqual(['movie', 'tt14888874']);
+		expect(film("Sibling's Bond Arc")).toEqual(['movie', 'tt14888860']);
+		// TMDB titles no film so: the content is "The Hashira Meeting Arc", which its name does not say
 		expect(film('Tanjiro Kamado Unwavering Resolve Arc')).toEqual([null, null]);
 	});
 });
