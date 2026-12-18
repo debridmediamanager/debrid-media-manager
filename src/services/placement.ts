@@ -1903,11 +1903,6 @@ async function resolve(
 	if (typeof tmdbId !== 'number') {
 		if (kind === 'movie') return { kind, imdbId, tmdbId: null };
 		const listed = await listedSeries(imdbId, sources);
-		// an episode list that cannot be read bridges nothing
-		const bridged = listed
-			? await seriesOfEpisodes(imdbId, listed, sources).catch(() => null)
-			: null;
-		if (bridged !== null) return { kind: 'tv', imdbId, tmdbId: bridged };
 		return listed
 			? { kind: 'tv', imdbId, tmdbId: null, listed }
 			: { kind, imdbId, tmdbId: null };
@@ -2039,6 +2034,33 @@ async function placeRelease(
 		const titles = (answer: PlacedRelease) => titledFiles.get(answer) ?? 0;
 		const counted = there.files.every((file) => file.how === null || file.how === 'absolute');
 		return titles(listed) > titles(there) || counted ? onTmdb(listed) : there;
+	}
+	// IMDb's list placing none of the files: the TMDB show its seasons' episodes find, where one does
+	// (`Feibanyama-Bleach Thousand Year Blood War S01E44`, sent with tt14986406)
+	if (listed && !placesFiles(listed) && title?.listed && title.imdbId) {
+		// an episode list that cannot be read bridges nothing
+		const bridged = await seriesOfEpisodes(title.imdbId, title.listed, sources).catch(
+			() => null
+		);
+		const external =
+			bridged === null ? null : (await sources.show(bridged))?.external_ids?.imdb_id;
+		if (bridged !== null) {
+			const there = await placeOnShow(
+				release,
+				{
+					kind: 'tv',
+					imdbId:
+						typeof external === 'string' && /^tt\d{7,}$/.test(external)
+							? external
+							: title.imdbId,
+					tmdbId: bridged,
+				},
+				false,
+				sources,
+				anime
+			);
+			if (!there.skipped && placesFiles(there)) return there;
+		}
 	}
 	if (listed) return onTmdb(listed);
 	if (title?.kind !== 'tv' || title.tmdbId === null) {
