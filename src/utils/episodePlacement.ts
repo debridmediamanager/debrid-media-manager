@@ -2434,8 +2434,16 @@ async function byName(
 	// a file of several episodes titled as TMDB titles each of them but for its part, when they are
 	// that many parts from the first, in a row and aired within a day: Hey Arnold's `S05E19-20_The
 	// Journal` is TMDB's S5E33-E34 "The Journal (1)" and "The Journal (2)"
-	if (listed && numbers.end !== null && !PART.test(title.whole)) {
-		const own = title.whole.replace(/ /g, '');
+	// and Zoku's One Piece `807 + 808 - A Heartbreaking Duel! Luffy vs Sanji! - Part 1+2`, its title read
+	// with the second code before it and the parts after it ("808 a heartbreaking … part 1 2")
+	const runTitle =
+		numbers.end === null
+			? title.whole
+			: title.whole
+					.replace(new RegExp(`^${numbers.end} `), '')
+					.replace(/ part \d{1,2}(?: \d{1,2})+$/, '');
+	if (listed && numbers.end !== null && !PART.test(runTitle)) {
+		const own = runTitle.replace(/ /g, '');
 		const parts = listed.filter((row) => {
 			const name = words(row.name).join(' ');
 			return PART.test(name) && name.replace(PART, '').replace(/ /g, '') === own;

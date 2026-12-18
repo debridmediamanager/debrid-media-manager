@@ -74,6 +74,7 @@ import otherShows from '@/test/fixtures/placement/other-show-files.json';
 import filmsInParts from '@/test/fixtures/placement/pack-season-of-films-in-parts.json';
 import packSeasonsSized from '@/test/fixtures/placement/pack-seasons-sized-as-tmdb.json';
 import partFigures from '@/test/fixtures/placement/part-figures.json';
+import pairedPartList from '@/test/fixtures/placement/paired-codes-part-list.json';
 import partBeforeEpisode from '@/test/fixtures/placement/part-number-before-episode.json';
 import partSpokenWrittenOut from '@/test/fixtures/placement/part-spoken-written-out.json';
 import partTitlesSpoken from '@/test/fixtures/placement/part-titles-spoken.json';
@@ -5610,5 +5611,30 @@ describe("a by-name title that places fewer of a release's files than the id it 
 		expect(
 			await namedPlacesFewer({ ...request, imdbId: null }, 'tt0072573', from, Infinity)
 		).toBe(false);
+	});
+});
+
+describe('two codes joined by a plus and a title naming both parts', () => {
+	// rex-fun 2026-12-18: Zoku's One Piece Whole Cake pack holds `One Piece - 807 + 808 - A Heartbreaking
+	// Duel! Luffy vs Sanji! - Part 1+2`, TMDB's S19E807 "... (1)" and S19E808 "... (2)", beside titled
+	// files numbered as TMDB does (`783 - Sanji's Homecoming!...`); its title read as "808 ... part 1 2"
+	// named neither, so it was left unplaced. The pack's `-other` World Navigation clips are extras.
+	it('places it on both parts', async () => {
+		const data = pairedPartList;
+		const index = buildAnimeIndex(
+			buildFranchiseIndex(data.answers.anime.fribb as FribbAnimeEntry[]),
+			data.answers.anime.titles
+		);
+		const {
+			releases: [placed],
+		} = await place([{ ...(data.requests[0] as PlaceRequest), parts: true, shows: true }], Infinity, {
+			...recordedSources(data.answers),
+			anime: async () => index,
+		});
+		expect(placed.files.find((f) => f.path.includes('807 + 808'))).toMatchObject({
+			season: 19,
+			episode: 807,
+			episodeEnd: 808,
+		});
 	});
 });
