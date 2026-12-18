@@ -372,7 +372,8 @@ async function placeBatch(
 			if (!waits) out[at] = await spellingLook(release, out[at], sources);
 			if (!waits) out[at] = await otherShowLook(release, out[at], sources, anime);
 			if (!waits) out[at] = await taggedFilms(release, out[at], sources);
-			if (!waits) out[at] = await episodeIdsLook(out[at], sources);
+			// extra ids only within the time asked: a release past it is answered without them
+			if (!waits && Date.now() <= deadline) out[at] = await episodeIdsLook(out[at], sources);
 		}
 	};
 	await Promise.all(Array.from({ length: CONCURRENCY }, worker));
@@ -835,7 +836,9 @@ async function otherShowLook(
 	const began = yearOf(shown?.first_air_date);
 	const apart = (year: number | null) =>
 		year !== null && began !== null && Math.abs(year - began) > 1 ? year : null;
-	for (const { show, year } of new Map(left.map((row) => [`${row.show}|${row.year}`, row])).values()) {
+	for (const { show, year } of new Map(
+		left.map((row) => [`${row.show}|${row.year}`, row])
+	).values()) {
 		const other = apart(year);
 		if (!other && names(shown).some((name) => name.includes(letters(show)))) continue;
 		for (const row of ((await sources.searchTv(show))?.results ?? []).slice(0, 8))
@@ -867,13 +870,14 @@ async function otherShowLook(
 			left.map(async ({ numbers, year }, n) => {
 				const at = there.files[n];
 				if (byTitle[n] || at.season === null || !year) return false;
-				if (yearOf((await sources.show(tmdbId))?.first_air_date) !== apart(year)) return false;
+				if (yearOf((await sources.show(tmdbId))?.first_air_date) !== apart(year))
+					return false;
 				if (at.episode !== numbers.episode) return false;
 				const stem = release.files[left[n].at].path.split('/').pop() ?? '';
 				const own = titleOf(stem, numbers)?.whole ?? '';
-				const name = (((await sources.season(tmdbId, at.season))?.episodes as any[]) ?? []).find(
-					(row) => row?.episode_number === at.episode
-				)?.name;
+				const name = (
+					((await sources.season(tmdbId, at.season))?.episodes as any[]) ?? []
+				).find((row) => row?.episode_number === at.episode)?.name;
 				const theirs = titleText(typeof name === 'string' ? name : '')?.whole ?? '';
 				return (
 					own.replace(/ /g, '').length >= 8 &&
@@ -2221,7 +2225,8 @@ const ROMAN_SEQUEL: Record<string, number> = { ii: 2, iii: 3, iv: 4, v: 5 };
 // `<show> ii ep01`, `<show>.III.E05`: the show's name, a roman numeral of its sequel, then the episode
 // what comes before a bare episode token: `Steel.Ball.Run.E06`, `Steel Ball Run - 06`
 const BARE_EPISODE = /^(.+?)[\s._-]+(?:e|ep|episode)[\s._-]*0*(\d{1,3})(?![\d])/i;
-const SEQUEL_EPISODE = /^(.+?)[\s._-]+(ii|iii|iv|v)[\s._-]+(?:ep?|episode)?[\s._-]*(\d{1,3})(?![\d])/i;
+const SEQUEL_EPISODE =
+	/^(.+?)[\s._-]+(ii|iii|iv|v)[\s._-]+(?:ep?|episode)?[\s._-]*(\d{1,3})(?![\d])/i;
 
 /**
  * A pack's file named as the show with a sequel's roman numeral before its episode, and no season of
@@ -2238,7 +2243,10 @@ function sequelSeasons(
 	const shows = placement.names.map(letters).filter(Boolean);
 	return numbers.map((own, at) => {
 		if (!own || own.season !== null || own.end !== null) return own;
-		const stem = (release.files[at].path.split('/').pop() ?? '').replace(/\.[a-z0-9]{2,4}$/i, '');
+		const stem = (release.files[at].path.split('/').pop() ?? '').replace(
+			/\.[a-z0-9]{2,4}$/i,
+			''
+		);
 		const m = SEQUEL_EPISODE.exec(stem);
 		const sequel =
 			m && Number(m[3]) === own.episode && shows.includes(letters(m[1]))
@@ -2256,7 +2264,9 @@ function sequelSeasons(
 				: undefined;
 		const named =
 			rest && rest.length >= 6
-				? placement.seasons.filter((row) => row.season > 0 && letters(row.name ?? '') === rest)
+				? placement.seasons.filter(
+						(row) => row.season > 0 && letters(row.name ?? '') === rest
+					)
 				: [];
 		// the anime index's own entry of that season places it already (`JoJo's Bizarre Adventure STONE
 		// OCEAN  Episode 13`)
@@ -3080,7 +3090,9 @@ async function packOrderLookup(
 			const runtime = (await sources.season(tmdbId, s))?.episodes?.find(
 				(row: any) => row?.episode_number === e
 			)?.runtime;
-			const parts = Array.from({ length: k }, (_, n) => durations.get(`${season}|${at * k + n + 1}`));
+			const parts = Array.from({ length: k }, (_, n) =>
+				durations.get(`${season}|${at * k + n + 1}`)
+			);
 			const total = parts.reduce<number>((sum, d) => sum + (d ?? NaN), 0);
 			if (!(runtime > 0) || !(Math.abs(total - runtime) <= runtime * 0.15)) fits = false;
 		}
@@ -3240,11 +3252,7 @@ async function episodeIdsLook(
 ): Promise<PlacedRelease> {
 	if (placed.skipped || placed.kind !== 'tv' || !placed.files.some((f) => f.season !== null))
 		return placed;
-	const shows = new Map<number, Promise<EpisodeIds | null>>();
-	const idsOf = (tmdbId: number) => {
-		if (!shows.has(tmdbId)) shows.set(tmdbId, showEpisodeIds(tmdbId, sources).catch(() => null));
-		return shows.get(tmdbId)!;
-	};
+	const idsOf = (tmdbId: number) => cachedEpisodeIds(tmdbId, sources);
 	const tvdbRows = new Map<number, Promise<any[] | null>>();
 	const imdbAt = new Map<string, Promise<Map<number, string> | null>>();
 	const files = await Promise.all(
@@ -3256,7 +3264,10 @@ async function episodeIdsLook(
 				if (!imdbId) return file;
 				const key = `${imdbId}/${file.season}`;
 				if (!imdbAt.has(key))
-					imdbAt.set(key, sources.seasonEpisodes(imdbId, file.season).catch(() => null));
+					imdbAt.set(
+						key,
+						sources.seasonEpisodes(imdbId, file.season).catch(() => null)
+					);
 				const tconst = (await imdbAt.get(key))?.get(file.episode);
 				return tconst ? { ...file, imdbEpisodeId: tconst } : file;
 			}
@@ -3264,7 +3275,10 @@ async function episodeIdsLook(
 				const series = placed.tvdbId;
 				if (series && sources.tvdbEpisodes) {
 					if (!tvdbRows.has(series))
-						tvdbRows.set(series, sources.tvdbEpisodes(series).catch(() => null));
+						tvdbRows.set(
+							series,
+							sources.tvdbEpisodes(series).catch(() => null)
+						);
 					const row = ((await tvdbRows.get(series)) ?? []).find(
 						(r: any) => r?.seasonNumber === file.season && r?.number === file.episode
 					);
@@ -3277,8 +3291,9 @@ async function episodeIdsLook(
 			const known = await idsOf(tmdbId);
 			const at = `${file.season}|${file.episode}`;
 			const tvdb = known?.tvdb.get(at);
-			const imdb = known?.imdb.get(at);
 			if (tvdb !== undefined) ids.tvdbEpisodeId = tvdb;
+			// IMDb's only where TVDB's is not known: one of them is enough to find Plex's row
+			const imdb = tvdb === undefined ? (await known?.imdb())?.get(at) : undefined;
 			if (imdb !== undefined) ids.imdbEpisodeId = imdb;
 			return Object.keys(ids).length ? { ...file, ...ids } : file;
 		})
@@ -3288,15 +3303,37 @@ async function episodeIdsLook(
 
 interface EpisodeIds {
 	tvdb: Map<string, number>;
-	imdb: Map<string, string>;
+	/** read on first ask: most files have TVDB's */
+	imdb: () => Promise<Map<string, string>>;
+}
+
+const episodeIdCache = new WeakMap<
+	PlacementSources,
+	Map<number, { until: number; ids: Promise<EpisodeIds | null> }>
+>();
+
+/** `showEpisodeIds`, kept as long as TVDB's alignment of the show is. */
+function cachedEpisodeIds(tmdbId: number, sources: PlacementSources): Promise<EpisodeIds | null> {
+	const shows = episodeIdCache.get(sources) ?? new Map();
+	episodeIdCache.set(sources, shows);
+	let cached = shows.get(tmdbId);
+	if (!cached || cached.until < Date.now()) {
+		const ids = showEpisodeIds(tmdbId, sources).catch(() => null);
+		cached = { until: Date.now() + ALIGNMENT_MS, ids };
+		shows.set(tmdbId, cached);
+		void ids.then((found) => found || shows.delete(tmdbId));
+	}
+	return cached.ids;
 }
 
 /** TVDB's and IMDb's ids of a TMDB show's episodes, keyed by TMDB's `season|episode`. */
-async function showEpisodeIds(tmdbId: number, sources: PlacementSources): Promise<EpisodeIds | null> {
+async function showEpisodeIds(
+	tmdbId: number,
+	sources: PlacementSources
+): Promise<EpisodeIds | null> {
 	const details = await sources.show(tmdbId);
 	if (!details || !Array.isArray(details.seasons)) return null;
 	const tvdb = new Map<string, number>();
-	const imdb = new Map<string, string>();
 	const tvdbId = Number(details.external_ids?.tvdb_id);
 	if (sources.tvdbEpisodes && tvdbId > 0) {
 		const rows: any[] = (await sources.tvdbEpisodes(tvdbId)) ?? [];
@@ -3304,7 +3341,11 @@ async function showEpisodeIds(tmdbId: number, sources: PlacementSources): Promis
 		if (rows.length && alignment) {
 			const idAt = new Map<string, number>();
 			for (const row of rows)
-				if (Number.isInteger(row?.seasonNumber) && Number.isInteger(row?.number) && Number.isInteger(row?.id))
+				if (
+					Number.isInteger(row?.seasonNumber) &&
+					Number.isInteger(row?.number) &&
+					Number.isInteger(row?.id)
+				)
 					idAt.set(`${row.seasonNumber}|${row.number}`, row.id);
 			// TMDB's episode → the TVDB episodes alignment maps onto it
 			const onto = new Map<string, string[]>();
@@ -3335,33 +3376,42 @@ async function showEpisodeIds(tmdbId: number, sources: PlacementSources): Promis
 				}
 		}
 	}
-	const imdbId = details.external_ids?.imdb_id;
-	if (typeof imdbId === 'string' && /^tt\d{7,}$/.test(imdbId)) {
-		const series = await sources.imdbSeries?.(imdbId);
-		if (series?.episodes?.length) {
-			const titled = new Map<string, { season: number; episode: number }[]>();
-			for (const row of series.episodes as any[])
-				if (row?.season > 0 && row?.episode > 0 && typeof row?.name === 'string') {
-					const name = letters(row.name);
-					if (name.length >= 4) titled.set(name, [...(titled.get(name) ?? []), row]);
+	let imdbRead: Promise<Map<string, string>> | null = null;
+	const imdb = () =>
+		(imdbRead ??= (async () => {
+			const out = new Map<string, string>();
+			const imdbId = details.external_ids?.imdb_id;
+			if (typeof imdbId === 'string' && /^tt\d{7,}$/.test(imdbId)) {
+				const series = await sources.imdbSeries?.(imdbId);
+				if (series?.episodes?.length) {
+					const titled = new Map<string, { season: number; episode: number }[]>();
+					for (const row of series.episodes as any[])
+						if (row?.season > 0 && row?.episode > 0 && typeof row?.name === 'string') {
+							const name = letters(row.name);
+							if (name.length >= 4)
+								titled.set(name, [...(titled.get(name) ?? []), row]);
+						}
+					const tmdbRows = await Promise.all(
+						(details.seasons as any[])
+							.filter((row) => Number.isInteger(row?.season_number))
+							.map((row) => sources.season(tmdbId, row.season_number))
+					);
+					const lists = new Map<number, Promise<Map<number, string>>>();
+					for (const list of tmdbRows)
+						for (const ep of (list?.episodes as any[]) ?? []) {
+							const hits = titled.get(letters(ep?.name ?? ''));
+							if (hits?.length !== 1) continue;
+							const [hit] = hits;
+							if (!lists.has(hit.season))
+								lists.set(hit.season, sources.seasonEpisodes(imdbId, hit.season));
+							const tconst = (await lists.get(hit.season)!)?.get(hit.episode);
+							if (tconst) out.set(`${ep.season_number}|${ep.episode_number}`, tconst);
+						}
 				}
-			const tmdbRows = await Promise.all(
-				(details.seasons as any[])
-					.filter((row) => Number.isInteger(row?.season_number))
-					.map((row) => sources.season(tmdbId, row.season_number))
-			);
-			const lists = new Map<number, Promise<Map<number, string>>>();
-			for (const list of tmdbRows)
-				for (const ep of (list?.episodes as any[]) ?? []) {
-					const hits = titled.get(letters(ep?.name ?? ''));
-					if (hits?.length !== 1) continue;
-					const [hit] = hits;
-					if (!lists.has(hit.season)) lists.set(hit.season, sources.seasonEpisodes(imdbId, hit.season));
-					const tconst = (await lists.get(hit.season)!)?.get(hit.episode);
-					if (tconst) imdb.set(`${ep.season_number}|${ep.episode_number}`, tconst);
-				}
-		}
-	}
+			}
+
+			return out;
+		})().catch(() => new Map<string, string>()));
 	return { tvdb, imdb };
 }
 
