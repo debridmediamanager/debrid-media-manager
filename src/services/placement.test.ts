@@ -55,8 +55,8 @@ import giftSeoul from '@/test/fixtures/placement/gift-seoul-busters.json';
 import gluedSegments from '@/test/fixtures/placement/glued-segment-titles.json';
 import heartTitle from '@/test/fixtures/placement/heart-in-title.json';
 import spelled from '@/test/fixtures/placement/identifier-titles-spelled.json';
-import imdbSeriesByEpisodes from '@/test/fixtures/placement/imdb-series-tmdb-finds-by-episodes.json';
 import imdbSeriesSplit from '@/test/fixtures/placement/imdb-series-split-on-tmdb.json';
+import imdbSeriesByEpisodes from '@/test/fixtures/placement/imdb-series-tmdb-finds-by-episodes.json';
 import imdbSeries from '@/test/fixtures/placement/imdb-series.json';
 import kitchenNightmares from '@/test/fixtures/placement/kitchen-nightmares-tvdb.json';
 import lost from '@/test/fixtures/placement/lost-tvdb-order.json';
@@ -100,7 +100,6 @@ import sBeforeNxm from '@/test/fixtures/placement/s-before-nxm.json';
 import saga from '@/test/fixtures/placement/saga-titles.json';
 import seasonHashFolders from '@/test/fixtures/placement/season-hash-folders.json';
 import seasonHyphen from '@/test/fixtures/placement/season-hyphen-episode.json';
-import secondTitleFewer from '@/test/fixtures/placement/second-title-places-fewer.json';
 import seasonNamedAsShow from '@/test/fixtures/placement/season-named-as-show.json';
 import seasonNamedInRelease from '@/test/fixtures/placement/season-named-in-release.json';
 import seasonNumberFolders from '@/test/fixtures/placement/season-number-folders.json';
@@ -108,6 +107,7 @@ import seasonOvas from '@/test/fixtures/placement/season-ovas.json';
 import seasonSubtitles from '@/test/fixtures/placement/season-subtitles.json';
 import seasonZeroSpecials from '@/test/fixtures/placement/season-zero-specials.json';
 import secondChanceTvdb from '@/test/fixtures/placement/second-chance-tvdb-name.json';
+import secondTitleFewer from '@/test/fixtures/placement/second-title-places-fewer.json';
 import segmentAbbreviations from '@/test/fixtures/placement/segment-abbreviations.json';
 import segmentBeforeOwn from '@/test/fixtures/placement/segment-before-own-episode.json';
 import segmentLetters from '@/test/fixtures/placement/segment-letters.json';
@@ -160,8 +160,8 @@ import tvdbSplitBroadcast from '@/test/fixtures/placement/tvdb-split-broadcast.j
 import yearApart from '@/test/fixtures/placement/tvdb-title-a-year-apart.json';
 import tvdbTitlesApart from '@/test/fixtures/placement/tvdb-titles-dated-apart.json';
 import twoPartRange from '@/test/fixtures/placement/two-part-title-range.json';
-import unnumberedParts from '@/test/fixtures/placement/unnumbered-parts-and-ranges.json';
 import unmarkedFirstParts from '@/test/fixtures/placement/unmarked-first-parts.json';
+import unnumberedParts from '@/test/fixtures/placement/unnumbered-parts-and-ranges.json';
 import wwe from '@/test/fixtures/placement/wwe-air-dates.json';
 import wweNumbered from '@/test/fixtures/placement/wwe-raw-numbered-dates.json';
 import yearInName from '@/test/fixtures/placement/year-in-show-name.json';
@@ -217,7 +217,10 @@ const withoutIds = (placed: Awaited<ReturnType<typeof placeReleases>>) => ({
 	...placed,
 	releases: placed.releases.map((release) => ({
 		...release,
-		files: release.files.map(({ tvdbEpisodeId: _t, imdbEpisodeId: _i, ...file }) => file),
+		files: release.files.map(
+			({ tvdbEpisodeId: _t, imdbEpisodeId: _i, tvdbSeason: _s, tvdbEpisode: _e, ...file }) =>
+				file
+		),
 	})),
 });
 const place = async (
@@ -5429,6 +5432,15 @@ describe("each placed episode's TVDB id beside TMDB's", () => {
 			recordedSources(episodeIdsBeside.answers)
 		);
 		const at = (title: string) => placed.files.find((f) => f.path.includes(title))!;
+		// and TVDB's numbers, as Plex numbers its rows, where no row lists either id: TMDB's S1E66
+		// "Jockey for Position" is TVDB's S1E65 (2026-12-18)
+		expect([
+			at('S01E65.Jockey.for.Position').tvdbSeason,
+			at('S01E65.Jockey.for.Position').tvdbEpisode,
+		]).toEqual([1, 65]);
+		expect([at('S01E44.Four.Score').tvdbSeason, at('S01E44.Four.Score').tvdbEpisode]).toEqual([
+			1, 44,
+		]);
 		expect(
 			[
 				'S01E44.Four.Score',
@@ -5460,10 +5472,16 @@ describe('files whose numbers only a part, a sequel range or a roman part give',
 		['Freakazoid.S01E19.The.Chip.I', [[1, 6, null]]],
 		['Freakazoid.S01E19.720p', [[null, null, null]]],
 	] as const)('places %s', async (name, expected) => {
-		const request = unnumberedParts.requests.find((r) => r.name.startsWith(name)) as PlaceRequest;
+		const request = unnumberedParts.requests.find((r) =>
+			r.name.startsWith(name)
+		) as PlaceRequest;
 		const {
 			releases: [placed],
-		} = await place([{ ...request, parts: true, shows: true }], Infinity, recordedSources(unnumberedParts.answers));
+		} = await place(
+			[{ ...request, parts: true, shows: true }],
+			Infinity,
+			recordedSources(unnumberedParts.answers)
+		);
 		expect(placed.files.map((f) => [f.season, f.episode, f.episodeEnd])).toEqual(expected);
 	});
 });
@@ -5477,12 +5495,21 @@ describe('a file titled as an episode TVDB lists and TMDB does not', () => {
 	it.each([
 		['Animaniacs.S05', 'Star.Warners', 5, 24, 102348],
 		['Diners Drive-Ins', 'From Pork to Tofu', 11, 1, 8096235],
-	] as const)('places %s %s on TVDB\'s episode', async (name, title, season, episode, tvdb) => {
-		const request = tvdbOnlyTitles.requests.find((r) => r.name.startsWith(name)) as PlaceRequest;
-		const before = await place([{ ...request, parts: true, shows: true }], Infinity, recordedSources(tvdbOnlyTitles.answers));
+	] as const)("places %s %s on TVDB's episode", async (name, title, season, episode, tvdb) => {
+		const request = tvdbOnlyTitles.requests.find((r) =>
+			r.name.startsWith(name)
+		) as PlaceRequest;
+		const before = await place(
+			[{ ...request, parts: true, shows: true }],
+			Infinity,
+			recordedSources(tvdbOnlyTitles.answers)
+		);
 		const {
 			releases: [placed],
-		} = await placeWithIds([{ ...request, parts: true, shows: true }], recordedSources(tvdbOnlyTitles.answers));
+		} = await placeWithIds(
+			[{ ...request, parts: true, shows: true }],
+			recordedSources(tvdbOnlyTitles.answers)
+		);
 		expect(placed.files.find((f) => f.path.includes(title))).toMatchObject({
 			season,
 			episode,
@@ -5494,7 +5521,7 @@ describe('a file titled as an episode TVDB lists and TMDB does not', () => {
 	});
 });
 
-describe('a series TMDB\'s find does not know, whose seasons\' episodes it does', () => {
+describe("a series TMDB's find does not know, whose seasons' episodes it does", () => {
 	// rex-fun 2026-12-18: `Feibanyama-Bleach Thousand Year Blood War S01E44`-`E48`, sent with IMDb's
 	// Bleach: Thousand-Year Blood War (tt14986406), came back with no show and no file placed: TMDB's
 	// find knows that id not at all, and the group joined to the name hid the anime index's title.
@@ -5514,7 +5541,11 @@ describe('a series TMDB\'s find does not know, whose seasons\' episodes it does'
 			...recordedSources(data.answers),
 			anime: async () => index,
 		});
-		expect([placed.tmdbId, placed.files[0].season, placed.files[0].episode]).toEqual([30984, 2, n]);
+		expect([placed.tmdbId, placed.files[0].season, placed.files[0].episode]).toEqual([
+			30984,
+			2,
+			n,
+		]);
 	});
 });
 
@@ -5528,8 +5559,12 @@ describe('a second title that places fewer of the files than the id sent', () =>
 		const request = secondTitleFewer.requests[0] as PlaceRequest;
 		const {
 			releases: [placed],
-		} = await place([{ ...request, parts: true, shows: true }], Infinity, recordedSources(secondTitleFewer.answers), async (list) =>
-			list.map(({ name }) => (secondTitleFewer.answers as any).identify?.[name] ?? null)
+		} = await place(
+			[{ ...request, parts: true, shows: true }],
+			Infinity,
+			recordedSources(secondTitleFewer.answers),
+			async (list) =>
+				list.map(({ name }) => (secondTitleFewer.answers as any).identify?.[name] ?? null)
 		);
 		expect(placed.tmdbId).toBe(37799);
 		expect(placed.files.filter((f) => f.season === null)).toEqual([]);

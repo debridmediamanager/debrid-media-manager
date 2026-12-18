@@ -108,6 +108,13 @@ export interface PlacedFile {
 	 * does, so rex finds Plex's row by whichever of the three it lists. Absent where not known.
 	 */
 	tvdbEpisodeId?: number;
+	/**
+	 * TVDB's season and episode of it, which Plex numbers its rows by: where Plex lists neither id, rex
+	 * finds the row at these, not at TMDB's (`season`/`episode`), which can differ (Animaniacs' TMDB
+	 * S1E66 "Jockey for Position" is TVDB's S1E65). Present with `tvdbEpisodeId`.
+	 */
+	tvdbSeason?: number;
+	tvdbEpisode?: number;
 	imdbEpisodeId?: string;
 	/**
 	 * The file's part of TMDB's episode (1, 2, …), where it holds only one: TVDB's S04E14 of Lost
@@ -3396,6 +3403,8 @@ async function tvdbTitleLook(
 				how: 'tvdbSeries',
 				tmdbEpisodeId: null,
 				tvdbEpisodeId: hit.id,
+				tvdbSeason: hit.seasonNumber,
+				tvdbEpisode: hit.number,
 			};
 			changed = true;
 		}
@@ -3422,7 +3431,12 @@ async function episodeIdsLook(
 	const files = await Promise.all(
 		placed.files.map(async (file) => {
 			if (file.season === null || file.episode === null || file.kind === 'movie') return file;
-			const ids: { tvdbEpisodeId?: number; imdbEpisodeId?: string } = {};
+			const ids: {
+				tvdbEpisodeId?: number;
+				tvdbSeason?: number;
+				tvdbEpisode?: number;
+				imdbEpisodeId?: string;
+			} = {};
 			if (file.how === 'imdb') {
 				const imdbId = file.imdbId ?? placed.imdbId;
 				if (!imdbId) return file;
@@ -3446,7 +3460,12 @@ async function episodeIdsLook(
 					const row = ((await tvdbRows.get(series)) ?? []).find(
 						(r: any) => r?.seasonNumber === file.season && r?.number === file.episode
 					);
-					if (Number.isInteger(row?.id)) ids.tvdbEpisodeId = row.id;
+					if (Number.isInteger(row?.id))
+						Object.assign(ids, {
+							tvdbEpisodeId: row.id,
+							tvdbSeason: file.season,
+							tvdbEpisode: file.episode,
+						});
 				}
 				return { ...file, ...ids };
 			}
@@ -3455,7 +3474,12 @@ async function episodeIdsLook(
 			const known = await idsOf(tmdbId);
 			const at = `${file.season}|${file.episode}`;
 			const tvdb = known?.tvdb.get(at);
-			if (tvdb !== undefined) ids.tvdbEpisodeId = tvdb;
+			if (tvdb !== undefined)
+				Object.assign(ids, {
+					tvdbEpisodeId: tvdb.id,
+					tvdbSeason: tvdb.season,
+					tvdbEpisode: tvdb.episode,
+				});
 			// IMDb's only where TVDB's is not known: one of them is enough to find Plex's row
 			const imdb = tvdb === undefined ? (await known?.imdb())?.get(at) : undefined;
 			if (imdb !== undefined) ids.imdbEpisodeId = imdb;
@@ -3466,7 +3490,7 @@ async function episodeIdsLook(
 }
 
 interface EpisodeIds {
-	tvdb: Map<string, number>;
+	tvdb: Map<string, { id: number; season: number; episode: number }>;
 	/** read on first ask: most files have TVDB's */
 	imdb: () => Promise<Map<string, string>>;
 }
@@ -3497,7 +3521,7 @@ async function showEpisodeIds(
 ): Promise<EpisodeIds | null> {
 	const details = await sources.show(tmdbId);
 	if (!details || !Array.isArray(details.seasons)) return null;
-	const tvdb = new Map<string, number>();
+	const tvdb = new Map<string, { id: number; season: number; episode: number }>();
 	const tvdbId = Number(details.external_ids?.tvdb_id);
 	if (sources.tvdbEpisodes && tvdbId > 0) {
 		const rows: any[] = (await sources.tvdbEpisodes(tvdbId)) ?? [];
@@ -3536,7 +3560,10 @@ async function showEpisodeIds(
 								? at
 								: null;
 					const id = key ? idAt.get(key) : undefined;
-					if (id !== undefined) tvdb.set(at, id);
+					if (key && id !== undefined) {
+						const [season, episode] = key.split('|').map(Number);
+						tvdb.set(at, { id, season, episode });
+					}
 				}
 		}
 	}
