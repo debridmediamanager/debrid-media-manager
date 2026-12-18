@@ -5636,5 +5636,12 @@ describe('two codes joined by a plus and a title naming both parts', () => {
 			episode: 807,
 			episodeEnd: 808,
 		});
+		// and the pack's own `s19e807` and `s19e808` stay where their numbers place them
+		expect(
+			placed.files.filter((f) => /s19e80[78]/.test(f.path)).map((f) => [f.season, f.episode])
+		).toEqual([
+			[19, 807],
+			[19, 808],
+		]);
 	});
 });

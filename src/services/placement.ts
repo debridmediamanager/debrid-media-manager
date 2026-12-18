@@ -2604,15 +2604,19 @@ async function placeFiles(
 			(name) => show === letters(name) || show === `${letters(name)}${first}`
 		);
 		if (!show || !named || titleOf(stem, own)) return found;
+		// or numbered over a run holding it: Zoku's One Piece `s19e807` beside its `807 + 808 - A
+		// Heartbreaking Duel! … - Part 1+2`, TMDB's S19E807-E808
+		const holds = (from: number, to: number | null | undefined, n: number) =>
+			from <= n && n <= (to ?? from);
 		const twin = ordered.some(
 			(other, n) =>
 				n !== at &&
 				other?.titled &&
 				numbers[n]?.season === own.season &&
-				numbers[n]?.episode === own.episode &&
-				numbers[n]?.end === null &&
+				holds(numbers[n]!.episode, numbers[n]!.end, own.episode) &&
 				other.season === was.season &&
-				other.episode === was.episode &&
+				holds(other.episode, other.episodeEnd, was.episode) &&
+				(numbers[n]!.end === null) === (other.episodeEnd === null) &&
 				!other.part
 		);
 		return twin ? was : found;
