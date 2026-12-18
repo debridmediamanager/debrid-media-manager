@@ -21210,10 +21210,10 @@
 					},
 					{
 						"path": "Diners Drive-Ins and Dives S11E01 From Pork to Tofu (HDTV).avi",
-						"season": null,
-						"episode": null,
+						"season": 11,
+						"episode": 1,
 						"episodeEnd": null,
-						"how": null,
+						"how": "tvdbSeries",
 						"tmdbEpisodeId": null
 					},
 					{

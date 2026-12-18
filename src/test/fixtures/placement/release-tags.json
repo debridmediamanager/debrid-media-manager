@@ -20985,10 +20985,10 @@
 					},
 					{
 						"path": "Animaniacs - 5x22 - Star Warners - HD TV.mkv",
-						"season": null,
-						"episode": null,
+						"season": 5,
+						"episode": 24,
 						"episodeEnd": null,
-						"how": null,
+						"how": "tvdbSeries",
 						"tmdbEpisodeId": null
 					},
 					{

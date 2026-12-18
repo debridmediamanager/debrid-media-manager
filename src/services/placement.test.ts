@@ -148,6 +148,7 @@ import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parenth
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
 import tvdbAlternateOrder from '@/test/fixtures/placement/tvdb-alternate-order.json';
+import tvdbOnlyTitles from '@/test/fixtures/placement/tvdb-only-titles.json';
 import tvdbPartsPastTmdb from '@/test/fixtures/placement/tvdb-parts-past-tmdb.json';
 import tvdbRevivalSeasons from '@/test/fixtures/placement/tvdb-revival-seasons.json';
 import tvdbSegments from '@/test/fixtures/placement/tvdb-segments.json';
@@ -3359,10 +3360,16 @@ describe('an episode TVDB and TMDB date apart, between two they pair', () => {
 	});
 
 	it('leaves one aired two weeks off the episode between them where it is', async () => {
-		// TVDB's S11E1 "From Pork to Tofu" is not TMDB's S11E1 "Pub Grub and More"
+		// TVDB's S11E1 "From Pork to Tofu" is not TMDB's S11E1 "Pub Grub and More": no TMDB episode
+		// between them, but TVDB's own, an episode TMDB lists nowhere (2026-12-18)
 		const placed = await ask('Diners Drive-Ins and Dives Collection');
 		const file = placed.files.find((f) => f.path.includes('From Pork to Tofu'))!;
-		expect(file.season).toBe(null);
+		expect([file.season, file.episode, file.how, file.tmdbEpisodeId]).toEqual([
+			11,
+			1,
+			'tvdbSeries',
+			null,
+		]);
 	});
 });
 
@@ -3482,6 +3489,8 @@ describe("a release's SD tag after a title", () => {
 		// read with `sd` as their titles' last word, these went by their numbers
 		expect(at('5x12 - Punchline - Why did the Chicken Cross the Road')).toEqual([5, 16]);
 		expect(at('5x16 - Hooray for North Hollywood (2)')).toEqual([5, 12]);
+		// TVDB's S5E24, an episode TMDB lists not at all (2026-12-18)
+		expect(at('5x22 - Star Warners')).toEqual([5, 24]);
 		expect(releases[0]).toEqual(c.expect);
 	});
 });
@@ -5453,5 +5462,31 @@ describe('files whose numbers only a part, a sequel range or a roman part give',
 			releases: [placed],
 		} = await place([{ ...request, parts: true, shows: true }], Infinity, recordedSources(unnumberedParts.answers));
 		expect(placed.files.map((f) => [f.season, f.episode, f.episodeEnd])).toEqual(expected);
+	});
+});
+
+describe('a file titled as an episode TVDB lists and TMDB does not', () => {
+	// rex-fun 2026-12-18: EDGE2020's `Animaniacs.S05E24.Star.Warners` and `Diners Drive-Ins and Dives
+	// S11E01 From Pork to Tofu (HDTV)` came back unplaced, and rex filed each as a show of its own.
+	// TMDB lists neither title (Animaniacs' season 5 ends at E23; its Diners S11E1 is "Pub Grub and
+	// More"); TVDB's are S5E24 "Star Warners" (102348) and S11E1 "From Pork to Tofu" (8096235), as Plex
+	// numbers them. The packs' other files stay where they were.
+	it.each([
+		['Animaniacs.S05', 'Star.Warners', 5, 24, 102348],
+		['Diners Drive-Ins', 'From Pork to Tofu', 11, 1, 8096235],
+	] as const)('places %s %s on TVDB\'s episode', async (name, title, season, episode, tvdb) => {
+		const request = tvdbOnlyTitles.requests.find((r) => r.name.startsWith(name)) as PlaceRequest;
+		const before = await place([{ ...request, parts: true, shows: true }], Infinity, recordedSources(tvdbOnlyTitles.answers));
+		const {
+			releases: [placed],
+		} = await placeWithIds([{ ...request, parts: true, shows: true }], recordedSources(tvdbOnlyTitles.answers));
+		expect(placed.files.find((f) => f.path.includes(title))).toMatchObject({
+			season,
+			episode,
+			how: 'tvdbSeries',
+			tmdbEpisodeId: null,
+			tvdbEpisodeId: tvdb,
+		});
+		expect(before.releases[0].files.filter((f) => f.season === null)).toEqual([]);
 	});
 });

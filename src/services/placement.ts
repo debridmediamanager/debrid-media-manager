@@ -372,6 +372,7 @@ async function placeBatch(
 			if (!waits) out[at] = await spellingLook(release, out[at], sources);
 			if (!waits) out[at] = await otherShowLook(release, out[at], sources, anime);
 			if (!waits) out[at] = await taggedFilms(release, out[at], sources);
+			if (!waits) out[at] = await tvdbTitleLook(release, out[at], sources);
 			// extra ids only within the time asked: a release past it is answered without them
 			if (!waits && Date.now() <= deadline) out[at] = await episodeIdsLook(out[at], sources);
 		}
@@ -2235,7 +2236,8 @@ const SEQUEL_EPISODE =
  * Garden II). Only a name the show's own is, so a title ending in a numeral is not read as one.
  */
 // `<show> ii ep30-31`: a sequel's range, which no other rule numbers
-const SEQUEL_RANGE = /^(.+?)[\s._-]+(ii|iii|iv|v)[\s._-]+(?:ep?|episode)[\s._-]*(\d{1,3})-(\d{1,3})(?![\d])/i;
+const SEQUEL_RANGE =
+	/^(.+?)[\s._-]+(ii|iii|iv|v)[\s._-]+(?:ep?|episode)[\s._-]*(\d{1,3})-(\d{1,3})(?![\d])/i;
 // `King.1978.Part.1`, `King.1978.Part2`: the show's name, its year, and a part
 const NAMED_PART = /^(.+?)[\s._-]+(?:(19|20)\d{2}[\s._-]+)?part[\s._-]*(\d{1,2})(?![\d])/i;
 
@@ -3276,6 +3278,84 @@ function tvdbListedLookup(details: any, sources: PlacementSources): PlacementSho
 		(listed ??= sources.tvdbEpisodes!(tvdbId)
 			.then((rows) => (rows ? listedEpisodes(rows, 'seasonNumber', 'number', 'aired') : null))
 			.catch(() => null));
+}
+
+/**
+ * A file every rule left unplaced whose own title is one TVDB episode's alone, where no TMDB episode of
+ * the show is titled so and TVDB pairs that one with none of TMDB's (`alignTvdb`): TVDB's episode itself, by TVDB's numbers and id (`tvdbSeries`), which is
+ * how Plex numbers it. Animaniacs' `S05E24.Star.Warners` is TVDB's S5E24, an episode TMDB lists not
+ * at all; Diners, Drive-Ins and Dives' `S11E01 From Pork to Tofu` TVDB's S11E1.
+ */
+async function tvdbTitleLook(
+	release: PlaceRequest,
+	placed: PlacedRelease,
+	sources: PlacementSources
+): Promise<PlacedRelease> {
+	const tmdbId = placed.tmdbId;
+	if (placed.skipped || placed.kind !== 'tv' || tmdbId === null || !sources.tvdbEpisodes)
+		return placed;
+	const single = release.files.length === 1;
+	const asked = release.files.flatMap((file, at) => {
+		if (placed.files[at].season !== null || placed.files[at].kind) return [];
+		const numbers = fileNumbers(release.name, file.folder, file.path, single);
+		const stem = file.path.split('/').pop() ?? file.path;
+		const title = numbers && titleOf(stem, numbers);
+		const name = title ? title.whole.replace(/ /g, '') : '';
+		return name.length >= 6 ? [{ at, name }] : [];
+	});
+	if (!asked.length) return placed;
+	const details = await sources.show(tmdbId);
+	const tvdbId = Number(details?.external_ids?.tvdb_id);
+	if (!details || !Array.isArray(details.seasons) || !(tvdbId > 0)) return placed;
+	const rows: any[] = (await sources.tvdbEpisodes(tvdbId)) ?? [];
+	const key = (text: unknown) =>
+		(titleText(typeof text === 'string' ? text : '')?.whole ?? '').replace(/ /g, '');
+	const tmdbLists = await Promise.all(
+		(details.seasons as any[])
+			.filter((row) => Number.isInteger(row?.season_number))
+			.map((row) => sources.season(tmdbId, row.season_number))
+	);
+	const tmdbTitles = new Set(
+		tmdbLists.flatMap((list) => ((list?.episodes as any[]) ?? []).map((ep) => key(ep?.name)))
+	);
+	const tmdbAt = new Set(
+		tmdbLists.flatMap((list) =>
+			((list?.episodes as any[]) ?? []).map(
+				(ep) => `${ep?.season_number}|${ep?.episode_number}`
+			)
+		)
+	);
+	const alignment = await showAlignment(tmdbId, details, tvdbId, sources);
+	const held = new Set(
+		placed.files.flatMap((f) => (f.season !== null ? [`${f.season}|${f.episode}`] : []))
+	);
+	const files = [...placed.files];
+	let changed = false;
+	for (const { at, name } of asked) {
+		const hits = rows.filter((row) => row?.seasonNumber > 0 && key(row?.name) === name);
+		if (hits.length !== 1 || !Number.isInteger(hits[0].id)) continue;
+		const [hit] = hits;
+		const paired = alignment?.aligned.get(`${hit.seasonNumber}|${hit.number}`);
+		// TMDB lacks it: TVDB's pairing says so, or TMDB lists nothing at TVDB's numbers
+		const lacks =
+			paired === null ||
+			(paired === undefined && !tmdbAt.has(`${hit.seasonNumber}|${hit.number}`));
+		// and titles it nowhere, whole or as one of the segments it joins (`A / B`)
+		const titled = [...tmdbTitles].some((own) => own.includes(name));
+		if (lacks && !titled) {
+			files[at] = {
+				...files[at],
+				season: hit.seasonNumber,
+				episode: hit.number,
+				episodeEnd: null,
+				how: 'tvdbSeries',
+				tmdbEpisodeId: null,
+				tvdbEpisodeId: hit.id,
+			};
+			changed = true;
+		}
+	}
+	return changed ? { ...placed, files } : placed;
 }
 
 /**
