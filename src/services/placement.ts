@@ -2234,6 +2234,43 @@ const SEQUEL_EPISODE =
  * `meteor_garden_ep01` and `meteor_garden_ii_ep01`, TMDB's Meteor Garden S1E1 and S2E1 (Meteor
  * Garden II). Only a name the show's own is, so a title ending in a numeral is not read as one.
  */
+// `<show> ii ep30-31`: a sequel's range, which no other rule numbers
+const SEQUEL_RANGE = /^(.+?)[\s._-]+(ii|iii|iv|v)[\s._-]+(?:ep?|episode)[\s._-]*(\d{1,3})-(\d{1,3})(?![\d])/i;
+// `King.1978.Part.1`, `King.1978.Part2`: the show's name, its year, and a part
+const NAMED_PART = /^(.+?)[\s._-]+(?:(19|20)\d{2}[\s._-]+)?part[\s._-]*(\d{1,2})(?![\d])/i;
+
+/**
+ * The numbers of a file no other rule numbers: a sequel's range (`meteor_garden_ii_ep30-31#[jem]`,
+ * Meteor Garden II's S2E30-E31), or the one file of a release of a miniseries TMDB lists as one
+ * season, named as the show and a part (`King.1978.Part2`, the second of King's three episodes; a
+ * file named by a hash read by its release's name). Null otherwise.
+ */
+function unnumberedSeason(
+	release: PlaceRequest,
+	at: number,
+	shows: string[],
+	placement: PlacementShow,
+	regular: TmdbSeason[]
+): FileNumbers | null {
+	const stem = (release.files[at].path.split('/').pop() ?? '').replace(/\.[a-z0-9]{2,4}$/i, '');
+	const range = SEQUEL_RANGE.exec(stem);
+	if (range && shows.includes(letters(range[1]))) {
+		const season = ROMAN_SEQUEL[range[2].toLowerCase()];
+		const [first, last] = [Number(range[3]), Number(range[4])];
+		const listed = placement.seasons.find((row) => row.season === season);
+		if (listed && first < last && last <= listed.episodes)
+			return { season, episode: first, end: last };
+	}
+	if (release.files.length !== 1 || regular.length !== 1) return null;
+	const named = /^[0-9a-f]{16,}$/i.test(stem) ? release.name : stem;
+	const part = NAMED_PART.exec(named);
+	if (!part || !shows.includes(letters(part[1]))) return null;
+	const episode = Number(part[3]);
+	return episode >= 1 && episode <= regular[0].episodes
+		? { season: regular[0].season, episode, end: null }
+		: null;
+}
+
 function sequelSeasons(
 	release: PlaceRequest,
 	placement: PlacementShow,
@@ -2241,8 +2278,10 @@ function sequelSeasons(
 	anime: AnimeIndex | null
 ): (FileNumbers | null)[] {
 	const shows = placement.names.map(letters).filter(Boolean);
+	const regular = placement.seasons.filter((row) => row.season > 0);
 	return numbers.map((own, at) => {
-		if (!own || own.season !== null || own.end !== null) return own;
+		if (!own) return unnumberedSeason(release, at, shows, placement, regular);
+		if (own.season !== null || own.end !== null) return own;
 		const stem = (release.files[at].path.split('/').pop() ?? '').replace(
 			/\.[a-z0-9]{2,4}$/i,
 			''
