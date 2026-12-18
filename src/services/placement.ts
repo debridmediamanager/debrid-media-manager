@@ -1551,6 +1551,13 @@ async function secondLook(
 			if (!there.skipped && placesFiles(there) && !tried.some((t) => show(t) === show(there)))
 				tried.push(there);
 		}
+		// never one that places fewer of the files than the id sent: `Die.schweizer.Familie.Robinson.S01`'s
+		// German titles name none of Flone of the Mysterious Island's, where all 50 files are placed, and
+		// the identifier offered the 1975 Swiss Family Robinson by its German title, holding 20
+		const count = (answer: PlacedRelease) =>
+			answer.files.filter((f) => f.season !== null).length;
+		const held = unnamed ? 0 : count(placed);
+		tried.splice(0, tried.length, ...tried.filter((there) => count(there) >= held));
 		if (tried.length === 1) return tried[0];
 		// shows titled alike that both hold the files' numbers (Animaniacs of 1993 and of 2020): the
 		// one whose episodes the files' titles name, at their own numbers before elsewhere (Fruits

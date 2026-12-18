@@ -99,6 +99,7 @@ import sBeforeNxm from '@/test/fixtures/placement/s-before-nxm.json';
 import saga from '@/test/fixtures/placement/saga-titles.json';
 import seasonHashFolders from '@/test/fixtures/placement/season-hash-folders.json';
 import seasonHyphen from '@/test/fixtures/placement/season-hyphen-episode.json';
+import secondTitleFewer from '@/test/fixtures/placement/second-title-places-fewer.json';
 import seasonNamedAsShow from '@/test/fixtures/placement/season-named-as-show.json';
 import seasonNamedInRelease from '@/test/fixtures/placement/season-named-in-release.json';
 import seasonNumberFolders from '@/test/fixtures/placement/season-number-folders.json';
@@ -5513,5 +5514,23 @@ describe('a series TMDB\'s find does not know, whose seasons\' episodes it does'
 			anime: async () => index,
 		});
 		expect([placed.tmdbId, placed.files[0].season, placed.files[0].episode]).toEqual([30984, 2, n]);
+	});
+});
+
+describe('a second title that places fewer of the files than the id sent', () => {
+	// rex-fun 2026-12-18: `Die.schweizer.Familie.Robinson.S01.GERMAN.DUBBED`, 50 files sent with
+	// Flone of the Mysterious Island (tt0168341, TMDB 37799, 50 episodes), all placed there; their
+	// German titles name none of TMDB's English ones, so the identifier was asked, offered the 1975
+	// Swiss Family Robinson (20 episodes) by its German title, and the release moved there with 31
+	// files left unplaced.
+	it('keeps the release on the show the id sent', async () => {
+		const request = secondTitleFewer.requests[0] as PlaceRequest;
+		const {
+			releases: [placed],
+		} = await place([{ ...request, parts: true, shows: true }], Infinity, recordedSources(secondTitleFewer.answers), async (list) =>
+			list.map(({ name }) => (secondTitleFewer.answers as any).identify?.[name] ?? null)
+		);
+		expect(placed.tmdbId).toBe(37799);
+		expect(placed.files.filter((f) => f.season === null)).toEqual([]);
 	});
 });
