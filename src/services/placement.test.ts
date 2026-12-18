@@ -5922,6 +5922,28 @@ describe("TVDB's ids of two episodes TVDB airs the same day", () => {
 	});
 });
 
+describe("TVDB's id of an episode both title alike, TVDB airing another that day", () => {
+	// the replay of 2026-12-18's fix for episodes TVDB airs on one day: Mickey Mouse Works' TMDB S2E26
+	// "Pluto Gets the Paper: Vending Machine" is TVDB's S2E1 so titled (1999-11-06), which airs another
+	// that day; TMDB's own id for it is TVDB's S2E6 "Goofy's Big Kitty"
+	it('keeps the episode the titles pair', async () => {
+		const c = segmentAbbreviations.cases.find((c) =>
+			c.request.name.startsWith('[M-KV2501] Mickey Mouse Works')
+		)!;
+		const { releases } = await placeReleases(
+			[{ ...(c.request as PlaceRequest), parts: true, shows: true }],
+			async (list) =>
+				list.map(
+					({ name }) => (segmentAbbreviations.answers.identify as any)[name] ?? null
+				),
+			recordedSources(segmentAbbreviations.answers),
+			Infinity
+		);
+		const vending = releases[0].files.find((f) => f.path.includes('2x01 (14)'))!;
+		expect([vending.season, vending.episode, vending.tvdbEpisodeId]).toEqual([2, 26, 28889]);
+	});
+});
+
 describe("a film's release whose files each name another film", () => {
 	// rex-fun 2026-12-18: GJ.Y's Demon Slayer recaps, sent with the id of one, "Tsuzumi Mansion Arc",
 	// stood in Plex as that film five times

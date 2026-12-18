@@ -3764,6 +3764,7 @@ async function showEpisodeIds(
 			const airedAt = new Map<string, string>();
 			// how many of a season's TVDB episodes air on each day
 			const sameDay = new Map<string, number>();
+			const nameAt = new Map<string, string>();
 			for (const row of rows)
 				if (
 					Number.isInteger(row?.seasonNumber) &&
@@ -3772,6 +3773,8 @@ async function showEpisodeIds(
 				) {
 					idAt.set(`${row.seasonNumber}|${row.number}`, row.id);
 					tvdbAt.set(row.id, { season: row.seasonNumber, episode: row.number });
+					if (typeof row.name === 'string')
+						nameAt.set(`${row.seasonNumber}|${row.number}`, letters(row.name));
 					if (typeof row.aired === 'string' && row.aired) {
 						airedAt.set(`${row.seasonNumber}|${row.number}`, row.aired);
 						const day = `${row.seasonNumber}|${row.aired}`;
@@ -3827,10 +3830,14 @@ async function showEpisodeIds(
 						// apart: JoJo's Bizarre Adventure's TMDB S0E6 "Thus Spoke Kishibe Rohan #16: At a
 						// Confessional" and S0E7 "#9: The Run" both aired 2020-03-25, and TVDB numbers
 						// them the other way round (S0E6 "#09 ザ・ラン", S0E7 "#16 懺悔室")
+						// (unless both title it alike: Mickey Mouse Works' "Pluto Gets the Paper: Vending
+						// Machine" is TVDB's S2E1 by its title, though TMDB's own id for it is S2E6's)
 						const ambiguous =
 							!doubted &&
 							aired !== undefined &&
-							(sameDay.get(`${season}|${aired}`) ?? 0) > 1;
+							(sameDay.get(`${season}|${aired}`) ?? 0) > 1 &&
+							nameAt.get(key) !==
+								letters(typeof ep?.name === 'string' ? ep.name : '');
 						tvdb.set(at, {
 							id,
 							season,
