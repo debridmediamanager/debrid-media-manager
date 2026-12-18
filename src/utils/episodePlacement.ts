@@ -1980,14 +1980,20 @@ function titled<T extends { name: string }>(
 		// Intermedio-"
 		const head = SUBTITLED.exec(item.name)?.[1];
 		const short = head ? words(head) : [];
+		// and a list's "and" before its last: Jimmy Neutron's `Win, Lose, Kaboom! (Part 2)` is TMDB's S0E5
+		// "Win, Lose, and Kaboom!"
+		const listed = /,\s+and\s/i.test(item.name)
+			? plain(words(item.name.replace(/,\s+and\s+/gi, ', ')).join(' '))
+			: '';
 		return usable
 			? [
 					name.replace(/ /g, ''),
 					name.replace(PART, '').replace(/ /g, ''),
 					plain(name),
 					short.length >= 3 ? short.join('') : '',
+					listed,
 				]
-			: ['', '', '', ''];
+			: ['', '', '', '', ''];
 	});
 	// a first segment cut before the part its whole title numbers names no other part: Freakazoid's
 	// `The Chip (2)` is not TMDB's "The Chip: Part 1"
@@ -1996,7 +2002,9 @@ function titled<T extends { name: string }>(
 	for (const text of new Set([title.whole, title.first])) {
 		for (const form of forms) {
 			const key = form === 2 ? plain(text) : text.replace(/ /g, '');
-			const found = candidates.filter((_, n) => keys[n][form] === key);
+			const found = candidates.filter(
+				(_, n) => keys[n][form] === key || (form === 2 && key && keys[n][4] === key)
+			);
 			const other =
 				own &&
 				text !== title.whole &&
@@ -2172,7 +2180,9 @@ const TITLE_LEAD = /^-?\d+(?:\.\d+)?(?:[a-z](?:-[a-z])?|-\d{1,2})?\.?\s*(?:-\s+)
 // The episode token of a scene name, and further episodes of a multi-episode file after it.
 const SCENE_TOKEN =
 	/(?:^|[^a-z0-9])(?:s\d{1,2}(?:p\d{1,2})?[\s._-]*e\d{1,3}|s?\d{1,2}x\d{1,3}|s?(?:19|20)\d{2}[xe]\d{2})(?![0-9])/i;
-const MORE_EPISODES = /^(?:[\s._-]*-?[\s._-]*e\d{1,3}(?![0-9]))*/i;
+// Or the next one written whole after an `&`: Jimmy Neutron's `S03E09 & S03E10 - The League of Villains`.
+const MORE_EPISODES =
+	/^(?:[\s._-]*-?[\s._-]*e\d{1,3}(?![0-9])|[\s._]*&[\s._]*s\d{1,2}[\s._-]*e\d{1,3}(?![0-9]))*/i;
 // A half-hour's segment letter joined to its number: `SpongeBob SquarePants S01E01B Reef Blower`.
 const SEGMENT_LETTER = /^[a-d](?=[\s._-]|$)/i;
 
@@ -2412,6 +2422,31 @@ async function bySegments(
 			if (found) hits.push({ at, found });
 		}
 		hits.sort((a, b) => a.at - b.at);
+	}
+	// two segments neither titled as one, each as one of two episodes in a row aired within a day but for
+	// a slip of its letters in six at most, those two alone: Jimmy Neutron's `S02E15 - Fowl Bull; The
+	// Science Fair After` is TMDB's S2E17 "Foul Bull" and S2E18 "The Science Fair Affair"
+	if (!hits.length && parts.length === 2 && least === 1) {
+		const nearly = (part: string, name: string) => {
+			const [own, theirs] = [part.replace(/ /g, ''), words(name).join('')];
+			if (own.replace(/\D/g, '') !== theirs.replace(/\D/g, '')) return false;
+			return slips(own, theirs) * 6 <= Math.max(own.length, theirs.length);
+		};
+		const pairs = candidates.flatMap((row) => {
+			const next = candidates.find(
+				(other) => other.season === row.season && other.episode === row.episode + 1
+			);
+			const [x, y] = [dayOf(row.airDate), dayOf(next?.airDate ?? null)];
+			return next &&
+				x !== null &&
+				y !== null &&
+				Math.abs(x - y) <= 1 &&
+				nearly(parts[0], row.name) &&
+				nearly(parts[1], next.name)
+				? [row]
+				: [];
+		});
+		if (pairs.length === 1) return [pairs[0].season, pairs[0].episode, pairs[0].episode + 1];
 	}
 	if (hits.length < least || new Set(hits.map((hit) => hit.found.season)).size > 1) return null;
 	const { season } = hits[0].found;
@@ -2797,6 +2832,11 @@ async function byName(
 		if (short.length === 1) return [short[0].season, short[0].episode];
 	}
 	const anywhere = titled(title, others.flat());
+	// the part a file names of the one it is titled as before its part: Jimmy Neutron's `S02E20 - Win,
+	// Lose, Kaboom! (Part 3)` is the third part of TMDB's S0E5 "Win, Lose, and Kaboom!" (73 minutes)
+	// (for a caller reading parts: one that does not keeps it a version of the episode)
+	if (anywhere && parted && !followed && numbers.end === null && show.parts && partOf([anywhere]))
+		return [anywhere.season, anywhere.episode, undefined, Number(parted[2])];
 	if (anywhere) return [anywhere.season, anywhere.episode];
 	// or the run in another season, named by two of its segments at least: Mickey Mouse Works'
 	// `1x10 (10) Street Cleaner; Donald's Dinner Date; …` is TMDB's S2E5-E9, TMDB counting its first

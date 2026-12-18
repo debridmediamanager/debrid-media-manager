@@ -15971,7 +15971,8 @@
 						"episode": 2,
 						"episodeEnd": null,
 						"how": "tmdb",
-						"tmdbEpisodeId": 149654
+						"tmdbEpisodeId": 149654,
+						"part": 1
 					},
 					{
 						"path": "Jimmy Neutron - S01E16 - The Egg-Pire Strikes Back (Part 2).mkv",
@@ -15979,7 +15980,8 @@
 						"episode": 2,
 						"episodeEnd": null,
 						"how": "tmdb",
-						"tmdbEpisodeId": 149654
+						"tmdbEpisodeId": 149654,
+						"part": 2
 					},
 					{
 						"path": "Jimmy Neutron - S01E17 - Maximum Hugh; Aaugh! Wilderness.mkv",
@@ -16035,7 +16037,8 @@
 						"episode": 3,
 						"episodeEnd": null,
 						"how": "tmdb",
-						"tmdbEpisodeId": 149649
+						"tmdbEpisodeId": 149649,
+						"part": 1
 					},
 					{
 						"path": "Jimmy Neutron - S02E04 - Operation Rescue Jet Fusion (Part 2).mkv",
@@ -16043,7 +16046,8 @@
 						"episode": 3,
 						"episodeEnd": null,
 						"how": "tmdb",
-						"tmdbEpisodeId": 149649
+						"tmdbEpisodeId": 149649,
+						"part": 2
 					},
 					{
 						"path": "Jimmy Neutron - S02E05 - Nightmare in Retroville.mkv",
@@ -16127,11 +16131,11 @@
 					},
 					{
 						"path": "Jimmy Neutron - S02E15 - Fowl Bull; The Science Fair After.mkv",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"season": 2,
+						"episode": 17,
+						"episodeEnd": 18,
+						"how": "tmdb",
+						"tmdbEpisodeId": 149636
 					},
 					{
 						"path": "Jimmy Neutron - S02E16 - Men at Work.mkv",
@@ -16151,19 +16155,21 @@
 					},
 					{
 						"path": "Jimmy Neutron - S02E19 - Win, Lose, Kaboom! (Part 2).mkv",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 5,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 149653,
+						"part": 2
 					},
 					{
 						"path": "Jimmy Neutron - S02E20 - Win, Lose, Kaboom! (Part 3).mkv",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 5,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 149653,
+						"part": 3
 					},
 					{
 						"path": "Jimmy Neutron - S03E01 - Attack of the Twonkies (Part 1).mkv",
@@ -16171,7 +16177,8 @@
 						"episode": 6,
 						"episodeEnd": null,
 						"how": "tmdb",
-						"tmdbEpisodeId": 149646
+						"tmdbEpisodeId": 149646,
+						"part": 1
 					},
 					{
 						"path": "Jimmy Neutron - S03E02 - Attack of the Twonkies (Part 2).mkv",
@@ -16179,7 +16186,8 @@
 						"episode": 6,
 						"episodeEnd": null,
 						"how": "tmdb",
-						"tmdbEpisodeId": 149646
+						"tmdbEpisodeId": 149646,
+						"part": 2
 					},
 					{
 						"path": "Jimmy Neutron - S03E03 - The N-Men.mkv",
@@ -16231,11 +16239,11 @@
 					},
 					{
 						"path": "Jimmy Neutron - S03E09 & S03E10 - The League of Villains (Part 1 & 2).mkv",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 7,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 149652
 					},
 					{
 						"path": "Jimmy Neutron - S03E11 - Who's Your Mommy; Clash of the Cousins.mkv",

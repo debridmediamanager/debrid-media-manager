@@ -3537,6 +3537,30 @@ describe('a file holding segments TMDB lists one by one', () => {
 		// "6th Grade Girls" is titled otherwise; "The Baseball" is TMDB's S1E10, aired the same day
 		expect(at(arnold.release, 'S01E05 - Sixth Grade Girls - The Baseball')).toEqual([1, 9, 10]);
 		expect(arnold.release).toEqual(arnold.expect);
+		// rex-fun 2026-12-18 (the content checked: the science-fair title card, the game show of
+		// "Kaboom", the German "Die Liga des Bösen" parts 1 and 2 in one 47-minute file): TMDB's S2E17
+		// "Foul Bull" and S2E18 "The Science Fair Affair", each spelled otherwise; S0E5 "Win, Lose, and
+		// Kaboom!", whose second and third parts the pack holds; S0E7 "League of Villains", the `& S03E10`
+		// read as its title before; each a stray show of the release's name
+		const neutron = await placed('The Adventures of Jimmy Neutron - Boy Genius');
+		const part = (name: string) => {
+			const f = neutron.release.files.find((f) => f.path.includes(name))!;
+			return [f.season, f.episode, f.episodeEnd, f.part ?? null];
+		};
+		expect(part('S02E15 - Fowl Bull; The Science Fair After')).toEqual([2, 17, 18, null]);
+		expect(part('Win, Lose, Kaboom! (Part 2)')).toEqual([0, 5, null, 2]);
+		expect(part('Win, Lose, Kaboom! (Part 3)')).toEqual([0, 5, null, 3]);
+		expect(part('The League of Villains (Part 1 & 2)')).toEqual([0, 7, null, null]);
+		// and the parts of the specials a file names, beside each other on the special
+		expect(part('Egg-Pire Strikes Back (Part 2)')).toEqual([0, 2, null, 2]);
+		// the double the titles do not say stays unplaced: TMDB's S1E27 and S1E22
+		expect(part('Professor Calamitous; Journey to the Center of Carl')).toEqual([
+			null,
+			null,
+			null,
+			null,
+		]);
+		expect(neutron.release).toEqual(neutron.expect);
 		const brain = await placed('Pinky and the Brain Complete collection');
 		// TMDB's S2E10 "The Mummy" and S2E11 "Robin Brain"
 		expect(at(brain.release, 'S2E5 E6 - Robin Brain, The Mummy')).toEqual([2, 10, 11]);

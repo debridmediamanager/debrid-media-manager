@@ -95128,11 +95128,11 @@
 					},
 					{
 						"path": "Jimmy Neutron - S02E15 - Fowl Bull; The Science Fair After.mkv",
-						"season": null,
-						"episode": null,
-						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"season": 2,
+						"episode": 17,
+						"episodeEnd": 18,
+						"how": "tmdb",
+						"tmdbEpisodeId": 149636
 					},
 					{
 						"path": "Jimmy Neutron - S02E16 - Men at Work.mkv",
@@ -95152,27 +95152,27 @@
 					},
 					{
 						"path": "Jimmy Neutron - S02E18 - Win, Lose, Kaboom! (Part 1).mkv",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 5,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 149653
 					},
 					{
 						"path": "Jimmy Neutron - S02E19 - Win, Lose, Kaboom! (Part 2).mkv",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 5,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 149653
 					},
 					{
 						"path": "Jimmy Neutron - S02E20 - Win, Lose, Kaboom! (Part 3).mkv",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 5,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 149653
 					},
 					{
 						"path": "Jimmy Neutron - S03E01 - Attack of the Twonkies (Part 1).mkv",
@@ -95240,11 +95240,11 @@
 					},
 					{
 						"path": "Jimmy Neutron - S03E09 & S03E10 - The League of Villains (Part 1 & 2).mkv",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 7,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "tmdb",
+						"tmdbEpisodeId": 149652
 					},
 					{
 						"path": "Jimmy Neutron - S03E11 - Who's Your Mommy; Clash of the Cousins.mkv",
