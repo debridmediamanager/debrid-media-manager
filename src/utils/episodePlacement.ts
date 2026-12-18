@@ -2401,6 +2401,15 @@ async function byName(
 	)
 		return [season!, episode];
 	if (inSeason) return [season!, inSeason.episode];
+	// or a part a roman numeral ends the title with, as TMDB numbers it: Freakazoid's
+	// `S01E19.The.Chip.I` is TMDB's S1E6 "The Chip: Part 1"
+	const roman = / (i{1,3}|iv|v)$/.exec(title.whole);
+	if (listed && roman) {
+		const n = ['i', 'ii', 'iii', 'iv', 'v'].indexOf(roman[1]) + 1;
+		const parted = (text: string) => text.replace(/ (?:i{1,3}|iv|v)$/, ` part ${n}`);
+		const named = titled({ whole: parted(title.whole), first: parted(title.first) }, listed);
+		if (named) return [season!, named.episode];
+	}
 	// or titled as TMDB titles the episode after the show's own name: Octonauts' `S04E11 - Baby Gator`
 	// is TMDB's S4E23 "Octonauts and the Baby Gator", where most of the season is titled so
 	const prefixed = listed && unprefixed(show, listed);

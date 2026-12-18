@@ -156,6 +156,7 @@ import tvdbSplitBroadcast from '@/test/fixtures/placement/tvdb-split-broadcast.j
 import yearApart from '@/test/fixtures/placement/tvdb-title-a-year-apart.json';
 import tvdbTitlesApart from '@/test/fixtures/placement/tvdb-titles-dated-apart.json';
 import twoPartRange from '@/test/fixtures/placement/two-part-title-range.json';
+import unnumberedParts from '@/test/fixtures/placement/unnumbered-parts-and-ranges.json';
 import unmarkedFirstParts from '@/test/fixtures/placement/unmarked-first-parts.json';
 import wwe from '@/test/fixtures/placement/wwe-air-dates.json';
 import wweNumbered from '@/test/fixtures/placement/wwe-raw-numbered-dates.json';
@@ -5429,5 +5430,28 @@ describe("each placed episode's TVDB id beside TMDB's", () => {
 			['S01E46.Davy.Omelette', 1906435, 101965],
 			['S01E47.The.Flame', 1004884, 4360683],
 		]);
+	});
+});
+
+describe('files whose numbers only a part, a sequel range or a roman part give', () => {
+	// rex-fun 2026-12-18: under the rules of 2026-12-17.1 (and every build since 2026-11-10) these
+	// came back unplaced, and rex filed each as a show of its own: King (1978)'s three single-file
+	// releases `King.1978.Part.1`, `Part2` and `Part3` (the last two holding a file named by a hash),
+	// `meteor_garden_ii_ep30-31#[jem].avi` and `Freakazoid.S01E19.The.Chip.I`, TMDB's S1E6 "The Chip:
+	// Part 1". The untitled `Freakazoid.S01E19.720p` numbers neither TMDB's 13-episode season nor
+	// TVDB's (whose S1E19 is "The Cloud / Candle Jack"), and stays unplaced.
+	it.each([
+		['King.1978.Part.1.', [[1, 1, null]]],
+		['King.1978.Part2.', [[1, 2, null]]],
+		['King.1978.Part3.', [[1, 3, null]]],
+		['meteor garden ii ep30-31', [[2, 30, 31]]],
+		['Freakazoid.S01E19.The.Chip.I', [[1, 6, null]]],
+		['Freakazoid.S01E19.720p', [[null, null, null]]],
+	] as const)('places %s', async (name, expected) => {
+		const request = unnumberedParts.requests.find((r) => r.name.startsWith(name)) as PlaceRequest;
+		const {
+			releases: [placed],
+		} = await place([{ ...request, parts: true, shows: true }], Infinity, recordedSources(unnumberedParts.answers));
+		expect(placed.files.map((f) => [f.season, f.episode, f.episodeEnd])).toEqual(expected);
 	});
 });

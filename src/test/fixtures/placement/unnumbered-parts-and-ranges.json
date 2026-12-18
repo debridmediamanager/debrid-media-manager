@@ -1,0 +1,2783 @@
+{
+	"answers": {
+		"find": {
+			"tt0111970": {
+				"tv_results": [
+					{
+						"id": 4334,
+						"name": "Freakazoid!",
+						"adult": false,
+						"overview": "The adventures of  Freakazoid, a manic, insane superhero who battles with an array of super villains.",
+						"softcore": false,
+						"genre_ids": [16, 35, 10762],
+						"media_type": "tv",
+						"popularity": 17.1927,
+						"vote_count": 191,
+						"poster_path": "/ig0pc2AhY5d3GEghcxEWwo9AUtg.jpg",
+						"vote_average": 7.785,
+						"backdrop_path": "/t9owI1MGsFCIamNQmPkjUFh8b5T.jpg",
+						"original_name": "Freakazoid!",
+						"first_air_date": "1995-09-09",
+						"origin_country": ["US"],
+						"original_language": "en"
+					}
+				],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			},
+			"tt0885981": {
+				"tv_results": [
+					{
+						"id": 8082,
+						"name": "Meteor Garden",
+						"adult": false,
+						"overview": "Shan Cai, whose parents are far from wealthy, attends Ying De University, the private school established exclusively for rich students. Besides being looked down by rich classmates, she has angered the leader of F4, Dao Ming Si.",
+						"softcore": false,
+						"genre_ids": [18, 35, 10766],
+						"media_type": "tv",
+						"popularity": 13.2109,
+						"vote_count": 26,
+						"poster_path": "/88ucpY4QXb8E80Q1QoIlUoKE1Ct.jpg",
+						"vote_average": 7,
+						"backdrop_path": "/nhQx2xS2ng1Uo30uunqH9RK3bQs.jpg",
+						"original_name": "流星花園",
+						"first_air_date": "2001-04-21",
+						"origin_country": ["TW"],
+						"original_language": "zh"
+					}
+				],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			},
+			"tt0077038": {
+				"tv_results": [
+					{
+						"id": 17780,
+						"name": "King",
+						"adult": false,
+						"overview": "The story of Dr. Martin Luther King Jr., stretching from his days as a Southern Baptist minister in the South of the 1950s until his assassination in Memphis in 1968.",
+						"softcore": false,
+						"genre_ids": [18],
+						"media_type": "tv",
+						"popularity": 3.7576,
+						"vote_count": 13,
+						"poster_path": "/tD71a5wWJqLFuCOXdnBP5uD5kFc.jpg",
+						"vote_average": 6.6,
+						"backdrop_path": "/uCsKIN7aMUoYN3686E5W6iiOEjc.jpg",
+						"original_name": "King",
+						"first_air_date": "1978-02-12",
+						"origin_country": ["US"],
+						"original_language": "en"
+					}
+				],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"4334": {
+				"id": 4334,
+				"name": "Freakazoid!",
+				"type": "Scripted",
+				"adult": false,
+				"genres": [
+					{
+						"id": 16,
+						"name": "Animation"
+					},
+					{
+						"id": 35,
+						"name": "Comedy"
+					},
+					{
+						"id": 10762,
+						"name": "Kids"
+					}
+				],
+				"status": "Ended",
+				"seasons": [
+					{
+						"id": 12810,
+						"name": "Specials",
+						"air_date": "2008-07-29",
+						"vote_average": 0,
+						"episode_count": 6,
+						"season_number": 0
+					},
+					{
+						"id": 12808,
+						"name": "Season 1",
+						"air_date": "1995-09-09",
+						"vote_average": 7.5,
+						"episode_count": 13,
+						"season_number": 1
+					},
+					{
+						"id": 12809,
+						"name": "Season 2",
+						"air_date": "1996-09-07",
+						"vote_average": 7.3,
+						"episode_count": 11,
+						"season_number": 2
+					}
+				],
+				"tagline": "",
+				"homepage": "",
+				"keywords": {
+					"results": [
+						{
+							"id": 9715,
+							"name": "superhero"
+						},
+						{
+							"id": 9755,
+							"name": "parody"
+						},
+						{
+							"id": 168153,
+							"name": "computer nerd"
+						},
+						{
+							"id": 213104,
+							"name": "teen superhero"
+						}
+					]
+				},
+				"softcore": false,
+				"languages": ["en"],
+				"popularity": 17.1927,
+				"vote_count": 191,
+				"poster_path": "/ig0pc2AhY5d3GEghcxEWwo9AUtg.jpg",
+				"external_ids": {
+					"imdb_id": "tt0111970",
+					"tvdb_id": 72875,
+					"tvrage_id": 3600,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": "/en/freakazoid",
+					"wikidata_id": "Q917608",
+					"freebase_mid": "/m/025x1t",
+					"instagram_id": null
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "The adventures of  Freakazoid, a manic, insane superhero who battles with an array of super villains."
+							},
+							"name": "English",
+							"iso_639_1": "en",
+							"iso_3166_1": "US",
+							"english_name": "English"
+						},
+						{
+							"data": {
+								"name": "Freakazoid: Alto Forte e Maluco",
+								"tagline": "",
+								"homepage": "",
+								"overview": "O gênio da informática Dexter Douglas se transforma em um super-herói maluco graças a um erro em seu computador e sempre tenta salvar o mundo de bizarros vilões."
+							},
+							"name": "Português",
+							"iso_639_1": "pt",
+							"iso_3166_1": "BR",
+							"english_name": "Portuguese"
+						},
+						{
+							"data": {
+								"name": "Fenomenoide!",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Cuenta la historia de Dexter Douglas, un joven apasionado por la computación y que desea encontrar novia. Un día, mientras estaba en su computador, luego de instalar un chip \"extraño\" (Chip Pinnacle en inglés que en español significa Chip Cumbre), su gato, que paseaba por sobre su teclado ingreso accidentalmente un código secreto a este chip, la \"secuencia de clave secreta\" que debe ser escrito para que el error informático se active (una referencia al fallo Pentium FDIV) con: \"@[=g3,8d]\\&fbb=-q]/hk%fg\""
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "MX",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "¡Fenomenoide!",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Cuenta la historia de Dexter Douglas, un joven apasionado por la computación y que desea encontrar novia. Un día, mientras estaba en su computador, luego de instalar un chip \"extraño\" (Chip Pinnacle en inglés que en español significa Chip Cumbre), su gato, que paseaba por sobre su teclado ingreso accidentalmente un código secreto a este chip, la \"secuencia de clave secreta\" que debe ser escrito para que el error informático se active (una referencia al fallo Pentium FDIV) con: \"@[=g3,8d]\\&fbb=-q]/hk%fg\""
+							},
+							"name": "Español",
+							"iso_639_1": "es",
+							"iso_3166_1": "ES",
+							"english_name": "Spanish"
+						},
+						{
+							"data": {
+								"name": "Freakazoid!",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Dexter Douglas est un garçon de 16 ans, passionné d'informatique. Un jour, un bogue de son ordinateur lui confère des pouvoirs : l'information sur Internet, la force, l'endurance, l'agilité et l'instinct d'un criminel.\n\nIl est désormais capable de se transformer en un super-héros, Freakazoid, à l'instar de personnages comme Peter Parker."
+							},
+							"name": "français",
+							"iso_639_1": "fr",
+							"iso_3166_1": "FR",
+							"english_name": "French"
+						},
+						{
+							"data": {
+								"name": "פריקאזויד!",
+								"tagline": "",
+								"homepage": "",
+								"overview": "חנון המחשבים דקסטר דאגלס הופך לגיבור-על היפראקטיבי, בלתי צפוי וחסר כל שליטה עטוי בחליפה מוזרה בעל צבע עור כחול ושיער מוזר. השינוי התרחש כאשר דקסטר גלש באינטרנט. בתור גיבור-על הוא נלחם בפשע בכל אשר הוא גם כאשר הפושעים הם חבריו הטובים סטפני וקוגרוב."
+							},
+							"name": "עברית",
+							"iso_639_1": "he",
+							"iso_3166_1": "IL",
+							"english_name": "Hebrew"
+						},
+						{
+							"data": {
+								"name": "فريكازويد المهووس",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "العربية",
+							"iso_639_1": "ar",
+							"iso_3166_1": "SA",
+							"english_name": "Arabic"
+						},
+						{
+							"data": {
+								"name": "Фриказоид!",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Эта история началась в рождественский праздник. Простой парень Декстер Дуглас, большой любитель компьютеров вообще и компьютерных игр в частности, получил в подарок от любящих родителей мечту любого компьютерщика - новенький микропроцессор с высокой тактовой частотой. Однако этот процессор, как и все процессоры той же марки, содержал небольшой брак, заключающийся в том, что любой пользователь, подключенный к интернету, набрав определенную последовательность из двадцати пяти символов и нажав клавишу DEL, окажется затянутым во всемирную паутину, его мозг мгновенно вберет в себя всю информацию со всех веб-сайтов и он вернется в реальный мир в виде чокнутого супергероя.."
+							},
+							"name": "русский",
+							"iso_639_1": "ru",
+							"iso_3166_1": "RU",
+							"english_name": "Russian"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Le avventure di Freakazoid, un folle supereroe maniaco che combatte contro una serie di supercriminali."
+							},
+							"name": "Italiano",
+							"iso_639_1": "it",
+							"iso_3166_1": "IT",
+							"english_name": "Italian"
+						},
+						{
+							"data": {
+								"name": "Фріказоїд!",
+								"tagline": "",
+								"homepage": "",
+								"overview": "У мультсеріалі розповідається про пригоди головного героя, Фріказоїда, божевільного супергероя-підлітка, який бореться з химерною групою суперлиходіїв."
+							},
+							"name": "українська",
+							"iso_639_1": "uk",
+							"iso_3166_1": "UA",
+							"english_name": "Ukrainian"
+						},
+						{
+							"data": {
+								"name": "Фриказойд!",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "Български",
+							"iso_639_1": "bg",
+							"iso_3166_1": "BG",
+							"english_name": "Bulgarian"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Podczas logowania do super szybkiej sieci informacyjnej, grzeczny nastolatek Dexter Douglas zderza się z olbrzymią ilością bezużytecznych informacji. Ogrom tej kompletnie nieprzydatnej wiedzy powoduje, że staje się Freakazoidem. Z nieśmiałego nastolatka zamienia się w przebojowego żartownisia, który ciągle zaskakuje przeróżnymi wygłupami i dowcipami."
+							},
+							"name": "polski",
+							"iso_639_1": "pl",
+							"iso_3166_1": "PL",
+							"english_name": "Polish"
+						}
+					]
+				},
+				"vote_average": 7.785,
+				"backdrop_path": "/t9owI1MGsFCIamNQmPkjUFh8b5T.jpg",
+				"in_production": false,
+				"last_air_date": "1997-06-01",
+				"original_name": "Freakazoid!",
+				"first_air_date": "1995-09-09",
+				"origin_country": ["US"],
+				"episode_run_time": [22],
+				"spoken_languages": [
+					{
+						"name": "English",
+						"iso_639_1": "en",
+						"english_name": "English"
+					}
+				],
+				"number_of_seasons": 2,
+				"original_language": "en",
+				"alternative_titles": {
+					"results": []
+				},
+				"number_of_episodes": 24,
+				"production_countries": [
+					{
+						"name": "United States",
+						"iso_3166_1": "US"
+					}
+				]
+			},
+			"8082": {
+				"id": 8082,
+				"name": "Meteor Garden",
+				"type": "Scripted",
+				"adult": false,
+				"genres": [
+					{
+						"id": 18,
+						"name": "Drama"
+					},
+					{
+						"id": 35,
+						"name": "Comedy"
+					},
+					{
+						"id": 10766,
+						"name": "Soap"
+					}
+				],
+				"status": "Ended",
+				"seasons": [
+					{
+						"id": 18135,
+						"name": "Specials",
+						"air_date": "2001-09-27",
+						"vote_average": 0,
+						"episode_count": 8,
+						"season_number": 0
+					},
+					{
+						"id": 18133,
+						"name": "Season 1",
+						"air_date": "2001-04-21",
+						"vote_average": 0,
+						"episode_count": 29,
+						"season_number": 1
+					},
+					{
+						"id": 18134,
+						"name": "Season 2",
+						"air_date": "2002-11-11",
+						"vote_average": 0,
+						"episode_count": 31,
+						"season_number": 2
+					}
+				],
+				"tagline": "",
+				"homepage": "http://www.cts.com.tw/prog/drama/meteorgarden/",
+				"keywords": {
+					"results": [
+						{
+							"id": 128,
+							"name": "love triangle"
+						},
+						{
+							"id": 9840,
+							"name": "romance"
+						},
+						{
+							"id": 12541,
+							"name": "misunderstanding"
+						},
+						{
+							"id": 13141,
+							"name": "based on manga"
+						},
+						{
+							"id": 18087,
+							"name": "attempted rape"
+						},
+						{
+							"id": 189141,
+							"name": "rich man poor woman"
+						},
+						{
+							"id": 190327,
+							"name": "sexual assault"
+						},
+						{
+							"id": 295738,
+							"name": "school bullying"
+						}
+					]
+				},
+				"softcore": false,
+				"languages": ["zh"],
+				"popularity": 14.245,
+				"vote_count": 26,
+				"poster_path": "/88ucpY4QXb8E80Q1QoIlUoKE1Ct.jpg",
+				"external_ids": {
+					"imdb_id": "tt0885981",
+					"tvdb_id": 73293,
+					"tvrage_id": null,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": "/en/meteor_garden",
+					"wikidata_id": "Q545333",
+					"freebase_mid": "/m/02wklp",
+					"instagram_id": null
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "Meteor Garden",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Shan Cai, whose parents are far from wealthy, attends Ying De University, the private school established exclusively for rich students. Besides being looked down by rich classmates, she has angered the leader of F4, Dao Ming Si."
+							},
+							"name": "English",
+							"iso_639_1": "en",
+							"iso_3166_1": "US",
+							"english_name": "English"
+						},
+						{
+							"data": {
+								"name": "流星花园",
+								"tagline": "",
+								"homepage": "",
+								"overview": "　　故事的起源在一所超级白金学院——英德学院，它是四大家族为培养优秀后代而创立的一所贵族大学。因此，身为四大家族之后的F4在学校里的地位可想而知，从幼稚园、国小、高中一直到大学，学校里没有人敢反抗F4这四个霸气的大男生。直到她的出现，搞乱了这看似控制得宜的局面。她，杉菜，一介平凡女子，带着父母要她飞上枝头变凤凰的梦想来到这里。好友李真不小心恼怒了F4的首领——道明寺，并引发了杉菜为友情出头，从此展开了她与F4之间的爱恨情仇。"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "CN",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "本故事主要是圍繞在一個出身貧寒的杉菜被愛錢父母強迫就讀一間貴族學校，和她如何因故與個性跋扈的富家子弟道明寺墜入情網。故事背景是在一所由在政經界最具影響力的四大家族為培養優秀後代而創立的貴族學校：英德學院。四大家族的繼承人－道明寺、花澤類、西門、美作號稱F4（Flower 4、花之四人組）在學校有著各種特權。但沒想到他們囂張跋扈的行為在遇到出身貧寒的杉菜後有了轉變。杉菜不畏強權，一個人挺身挑戰F4，而身為F4之首的道明寺竟然因此欣賞上她、不顧家族反對與杉菜交往……"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "TW",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "日本語",
+							"iso_639_1": "ja",
+							"iso_3166_1": "JP",
+							"english_name": "Japanese"
+						},
+						{
+							"data": {
+								"name": "Vườn Sao Băng",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Sam Thái là một cô gái xinh đẹp nhà nghèo, nghĩa khí. Cha mẹ của Sam Thái cố gắng dành dụm tiền cho cô vào học trong một ngôi trường thượng lưu. Sam Thái đã đụng độ với bốn học sinh nam tự xưng danh là F4. Sau cuộc khai chiến của đôi bên, nhóm F4 không chịu thua vì đây là lần đầu tiên có học sinh trong trường dám chống lại họ và kế hoạch \"trù dập\" con nhỏ \"khó ưa\" Sam Thái bắt đầu được triển khai."
+							},
+							"name": "Tiếng Việt",
+							"iso_639_1": "vi",
+							"iso_3166_1": "VN",
+							"english_name": "Vietnamese"
+						},
+						{
+							"data": {
+								"name": "รักใสใส หัวใจ 4ดวง",
+								"tagline": "",
+								"homepage": "",
+								"overview": "ตงซานไช่ หญิงสาวธรรมดาที่เข้าเรียนมหาวิทยาลัยหรูแห่งหนึ่ง และได้ขัดแย้งกับกลุ่ม F4 ซึ่งเป็นกลุ่มลูกหลานมหาเศรษฐี โดยมี เต้าหมิงซื่อ หัวหน้ากลุ่มที่นิสัยเอาแต่ใจเป็นคนแรกที่ตกหลุมรักซานไช่ แต่เธอไม่ได้สนใจเขาและดันไปชอบ ฮวาเจ๋อเล่ย เพื่อนของเขาแทน ความรักที่ซับซ้อนระหว่างทั้งสามคนนี้ นำไปสู่ความขัดแย้งกับมารดาของเต้าหมิงซื่อที่พยายามทุกวิถีทางเพื่อกีดกันความสัมพันธ์"
+							},
+							"name": "ไทย",
+							"iso_639_1": "th",
+							"iso_3166_1": "TH",
+							"english_name": "Thai"
+						},
+						{
+							"data": {
+								"name": "流星花園",
+								"tagline": "",
+								"homepage": "",
+								"overview": "本故事主要是圍繞在一個出身貧寒的杉菜被愛錢父母強迫就讀一間貴族學校，和她如何因故與個性跋扈的富家子弟道明寺墜入情網。故事背景是在一所由在政經界最具影響力的四大家族為培養優秀後代而創立的貴族學校：英德學院。四大家族的繼承人－道明寺、花澤類、西門、美作號稱 F4（Flower 4、花之四人組）在學校有著各種特權。但沒想到他們囂張跋扈的行為在遇到出身貧寒的杉菜後有了轉變。杉菜不畏強權，一個人挺身挑戰 F4，而身為 F4 之首的道明寺竟然因此欣賞上她、不顧家族反對與杉菜交往……"
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "HK",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "한국어",
+							"iso_639_1": "ko",
+							"iso_3166_1": "KR",
+							"english_name": "Korean"
+						},
+						{
+							"data": {
+								"name": "Meteor Garden",
+								"tagline": "",
+								"homepage": "",
+								"overview": "Shan Cai, dont les parents sont loin d'être riches, fréquente la Ying De University, une université privée réservée exclusivement aux étudiants fortunés. Non seulement ses camarades de classe riches la méprisent, mais elle s'est également attiré les foudres du chef du groupe F4, Dao Ming Si."
+							},
+							"name": "français",
+							"iso_639_1": "fr",
+							"iso_3166_1": "FR",
+							"english_name": "French"
+						}
+					]
+				},
+				"vote_average": 7,
+				"backdrop_path": "/nhQx2xS2ng1Uo30uunqH9RK3bQs.jpg",
+				"in_production": false,
+				"last_air_date": "2002-12-25",
+				"original_name": "流星花園",
+				"first_air_date": "2001-04-21",
+				"origin_country": ["TW"],
+				"episode_run_time": [],
+				"spoken_languages": [
+					{
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"english_name": "Chinese"
+					}
+				],
+				"number_of_seasons": 2,
+				"original_language": "zh",
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "流星花园",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "",
+							"title": "유성화원",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "รักใสใสหัวใจสี่ดวง",
+							"iso_3166_1": "TH"
+						},
+						{
+							"type": "pinyin transliteration",
+							"title": "Liúxīng Huāyuán",
+							"iso_3166_1": "TW"
+						}
+					]
+				},
+				"number_of_episodes": 60,
+				"production_countries": [
+					{
+						"name": "Taiwan",
+						"iso_3166_1": "TW"
+					}
+				]
+			},
+			"17780": {
+				"id": 17780,
+				"name": "King",
+				"type": "Miniseries",
+				"adult": false,
+				"genres": [
+					{
+						"id": 18,
+						"name": "Drama"
+					}
+				],
+				"status": "Ended",
+				"seasons": [
+					{
+						"id": 93514,
+						"name": "Miniseries",
+						"air_date": "1978-02-12",
+						"vote_average": 8.2,
+						"episode_count": 3,
+						"season_number": 1
+					}
+				],
+				"tagline": "",
+				"homepage": "",
+				"keywords": {
+					"results": [
+						{
+							"id": 4098,
+							"name": "civil rights"
+						},
+						{
+							"id": 5565,
+							"name": "biography"
+						},
+						{
+							"id": 5835,
+							"name": "martin luther king"
+						},
+						{
+							"id": 10182,
+							"name": "southern baptist"
+						},
+						{
+							"id": 11162,
+							"name": "miniseries"
+						},
+						{
+							"id": 192279,
+							"name": "usa history"
+						},
+						{
+							"id": 208611,
+							"name": "1950s"
+						},
+						{
+							"id": 208992,
+							"name": "1960s"
+						}
+					]
+				},
+				"softcore": false,
+				"languages": ["en"],
+				"popularity": 3.5615,
+				"vote_count": 13,
+				"poster_path": "/tD71a5wWJqLFuCOXdnBP5uD5kFc.jpg",
+				"external_ids": {
+					"imdb_id": "tt0077038",
+					"tvdb_id": 312011,
+					"tvrage_id": null,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": null,
+					"wikidata_id": "Q6411192",
+					"freebase_mid": "/m/0280kng",
+					"instagram_id": null
+				},
+				"translations": {
+					"translations": [
+						{
+							"data": {
+								"name": "",
+								"tagline": "",
+								"homepage": "",
+								"overview": "The story of Dr. Martin Luther King Jr., stretching from his days as a Southern Baptist minister in the South of the 1950s until his assassination in Memphis in 1968."
+							},
+							"name": "English",
+							"iso_639_1": "en",
+							"iso_3166_1": "US",
+							"english_name": "English"
+						},
+						{
+							"data": {
+								"name": "马丁·路德·金",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "CN",
+							"english_name": "Chinese"
+						},
+						{
+							"data": {
+								"name": "馬丁·路德·金",
+								"tagline": "",
+								"homepage": "",
+								"overview": ""
+							},
+							"name": "汉语",
+							"iso_639_1": "zh",
+							"iso_3166_1": "HK",
+							"english_name": "Chinese"
+						}
+					]
+				},
+				"vote_average": 6.6,
+				"backdrop_path": "/uCsKIN7aMUoYN3686E5W6iiOEjc.jpg",
+				"in_production": false,
+				"last_air_date": "1978-02-14",
+				"original_name": "King",
+				"first_air_date": "1978-02-12",
+				"origin_country": ["US"],
+				"episode_run_time": [120],
+				"spoken_languages": [
+					{
+						"name": "English",
+						"iso_639_1": "en",
+						"english_name": "English"
+					}
+				],
+				"number_of_seasons": 1,
+				"original_language": "en",
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "Kral",
+							"iso_3166_1": "AZ"
+						},
+						{
+							"type": "",
+							"title": "King",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "",
+							"title": "King: The Martin Luther King Story",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "",
+							"title": "King 1978",
+							"iso_3166_1": "US"
+						}
+					]
+				},
+				"number_of_episodes": 3,
+				"production_countries": [
+					{
+						"name": "United States",
+						"iso_3166_1": "US"
+					}
+				]
+			}
+		},
+		"season": {
+			"8082/0": {
+				"id": 18135,
+				"_id": "52578fbd760ee36aaa6bf6c6",
+				"name": "Specials",
+				"air_date": "2001-09-27",
+				"episodes": [
+					{
+						"id": 393760,
+						"name": "Mei Zuo's Chapter",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": "2001-09-27",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 393761,
+						"name": "Xi Men's Chapter",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 393762,
+						"name": "Dao Ming Si's Chapter",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 3,
+						"production_code": ""
+					},
+					{
+						"id": 6422653,
+						"name": "Episode 4",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 4,
+						"production_code": ""
+					},
+					{
+						"id": 6422698,
+						"name": "Episode 5",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 6422727,
+						"name": "Episode 6",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 6,
+						"production_code": ""
+					},
+					{
+						"id": 6422728,
+						"name": "Episode 7",
+						"runtime": null,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 7,
+						"production_code": ""
+					},
+					{
+						"id": 7692722,
+						"name": "Episode 8",
+						"runtime": 7,
+						"show_id": 8082,
+						"air_date": null,
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 8,
+						"production_code": ""
+					}
+				],
+				"networks": [
+					{
+						"id": 401,
+						"name": "CTS",
+						"logo_path": "/vYmVFpUIzodAYpVyUzkW62n9Dz.png",
+						"origin_country": "TW"
+					}
+				],
+				"vote_average": 0,
+				"season_number": 0
+			},
+			"4334/0": {
+				"id": 12810,
+				"_id": "525764a9760ee36aaa350a6d",
+				"name": "Specials",
+				"air_date": "2008-07-29",
+				"episodes": [
+					{
+						"id": 1028527,
+						"name": "Freakazoid: The Original Freak",
+						"runtime": 18,
+						"show_id": 4334,
+						"air_date": "2008-07-29",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 1,
+						"production_code": ""
+					},
+					{
+						"id": 1028528,
+						"name": "Freakazoid-less Freakazoid Promos",
+						"runtime": 30,
+						"show_id": 4334,
+						"air_date": "2008-07-29",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 2,
+						"production_code": ""
+					},
+					{
+						"id": 1028529,
+						"name": "Liebeslied für Normadeus",
+						"runtime": 30,
+						"show_id": 4334,
+						"air_date": "2009-04-21",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 3,
+						"production_code": ""
+					},
+					{
+						"id": 1028530,
+						"name": "A Full Season's Worth of Commentaries (in Five Minutes or Less)",
+						"runtime": 30,
+						"show_id": 4334,
+						"air_date": "2009-04-21",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 4,
+						"production_code": ""
+					},
+					{
+						"id": 4329392,
+						"name": "Alternate Episode: The Cloud / Candle Jack",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1995-10-14",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 1028531,
+						"name": "Teen Titans Go! s06e33: Huggbees",
+						"runtime": 11,
+						"show_id": 4334,
+						"air_date": "2020-11-14",
+						"vote_count": 0,
+						"episode_type": "standard",
+						"vote_average": 0,
+						"season_number": 0,
+						"episode_number": 6,
+						"production_code": ""
+					}
+				],
+				"networks": [
+					{
+						"id": 21,
+						"name": "The WB",
+						"logo_path": "/9GlDHjQj9c2dkfARCR3zlH87R66.png",
+						"origin_country": "US"
+					}
+				],
+				"vote_average": 0,
+				"season_number": 0
+			},
+			"4334/1": {
+				"id": 12808,
+				"_id": "525764a9760ee36aaa350a4e",
+				"name": "Season 1",
+				"air_date": "1995-09-09",
+				"episodes": [
+					{
+						"id": 299670,
+						"name": "Five Day Forecast / Dance of Doom / Hand Man",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1995-09-09",
+						"vote_count": 5,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 1,
+						"episode_number": 1,
+						"production_code": "001"
+					},
+					{
+						"id": 299668,
+						"name": "Candle Jack / Toby Danger in Doomsday Bet / The Lobe",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1995-09-16",
+						"vote_count": 5,
+						"episode_type": "standard",
+						"vote_average": 7.4,
+						"season_number": 1,
+						"episode_number": 2,
+						"production_code": "002"
+					},
+					{
+						"id": 299669,
+						"name": "Mo-Ron / The Sewer Rescue / The Big Question / The Legends Who Lunch",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1995-09-23",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.75,
+						"season_number": 1,
+						"episode_number": 3,
+						"production_code": "003"
+					},
+					{
+						"id": 299667,
+						"name": "And Fan Boy Is His Name / Lawn Gnomes Chapter IV: Fun in the Sun / Freak's French Lesson",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1995-09-30",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 1,
+						"episode_number": 4,
+						"production_code": "004"
+					},
+					{
+						"id": 1027582,
+						"name": "Foamy the Freakadog / Office Visit / Ode to Leonard Nimoy / Emergency Broadcast System / Cönversational Nörwegian",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1995-10-07",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 5,
+						"production_code": ""
+					},
+					{
+						"id": 299678,
+						"name": "The Chip: Part 1",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1995-11-04",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.75,
+						"season_number": 1,
+						"episode_number": 6,
+						"production_code": "002"
+					},
+					{
+						"id": 299679,
+						"name": "The Chip: Part 2 / Freakazoid is History",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1995-11-11",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.25,
+						"season_number": 1,
+						"episode_number": 7,
+						"production_code": "003"
+					},
+					{
+						"id": 299685,
+						"name": "Hot Rods from Heck / A Time for Evil",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1995-11-18",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 8,
+						"production_code": "003"
+					},
+					{
+						"id": 299689,
+						"name": "Relax-O-Vision / Fatman and Boy Blubber / Limbo Lock-Up / Terror Palace",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1995-11-25",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.75,
+						"season_number": 1,
+						"episode_number": 9,
+						"production_code": "003"
+					},
+					{
+						"id": 299690,
+						"name": "In Arm's Way / The Cloud",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1995-12-16",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 10,
+						"production_code": "003"
+					},
+					{
+						"id": 299691,
+						"name": "Next Time, Phone Ahead / Nerdator",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1996-02-03",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 11,
+						"production_code": "004"
+					},
+					{
+						"id": 299674,
+						"name": "House of Freakazoid / Sewer or Later",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1996-02-10",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 1,
+						"episode_number": 12,
+						"production_code": "004"
+					},
+					{
+						"id": 299676,
+						"name": "The Wrath of Guitierrez",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1996-02-17",
+						"vote_count": 4,
+						"episode_type": "finale",
+						"vote_average": 7.75,
+						"season_number": 1,
+						"episode_number": 13,
+						"production_code": "004"
+					}
+				],
+				"networks": [
+					{
+						"id": 21,
+						"name": "The WB",
+						"logo_path": "/9GlDHjQj9c2dkfARCR3zlH87R66.png",
+						"origin_country": "US"
+					}
+				],
+				"vote_average": 7.5,
+				"season_number": 1
+			},
+			"4334/2": {
+				"id": 12809,
+				"_id": "525764a9760ee36aaa350a5c",
+				"name": "Season 2",
+				"air_date": "1996-09-07",
+				"episodes": [
+					{
+						"id": 299693,
+						"name": "Dexter's Date",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1996-09-07",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.25,
+						"season_number": 2,
+						"episode_number": 1,
+						"production_code": "014"
+					},
+					{
+						"id": 299695,
+						"name": "The Freakazoid",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1996-09-14",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 2,
+						"episode_number": 2,
+						"production_code": "015"
+					},
+					{
+						"id": 299694,
+						"name": "Mission: Freakazoid",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1996-09-28",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.5,
+						"season_number": 2,
+						"episode_number": 3,
+						"production_code": "016"
+					},
+					{
+						"id": 299696,
+						"name": "Virtual Freak",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1996-11-02",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.75,
+						"season_number": 2,
+						"episode_number": 4,
+						"production_code": "018"
+					},
+					{
+						"id": 299697,
+						"name": "Hero Boy",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1996-11-09",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.75,
+						"season_number": 2,
+						"episode_number": 5,
+						"production_code": "019"
+					},
+					{
+						"id": 299703,
+						"name": "A Matter of Love",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1996-11-16",
+						"vote_count": 4,
+						"episode_type": "standard",
+						"vote_average": 7.25,
+						"season_number": 2,
+						"episode_number": 6,
+						"production_code": "017"
+					},
+					{
+						"id": 299701,
+						"name": "Statuesque",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1996-11-29",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 2,
+						"episode_number": 7,
+						"production_code": "022"
+					},
+					{
+						"id": 299700,
+						"name": "Island of Dr. Mystico",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1997-02-07",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 7.333,
+						"season_number": 2,
+						"episode_number": 8,
+						"production_code": "021"
+					},
+					{
+						"id": 299698,
+						"name": "Two Against Freak",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1997-02-14",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 7,
+						"season_number": 2,
+						"episode_number": 9,
+						"production_code": "023"
+					},
+					{
+						"id": 299702,
+						"name": "Freak-a-Panel / Tomb of Invisibo",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1997-05-31",
+						"vote_count": 3,
+						"episode_type": "standard",
+						"vote_average": 7.333,
+						"season_number": 2,
+						"episode_number": 10,
+						"production_code": "020"
+					},
+					{
+						"id": 299699,
+						"name": "Normadeus",
+						"runtime": 22,
+						"show_id": 4334,
+						"air_date": "1997-06-01",
+						"vote_count": 3,
+						"episode_type": "finale",
+						"vote_average": 7,
+						"season_number": 2,
+						"episode_number": 11,
+						"production_code": "020"
+					}
+				],
+				"networks": [
+					{
+						"id": 21,
+						"name": "The WB",
+						"logo_path": "/9GlDHjQj9c2dkfARCR3zlH87R66.png",
+						"origin_country": "US"
+					}
+				],
+				"vote_average": 7.3,
+				"season_number": 2
+			}
+		},
+		"episodeShow": {
+			"tt0111970": null,
+			"tt0885981": null,
+			"tt0077038": null
+		},
+		"seasonEpisodes": {
+			"tt0111970/1": {
+				"1": "tt0582648",
+				"2": "tt0582647",
+				"3": "tt0582665",
+				"4": "tt0582646",
+				"5": "tt0582659",
+				"6": "tt0582662",
+				"7": "tt0582663",
+				"8": "tt0582652",
+				"9": "tt0582660",
+				"10": "tt0582654",
+				"11": "tt0582657",
+				"12": "tt0582653",
+				"13": "tt0582666"
+			}
+		},
+		"episodeGroups": {
+			"4334": {
+				"id": 4334,
+				"results": []
+			}
+		},
+		"identifier": {
+			"King 19e96d64fd705871feaa8ec44e0fa870": {
+				"confident": false,
+				"kind": "movie",
+				"matches": [
+					{
+						"imdbId": "tt1305803",
+						"score": -2.9872,
+						"title": "King",
+						"year": 2008
+					},
+					{
+						"imdbId": "tt4966036",
+						"score": -3.8792,
+						"title": "King",
+						"year": 2002
+					},
+					{
+						"imdbId": "tt14073780",
+						"score": -4.2337,
+						"title": "King",
+						"year": 2022
+					},
+					{
+						"imdbId": "tt1462546",
+						"score": -5.7931,
+						"title": "King",
+						"year": 2009
+					},
+					{
+						"imdbId": "tt0067672",
+						"score": -5.8935,
+						"title": "Return of Sabata",
+						"year": 1971
+					}
+				],
+				"parsedTitle": "King 19e96d64fd705871feaa8ec44e0fa870",
+				"parsedYear": null,
+				"probability": 0.0421
+			},
+			"meteor_garden_ii_ep30-31#[jem]": {
+				"confident": false,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0885981",
+						"score": 2.6701,
+						"title": "Meteor Garden",
+						"year": 2001
+					},
+					{
+						"imdbId": "tt8690890",
+						"score": 0.7474,
+						"title": "Meteor Garden",
+						"year": 2018
+					},
+					{
+						"imdbId": "tt1260995",
+						"score": -2.3314,
+						"title": "Meteor",
+						"year": 2009
+					},
+					{
+						"imdbId": "tt0090461",
+						"score": -3.3438,
+						"title": "Jem",
+						"year": 1985
+					},
+					{
+						"imdbId": "tt8370368",
+						"score": -4.3675,
+						"title": "29",
+						"year": 2018
+					}
+				],
+				"parsedTitle": "meteor garden ii ep30-31#",
+				"parsedYear": null,
+				"probability": 0.6033
+			},
+			"King.1978.Part.1.1080p.BluRay.x264-OFT": {
+				"confident": true,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0077038",
+						"score": 3.4961,
+						"title": "King",
+						"year": 1978
+					},
+					{
+						"imdbId": "tt1804880",
+						"score": -1.117,
+						"title": "King",
+						"year": 2011
+					},
+					{
+						"imdbId": "tt0405560",
+						"score": -2.4594,
+						"title": "King",
+						"year": 2003
+					},
+					{
+						"imdbId": "tt0077051",
+						"score": -3.9595,
+						"title": "Matador",
+						"year": 1978
+					},
+					{
+						"imdbId": "tt10132320",
+						"score": -4.0936,
+						"title": "The King of Warsaw",
+						"year": 2020
+					}
+				],
+				"parsedTitle": "King",
+				"parsedYear": 1978,
+				"probability": 0.8544
+			},
+			"Freakazoid.S01E19.720p.MAX.WEB-DL.DDP2.0.H.264.DUAL-NeX": {
+				"confident": true,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0111970",
+						"score": 4.176,
+						"title": "Freakazoid!",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt13634872",
+						"score": -4.5482,
+						"title": "Beyond Evil",
+						"year": 2021
+					},
+					{
+						"imdbId": "tt0367443",
+						"score": -6.0476,
+						"title": "Zoids",
+						"year": 1999
+					},
+					{
+						"imdbId": "tt0214354",
+						"score": -6.3314,
+						"title": "Zoids: New Century",
+						"year": 2001
+					},
+					{
+						"imdbId": "tt5875646",
+						"score": -6.8579,
+						"title": "Freakish",
+						"year": 2016
+					}
+				],
+				"parsedTitle": "Freakazoid",
+				"parsedYear": null,
+				"probability": 0.9966
+			},
+			"Freakazoid.S01E19.The.Chip.I.960p.HMAX.WEB-DL.DDP2.0.H.264-Dooky": {
+				"confident": true,
+				"kind": "tv",
+				"matches": [
+					{
+						"imdbId": "tt0111970",
+						"score": 4.1964,
+						"title": "Freakazoid!",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt13634872",
+						"score": -4.5389,
+						"title": "Beyond Evil",
+						"year": 2021
+					},
+					{
+						"imdbId": "tt16549788",
+						"score": -6.0192,
+						"title": "The Guardians of Justice (Will Save You!)",
+						"year": 2022
+					},
+					{
+						"imdbId": "tt0367443",
+						"score": -6.3693,
+						"title": "Zoids",
+						"year": 1999
+					},
+					{
+						"imdbId": "tt0214354",
+						"score": -6.69,
+						"title": "Zoids: New Century",
+						"year": 2001
+					}
+				],
+				"parsedTitle": "Freakazoid",
+				"parsedYear": null,
+				"probability": 0.9966
+			},
+			"King d2bd9fc272ad897c5b05379211d850dc": {
+				"confident": false,
+				"kind": "movie",
+				"matches": [
+					{
+						"imdbId": "tt0211934",
+						"score": -2.6927,
+						"title": "Baadshah",
+						"year": 1999
+					},
+					{
+						"imdbId": "tt1305803",
+						"score": -3.4123,
+						"title": "King",
+						"year": 2008
+					},
+					{
+						"imdbId": "tt0271595",
+						"score": -3.8027,
+						"title": "The King",
+						"year": 1995
+					},
+					{
+						"imdbId": "tt0476884",
+						"score": -4.3717,
+						"title": "Taxi No. 9 2 11: Nau Do Gyarah",
+						"year": 2006
+					},
+					{
+						"imdbId": "tt14073780",
+						"score": -4.3893,
+						"title": "King",
+						"year": 2022
+					}
+				],
+				"parsedTitle": "King d2bd9fc272ad897c5b05379211d850dc",
+				"parsedYear": null,
+				"probability": 0.0305
+			}
+		},
+		"tvdbEpisodes": {
+			"72875": {
+				"data": {
+					"episodes": [
+						{
+							"id": 4797246,
+							"name": "Freakazoid: The Original Freak",
+							"year": "2008",
+							"aired": "2008-07-29",
+							"image": null,
+							"number": 1,
+							"isMovie": 0,
+							"runtime": 18,
+							"seasons": null,
+							"overview": "How what started as a straightforward animated action hero evolved into a chaotically comic cartoon phenom\r\n\r\nFrom the Freakazoid!: Volume 1 DVD",
+							"seriesId": 72875,
+							"imageType": null,
+							"finaleType": null,
+							"lastUpdated": "2020-11-22 17:15:20",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"airsBeforeSeason": 2,
+							"nameTranslations": ["eng"],
+							"airsBeforeEpisode": 1,
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4797247,
+							"name": "Freakazoid-less Freakazoid Promos",
+							"year": "2008",
+							"aired": "2008-07-29",
+							"image": null,
+							"number": 2,
+							"isMovie": 0,
+							"runtime": 4,
+							"seasons": null,
+							"overview": "Cruise ship parodies that promoted the series launch\r\n\r\nFrom the Freakazoid! Volume 1 DVD",
+							"seriesId": 72875,
+							"imageType": null,
+							"finaleType": null,
+							"lastUpdated": "2020-11-22 17:15:10",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"airsBeforeSeason": 2,
+							"nameTranslations": ["eng"],
+							"airsBeforeEpisode": 1,
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4797255,
+							"name": "Liebeslied für Normadeus",
+							"year": "2009",
+							"aired": "2009-04-21",
+							"image": null,
+							"number": 3,
+							"isMovie": 0,
+							"runtime": 20,
+							"seasons": null,
+							"overview": "Series creators and crew recall the show's second year and the making of the epic, cameo-crammed final episode\r\n\r\nFrom the Freakazoid! Volume 2 DVD",
+							"seriesId": 72875,
+							"imageType": null,
+							"finaleType": null,
+							"lastUpdated": "2022-09-18 18:48:12",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4797256,
+							"name": "A Full Season's Worth of Commentaries (in Five Minutes or Less)",
+							"year": "2009",
+							"aired": "2009-04-21",
+							"image": null,
+							"number": 4,
+							"isMovie": 0,
+							"runtime": 5,
+							"seasons": null,
+							"overview": "Favorite moments remembered\r\n\r\nFrom the Freakazoid! Volume 2 DVD",
+							"seriesId": 72875,
+							"imageType": null,
+							"finaleType": null,
+							"lastUpdated": "2020-11-22 17:17:10",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 6578352,
+							"name": "Alternate Episode: The Cloud / Candle Jack",
+							"year": "1995",
+							"aired": "1995-10-14",
+							"image": null,
+							"number": 5,
+							"isMovie": 0,
+							"runtime": 22,
+							"seasons": null,
+							"overview": "In addition to the 24 main episodes of Freakazoid!, several variant episodes aired, re-configuring the cartoon segments into new combinations and sometimes adding new content, post-credit tags or gag credits. This variant episode (also included on the Season 1 DVD), transplants \"The Cloud\" from s01e10, and \"Candle Jack\" from s01e02.",
+							"seriesId": 72875,
+							"imageType": null,
+							"finaleType": "season",
+							"lastUpdated": "2024-04-30 01:24:49",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"airsBeforeSeason": 1,
+							"nameTranslations": ["eng"],
+							"airsBeforeEpisode": 6,
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 9422335,
+							"name": "Teen Titans Go! s06e33: Huggbees",
+							"year": "2020",
+							"aired": "2020-11-14",
+							"image": null,
+							"number": 6,
+							"isMovie": 0,
+							"runtime": 11,
+							"seasons": null,
+							"overview": "The Brain teams up with The Lobe, so the Titans enlist the help of Freakazoid to stop them.",
+							"seriesId": 72875,
+							"imageType": null,
+							"finaleType": "series",
+							"lastUpdated": "2024-04-30 00:56:55",
+							"seasonNumber": 0,
+							"absoluteNumber": 0,
+							"airsAfterSeason": 2,
+							"nameTranslations": ["eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 101742,
+							"name": "Five Day Forecast",
+							"year": "1995",
+							"aired": "1995-09-09",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101742.jpg",
+							"number": 1,
+							"isMovie": 0,
+							"runtime": 20,
+							"seasons": null,
+							"overview": "Freakazoid reports on the weather.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:23:11",
+							"seasonNumber": 1,
+							"absoluteNumber": 1,
+							"nameTranslations": ["eng"],
+							"overviewTranslations": ["eng", "spa"]
+						},
+						{
+							"id": 4319765,
+							"name": "Dance of Doom",
+							"year": "1995",
+							"aired": "1995-09-09",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319765.jpg",
+							"number": 2,
+							"isMovie": 0,
+							"runtime": 13,
+							"seasons": null,
+							"overview": "When Cave Guy takes high school students hostage at a Daylight Savings Time dance, only one hero can stop him. But that hero is on another network, so Freakazoid must do the job instead.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:23:31",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "spa", "deu"],
+							"overviewTranslations": ["eng", "spa"]
+						},
+						{
+							"id": 4319766,
+							"name": "Hand Man",
+							"year": "1995",
+							"aired": "1995-09-09",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319766.jpg",
+							"number": 3,
+							"isMovie": 0,
+							"runtime": 8,
+							"seasons": null,
+							"overview": "After Freakazoid and his new sidekick, Handman, defeat the Lobe, Handman heeds the call of matrimony.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:23:41",
+							"seasonNumber": 1,
+							"absoluteNumber": 3,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 101743,
+							"name": "Candle Jack",
+							"year": "1995",
+							"aired": "1995-09-16",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101743.jpg",
+							"number": 4,
+							"isMovie": 0,
+							"runtime": 11,
+							"seasons": null,
+							"overview": "At Camp Wennamigonnagohome, counsellor Steff and her horror-loving charges are menaced by a spooky bogeyman-guy with the power to capture anyone who says his name out loud.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:23:58",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319768,
+							"name": "Toby Danger in Doomsday Bet",
+							"year": "1995",
+							"aired": "1995-09-16",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319768.jpg",
+							"number": 5,
+							"isMovie": 0,
+							"runtime": 8,
+							"seasons": null,
+							"overview": "Toby Danger and his cohorts face the ultimate peril when the evil Dr. Sin steals the world's largest semiconductor.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": "season",
+							"lastUpdated": "2026-04-27 07:24:26",
+							"seasonNumber": 1,
+							"absoluteNumber": 5,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319770,
+							"name": "The Lobe",
+							"year": "1995",
+							"aired": "1995-09-16",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319770.jpg",
+							"number": 6,
+							"isMovie": 0,
+							"runtime": 20,
+							"seasons": null,
+							"overview": "The Lobe and a hypnotized Steff prepare to lobotomize Freakazoid.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:24:36",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 101744,
+							"name": "Mo-Ron",
+							"year": "1995",
+							"aired": "1995-09-23",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101744.jpg",
+							"number": 7,
+							"isMovie": 0,
+							"runtime": 7,
+							"seasons": null,
+							"overview": "A fat, dumb alien comes to Earth with an important message, that is if he can remember it!",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:25:21",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319788,
+							"name": "Sewer Rescue",
+							"year": "1995",
+							"aired": "1995-09-23",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319788.jpg",
+							"number": 8,
+							"isMovie": 0,
+							"runtime": 5,
+							"seasons": null,
+							"overview": "Lord Bravery gets his big break in crime fighting when he has to rescue a man who fell into the sewers but can't stand the stench!",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:25:36",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319789,
+							"name": "The Big Question",
+							"year": "1995",
+							"aired": "1995-09-23",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319789.jpg",
+							"number": 9,
+							"isMovie": 0,
+							"runtime": 20,
+							"seasons": null,
+							"overview": "Another spaceship full of aliens comes to Earth with an important question.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2024-04-04 15:04:35",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319790,
+							"name": "The Legends Who Lunch",
+							"year": "1995",
+							"aired": "1995-09-23",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319790.jpg",
+							"number": 10,
+							"isMovie": 0,
+							"runtime": 6,
+							"seasons": null,
+							"overview": "A bunch of old superheroes talk about their heydays in crime fighting.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:28:23",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 101745,
+							"name": "And Fanboy is His Name",
+							"year": "1995",
+							"aired": "1995-09-30",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101745.jpg",
+							"number": 11,
+							"isMovie": 0,
+							"runtime": 13,
+							"seasons": null,
+							"overview": "Fan boy attempts to becomes Freakazoid's new sidekick.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:28:57",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319792,
+							"name": "Lawn Gnomes, Chapter IV: Fun in the Sun",
+							"year": "1995",
+							"aired": "1995-09-30",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319792.jpg",
+							"number": 12,
+							"isMovie": 0,
+							"runtime": 9,
+							"seasons": null,
+							"overview": "Despised by mankind, the Gnomes try to change their ways.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:29:08",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319793,
+							"name": "Frenching with Freakazoid",
+							"year": "1995",
+							"aired": "1995-09-30",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319793.jpg",
+							"number": 13,
+							"isMovie": 0,
+							"runtime": 20,
+							"seasons": null,
+							"overview": "Freakazoid teaches some useful French.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2024-04-04 15:04:29",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 101746,
+							"name": "Foamy the Freakadog",
+							"year": "1995",
+							"aired": "1995-10-07",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101746.jpg",
+							"number": 14,
+							"isMovie": 0,
+							"runtime": 10,
+							"seasons": null,
+							"overview": "Freakazoid rescues a rabid dog and names it Foamy the Freakadog, but he is not adapting well.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:29:46",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319794,
+							"name": "Office Visit",
+							"year": "1995",
+							"aired": "1995-10-07",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319794.jpg",
+							"number": 15,
+							"isMovie": 0,
+							"runtime": 10,
+							"seasons": null,
+							"overview": "Lord Bravery has to get a bakery shop named \"Lord Bravery's Bake Shoppe\" to change its name, IF he can get other shops to change their names!",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:29:56",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319795,
+							"name": "Ode to Leonard Nimoy",
+							"year": "1995",
+							"aired": "1995-10-07",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319795.jpg",
+							"number": 16,
+							"isMovie": 0,
+							"runtime": 20,
+							"seasons": null,
+							"overview": "Fanboy gives a brilliant ode to his Star Trek hero Leonard Nimoy and also wants his autograph!",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2024-04-04 15:04:21",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319796,
+							"name": "Emergency Broadcast System",
+							"year": "1995",
+							"aired": "1995-10-07",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319796.jpg",
+							"number": 17,
+							"isMovie": 0,
+							"runtime": 20,
+							"seasons": null,
+							"overview": "Freakazoid is testing the Emergency Broadcast System, but can he hold his breath for it?",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2024-04-04 15:04:06",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319797,
+							"name": "Cönversational Nörwegian",
+							"year": "1995",
+							"aired": "1995-10-07",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319797.jpg",
+							"number": 18,
+							"isMovie": 0,
+							"runtime": 20,
+							"seasons": null,
+							"overview": "Norwegian is taught on a boat.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2024-04-04 15:05:09",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 101747,
+							"name": "The Cloud / Candle Jack",
+							"year": "1995",
+							"aired": "1995-10-14",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101747.jpg",
+							"number": 19,
+							"isMovie": 0,
+							"runtime": 22,
+							"seasons": null,
+							"overview": "In the remote Teutonic mountains of Schnitzel, a spooky cloud seems to be transforming people into clown zombies. Freakazoid arrives to solve the mystery. / At Camp Wennamigonnagohome, counselor Steff and her horror-loving charges are menaced by a spooky bogeyman-guy with the power to capture anyone who says his name out loud.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-11-18 05:39:51",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "spa"],
+							"overviewTranslations": ["deu", "eng", "spa"]
+						},
+						{
+							"id": 101748,
+							"name": "The Chip (2)",
+							"year": "1995",
+							"aired": "1995-11-11",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101748.jpg",
+							"number": 20,
+							"isMovie": 0,
+							"runtime": 11,
+							"seasons": null,
+							"overview": "Jack Valenti acts as host for the action-packed story of Freakazoid's origins, which includes a flawed microchip, and a villian who wears an eye-patch named Guitierrez, a Scottish computer expert, an animal psychologist, a Tibetan Monk who won't stop raking, and the MPAA's fascinating rating system.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:34:33",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319800,
+							"name": "Freakazoid is History!",
+							"year": "1995",
+							"aired": "1995-11-11",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319800.jpg",
+							"number": 21,
+							"isMovie": 0,
+							"runtime": 11,
+							"seasons": null,
+							"overview": "A job of rescuing the President turns into an unexpected TV parody when a vortex sucks Freakazoid and some honey-roasted nuts back to Pearl Harbor, 1941. Can he turn back the Japanese torpedo planes and change the course of history, or will he just stand there gaping at the hula girls?",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:34:51",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 101749,
+							"name": "Hot Rods from Heck!",
+							"year": "1995",
+							"aired": "1995-11-18",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101749.jpg",
+							"number": 22,
+							"isMovie": 0,
+							"runtime": 17,
+							"seasons": null,
+							"overview": "Hot Rods from Heck: Longhorn hatches a plan to use robotic hot rods to steal a dangerous toxic nuclear warhead.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:35:06",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319801,
+							"name": "A Time for Evil",
+							"year": "1995",
+							"aired": "1995-11-18",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319801.jpg",
+							"number": 23,
+							"isMovie": 0,
+							"runtime": 5,
+							"seasons": null,
+							"overview": "The Huntsman visits the police station in search of some bad crime to fight.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:35:23",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 101750,
+							"name": "Relax-O-Vision",
+							"year": "1995",
+							"aired": "1995-11-25",
+							"image": null,
+							"number": 24,
+							"isMovie": 0,
+							"runtime": 11,
+							"seasons": null,
+							"overview": "By the order of H.A. Futterman, the disturbingly violent bits in the latest Freakazoid adventure are replaced by calming, mirthful images. But this doesn't stop the Lobe from kidnapping Steff, who responds by screaming some more.",
+							"seriesId": 72875,
+							"imageType": null,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:35:48",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319803,
+							"name": "Fatman and Boy Blubber",
+							"year": "1995",
+							"aired": "1995-11-25",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319803.jpg",
+							"number": 25,
+							"isMovie": 0,
+							"runtime": 20,
+							"seasons": null,
+							"overview": "Two bulky but plucky superheroes save portly young Louis from a couple of bullying dirtbags. But what is their price?",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:36:11",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319804,
+							"name": "Limbo Lock-up",
+							"year": "1995",
+							"aired": "1995-11-25",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319804.jpg",
+							"number": 26,
+							"isMovie": 0,
+							"runtime": 20,
+							"seasons": null,
+							"overview": "Freakazoid's virtuoso display of idiocy is interrupted by cyberspace's \"idiotic police\", and he is left to choose between imprisonment and a fate worse than death.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2024-04-04 15:03:54",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319805,
+							"name": "Terror Palace",
+							"year": "1995",
+							"aired": "1995-11-25",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319805.jpg",
+							"number": 27,
+							"isMovie": 0,
+							"runtime": 20,
+							"seasons": null,
+							"overview": "The Horn of Urgency is sounded, and the Huntsman runs there in a jiffy.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:36:39",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 101751,
+							"name": "In Arms Way",
+							"year": "1995",
+							"aired": "1995-12-16",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101751.jpg",
+							"number": 28,
+							"isMovie": 0,
+							"runtime": 10,
+							"seasons": null,
+							"overview": "Freakazoid's Christmas shopping is interrupted by a run-in with crime boss \"Arms\" Akimbo (whose arms are \"permanently locked in a jaunty pose\"), who is extorting money from local storekeepers by selling \"oops\" insurance.\r\n",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:37:47",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319808,
+							"name": "The Cloud",
+							"year": "1995",
+							"aired": "1995-12-16",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319808.jpg",
+							"number": 29,
+							"isMovie": 0,
+							"runtime": 12,
+							"seasons": null,
+							"overview": "In the remote Teutonic mountains of Schnitzel, a spooky cloud seems to be transforming people into clown zombies. Freakazoid arrives to solve the mystery.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:38:04",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 101752,
+							"name": "Next Time, Phone Ahead!",
+							"year": "1996",
+							"aired": "1996-02-03",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101752.jpg",
+							"number": 30,
+							"isMovie": 0,
+							"runtime": 14,
+							"seasons": null,
+							"overview": "Next Time, Phone Ahead: An alien mother ship winds up in Dexter's backyard.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:38:24",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319810,
+							"name": "Nerdator",
+							"year": "1996",
+							"aired": "1996-02-03",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319810.jpg",
+							"number": 31,
+							"isMovie": 0,
+							"runtime": 8,
+							"seasons": null,
+							"overview": "An evil alien is kidnapping all the nerds and geeks in the world, hoping to utilize their geekiness for himself, become a super-genius, and conquer the world. Freakazoid has to convince the \"Nerdator\" that being a nerd isn't all it's cracked up to be (which shouldn't be hard...)",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:38:33",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 101753,
+							"name": "House of Freakazoid",
+							"year": "1996",
+							"aired": "1996-02-10",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101753.jpg",
+							"number": 32,
+							"isMovie": 0,
+							"runtime": 9,
+							"seasons": null,
+							"overview": "A lycanthrope named Lonnie Tallbutt knocks on the Douglas' door and implores Dexter to cure him of the werewolf's curse.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:38:54",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 4319811,
+							"name": "Sewer or Later",
+							"year": "1996",
+							"aired": "1996-02-10",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4319811.jpg",
+							"number": 33,
+							"isMovie": 0,
+							"runtime": 13,
+							"seasons": null,
+							"overview": "Cobra Queen and her jewel-thieving serpents are holed up in the poorly-lit sewer. It's Freakazoid's duty to go down there after her-- but he hates sewers!",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:39:06",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "deu"],
+							"overviewTranslations": ["eng"]
+						},
+						{
+							"id": 101759,
+							"name": "The Wrath of Guitierrez",
+							"year": "1996",
+							"aired": "1996-02-17",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101759.jpg",
+							"number": 34,
+							"isMovie": 0,
+							"runtime": 22,
+							"seasons": null,
+							"overview": "Armongo Guitierrez is now able to zap himself into the internet while using the Pinnacle Chip and he plans to get revenge on Freakazoid, though will he be able to accomplish the task, despite the fact that Freakazoid defeated him before?",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": "season",
+							"lastUpdated": "2025-05-26 22:20:36",
+							"seasonNumber": 1,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "spa"],
+							"overviewTranslations": ["deu", "eng", "spa"]
+						},
+						{
+							"id": 101760,
+							"name": "Dexter's Date",
+							"year": "1996",
+							"aired": "1996-09-07",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101760.jpg",
+							"number": 1,
+							"isMovie": 0,
+							"runtime": 22,
+							"seasons": null,
+							"overview": "Dexter's date with Steph is interrupted by the Lobe, who has a plan to bring down the TV broadcasting industry.  However, Dexter finds it difficult because he needs to turn into the Freakazoid in order to stop the Lobe, but he can't abandon his one chance with Steph either.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2025-05-26 22:22:08",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "pt", "ita", "spa"],
+							"overviewTranslations": ["deu", "eng", "spa"]
+						},
+						{
+							"id": 101761,
+							"name": "The Freakazoid",
+							"year": "1996",
+							"aired": "1996-09-14",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101761.jpg",
+							"number": 2,
+							"isMovie": 0,
+							"runtime": 22,
+							"seasons": null,
+							"overview": "It's Freakazoid's birthday, so according to the Superhero Codebook, he's got to do favors for whoever asks him. Then the Lobe shows up and makes Freakazoid promise to leave him alone. Since all the other local superheroes are on a conference on some moon somewhere, Freakazoid can't ask them to help! What's a Freak to do?",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:47:31",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "pt", "ita", "spa"],
+							"overviewTranslations": ["deu", "eng", "spa"]
+						},
+						{
+							"id": 101762,
+							"name": "Mission: Freakazoid",
+							"year": "1996",
+							"aired": "1996-09-28",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101762.jpg",
+							"number": 3,
+							"isMovie": 0,
+							"runtime": 22,
+							"seasons": null,
+							"overview": "When Freakazoid's family gets imprisoned in the brutal state of Vuka Nova, Freakazoid must travel there with his friends, stop the ruthless dictator and free his loved ones; though that sounds much easier than it turns out to be as they discover some intense security at the prison.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2025-05-26 22:22:58",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "pt", "ita", "spa"],
+							"overviewTranslations": ["eng", "spa"]
+						},
+						{
+							"id": 101763,
+							"name": "Virtual Freak",
+							"year": "1996",
+							"aired": "1996-11-02",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101763.jpg",
+							"number": 4,
+							"isMovie": 0,
+							"runtime": 22,
+							"seasons": null,
+							"overview": "While playing a state of the art game at the mall, Freakazoid and Cosgrove get sucked into a bizarre virtual world; but things soon take a turn for the worse when the Lobe starts causing havoc in the mall.  Freakazoid and Cosgrove attempt to figure out a way to get out of the virtual world while Steph does all she can do from the real world, but will they get out in time to stop the Lobe?",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2025-05-26 22:23:28",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "pt", "ita", "spa"],
+							"overviewTranslations": ["eng", "spa"]
+						},
+						{
+							"id": 101764,
+							"name": "Hero Boy",
+							"year": "1996",
+							"aired": "1996-11-09",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101764.jpg",
+							"number": 5,
+							"isMovie": 0,
+							"runtime": 22,
+							"seasons": null,
+							"overview": "Guitierrez is back, though this time he has a plan to capture Freakazoid and create an evil clone, in order to make Freakazoid look bad and to ruin his reputation, though he has a couple of other tricks up his sleeve as well.  Will Freakazoid be able to stop Guiitierrez and his assistant Jocko before its too late?",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2025-05-26 22:23:50",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "pt", "ita", "spa", "spa"],
+							"overviewTranslations": ["deu", "eng", "spa", "spa"]
+						},
+						{
+							"id": 101765,
+							"name": "A Matter of Love",
+							"year": "1996",
+							"aired": "1996-11-16",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101765.jpg",
+							"number": 6,
+							"isMovie": 0,
+							"runtime": 22,
+							"seasons": null,
+							"overview": "Cosgroves gets a girlfriend, which causes Freakazoid to become upset because Cosgrove no longer has time to hang out with him anymore.  However, when Freakazoid decides to look into the issue, he discovers that she's an ancient monster who devours the energy of other people in order to stay young forever; will Freakazoid manage to save his best friend without crushing his heart and how can Freakazoid fight off a demon who can light a candle with her nose?",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2025-05-26 22:26:09",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "pt", "ita", "spa"],
+							"overviewTranslations": ["deu", "eng", "spa"]
+						},
+						{
+							"id": 101766,
+							"name": "Statuesque",
+							"year": "1996",
+							"aired": "1996-11-29",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101766.jpg",
+							"number": 7,
+							"isMovie": 0,
+							"runtime": 22,
+							"seasons": null,
+							"overview": "Jeepers (the creepy guy from \"Dance of Doom\", with the watch that turned beavers into gold) is back, and this time he's got a watch that turns people into stone, and the help of an evil demon named Vorn the Unspeakable. When Steph gets turned into stone by Jeepers's new toy, Freakazoid, Sgt. Cosgrove, and Professor Jones have to track down Jeepers and Vorn so they can change Steph back.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2025-05-26 22:26:40",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "pt", "ita", "spa"],
+							"overviewTranslations": ["deu", "eng", "spa"]
+						},
+						{
+							"id": 101767,
+							"name": "Island of Dr. Mystico",
+							"year": "1997",
+							"aired": "1997-02-07",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101767.jpg",
+							"number": 8,
+							"isMovie": 0,
+							"runtime": 22,
+							"seasons": null,
+							"overview": "While Freakazoid is in charge of flying a bunch of villains to a remote country in France, Freakazoid's plane is brought down by an evil scientist who specializes in combining humans with orangutans to form \"Orangumen\".  Freakazoid has to work with some of his closest enemies in order to escape the island and get back on track, but with an island full of orangutan warriors, escaping may be harder than expected.",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2025-05-26 22:27:09",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "pt", "ita", "spa"],
+							"overviewTranslations": ["deu", "eng", "spa"]
+						},
+						{
+							"id": 101768,
+							"name": "Two Against Freak",
+							"year": "1997",
+							"aired": "1997-02-14",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101768.jpg",
+							"number": 9,
+							"isMovie": 0,
+							"runtime": 22,
+							"seasons": null,
+							"overview": "As Freakazoid trains himself (unsuccessfully) in the art of telekinesis, Cave Guy and Cobra Queen team up to become the ultimate criminal team and pull off a big jewel heist. While Freakazoid recovers from a botched attempt at using his new powers, Cosgrove, Roddy, and the crew from the show \"\"Real-Life Police\"\" try to track down the dreadful duo of Cobra Queen and Cave Guy. When they find themselves in hot water, can Freak master his powers and come to the rescue?",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2025-05-26 22:27:31",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "pt", "ita", "spa"],
+							"overviewTranslations": ["deu", "eng", "spa"]
+						},
+						{
+							"id": 101770,
+							"name": "Freak-a-Panel",
+							"year": "1997",
+							"aired": "1997-05-31",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101770.jpg",
+							"number": 10,
+							"isMovie": 0,
+							"runtime": 11,
+							"seasons": null,
+							"overview": "While on the trail of Cave Guy, Freakazoid finds himself at a sci-fi convention and despite the fact that everyone is in costume, he needs to find the real Cave Guy and get out.  However, when Freakazoid is asked to sit on a panel for the WB and answer questions about the show, he is forced to take a detour from his search; though can he manage to escape the mediocrity and catch Cave Guy before he slips out unnoticed?",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:46:54",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "pt", "ita"],
+							"overviewTranslations": ["deu", "eng"]
+						},
+						{
+							"id": 101769,
+							"name": "Tomb of Invisibo",
+							"year": "1997",
+							"aired": "1997-05-31",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/101769.jpg",
+							"number": 11,
+							"isMovie": 0,
+							"runtime": 11,
+							"seasons": null,
+							"overview": "An evil Egyptian wizard named Invisibo escapes from his imprisonment after thousands of years, and starts wreaking havoc on the modern-day world. It's up to Freakazoid to stop him; as soon as Freak finds a way to catch a guy who's invisible!",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": null,
+							"lastUpdated": "2026-04-27 07:46:25",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["deu", "eng", "pt", "ita"],
+							"overviewTranslations": ["deu", "eng"]
+						},
+						{
+							"id": 4321353,
+							"name": "Normadeus",
+							"year": "1997",
+							"aired": "1997-06-01",
+							"image": "https://artworks.thetvdb.com/banners/episodes/72875/4321353.jpg",
+							"number": 12,
+							"isMovie": 0,
+							"runtime": 22,
+							"seasons": null,
+							"overview": "The Lobe has committed the most heinous crime ever: kidnapping Norm Abram and forcing him to build the ultimate weapon against Freakazoid. Succeeding in having a giant horn built and Freakazoid captured and tied to the end of it, the Lobe invites a few fellow enemies of Freakazoid to have a party to celebrate his upcoming demise. Gutieris wins a lottry to see which villain will kill Freakazoid, but the horn falls apart due to intentional shoddy workmanship and the villains are swiftly defeated. Breaking the Fourth Wall, all the characters appear on a stage and say this is the final episode of the show, singing \"We'll Meet Again\" in farewell. (Some of the characters can't handle the pressure and run away as the song goes on)\r\n\r\nSteven Spielberg has a cameo guest star at the end",
+							"seriesId": 72875,
+							"imageType": 12,
+							"finaleType": "series",
+							"lastUpdated": "2026-04-27 07:46:10",
+							"seasonNumber": 2,
+							"absoluteNumber": 0,
+							"nameTranslations": ["eng", "pt", "ita", "spa", "deu"],
+							"overviewTranslations": ["eng", "spa", "deu"]
+						}
+					]
+				}
+			}
+		},
+		"searchMovie": {
+			"King 19e96d64fd705871feaa8ec44e0fa870|undefined": {
+				"page": 1,
+				"results": [],
+				"total_pages": 1,
+				"total_results": 0
+			},
+			"Meteor Garden ii ep30 31|undefined": {
+				"page": 1,
+				"results": [],
+				"total_pages": 1,
+				"total_results": 0
+			},
+			"King d2bd9fc272ad897c5b05379211d850dc|undefined": {
+				"page": 1,
+				"results": [],
+				"total_pages": 1,
+				"total_results": 0
+			},
+			"Freakazoid! chip i|undefined": {
+				"page": 1,
+				"results": [],
+				"total_pages": 1,
+				"total_results": 0
+			}
+		},
+		"searchTv": {
+			"Freakazoid": {
+				"page": 1,
+				"results": [
+					{
+						"id": 4334,
+						"name": "Freakazoid!",
+						"adult": false,
+						"overview": "The adventures of  Freakazoid, a manic, insane superhero who battles with an array of super villains.",
+						"softcore": false,
+						"genre_ids": [16, 35, 10762],
+						"popularity": 16.3873,
+						"vote_count": 191,
+						"poster_path": "/ig0pc2AhY5d3GEghcxEWwo9AUtg.jpg",
+						"vote_average": 7.785,
+						"backdrop_path": "/t9owI1MGsFCIamNQmPkjUFh8b5T.jpg",
+						"original_name": "Freakazoid!",
+						"first_air_date": "1995-09-09",
+						"origin_country": ["US"],
+						"original_language": "en"
+					}
+				],
+				"total_pages": 1,
+				"total_results": 1
+			}
+		},
+		"anime": {
+			"fribb": [],
+			"titles": []
+		}
+	},
+	"requests": [
+		{
+			"name": "Freakazoid.S01E19.The.Chip.I.960p.HMAX.WEB-DL.DDP2.0.H.264-Dooky",
+			"imdbId": "tt0111970",
+			"files": [
+				{
+					"path": "br9ehmwe5buqyxq6j/Freakazoid.S01E19.The.Chip.I.960p.HMAX.WEB-DL.DDP2.0.H.264-Dooky.mkv",
+					"folder": "",
+					"duration": 1307.6
+				}
+			]
+		},
+		{
+			"name": "meteor garden ii ep30-31[jem]",
+			"imdbId": "tt0885981",
+			"files": [
+				{
+					"path": "meteor_garden_ii_ep30-31#[jem].avi/meteor_garden_ii_ep30-31#[jem].avi",
+					"folder": "",
+					"duration": 3101.6
+				}
+			]
+		},
+		{
+			"name": "King.1978.Part.1.1080p.BluRay.x264-OFT",
+			"imdbId": "tt0077038",
+			"files": [
+				{
+					"path": "king.1978.part.1.1080p.bluray.x264-oft/King.1978.Part.1.1080p.BluRay.x264-OFT.mkv",
+					"folder": "",
+					"duration": 6075.9
+				}
+			]
+		},
+		{
+			"name": "King.1978.Part3.1080p.BluRay.x264-nikt0",
+			"imdbId": "tt0077038",
+			"files": [
+				{
+					"path": "19e96d64fd705871feaa8ec44e0fa870/19e96d64fd705871feaa8ec44e0fa870.mkv",
+					"folder": "",
+					"duration": 5081
+				}
+			]
+		},
+		{
+			"name": "Freakazoid.S01E19.720p.MAX.WEB-DL.DDP2.0.H.264.DUAL-NeX",
+			"imdbId": "tt0111970",
+			"files": [
+				{
+					"path": "Freakazoid.S01E19.720p.MAX.WEB-DL.DDP2.0.H.264.DUAL-NeX.mkv",
+					"folder": "",
+					"duration": 1307.6
+				}
+			]
+		},
+		{
+			"name": "King.1978.Part2.1080p.BluRay.x264-nikt0",
+			"imdbId": "tt0077038",
+			"files": [
+				{
+					"path": "d2bd9fc272ad897c5b05379211d850dc/d2bd9fc272ad897c5b05379211d850dc.mkv",
+					"folder": "",
+					"duration": 5178
+				}
+			]
+		}
+	]
+}
