@@ -5,6 +5,7 @@ import type { OnePaceCatalogue } from '@/services/onePace';
 import onePaceList from '@/services/onePaceCatalogue.json';
 import {
 	cachedSources,
+	namedPlacesFewer,
 	placeReleases,
 	titled,
 	type Identify,
@@ -5593,5 +5594,21 @@ describe('two segment titles a file glues together', () => {
 			recordedSources(gluedSegments.answers)
 		);
 		expect(placed.files.find((f) => f.path.includes(name))).toMatchObject({ season, episode });
+	});
+});
+
+describe("a by-name title that places fewer of a release's files than the id it holds", () => {
+	// zurg's acquisition guard asks DMM's name lookup, which answered the 1975 Swiss Family Robinson
+	// (tt0072573) for `Die.schweizer.Familie.Robinson.S01.GERMAN.DUBBED`, holding Flone of the
+	// Mysterious Island's id (tt0168341), which places all 50 of its files (2026-12-18)
+	it('yields to the id the release holds', async () => {
+		const request = secondTitleFewer.requests[0] as PlaceRequest;
+		const from = recordedSources(secondTitleFewer.answers);
+		expect(await namedPlacesFewer(request, 'tt0072573', from, Infinity)).toBe(true);
+		// the id it holds is never "fewer" than itself, and a release with no id has nothing to keep
+		expect(await namedPlacesFewer(request, request.imdbId!, from, Infinity)).toBe(false);
+		expect(
+			await namedPlacesFewer({ ...request, imdbId: null }, 'tt0072573', from, Infinity)
+		).toBe(false);
 	});
 });

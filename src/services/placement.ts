@@ -1917,6 +1917,33 @@ async function resolve(
 }
 
 /**
+ * Whether a title a release's name names places fewer of its files than the id the release holds: the
+ * by-name answer then yields to that id, as `secondLook` keeps the id sent. `Die.schweizer.Familie.
+ * Robinson.S01` names the 1975 Swiss Family Robinson (19 of its 50 files), where the id it holds,
+ * Flone of the Mysterious Island's, places all 50.
+ */
+export async function namedPlacesFewer(
+	release: PlaceRequest,
+	named: string,
+	sources: PlacementSources,
+	deadline: number
+): Promise<boolean> {
+	if (!release.imdbId || release.imdbId === named || release.files.length === 0) return false;
+	const ask = { ...release, parts: true as const, shows: true as const };
+	const none: Identify = async (list) => list.map(() => null);
+	const { releases } = await placeReleases(
+		[ask, { ...ask, imdbId: named }],
+		none,
+		sources,
+		deadline
+	);
+	if (releases.some((answer) => answer.skipped)) return false;
+	const count = (answer: PlacedRelease) => answer.files.filter((f) => f.season !== null).length;
+	const [held, byName] = releases.map(count);
+	return byName < held;
+}
+
+/**
  * The TMDB show a series TMDB's find does not know is, where IMDb's own id of the first episode of each
  * of its seasons finds an episode of that one show: IMDb's Bleach: Thousand-Year Blood War
  * (tt14986406), whose four seasons' first episodes are Bleach's (30984) S2E1, E14, E27 and E41. Never a
