@@ -1889,6 +1889,11 @@ async function resolve(
 	if (typeof tmdbId !== 'number') {
 		if (kind === 'movie') return { kind, imdbId, tmdbId: null };
 		const listed = await listedSeries(imdbId, sources);
+		// an episode list that cannot be read bridges nothing
+		const bridged = listed
+			? await seriesOfEpisodes(imdbId, listed, sources).catch(() => null)
+			: null;
+		if (bridged !== null) return { kind: 'tv', imdbId, tmdbId: bridged };
 		return listed
 			? { kind: 'tv', imdbId, tmdbId: null, listed }
 			: { kind, imdbId, tmdbId: null };
@@ -1900,6 +1905,39 @@ async function resolve(
 		return { kind, imdbId, tmdbId: null, ...(listed ? { listed } : {}) };
 	}
 	return { kind, imdbId, tmdbId };
+}
+
+/**
+ * The TMDB show a series TMDB's find does not know is, where IMDb's own id of the first episode of each
+ * of its seasons finds an episode of that one show: IMDb's Bleach: Thousand-Year Blood War
+ * (tt14986406), whose four seasons' first episodes are Bleach's (30984) S2E1, E14, E27 and E41. Never a
+ * series whose seasons TMDB keeps as shows of their own (IMDb's Monster, `splitSeries`'s). Null else.
+ */
+async function seriesOfEpisodes(
+	imdbId: string,
+	listed: ImdbSeries,
+	sources: PlacementSources
+): Promise<number | null> {
+	const seasons = [
+		...new Set(
+			listed.episodes.flatMap((row) =>
+				row.season !== null && row.season > 0 ? [row.season] : []
+			)
+		),
+	];
+	if (seasons.length === 0) return null;
+	const shows = await Promise.all(
+		seasons.map(async (season) => {
+			const ids = await sources.seasonEpisodes(imdbId, season);
+			const first = [...(ids ?? new Map<number, string>())].sort((a, b) => a[0] - b[0])[0];
+			const hit = first ? (await sources.find(first[1]))?.tv_episode_results?.[0] : null;
+			return typeof hit?.show_id === 'number' ? hit.show_id : null;
+		})
+	);
+	const found = new Set(shows);
+	if (found.size !== 1 || found.has(null)) return null;
+	const [tmdbId] = found as Set<number>;
+	return deleted(await sources.show(tmdbId)) ? null : tmdbId;
 }
 
 /**

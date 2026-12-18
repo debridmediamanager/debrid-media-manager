@@ -54,6 +54,7 @@ import firefly from '@/test/fixtures/placement/firefly-1437.json';
 import giftSeoul from '@/test/fixtures/placement/gift-seoul-busters.json';
 import heartTitle from '@/test/fixtures/placement/heart-in-title.json';
 import spelled from '@/test/fixtures/placement/identifier-titles-spelled.json';
+import imdbSeriesByEpisodes from '@/test/fixtures/placement/imdb-series-tmdb-finds-by-episodes.json';
 import imdbSeriesSplit from '@/test/fixtures/placement/imdb-series-split-on-tmdb.json';
 import imdbSeries from '@/test/fixtures/placement/imdb-series.json';
 import kitchenNightmares from '@/test/fixtures/placement/kitchen-nightmares-tvdb.json';
@@ -5488,5 +5489,29 @@ describe('a file titled as an episode TVDB lists and TMDB does not', () => {
 			tvdbEpisodeId: tvdb,
 		});
 		expect(before.releases[0].files.filter((f) => f.season === null)).toEqual([]);
+	});
+});
+
+describe('a series TMDB\'s find does not know, whose seasons\' episodes it does', () => {
+	// rex-fun 2026-12-18: `Feibanyama-Bleach Thousand Year Blood War S01E44`-`E48`, sent with IMDb's
+	// Bleach: Thousand-Year Blood War (tt14986406), came back with no show and no file placed: TMDB's
+	// find knows that id not at all, and the group joined to the name hid the anime index's title.
+	// IMDb's first episode of each of its four seasons is Bleach's (30984) S2E1, E14, E27 and E41.
+	it.each([44, 45, 46, 48])('places S01E%i on Bleach', async (n) => {
+		const request = imdbSeriesByEpisodes.requests.find((r) =>
+			r.name.includes(`S01E${n}`)
+		) as PlaceRequest;
+		const data = imdbSeriesByEpisodes;
+		const index = buildAnimeIndex(
+			buildFranchiseIndex(data.answers.anime.fribb as FribbAnimeEntry[]),
+			data.answers.anime.titles
+		);
+		const {
+			releases: [placed],
+		} = await place([{ ...request, parts: true, shows: true }], Infinity, {
+			...recordedSources(data.answers),
+			anime: async () => index,
+		});
+		expect([placed.tmdbId, placed.files[0].season, placed.files[0].episode]).toEqual([30984, 2, n]);
 	});
 });
