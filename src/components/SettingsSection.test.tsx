@@ -215,6 +215,17 @@ describe('SettingsSection', () => {
 		expect(localStorage.getItem('settings:player')).toBe(value);
 	});
 
+	it('offers Plush under Windows', async () => {
+		render(<SettingsSection />);
+		const user = userEvent.setup();
+
+		const playerContainer = screen.getByText('Video player').closest('div')!;
+		const playerSelect = within(playerContainer).getByRole('combobox');
+		await user.selectOptions(playerSelect, 'windows2/plush');
+
+		expect(localStorage.getItem('settings:player')).toBe('windows2/plush');
+	});
+
 	it('loads persisted preferences and updates each toggle', async () => {
 		localStorage.setItem('settings:player', 'ios/infuse');
 		localStorage.setItem('settings:movieMaxSize', '15');

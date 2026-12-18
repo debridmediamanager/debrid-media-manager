@@ -175,6 +175,17 @@ describe('buildPlayerIntent', () => {
 		expect(new URL(intent).searchParams.get('url')).toBe(withQuery);
 	});
 
+	// Plush (Windows) registers plush://play?url=<encoded>, per its developer.
+	// The stream is one query value, so a TorBox token's `&` must stay inside it.
+	it('builds a Plush intent with the stream URL encoded', () => {
+		const withQuery = 'https://store-01.torbox.app/dl/movie.mkv?token=abc123&redirect=true';
+
+		const intent = buildPlayerIntent('windows2', 'plush', withQuery, 'fallback');
+
+		expect(intent).toBe(`plush://play?url=${encodeURIComponent(withQuery)}`);
+		expect(new URL(intent).searchParams.get('url')).toBe(withQuery);
+	});
+
 	it('uses the caller-supplied fallback for an unknown os', () => {
 		expect(buildPlayerIntent('realdebrid', 'infuse', url, 'https://fallback')).toBe(
 			'https://fallback'

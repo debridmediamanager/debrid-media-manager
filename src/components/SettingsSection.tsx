@@ -561,6 +561,7 @@ export const SettingsSection = () => {
 									<optgroup label="Windows">
 										<option value="windows/vlc">VLC</option>
 										<option value="windows/potplayer">PotPlayer</option>
+										<option value="windows2/plush">Plush</option>
 									</optgroup>
 								</select>
 							</div>

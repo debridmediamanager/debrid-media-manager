@@ -111,6 +111,11 @@ export const buildPlayerIntent = (
 	if (os === 'windows') {
 		return `${player}://${downloadUrl}`;
 	}
+	// Plush registers plush://play?url=<encoded>; the stream is one query value,
+	// so a TorBox token's `&` stays inside it rather than starting a new parameter.
+	if (os === 'windows2') {
+		return `${player}://play?url=${encodeURIComponent(downloadUrl)}`;
+	}
 	return fallbackUrl;
 };
 
