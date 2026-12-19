@@ -2,7 +2,7 @@ import { ImdbSearchService } from '@/services/database/imdbSearch';
 import { getBlocklist, isHashBlocked } from '@/services/takedown/blocklist';
 import { prisma } from '@/utils/prisma';
 import { Prisma } from '@prisma/client';
-import { BookProvider } from './providers';
+import { BookProvider, ENABLED_PROVIDERS } from './providers';
 
 /**
  * Search over the books catalog (`Book` joined to `BookTorrent`).
@@ -68,12 +68,15 @@ const providersOf = (r: Pick<Row, 'cachedTb' | 'cachedPm' | 'cachedAd'>): BookPr
 			['ad', r.cachedAd],
 		] as const
 	)
-		.filter(([, cached]) => Boolean(Number(cached)))
+		.filter(([p, cached]) => Boolean(Number(cached)) && ENABLED_PROVIDERS.includes(p))
 		.map(([p]) => p);
 
 /** The fulltext keyword for a query, or null when the index holds none of its words. */
 export function bookKeyword(query: string): string | null {
-	return /[\p{L}\p{N}]{3}/u.test(query) ? ImdbSearchService.fulltextKeyword(query) : null;
+	// The index splits on punctuation, so the query has to as well: a pasted DOI
+	// ("10.1177/0734371x20985105") is otherwise one word that no indexed token matches.
+	const words = query.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+	return /[\p{L}\p{N}]{3}/u.test(words) ? ImdbSearchService.fulltextKeyword(words) : null;
 }
 
 export async function searchBooks(
@@ -89,7 +92,7 @@ export async function searchBooks(
 		FROM Book b
 		JOIN BookTorrent t ON t.btih = b.btih
 		WHERE MATCH(b.title, b.author) AGAINST (${keyword} IN BOOLEAN MODE)
-			AND (t.cachedTb OR t.cachedPm OR t.cachedAd)
+			AND (t.cachedTb OR t.cachedPm)
 			${blocked.length ? Prisma.sql`AND b.btih NOT IN (${Prisma.join(blocked)})` : Prisma.empty}
 		ORDER BY MATCH(b.title, b.author) AGAINST (${keyword} IN BOOLEAN MODE) DESC, CHAR_LENGTH(b.title), b.id
 		LIMIT ${SEARCH_PAGE_SIZE + 1} OFFSET ${page * SEARCH_PAGE_SIZE}`);

@@ -68,7 +68,7 @@ const sponsorLinks = [
 	{
 		href: '/books',
 		label: 'Books',
-		description: 'Books cached on your TorBox, Premiumize or AllDebrid, for sponsors',
+		description: 'Books cached on your TorBox or Premiumize, for sponsors',
 		color: 'border-rose-500 bg-rose-900/30 text-rose-100 hover:bg-rose-800/50',
 	},
 	{

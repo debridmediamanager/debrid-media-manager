@@ -3,16 +3,12 @@ import { locateFile, RangeReader, rangesAcross, Span, tarMember, zipMember } fro
 import { BookProvider, listTorrentFiles } from './providers';
 
 /**
- * What the download endpoint hands back for a book on one service.
- *
- * `direct`: the book is a whole file on the service, so the browser downloads it
- * from the service's own link and DMM carries none of its bytes. `span`: the book
- * is a slice of a tar or zip (Anna's Archive's own, or the zip a service packed
- * the torrent into), which DMM reads by range from the user's link and streams.
+ * Where a book's bytes are on one service: a span of the user's own links (the
+ * whole file, a member of a tar or zip, or of the zip a service packed the
+ * torrent into), and the name to save it under. A whole file is a span too, so the
+ * browser always saves it under that name rather than the service's md5 name.
  */
-export type ResolvedBook =
-	| { kind: 'direct'; url: string; filename: string }
-	| { kind: 'span'; span: Span; filename: string };
+export type ResolvedBook = { span: Span; filename: string };
 
 const unsafe = /[\\/:*?"<>|\u0000-\u001f]+/g;
 
@@ -59,25 +55,24 @@ export async function resolveBook(
 	key: string,
 	read: RangeReader = fetchRange
 ): Promise<ResolvedBook> {
-	const files = await listTorrentFiles(provider, key, book.btih);
-	const located = await locateFile(files, book.path, read);
-	if (book.member === 'tar' && book.memberOffset !== null) {
-		const { span, name } = await tarMember(located, book.memberOffset, book.size, read);
-		return { kind: 'span', span, filename: bookFilename(book, book.ext || extOf(name)) };
+	const torrent = await listTorrentFiles(provider, key, book.btih);
+	try {
+		const located = await locateFile(torrent.files, book.path, read);
+		if (book.member === 'tar' && book.memberOffset !== null) {
+			const { span, name } = await tarMember(located, book.memberOffset, book.size, read);
+			return { span, filename: bookFilename(book, book.ext || extOf(name)) };
+		}
+		if (book.member === 'zip' && book.memberOffset !== null) {
+			const span = await zipMember(located, book.memberOffset, book.size, read);
+			return { span, filename: bookFilename(book, book.ext) };
+		}
+		return {
+			span: { ...located, length: book.size || located.length },
+			filename: bookFilename(book, book.ext || extOf(book.path)),
+		};
+	} finally {
+		await torrent.release();
 	}
-	if (book.member === 'zip' && book.memberOffset !== null) {
-		const span = await zipMember(located, book.memberOffset, book.size, read);
-		return { kind: 'span', span, filename: bookFilename(book, book.ext) };
-	}
-	const filename = bookFilename(book, book.ext || extOf(book.path));
-	if (
-		located.parts.length === 1 &&
-		located.start === 0 &&
-		located.length === located.parts[0].size
-	) {
-		return { kind: 'direct', url: located.parts[0].url, filename };
-	}
-	return { kind: 'span', span: { ...located, length: book.size || located.length }, filename };
 }
 
 /** The span's bytes as they arrive, one range request per part it touches. */

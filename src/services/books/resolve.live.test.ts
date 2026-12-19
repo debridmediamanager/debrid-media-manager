@@ -7,8 +7,8 @@
  * The books are rows of the catalog (2026-12-19): a LibGen book TorBox and
  * Premiumize both serve from their own zip of `r_752000` (on Premiumize it is the
  * member that crosses from `.z01` into `.zip`), a Z-Library book inside a 216 GB
- * pilimi tar, and a Sci-Hub paper inside a stored zip. TorBox keeps what it adds,
- * so the torrent added here is deleted again afterwards.
+ * pilimi tar, and a Sci-Hub paper inside a stored zip. The download deletes the
+ * TorBox torrent it added itself; afterAll only cleans up if that ever fails.
  */
 import { deleteTorrent, getTorrentList } from '@/services/torbox';
 import { createHash } from 'crypto';
@@ -58,25 +58,19 @@ const sciHub = book({
 async function md5Of(b: BookRecord, provider: BookProvider, key: string) {
 	const resolved = await resolveBook(b, provider, key);
 	const hash = createHash('md5');
-	if (resolved.kind === 'direct') {
-		hash.update(new Uint8Array(await (await fetch(resolved.url)).arrayBuffer()));
-	} else {
-		for await (const chunk of streamSpan(resolved.span)) hash.update(chunk);
-	}
-	return { kind: resolved.kind, md5: hash.digest('hex'), filename: resolved.filename };
+	for await (const chunk of streamSpan(resolved.span)) hash.update(chunk);
+	return { md5: hash.digest('hex'), filename: resolved.filename };
 }
 
 describe.skipIf(!PM)('books on Premiumize (live)', () => {
 	it('reads a member that crosses split-zip volumes', async () => {
 		expect(await md5Of(crossing, 'pm', PM!)).toMatchObject({
-			kind: 'span',
 			md5: '797d00501d4bc4032f39dd6dd02933ce',
 		});
 	}, 120_000);
 
 	it('reads a Z-Library book out of its tar', async () => {
 		expect(await md5Of(zlibTar, 'pm', PM!)).toEqual({
-			kind: 'span',
 			md5: '1f4199a1eaaa33a3d79ba8c7f8315111',
 			filename: 'Test.epub',
 		});
@@ -105,10 +99,12 @@ describe.skipIf(!TB)('books on TorBox (live)', () => {
 		for (const t of await withR752()) await deleteTorrent(TB!, t.id);
 	});
 
-	it('reads a LibGen book out of the zip TorBox packed the torrent into', async () => {
+	it('reads a LibGen book out of the zip TorBox packed the torrent into, and leaves no torrent', async () => {
+		// The links are resolved, then the torrent this download added is deleted, and the
+		// bytes are read after that: TorBox links outlive the torrent.
 		expect(await md5Of(plain, 'tb', TB!)).toMatchObject({
-			kind: 'span',
 			md5: '766c6dd26a43c7b4e54fd60cb9fe709c',
 		});
+		if (!hadIt) expect(await withR752()).toEqual([]);
 	}, 120_000);
 });

@@ -137,25 +137,16 @@ describe('POST /api/books/download', () => {
 		expect(res._getData()).toEqual({ error: 'Premiumize no longer has this book cached' });
 	});
 
-	it('hands a whole file over as the service link', async () => {
-		vi.mocked(getBook).mockResolvedValue(BOOK);
-		vi.mocked(resolveBook).mockResolvedValue({
-			kind: 'direct',
-			url: 'https://cdn.example/b.pdf',
-			filename: 'A.pdf',
-		});
-		const { res } = await download({ id: 7, provider: 'pm' }, sponsor());
-		expect(res._getData()).toEqual({
-			kind: 'direct',
-			url: 'https://cdn.example/b.pdf',
-			filename: 'A.pdf',
-		});
+	it('refuses AllDebrid, whose path has never run against a real account', async () => {
+		vi.mocked(getBook).mockResolvedValue({ ...BOOK, providers: ['pm', 'ad'] });
+		const { res } = await download({ id: 7, provider: 'ad' }, sponsor());
+		expect(res._getStatusCode()).toBe(400);
+		expect(resolveBook).not.toHaveBeenCalled();
 	});
 
 	it('hands a slice over as the ranges the browser reads from the service, across parts', async () => {
 		vi.mocked(getBook).mockResolvedValue(BOOK);
 		vi.mocked(resolveBook).mockResolvedValue({
-			kind: 'span',
 			span: SPAN,
 			filename: 'A Book - Someone.pdf',
 		});
@@ -176,7 +167,6 @@ describe('POST /api/books/download', () => {
 	it('streams the slice itself when the browser asks it to', async () => {
 		vi.mocked(getBook).mockResolvedValue(BOOK);
 		vi.mocked(resolveBook).mockResolvedValue({
-			kind: 'span',
 			span: SPAN,
 			filename: 'Café – A.pdf',
 		});

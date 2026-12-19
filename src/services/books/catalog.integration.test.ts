@@ -127,8 +127,10 @@ describe.skipIf(!dockerAvailable)('Books catalog on MySQL 8.0.36 (Integration)',
 
 	it('finds a Sci-Hub paper by its DOI', async () => {
 		setBlocklistForTests([]);
-		const found = await catalog.searchBooks('0734371x20985105');
-		expect(found?.results.map((r) => r.title)).toEqual(['10.1177/0734371x20985105']);
+		for (const query of ['0734371x20985105', '10.1177/0734371x20985105']) {
+			const found = await catalog.searchBooks(query);
+			expect(found?.results.map((r) => r.title)).toEqual(['10.1177/0734371x20985105']);
+		}
 	});
 
 	it('leaves out torrents taken down, in search and by id', async () => {

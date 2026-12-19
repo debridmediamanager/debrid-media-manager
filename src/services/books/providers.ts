@@ -6,7 +6,12 @@ import {
 	uploadMagnetAd,
 } from '@/services/allDebrid';
 import { directDownloadPremiumize } from '@/services/premiumize';
-import { createTorrent, getTorrentList, requestDownloadLink } from '@/services/torbox';
+import {
+	createTorrent,
+	deleteTorrent,
+	getTorrentList,
+	requestDownloadLink,
+} from '@/services/torbox';
 import { TorBoxTorrentInfo } from '@/services/types';
 import { ListedFile } from './locate';
 
@@ -18,11 +23,27 @@ import { ListedFile } from './locate';
  * does not come back `ready` is deleted again. A torrent the service no longer
  * has is a NotCachedError, which the page reports instead of a download.
  *
- * TorBox keeps what it adds in the user's list (re-adding returns the same id),
- * as every DMM add does; Premiumize's directdl leaves nothing behind.
+ * Nothing is left on the account. Premiumize's directdl adds nothing. TorBox has
+ * to add the torrent to hand out links, and its links keep serving after the
+ * torrent is deleted (a range read still answered 206 65 s after the delete,
+ * 2026-12-19), so `release` deletes a torrent this download added once its links
+ * are out. A torrent TorBox already listed before (re-adding returns the same id,
+ * with its original `created_at`) is the user's own and stays.
  */
 
 export type BookProvider = 'tb' | 'pm' | 'ad';
+
+/**
+ * The services the page offers. AllDebrid's path is written but has never run
+ * against a real account (the test account sat at its magnet cap), so it stays
+ * off until it has.
+ */
+export const ENABLED_PROVIDERS: BookProvider[] = ['tb', 'pm'];
+
+export type TorrentFiles = { files: ListedFile[]; release: () => Promise<void> };
+
+/** How recent `created_at` has to be for the torrent to count as added by this download. */
+const ADDED_JUST_NOW_MS = 5 * 60_000;
 
 export const PROVIDER_NAMES: Record<BookProvider, string> = {
 	tb: 'TorBox',
@@ -32,8 +53,9 @@ export const PROVIDER_NAMES: Record<BookProvider, string> = {
 
 export class NotCachedError extends Error {}
 
-async function torboxFiles(key: string, hash: string): Promise<ListedFile[]> {
-	const added = await createTorrent(key, { magnet: hash, add_only_if_cached: true });
+async function torboxFiles(key: string, hash: string): Promise<TorrentFiles> {
+	const addedAt = Date.now();
+	const added = await createTorrent(key, { magnet: hash, add_only_if_cached: true, seed: '3' });
 	const torrentId = added.data?.torrent_id;
 	if (!added.success || !torrentId)
 		throw new NotCachedError(added.detail || 'TorBox does not have it cached');
@@ -41,29 +63,39 @@ async function torboxFiles(key: string, hash: string): Promise<ListedFile[]> {
 	const torrent = (
 		Array.isArray(listed.data) ? listed.data[0] : listed.data
 	) as TorBoxTorrentInfo | null;
-	return (torrent?.files ?? []).map((f) => ({
-		path: f.name,
-		size: f.size,
-		link: async () => {
-			const dl = await requestDownloadLink(key, { torrent_id: torrentId, file_id: f.id });
-			if (!dl.success || !dl.data)
-				throw new Error(dl.detail || 'TorBox gave no download link');
-			return dl.data;
+	const created = Date.parse(torrent?.created_at ?? '');
+	const ours = Number.isFinite(created) && created >= addedAt - ADDED_JUST_NOW_MS;
+	return {
+		files: (torrent?.files ?? []).map((f) => ({
+			path: f.name,
+			size: f.size,
+			link: async () => {
+				const dl = await requestDownloadLink(key, { torrent_id: torrentId, file_id: f.id });
+				if (!dl.success || !dl.data)
+					throw new Error(dl.detail || 'TorBox gave no download link');
+				return dl.data;
+			},
+		})),
+		release: async () => {
+			if (ours) await deleteTorrent(key, torrentId).catch(() => undefined);
 		},
-	}));
+	};
 }
 
-async function premiumizeFiles(key: string, hash: string): Promise<ListedFile[]> {
+async function premiumizeFiles(key: string, hash: string): Promise<TorrentFiles> {
 	const files = await directDownloadPremiumize(key, hash);
 	if (files.length === 0) throw new NotCachedError('Premiumize does not have it cached');
-	return files.map((f) => ({
-		path: f.path,
-		size: Number(f.size ?? 0),
-		link: async () => f.link,
-	}));
+	return {
+		files: files.map((f) => ({
+			path: f.path,
+			size: Number(f.size ?? 0),
+			link: async () => f.link,
+		})),
+		release: async () => undefined,
+	};
 }
 
-async function allDebridFiles(key: string, hash: string): Promise<ListedFile[]> {
+async function allDebridFiles(key: string, hash: string): Promise<TorrentFiles> {
 	const upload = await uploadMagnetAd(key, hash);
 	if (!upload.id) throw new Error(upload.error?.message || 'AllDebrid refused the magnet');
 	if (!upload.ready) {
@@ -71,14 +103,22 @@ async function allDebridFiles(key: string, hash: string): Promise<ListedFile[]> 
 		throw new NotCachedError('AllDebrid does not have it cached');
 	}
 	const files = (await getMagnetFiles(key, [upload.id])).magnets[0]?.files ?? [];
-	return flattenMagnetFiles(files).map((f) => ({
-		path: f.n,
-		size: Number(f.s ?? 0),
-		link: async () => (await unlockLink(key, f.l!)).link,
-	}));
+	return {
+		files: flattenMagnetFiles(files).map((f) => ({
+			path: f.n,
+			size: Number(f.s ?? 0),
+			link: async () => (await unlockLink(key, f.l!)).link,
+		})),
+		// Untested: whether AllDebrid links outlive the magnet is unknown, so it stays.
+		release: async () => undefined,
+	};
 }
 
-export function listTorrentFiles(provider: BookProvider, key: string, hash: string) {
+export function listTorrentFiles(
+	provider: BookProvider,
+	key: string,
+	hash: string
+): Promise<TorrentFiles> {
 	switch (provider) {
 		case 'tb':
 			return torboxFiles(key, hash);

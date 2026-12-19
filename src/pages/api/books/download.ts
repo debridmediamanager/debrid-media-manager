@@ -1,7 +1,12 @@
 import { ArchiveError } from '@/services/books/archive';
 import { getBook } from '@/services/books/catalog';
 import { BookNotFoundError, rangesAcross } from '@/services/books/locate';
-import { BookProvider, NotCachedError, PROVIDER_NAMES } from '@/services/books/providers';
+import {
+	BookProvider,
+	ENABLED_PROVIDERS,
+	NotCachedError,
+	PROVIDER_NAMES,
+} from '@/services/books/providers';
 import { resolveBook, streamSpan } from '@/services/books/resolve';
 import { RATE_LIMIT_CONFIGS } from '@/services/rateLimit/configs';
 import { checkRateLimitFor } from '@/services/rateLimit/withRateLimit';
@@ -11,18 +16,17 @@ import { NextApiRequest, NextApiResponse } from 'next';
 
 export const config = { api: { responseLimit: false } };
 
-const PROVIDERS = new Set<BookProvider>(['tb', 'pm', 'ad']);
+const PROVIDERS = new Set<BookProvider>(ENABLED_PROVIDERS);
 
 /**
  * POST {id, provider[, stream]} with the user's key for that service as `Authorization: Bearer`.
  *
- * DMM finds the book and hands back where its bytes are; the browser fetches them
- * from the service itself, so no book passes through DMM:
- *  - `{kind: 'direct', url, filename}` when the book is a file of its own;
- *  - `{kind: 'ranges', ranges, length, filename}` when it is a slice of a tar or zip
- *    (Anna's Archive's own, or the zip TorBox and Premiumize pack a many-file torrent
- *    into, which is most of them). TorBox's CDN allows debridmediamanager.com's
- *    range reads and Premiumize's allows any origin (checked 2026-12-19).
+ * DMM finds the book and answers `{kind: 'ranges', ranges, length, filename}`: the
+ * byte ranges of the user's own links that hold it (the whole file, a member of a
+ * tar or zip, or of the zip TorBox and Premiumize pack a many-file torrent into,
+ * which is most of them). The browser fetches them from the service itself, so no
+ * book passes through DMM: TorBox's CDN allows debridmediamanager.com's range
+ * reads and Premiumize's allows any origin (checked 2026-12-19).
  * With `stream: true` the slice is instead read here and streamed as an attachment,
  * for a browser that could not fetch it from the service directly.
  */
@@ -77,11 +81,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return res.status(502).json({ error: `Could not reach ${name}. Try again.` });
 	}
 
-	if (resolved.kind === 'direct') {
-		return res
-			.status(200)
-			.json({ kind: 'direct', url: resolved.url, filename: resolved.filename });
-	}
 	if (req.body?.stream !== true) {
 		return res.status(200).json({
 			kind: 'ranges',

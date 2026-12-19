@@ -1,5 +1,5 @@
 import { BackToDashboard, SponsorStrip } from '@/components/IndexerSetup';
-import { useAllDebridApiKey, usePremiumizeCredential, useTorBoxAccessToken } from '@/hooks/auth';
+import { usePremiumizeCredential, useTorBoxAccessToken } from '@/hooks/auth';
 import { sponsorHeaders, useSponsor } from '@/hooks/useSponsor';
 import type { BookResult } from '@/services/books/catalog';
 import type { BookProvider } from '@/services/books/providers';
@@ -72,7 +72,8 @@ export default function BooksPage() {
 	const keys: Record<BookProvider, string | null | undefined> = {
 		tb: useTorBoxAccessToken(),
 		pm: usePremiumizeCredential(),
-		ad: useAllDebridApiKey(),
+		// AllDebrid stays off until its path has run once (see ENABLED_PROVIDERS).
+		ad: null,
 	};
 	const [query, setQuery] = useState('');
 	const [searched, setSearched] = useState('');
@@ -129,10 +130,6 @@ export default function BooksPage() {
 			const res = await ask(false);
 			const body = await res.json().catch(() => ({}));
 			if (!res.ok) throw new Error(body.error || `Download failed (${res.status})`);
-			if (body.kind === 'direct') {
-				window.location.assign(body.url);
-				return;
-			}
 			try {
 				saveBlob(await fetchRanges(body.ranges), body.filename);
 			} catch {
@@ -169,8 +166,8 @@ export default function BooksPage() {
 			{!isSponsor && <SponsorStrip sponsorRef="books" />}
 			{isSponsor && linked.length === 0 && (
 				<p className="rounded border border-gray-700 bg-gray-800/60 px-3 py-2 text-sm text-gray-300">
-					Books download through your own TorBox, Premiumize or AllDebrid account. Log in
-					to one of them to get the download buttons.
+					Books download through your own TorBox or Premiumize account. Log in to one of
+					them to get the download buttons.
 				</p>
 			)}
 			<form onSubmit={onSubmit} className="flex gap-2">
