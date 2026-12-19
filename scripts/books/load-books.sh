@@ -19,6 +19,13 @@ SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
 DROP TABLE IF EXISTS BookTorrent_load, Book_load, BookTorrent_old, Book_old;
 CREATE TABLE BookTorrent_load LIKE BookTorrent;
 CREATE TABLE Book_load LIKE Book;
+-- Add the DOI index on the empty staging table for pre-index installations.
+SET @ddl = IF(EXISTS(SELECT 1 FROM information_schema.statistics
+  WHERE table_schema=DATABASE() AND table_name='Book_load' AND index_name='Book_title_idx'),
+  'DO 0', 'ALTER TABLE Book_load ADD INDEX Book_title_idx (title(160))');
+PREPARE add_title_index FROM @ddl;
+EXECUTE add_title_index;
+DEALLOCATE PREPARE add_title_index;
 LOAD DATA LOCAL INFILE '$dir/torrents.tsv' INTO TABLE BookTorrent_load
   CHARACTER SET utf8mb4 FIELDS TERMINATED BY '\t' ESCAPED BY '' LINES TERMINATED BY '\n' IGNORE 1 LINES
   (btih, name, collection, cachedTb, cachedPm, cachedAd);
@@ -26,6 +33,14 @@ LOAD DATA LOCAL INFILE '$dir/books.tsv' INTO TABLE Book_load
   CHARACTER SET utf8mb4 FIELDS TERMINATED BY '\t' ESCAPED BY '' LINES TERMINATED BY '\n' IGNORE 1 LINES
   (btih, path, @member, @memberOffset, size, title, author, year, ext, language, @md5, collection)
   SET member = NULLIF(@member, ''), memberOffset = NULLIF(@memberOffset, ''), md5 = NULLIF(@md5, '');
+-- A missing digest leaves a visible book that cannot be saved. Stop before
+-- the swap if the source is empty, malformed or from a pre-verification build.
+CREATE TEMPORARY TABLE VerifiedBooks (ok INT NOT NULL CHECK (ok = 1));
+INSERT INTO VerifiedBooks VALUES (
+  EXISTS (SELECT 1 FROM Book_load)
+  AND NOT EXISTS (SELECT 1 FROM Book_load
+    WHERE size <= 0 OR md5 IS NULL OR md5 NOT REGEXP '^[0-9a-fA-F]{32}$')
+);
 RENAME TABLE BookTorrent TO BookTorrent_old, BookTorrent_load TO BookTorrent,
              Book TO Book_old, Book_load TO Book;
 DROP TABLE BookTorrent_old, Book_old;

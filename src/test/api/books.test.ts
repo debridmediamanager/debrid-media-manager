@@ -21,6 +21,7 @@ vi.mock('@/services/books/catalog', () => ({
 vi.mock('@/services/books/resolve', () => ({ resolveBook: vi.fn(), streamSpan: vi.fn() }));
 
 const BOOK = {
+	md5: '797d00501d4bc4032f39dd6dd02933ce',
 	id: 7,
 	btih: '0110649ba72712e0cfe6355963c28a9c5b1b8a1d',
 	path: '752000/797d00501d4bc4032f39dd6dd02933ce',
@@ -95,13 +96,24 @@ describe('GET /api/books/search', () => {
 		expect(res._getStatusCode()).toBe(200);
 		expect(searchBooks).toHaveBeenCalledWith('dune', 9);
 	});
+
+	it('keeps the complete DOI while retaining the fulltext query limit', async () => {
+		vi.mocked(searchBooks).mockResolvedValue({ results: [], hasMore: false });
+		const headers = { 'x-dmm-sponsor': activeSponsor() };
+		const suffix = 'a'.repeat(220);
+		const doi = `https://doi.org/10.1177/${suffix}`;
+		await search({ q: doi }, headers);
+		expect(searchBooks).toHaveBeenLastCalledWith(doi, 0);
+		await search({ q: suffix }, headers);
+		expect(searchBooks).toHaveBeenLastCalledWith(suffix.slice(0, 200), 0);
+	});
 });
 
 describe('POST /api/books/download', () => {
 	it('stops a sponsorship past its download budget', async () => {
 		vi.mocked(checkRateLimitFor).mockResolvedValue(false);
 		const { res } = await download(
-			{ id: 7, provider: 'pm' },
+			{ id: 7, md5: BOOK.md5, provider: 'pm' },
 			{ 'x-dmm-sponsor': activeSponsor(), authorization: 'Bearer pm-key' }
 		);
 		expect(res._getStatusCode()).toBe(429);
@@ -112,7 +124,7 @@ describe('POST /api/books/download', () => {
 
 	it('is for sponsors only', async () => {
 		const { res } = await download(
-			{ id: 7, provider: 'pm' },
+			{ id: 7, md5: BOOK.md5, provider: 'pm' },
 			{ authorization: 'Bearer pm-key' }
 		);
 		expect(res._getStatusCode()).toBe(401);
@@ -120,7 +132,7 @@ describe('POST /api/books/download', () => {
 
 	it("needs the user's own key for the service", async () => {
 		const { res } = await download(
-			{ id: 7, provider: 'pm' },
+			{ id: 7, md5: BOOK.md5, provider: 'pm' },
 			{ 'x-dmm-sponsor': activeSponsor() }
 		);
 		expect(res._getStatusCode()).toBe(400);
@@ -129,21 +141,31 @@ describe('POST /api/books/download', () => {
 
 	it('refuses a service the book was not seen cached on', async () => {
 		vi.mocked(getBook).mockResolvedValue(BOOK);
-		const { res } = await download({ id: 7, provider: 'tb' }, sponsor());
+		const { res } = await download({ id: 7, md5: BOOK.md5, provider: 'tb' }, sponsor());
 		expect(res._getStatusCode()).toBe(409);
 	});
 
+	it.each([undefined, '1f4199a1eaaa33a3d79ba8c7f8315111'])(
+		'rejects a stale selection (%s) before accessing the provider',
+		async (md5) => {
+			vi.mocked(getBook).mockResolvedValue(BOOK);
+			vi.mocked(resolveBook).mockRejectedValue(new NotCachedError('must not resolve'));
+			const { res } = await download({ id: 7, provider: 'pm', md5 }, sponsor());
+			expect(res._getStatusCode()).toBe(409);
+			expect(resolveBook).not.toHaveBeenCalled();
+		}
+	);
 	it('says so when the service no longer has it cached', async () => {
 		vi.mocked(getBook).mockResolvedValue(BOOK);
 		vi.mocked(resolveBook).mockRejectedValue(new NotCachedError('gone'));
-		const { res } = await download({ id: 7, provider: 'pm' }, sponsor());
+		const { res } = await download({ id: 7, md5: BOOK.md5, provider: 'pm' }, sponsor());
 		expect(res._getStatusCode()).toBe(410);
 		expect(res._getData()).toEqual({ error: 'Premiumize no longer has this book cached' });
 	});
 
 	it('refuses AllDebrid, whose path has never run against a real account', async () => {
 		vi.mocked(getBook).mockResolvedValue({ ...BOOK, providers: ['pm', 'ad'] });
-		const { res } = await download({ id: 7, provider: 'ad' }, sponsor());
+		const { res } = await download({ id: 7, md5: BOOK.md5, provider: 'ad' }, sponsor());
 		expect(res._getStatusCode()).toBe(400);
 		expect(resolveBook).not.toHaveBeenCalled();
 	});
@@ -154,7 +176,7 @@ describe('POST /api/books/download', () => {
 			span: SPAN,
 			filename: 'A Book - Someone.pdf',
 		});
-		const { res, chunks } = await download({ id: 7, provider: 'pm' }, sponsor());
+		const { res, chunks } = await download({ id: 7, md5: BOOK.md5, provider: 'pm' }, sponsor());
 		expect(res._getData()).toEqual({
 			kind: 'ranges',
 			ranges: [
@@ -178,7 +200,10 @@ describe('POST /api/books/download', () => {
 			yield new Uint8Array([1, 2]);
 			yield new Uint8Array([3]);
 		});
-		const { res, chunks } = await download({ id: 7, provider: 'pm', stream: true }, sponsor());
+		const { res, chunks } = await download(
+			{ id: 7, md5: BOOK.md5, provider: 'pm', stream: true },
+			sponsor()
+		);
 		expect(chunks).toEqual([new Uint8Array([1, 2]), new Uint8Array([3])]);
 		expect(res.setHeader).toHaveBeenCalledWith('Content-Length', '11021201');
 		expect(res.setHeader).toHaveBeenCalledWith(

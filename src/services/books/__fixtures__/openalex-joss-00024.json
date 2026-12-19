@@ -1,0 +1,73 @@
+{
+	"best_oa_location": {
+		"id": "doi:10.21105/joss.00024",
+		"doi": "https://doi.org/10.21105/joss.00024",
+		"is_oa": true,
+		"landing_page_url": "https://doi.org/10.21105/joss.00024",
+		"pdf_url": "https://joss.theoj.org/papers/10.21105/joss.00024.pdf",
+		"source": {
+			"id": "https://openalex.org/S4210214273",
+			"display_name": "The Journal of Open Source Software",
+			"issn_l": "2475-9066",
+			"issn": ["2475-9066"],
+			"is_oa": true,
+			"is_in_doaj": true,
+			"is_core": true,
+			"is_suspected_hijacked": false,
+			"listed_in": ["cwts-core", "ddh", "doaj", "jufo-1", "ki-jl-1", "norway-1", "vabb-shw"],
+			"host_organization": "https://openalex.org/P4310315853",
+			"host_organization_name": "Open Journals",
+			"host_organization_lineage": ["https://openalex.org/P4310315853"],
+			"host_organization_lineage_names": ["Open Journals"],
+			"type": "journal"
+		},
+		"license": "cc-by",
+		"license_id": "https://openalex.org/licenses/cc-by",
+		"version": "publishedVersion",
+		"is_accepted": true,
+		"is_published": true,
+		"raw_source_name": "The Journal of Open Source Software",
+		"raw_type": "journal-article"
+	},
+	"doi": "https://doi.org/10.21105/joss.00024",
+	"locations": [
+		{
+			"id": "doi:10.21105/joss.00024",
+			"doi": "https://doi.org/10.21105/joss.00024",
+			"is_oa": true,
+			"landing_page_url": "https://doi.org/10.21105/joss.00024",
+			"pdf_url": "https://joss.theoj.org/papers/10.21105/joss.00024.pdf",
+			"source": {
+				"id": "https://openalex.org/S4210214273",
+				"display_name": "The Journal of Open Source Software",
+				"issn_l": "2475-9066",
+				"issn": ["2475-9066"],
+				"is_oa": true,
+				"is_in_doaj": true,
+				"is_core": true,
+				"is_suspected_hijacked": false,
+				"listed_in": [
+					"cwts-core",
+					"ddh",
+					"doaj",
+					"jufo-1",
+					"ki-jl-1",
+					"norway-1",
+					"vabb-shw"
+				],
+				"host_organization": "https://openalex.org/P4310315853",
+				"host_organization_name": "Open Journals",
+				"host_organization_lineage": ["https://openalex.org/P4310315853"],
+				"host_organization_lineage_names": ["Open Journals"],
+				"type": "journal"
+			},
+			"license": "cc-by",
+			"license_id": "https://openalex.org/licenses/cc-by",
+			"version": "publishedVersion",
+			"is_accepted": true,
+			"is_published": true,
+			"raw_source_name": "The Journal of Open Source Software",
+			"raw_type": "journal-article"
+		}
+	]
+}

@@ -19,7 +19,7 @@ export const config = { api: { responseLimit: false } };
 const PROVIDERS = new Set<BookProvider>(ENABLED_PROVIDERS);
 
 /**
- * POST {id, provider[, stream]} with the user's key for that service as `Authorization: Bearer`.
+ * POST {id, md5, provider[, stream]} with the user's key for that service as `Authorization: Bearer`.
  *
  * DMM finds the book and answers `{kind: 'ranges', ranges, length, filename}`: the
  * byte ranges of the user's own links that hold it (the whole file, a member of a
@@ -56,6 +56,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	const book = await getBook(id);
 	if (!book) return res.status(404).json({ error: 'This book is no longer in the catalog' });
+	// The loader reassigns numeric IDs on every catalog swap. Compare the
+	// selected content before creating a provider transfer, including on fallback.
+	if (!book.md5 || !/^[a-f0-9]{32}$/.test(book.md5) || book.md5 !== req.body?.md5) {
+		return res.status(409).json({
+			error: 'This book could not be verified. Reload the page and search again.',
+		});
+	}
 	const name = PROVIDER_NAMES[provider];
 	if (!book.providers.includes(provider)) {
 		return res.status(409).json({ error: `${name} was not seen holding this book` });

@@ -37,6 +37,7 @@
 		"@badrap/valita": "^0.4.6",
 		"@ctrl/video-filename-parser": "^5.2.2",
 		"@geektr/acme-dns01": "0.3.0",
+		"@noble/hashes": "^1.8.0",
 		"@octokit/rest": "^22.0.0",
 		"@prisma/client": "^6.5.0",
 		"@serwist/next": "^9.6.0",

@@ -22,6 +22,7 @@ const TB = process.env.TB_LIVE_KEY;
 
 const book = (b: Partial<BookRecord> & Pick<BookRecord, 'btih' | 'path' | 'size'>): BookRecord => ({
 	id: 1,
+	md5: null,
 	member: null,
 	memberOffset: null,
 	title: 'Test',
@@ -76,6 +77,16 @@ describe.skipIf(!PM)('books on Premiumize (live)', () => {
 		});
 	}, 120_000);
 
+	it('reads the first corrected ZIP64 paper by its archived offset', async () => {
+		const paper = {
+			...sciHub,
+			path: '87300000/libgen.scimag87387000-87387999.zip',
+			memberOffset: 2150226950,
+			size: 1111828,
+		};
+		expect((await md5Of(paper, 'pm', PM!)).md5).toBe('8c02d3ed80a6c137745ecb85a5f8e5fc');
+	}, 120_000);
+
 	it('reads a Sci-Hub paper out of its zip', async () => {
 		// AA's byte offsets name this paper's md5 at the same spot.
 		expect(await md5Of(sciHub, 'pm', PM!)).toMatchObject({
@@ -85,19 +96,31 @@ describe.skipIf(!PM)('books on Premiumize (live)', () => {
 });
 
 describe.skipIf(!TB)('books on TorBox (live)', () => {
-	const withR752 = async () => {
+	const withHash = async (hash = R752) => {
 		const list = await getTorrentList(TB!);
-		return (Array.isArray(list.data) ? list.data : []).filter((t) => t.hash === R752);
+		return (Array.isArray(list.data) ? list.data : []).filter((t) => t.hash === hash);
 	};
 	let hadIt = true;
 	beforeAll(async () => {
-		hadIt = (await withR752()).length > 0;
+		hadIt = (await withHash()).length > 0;
 	});
 	// Only what this run added: a torrent the account already held stays.
 	afterAll(async () => {
 		if (hadIt) return;
-		for (const t of await withR752()) await deleteTorrent(TB!, t.id);
+		for (const t of await withHash()) await deleteTorrent(TB!, t.id);
 	});
+
+	it('verifies a Z-Library 3 file against the reported digest', async () => {
+		const record = book({
+			btih: '008bd41119c19f080a5650a465cc3e70106bdaf2',
+			path: 'annas_archive_data__aacid__zlib3_files__20230808T081059Z--20230808T081100Z/aacid__zlib3_files__20230808T081059Z__23079432__7URYfknLKxeHe4MobPdsUS',
+			size: 42669,
+			md5: 'b11072db3bf16c5dcb353c0d9512a24c',
+		});
+		const before = await withHash(record.btih);
+		expect((await md5Of(record, 'tb', TB!)).md5).toBe(record.md5);
+		expect((await withHash(record.btih)).map((t) => t.id)).toEqual(before.map((t) => t.id));
+	}, 120000);
 
 	it('reads a LibGen book out of the zip TorBox packed the torrent into, and leaves no torrent', async () => {
 		// The links are resolved, then the torrent this download added is deleted, and the
@@ -105,6 +128,6 @@ describe.skipIf(!TB)('books on TorBox (live)', () => {
 		expect(await md5Of(plain, 'tb', TB!)).toMatchObject({
 			md5: '766c6dd26a43c7b4e54fd60cb9fe709c',
 		});
-		if (!hadIt) expect(await withR752()).toEqual([]);
+		if (!hadIt) expect(await withHash()).toEqual([]);
 	}, 120_000);
 });

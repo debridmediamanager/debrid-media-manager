@@ -8,7 +8,7 @@
  */
 import { readFileSync } from 'fs';
 import path from 'path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
 	ArchiveError,
 	parseCentralDirectory,
@@ -224,6 +224,38 @@ describe('files listed as themselves', () => {
 	});
 });
 
+it('refuses ambiguous root-stripped paths', async () => {
+	const file = (path: string) => ({ path, size: 750785, link: async () => path });
+	await expect(
+		locateFile([file(MEMBER), file('other/' + MEMBER)], MEMBER, fakeReader({}).read)
+	).rejects.toThrow('ambiguous');
+});
+
+// Real SciMag row from the 19 Dec catalog. The ZIP64 sentinel lies beyond the
+// inner ZIP even when the provider wraps it in a larger outer archive.
+it('reads the recorded local header at the corrected ZIP64 offset', async () => {
+	const { read } = fakeReader({
+		zip: [{ at: 2150226950, bytes: fixture('scimag87387000.zip64.local.bin') }],
+	});
+	const outer = { parts: [{ url: 'zip', size: 3367207615 }], start: 0, length: 3367207615 };
+	expect(await zipMember(outer, 2150226950, 1111828, read)).toMatchObject({
+		start: 2150227007,
+		length: 1111828,
+	});
+});
+
+it('rejects an invalid offset before reading outside the nested ZIP', async () => {
+	const read = vi.fn(fakeReader({}).read);
+	await expect(
+		zipMember(
+			{ parts: [{ url: 'zip', size: sizes.tbZipSize }], start: 128, length: 3367207615 },
+			4294967295,
+			1111828,
+			read
+		)
+	).rejects.toThrow(ArchiveError);
+	expect(read).not.toHaveBeenCalled();
+});
 describe('members of a located container', () => {
 	it("takes a Z-Library book's name from its tar header and checks its size", async () => {
 		const container = {

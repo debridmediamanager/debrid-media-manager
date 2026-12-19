@@ -1,9 +1,13 @@
 import { BackToDashboard, SponsorStrip } from '@/components/IndexerSetup';
+import OpenAlexPdf from '@/components/OpenAlexPdf';
 import { usePremiumizeCredential, useTorBoxAccessToken } from '@/hooks/auth';
 import { sponsorHeaders, useSponsor } from '@/hooks/useSponsor';
 import type { BookResult } from '@/services/books/catalog';
+import { parseDoi } from '@/services/books/doi';
 import type { BookProvider } from '@/services/books/providers';
 import { toasterPosition } from '@/utils/toastOptions';
+import { md5 } from '@noble/hashes/legacy';
+import { bytesToHex } from '@noble/hashes/utils';
 import { BookOpen, Download, Loader2, Search } from 'lucide-react';
 import Head from 'next/head';
 import { FormEvent, useState } from 'react';
@@ -26,6 +30,7 @@ const PROVIDER_STYLE: Record<BookProvider, string> = {
 const COLLECTION_LABEL: Record<string, string> = {
 	libgen: 'LibGen',
 	zlib: 'Z-Library',
+	zlib3: 'Z-Library 3',
 	ia: 'Internet Archive',
 	scihub: 'Sci-Hub',
 };
@@ -37,7 +42,21 @@ const formatSize = (bytes: number) =>
 			? `${(bytes / 1e6).toFixed(1)} MB`
 			: `${Math.max(1, Math.round(bytes / 1e3))} KB`;
 
-function saveBlob(blob: Blob, filename: string) {
+// Compare the finished file with the original search result. Hash in slices
+// so large books never need a second complete copy in JavaScript memory.
+async function saveBook(blob: Blob, filename: string, book: BookResult) {
+	if (blob.size !== book.size) throw new Error('The download size does not match the catalog.');
+	const hash = md5.create();
+	const chunkSize = 1024 * 1024;
+	for (let offset = 0; offset < blob.size; offset += chunkSize) {
+		hash.update(new Uint8Array(await blob.slice(offset, offset + chunkSize).arrayBuffer()));
+	}
+	if (bytesToHex(hash.digest()) !== book.md5) {
+		throw new Error(
+			'The download does not match this book. Nothing was saved. Try another copy.'
+		);
+	}
+
 	const url = URL.createObjectURL(blob);
 	const a = document.createElement('a');
 	a.href = url;
@@ -66,6 +85,29 @@ const filenameOf = (disposition: string | null) => {
 	if (star) return decodeURIComponent(star[1]);
 	return disposition?.match(/filename="([^"]+)"/)?.[1] ?? 'book';
 };
+
+// Group after pagination, so a second source on the next page joins the
+// existing card. Keep its own row ID in case the first torrent has expired.
+function groupCopies(results: BookResult[]) {
+	const groups = new Map<string, BookResult[]>();
+	for (const book of results) {
+		const key = book.md5 ? book.md5 + ':' + book.size : String(book.id);
+		const copies = groups.get(key);
+		if (copies) copies.push(book);
+		else groups.set(key, [book]);
+	}
+	return [...groups.values()].map((copies) => {
+		const counts = new Map<BookProvider, number>();
+		const sources = copies.flatMap((copy) =>
+			copy.providers.map((provider) => {
+				const number = (counts.get(provider) ?? 0) + 1;
+				counts.set(provider, number);
+				return { copy, provider, number };
+			})
+		);
+		return { book: copies[0], sources };
+	});
+}
 
 export default function BooksPage() {
 	const { isSponsor } = useSponsor();
@@ -125,13 +167,15 @@ export default function BooksPage() {
 						Authorization: `Bearer ${key}`,
 						'Content-Type': 'application/json',
 					},
-					body: JSON.stringify({ id: book.id, provider, stream }),
+					body: JSON.stringify({ id: book.id, md5: book.md5, provider, stream }),
 				});
 			const res = await ask(false);
 			const body = await res.json().catch(() => ({}));
 			if (!res.ok) throw new Error(body.error || `Download failed (${res.status})`);
+			let blob: Blob;
+			let filename = body.filename;
 			try {
-				saveBlob(await fetchRanges(body.ranges), body.filename);
+				blob = await fetchRanges(body.ranges);
 			} catch {
 				// The service's CDN would not answer this browser directly: let DMM read it.
 				const streamed = await ask(true);
@@ -139,11 +183,11 @@ export default function BooksPage() {
 					const err = await streamed.json().catch(() => ({}));
 					throw new Error(err.error || `Download failed (${streamed.status})`);
 				}
-				saveBlob(
-					await streamed.blob(),
-					filenameOf(streamed.headers.get('content-disposition'))
-				);
+				blob = await streamed.blob();
+				filename = filenameOf(streamed.headers.get('content-disposition'));
 			}
+			// Integrity failures must not retry the same file through a second path.
+			await saveBook(blob, filename, book);
 		} catch (error) {
 			toast.error((error as Error).message);
 		} finally {
@@ -152,6 +196,7 @@ export default function BooksPage() {
 	}
 
 	const linked = (Object.keys(keys) as BookProvider[]).filter((p) => keys[p]);
+	const doi = query.trim() === searched ? parseDoi(searched) : null;
 
 	return (
 		<div className="mx-auto flex min-h-screen max-w-4xl flex-col gap-4 bg-gray-900 px-4 py-6 text-gray-100">
@@ -175,7 +220,7 @@ export default function BooksPage() {
 					value={query}
 					onChange={(e) => setQuery(e.target.value)}
 					placeholder="Title, author or DOI"
-					className="flex-1 rounded border border-gray-600 bg-gray-800 px-3 py-1.5 text-sm focus:border-rose-400 focus:outline-none"
+					className="min-w-0 flex-1 rounded border border-gray-600 bg-gray-800 px-3 py-1.5 text-sm focus:border-rose-400 focus:outline-none"
 					data-testid="books-query"
 				/>
 				<button
@@ -192,13 +237,16 @@ export default function BooksPage() {
 				</button>
 			</form>
 			{searched && !loading && results.length === 0 && (
-				<p className="text-sm text-gray-400">Nothing found for &ldquo;{searched}&rdquo;.</p>
+				<p className="text-sm break-words text-gray-400">
+					Nothing found for &ldquo;{searched}&rdquo;.
+				</p>
 			)}
+			{isSponsor && doi && !loading && <OpenAlexPdf key={doi} doi={doi} />}
 			<ul className="flex flex-col gap-2" data-testid="books-results">
-				{results.map((book) => (
+				{groupCopies(results).map(({ book, sources }) => (
 					<li
 						key={book.id}
-						className="rounded border border-gray-700 bg-gray-800/60 px-3 py-2"
+						className="min-w-0 rounded border border-gray-700 bg-gray-800/60 px-3 py-2 break-words"
 					>
 						<div className="text-sm font-medium text-gray-100">{book.title}</div>
 						<div className="text-xs text-gray-400">
@@ -213,11 +261,11 @@ export default function BooksPage() {
 								.join(' · ')}
 						</div>
 						<div className="mt-1.5 flex flex-wrap gap-1.5">
-							{book.providers.map((p) => {
-								const id = `${book.id}:${p}`;
+							{sources.map(({ copy, provider: p, number }) => {
+								const id = `${copy.id}:${p}`;
 								return (
 									<button
-										key={p}
+										key={id}
 										type="button"
 										disabled={!keys[p] || busy !== null}
 										title={
@@ -225,7 +273,7 @@ export default function BooksPage() {
 												? `Download from your ${PROVIDER_LABEL[p]}`
 												: `Log in to ${PROVIDER_LABEL[p]} first`
 										}
-										onClick={() => download(book, p)}
+										onClick={() => download(copy, p)}
 										className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs disabled:opacity-40 ${PROVIDER_STYLE[p]}`}
 									>
 										{busy === id ? (
@@ -234,6 +282,7 @@ export default function BooksPage() {
 											<Download className="h-3 w-3" />
 										)}
 										{PROVIDER_LABEL[p]}
+										{number > 1 ? ` ${number}` : ''}
 									</button>
 								);
 							})}

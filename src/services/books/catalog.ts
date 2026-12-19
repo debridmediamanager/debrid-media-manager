@@ -2,12 +2,15 @@ import { ImdbSearchService } from '@/services/database/imdbSearch';
 import { getBlocklist, isHashBlocked } from '@/services/takedown/blocklist';
 import { prisma } from '@/utils/prisma';
 import { Prisma } from '@prisma/client';
+import { doiTitles, parseDoi } from './doi';
 import { BookProvider, ENABLED_PROVIDERS } from './providers';
 
 /**
  * Search over the books catalog (`Book` joined to `BookTorrent`).
  *
- * Title and author go through the fulltext index; a query with no word it can
+ * A DOI matches the complete title using the title prefix index, including
+ * any punctuation escaped in the ZIP filename. Other title and author queries
+ * go through the fulltext index; a query with no word it can
  * use (under three letters, or only stopwords) is refused rather than scanned,
  * because a LIKE over two million titles is not a search box's job.
  *
@@ -41,6 +44,7 @@ export function titleCoverage(title: string, query: string): number {
 }
 
 export type BookResult = {
+	md5: string | null;
 	id: number;
 	title: string;
 	author: string;
@@ -53,6 +57,7 @@ export type BookResult = {
 };
 
 export type BookRecord = {
+	md5: string | null;
 	id: number;
 	btih: string;
 	path: string;
@@ -66,6 +71,7 @@ export type BookRecord = {
 };
 
 type Row = {
+	md5: string | null;
 	id: number;
 	btih: string;
 	path: string;
@@ -96,8 +102,7 @@ const providersOf = (r: Pick<Row, 'cachedTb' | 'cachedPm' | 'cachedAd'>): BookPr
 
 /** The fulltext keyword for a query, or null when the index holds none of its words. */
 export function bookKeyword(query: string): string | null {
-	// The index splits on punctuation, so the query has to as well: a pasted DOI
-	// ("10.1177/0734371x20985105") is otherwise one word that no indexed token matches.
+	// Match the way the index splits words on punctuation.
 	const words = query.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 	return /[\p{L}\p{N}]{3}/u.test(words) ? ImdbSearchService.fulltextKeyword(words) : null;
 }
@@ -106,28 +111,35 @@ export async function searchBooks(
 	query: string,
 	page = 0
 ): Promise<{ results: BookResult[]; hasMore: boolean } | null> {
-	const keyword = bookKeyword(query);
-	if (!keyword) return null;
+	const doi = parseDoi(query);
+	const keyword = doi ? null : bookKeyword(query);
+	if (!doi && !keyword) return null;
+	const match = doi
+		? Prisma.sql`b.title IN (${Prisma.join(doiTitles(doi))})`
+		: Prisma.sql`MATCH(b.title, b.author) AGAINST (${keyword} IN BOOLEAN MODE)`;
 	const blocked = [...(await getBlocklist()).hashes];
 	const rows = await prisma.$queryRaw<Row[]>(Prisma.sql`
-		SELECT b.id, b.btih, b.path, b.member, b.memberOffset, b.size, b.title, b.author, b.year, b.ext,
+		SELECT b.id, b.md5, b.btih, b.path, b.member, b.memberOffset, b.size, b.title, b.author, b.year, b.ext,
 			b.language, b.collection, t.cachedTb, t.cachedPm, t.cachedAd
 		FROM Book b
 		JOIN BookTorrent t ON t.btih = b.btih
-		WHERE MATCH(b.title, b.author) AGAINST (${keyword} IN BOOLEAN MODE)
+		WHERE ${match}
 			AND (t.cachedTb OR t.cachedPm)
 			${blocked.length ? Prisma.sql`AND b.btih NOT IN (${Prisma.join(blocked)})` : Prisma.empty}
-		ORDER BY MATCH(b.title, b.author) AGAINST (${keyword} IN BOOLEAN MODE) DESC, CHAR_LENGTH(b.title), b.id
+		ORDER BY ${doi ? Prisma.empty : Prisma.sql`${match} DESC, CHAR_LENGTH(b.title),`} b.id
 		LIMIT ${CANDIDATES}`);
-	const ranked = rows
-		.map((r, order) => ({ r, order, coverage: titleCoverage(r.title, query) }))
-		.sort((a, b) => b.coverage - a.coverage || a.order - b.order)
-		.map(({ r }) => r);
+	const ranked = doi
+		? rows
+		: rows
+				.map((r, order) => ({ r, order, coverage: titleCoverage(r.title, query) }))
+				.sort((a, b) => b.coverage - a.coverage || a.order - b.order)
+				.map(({ r }) => r);
 	const start = Math.min(page, MAX_SEARCH_PAGE) * SEARCH_PAGE_SIZE;
 	return {
 		hasMore: page < MAX_SEARCH_PAGE && ranked.length > start + SEARCH_PAGE_SIZE,
 		results: ranked.slice(start, start + SEARCH_PAGE_SIZE).map((r) => ({
 			id: Number(r.id),
+			md5: r.md5?.toLowerCase() ?? null,
 			title: r.title,
 			author: r.author,
 			year: r.year,
@@ -143,13 +155,14 @@ export async function searchBooks(
 /** One book by id, or null when it is unknown or its torrent was taken down. */
 export async function getBook(id: number): Promise<BookRecord | null> {
 	const [r] = await prisma.$queryRaw<Row[]>(Prisma.sql`
-		SELECT b.id, b.btih, b.path, b.member, b.memberOffset, b.size, b.title, b.author, b.year, b.ext,
+		SELECT b.id, b.md5, b.btih, b.path, b.member, b.memberOffset, b.size, b.title, b.author, b.year, b.ext,
 			b.language, b.collection, t.cachedTb, t.cachedPm, t.cachedAd
 		FROM Book b JOIN BookTorrent t ON t.btih = b.btih
 		WHERE b.id = ${id}`);
 	if (!r || (await isHashBlocked(r.btih))) return null;
 	return {
 		id: Number(r.id),
+		md5: r.md5?.toLowerCase() ?? null,
 		btih: r.btih,
 		path: r.path,
 		member: r.member === 'tar' || r.member === 'zip' ? r.member : null,

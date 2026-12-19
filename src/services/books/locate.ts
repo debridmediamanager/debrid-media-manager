@@ -148,7 +148,9 @@ export async function locateFile(
 	path: string,
 	read: RangeReader
 ): Promise<Span> {
-	const direct = files.find((f) => samePath(f.path, path));
+	const matches = files.filter((f) => samePath(f.path, path));
+	if (matches.length > 1) throw new BookNotFoundError('The file path is ambiguous');
+	const [direct] = matches;
 	if (direct)
 		return {
 			parts: [{ url: await direct.link(), size: direct.size }],
@@ -160,7 +162,9 @@ export async function locateFile(
 		const parts = await Promise.all(
 			volumes.map(async (v) => ({ url: await v.link(), size: v.size }))
 		);
-		const entry = (await readZipDirectory(parts, read)).find((e) => samePath(e.name, path));
+		const entries = (await readZipDirectory(parts, read)).filter((e) => samePath(e.name, path));
+		if (entries.length > 1) throw new BookNotFoundError('The zip entry is ambiguous');
+		const [entry] = entries;
 		if (!entry) continue;
 		if (entry.method !== 0)
 			throw new ArchiveError('The service compressed this file in its zip');
@@ -181,6 +185,8 @@ export async function tarMember(
 	size: number,
 	read: RangeReader
 ): Promise<{ span: Span; name: string }> {
+	if (dataOffset < 512 || dataOffset + size > container.length)
+		throw new ArchiveError('Member outside its tar');
 	const at = container.start + dataOffset;
 	const header = parseTarHeader(await readAcross(container.parts, at - 512, 512, read));
 	if (header.size !== size)
@@ -189,6 +195,17 @@ export async function tarMember(
 }
 
 /** A stored zip member's span inside `container`, from its local header at `headerOffset`. */
-export function zipMember(container: Span, headerOffset: number, size: number, read: RangeReader) {
-	return storedZipMember(container.parts, container.start + headerOffset, size, read);
+export async function zipMember(
+	container: Span,
+	headerOffset: number,
+	size: number,
+	read: RangeReader
+) {
+	// Check the inner ZIP, even if a provider placed it in a larger outer ZIP.
+	if (headerOffset < 0 || headerOffset + 30 + size > container.length)
+		throw new ArchiveError('Member outside its zip');
+	const span = await storedZipMember(container.parts, container.start + headerOffset, size, read);
+	if (span.start + size > container.start + container.length)
+		throw new ArchiveError('Member outside its zip');
+	return span;
 }

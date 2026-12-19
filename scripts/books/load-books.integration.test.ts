@@ -99,6 +99,11 @@ describe.skipIf(!dockerAvailable)('load-books.sh on MySQL 8.0.36 (Integration)',
 
 	it('reloads by swapping tables, never deleting the live rows', async () => {
 		await load();
+		expect(
+			await sql(
+				"SELECT SUB_PART FROM information_schema.statistics WHERE table_schema = 'dmm_test' AND table_name = 'Book' AND index_name = 'Book_title_idx'"
+			)
+		).toBe('160');
 		const [file, pos] = (await sql('SHOW MASTER STATUS')).split('\t');
 		await load();
 
@@ -119,4 +124,18 @@ describe.skipIf(!dockerAvailable)('load-books.sh on MySQL 8.0.36 (Integration)',
 			)
 		).toBe('Dune');
 	}, 120_000);
+
+	it('keeps the previous catalog when a refresh lacks an expected digest', async () => {
+		await load();
+		const before = await sql('SELECT COUNT(*) FROM Book');
+		// The original SciMag export had a blank MD5 for every paper.
+		const result = await container.exec([
+			'bash',
+			'-c',
+			"sed -i 's/8c02d3ed80a6c137745ecb85a5f8e5fc//g' /tmp/catalog/books.tsv",
+		]);
+		expect(result.exitCode).toBe(0);
+		await expect(load()).rejects.toThrow();
+		expect(await sql('SELECT COUNT(*) FROM Book WHERE md5 IS NOT NULL')).toBe(before);
+	}, 120000);
 });

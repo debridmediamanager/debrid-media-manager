@@ -1854,7 +1854,7 @@ model ResellerMembershipEvent {
 model BookTorrent {
   btih       String   @id @db.Char(40)
   name       String   @db.VarChar(255)
-  /// `libgen`, `zlib`, `ia` or `scihub`.
+  /// `libgen`, `zlib`, `zlib3`, `ia` or `scihub`.
   collection String   @db.VarChar(16)
   cachedTb   Boolean  @default(false)
   cachedPm   Boolean  @default(false)
@@ -1883,5 +1883,6 @@ model Book {
 
   @@index([btih])
   @@index([md5])
+  @@index([title(length: 160)])
   @@fulltext([title, author], map: "ft_book_title_author")
 }

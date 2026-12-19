@@ -6,8 +6,8 @@
  *
  * Tables come from the migration itself; the rows are real catalog rows built on
  * 2026-12-19 (src/test/fixtures/books): three copies of a Z-Library book inside
- * a pilimi tar, LibGen and Z-Library editions of Frank Herbert, and a Sci-Hub
- * paper named by its DOI.
+ * a pilimi tar, LibGen and Z-Library editions of Frank Herbert, and Sci-Hub
+ * papers named by their DOIs, including a pair differing by the final 'a'.
  *
  * Needs Docker. Skipped without it, like the other integration tests.
  */
@@ -136,6 +136,29 @@ describe.skipIf(!dockerAvailable)('Books catalog on MySQL 8.0.36 (Integration)',
 		for (const query of ['0734371x20985105', '10.1177/0734371x20985105']) {
 			const found = await catalog.searchBooks(query);
 			expect(found?.results.map((r) => r.title)).toEqual(['10.1177/0734371x20985105']);
+		}
+	});
+
+	it('matches the complete DOI even when another paper has the same prefix', async () => {
+		const doi = '10.1177/0759106320978334';
+		const titles = async (q: string) =>
+			(await catalog.searchBooks(q))?.results.map((r) => r.title);
+		expect(await titles(doi)).toEqual([doi]);
+		expect(await titles(`https://doi.org/${doi}A`)).toEqual([`${doi}a`]);
+		expect(await titles(doi.slice(0, -1))).toEqual([]);
+		setBlocklistForTests(['18ce0f01903dfebeaaa83d19bf7e3ddd9b7e0a50']);
+		expect(await titles(doi)).toEqual([]);
+	});
+
+	it('recognizes DOI labels, underscores and URL-escaped characters from SciMag filenames', async () => {
+		const simple = await catalog.searchBooks('doi: 10.1207/S15327949PAC0404_1');
+		expect(simple?.results.map((r) => r.title)).toEqual(['10.1207/s15327949pac0404_1']);
+		for (const q of [
+			'10.1093/nq/cxlix.aug01.82a',
+			'https://dx.doi.org/10.1093/nq%2Fcxlix.aug01.82a',
+		]) {
+			const found = await catalog.searchBooks(q);
+			expect(found?.results.map((r) => r.title)).toEqual(['10.1093/nq%2Fcxlix.aug01.82a']);
 		}
 	});
 
