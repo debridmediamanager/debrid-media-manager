@@ -80,6 +80,45 @@ export function sponsorHeaders(): Record<string, string> {
 /** Refresh once the token is inside its last day. */
 const REFRESH_THRESHOLD_MS = 24 * 60 * 60 * 1000;
 
+interface StatusAnswer {
+	isSponsor?: boolean;
+	token?: string;
+	expiresIn?: number;
+}
+
+// Every component showing the badge runs this hook, and the status route allows one
+// call per IP every two seconds, so the components on a page share one request per
+// token. A recently answered token is not asked about again.
+const refreshes = new Map<string, Promise<StatusAnswer | null>>();
+
+/**
+ * The server's verdict on a token: the answer for 200 (renewed, or `isSponsor: false`
+ * once lapsed or reset) and 401 (a token the server no longer accepts), null for
+ * anything else. A 429, a 5xx or no network says nothing about the sponsorship.
+ */
+function refreshSponsorToken(token: string): Promise<StatusAnswer | null> {
+	let pending = refreshes.get(token);
+	if (!pending) {
+		pending = fetch('/api/sponsor/status', { headers: { 'x-dmm-sponsor': token } })
+			.then((res) =>
+				res.status === 200 || res.status === 401
+					? (res.json() as Promise<StatusAnswer>)
+					: null
+			)
+			.catch(() => null);
+		refreshes.set(token, pending);
+		// Forget it after a while, so a refused attempt is retried on a later page.
+		const forget = () => setTimeout(() => refreshes.delete(token), 60_000);
+		pending.then(forget, forget);
+	}
+	return pending;
+}
+
+/** For tests: forget shared refreshes between cases. */
+export function resetSponsorRefreshesForTests() {
+	refreshes.clear();
+}
+
 export interface LinkResult {
 	ok: boolean;
 	error?: string;
@@ -119,14 +158,16 @@ export function useSponsor(): SponsorState {
 	// and so a lapsed or reset one loses the badge on the next refresh rather
 	// than at expiry.
 	useEffect(() => {
-		if (!token || !claims) return;
-		if (claims.exp - Date.now() > REFRESH_THRESHOLD_MS) return;
+		// Decoded here, not read from `claims`: that state catches up a render after the
+		// token, so a token just renewed would still look like the expiring one.
+		const current = decodeSponsorClaims(token);
+		if (!token || !current) return;
+		if (current.exp - Date.now() > REFRESH_THRESHOLD_MS) return;
 
 		let cancelled = false;
-		fetch('/api/sponsor/status', { headers: { 'x-dmm-sponsor': token } })
-			.then((res) => res.json())
+		refreshSponsorToken(token)
 			.then((data) => {
-				if (cancelled) return;
+				if (cancelled || !data) return;
 				if (data.isSponsor && data.token) {
 					setToken(data.token, data.expiresIn);
 				} else {
@@ -145,7 +186,7 @@ export function useSponsor(): SponsorState {
 			cancelled = true;
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [token, claims]);
+	}, [token]);
 
 	const link = useCallback(
 		async (candidate: string): Promise<LinkResult> => {

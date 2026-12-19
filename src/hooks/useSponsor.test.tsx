@@ -2,6 +2,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	decodeSponsorClaims,
+	resetSponsorRefreshesForTests,
 	SPONSOR_API_KEY_KEY,
 	SPONSOR_TOKEN_KEY,
 	useSponsor,
@@ -43,6 +44,7 @@ describe('decodeSponsorClaims', () => {
 describe('useSponsor', () => {
 	beforeEach(() => {
 		window.localStorage.clear();
+		resetSponsorRefreshesForTests();
 		vi.stubGlobal('fetch', vi.fn());
 	});
 
@@ -75,6 +77,7 @@ describe('useSponsor', () => {
 	// refresh has to actually fire inside the threshold.
 	it('refreshes a token inside its last day and drops it once lapsed', async () => {
 		(fetch as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
+			status: 200,
 			json: async () => ({ isSponsor: false }),
 		});
 		const nearlyExpired = { ...ACTIVE, exp: Date.now() + 60_000 };
@@ -83,6 +86,50 @@ describe('useSponsor', () => {
 		const { result } = renderHook(() => useSponsor());
 		await waitFor(() => expect(fetch).toHaveBeenCalled());
 		await waitFor(() => expect(result.current.isSponsor).toBe(false));
+	});
+
+	// The status route allows one call per IP every two seconds, and every component
+	// that shows the badge mounts this hook: a refused or failed refresh says nothing
+	// about the sponsorship and must not sign the browser out (seen 2026-12-19 on the
+	// books page, two hooks refreshing at once, one answered 429).
+	it('keeps the token and key when the refresh is refused or fails', async () => {
+		for (const answer of [
+			{ status: 429, ok: false, json: async () => ({ error: 'Rate limit exceeded' }) },
+			{ status: 502, ok: false, json: async () => ({}) },
+		]) {
+			window.localStorage.clear();
+			resetSponsorRefreshesForTests();
+			(fetch as unknown as ReturnType<typeof vi.fn>).mockReset().mockResolvedValue(answer);
+			const nearlyExpired = { ...ACTIVE, exp: Date.now() + 60_000 };
+			const token = JSON.stringify(makeToken(nearlyExpired));
+			window.localStorage.setItem(SPONSOR_TOKEN_KEY, token);
+			window.localStorage.setItem(SPONSOR_API_KEY_KEY, JSON.stringify('k'.repeat(64)));
+
+			const { result, unmount } = renderHook(() => useSponsor());
+			await waitFor(() => expect(fetch).toHaveBeenCalled());
+			await new Promise((r) => setTimeout(r, 20));
+			expect(result.current.isSponsor).toBe(true);
+			expect(window.localStorage.getItem(SPONSOR_TOKEN_KEY)).toBe(token);
+			expect(window.localStorage.getItem(SPONSOR_API_KEY_KEY)).toBe(
+				JSON.stringify('k'.repeat(64))
+			);
+			unmount();
+		}
+	});
+
+	it('refreshes once for every component on the page', async () => {
+		(fetch as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
+			status: 200,
+			ok: true,
+			json: async () => ({ isSponsor: true, token: makeToken(ACTIVE), expiresIn: 604800 }),
+		});
+		const nearlyExpired = { ...ACTIVE, exp: Date.now() + 60_000 };
+		window.localStorage.setItem(SPONSOR_TOKEN_KEY, JSON.stringify(makeToken(nearlyExpired)));
+
+		const { result } = renderHook(() => [useSponsor(), useSponsor(), useSponsor()]);
+		await waitFor(() => expect(result.current.every((s) => s.isSponsor)).toBe(true));
+		await new Promise((r) => setTimeout(r, 20));
+		expect(fetch).toHaveBeenCalledTimes(1);
 	});
 
 	it('disconnect clears the stored token and the key with it', async () => {
@@ -113,6 +160,7 @@ describe('useSponsor', () => {
 	// an indexer and the refusal reads as a broken endpoint.
 	it('drops the stored key when the sponsorship turns out to have lapsed', async () => {
 		(fetch as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
+			status: 200,
 			json: async () => ({ isSponsor: false }),
 		});
 		const nearlyExpired = { ...ACTIVE, exp: Date.now() + 60_000 };
@@ -128,6 +176,7 @@ describe('useSponsor', () => {
 	// key came back by cross-device restore. Either way the key mints a new one.
 	it('re-links by itself from a stored key when there is no token', async () => {
 		(fetch as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
+			status: 200,
 			json: async () => ({ isSponsor: true, token: makeToken(ACTIVE), expiresIn: 604800 }),
 		});
 		window.localStorage.setItem(SPONSOR_API_KEY_KEY, JSON.stringify('k'.repeat(64)));
@@ -145,6 +194,7 @@ describe('useSponsor', () => {
 
 	it('does not keep asking when the stored key is refused', async () => {
 		(fetch as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
+			status: 200,
 			json: async () => ({ isSponsor: false, error: 'Invalid API key' }),
 		});
 		window.localStorage.setItem(SPONSOR_API_KEY_KEY, JSON.stringify('k'.repeat(64)));
@@ -170,6 +220,7 @@ describe('useSponsor.link', () => {
 
 	it('stores the token returned for a good key, and the key itself', async () => {
 		(fetch as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
+			status: 200,
 			json: async () => ({ isSponsor: true, token: makeToken(ACTIVE), expiresIn: 604800 }),
 		});
 		const { result } = renderHook(() => useSponsor());
@@ -183,6 +234,7 @@ describe('useSponsor.link', () => {
 
 	it('surfaces the server error for a bad key and stores nothing', async () => {
 		(fetch as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
+			status: 200,
 			json: async () => ({ isSponsor: false, error: 'Unknown API key' }),
 		});
 		const { result } = renderHook(() => useSponsor());
