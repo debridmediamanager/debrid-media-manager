@@ -33,6 +33,7 @@ import datedSerial from '@/test/fixtures/placement/dated-serial-in-pack.json';
 import datedTitleYear from '@/test/fixtures/placement/dated-title-year.json';
 import directorsCuts from '@/test/fixtures/placement/directors-cut-primes.json';
 import dubStudio from '@/test/fixtures/placement/dub-studio-season.json';
+import duckTalesJoined from '@/test/fixtures/placement/ducktales-joined-pair.json';
 import e00Parts from '@/test/fixtures/placement/e00-parts-in-parentheses.json';
 import e00Pilot from '@/test/fixtures/placement/e00-pilot.json';
 import entryNamedByFile from '@/test/fixtures/placement/entry-named-by-file.json';
@@ -283,6 +284,26 @@ const recordedSources = (r: any): PlacementSources => ({
 		r.tvdbEpisodes?.[order ? `${id}/${order}` : id]?.data.episodes ?? null,
 	findTvdb: async (id) => r.findTvdbEpisode?.[id] ?? r.findTvdbSeries?.[id] ?? null,
 	searchTvdb: async (query, year) => r.searchTvdb?.[`${query}|${year}`] ?? null,
+});
+
+describe('an episode pair written as one number (DuckTales (2017), fun, 2026-12-19)', () => {
+	// `DuckTales.S01E0102` runs 44 minutes, TMDB's S1E1 "Woo-oo!" (42) alone; the pack's next file is S01E03
+	it('places S01E0102 on S1E1 and S01E03 on S1E3', async () => {
+		const {
+			releases: [placed],
+		} = await place(
+			[duckTalesJoined.requests[0] as PlaceRequest],
+			Infinity,
+			recordedSources(duckTalesJoined.answers)
+		);
+		const at = (name: string) => placed.files.find((f) => f.path.includes(name));
+		expect(
+			[at('S01E0102'), at('S01E03.')].map((f) => [f?.season, f?.episode, f?.episodeEnd])
+		).toEqual([
+			[1, 1, null],
+			[1, 3, null],
+		]);
+	});
 });
 
 describe('a segment titled with two letters (The Amazing World of Gumball, fun, 2026-12-19)', () => {

@@ -2555,7 +2555,7 @@ async function placeFiles(
 		stackedParts(absoluteFolders(read, placement.seasons)),
 		anime
 	);
-	const numbers = sequeled;
+	const numbers = await joinedPairs(placement, release, sequeled);
 	const packSeasons = new Map<number, Set<number>>();
 	for (const n of numbers)
 		if (n && n.season !== null && n.end === null)
@@ -2949,6 +2949,45 @@ async function placeFiles(
 	);
 	agreedFiles.set(placedAnswer, kept.filter((found, at) => found?.titled && !movedBy[at]).length);
 	return placedAnswer;
+}
+
+/**
+ * A file numbered by two episodes written together (`DuckTales.S01E0102`), read as one number past
+ * every episode TMDB lists in its season: the first of the two, alone where the file runs as long as
+ * TMDB's first and not both (DuckTales (2017)'s 44-minute `S01E0102` is TMDB's 42-minute S1E1
+ * "Woo-oo!", the pack's next file `S01E03` TMDB's S1E3; fun, 2026-12-19), else both.
+ */
+async function joinedPairs(
+	placement: PlacementShow,
+	release: PlaceRequest,
+	numbers: (FileNumbers | null)[]
+): Promise<(FileNumbers | null)[]> {
+	return Promise.all(
+		numbers.map(async (n, at) => {
+			if (!n || n.season === null || n.end !== null || n.episode < 100) return n;
+			const stem = release.files[at].path.split('/').pop() ?? '';
+			const written = /s\d{1,2}[ ._-]?e(0\d)(\d\d)(?!\d)/i.exec(stem);
+			if (!written) return n;
+			const [first, second] = [Number(written[1]), Number(written[2])];
+			if (first < 1 || second !== first + 1) return n;
+			// among files of the season written with two digits: a pack padding every number to
+			// four (`One.Piece.S01E0102`) counts the show on, its episode 102
+			const twoDigits = release.files.some((f, other) => {
+				const m = /s(\d{1,2})[ ._-]?e(\d+)/i.exec(f.path.split('/').pop() ?? '');
+				return other !== at && m !== null && Number(m[1]) === n.season && m[2].length === 2;
+			});
+			if (!twoDigits) return n;
+			const listed = (await placement.episodes(n.season)) ?? [];
+			if (listed.some((row) => row.episode === n.episode)) return n;
+			const runtime = (e: number) => listed.find((row) => row.episode === e)?.runtime ?? NaN;
+			if (!(runtime(first) > 0) || !(runtime(second) > 0)) return n;
+			const minutes = (release.files[at].duration ?? NaN) / 60;
+			const alone =
+				Math.abs(minutes - runtime(first)) <= runtime(first) * 0.15 &&
+				Math.abs(minutes - runtime(first) - runtime(second)) > runtime(second) * 0.5;
+			return { ...n, episode: first, end: alone ? null : second };
+		})
+	);
 }
 
 /**
