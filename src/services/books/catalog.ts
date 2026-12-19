@@ -11,11 +11,34 @@ import { BookProvider, ENABLED_PROVIDERS } from './providers';
  * use (under three letters, or only stopwords) is refused rather than scanned,
  * because a LIKE over two million titles is not a search box's job.
  *
- * Equal scores are common (every Dune novel matches "Dune Herbert" alike), so the
- * shorter title, the one the words describe most completely, comes first.
+ * The fulltext score counts repeats, so on its own it puts an omnibus that says
+ * "Dune" six times above the novel Dune. The best CANDIDATES matches by score are
+ * therefore ranked again by how much of each title the query's words make up: the
+ * title "Dune" is all of "Dune Herbert"'s title words, the omnibus a fraction. Ties
+ * keep the fulltext order, then the shorter title. Pages are slices of that ranking,
+ * so a search shows at most CANDIDATES books.
  */
 
 export const SEARCH_PAGE_SIZE = 50;
+const CANDIDATES = 500;
+export const MAX_SEARCH_PAGE = CANDIDATES / SEARCH_PAGE_SIZE - 1;
+
+/** Words for comparing a title with a query: case and accents folded, as MySQL's collation does. */
+const words = (s: string) =>
+	s
+		.normalize('NFD')
+		.replace(/\p{M}/gu, '')
+		.toLowerCase()
+		.split(/[^\p{L}\p{N}]+/u)
+		.filter(Boolean);
+
+/** The share of a title's words that the query asks for (a query word matches as a prefix, like the index's `word*`). */
+export function titleCoverage(title: string, query: string): number {
+	const asked = words(query);
+	const titled = words(title);
+	if (!titled.length) return 0;
+	return titled.filter((w) => asked.some((q) => w.startsWith(q))).length / titled.length;
+}
 
 export type BookResult = {
 	id: number;
@@ -95,10 +118,15 @@ export async function searchBooks(
 			AND (t.cachedTb OR t.cachedPm)
 			${blocked.length ? Prisma.sql`AND b.btih NOT IN (${Prisma.join(blocked)})` : Prisma.empty}
 		ORDER BY MATCH(b.title, b.author) AGAINST (${keyword} IN BOOLEAN MODE) DESC, CHAR_LENGTH(b.title), b.id
-		LIMIT ${SEARCH_PAGE_SIZE + 1} OFFSET ${page * SEARCH_PAGE_SIZE}`);
+		LIMIT ${CANDIDATES}`);
+	const ranked = rows
+		.map((r, order) => ({ r, order, coverage: titleCoverage(r.title, query) }))
+		.sort((a, b) => b.coverage - a.coverage || a.order - b.order)
+		.map(({ r }) => r);
+	const start = Math.min(page, MAX_SEARCH_PAGE) * SEARCH_PAGE_SIZE;
 	return {
-		hasMore: rows.length > SEARCH_PAGE_SIZE,
-		results: rows.slice(0, SEARCH_PAGE_SIZE).map((r) => ({
+		hasMore: page < MAX_SEARCH_PAGE && ranked.length > start + SEARCH_PAGE_SIZE,
+		results: ranked.slice(start, start + SEARCH_PAGE_SIZE).map((r) => ({
 			id: Number(r.id),
 			title: r.title,
 			author: r.author,

@@ -1,4 +1,4 @@
-import { searchBooks } from '@/services/books/catalog';
+import { MAX_SEARCH_PAGE, searchBooks } from '@/services/books/catalog';
 import { RATE_LIMIT_CONFIGS } from '@/services/rateLimit/configs';
 import { checkRateLimitFor } from '@/services/rateLimit/withRateLimit';
 import { requireSponsor } from '@/utils/requireSponsor';
@@ -22,7 +22,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return res.status(429).json({ error: 'Too many searches, wait a minute' });
 	}
 	const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 200) : '';
-	const page = Math.min(Math.max(parseInt(String(req.query.page ?? '0'), 10) || 0, 0), 40);
+	const page = Math.min(
+		Math.max(parseInt(String(req.query.page ?? '0'), 10) || 0, 0),
+		MAX_SEARCH_PAGE
+	);
 	const found = await searchBooks(q, page);
 	if (!found) {
 		return res.status(400).json({ error: 'Search for a word of three letters or more' });

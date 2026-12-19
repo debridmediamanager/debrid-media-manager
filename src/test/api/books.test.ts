@@ -13,7 +13,11 @@ vi.mock('@/services/rateLimit/withRateLimit', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/services/rateLimit/withRateLimit')>()),
 	checkRateLimitFor: vi.fn(),
 }));
-vi.mock('@/services/books/catalog', () => ({ searchBooks: vi.fn(), getBook: vi.fn() }));
+vi.mock('@/services/books/catalog', () => ({
+	searchBooks: vi.fn(),
+	getBook: vi.fn(),
+	MAX_SEARCH_PAGE: 9,
+}));
 vi.mock('@/services/books/resolve', () => ({ resolveBook: vi.fn(), streamSpan: vi.fn() }));
 
 const BOOK = {
@@ -89,7 +93,7 @@ describe('GET /api/books/search', () => {
 			{ 'x-dmm-sponsor': activeSponsor() }
 		);
 		expect(res._getStatusCode()).toBe(200);
-		expect(searchBooks).toHaveBeenCalledWith('dune', 40);
+		expect(searchBooks).toHaveBeenCalledWith('dune', 9);
 	});
 });
 

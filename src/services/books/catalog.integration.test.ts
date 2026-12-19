@@ -121,8 +121,14 @@ describe.skipIf(!dockerAvailable)('Books catalog on MySQL 8.0.36 (Integration)',
 	it('matches author and title together, best match first', async () => {
 		setBlocklistForTests([]);
 		const titles = (await catalog.searchBooks('Dune Herbert'))!.results.map((r) => r.title);
-		expect(titles).toHaveLength(4);
+		expect(titles).toHaveLength(6);
 		expect(titles[0]).toBe('Dune');
+		// The fulltext score counts repeats, so an omnibus that says "Dune" six times
+		// outscores the novel itself (2026-12-19, full catalog): the books whose title
+		// is mostly the words asked for come first.
+		expect(titles.slice(-2).map((t) => t.slice(0, 20))).toEqual(
+			expect.arrayContaining(['Dune collection: Dun', "Frank Herbert's Dune"])
+		);
 	});
 
 	it('finds a Sci-Hub paper by its DOI', async () => {
