@@ -250,7 +250,11 @@ export interface PlacementSources {
 	/** TheTVDB's series search for a title first aired in a year (`search`); absent or null where TVDB cannot be asked. */
 	searchTvdb?(query: string, year: number): Promise<any[] | null>;
 	/** A TheTVDB series' episodes in its default (aired) order, which Plex numbers by, or its DVD or alternate one. */
-	tvdbEpisodes?(tvdbId: number, order?: 'dvd' | 'alternate'): Promise<any[] | null>;
+	tvdbEpisodes?(
+		tvdbId: number,
+		order?: 'dvd' | 'alternate',
+		language?: 'eng'
+	): Promise<any[] | null>;
 	/** TMDB's `/find` for a TheTVDB episode or series id; absent or null where it cannot be asked. */
 	findTvdb?(tvdbId: number): Promise<any | null>;
 	/** One Pace's list; absent, the list DMM holds now. */
@@ -3604,6 +3608,27 @@ const lastOf = (rows: { season: number; episode: number }[]) => {
 };
 
 /** A show's alignment in TVDB's `order`, read once per show and kept; null where a list cannot be read. */
+/**
+ * TVDB's episodes titled in English where its own titles are mostly in another script: it titles Full
+ * Metal Panic!'s episodes in Japanese, so none paired with TMDB's by title, and air dates alone, which
+ * run in another order than TVDB numbers its season 2, paired none either (fun, 2026-12-19). Each
+ * episode keeps its own title where TVDB has no English one.
+ */
+async function englishTitled(
+	listed: any[] | null,
+	english: (own: any[]) => Promise<any[]>
+): Promise<any[] | null> {
+	if (!listed) return listed;
+	const latin = (name: unknown) => typeof name === 'string' && /[a-z]/i.test(name);
+	const named = listed.filter((row) => typeof row?.name === 'string' && row.name.trim());
+	if (named.length === 0 || named.filter((row) => latin(row.name)).length * 2 >= named.length)
+		return listed;
+	const titles = new Map((await english(listed)).map((row: any) => [row?.id, row?.name]));
+	return listed.map((row) =>
+		latin(titles.get(row?.id)) ? { ...row, name: titles.get(row.id) } : row
+	);
+}
+
 function showAlignment(
 	showId: number,
 	details: any,
@@ -3617,7 +3642,9 @@ function showAlignment(
 	let cached = shows.get(at);
 	if (!cached || cached.until < Date.now()) {
 		const read = async (): Promise<Alignment | null> => {
-			const listed = await sources.tvdbEpisodes!(tvdbId, order);
+			const listed = await englishTitled(await sources.tvdbEpisodes!(tvdbId, order), (own) =>
+				sources.tvdbEpisodes!(tvdbId, order, 'eng').then((rows) => rows ?? own)
+			);
 			const seasons = await Promise.all(
 				(details.seasons as any[])
 					.filter((row) => Number.isInteger(row?.season_number))
@@ -4362,13 +4389,13 @@ export const cachedSources: PlacementSources = {
 					})
 				)
 			: Promise.resolve(null),
-	tvdbEpisodes: async (tvdbId, order) => {
+	tvdbEpisodes: async (tvdbId, order, language) => {
 		const episodes: any[] = [];
 		// 500 a page: Kitchen Nightmares' 126 episodes are one
 		for (let page = 0; page < 20; page++) {
 			const answer = await settle(() =>
 				getMetadataCache().getTvdb(
-					`series/${tvdbId}/episodes/${order ?? 'default'}?page=${page}`
+					`series/${tvdbId}/episodes/${order ?? 'default'}${language ? `/${language}` : ''}?page=${page}`
 				)
 			);
 			if (!answer) return null;

@@ -163,6 +163,7 @@ import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parenth
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
 import tvdbAlternateOrder from '@/test/fixtures/placement/tvdb-alternate-order.json';
+import tvdbEnglishTitles from '@/test/fixtures/placement/tvdb-english-titles.json';
 import tvdbHalvesByRuntime from '@/test/fixtures/placement/tvdb-halves-by-runtime.json';
 import tvdbIdsDatedOtherwise from '@/test/fixtures/placement/tvdb-ids-dated-otherwise.json';
 import tvdbOnlyTitles from '@/test/fixtures/placement/tvdb-only-titles.json';
@@ -282,8 +283,8 @@ const recordedSources = (r: any): PlacementSources => ({
 		r.tvdbSeriesOf?.[id]
 			? (r.tvdbSeriesOf[id].data ?? []).map((row: any) => row.series.name)
 			: null,
-	tvdbEpisodes: async (id, order) =>
-		r.tvdbEpisodes?.[order ? `${id}/${order}` : id]?.data.episodes ?? null,
+	tvdbEpisodes: async (id, order, language) =>
+		r.tvdbEpisodes?.[[id, order, language].filter(Boolean).join('/')]?.data.episodes ?? null,
 	findTvdb: async (id) => r.findTvdbEpisode?.[id] ?? r.findTvdbSeries?.[id] ?? null,
 	searchTvdb: async (query, year) => r.searchTvdb?.[`${query}|${year}`] ?? null,
 });
@@ -398,6 +399,43 @@ describe('a segment titled with two letters (The Amazing World of Gumball, fun, 
 		);
 		const file = placed.files.find((f) => f.path.includes('Gi-Kiss'));
 		expect([file?.season, file?.episode, file?.episodeEnd]).toEqual([1, 15, 16]);
+	});
+});
+
+describe("TVDB's English titles where its own are in another script (Full Metal Panic!, fun, 2026-12-19)", () => {
+	// TVDB titles Full Metal Panic! in Japanese and numbers its season 2 as the releases do, twelve
+	// episodes; TMDB lists eleven, its S2E1 joining TVDB's first two, and orders "The Hard Sell Fetish"
+	// before "The Pure Yet Impure Grappler". Paired by TVDB's English titles, each numbered file is
+	// TMDB's episode of its title, not of its number
+	const data = tvdbEnglishTitles.answers;
+	const index = buildAnimeIndex(
+		buildFranchiseIndex(data.anime.fribb as FribbAnimeEntry[]),
+		data.anime.titles
+	);
+	const from = { ...recordedSources(data), anime: async () => index };
+	it.each(['3f531143', '33ae6b52'])("places release %s by TVDB's pairing", async (hash) => {
+		const request = tvdbEnglishTitles.requests.find((r) =>
+			r.hash?.startsWith(hash)
+		) as PlaceRequest;
+		const {
+			releases: [placed],
+		} = await place([{ ...request, parts: true }], Infinity, from);
+		const at = (n: number) => {
+			const file = placed.files.find((f) =>
+				new RegExp(`s02e${String(n).padStart(2, '0')}\\b`, 'i').test(f.path)
+			);
+			return [file?.season, file?.episode, file?.part ?? null];
+		};
+		expect([1, 2, 3, 4, 5, 6, 7, 11].map(at)).toEqual([
+			[2, 1, 1],
+			[2, 1, 2],
+			[2, 2, null],
+			[2, 3, null],
+			[2, 5, null],
+			[2, 4, null],
+			[2, 6, null],
+			[2, 10, null],
+		]);
 	});
 });
 

@@ -1627,7 +1627,15 @@ async function placeByRules(
 		const tvdb =
 			tvdbToTmdb(mapped, show.tmdbId, season, episode) ??
 			courNumbers(mapped, show.tmdbId, lookupAnime(mapped, release, file), season, episode);
-		const found = tvdb && (await placed(tvdb, 'anime'));
+		// the index's season at the file's own numbers is no answer where TVDB's list pairs that episode
+		// with another of TMDB's (below): Full Metal Panic!'s TVDB S2E3 "Summer Illusion of Steel" is
+		// TMDB's S2E2, TMDB joining TVDB's first two into one (fun, 2026-12-19)
+		const own = tvdb?.[0] === season && tvdb[1] === episode;
+		const paired =
+			own && numbers.end === null && numbers.part === undefined
+				? await show.aligned?.(season, episode)
+				: undefined;
+		const found = paired === undefined && tvdb && (await placed(tvdb, 'anime'));
 		if (found) return found;
 	}
 	if (season !== null) {
