@@ -354,6 +354,16 @@ describe("Monogatari packs past TMDB's seasons (fun, 2026-12-19)", () => {
 			[35, 36, 37, 38, 39, 40, 41].map((e) => [0, e])
 		);
 	});
+	it("places the two halves of Owarimonogatari's hour-long first episode on it, the rest one on", async () => {
+		const at = await placedPack('ff13439e');
+		expect(['01', '02', '03', '12', '13'].map((n) => at(`Owarimonogatari S1 - ${n}`))).toEqual([
+			[4, 1],
+			[4, 1],
+			[4, 2],
+			[4, 11],
+			[4, 12],
+		]);
+	});
 });
 
 describe('an episode pair written as one number (DuckTales (2017), fun, 2026-12-19)', () => {

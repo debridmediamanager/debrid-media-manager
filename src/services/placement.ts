@@ -2924,6 +2924,7 @@ async function placeFiles(
 					: found;
 			})
 		: specials;
+	const halved = await halvedDouble(placement, release, numbers, parted);
 	// every rule lands on an episode of TMDB's season lists, which carry its id; IMDb's list has none
 	const episodeId = async (found: Placement) =>
 		placement.tmdbId > 0
@@ -2933,7 +2934,7 @@ async function placeFiles(
 			: null;
 	const placedAnswer = answer(
 		await Promise.all(
-			parted.map(async (found, at) => {
+			halved.map(async (found, at) => {
 				const path = release.files[at].path;
 				const rule = found && how(found);
 				return found && rule
@@ -2996,6 +2997,90 @@ async function joinedPairs(
 			return { ...n, episode: first, end: alone ? null : second };
 		})
 	);
+}
+
+/**
+ * A run of a release's files numbered one past the episodes TMDB lists in the season they land in,
+ * two of them together as long as TMDB's one episode of double length: they are its halves, and
+ * every later file TMDB's episode before its number. MTBB's `Owarimonogatari S1 - 01` (27 minutes)
+ * and `- 02` (24) are TMDB's S4E1 "Ougi Formula" (50), and its `- 13` TMDB's S4E12, which TVDB
+ * lists alike (fun, 2026-12-19). Only by the files' own durations; untimed, the run stays as placed.
+ */
+async function halvedDouble(
+	placement: PlacementShow,
+	release: PlaceRequest,
+	numbers: (FileNumbers | null)[],
+	found: (Placement | null)[]
+): Promise<(Placement | null)[]> {
+	const runs = new Map<string, number[]>();
+	numbers.forEach((n, at) => {
+		if (!n || n.end !== null || n.part !== undefined) return;
+		const key = `${packTitle(release.files[at].path)}|${n.season}`;
+		runs.set(key, [...(runs.get(key) ?? []), at]);
+	});
+	let out = found;
+	for (const ats of runs.values()) {
+		const byNumber = new Map(ats.map((at) => [numbers[at]!.episode, at]));
+		const last = Math.max(...byNumber.keys());
+		if (
+			byNumber.size !== ats.length ||
+			byNumber.size < 4 ||
+			byNumber.size !== last ||
+			!byNumber.has(1)
+		)
+			continue;
+		// the season most of the run lands in, each at its number shifted alike
+		const landed = ats.flatMap((at) =>
+			found[at] && found[at]!.season > 0 && found[at]!.episodeEnd === null
+				? [`${found[at]!.season}|${found[at]!.episode - numbers[at]!.episode}`]
+				: []
+		);
+		const [top] = [...new Set(landed)].sort(
+			(a, b) => landed.filter((x) => x === b).length - landed.filter((x) => x === a).length
+		);
+		if (!top || landed.filter((x) => x === top).length < byNumber.size - 2) continue;
+		const [season, shift] = top.split('|').map(Number);
+		const listed = (await placement.episodes(season)) ?? [];
+		if (listed.length !== last - 1 + shift || listed.some((row, n) => row.episode !== n + 1))
+			continue;
+		const minutes = (n: number) =>
+			byNumber.has(n) ? (release.files[byNumber.get(n)!].duration ?? NaN) / 60 : NaN;
+		const runtimes = listed
+			.map((row) => row.runtime ?? NaN)
+			.filter((m) => m > 0)
+			.sort((a, b) => a - b);
+		const usual = runtimes[Math.floor(runtimes.length / 2)];
+		const doubles = listed.filter((row, n) => {
+			const k = n + 1 - shift;
+			const runtime = row.runtime ?? NaN;
+			const both = minutes(k) + minutes(k + 1);
+			return (
+				k >= 1 &&
+				k < last &&
+				runtime >= usual * 1.6 &&
+				Math.abs(both - runtime) <= runtime * 0.15 &&
+				minutes(k) < runtime * 0.75 &&
+				minutes(k + 1) < runtime * 0.75
+			);
+		});
+		if (doubles.length !== 1) continue;
+		const k = doubles[0].episode - shift;
+		const how = found[byNumber.get(k)!]?.how ?? 'tmdb';
+		out = out.map((was, at) => {
+			const n = ats.includes(at) ? numbers[at]!.episode : null;
+			if (n === null) return was;
+			const episode = n <= k ? n + shift : n - 1 + shift;
+			const part = n === k ? 1 : n === k + 1 ? 2 : undefined;
+			return {
+				season,
+				episode,
+				episodeEnd: null,
+				how: was?.season === season ? was.how : how,
+				...(part && placement.parts ? { part } : {}),
+			};
+		});
+	}
+	return out;
 }
 
 /**
