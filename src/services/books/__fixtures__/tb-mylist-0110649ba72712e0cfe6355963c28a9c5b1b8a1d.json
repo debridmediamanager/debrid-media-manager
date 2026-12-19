@@ -1,0 +1,22 @@
+{
+	"data": {
+		"id": 177207379,
+		"hash": "0110649ba72712e0cfe6355963c28a9c5b1b8a1d",
+		"name": "752000",
+		"size": 14248224217,
+		"download_state": "cached",
+		"download_finished": true,
+		"download_present": true,
+		"files": [
+			{
+				"id": 0,
+				"name": "752000/752000.zip",
+				"short_name": "752000.zip",
+				"size": 14248224217,
+				"md5": null,
+				"mimetype": "application/zip"
+			}
+		]
+	},
+	"success": true
+}

@@ -66,6 +66,12 @@ const sponsorLinks = [
 		needsDebrid: true,
 	},
 	{
+		href: '/books',
+		label: 'Books',
+		description: 'Books cached on your TorBox, Premiumize or AllDebrid, for sponsors',
+		color: 'border-rose-500 bg-rose-900/30 text-rose-100 hover:bg-rose-800/50',
+	},
+	{
 		href: '/wanted',
 		label: 'Wanted list',
 		description: 'Titles your zurg fetches, for sponsors',

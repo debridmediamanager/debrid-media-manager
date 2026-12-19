@@ -1847,3 +1847,41 @@ model ResellerMembershipEvent {
 
   @@unique([resellerId, action, reference])
 }
+
+/// A torrent from Anna's Archive's collections that a debrid service was seen holding cached.
+/// Loaded from the 2026-12-19 cache probe (docs/research/annas-archive-debrid-2026-12-19);
+/// the flags are what the probe saw, and a download that finds the cache gone says so.
+model BookTorrent {
+  btih       String   @id @db.Char(40)
+  name       String   @db.VarChar(255)
+  /// `libgen`, `zlib`, `ia` or `scihub`.
+  collection String   @db.VarChar(16)
+  cachedTb   Boolean  @default(false)
+  cachedPm   Boolean  @default(false)
+  cachedAd   Boolean  @default(false)
+  checkedAt  DateTime @default(now())
+}
+
+/// One book (or paper) inside a BookTorrent. Most are a file of their own at `path`. A `tar`
+/// member sits at `memberOffset` (data offset) inside the tar file at `path`; a `zip` member is a
+/// stored entry whose local header sits at `memberOffset` inside the zip file at `path`.
+model Book {
+  id           Int     @id @default(autoincrement())
+  btih         String  @db.Char(40)
+  path         String  @db.VarChar(1024)
+  member       String? @db.VarChar(8)
+  memberOffset BigInt?
+  size         BigInt
+  title        String  @db.VarChar(1000)
+  author       String  @db.VarChar(500)
+  year         String  @db.VarChar(16)
+  /// Empty when only the member's own tar header says (IA's acsm tars hold PDFs and EPUBs).
+  ext          String  @db.VarChar(16)
+  language     String  @db.VarChar(64)
+  md5          String? @db.Char(32)
+  collection   String  @db.VarChar(16)
+
+  @@index([btih])
+  @@index([md5])
+  @@fulltext([title, author], map: "ft_book_title_author")
+}

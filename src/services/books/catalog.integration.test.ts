@@ -1,0 +1,157 @@
+// @vitest-environment node
+/**
+ * The books catalog's SQL against a real MySQL 8.0.36, the server dmmdb runs:
+ * the fulltext index over title and author, the join to the cache flags and the
+ * takedown filter, none of which a mocked client checks.
+ *
+ * Tables come from the migration itself; the rows are real catalog rows built on
+ * 2026-12-19 (src/test/fixtures/books): three copies of a Z-Library book inside
+ * a pilimi tar, LibGen and Z-Library editions of Frank Herbert, and a Sci-Hub
+ * paper named by its DOI.
+ *
+ * Needs Docker. Skipped without it, like the other integration tests.
+ */
+import { setBlocklistForTests } from '@/services/takedown/blocklist';
+import { PrismaClient } from '@prisma/client';
+import { readFileSync } from 'fs';
+import path from 'path';
+import { GenericContainer, StartedTestContainer, Wait } from 'testcontainers';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+
+let dockerAvailable = false;
+try {
+	const { getContainerRuntimeClient } = await import('testcontainers');
+	await getContainerRuntimeClient();
+	dockerAvailable = true;
+} catch {
+	dockerAvailable = false;
+}
+
+const DDL = readFileSync(
+	path.resolve(__dirname, '../../../prisma/migrations/20261219_books/migration.sql'),
+	'utf8'
+)
+	.split(';')
+	.map((s) =>
+		s
+			.split('\n')
+			.filter((line) => !line.startsWith('--'))
+			.join('\n')
+			.trim()
+	)
+	.filter(Boolean);
+
+const tsv = (name: string) => {
+	const [head, ...rows] = readFileSync(
+		path.resolve(__dirname, '../../test/fixtures/books', name),
+		'utf8'
+	)
+		.trimEnd()
+		.split('\n')
+		.map((l) => l.split('\t'));
+	return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+};
+
+const ZLIB_TAR = '5bee70b427e3b35c6202e797d730569710031172';
+
+describe.skipIf(!dockerAvailable)('Books catalog on MySQL 8.0.36 (Integration)', () => {
+	let container: StartedTestContainer;
+	let db: PrismaClient;
+	let catalog: typeof import('./catalog');
+
+	beforeAll(async () => {
+		container = await new GenericContainer('mysql:8.0.36')
+			.withEnvironment({ MYSQL_ROOT_PASSWORD: 'test', MYSQL_DATABASE: 'dmm_test' })
+			.withExposedPorts(3306)
+			.withTmpFs({ '/var/lib/mysql': 'rw' })
+			.withWaitStrategy(Wait.forLogMessage(/ready for connections.*port: 3306 /))
+			.withStartupTimeout(180_000)
+			.start();
+		const url = `mysql://root:test@${container.getHost()}:${container.getMappedPort(3306)}/dmm_test`;
+		db = new PrismaClient({ datasourceUrl: url });
+		for (const statement of DDL) await db.$executeRawUnsafe(statement);
+		await db.bookTorrent.createMany({
+			data: tsv('book-torrents-2026-12-19.tsv').map((t) => ({
+				btih: t.btih,
+				name: t.name,
+				collection: t.collection,
+				cachedTb: t.cachedTb === '1',
+				cachedPm: t.cachedPm === '1',
+				cachedAd: t.cachedAd === '1',
+			})),
+		});
+		await db.book.createMany({
+			data: tsv('books-2026-12-19.tsv').map((b) => ({
+				btih: b.btih,
+				path: b.path,
+				member: b.member || null,
+				memberOffset: b.memberOffset ? BigInt(b.memberOffset) : null,
+				size: BigInt(b.size),
+				title: b.title,
+				author: b.author,
+				year: b.year,
+				ext: b.ext,
+				language: b.language,
+				md5: b.md5 || null,
+				collection: b.collection,
+			})),
+		});
+		// The app's Prisma client is built from DATABASE_URL on first import.
+		process.env.DATABASE_URL = url;
+		catalog = await import('./catalog');
+	}, 240_000);
+
+	afterAll(async () => {
+		setBlocklistForTests([]);
+		await db?.$disconnect();
+		await container?.stop();
+	});
+
+	it('finds a book by title, with the services seen holding it', async () => {
+		setBlocklistForTests([]);
+		const found = await catalog.searchBooks('Schneegestöber');
+		expect(found?.results).toHaveLength(3);
+		expect(found?.results[0]).toMatchObject({
+			title: 'Herz im Schneegestöber (German Edition)',
+			collection: 'zlib',
+			providers: ['pm'],
+		});
+	});
+
+	it('matches author and title together, best match first', async () => {
+		setBlocklistForTests([]);
+		const titles = (await catalog.searchBooks('Dune Herbert'))!.results.map((r) => r.title);
+		expect(titles).toHaveLength(4);
+		expect(titles[0]).toBe('Dune');
+	});
+
+	it('finds a Sci-Hub paper by its DOI', async () => {
+		setBlocklistForTests([]);
+		const found = await catalog.searchBooks('0734371x20985105');
+		expect(found?.results.map((r) => r.title)).toEqual(['10.1177/0734371x20985105']);
+	});
+
+	it('leaves out torrents taken down, in search and by id', async () => {
+		setBlocklistForTests([ZLIB_TAR]);
+		expect((await catalog.searchBooks('Schneegestöber'))?.results).toEqual([]);
+		const [row] = await db.book.findMany({ where: { btih: ZLIB_TAR }, take: 1 });
+		expect(await catalog.getBook(row.id)).toBeNull();
+		setBlocklistForTests([]);
+		expect(await catalog.getBook(row.id)).toMatchObject({
+			member: 'tar',
+			memberOffset: expect.any(Number),
+			path: 'pilimi-zlib2-17060000-17149999.tar',
+		});
+	});
+
+	it('leaves out torrents no service was seen holding', async () => {
+		setBlocklistForTests([]);
+		await db.bookTorrent.update({ where: { btih: ZLIB_TAR }, data: { cachedPm: false } });
+		expect((await catalog.searchBooks('Schneegestöber'))?.results).toEqual([]);
+		await db.bookTorrent.update({ where: { btih: ZLIB_TAR }, data: { cachedPm: true } });
+	});
+
+	it('refuses a query the index holds no word of', async () => {
+		expect(await catalog.searchBooks('ab')).toBeNull();
+	});
+});

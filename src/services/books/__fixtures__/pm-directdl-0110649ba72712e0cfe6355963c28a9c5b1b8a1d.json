@@ -1,0 +1,15 @@
+{
+	"content": [
+		{
+			"path": "752000/752000.zip",
+			"size": 3510851815,
+			"link": "https://pm-cdn.example/dl/0/752000.zip"
+		},
+		{
+			"path": "752000/752000.z01",
+			"size": 10737418240,
+			"link": "https://pm-cdn.example/dl/1/752000.z01"
+		}
+	],
+	"status": "success"
+}

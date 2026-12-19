@@ -81,6 +81,10 @@ export const RATE_LIMIT_CONFIGS = {
 	// An upload is parsed and rebuilt, up to 8 MB of it, so it is paced lower.
 	sponsorWantedNzb: { name: 'sponsorWantedNzb', rateLimit: 20, windowSeconds: 60 },
 	wanted: { name: 'wanted', rateLimit: 30, windowSeconds: 60 },
+	// The books page, per sponsorship: a search is one fulltext query; a download lists the
+	// torrent on the user's own debrid service and may stream a tar or zip member through DMM.
+	booksSearch: { name: 'booksSearch', rateLimit: 60, windowSeconds: 60 },
+	booksDownload: { name: 'booksDownload', rateLimit: 20, windowSeconds: 60 },
 	// Seerr talking to DMM as its Radarr and Sonarr: a download sync every minute
 	// (two calls per server), a handful per request, settings tests. Per sponsorship.
 	arr: { name: 'arr', rateLimit: 120, windowSeconds: 60 },

@@ -1,0 +1,132 @@
+import { ImdbSearchService } from '@/services/database/imdbSearch';
+import { getBlocklist, isHashBlocked } from '@/services/takedown/blocklist';
+import { prisma } from '@/utils/prisma';
+import { Prisma } from '@prisma/client';
+import { BookProvider } from './providers';
+
+/**
+ * Search over the books catalog (`Book` joined to `BookTorrent`).
+ *
+ * Title and author go through the fulltext index; a query with no word it can
+ * use (under three letters, or only stopwords) is refused rather than scanned,
+ * because a LIKE over two million titles is not a search box's job.
+ *
+ * Equal scores are common (every Dune novel matches "Dune Herbert" alike), so the
+ * shorter title, the one the words describe most completely, comes first.
+ */
+
+export const SEARCH_PAGE_SIZE = 50;
+
+export type BookResult = {
+	id: number;
+	title: string;
+	author: string;
+	year: string;
+	ext: string;
+	language: string;
+	size: number;
+	collection: string;
+	providers: BookProvider[];
+};
+
+export type BookRecord = {
+	id: number;
+	btih: string;
+	path: string;
+	member: 'tar' | 'zip' | null;
+	memberOffset: number | null;
+	size: number;
+	title: string;
+	author: string;
+	ext: string;
+	providers: BookProvider[];
+};
+
+type Row = {
+	id: number;
+	btih: string;
+	path: string;
+	member: string | null;
+	memberOffset: bigint | null;
+	size: bigint;
+	title: string;
+	author: string;
+	year: string;
+	ext: string;
+	language: string;
+	collection: string;
+	cachedTb: number | boolean;
+	cachedPm: number | boolean;
+	cachedAd: number | boolean;
+};
+
+const providersOf = (r: Pick<Row, 'cachedTb' | 'cachedPm' | 'cachedAd'>): BookProvider[] =>
+	(
+		[
+			['tb', r.cachedTb],
+			['pm', r.cachedPm],
+			['ad', r.cachedAd],
+		] as const
+	)
+		.filter(([, cached]) => Boolean(Number(cached)))
+		.map(([p]) => p);
+
+/** The fulltext keyword for a query, or null when the index holds none of its words. */
+export function bookKeyword(query: string): string | null {
+	return /[\p{L}\p{N}]{3}/u.test(query) ? ImdbSearchService.fulltextKeyword(query) : null;
+}
+
+export async function searchBooks(
+	query: string,
+	page = 0
+): Promise<{ results: BookResult[]; hasMore: boolean } | null> {
+	const keyword = bookKeyword(query);
+	if (!keyword) return null;
+	const blocked = [...(await getBlocklist()).hashes];
+	const rows = await prisma.$queryRaw<Row[]>(Prisma.sql`
+		SELECT b.id, b.btih, b.path, b.member, b.memberOffset, b.size, b.title, b.author, b.year, b.ext,
+			b.language, b.collection, t.cachedTb, t.cachedPm, t.cachedAd
+		FROM Book b
+		JOIN BookTorrent t ON t.btih = b.btih
+		WHERE MATCH(b.title, b.author) AGAINST (${keyword} IN BOOLEAN MODE)
+			AND (t.cachedTb OR t.cachedPm OR t.cachedAd)
+			${blocked.length ? Prisma.sql`AND b.btih NOT IN (${Prisma.join(blocked)})` : Prisma.empty}
+		ORDER BY MATCH(b.title, b.author) AGAINST (${keyword} IN BOOLEAN MODE) DESC, CHAR_LENGTH(b.title), b.id
+		LIMIT ${SEARCH_PAGE_SIZE + 1} OFFSET ${page * SEARCH_PAGE_SIZE}`);
+	return {
+		hasMore: rows.length > SEARCH_PAGE_SIZE,
+		results: rows.slice(0, SEARCH_PAGE_SIZE).map((r) => ({
+			id: Number(r.id),
+			title: r.title,
+			author: r.author,
+			year: r.year,
+			ext: r.ext,
+			language: r.language,
+			size: Number(r.size),
+			collection: r.collection,
+			providers: providersOf(r),
+		})),
+	};
+}
+
+/** One book by id, or null when it is unknown or its torrent was taken down. */
+export async function getBook(id: number): Promise<BookRecord | null> {
+	const [r] = await prisma.$queryRaw<Row[]>(Prisma.sql`
+		SELECT b.id, b.btih, b.path, b.member, b.memberOffset, b.size, b.title, b.author, b.year, b.ext,
+			b.language, b.collection, t.cachedTb, t.cachedPm, t.cachedAd
+		FROM Book b JOIN BookTorrent t ON t.btih = b.btih
+		WHERE b.id = ${id}`);
+	if (!r || (await isHashBlocked(r.btih))) return null;
+	return {
+		id: Number(r.id),
+		btih: r.btih,
+		path: r.path,
+		member: r.member === 'tar' || r.member === 'zip' ? r.member : null,
+		memberOffset: r.memberOffset === null ? null : Number(r.memberOffset),
+		size: Number(r.size),
+		title: r.title,
+		author: r.author,
+		ext: r.ext,
+		providers: providersOf(r),
+	};
+}
