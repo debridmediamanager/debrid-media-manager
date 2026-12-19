@@ -1019,10 +1019,19 @@ async function specialOfTvdbDay(
 	season: number | null,
 	episode: number
 ): Promise<number | null> {
-	if (target.season !== 0 || target.tvdbSeason !== 0 || season !== null) return null;
+	if (season !== null) return null;
+	// or an episode of a season's entry past every one TMDB lists in that season, which TMDB keeps
+	// among its specials: `[MTBB] Bakemonogatari - 13` to `- 15`, the web-only Tsubasa Cat (3)-(5),
+	// are TVDB's S1E13-E15 and TMDB's S0E2-E4, aired the same days (fun, 2026-12-19)
+	const past =
+		target.season > 0 &&
+		(target.tvdbSeason ?? 0) > 0 &&
+		episode + target.offset >
+			(show.seasons.find((row) => row.season === target.season)?.episodes ?? Infinity);
+	if (!past && (target.season !== 0 || target.tvdbSeason !== 0)) return null;
 	const at = target.tvdbOffset + episode;
 	const tvdb = ((await show.tvdbListed?.()) ?? []).filter(
-		(row) => row.season === 0 && row.episode === at
+		(row) => row.season === target.tvdbSeason && row.episode === at
 	);
 	if (tvdb.length !== 1 || !tvdb[0].airDate) return null;
 	const day = tvdb[0].airDate;

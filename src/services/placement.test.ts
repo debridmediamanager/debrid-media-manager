@@ -69,6 +69,7 @@ import lost from '@/test/fixtures/placement/lost-tvdb-order.json';
 import namesakes from '@/test/fixtures/placement/miniseries-namesake-films.json';
 import miraculousOrder from '@/test/fixtures/placement/miraculous-production-order.json';
 import misspelledSwapped from '@/test/fixtures/placement/misspelled-titles-swapped.json';
+import monogatariSpecials from '@/test/fixtures/placement/monogatari-specials-and-halves.json';
 import multiBeforeTags from '@/test/fixtures/placement/multi-before-tags.json';
 import mythbusters from '@/test/fixtures/placement/mythbusters-year-titles.json';
 import numberedAlike from '@/test/fixtures/placement/numbered-alike-copies.json';
@@ -312,6 +313,40 @@ describe('a fansub cour counted from its own first episode (SPY x FAMILY Part 2,
 			[1, 25],
 		]);
 		expect(new Set(placed.files.map((f) => f.episode)).size).toBe(13);
+	});
+});
+
+describe("Monogatari packs past TMDB's seasons (fun, 2026-12-19)", () => {
+	const data = monogatariSpecials.answers;
+	const index = buildAnimeIndex(
+		buildFranchiseIndex(data.anime.fribb as FribbAnimeEntry[]),
+		data.anime.titles
+	);
+	const from = { ...recordedSources(data), anime: async () => index };
+	const placedPack = async (hash: string) => {
+		const request = monogatariSpecials.requests.find((r) =>
+			r.hash?.startsWith(hash)
+		) as PlaceRequest;
+		const {
+			releases: [placed],
+		} = await place([request], Infinity, from);
+		return (name: string) => {
+			const file = placed.files.find((f) => f.path.includes(name));
+			return [file?.season, file?.episode];
+		};
+	};
+	// Bakemonogatari's web-only Tsubasa Cat (3)-(5), TVDB's S1E13-E15, are TMDB's S0E2-E4, aired the
+	// same days; TMDB's season 1 ends at 12
+	it.each([
+		['1d12d31b', 'Bakemonogatari - 13v4'],
+		['ff13439e', 'Bakemonogatari - 13v3'],
+	])("places %s's Bakemonogatari 13-15 on TMDB's specials", async (hash, first) => {
+		const at = await placedPack(hash);
+		expect([13, 14, 15].map((n) => at(first.replace('13', String(n))))).toEqual([
+			[0, 2],
+			[0, 3],
+			[0, 4],
+		]);
 	});
 });
 
