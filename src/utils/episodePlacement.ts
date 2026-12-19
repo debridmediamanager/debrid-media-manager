@@ -2438,7 +2438,7 @@ async function bySegments(
 	file: string,
 	candidates: { season: number; episode: number; name: string; airDate: string | null }[],
 	least = 1
-): Promise<[number, number, number] | 'apart' | null> {
+): Promise<[number, number, number] | { apart: [number, number] } | null> {
 	// what a title says in parentheses is no segment of its own: `Идеально (англ. Perfect)`
 	const rest = titleRest(file, numbers).replace(/\([^()]*\)/g, ' ');
 	const names = candidates.map((item) => item.name);
@@ -2545,7 +2545,20 @@ async function bySegments(
 				? hits[0].found.episode - hits[0].at
 				: null;
 	// every segment titled as an episode, but no run of them: the titles say the file is none
-	if (start === null) return hits.length === parts.length ? 'apart' : null;
+	// (the first of their longest run in a row kept, else the first segment's: `apart`; Animaniacs'
+	// `Very Special Opening, A Christmas Plotz & Little Drummer Warners` is S1E132-E133 with an opening
+	// TMDB lists as S1E87 of another week)
+	if (start === null) {
+		if (hits.length !== parts.length) return null;
+		const sorted = [...new Set(episodes)].sort((x, y) => x - y);
+		let [best, from, length] = [1, sorted[0], 1];
+		for (let k = 1; k < sorted.length; k++) {
+			length = sorted[k] === sorted[k - 1] + 1 ? length + 1 : 1;
+			if (length > best) [best, from] = [length, sorted[k] - length + 1];
+		}
+		const first = hits.find((hit) => hit.at === 0)?.found ?? hits[0].found;
+		return { apart: [season, best > 1 ? from : first.episode] };
+	}
 	// and no untitled segment before one titled as the file's own episode: that one alone is the file.
 	// Disenchantment's `[S01.E02] Disenchantment - For Whom the Pig Oinks` is S1E2, the show's name no
 	// S1E1, and The Bill's `S24E08 - Witness - Deadly Secret` S24E8, no S24E7-E8
@@ -2609,7 +2622,7 @@ export async function namesApart(
 			numbers,
 			file,
 			listed!.map((row) => ({ ...row, season: season! }))
-		)) === 'apart'
+		).then((found) => Boolean(found && !Array.isArray(found) && 'apart' in found)))
 	);
 }
 
@@ -2700,6 +2713,10 @@ async function byName(
 	const tail = after && !titleText(after[1]) ? titleText(after[2]) : null;
 	if (at && tail && agrees(tail, at.name)) return [season!, episode];
 	if (Array.isArray(run)) return run;
+	// a file whose segments TMDB lists apart is the episode its first names, as a file numbered
+	// `S01E23E26` is: SpongeBob's JHS `S12E13.Handemonium.Breakin` is TMDB's S12E24 "Handemonium" and
+	// S12E16 "Breakin'", Gumball's `S01E13.The.Sock-The.Mustache` its S1E23 and S1E26 (fun, 2026-12-19)
+	if (run && !Array.isArray(run) && 'apart' in run) return run.apart;
 	// a file of several episodes titled as TMDB titles each of them but for its part, when they are
 	// that many parts from the first, in a row and aired within a day: Hey Arnold's `S05E19-20_The
 	// Journal` is TMDB's S5E33-E34 "The Journal (1)" and "The Journal (2)"

@@ -1394,18 +1394,18 @@ describe('segment titles joined by "and" or "&" (production\'s placement misses,
 		// S1E6 "Sidekicked to the Curb" and S1E7 "Keep Calm and Roll On", an "and" of its own
 		expect(at('Sidekicked.to.the.Curb.&.Keep.Calm.and.Roll.On')).toBe('S1E6-7');
 		expect(at('Bibis.Bad.Day.&.A.Jet.Out.of.Water.&.Batty.Body.Swap')).toBe('S1E35-37');
-		// S1E16 "Grass Is Greener" and S1E18 "Bam's Clawful Mistake" are no run, nor is the file
-		// the S1E18 between its neighbours' S1E17 and S1E19
-		expect(at('Grass.is.Greener.&.Bams.Clawful.Mistake')).toBeNull();
+		// S1E16 "Grass Is Greener" and S1E18 "Bam's Clawful Mistake" are no run: the file is the episode
+		// its first names, as a file numbered `S01E23E26` is, not the S1E18 between its neighbours'
+		expect(at('Grass.is.Greener.&.Bams.Clawful.Mistake')).toBe('S1E16');
 	});
 
 	it('parts them at a spelled "and" where each names an episode of a run', async () => {
 		const at = await placed(joinedByAndSpelled, 387);
 		// TMDB's S8E21 "Patrick's Staycation" and S8E20 "Walking the Plankton", in TMDB's order
 		expect(at("Patrick's.Staycation.and.Walking.the.Plankton")).toBe('S8E20-21');
-		// S8E40 "Karen 2.0" and S8E36 "InSPONGEiac", S8E49 and S8E51: no runs, left unplaced
-		expect(at('Karen.2.0.and.InSpongeiac')).toBeNull();
-		expect(at('Team.Up.Is.Go.and.Chum.Fricassee')).toBeNull();
+		// S8E40 "Karen 2.0" and S8E36 "InSPONGEiac", S8E49 and S8E51: no runs, the first's episode
+		expect(at('Karen.2.0.and.InSpongeiac')).toBe('S8E40');
+		expect(at('Team.Up.Is.Go.and.Chum.Fricassee')).toBe('S8E49');
 	});
 
 	it('takes a file its title placed nowhere off every episode of a titled run', async () => {
@@ -1414,8 +1414,9 @@ describe('segment titles joined by "and" or "&" (production\'s placement misses,
 		// Sponge`, TMDB's S8E28 "Bubble Troubles" and S8E27, went by its number onto S8E14 beside it
 		expect(at('Barnacle.Face.&.Pet.Sitter.Pat')).toBe('S8E13-14');
 		expect(at('Bubble.Trouble.&.The.Way.of.the.Sponge')).toBeNull();
-		// and `S08E21.Squiditis.&.Demolition.Doofus` onto S8E21, which `S08E08` holds with S8E20
-		expect(at('Squiditis.&.Demolition.Doofus')).toBeNull();
+		// and `S08E21.Squiditis.&.Demolition.Doofus` not onto S8E21, which `S08E08` holds with S8E20, but
+		// onto S8E38 "Squiditis", its first segment, TMDB listing "Demolition Doofus" apart from it
+		expect(at('Squiditis.&.Demolition.Doofus')).toBe('S8E38');
 	});
 
 	it('puts no file between its neighbours onto an episode a titled run holds', async () => {
@@ -1434,8 +1435,9 @@ describe('segment titles joined by "and" or "&" (production\'s placement misses,
 		expect(at("S01E02 - Yakko's World, Cookies for Einstein & Win Big")).toBe('S1E4-6');
 		// S3E1 "Deduces Wild" to S3E3 "U.N. Me", unplaced before
 		expect(at('S03E03 - Deduces Wild, Rest in Pieces & U.N. Me')).toBe('S3E1-3');
-		// S1E87, S1E132 and S1E133 are no run: on S1E87-88 before, which `S01E35` holds
-		expect(at('S01E49 - Very Special Opening, A Christmas Plotz')).toBeNull();
+		// S1E87, S1E132 and S1E133 are no run: on S1E87-88 before, which `S01E35` holds; the episode
+		// that begins the longest run of its segments, S1E132 "A Christmas Plotz", the opening another's
+		expect(at('S01E49 - Very Special Opening, A Christmas Plotz')).toBe('S1E132');
 	});
 });
 
