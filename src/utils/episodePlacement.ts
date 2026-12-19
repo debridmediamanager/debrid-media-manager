@@ -3607,6 +3607,30 @@ const holdsAll = (whole: number | null, parts: (number | null)[]) => {
  * A season TVDB's mostly paired episodes do not cover maps nothing; where it is mapped, an
  * episode TMDB lacks is null if its number is another's on TMDB. Lists that agree map nothing.
  */
+/**
+ * Whether two titles of one episode differ only in their wording's small words or endings: every word of
+ * the shorter begins a word of the longer, or shares its first five letters with one, or the longer's
+ * letters begin with the shorter's ("Kangaroo" / "Kangaroo Race!", "Fruit & Vegetables" / "Fruit or
+ * Vegetables", "Spiderweb" / "Spider Webs!", "Sneeze" / "Sneezing!"). Four letters at least.
+ */
+export function looselyTitled(x: string, y: string): boolean {
+	const small = new Set(['the', 'a', 'an', 'and', 'or', 'of', 'with']);
+	const [p, q] = [x, y].map((name) => words(name).filter((word) => !small.has(word)));
+	if (p.length === 0 || q.length === 0) return false;
+	const [short, long] = p.join('').length <= q.join('').length ? [p, q] : [q, p];
+	if (short.join('').length < 4 || fold(x) === fold(y)) return false;
+	return (
+		long.join('').startsWith(short.join('')) ||
+		short.every((word) =>
+			long.some(
+				(other) =>
+					other.startsWith(word) ||
+					(word.length >= 5 && word.startsWith(other.slice(0, 5)))
+			)
+		)
+	);
+}
+
 export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[], alternate = false) {
 	const order = (a: ListedEpisode, b: ListedEpisode) =>
 		a.season - b.season || a.episode - b.episode;
@@ -3825,15 +3849,106 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[], alternat
 			parted.add(`${a[i].season}|${a[i].episode}`);
 		}
 	};
-	const ends = [[-1, -1], ...anchors, [a.length, b.length]];
+	// and, between two of them, a title one list words a little otherwise than the other, alone in that
+	// stretch on both sides: TVDB titles Blippi Wonders' S2E2-E6 as Max does, "Fruit & Vegetables",
+	// "Kangaroo", "Spiderweb", "Sneeze", "Ducks", TMDB its S1E15-E19 "Fruit or Vegetables", "Kangaroo
+	// Race!", "Spider Webs!", "Sneezing!", "Sink or Float With Ducks!", dated months apart (fun,
+	// 2026-12-19)
+	const bounds = [[-1, -1], ...anchors, [a.length, b.length]];
+	const loose: number[][] = [];
+	for (let n = 1; n < bounds.length; n++) {
+		const [[i0, j0], [i1, j1]] = [bounds[n - 1], bounds[n]];
+		const found: number[][] = [];
+		// never an episode the other list airs one of the same day: dates that agree say more than words
+		// that nearly do. TVDB titles Sailor Moon in English as its Japanese titles read and TMDB as its
+		// dub, and TVDB's S1E35 "Returning Memories: Usagi and Mamoru's Past" is TMDB's S1E35 of that day,
+		// not its S1E44 "The Past Returns"
+		// each side's days in the stretch, and its titles' words by their first four letters, so that only
+		// titles sharing a word are compared: a show of a thousand episodes and no anchor is one stretch
+		const days = (list: ListedEpisode[], from: number, to: number) => {
+			const out = new Set<number>();
+			for (let k = from + 1; k < to; k++) {
+				const day = dayOf(list[k].airDate);
+				if (day !== null) out.add(day);
+			}
+			return out;
+		};
+		const [daysA, daysB] = [days(a, i0, i1), days(b, j0, j1)];
+		const airedNear = (row: ListedEpisode, other: Set<number>) => {
+			const day = dayOf(row.airDate);
+			return day !== null && (other.has(day) || other.has(day - 1) || other.has(day + 1));
+		};
+		const stems = (name: string) =>
+			new Set(words(name).flatMap((word) => (word.length >= 4 ? [word.slice(0, 4)] : [])));
+		const byStem = new Map<string, number[]>();
+		for (let j = j0 + 1; j < j1; j++) {
+			// (and titles each list gives one episode alone: TMDB titles four of Mister Rogers' S14 "Work",
+			// TVDB each its own way, "Work: How People Design and Make Postage Stamps")
+			if (taken.has(j) || airedNear(b[j], daysA) || (namedB.get(fold(b[j].name)) ?? -1) < 0)
+				continue;
+			for (const stem of stems(b[j].name)) byStem.set(stem, [...(byStem.get(stem) ?? []), j]);
+		}
+		for (let i = i0 + 1; i < i1; i++) {
+			if (pairs.has(i) || airedNear(a[i], daysB) || (namedA.get(fold(a[i].name)) ?? -1) < 0)
+				continue;
+			const candidates = new Set(
+				[...stems(a[i].name)].flatMap((stem) => byStem.get(stem) ?? [])
+			);
+			for (const j of [...candidates].sort((x, y) => x - y))
+				if (looselyTitled(a[i].name, b[j].name)) found.push([i, j]);
+		}
+		const once = found.filter(
+			([i, j]) =>
+				found.filter((x) => x[0] === i).length === 1 &&
+				found.filter((x) => x[1] === j).length === 1
+		);
+		// the most of them in both orders: TMDB lists Blippi Wonders' "Squirrels" before "Volcano", TVDB
+		// after it
+		const best: number[][][] = [];
+		for (const x of once) {
+			const before = best.filter((run) => run.at(-1)![1] < x[1]);
+			const longest = before.reduce<number[][]>(
+				(top, run) => (run.length > top.length ? run : top),
+				[]
+			);
+			best.push([...longest, x]);
+		}
+		loose.push(
+			...best.reduce<number[][]>((top, run) => (run.length > top.length ? run : top), [])
+		);
+	}
+	for (const [i, j] of loose) pair(i, j);
+	// the TVDB episodes a title paired, exactly or loosely
+	const byTitle = new Set(
+		[...titled.filter(([i, j]) => pairs.get(i)?.at === j), ...loose].map(([i]) => i)
+	);
+	const ends = [
+		[-1, -1],
+		...[...anchors, ...loose].sort((x, y) => x[0] - y[0]),
+		[a.length, b.length],
+	];
 	for (let n = 1; n < ends.length; n++) {
 		const [[i0, j0], [i1, j1]] = [ends[n - 1], ends[n]];
 		const span = (from: number, to: number, used: (k: number) => boolean) =>
 			Array.from({ length: to - from - 1 }, (_, k) => from + 1 + k).filter((k) => !used(k));
-		runs(
-			span(i0, i1, (i) => pairs.has(i)),
-			span(j0, j1, (j) => taken.has(j))
-		);
+		const [is, js] = [span(i0, i1, (i) => pairs.has(i)), span(j0, j1, (j) => taken.has(j))];
+		// one episode alone between two that pair by title on both sides is the other's, however the
+		// two lists date it: Blippi Wonders' TVDB S3E4 "Biggest Dino", between "Whiskers" and "Soggy
+		// Cereal", is TMDB's S2E4 "Biggest Dinosaur", aired seven months sooner
+		if (
+			is.length === 1 &&
+			js.length === 1 &&
+			n > 1 &&
+			n < ends.length - 1 &&
+			a[is[0]].season === a[i0].season &&
+			a[is[0]].season === a[i1].season &&
+			b[js[0]].season === b[j0].season &&
+			b[js[0]].season === b[j1].season
+		) {
+			pair(is[0], js[0]);
+			continue;
+		}
+		runs(is, js);
 	}
 	// a titled pair's TMDB episode as long as it and the TVDB episode beside it, aired within a day
 	for (const [i, j] of anchors) {
@@ -3944,16 +4059,22 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[], alternat
 		if (other && !to.has(key(other))) to.set(key(other), one(row));
 	});
 	// a season is mapped only where most of TVDB's dated or paired episodes paired
-	const seasons = new Map<number, [number, number]>();
-	for (const row of a) {
+	// (or half of them by title: TVDB's Blippi Wonders S3 lists four TMDB never does and TMDB misspells
+	// a fifth, and its other ten pair by title but one)
+	const seasons = new Map<number, [number, number, number]>();
+	for (const [i, row] of a.entries()) {
 		const paired = to.has(key(row));
 		if (!paired && dayOf(row.airDate) === null) continue;
-		const [count, listed] = seasons.get(row.season) ?? [0, 0];
-		seasons.set(row.season, [count + (paired ? 1 : 0), listed + 1]);
+		const [count, listed, titles] = seasons.get(row.season) ?? [0, 0, 0];
+		seasons.set(row.season, [
+			count + (paired ? 1 : 0),
+			listed + 1,
+			titles + (byTitle.has(i) ? 1 : 0),
+		]);
 	}
 	const mapped = (season: number) => {
-		const [count, listed] = seasons.get(season) ?? [0, 0];
-		return season === 0 || count * 4 >= listed * 3;
+		const [count, listed, titles] = seasons.get(season) ?? [0, 0, 0];
+		return season === 0 || count * 4 >= listed * 3 || titles * 2 >= listed;
 	};
 	const out = new Map<string, AlignedEpisode | null>();
 	const targets = new Set<string>();

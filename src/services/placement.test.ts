@@ -163,9 +163,11 @@ import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parenth
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
 import tvdbAlternateOrder from '@/test/fixtures/placement/tvdb-alternate-order.json';
+import tvdbDvdOrder from '@/test/fixtures/placement/tvdb-dvd-order-past-anime-index.json';
 import tvdbEnglishTitles from '@/test/fixtures/placement/tvdb-english-titles.json';
 import tvdbHalvesByRuntime from '@/test/fixtures/placement/tvdb-halves-by-runtime.json';
 import tvdbIdsDatedOtherwise from '@/test/fixtures/placement/tvdb-ids-dated-otherwise.json';
+import tvdbLooseTitles from '@/test/fixtures/placement/tvdb-loose-titles.json';
 import tvdbOnlyTitles from '@/test/fixtures/placement/tvdb-only-titles.json';
 import tvdbPartsPastTmdb from '@/test/fixtures/placement/tvdb-parts-past-tmdb.json';
 import tvdbRevivalSeasons from '@/test/fixtures/placement/tvdb-revival-seasons.json';
@@ -435,6 +437,84 @@ describe("TVDB's English titles where its own are in another script (Full Metal 
 			[2, 4, null],
 			[2, 6, null],
 			[2, 10, null],
+		]);
+	});
+});
+
+describe("TVDB's titles worded a little otherwise than TMDB's (Blippi Wonders, fun, 2026-12-19)", () => {
+	// Max's releases number Blippi Wonders as TVDB does, its S2 TMDB's S1E14 on and its S3 TMDB's S2,
+	// titled as TVDB titles them ("Fruit & Vegetables", "Kangaroo", "Spiderweb"), which TMDB words
+	// otherwise ("Fruit or Vegetables", "Kangaroo Race!", "Spider Webs!") and dates months apart
+	it('places each file on the episode TVDB pairs its numbers with', async () => {
+		const placed = await place(
+			tvdbLooseTitles.requests as PlaceRequest[],
+			Infinity,
+			recordedSources(tvdbLooseTitles.answers)
+		);
+		const at = (part: string) => {
+			const file = placed.releases.flatMap((r) => r.files).find((f) => f.path.includes(part));
+			return [file?.season, file?.episode];
+		};
+		expect(
+			[
+				'Fruit..Vegetables',
+				'Kangaroo',
+				'Spiderweb',
+				'Sneeze',
+				'Ducks',
+				'Biggest.Dino',
+				'Chocolate.Factory',
+				'Islands',
+			].map(at)
+		).toEqual([
+			[1, 15],
+			[1, 16],
+			[1, 17],
+			[1, 18],
+			[1, 19],
+			[2, 4],
+			[1, 14],
+			[2, 7],
+		]);
+	});
+});
+
+describe("TVDB's lists against the anime index's numbers (fun, 2026-12-19)", () => {
+	const data = tvdbDvdOrder.answers;
+	const index = buildAnimeIndex(
+		buildFranchiseIndex(data.anime.fribb as FribbAnimeEntry[]),
+		data.anime.titles
+	);
+	const from = { ...recordedSources(data), anime: async () => index };
+	const placedOf = async (hash: string) => {
+		const request = tvdbDvdOrder.requests.find((r) => r.hash?.startsWith(hash)) as PlaceRequest;
+		const {
+			releases: [placed],
+		} = await place([{ ...request, parts: true }], Infinity, from);
+		return (part: string) => {
+			const file = placed.files.find((f) => f.path.includes(part));
+			return [file?.season, file?.episode];
+		};
+	};
+	it("places Spice and Wolf's BD season one on TMDB's episodes by TVDB's DVD order, its extra seventh off them", async () => {
+		// Thonk's BD pack numbers thirteen: its S1E07 is the BD's "Wolf and Tail of Happiness", TMDB's
+		// special; S1E08-E13 are TMDB's S1E7-E12, not S1E8-E12 with two files on the last
+		const at = await placedOf('b21711a1');
+		expect(['S1E06 ', 'S1E08 ', 'S1E12 ', 'S1E13 '].map(at)).toEqual([
+			[1, 6],
+			[1, 7],
+			[1, 11],
+			[1, 12],
+		]);
+		expect(at('S1E07 ')).not.toEqual([1, 7]);
+	});
+	it("keeps Sailor Moon's episodes where TVDB's and TMDB's dates agree, however their titles read", async () => {
+		// TVDB's English titles translate the Japanese, TMDB's are the dub's: TVDB's S1E35 "Returning
+		// Memories: Usagi and Mamoru's Past" is TMDB's S1E35 of that day, not S1E44 "The Past Returns"
+		const at = await placedOf('e5fedb77');
+		expect(['35. Returning Memories', "44. Usagi's Awakening"].map(at)).toEqual([
+			[1, 35],
+			[1, 44],
 		]);
 	});
 });
