@@ -147,6 +147,7 @@ import splitShowGenericTitles from '@/test/fixtures/placement/split-show-generic
 import subtitledSpecials from '@/test/fixtures/placement/subtitled-specials.json';
 import tagWordsInTitles from '@/test/fixtures/placement/tag-words-in-titles.json';
 import tagsBeforeTitles from '@/test/fixtures/placement/tags-before-titles.json';
+import tbbtFarewell from '@/test/fixtures/placement/tbbt-farewell-past-both-lists.json';
 import titleAfterCountLabel from '@/test/fixtures/placement/title-after-count-label.json';
 import titleChecks from '@/test/fixtures/placement/title-checks.json';
 import titleEpisodes from '@/test/fixtures/placement/title-episode-numbers.json';
@@ -515,6 +516,38 @@ describe('a season TVDB lists otherwise than TMDB (Lost, 2026-11-01)', () => {
 			expect(await placed(lost.requests[season], false)).toEqual(before);
 		}
 	);
+});
+
+describe("a season numbered past both lists, closed by TMDB's episode TVDB files as a special (The Big Bang Theory, 2026-12-19)", () => {
+	// TeamHD's BluRay numbers S12 as TVDB airs it, E23 "The Change Constant" and E24 "The Stockholm
+	// Syndrome" (the halves of TMDB's S12E23), then `S12E25` "Unraveling the Mystery: A Big Bang
+	// Farewell": TMDB's S12E24, TVDB's S0E6. S12E25 came back unplaced, and rex filed it as a show of
+	// its own named after the release
+	it("places the file past TVDB's season on the episode TMDB closes the season with", async () => {
+		const { releases } = await placeWithIds(
+			[tbbtFarewell.requests.teamhd as PlaceRequest],
+			recordedSources(tbbtFarewell.answers)
+		);
+		const at = (name: string) => {
+			const f = releases[0].files.find((file) => file.path.includes(name))!;
+			return [
+				f.season,
+				f.episode,
+				f.tmdbEpisodeId,
+				f.how,
+				f.part ?? null,
+				f.tvdbEpisodeId ?? null,
+			];
+		};
+		expect(at('S12E22.')).toEqual([12, 22, 1779190, 'tmdb', null, 7153508]);
+		expect(at('S12E23.')).toEqual([12, 23, 1786931, 'tmdb', 1, 7161279]);
+		expect(at('S12E24.')).toEqual([12, 23, 1786931, 'aligned', 2, 7161279]);
+		expect(at('S12E25.')).toEqual([12, 24, 2767846, 'aligned', null, 7159758]);
+		// every other episode as before; only the gag reel, an extra, is left unplaced
+		expect(releases[0].files.filter((f) => f.season === null).map((f) => f.path)).toEqual([
+			'The.Big.Bang.Theory.S07.Gag.Reel.1080p.BluRay.Rus.Eng.TeamHD.mkv',
+		]);
+	});
 });
 
 describe('a multi-episode file in a season TVDB lists otherwise than TMDB (The Office, 2026-11-09)', () => {

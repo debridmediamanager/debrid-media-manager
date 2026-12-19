@@ -3962,11 +3962,47 @@ function alignedLookup(
 				episode > (aired.tmdbLast.get(season) ?? Infinity) ? [season] : []
 			)
 		);
+		// a season numbered past both lists in TVDB's aired order, then on through the episodes TMDB
+		// closes it with that TVDB files elsewhere, as many as the release numbers past TVDB's: TeamHD's
+		// The Big Bang Theory BluRay numbers TVDB's S12E23 and E24, the halves of TMDB's S12E23, and then
+		// `S12E25` "Unraveling the Mystery: A Big Bang Farewell", TMDB's S12E24 and TVDB's S0E6
+		const closing = new Map<number, number[]>();
+		for (const [season, episode] of past) {
+			if (onAlternate || onDvd.has(season)) continue;
+			const tvdbLast = aired.tvdbLast.get(season)!;
+			// TMDB's episodes TVDB's of the season land on, as this lookup answers them: its pairing, its
+			// parts, or TMDB's own of the same numbers where it pairs none
+			const claimed = new Set<number>();
+			for (let number = 1; number <= tvdbLast; number++) {
+				const at = `${season}|${number}`;
+				const found = aired.aligned.has(at)
+					? aired.aligned.get(at)
+					: parted.has(season) && aired.parts.has(at)
+						? aired.parts.get(at)
+						: { season, episode: number, episodeEnd: null, part: null };
+				if (found?.season === season)
+					for (let n = found.episode; n <= (found.episodeEnd ?? found.episode); n++)
+						claimed.add(n);
+			}
+			const rest = Array.from(
+				{ length: aired.tmdbLast.get(season)! },
+				(_, n) => n + 1
+			).filter((n) => !claimed.has(n));
+			if (
+				rest.length > 0 &&
+				episode === tvdbLast + rest.length &&
+				rest.every((n) => n > Math.max(0, ...claimed))
+			)
+				closing.set(season, rest);
+		}
 		return (season: number, episode: number) => {
 			const at = `${season}|${episode}`;
 			const found = (onAlternate ? alternate : onDvd.has(season) ? dvd! : aired).aligned.get(
 				at
 			);
+			const closed = closing.get(season)?.[episode - aired.tvdbLast.get(season)! - 1];
+			if (found === undefined && closed !== undefined)
+				return { season, episode: closed, episodeEnd: null, part: null };
 			return found === undefined && parted.has(season) ? aired.parts.get(at) : found;
 		};
 	};
