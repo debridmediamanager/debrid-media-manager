@@ -146,6 +146,7 @@ import specialsByTitle from '@/test/fixtures/placement/specials-by-title.json';
 import spellingVariants from '@/test/fixtures/placement/spelling-variants.json';
 import spinOffSpecials from '@/test/fixtures/placement/spin-off-specials.json';
 import splitShowGenericTitles from '@/test/fixtures/placement/split-show-generic-titles.json';
+import spyFamilyPart2 from '@/test/fixtures/placement/spy-family-part2-relative.json';
 import subtitledSpecials from '@/test/fixtures/placement/subtitled-specials.json';
 import tagWordsInTitles from '@/test/fixtures/placement/tag-words-in-titles.json';
 import tagsBeforeTitles from '@/test/fixtures/placement/tags-before-titles.json';
@@ -284,6 +285,34 @@ const recordedSources = (r: any): PlacementSources => ({
 		r.tvdbEpisodes?.[order ? `${id}/${order}` : id]?.data.episodes ?? null,
 	findTvdb: async (id) => r.findTvdbEpisode?.[id] ?? r.findTvdbSeries?.[id] ?? null,
 	searchTvdb: async (query, year) => r.searchTvdb?.[`${query}|${year}`] ?? null,
+});
+
+describe('a fansub cour counted from its own first episode (SPY x FAMILY Part 2, 2026-12-19)', () => {
+	// fun's Erai-raws pack of SPY x FAMILY's second cour, `Part 2 - 01` to `- 13`, TMDB's S1E13-E25:
+	// its `- 13`, past the cour's offset of 12, was read as the show's own 13th and sat on S1E13
+	// beside `- 01`
+	const data = spyFamilyPart2.answers;
+	const index = buildAnimeIndex(
+		buildFranchiseIndex(data.anime.fribb as FribbAnimeEntry[]),
+		data.anime.titles
+	);
+	const from = { ...recordedSources(data), anime: async () => index };
+	it('places every file thirteen on, the last on S1E25', async () => {
+		const request = spyFamilyPart2.requests[0] as PlaceRequest;
+		const {
+			releases: [placed],
+		} = await place([request], Infinity, from);
+		const at = (n: number) =>
+			placed.files.find((f) =>
+				new RegExp(`Part 2 - ${String(n).padStart(2, '0')} `).test(f.path)
+			);
+		expect([at(1), at(12), at(13)].map((f) => [f?.season, f?.episode])).toEqual([
+			[1, 13],
+			[1, 24],
+			[1, 25],
+		]);
+		expect(new Set(placed.files.map((f) => f.episode)).size).toBe(13);
+	});
 });
 
 describe('an episode pair written as one number (DuckTales (2017), fun, 2026-12-19)', () => {

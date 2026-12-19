@@ -78,6 +78,11 @@ export interface PlacementShow {
 	names: string[];
 	/** How many episodes the release's files number in each season they name (`s02e01`-`s02e22`: 22). */
 	packSeasons?: Map<number, number>;
+	/**
+	 * The lowest number the release's files of each title count from where they name no season
+	 * (`[Erai-raws] Spy x Family Part 2 - 01`: 1), by `packTitle`.
+	 */
+	packFirst?: Map<string, number>;
 	seasons: TmdbSeason[];
 	/**
 	 * The episodes TMDB lists in a season, ascending; null when the list could not be read.
@@ -1051,6 +1056,11 @@ async function specialsRun(show: PlacementShow, title: string): Promise<number[]
 	return run.length >= 2 ? run : null;
 }
 
+/** A file's title as `PlacementShow.packFirst` keys it: its name before its numbers, normalized. */
+export function packTitle(file: string): string {
+	return normalizeTitle(parseName(file.split('/').pop() ?? file).title);
+}
+
 /**
  * TMDB's season and episode for an entry's episode: numbered within its cour (`Kashin Tan -
  * 01` is Bleach S2E41), already counted from the show's first cour (`Bleach 2 Sennen
@@ -1061,12 +1071,15 @@ async function specialsRun(show: PlacementShow, title: string): Promise<number[]
 export function animeNumbers(
 	target: AnimeTarget,
 	season: number | null,
-	episode: number
+	episode: number,
+	relative = false
 ): [number, number] {
+	// a number past the cour's offset is the show's own count, unless its release counts the cour
+	// from 1 (`relative`)
 	const counted =
 		season !== null && season === target.tvdbSeason && season > 1
 			? episode - target.tvdbOffset + target.offset
-			: target.offset >= 10 && episode > target.offset
+			: target.offset >= 10 && episode > target.offset && !relative
 				? episode
 				: episode + target.offset;
 	return [target.season, Math.max(counted, 1)];
@@ -1520,7 +1533,14 @@ async function placeByRules(
 				const found = await placed([0, arc[episode - 1]], 'anime');
 				if (found) return found;
 			}
-			const found = await placed(animeNumbers(hit.target, season, episode), 'anime');
+			// a cour its release counts from its own first episode stays counted so past the cour's
+			// offset: Erai-raws' `Spy x Family Part 2 - 01` to `- 13` are TMDB's S1E13-E25, and its
+			// `- 13` is not the show's thirteenth (fun, 2026-12-19)
+			const relative =
+				season === null &&
+				(show.packFirst?.get(packTitle(file)) ?? Infinity) <= hit.target.offset &&
+				episode + hit.target.offset <= (counts.get(hit.target.season) ?? 0);
+			const found = await placed(animeNumbers(hit.target, season, episode, relative), 'anime');
 			if (found) return found;
 			const special = await specialOfTvdbDay(show, hit.target, season, episode);
 			if (special) {

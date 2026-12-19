@@ -1,0 +1,2518 @@
+{
+ "requests": [
+  {
+   "name": "[Erai-raws] Spy x Family Part 2 - 01 ~ 13 (v2) [1080p][Multiple Subtitle]",
+   "hash": "3ecd1dffbe9a09ca577187dea432d6abbcdfe85e",
+   "imdbId": "tt13706018",
+   "files": [
+    {
+     "path": "[Erai-raws] Spy x Family Part 2 - 01 [1080p][Multiple Subtitle][078290E3].mkv",
+     "folder": "",
+     "duration": 1509.95
+    },
+    {
+     "path": "[Erai-raws] Spy x Family Part 2 - 02 [1080p][Multiple Subtitle][00E50906].mkv",
+     "folder": "",
+     "duration": 1450.03
+    },
+    {
+     "path": "[Erai-raws] Spy x Family Part 2 - 03 [1080p][Multiple Subtitle][F5C3FA9D].mkv",
+     "folder": "",
+     "duration": 1450.04
+    },
+    {
+     "path": "[Erai-raws] Spy x Family Part 2 - 04 [1080p][Multiple Subtitle][011304B5].mkv",
+     "folder": "",
+     "duration": 1450.04
+    },
+    {
+     "path": "[Erai-raws] Spy x Family Part 2 - 05 [1080p][Multiple Subtitle][6C914F40].mkv",
+     "folder": "",
+     "duration": 1451.91
+    },
+    {
+     "path": "[Erai-raws] Spy x Family Part 2 - 06 [1080p][Multiple Subtitle][C6F66068].mkv",
+     "folder": "",
+     "duration": 1450.086
+    },
+    {
+     "path": "[Erai-raws] Spy x Family Part 2 - 07 [1080p][Multiple Subtitle][058EAFFE].mkv",
+     "folder": "",
+     "duration": 1450.016
+    },
+    {
+     "path": "[Erai-raws] Spy x Family Part 2 - 08 [1080p][Multiple Subtitle][61E5903F].mkv",
+     "folder": "",
+     "duration": 1450.04
+    },
+    {
+     "path": "[Erai-raws] Spy x Family Part 2 - 09 [1080p][Multiple Subtitle][DF30DDBD].mkv",
+     "folder": "",
+     "duration": 1450.016
+    },
+    {
+     "path": "[Erai-raws] Spy x Family Part 2 - 10 [1080p][Multiple Subtitle][B405B583].mkv",
+     "folder": "",
+     "duration": 1509.98
+    },
+    {
+     "path": "[Erai-raws] Spy x Family Part 2 - 11 [1080p][Multiple Subtitle][A459BDAD].mkv",
+     "folder": "",
+     "duration": 3600.0
+    },
+    {
+     "path": "[Erai-raws] Spy x Family Part 2 - 12 [1080p][Multiple Subtitle][EE9CF660].mkv",
+     "folder": "",
+     "duration": 1510.19
+    },
+    {
+     "path": "[Erai-raws] Spy x Family Part 2 - 13 [1080p][Multiple Subtitle][6FC6F17C].mkv",
+     "folder": "",
+     "duration": 1450.086
+    }
+   ]
+  }
+ ],
+ "answers": {
+  "episodeShow": {
+   "tt13706018": null
+  },
+  "find": {
+   "tt13706018": {
+    "tv_results": [
+     {
+      "id": 120089,
+      "name": "SPY x FAMILY",
+      "adult": false,
+      "overview": "A spy, an assassin and a telepath come together to pose as a family, each for their own reasons, while hiding their true identities from each other.",
+      "softcore": false,
+      "genre_ids": [
+       16,
+       10759,
+       35
+      ],
+      "media_type": "tv",
+      "popularity": 81.023,
+      "vote_count": 2403,
+      "poster_path": "/7NAvPYPAu7MeHwP8E9sn81PqsRh.jpg",
+      "vote_average": 8.492,
+      "backdrop_path": "/lysUnU6V0VfcthDbviuVlIqgHOR.jpg",
+      "original_name": "SPY×FAMILY",
+      "first_air_date": "2022-04-09",
+      "origin_country": [
+       "JP"
+      ],
+      "original_language": "ja"
+     }
+    ],
+    "movie_results": [],
+    "person_results": [],
+    "tv_season_results": [],
+    "tv_episode_results": []
+   }
+  },
+  "show": {
+   "120089": {
+    "id": 120089,
+    "name": "SPY x FAMILY",
+    "type": "Scripted",
+    "adult": false,
+    "genres": [
+     {
+      "id": 16,
+      "name": "Animation"
+     },
+     {
+      "id": 10759,
+      "name": "Action & Adventure"
+     },
+     {
+      "id": 35,
+      "name": "Comedy"
+     }
+    ],
+    "status": "Ended",
+    "seasons": [
+     {
+      "id": 371564,
+      "name": "Specials",
+      "air_date": "2023-07-28",
+      "poster_path": "/goSNF7W8pJI3RlHk1CSMv0YZvwL.jpg",
+      "vote_average": 0,
+      "episode_count": 3,
+      "season_number": 0
+     },
+     {
+      "id": 184428,
+      "name": "Season 1",
+      "air_date": "2022-04-09",
+      "poster_path": "/l5YWziTwsLMkpSyWGx149uidb8m.jpg",
+      "vote_average": 7.8,
+      "episode_count": 25,
+      "season_number": 1
+     },
+     {
+      "id": 342836,
+      "name": "Season 2",
+      "air_date": "2023-10-07",
+      "poster_path": "/4zWbXIrCMMnXHktdHtrNkOV1eYH.jpg",
+      "vote_average": 7.6,
+      "episode_count": 12,
+      "season_number": 2
+     },
+     {
+      "id": 397697,
+      "name": "Season 3",
+      "air_date": "2025-10-04",
+      "poster_path": "/dAJMMOtzTDw8sObrvY26JLMTMRU.jpg",
+      "vote_average": 7.7,
+      "episode_count": 13,
+      "season_number": 3
+     }
+    ],
+    "tagline": "The father... a spy. The mother... an assassin. The daughter... a telepath.",
+    "homepage": "https://spy-family.net/tvseries",
+    "keywords": {
+     "results": [
+      {
+       "id": 470,
+       "name": "spy"
+      },
+      {
+       "id": 782,
+       "name": "assassin"
+      },
+      {
+       "id": 2393,
+       "name": "adoption"
+      },
+      {
+       "id": 2660,
+       "name": "strong woman"
+      },
+      {
+       "id": 3269,
+       "name": "secret mission"
+      },
+      {
+       "id": 3271,
+       "name": "secret organization"
+      },
+      {
+       "id": 4289,
+       "name": "secret agent"
+      },
+      {
+       "id": 5265,
+       "name": "espionage"
+      },
+      {
+       "id": 9914,
+       "name": "slice of life"
+      },
+      {
+       "id": 11265,
+       "name": "mind reading"
+      },
+      {
+       "id": 13141,
+       "name": "based on manga"
+      },
+      {
+       "id": 18035,
+       "name": "family"
+      },
+      {
+       "id": 207826,
+       "name": "shounen"
+      },
+      {
+       "id": 210024,
+       "name": "anime"
+      },
+      {
+       "id": 248927,
+       "name": "found family"
+      }
+     ]
+    },
+    "softcore": false,
+    "languages": [
+     "ja"
+    ],
+    "popularity": 81.9328,
+    "vote_count": 2404,
+    "poster_path": "/7NAvPYPAu7MeHwP8E9sn81PqsRh.jpg",
+    "external_ids": {
+     "imdb_id": "tt13706018",
+     "tvdb_id": 405920,
+     "tvrage_id": null,
+     "twitter_id": "spyfamily_anime",
+     "facebook_id": "SpyFamily.en",
+     "freebase_id": null,
+     "wikidata_id": "Q109333365",
+     "freebase_mid": null,
+     "instagram_id": "spy_family_official"
+    },
+    "translations": {
+     "translations": [
+      {
+       "data": {
+        "name": "SPY x FAMILY",
+        "tagline": "El padre... un espía. La madre... una asesina. La hija... una telépata.",
+        "homepage": "",
+        "overview": "El espía \"Twilight\" recibe la misión de infiltrarse en la familia de un líder político. Para ello, crea una falsa familia con una hija que lee mentes y una esposa asesina, mientras ocultan sus secretos y viven juntos en una aventura peligrosa para mantener la paz mundial."
+       },
+       "name": "Español",
+       "iso_639_1": "es",
+       "iso_3166_1": "ES",
+       "english_name": "Spanish"
+      },
+      {
+       "data": {
+        "name": "SPY x FAMILY",
+        "tagline": "The father... a spy. The mother... an assassin. The daughter... a telepath.",
+        "homepage": "",
+        "overview": "A spy, an assassin and a telepath come together to pose as a family, each for their own reasons, while hiding their true identities from each other."
+       },
+       "name": "English",
+       "iso_639_1": "en",
+       "iso_3166_1": "US",
+       "english_name": "English"
+      },
+      {
+       "data": {
+        "name": "",
+        "tagline": "秘密だらけの家族に世界の命運は託された⁉",
+        "homepage": "",
+        "overview": "人はみな　誰にも見せぬ自分を　持っている――世界各国が水面下で熾烈な情報戦を繰り広げていた時代。東国(オスタニア)と西国(ウェスタリス)は、十数年間にわたる冷戦状態にあった。西国の情報局対東課〈WISE〉所属である凄腕スパイの〈黄昏〉は、東西平和を脅かす危険人物、東国の国家統一党総裁ドノバン・デズモンドの動向を探るため、ある極秘任務を課せられる。その名も、オペレーション〈梟〉。内容は、“一週間以内に家族を作り、デズモンドの息子が通う名門校の懇親会に潜入せよ”。〈黄昏〉は、精神科医ロイド・フォージャーに扮し、家族を作ることに。だが、彼が出会った娘・アーニャは心を読むことができる超能力者、妻・ヨルは殺し屋だった！3人の利害が一致したことで、お互いの正体を隠しながら共に暮らすこととなる。ハプニング連続の仮初めの家族に、世界の平和は託された――。"
+       },
+       "name": "日本語",
+       "iso_639_1": "ja",
+       "iso_3166_1": "JP",
+       "english_name": "Japanese"
+      },
+      {
+       "data": {
+        "name": "스파이 패밀리",
+        "tagline": "스파이, 암살자 그리고 초능력자. 각자 다른 사정이 있는 세 사람이 서로에게 정체를 숨기고 가상 가족을 결성한다.",
+        "homepage": "",
+        "overview": "동서 양국이 냉전을 이어 가는 가운데, 최고의 스파이 '황혼'은 전쟁을 막기 위해 한 나라의 거물 정치인에게 접근하는 극비 임무 '오퍼레이션 스트릭스'를 맡는다. 그러려면 명문 학교에 다닐 아이와 평범한 가정이 필요했고, 그는 정신과 의사 로이드 포저로 위장해 고아원에서 사람의 마음을 읽는 소녀 아냐를 입양한다. 이어 아내 역할을 맡은 시청 직원 요르와 거짓 부부가 되지만, 그녀의 또 다른 얼굴은 밤마다 청부 살인을 하는 암살자였다. 스파이와 암살자, 그리고 초능력자라는 서로의 정체를 모르는 채 가족이 된 세 사람의 아슬아슬한 위장 생활이 시작된다. 거짓으로 맺어진 이 가족 앞에는 상상도 못 한 소동이 줄줄이 기다리는데..."
+       },
+       "name": "한국어",
+       "iso_639_1": "ko",
+       "iso_3166_1": "KR",
+       "english_name": "Korean"
+      },
+      {
+       "data": {
+        "name": "SPY x FAMILY",
+        "tagline": "",
+        "homepage": "",
+        "overview": "Zur Zeit eines Kalten Kriegs kann jeder noch so kleine Konflikt zu einem destruktiven Pulverfass werden – und niemand weiß das besser als der Geheimagent Twilight. Viele Male hat er verhindert, dass die bereits angespannte Beziehung seiner Heimat Westalis mit seinem Nachbarn Ostania eskaliert. Doch sein neuster Auftrag hat es in sich: Er muss kompromittierendes Material über einen ostanischen Politiker erlangen. Doch leider lebt dieser sehr zurückgezogen und so bleibt Twilight nichts anderes übrig, als über seinen Sohn und dessen Privatschule an ihn heranzukommen. Und als wäre es für den gesellschaftlich wenig bewanderten Agenten nicht schon schwer genug, den Anschein einer elitären Familie zu wahren, wählt er unwissentlich eine professionelle Auftragskillerin als Ehefrau aus, gepaart mit einer telepathisch begabten Adoptivtochter. Können die drei ihr Leben als Scheinfamilie bewältigen, ohne sich gegenseitig auf die Schliche zu kommen oder gar einen Weltkrieg auszulösen?"
+       },
+       "name": "Deutsch",
+       "iso_639_1": "de",
+       "iso_3166_1": "DE",
+       "english_name": "German"
+      },
+      {
+       "data": {
+        "name": "间谍过家家",
+        "tagline": "",
+        "homepage": "",
+        "overview": "为了潜入名校，西国能力最强的间谍“黄昏”被下令组建家庭。但是，他的“女儿”居然是能够读取他人内心的超能力者！“妻子”是暗杀者？互相隐藏了真实身份的新家庭，面临考验与世界危机的痛快家庭喜剧就此展开！"
+       },
+       "name": "汉语",
+       "iso_639_1": "zh",
+       "iso_3166_1": "CN",
+       "english_name": "Chinese"
+      },
+      {
+       "data": {
+        "name": "SPY×FAMILY",
+        "tagline": "El padre... un espía. La madre... una asesina. La hija... una telépata.",
+        "homepage": "",
+        "overview": "Un espía, una asesina y una telépata se juntan, fingen ser una familia, cada cual por sus razones, y esconden sus verdaderas identidades el uno del otro."
+       },
+       "name": "Español",
+       "iso_639_1": "es",
+       "iso_3166_1": "MX",
+       "english_name": "Spanish"
+      },
+      {
+       "data": {
+        "name": "",
+        "tagline": "",
+        "homepage": "",
+        "overview": "Per sventare una guerra tra nazioni rivali, la spia infiltrata Twilight riceve l'ordine di creare una famiglia fittizia per l'Operazione Strix. Adotta così la piccola Anya, una bambina capace di leggere nel pensiero, e sposa Yor, un'infallibile assassina al soldo del governo. Ignorando le rispettive identità segrete, i tre dovranno recitare il ruolo della famiglia perfetta mantenendo la pace nel mondo."
+       },
+       "name": "Italiano",
+       "iso_639_1": "it",
+       "iso_3166_1": "IT",
+       "english_name": "Italian"
+      },
+      {
+       "data": {
+        "name": "SPY x FAMILY",
+        "tagline": "Le père : un espion. La mère : une meurtrière. La fille : une télépathe.",
+        "homepage": "",
+        "overview": "La paix entre toutes les nations du monde repose sur la mission la plus délicate que l’agent Twilight n’a jamais eu : se faire passer pour un simple père de famille. En effet, cette couverture lui permettra d’infiltrer une école de l’aristocratie afin de se rapprocher d'un politicien très important. Pour ce faire, Il a la couverture parfaite, sauf que sa femme est en réalité une redoutable tueuse à gages. Chacun ignore l'identité de l'autre, sauf leur fille adoptive qui est télépathe…"
+       },
+       "name": "français",
+       "iso_639_1": "fr",
+       "iso_3166_1": "FR",
+       "english_name": "French"
+      },
+      {
+       "data": {
+        "name": "SPY x FAMILY",
+        "tagline": "O pai é um espião. A mãe é uma assassina. A filha é uma paranormal.",
+        "homepage": "",
+        "overview": "Há décadas, as nações de Ostania e Westalis promovem uma guerra fria sem fim. Para investigar os movimentos do presidente de um importante partido político, Westalis mobiliza Twilight, seu melhor agente, a montar uma família falsa e se infiltrar nos eventos sociais promovidos pela escola do filho do político. Mas por um acaso do destino, Twilight acaba adotando Anya, uma jovem com poderes telepáticos, e se \"casando\" com Yor, uma assassina profissional! Sem saberem das identidades uns dos outros, este trio incomum vai embarcar em aventuras cheias de surpresas para garantir a paz mundial."
+       },
+       "name": "Português",
+       "iso_639_1": "pt",
+       "iso_3166_1": "BR",
+       "english_name": "Portuguese"
+      },
+      {
+       "data": {
+        "name": "",
+        "tagline": "Ojciec... szpieg. Matka... zabójczyni. Córka... telepatka.",
+        "homepage": "",
+        "overview": "Agent Zmierzch, największy szpieg w Westalis, musi przeniknąć do elitarnej prywatnej szkoły. W tym celu przybiera tożsamość psychiatry Loida Forgera, adoptuje osieroconą dziewczynkę i żeni się z pracownicą ratusza. Mężczyzna nie zdaje sobie jednak z czegoś sprawy - jego córka, Anya, jest telepatką, a żona, Yor, zabójczynią. Cała trójka uczy się, jak stać się rodziną, pracując jednocześnie nad wypełnianiem misji Zmierzchu i utrzymaniem pokoju na świecie..."
+       },
+       "name": "polski",
+       "iso_639_1": "pl",
+       "iso_3166_1": "PL",
+       "english_name": "Polish"
+      },
+      {
+       "data": {
+        "name": "Семья шпиона",
+        "tagline": "\"Отец... шпион. Мать... наемный убийца. Дочь... телепат\"",
+        "homepage": "",
+        "overview": "В центре сюжета оказывается секретный агент. Для выполнения очередной миссии он вынужден завести поддельную семью. Вот только мужчина даже не подозревает, что его фиктивная жена является наемным убийцей, а дочь - самый настоящий телепат. Это юное создание пытается сделать все возможное, чтобы ее приемные родители, несмотря на все испытания, действительно были вместе и стали ее настоящей семьей..."
+       },
+       "name": "русский",
+       "iso_639_1": "ru",
+       "iso_3166_1": "RU",
+       "english_name": "Russian"
+      },
+      {
+       "data": {
+        "name": "SPY×FAMILY 間諜家家酒",
+        "tagline": "",
+        "homepage": "",
+        "overview": "每一個人，都有不能展現給任何人看的一面──這是個世界各國都在枱面下進行激烈情報戰的時代。東國與西國，兩國之間已持續冷戰了十多年。隸屬於西國情報局對東課〈WISE〉的幹練間諜〈黃昏〉，被指派一項極機密任務，奉命接近威脅東西和平的危險人物，要刺探出東國國家統一黨黨魁──唐納文‧戴斯蒙德的戰爭計畫。其任務名為──行動代號〈梟〉。任務內容是：「在一週內組好家庭，並潛入戴斯蒙德兒子所就讀的名校。」於是〈黃昏〉扮起精神科醫生──洛伊德‧佛傑，開始組織家庭。然而，他找到的女兒‧安妮亞是會讀心的超能力者，妻子‧約兒則是位暗殺者！由於利害一致，三人便互相隱瞞真實身分，並展開共同生活。世界的和平，就這樣被託付給狀況百出的臨時家庭──"
+       },
+       "name": "汉语",
+       "iso_639_1": "zh",
+       "iso_3166_1": "HK",
+       "english_name": "Chinese"
+      },
+      {
+       "data": {
+        "name": "SPY×FAMILY 間諜家家酒",
+        "tagline": "父親是間諜，母親是殺手，而安妮亞則是超能力者！？",
+        "homepage": "",
+        "overview": "每一個人，都有不能展現給任何人看的一面──這是個世界各國都在檯面下進行激烈情報戰的時代。東國與西國，兩國之間已持續冷戰了十多年。隸屬於西國情報局對東課〈WISE〉的幹練間諜〈黃昏〉，被指派一項極機密任務，奉命接近威脅東西和平的危險人物，要刺探出東國國家統一黨黨魁──唐納文‧戴斯蒙德的戰爭計畫。其任務名為──行動代號〈梟〉。任務內容是：「在一週內組好家庭，並潛入戴斯蒙德兒子所就讀的名校。」於是〈黃昏〉扮起精神科醫生──洛伊德‧佛傑，開始組織家庭。然而，他找到的女兒‧安妮亞是會讀心的超能力者，妻子‧約兒則是位暗殺者！由於利害一致，三人便互相隱瞞真實身分，並展開共同生活。世界的和平，就這樣被託付給狀況百出的臨時家庭──"
+       },
+       "name": "汉语",
+       "iso_639_1": "zh",
+       "iso_3166_1": "TW",
+       "english_name": "Chinese"
+      },
+      {
+       "data": {
+        "name": "SPY x FAMILY",
+        "tagline": "",
+        "homepage": "",
+        "overview": "间谍、刺客和心灵感应者三人出于各自不同的原因而扮成一家人，却不知道彼此的真实身份。"
+       },
+       "name": "汉语",
+       "iso_639_1": "zh",
+       "iso_3166_1": "SG",
+       "english_name": "Chinese"
+      },
+      {
+       "data": {
+        "name": "",
+        "tagline": "",
+        "homepage": "",
+        "overview": "Westalis isimli ülke adına çalışan ve kod adı \"Alacakaranlık\" olan bir casus, komşu ülke Ostania ile aradaki sürtüşmeyi durdurmak ve barışı sağlamak adına bir görev almıştır. Aldığı bu görevde Alacakaranlık, Ostanialı bir politikacı olan Donovan Desmond'a yakınlaşmak mecburiyetindedir ve bu görevi başarabilmek için sahte bir aile kurmak zorundadır. Yetimhaneden sahipleneceği Anya ve \"Dikenli Prenses\" olarak bilinen Yor ile tanışıp bir yuva kuracaklardır."
+       },
+       "name": "Türkçe",
+       "iso_639_1": "tr",
+       "iso_3166_1": "TR",
+       "english_name": "Turkish"
+      },
+      {
+       "data": {
+        "name": "Gia Đình × Điệp Viên",
+        "tagline": "Người bố … một điệp viên. Người mẹ … một sát thủ. Người con gái … một nhà ngoại cảm.",
+        "homepage": "",
+        "overview": "Nhằm ngăn những kẻ cực đoan châm ngòi cho cuộc chiến với quốc gia láng giềng Ostania, Twilight, điệp viên hàng đầu của Westalis phải điều tra chính trị gia người Ostanian là Donovan Desmond bằng cách xâm nhập vào trường học của con trai ông ta - học viện Eden danh giá. Dưới vỏ bọc Loid Forger, một bác sĩ, Twilight đã nhận nuôi cô bé mồ côi Anya và kết hôn giả với Yor Briar rồi cho Anya nhập học tại học viện Eden mà không hề hay biết hai người này cũng có thân phận bí mật: Yor là sát thủ được mệnh danh \"Công chúa Thorn\" còn Anya là siêu năng lực gia có khả năng đọc suy nghĩ. Tuy khởi đầu là một gia đình giả mà cả ba đều lợi dụng lẫn nhau, nhưng theo thời gian, họ dần nhận ra tầm quan trọng của hai người kia trong trái tim mình."
+       },
+       "name": "Tiếng Việt",
+       "iso_639_1": "vi",
+       "iso_3166_1": "VN",
+       "english_name": "Vietnamese"
+      },
+      {
+       "data": {
+        "name": "عائلة × جاسوس",
+        "tagline": "",
+        "homepage": "",
+        "overview": "سلام العالم على المحكّ ويجب على العميل السّرّيّ الشّفق القيام بأصعب مهمّة له حتّى الآن— التّظاهر أنّه رجل لديه عائلة. بعد التّظاهر بأنّه أب وزوج محبوب، عليه التّسلّل إلى مدرسة للنّخبة للتّقرّب من سياسيّ مهمّ. لديه تنكّر مثاليّ، لكنّ زوجته قاتلة محترفة، ولا يعرف أيّ أحد منهما بهويّة الآخر السّرّيّة. لكنّ هنالك من يعرف، ابنته الّتي تبنّاها والّتي تستطيع قراءة الأفكار."
+       },
+       "name": "العربية",
+       "iso_639_1": "ar",
+       "iso_3166_1": "AE",
+       "english_name": "Arabic"
+      },
+      {
+       "data": {
+        "name": "Сім'я × Шпигуна",
+        "tagline": "Батько... шпигун. Мати... вбивця. Донька... телепат.",
+        "homepage": "",
+        "overview": "Агент «Морок» береться за будь-яке завдання, якщо його виконання принесе мир. Морок — головний шпигун Весталії — невтомно працює, щоб не дати екстремістам розпалити війну з сусідньою країною — Останією. Він отримує завдання розслідувати діяльність останського політика Донована Дезмонда, проникнувши в школу його сина: елітну академію Едем. Таким чином, у агента найскладніше завдання за всю кар’єру: одружитися, завести дитину та вдавати дружню сім’ю."
+       },
+       "name": "українська",
+       "iso_639_1": "uk",
+       "iso_3166_1": "UA",
+       "english_name": "Ukrainian"
+      },
+      {
+       "data": {
+        "name": "สปาย x แฟมิลี่",
+        "tagline": "สายลับ นักฆ่า และผู้มีโทรจิตเสแสร้งใช้ชีวิตเป็นครอบครัวเดียวกัน โดยต่างมีแรงจูงใจซุกซ่อน พร้อมทั้งปิดบังตัวตนที่แท้จริงไม่ให้อีกฝ่ายรู้",
+        "homepage": "",
+        "overview": "ในยุคสมัยที่แต่ละแต่ละประเทศต่างก็ห้ำหั่นกันอยู่เบื้องหลัง ออสทาเนียกับเวสทาลิสตกอยู่ในสถานะสงครามเย็นมาเป็นเวลานาน “สนธยา” สายลับฝีมือดีผู้สังกัดเวสทาลิส ได้รับภารกิจให้สืบข้อมูลเกี่ยวกับเดสมอนด์ ชาวออสทาเนียเนื้อหาของภารกิจก็คือ ‘ให้สร้างครอบครัว และให้แทรกซึมเข้าไปยังโรงเรียนชื่อดัง ทว่า ‘สนธยา’ ได้พบกลับเป็นเด็กสาวผู้มีพลังอ่านใจ และภรรยาก็ดันเป็นนักฆ่า!"
+       },
+       "name": "ไทย",
+       "iso_639_1": "th",
+       "iso_3166_1": "TH",
+       "english_name": "Thai"
+      },
+      {
+       "data": {
+        "name": "",
+        "tagline": "",
+        "homepage": "",
+        "overview": ""
+       },
+       "name": "Română",
+       "iso_639_1": "ro",
+       "iso_3166_1": "RO",
+       "english_name": "Romanian"
+      },
+      {
+       "data": {
+        "name": "משפחה × חשאית",
+        "tagline": "האב… מרגל. האם… מתנקשת. הבת… טלפתית.",
+        "homepage": "",
+        "overview": "עבור הסוכן \"דמדומים\", אף משימה לא קשה מידי אם היא למען השלום. דמדומים פועל לא רבב כדי למנוע מלחמה עם המדינה השכנה אוסטניה. למשימתו האחרונה, עליו לחקור את הפוליטיקאי דונובן דזמונד בעזרת הסתננות לבית הספר של בנו: אקדמיית עדן היוקרתית. לפיכך, הסוכן עומד בפני משימה קשה ביותר בקריירה שלו: להתחתן, להביא ילד ולהעמיד פני משפחה."
+       },
+       "name": "עברית",
+       "iso_639_1": "he",
+       "iso_3166_1": "IL",
+       "english_name": "Hebrew"
+      },
+      {
+       "data": {
+        "name": "",
+        "tagline": "",
+        "homepage": "",
+        "overview": ""
+       },
+       "name": "Latin",
+       "iso_639_1": "la",
+       "iso_3166_1": "LA",
+       "english_name": "Latin"
+      },
+      {
+       "data": {
+        "name": "",
+        "tagline": "",
+        "homepage": "",
+        "overview": "Mistr špión Twilight je nejlepší v tom, co dělá, když se v utajení vydává na nebezpečné mise ve jménu lepšího světa. Když ale dostane ten nejnemožnější úkol - oženit se a mít dítě -, možná mu to nakonec přeroste přes hlavu!\n\nStmívání není závislé na druhých, a tak má co dělat, aby si pro svou misi infiltrovat elitní soukromou školu opatřil ženu i dítě. Netuší však, že manželka, kterou si vybral, je vražedkyně a dítě, které adoptoval, je telepat!"
+       },
+       "name": "čeština",
+       "iso_639_1": "cs",
+       "iso_3166_1": "CZ",
+       "english_name": "Czech"
+      },
+      {
+       "data": {
+        "name": "",
+        "tagline": "",
+        "homepage": "",
+        "overview": "A Twilight nevű kém fáradhatatlanul dolgozik a világ jobbá tételén, és szent küldetésként teljesít minden rábízott feladatot. Aztán megkapja élete legnagyobb kihívását: egy fedősztori részeként feleséget és gyereket kell szereznie, és várni, míg csettintenek. Megtette. Lett egy örökbefogadott kislánya, Anya, akiről nem tudja, hogy képes olvasni az emberek gondolataiban, valamint egy neje, Yoru, akinek sürgősen kellett egy férj, foglalkozását tekintve pedig bérgyilkos… Aztán csettintettek."
+       },
+       "name": "magyar",
+       "iso_639_1": "hu",
+       "iso_3166_1": "HU",
+       "english_name": "Hungarian"
+      },
+      {
+       "data": {
+        "name": "SPYxFAMILY",
+        "tagline": "Ketika para mata-mata bertemu tanpa membocorkan kehidupannya",
+        "homepage": "",
+        "overview": "Master mata-mata Twilight adalah yang terbaik dalam hal penyamaran dalam misi berbahaya atas nama dunia yang lebih baik. Tetapi ketika dia menerima tugas yang paling mustahil—menikah dan punya anak—dia mungkin akhirnya berada di atas kepalanya! Tidak seorang pun yang bergantung pada orang lain, Twilight memiliki pekerjaannya yang cocok untuknya mendapatkan seorang istri dan seorang anak untuk misinya menyusup ke sekolah swasta elit. Apa yang tidak dia ketahui adalah bahwa istri yang dia pilih adalah seorang pembunuh dan anak yang dia adopsi adalah seorang telepati!"
+       },
+       "name": "Bahasa Indonesia",
+       "iso_639_1": "id",
+       "iso_3166_1": "ID",
+       "english_name": "Indonesian"
+      },
+      {
+       "data": {
+        "name": "عائلة × جاسوس",
+        "tagline": "",
+        "homepage": "",
+        "overview": "سلام العالم على المحكّ ويجب على العميل السّرّيّ الشّفق القيام بأصعب مهمّة له حتّى الآن— التّظاهر أنّه رجل لديه عائلة. بعد التّظاهر بأنّه أب وزوج محبوب، عليه التّسلّل إلى مدرسة للنّخبة للتّقرّب من سياسيّ مهمّ. لديه تنكّر مثاليّ، لكنّ زوجته قاتلة محترفة، ولا يعرف أيّ أحد منهما بهويّة الآخر السّرّيّة. لكنّ هنالك من يعرف، ابنته الّتي تبنّاها والّتي تستطيع قراءة الأفكار."
+       },
+       "name": "العربية",
+       "iso_639_1": "ar",
+       "iso_3166_1": "SA",
+       "english_name": "Arabic"
+      },
+      {
+       "data": {
+        "name": "جاسوس×خانواده",
+        "tagline": "",
+        "homepage": "",
+        "overview": ""
+       },
+       "name": "فارسی",
+       "iso_639_1": "fa",
+       "iso_3166_1": "IR",
+       "english_name": "Persian"
+      },
+      {
+       "data": {
+        "name": "",
+        "tagline": "",
+        "homepage": "",
+        "overview": "သိပ်ကိုတော်တဲ့ စပိုင်တစ်ယောက်ဟာ ရုပ်ပေါင်းများစွာဖျက်ပြီး မစ်ရှင်တွေကို တခုပြီးတခုအောင်မြင်စွာ ဆောင်ရွက် နေနိုင်ခဲ့ပါတယ် သူ့နာမည်ဝှက်ကတော့ “ဆည်းဆာ”ပါ…. တနေ့တော့ သူ့အတွက်မစ်ရှင်ကို ကုတ်ဖော်ပြီး သူရလိုက်တဲ့ မစ်ရှင်က စောင်တလွဲဆိုတာသိလိုက်ရပါတယ် အဲ့ဒီမစ်ရှင်က သူကလေးတစ်ယောက်ကို တပတ်အတွင်းမွေးပြီး သူစပိုင် လုပ်ရမယ့် လူကြီးတစ်ယောက်ပိုင်တဲ့ကျောင်းမှာ သတင်းသွားယူဖို့ပါပဲ…. အမြဲတမ်းကမ္ဘာကြီးကို လျှို့ဝှက်စွာကယ်တင် နေတဲ့ ဆည်းဆာတစ်ယောက် မိဘမဲ့ဂေဟာကနေ ကလေးတစ်ယောက်ကို အလွယ်တကူမွေးစားလိုက်ပြီး အဲ့ဒီကလေး က သာမန်မဟုတ်တဲ့အခါမှာတော့ ဘယ်လိုဘယ်ပုံ အလွဲအချော်တွေနဲ့ ဇာတ်အိမ်တည်ဆောက် သွားဦးမလဲဆိုတာကို Action / Comdeyအပြည့်နဲ့ ကြည့်ရှုရမှာမို့ တင်ဆက်ပေးလိုက်ပါတယ်"
+       },
+       "name": "",
+       "iso_639_1": "my",
+       "iso_3166_1": "MY",
+       "english_name": "Burmese"
+      },
+      {
+       "data": {
+        "name": "SPY x FAMILY",
+        "tagline": "",
+        "homepage": "",
+        "overview": "Há décadas, as nações de Ostania e Westalis promovem uma guerra fria sem fim. Para investigar os movimentos do presidente de um importante partido político, Westalis mobiliza Twilight, seu melhor agente, a montar uma família falsa e se infiltrar nos eventos sociais promovidos pela escola do filho do político. Mas por um acaso do destino, Twilight acaba adotando Anya, uma jovem com poderes telepáticos, e se \"casando\" com Yor, uma assassina profissional! Sem saberem das identidades uns dos outros, este trio incomum vai embarcar em aventuras cheias de surpresas para garantir a paz mundial."
+       },
+       "name": "Português",
+       "iso_639_1": "pt",
+       "iso_3166_1": "PT",
+       "english_name": "Portuguese"
+      },
+      {
+       "data": {
+        "name": "",
+        "tagline": "",
+        "homepage": "",
+        "overview": "De wereldvrede staat op het spel en geheim agent Twilight moet zijn moeilijkste missie tot nu toe ondergaan: zich voordoen als een familieman. Hij doet zich voor als een liefhebbende echtgenoot en vader en infiltreert in een eliteschool om dicht bij een spraakmakende politicus te komen. Hij heeft de perfecte dekking, behalve dat zijn vrouw een dodelijke huurmoordenaar is en geen van beiden elkaars identiteit kent. Maar iemand doet dat wel: zijn geadopteerde dochter die telepaat is!"
+       },
+       "name": "Nederlands",
+       "iso_639_1": "nl",
+       "iso_3166_1": "NL",
+       "english_name": "Dutch; Flemish"
+      },
+      {
+       "data": {
+        "name": "",
+        "tagline": "",
+        "homepage": "",
+        "overview": "Ένας κατάσκοπος, μια δολοφόνος και ένα τηλεπαθητικό παιδί προσποιούνται πως είναι οικογένεια για να εκπληρώσουν μια μυστική αποστολή. Κανείς δεν γνωρίζει την αλήθεια για τους άλλους, αλλά μαζί προσπαθούν να διατηρήσουν την κάλυψή τους και να λειτουργήσουν ως πραγματική οικογένεια."
+       },
+       "name": "Ελληνικά",
+       "iso_639_1": "el",
+       "iso_3166_1": "GR",
+       "english_name": "Greek"
+      },
+      {
+       "data": {
+        "name": "Шпионин × Семейство",
+        "tagline": "",
+        "homepage": "",
+        "overview": ""
+       },
+       "name": "Български",
+       "iso_639_1": "bg",
+       "iso_3166_1": "BG",
+       "english_name": "Bulgarian"
+      },
+      {
+       "data": {
+        "name": "जासूस × परिवार",
+        "tagline": "",
+        "homepage": "",
+        "overview": "विश्व शांति खतरे में है और गुप्त एजेंट ट्वाइलाइट को अब तक का सबसे कठिन मिशन पूरा करना होगा - एक पारिवारिक व्यक्ति होने का नाटक करना। एक प्यार करने वाले पति और पिता के रूप में, वह एक प्रतिष्ठित स्कूल में घुसपैठ करेगा।"
+       },
+       "name": "हिंदी",
+       "iso_639_1": "hi",
+       "iso_3166_1": "IN",
+       "english_name": "Hindi"
+      },
+      {
+       "data": {
+        "name": "",
+        "tagline": "",
+        "homepage": "",
+        "overview": "L'espia Twilight rep la missió d'infiltrar-se a la família d'un líder polític. Per això, crea una falsa família amb una filla que llegeix ments i una dona assassina, mentre amaguen els seus secrets i viuen junts en una aventura perillosa per mantenir la pau mundial."
+       },
+       "name": "català; valencià",
+       "iso_639_1": "ca",
+       "iso_3166_1": "ES",
+       "english_name": "Catalan; Valencian"
+      },
+      {
+       "data": {
+        "name": "",
+        "tagline": "",
+        "homepage": "",
+        "overview": "Een spion, een huurmoordenaar en een telepaat slaan de handen ineen en doen zich voor als een gezin, ieder om zijn eigen redenen, terwijl ze hun ware identiteit voor elkaar verborgen houden."
+       },
+       "name": "Nederlands",
+       "iso_639_1": "nl",
+       "iso_3166_1": "BE",
+       "english_name": "Dutch; Flemish"
+      }
+     ]
+    },
+    "vote_average": 8.5,
+    "backdrop_path": "/lysUnU6V0VfcthDbviuVlIqgHOR.jpg",
+    "in_production": false,
+    "last_air_date": "2025-12-27",
+    "original_name": "SPY×FAMILY",
+    "first_air_date": "2022-04-09",
+    "origin_country": [
+     "JP"
+    ],
+    "content_ratings": {
+     "results": [
+      {
+       "rating": "TV-14",
+       "iso_3166_1": "US",
+       "descriptors": []
+      },
+      {
+       "rating": "M",
+       "iso_3166_1": "AU",
+       "descriptors": []
+      },
+      {
+       "rating": "16",
+       "iso_3166_1": "DE",
+       "descriptors": []
+      },
+      {
+       "rating": "15",
+       "iso_3166_1": "KR",
+       "descriptors": []
+      },
+      {
+       "rating": "14",
+       "iso_3166_1": "BR",
+       "descriptors": []
+      },
+      {
+       "rating": "NC16",
+       "iso_3166_1": "SG",
+       "descriptors": []
+      },
+      {
+       "rating": "U/A 16+",
+       "iso_3166_1": "IN",
+       "descriptors": []
+      },
+      {
+       "rating": "6+",
+       "iso_3166_1": "TW",
+       "descriptors": []
+      },
+      {
+       "rating": "14",
+       "iso_3166_1": "AT",
+       "descriptors": []
+      },
+      {
+       "rating": "15",
+       "iso_3166_1": "IE",
+       "descriptors": []
+      },
+      {
+       "rating": "12",
+       "iso_3166_1": "PL",
+       "descriptors": []
+      },
+      {
+       "rating": "16",
+       "iso_3166_1": "HU",
+       "descriptors": []
+      },
+      {
+       "rating": "18+",
+       "iso_3166_1": "CZ",
+       "descriptors": []
+      },
+      {
+       "rating": "15",
+       "iso_3166_1": "RO",
+       "descriptors": []
+      },
+      {
+       "rating": "15",
+       "iso_3166_1": "GB",
+       "descriptors": []
+      },
+      {
+       "rating": "12",
+       "iso_3166_1": "NL",
+       "descriptors": []
+      },
+      {
+       "rating": "10",
+       "iso_3166_1": "FR",
+       "descriptors": []
+      },
+      {
+       "rating": "16",
+       "iso_3166_1": "ES",
+       "descriptors": []
+      },
+      {
+       "rating": "B",
+       "iso_3166_1": "MX",
+       "descriptors": []
+      },
+      {
+       "rating": "น 13+",
+       "iso_3166_1": "TH",
+       "descriptors": []
+      },
+      {
+       "rating": "14+",
+       "iso_3166_1": "CA",
+       "descriptors": []
+      },
+      {
+       "rating": "12",
+       "iso_3166_1": "NO",
+       "descriptors": []
+      }
+     ]
+    },
+    "episode_run_time": [
+     24
+    ],
+    "spoken_languages": [
+     {
+      "name": "日本語",
+      "iso_639_1": "ja",
+      "english_name": "Japanese"
+     }
+    ],
+    "number_of_seasons": 3,
+    "original_language": "ja",
+    "alternative_titles": {
+     "results": [
+      {
+       "type": "",
+       "title": "Agent x Ailə",
+       "iso_3166_1": "AZ"
+      },
+      {
+       "type": "",
+       "title": "间谍家家酒",
+       "iso_3166_1": "CN"
+      },
+      {
+       "type": "",
+       "title": "间谍过家家",
+       "iso_3166_1": "CN"
+      },
+      {
+       "type": "",
+       "title": "Spy X Family",
+       "iso_3166_1": "FR"
+      },
+      {
+       "type": "",
+       "title": "SPYxFAMILY間諜家家酒Season2",
+       "iso_3166_1": "HK"
+      },
+      {
+       "type": "",
+       "title": "SPYFAMILY間諜家家酒Season2",
+       "iso_3166_1": "HK"
+      },
+      {
+       "type": "",
+       "title": "SPY x FAMILY 間諜家家酒 Season 2",
+       "iso_3166_1": "HK"
+      },
+      {
+       "type": "",
+       "title": "SPY FAMILY 間諜家家酒 Season 2",
+       "iso_3166_1": "HK"
+      },
+      {
+       "type": "",
+       "title": "מרגל × משפחה",
+       "iso_3166_1": "IL"
+      },
+      {
+       "type": "देवनागरी",
+       "title": "स्पाई x फैमिली",
+       "iso_3166_1": "IN"
+      },
+      {
+       "type": "alternative spelling",
+       "title": "Spy X Family",
+       "iso_3166_1": "JP"
+      },
+      {
+       "type": "katakana",
+       "title": "スパイファミリー",
+       "iso_3166_1": "JP"
+      },
+      {
+       "type": "",
+       "title": "Spy Family",
+       "iso_3166_1": "JP"
+      },
+      {
+       "type": "",
+       "title": "Spy x Family 2nd",
+       "iso_3166_1": "JP"
+      },
+      {
+       "type": "",
+       "title": "SPY×FAMILY：2022",
+       "iso_3166_1": "JP"
+      },
+      {
+       "type": "",
+       "title": "간첩 가족",
+       "iso_3166_1": "KR"
+      },
+      {
+       "type": "",
+       "title": "스파이×패밀리",
+       "iso_3166_1": "KR"
+      },
+      {
+       "type": "",
+       "title": "스파이 패밀리",
+       "iso_3166_1": "KR"
+      },
+      {
+       "type": "",
+       "title": "عائلة × جاسوس",
+       "iso_3166_1": "LY"
+      },
+      {
+       "type": "",
+       "title": "สปายแฟมิลี่",
+       "iso_3166_1": "TH"
+      },
+      {
+       "type": "",
+       "title": "SPY X FAMILY 間諜家家酒",
+       "iso_3166_1": "TW"
+      },
+      {
+       "type": "",
+       "title": "間諜家家酒",
+       "iso_3166_1": "TW"
+      },
+      {
+       "type": "",
+       "title": "SPY×FAMILY 間諜家家酒 Season 3",
+       "iso_3166_1": "TW"
+      },
+      {
+       "type": "Unofficial Title",
+       "title": "Шпигун × Сім’я",
+       "iso_3166_1": "UA"
+      },
+      {
+       "type": "Unofficial Title",
+       "title": "Сім’я шпигуна",
+       "iso_3166_1": "UA"
+      },
+      {
+       "type": "Unofficial Title",
+       "title": "Шпигун × Родина",
+       "iso_3166_1": "UA"
+      },
+      {
+       "type": "Manga Title",
+       "title": "Сім'я × Шпигуна",
+       "iso_3166_1": "UA"
+      },
+      {
+       "type": "Unofficial Title",
+       "title": "Шпигун та сім'я",
+       "iso_3166_1": "UA"
+      },
+      {
+       "type": "",
+       "title": "Gia Đình Điệp Viên",
+       "iso_3166_1": "VN"
+      }
+     ]
+    },
+    "number_of_episodes": 50,
+    "production_countries": [
+     {
+      "name": "Japan",
+      "iso_3166_1": "JP"
+     }
+    ]
+   }
+  },
+  "season": {
+   "120089/0": {
+    "id": 371564,
+    "name": "Specials",
+    "air_date": "2023-07-28",
+    "episodes": [
+     {
+      "id": 5103569,
+      "name": "Spy x Family Movie: Code: White Manner Movie",
+      "season_number": 0,
+      "episode_number": 1,
+      "air_date": "2023-07-28",
+      "runtime": 1,
+      "episode_type": "standard"
+     },
+     {
+      "id": 5025944,
+      "name": "Street Fighter 6 x Spy x Family Movie: Code: White",
+      "season_number": 0,
+      "episode_number": 2,
+      "air_date": "2023-12-04",
+      "runtime": 1,
+      "episode_type": "standard"
+     },
+     {
+      "id": 5132056,
+      "name": "Ayataka Spy x Family Movie Campaign Ayataka de Hotto Hitoiki",
+      "season_number": 0,
+      "episode_number": 3,
+      "air_date": "2024-01-29",
+      "runtime": 1,
+      "episode_type": "standard"
+     }
+    ],
+    "networks": [],
+    "vote_average": 0,
+    "season_number": 0
+   },
+   "120089/1": {
+    "id": 184428,
+    "name": "Season 1",
+    "air_date": "2022-04-09",
+    "episodes": [
+     {
+      "id": 2773451,
+      "name": "OPERATION STRIX",
+      "season_number": 1,
+      "episode_number": 1,
+      "air_date": "2022-04-09",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3629225,
+      "name": "SECURE A WIFE",
+      "season_number": 1,
+      "episode_number": 2,
+      "air_date": "2022-04-16",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3629226,
+      "name": "PREPARE FOR THE INTERVIEW",
+      "season_number": 1,
+      "episode_number": 3,
+      "air_date": "2022-04-23",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3629227,
+      "name": "THE PRESTIGIOUS SCHOOL'S INTERVIEW",
+      "season_number": 1,
+      "episode_number": 4,
+      "air_date": "2022-04-30",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3629228,
+      "name": "WILL THEY PASS OR FAIL?",
+      "season_number": 1,
+      "episode_number": 5,
+      "air_date": "2022-05-07",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3629229,
+      "name": "THE FRIENDSHIP SCHEME",
+      "season_number": 1,
+      "episode_number": 6,
+      "air_date": "2022-05-14",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3629230,
+      "name": "THE TARGET'S SECOND SON",
+      "season_number": 1,
+      "episode_number": 7,
+      "air_date": "2022-05-21",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3629231,
+      "name": "THE COUNTER-SECRET POLICE COVER OPERATION",
+      "season_number": 1,
+      "episode_number": 8,
+      "air_date": "2022-05-28",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3629232,
+      "name": "SHOW OFF HOW IN LOVE YOU ARE",
+      "season_number": 1,
+      "episode_number": 9,
+      "air_date": "2022-06-04",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3629233,
+      "name": "THE GREAT DODGEBALL PLAN",
+      "season_number": 1,
+      "episode_number": 10,
+      "air_date": "2022-06-11",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3629234,
+      "name": "STELLA",
+      "season_number": 1,
+      "episode_number": 11,
+      "air_date": "2022-06-18",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3629235,
+      "name": "PENGUIN PARK",
+      "season_number": 1,
+      "episode_number": 12,
+      "air_date": "2022-06-25",
+      "runtime": 25,
+      "episode_type": "mid_season"
+     },
+     {
+      "id": 3917379,
+      "name": "PROJECT APPLE",
+      "season_number": 1,
+      "episode_number": 13,
+      "air_date": "2022-10-01",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3917444,
+      "name": "DISARM THE TIME BOMB",
+      "season_number": 1,
+      "episode_number": 14,
+      "air_date": "2022-10-08",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3917453,
+      "name": "A NEW FAMILY MEMBER",
+      "season_number": 1,
+      "episode_number": 15,
+      "air_date": "2022-10-15",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3917468,
+      "name": "YOR'S KITCHEN / THE INFORMANT'S GREAT ROMANCE PLAN",
+      "season_number": 1,
+      "episode_number": 16,
+      "air_date": "2022-10-22",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3917482,
+      "name": "CARRY OUT THE GRIFFIN PLAN / FULLMETAL LADY / OMELET RICE ♥",
+      "season_number": 1,
+      "episode_number": 17,
+      "air_date": "2022-10-29",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3917484,
+      "name": "UNCLE THE PRIVATE TUTOR / DAYBREAK",
+      "season_number": 1,
+      "episode_number": 18,
+      "air_date": "2022-11-05",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3917497,
+      "name": "A REVENGE PLOT AGAINST DESMOND / MAMA BECOMES THE WIND",
+      "season_number": 1,
+      "episode_number": 19,
+      "air_date": "2022-11-12",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3917514,
+      "name": "INVESTIGATE THE GENERAL HOSPITAL / DECIPHER THE PERPLEXING CODE",
+      "season_number": 1,
+      "episode_number": 20,
+      "air_date": "2022-11-19",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3917523,
+      "name": "NIGHTFALL / FIRST FIT OF JEALOUSY",
+      "season_number": 1,
+      "episode_number": 21,
+      "air_date": "2022-11-26",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3917525,
+      "name": "THE UNDERGROUND TENNIS TOURNAMENT: THE CAMPBELLDON",
+      "season_number": 1,
+      "episode_number": 22,
+      "air_date": "2022-12-03",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3917528,
+      "name": "THE UNWAVERING PATH",
+      "season_number": 1,
+      "episode_number": 23,
+      "air_date": "2022-12-10",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3917534,
+      "name": "THE ROLE OF A MOTHER AND WIFE / SHOPPING WITH FRIENDS",
+      "season_number": 1,
+      "episode_number": 24,
+      "air_date": "2022-12-17",
+      "runtime": 25,
+      "episode_type": "standard"
+     },
+     {
+      "id": 3917539,
+      "name": "FIRST CONTACT",
+      "season_number": 1,
+      "episode_number": 25,
+      "air_date": "2022-12-24",
+      "runtime": 25,
+      "episode_type": "finale"
+     }
+    ],
+    "networks": [
+     {
+      "id": 98,
+      "name": "TV Tokyo",
+      "logo_path": "/jnuO8pZNEBLEq5YaOP1f5OkmG91.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 822,
+      "name": "TVQ",
+      "logo_path": "/gOlBe3BMo5WJHeUlWBBfKawgdiO.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 252,
+      "name": "TV Aichi",
+      "logo_path": "/zFZ5KCuvx7K0vP9XgGcidfXjuUd.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 824,
+      "name": "TV Osaka",
+      "logo_path": "/6foQmoPac7WCDnDuDbuCZklmDuA.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 2064,
+      "name": "TSC",
+      "logo_path": "/qi4L1ffRabF5LJqVimCaaUYpeSj.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 938,
+      "name": "TVh",
+      "logo_path": "/f12LLqBVFnDVIY8HidhWEitI77c.png",
+      "origin_country": "JP"
+     }
+    ],
+    "vote_average": 7.8,
+    "season_number": 1
+   },
+   "120089/2": {
+    "id": 342836,
+    "name": "Season 2",
+    "air_date": "2023-10-07",
+    "episodes": [
+     {
+      "id": 4698644,
+      "name": "FOLLOW MAMA AND PAPA",
+      "season_number": 2,
+      "episode_number": 1,
+      "air_date": "2023-10-07",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 4698645,
+      "name": "BOND'S STRATEGY TO STAY ALIVE / DAMIAN'S FIELD RESEARCH TRIP",
+      "season_number": 2,
+      "episode_number": 2,
+      "air_date": "2023-10-14",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 4698646,
+      "name": "MISSION AND FAMILY / THE ELEGANT BONDMAN / THE HEART OF A CHILD / WAKING UP",
+      "season_number": 2,
+      "episode_number": 3,
+      "air_date": "2023-10-21",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 4698648,
+      "name": "THE PASTRY OF KNOWLEDGE / THE INFORMANT'S GREAT ROMANCE PLAN II",
+      "season_number": 2,
+      "episode_number": 4,
+      "air_date": "2023-10-28",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 4698649,
+      "name": "PLAN TO CROSS THE BORDER",
+      "season_number": 2,
+      "episode_number": 5,
+      "air_date": "2023-11-04",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 4698650,
+      "name": "THE FEARSOME LUXURY CRUISE SHIP",
+      "season_number": 2,
+      "episode_number": 6,
+      "air_date": "2023-11-11",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 4698653,
+      "name": "WHO IS THIS MISSION FOR?",
+      "season_number": 2,
+      "episode_number": 7,
+      "air_date": "2023-11-18",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 4698654,
+      "name": "THE SYMPHONY UPON THE SHIP",
+      "season_number": 2,
+      "episode_number": 8,
+      "air_date": "2023-11-25",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 4698655,
+      "name": "THE HAND THAT CONNECTS TO THE FUTURE",
+      "season_number": 2,
+      "episode_number": 9,
+      "air_date": "2023-12-02",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 4698657,
+      "name": "ENJOY THE RESORT TO THE FULLEST / BRAGGING ABOUT VACATION",
+      "season_number": 2,
+      "episode_number": 10,
+      "air_date": "2023-12-09",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 4698659,
+      "name": "BERLINT IN LOVE / NIGHTFALL'S DAILY LIFE",
+      "season_number": 2,
+      "episode_number": 11,
+      "air_date": "2023-12-16",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 4698660,
+      "name": "PART OF THE FAMILY",
+      "season_number": 2,
+      "episode_number": 12,
+      "air_date": "2023-12-23",
+      "runtime": 24,
+      "episode_type": "finale"
+     }
+    ],
+    "networks": [
+     {
+      "id": 98,
+      "name": "TV Tokyo",
+      "logo_path": "/jnuO8pZNEBLEq5YaOP1f5OkmG91.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 824,
+      "name": "TV Osaka",
+      "logo_path": "/6foQmoPac7WCDnDuDbuCZklmDuA.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 252,
+      "name": "TV Aichi",
+      "logo_path": "/zFZ5KCuvx7K0vP9XgGcidfXjuUd.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 2064,
+      "name": "TSC",
+      "logo_path": "/qi4L1ffRabF5LJqVimCaaUYpeSj.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 938,
+      "name": "TVh",
+      "logo_path": "/f12LLqBVFnDVIY8HidhWEitI77c.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 822,
+      "name": "TVQ",
+      "logo_path": "/gOlBe3BMo5WJHeUlWBBfKawgdiO.png",
+      "origin_country": "JP"
+     }
+    ],
+    "vote_average": 7.6,
+    "season_number": 2
+   },
+   "120089/3": {
+    "id": 397697,
+    "name": "Season 3",
+    "air_date": "2025-10-04",
+    "episodes": [
+     {
+      "id": 6493282,
+      "name": "Berlint Panic | The Informant and Nightfall",
+      "season_number": 3,
+      "episode_number": 1,
+      "air_date": "2025-10-04",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 6493283,
+      "name": "Avoid Getting Tonitrus Bolts | ■■■■'s Memories I",
+      "season_number": 3,
+      "episode_number": 2,
+      "air_date": "2025-10-11",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 6493322,
+      "name": "■■■■'s Memories II",
+      "season_number": 3,
+      "episode_number": 3,
+      "air_date": "2025-10-18",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 6493323,
+      "name": "Behind the Scandal | The Path to an Imperial Scholar",
+      "season_number": 3,
+      "episode_number": 4,
+      "air_date": "2025-10-25",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 6493324,
+      "name": "The Mommy-Friends Scheme",
+      "season_number": 3,
+      "episode_number": 5,
+      "air_date": "2025-11-01",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 6493325,
+      "name": "White Jealousy | The Eden College Busjacking Incident",
+      "season_number": 3,
+      "episode_number": 6,
+      "air_date": "2025-11-08",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 6576518,
+      "name": "The Red Circus",
+      "season_number": 3,
+      "episode_number": 7,
+      "air_date": "2025-11-15",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 6576519,
+      "name": "Take Down the Busjacker",
+      "season_number": 3,
+      "episode_number": 8,
+      "air_date": "2025-11-22",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 6576520,
+      "name": "Anya's Era Has Come",
+      "season_number": 3,
+      "episode_number": 9,
+      "air_date": "2025-11-29",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 6576522,
+      "name": "Austin's Troubles | A Normal Mixer | Moon Landing",
+      "season_number": 3,
+      "episode_number": 10,
+      "air_date": "2025-12-07",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 6576523,
+      "name": "Extreme Level 3 Situation",
+      "season_number": 3,
+      "episode_number": 11,
+      "air_date": "2025-12-13",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 6576524,
+      "name": "Battle to the Death in the Sewers",
+      "season_number": 3,
+      "episode_number": 12,
+      "air_date": "2025-12-20",
+      "runtime": 24,
+      "episode_type": "standard"
+     },
+     {
+      "id": 6576525,
+      "name": "A World Where We Cannot Survive",
+      "season_number": 3,
+      "episode_number": 13,
+      "air_date": "2025-12-27",
+      "runtime": 24,
+      "episode_type": "finale"
+     }
+    ],
+    "networks": [
+     {
+      "id": 98,
+      "name": "TV Tokyo",
+      "logo_path": "/jnuO8pZNEBLEq5YaOP1f5OkmG91.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 824,
+      "name": "TV Osaka",
+      "logo_path": "/6foQmoPac7WCDnDuDbuCZklmDuA.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 252,
+      "name": "TV Aichi",
+      "logo_path": "/zFZ5KCuvx7K0vP9XgGcidfXjuUd.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 2064,
+      "name": "TSC",
+      "logo_path": "/qi4L1ffRabF5LJqVimCaaUYpeSj.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 938,
+      "name": "TVh",
+      "logo_path": "/f12LLqBVFnDVIY8HidhWEitI77c.png",
+      "origin_country": "JP"
+     },
+     {
+      "id": 822,
+      "name": "TVQ",
+      "logo_path": "/gOlBe3BMo5WJHeUlWBBfKawgdiO.png",
+      "origin_country": "JP"
+     }
+    ],
+    "vote_average": 7.7,
+    "season_number": 3
+   }
+  },
+  "tvdbEpisodes": {
+   "405920": {
+    "data": {
+     "episodes": [
+      {
+       "id": 9939309,
+       "name": "劇場版 SPY×FAMILY CODE: White",
+       "aired": "2023-12-22",
+       "number": 3,
+       "seasonNumber": 0,
+       "runtime": 110,
+       "absoluteNumber": 0,
+       "isMovie": 1,
+       "finaleType": null
+      },
+      {
+       "id": 10521059,
+       "name": "『劇場版 SPY×FAMILY CODE: White』映画マナー講座",
+       "aired": "2023-07-28",
+       "number": 4,
+       "seasonNumber": 0,
+       "runtime": 2,
+       "absoluteNumber": 0,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 10521060,
+       "name": "Ayataka Spy x Family Movie Campaign Ayataka de Hotto Hitoiki",
+       "aired": "2024-01-29",
+       "number": 5,
+       "seasonNumber": 0,
+       "runtime": 2,
+       "absoluteNumber": 0,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 10521061,
+       "name": "Street Fighter 6 x Spy x Family Movie: Code: White",
+       "aired": "2023-12-04",
+       "number": 6,
+       "seasonNumber": 0,
+       "runtime": 2,
+       "absoluteNumber": 0,
+       "isMovie": 0,
+       "finaleType": "season"
+      },
+      {
+       "id": 8811841,
+       "name": "オペレーション〈梟（ストリクス）〉",
+       "aired": "2022-04-09",
+       "number": 1,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 1,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9066746,
+       "name": "妻役を確保せよ",
+       "aired": "2022-04-16",
+       "number": 2,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 2,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9066747,
+       "name": "受験対策をせよ",
+       "aired": "2022-04-23",
+       "number": 3,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 3,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9066748,
+       "name": "名門校面接試験",
+       "aired": "2022-04-30",
+       "number": 4,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 4,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9066749,
+       "name": "合否の行方",
+       "aired": "2022-05-07",
+       "number": 5,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 5,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9066750,
+       "name": "ナカヨシ作戦",
+       "aired": "2022-05-14",
+       "number": 6,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 6,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9066751,
+       "name": "標的（ターゲット）の次男",
+       "aired": "2022-05-21",
+       "number": 7,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 7,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9066752,
+       "name": "対秘密警察偽装作戦",
+       "aired": "2022-05-28",
+       "number": 8,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 8,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9066753,
+       "name": "ラブラブを見せつけよ",
+       "aired": "2022-06-04",
+       "number": 9,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 9,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9066754,
+       "name": "ドッジボール大作戦",
+       "aired": "2022-06-11",
+       "number": 10,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 10,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9066755,
+       "name": "〈星（ステラ）〉",
+       "aired": "2022-06-18",
+       "number": 11,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 11,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9066756,
+       "name": "ペンギンパーク",
+       "aired": "2022-06-25",
+       "number": 12,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 12,
+       "isMovie": 0,
+       "finaleType": "midseason"
+      },
+      {
+       "id": 9114344,
+       "name": "プロジェクト〈アップル〉",
+       "aired": "2022-10-01",
+       "number": 13,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 13,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9114345,
+       "name": "時限爆弾を解除せよ",
+       "aired": "2022-10-08",
+       "number": 14,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 14,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9114347,
+       "name": "新しい家族",
+       "aired": "2022-10-15",
+       "number": 15,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 15,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9114348,
+       "name": "ヨル's キッチン／ 情報屋の恋愛大作戦",
+       "aired": "2022-10-22",
+       "number": 16,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 16,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9114349,
+       "name": "ぐりほんさくせんを決行せよ／ 〈鋼鉄の淑女（フルメタルレディ）〉／ オムライス♡",
+       "aired": "2022-10-29",
+       "number": 17,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 17,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9114350,
+       "name": "家庭教師の叔父／ 〈東雲（しののめ）〉",
+       "aired": "2022-11-05",
+       "number": 18,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 18,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9114351,
+       "name": "デズモンドへの復讐計画／ 母、風になる",
+       "aired": "2022-11-12",
+       "number": 19,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 19,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9114352,
+       "name": "総合病院を調査せよ／ 難解な暗号を解読せよ",
+       "aired": "2022-11-19",
+       "number": 20,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 20,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9114353,
+       "name": "〈夜帷（とばり）〉／ はじめての嫉妬",
+       "aired": "2022-11-26",
+       "number": 21,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 21,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9114354,
+       "name": "地下テニス大会 キャンベルドン",
+       "aired": "2022-12-03",
+       "number": 22,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 22,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9114355,
+       "name": "揺るがぬ軌道",
+       "aired": "2022-12-10",
+       "number": 23,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 23,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9114356,
+       "name": "母役と妻役／ともだちとかいもの",
+       "aired": "2022-12-17",
+       "number": 24,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 24,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 9114357,
+       "name": "接敵作戦（ファーストコンタクト）",
+       "aired": "2022-12-24",
+       "number": 25,
+       "seasonNumber": 1,
+       "runtime": 24,
+       "absoluteNumber": 25,
+       "isMovie": 0,
+       "finaleType": "season"
+      },
+      {
+       "id": 10025174,
+       "name": "ちちとははをびこうせよ",
+       "aired": "2023-10-07",
+       "number": 1,
+       "seasonNumber": 2,
+       "runtime": 24,
+       "absoluteNumber": 26,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 10075710,
+       "name": "ダミアンの野外学習／ボンドの生存戦略",
+       "aired": "2023-10-14",
+       "number": 2,
+       "seasonNumber": 2,
+       "runtime": 24,
+       "absoluteNumber": 27,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 10075711,
+       "name": "任務と家族／華麗なるボンドマン／子ども心／目覚まし",
+       "aired": "2023-10-21",
+       "number": 3,
+       "seasonNumber": 2,
+       "runtime": 24,
+       "absoluteNumber": 28,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 10075712,
+       "name": "知恵の甘味／情報屋の恋愛大作戦Ⅱ",
+       "aired": "2023-10-28",
+       "number": 4,
+       "seasonNumber": 2,
+       "runtime": 24,
+       "absoluteNumber": 29,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 10075713,
+       "name": "越境作戦",
+       "aired": "2023-11-04",
+       "number": 5,
+       "seasonNumber": 2,
+       "runtime": 24,
+       "absoluteNumber": 30,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 10075714,
+       "name": "戦慄の豪華客船",
+       "aired": "2023-11-11",
+       "number": 6,
+       "seasonNumber": 2,
+       "runtime": 24,
+       "absoluteNumber": 31,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 10075715,
+       "name": "誰がための任務",
+       "aired": "2023-11-18",
+       "number": 7,
+       "seasonNumber": 2,
+       "runtime": 24,
+       "absoluteNumber": 32,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 10075716,
+       "name": "船上の交響曲／姉のハーブティー",
+       "aired": "2023-11-25",
+       "number": 8,
+       "seasonNumber": 2,
+       "runtime": 24,
+       "absoluteNumber": 33,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 10075717,
+       "name": "未来を繋ぐ手",
+       "aired": "2023-12-02",
+       "number": 9,
+       "seasonNumber": 2,
+       "runtime": 24,
+       "absoluteNumber": 34,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 10075718,
+       "name": "リゾートを満喫せよ／休暇自慢",
+       "aired": "2023-12-09",
+       "number": 10,
+       "seasonNumber": 2,
+       "runtime": 24,
+       "absoluteNumber": 35,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 10075719,
+       "name": "バーリント・ラブ／〈夜帷とばり〉の日常",
+       "aired": "2023-12-16",
+       "number": 11,
+       "seasonNumber": 2,
+       "runtime": 24,
+       "absoluteNumber": 36,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 10075720,
+       "name": "家族の一員",
+       "aired": "2023-12-23",
+       "number": 12,
+       "seasonNumber": 2,
+       "runtime": 24,
+       "absoluteNumber": 37,
+       "isMovie": 0,
+       "finaleType": "season"
+      },
+      {
+       "id": 10861306,
+       "name": "バーリント・パニック ／情報屋と〈夜帷〉",
+       "aired": "2025-10-04",
+       "number": 1,
+       "seasonNumber": 3,
+       "runtime": 24,
+       "absoluteNumber": 38,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 11185516,
+       "name": "〈雷〉を回避せよ／■■■■の記憶Ⅰ",
+       "aired": "2025-10-11",
+       "number": 2,
+       "seasonNumber": 3,
+       "runtime": 24,
+       "absoluteNumber": 39,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 11349390,
+       "name": "■■■■の記憶Ⅱ",
+       "aired": "2025-10-18",
+       "number": 3,
+       "seasonNumber": 3,
+       "runtime": 24,
+       "absoluteNumber": 40,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 11349391,
+       "name": "スキャンダルの裏側／インペリアル・スカラーへの道",
+       "aired": "2025-10-25",
+       "number": 4,
+       "seasonNumber": 3,
+       "runtime": 24,
+       "absoluteNumber": 41,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 11349392,
+       "name": "ママ友作戦",
+       "aired": "2025-11-01",
+       "number": 5,
+       "seasonNumber": 3,
+       "runtime": 24,
+       "absoluteNumber": 42,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 11349393,
+       "name": "白い嫉妬／イーデン校バスジャック事件",
+       "aired": "2025-11-08",
+       "number": 6,
+       "seasonNumber": 3,
+       "runtime": 24,
+       "absoluteNumber": 43,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 11349394,
+       "name": "赤いサーカス",
+       "aired": "2025-11-15",
+       "number": 7,
+       "seasonNumber": 3,
+       "runtime": 24,
+       "absoluteNumber": 44,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 11349395,
+       "name": "バスジャック犯を制圧せよ",
+       "aired": "2025-11-22",
+       "number": 8,
+       "seasonNumber": 3,
+       "runtime": 24,
+       "absoluteNumber": 45,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 11349396,
+       "name": "アーニャのじだい きちゃった",
+       "aired": "2025-11-29",
+       "number": 9,
+       "seasonNumber": 3,
+       "runtime": 24,
+       "absoluteNumber": 46,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 11349397,
+       "name": "オースティンの苦悩／フツーの飲み会／げつめんちゃくりく",
+       "aired": "2025-12-06",
+       "number": 10,
+       "seasonNumber": 3,
+       "runtime": 24,
+       "absoluteNumber": 47,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 11349398,
+       "name": "レベル3非常事態",
+       "aired": "2025-12-13",
+       "number": 11,
+       "seasonNumber": 3,
+       "runtime": 24,
+       "absoluteNumber": 48,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 11349399,
+       "name": "下水道の死闘",
+       "aired": "2025-12-20",
+       "number": 12,
+       "seasonNumber": 3,
+       "runtime": 24,
+       "absoluteNumber": 49,
+       "isMovie": 0,
+       "finaleType": null
+      },
+      {
+       "id": 11349400,
+       "name": "生き残れない世界",
+       "aired": "2025-12-27",
+       "number": 13,
+       "seasonNumber": 3,
+       "runtime": 24,
+       "absoluteNumber": 50,
+       "isMovie": 0,
+       "finaleType": "season"
+      }
+     ]
+    }
+   }
+  },
+  "anime": {
+   "fribb": [
+    {
+     "type": "TV",
+     "anidb_id": 16947,
+     "anilist_id": 140960,
+     "animecountdown_id": 1766469,
+     "animenewsnetwork_id": 24917,
+     "anime-planet_id": "spy-x-family",
+     "anisearch_id": 16717,
+     "imdb_id": [
+      "tt13706018"
+     ],
+     "kitsu_id": 45398,
+     "livechart_id": 10456,
+     "mal_id": 50265,
+     "simkl_id": 1766469,
+     "themoviedb_id": {
+      "tv": 120089
+     },
+     "tvdb_id": 405920,
+     "season": {
+      "tvdb": 1,
+      "tmdb": 1
+     }
+    },
+    {
+     "type": "TV",
+     "anidb_id": 17061,
+     "anilist_id": 142838,
+     "animecountdown_id": 1809622,
+     "animenewsnetwork_id": 25920,
+     "anime-planet_id": "spy-x-family-part-ii",
+     "anisearch_id": 16940,
+     "imdb_id": [
+      "tt13706018"
+     ],
+     "kitsu_id": 45619,
+     "livechart_id": 10954,
+     "mal_id": 50602,
+     "simkl_id": 1809622,
+     "themoviedb_id": {
+      "tv": 120089
+     },
+     "tvdb_id": 405920,
+     "season": {
+      "tvdb": 1,
+      "tmdb": 1
+     },
+     "episode_offset": {
+      "tvdb": 12,
+      "tmdb": 12
+     }
+    },
+    {
+     "type": "TV",
+     "anidb_id": 17784,
+     "anilist_id": 158927,
+     "animecountdown_id": 2060000,
+     "animenewsnetwork_id": 26746,
+     "anime-planet_id": "spy-x-family-season-2",
+     "anisearch_id": 17952,
+     "imdb_id": [
+      "tt13706018"
+     ],
+     "kitsu_id": 46873,
+     "livechart_id": 11739,
+     "mal_id": 53887,
+     "simkl_id": 2060000,
+     "themoviedb_id": {
+      "tv": 120089
+     },
+     "tvdb_id": 405920,
+     "season": {
+      "tvdb": 2,
+      "tmdb": 2
+     }
+    },
+    {
+     "type": "TV",
+     "anidb_id": 18677,
+     "anilist_id": 177937,
+     "animecountdown_id": 2487518,
+     "animenewsnetwork_id": 32804,
+     "anime-planet_id": "spy-x-family-season-3",
+     "anisearch_id": 19327,
+     "imdb_id": [
+      "tt13706018"
+     ],
+     "kitsu_id": 48939,
+     "livechart_id": 12692,
+     "mal_id": 59027,
+     "simkl_id": 2487518,
+     "themoviedb_id": {
+      "tv": 120089
+     },
+     "tvdb_id": 405920,
+     "season": {
+      "tvdb": 3,
+      "tmdb": 3
+     }
+    }
+   ],
+   "titles": [
+    {
+     "anidbId": 16947,
+     "names": [
+      "Spy x Family",
+      "Spy x Family",
+      "SPY×FAMILY",
+      "Семья шпиона",
+      "间谍过家家",
+      "SPY×FAMILY間諜家家酒",
+      "sxf",
+      "スパイファミリー",
+      "سباي فاميلي"
+     ]
+    },
+    {
+     "anidbId": 17061,
+     "names": [
+      "Spy x Family (2022)",
+      "Spy x Family (2022)",
+      "SPY×FAMILY (2022)",
+      "Семья шпиона (2022)",
+      "间谍过家家",
+      "间谍过家家 Part 2",
+      "SPY×FAMILY 間諜家家酒",
+      "sxf s2",
+      "sxf2",
+      "間諜家家酒",
+      "SPY×FAMILY Part 2",
+      "スパイファミリー (2022)"
+     ]
+    },
+    {
+     "anidbId": 17784,
+     "names": [
+      "Spy x Family (2023)",
+      "Spy x Family (2023)",
+      "SPY×FAMILY (2023)",
+      "间谍过家家 第二季",
+      "SPY×FAMILY 間諜家家酒 第二季",
+      "sxf s3",
+      "sxf3",
+      "SPY×FAMILY Season 2",
+      "スパイファミリー (2023)"
+     ]
+    },
+    {
+     "anidbId": 18677,
+     "names": [
+      "Spy x Family (2025)",
+      "Spy x Family (2025)",
+      "SPY×FAMILY (2025)",
+      "SPY x FAMILY Staffel 3",
+      "Сім’я шпигуна (2025)",
+      "间谍过家家 第三季",
+      "Spy x Family Season 3",
+      "Spy x Family Stagione 3"
+     ]
+    },
+    {
+     "anidbId": 16947,
+     "names": [
+      "Spy x Family",
+      "Gia Đình Điệp Viên",
+      "SPY x FAMILY",
+      "SPY x FAMILY ซีซั่น 2",
+      "SPY×FAMILY",
+      "SPY×FAMILY: WJ Special Extra Mission!!",
+      "SPY×FAMILY間諜家家酒",
+      "Spy Family",
+      "Spy × Family",
+      "Spy×Family",
+      "SxF",
+      "SxF, 스파이 패밀리",
+      "sxf",
+      "Семья шпиона",
+      "Сім’я шпигуна",
+      "Шпигун та сім’я",
+      "سباي إكس فاميلي",
+      "سباي فاميلي",
+      "สปาย × แฟมิลี ซีซัน 2",
+      "สปาย × แฟมิลี พาร์ต 1",
+      "スパイファミリー",
+      "间谍过家家",
+      "스파이 패밀리"
+     ]
+    },
+    {
+     "anidbId": 17061,
+     "names": [
+      "Spy x Family Part 2",
+      "SPY x FAMILY Cour 2",
+      "SPY x FAMILY Part 2",
+      "SPY x FAMILY: Part II",
+      "SPY×FAMILY",
+      "SPY×FAMILY (2022)",
+      "SPY×FAMILY 2クール",
+      "SPY×FAMILY Part 2",
+      "SPY×FAMILY 第2クール",
+      "SPY×FAMILY 間諜家家酒",
+      "Spy Family Season 1 Cour 2",
+      "Spy x Family",
+      "Spy x Family (2 Cour)",
+      "Spy x Family (2022)",
+      "Spy x Family 1st Season Cour 2",
+      "Spy x Family Season 1 Cour 2",
+      "Spy × Family (2 Cour)",
+      "Spy × Family (2022)",
+      "Spy × Family (Cour 2)",
+      "Spy × Family 1st Season Cour 2",
+      "Spy × Family Season 1 Cour 2",
+      "Spy×Family",
+      "SxF",
+      "sxf s1p2",
+      "sxf s2",
+      "sxf2",
+      "Семья шпиона (2022)",
+      "Сім’я шпигуна (2022)",
+      "สปาย × แฟมิลี พาร์ต 2",
+      "スパイファミリー (2022)",
+      "スパイファミリー 2クール",
+      "間諜家家酒",
+      "间谍过家家",
+      "间谍过家家 Part 2",
+      "间谍过家家 第2部分",
+      "스파이 패밀리"
+     ]
+    },
+    {
+     "anidbId": 17784,
+     "names": [
+      "Spy x Family Season 2",
+      "SPY x FAMILY Season 2",
+      "SPY×FAMILY",
+      "SPY×FAMILY (2023)",
+      "SPY×FAMILY Season 2",
+      "SPY×FAMILY 間諜家家酒 第二季",
+      "Spy x Family",
+      "Spy x Family (2023)",
+      "Spy x Family 2nd Season",
+      "Spy x Family – Sezon 2",
+      "Spy × Family 2nd Season",
+      "Spy × Family : Saison 2",
+      "Spy × Family Season 2",
+      "Spy × Family: Season 2",
+      "Spy × Family: Staffel 2",
+      "Spy × Family: Stagione 2",
+      "Spy × Family: Temporada 2",
+      "Spy×Family",
+      "SxF 2",
+      "sxf s3",
+      "sxf3",
+      "Семья шпиона",
+      "Сім’я шпигуна (2023)",
+      "สปาย x แฟมิลี่ ภาคที่ 2",
+      "スパイファミリー (2023)",
+      "スパイファミリー 2",
+      "スパイファミリー Season 2",
+      "间谍过家家 第二季",
+      "스파이 패밀리"
+     ]
+    },
+    {
+     "anidbId": 18677,
+     "names": [
+      "Spy x Family Season 3",
+      "SPY x FAMILY Season 3",
+      "SPY x FAMILY Staffel 3",
+      "SPY×FAMILY",
+      "SPY×FAMILY (2025)",
+      "SPY×FAMILY Season 3",
+      "SPY×FAMILY Season3",
+      "SPY×FAMILY ซีซั่น 3",
+      "SPY×FAMILY 間諜家家酒 Season 3",
+      "Spy x Family",
+      "Spy x Family (2025)",
+      "Spy x Family 3rd Season",
+      "Spy x Family Stagione 3",
+      "Spy × Family 3rd Season",
+      "Spy × Family : Saison 3",
+      "Spy × Family Season 3",
+      "Spy × Family: Season 3",
+      "Spy × Family: Staffel 3",
+      "Spy × Family: Stagione 3",
+      "Spy × Family: Temporada 3",
+      "Spy×Family",
+      "SxF 3",
+      "Сім’я шпигуна (2025)",
+      "スパイファミリー 3",
+      "スパイファミリー Season 3",
+      "間諜家家酒 Season 3",
+      "间谍过家家 第三季"
+     ]
+    }
+   ]
+  }
+ }
+}

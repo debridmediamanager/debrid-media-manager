@@ -36,6 +36,7 @@ import {
 	namesApart,
 	normalizeTitle,
 	numberedByTvdb,
+	packTitle,
 	parseName,
 	placeFile,
 	seasonSpecialOf,
@@ -2560,9 +2561,16 @@ async function placeFiles(
 	for (const n of numbers)
 		if (n && n.season !== null && n.end === null)
 			packSeasons.set(n.season, (packSeasons.get(n.season) ?? new Set()).add(n.episode));
+	const packFirst = new Map<string, number>();
+	numbers.forEach((n, at) => {
+		if (!n || n.season !== null || n.end !== null) return;
+		const title = packTitle(release.files[at].path);
+		packFirst.set(title, Math.min(packFirst.get(title) ?? Infinity, n.episode));
+	});
 	placement = {
 		...placement,
 		packSeasons: new Map([...packSeasons].map(([season, set]) => [season, set.size])),
+		packFirst,
 	};
 	await slice();
 	// a release's one file named by a hash is titled as the release: Usenet's
