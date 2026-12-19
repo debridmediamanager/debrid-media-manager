@@ -2405,8 +2405,14 @@ async function bySegments(
 	}
 	if (parts.length < 2 || parts.join(' ') !== whole) return null;
 	// a title TMDB gives one episode is that one's, commas and all: Johnny Bravo's "Welcome Back, Bravo"
+	// (a short segment only where TMDB titles an episode exactly so: The Amazing World of Gumball's
+	// `S01E08.Gi-Kiss` is S1E15 "The Gi" and S1E16 "The Kiss"; fun, 2026-12-19)
 	if (
-		parts.some((part) => part.replace(/ /g, '').length < 3) ||
+		parts.some(
+			(part) =>
+				part.replace(/ /g, '').length < 3 &&
+				!titled({ whole: part, first: part }, candidates, [0, 2])
+		) ||
 		titled({ whole, first: whole }, candidates)
 	)
 		return null;

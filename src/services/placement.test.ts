@@ -57,6 +57,7 @@ import filmsTitledByShow from '@/test/fixtures/placement/films-titled-by-show.js
 import firefly from '@/test/fixtures/placement/firefly-1437.json';
 import giftSeoul from '@/test/fixtures/placement/gift-seoul-busters.json';
 import gluedSegments from '@/test/fixtures/placement/glued-segment-titles.json';
+import gumballShort from '@/test/fixtures/placement/gumball-short-segment.json';
 import heartTitle from '@/test/fixtures/placement/heart-in-title.json';
 import spelled from '@/test/fixtures/placement/identifier-titles-spelled.json';
 import imdbSeriesSplit from '@/test/fixtures/placement/imdb-series-split-on-tmdb.json';
@@ -282,6 +283,21 @@ const recordedSources = (r: any): PlacementSources => ({
 		r.tvdbEpisodes?.[order ? `${id}/${order}` : id]?.data.episodes ?? null,
 	findTvdb: async (id) => r.findTvdbEpisode?.[id] ?? r.findTvdbSeries?.[id] ?? null,
 	searchTvdb: async (query, year) => r.searchTvdb?.[`${query}|${year}`] ?? null,
+});
+
+describe('a segment titled with two letters (The Amazing World of Gumball, fun, 2026-12-19)', () => {
+	// SA89's `S01E08.Gi-Kiss` is TMDB's S1E15 "The Gi" and S1E16 "The Kiss"
+	it('places S01E08.Gi-Kiss on S1E15-E16', async () => {
+		const {
+			releases: [placed],
+		} = await place(
+			[gumballShort.requests[0] as PlaceRequest],
+			Infinity,
+			recordedSources(gumballShort.answers)
+		);
+		const file = placed.files.find((f) => f.path.includes('Gi-Kiss'));
+		expect([file?.season, file?.episode, file?.episodeEnd]).toEqual([1, 15, 16]);
+	});
 });
 
 describe('IMDb series missing from TMDB find', () => {
