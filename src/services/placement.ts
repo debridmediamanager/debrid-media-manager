@@ -3962,6 +3962,49 @@ function alignedLookup(
 				episode > (aired.tmdbLast.get(season) ?? Infinity) ? [season] : []
 			)
 		);
+		// and for a season whose files at the numbers of TVDB's parts of one of TMDB's episodes, TMDB's
+		// own numbers the first of them, run together as long as TMDB's episode: the release numbers the
+		// season as TVDB does even where it numbers no further than TMDB. "The Big Bang Theory S01-S12 +
+		// Extras BluRay" ends S12 at `E24`, as TMDB's list does, but its `E23` and `E24` (20 and 23
+		// minutes) are TVDB's halves of TMDB's 42-minute S12E23, its `E24` "The Stockholm Syndrome" and
+		// not TMDB's S12E24, the farewell special
+		const minutes = new Map<string, number>();
+		for (const file of release.files) {
+			const numbers = fileNumbers(
+				release.name,
+				file.folder,
+				file.path,
+				release.files.length === 1
+			);
+			if (numbers?.season != null && numbers.end === null && file.duration)
+				minutes.set(`${numbers.season}|${numbers.episode}`, file.duration / 60);
+		}
+		const halves = new Map<string, string[]>();
+		for (const [key, found] of aired.parts)
+			if (found.part && found.season === Number(key.split('|')[0]))
+				halves.set(`${found.season}|${found.episode}`, [
+					...(halves.get(`${found.season}|${found.episode}`) ?? []),
+					key,
+				]);
+		for (const [whole, keys] of halves) {
+			const [season, episode] = whole.split('|').map(Number);
+			if (parted.has(season) || !last.has(season)) continue;
+			const numbered = keys.map((key) => Number(key.split('|')[1])).sort((a, b) => a - b);
+			if (
+				numbered.length < 2 ||
+				numbered[0] !== episode ||
+				numbered.some((n, at) => n !== episode + at)
+			)
+				continue;
+			const total = numbered.reduce(
+				(sum, n) => sum + (minutes.get(`${season}|${n}`) ?? NaN),
+				0
+			);
+			const runtime = (await sources.season(showId, season))?.episodes?.find(
+				(row: any) => row?.episode_number === episode
+			)?.runtime;
+			if (runtime > 0 && Math.abs(total - runtime) <= runtime * 0.15) parted.add(season);
+		}
 		// a season numbered past both lists in TVDB's aired order, then on through the episodes TMDB
 		// closes it with that TVDB files elsewhere, as many as the release numbers past TVDB's: TeamHD's
 		// The Big Bang Theory BluRay numbers TVDB's S12E23 and E24, the halves of TMDB's S12E23, and then

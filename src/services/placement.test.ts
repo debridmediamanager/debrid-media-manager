@@ -159,6 +159,7 @@ import parenthesizedBeforeTags from '@/test/fixtures/placement/titles-in-parenth
 import liveFind from '@/test/fixtures/placement/tmdb-find-tt14986406.json';
 import topGear from '@/test/fixtures/placement/top-gear-tvdb-title.json';
 import tvdbAlternateOrder from '@/test/fixtures/placement/tvdb-alternate-order.json';
+import tvdbHalvesByRuntime from '@/test/fixtures/placement/tvdb-halves-by-runtime.json';
 import tvdbIdsDatedOtherwise from '@/test/fixtures/placement/tvdb-ids-dated-otherwise.json';
 import tvdbOnlyTitles from '@/test/fixtures/placement/tvdb-only-titles.json';
 import tvdbPartsPastTmdb from '@/test/fixtures/placement/tvdb-parts-past-tmdb.json';
@@ -547,6 +548,50 @@ describe("a season numbered past both lists, closed by TMDB's episode TVDB files
 		expect(releases[0].files.filter((f) => f.season === null).map((f) => f.path)).toEqual([
 			'The.Big.Bang.Theory.S07.Gag.Reel.1080p.BluRay.Rus.Eng.TeamHD.mkv',
 		]);
+	});
+});
+
+describe("TVDB's halves of a TMDB episode in a season numbered no further than TMDB's (The Big Bang Theory, 2026-12-19)", () => {
+	// "The Big Bang Theory S01-S12 + Extras BluRay" numbers S12 as TVDB does and ends it at `E24`, as
+	// TMDB's list does: its `E23` (20 minutes) and `E24` (23) are TVDB's "The Change Constant" and "The
+	// Stockholm Syndrome", the halves of TMDB's 42-minute S12E23. `E24` went onto TMDB's S12E24, the
+	// farewell special, and rex filed The Stockholm Syndrome as a version of the farewell
+	const pack = tvdbHalvesByRuntime.requests.pack as PlaceRequest;
+	const placed = async (request: PlaceRequest) =>
+		(await placeWithIds([request], recordedSources(tvdbHalvesByRuntime.answers))).releases[0];
+	const at = (release: PlacedRelease, name: string) => {
+		const f = release.files.find((file) => file.path === name)!;
+		return [f.season, f.episode, f.tmdbEpisodeId, f.how, f.part ?? null];
+	};
+
+	it("places files that run as long as TMDB's episode as its parts", async () => {
+		const release = await placed(pack);
+		expect(at(release, 'TBBT S12E22.mkv')).toEqual([12, 22, 1779190, 'tmdb', null]);
+		expect(at(release, 'TBBT S12E23.mkv')).toEqual([12, 23, 1786931, 'tmdb', 1]);
+		expect(at(release, 'TBBT S12E24.mkv')).toEqual([12, 23, 1786931, 'aligned', 2]);
+	});
+
+	it('answers a release whose files carry no lengths as before', async () => {
+		const release = await placed({
+			...pack,
+			files: pack.files.map(({ path, folder }) => ({ path, folder })),
+		});
+		expect(at(release, 'TBBT S12E23.mkv')).toEqual([12, 23, 1786931, 'tmdb', null]);
+		expect(at(release, 'TBBT S12E24.mkv')).toEqual([12, 24, 2767846, 'tmdb', null]);
+	});
+
+	it('moves no other file of the pack', async () => {
+		const [timed, untimed] = await Promise.all([
+			placed(pack),
+			placed({ ...pack, files: pack.files.map(({ path, folder }) => ({ path, folder })) }),
+		]);
+		const moved = timed.files.filter(
+			(f, n) =>
+				f.season !== untimed.files[n].season ||
+				f.episode !== untimed.files[n].episode ||
+				(f.part ?? null) !== (untimed.files[n].part ?? null)
+		);
+		expect(moved.map((f) => f.path)).toEqual(['TBBT S12E23.mkv', 'TBBT S12E24.mkv']);
 	});
 });
 
