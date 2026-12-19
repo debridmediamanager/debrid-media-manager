@@ -348,6 +348,12 @@ describe("Monogatari packs past TMDB's seasons (fun, 2026-12-19)", () => {
 			[0, 4],
 		]);
 	});
+	it("places Owarimonogatari's 2nd Season on TMDB's specials, not Off & Monster Season", async () => {
+		const at = await placedPack('ff13439e');
+		expect([1, 2, 3, 4, 5, 6, 7].map((n) => at(`Owarimonogatari S2 - 0${n}`))).toEqual(
+			[35, 36, 37, 38, 39, 40, 41].map((e) => [0, e])
+		);
+	});
 });
 
 describe('an episode pair written as one number (DuckTales (2017), fun, 2026-12-19)', () => {

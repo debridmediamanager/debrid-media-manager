@@ -1006,6 +1006,31 @@ async function romanTitled(
 }
 
 /**
+ * Whether TMDB airs an entry's episode at the numbers the dataset gives it more than a year from the
+ * day TVDB aired the entry's episode: the dataset's season is then another series' at TMDB.
+ */
+async function airsElsewhere(
+	show: PlacementShow,
+	target: AnimeTarget,
+	[tmdbSeason, tmdbEpisode]: [number, number],
+	season: number | null,
+	episode: number
+): Promise<boolean> {
+	if (target.season <= 0 || (target.tvdbSeason ?? 0) <= 0) return false;
+	const tmdb = ((await show.episodes(tmdbSeason)) ?? []).find(
+		(row) => row.episode === tmdbEpisode
+	);
+	// TVDB's episode of the entry: at its own numbers where the file names that season, else counted
+	// from the entry's offset (`Owarimonogatari S2 - 01` names the 2nd Season, TVDB's S5E1)
+	const at = season === target.tvdbSeason ? episode : target.tvdbOffset + episode;
+	const tvdb = ((await show.tvdbListed?.()) ?? []).find(
+		(row) => row.season === target.tvdbSeason && row.episode === at
+	);
+	if (!tmdb?.airDate || !tvdb?.airDate) return false;
+	return Math.abs(Date.parse(tmdb.airDate) - Date.parse(tvdb.airDate)) > 366 * 86_400_000;
+}
+
+/**
  * TMDB's special for an entry the dataset files among the specials at numbers TMDB's specials
  * do not reach: TVDB's special at the entry's TVDB numbers, where TMDB lists one special alone
  * aired that day. The dataset files Gintama°'s "Love Potion Arc" OVA (AniDB 11850) at the specials
@@ -1549,7 +1574,20 @@ async function placeByRules(
 				season === null &&
 				(show.packFirst?.get(packTitle(file)) ?? Infinity) <= hit.target.offset &&
 				episode + hit.target.offset <= (counts.get(hit.target.season) ?? 0);
-			const found = await placed(animeNumbers(hit.target, season, episode, relative), 'anime');
+			const numbered = animeNumbers(hit.target, season, episode, relative);
+			// the dataset's TMDB season for an entry, where TMDB airs it years from TVDB's day for the
+			// entry's episode, is another series TMDB numbered there since: it files Owarimonogatari's
+			// 2nd Season (2017) on Monogatari's season 5, which TMDB gives Off & Monster Season (2024),
+			// keeping the 2nd Season among its specials, "Owarimonogatari: Mayoi Hell (1)" on (fun,
+			// 2026-12-19); its run there by the entry's title, else nothing
+			if (await airsElsewhere(show, hit.target, numbered, season, episode)) {
+				const run = await specialsRun(show, parseName(ownFile).title);
+				const found =
+					run && episode <= run.length && (await placed([0, run[episode - 1]], 'anime'));
+				if (found) return found;
+				return null;
+			}
+			const found = await placed(numbered, 'anime');
 			if (found) return found;
 			const special = await specialOfTvdbDay(show, hit.target, season, episode);
 			if (special) {
