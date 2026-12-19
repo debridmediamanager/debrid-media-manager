@@ -1059,8 +1059,12 @@ async function specialOfTvdbDay(
 		(row) => row.season === target.tvdbSeason && row.episode === at
 	);
 	if (tvdb.length !== 1 || !tvdb[0].airDate) return null;
-	const day = tvdb[0].airDate;
-	const listed = ((await show.episodes(0)) ?? []).filter((row) => row.airDate === day);
+	// (a day apart being a time zone's: TVDB once dated Bakemonogatari's S1E13 2009-11-02, TMDB its S0E2
+	// 2009-11-03)
+	const day = Date.parse(tvdb[0].airDate);
+	const listed = ((await show.episodes(0)) ?? []).filter(
+		(row) => row.airDate && Math.abs(Date.parse(row.airDate) - day) <= 86_400_000
+	);
 	return listed.length === 1 ? listed[0].episode : null;
 }
 
@@ -1495,12 +1499,23 @@ async function placeByRules(
 			normalizeTitle(parseName(ownFile).title)
 		)
 	);
+	// or names an entry of the show by a number past every episode TMDB lists in the entry's season, which
+	// only the index can place: `Monogatari (season1-4+SP+Movie)`'s `Bakemonogatari - 13_[SP]` is the
+	// special TMDB keeps as S0E2 (fun, 2026-12-19)
+	const pastEntry = Boolean(
+		season === null &&
+		fileEntry?.numbered &&
+		fileEntry.target.tmdb === show.tmdbId &&
+		fileEntry.target.season > 0 &&
+		episode + fileEntry.target.offset > (counts.get(fileEntry.target.season) ?? Infinity)
+	);
 	if (
 		mapped &&
 		!numbers.seasonNamed &&
 		(fansubShaped(release) ||
 			fansubShaped(file) ||
 			otherEntry ||
+			pastEntry ||
 			namesASubtitle(ownRelease, show) ||
 			(namesASubtitle(ownFile, show) && !lookup(mapped, ownRelease)))
 	) {

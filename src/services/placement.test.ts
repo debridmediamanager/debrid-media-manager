@@ -5270,10 +5270,17 @@ describe('Stone Ocean packs that name the show in their own ways', () => {
 		expect(byName('Hanamonogatari')).toEqual([13, 14, 15, 16, 17].map((e) => [0, e]));
 		expect(byName('Nekomonogatari_(Kuro)')).toEqual([6, 7, 8, 9].map((e) => [0, e]));
 		expect(byName('Tsukimonogatari')).toEqual([18, 19, 20, 21].map((e) => [0, e]));
-		// and Bakemonogatari's web episodes past its twelve (`13_[SP]`) no Nisemonogatari
+		// and Bakemonogatari's web episodes past its twelve (`13_[SP]`) no Nisemonogatari, but TMDB's
+		// specials Tsubasa Cat (3)-(5), aired the days TVDB airs its S1E13-E15
 		expect(
-			releases[at].files.filter((file) => file.path.includes('[SP]')).map((f) => f.season)
-		).toEqual([null, null, null]);
+			releases[at].files
+				.filter((file) => file.path.includes('[SP]'))
+				.map((f) => [f.season, f.episode])
+		).toEqual([
+			[0, 4],
+			[0, 3],
+			[0, 2],
+		]);
 	});
 
 	it('answers each pack as recorded', async () => {

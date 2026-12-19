@@ -15435,11 +15435,11 @@
 					},
 					{
 						"path": "Bakemonogatari - 15_[SP]_[720x400p].avi",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 4,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "anime",
+						"tmdbEpisodeId": 1583514
 					},
 					{
 						"path": "Bakemonogatari - 01_[720x400p].avi",
@@ -15483,11 +15483,11 @@
 					},
 					{
 						"path": "Bakemonogatari - 14_[SP]_[720x400p].avi",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 3,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "anime",
+						"tmdbEpisodeId": 1583513
 					},
 					{
 						"path": "Bakemonogatari - 12_[720x400p].avi",
@@ -15499,11 +15499,11 @@
 					},
 					{
 						"path": "Bakemonogatari - 13_[SP]_[720x400p].avi",
-						"season": null,
-						"episode": null,
+						"season": 0,
+						"episode": 2,
 						"episodeEnd": null,
-						"how": null,
-						"tmdbEpisodeId": null
+						"how": "anime",
+						"tmdbEpisodeId": 1583512
 					},
 					{
 						"path": "Bakemonogatari - 11_[720x400p].avi",
