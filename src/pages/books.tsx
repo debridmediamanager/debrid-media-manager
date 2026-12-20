@@ -267,6 +267,9 @@ export default function BooksPage() {
 	const linked = (Object.keys(keys) as BookProvider[]).filter((p) => keys[p]);
 	const doi = kind === 'ebook' && query.trim() === searched ? parseDoi(searched) : null;
 	const shown = kind === 'audio' ? audio.length : results.length;
+	// Read on render (it is only in this browser); the add reads it again on click.
+	const tbCacheOnly =
+		typeof window !== 'undefined' && getLocalStorageBoolean('settings:tbCacheOnly', false);
 
 	return (
 		<div className="mx-auto flex min-h-screen max-w-4xl flex-col gap-4 bg-gray-900 px-4 py-6 text-gray-100">
@@ -421,9 +424,11 @@ export default function BooksPage() {
 													? `Log in to ${PROVIDER_LABEL[p]} first`
 													: cached
 														? `Cached on ${PROVIDER_LABEL[p]}: add it to your library`
-														: book.checked
-															? `Not seen cached on ${PROVIDER_LABEL[p]}: adding it starts a download there`
-															: `Not checked on ${PROVIDER_LABEL[p]} yet: adding it may start a download there`
+														: p === 'tb' && tbCacheOnly
+															? 'Not seen cached on TorBox: your Settings add only cached releases, so TorBox may refuse it'
+															: book.checked
+																? `Not seen cached on ${PROVIDER_LABEL[p]}: adding it starts a download there`
+																: `Not checked on ${PROVIDER_LABEL[p]} yet: adding it may start a download there`
 											}
 											onClick={() => addAudioBook(book, p)}
 											className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs disabled:opacity-40 ${

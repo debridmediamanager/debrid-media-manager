@@ -97,12 +97,18 @@ it('keeps TorBox adds cache-only when Settings asks for it', async () => {
 	localStorage.setItem('settings:tbCacheOnly', 'true');
 	vi.stubGlobal(
 		'fetch',
-		vi.fn().mockResolvedValue(Response.json({ results: [MESSIAH], hasMore: false }))
+		vi.fn().mockResolvedValue(Response.json({ results: [DUNE], hasMore: false }))
 	);
 	render(<BooksPage />);
 	fireEvent.click(screen.getByTestId('books-kind-audio'));
 	search('Dune');
 	const list = await screen.findByTestId('audiobooks-results');
+	// The button must not promise a download that the cache-only add will refuse.
+	expect(
+		within(list)
+			.getByRole('button', { name: /TorBox/ })
+			.getAttribute('title')
+	).toMatch(/add only cached releases/);
 	fireEvent.click(within(list).getByRole('button', { name: /TorBox/ }));
 	await waitFor(() => expect(handleAddAsMagnetInTb).toHaveBeenCalledTimes(1));
 	expect(vi.mocked(handleAddAsMagnetInTb).mock.calls[0][4]).toEqual({ cacheOnly: true });
