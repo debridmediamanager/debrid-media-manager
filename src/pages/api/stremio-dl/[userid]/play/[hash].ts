@@ -1,6 +1,6 @@
 import { probeDlRelease } from '@/services/debridLink';
 import { repository as db } from '@/services/repository';
-import { classifyCastError } from '@/utils/castAddonFailure';
+import { CAST_PLAY_DEADLINE_MS, classifyCastError, settleWithin } from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import {
 	describeDebridLinkError,
@@ -67,6 +67,7 @@ function forgetIfUncached(hash: string) {
 }
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+	const started = Date.now();
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
@@ -115,9 +116,30 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	};
 
 	try {
-		const release = await withDebridLinkCastToken(userid, profile, (token) =>
-			resolveDebridLinkRelease(token, hash)
+		// A refused add, the token renewal and the retried add can each take up
+		// to 30 s, past the proxy's 60 s cut. A play that runs out of time still
+		// gets the stored link when there is one, as a refused one does.
+		const outcome = await settleWithin(
+			withDebridLinkCastToken(userid, profile, (token) =>
+				resolveDebridLinkRelease(token, hash)
+			),
+			CAST_PLAY_DEADLINE_MS - (Date.now() - started)
 		);
+		if (outcome.timedOut) {
+			const stored = await storedFallback();
+			if (stored) {
+				res.redirect(stored);
+				return;
+			}
+			sendPlayFailure(
+				res,
+				'dl',
+				'unavailable',
+				`no answer within ${CAST_PLAY_DEADLINE_MS / 1000}s`
+			);
+			return;
+		}
+		const release = outcome.value;
 
 		if (!release.finished) {
 			forgetIfUncached(hash);

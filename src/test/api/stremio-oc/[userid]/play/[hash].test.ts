@@ -242,4 +242,53 @@ describe('/api/stremio-oc/[userid]/play/[hash]', () => {
 		await handler(createMockRequest({ query: { userid: 'u' } }), res);
 		expect(res.status).toHaveBeenCalledWith(400);
 	});
+
+	// History, add and poll each may take up to 30 s, and the proxy in front of
+	// DMM cuts a request at 60 s. Before the play deadline a slow history and a
+	// slow add followed by the poll answered at 54 s or never.
+	it('answers 503 within 25 s when Offcloud is slow, and still removes its own zombie', async () => {
+		vi.useFakeTimers();
+		const later = <T>(ms: number, value: T) =>
+			new Promise<T>((resolve) => setTimeout(() => resolve(value), ms));
+		mockHistory.mockImplementation(() => later(21_000, []));
+		mockAdd.mockImplementation(() =>
+			later(21_000, {
+				requestId: 'zombie',
+				fileName: 'Loading...',
+				status: 'created' as const,
+				originalLink: `magnet:?xt=urn:btih:${HASH}`,
+			})
+		);
+		mockStatus.mockResolvedValue({
+			requestId: 'zombie',
+			status: 'created',
+			fileName: 'Loading...',
+			progress: null,
+			message: 'Loading...',
+		});
+
+		const pending = handler(request(), res);
+		await vi.advanceTimersByTimeAsync(25_100);
+
+		expect(res.status).toHaveBeenCalledWith(503);
+		expect(res.redirect).not.toHaveBeenCalled();
+
+		await pending;
+		await vi.advanceTimersByTimeAsync(30_000);
+		expect(mockRemove).toHaveBeenCalledWith('viewer-key', 'zombie');
+	});
+
+	it('answers a downloaded release in time after a slow history read', async () => {
+		vi.useFakeTimers();
+		mockHistory.mockImplementation(
+			() => new Promise((resolve) => setTimeout(() => resolve([]), 10_000))
+		);
+
+		const pending = handler(request({ file: 'Show.S01E02.mkv' }), res);
+		await vi.advanceTimersByTimeAsync(10_100);
+		await pending;
+
+		expect(res.redirect).toHaveBeenCalledWith(`${CDN}/Show.S01E02.mkv`);
+		expect(res.status).not.toHaveBeenCalled();
+	});
 });

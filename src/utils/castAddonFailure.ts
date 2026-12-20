@@ -259,6 +259,13 @@ export function classifyAllDebridPlayError(error: unknown): CastPlayFailure {
 }
 
 /**
+ * How long a play may take, counted from the request. Nginx Proxy Manager cuts
+ * a request at 60 s and a single provider call may take 30 s, so a play that
+ * makes several in a row answers nobody unless it stops in time.
+ */
+export const CAST_PLAY_DEADLINE_MS = 25_000;
+
+/**
  * The outcome of `work` if it settles within `ms`, or `timedOut` if not. The
  * work is left running, and a late failure is swallowed rather than reported
  * as an unhandled rejection.

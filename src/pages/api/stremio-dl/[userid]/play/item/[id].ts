@@ -1,5 +1,5 @@
 import { repository as db } from '@/services/repository';
-import { classifyCastError } from '@/utils/castAddonFailure';
+import { CAST_PLAY_DEADLINE_MS, classifyCastError, settleWithin } from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import {
 	describeDebridLinkError,
@@ -25,6 +25,7 @@ import { NextApiRequest, NextApiResponse } from 'next';
 // redirects to a short video that says what to do, as the other providers'
 // play routes do.
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+	const started = Date.now();
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
@@ -54,11 +55,25 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	// One request: the filtered listing carries the file list with a live URL
 	// per file, and it is what expands a torrent that lists as a single ZIP.
+	// A refused read, the token renewal and the retried read can each take up
+	// to 30 s, past the proxy's 60 s cut, so the play stops in time instead.
 	let resolved;
 	try {
-		resolved = await withDebridLinkCastToken(userid, profile, (token) =>
-			resolveDebridLinkTorrentById(token, id)
+		const outcome = await settleWithin(
+			withDebridLinkCastToken(userid, profile, (token) =>
+				resolveDebridLinkTorrentById(token, id)
+			),
+			CAST_PLAY_DEADLINE_MS - (Date.now() - started)
 		);
+		if (outcome.timedOut) {
+			return sendPlayFailure(
+				res,
+				'dl',
+				'unavailable',
+				`no answer within ${CAST_PLAY_DEADLINE_MS / 1000}s`
+			);
+		}
+		resolved = outcome.value;
 	} catch (error) {
 		return sendPlayFailure(res, 'dl', classifyCastError(error), describeDebridLinkError(error));
 	}

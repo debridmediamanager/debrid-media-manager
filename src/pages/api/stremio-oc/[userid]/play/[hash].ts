@@ -10,7 +10,12 @@ import {
 	type OffcloudStatus,
 } from '@/services/offcloud';
 import { repository as db } from '@/services/repository';
-import { classifyCastError } from '@/utils/castAddonFailure';
+import {
+	CAST_PLAY_DEADLINE_MS,
+	classifyCastError,
+	settleWithin,
+	type CastPlayFailure,
+} from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import { toMagnetUri } from '@/utils/extractHashes';
 import { matchOffcloudFile, offcloudVideoFiles } from '@/utils/offcloudCastFiles';
@@ -26,6 +31,9 @@ import { NextApiRequest, NextApiResponse } from 'next';
  */
 const POLL_TIMEOUT_MS = 12_000;
 const POLL_INTERVAL_MS = 1_500;
+
+type Answer =
+	{ link: string } | { still: OffcloudStatus } | { failure: CastPlayFailure; detail: string };
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -75,9 +83,11 @@ async function findExistingItem(apiKey: string, hash: string) {
 //
 // A player never shows a response body, so a failure the member can act on
 // redirects to a short video that says what to do, as the other providers'
-// play routes do. Those answers go out inside the `try`, so the cleanup in
-// `finally` still runs behind them.
+// play routes do. The whole play answers within CAST_PLAY_DEADLINE_MS of the
+// request: history, add, poll and explore can each take up to 30 s, and the
+// proxy in front of DMM cuts a request at 60 s, so a player would get nothing.
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+	const started = Date.now();
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
@@ -109,7 +119,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	let requestId = '';
 	let ours = false;
 
-	try {
+	// Its own promise, so the cleanup runs once the work is really over: after
+	// the answer when it is in time, and behind a late add when it is not.
+	const work = (async (): Promise<Answer> => {
 		const { found, known } = await findExistingItem(apiKey, hash);
 		let status: OffcloudStatus;
 
@@ -128,7 +140,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			ours = known;
 		}
 
-		const deadline = Date.now() + POLL_TIMEOUT_MS;
+		const deadline = Math.min(Date.now() + POLL_TIMEOUT_MS, started + CAST_PLAY_DEADLINE_MS);
 		while (status !== 'downloaded' && Date.now() < deadline) {
 			if (status === 'error' || status === 'canceled') break;
 			await sleep(POLL_INTERVAL_MS);
@@ -142,10 +154,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			// will finish on its own, so it is left alone and picked up by the
 			// history probe on the next attempt.
 			ours = ours && status === 'created';
-			res.status(504).json({
-				error: `Offcloud is still '${status}' for this release - try again once it finishes`,
-			});
-			return;
+			return { still: status };
 		}
 
 		const [links, info] = await Promise.all([
@@ -167,32 +176,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		]);
 		const files = offcloudVideoFiles(joinExploreWithCacheInfo(links, info[0]?.files ?? []));
 		if (files.length === 0) {
-			sendPlayFailure(res, 'oc', 'unplayable', `no video files in ${hash}`);
-			return;
+			return { failure: 'unplayable', detail: `no video files in ${hash}` };
 		}
 
 		const wanted = matchOffcloudFile(files, typeof file === 'string' ? file : undefined);
 		if (!wanted || !wanted.link) {
-			sendPlayFailure(res, 'oc', 'gone', `file "${file}" is not in ${hash}`);
-			return;
+			return { failure: 'gone', detail: `file "${file}" is not in ${hash}` };
 		}
+		return { link: wanted.link };
+	})();
 
-		// The redirect target is never logged: its path carries the account token.
-		res.redirect(wanted.link);
-	} catch (error) {
-		if (!res.writableEnded) {
-			const code = (error as { code?: unknown } | null)?.code;
-			const message = error instanceof Error ? error.message : 'Unknown error';
-			sendPlayFailure(
-				res,
-				'oc',
-				classifyCastError(error),
-				typeof code === 'string' ? `${code} ${message}` : message
-			);
-		}
-	} finally {
-		// Behind the redirect, so playback never waits on it - and the links keep
-		// serving after removal, so nothing it does can interrupt a stream.
+	// Behind the answer, so playback never waits on it - and the links keep
+	// serving after removal, so nothing it does can interrupt a stream.
+	const cleanup = () => {
 		if (ours && requestId) {
 			void removeOffcloudCloud(apiKey, requestId).catch((error) => {
 				console.error(
@@ -201,5 +197,39 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 				);
 			});
 		}
+	};
+	void work.then(cleanup, cleanup);
+
+	try {
+		const outcome = await settleWithin(work, CAST_PLAY_DEADLINE_MS - (Date.now() - started));
+		if (outcome.timedOut) {
+			sendPlayFailure(
+				res,
+				'oc',
+				'unavailable',
+				`no answer within ${CAST_PLAY_DEADLINE_MS / 1000}s`
+			);
+			return;
+		}
+		const answer = outcome.value;
+		if ('link' in answer) {
+			// The redirect target is never logged: its path carries the account token.
+			res.redirect(answer.link);
+		} else if ('still' in answer) {
+			res.status(504).json({
+				error: `Offcloud is still '${answer.still}' for this release - try again once it finishes`,
+			});
+		} else {
+			sendPlayFailure(res, 'oc', answer.failure, answer.detail);
+		}
+	} catch (error) {
+		const code = (error as { code?: unknown } | null)?.code;
+		const message = error instanceof Error ? error.message : 'Unknown error';
+		sendPlayFailure(
+			res,
+			'oc',
+			classifyCastError(error),
+			typeof code === 'string' ? `${code} ${message}` : message
+		);
 	}
 }
