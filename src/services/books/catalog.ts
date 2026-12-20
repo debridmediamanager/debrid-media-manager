@@ -20,6 +20,9 @@ import { BookProvider, ENABLED_PROVIDERS } from './providers';
  * title "Dune" is all of "Dune Herbert"'s title words, the omnibus a fraction. Ties
  * keep the fulltext order, then the shorter title. Pages are slices of that ranking,
  * so a search shows at most CANDIDATES books.
+ *
+ * Books no enabled service was seen holding are listed too, with no providers, so
+ * the page can mark them; at equal coverage the cached ones come first.
  */
 
 export const SEARCH_PAGE_SIZE = 50;
@@ -124,15 +127,19 @@ export async function searchBooks(
 		FROM Book b
 		JOIN BookTorrent t ON t.btih = b.btih
 		WHERE ${match}
-			AND (t.cachedTb OR t.cachedPm)
 			${blocked.length ? Prisma.sql`AND b.btih NOT IN (${Prisma.join(blocked)})` : Prisma.empty}
 		ORDER BY ${doi ? Prisma.empty : Prisma.sql`${match} DESC, CHAR_LENGTH(b.title),`} b.id
 		LIMIT ${CANDIDATES}`);
 	const ranked = doi
 		? rows
 		: rows
-				.map((r, order) => ({ r, order, coverage: titleCoverage(r.title, query) }))
-				.sort((a, b) => b.coverage - a.coverage || a.order - b.order)
+				.map((r, order) => ({
+					r,
+					order,
+					coverage: titleCoverage(r.title, query),
+					cached: providersOf(r).length > 0 ? 1 : 0,
+				}))
+				.sort((a, b) => b.coverage - a.coverage || b.cached - a.cached || a.order - b.order)
 				.map(({ r }) => r);
 	const start = Math.min(page, MAX_SEARCH_PAGE) * SEARCH_PAGE_SIZE;
 	return {

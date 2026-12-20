@@ -26,3 +26,40 @@ describe('titleCoverage', () => {
 		expect(titleCoverage('---', 'dune')).toBe(0);
 	});
 });
+
+describe('searchBooks ranking', () => {
+	it('lists an uncached copy, after a cached one with the same title', async () => {
+		vi.resetModules();
+		const queryRaw = vi.fn();
+		vi.doMock('@/utils/prisma', () => ({ prisma: { $queryRaw: queryRaw } }));
+		const book = (id: number, cachedPm: number) => ({
+			id,
+			md5: null,
+			btih: 'b'.repeat(40),
+			path: 'x',
+			member: null,
+			memberOffset: null,
+			size: BigInt(1),
+			title: 'Dune',
+			author: 'Frank Herbert',
+			year: '',
+			ext: 'epub',
+			language: '',
+			collection: 'zlib',
+			cachedTb: 0,
+			cachedPm,
+			cachedAd: 0,
+		});
+		// The fulltext order put the copy no service holds first.
+		queryRaw.mockResolvedValue([book(1, 0), book(2, 1)]);
+		const { searchBooks } = await import('./catalog');
+		const found = (await searchBooks('Dune'))!.results;
+		expect(found.map((b) => [b.id, b.providers])).toEqual([
+			[2, ['pm']],
+			[1, []],
+		]);
+		const sql = queryRaw.mock.calls[0][0] as { strings: string[] };
+		expect(sql.strings.join('?')).not.toMatch(/cachedTb OR t\.cachedPm/);
+		vi.doUnmock('@/utils/prisma');
+	});
+});

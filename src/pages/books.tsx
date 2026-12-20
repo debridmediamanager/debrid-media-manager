@@ -2,20 +2,28 @@ import { BackToDashboard, SponsorStrip } from '@/components/IndexerSetup';
 import OpenAlexPdf from '@/components/OpenAlexPdf';
 import { usePremiumizeCredential, useTorBoxAccessToken } from '@/hooks/auth';
 import { sponsorHeaders, useSponsor } from '@/hooks/useSponsor';
+import { audioBookMagnet } from '@/services/books/audiobookMagnet';
+import type { AudioBookResult } from '@/services/books/audiobooks';
 import type { BookResult } from '@/services/books/catalog';
 import { parseDoi } from '@/services/books/doi';
 import type { BookProvider } from '@/services/books/providers';
+import { handleAddAsMagnetInPm, handleAddAsMagnetInTb } from '@/utils/addMagnet';
 import { toasterPosition } from '@/utils/toastOptions';
 import { md5 } from '@noble/hashes/legacy';
 import { bytesToHex } from '@noble/hashes/utils';
-import { BookOpen, Download, Loader2, Search } from 'lucide-react';
+import { BookOpen, Download, Headphones, Loader2, Plus, Search, Zap } from 'lucide-react';
 import Head from 'next/head';
 import { FormEvent, useState } from 'react';
 import { toast, Toaster } from 'react-hot-toast';
 
-// Books from Anna's Archive torrents that a debrid service holds cached, for
+// Books from Anna's Archive torrents and audiobooks from AudiobookBay, for
 // sponsors. The search and download endpoints check the sponsorship and the
 // user's own debrid key; the badge check here only decides what to show.
+// An ebook nobody was seen holding is listed without a button (its torrent is a
+// whole collection); an audiobook is added to the user's own library as a
+// magnet, cached or not, and marked by whether the daily check saw it cached.
+
+type Kind = 'ebook' | 'audio';
 
 const PROVIDER_LABEL: Record<BookProvider, string> = {
 	tb: 'TorBox',
@@ -109,6 +117,17 @@ function groupCopies(results: BookResult[]) {
 	});
 }
 
+function NotCached() {
+	return (
+		<span
+			className="inline-flex items-center rounded border border-gray-700 px-2 py-0.5 text-xs text-gray-500"
+			title="Neither TorBox nor Premiumize was seen holding it"
+		>
+			Not cached
+		</span>
+	);
+}
+
 export default function BooksPage() {
 	const { isSponsor } = useSponsor();
 	const keys: Record<BookProvider, string | null | undefined> = {
@@ -117,6 +136,8 @@ export default function BooksPage() {
 		// AllDebrid stays off until its path has run once (see ENABLED_PROVIDERS).
 		ad: null,
 	};
+	const [kind, setKind] = useState<Kind>('ebook');
+	const [audio, setAudio] = useState<AudioBookResult[]>([]);
 	const [query, setQuery] = useState('');
 	const [searched, setSearched] = useState('');
 	const [results, setResults] = useState<BookResult[]>([]);
@@ -125,18 +146,24 @@ export default function BooksPage() {
 	const [loading, setLoading] = useState(false);
 	const [busy, setBusy] = useState<string | null>(null);
 
-	async function runSearch(q: string, nextPage: number) {
+	async function runSearch(q: string, nextPage: number, searchKind: Kind = kind) {
 		setLoading(true);
 		try {
 			const res = await fetch(
-				`/api/books/search?q=${encodeURIComponent(q)}&page=${nextPage}`,
+				`/api/books/search?q=${encodeURIComponent(q)}&page=${nextPage}${searchKind === 'audio' ? '&kind=audio' : ''}`,
 				{
 					headers: sponsorHeaders(),
 				}
 			);
 			const body = await res.json();
 			if (!res.ok) throw new Error(body.error || 'Search failed');
-			setResults(nextPage === 0 ? body.results : [...results, ...body.results]);
+			if (searchKind === 'audio') {
+				setAudio(nextPage === 0 ? body.results : [...audio, ...body.results]);
+				setResults([]);
+			} else {
+				setResults(nextPage === 0 ? body.results : [...results, ...body.results]);
+				setAudio([]);
+			}
 			setHasMore(body.hasMore);
 			setPage(nextPage);
 			setSearched(q);
@@ -195,8 +222,36 @@ export default function BooksPage() {
 		}
 	}
 
+	function switchKind(next: Kind) {
+		if (next === kind) return;
+		setKind(next);
+		setResults([]);
+		setAudio([]);
+		setHasMore(false);
+		setSearched('');
+		const q = query.trim();
+		if (q && isSponsor) runSearch(q, 0, next);
+	}
+
+	async function addAudioBook(book: AudioBookResult, provider: 'tb' | 'pm') {
+		const key = keys[provider];
+		if (!key) return;
+		const id = `audio:${book.id}:${provider}`;
+		setBusy(id);
+		try {
+			const magnet = audioBookMagnet(book);
+			if (provider === 'tb') await handleAddAsMagnetInTb(key, magnet);
+			else await handleAddAsMagnetInPm(key, magnet);
+		} catch {
+			// The add handlers already told the user what went wrong.
+		} finally {
+			setBusy(null);
+		}
+	}
+
 	const linked = (Object.keys(keys) as BookProvider[]).filter((p) => keys[p]);
-	const doi = query.trim() === searched ? parseDoi(searched) : null;
+	const doi = kind === 'ebook' && query.trim() === searched ? parseDoi(searched) : null;
+	const shown = kind === 'audio' ? audio.length : results.length;
 
 	return (
 		<div className="mx-auto flex min-h-screen max-w-4xl flex-col gap-4 bg-gray-900 px-4 py-6 text-gray-100">
@@ -208,18 +263,44 @@ export default function BooksPage() {
 			<h1 className="flex items-center gap-2 text-xl font-bold">
 				<BookOpen className="h-5 w-5 text-rose-400" /> Books
 			</h1>
+			<div className="flex gap-1.5" role="group" aria-label="What to search">
+				{(
+					[
+						['ebook', 'Ebooks', BookOpen],
+						['audio', 'Audiobooks', Headphones],
+					] as const
+				).map(([k, label, Icon]) => (
+					<button
+						key={k}
+						type="button"
+						aria-pressed={kind === k}
+						onClick={() => switchKind(k)}
+						data-testid={`books-kind-${k}`}
+						className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs ${
+							kind === k
+								? 'border-rose-500 bg-rose-900/40 text-rose-100'
+								: 'border-gray-600 text-gray-300 hover:bg-gray-800'
+						}`}
+					>
+						<Icon className="h-3 w-3" />
+						{label}
+					</button>
+				))}
+			</div>
 			{!isSponsor && <SponsorStrip sponsorRef="books" />}
 			{isSponsor && linked.length === 0 && (
 				<p className="rounded border border-gray-700 bg-gray-800/60 px-3 py-2 text-sm text-gray-300">
-					Books download through your own TorBox or Premiumize account. Log in to one of
-					them to get the download buttons.
+					Books download and audiobooks are added through your own TorBox or Premiumize
+					account. Log in to one of them to get the buttons.
 				</p>
 			)}
 			<form onSubmit={onSubmit} className="flex gap-2">
 				<input
 					value={query}
 					onChange={(e) => setQuery(e.target.value)}
-					placeholder="Title, author or DOI"
+					placeholder={
+						kind === 'audio' ? 'Title, author or narrator' : 'Title, author or DOI'
+					}
 					className="min-w-0 flex-1 rounded border border-gray-600 bg-gray-800 px-3 py-1.5 text-sm focus:border-rose-400 focus:outline-none"
 					data-testid="books-query"
 				/>
@@ -236,7 +317,7 @@ export default function BooksPage() {
 					Search
 				</button>
 			</form>
-			{searched && !loading && results.length === 0 && (
+			{searched && !loading && shown === 0 && (
 				<p className="text-sm break-words text-gray-400">
 					Nothing found for &ldquo;{searched}&rdquo;.
 				</p>
@@ -286,10 +367,71 @@ export default function BooksPage() {
 									</button>
 								);
 							})}
+							{sources.length === 0 && <NotCached />}
 						</div>
 					</li>
 				))}
 			</ul>
+			{audio.length > 0 && (
+				<ul className="flex flex-col gap-2" data-testid="audiobooks-results">
+					{audio.map((book) => (
+						<li
+							key={`audio:${book.id}`}
+							className="min-w-0 rounded border border-gray-700 bg-gray-800/60 px-3 py-2 break-words"
+						>
+							<div className="text-sm font-medium text-gray-100">{book.title}</div>
+							<div className="text-xs text-gray-400">
+								{[
+									book.authors,
+									book.narrators && `read by ${book.narrators}`,
+									[book.format, book.bitrate].filter(Boolean).join(' '),
+									book.size > 0 && formatSize(book.size),
+									book.fileCount > 1 && `${book.fileCount} files`,
+									book.published.slice(0, 4),
+								]
+									.filter(Boolean)
+									.join(' · ')}
+							</div>
+							<div className="mt-1.5 flex flex-wrap gap-1.5">
+								{(['tb', 'pm'] as const).map((p) => {
+									const id = `audio:${book.id}:${p}`;
+									const cached = book.cached.includes(p);
+									return (
+										<button
+											key={id}
+											type="button"
+											disabled={!keys[p] || busy !== null}
+											title={
+												!keys[p]
+													? `Log in to ${PROVIDER_LABEL[p]} first`
+													: cached
+														? `Cached on ${PROVIDER_LABEL[p]}: add it to your library`
+														: `Not seen cached on ${PROVIDER_LABEL[p]}: adding it starts a download there`
+											}
+											onClick={() => addAudioBook(book, p)}
+											className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs disabled:opacity-40 ${
+												cached
+													? PROVIDER_STYLE[p]
+													: 'border-gray-600 text-gray-300 hover:bg-gray-700'
+											}`}
+										>
+											{busy === id ? (
+												<Loader2 className="h-3 w-3 animate-spin" />
+											) : cached ? (
+												<Zap className="h-3 w-3" />
+											) : (
+												<Plus className="h-3 w-3" />
+											)}
+											{PROVIDER_LABEL[p]}
+										</button>
+									);
+								})}
+								{book.cached.length === 0 && <NotCached />}
+							</div>
+						</li>
+					))}
+				</ul>
+			)}
 			{hasMore && (
 				<button
 					type="button"

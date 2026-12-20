@@ -1886,3 +1886,29 @@ model Book {
   @@index([title(length: 160)])
   @@fulltext([title, author], map: "ft_book_title_author")
 }
+
+/// An audiobook from an AudiobookBay post (`id` is the post id), written by abb-scraper's
+/// `sync`. The cache flags come from its daily TorBox and Premiumize checks.
+model AudioBook {
+  id        Int       @id
+  btih      String    @db.Char(40)
+  title     String    @db.VarChar(1000)
+  authors   String    @default("") @db.VarChar(500)
+  narrators String    @default("") @db.VarChar(500)
+  format    String    @default("") @db.VarChar(64)
+  bitrate   String    @default("") @db.VarChar(64)
+  language  String    @default("") @db.VarChar(64)
+  published String    @default("") @db.VarChar(32)
+  size      BigInt    @default(0)
+  fileCount Int       @default(0)
+  isbn13    String?   @db.Char(13)
+  /// Announce URLs, one per line, for the magnet of a torrent nobody has cached.
+  trackers  String    @db.Text
+  cachedTb  Boolean   @default(false)
+  cachedPm  Boolean   @default(false)
+  checkedAt DateTime?
+  updatedAt DateTime  @default(now()) @updatedAt
+
+  @@index([btih])
+  @@fulltext([title, authors, narrators], map: "ft_audiobook_title_people")
+}

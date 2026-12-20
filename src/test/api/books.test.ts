@@ -1,5 +1,6 @@
 import downloadHandler from '@/pages/api/books/download';
 import searchHandler from '@/pages/api/books/search';
+import { searchAudioBooks } from '@/services/books/audiobooks';
 import { getBook, searchBooks } from '@/services/books/catalog';
 import { NotCachedError } from '@/services/books/providers';
 import { resolveBook, streamSpan } from '@/services/books/resolve';
@@ -18,6 +19,7 @@ vi.mock('@/services/books/catalog', () => ({
 	getBook: vi.fn(),
 	MAX_SEARCH_PAGE: 9,
 }));
+vi.mock('@/services/books/audiobooks', () => ({ searchAudioBooks: vi.fn() }));
 vi.mock('@/services/books/resolve', () => ({ resolveBook: vi.fn(), streamSpan: vi.fn() }));
 
 const BOOK = {
@@ -95,6 +97,17 @@ describe('GET /api/books/search', () => {
 		);
 		expect(res._getStatusCode()).toBe(200);
 		expect(searchBooks).toHaveBeenCalledWith('dune', 9);
+	});
+
+	it('searches the audiobooks when asked for kind=audio', async () => {
+		vi.mocked(searchAudioBooks).mockResolvedValue({ results: [], hasMore: false });
+		const res = await search(
+			{ q: 'Travis Baldree', page: '1', kind: 'audio' },
+			{ 'x-dmm-sponsor': activeSponsor() }
+		);
+		expect(res._getStatusCode()).toBe(200);
+		expect(searchAudioBooks).toHaveBeenCalledWith('Travis Baldree', 1);
+		expect(searchBooks).not.toHaveBeenCalled();
 	});
 
 	it('keeps the complete DOI while retaining the fulltext query limit', async () => {

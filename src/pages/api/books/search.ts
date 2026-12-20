@@ -1,3 +1,4 @@
+import { searchAudioBooks } from '@/services/books/audiobooks';
 import { MAX_SEARCH_PAGE, searchBooks } from '@/services/books/catalog';
 import { parseDoi } from '@/services/books/doi';
 import { RATE_LIMIT_CONFIGS } from '@/services/rateLimit/configs';
@@ -5,7 +6,10 @@ import { checkRateLimitFor } from '@/services/rateLimit/withRateLimit';
 import { requireSponsor } from '@/utils/requireSponsor';
 import { NextApiRequest, NextApiResponse } from 'next';
 
-/** GET ?q=&page= — the books catalog, for sponsors. See services/books/catalog. */
+/**
+ * GET ?q=&page=[&kind=audio] — the books catalog, for sponsors. See services/books/catalog;
+ * `kind=audio` searches the audiobooks instead (services/books/audiobooks).
+ */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 	if (req.method !== 'GET') {
 		res.setHeader('Allow', 'GET');
@@ -28,7 +32,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		Math.max(parseInt(String(req.query.page ?? '0'), 10) || 0, 0),
 		MAX_SEARCH_PAGE
 	);
-	const found = await searchBooks(q, page);
+	const found =
+		req.query.kind === 'audio' ? await searchAudioBooks(q, page) : await searchBooks(q, page);
 	if (!found) {
 		return res.status(400).json({ error: 'Search for a word of three letters or more' });
 	}

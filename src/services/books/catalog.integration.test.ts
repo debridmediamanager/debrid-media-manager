@@ -175,11 +175,22 @@ describe.skipIf(!dockerAvailable)('Books catalog on MySQL 8.0.36 (Integration)',
 		});
 	});
 
-	it('leaves out torrents no service was seen holding', async () => {
+	it('lists books no service was seen holding, with no services', async () => {
 		setBlocklistForTests([]);
 		await db.bookTorrent.update({ where: { btih: ZLIB_TAR }, data: { cachedPm: false } });
-		expect((await catalog.searchBooks('Schneegestöber'))?.results).toEqual([]);
-		await db.bookTorrent.update({ where: { btih: ZLIB_TAR }, data: { cachedPm: true } });
+		try {
+			const found = (await catalog.searchBooks('Schneegestöber'))!.results;
+			expect(found).toHaveLength(3);
+			expect(found.every((b) => b.providers.length === 0)).toBe(true);
+			// AllDebrid stays off on the page, so a torrent only it holds counts as uncached.
+			await db.bookTorrent.update({ where: { btih: ZLIB_TAR }, data: { cachedAd: true } });
+			expect((await catalog.searchBooks('Schneegestöber'))!.results[0].providers).toEqual([]);
+		} finally {
+			await db.bookTorrent.update({
+				where: { btih: ZLIB_TAR },
+				data: { cachedPm: true, cachedAd: false },
+			});
+		}
 	});
 
 	it('refuses a query the index holds no word of', async () => {

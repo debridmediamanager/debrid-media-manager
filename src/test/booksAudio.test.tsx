@@ -1,0 +1,117 @@
+import BooksPage from '@/pages/books';
+import { handleAddAsMagnetInPm, handleAddAsMagnetInTb } from '@/utils/addMagnet';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, expect, it, vi } from 'vitest';
+
+vi.mock('@/components/IndexerSetup', () => ({
+	BackToDashboard: () => null,
+	SponsorStrip: () => null,
+}));
+vi.mock('@/hooks/auth', () => ({
+	usePremiumizeCredential: () => null,
+	useTorBoxAccessToken: () => 'tb-key',
+}));
+vi.mock('@/hooks/useSponsor', () => ({
+	useSponsor: () => ({ isSponsor: true }),
+	sponsorHeaders: () => ({}),
+}));
+vi.mock('@/utils/addMagnet', () => ({
+	handleAddAsMagnetInTb: vi.fn().mockResolvedValue(undefined),
+	handleAddAsMagnetInPm: vi.fn().mockResolvedValue(undefined),
+}));
+vi.mock('react-hot-toast', () => ({ toast: { error: vi.fn() }, Toaster: () => null }));
+
+// Two real AudiobookBay posts (fixture audiobooks-2026-12-20.tsv): Dune Messiah was
+// cached on TorBox and Premiumize on 2026-12-20, Dune on neither.
+const audiobook = (id: number, title: string, btih: string, cached: string[]) => ({
+	id,
+	btih,
+	title,
+	authors: '',
+	narrators: '',
+	format: '',
+	bitrate: '',
+	language: 'English',
+	published: '2011-02-03',
+	size: 355446292,
+	fileCount: 78,
+	cached,
+	trackers: ['udp://tracker.opentrackr.org:1337/announce'],
+});
+const MESSIAH = audiobook(2943, 'Dune Messiah', 'dc939d52665d91614d2ca80ce7000e855885dcb0', [
+	'tb',
+	'pm',
+]);
+const DUNE = audiobook(2942, 'Dune', '91f10f71a878d435679b21943c8ad3c31cfb170d', []);
+
+afterEach(() => {
+	vi.unstubAllGlobals();
+	vi.clearAllMocks();
+});
+
+it('searches audiobooks, marks the uncached one and adds either to TorBox as a magnet', async () => {
+	const fetch = vi
+		.fn()
+		.mockResolvedValue(Response.json({ results: [DUNE, MESSIAH], hasMore: false }));
+	vi.stubGlobal('fetch', fetch);
+	render(<BooksPage />);
+	fireEvent.click(screen.getByTestId('books-kind-audio'));
+	fireEvent.change(screen.getByTestId('books-query'), { target: { value: 'Dune' } });
+	fireEvent.submit(screen.getByTestId('books-query').closest('form')!);
+	const list = await screen.findByTestId('audiobooks-results');
+	expect(fetch.mock.calls[0][0]).toBe('/api/books/search?q=Dune&page=0&kind=audio');
+
+	const [dune, messiah] = within(list).getAllByRole('listitem');
+	expect(within(dune).getByText('Not cached')).toBeTruthy();
+	expect(within(messiah).queryByText('Not cached')).toBeNull();
+	expect(
+		within(messiah)
+			.getByRole('button', { name: /TorBox/ })
+			.getAttribute('title')
+	).toMatch(/^Cached on TorBox/);
+	// Premiumize is not logged in, so its button waits for that.
+	expect(within(messiah).getByRole('button', { name: /Premiumize/ })).toHaveProperty(
+		'disabled',
+		true
+	);
+
+	fireEvent.click(within(dune).getByRole('button', { name: /TorBox/ }));
+	await waitFor(() => expect(handleAddAsMagnetInTb).toHaveBeenCalledTimes(1));
+	const magnet = vi.mocked(handleAddAsMagnetInTb).mock.calls[0][1];
+	expect(vi.mocked(handleAddAsMagnetInTb).mock.calls[0][0]).toBe('tb-key');
+	expect(magnet).toMatch(
+		/^magnet:\?xt=urn:btih:91f10f71a878d435679b21943c8ad3c31cfb170d&dn=Dune&tr=/
+	);
+	expect(handleAddAsMagnetInPm).not.toHaveBeenCalled();
+});
+
+it('marks an ebook no service holds and gives it no download button', async () => {
+	vi.stubGlobal(
+		'fetch',
+		vi.fn().mockResolvedValue(
+			Response.json({
+				results: [
+					{
+						id: 9,
+						md5: '797d00501d4bc4032f39dd6dd02933ce',
+						title: 'Herz im Schneegestöber (German Edition)',
+						author: '',
+						year: '',
+						ext: 'epub',
+						language: '',
+						size: 1000,
+						collection: 'zlib',
+						providers: [],
+					},
+				],
+				hasMore: false,
+			})
+		)
+	);
+	render(<BooksPage />);
+	fireEvent.change(screen.getByTestId('books-query'), { target: { value: 'Schneegestöber' } });
+	fireEvent.submit(screen.getByTestId('books-query').closest('form')!);
+	const list = await screen.findByTestId('books-results');
+	await waitFor(() => expect(within(list).getByText('Not cached')).toBeTruthy());
+	expect(within(list).queryAllByRole('button')).toHaveLength(0);
+});
