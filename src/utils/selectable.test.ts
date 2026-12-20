@@ -1,3 +1,4 @@
+import sampleFolder from '@/test/fixtures/premiumizePlay/directdl-sample-folder-2026-12-21.json';
 import { describe, expect, it } from 'vitest';
 import { checkArithmeticSequenceInFilenames, isVideo } from './selectable';
 
@@ -8,6 +9,27 @@ describe('selectable utils', () => {
 		expect(isVideo({ path: '/RARBG/readme.txt' })).toBe(false);
 		expect(isVideo({ path: 'sample-trailer.mkv' })).toBe(false);
 		expect(isVideo({ path: 'trailer.mov' })).toBe(false);
+	});
+
+	// A recorded Premiumize release keeps its 35 GB feature in a folder named
+	// "Movie and Sample". Matched against the whole path, the word hid the film
+	// and its play answered "no video" (2026-12-21).
+	it('keeps a feature whose folder only mentions samples', () => {
+		const videos = sampleFolder.body.content
+			.map((file) => file.path)
+			.filter((path) => isVideo({ path }));
+		expect(videos).toEqual([
+			'Dune.Part.One.2021.BDRip.2160p.UHD.HDR.Eng.TrueHD.DD5.1.gerald99/Movie and Sample/Dune Part One.mkv',
+		]);
+	});
+
+	it('still drops samples and trailers by file name or by a folder of their own', () => {
+		expect(isVideo({ path: 'Release/Sample/release-sample.mkv' })).toBe(false);
+		expect(isVideo({ path: 'Release/Sample/release.mkv' })).toBe(false);
+		expect(isVideo({ path: 'Release/Trailer/teaser.mp4' })).toBe(false);
+		expect(isVideo({ path: 'Release/Movie and Sample/Movie sample.mkv' })).toBe(false);
+		expect(isVideo({ path: 'Release\\Sample\\release.mkv' })).toBe(false);
+		expect(isVideo({ path: 'Trailer Park Boys/Season 1/S01E01.mkv' })).toBe(true);
 	});
 
 	it('finds increasing numeric sequences in aligned video filenames', () => {

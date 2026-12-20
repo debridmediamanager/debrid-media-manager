@@ -1,10 +1,18 @@
 const FILE_SIZE_PCT_THRESHOLD = 0.15;
 
+/** Folders that hold only samples or trailers. */
+const EXTRA_FOLDERS = new Set(['sample', 'trailer']);
+
 export function isVideo(file: { path: string }) {
 	const filePath = `${file.path}`.toLowerCase();
 	if (filePath.startsWith('/rarbg') || filePath.startsWith('rarbg')) return false;
-	if (filePath.match(/\bsample\b/)) return false;
-	if (filePath.match(/\btrailer\b/)) return false;
+	// A sample or trailer says so in its own name or sits in a folder of its
+	// own. A folder that only mentions the word ("Movie and Sample") holds the
+	// feature too, so the rest of the path is not searched for it.
+	const segments = filePath.split(/[\\/]/);
+	const name = segments.pop() ?? '';
+	if (/\b(sample|trailer)\b/.test(name)) return false;
+	if (segments.some((folder) => EXTRA_FOLDERS.has(folder))) return false;
 	return (
 		// filePath.endsWith('.3gp') || // confirmed NOT working
 		// filePath.endsWith('.asf') || // not yet confirmed working

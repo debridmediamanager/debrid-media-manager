@@ -1,0 +1,82 @@
+{
+	"_comment": "Premiumize transfer/directdl for a cached Dune (2021) release, recorded 2026-12-21 with the test account. CDN paths redacted. The 35 GB feature sits in a folder named 'Movie and Sample', which isVideo read as a sample, so the play answered unplayable.",
+	"body": {
+		"status": "success",
+		"content": [
+			{
+				"path": "Dune.Part.One.2021.BDRip.2160p.UHD.HDR.Eng.TrueHD.DD5.1.gerald99/Downloaded from ETTV.txt",
+				"size": 33,
+				"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/Downloaded%20from%20ETTV.txt",
+				"stream_link": null,
+				"transcode_status": "not_applicable"
+			},
+			{
+				"path": "Dune.Part.One.2021.BDRip.2160p.UHD.HDR.Eng.TrueHD.DD5.1.gerald99/Downloaded from AngieTorrents.txt",
+				"size": 43,
+				"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/Downloaded%20from%20AngieTorrents.txt",
+				"stream_link": null,
+				"transcode_status": "not_applicable"
+			},
+			{
+				"path": "Dune.Part.One.2021.BDRip.2160p.UHD.HDR.Eng.TrueHD.DD5.1.gerald99/Downloaded from Glodls.txt",
+				"size": 394,
+				"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/Downloaded%20from%20Glodls.txt",
+				"stream_link": null,
+				"transcode_status": "not_applicable"
+			},
+			{
+				"path": "Dune.Part.One.2021.BDRip.2160p.UHD.HDR.Eng.TrueHD.DD5.1.gerald99/Movie and Sample/Dune Part One sample.mkv",
+				"size": 193985585,
+				"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/Dune%20Part%20One%20sample.mkv",
+				"stream_link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/Dune%20Part%20One%20sample.mkv",
+				"transcode_status": "finished"
+			},
+			{
+				"path": "Dune.Part.One.2021.BDRip.2160p.UHD.HDR.Eng.TrueHD.DD5.1.gerald99/Movie and Sample/Dune Part One.mkv",
+				"size": 34985396017,
+				"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/Dune%20Part%20One.mkv",
+				"stream_link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/Dune%20Part%20One.mkv",
+				"transcode_status": "finished"
+			},
+			{
+				"path": "Dune.Part.One.2021.BDRip.2160p.UHD.HDR.Eng.TrueHD.DD5.1.gerald99/Cover and Screen/Dune.jpeg",
+				"size": 71494,
+				"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/Dune.jpeg",
+				"stream_link": null,
+				"transcode_status": "not_applicable"
+			},
+			{
+				"path": "Dune.Part.One.2021.BDRip.2160p.UHD.HDR.Eng.TrueHD.DD5.1.gerald99/Cover and Screen/Dune Part One.mkv-MoviePrint-1.png",
+				"size": 1936307,
+				"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/Dune%20Part%20One.mkv-MoviePrint-1.png",
+				"stream_link": null,
+				"transcode_status": "not_applicable"
+			},
+			{
+				"path": "Dune.Part.One.2021.BDRip.2160p.UHD.HDR.Eng.TrueHD.DD5.1.gerald99/Downloaded from Prostylex.txt",
+				"size": 40,
+				"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/Downloaded%20from%20Prostylex.txt",
+				"stream_link": null,
+				"transcode_status": "not_applicable"
+			},
+			{
+				"path": "Dune.Part.One.2021.BDRip.2160p.UHD.HDR.Eng.TrueHD.DD5.1.gerald99/Downloaded from TPB.txt",
+				"size": 54,
+				"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/Downloaded%20from%20TPB.txt",
+				"stream_link": null,
+				"transcode_status": "not_applicable"
+			},
+			{
+				"path": "Dune.Part.One.2021.BDRip.2160p.UHD.HDR.Eng.TrueHD.DD5.1.gerald99/Dune Part One.txt",
+				"size": 6306,
+				"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/Dune%20Part%20One.txt",
+				"stream_link": null,
+				"transcode_status": "not_applicable"
+			}
+		],
+		"location": "https://1-cdn2-ovh-fra.energycdn.com/redacted/Downloaded%20from%20ETTV.txt",
+		"filename": "Dune.Part.One.2021.BDRip.2160p.UHD.HDR.Eng.TrueHD.DD5.1.gerald99/Downloaded from ETTV.txt",
+		"filesize": 33
+	},
+	"hash": "683d01af7185059aa904484caa9eb1eeec8bb2e7"
+}
