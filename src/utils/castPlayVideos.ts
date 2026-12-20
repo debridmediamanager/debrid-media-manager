@@ -53,10 +53,11 @@ type NoticeText = { title: string; lines: string[] };
  * Notices that send the member to act on one service are rendered once per
  * service and name it. A member often has several DMM Cast addons installed,
  * one per service they ever used, and "your debrid service" left them
- * checking the one that works: on 2026-12-20 a member who had moved from
- * Real-Debrid to Premiumize reported Premiumize as "expired", and the
- * `account-refused` videos served to Premiumize addon users that month came
- * almost all from the Real-Debrid addon installed beside it.
+ * checking the one that works. On 2026-12-20 a member who had moved from
+ * Real-Debrid to Premiumize reported Premiumize as "expired". In the access
+ * log, the `account-refused` videos fetched from addresses that also used the
+ * Premiumize addon followed Real-Debrid addon plays almost every time (matched
+ * by address, so not proof for that member).
  */
 const PER_SERVICE: Record<
 	Extract<CastPlayVideo, 'sign-in-again' | 'set-up-again' | 'account-refused'>,
