@@ -274,8 +274,42 @@ describe('/api/stremio-oc/[userid]/play/[hash]', () => {
 		expect(res.redirect).not.toHaveBeenCalled();
 
 		await pending;
-		await vi.advanceTimersByTimeAsync(30_000);
+		// It gets the whole 12 s poll behind the answer before it counts as a zombie.
+		await vi.advanceTimersByTimeAsync(42_000 - 25_100 + 11_000);
+		expect(mockRemove).not.toHaveBeenCalled();
+		await vi.advanceTimersByTimeAsync(2_000);
 		expect(mockRemove).toHaveBeenCalledWith('viewer-key', 'zombie');
+	});
+
+	it('leaves an item that starts downloading after the answer alone', async () => {
+		vi.useFakeTimers();
+		const later = <T>(ms: number, value: T) =>
+			new Promise<T>((resolve) => setTimeout(() => resolve(value), ms));
+		mockHistory.mockImplementation(() => later(21_000, []));
+		mockAdd.mockImplementation(() =>
+			later(21_000, {
+				requestId: 'fresh',
+				fileName: 'Release',
+				status: 'created' as const,
+				originalLink: `magnet:?xt=urn:btih:${HASH}`,
+			})
+		);
+		mockStatus.mockResolvedValue({
+			requestId: 'fresh',
+			status: 'downloading',
+			fileName: 'Release',
+			progress: 1,
+			message: null,
+		});
+
+		const pending = handler(request(), res);
+		await vi.advanceTimersByTimeAsync(25_100);
+		expect(res.status).toHaveBeenCalledWith(503);
+		await pending;
+		await vi.advanceTimersByTimeAsync(30_000);
+
+		expect(mockStatus).toHaveBeenCalled();
+		expect(mockRemove).not.toHaveBeenCalled();
 	});
 
 	it('answers a downloaded release in time after a slow history read', async () => {

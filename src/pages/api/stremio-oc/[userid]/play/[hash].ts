@@ -140,7 +140,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			ours = known;
 		}
 
-		const deadline = Math.min(Date.now() + POLL_TIMEOUT_MS, started + CAST_PLAY_DEADLINE_MS);
+		// The full poll even when the play has already answered: it decides
+		// whether a `created` item is a zombie to remove or a download that
+		// just started, and a short poll would remove real downloads.
+		const deadline = Date.now() + POLL_TIMEOUT_MS;
 		while (status !== 'downloaded' && Date.now() < deadline) {
 			if (status === 'error' || status === 'canceled') break;
 			await sleep(POLL_INTERVAL_MS);
