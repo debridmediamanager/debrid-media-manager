@@ -59,6 +59,7 @@ const renderTv = (override?: Partial<React.ComponentProps<typeof TvSearchResults
 		debridLinkKey: null,
 		player: '',
 		hashAndProgress: {},
+		tbHeldElsewhere: new Set(),
 		handleShowInfo: vi.fn(),
 		handleCast: vi.fn().mockResolvedValue(undefined),
 		handleCopyMagnet: vi.fn(),

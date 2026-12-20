@@ -125,33 +125,64 @@ export function useTorrentManagement(
 	const [tbHeldElsewhere, setTbHeldElsewhere] = useState<ReadonlySet<string>>(new Set());
 	const tbHeldElsewhereRef = useRef<ReadonlySet<string>>(new Set());
 
-	const fetchHashAndProgress = useCallback(async (hash?: string) => {
+	/**
+	 * Shows releases TorBox holds under another hash, from a read of the whole
+	 * library, and stops showing ones it no longer does. `records` are the exact
+	 * keys that read set, which an alternative never replaces.
+	 */
+	const showTbHeldElsewhere = useCallback(
+		(torrents: UserTorrent[], records: Record<string, number>) => {
+			const held = tbHeldUnderAnotherHash(torrents);
+			const dropped = [...tbHeldElsewhereRef.current].filter(
+				(h) => !held.has(h) && !(`tb:${h}` in records)
+			);
+			const heldHashes = new Set(held.keys());
+			tbHeldElsewhereRef.current = heldHashes;
+			setTbHeldElsewhere(heldHashes);
+			setHashAndProgress((prev) => {
+				const next = { ...prev };
+				for (const h of dropped) delete next[`tb:${h}`];
+				for (const [h, progress] of held) next[`tb:${h}`] = progress;
+				return next;
+			});
+		},
+		[]
+	);
+
+	const fetchHashAndProgress = useCallback(
+		async (hash?: string) => {
+			const torrents = await torrentDB.all();
+			const records: Record<string, number> = {};
+			for (const t of torrents) {
+				if (hash && t.hash !== hash) continue;
+				records[`${t.id.substring(0, 3)}${t.hash}`] = t.progress;
+			}
+			setHashAndProgress((prev) => ({ ...prev, ...records }));
+			if (!hash) showTbHeldElsewhere(torrents, records);
+		},
+		[showTbHeldElsewhere]
+	);
+
+	/**
+	 * Rereads the library for TorBox alone: its `tb:` keys, exact and held under
+	 * another hash, replace the ones shown. Every other service's keys stay as
+	 * they are. For the end of a TorBox bulk add.
+	 */
+	const refreshTbKeys = useCallback(async () => {
 		const torrents = await torrentDB.all();
 		const records: Record<string, number> = {};
 		for (const t of torrents) {
-			if (hash && t.hash !== hash) continue;
-			records[`${t.id.substring(0, 3)}${t.hash}`] = t.progress;
+			if (t.id.startsWith('tb:')) records[`tb:${t.hash}`] = t.progress;
 		}
-		if (hash) {
-			setHashAndProgress((prev) => ({ ...prev, ...records }));
-			return;
-		}
-		// A full read also shows releases TorBox holds under another hash, and
-		// stops showing ones it no longer does.
-		const held = tbHeldUnderAnotherHash(torrents);
-		const dropped = [...tbHeldElsewhereRef.current].filter(
-			(h) => !held.has(h) && !(`tb:${h}` in records)
-		);
-		const heldHashes = new Set(held.keys());
-		tbHeldElsewhereRef.current = heldHashes;
-		setTbHeldElsewhere(heldHashes);
 		setHashAndProgress((prev) => {
-			const next = { ...prev, ...records };
-			for (const h of dropped) delete next[`tb:${h}`];
-			for (const [h, progress] of held) next[`tb:${h}`] = progress;
-			return next;
+			const next: Record<string, number> = {};
+			for (const [key, value] of Object.entries(prev)) {
+				if (!key.startsWith('tb:')) next[key] = value;
+			}
+			return Object.assign(next, records);
 		});
-	}, []);
+		showTbHeldElsewhere(torrents, records);
+	}, [showTbHeldElsewhere]);
 
 	// A page opened before the library finished loading read no put.io rows from the
 	// local copy, so every release it holds offered "Add" (and put.io does not
@@ -1174,6 +1205,7 @@ export function useTorrentManagement(
 		hashAndProgress,
 		tbHeldElsewhere,
 		fetchHashAndProgress,
+		refreshTbKeys,
 		addRd,
 		addAd,
 		addTb,

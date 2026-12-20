@@ -441,6 +441,7 @@ const TvSearch: FunctionComponent = () => {
 		hashAndProgress,
 		tbHeldElsewhere,
 		fetchHashAndProgress,
+		refreshTbKeys,
 		addRd,
 		addAd,
 		addTb,
@@ -648,7 +649,7 @@ const TvSearch: FunctionComponent = () => {
 						{ id: runToast }
 					)
 				);
-				if (plan.service === 'tb') await fetchHashAndProgress();
+				if (plan.service === 'tb') await refreshTbKeys();
 				toast.dismiss(runToast);
 
 				const parts: string[] = [];
@@ -693,7 +694,7 @@ const TvSearch: FunctionComponent = () => {
 			torboxKey,
 			premiumizeKey,
 			offcloudKey,
-			fetchHashAndProgress,
+			refreshTbKeys,
 		]
 	);
 
@@ -1505,13 +1506,13 @@ const TvSearch: FunctionComponent = () => {
 				result[entry.available] && result.videoCount === 1 && !isCyrillicLed(result.title)
 		);
 
-	// A TorBox bulk add reads the library once at the end, so a release TorBox
-	// filed under another hash shows as held (tbHeldElsewhere).
+	// A TorBox bulk add rereads TorBox's keys once at the end, so a release TorBox
+	// filed under another hash shows as held (tbHeldElsewhere). Other services' keys stay.
 	async function handleInstantWholeSeason(entry: (typeof INSTANT_SERVICES)[number]) {
 		try {
 			await instantWholeSeason(entry);
 		} finally {
-			if (entry.service === 'tb') await fetchHashAndProgress();
+			if (entry.service === 'tb') await refreshTbKeys();
 		}
 	}
 
@@ -1555,13 +1556,13 @@ const TvSearch: FunctionComponent = () => {
 		);
 	}
 
-	// A TorBox bulk add reads the library once at the end, so a release TorBox
-	// filed under another hash shows as held (tbHeldElsewhere).
+	// A TorBox bulk add rereads TorBox's keys once at the end, so a release TorBox
+	// filed under another hash shows as held (tbHeldElsewhere). Other services' keys stay.
 	async function handleInstantEveryEpisode(entry: (typeof INSTANT_SERVICES)[number]) {
 		try {
 			await instantEveryEpisode(entry);
 		} finally {
-			if (entry.service === 'tb') await fetchHashAndProgress();
+			if (entry.service === 'tb') await refreshTbKeys();
 		}
 	}
 

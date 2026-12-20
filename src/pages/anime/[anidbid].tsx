@@ -170,6 +170,7 @@ const AnimePage: FunctionComponent = () => {
 
 	const {
 		hashAndProgress,
+		tbHeldElsewhere,
 		fetchHashAndProgress,
 		addRd,
 		addAd,
@@ -773,6 +774,7 @@ const AnimePage: FunctionComponent = () => {
 				debridLinkKey={debridLinkKey}
 				player={player}
 				hashAndProgress={hashAndProgress}
+				tbHeldElsewhere={tbHeldElsewhere}
 				handleShowInfo={handleShowInfo}
 				handleCopyMagnet={(hash) => handleCopyOrDownloadMagnet(hash, shouldDownloadMagnets)}
 				checkServiceAvailability={checkServiceAvailability}

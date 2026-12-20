@@ -213,3 +213,41 @@ it('stops showing the held state once a later full read no longer supports it', 
 	});
 	expect(hook.result.current.hashAndProgress[`tb:${X}`]).toBeUndefined();
 });
+
+describe.each(['movie', 'season'] as const)(
+	'%s card from a page that passes no held set',
+	(kind) => {
+		// The anime page rendered TvSearchResults without `tbHeldElsewhere`, so a card held
+		// only under another hash got a remove button there. A card now offers a TorBox
+		// remove only when the page says which hashes are held elsewhere.
+		it('offers no TorBox remove', async () => {
+			m.rows = [captured];
+			const deleteTb = vi.fn();
+			const state = await libraryState();
+			cards[kind]({ ...state, tbHeldElsewhere: undefined } as any, deleteTb);
+			expect(tbGroup().querySelectorAll('button')).toHaveLength(0);
+			expect(deleteTb).not.toHaveBeenCalled();
+		});
+	}
+);
+
+it('refreshes TorBox keys at the end of a bulk add without importing other services', async () => {
+	m.rows = [];
+	const hook = renderHook(() =>
+		useTorrentManagement('rd', null, 'tb', null, null, null, 'tt2321555', [], vi.fn())
+	);
+	await act(async () => {
+		await hook.result.current.fetchHashAndProgress();
+	});
+	// Another tab adds an RD transfer; this tab's TorBox bulk add lands a row filed
+	// under another hash.
+	m.rows = [{ ...captured, id: 'rd:ABC', hash: OTHER }, captured];
+	const refresh = (hook.result.current as any).refreshTbKeys as () => Promise<void>;
+	await act(async () => {
+		await refresh();
+	});
+	expect(hook.result.current.hashAndProgress[`rd:${OTHER}`]).toBeUndefined();
+	expect(hook.result.current.hashAndProgress[`tb:${P}`]).toBe(100);
+	expect(hook.result.current.hashAndProgress[`tb:${X}`]).toBe(100);
+	expect((hook.result.current as any).tbHeldElsewhere.has(X)).toBe(true);
+});

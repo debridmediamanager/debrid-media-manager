@@ -56,8 +56,12 @@ type TvSearchResultsProps = {
 	debridLinkKey?: string | null;
 	player: string;
 	hashAndProgress: Record<string, number>;
-	/** Hashes TorBox holds only under another hash: shown as held, never removable here. */
-	tbHeldElsewhere?: ReadonlySet<string>;
+	/**
+	 * Hashes TorBox holds only under another hash: shown as held, never removable
+	 * here. Required, and a TorBox remove button shows only when it is given, so
+	 * no page can show such a card with one.
+	 */
+	tbHeldElsewhere: ReadonlySet<string>;
 	handleShowInfo: (result: SearchResult) => void;
 	/**
 	 * Absent on the anime page: Stremio casts are keyed by IMDb season and
@@ -780,7 +784,8 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 												{/* — TB — */}
 												{torboxKey &&
 													inLibrary('tb', r.hash) &&
-													!tbHeldElsewhere?.has(r.hash) && (
+													tbHeldElsewhere &&
+													!tbHeldElsewhere.has(r.hash) && (
 														<button
 															className="haptic-sm inline rounded border-2 border-yellow-500 bg-yellow-900/30 px-1 text-xs text-yellow-100 transition-colors hover:bg-yellow-800/50"
 															onClick={() => deleteTb(r.hash)}

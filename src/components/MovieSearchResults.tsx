@@ -51,8 +51,12 @@ type MovieSearchResultsProps = {
 	debridLinkKey?: string | null;
 	player: string;
 	hashAndProgress: Record<string, number>;
-	/** Hashes TorBox holds only under another hash: shown as held, never removable here. */
-	tbHeldElsewhere?: ReadonlySet<string>;
+	/**
+	 * Hashes TorBox holds only under another hash: shown as held, never removable
+	 * here. Required, and a TorBox remove button shows only when it is given, so
+	 * no page can show such a card with one.
+	 */
+	tbHeldElsewhere: ReadonlySet<string>;
 	handleShowInfo: (result: SearchResult) => void;
 	handleCast: (hash: string) => Promise<void>;
 	handleCastTorBox?: (hash: string) => Promise<void>;
@@ -847,7 +851,8 @@ const MovieSearchResults = ({
 										{/* — TB — */}
 										{torboxKey &&
 											inLibrary('tb', r.hash) &&
-											!tbHeldElsewhere?.has(r.hash) && (
+											tbHeldElsewhere &&
+											!tbHeldElsewhere.has(r.hash) && (
 												<button
 													className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
 													onClick={() => handleDeleteTb(r.hash)}

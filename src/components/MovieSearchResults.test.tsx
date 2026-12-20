@@ -54,6 +54,7 @@ const renderComponent = (override?: Partial<React.ComponentProps<typeof MovieSea
 		debridLinkKey: null,
 		player: '',
 		hashAndProgress: {},
+		tbHeldElsewhere: new Set(),
 		handleShowInfo: vi.fn(),
 		handleCast: vi.fn().mockResolvedValue(undefined),
 		handleCopyMagnet: vi.fn(),
