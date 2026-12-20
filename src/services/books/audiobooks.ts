@@ -1,4 +1,4 @@
-import { getBlocklist } from '@/services/takedown/blocklist';
+import { getBlocklist, hasLoadedBlocklist } from '@/services/takedown/blocklist';
 import { prisma } from '@/utils/prisma';
 import { Prisma } from '@prisma/client';
 import { bookKeyword, MAX_SEARCH_PAGE, SEARCH_PAGE_SIZE, titleCoverage } from './catalog';
@@ -9,6 +9,11 @@ import { BookProvider } from './providers';
  * abb-scraper's sync). Every post is listed whether or not a service holds it:
  * `cached` names the services its last daily check found holding it, and the
  * page adds any of them to the user's own TorBox or Premiumize as a magnet.
+ *
+ * `checked` is false until that check has run, so a result is only marked
+ * uncached when a service was actually asked. The page hands the magnet straight
+ * to the service, so with no takedown list loaded yet the search refuses rather
+ * than risk listing a taken-down torrent.
  *
  * Ranking follows the ebook search: the best CANDIDATES fulltext matches over
  * title, authors and narrators, ranked again by how much of the title the query
@@ -30,10 +35,18 @@ export type AudioBookResult = {
 	size: number;
 	fileCount: number;
 	cached: BookProvider[];
+	/** Whether the daily cache check has run for it yet. */
+	checked: boolean;
 	trackers: string[];
 };
 
-type Row = Omit<AudioBookResult, 'size' | 'cached' | 'trackers' | 'id' | 'fileCount'> & {
+export class BlocklistUnavailableError extends Error {}
+
+type Row = Omit<
+	AudioBookResult,
+	'size' | 'cached' | 'checked' | 'trackers' | 'id' | 'fileCount'
+> & {
+	checkedAt: Date | string | null;
 	id: number | bigint;
 	size: bigint | number;
 	fileCount: number | bigint;
@@ -59,10 +72,13 @@ export async function searchAudioBooks(
 	const keyword = bookKeyword(query);
 	if (!keyword) return null;
 	const match = Prisma.sql`MATCH(a.title, a.authors, a.narrators) AGAINST (${keyword} IN BOOLEAN MODE)`;
-	const blocked = [...(await getBlocklist()).hashes];
+	const blocklist = await getBlocklist();
+	if (!hasLoadedBlocklist())
+		throw new BlocklistUnavailableError('The takedown list is not loaded');
+	const blocked = [...blocklist.hashes];
 	const rows = await prisma.$queryRaw<Row[]>(Prisma.sql`
 		SELECT a.id, a.btih, a.title, a.authors, a.narrators, a.format, a.bitrate, a.language,
-			a.published, a.size, a.fileCount, a.trackers, a.cachedTb, a.cachedPm
+			a.published, a.size, a.fileCount, a.trackers, a.cachedTb, a.cachedPm, a.checkedAt
 		FROM AudioBook a
 		WHERE ${match}
 			${blocked.length ? Prisma.sql`AND a.btih NOT IN (${Prisma.join(blocked)})` : Prisma.empty}
@@ -93,6 +109,7 @@ export async function searchAudioBooks(
 			size: Number(r.size),
 			fileCount: Number(r.fileCount),
 			cached: cachedOf(r),
+			checked: r.checkedAt !== null,
 			trackers: r.trackers ? r.trackers.split('\n').filter(Boolean) : [],
 		})),
 	};

@@ -8,12 +8,13 @@ import type { BookResult } from '@/services/books/catalog';
 import { parseDoi } from '@/services/books/doi';
 import type { BookProvider } from '@/services/books/providers';
 import { handleAddAsMagnetInPm, handleAddAsMagnetInTb } from '@/utils/addMagnet';
+import { getLocalStorageBoolean } from '@/utils/browserStorage';
 import { toasterPosition } from '@/utils/toastOptions';
 import { md5 } from '@noble/hashes/legacy';
 import { bytesToHex } from '@noble/hashes/utils';
 import { BookOpen, Download, Headphones, Loader2, Plus, Search, Zap } from 'lucide-react';
 import Head from 'next/head';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useRef, useState } from 'react';
 import { toast, Toaster } from 'react-hot-toast';
 
 // Books from Anna's Archive torrents and audiobooks from AudiobookBay, for
@@ -137,6 +138,11 @@ export default function BooksPage() {
 		ad: null,
 	};
 	const [kind, setKind] = useState<Kind>('ebook');
+	// The kind the shown results were searched as, for More.
+	const [searchedKind, setSearchedKind] = useState<Kind>('ebook');
+	// Only the newest search may write results: a slower answer to an earlier one
+	// (another query or the other kind) is dropped.
+	const generation = useRef(0);
 	const [audio, setAudio] = useState<AudioBookResult[]>([]);
 	const [query, setQuery] = useState('');
 	const [searched, setSearched] = useState('');
@@ -147,6 +153,7 @@ export default function BooksPage() {
 	const [busy, setBusy] = useState<string | null>(null);
 
 	async function runSearch(q: string, nextPage: number, searchKind: Kind = kind) {
+		const gen = ++generation.current;
 		setLoading(true);
 		try {
 			const res = await fetch(
@@ -156,7 +163,9 @@ export default function BooksPage() {
 				}
 			);
 			const body = await res.json();
+			if (gen !== generation.current) return;
 			if (!res.ok) throw new Error(body.error || 'Search failed');
+			setSearchedKind(searchKind);
 			if (searchKind === 'audio') {
 				setAudio(nextPage === 0 ? body.results : [...audio, ...body.results]);
 				setResults([]);
@@ -168,9 +177,9 @@ export default function BooksPage() {
 			setPage(nextPage);
 			setSearched(q);
 		} catch (error) {
-			toast.error((error as Error).message);
+			if (gen === generation.current) toast.error((error as Error).message);
 		} finally {
-			setLoading(false);
+			if (gen === generation.current) setLoading(false);
 		}
 	}
 
@@ -224,7 +233,9 @@ export default function BooksPage() {
 
 	function switchKind(next: Kind) {
 		if (next === kind) return;
+		generation.current++;
 		setKind(next);
+		setLoading(false);
 		setResults([]);
 		setAudio([]);
 		setHasMore(false);
@@ -240,7 +251,11 @@ export default function BooksPage() {
 		setBusy(id);
 		try {
 			const magnet = audioBookMagnet(book);
-			if (provider === 'tb') await handleAddAsMagnetInTb(key, magnet);
+			// Honour Settings' cache-only TorBox adds here too, so a stale badge never starts a download.
+			if (provider === 'tb')
+				await handleAddAsMagnetInTb(key, magnet, undefined, false, {
+					cacheOnly: getLocalStorageBoolean('settings:tbCacheOnly', false),
+				});
 			else await handleAddAsMagnetInPm(key, magnet);
 		} catch {
 			// The add handlers already told the user what went wrong.
@@ -406,7 +421,9 @@ export default function BooksPage() {
 													? `Log in to ${PROVIDER_LABEL[p]} first`
 													: cached
 														? `Cached on ${PROVIDER_LABEL[p]}: add it to your library`
-														: `Not seen cached on ${PROVIDER_LABEL[p]}: adding it starts a download there`
+														: book.checked
+															? `Not seen cached on ${PROVIDER_LABEL[p]}: adding it starts a download there`
+															: `Not checked on ${PROVIDER_LABEL[p]} yet: adding it may start a download there`
 											}
 											onClick={() => addAudioBook(book, p)}
 											className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs disabled:opacity-40 ${
@@ -426,7 +443,7 @@ export default function BooksPage() {
 										</button>
 									);
 								})}
-								{book.cached.length === 0 && <NotCached />}
+								{book.checked && book.cached.length === 0 && <NotCached />}
 							</div>
 						</li>
 					))}
@@ -435,7 +452,7 @@ export default function BooksPage() {
 			{hasMore && (
 				<button
 					type="button"
-					onClick={() => runSearch(searched, page + 1)}
+					onClick={() => runSearch(searched, page + 1, searchedKind)}
 					disabled={loading}
 					className="self-center rounded border border-gray-600 px-3 py-1 text-sm text-gray-300 hover:bg-gray-800"
 				>

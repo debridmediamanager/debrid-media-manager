@@ -22,7 +22,9 @@ import { BookProvider, ENABLED_PROVIDERS } from './providers';
  * so a search shows at most CANDIDATES books.
  *
  * Books no enabled service was seen holding are listed too, with no providers, so
- * the page can mark them; at equal coverage the cached ones come first.
+ * the page can mark them. They fill the candidates only after every cached match,
+ * so they never push a downloadable copy out of the 500, and at equal coverage
+ * the cached ones come first.
  */
 
 export const SEARCH_PAGE_SIZE = 50;
@@ -128,7 +130,7 @@ export async function searchBooks(
 		JOIN BookTorrent t ON t.btih = b.btih
 		WHERE ${match}
 			${blocked.length ? Prisma.sql`AND b.btih NOT IN (${Prisma.join(blocked)})` : Prisma.empty}
-		ORDER BY ${doi ? Prisma.empty : Prisma.sql`${match} DESC, CHAR_LENGTH(b.title),`} b.id
+		ORDER BY ${doi ? Prisma.empty : Prisma.sql`(t.cachedTb OR t.cachedPm) DESC, ${match} DESC, CHAR_LENGTH(b.title),`} b.id
 		LIMIT ${CANDIDATES}`);
 	const ranked = doi
 		? rows

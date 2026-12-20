@@ -1,6 +1,6 @@
 import downloadHandler from '@/pages/api/books/download';
 import searchHandler from '@/pages/api/books/search';
-import { searchAudioBooks } from '@/services/books/audiobooks';
+import { BlocklistUnavailableError, searchAudioBooks } from '@/services/books/audiobooks';
 import { getBook, searchBooks } from '@/services/books/catalog';
 import { NotCachedError } from '@/services/books/providers';
 import { resolveBook, streamSpan } from '@/services/books/resolve';
@@ -19,7 +19,12 @@ vi.mock('@/services/books/catalog', () => ({
 	getBook: vi.fn(),
 	MAX_SEARCH_PAGE: 9,
 }));
-vi.mock('@/services/books/audiobooks', () => ({ searchAudioBooks: vi.fn() }));
+vi.mock('@/services/books/audiobooks', async (importOriginal) => ({
+	BlocklistUnavailableError: (
+		await importOriginal<typeof import('@/services/books/audiobooks')>()
+	).BlocklistUnavailableError,
+	searchAudioBooks: vi.fn(),
+}));
 vi.mock('@/services/books/resolve', () => ({ resolveBook: vi.fn(), streamSpan: vi.fn() }));
 
 const BOOK = {
@@ -108,6 +113,15 @@ describe('GET /api/books/search', () => {
 		expect(res._getStatusCode()).toBe(200);
 		expect(searchAudioBooks).toHaveBeenCalledWith('Travis Baldree', 1);
 		expect(searchBooks).not.toHaveBeenCalled();
+	});
+
+	it('answers 503 instead of an unfiltered audiobook list', async () => {
+		vi.mocked(searchAudioBooks).mockRejectedValue(new BlocklistUnavailableError('cold'));
+		const res = await search(
+			{ q: 'Dune', kind: 'audio' },
+			{ 'x-dmm-sponsor': activeSponsor() }
+		);
+		expect(res._getStatusCode()).toBe(503);
 	});
 
 	it('keeps the complete DOI while retaining the fulltext query limit', async () => {

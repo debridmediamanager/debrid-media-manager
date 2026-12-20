@@ -36,6 +36,7 @@ const audiobook = (id: number, title: string, btih: string, cached: string[]) =>
 	size: 355446292,
 	fileCount: 78,
 	cached,
+	checked: true,
 	trackers: ['udp://tracker.opentrackr.org:1337/announce'],
 });
 const MESSIAH = audiobook(2943, 'Dune Messiah', 'dc939d52665d91614d2ca80ce7000e855885dcb0', [
@@ -47,7 +48,13 @@ const DUNE = audiobook(2942, 'Dune', '91f10f71a878d435679b21943c8ad3c31cfb170d',
 afterEach(() => {
 	vi.unstubAllGlobals();
 	vi.clearAllMocks();
+	localStorage.clear();
 });
+
+const search = (q: string) => {
+	fireEvent.change(screen.getByTestId('books-query'), { target: { value: q } });
+	fireEvent.submit(screen.getByTestId('books-query').closest('form')!);
+};
 
 it('searches audiobooks, marks the uncached one and adds either to TorBox as a magnet', async () => {
 	const fetch = vi
@@ -83,6 +90,71 @@ it('searches audiobooks, marks the uncached one and adds either to TorBox as a m
 		/^magnet:\?xt=urn:btih:91f10f71a878d435679b21943c8ad3c31cfb170d&dn=Dune&tr=/
 	);
 	expect(handleAddAsMagnetInPm).not.toHaveBeenCalled();
+	expect(vi.mocked(handleAddAsMagnetInTb).mock.calls[0][4]).toEqual({ cacheOnly: false });
+});
+
+it('keeps TorBox adds cache-only when Settings asks for it', async () => {
+	localStorage.setItem('settings:tbCacheOnly', 'true');
+	vi.stubGlobal(
+		'fetch',
+		vi.fn().mockResolvedValue(Response.json({ results: [MESSIAH], hasMore: false }))
+	);
+	render(<BooksPage />);
+	fireEvent.click(screen.getByTestId('books-kind-audio'));
+	search('Dune');
+	const list = await screen.findByTestId('audiobooks-results');
+	fireEvent.click(within(list).getByRole('button', { name: /TorBox/ }));
+	await waitFor(() => expect(handleAddAsMagnetInTb).toHaveBeenCalledTimes(1));
+	expect(vi.mocked(handleAddAsMagnetInTb).mock.calls[0][4]).toEqual({ cacheOnly: true });
+});
+
+it('does not call a never-checked audiobook uncached', async () => {
+	vi.stubGlobal(
+		'fetch',
+		vi
+			.fn()
+			.mockResolvedValue(
+				Response.json({ results: [{ ...DUNE, checked: false }], hasMore: false })
+			)
+	);
+	render(<BooksPage />);
+	fireEvent.click(screen.getByTestId('books-kind-audio'));
+	search('Dune');
+	const list = await screen.findByTestId('audiobooks-results');
+	expect(within(list).queryByText('Not cached')).toBeNull();
+	expect(
+		within(list)
+			.getByRole('button', { name: /TorBox/ })
+			.getAttribute('title')
+	).toMatch(/^Not checked on TorBox yet/);
+});
+
+it('drops an ebook answer that arrives after switching to audiobooks', async () => {
+	let answerEbooks!: (r: Response) => void;
+	const fetch = vi.fn((url: string) =>
+		url.includes('kind=audio')
+			? Promise.resolve(Response.json({ results: [MESSIAH], hasMore: true }))
+			: new Promise<Response>((resolve) => (answerEbooks = resolve))
+	);
+	vi.stubGlobal('fetch', fetch);
+	render(<BooksPage />);
+	search('Dune');
+	fireEvent.click(screen.getByTestId('books-kind-audio'));
+	await screen.findByTestId('audiobooks-results');
+	answerEbooks(
+		Response.json({
+			results: [
+				{ id: 1, md5: null, title: 'Dune ebook', size: 1, providers: ['tb'], ext: 'epub' },
+			],
+			hasMore: false,
+		})
+	);
+	await new Promise((r) => setTimeout(r, 20));
+	expect(screen.queryByText('Dune ebook')).toBeNull();
+	expect(screen.getByText('Dune Messiah')).toBeTruthy();
+	fireEvent.click(screen.getByRole('button', { name: 'More' }));
+	await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
+	expect(fetch.mock.calls[2][0]).toBe('/api/books/search?q=Dune&page=1&kind=audio');
 });
 
 it('marks an ebook no service holds and gives it no download button', async () => {

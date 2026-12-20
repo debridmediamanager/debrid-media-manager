@@ -1,4 +1,4 @@
-import { searchAudioBooks } from '@/services/books/audiobooks';
+import { BlocklistUnavailableError, searchAudioBooks } from '@/services/books/audiobooks';
 import { MAX_SEARCH_PAGE, searchBooks } from '@/services/books/catalog';
 import { parseDoi } from '@/services/books/doi';
 import { RATE_LIMIT_CONFIGS } from '@/services/rateLimit/configs';
@@ -32,8 +32,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		Math.max(parseInt(String(req.query.page ?? '0'), 10) || 0, 0),
 		MAX_SEARCH_PAGE
 	);
-	const found =
-		req.query.kind === 'audio' ? await searchAudioBooks(q, page) : await searchBooks(q, page);
+	let found;
+	try {
+		found =
+			req.query.kind === 'audio'
+				? await searchAudioBooks(q, page)
+				: await searchBooks(q, page);
+	} catch (error) {
+		if (error instanceof BlocklistUnavailableError) {
+			return res.status(503).json({ error: 'Search is unavailable right now, try again' });
+		}
+		throw error;
+	}
 	if (!found) {
 		return res.status(400).json({ error: 'Search for a word of three letters or more' });
 	}

@@ -2,9 +2,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const queryRaw = vi.fn();
 vi.mock('@/utils/prisma', () => ({ prisma: { $queryRaw: (...a: unknown[]) => queryRaw(...a) } }));
+const getBlocked = vi.fn();
+vi.mock('@/services/database/takedown', () => ({
+	TakedownService: class {
+		getBlocked = getBlocked;
+	},
+}));
 
+import { resetBlocklistForTests } from '@/services/takedown/blocklist';
 import { audioBookMagnet } from './audiobookMagnet';
-import { searchAudioBooks } from './audiobooks';
+import { BlocklistUnavailableError, searchAudioBooks } from './audiobooks';
 
 const row = (id: number, title: string, cachedTb: number, cachedPm: number) => ({
 	id,
@@ -22,6 +29,7 @@ const row = (id: number, title: string, cachedTb: number, cachedPm: number) => (
 		'udp://tracker.opentrackr.org:1337/announce\nhttp://tracker.baravik.org:6970/announce',
 	cachedTb,
 	cachedPm,
+	checkedAt: new Date('2026-12-20T15:30:00Z'),
 });
 
 beforeEach(() => queryRaw.mockReset());
@@ -45,6 +53,26 @@ describe('searchAudioBooks', () => {
 			row(2942, 'Dune', 0, 0),
 		]);
 		expect((await searchAudioBooks('Dune'))!.results.map((b) => b.id)).toEqual([2942, 1476]);
+	});
+
+	it('tells a post never checked from one checked and found uncached', async () => {
+		queryRaw.mockResolvedValue([
+			row(2942, 'Dune', 0, 0),
+			{ ...row(207700, 'Dune', 0, 0), checkedAt: null },
+		]);
+		const found = (await searchAudioBooks('Dune'))!.results;
+		expect(found.map((b) => [b.id, b.checked])).toEqual([
+			[2942, true],
+			[207700, false],
+		]);
+	});
+
+	it('refuses to list magnets while a cold replica has no takedown list', async () => {
+		// The page hands the magnet straight to the service, so nothing re-checks it later.
+		resetBlocklistForTests();
+		getBlocked.mockRejectedValue(new Error("Can't reach database server"));
+		queryRaw.mockResolvedValue([row(2942, 'Dune', 1, 1)]);
+		await expect(searchAudioBooks('Dune')).rejects.toBeInstanceOf(BlocklistUnavailableError);
 	});
 
 	it('refuses a query with no indexable word without asking the database', async () => {
