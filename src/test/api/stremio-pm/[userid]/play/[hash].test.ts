@@ -17,16 +17,20 @@ describe('/api/stremio-pm/[userid]/play/[hash]', () => {
 
 	beforeEach(() => {
 		vi.clearAllMocks();
+		vi.spyOn(console, 'error').mockImplementation(() => undefined);
 		res = createMockResponse();
 		mockRepository.getPremiumizeCastProfile = vi
 			.fn()
 			.mockResolvedValue({ apiKey: 'viewer-key' });
 	});
 
-	it('returns 500 when the viewer has no profile', async () => {
+	it('sends an install without a profile to the set-up-again video', async () => {
 		mockRepository.getPremiumizeCastProfile = vi.fn().mockResolvedValue(null);
 		await handler(createMockRequest({ query: { userid: 'u', hash: HASH } }), res);
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/set-up-again\.mp4$/)
+		);
 	});
 
 	// The whole point of the Premiumize design: nothing is redeemed, the link is
@@ -79,7 +83,7 @@ describe('/api/stremio-pm/[userid]/play/[hash]', () => {
 		expect(res.redirect).toHaveBeenCalledWith('https://cdn/m-stream');
 	});
 
-	it('errors rather than redirecting somewhere else when the file is gone', async () => {
+	it('says the file is unavailable rather than playing another one when it is gone', async () => {
 		mockDirectDl.mockResolvedValue([
 			{ path: 'Show/Show.S01E01.mkv', size: 100, link: 'https://cdn/e1', stream_link: null },
 		] as any);
@@ -89,15 +93,21 @@ describe('/api/stremio-pm/[userid]/play/[hash]', () => {
 			res
 		);
 
-		expect(res.redirect).not.toHaveBeenCalled();
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledTimes(1);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/file-unavailable\.mp4$/)
+		);
 	});
 
-	it('errors when the hash has fallen out of the Premiumize cache', async () => {
+	// Premiumize files nearly every failure under `transient_error`, so an
+	// unexplained one is answered as temporary and the player may retry.
+	it('answers 503 when Premiumize fails without a reason', async () => {
 		mockDirectDl.mockRejectedValue(new Error('Unsupported link for direct download.'));
 
 		await handler(createMockRequest({ query: { userid: 'u', hash: HASH } }), res);
 
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.status).toHaveBeenCalledWith(503);
+		expect(res.redirect).not.toHaveBeenCalled();
 	});
 });

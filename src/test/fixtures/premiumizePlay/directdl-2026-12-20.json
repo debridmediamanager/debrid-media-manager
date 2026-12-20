@@ -1,0 +1,901 @@
+{
+	"_comment": "Real transfer/directdl answers from the Premiumize premium test account, 2026-12-20. Signed CDN path segments (customer id, expiry, signature) are replaced by /redacted/. DMM Cast for Premiumize offered disc_image, split_zip and rar_set as streams and their play links answered a bare 500. bad_key is the answer to a key Premiumize does not accept.",
+	"bad_key": {
+		"body": {
+			"status": "error",
+			"message": "Not logged in",
+			"code": "authentication_failed"
+		}
+	},
+	"disc_image": {
+		"hash": "add04ce4ec8772da31e5662b5e1892f62fb0e349",
+		"body": {
+			"status": "success",
+			"content": [
+				{
+					"path": "Project.Hail.Mary.2026.USA.2160p.Complete.UHD.Bluray-NAdagRP.iso",
+					"size": 98278113280,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/Project.Hail.Mary.2026.USA.2160p.Complete.UHD.Bluray-NAdagRP.iso",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				}
+			],
+			"location": "https://1-cdn2-ovh-fra.energycdn.com/redacted/Project.Hail.Mary.2026.USA.2160p.Complete.UHD.Bluray-NAdagRP.iso",
+			"filename": "Project.Hail.Mary.2026.USA.2160p.Complete.UHD.Bluray-NAdagRP.iso",
+			"filesize": 98278113280
+		}
+	},
+	"playable": {
+		"hash": "08ada5a7a6183aae1e09d831df6748d566095a10",
+		"body": {
+			"status": "success",
+			"content": [
+				{
+					"path": "Sintel/Sintel.fr.srt",
+					"size": 1618,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/Sintel.fr.srt",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Sintel/Sintel.mp4",
+					"size": 129241752,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/Sintel.mp4",
+					"stream_link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/Sintel.mp4",
+					"transcode_status": "finished"
+				},
+				{
+					"path": "Sintel/Sintel.nl.srt",
+					"size": 1537,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/Sintel.nl.srt",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Sintel/poster.jpg",
+					"size": 46115,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/poster.jpg",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Sintel/Sintel.it.srt",
+					"size": 1546,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/Sintel.it.srt",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Sintel/Sintel.ru.srt",
+					"size": 2016,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/Sintel.ru.srt",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Sintel/Sintel.pt.srt",
+					"size": 1551,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/Sintel.pt.srt",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Sintel/Sintel.en.srt",
+					"size": 1514,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/Sintel.en.srt",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Sintel/Sintel.pl.srt",
+					"size": 1536,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/Sintel.pl.srt",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Sintel/Sintel.de.srt",
+					"size": 1652,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/Sintel.de.srt",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Sintel/Sintel.es.srt",
+					"size": 1554,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/Sintel.es.srt",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				}
+			],
+			"location": "https://1-cdn2-ovh-fra.energycdn.com/redacted/Sintel.fr.srt",
+			"filename": "Sintel/Sintel.fr.srt",
+			"filesize": 1618
+		}
+	},
+	"rar_set": {
+		"hash": "adc4c0120d16419d4bda09d88613b0640b04663d",
+		"body": {
+			"status": "success",
+			"content": [
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r38",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r38",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r94",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r94",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r21",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r21",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r32",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r32",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r36",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r36",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r92",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r92",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r82",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r82",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r09",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r09",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r50",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r50",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r55",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r55",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r10",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r10",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r45",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r45",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r54",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r54",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r33",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r33",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r93",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r93",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r00",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r00",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r81",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r81",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r17",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r17",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r74",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r74",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r84",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r84",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r65",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r65",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r88",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r88",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r16",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r16",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r66",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r66",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r28",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r28",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r07",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r07",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r52",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r52",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r64",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r64",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r71",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r71",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r24",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r24",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r37",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r37",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r40",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r40",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r96",
+					"size": 716414612,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r96",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r48",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r48",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r59",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r59",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r18",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r18",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/Proof/project.hail.mary.2026.complete.uhd.bluray-surcode.proof.jpg",
+					"size": 218120,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.proof.jpg",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r56",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r56",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r30",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r30",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r76",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r76",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r43",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r43",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r60",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r60",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r11",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r11",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r12",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r12",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r23",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r23",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r63",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r63",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r79",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r79",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r62",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r62",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r47",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r47",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r08",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r08",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r35",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r35",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r87",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r87",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r25",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r25",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r73",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r73",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r06",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r06",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r78",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r78",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r51",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r51",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r03",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r03",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r19",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r19",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r69",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r69",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r01",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r01",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r90",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r90",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r72",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r72",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r70",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r70",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.nfo",
+					"size": 3456,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.nfo",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r89",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r89",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.sfv",
+					"size": 6370,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.sfv",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r85",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r85",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r39",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r39",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r68",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r68",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r95",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r95",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r86",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r86",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r42",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r42",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r91",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r91",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r75",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r75",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r27",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r27",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r05",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r05",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r04",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r04",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r15",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r15",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r61",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r61",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r14",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r14",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r41",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r41",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r22",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r22",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r49",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r49",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r26",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r26",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r67",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r67",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r44",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r44",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r83",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r83",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r57",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r57",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r31",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r31",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r02",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r02",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/Sample/project.hail.mary.2026.complete.uhd.bluray-surcode.sample.m2ts",
+					"size": 570224640,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.sample.m2ts",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r20",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r20",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r46",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r46",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r13",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r13",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r58",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r58",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r77",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r77",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r53",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r53",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r34",
+					"size": 1000000000,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r34",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.rar",
+					"size": 1000000000,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.rar",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r80",
+					"size": 1000000000,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r80",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r29",
+					"size": 1000000000,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r29",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				}
+			],
+			"location": "https://3-cdn2-ovh-fra.energycdn.com/redacted/project.hail.mary.2026.complete.uhd.bluray-surcode.r38",
+			"filename": "Project.Hail.Mary.2026.COMPLETE.UHD.BLURAY-SURCODE/project.hail.mary.2026.complete.uhd.bluray-surcode.r38",
+			"filesize": 1000000000
+		}
+	},
+	"split_zip": {
+		"hash": "d3602513d6d0977472c9e9e5b79b14183f8b128d",
+		"body": {
+			"status": "success",
+			"content": [
+				{
+					"path": "Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z04",
+					"size": 10737418240,
+					"link": "https://3-cdn2-ovh-fra.energycdn.com/redacted/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z04",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.zip",
+					"size": 1741170280,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.zip",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z02",
+					"size": 10737418240,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z02",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z03",
+					"size": 10737418240,
+					"link": "https://2-cdn2-ovh-fra.energycdn.com/redacted/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z03",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z05",
+					"size": 10737418240,
+					"link": "https://1-cdn2-ovh-fra.energycdn.com/redacted/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z05",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z01",
+					"size": 10737418240,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z01",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				},
+				{
+					"path": "Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z06",
+					"size": 10737418240,
+					"link": "https://0-cdn2-ovh-fra.energycdn.com/redacted/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z06",
+					"stream_link": null,
+					"transcode_status": "not_applicable"
+				}
+			],
+			"location": "https://3-cdn2-ovh-fra.energycdn.com/redacted/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z04",
+			"filename": "Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z04",
+			"filesize": 10737418240
+		}
+	}
+}

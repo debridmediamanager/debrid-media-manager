@@ -1,5 +1,7 @@
 import { directDownloadPremiumize } from '@/services/premiumize';
 import { repository as db } from '@/services/repository';
+import { classifyCastError } from '@/utils/castAddonFailure';
+import { sendPlayFailure } from '@/utils/castAddonResponses';
 import {
 	matchPremiumizeFile,
 	premiumizePlaybackUrl,
@@ -14,6 +16,12 @@ import { NextApiRequest, NextApiResponse } from 'next';
 // link is minted here, fresh, with the *viewer's* key. That is what makes a cast
 // playable by someone other than the caster, and it is also what keeps the
 // bandwidth on the right account: Premiumize bills the minting customer.
+//
+// A player never shows a response body, so every failure the member can act
+// on redirects to a short video that says what to do, as the other providers'
+// play routes do. A cached release can still hold nothing a player opens - a
+// disc image, a zip or a RAR set (2026-12-20 fixture) - and that one says to
+// pick another stream rather than leaving a bare error.
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
@@ -27,38 +35,49 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return;
 	}
 
-	let profile: { apiKey: string } | null = null;
+	let profile: { apiKey: string } | null;
 	try {
 		profile = await db.getPremiumizeCastProfile(userid);
-		if (!profile) {
-			throw new Error(`no profile found for user ${userid}`);
-		}
 	} catch (error) {
-		console.error(
-			'Failed to get Premiumize profile:',
-			error instanceof Error ? error.message : 'Unknown error'
+		return sendPlayFailure(
+			res,
+			'pm',
+			'unavailable',
+			`profile lookup: ${error instanceof Error ? error.message : 'Unknown error'}`
 		);
-		res.status(500).json({ error: `Failed to get Premiumize profile for user ${userid}` });
-		return;
+	}
+	if (!profile) {
+		return sendPlayFailure(res, 'pm', 'not-connected', 'no cast profile');
 	}
 
+	let content;
 	try {
-		const files = premiumizeVideoFiles(await directDownloadPremiumize(profile.apiKey, hash));
-		if (files.length === 0) {
-			throw new Error('No video files in this release on Premiumize');
-		}
-
-		const wanted = matchPremiumizeFile(files, typeof file === 'string' ? file : undefined);
-		if (!wanted) {
-			throw new Error(`File "${file}" is not in this release`);
-		}
-
-		res.redirect(premiumizePlaybackUrl(wanted));
+		content = await directDownloadPremiumize(profile.apiKey, hash);
 	} catch (error) {
-		console.error(
-			'Failed to play Premiumize link:',
-			error instanceof Error ? error.message : 'Unknown error'
+		const code = (error as { code?: unknown } | null)?.code;
+		const message = error instanceof Error ? error.message : 'Unknown error';
+		return sendPlayFailure(
+			res,
+			'pm',
+			classifyCastError(error),
+			typeof code === 'string' ? `${code} ${message}` : message
 		);
-		res.status(500).json({ error: 'Failed to play link' });
 	}
+
+	const files = premiumizeVideoFiles(content);
+	if (files.length === 0) {
+		return sendPlayFailure(
+			res,
+			'pm',
+			'unplayable',
+			`no video files in ${hash} (${content.length} files)`
+		);
+	}
+
+	const wanted = matchPremiumizeFile(files, typeof file === 'string' ? file : undefined);
+	if (!wanted) {
+		return sendPlayFailure(res, 'pm', 'gone', `file "${file}" is not in ${hash}`);
+	}
+
+	res.redirect(premiumizePlaybackUrl(wanted));
 }
