@@ -125,6 +125,24 @@ describe('/api/stremio-pm/[userid]/play/[hash] with real directdl answers', () =
 		expect(res.status).toHaveBeenCalledWith(503);
 	});
 
+	// Premiumize calls time out at 30 s and the proxy cuts the play at 60 s, so
+	// a directdl that used up the budget answers at once, without cache/check.
+	it('skips cache/check when directdl used up the play budget', async () => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		const fetch = vi.fn(async (url: string | URL) => {
+			if (String(url).endsWith('/cache/check')) return json(fixture.uncached.cache_check);
+			vi.setSystemTime(Date.now() + 30_000);
+			throw Object.assign(new Error('This operation was aborted'), { name: 'AbortError' });
+		});
+		vi.stubGlobal('fetch', fetch);
+
+		const res = await play(fixture.uncached.hash);
+		vi.useRealTimers();
+
+		expect(res.status).toHaveBeenCalledWith(503);
+		expect(fetch).toHaveBeenCalledTimes(1);
+	});
+
 	it('answers 503 rather than throwing when a file carries no usable link', async () => {
 		const body = structuredClone(fixture.playable.body) as any;
 		const sintel = body.content.find((f: any) => f.path === 'Sintel/Sintel.mp4');

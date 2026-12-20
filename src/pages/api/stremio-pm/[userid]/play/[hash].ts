@@ -1,6 +1,6 @@
 import { checkPremiumizeCache, directDownloadPremiumize } from '@/services/premiumize';
 import { repository as db } from '@/services/repository';
-import { type CastPlayFailure, classifyCastError } from '@/utils/castAddonFailure';
+import { type CastPlayFailure, classifyCastError, settleWithin } from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import {
 	matchPremiumizeFile,
@@ -22,6 +22,15 @@ import { NextApiRequest, NextApiResponse } from 'next';
 // play routes do. A cached release can still hold nothing a player opens - a
 // disc image, a zip or a RAR set (2026-12-20 fixture) - and that one says to
 // pick another stream rather than leaving a bare error.
+/**
+ * How long a play may take before it answers. Nginx Proxy Manager cuts the
+ * request at 60 s and each Premiumize call may take 30 s, so a slow `directdl`
+ * followed by a slow `cache/check` would answer nobody. The check only runs in
+ * what is left of this budget, and is skipped below {@link MIN_CHECK_MS}.
+ */
+const PLAY_DEADLINE_MS = 25_000;
+const MIN_CHECK_MS = 2_000;
+
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
@@ -50,16 +59,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return sendPlayFailure(res, 'pm', 'not-connected', 'no cast profile');
 	}
 
+	const started = Date.now();
 	let content;
 	try {
 		content = await directDownloadPremiumize(profile.apiKey, hash);
 	} catch (error) {
 		const code = (error as { code?: unknown } | null)?.code;
 		const message = error instanceof Error ? error.message : 'Unknown error';
+		const budget = PLAY_DEADLINE_MS - (Date.now() - started);
 		return sendPlayFailure(
 			res,
 			'pm',
-			await failureAfterCacheCheck(profile.apiKey, hash, classifyCastError(error)),
+			await failureAfterCacheCheck(profile.apiKey, hash, classifyCastError(error), budget),
 			typeof code === 'string' ? `${code} ${message}` : message
 		);
 	}
@@ -95,11 +106,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 async function failureAfterCacheCheck(
 	apiKey: string,
 	hash: string,
-	failure: CastPlayFailure
+	failure: CastPlayFailure,
+	budgetMs: number
 ): Promise<CastPlayFailure> {
-	if (failure !== 'unavailable') return failure;
+	if (failure !== 'unavailable' || budgetMs < MIN_CHECK_MS) return failure;
 	try {
-		const [result] = await checkPremiumizeCache(apiKey, [hash]);
+		const check = await settleWithin(checkPremiumizeCache(apiKey, [hash]), budgetMs);
+		if (check.timedOut) return failure;
+		const [result] = check.value;
 		return result && !result.cached ? 'gone' : failure;
 	} catch {
 		return failure;
