@@ -105,6 +105,17 @@ const providersOf = (r: Pick<Row, 'cachedTb' | 'cachedPm' | 'cachedAd'>): BookPr
 		.filter(([p, cached]) => Boolean(Number(cached)) && ENABLED_PROVIDERS.includes(p))
 		.map(([p]) => p);
 
+/**
+ * Some LibGen comics rows carry the uploader's Windows path as their title
+ * (`L:\\comics4\\0day\\Comics\\100 Balas\\100 Balas 072`, 84k rows on 2026-12-20).
+ * Show the file's own name; the path stays searchable.
+ */
+export function displayTitle(title: string): string {
+	if (!title.includes('\\')) return title;
+	const leaf = title.slice(title.lastIndexOf('\\') + 1).trim();
+	return leaf || title;
+}
+
 /** The fulltext keyword for a query, or null when the index holds none of its words. */
 export function bookKeyword(query: string): string | null {
 	// Match the way the index splits words on punctuation.
@@ -138,7 +149,7 @@ export async function searchBooks(
 				.map((r, order) => ({
 					r,
 					order,
-					coverage: titleCoverage(r.title, query),
+					coverage: titleCoverage(displayTitle(r.title), query),
 					cached: providersOf(r).length > 0 ? 1 : 0,
 				}))
 				.sort((a, b) => b.coverage - a.coverage || b.cached - a.cached || a.order - b.order)
@@ -149,7 +160,7 @@ export async function searchBooks(
 		results: ranked.slice(start, start + SEARCH_PAGE_SIZE).map((r) => ({
 			id: Number(r.id),
 			md5: r.md5?.toLowerCase() ?? null,
-			title: r.title,
+			title: displayTitle(r.title),
 			author: r.author,
 			year: r.year,
 			ext: r.ext,
@@ -177,7 +188,7 @@ export async function getBook(id: number): Promise<BookRecord | null> {
 		member: r.member === 'tar' || r.member === 'zip' ? r.member : null,
 		memberOffset: r.memberOffset === null ? null : Number(r.memberOffset),
 		size: Number(r.size),
-		title: r.title,
+		title: displayTitle(r.title),
 		author: r.author,
 		ext: r.ext,
 		providers: providersOf(r),

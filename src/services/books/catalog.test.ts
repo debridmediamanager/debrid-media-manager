@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/utils/prisma', () => ({ prisma: {} }));
 
-import { titleCoverage } from './catalog';
+import { displayTitle, titleCoverage } from './catalog';
 
 // Titles from the catalog built 2026-12-19, for the query "Dune Herbert".
 describe('titleCoverage', () => {
@@ -64,5 +64,22 @@ describe('searchBooks ranking', () => {
 		expect(text).toMatch(/ORDER BY \(t\.cachedTb OR t\.cachedPm\) DESC/);
 		expect(text).not.toMatch(/AND \(t\.cachedTb OR t\.cachedPm\)/);
 		vi.doUnmock('@/utils/prisma');
+	});
+});
+
+describe('displayTitle', () => {
+	it('shows the file name of a title that is a Windows path (real LibGen comics rows)', () => {
+		expect(displayTitle('L:\\comics4\\0day\\Comics\\100 Balas\\100 Balas 072')).toBe(
+			'100 Balas 072'
+		);
+		expect(displayTitle('L:\\comics4\\0day\\Comics\\Revival (2012)\\Revival 005 (2012)')).toBe(
+			'Revival 005 (2012)'
+		);
+	});
+
+	it('leaves ordinary titles and DOIs alone', () => {
+		expect(displayTitle('Dune')).toBe('Dune');
+		expect(displayTitle('10.1093/nq%2Fcxlix.aug01.82a')).toBe('10.1093/nq%2Fcxlix.aug01.82a');
+		expect(displayTitle('ends with a slash\\')).toBe('ends with a slash\\');
 	});
 });
