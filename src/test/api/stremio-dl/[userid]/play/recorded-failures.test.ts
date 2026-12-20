@@ -163,6 +163,17 @@ describe('/api/stremio-dl/[userid]/play/item/[id] with recorded Debrid-Link answ
 		expect(res.redirect).toHaveBeenCalledWith(307, videoUrl('file-unavailable'));
 	});
 
+	// A listed torrent being downloaded again: the recorded row with its status
+	// set back to downloading. Its files get links when it finishes.
+	it('answers 503 for a torrent that is downloading again', async () => {
+		serve([['GET', LIST, listed({ ...row(SHOW), status: 4, downloadPercent: 40 })]]);
+
+		const res = await runItem(SHOW, { file: row(SHOW).files[1].name });
+
+		expect(res.status).toHaveBeenCalledWith(503);
+		expect(res.redirect).not.toHaveBeenCalled();
+	});
+
 	it('still redirects a held file straight to its download URL', async () => {
 		const torrent = row(SHOW);
 		const file = torrent.files[1];
@@ -231,6 +242,20 @@ describe('/api/stremio-dl/[userid]/play/[hash] with recorded Debrid-Link answers
 		const res = await runHash(cachedAdd.hash, { file: 'Some.Other.Film.mkv' });
 
 		expect(res.redirect).toHaveBeenCalledWith(307, videoUrl('file-unavailable'));
+	});
+
+	// The stored link might have played; when our database cannot say, the
+	// answer is "try again", not "pick another stream".
+	it('answers 503 when the stored-link lookup fails for a file the release lacks', async () => {
+		mockRepository.getDebridLinkStoredDownloadUrl = vi
+			.fn()
+			.mockRejectedValue(new Error('db down'));
+		serve([['POST', ADD, cachedAdd]]);
+
+		const res = await runHash(cachedAdd.hash, { file: 'Some.Other.Film.mkv' });
+
+		expect(res.status).toHaveBeenCalledWith(503);
+		expect(res.redirect).not.toHaveBeenCalled();
 	});
 
 	it('still redirects a cached release straight to its file', async () => {

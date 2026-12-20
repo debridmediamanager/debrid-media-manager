@@ -100,10 +100,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	 * The stored keyless URL, when there is one. Never logged - the value is a
 	 * permanent unauthenticated capability to the content.
 	 */
+	let storedLookupFailed = false;
 	const storedFallback = async (): Promise<string | null> => {
 		try {
 			return await db.getDebridLinkStoredDownloadUrl(hash, wantedPath);
 		} catch (error) {
+			storedLookupFailed = true;
 			console.error(
 				'Debrid-Link stored-link lookup failed:',
 				error instanceof Error ? error.message : 'Unknown error'
@@ -140,7 +142,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 				res.redirect(stored);
 				return;
 			}
-			if (release.files.length === 0) {
+			if (storedLookupFailed) {
+				// The stored link may well have played; our database did not say.
+				sendPlayFailure(res, 'dl', 'unavailable', `stored-link lookup failed for ${hash}`);
+			} else if (release.files.length === 0) {
 				sendPlayFailure(res, 'dl', 'unplayable', `no video files in ${hash}`);
 			} else {
 				sendPlayFailure(res, 'dl', 'gone', `file "${wantedPath ?? ''}" is not in ${hash}`);

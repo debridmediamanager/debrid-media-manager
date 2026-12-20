@@ -65,6 +65,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	if (!resolved) {
 		return sendPlayFailure(res, 'dl', 'gone', `no torrent ${id} in this account`);
 	}
+	if (!resolved.finished) {
+		// Listed before, downloading again: its files get links when it ends.
+		return sendPlayFailure(
+			res,
+			'dl',
+			'unavailable',
+			`torrent ${id} is still downloading (${resolved.percent}%)`
+		);
+	}
 	if (resolved.files.length === 0) {
 		return sendPlayFailure(res, 'dl', 'unplayable', `no video files in torrent ${id}`);
 	}
