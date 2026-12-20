@@ -3,6 +3,7 @@ import { repository } from '@/services/repository';
 import { ProviderProbeError } from '@/services/torznab/providerCache';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
 import { activeSponsor, sponsorshipLapsed } from '@/test/utils/sponsor';
+import { format } from 'util';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/repository');
@@ -372,7 +373,11 @@ describe('/api/sponsor/provider-key', () => {
 				);
 				await keyed('POST', { 'x-api-key': DMM_KEY }, { service: 'tb', apiKey: TB_KEY });
 
-				const printed = JSON.stringify(spies.flatMap((spy) => spy.mock.calls));
+				// format() prints an Error's message and stack, which JSON.stringify drops.
+				const printed = spies
+					.flatMap((spy) => spy.mock.calls)
+					.map((args) => format(...args))
+					.join('\n');
 				expect(printed).not.toContain(DMM_KEY);
 				expect(printed).not.toContain(TB_KEY);
 			} finally {

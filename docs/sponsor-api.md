@@ -676,8 +676,9 @@ key's `hint`. The stored key is
 never returned.
 
 400 means an unknown `service`, a missing `apiKey`, or a key the provider refused (the
-error says which). 401 is `Invalid API key`, `Sponsorship is no longer active` or, with no
-key at all, `Sponsors only`. 503 means the sponsorship could not be checked: try again.
+error says which). 401 is `Invalid API key`, `Sponsorship is no longer active`, an
+inactive reseller membership, or `Sponsors only` for a missing, expired or revoked sponsor
+token. 503 means the sponsorship could not be checked: try again.
 
 ### The sponsor token (`/api/sponsor/link`)
 
@@ -693,7 +694,8 @@ curl -X POST https://debridmediamanager.com/api/sponsor/link \
 An unknown key answers 404; a lapsed sponsorship answers 200 with `isSponsor: false` and
 no token. The token stops working as soon as the sponsorship lapses or the key is reset in
 gatekeeper. `/api/sponsor/provider-key` accepts it too; when a request carries both the
-token and a DMM API key, the token decides. A tool that can send only one secret should
+token and a sponsor's DMM API key, the token decides (a reseller's `dmr_` key sent as a
+Bearer token still decides over it). A tool that can send only one secret should
 send the DMM API key.
 
 ## Seerr, Overseerr and Jellyseerr

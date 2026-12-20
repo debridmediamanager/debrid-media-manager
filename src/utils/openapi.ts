@@ -746,7 +746,7 @@ export const openApiDocument = {
 								hint: {
 									type: 'string',
 									description:
-										'The key masked to its first and last four characters',
+										'The key masked: its first and last four characters on keys longer than 12, nothing otherwise',
 								},
 								updatedAt: { type: 'string', format: 'date-time' },
 							},
