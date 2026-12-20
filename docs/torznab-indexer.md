@@ -77,6 +77,8 @@ Until 2026-11-06 the last provider named won, so `/rd/ad` was silently an AllDeb
 - Each provider is asked as its own feed asks it: RD and AD from DMM's tables, Debrid-Link
   from DMM's record of it, TorBox, Premiumize and Offcloud with the sponsor's linked key.
   A live provider without a key fails the whole request with 102, as its own feed does.
+  Sponsors link that key on `/torznab`, or from code with their DMM API key alone: see
+  "Link a provider key for Torznab" in [sponsor-api.md](sponsor-api.md).
 - `seeders` is 100 when any named provider holds the release. Each such item also carries
   `<torznab:attr name="cachedon" value="rd,tb"/>`, the named providers that hold it, in
   the path's order; an uncached item carries none. Only these paths emit the attribute,

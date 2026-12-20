@@ -644,6 +644,57 @@ Repeating an upload is harmless. 400 means the body does not hash to `<sha256>` 
 not an NZB with at least one usable file, 404 that `want_nzb` did not ask you for it,
 413 that it is over 8 MB, and 503 that DMM could not store it: try again later.
 
+## Link a provider key for Torznab
+
+`/api/sponsor/provider-key`, one call every 2 seconds per address.
+
+The TorBox, Premiumize and Offcloud Torznab feeds (`/api/torznab/tb`, `pm`, `oc` and
+paths naming them) check availability with your own key for that provider, kept by DMM
+so it never sits in an indexer URL. The `/torznab` page links it; a tool can do the same
+with only its DMM API key, as `Authorization: Bearer <key>` or `x-api-key: <key>`. The
+provider key always goes in the JSON body, never in the URL.
+
+```bash
+# Link (or replace) a key. DMM checks it with the provider before storing it.
+curl -X POST https://debridmediamanager.com/api/sponsor/provider-key \
+  -H "Authorization: Bearer $DMM_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"service":"tb","apiKey":"'"$TORBOX_API_KEY"'"}'
+
+# List what is linked
+curl https://debridmediamanager.com/api/sponsor/provider-key -H "x-api-key: $DMM_API_KEY"
+
+# Unlink
+curl -X DELETE https://debridmediamanager.com/api/sponsor/provider-key \
+  -H "x-api-key: $DMM_API_KEY" -H 'Content-Type: application/json' -d '{"service":"tb"}'
+```
+
+`service` is `tb` (TorBox), `pm` (Premiumize) or `oc` (Offcloud). Real-Debrid, AllDebrid
+and Debrid-Link need nothing linked: their feeds read DMM's own records. Every answer is
+`{"linked":[{"service","label","hint","updatedAt"}]}`, where `hint` is the key masked to
+its first and last four characters; a POST adds the new key's `hint`. The stored key is
+never returned.
+
+400 means an unknown `service`, a missing `apiKey`, or a key the provider refused (the
+error says which). 401 is `Invalid API key`, `Sponsorship is no longer active` or, with no
+key at all, `Sponsors only`. 503 means the sponsorship could not be checked: try again.
+
+### The sponsor token (`/api/sponsor/link`)
+
+DMM's own pages do not send the DMM API key on every call. They trade it once for a
+signed token that lasts 7 days and send that as `X-DMM-Sponsor` instead:
+
+```bash
+curl -X POST https://debridmediamanager.com/api/sponsor/link \
+  -H 'Content-Type: application/json' -d '{"apiKey":"'"$DMM_API_KEY"'"}'
+# {"isSponsor":true,"sources":["github"],"githubUsername":"...","token":"...","expiresIn":604800}
+```
+
+An unknown key answers 404; a lapsed sponsorship answers 200 with `isSponsor: false` and
+no token. The token stops working as soon as the sponsorship lapses or the key is reset in
+gatekeeper. `/api/sponsor/provider-key` accepts it too; when a request carries both the
+token and a DMM API key, the token decides. A tool that can send only one secret should
+send the DMM API key.
+
 ## Seerr, Overseerr and Jellyseerr
 
 DMM answers as a Radarr and a Sonarr, so requests approved in Seerr land on your wanted
