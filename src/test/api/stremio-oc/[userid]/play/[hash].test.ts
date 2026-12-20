@@ -75,10 +75,13 @@ describe('/api/stremio-oc/[userid]/play/[hash]', () => {
 		vi.useRealTimers();
 	});
 
-	it('returns 500 when the viewer has no profile', async () => {
+	it('sends an install without a profile to the "set up again" video', async () => {
 		mockRepository.getOffcloudCastProfile = vi.fn().mockResolvedValue(null);
 		await handler(request(), res);
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/set-up-again(-[a-z]+)?\.mp4$/)
+		);
 	});
 
 	// The whole point of the design: nothing is redeemed, the link is minted here
@@ -206,19 +209,25 @@ describe('/api/stremio-oc/[userid]/play/[hash]', () => {
 		expect(res.redirect).toHaveBeenCalledWith(`${CDN}/Show.S01E02.mkv`);
 	});
 
-	it('errors rather than redirecting somewhere else when the file is gone', async () => {
+	it('sends a missing file to "file not available" rather than to another file', async () => {
 		await handler(request({ file: 'Show.S09E99.mkv' }), res);
-		expect(res.redirect).not.toHaveBeenCalled();
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledTimes(1);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/file-unavailable(-[a-z]+)?\.mp4$/)
+		);
 	});
 
-	it('errors when the release holds no video at all', async () => {
+	it('sends a release that holds no video at all to "file not available"', async () => {
 		mockExplore.mockResolvedValue([`${CDN}/readme.txt`]);
 		mockCacheInfo.mockResolvedValue([{ source: '', cached: true, files: [] }]);
 
 		await handler(request(), res);
 
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/file-unavailable(-[a-z]+)?\.mp4$/)
+		);
 	});
 
 	it('never caches the redirect', async () => {

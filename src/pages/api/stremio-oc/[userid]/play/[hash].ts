@@ -10,6 +10,8 @@ import {
 	type OffcloudStatus,
 } from '@/services/offcloud';
 import { repository as db } from '@/services/repository';
+import { classifyCastError } from '@/utils/castAddonFailure';
+import { sendPlayFailure } from '@/utils/castAddonResponses';
 import { matchOffcloudFile, offcloudVideoFiles } from '@/utils/offcloudCastFiles';
 import { NextApiRequest, NextApiResponse } from 'next';
 
@@ -65,6 +67,11 @@ async function findExistingItem(apiKey: string, hash: string) {
 // viewer's cloud does not silently fill with items they never asked for.
 // Removal was measured not to break the links it already minted, so the
 // redirect goes out first and the cleanup is fire-and-forget behind it.
+//
+// A player never shows a response body, so a failure the member can act on
+// redirects to a short video that says what to do, as the other providers'
+// play routes do. Those answers go out inside the `try`, so the cleanup in
+// `finally` still runs behind them.
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
@@ -78,19 +85,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return;
 	}
 
-	let profile: { apiKey: string } | null = null;
+	let profile: { apiKey: string } | null;
 	try {
 		profile = await db.getOffcloudCastProfile(userid);
-		if (!profile) {
-			throw new Error(`no profile found for user ${userid}`);
-		}
 	} catch (error) {
-		console.error(
-			'Failed to get Offcloud profile:',
-			error instanceof Error ? error.message : 'Unknown error'
+		return sendPlayFailure(
+			res,
+			'oc',
+			'unavailable',
+			`profile lookup: ${error instanceof Error ? error.message : 'Unknown error'}`
 		);
-		res.status(500).json({ error: `Failed to get Offcloud profile for user ${userid}` });
-		return;
+	}
+	if (!profile) {
+		return sendPlayFailure(res, 'oc', 'not-connected', 'no cast profile');
 	}
 
 	const apiKey = profile.apiKey;
@@ -145,23 +152,28 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		]);
 		const files = offcloudVideoFiles(joinExploreWithCacheInfo(links, info[0]?.files ?? []));
 		if (files.length === 0) {
-			throw new Error('No video files in this release on Offcloud');
+			sendPlayFailure(res, 'oc', 'unplayable', `no video files in ${hash}`);
+			return;
 		}
 
 		const wanted = matchOffcloudFile(files, typeof file === 'string' ? file : undefined);
 		if (!wanted || !wanted.link) {
-			throw new Error(`File "${file}" is not in this release`);
+			sendPlayFailure(res, 'oc', 'gone', `file "${file}" is not in ${hash}`);
+			return;
 		}
 
 		// The redirect target is never logged: its path carries the account token.
 		res.redirect(wanted.link);
 	} catch (error) {
-		console.error(
-			'Failed to play Offcloud link:',
-			error instanceof Error ? error.message : 'Unknown error'
-		);
 		if (!res.writableEnded) {
-			res.status(500).json({ error: 'Failed to play link' });
+			const code = (error as { code?: unknown } | null)?.code;
+			const message = error instanceof Error ? error.message : 'Unknown error';
+			sendPlayFailure(
+				res,
+				'oc',
+				classifyCastError(error),
+				typeof code === 'string' ? `${code} ${message}` : message
+			);
 		}
 	} finally {
 		// Behind the redirect, so playback never waits on it - and the links keep

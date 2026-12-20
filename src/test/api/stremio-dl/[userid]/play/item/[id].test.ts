@@ -49,10 +49,13 @@ describe('/api/stremio-dl/[userid]/play/item/[id]', () => {
 		} as any);
 	});
 
-	it('returns 500 when the viewer has no profile', async () => {
+	it('sends an install without a profile to the "set up again" video', async () => {
 		mockRepository.getDebridLinkCastProfile = vi.fn().mockResolvedValue(null);
 		await handler(request(), res);
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/set-up-again(-[a-z]+)?\.mp4$/)
+		);
 	});
 
 	it('redirects to the requested file', async () => {
@@ -80,14 +83,20 @@ describe('/api/stremio-dl/[userid]/play/item/[id]', () => {
 	it('errors on an id this account does not hold', async () => {
 		mockById.mockResolvedValue(null);
 		await handler(request(), res);
-		expect(res.redirect).not.toHaveBeenCalled();
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledTimes(1);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/file-unavailable(-[a-z]+)?\.mp4$/)
+		);
 	});
 
 	it('errors when the file is not in the item', async () => {
 		await handler(request({ file: 'Show.S09E99.mkv' }), res);
-		expect(res.redirect).not.toHaveBeenCalled();
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledTimes(1);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/file-unavailable(-[a-z]+)?\.mp4$/)
+		);
 	});
 
 	it('never caches the redirect', async () => {

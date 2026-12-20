@@ -72,10 +72,13 @@ describe('/api/stremio-dl/[userid]/play/[hash]', () => {
 		mockProbe.mockResolvedValue({ cached: false });
 	});
 
-	it('returns 500 when the viewer has no profile', async () => {
+	it('sends an install without a profile to the "set up again" video', async () => {
 		mockRepository.getDebridLinkCastProfile = vi.fn().mockResolvedValue(null);
 		await handler(request(), res);
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/set-up-again(-[a-z]+)?\.mp4$/)
+		);
 	});
 
 	// The whole point of the design: the link is resolved here with the
@@ -262,22 +265,33 @@ describe('/api/stremio-dl/[userid]/play/[hash]', () => {
 		expect(res.status).not.toHaveBeenCalledWith(504);
 	});
 
-	it('reports the Debrid-Link refusal in words when nothing is stored', async () => {
+	// The quota clears by itself, so the player gets a 503 and our log gets the
+	// refusal in words.
+	it('answers a spent quota with 503 and logs the refusal in words when nothing is stored', async () => {
+		const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
 		mockAdd.mockRejectedValue(new DebridLinkError('raw', 'maxTorrent'));
 
-		await handler(request(), res);
+		try {
+			await handler(request(), res);
 
-		expect(res.status).toHaveBeenCalledWith(500);
-		expect(String((res._getData() as any).error)).toContain('50 per day');
+			expect(res.status).toHaveBeenCalledWith(503);
+			expect(res.redirect).not.toHaveBeenCalled();
+			expect(log.mock.calls.flat().join(' ')).toContain('50 per day');
+		} finally {
+			log.mockRestore();
+		}
 	});
 
-	it('errors rather than redirecting somewhere else when the file is gone', async () => {
+	it('sends a missing file to "file not available" rather than to another file', async () => {
 		await handler(request({ file: 'Show.S09E99.mkv' }), res);
-		expect(res.redirect).not.toHaveBeenCalled();
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledTimes(1);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/file-unavailable(-[a-z]+)?\.mp4$/)
+		);
 	});
 
-	it('errors when the release holds no video at all', async () => {
+	it('sends a release that holds no video at all to "file not available"', async () => {
 		mockAdd.mockResolvedValue({
 			...finishedTorrent,
 			files: [{ id: 'f0', name: 'readme.txt', size: 5, downloadUrl: `${SEED}/tor-1-0/r` }],
@@ -285,7 +299,10 @@ describe('/api/stremio-dl/[userid]/play/[hash]', () => {
 
 		await handler(request(), res);
 
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/file-unavailable(-[a-z]+)?\.mp4$/)
+		);
 	});
 
 	it('never caches the redirect', async () => {

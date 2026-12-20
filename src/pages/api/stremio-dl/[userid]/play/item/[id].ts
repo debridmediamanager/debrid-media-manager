@@ -1,4 +1,6 @@
 import { repository as db } from '@/services/repository';
+import { classifyCastError } from '@/utils/castAddonFailure';
+import { sendPlayFailure } from '@/utils/castAddonResponses';
 import {
 	describeDebridLinkError,
 	resolveDebridLinkTorrentById,
@@ -18,6 +20,10 @@ import { NextApiRequest, NextApiResponse } from 'next';
 // torrent is deleted, and a client can hold a cached meta indefinitely. Writing
 // one into a meta would hand a permanent unauthenticated link to whatever
 // caches it.
+//
+// A player never shows a response body, so a failure the member can act on
+// redirects to a short video that says what to do, as the other providers'
+// play routes do.
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
@@ -31,46 +37,42 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return;
 	}
 
-	let profile: { apiKey: string; refreshToken?: string | null } | null = null;
+	let profile: { apiKey: string; refreshToken?: string | null } | null;
 	try {
 		profile = await db.getDebridLinkCastProfile(userid);
-		if (!profile) {
-			throw new Error(`no profile found for user ${userid}`);
-		}
 	} catch (error) {
-		console.error(
-			'Failed to get Debrid-Link profile:',
-			error instanceof Error ? error.message : 'Unknown error'
+		return sendPlayFailure(
+			res,
+			'dl',
+			'unavailable',
+			`profile lookup: ${error instanceof Error ? error.message : 'Unknown error'}`
 		);
-		res.status(500).json({ error: `Failed to get Debrid-Link profile for user ${userid}` });
-		return;
+	}
+	if (!profile) {
+		return sendPlayFailure(res, 'dl', 'not-connected', 'no cast profile');
 	}
 
+	// One request: the filtered listing carries the file list with a live URL
+	// per file, and it is what expands a torrent that lists as a single ZIP.
+	let resolved;
 	try {
-		// One request: the filtered listing carries the file list with a live URL
-		// per file, and it is what expands a torrent that lists as a single ZIP.
-		const resolved = await withDebridLinkCastToken(userid, profile, (token) =>
+		resolved = await withDebridLinkCastToken(userid, profile, (token) =>
 			resolveDebridLinkTorrentById(token, id)
 		);
-		if (!resolved) {
-			throw new Error('Debrid-Link has no such torrent for this account');
-		}
-		if (resolved.files.length === 0) {
-			throw new Error('Debrid-Link returned no video files for this item');
-		}
-
-		const wanted = matchDebridLinkFile(
-			resolved.files,
-			typeof file === 'string' ? file : undefined
-		);
-		if (!wanted?.link) {
-			throw new Error(`File "${file}" is not in this item`);
-		}
-
-		res.redirect(wanted.link);
 	} catch (error) {
-		const message = describeDebridLinkError(error);
-		console.error('Failed to play Debrid-Link item:', message);
-		res.status(500).json({ error: message });
+		return sendPlayFailure(res, 'dl', classifyCastError(error), describeDebridLinkError(error));
 	}
+	if (!resolved) {
+		return sendPlayFailure(res, 'dl', 'gone', `no torrent ${id} in this account`);
+	}
+	if (resolved.files.length === 0) {
+		return sendPlayFailure(res, 'dl', 'unplayable', `no video files in torrent ${id}`);
+	}
+
+	const wanted = matchDebridLinkFile(resolved.files, typeof file === 'string' ? file : undefined);
+	if (!wanted?.link) {
+		return sendPlayFailure(res, 'dl', 'gone', `file "${file}" is not in torrent ${id}`);
+	}
+
+	res.redirect(wanted.link);
 }

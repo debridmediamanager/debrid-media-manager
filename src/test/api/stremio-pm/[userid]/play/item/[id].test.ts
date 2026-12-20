@@ -47,15 +47,21 @@ describe('/api/stremio-pm/[userid]/play/item/[id]', () => {
 		expect(res.status).toHaveBeenCalledWith(400);
 	});
 
-	it('returns 500 when the user has no Premiumize profile', async () => {
+	it('sends an install without a Premiumize profile to the "set up again" video', async () => {
 		mockRepository.getPremiumizeCastProfile = vi.fn().mockResolvedValue(null);
 		await handler(createMockRequest({ query: { userid: 'user1', id: 'v1' } }), res);
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/set-up-again(-[a-z]+)?\.mp4$/)
+		);
 	});
 
-	it('returns 500 when Premiumize hands back no link', async () => {
+	it('sends an item Premiumize hands back no link for to "file not available"', async () => {
 		mockDetails.mockResolvedValue({ link: null, stream_link: null } as any);
 		await handler(createMockRequest({ query: { userid: 'user1', id: 'v1' } }), res);
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/file-unavailable(-[a-z]+)?\.mp4$/)
+		);
 	});
 });

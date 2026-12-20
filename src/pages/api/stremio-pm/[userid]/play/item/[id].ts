@@ -1,5 +1,7 @@
 import { getPremiumizeItemDetails } from '@/services/premiumize';
 import { repository as db } from '@/services/repository';
+import { classifyCastError } from '@/utils/castAddonFailure';
+import { sendPlayFailure } from '@/utils/castAddonResponses';
 import { NextApiRequest, NextApiResponse } from 'next';
 
 // Play one file out of the user's own Premiumize cloud.
@@ -9,6 +11,9 @@ import { NextApiRequest, NextApiResponse } from 'next';
 // handle and `item/details` mints the link. It is minted per play rather than
 // stored in the meta because Premiumize's CDN links expire on a schedule it does
 // not document, while a client can hold a cached meta for far longer.
+//
+// A player never shows a response body, so a failure the member can act on
+// redirects to a short video that says what to do, as the cast play route does.
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
@@ -22,35 +27,40 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return;
 	}
 
-	let profile: { apiKey: string } | null = null;
+	let profile: { apiKey: string } | null;
 	try {
 		profile = await db.getPremiumizeCastProfile(userid);
-		if (!profile) {
-			throw new Error(`no profile found for user ${userid}`);
-		}
 	} catch (error) {
-		console.error(
-			'Failed to get Premiumize profile:',
-			error instanceof Error ? error.message : 'Unknown error'
+		return sendPlayFailure(
+			res,
+			'pm',
+			'unavailable',
+			`profile lookup: ${error instanceof Error ? error.message : 'Unknown error'}`
 		);
-		res.status(500).json({ error: `Failed to get Premiumize profile for user ${userid}` });
-		return;
+	}
+	if (!profile) {
+		return sendPlayFailure(res, 'pm', 'not-connected', 'no cast profile');
 	}
 
+	let details;
 	try {
-		const details = await getPremiumizeItemDetails(profile.apiKey, id);
-		// `stream_link` is the transcoded rendition and is only present for files
-		// Premiumize decided to transcode; `link` is the original and always there.
-		const url = details.stream_link || details.link;
-		if (!url) {
-			throw new Error('Premiumize returned no link for this file');
-		}
-		res.redirect(url);
+		details = await getPremiumizeItemDetails(profile.apiKey, id);
 	} catch (error) {
-		console.error(
-			'Failed to play Premiumize item:',
-			error instanceof Error ? error.message : 'Unknown error'
+		const code = (error as { code?: unknown } | null)?.code;
+		const message = error instanceof Error ? error.message : 'Unknown error';
+		return sendPlayFailure(
+			res,
+			'pm',
+			classifyCastError(error),
+			typeof code === 'string' ? `${code} ${message}` : message
 		);
-		res.status(500).json({ error: 'Failed to play link' });
 	}
+
+	// `stream_link` is the transcoded rendition and is only present for files
+	// Premiumize decided to transcode; `link` is the original and always there.
+	const url = details.stream_link || details.link;
+	if (!url) {
+		return sendPlayFailure(res, 'pm', 'unplayable', `item ${id} has no link`);
+	}
+	res.redirect(url);
 }

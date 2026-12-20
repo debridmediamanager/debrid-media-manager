@@ -70,22 +70,29 @@ describe('/api/stremio-oc/[userid]/play/item/[id]', () => {
 		expect(res.status).toHaveBeenCalledWith(400);
 	});
 
-	it('returns 500 when the user has no Offcloud profile', async () => {
+	it('sends an install without an Offcloud profile to the "set up again" video', async () => {
 		mockRepository.getOffcloudCastProfile = vi.fn().mockResolvedValue(null);
 		await handler(createMockRequest({ query: { userid: 'u', id: 'r1' } }), res);
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/set-up-again(-[a-z]+)?\.mp4$/)
+		);
 	});
 
-	it('returns 500 when the item holds no video', async () => {
+	it('sends an item that holds no video to "file not available"', async () => {
 		mockExplore.mockResolvedValue([`${CDN}/readme.txt`]);
 		await handler(createMockRequest({ query: { userid: 'u', id: 'r1' } }), res);
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.redirect).toHaveBeenCalledWith(
+			307,
+			expect.stringMatching(/cast-play\/file-unavailable(-[a-z]+)?\.mp4$/)
+		);
 	});
 
-	// `cloud/explore` answers 404 "Request not found." for a removed item.
-	it('returns 500 when explore refuses the request id', async () => {
-		mockExplore.mockRejectedValue(new Error('Request not found.'));
+	// `cloud/explore` answers 404 "Request not found." for a removed item; the
+	// real client's OffcloudError for it is covered in recorded-failures.test.ts.
+	it('answers 503 when explore fails with an error it cannot place', async () => {
+		mockExplore.mockRejectedValue(new Error('socket closed'));
 		await handler(createMockRequest({ query: { userid: 'u', id: 'gone' } }), res);
-		expect(res.status).toHaveBeenCalledWith(500);
+		expect(res.status).toHaveBeenCalledWith(503);
 	});
 });

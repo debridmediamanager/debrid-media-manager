@@ -1,5 +1,7 @@
 import { exploreOffcloudCloud, joinExploreWithCacheInfo } from '@/services/offcloud';
 import { repository as db } from '@/services/repository';
+import { classifyCastError } from '@/utils/castAddonFailure';
+import { sendPlayFailure } from '@/utils/castAddonResponses';
 import { matchOffcloudFile, offcloudVideoFiles } from '@/utils/offcloudCastFiles';
 import { NextApiRequest, NextApiResponse } from 'next';
 
@@ -12,6 +14,9 @@ import { NextApiRequest, NextApiResponse } from 'next';
 // timestamp, while a client can hold a cached meta for far longer - and
 // because the URL carries the account's own token, which must not be written
 // into anything a client stores.
+//
+// A player never shows a response body, so a failure the member can act on
+// redirects to a short video that says what to do, as the cast play route does.
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
@@ -25,41 +30,45 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return;
 	}
 
-	let profile: { apiKey: string } | null = null;
+	let profile: { apiKey: string } | null;
 	try {
 		profile = await db.getOffcloudCastProfile(userid);
-		if (!profile) {
-			throw new Error(`no profile found for user ${userid}`);
-		}
 	} catch (error) {
-		console.error(
-			'Failed to get Offcloud profile:',
-			error instanceof Error ? error.message : 'Unknown error'
+		return sendPlayFailure(
+			res,
+			'oc',
+			'unavailable',
+			`profile lookup: ${error instanceof Error ? error.message : 'Unknown error'}`
 		);
-		res.status(500).json({ error: `Failed to get Offcloud profile for user ${userid}` });
-		return;
+	}
+	if (!profile) {
+		return sendPlayFailure(res, 'oc', 'not-connected', 'no cast profile');
 	}
 
+	// `cloud/explore` is a bare array of signed URLs - no names, no ids - so
+	// the file is matched on the basename in the CDN path.
+	let links: string[];
 	try {
-		// `cloud/explore` is a bare array of signed URLs - no names, no ids - so
-		// the file is matched on the basename in the CDN path.
-		const links = await exploreOffcloudCloud(profile.apiKey, id);
-		const files = offcloudVideoFiles(joinExploreWithCacheInfo(links, []));
-		if (files.length === 0) {
-			throw new Error('Offcloud returned no video files for this item');
-		}
-
-		const wanted = matchOffcloudFile(files, typeof file === 'string' ? file : undefined);
-		if (!wanted || !wanted.link) {
-			throw new Error(`File "${file}" is not in this item`);
-		}
-
-		res.redirect(wanted.link);
+		links = await exploreOffcloudCloud(profile.apiKey, id);
 	} catch (error) {
-		console.error(
-			'Failed to play Offcloud item:',
-			error instanceof Error ? error.message : 'Unknown error'
-		);
-		res.status(500).json({ error: 'Failed to play link' });
+		return sendPlayFailure(res, 'oc', classifyCastError(error), describeError(error));
 	}
+
+	const files = offcloudVideoFiles(joinExploreWithCacheInfo(links, []));
+	if (files.length === 0) {
+		return sendPlayFailure(res, 'oc', 'unplayable', `no video files in item ${id}`);
+	}
+
+	const wanted = matchOffcloudFile(files, typeof file === 'string' ? file : undefined);
+	if (!wanted || !wanted.link) {
+		return sendPlayFailure(res, 'oc', 'gone', `file "${file}" is not in item ${id}`);
+	}
+
+	res.redirect(wanted.link);
 }
+
+const describeError = (error: unknown) => {
+	const code = (error as { code?: unknown } | null)?.code;
+	const message = error instanceof Error ? error.message : 'Unknown error';
+	return typeof code === 'string' ? `${code} ${message}` : message;
+};

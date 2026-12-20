@@ -1,5 +1,7 @@
 import { probeDlRelease } from '@/services/debridLink';
 import { repository as db } from '@/services/repository';
+import { classifyCastError } from '@/utils/castAddonFailure';
+import { sendPlayFailure } from '@/utils/castAddonResponses';
 import {
 	describeDebridLinkError,
 	resolveDebridLinkRelease,
@@ -40,6 +42,10 @@ import { NextApiRequest, NextApiResponse } from 'next';
 // and survives deletion, so it works for anyone; that is exactly why it is also
 // an irrevocable capability, and why it is never logged and never returned in
 // any listing.
+//
+// Only when there is no stored link either does the play fail. A player never
+// shows a response body, so a failure the member can act on redirects to a
+// short video that says what to do, as the other providers' play routes do.
 /**
  * A release DMM recorded on Debrid-Link (and DL Cast offers) that came back unfinished is wrong
  * for everyone: each viewer's play starts a download and spends one of their daily uncached
@@ -75,19 +81,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	const wantedPath = typeof file === 'string' && file ? file : undefined;
 
-	let profile: { apiKey: string; refreshToken?: string | null } | null = null;
+	let profile: { apiKey: string; refreshToken?: string | null } | null;
 	try {
 		profile = await db.getDebridLinkCastProfile(userid);
-		if (!profile) {
-			throw new Error(`no profile found for user ${userid}`);
-		}
 	} catch (error) {
-		console.error(
-			'Failed to get Debrid-Link profile:',
-			error instanceof Error ? error.message : 'Unknown error'
+		return sendPlayFailure(
+			res,
+			'dl',
+			'unavailable',
+			`profile lookup: ${error instanceof Error ? error.message : 'Unknown error'}`
 		);
-		res.status(500).json({ error: `Failed to get Debrid-Link profile for user ${userid}` });
-		return;
+	}
+	if (!profile) {
+		return sendPlayFailure(res, 'dl', 'not-connected', 'no cast profile');
 	}
 
 	/**
@@ -134,11 +140,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 				res.redirect(stored);
 				return;
 			}
-			throw new Error(
-				release.files.length === 0
-					? 'No video files in this release on Debrid-Link'
-					: `File "${wantedPath ?? ''}" is not in this release`
-			);
+			if (release.files.length === 0) {
+				sendPlayFailure(res, 'dl', 'unplayable', `no video files in ${hash}`);
+			} else {
+				sendPlayFailure(res, 'dl', 'gone', `file "${wantedPath ?? ''}" is not in ${hash}`);
+			}
+			return;
 		}
 
 		// The redirect target is never logged: it is a permanent capability.
@@ -157,9 +164,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			return;
 		}
 
-		console.error('Failed to play Debrid-Link link:', message);
 		if (!res.writableEnded) {
-			res.status(500).json({ error: message });
+			sendPlayFailure(res, 'dl', classifyCastError(error), message);
 		}
 	}
 }
