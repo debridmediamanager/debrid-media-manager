@@ -32,6 +32,7 @@ const PLAY_DEADLINE_MS = 25_000;
 const MIN_CHECK_MS = 2_000;
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+	const started = Date.now();
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
@@ -59,7 +60,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return sendPlayFailure(res, 'pm', 'not-connected', 'no cast profile');
 	}
 
-	const started = Date.now();
 	let content;
 	try {
 		content = await directDownloadPremiumize(profile.apiKey, hash);

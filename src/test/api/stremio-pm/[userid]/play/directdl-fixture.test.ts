@@ -143,6 +143,24 @@ describe('/api/stremio-pm/[userid]/play/[hash] with real directdl answers', () =
 		expect(fetch).toHaveBeenCalledTimes(1);
 	});
 
+	// The proxy's 60 s counts from the request, so a slow profile lookup spends
+	// the same budget.
+	it('skips cache/check when the profile lookup used up the play budget', async () => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		mockRepository.getPremiumizeCastProfile = vi.fn(async () => {
+			vi.setSystemTime(Date.now() + 37_000);
+			return { apiKey: 'viewer-key', movieMaxSize: 0, episodeMaxSize: 0 };
+		});
+		const fetch = answer(fixture.uncached.body, fixture.uncached.cache_check);
+		vi.stubGlobal('fetch', fetch);
+
+		const res = await play(fixture.uncached.hash);
+		vi.useRealTimers();
+
+		expect(res.status).toHaveBeenCalledWith(503);
+		expect(fetch).toHaveBeenCalledTimes(1);
+	});
+
 	it('answers 503 rather than throwing when a file carries no usable link', async () => {
 		const body = structuredClone(fixture.playable.body) as any;
 		const sintel = body.content.find((f: any) => f.path === 'Sintel/Sintel.mp4');
