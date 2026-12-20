@@ -397,6 +397,6 @@ export function sendPlayFailure(
 	console.error(`[DMM Cast ${PROVIDERS[provider].name}] play failed: ${failure} (${detail})`);
 	res.setHeader('Cache-Control', NO_STORE);
 	const video = PLAY_NOTICES[failure];
-	if (video) return res.redirect(307, castPlayVideoUrl(video));
+	if (video) return res.redirect(307, castPlayVideoUrl(video, provider));
 	return res.status(503).json({ error: 'Temporarily unavailable' });
 }

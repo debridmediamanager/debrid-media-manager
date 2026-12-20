@@ -62,7 +62,7 @@ describe('/api/stremio-tb/[userid]/play/[hash]', () => {
 		await handler(req, res);
 		expect(res.redirect).toHaveBeenCalledWith(
 			307,
-			'https://debridmediamanager.com/noprecache/cast-play/set-up-again.mp4'
+			'https://debridmediamanager.com/noprecache/cast-play/set-up-again-tb.mp4'
 		);
 	});
 

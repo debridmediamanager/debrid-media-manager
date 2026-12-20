@@ -18,8 +18,7 @@ import path from 'node:path';
 import {
 	CAST_PLAY_VIDEO_DIR,
 	CAST_PLAY_VIDEO_SECONDS,
-	CAST_PLAY_VIDEOS,
-	type CastPlayVideo,
+	castPlayVideoFiles,
 } from '../src/utils/castPlayVideos';
 
 const ROOT = path.resolve(__dirname, '..');
@@ -39,8 +38,7 @@ const FOOTER = 'DMM Cast  ·  debridmediamanager.com';
 const drawText = (file: string, size: number, color: string, y: number) =>
 	`drawtext=fontfile='${FONT}':textfile='${file}':expansion=none:fontsize=${size}:fontcolor=${color}:x=${MARGIN}:y=${y}`;
 
-function render(video: CastPlayVideo, work: string) {
-	const { title, lines } = CAST_PLAY_VIDEOS[video];
+function render(video: string, { title, lines }: { title: string; lines: string[] }, work: string) {
 	const filters: string[] = [];
 	const write = (name: string, text: string) => {
 		const file = path.join(work, `${video}-${name}.txt`);
@@ -123,8 +121,8 @@ function render(video: CastPlayVideo, work: string) {
 mkdirSync(OUT_DIR, { recursive: true });
 const work = mkdtempSync(path.join(tmpdir(), 'cast-play-'));
 try {
-	for (const video of Object.keys(CAST_PLAY_VIDEOS) as CastPlayVideo[]) {
-		console.log(`rendered ${path.relative(ROOT, render(video, work))}`);
+	for (const { file, text } of castPlayVideoFiles()) {
+		console.log(`rendered ${path.relative(ROOT, render(file, text, work))}`);
 	}
 } finally {
 	rmSync(work, { recursive: true, force: true });

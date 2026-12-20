@@ -29,7 +29,7 @@ describe('/api/stremio-pm/[userid]/play/[hash]', () => {
 		await handler(createMockRequest({ query: { userid: 'u', hash: HASH } }), res);
 		expect(res.redirect).toHaveBeenCalledWith(
 			307,
-			expect.stringMatching(/cast-play\/set-up-again\.mp4$/)
+			expect.stringMatching(/cast-play\/set-up-again-pm\.mp4$/)
 		);
 	});
 

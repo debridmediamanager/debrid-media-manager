@@ -44,21 +44,21 @@ describe('/api/stremio-en/[userid]/play/[hash]', () => {
 		mockResolve.mockRejectedValue(new EasynewsGoneError());
 		const res = createMockResponse();
 		await handler(request(), res);
-		expect(res.redirect).toHaveBeenCalledWith(307, castPlayVideoUrl('file-unavailable'));
+		expect(res.redirect).toHaveBeenCalledWith(307, castPlayVideoUrl('file-unavailable', 'en'));
 	});
 
 	it('plays the sign-in-again video for a refused login', async () => {
 		mockResolve.mockRejectedValue(new EasynewsAuthError());
 		const res = createMockResponse();
 		await handler(request(), res);
-		expect(res.redirect).toHaveBeenCalledWith(307, castPlayVideoUrl('sign-in-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, castPlayVideoUrl('sign-in-again', 'en'));
 	});
 
 	it('plays the set-up-again video when the profile is gone', async () => {
 		mockRepository.getEasynewsCastProfile = vi.fn().mockResolvedValue(null);
 		const res = createMockResponse();
 		await handler(request(), res);
-		expect(res.redirect).toHaveBeenCalledWith(307, castPlayVideoUrl('set-up-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, castPlayVideoUrl('set-up-again', 'en'));
 		expect(mockResolve).not.toHaveBeenCalled();
 	});
 

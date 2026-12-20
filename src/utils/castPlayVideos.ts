@@ -2,7 +2,9 @@
  * The notice videos a DMM Cast play link redirects to when it cannot play the
  * file, and the text each one shows. `scripts/build-cast-play-videos.ts`
  * renders them from this list into `public/`, so changing a line here means
- * running it again.
+ * running it again. `account-refused.mp4`, `set-up-again.mp4` and
+ * `sign-in-again.mp4` predate the per-service notices and are kept, unrendered,
+ * for players still holding an old redirect.
  *
  * Why a video: a play URL is fetched by the video player itself. No player
  * shows the body of a failed answer, and dmm-01's log for 2026-09-27..10-03
@@ -32,39 +34,74 @@ export const CAST_PLAY_VIDEO_DIR = 'noprecache/cast-play';
 /** Seconds each video runs. */
 export const CAST_PLAY_VIDEO_SECONDS = 120;
 
-export const CAST_PLAY_VIDEOS: Record<CastPlayVideo, { title: string; lines: string[] }> = {
-	'sign-in-again': {
-		title: 'Sign in to your debrid service again',
+/** The services a DMM Cast addon plays from, as a notice names them. */
+export type CastPlayService = 'rd' | 'ad' | 'tb' | 'pm' | 'oc' | 'dl' | 'en';
+
+export const CAST_PLAY_SERVICES: Record<CastPlayService, { name: string; site: string }> = {
+	rd: { name: 'Real-Debrid', site: 'real-debrid.com' },
+	ad: { name: 'AllDebrid', site: 'alldebrid.com' },
+	tb: { name: 'TorBox', site: 'torbox.app' },
+	pm: { name: 'Premiumize', site: 'premiumize.me' },
+	oc: { name: 'Offcloud', site: 'offcloud.com' },
+	dl: { name: 'Debrid-Link', site: 'debrid-link.com' },
+	en: { name: 'Easynews', site: 'easynews.com' },
+};
+
+type NoticeText = { title: string; lines: string[] };
+
+/**
+ * Notices that send the member to act on one service are rendered once per
+ * service and name it. A member often has several DMM Cast addons installed,
+ * one per service they ever used, and "your debrid service" left them
+ * checking the one that works: on 2026-12-20 a member who had moved from
+ * Real-Debrid to Premiumize reported Premiumize as "expired", and the
+ * `account-refused` videos served to Premiumize addon users that month came
+ * almost all from the Real-Debrid addon installed beside it.
+ */
+const PER_SERVICE: Record<
+	Extract<CastPlayVideo, 'sign-in-again' | 'set-up-again' | 'account-refused'>,
+	(service: { name: string; site: string }) => NoticeText
+> = {
+	'sign-in-again': ({ name }) => ({
+		title: `Sign in to ${name} again`,
 		lines: [
-			'Your debrid service no longer accepts the sign-in',
-			'this DMM Cast addon uses.',
+			`${name} no longer accepts the sign-in`,
+			`this DMM Cast for ${name} addon uses.`,
 			'',
-			'Open debridmediamanager.com, sign in again, then',
-			"open your service's DMM Cast page once.",
-			'The addon picks it up by itself. Nothing to reinstall.',
+			`Sign in to ${name} on debridmediamanager.com`,
+			'and open its DMM Cast page once. Nothing to reinstall.',
+			`Moved to another service? Remove DMM Cast for ${name}.`,
 		],
-	},
-	'set-up-again': {
-		title: 'Set up DMM Cast again',
+	}),
+	'set-up-again': ({ name }) => ({
+		title: `Set up DMM Cast for ${name} again`,
 		lines: [
-			'This DMM Cast addon is no longer connected',
-			'to an account.',
+			`This DMM Cast for ${name} addon is no longer`,
+			'connected to an account.',
 			'',
-			'Open debridmediamanager.com, sign in to your debrid',
-			'service, open its DMM Cast page and install the',
-			'addon again from there.',
+			`Sign in to ${name} on debridmediamanager.com,`,
+			'open its DMM Cast page and install the addon again.',
+			`Moved to another service? Remove DMM Cast for ${name}.`,
 		],
-	},
-	'account-refused': {
-		title: 'Your debrid account refused this stream',
+	}),
+	'account-refused': ({ name, site }) => ({
+		title: `${name} refused this stream`,
 		lines: [
-			'Your debrid service will not make streaming links',
+			`${name} will not make streaming links`,
 			'for this account right now.',
 			'',
-			'Check on its website that your premium plan is',
-			'active and the account is not locked, then try again.',
+			`Check on ${site} that your premium plan`,
+			'is active and the account is not locked.',
+			`Moved to another service? Remove DMM Cast for ${name}.`,
 		],
-	},
+	}),
+};
+
+const isPerService = (video: CastPlayVideo): video is keyof typeof PER_SERVICE =>
+	video in PER_SERVICE;
+
+/** Notices whose text holds for every service, rendered once. */
+const SHARED: Record<Exclude<CastPlayVideo, keyof typeof PER_SERVICE>, NoticeText> = {
 	'network-refused': {
 		title: 'Your network was refused',
 		lines: [
@@ -97,5 +134,24 @@ export const CAST_PLAY_VIDEOS: Record<CastPlayVideo, { title: string; lines: str
 	},
 };
 
-export const castPlayVideoUrl = (video: CastPlayVideo) =>
-	`${process.env.DMM_ORIGIN || 'https://debridmediamanager.com'}/${CAST_PLAY_VIDEO_DIR}/${video}.mp4`;
+/** The file a notice is rendered to, without the extension. */
+export const castPlayVideoFile = (video: CastPlayVideo, service: CastPlayService) =>
+	isPerService(video) ? `${video}-${service}` : video;
+
+/** What the notice for `video` from `service`'s addon says. */
+export const castPlayVideoText = (video: CastPlayVideo, service: CastPlayService): NoticeText =>
+	isPerService(video) ? PER_SERVICE[video](CAST_PLAY_SERVICES[service]) : SHARED[video];
+
+/** Every notice file to render, each once, with its text. */
+export const castPlayVideoFiles = (): { file: string; text: NoticeText }[] => {
+	const files = new Map<string, NoticeText>();
+	for (const video of [...Object.keys(PER_SERVICE), ...Object.keys(SHARED)] as CastPlayVideo[]) {
+		for (const service of Object.keys(CAST_PLAY_SERVICES) as CastPlayService[]) {
+			files.set(castPlayVideoFile(video, service), castPlayVideoText(video, service));
+		}
+	}
+	return [...files].map(([file, text]) => ({ file, text }));
+};
+
+export const castPlayVideoUrl = (video: CastPlayVideo, service: CastPlayService) =>
+	`${process.env.DMM_ORIGIN || 'https://debridmediamanager.com'}/${CAST_PLAY_VIDEO_DIR}/${castPlayVideoFile(video, service)}.mp4`;

@@ -68,7 +68,7 @@ describe('/api/stremio-pm/[userid]/play/[hash] with real directdl answers', () =
 
 		const res = await play(fixture.playable.hash);
 
-		expect(res.redirect).toHaveBeenCalledWith(307, videoUrl('sign-in-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, videoUrl('sign-in-again-pm'));
 	});
 
 	it('sends a requested file that is not in the release to "file not available"', async () => {
@@ -84,7 +84,7 @@ describe('/api/stremio-pm/[userid]/play/[hash] with real directdl answers', () =
 
 		const res = await play(fixture.playable.hash);
 
-		expect(res.redirect).toHaveBeenCalledWith(307, videoUrl('set-up-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, videoUrl('set-up-again-pm'));
 	});
 
 	it('answers 503 when the profile lookup itself fails', async () => {

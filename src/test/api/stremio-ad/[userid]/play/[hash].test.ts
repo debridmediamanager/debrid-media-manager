@@ -78,7 +78,7 @@ describe('/api/stremio-ad/[userid]/play/[hash]', () => {
 		mockRepository.getAllDebridCastProfile = vi.fn().mockResolvedValue(null);
 		const req = createMockRequest({ query: { userid: 'user1', hash: '123:0' } });
 		await handler(req, res);
-		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('set-up-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('set-up-again-ad'));
 	});
 
 	it('redirects on success', async () => {

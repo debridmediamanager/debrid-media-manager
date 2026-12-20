@@ -213,7 +213,7 @@ describe('Real-Debrid play', () => {
 
 		const res = await playRd();
 
-		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('account-refused'));
+		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('account-refused-rd'));
 		expect(res.setHeader).toHaveBeenCalledWith('Cache-Control', 'no-store');
 		expect(db.removeAvailableFileByLinkPrefix).not.toHaveBeenCalled();
 		expect(db.deleteCastsByLinkPrefix).not.toHaveBeenCalled();
@@ -243,7 +243,7 @@ describe('Real-Debrid play', () => {
 
 		expect(db.removeAvailableFileByLinkPrefix).not.toHaveBeenCalled();
 		expect(db.deleteCastsByLinkPrefix).not.toHaveBeenCalled();
-		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('account-refused'));
+		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('account-refused-rd'));
 	});
 
 	it('still drops a link Real-Debrid says has aged out, and says so', async () => {
@@ -303,7 +303,7 @@ describe('Real-Debrid play', () => {
 
 		const res = await playRd();
 
-		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('sign-in-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('sign-in-again-rd'));
 	});
 
 	it('plays the sign-in notice when the sign-in itself was revoked', async () => {
@@ -321,7 +321,7 @@ describe('Real-Debrid play', () => {
 
 		const res = await playRd();
 
-		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('sign-in-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('sign-in-again-rd'));
 	});
 
 	it('plays the set-up notice when the install has no profile', async () => {
@@ -329,7 +329,7 @@ describe('Real-Debrid play', () => {
 
 		const res = await playRd();
 
-		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('set-up-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('set-up-again-rd'));
 	});
 
 	it('answers 503, not a notice, when our own database fails', async () => {
@@ -363,7 +363,7 @@ describe('TorBox play', () => {
 
 		const res = await playTb({ hash: '123:456' });
 
-		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('set-up-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('set-up-again-tb'));
 	});
 
 	it('plays the account notice when the plan no longer includes the API', async () => {
@@ -371,7 +371,7 @@ describe('TorBox play', () => {
 
 		const res = await playTb({ hash: HASH });
 
-		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('account-refused'));
+		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('account-refused-tb'));
 	});
 
 	// The fallback would spend the same refused key on a cache check and an add.
@@ -380,7 +380,7 @@ describe('TorBox play', () => {
 
 		const res = await playTb({ hash: '123:456', h: HASH, own: '1' });
 
-		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('sign-in-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('sign-in-again-tb'));
 		expect(net.calls.some((call) => CHECKCACHED.test(call))).toBe(false);
 	});
 
@@ -468,7 +468,7 @@ describe('AllDebrid play', () => {
 
 		const res = await playAd();
 
-		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('set-up-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('set-up-again-ad'));
 		expect(res.status).not.toHaveBeenCalledWith(500);
 	});
 
@@ -498,7 +498,7 @@ describe('AllDebrid play', () => {
 
 		const res = await playAd();
 
-		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('sign-in-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('sign-in-again-ad'));
 	});
 
 	// Someone else's cast: the magnet id is not this account's, so only the
@@ -522,7 +522,7 @@ describe('AllDebrid play', () => {
 
 		const res = await playAd();
 
-		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('account-refused'));
+		expect(res.redirect).toHaveBeenCalledWith(307, VIDEO('account-refused-ad'));
 	});
 
 	it('plays the file notice for a saved link AllDebrid will not unlock', async () => {

@@ -125,7 +125,7 @@ describe('/api/stremio/[userid]/play/[link]', () => {
 
 		await handler(req, res);
 
-		expect(res.redirect).toHaveBeenCalledWith(307, notice('set-up-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, notice('set-up-again-rd'));
 	});
 
 	it('plays the set-up notice when the profile yields no token', async () => {
@@ -138,7 +138,7 @@ describe('/api/stremio/[userid]/play/[link]', () => {
 
 		await handler(req, res);
 
-		expect(res.redirect).toHaveBeenCalledWith(307, notice('set-up-again'));
+		expect(res.redirect).toHaveBeenCalledWith(307, notice('set-up-again-rd'));
 	});
 
 	it('answers 503 when the link cannot be unrestricted', async () => {
