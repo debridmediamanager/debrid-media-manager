@@ -164,14 +164,32 @@ describe('/api/stremio-dl/[userid]/play/item/[id] with recorded Debrid-Link answ
 	});
 
 	// A listed torrent being downloaded again: the recorded row with its status
-	// set back to downloading. Its files get links when it finishes.
+	// set back to downloading and its links not there yet.
 	it('answers 503 for a torrent that is downloading again', async () => {
-		serve([['GET', LIST, listed({ ...row(SHOW), status: 4, downloadPercent: 40 })]]);
+		const torrent = row(SHOW);
+		const downloading = {
+			...torrent,
+			status: 4,
+			downloadPercent: 40,
+			files: torrent.files.map((f: object) => ({ ...f, downloadUrl: '' })),
+		};
+		serve([['GET', LIST, listed(downloading)]]);
 
-		const res = await runItem(SHOW, { file: row(SHOW).files[1].name });
+		const res = await runItem(SHOW, { file: torrent.files[1].name });
 
 		expect(res.status).toHaveBeenCalledWith(503);
 		expect(res.redirect).not.toHaveBeenCalled();
+	});
+
+	// Seeding is status 8, below "finished" (100), and still serves its files.
+	// The recorded row with its status set to seeding.
+	it('plays a file of a torrent that is seeding', async () => {
+		const torrent = row(SHOW);
+		serve([['GET', LIST, listed({ ...torrent, status: 8 })]]);
+
+		const res = await runItem(SHOW, { file: torrent.files[1].name });
+
+		expect(res.redirect).toHaveBeenCalledWith(torrent.files[1].downloadUrl);
 	});
 
 	it('still redirects a held file straight to its download URL', async () => {

@@ -65,6 +65,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	if (!resolved) {
 		return sendPlayFailure(res, 'dl', 'gone', `no torrent ${id} in this account`);
 	}
+	const wanted = matchDebridLinkFile(resolved.files, typeof file === 'string' ? file : undefined);
+	if (wanted?.link) {
+		// A seeding torrent (status 8) is below Debrid-Link's "finished" 100 but
+		// serves its files, so a file with a link plays whatever the status.
+		res.redirect(wanted.link);
+		return;
+	}
 	if (!resolved.finished) {
 		// Listed before, downloading again: its files get links when it ends.
 		return sendPlayFailure(
@@ -77,11 +84,5 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	if (resolved.files.length === 0) {
 		return sendPlayFailure(res, 'dl', 'unplayable', `no video files in torrent ${id}`);
 	}
-
-	const wanted = matchDebridLinkFile(resolved.files, typeof file === 'string' ? file : undefined);
-	if (!wanted?.link) {
-		return sendPlayFailure(res, 'dl', 'gone', `file "${file}" is not in torrent ${id}`);
-	}
-
-	res.redirect(wanted.link);
+	return sendPlayFailure(res, 'dl', 'gone', `file "${file}" is not in torrent ${id}`);
 }
