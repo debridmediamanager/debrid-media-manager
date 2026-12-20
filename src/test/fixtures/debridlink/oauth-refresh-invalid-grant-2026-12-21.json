@@ -1,0 +1,11 @@
+{
+	"body": {
+		"error": "invalid_grant",
+		"error_description": "The refresh token is invalid or expired."
+	},
+	"contentType": "application/json",
+	"endpoint": "https://debrid-link.fr/api/oauth/token",
+	"note": "Debrid-Link's answer to POST https://debrid-link.fr/api/oauth/token with grant_type=refresh_token, the public client id DMM ships and a refresh token it does not accept. Captured 2026-12-21 with a made-up token; no account was involved.",
+	"request": { "grant_type": "refresh_token", "refresh_token": "<made up, 40 zeros>" },
+	"status": 400
+}

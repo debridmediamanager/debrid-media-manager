@@ -19,7 +19,9 @@ async function renew(userId: string, rejected: CastCredential): Promise<string> 
 		const current = await db.getDebridLinkCastProfile(userId);
 		if (!current) throw new Error('Debrid-Link Cast profile no longer exists');
 		if (current.apiKey !== rejected.apiKey) return current.apiKey;
-		if (!current.refreshToken) throw new Error('Debrid-Link sign-in required');
+		if (!current.refreshToken) {
+			throw new DebridLinkError('Debrid-Link sign-in required', BAD_TOKEN);
+		}
 
 		const result = await handleDebridLinkOAuthRequest({
 			method: 'POST',
@@ -27,6 +29,16 @@ async function renew(userId: string, rejected: CastCredential): Promise<string> 
 			body: { refresh_token: current.refreshToken },
 		});
 		const accessToken = result.body.access_token;
+		// Debrid-Link answers a refresh token it no longer accepts with a 400
+		// `invalid_grant` (src/test/fixtures/debridlink). Only a new sign-in on
+		// DMM helps then, so it is read like a refused key. Any other failure,
+		// an outage or a timeout included, says nothing about the token.
+		if (result.body.error === 'invalid_grant') {
+			throw new DebridLinkError(
+				'Debrid-Link sign-in expired - sign in again on DMM',
+				BAD_TOKEN
+			);
+		}
 		if (result.httpStatus !== 200 || typeof accessToken !== 'string' || !accessToken) {
 			// Do not surface provider descriptions: they may echo credentials.
 			throw new Error('Debrid-Link credential renewal failed - sign in again on DMM');

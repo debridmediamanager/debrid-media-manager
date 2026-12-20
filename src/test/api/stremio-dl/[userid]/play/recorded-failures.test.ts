@@ -9,6 +9,7 @@ import playHash from '@/pages/api/stremio-dl/[userid]/play/[hash]';
 import playItem from '@/pages/api/stremio-dl/[userid]/play/item/[id]';
 import { repository } from '@/services/repository';
 import recorded from '@/test/fixtures/castAddonFailures/provider-failures-2026-10-04.json';
+import invalidGrant from '@/test/fixtures/debridlink/oauth-refresh-invalid-grant-2026-12-21.json';
 import verity from '@/test/fixtures/debridlink/seedbox-add-verity-2026-11-04.json';
 import listing from '@/test/fixtures/debridlink/seedbox-list-2026-09-06.json';
 import idsFilter from '@/test/fixtures/debridlink/seedbox-list-ids-filter-2026-10-03.json';
@@ -202,21 +203,37 @@ describe('/api/stremio-dl/[userid]/play/item/[id] with recorded Debrid-Link answ
 		expect(res.redirect).toHaveBeenCalledWith(file.downloadUrl);
 	});
 
-	// The OAuth renewal's own failure is a plain Error that `classifyCastError`
-	// reads as temporary. Pinned so a change to that is a deliberate one.
-	it('answers 503 when a refused OAuth token cannot be renewed', async () => {
+	// Debrid-Link's recorded answer to a refresh token it no longer accepts.
+	// Signing in again on DMM is the only way back, so the player says so.
+	it('sends a refused OAuth token whose renewal is refused to the "sign in again" video', async () => {
 		mockRepository.getDebridLinkCastProfile = vi
 			.fn()
 			.mockResolvedValue({ apiKey: 'viewer-key', refreshToken: 'dead-refresh' });
 		serve([
 			['GET', LIST, BAD_KEY],
-			['POST', /oauth\/token/, { status: 400, body: { error: 'invalid_grant' } }],
+			['POST', /oauth\/token/, invalidGrant],
+		]);
+
+		const res = await runItem(SHOW);
+
+		expect(res.redirect).toHaveBeenCalledWith(307, videoUrl('sign-in-again'));
+		expect(res.status).not.toHaveBeenCalledWith(503);
+	});
+
+	// A renewal that never reached Debrid-Link says nothing about the token.
+	it('answers 503 when the OAuth renewal itself cannot reach Debrid-Link', async () => {
+		mockRepository.getDebridLinkCastProfile = vi
+			.fn()
+			.mockResolvedValue({ apiKey: 'viewer-key', refreshToken: 'live-refresh' });
+		serve([
+			['GET', LIST, BAD_KEY],
+			['POST', /oauth\/token/, { status: 502, contentType: 'text/html', body: '<html>' }],
 		]);
 
 		const res = await runItem(SHOW);
 
 		expect(res.status).toHaveBeenCalledWith(503);
-		expect(res.status).not.toHaveBeenCalledWith(500);
+		expect(res.redirect).not.toHaveBeenCalled();
 	});
 });
 
