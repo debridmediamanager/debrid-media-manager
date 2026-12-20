@@ -732,6 +732,72 @@ export const openApiDocument = {
 				},
 			},
 		},
+		'/api/sponsor/provider-key': (() => {
+			const linked = ok('What is linked, masked', {
+				type: 'object',
+				properties: {
+					linked: {
+						type: 'array',
+						items: {
+							type: 'object',
+							properties: {
+								service: { enum: ['tb', 'pm', 'oc'] },
+								label: { type: 'string' },
+								hint: {
+									type: 'string',
+									description:
+										'The key masked to its first and last four characters',
+								},
+								updatedAt: { type: 'string', format: 'date-time' },
+							},
+						},
+					},
+					hint: { type: 'string', description: 'POST only: the new key, masked' },
+				},
+			});
+			const common = {
+				tags: ['Sponsors'],
+				security: sponsorKey,
+				externalDocs: { url: `${REPO}/sponsor-api.md#link-a-provider-key-for-torznab` },
+			};
+			const service = { enum: ['tb', 'pm', 'oc'] };
+			const limit = `**Limit:** ${RATE_LIMIT_CONFIGS.sponsor.rateLimit} per ${RATE_LIMIT_CONFIGS.sponsor.windowSeconds} seconds per address. The DMM API key may also go in \`Authorization: Bearer\`.`;
+			return {
+				get: {
+					...common,
+					operationId: 'listProviderKeys',
+					summary: 'Provider keys linked for Torznab',
+					description: `The TorBox, Premiumize and Offcloud keys the \`tb\`, \`pm\` and \`oc\` Torznab feeds check availability with. Only masked hints are returned.\n\n${limit}`,
+					responses: { '200': linked, ...errors('401', '429') },
+				},
+				post: {
+					...common,
+					operationId: 'linkProviderKey',
+					summary: 'Link a provider key for Torznab',
+					description: `Stores your key for \`service\`, replacing one linked before. DMM checks it with the provider first and answers 400 with the provider's reason when it is refused. The key goes in the body, never in the URL.\n\n${limit}`,
+					requestBody: body(
+						{
+							type: 'object',
+							required: ['service', 'apiKey'],
+							properties: { service, apiKey: { type: 'string' } },
+						},
+						{ service: 'tb', apiKey: '<your TorBox API key>' }
+					),
+					responses: { '200': linked, ...errors('400', '401', '429') },
+				},
+				delete: {
+					...common,
+					operationId: 'unlinkProviderKey',
+					summary: 'Unlink a provider key',
+					description: limit,
+					requestBody: body(
+						{ type: 'object', required: ['service'], properties: { service } },
+						{ service: 'tb' }
+					),
+					responses: { '200': linked, ...errors('400', '401', '429') },
+				},
+			};
+		})(),
 		'/api/sponsor/mediainfo': {
 			post: {
 				tags: ['Sponsors'],

@@ -49,6 +49,10 @@ beforeEach(() => {
 	vi.mocked(repository.listSponsorProviderKeys).mockResolvedValue([]);
 	vi.mocked(repository.setSponsorProviderKey).mockResolvedValue(undefined);
 	vi.mocked(repository.removeSponsorProviderKey).mockResolvedValue(true);
+	// clearAllMocks keeps implementations, so a key one test resolves would
+	// otherwise stay resolvable in the next.
+	vi.mocked(repository.getSponsorByDmmApiKey).mockResolvedValue(null);
+	vi.mocked(repository.getResellerAccess).mockResolvedValue(null);
 	activeSponsor({ shortId: SHORT_ID });
 });
 
@@ -203,5 +207,152 @@ describe('/api/sponsor/provider-key', () => {
 
 		expect(res._getStatusCode()).toBe(503);
 		expect(repository.listSponsorProviderKeys).not.toHaveBeenCalled();
+	});
+
+	// Tools that can send one secret per request (an Infuse search endpoint, an
+	// MCP proxy) link the provider key with the DMM API key alone, the same key
+	// the Torznab and Sponsor API endpoints take.
+	describe('with a sponsor DMM API key instead of a sponsor token', () => {
+		const DMM_KEY = 'a1'.repeat(32);
+		const lookup = (isSponsor: boolean) => ({
+			isSponsor,
+			sources: ['github'] as ('github' | 'patreon')[],
+			shortId: SHORT_ID,
+			githubUsername: 'someone',
+			keyVersion: 1,
+		});
+
+		async function keyed(
+			method: string,
+			headers: Record<string, string>,
+			body?: unknown,
+			query?: Record<string, string>
+		) {
+			const req = createMockRequest({ method, body, headers, query });
+			const res = createMockResponse();
+			await handler(req as never, res as never);
+			return res;
+		}
+
+		it('links a provider key with the DMM key as a Bearer token', async () => {
+			vi.mocked(repository.getSponsorByDmmApiKey).mockResolvedValue(lookup(true));
+
+			const res = await keyed(
+				'POST',
+				{ authorization: `Bearer ${DMM_KEY}` },
+				{ service: 'tb', apiKey: TB_KEY }
+			);
+
+			expect(res._getStatusCode()).toBe(200);
+			expect(repository.getSponsorByDmmApiKey).toHaveBeenCalledWith(DMM_KEY);
+			expect(validateMock).toHaveBeenCalledWith('tb', TB_KEY);
+			expect(repository.setSponsorProviderKey).toHaveBeenCalledWith(SHORT_ID, 'tb', TB_KEY);
+			expect(JSON.stringify(json(res))).not.toContain(TB_KEY);
+			expect(JSON.stringify(json(res))).not.toContain(DMM_KEY);
+		});
+
+		it('lists and unlinks with the DMM key in x-api-key', async () => {
+			vi.mocked(repository.getSponsorByDmmApiKey).mockResolvedValue(lookup(true));
+
+			const listed = await keyed('GET', { 'x-api-key': DMM_KEY });
+			expect(listed._getStatusCode()).toBe(200);
+			expect(json(listed).linked).toEqual([]);
+			expect(repository.listSponsorProviderKeys).toHaveBeenCalledWith(SHORT_ID);
+
+			const removed = await keyed('DELETE', { 'x-api-key': DMM_KEY }, { service: 'pm' });
+			expect(removed._getStatusCode()).toBe(200);
+			expect(repository.removeSponsorProviderKey).toHaveBeenCalledWith(SHORT_ID, 'pm');
+		});
+
+		it('refuses a key whose sponsorship has lapsed', async () => {
+			vi.mocked(repository.getSponsorByDmmApiKey).mockResolvedValue(lookup(false));
+
+			const res = await keyed(
+				'POST',
+				{ authorization: `Bearer ${DMM_KEY}` },
+				{ service: 'tb', apiKey: TB_KEY }
+			);
+
+			expect(res._getStatusCode()).toBe(401);
+			expect(json(res)).toEqual({ error: 'Sponsorship is no longer active' });
+			expect(validateMock).not.toHaveBeenCalled();
+			expect(repository.setSponsorProviderKey).not.toHaveBeenCalled();
+		});
+
+		it('answers 401 for a key no sponsorship has, without echoing it', async () => {
+			const res = await keyed('GET', { 'x-api-key': DMM_KEY });
+
+			expect(res._getStatusCode()).toBe(401);
+			expect(json(res)).toEqual({ error: 'Invalid API key' });
+			expect(repository.listSponsorProviderKeys).not.toHaveBeenCalled();
+		});
+
+		it('answers 503 when the key cannot be looked up', async () => {
+			vi.mocked(repository.getSponsorByDmmApiKey).mockRejectedValue(new Error('db down'));
+
+			const res = await keyed('GET', { authorization: `Bearer ${DMM_KEY}` });
+
+			expect(res._getStatusCode()).toBe(503);
+			expect(repository.listSponsorProviderKeys).not.toHaveBeenCalled();
+		});
+
+		// A key in the URL is in every access log before the handler runs, so the
+		// query string is never read as a credential here.
+		it('does not take the DMM key from the query string', async () => {
+			vi.mocked(repository.getSponsorByDmmApiKey).mockResolvedValue(lookup(true));
+
+			const res = await keyed('GET', {}, undefined, { apikey: DMM_KEY });
+
+			expect(res._getStatusCode()).toBe(401);
+			expect(json(res)).toEqual({ error: 'Sponsors only' });
+			expect(repository.getSponsorByDmmApiKey).not.toHaveBeenCalled();
+		});
+
+		// The web page sends only the signed token; a request carrying both is
+		// answered by the token, exactly as before.
+		it('lets the sponsor token decide when both are sent', async () => {
+			vi.mocked(repository.getSponsorByDmmApiKey).mockResolvedValue(lookup(true));
+			const signed = token();
+			sponsorshipLapsed(SHORT_ID);
+
+			const res = await keyed('GET', { 'x-dmm-sponsor': signed, 'x-api-key': DMM_KEY });
+
+			expect(res._getStatusCode()).toBe(401);
+			expect(repository.getSponsorByDmmApiKey).not.toHaveBeenCalled();
+		});
+
+		it('sends a reseller key in x-api-key down the reseller path', async () => {
+			const membershipKey = `dmr_${'b'.repeat(64)}`;
+			vi.mocked(repository.getResellerAccess).mockResolvedValue({
+				shortId: 'rm0123456789abcd',
+				isSponsor: true,
+			});
+
+			const res = await keyed('GET', { 'x-api-key': membershipKey });
+
+			expect(res._getStatusCode()).toBe(200);
+			expect(repository.getResellerAccess).toHaveBeenCalledWith({ dmmApiKey: membershipKey });
+			expect(repository.getSponsorByDmmApiKey).not.toHaveBeenCalled();
+			expect(repository.listSponsorProviderKeys).toHaveBeenCalledWith('rm0123456789abcd');
+		});
+
+		it('writes neither key to the console', async () => {
+			const spies = (['log', 'info', 'warn', 'error', 'debug'] as const).map((m) =>
+				vi.spyOn(console, m).mockImplementation(() => {})
+			);
+			try {
+				vi.mocked(repository.getSponsorByDmmApiKey).mockResolvedValueOnce(lookup(true));
+				await keyed('POST', { 'x-api-key': DMM_KEY }, { service: 'tb', apiKey: TB_KEY });
+				vi.mocked(repository.getSponsorByDmmApiKey).mockResolvedValueOnce(lookup(false));
+				await keyed('POST', { 'x-api-key': DMM_KEY }, { service: 'tb', apiKey: TB_KEY });
+				await keyed('POST', { 'x-api-key': DMM_KEY }, { service: 'tb', apiKey: TB_KEY });
+
+				const printed = JSON.stringify(spies.flatMap((spy) => spy.mock.calls));
+				expect(printed).not.toContain(DMM_KEY);
+				expect(printed).not.toContain(TB_KEY);
+			} finally {
+				spies.forEach((spy) => spy.mockRestore());
+			}
+		});
 	});
 });

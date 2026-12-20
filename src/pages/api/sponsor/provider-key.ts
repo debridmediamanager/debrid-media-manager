@@ -1,8 +1,9 @@
+import { recordLapsedKeyHit } from '@/services/lapsedKeyHits';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
 import { ProviderProbeError, validateProviderKey } from '@/services/torznab/providerCache';
 import { readBearerKey } from '@/utils/providerKeyHeader';
-import { requireSponsor } from '@/utils/requireSponsor';
+import { requireSponsor, SPONSOR_HEADER } from '@/utils/requireSponsor';
 import { RESELLER_INACTIVE, RESELLER_KEY_PREFIX } from '@/utils/resellerAccess';
 import {
 	isTorznabLiveService,
@@ -24,8 +25,14 @@ import { NextApiRequest, NextApiResponse } from 'next';
  * breaks, and arrives in DMM's own access logs in full - all three are places a
  * debrid key must not be.
  *
- * Regular sponsors use their signed sponsor token. Reseller members use their
- * DMM key as a bearer token, scoped to this endpoint and their own membership.
+ * Three ways in. DMM's own page sends the signed sponsor token. A sponsor's
+ * own tool sends their DMM API key, as `Authorization: Bearer <key>` or in
+ * `x-api-key`, and the key is resolved against the live sponsorship on every
+ * request, as the Torznab gate does: tools that can carry one secret per
+ * request (an Infuse search endpoint, an MCP proxy) cannot also keep a token
+ * fresh. Reseller members send their `dmr_` key the same way, scoped to their
+ * own membership. Never the query string: a key there is in the access log
+ * before this handler runs.
  */
 
 export interface LinkedProviderResponse {
@@ -51,18 +58,51 @@ async function listFor(shortId: string): Promise<LinkedProviderResponse[]> {
 	}));
 }
 
+/** The DMM API key from `Authorization: Bearer` or `x-api-key`, headers only. */
+function presentedKey(req: NextApiRequest): string | null {
+	const bearer = readBearerKey(req);
+	if (bearer) return bearer;
+	const header = req.headers['x-api-key'];
+	return typeof header === 'string' && header.trim() ? header.trim() : null;
+}
+
 async function providerKeyOwner(req: NextApiRequest, res: NextApiResponse) {
-	const key = readBearerKey(req);
-	if (!key?.startsWith(RESELLER_KEY_PREFIX)) return requireSponsor(req, res);
+	const key = presentedKey(req);
+
+	if (key?.startsWith(RESELLER_KEY_PREFIX)) {
+		try {
+			const membership = await db.getResellerAccess({ dmmApiKey: key });
+			if (membership?.isSponsor) return membership;
+			res.status(401).json({ error: RESELLER_INACTIVE });
+		} catch {
+			res.status(503).json({ error: 'Could not verify membership right now' });
+		}
+		return null;
+	}
+
+	// The page's signed token decides whenever it is sent, so the page behaves
+	// exactly as before whatever else rides along.
+	if (!key || req.headers[SPONSOR_HEADER] !== undefined) return requireSponsor(req, res);
 
 	try {
-		const membership = await db.getResellerAccess({ dmmApiKey: key });
-		if (membership?.isSponsor) return membership;
-		res.status(401).json({ error: RESELLER_INACTIVE });
+		const sponsor = await db.getSponsorByDmmApiKey(key);
+		if (!sponsor) {
+			res.status(401).json({ error: 'Invalid API key' });
+			return null;
+		}
+		// Split from "invalid" as the zurg and Newznab gates split it: the key is
+		// a sha256 digest, so there is nothing to enumerate, and a lapsed sponsor
+		// told "invalid" re-copies the same key forever.
+		if (!sponsor.isSponsor) {
+			recordLapsedKeyHit(sponsor, 'sponsor-api');
+			res.status(401).json({ error: 'Sponsorship is no longer active' });
+			return null;
+		}
+		return sponsor;
 	} catch {
-		res.status(503).json({ error: 'Could not verify membership right now' });
+		res.status(503).json({ error: 'Could not verify sponsorship right now' });
+		return null;
 	}
-	return null;
 }
 
 async function handler(req: NextApiRequest, res: NextApiResponse) {
