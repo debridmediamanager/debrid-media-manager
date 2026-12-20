@@ -6,6 +6,7 @@ import { downloadMagnetFile } from '@/utils/downloadMagnet';
 import { reporterIdFor } from '@/utils/reporterId';
 import { borderColor, fileSize, isAvailable, totalFileSize } from '@/utils/results';
 import type { SubtitleLanguageMap } from '@/utils/subtitleCoverage';
+import { TB_HELD_ELSEWHERE_TITLE } from '@/utils/tbHeldElsewhere';
 import {
 	getBiggestVideoFile,
 	openWatch,
@@ -50,6 +51,8 @@ type MovieSearchResultsProps = {
 	debridLinkKey?: string | null;
 	player: string;
 	hashAndProgress: Record<string, number>;
+	/** Hashes TorBox holds only under another hash: shown as held, never removable here. */
+	tbHeldElsewhere?: ReadonlySet<string>;
 	handleShowInfo: (result: SearchResult) => void;
 	handleCast: (hash: string) => Promise<void>;
 	handleCastTorBox?: (hash: string) => Promise<void>;
@@ -103,6 +106,7 @@ const MovieSearchResults = ({
 	debridLinkKey,
 	player,
 	hashAndProgress,
+	tbHeldElsewhere,
 	handleShowInfo,
 	handleCast,
 	handleCastTorBox,
@@ -841,22 +845,34 @@ const MovieSearchResults = ({
 										className="inline-flex max-w-full flex-wrap items-center gap-1"
 									>
 										{/* — TB — */}
-										{torboxKey && inLibrary('tb', r.hash) && (
-											<button
-												className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
-												onClick={() => handleDeleteTb(r.hash)}
-												disabled={isLoading}
-											>
-												{isLoading ? (
-													<Loader2 className="inline-block h-3 w-3 animate-spin" />
-												) : (
-													<X className="mr-2 inline h-3 w-3" />
-												)}
-												{isLoading
-													? 'Removing...'
-													: `TB (${hashAndProgress[`tb:${r.hash}`] + '%'})`}
-											</button>
-										)}
+										{torboxKey &&
+											inLibrary('tb', r.hash) &&
+											!tbHeldElsewhere?.has(r.hash) && (
+												<button
+													className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
+													onClick={() => handleDeleteTb(r.hash)}
+													disabled={isLoading}
+												>
+													{isLoading ? (
+														<Loader2 className="inline-block h-3 w-3 animate-spin" />
+													) : (
+														<X className="mr-2 inline h-3 w-3" />
+													)}
+													{isLoading
+														? 'Removing...'
+														: `TB (${hashAndProgress[`tb:${r.hash}`] + '%'})`}
+												</button>
+											)}
+										{torboxKey &&
+											inLibrary('tb', r.hash) &&
+											tbHeldElsewhere?.has(r.hash) && (
+												<span
+													className="inline cursor-default rounded border-2 border-red-500/60 bg-red-900/20 px-1 text-xs text-red-100"
+													title={TB_HELD_ELSEWHERE_TITLE}
+												>
+													{`TB (${hashAndProgress[`tb:${r.hash}`] + '%'})`}
+												</span>
+											)}
 										{torboxKey && notInLibrary('tb', r.hash) && (
 											<TorBoxActions
 												cacheOnly={tbCacheOnly}

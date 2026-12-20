@@ -8,6 +8,7 @@ import { getEpisodeCountClass, getEpisodeCountLabel } from '@/utils/episodeUtils
 import { reporterIdFor } from '@/utils/reporterId';
 import { borderColor, episodeSize, fileSize, isAvailable, totalFileSize } from '@/utils/results';
 import type { SubtitleLanguageMap } from '@/utils/subtitleCoverage';
+import { TB_HELD_ELSEWHERE_TITLE } from '@/utils/tbHeldElsewhere';
 import {
 	getBiggestVideoFile,
 	openWatch,
@@ -55,6 +56,8 @@ type TvSearchResultsProps = {
 	debridLinkKey?: string | null;
 	player: string;
 	hashAndProgress: Record<string, number>;
+	/** Hashes TorBox holds only under another hash: shown as held, never removable here. */
+	tbHeldElsewhere?: ReadonlySet<string>;
 	handleShowInfo: (result: SearchResult) => void;
 	/**
 	 * Absent on the anime page: Stremio casts are keyed by IMDb season and
@@ -115,6 +118,7 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 	debridLinkKey,
 	player,
 	hashAndProgress,
+	tbHeldElsewhere,
 	handleShowInfo,
 	handleCast,
 	handleCastTorBox,
@@ -774,24 +778,36 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 												className="inline-flex max-w-full flex-wrap items-center gap-1"
 											>
 												{/* — TB — */}
-												{torboxKey && inLibrary('tb', r.hash) && (
-													<button
-														className="haptic-sm inline rounded border-2 border-yellow-500 bg-yellow-900/30 px-1 text-xs text-yellow-100 transition-colors hover:bg-yellow-800/50"
-														onClick={() => deleteTb(r.hash)}
-														disabled={isLoading}
-													>
-														{isLoading ? (
-															<span className="inline-block animate-spin">
-																⌛
-															</span>
-														) : (
-															<X className="mr-2 inline h-3 w-3" />
-														)}
-														{isLoading
-															? 'Removing...'
-															: `TB (${hashAndProgress[`tb:${r.hash}`] + '%'})`}
-													</button>
-												)}
+												{torboxKey &&
+													inLibrary('tb', r.hash) &&
+													!tbHeldElsewhere?.has(r.hash) && (
+														<button
+															className="haptic-sm inline rounded border-2 border-yellow-500 bg-yellow-900/30 px-1 text-xs text-yellow-100 transition-colors hover:bg-yellow-800/50"
+															onClick={() => deleteTb(r.hash)}
+															disabled={isLoading}
+														>
+															{isLoading ? (
+																<span className="inline-block animate-spin">
+																	⌛
+																</span>
+															) : (
+																<X className="mr-2 inline h-3 w-3" />
+															)}
+															{isLoading
+																? 'Removing...'
+																: `TB (${hashAndProgress[`tb:${r.hash}`] + '%'})`}
+														</button>
+													)}
+												{torboxKey &&
+													inLibrary('tb', r.hash) &&
+													tbHeldElsewhere?.has(r.hash) && (
+														<span
+															className="inline cursor-default rounded border-2 border-yellow-500/60 bg-yellow-900/20 px-1 text-xs text-yellow-100"
+															title={TB_HELD_ELSEWHERE_TITLE}
+														>
+															{`TB (${hashAndProgress[`tb:${r.hash}`] + '%'})`}
+														</span>
+													)}
 												{torboxKey && notInLibrary('tb', r.hash) && (
 													<TorBoxActions
 														cacheOnly={tbCacheOnly}

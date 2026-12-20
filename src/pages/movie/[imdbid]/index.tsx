@@ -259,6 +259,7 @@ const MovieSearch: FunctionComponent = () => {
 	// Use shared hooks
 	const {
 		hashAndProgress,
+		tbHeldElsewhere,
 		fetchHashAndProgress,
 		addRd,
 		addAd,
@@ -1102,6 +1103,7 @@ const MovieSearch: FunctionComponent = () => {
 								debridLinkKey={debridLinkKey}
 								player={player}
 								hashAndProgress={hashAndProgress}
+								tbHeldElsewhere={tbHeldElsewhere}
 								handleShowInfo={handleShowInfo}
 								handleCast={handleCast}
 								handleCastTorBox={torboxKey ? handleCastTorBox : undefined}

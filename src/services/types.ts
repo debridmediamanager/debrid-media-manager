@@ -154,6 +154,8 @@ export interface TorBoxTorrentInfo {
 	files: TorBoxFile[] | null;
 	inactive_check: number;
 	availability: number;
+	/** Other hashes TorBox files this torrent under (see utils/tbHeldElsewhere). */
+	alternative_hashes?: string[];
 }
 
 export interface TorBoxUser {

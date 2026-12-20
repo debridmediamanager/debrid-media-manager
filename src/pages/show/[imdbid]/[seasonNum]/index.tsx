@@ -439,6 +439,7 @@ const TvSearch: FunctionComponent = () => {
 	// Use shared hooks
 	const {
 		hashAndProgress,
+		tbHeldElsewhere,
 		fetchHashAndProgress,
 		addRd,
 		addAd,
@@ -647,6 +648,7 @@ const TvSearch: FunctionComponent = () => {
 						{ id: runToast }
 					)
 				);
+				if (plan.service === 'tb') await fetchHashAndProgress();
 				toast.dismiss(runToast);
 
 				const parts: string[] = [];
@@ -684,7 +686,15 @@ const TvSearch: FunctionComponent = () => {
 				toast.error('The run failed part way through.', { id: runToast });
 			}
 		},
-		[showInfo, discoverSeasons, runSeasons, torboxKey, premiumizeKey, offcloudKey]
+		[
+			showInfo,
+			discoverSeasons,
+			runSeasons,
+			torboxKey,
+			premiumizeKey,
+			offcloudKey,
+			fetchHashAndProgress,
+		]
 	);
 
 	const instantServices = INSTANT_SERVICES.filter(
@@ -1495,7 +1505,17 @@ const TvSearch: FunctionComponent = () => {
 				result[entry.available] && result.videoCount === 1 && !isCyrillicLed(result.title)
 		);
 
+	// A TorBox bulk add reads the library once at the end, so a release TorBox
+	// filed under another hash shows as held (tbHeldElsewhere).
 	async function handleInstantWholeSeason(entry: (typeof INSTANT_SERVICES)[number]) {
+		try {
+			await instantWholeSeason(entry);
+		} finally {
+			if (entry.service === 'tb') await fetchHashAndProgress();
+		}
+	}
+
+	async function instantWholeSeason(entry: (typeof INSTANT_SERVICES)[number]) {
 		const { service, label } = entry;
 		const candidates = getCompleteSeasonTorrents(entry);
 		if (candidates.length === 0) {
@@ -1535,7 +1555,17 @@ const TvSearch: FunctionComponent = () => {
 		);
 	}
 
+	// A TorBox bulk add reads the library once at the end, so a release TorBox
+	// filed under another hash shows as held (tbHeldElsewhere).
 	async function handleInstantEveryEpisode(entry: (typeof INSTANT_SERVICES)[number]) {
+		try {
+			await instantEveryEpisode(entry);
+		} finally {
+			if (entry.service === 'tb') await fetchHashAndProgress();
+		}
+	}
+
+	async function instantEveryEpisode(entry: (typeof INSTANT_SERVICES)[number]) {
 		const { service, label } = entry;
 		const individualEpisodes = getIndividualEpisodeTorrents(entry);
 		if (individualEpisodes.length === 0) {
@@ -2285,6 +2315,7 @@ const TvSearch: FunctionComponent = () => {
 						debridLinkKey={debridLinkKey}
 						player={player}
 						hashAndProgress={hashAndProgress}
+						tbHeldElsewhere={tbHeldElsewhere}
 						handleShowInfo={handleShowInfo}
 						handleCast={handleCast}
 						handleCastTorBox={torboxKey ? handleCastTorBox : undefined}

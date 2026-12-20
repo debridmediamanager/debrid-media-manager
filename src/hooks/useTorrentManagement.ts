@@ -48,6 +48,7 @@ import {
 import { shareDlAnswer } from '@/utils/dlAvailability';
 import { convertToUserTorrent } from '@/utils/fetchTorrents';
 import { removeProviderRows } from '@/utils/removeProviderRows';
+import { tbHeldUnderAnotherHash } from '@/utils/tbHeldElsewhere';
 import { generateTokenAndHash } from '@/utils/token';
 import { TRANSFER_LABELS, TRANSFER_STEP_TOAST_MS, TRANSFER_TOAST_MS } from '@/utils/transferPhase';
 import { exceedsTransferSizeCap, tooLargeMessage } from '@/utils/transferSize';
@@ -120,6 +121,10 @@ export function useTorrentManagement(
 		libraryItems,
 	} = useLibraryCache();
 
+	// Hashes whose `tb:` key comes only from another TorBox row's alternatives (tbHeldElsewhere).
+	const [tbHeldElsewhere, setTbHeldElsewhere] = useState<ReadonlySet<string>>(new Set());
+	const tbHeldElsewhereRef = useRef<ReadonlySet<string>>(new Set());
+
 	const fetchHashAndProgress = useCallback(async (hash?: string) => {
 		const torrents = await torrentDB.all();
 		const records: Record<string, number> = {};
@@ -127,7 +132,25 @@ export function useTorrentManagement(
 			if (hash && t.hash !== hash) continue;
 			records[`${t.id.substring(0, 3)}${t.hash}`] = t.progress;
 		}
-		setHashAndProgress((prev) => ({ ...prev, ...records }));
+		if (hash) {
+			setHashAndProgress((prev) => ({ ...prev, ...records }));
+			return;
+		}
+		// A full read also shows releases TorBox holds under another hash, and
+		// stops showing ones it no longer does.
+		const held = tbHeldUnderAnotherHash(torrents);
+		const dropped = [...tbHeldElsewhereRef.current].filter(
+			(h) => !held.has(h) && !(`tb:${h}` in records)
+		);
+		const heldHashes = new Set(held.keys());
+		tbHeldElsewhereRef.current = heldHashes;
+		setTbHeldElsewhere(heldHashes);
+		setHashAndProgress((prev) => {
+			const next = { ...prev, ...records };
+			for (const h of dropped) delete next[`tb:${h}`];
+			for (const [h, progress] of held) next[`tb:${h}`] = progress;
+			return next;
+		});
 	}, []);
 
 	// A page opened before the library finished loading read no put.io rows from the
@@ -1149,6 +1172,7 @@ export function useTorrentManagement(
 
 	return {
 		hashAndProgress,
+		tbHeldElsewhere,
 		fetchHashAndProgress,
 		addRd,
 		addAd,
