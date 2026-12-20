@@ -1,7 +1,8 @@
 import { DebridLinkError } from '@/services/debridLink';
 import { repository } from '@/services/repository';
+import invalidGrant from '@/test/fixtures/debridlink/oauth-refresh-invalid-grant-2026-12-21.json';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { withDebridLinkCastToken } from './debridLinkCastToken';
+import { SIBLING_RENEWAL_WAIT_MS, withDebridLinkCastToken } from './debridLinkCastToken';
 
 vi.mock('@/services/repository');
 const db = vi.mocked(repository);
@@ -16,7 +17,10 @@ beforeEach(() => {
 	db.getDebridLinkCastProfile = vi.fn().mockResolvedValue(profile);
 	db.saveDebridLinkCastProfile = vi.fn().mockResolvedValue({});
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+	vi.useRealTimers();
+	vi.unstubAllGlobals();
+});
 
 const expired = () => new DebridLinkError('Expired', 'badToken');
 const operation = () =>
@@ -65,5 +69,70 @@ describe('Cast credential renewal', () => {
 		});
 		expect(rejected).toHaveBeenCalledTimes(2);
 		expect(fetchMock).toHaveBeenCalledTimes(1);
+	});
+});
+
+describe('a refresh token Debrid-Link refuses', () => {
+	/** Debrid-Link's recorded answer to a refresh token it no longer accepts. */
+	const refused = () =>
+		new Response(JSON.stringify(invalidGrant.body), {
+			status: invalidGrant.status,
+			headers: { 'Content-Type': invalidGrant.contentType },
+		});
+
+	it('reads as a refused key once no other worker renewed it', async () => {
+		vi.useFakeTimers();
+		fetchMock.mockImplementation(async () => refused());
+		const pending = withDebridLinkCastToken('viewer', profile, operation());
+		const outcome = expect(pending).rejects.toMatchObject({ code: 'badToken' });
+		await vi.advanceTimersByTimeAsync(SIBLING_RENEWAL_WAIT_MS);
+		await outcome;
+		expect(db.saveDebridLinkCastProfile).not.toHaveBeenCalled();
+	});
+
+	// DMM runs several replicas. One that renewed a moment ago may have spent
+	// the refresh token this one then sends.
+	it('plays with the token another replica saved before the refusal', async () => {
+		db.getDebridLinkCastProfile = vi
+			.fn()
+			.mockResolvedValueOnce(profile)
+			.mockResolvedValue({ apiKey: 'sibling', refreshToken: 'sibling-refresh' });
+		fetchMock.mockImplementation(async () => refused());
+
+		expect(await withDebridLinkCastToken('viewer', profile, operation())).toBe(
+			'playable:sibling'
+		);
+		expect(db.saveDebridLinkCastProfile).not.toHaveBeenCalled();
+	});
+
+	it('plays with the token another replica saves just after the refusal', async () => {
+		vi.useFakeTimers();
+		db.getDebridLinkCastProfile = vi
+			.fn()
+			.mockResolvedValueOnce(profile)
+			.mockResolvedValueOnce(profile)
+			.mockResolvedValue({ apiKey: 'sibling', refreshToken: 'sibling-refresh' });
+		fetchMock.mockImplementation(async () => refused());
+
+		const pending = withDebridLinkCastToken('viewer', profile, operation());
+		await vi.advanceTimersByTimeAsync(SIBLING_RENEWAL_WAIT_MS);
+
+		expect(await pending).toBe('playable:sibling');
+	});
+
+	it('answers a renewal that never reached Debrid-Link as a plain failure, not a refused key', async () => {
+		fetchMock.mockRejectedValue(new TypeError('fetch failed'));
+		const failure = await withDebridLinkCastToken('viewer', profile, operation()).catch(
+			(error) => error
+		);
+		expect(failure).not.toBeInstanceOf(DebridLinkError);
+	});
+
+	it('reads a stored profile that lost its refresh token as a refused key', async () => {
+		db.getDebridLinkCastProfile = vi.fn().mockResolvedValue({ apiKey: 'expired' });
+		await expect(withDebridLinkCastToken('viewer', profile, operation())).rejects.toMatchObject(
+			{ code: 'badToken' }
+		);
+		expect(fetchMock).not.toHaveBeenCalled();
 	});
 });

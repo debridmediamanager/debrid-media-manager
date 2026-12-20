@@ -11,6 +11,24 @@ interface CastCredential {
 // browser may already have renewed the rejected access token.
 const renewing = new Map<string, Promise<string>>();
 
+/** How long to wait for a sibling replica's renewal to be saved. */
+export const SIBLING_RENEWAL_WAIT_MS = 2_000;
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** The stored access token when another worker renewed after `seen`, else null. */
+async function renewedElsewhere(userId: string, seen: CastCredential): Promise<string | null> {
+	for (const wait of [0, SIBLING_RENEWAL_WAIT_MS]) {
+		if (wait) await sleep(wait);
+		const stored = await db.getDebridLinkCastProfile(userId);
+		if (!stored) return null;
+		if (stored.apiKey !== seen.apiKey || stored.refreshToken !== seen.refreshToken) {
+			return stored.apiKey;
+		}
+	}
+	return null;
+}
+
 async function renew(userId: string, rejected: CastCredential): Promise<string> {
 	const pending = renewing.get(userId);
 	if (pending) return pending;
@@ -34,6 +52,12 @@ async function renew(userId: string, rejected: CastCredential): Promise<string> 
 		// DMM helps then, so it is read like a refused key. Any other failure,
 		// an outage or a timeout included, says nothing about the token.
 		if (result.body.error === 'invalid_grant') {
+			// DMM runs several replicas and this map only coalesces inside one. A
+			// sibling may have renewed with the same refresh token a moment ago,
+			// which Debrid-Link may then refuse here, so a newer stored credential
+			// wins before the member is told to sign in again.
+			const renewed = await renewedElsewhere(userId, current);
+			if (renewed) return renewed;
 			throw new DebridLinkError(
 				'Debrid-Link sign-in expired - sign in again on DMM',
 				BAD_TOKEN
