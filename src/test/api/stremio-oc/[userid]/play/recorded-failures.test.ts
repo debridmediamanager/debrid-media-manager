@@ -169,8 +169,9 @@ describe('/api/stremio-oc/[userid]/play/[hash] with recorded Offcloud answers', 
 	});
 
 	// An item can be removed between the add and the explore - by the viewer, or
-	// by a parallel play's cleanup. The item this play added is still removed.
-	it('sends a release whose item vanished to "file not available", and still cleans up', async () => {
+	// by a parallel play's cleanup. Either way the next try adds it again and
+	// plays, so this is temporary. The item this play added is still removed.
+	it('answers 503 when the item vanished mid-play, and still cleans up', async () => {
 		const calls = serve([
 			['GET', /\/api\/cloud\/history/, ok([])],
 			['POST', /\/api\/cloud$/, added],
@@ -181,8 +182,37 @@ describe('/api/stremio-oc/[userid]/play/[hash] with recorded Offcloud answers', 
 
 		const res = await runHash();
 
-		expect(res.redirect).toHaveBeenCalledWith(307, videoUrl('file-unavailable'));
+		expect(res.status).toHaveBeenCalledWith(503);
+		expect(res.redirect).not.toHaveBeenCalled();
 		expect(calls).toContain('GET https://offcloud.com/api/cloud/remove/req1');
+	});
+
+	// The same release as a base32 exact topic. History lists it in hex; matched
+	// raw, the member's own item was missed, re-added and then removed.
+	it("never removes the member's own item when the cast carries a base32 hash", async () => {
+		const calls = serve([
+			[
+				'GET',
+				/\/api\/cloud\/history/,
+				ok([
+					{
+						requestId: 'theirs',
+						fileName: 'Release',
+						status: 'downloaded',
+						originalLink: `magnet:?xt=urn:btih:${HASH}`,
+					},
+				]),
+			],
+			['POST', /\/api\/cloud$/, ok({ ...(added.body as object), requestId: 'theirs' })],
+			['GET', /\/api\/cloud\/explore\//, ok([`${CDN}/Release.mkv`])],
+			['POST', /\/api\/cache\/info/, ok([])],
+			['GET', /\/api\/cloud\/remove\//, ok({ success: true })],
+		]);
+
+		const res = await runHash({ hash: '3WBFL3G4PSSV7MF37AJSHWDQMLNR63I4' });
+
+		expect(res.redirect).toHaveBeenCalledWith(`${CDN}/Release.mkv`);
+		expect(calls.some((call) => call.includes('/cloud/remove/'))).toBe(false);
 	});
 
 	it('sends a release with no video to "file not available", and still cleans up', async () => {

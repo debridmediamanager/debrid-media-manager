@@ -12,6 +12,7 @@ import {
 import { repository as db } from '@/services/repository';
 import { classifyCastError } from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
+import { toMagnetUri } from '@/utils/extractHashes';
 import { matchOffcloudFile, offcloudVideoFiles } from '@/utils/offcloudCastFiles';
 import { NextApiRequest, NextApiResponse } from 'next';
 
@@ -41,7 +42,11 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 async function findExistingItem(apiKey: string, hash: string) {
 	try {
 		const history = await getOffcloudHistory(apiKey);
-		const wanted = hash.toLowerCase();
+		// History links come back with hex hashes, and a cast can carry the
+		// base32 form of the same one. Compared raw, a base32 cast missed the
+		// member's own item, the add returned its id, and the cleanup deleted it.
+		const wanted = extractBtih(toMagnetUri(hash));
+		if (!wanted) return { found: null, known: false };
 		const found = history.find(
 			(item) => extractBtih(item.originalLink ?? '') === wanted && !!item.requestId
 		);
@@ -144,7 +149,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		}
 
 		const [links, info] = await Promise.all([
-			exploreOffcloudCloud(apiKey, requestId),
+			// The id came from this play's own add or history read a moment ago,
+			// so "not found" here means a concurrent play of the same release
+			// removed it, not that the release is gone: the next try works.
+			exploreOffcloudCloud(apiKey, requestId).catch((error) => {
+				if (classifyCastError(error) === 'gone') {
+					throw Object.assign(new Error(`request ${requestId} vanished during play`), {
+						code: 'raced',
+					});
+				}
+				throw error;
+			}),
 			// Names, folders and sizes. Best effort: without it the join still
 			// yields the decoded basenames out of the CDN paths, which is all the
 			// file match needs.
