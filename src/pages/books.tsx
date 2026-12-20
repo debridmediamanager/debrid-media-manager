@@ -425,7 +425,7 @@ export default function BooksPage() {
 													: cached
 														? `Cached on ${PROVIDER_LABEL[p]}: add it to your library`
 														: p === 'tb' && tbCacheOnly
-															? 'Not seen cached on TorBox: your Settings add only cached releases, so TorBox may refuse it'
+															? `${book.checked ? 'Not seen cached' : 'Not checked'} on TorBox: your Settings add only cached releases, so TorBox may refuse it`
 															: book.checked
 																? `Not seen cached on ${PROVIDER_LABEL[p]}: adding it starts a download there`
 																: `Not checked on ${PROVIDER_LABEL[p]} yet: adding it may start a download there`

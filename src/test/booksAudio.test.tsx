@@ -108,10 +108,33 @@ it('keeps TorBox adds cache-only when Settings asks for it', async () => {
 		within(list)
 			.getByRole('button', { name: /TorBox/ })
 			.getAttribute('title')
-	).toMatch(/add only cached releases/);
+	).toBe(
+		'Not seen cached on TorBox: your Settings add only cached releases, so TorBox may refuse it'
+	);
 	fireEvent.click(within(list).getByRole('button', { name: /TorBox/ }));
 	await waitFor(() => expect(handleAddAsMagnetInTb).toHaveBeenCalledTimes(1));
 	expect(vi.mocked(handleAddAsMagnetInTb).mock.calls[0][4]).toEqual({ cacheOnly: true });
+});
+
+it('says a never-checked audiobook was not checked, also under cache-only', async () => {
+	localStorage.setItem('settings:tbCacheOnly', 'true');
+	vi.stubGlobal(
+		'fetch',
+		vi
+			.fn()
+			.mockResolvedValue(
+				Response.json({ results: [{ ...DUNE, checked: false }], hasMore: false })
+			)
+	);
+	render(<BooksPage />);
+	fireEvent.click(screen.getByTestId('books-kind-audio'));
+	search('Dune');
+	const list = await screen.findByTestId('audiobooks-results');
+	expect(
+		within(list)
+			.getByRole('button', { name: /TorBox/ })
+			.getAttribute('title')
+	).toMatch(/^Not checked on TorBox: your Settings add only cached releases/);
 });
 
 it('does not call a never-checked audiobook uncached', async () => {
