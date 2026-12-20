@@ -106,12 +106,15 @@ const providersOf = (r: Pick<Row, 'cachedTb' | 'cachedPm' | 'cachedAd'>): BookPr
 		.map(([p]) => p);
 
 /**
- * Some LibGen comics rows carry the uploader's Windows path as their title
- * (`L:\\comics4\\0day\\Comics\\100 Balas\\100 Balas 072`, 84k rows on 2026-12-20).
+ * Some LibGen rows carry the uploader's Windows path as their title
+ * (`L:\\comics4\\0day\\Comics\\100 Balas\\100 Balas 072`, 84,306 rows on 2026-12-20).
  * Show the file's own name; the path stays searchable.
  */
 export function displayTitle(title: string): string {
-	if (!title.includes('\\')) return title;
+	// Only a drive-letter path (84,306 of the 84,894 titles with a backslash on 2026-12-20):
+	// the others escape punctuation ("The Hunger Games \\( PDFDrive.com \\)") or use it
+	// as a separator inside a real title ("HTML\\CSS\\JavaScript").
+	if (!/^[A-Za-z]:\\/.test(title)) return title;
 	const leaf = title.slice(title.lastIndexOf('\\') + 1).trim();
 	return leaf || title;
 }

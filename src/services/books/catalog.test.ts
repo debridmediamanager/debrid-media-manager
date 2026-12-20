@@ -81,5 +81,12 @@ describe('displayTitle', () => {
 		expect(displayTitle('Dune')).toBe('Dune');
 		expect(displayTitle('10.1093/nq%2Fcxlix.aug01.82a')).toBe('10.1093/nq%2Fcxlix.aug01.82a');
 		expect(displayTitle('ends with a slash\\')).toBe('ends with a slash\\');
+		// Real cached catalog rows whose backslashes escape punctuation or join words.
+		for (const title of [
+			'SCollins 1 - The Hunger Games \\( PDFDrive.com \\).mobi',
+			'História da filosofia ocidental \\(Box\\)',
+			'HTML\\CSS\\JavaScript网页制作从入门到精通',
+		])
+			expect(displayTitle(title)).toBe(title);
 	});
 });
