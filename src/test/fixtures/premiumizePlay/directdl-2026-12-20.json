@@ -1,5 +1,5 @@
 {
-	"_comment": "Real transfer/directdl answers from the Premiumize premium test account, 2026-12-20. Signed CDN path segments (customer id, expiry, signature) are replaced by /redacted/. DMM Cast for Premiumize offered disc_image, split_zip and rar_set as streams and their play links answered a bare 500. bad_key is the answer to a key Premiumize does not accept.",
+	"_comment": "Real transfer/directdl answers from the Premiumize premium test account, 2026-12-20. Signed CDN path segments (customer id, expiry, signature) are replaced by /redacted/. DMM Cast for Premiumize offered disc_image, split_zip and rar_set as streams and their play links answered a bare 500. bad_key is the answer to a key Premiumize does not accept. uncached is a random hash that cache/check reports as not cached.",
 	"bad_key": {
 		"body": {
 			"status": "error",
@@ -896,6 +896,21 @@
 			"location": "https://3-cdn2-ovh-fra.energycdn.com/redacted/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z04",
 			"filename": "Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER/Heat.1995.2160p.BluRay.HEVC.DTS-HD.MA.5.1-MiXER.z04",
 			"filesize": 10737418240
+		}
+	},
+	"uncached": {
+		"hash": "b9d05b1acb321d9f4604fe747861f436900ad7b4",
+		"body": {
+			"status": "error",
+			"message": "Unsupported link for direct download.",
+			"code": "service_unsupported"
+		},
+		"cache_check": {
+			"status": "success",
+			"response": [false],
+			"transcoded": [null],
+			"filename": [null],
+			"filesize": [0]
 		}
 	}
 }

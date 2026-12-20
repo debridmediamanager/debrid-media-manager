@@ -1,3 +1,4 @@
+// @vitest-environment node
 /**
  * The Premiumize play route against real `transfer/directdl` answers.
  *
@@ -17,13 +18,19 @@ vi.mock('@/services/repository');
 
 const mockRepository = vi.mocked(repository);
 
-const answer = (body: unknown) =>
-	vi.fn().mockResolvedValue(
-		new Response(JSON.stringify(body), {
-			status: 200,
-			headers: { 'content-type': 'application/json' },
-		})
+const json = (body: unknown) =>
+	new Response(JSON.stringify(body), {
+		status: 200,
+		headers: { 'content-type': 'application/json' },
+	});
+
+/** Premiumize answering `directdl` with `body`, and `cache/check` with `cacheCheck`. */
+const answer = (body: unknown, cacheCheck: unknown = { status: 'error', code: 'unexpected' }) =>
+	vi.fn(async (url: string | URL) =>
+		json(String(url).endsWith('/cache/check') ? cacheCheck : body)
 	);
+
+const cachedCheck = { ...fixture.uncached.cache_check, response: [true], filesize: ['1'] };
 
 const play = async (hash: string, file?: string) => {
 	const res = createMockResponse();
@@ -69,6 +76,64 @@ describe('/api/stremio-pm/[userid]/play/[hash] with real directdl answers', () =
 		const res = await play(fixture.playable.hash);
 
 		expect(res.redirect).toHaveBeenCalledWith(307, videoUrl('sign-in-again-pm'));
+	});
+
+	// Premiumize answers a magnet it does not hold with `service_unsupported`.
+	// Retrying cannot help, so the player is told to pick another stream
+	// instead of a 503 it would repeat.
+	it('sends a release that is no longer cached to "file not available"', async () => {
+		const fetch = answer(fixture.uncached.body, fixture.uncached.cache_check);
+		vi.stubGlobal('fetch', fetch);
+
+		const res = await play(fixture.uncached.hash);
+
+		expect(res.redirect).toHaveBeenCalledWith(307, videoUrl('file-unavailable'));
+		expect(res.setHeader).toHaveBeenCalledWith('Cache-Control', 'no-store');
+		// The server path: Premiumize itself, the viewer's key, the magnet.
+		const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+		expect(url).toBe('https://www.premiumize.me/api/transfer/directdl');
+		expect((init.headers as Record<string, string>).Authorization).toBe('Bearer viewer-key');
+		expect(String(init.body)).toContain(`btih%3A${fixture.uncached.hash}`);
+	});
+
+	// The same miss also comes back as `transient_error` (src/services/premiumize.ts);
+	// this envelope is the recorded one with that code swapped in.
+	it('reads a transient_error as a miss when cache/check says the release is gone', async () => {
+		const body = { ...fixture.uncached.body, code: 'transient_error' };
+		vi.stubGlobal('fetch', answer(body, fixture.uncached.cache_check));
+
+		const res = await play(fixture.uncached.hash);
+
+		expect(res.redirect).toHaveBeenCalledWith(307, videoUrl('file-unavailable'));
+	});
+
+	it('answers 503 for a failure on a release Premiumize still has cached', async () => {
+		const body = { ...fixture.uncached.body, code: 'transient_error' };
+		vi.stubGlobal('fetch', answer(body, cachedCheck));
+
+		const res = await play(fixture.uncached.hash);
+
+		expect(res.status).toHaveBeenCalledWith(503);
+		expect(res.redirect).not.toHaveBeenCalled();
+	});
+
+	it('answers 503 when cache/check cannot settle it either', async () => {
+		vi.stubGlobal('fetch', answer(fixture.uncached.body));
+
+		const res = await play(fixture.uncached.hash);
+
+		expect(res.status).toHaveBeenCalledWith(503);
+	});
+
+	it('answers 503 rather than throwing when a file carries no usable link', async () => {
+		const body = structuredClone(fixture.playable.body) as any;
+		const sintel = body.content.find((f: any) => f.path === 'Sintel/Sintel.mp4');
+		sintel.stream_link = true;
+		vi.stubGlobal('fetch', answer(body));
+
+		const res = await play(fixture.playable.hash, 'Sintel/Sintel.mp4');
+
+		expect(res.status).toHaveBeenCalledWith(503);
 	});
 
 	it('sends a requested file that is not in the release to "file not available"', async () => {

@@ -1,6 +1,6 @@
-import { directDownloadPremiumize } from '@/services/premiumize';
+import { checkPremiumizeCache, directDownloadPremiumize } from '@/services/premiumize';
 import { repository as db } from '@/services/repository';
-import { classifyCastError } from '@/utils/castAddonFailure';
+import { type CastPlayFailure, classifyCastError } from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import {
 	matchPremiumizeFile,
@@ -59,7 +59,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return sendPlayFailure(
 			res,
 			'pm',
-			classifyCastError(error),
+			await failureAfterCacheCheck(profile.apiKey, hash, classifyCastError(error)),
 			typeof code === 'string' ? `${code} ${message}` : message
 		);
 	}
@@ -79,5 +79,29 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return sendPlayFailure(res, 'pm', 'gone', `file "${file}" is not in ${hash}`);
 	}
 
-	res.redirect(premiumizePlaybackUrl(wanted));
+	const url = premiumizePlaybackUrl(wanted);
+	if (typeof url !== 'string' || !url.startsWith('https://')) {
+		return sendPlayFailure(res, 'pm', 'unavailable', `no usable link for "${wanted.path}"`);
+	}
+	res.redirect(url);
+}
+
+/**
+ * Premiumize reports a release that left its cache as `service_unsupported`
+ * one time and `transient_error` another, and uses both for outages too, so
+ * the code cannot tell "gone for good" from "try again". `cache/check` can
+ * (see src/services/premiumize.ts). A failed check keeps the temporary answer.
+ */
+async function failureAfterCacheCheck(
+	apiKey: string,
+	hash: string,
+	failure: CastPlayFailure
+): Promise<CastPlayFailure> {
+	if (failure !== 'unavailable') return failure;
+	try {
+		const [result] = await checkPremiumizeCache(apiKey, [hash]);
+		return result && !result.cached ? 'gone' : failure;
+	} catch {
+		return failure;
+	}
 }
