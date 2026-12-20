@@ -58,31 +58,30 @@ async function listFor(shortId: string): Promise<LinkedProviderResponse[]> {
 	}));
 }
 
-/** The DMM API key from `Authorization: Bearer` or `x-api-key`, headers only. */
-function presentedKey(req: NextApiRequest): string | null {
-	const bearer = readBearerKey(req);
-	if (bearer) return bearer;
-	const header = req.headers['x-api-key'];
-	return typeof header === 'string' && header.trim() ? header.trim() : null;
+async function resellerOwner(key: string, res: NextApiResponse) {
+	try {
+		const membership = await db.getResellerAccess({ dmmApiKey: key });
+		if (membership?.isSponsor) return membership;
+		res.status(401).json({ error: RESELLER_INACTIVE });
+	} catch {
+		res.status(503).json({ error: 'Could not verify membership right now' });
+	}
+	return null;
 }
 
 async function providerKeyOwner(req: NextApiRequest, res: NextApiResponse) {
-	const key = presentedKey(req);
-
-	if (key?.startsWith(RESELLER_KEY_PREFIX)) {
-		try {
-			const membership = await db.getResellerAccess({ dmmApiKey: key });
-			if (membership?.isSponsor) return membership;
-			res.status(401).json({ error: RESELLER_INACTIVE });
-		} catch {
-			res.status(503).json({ error: 'Could not verify membership right now' });
-		}
-		return null;
-	}
+	const bearer = readBearerKey(req);
+	if (bearer?.startsWith(RESELLER_KEY_PREFIX)) return resellerOwner(bearer, res);
 
 	// The page's signed token decides whenever it is sent, so the page behaves
 	// exactly as before whatever else rides along.
-	if (!key || req.headers[SPONSOR_HEADER] !== undefined) return requireSponsor(req, res);
+	if (req.headers[SPONSOR_HEADER] !== undefined) return requireSponsor(req, res);
+
+	// Headers only: a key in the query string is in the access log already.
+	const header = req.headers['x-api-key'];
+	const key = bearer ?? (typeof header === 'string' && header.trim() ? header.trim() : null);
+	if (!key) return requireSponsor(req, res);
+	if (key.startsWith(RESELLER_KEY_PREFIX)) return resellerOwner(key, res);
 
 	try {
 		const sponsor = await db.getSponsorByDmmApiKey(key);

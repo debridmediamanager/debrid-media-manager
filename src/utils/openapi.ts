@@ -757,18 +757,24 @@ export const openApiDocument = {
 			});
 			const common = {
 				tags: ['Sponsors'],
-				security: sponsorKey,
+				security: [...sponsorKey, { dmmApiKeyBearer: [] }],
 				externalDocs: { url: `${REPO}/sponsor-api.md#link-a-provider-key-for-torznab` },
 			};
 			const service = { enum: ['tb', 'pm', 'oc'] };
-			const limit = `**Limit:** ${RATE_LIMIT_CONFIGS.sponsor.rateLimit} per ${RATE_LIMIT_CONFIGS.sponsor.windowSeconds} seconds per address. The DMM API key may also go in \`Authorization: Bearer\`.`;
+			const unverified = {
+				'503': {
+					description: 'The sponsorship could not be checked right now; try again',
+					content: json(ref('Error')),
+				},
+			};
+			const limit = `**Limit:** ${RATE_LIMIT_CONFIGS.sponsor.rateLimit} per ${RATE_LIMIT_CONFIGS.sponsor.windowSeconds} seconds per address. The DMM API key goes in \`x-api-key\` or \`Authorization: Bearer\`.`;
 			return {
 				get: {
 					...common,
 					operationId: 'listProviderKeys',
 					summary: 'Provider keys linked for Torznab',
 					description: `The TorBox, Premiumize and Offcloud keys the \`tb\`, \`pm\` and \`oc\` Torznab feeds check availability with. Only masked hints are returned.\n\n${limit}`,
-					responses: { '200': linked, ...errors('401', '429') },
+					responses: { '200': linked, ...errors('401', '429'), ...unverified },
 				},
 				post: {
 					...common,
@@ -783,7 +789,7 @@ export const openApiDocument = {
 						},
 						{ service: 'tb', apiKey: '<your TorBox API key>' }
 					),
-					responses: { '200': linked, ...errors('400', '401', '429') },
+					responses: { '200': linked, ...errors('400', '401', '429'), ...unverified },
 				},
 				delete: {
 					...common,
@@ -794,7 +800,7 @@ export const openApiDocument = {
 						{ type: 'object', required: ['service'], properties: { service } },
 						{ service: 'tb' }
 					),
-					responses: { '200': linked, ...errors('400', '401', '429') },
+					responses: { '200': linked, ...errors('400', '401', '429'), ...unverified },
 				},
 			};
 		})(),
@@ -1919,6 +1925,11 @@ export const openApiDocument = {
 				in: 'header',
 				name: 'x-api-key',
 				description: `Your 64-character DMM API key from [gatekeeper](${sponsorUrl('api-docs')})`,
+			},
+			dmmApiKeyBearer: {
+				type: 'http',
+				scheme: 'bearer',
+				description: 'Your DMM API key as a bearer token, where a route takes one',
 			},
 			apikeyQuery: {
 				type: 'apiKey',

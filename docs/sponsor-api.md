@@ -670,8 +670,9 @@ curl -X DELETE https://debridmediamanager.com/api/sponsor/provider-key \
 
 `service` is `tb` (TorBox), `pm` (Premiumize) or `oc` (Offcloud). Real-Debrid, AllDebrid
 and Debrid-Link need nothing linked: their feeds read DMM's own records. Every answer is
-`{"linked":[{"service","label","hint","updatedAt"}]}`, where `hint` is the key masked to
-its first and last four characters; a POST adds the new key's `hint`. The stored key is
+`{"linked":[{"service","label","hint","updatedAt"}]}`, where `hint` is the key masked
+(its first and last four characters are shown on keys longer than 12); a POST adds the new
+key's `hint`. The stored key is
 never returned.
 
 400 means an unknown `service`, a missing `apiKey`, or a key the provider refused (the

@@ -336,6 +336,22 @@ describe('/api/sponsor/provider-key', () => {
 			expect(repository.listSponsorProviderKeys).toHaveBeenCalledWith('rm0123456789abcd');
 		});
 
+		it('lets the sponsor token decide over a reseller key in x-api-key', async () => {
+			vi.mocked(repository.getResellerAccess).mockResolvedValue({
+				shortId: 'rm0123456789abcd',
+				isSponsor: true,
+			});
+
+			const res = await keyed('GET', {
+				'x-dmm-sponsor': token(),
+				'x-api-key': `dmr_${'b'.repeat(64)}`,
+			});
+
+			expect(res._getStatusCode()).toBe(200);
+			expect(repository.getResellerAccess).not.toHaveBeenCalled();
+			expect(repository.listSponsorProviderKeys).toHaveBeenCalledWith(SHORT_ID);
+		});
+
 		it('writes neither key to the console', async () => {
 			const spies = (['log', 'info', 'warn', 'error', 'debug'] as const).map((m) =>
 				vi.spyOn(console, m).mockImplementation(() => {})
@@ -345,6 +361,15 @@ describe('/api/sponsor/provider-key', () => {
 				await keyed('POST', { 'x-api-key': DMM_KEY }, { service: 'tb', apiKey: TB_KEY });
 				vi.mocked(repository.getSponsorByDmmApiKey).mockResolvedValueOnce(lookup(false));
 				await keyed('POST', { 'x-api-key': DMM_KEY }, { service: 'tb', apiKey: TB_KEY });
+				await keyed('POST', { 'x-api-key': DMM_KEY }, { service: 'tb', apiKey: TB_KEY });
+				vi.mocked(repository.getSponsorByDmmApiKey).mockResolvedValueOnce(lookup(true));
+				validateMock.mockRejectedValueOnce(
+					new ProviderProbeError('tb', 'TorBox rejected that key')
+				);
+				await keyed('POST', { 'x-api-key': DMM_KEY }, { service: 'tb', apiKey: TB_KEY });
+				vi.mocked(repository.getSponsorByDmmApiKey).mockRejectedValueOnce(
+					new Error('db down')
+				);
 				await keyed('POST', { 'x-api-key': DMM_KEY }, { service: 'tb', apiKey: TB_KEY });
 
 				const printed = JSON.stringify(spies.flatMap((spy) => spy.mock.calls));
