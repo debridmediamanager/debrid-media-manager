@@ -555,7 +555,8 @@ caps of its own (`audiobookCapsXml`) for anyone who added it.
   title holds the author too (`Project Hail Mary - Andy Weir`). A query with no indexable
   word answers nothing rather than the newest posts.
 - **No query** (an audiobook RSS sync) lists the newest 100 posts by post id, held ones
-  first.
+  first. A request naming only an id (`imdbid`, `tvdbid`, `isbn` and the rest) matches
+  nothing, since no audiobook carries one.
 - **Page size**: a request naming no `limit` gets 100 (`<limits default="100">`), not the
   main feed's 10. Prowlarr sends none and reads one page, and a day brings 30 to 60 posts.
 - **Title**: the post title with `[format bitrate]` after it when the post states them

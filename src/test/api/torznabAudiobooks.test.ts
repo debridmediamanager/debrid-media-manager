@@ -291,6 +291,21 @@ describe('paging and filtering', () => {
 		expect(queryRaw).not.toHaveBeenCalled();
 	});
 
+	it('matches nothing for a title asked for by an id, rather than the newest posts', async () => {
+		const ids: Record<string, string>[] = [
+			{ imdbid: '0111161' },
+			{ tvdbid: '81189' },
+			{ isbn: '9780593135211' },
+		];
+		for (const id of ids) {
+			const xml = body(
+				await run({ t: 'search', cat: '3030', ...id, apikey: SPONSOR_KEY }, ['api'])
+			);
+			expect(xml, JSON.stringify(id)).not.toContain('<item>');
+		}
+		expect(queryRaw).not.toHaveBeenCalled();
+	});
+
 	it('matches nothing for a query the index holds no word of, rather than the newest posts', async () => {
 		const xml = body(await run({ t: 'search', q: 'ab', apikey: SPONSOR_KEY }));
 		expect(xml).not.toContain('<item>');

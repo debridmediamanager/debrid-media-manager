@@ -83,6 +83,9 @@ export function isAudiobookRequest(t: string, query: NextApiRequest['query']): b
 	);
 }
 
+/** Newznab's id parameters: a request naming one asks for a title, not for what is new. */
+const ID_PARAMS = ['imdbid', 'tmdbid', 'tvdbid', 'rid', 'tvmazeid', 'traktid', 'doubanid', 'isbn'];
+
 /**
  * How many of the newest posts a request naming nothing (Prowlarr's Test, an RSS
  * sync) can page through: a fixed cost whatever the table holds.
@@ -281,6 +284,10 @@ export async function runAudiobookSearch(
 		// falling back to the newest posts as if nothing had been asked.
 		if (!ranked) return empty;
 		books = ranked;
+	} else if (ID_PARAMS.some((name) => firstValue(query[name]))) {
+		// Asked for a title by an id no audiobook carries: nothing matches, rather
+		// than the newest posts as if nothing had been asked.
+		return empty;
 	} else {
 		books = await newestAudioBooks(NEWEST_POSTS, filter);
 	}
