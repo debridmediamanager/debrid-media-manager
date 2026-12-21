@@ -6,6 +6,7 @@ import {
 	audiobookQuery,
 	parseAudiobookFeedOptions,
 	postDate,
+	releaseTitle,
 } from '@/services/torznab/audiobooks';
 import { CACHED_SEEDERS, UNCACHED_SEEDERS } from '@/services/torznab/search';
 import clients from '@/test/fixtures/torznab/audiobook-clients-2026-12-21.json';
@@ -136,7 +137,7 @@ describe('the audiobook feed answers what its clients send', () => {
 			queryRaw.mockResolvedValue([row(106629, 'a'.repeat(40), { cachedTb: 1 })]);
 			const res = await run({ ...query, apikey: SPONSOR_KEY });
 			expect(body(res), JSON.stringify(query)).toContain(
-				'<title>Project Hail Mary - Andy Weir</title>'
+				'<title>Project Hail Mary - Andy Weir [MP3 128 Kbps]</title>'
 			);
 			const keyword = sql(queryRaw.mock.calls[0]).values[0] as string;
 			for (const word of ['+Project*', '+Hail*', '+Mary*']) expect(keyword).toContain(word);
@@ -200,6 +201,15 @@ describe('paging and filtering', () => {
 		const xml = body(await run({ t: 'search', apikey: SPONSOR_KEY }));
 		expect(attr(xml, 'infohash')).toEqual(['b'.repeat(40), 'a'.repeat(40)]);
 		expect(xml).toContain('<torznab:response offset="0" total="2"/>');
+	});
+
+	it('serves a full page to a client that names no limit, as Prowlarr does', async () => {
+		queryRaw.mockResolvedValue(
+			Array.from({ length: 25 }, (_, i) => row(1000 - i, i.toString(16).padStart(40, '0')))
+		);
+		const xml = body(await run({ t: 'search', extended: '1', apikey: SPONSOR_KEY }));
+		expect(attr(xml, 'infohash')).toHaveLength(25);
+		expect(audiobookCapsXml()).toContain('default="100"');
 	});
 
 	it('pages by offset and limit over the whole ranked set', async () => {
@@ -286,6 +296,15 @@ describe('helpers', () => {
 			cachedOnly: true,
 		});
 		expect(parseAudiobookFeedOptions(['ad'])).toBeNull();
+	});
+
+	it('names the format and bitrate, which Readarr reads the quality from', () => {
+		const book = { title: 'Project Hail Mary - Andy Weir', format: 'M4B', bitrate: '' };
+		expect(releaseTitle(book)).toBe('Project Hail Mary - Andy Weir [M4B]');
+		expect(releaseTitle({ ...book, bitrate: '128 Kbps' })).toBe(
+			'Project Hail Mary - Andy Weir [M4B 128 Kbps]'
+		);
+		expect(releaseTitle({ ...book, format: '' })).toBe('Project Hail Mary - Andy Weir');
 	});
 
 	it('dates a post from its day, with the weekday Prowlarr checks', () => {

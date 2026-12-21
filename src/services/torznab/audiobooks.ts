@@ -26,7 +26,7 @@ import { newestAudioBooks, rankAudioBooks } from '@/services/books/audiobooks';
 import type { NextApiRequest } from 'next';
 import { matchesCategoryFilter } from './categories';
 import { CACHED_SEEDERS, normalizeSearchQuery, UNCACHED_SEEDERS } from './search';
-import { DEFAULT_LIMIT, MAX_LIMIT, type TorznabRssItem } from './xml';
+import { MAX_LIMIT, type TorznabRssItem } from './xml';
 
 /** The first path segment that selects this feed. */
 export const AUDIOBOOK_FEED = 'audiobooks';
@@ -78,7 +78,7 @@ export function audiobookCapsXml(): string {
 	return `<?xml version="1.0" encoding="UTF-8"?>
 <caps>
 	<server title="DMM Audiobooks"/>
-	<limits max="${MAX_LIMIT}" default="${DEFAULT_LIMIT}"/>
+	<limits max="${MAX_LIMIT}" default="${MAX_LIMIT}"/>
 	<searching>
 		<search available="yes" supportedParams="q"/>
 		<tv-search available="no" supportedParams=""/>
@@ -123,12 +123,22 @@ export function postDate(published: string): string {
 	return new Date(Number.isNaN(time) ? 0 : time).toUTCString();
 }
 
+/**
+ * The post's title with its format and bitrate after it (`Project Hail Mary - Andy
+ * Weir [M4B 128 Kbps]`): Readarr reads the audio quality off the release name, and
+ * without them three posts of one book carry the same name.
+ */
+export function releaseTitle(book: Pick<AudioBookResult, 'title' | 'format' | 'bitrate'>): string {
+	const quality = [book.format, book.bitrate].map((v) => v.trim()).filter(Boolean);
+	return quality.length ? `${book.title} [${quality.join(' ')}]` : book.title;
+}
+
 function toItem(book: AudioBookResult, scope: AudioBookScope): TorznabRssItem {
 	const held = scope === 'any' ? book.cached.length > 0 : book.cached.includes(scope);
 	const seeders = held ? CACHED_SEEDERS : UNCACHED_SEEDERS;
 	return {
 		...(book.cached.length > 0 && { cachedOn: book.cached }),
-		title: book.title,
+		title: releaseTitle(book),
 		infoHash: book.btih,
 		magnetUrl: audioBookMagnet(book),
 		pubDate: postDate(book.published),
@@ -154,7 +164,13 @@ export async function runAudiobookSearch(
 	query: NextApiRequest['query'],
 	options: AudiobookFeedOptions
 ): Promise<{ items: TorznabRssItem[]; offset: number; total: number }> {
-	const params = normalizeSearchQuery(query);
+	// Prowlarr sends no `limit` and reads one page, so a client that names none gets
+	// the largest page rather than the main feed's ten: a day brings 30 to 60 new
+	// posts (2026-12-16 to 2026-12-20), and ten would drop most of them from a sync.
+	const params = {
+		...normalizeSearchQuery(query),
+		...(firstValue(query.limit) ? {} : { limit: MAX_LIMIT }),
+	};
 	const empty = { items: [], offset: params.offset, total: 0 };
 	if (!matchesCategoryFilter(AUDIOBOOK_CATEGORIES, params.categories)) return empty;
 

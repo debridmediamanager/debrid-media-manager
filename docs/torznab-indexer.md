@@ -537,6 +537,11 @@ because that feed resolves `q` through the IMDb index and its caps are static.
   title holds the author too (`Project Hail Mary - Andy Weir`). A query with no indexable
   word answers nothing rather than the newest posts.
 - **No query** (Test, RSS sync) lists the newest 100 posts by post id.
+- **Page size**: a request naming no `limit` gets 100 (`<limits default="100">`), not the
+  main feed's 10. Prowlarr sends none and reads one page, and a day brings 30 to 60 posts.
+- **Title**: the post title with `[format bitrate]` after it when the post states them
+  (`Project Hail Mary - Andy Weir [M4B 128 Kbps]`), because Readarr reads the audio
+  quality off the release name and several posts of one book are otherwise identical.
 - **Cache**: the `cachedTb` / `cachedPm` flags from the scraper's daily checks. `100`
   seeders when the path's service (either, with none named) held it, otherwise `1`;
   `cachedon` names the services that did. `/cached` filters in SQL. Only `tb` and `pm` can

@@ -114,13 +114,16 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab feed on MySQL 8.0.36 (Integ
 			sent((q) => q.t === 'search' && !q.q),
 			any
 		);
-		expect(page.items.slice(0, 3).map((i) => i.title)).toEqual([
+		// Without the `[format bitrate]` the feed adds.
+		const posts = page.items.map((i) => i.title.replace(/ \[[^\]]*\]$/, ''));
+		expect(posts.slice(0, 3)).toEqual([
 			'Misinformation and the Aging American: The Paradox of Engagement and Truth Discernment - Benjamin Lyons',
 			'Disbelief: The Origins of Atheism in a Religious Species - Will Gervais',
 			'The Primal Hunter Book 16 - Zogarth',
 		]);
-		// 13 posts, two of them one torrent.
+		// 13 posts, two of them one torrent, all on the one page Prowlarr reads.
 		expect(page.total).toBe(12);
+		expect(page.items).toHaveLength(12);
 		expect(new Set(page.items.map((i) => i.infoHash)).size).toBe(page.items.length);
 	});
 
@@ -131,10 +134,12 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab feed on MySQL 8.0.36 (Integ
 			sent((q) => q.q === 'Andy Weir Project Hail Mary'),
 		]) {
 			const page = await feed.runAudiobookSearch(query.t as 'search' | 'book', query, any);
-			expect(
-				page.items.map((i) => i.title),
-				JSON.stringify(query)
-			).toEqual(Array(3).fill('Project Hail Mary - Andy Weir'));
+			// Two MP3 posts and an M4B one, told apart by name.
+			expect(page.items.map((i) => i.title).sort(), JSON.stringify(query)).toEqual([
+				'Project Hail Mary - Andy Weir [M4B 128 Kbps]',
+				'Project Hail Mary - Andy Weir [MP3 128 Kbps]',
+				'Project Hail Mary - Andy Weir [MP3]',
+			]);
 			expect(page.items[0].magnetUrl).toMatch(/^magnet:\?xt=urn:btih:[0-9a-f]{40}&dn=.*&tr=/);
 			expect(page.items.every((i) => i.seeders === 100)).toBe(true);
 		}
