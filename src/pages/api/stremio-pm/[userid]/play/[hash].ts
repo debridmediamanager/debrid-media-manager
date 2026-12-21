@@ -62,7 +62,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	let content;
 	try {
-		content = await directDownloadPremiumize(profile.apiKey, hash);
+		const outcome = await settleWithin(
+			directDownloadPremiumize(profile.apiKey, hash),
+			PLAY_DEADLINE_MS - (Date.now() - started)
+		);
+		if (outcome.timedOut) {
+			return sendPlayFailure(
+				res,
+				'pm',
+				'unavailable',
+				`no answer within ${PLAY_DEADLINE_MS / 1000}s`
+			);
+		}
+		content = outcome.value;
 	} catch (error) {
 		const code = (error as { code?: unknown } | null)?.code;
 		const message = error instanceof Error ? error.message : 'Unknown error';
