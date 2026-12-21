@@ -1,3 +1,4 @@
+import sampleFolder from '@/test/fixtures/premiumizePlay/directdl-sample-folder-2026-12-21.json';
 import { describe, expect, it } from 'vitest';
 import {
 	matchPremiumizeFile,
@@ -82,5 +83,47 @@ describe('premiumizePlaybackUrl', () => {
 			{ path: 'a.mkv', size: 1, link: 'https://cdn/a.mkv', stream_link: null },
 		] as any);
 		expect(premiumizePlaybackUrl(file)).toBe('https://cdn/a.mkv');
+	});
+});
+
+describe('premiumizeVideoFiles and folders that mention samples', () => {
+	// A recorded release keeps its 35 GB feature in "Movie and Sample/". The
+	// play answered "no video" for it (2026-12-21).
+	it('finds the feature in a recorded "Movie and Sample" folder and leaves the sample out', () => {
+		expect(
+			premiumizeVideoFiles(sampleFolder.body.content).map((file) => file.filename)
+		).toEqual(['Dune Part One.mkv']);
+	});
+
+	it('never takes a clip in a sample or trailer folder as the feature', () => {
+		const clips = [
+			{
+				path: 'R/Sample 1/clip.mkv',
+				size: 200 * 1024 ** 2,
+				link: 'https://cdn/a',
+				stream_link: null,
+			},
+			{
+				path: 'R/Official Trailer/teaser.mp4',
+				size: 90 * 1024 ** 2,
+				link: 'https://cdn/b',
+				stream_link: null,
+			},
+			{ path: 'R/R.iso', size: 40 * 1024 ** 3, link: 'https://cdn/c', stream_link: null },
+		];
+		expect(premiumizeVideoFiles(clips)).toEqual([]);
+	});
+
+	it('prefers what isVideo accepts over the folder fallback', () => {
+		const files = [
+			{
+				path: 'R/Movie and Sample/R.mkv',
+				size: 30 * 1024 ** 3,
+				link: 'https://cdn/a',
+				stream_link: null,
+			},
+			{ path: 'R/R.mkv', size: 2 * 1024 ** 3, link: 'https://cdn/b', stream_link: null },
+		];
+		expect(premiumizeVideoFiles(files).map((file) => file.path)).toEqual(['R/R.mkv']);
 	});
 });
