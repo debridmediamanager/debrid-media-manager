@@ -211,6 +211,40 @@ describe('/api/stremio/[userid]/play/[link]', () => {
 		}
 	);
 
+	// The play answers within its deadline, but a dead link Real-Debrid reports
+	// after it is still forgotten, so it is not offered again.
+	it('still drops a dead link Real-Debrid reports after the play answered', async () => {
+		vi.useFakeTimers();
+		try {
+			mockUnrestrictLink.mockImplementation(
+				() =>
+					new Promise((_, reject) =>
+						setTimeout(() => reject(rdErrorResponse('unavailable_file', 503)), 40_000)
+					)
+			);
+			const res = createMockResponse();
+			const pending = handler(
+				createMockRequest({
+					query: { userid: 'user', link: 'abcdef1234567890' },
+					headers: { 'x-real-ip': '1.2.3.4' },
+				}),
+				res
+			);
+
+			await vi.advanceTimersByTimeAsync(25_100);
+			expect(res.status).toHaveBeenCalledWith(503);
+			expect(mockRepository.removeAvailableFileByLinkPrefix).not.toHaveBeenCalled();
+
+			await pending;
+			await vi.advanceTimersByTimeAsync(20_000);
+			expect(mockRepository.removeAvailableFileByLinkPrefix).toHaveBeenCalledWith(
+				'https://real-debrid.com/d/abcdef1234567'
+			);
+		} finally {
+			vi.useRealTimers();
+		}
+	});
+
 	// `/unrestrict/link` has its own tight throttle that answers error 34 after a
 	// handful of calls seconds apart - which is what Stremio resolving several
 	// streams at once looks like. Deleting on that throws away live content.

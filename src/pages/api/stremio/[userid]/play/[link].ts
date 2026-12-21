@@ -2,9 +2,12 @@ import { unrestrictLink } from '@/services/realDebrid';
 import { repository as db } from '@/services/repository';
 import { BLOCKED_MESSAGE, getBlocklist, isHashBlockedIn } from '@/services/takedown/blocklist';
 import {
+	CAST_PLAY_DEADLINE_MS,
+	type CastPlayFailure,
 	classifyCastError,
 	classifyRdPlayError,
 	providerErrorDetail,
+	settleWithin,
 } from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import { castAccessToken, forgetCastAccessToken, RdCastCredentials } from '@/utils/castRdToken';
@@ -25,11 +28,14 @@ const describeRdError = (error: unknown) => {
 	return error instanceof Error ? error.message : 'Unknown error';
 };
 
+type Answer = { link: string } | { blocked: true } | { failure: CastPlayFailure; detail: string };
+
 const unauthorized = (error: unknown) =>
 	(error as { response?: { status?: unknown } } | null)?.response?.status === 401;
 
 // Unrestrict and play a link
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+	const started = Date.now();
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
@@ -56,36 +62,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return sendPlayFailure(res, 'rd', 'not-connected', 'no cast profile');
 	}
 
-	let accessToken: string | null;
-	try {
-		accessToken = await castAccessToken(profile);
-	} catch (error) {
-		// RdTokenExpiredError is the member's sign-in; a dropped connection or
-		// a 5xx from the token endpoint is Real-Debrid's bad minute.
-		return sendPlayFailure(res, 'rd', classifyCastError(error), describeRdError(error));
-	}
-	if (!accessToken) {
-		return sendPlayFailure(res, 'rd', 'not-connected', 'profile holds no credential');
-	}
-
 	const rdLink = `${RD_DOWNLOAD_LINK_PREFIX}${link.substring(0, 13)}`;
-
-	// A stale stream must not bypass a takedown through missing, conflicting,
-	// or unreadable attribution. With no active hash blocks, ordinary playback
-	// does not need this lookup.
-	const blocklist = await getBlocklist();
-	if (blocklist.hashes.size > 0) {
-		let hash: string | null;
-		try {
-			hash = await db.getHashByLink(rdLink);
-		} catch (error) {
-			return sendPlayFailure(res, 'rd', 'unavailable', describeRdError(error));
-		}
-		if (!hash || isHashBlockedIn(blocklist, hash)) {
-			res.status(451).json({ error: BLOCKED_MESSAGE });
-			return;
-		}
-	}
 
 	// Only ever called for an error RD has told us is permanent - see
 	// `isDeadRdLink`. Stops the same dead stream being offered again tomorrow.
@@ -109,40 +86,99 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	};
 
 	const ipAddress = getClientIpFromRequest(req);
-	try {
-		let unrestrict;
+	const credentials = profile;
+
+	// The token, the takedown check and the unrestrict, as one piece of work the
+	// play can stop waiting for. Real-Debrid's client retries a failing call
+	// with backoff, and the proxy cuts a request at 60 s, so a slow Real-Debrid
+	// otherwise answered nobody. A dead link RD reports late is still forgotten.
+	const work = (async (): Promise<Answer> => {
+		let accessToken: string | null;
 		try {
-			unrestrict = await unrestrictLink(accessToken, rdLink, ipAddress, true);
+			accessToken = await castAccessToken(credentials);
 		} catch (error) {
-			// A 401 here with a credential that mints fine means the access token
-			// cached for it went bad before its expiry. One fresh token settles
-			// which: a working one plays, a refused one is the member's sign-in.
-			if (!unauthorized(error) || !forgetCastAccessToken(profile)) throw error;
-			const freshToken = await castAccessToken(profile);
-			if (!freshToken) throw error;
-			unrestrict = await unrestrictLink(freshToken, rdLink, ipAddress, true);
+			// RdTokenExpiredError is the member's sign-in; a dropped connection or
+			// a 5xx from the token endpoint is Real-Debrid's bad minute.
+			return { failure: classifyCastError(error), detail: describeRdError(error) };
 		}
-		if (!unrestrict?.download) {
-			return sendPlayFailure(res, 'rd', 'unavailable', 'unrestrict returned no link');
+		if (!accessToken) {
+			return { failure: 'not-connected', detail: 'profile holds no credential' };
 		}
 
-		res.redirect(unrestrict.download);
-		// it still serves, so its record stays in Cast's window; never in the viewer's way
-		Promise.resolve()
-			.then(() => db.touchAvailabilityByLinkPrefix(rdLink))
-			.catch((touchError) =>
-				console.error(
-					'Failed to refresh a played release:',
-					touchError instanceof Error ? touchError.message : 'Unknown error'
-				)
-			);
-	} catch (error) {
-		// A throttled unrestrict (error 34) and a 5xx both land here and mean
-		// nothing about the link, and neither does any 401 or 403. Only RD
-		// saying the link or the content is gone earns a delete.
-		if (isDeadRdLink(error)) {
-			await forgetLink(rdErrorOf(error) ?? 'unknown');
+		// A stale stream must not bypass a takedown through missing, conflicting,
+		// or unreadable attribution. With no active hash blocks, ordinary playback
+		// does not need this lookup.
+		const blocklist = await getBlocklist();
+		if (blocklist.hashes.size > 0) {
+			let hash: string | null;
+			try {
+				hash = await db.getHashByLink(rdLink);
+			} catch (error) {
+				return { failure: 'unavailable', detail: describeRdError(error) };
+			}
+			if (!hash || isHashBlockedIn(blocklist, hash)) return { blocked: true };
 		}
-		return sendPlayFailure(res, 'rd', classifyRdPlayError(error), describeRdError(error));
+
+		try {
+			let unrestrict;
+			try {
+				unrestrict = await unrestrictLink(accessToken, rdLink, ipAddress, true);
+			} catch (error) {
+				// A 401 here with a credential that mints fine means the access token
+				// cached for it went bad before its expiry. One fresh token settles
+				// which: a working one plays, a refused one is the member's sign-in.
+				if (!unauthorized(error) || !forgetCastAccessToken(credentials)) throw error;
+				const freshToken = await castAccessToken(credentials);
+				if (!freshToken) throw error;
+				unrestrict = await unrestrictLink(freshToken, rdLink, ipAddress, true);
+			}
+			if (!unrestrict?.download) {
+				return { failure: 'unavailable', detail: 'unrestrict returned no link' };
+			}
+			return { link: unrestrict.download };
+		} catch (error) {
+			// A throttled unrestrict (error 34) and a 5xx both land here and mean
+			// nothing about the link, and neither does any 401 or 403. Only RD
+			// saying the link or the content is gone earns a delete.
+			if (isDeadRdLink(error)) {
+				await forgetLink(rdErrorOf(error) ?? 'unknown');
+			}
+			return { failure: classifyRdPlayError(error), detail: describeRdError(error) };
+		}
+	})();
+
+	let outcome;
+	try {
+		outcome = await settleWithin(work, CAST_PLAY_DEADLINE_MS - (Date.now() - started));
+	} catch (error) {
+		// The takedown list itself could not be read.
+		return sendPlayFailure(res, 'rd', 'unavailable', describeRdError(error));
 	}
+	if (outcome.timedOut) {
+		return sendPlayFailure(
+			res,
+			'rd',
+			'unavailable',
+			`no answer within ${CAST_PLAY_DEADLINE_MS / 1000}s`
+		);
+	}
+	const answer = outcome.value;
+	if ('blocked' in answer) {
+		res.status(451).json({ error: BLOCKED_MESSAGE });
+		return;
+	}
+	if ('failure' in answer) {
+		return sendPlayFailure(res, 'rd', answer.failure, answer.detail);
+	}
+
+	res.redirect(answer.link);
+	// it still serves, so its record stays in Cast's window; never in the viewer's way
+	Promise.resolve()
+		.then(() => db.touchAvailabilityByLinkPrefix(rdLink))
+		.catch((touchError) =>
+			console.error(
+				'Failed to refresh a played release:',
+				touchError instanceof Error ? touchError.message : 'Unknown error'
+			)
+		);
 }
