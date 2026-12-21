@@ -278,6 +278,24 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab search on MySQL 8.0.36 (Int
 			const books = await import('@/services/books/audiobooks');
 			const page = (await books.searchAudioBooks('Unabridged Repost'))!.results;
 			expect(page.map((b) => [b.id, b.cached, b.checked])).toEqual([[207271, ['pm'], true]]);
+
+			// A newer check that found it gone outweighs the older one that found it.
+			await db.audioBook.update({
+				where: { id: 207271 },
+				data: { checkedAt: new Date('2026-12-21T04:30:00Z') },
+			});
+			const gone = await feed.runAudiobookSearch(
+				'search',
+				{ t: 'search', q: 'Disbelief' },
+				feedOf('pm')
+			);
+			expect(gone.items.map((i) => [i.infoHash, i.seeders])).toEqual([[disbelief, 1]]);
+			const none = await feed.runAudiobookSearch(
+				'search',
+				{ t: 'search', q: 'Disbelief' },
+				feedOf('pm', true)
+			);
+			expect(none.total).toBe(0);
 		} finally {
 			for (const row of before)
 				await db.audioBook.update({ where: { id: row.id }, data: row });

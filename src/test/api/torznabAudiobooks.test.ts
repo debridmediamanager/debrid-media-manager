@@ -191,13 +191,11 @@ describe('the cache signal', () => {
 			'cached',
 			'api',
 		]);
-		const text = sql(queryRaw.mock.calls[0]).text;
-		expect(text).toContain(
-			'FROM AudioBook h WHERE h.btih = a.btih AND h.cachedPm) AS cachedPm'
-		);
-		expect(text).toContain(
-			'AND (EXISTS (SELECT 1 FROM AudioBook h WHERE h.btih = a.btih AND h.cachedPm))'
-		);
+		const text = sql(queryRaw.mock.calls[0]).text.replace(/\s+/g, ' ');
+		const latest =
+			'COALESCE((SELECT h.cachedPm FROM AudioBook h WHERE h.btih = a.btih ORDER BY h.checkedAt IS NULL, h.checkedAt DESC, h.id DESC LIMIT 1), FALSE)';
+		expect(text).toContain(`${latest} AS cachedPm`);
+		expect(text).toContain(`AND (${latest})`);
 	});
 
 	it('asks the database for cached books only on a cached path', async () => {
@@ -208,10 +206,10 @@ describe('the cache signal', () => {
 			'cached',
 			'api',
 		]);
-		expect(sql(queryRaw.mock.calls[0]).text).toContain('AND (EXISTS');
+		expect(sql(queryRaw.mock.calls[0]).text).toContain('AND (COALESCE');
 		queryRaw.mockClear();
 		await run({ t: 'search', q: 'Project Hail Mary', apikey: SPONSOR_KEY });
-		expect(sql(queryRaw.mock.calls[0]).text).not.toContain('AND (EXISTS');
+		expect(sql(queryRaw.mock.calls[0]).text).not.toContain('AND (COALESCE');
 	});
 
 	it("reads Real-Debrid's holdings from DMM's record, in the query on a cached path", async () => {
@@ -391,7 +389,7 @@ describe('on the main feed', () => {
 		const text = sql(queryRaw.mock.calls[0]).text;
 		expect(text).toContain('FROM Available v');
 		expect(text).toContain('FROM AvailableAd v');
-		expect(text).not.toMatch(/(\(| OR )EXISTS \(SELECT 1 FROM AudioBook h/);
+		expect(text).not.toMatch(/(\(| OR )COALESCE\(\(SELECT h\.cached/);
 	});
 
 	it('marks nothing cached on Offcloud, which no record covers', async () => {
