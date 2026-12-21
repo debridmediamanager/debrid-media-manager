@@ -325,4 +325,19 @@ describe('/api/stremio-oc/[userid]/play/[hash]', () => {
 		expect(res.redirect).toHaveBeenCalledWith(`${CDN}/Show.S01E02.mkv`);
 		expect(res.status).not.toHaveBeenCalled();
 	});
+
+	// Names and sizes are optional: the file match works on the link's basename.
+	it('plays a ready link without waiting on slow cache info', async () => {
+		vi.useFakeTimers();
+		mockCacheInfo.mockImplementation(
+			() => new Promise((resolve) => setTimeout(() => resolve([]), 27_000))
+		);
+
+		const pending = handler(request({ file: 'Show.S01E02.mkv' }), res);
+		await vi.advanceTimersByTimeAsync(5_100);
+
+		expect(res.redirect).toHaveBeenCalledWith(`${CDN}/Show.S01E02.mkv`);
+		await vi.advanceTimersByTimeAsync(30_000);
+		await pending;
+	});
 });

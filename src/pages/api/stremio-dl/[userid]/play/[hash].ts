@@ -66,6 +66,9 @@ function forgetIfUncached(hash: string) {
 	);
 }
 
+/** How long a timed-out play waits for the stored-link lookup. */
+const STORED_LOOKUP_MS = 5_000;
+
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 	const started = Date.now();
 	res.setHeader('access-control-allow-origin', '*');
@@ -119,14 +122,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		// A refused add, the token renewal and the retried add can each take up
 		// to 30 s, past the proxy's 60 s cut. A play that runs out of time still
 		// gets the stored link when there is one, as a refused one does.
+		const resolving = withDebridLinkCastToken(userid, profile, (token) =>
+			resolveDebridLinkRelease(token, hash)
+		);
 		const outcome = await settleWithin(
-			withDebridLinkCastToken(userid, profile, (token) =>
-				resolveDebridLinkRelease(token, hash)
-			),
+			resolving,
 			CAST_PLAY_DEADLINE_MS - (Date.now() - started)
 		);
 		if (outcome.timedOut) {
-			const stored = await storedFallback();
+			// A late answer still says whether DMM's record of the release holds.
+			void resolving.then(
+				(release) => {
+					if (!release.finished) forgetIfUncached(hash);
+				},
+				() => undefined
+			);
+			const lookup = await settleWithin(storedFallback(), STORED_LOOKUP_MS);
+			const stored = lookup.timedOut ? null : lookup.value;
 			if (stored) {
 				res.redirect(stored);
 				return;

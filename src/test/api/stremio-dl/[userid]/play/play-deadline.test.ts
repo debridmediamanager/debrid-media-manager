@@ -23,6 +23,9 @@ type Recording = { status: number; body: unknown };
 
 const BAD_KEY = recorded.responses['dl-seedbox-list-bad-key'] as Recording;
 const cachedAdd = verity.adds.find((add) => add.status === 200 && add.body.value?.status === 100)!;
+const unfinishedAdd = verity.adds.find(
+	(add) => add.status === 200 && add.body.value?.status !== 100
+)!;
 const SHOW = 's86ee5b544e2d8c1a1ac6414';
 const showRow = listing.pages.flatMap((page) => page.value).find((t) => t.id === SHOW)!;
 
@@ -148,6 +151,51 @@ describe('/api/stremio-dl/[userid]/play/[hash] against a slow Debrid-Link', () =
 
 		expect(res.redirect).toHaveBeenCalledWith(expect.stringMatching(/^https:\/\//));
 		expect(res.status).not.toHaveBeenCalled();
+	});
+});
+
+describe('/api/stremio-dl/[userid]/play/[hash] after its deadline', () => {
+	// A late answer that the release is unfinished still clears DMM's record,
+	// or each later viewer spends one of their daily uncached adds on it.
+	it('still forgets a recorded release Debrid-Link answers late as unfinished', async () => {
+		serveSlowly([
+			[
+				'POST',
+				/\/api\/v2\/seedbox\/add/,
+				[
+					[24_000, BAD_KEY],
+					[24_000, unfinishedAdd as Recording],
+				],
+			],
+			['POST', /oauth\/token/, [[15_000, RENEWED]]],
+		]);
+		const res = createMockResponse();
+		const pending = playHash(
+			createMockRequest({ query: { userid: 'u', hash: unfinishedAdd.hash } }),
+			res
+		);
+
+		await vi.advanceTimersByTimeAsync(25_100);
+		expect(res.status).toHaveBeenCalledWith(503);
+		await vi.advanceTimersByTimeAsync(60_000);
+		await pending;
+
+		expect(mockRepository.checkAvailabilityDl).toHaveBeenCalledWith([unfinishedAdd.hash]);
+	});
+
+	it('does not wait past 30 s on a stored-link lookup that hangs', async () => {
+		serveSlowly([['POST', /\/api\/v2\/seedbox\/add/, [[40_000, cachedAdd as Recording]]]]);
+		mockRepository.getDebridLinkStoredDownloadUrl = vi.fn(() => new Promise<never>(() => {}));
+		const res = createMockResponse();
+		const pending = playHash(
+			createMockRequest({ query: { userid: 'u', hash: cachedAdd.hash } }),
+			res
+		);
+
+		await vi.advanceTimersByTimeAsync(30_100);
+		expect(res.status).toHaveBeenCalledWith(503);
+		await vi.advanceTimersByTimeAsync(20_000);
+		await pending;
 	});
 });
 
