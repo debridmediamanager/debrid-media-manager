@@ -90,6 +90,8 @@ describe('Torznab setup page, for a sponsor', () => {
 		expect(card).toHaveTextContent(/on Offcloud none count/);
 		expect(card).toHaveTextContent(/Ebooks are not in it/);
 		expect(within(card).queryByText(/\/api\/torznab\/audiobooks/)).toBeNull();
+		expect(screen.getByText('Audio / Audiobook')).toBeTruthy();
+		expect(screen.getByText('Audiobooks by title and author')).toBeTruthy();
 	});
 
 	it('gives the API path *arr appends to that URL', () => {

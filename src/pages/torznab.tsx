@@ -53,6 +53,8 @@ const CATEGORIES = [
 	{ id: '5030', name: 'TV / SD' },
 	{ id: '5040', name: 'TV / HD' },
 	{ id: '5045', name: 'TV / UHD' },
+	{ id: '3000', name: 'Audio' },
+	{ id: '3030', name: 'Audio / Audiobook' },
 ];
 
 const SEARCH_MODES = [
@@ -70,6 +72,11 @@ const SEARCH_MODES = [
 		mode: 'movie',
 		what: 'Movies by IMDb id',
 		detail: 'imdbid=, with or without the tt prefix. Radarr sends this.',
+	},
+	{
+		mode: 'book',
+		what: 'Audiobooks by title and author',
+		detail: 'title= and author=, or q=. Readarr and LazyLibrarian send this. A search with cat=3030 is an audiobook search too.',
 	},
 ];
 
