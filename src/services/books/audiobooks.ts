@@ -84,7 +84,8 @@ export type AudioBookFilter = {
  * TorBox's and Premiumize's flags for the torrent rather than the post: some
  * torrents were posted twice (1,589 hashes on 2026-12-21), and a repost synced
  * after the daily check has no flags until the next one, while the post it
- * repeats does. One indexed lookup on btih per row.
+ * repeats does. `checkedAt` is the torrent's too, so a repost is not shown as
+ * never checked beside flags the check set. One indexed lookup on btih each.
  */
 const HELD_TB = Prisma.sql`EXISTS (SELECT 1 FROM AudioBook h WHERE h.btih = a.btih AND h.cachedTb)`;
 const HELD_PM = Prisma.sql`EXISTS (SELECT 1 FROM AudioBook h WHERE h.btih = a.btih AND h.cachedPm)`;
@@ -121,7 +122,8 @@ async function blockedHashes(): Promise<string[]> {
 
 const COLUMNS = Prisma.sql`a.id, a.btih, a.title, a.authors, a.narrators, a.format, a.bitrate,
 	a.language, a.published, a.size, a.fileCount, a.trackers, ${HELD_TB} AS cachedTb,
-	${HELD_PM} AS cachedPm, a.checkedAt`;
+	${HELD_PM} AS cachedPm,
+	(SELECT MAX(h.checkedAt) FROM AudioBook h WHERE h.btih = a.btih) AS checkedAt`;
 
 function toResult(r: Row): AudioBookResult {
 	return {

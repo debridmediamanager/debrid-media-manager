@@ -257,7 +257,10 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab search on MySQL 8.0.36 (Int
 				checkedAt: null,
 			},
 		});
-		await db.audioBook.update({ where: { id: 207270 }, data: { cachedPm: true } });
+		await db.audioBook.update({
+			where: { id: 207270 },
+			data: { cachedPm: true, checkedAt: new Date('2026-12-20T15:32:52Z') },
+		});
 		try {
 			const found = await feed.runAudiobookSearch(
 				'search',
@@ -271,6 +274,10 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab search on MySQL 8.0.36 (Int
 				feedOf('pm', true)
 			);
 			expect(cached.items.map((i) => i.infoHash)).toEqual([disbelief]);
+			// The Books page shows it as checked and held, as the post it repeats.
+			const books = await import('@/services/books/audiobooks');
+			const page = (await books.searchAudioBooks('Unabridged Repost'))!.results;
+			expect(page.map((b) => [b.id, b.cached, b.checked])).toEqual([[207271, ['pm'], true]]);
 		} finally {
 			for (const row of before)
 				await db.audioBook.update({ where: { id: row.id }, data: row });
