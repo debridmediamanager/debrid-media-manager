@@ -240,9 +240,64 @@ describe('/api/stremio/[userid]/play/[link]', () => {
 			expect(mockRepository.removeAvailableFileByLinkPrefix).toHaveBeenCalledWith(
 				'https://real-debrid.com/d/abcdef1234567'
 			);
+			expect(mockRepository.deleteCastsByLinkPrefix).toHaveBeenCalledWith(
+				'https://real-debrid.com/d/abcdef1234567'
+			);
+			// The player already has its answer; nothing is sent twice.
+			expect(res.status).toHaveBeenCalledTimes(1);
+			expect(res.redirect).not.toHaveBeenCalled();
 		} finally {
 			vi.useRealTimers();
 		}
+	});
+
+	// The verdict is known once RD reports the link dead; a slow delete of its
+	// records must not turn "file unavailable" into a timeout.
+	it('answers a dead link without waiting for its records to be deleted', async () => {
+		vi.useFakeTimers();
+		try {
+			mockUnrestrictLink.mockImplementation(
+				() =>
+					new Promise((_, reject) =>
+						setTimeout(() => reject(rdErrorResponse('unavailable_file', 503)), 24_000)
+					)
+			);
+			mockRepository.removeAvailableFileByLinkPrefix.mockImplementation(
+				() => new Promise((resolve) => setTimeout(() => resolve(1), 5_000))
+			);
+			const res = createMockResponse();
+			void handler(
+				createMockRequest({
+					query: { userid: 'user', link: 'abcdef1234567890' },
+					headers: { 'x-real-ip': '1.2.3.4' },
+				}),
+				res
+			);
+
+			await vi.advanceTimersByTimeAsync(24_100);
+			expect(res.redirect).toHaveBeenCalledWith(307, notice('file-unavailable'));
+			expect(res.status).not.toHaveBeenCalledWith(503);
+			await vi.advanceTimersByTimeAsync(10_000);
+		} finally {
+			vi.useRealTimers();
+		}
+	});
+
+	// Next.js throws on a redirect to anything but a string.
+	it('answers 503 when unrestrict returns a download that is not a link', async () => {
+		mockUnrestrictLink.mockResolvedValue({ download: true });
+		const res = createMockResponse();
+
+		await handler(
+			createMockRequest({
+				query: { userid: 'user', link: 'abcdef1234567890' },
+				headers: { 'x-real-ip': '1.2.3.4' },
+			}),
+			res
+		);
+
+		expect(res.status).toHaveBeenCalledWith(503);
+		expect(res.redirect).not.toHaveBeenCalled();
 	});
 
 	// `/unrestrict/link` has its own tight throttle that answers error 34 after a

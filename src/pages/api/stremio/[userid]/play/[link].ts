@@ -8,6 +8,7 @@ import {
 	classifyRdPlayError,
 	providerErrorDetail,
 	settleWithin,
+	withinPlayDeadline,
 } from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import { castAccessToken, forgetCastAccessToken, RdCastCredentials } from '@/utils/castRdToken';
@@ -54,7 +55,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	let profile: RdCastCredentials | null;
 	try {
-		profile = await db.getCastProfile(userid);
+		profile = await withinPlayDeadline(db.getCastProfile(userid), started);
 	} catch (error) {
 		return sendPlayFailure(res, 'rd', 'unavailable', describeRdError(error));
 	}
@@ -132,7 +133,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 				if (!freshToken) throw error;
 				unrestrict = await unrestrictLink(freshToken, rdLink, ipAddress, true);
 			}
-			if (!unrestrict?.download) {
+			if (typeof unrestrict?.download !== 'string' || !unrestrict.download) {
 				return { failure: 'unavailable', detail: 'unrestrict returned no link' };
 			}
 			return { link: unrestrict.download };
@@ -140,8 +141,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			// A throttled unrestrict (error 34) and a 5xx both land here and mean
 			// nothing about the link, and neither does any 401 or 403. Only RD
 			// saying the link or the content is gone earns a delete.
+			// The cleanup runs on its own: the verdict is known, and a slow
+			// delete must not turn it into a timeout.
 			if (isDeadRdLink(error)) {
-				await forgetLink(rdErrorOf(error) ?? 'unknown');
+				void forgetLink(rdErrorOf(error) ?? 'unknown');
 			}
 			return { failure: classifyRdPlayError(error), detail: describeRdError(error) };
 		}
