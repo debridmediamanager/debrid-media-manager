@@ -330,6 +330,30 @@ function SetupGuide({
 					</span>
 				</div>
 			</Card>
+			<Card title="7. Audiobooks">
+				<div data-testid="audiobook-feed">
+					<p className="mb-3 text-gray-300">
+						A second indexer for LazyLibrarian, Readarr or Shelfmark, added the same way
+						with the same key. It searches the AudiobookBay audiobooks on the Books page
+						by title, author or narrator, in category 3030 (Audio/Audiobook).
+					</p>
+					<div className="rounded bg-gray-900/60 px-3 py-1">
+						<Field
+							label="Audiobooks URL"
+							value={`${indexerUrl}/audiobooks`}
+							hint="add /tb, /pm or /cached as above"
+						/>
+					</div>
+					<p className="mt-3 text-xs text-gray-400">
+						Each result is that audiobook&apos;s own magnet, trackers included. Its
+						seeder count follows what TorBox or Premiumize held at DMM&apos;s last daily
+						check. <code className="text-cyan-300">/tb</code> or{' '}
+						<code className="text-cyan-300">/pm</code> counts only that one, and{' '}
+						<code className="text-cyan-300">/cached</code> drops the rest. Ebooks are
+						not in it: each one sits inside a collection torrent of thousands.
+					</p>
+				</div>
+			</Card>
 		</>
 	);
 }

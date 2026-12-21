@@ -513,6 +513,46 @@ page — the ordering depends on it, and a `/cached` feed's `total` and every pa
 the first would be wrong if the filter were applied after slicing. Lookups are chunked at
 500 hashes.
 
+## The audiobook feed
+
+`/api/torznab/audiobooks[/tb|/pm][/cached]`, API Path `/api`, the same key, auth and
+search budget. It serves the AudiobookBay posts in `AudioBook` (abb-scraper's `sync`, see
+the Books page) to book clients: LazyLibrarian, Readarr and its forks, Shelfmark, directly
+or through Prowlarr. Its own path and caps rather than more categories on the main feed,
+because that feed resolves `q` through the IMDb index and its caps are static.
+
+- **Caps**: `search` (`q`) and `book-search` (`q,title,author`); one category, `3000`
+  Audio with `3030` Audio/Audiobook, both on every item. LazyLibrarian takes its audiobook
+  category from the first category named `Audio…` and the subcategories naming
+  `audiobook`, and uses `t=book` only when `supportedParams` names both `author` and
+  `title`. `t=movie`, `t=tvsearch` and `t=music` answer 202.
+- **What clients send**, captured from Prowlarr 2.5.2 on zen and read from LazyLibrarian's
+  source on 2026-12-21 (`src/test/fixtures/torznab/audiobook-clients-2026-12-21.json`):
+  Prowlarr's Test is `t=search&extended=1` with nothing else; a search
+  `t=search&q=…&cat=3030`; a book search `t=book&author=…&title=…&cat=3030,3000`;
+  LazyLibrarian puts author and title in `q`.
+- **Search** is the Books page's (`rankAudioBooks`): fulltext over title, authors and
+  narrators, the 500 best, ranked by how much of the title the query covers, then cached,
+  then fulltext order. A book search joins `q`, `title` and `author` into one query; the
+  title holds the author too (`Project Hail Mary - Andy Weir`). A query with no indexable
+  word answers nothing rather than the newest posts.
+- **No query** (Test, RSS sync) lists the newest 100 posts by post id.
+- **Cache**: the `cachedTb` / `cachedPm` flags from the scraper's daily checks. `100`
+  seeders when the path's service (either, with none named) held it, otherwise `1`;
+  `cachedon` names the services that did. `/cached` filters in SQL. Only `tb` and `pm` can
+  be named, since nothing checks the others; anything else is 202.
+- **Download**: the post's own magnet with its trackers (`audioBookMagnet`), because an
+  uncached audiobook has to come off its swarm.
+- **One item per hash**: some torrents were posted twice (1,589 hashes on 2026-12-21);
+  the first in rank order is kept so no two items share a guid.
+- **pubDate** is the post date, `YYYY-MM-DD` at midnight UTC. Prowlarr drops an item whose
+  weekday does not match its date.
+- **Takedowns**: the blocklist applies to every answer, and a replica that has not loaded
+  it answers error 900 saying so.
+- **Ebooks are not served.** Every book is a file inside a collection torrent (none of the
+  925 holds a single book, 2026-12-21), so a magnet would hand the client the whole
+  collection.
+
 ## Module map
 
 | File                                      | Purpose                                                         |
@@ -524,6 +564,7 @@ the first would be wrong if the filter were applied after slicing. Lookups are c
 | `src/services/torznab/redisWithMemory.ts` | Redis shared by the instances, memory fallback, for both stores |
 | `src/services/torznab/categories.ts`      | Category derivation and `cat=` matching                         |
 | `src/services/torznab/xml.ts`             | Hand-rolled caps / RSS writers                                  |
+| `src/services/torznab/audiobooks.ts`      | The audiobook feed: path, caps, query, items                    |
 | `src/pages/torznab.tsx`                   | Sponsor setup page (client gate is cosmetic)                    |
 
 Supporting additions elsewhere: `getScrapedTrueRow` / `getScrapedTrueSeasonKeys` /
@@ -564,4 +605,8 @@ stored lists and the memory cap), `getNewlyCached` in
 `src/services/database/scraped.test.ts` and, on MySQL 8.0.36 with production's DDL,
 `src/services/database/scraped.integration.test.ts`,
 `src/test/services/torznab{Resolve,Categories,Xml}.test.ts`,
+`src/test/api/torznabAudiobooks.test.ts` (the audiobook feed through the route, driven by
+the captured client requests) and, on MySQL 8.0.36,
+`src/services/torznab/audiobooks.integration.test.ts` (real posts, including the Project
+Hail Mary posts and a torrent posted twice),
 `src/test/pages/torznab.test.tsx`.

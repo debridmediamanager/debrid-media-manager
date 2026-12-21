@@ -1,0 +1,59 @@
+{
+	"captured": "2026-12-21 on zen: Prowlarr 2.5.2.5491 (linuxserver image) with a Generic Torznab indexer at /api/torznab/audiobooks, given the feed caps; the requests are what it sent for Test, two Search page queries and one book search (apikey removed). LazyLibrarian puts author and title in q with its audiobook category when the caps give no audio-search mode.",
+	"requests": [
+		{
+			"client": "Prowlarr/2.5.2.5491 (alpine 3.24.1)",
+			"path": "/api/torznab/audiobooks/api",
+			"query": {
+				"t": "caps"
+			}
+		},
+		{
+			"client": "Prowlarr/2.5.2.5491 (alpine 3.24.1)",
+			"path": "/api/torznab/audiobooks/api",
+			"query": {
+				"t": "search",
+				"extended": "1"
+			}
+		},
+		{
+			"client": "Prowlarr/2.5.2.5491 (alpine 3.24.1)",
+			"path": "/api/torznab/audiobooks/api",
+			"query": {
+				"t": "search",
+				"extended": "1",
+				"cat": "3030",
+				"q": "Project Hail Mary"
+			}
+		},
+		{
+			"client": "Prowlarr/2.5.2.5491 (alpine 3.24.1)",
+			"path": "/api/torznab/audiobooks/api",
+			"query": {
+				"t": "book",
+				"extended": "1",
+				"cat": "3030,3000",
+				"author": "Andy Weir",
+				"title": "Project Hail Mary"
+			}
+		},
+		{
+			"client": "Prowlarr/2.5.2.5491 (alpine 3.24.1)",
+			"path": "/api/torznab/audiobooks/api",
+			"query": {
+				"t": "search",
+				"extended": "1",
+				"cat": "3030"
+			}
+		},
+		{
+			"client": "LazyLibrarian 05e43927 (read from providers.py return_search_structure, not captured)",
+			"path": "/api/torznab/audiobooks/api",
+			"query": {
+				"t": "search",
+				"q": "Andy Weir Project Hail Mary",
+				"cat": "3030"
+			}
+		}
+	]
+}

@@ -80,6 +80,22 @@ describe('Torznab setup page, for a sponsor', () => {
 		);
 	});
 
+	it('gives the audiobook feed its own URL, and says why ebooks are not in it', async () => {
+		asSponsor();
+		render(<TorznabSetupPage />);
+
+		await waitFor(() =>
+			expect(
+				within(field('Audiobooks URL')).getByText(
+					`${window.location.origin}/api/torznab/audiobooks`
+				)
+			).toBeTruthy()
+		);
+		const card = screen.getByTestId('audiobook-feed');
+		expect(card).toHaveTextContent('3030');
+		expect(card).toHaveTextContent(/Ebooks are not in it/);
+	});
+
 	it('gives the API path *arr appends to that URL', () => {
 		asSponsor();
 		render(<TorznabSetupPage />);

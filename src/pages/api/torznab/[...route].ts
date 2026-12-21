@@ -1,6 +1,14 @@
+import { BlocklistUnavailableError } from '@/services/books/audiobooks';
 import { newznabAuthMessage, resolveNewznabSponsor } from '@/services/newznab/auth';
 import { getClientIp } from '@/services/rateLimit/middlewareRateLimiter';
 import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/withRateLimit';
+import {
+	AUDIOBOOK_FEED,
+	audiobookCapsXml,
+	isAudiobookSearchType,
+	parseAudiobookFeedOptions,
+	runAudiobookSearch,
+} from '@/services/torznab/audiobooks';
 import { MissingProviderKeyError, ProviderProbeError } from '@/services/torznab/providerCache';
 import { isSearchType } from '@/services/torznab/resolve';
 import { parseFeedOptions, runSearch } from '@/services/torznab/search';
@@ -24,6 +32,9 @@ import type { NextApiRequest, NextApiResponse } from 'next';
  * appends `/api` to whatever indexer URL it is given, so `/api/torznab` is the
  * plain feed and `/api/torznab/rd/cached` is "only what Real-Debrid already
  * holds" — see `parseFeedOptions` for why this is not a query parameter.
+ *
+ * `/api/torznab/audiobooks/…` is a separate feed with its own caps: the
+ * AudiobookBay posts, for book clients. See services/torznab/audiobooks.ts.
  *
  * Errors are Torznab `<error/>` documents with **HTTP 200**, the same protocol
  * Newznab uses, for the same reason: several clients treat a non-200 as an
@@ -85,8 +96,11 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	}
 
 	const segments = feedSegments(req);
-	const options = segments === null ? null : parseFeedOptions(segments);
-	if (!options) return sendError(res, 200, 202, 'No such function');
+	const audiobooks = segments?.[0] === AUDIOBOOK_FEED;
+	const audiobookOptions =
+		segments && audiobooks ? parseAudiobookFeedOptions(segments.slice(1)) : null;
+	const options = segments && !audiobooks ? parseFeedOptions(segments) : null;
+	if (!options && !audiobookOptions) return sendError(res, 200, 202, 'No such function');
 
 	const t = firstValue(req.query.t).toLowerCase();
 
@@ -96,10 +110,17 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	if (t === 'caps') {
 		res.setHeader('Cache-Control', 'public, s-maxage=3600');
 		res.setHeader('Content-Type', XML_CONTENT_TYPE);
-		return res.status(200).send(capsXml());
+		return res.status(200).send(audiobookOptions ? audiobookCapsXml() : capsXml());
 	}
 
-	if (!isSearchType(t)) return sendError(res, 200, 202, 'No such function');
+	const search = audiobookOptions
+		? isAudiobookSearchType(t)
+			? () => runAudiobookSearch(t, req.query, audiobookOptions)
+			: null
+		: options && isSearchType(t)
+			? (shortId: string) => runSearch(t, req.query, options, { shortId })
+			: null;
+	if (!search) return sendError(res, 200, 202, 'No such function');
 
 	try {
 		// Torznab's credential codes are Newznab's, and so is the gate behind
@@ -130,9 +151,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 			return sendError(res, 429, 500, 'Request limit reached');
 		}
 
-		const { items, offset, total } = await runSearch(t, req.query, options, {
-			shortId: auth.sponsor.shortId,
-		});
+		const { items, offset, total } = await search(auth.sponsor.shortId);
 
 		res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
 		return res.status(200).send(searchRssXml(items, offset, total));
@@ -146,6 +165,16 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 				200,
 				NO_PROVIDER_KEY,
 				`${error.message}. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.`
+			);
+		}
+		// The audiobook feed hands out magnets DMM picked, so it answers nothing
+		// until it knows which ones were taken down.
+		if (error instanceof BlocklistUnavailableError) {
+			return sendError(
+				res,
+				200,
+				900,
+				'DMM is still loading its takedown list. Try again in a minute.'
 			);
 		}
 		if (error instanceof ProviderProbeError) {
