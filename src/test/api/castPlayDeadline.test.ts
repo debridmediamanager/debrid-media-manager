@@ -204,6 +204,8 @@ describe('DMM Cast play deadline', () => {
 
 			expect(state.firstProviderCallAt).toBeDefined();
 			expect(seen.at).toBeDefined();
+			// Not before the deadline either: a shorter one cuts off links that come in time.
+			expect(seen.at! - started).toBeGreaterThanOrEqual(CAST_PLAY_DEADLINE_MS);
 			expect(seen.at! - started).toBeLessThanOrEqual(
 				CAST_PLAY_DEADLINE_MS + allowance + SLACK_MS
 			);
