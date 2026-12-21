@@ -147,21 +147,24 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab search on MySQL 8.0.36 (Int
 	});
 
 	const any = feedOf('any');
+	// The old `/audiobooks` URL's plain path.
+	const tbOrPm: TorznabFeedOptions = { cache: 'any', providers: ['tb', 'pm'], cachedOnly: false };
 
 	it('lists the newest posts, each torrent once, when asked for nothing', async () => {
 		const page = await feed.runAudiobookSearch('search', { t: 'search', cat: '3030' }, any);
 		// Without the `[format bitrate]` the feed adds.
 		const posts = page.items.map((i) => i.title.replace(/ \[[^\]]*\]$/, ''));
-		// Held books first, each group newest first. The Long Run is held through
-		// Real-Debrid alone, so it is among them.
-		expect(posts.slice(0, 5)).toEqual([
-			'Misinformation and the Aging American: The Paradox of Engagement and Truth Discernment - Benjamin Lyons',
-			'Disbelief: The Origins of Atheism in a Religious Species - Will Gervais',
-			'The Primal Hunter Book 16 - Zogarth',
+		// Held books first, each group newest first. The plain feed counts what
+		// Real-Debrid and AllDebrid hold, as it does for films and TV.
+		expect(posts.slice(0, 4)).toEqual([
 			'The Long Run: Interstellar Medic, Book 1 - Patrick Chiles',
 			'Encanto Novelization - Angela Cervantes',
+			'Return to Silent Hill: The Official Movie Novelization - John Passarella',
+			'Misinformation and the Aging American: The Paradox of Engagement and Truth Discernment - Benjamin Lyons',
 		]);
 		expect(posts.slice(-3)).toEqual(['Dune', 'Children of Dune', 'Dune (complete series)']);
+		const old = await feed.runAudiobookSearch('search', { t: 'search', cat: '3030' }, tbOrPm);
+		expect(old.items[0].title).toMatch(/^Misinformation and the Aging American/);
 		// 16 posts, two of them one torrent, all on the one page Prowlarr reads.
 		expect(page.total).toBe(15);
 		expect(page.items).toHaveLength(15);
@@ -174,7 +177,7 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab search on MySQL 8.0.36 (Int
 			sent((q) => q.t === 'book'),
 			sent((q) => q.q === 'Andy Weir Project Hail Mary'),
 		]) {
-			const page = await feed.runAudiobookSearch(query.t as 'search' | 'book', query, any);
+			const page = await feed.runAudiobookSearch(query.t as 'search' | 'book', query, tbOrPm);
 			// Two MP3 posts and an M4B one, told apart by name.
 			expect(page.items.map((i) => i.title).sort(), JSON.stringify(query)).toEqual([
 				'Project Hail Mary - Andy Weir [M4B 128 Kbps]',
@@ -207,12 +210,20 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab search on MySQL 8.0.36 (Int
 		const ad = await feed.runAudiobookSearch('search', newest, feedOf('ad', true));
 		expect(ad.items.map((i) => i.infoHash)).toEqual([SILENT_HILL]);
 
-		// The plain feed counts every cache DMM has an answer for.
+		// The plain feed counts Real-Debrid and AllDebrid; naming them all counts all.
 		const plain = await feed.runAudiobookSearch('search', newest, any);
 		const on = Object.fromEntries(plain.items.map((i) => [i.infoHash, i.cachedOn?.join()]));
 		expect(on[LONG_RUN]).toBe('rd');
-		expect(on[ENCANTO]).toBe('pm,rd');
-		expect(on[SILENT_HILL]).toBe('pm,ad');
+		expect(on[ENCANTO]).toBe('rd');
+		expect(on[SILENT_HILL]).toBe('ad');
+		const every = await feed.runAudiobookSearch('search', newest, {
+			cache: 'any',
+			providers: ['tb', 'pm', 'rd', 'ad'],
+			cachedOnly: false,
+		});
+		const all = Object.fromEntries(every.items.map((i) => [i.infoHash, i.cachedOn?.join()]));
+		expect(all[ENCANTO]).toBe('pm,rd');
+		expect(all[SILENT_HILL]).toBe('pm,ad');
 
 		// Named in a search too, and over several providers.
 		const found = await feed.runAudiobookSearch(

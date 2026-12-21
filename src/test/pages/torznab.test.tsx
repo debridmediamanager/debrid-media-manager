@@ -87,7 +87,7 @@ describe('Torznab setup page, for a sponsor', () => {
 		const card = screen.getByTestId('audiobook-feed');
 		expect(card).toHaveTextContent(/The same URL also serves LazyLibrarian, Readarr/);
 		expect(card).toHaveTextContent('3030');
-		expect(card).toHaveTextContent(/Offcloud never/);
+		expect(card).toHaveTextContent(/on Offcloud none count/);
 		expect(card).toHaveTextContent(/Ebooks are not in it/);
 		expect(within(card).queryByText(/\/api\/torznab\/audiobooks/)).toBeNull();
 	});

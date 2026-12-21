@@ -338,12 +338,12 @@ function SetupGuide({
 						or narrator, in category 3030 (Audio/Audiobook).
 					</p>
 					<p className="mt-3 text-xs text-gray-400">
-						Each result is that audiobook&apos;s own magnet, trackers included. TorBox
-						and Premiumize count as cached by DMM&apos;s daily check, Real-Debrid,
-						AllDebrid and Debrid-Link by what DMM has seen them hold, and Offcloud
-						never. <code className="text-cyan-300">/cached</code> drops the rest as
-						above. Ebooks are not in it: each one sits inside a collection torrent of
-						thousands.
+						Each result is that audiobook&apos;s own magnet, trackers included. The
+						provider in the URL decides what counts as cached, as in the table above.
+						TorBox and Premiumize are read from DMM&apos;s daily check, Real-Debrid,
+						AllDebrid and Debrid-Link from what DMM has seen them hold, and Offcloud
+						from nothing, so on Offcloud none count. Ebooks are not in it: each one sits
+						inside a collection torrent of thousands.
 					</p>
 				</div>
 			</Card>

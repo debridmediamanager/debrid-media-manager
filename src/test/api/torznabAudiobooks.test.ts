@@ -217,6 +217,19 @@ describe('the cache signal', () => {
 });
 
 describe('paging and filtering', () => {
+	it("keeps a repost's cached flag when the post listed first has not been checked yet", async () => {
+		// 207271 was synced after the daily check reached 207270, the same torrent.
+		queryRaw.mockResolvedValue([
+			row(207271, 'b'.repeat(40), { title: 'Disbelief - Will Gervais' }),
+			row(207270, 'b'.repeat(40), { title: 'Disbelief - Will Gervais', cachedTb: 1 }),
+		]);
+		const xml = body(
+			await run({ t: 'search', apikey: SPONSOR_KEY }, ['audiobooks', 'tb', 'api'])
+		);
+		expect(attr(xml, 'seeders')).toEqual([String(CACHED_SEEDERS)]);
+		expect(attr(xml, 'cachedon')).toEqual(['tb']);
+	});
+
 	it('lists a torrent once when two posts share it', async () => {
 		// 207270 and 207271 are one torrent posted twice (real rows, 2026-12-21).
 		queryRaw.mockResolvedValue([
@@ -335,6 +348,18 @@ describe('on the main feed', () => {
 		const xml = body(await run({ t: 'search', cat: '3030', apikey: SPONSOR_KEY }, ['api']));
 		expect(attr(xml, 'infohash')).toHaveLength(25);
 		expect(sql(queryRaw.mock.calls[0]).text).toContain('ORDER BY a.id DESC');
+	});
+
+	it('counts only Real-Debrid and AllDebrid on the plain feed, as for films and TV', async () => {
+		queryRaw.mockResolvedValue([row(1, '1'.repeat(40), { cachedTb: 1, cachedPm: 1 })]);
+		const xml = body(await run({ t: 'search', cat: '3030', apikey: SPONSOR_KEY }, ['api']));
+		expect(attr(xml, 'seeders')).toEqual([String(UNCACHED_SEEDERS)]);
+		queryRaw.mockClear();
+		await run({ t: 'search', cat: '3030', apikey: SPONSOR_KEY }, ['cached', 'api']);
+		const text = sql(queryRaw.mock.calls[0]).text;
+		expect(text).toContain('FROM Available v');
+		expect(text).toContain('FROM AvailableAd v');
+		expect(text).not.toMatch(/(\(| OR )a\.cached(Tb|Pm)/);
 	});
 
 	it('marks nothing cached on Offcloud, which no record covers', async () => {

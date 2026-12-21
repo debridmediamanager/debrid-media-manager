@@ -11,7 +11,7 @@ import {
 } from '@/services/torznab/audiobooks';
 import { MissingProviderKeyError, ProviderProbeError } from '@/services/torznab/providerCache';
 import { isSearchType } from '@/services/torznab/resolve';
-import { parseFeedOptions, runSearch } from '@/services/torznab/search';
+import { parseFeedOptions, runSearch, type TorznabFeedOptions } from '@/services/torznab/search';
 import { torznabSearchBudget } from '@/services/torznab/searchBudget';
 import { capsXml, searchRssXml, torznabErrorXml } from '@/services/torznab/xml';
 import type { NextApiRequest, NextApiResponse } from 'next';
@@ -99,8 +99,13 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 
 	const segments = feedSegments(req);
 	const audiobooksOnly = segments?.[0] === AUDIOBOOK_FEED;
-	const options = segments && parseFeedOptions(audiobooksOnly ? segments.slice(1) : segments);
-	if (!options) return sendError(res, 200, 202, 'No such function');
+	const parsed = segments && parseFeedOptions(audiobooksOnly ? segments.slice(1) : segments);
+	if (!parsed) return sendError(res, 200, 202, 'No such function');
+	// That feed's plain path meant "held on TorBox or Premiumize" and still does.
+	const options: TorznabFeedOptions =
+		audiobooksOnly && parsed.cache === 'any' && !parsed.providers
+			? { ...parsed, providers: ['tb', 'pm'] }
+			: parsed;
 
 	const t = firstValue(req.query.t).toLowerCase();
 

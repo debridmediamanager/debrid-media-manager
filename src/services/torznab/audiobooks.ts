@@ -89,13 +89,15 @@ function namedProviders(options: TorznabFeedOptions): TorznabProvider[] | null {
 }
 
 /**
- * The caches a path's cached mark is read from. The plain feed counts all four
- * DMM has an answer for; Offcloud is in none of them (the scraper does not check
- * it and DMM keeps no record of it), so an Offcloud path marks nothing cached.
+ * The caches a path's cached mark is read from. The plain feed counts
+ * Real-Debrid and AllDebrid, as it does for films and TV (the setup page's
+ * "/cached: only what Real-Debrid or AllDebrid already holds"). Offcloud is in
+ * none of them (the scraper does not check it and DMM keeps no record of it), so
+ * an Offcloud path marks nothing cached.
  */
 function cacheSources(options: TorznabFeedOptions): AudioBookCacheSource[] {
 	const named = namedProviders(options);
-	if (!named) return ['tb', 'pm', 'rd', 'ad'];
+	if (!named) return ['rd', 'ad'];
 	return named.filter((provider): provider is AudioBookCacheSource => provider !== 'oc');
 }
 
@@ -165,14 +167,24 @@ export function releaseTitle(book: Pick<AudioBookResult, 'title' | 'format' | 'b
 	return quality.length ? `${book.title} [${quality.join(' ')}]` : book.title;
 }
 
-/** One post per hash: reposts of the same torrent would share a guid. */
+/**
+ * One post per hash: reposts of the same torrent would share a guid. The first in
+ * order is kept, holding the TorBox and Premiumize flags of all of them: they are
+ * one torrent, so whichever post the daily check reached speaks for the rest
+ * (a repost synced since the last check has no flags yet).
+ */
 function uniqueByHash<T extends AudioBookResult>(books: T[]): T[] {
-	const seen = new Set<string>();
-	return books.filter((book) => {
-		if (seen.has(book.btih)) return false;
-		seen.add(book.btih);
-		return true;
-	});
+	const kept = new Map<string, T>();
+	for (const book of books) {
+		const first = kept.get(book.btih);
+		if (!first) {
+			kept.set(book.btih, book);
+			continue;
+		}
+		const cached = [...new Set([...first.cached, ...book.cached])];
+		kept.set(book.btih, { ...first, cached, checked: first.checked || book.checked });
+	}
+	return [...kept.values()];
 }
 
 interface CacheVerdict {

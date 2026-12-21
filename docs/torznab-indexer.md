@@ -555,15 +555,18 @@ caps of its own (`audiobookCapsXml`) for anyone who added it.
   Real-Debrid, AllDebrid and Debrid-Link are DMM's records (`Available`, `AvailableAd`,
   `AvailableDl`), read with the main feed's conditions and RD's name rule; on 2026-12-21
   RD held 158 posts, 75 of them on neither TorBox nor Premiumize, and AllDebrid 30.
-  Offcloud has neither, so an `/oc` path marks nothing cached. The plain feed counts
-  TorBox, Premiumize, RD and AllDebrid; a path naming several counts any of them. `100`
+  Offcloud has neither, so an `/oc` path marks nothing cached. The plain feed counts RD
+  and AllDebrid, as it does for films and TV; a path naming several counts any of them.
+  The old `/audiobooks` URL's plain path counts TorBox and Premiumize, as it did. `100`
   seeders when a counted source holds it, otherwise `1`; `cachedon` names those sources.
   `/cached` filters in SQL with an `EXISTS` per record table, so the `LIMIT` counts held
   posts (the newest hundred RD holds took 0.36 s on dmmdb).
 - **Download**: the post's own magnet with its trackers (`audioBookMagnet`), because an
   uncached audiobook has to come off its swarm.
 - **One item per hash**: some torrents were posted twice (1,589 hashes on 2026-12-21);
-  the first in rank order is kept so no two items share a guid.
+  the first in rank order is kept so no two items share a guid, with the TorBox and
+  Premiumize flags of every post of it, since a repost synced after the daily check has
+  none yet.
 - **pubDate** is the post date, `YYYY-MM-DD` at midnight UTC. Prowlarr drops an item whose
   weekday does not match its date.
 - **Takedowns**: the blocklist applies to every answer, and a replica that has not loaded
