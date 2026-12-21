@@ -10,6 +10,18 @@ describe('selectable utils', () => {
 		expect(isVideo({ path: 'trailer.mov' })).toBe(false);
 	});
 
+	// isVideo is shared by RD file selection and every provider's cast picker.
+	// Matching only exact "Sample"/"Trailer" folders (d2c03f23, reverted by
+	// c50771ee) let these clips through as features. A folder that only
+	// mentions the word is handled in the Premiumize picker instead.
+	it('keeps dropping clips in any folder that mentions samples or trailers', () => {
+		expect(isVideo({ path: 'Release/Sample 1/clip.mkv' })).toBe(false);
+		expect(isVideo({ path: 'Release/Official Trailer/teaser.mp4' })).toBe(false);
+		expect(isVideo({ path: 'Release/Movie and Sample/Movie.mkv' })).toBe(false);
+		expect(isVideo({ path: 'Release/Sample/release.mkv' })).toBe(false);
+		expect(isVideo({ path: 'Release/Release.mkv' })).toBe(true);
+	});
+
 	it('finds increasing numeric sequences in aligned video filenames', () => {
 		const files = ['S01E01.mkv', 'S01E02.mkv', 'S01E03.mkv'];
 		expect(checkArithmeticSequenceInFilenames(files)).toBe(true);
