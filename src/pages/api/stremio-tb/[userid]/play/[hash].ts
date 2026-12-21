@@ -4,6 +4,7 @@ import {
 	classifyTorBoxPlayError,
 	providerErrorDetail,
 	settleWithin,
+	withinPlayDeadline,
 } from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import {
@@ -58,7 +59,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	// Get user's TorBox profile with API key
 	let profile: { apiKey: string } | null;
 	try {
-		profile = await db.getTorBoxCastProfile(userid);
+		profile = await withinPlayDeadline(db.getTorBoxCastProfile(userid), started);
 	} catch (error) {
 		return sendPlayFailure(res, 'tb', 'unavailable', describeTorBoxError(error));
 	}

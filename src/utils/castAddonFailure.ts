@@ -266,6 +266,17 @@ export function classifyAllDebridPlayError(error: unknown): CastPlayFailure {
 export const CAST_PLAY_DEADLINE_MS = 25_000;
 
 /**
+ * `work`'s value, or a thrown error once the play deadline counted from
+ * `started` has passed. For the reads a play needs before it can do anything,
+ * such as its profile, inside a `try` that answers the failure.
+ */
+export async function withinPlayDeadline<T>(work: Promise<T>, started: number): Promise<T> {
+	const outcome = await settleWithin(work, CAST_PLAY_DEADLINE_MS - (Date.now() - started));
+	if (outcome.timedOut) throw new Error(`no answer within ${CAST_PLAY_DEADLINE_MS / 1000}s`);
+	return outcome.value;
+}
+
+/**
  * The outcome of `work` if it settles within `ms`, or `timedOut` if not. The
  * work is left running, and a late failure is swallowed rather than reported
  * as an unhandled rejection.

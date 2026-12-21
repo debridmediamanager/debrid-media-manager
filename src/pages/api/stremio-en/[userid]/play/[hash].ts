@@ -5,7 +5,7 @@ import {
 	resolveEasynewsLink,
 } from '@/services/easynews';
 import { repository as db } from '@/services/repository';
-import { CAST_PLAY_DEADLINE_MS, settleWithin } from '@/utils/castAddonFailure';
+import { CAST_PLAY_DEADLINE_MS, settleWithin, withinPlayDeadline } from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import { easynewsCredentialsOf } from '@/utils/easynewsCastKey';
 import { NextApiRequest, NextApiResponse } from 'next';
@@ -35,7 +35,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	let apiKey: string;
 	try {
-		const profile = await db.getEasynewsCastProfile(userid);
+		const profile = await withinPlayDeadline(db.getEasynewsCastProfile(userid), started);
 		if (!profile) return sendPlayFailure(res, 'en', 'not-connected', `no profile ${userid}`);
 		apiKey = profile.apiKey;
 	} catch (error) {

@@ -1,6 +1,11 @@
 import { getPremiumizeItemDetails } from '@/services/premiumize';
 import { repository as db } from '@/services/repository';
-import { CAST_PLAY_DEADLINE_MS, classifyCastError, settleWithin } from '@/utils/castAddonFailure';
+import {
+	CAST_PLAY_DEADLINE_MS,
+	classifyCastError,
+	settleWithin,
+	withinPlayDeadline,
+} from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import { NextApiRequest, NextApiResponse } from 'next';
 
@@ -30,7 +35,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	let profile: { apiKey: string } | null;
 	try {
-		profile = await db.getPremiumizeCastProfile(userid);
+		profile = await withinPlayDeadline(db.getPremiumizeCastProfile(userid), started);
 	} catch (error) {
 		return sendPlayFailure(
 			res,

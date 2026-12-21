@@ -1,6 +1,11 @@
 import { probeDlRelease } from '@/services/debridLink';
 import { repository as db } from '@/services/repository';
-import { CAST_PLAY_DEADLINE_MS, classifyCastError, settleWithin } from '@/utils/castAddonFailure';
+import {
+	CAST_PLAY_DEADLINE_MS,
+	classifyCastError,
+	settleWithin,
+	withinPlayDeadline,
+} from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import {
 	describeDebridLinkError,
@@ -87,7 +92,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	let profile: { apiKey: string; refreshToken?: string | null } | null;
 	try {
-		profile = await db.getDebridLinkCastProfile(userid);
+		profile = await withinPlayDeadline(db.getDebridLinkCastProfile(userid), started);
 	} catch (error) {
 		return sendPlayFailure(
 			res,

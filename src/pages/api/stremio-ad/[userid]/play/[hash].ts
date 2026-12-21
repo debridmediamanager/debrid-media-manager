@@ -7,6 +7,7 @@ import {
 	CastPlayFailure,
 	classifyAllDebridPlayError,
 	settleWithin,
+	withinPlayDeadline,
 } from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import { NextApiRequest, NextApiResponse } from 'next';
@@ -155,7 +156,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	let profile: { apiKey: string } | null;
 	try {
-		profile = await db.getAllDebridCastProfile(userid);
+		profile = await withinPlayDeadline(db.getAllDebridCastProfile(userid), started);
 	} catch (error) {
 		return sendPlayFailure(res, 'ad', 'unavailable', describeAdError(error));
 	}

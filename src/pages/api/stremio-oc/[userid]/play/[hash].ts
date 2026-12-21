@@ -14,6 +14,7 @@ import {
 	CAST_PLAY_DEADLINE_MS,
 	classifyCastError,
 	settleWithin,
+	withinPlayDeadline,
 	type CastPlayFailure,
 } from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
@@ -105,7 +106,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	let profile: { apiKey: string } | null;
 	try {
-		profile = await db.getOffcloudCastProfile(userid);
+		profile = await withinPlayDeadline(db.getOffcloudCastProfile(userid), started);
 	} catch (error) {
 		return sendPlayFailure(
 			res,

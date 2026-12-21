@@ -1,16 +1,16 @@
 /**
- * Every DMM Cast play route answers within CAST_PLAY_DEADLINE_MS however its
- * provider behaves. Nginx Proxy Manager cuts a request at 60 s, and a player
- * that gets nothing shows a generic error (Fizzy #1021: Offcloud and
- * Debrid-Link chained calls reached 63 s; the Real-Debrid client's retries
- * could pass 98 s).
+ * Every DMM Cast play route answers within CAST_PLAY_DEADLINE_MS of the
+ * request however its provider or the database behaves. Nginx Proxy Manager
+ * cuts a request at 60 s, and a player that gets nothing shows a generic
+ * error (Fizzy #1021: Offcloud and Debrid-Link chained calls reached 63 s; the
+ * Real-Debrid client's retries could pass 98 s).
  *
- * Each route runs against providers that never answer, and against providers
- * whose every call fails after 20 s, which catches a chain of calls a single
- * hang would hide. Database reads take 2 s each, so a deadline that starts
- * after the profile lookup shows too. A route passes only by sending a whole
- * answer in time after its provider was reached. A new play route fails the
- * coverage check until it is listed here.
+ * Each route runs with database reads of 2 s against providers that never
+ * answer, against providers whose every call fails after 20 s (a chain of
+ * calls a single hang would hide), and with a profile read that never answers.
+ * A route that never hears back must answer 503 at the deadline, not before,
+ * and only after it reached its provider. Each route is loaded from its own
+ * file, and a play route that is not listed fails the coverage check.
  */
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
 import { CAST_PLAY_DEADLINE_MS } from '@/utils/castAddonFailure';
@@ -18,20 +18,23 @@ import fs from 'fs';
 import path from 'path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-/** How each provider call behaves in the current test, and how many were made. */
-const provider = vi.hoisted(() => ({ mode: 'hang' as 'hang' | 'slow-fail', calls: 0 }));
-const DB_MS = 2_000;
-const ANSWER_BY_MS = CAST_PLAY_DEADLINE_MS + 500;
-/** Routes that may read the database once after the deadline, for a fallback. */
-const AFTER_DEADLINE_READ = new Set(['stremio-dl/[userid]/play/[hash].ts']);
+type Mode = 'provider-hangs' | 'provider-fails-slowly' | 'profile-hangs';
+
+const state = vi.hoisted(() => ({
+	mode: 'provider-hangs' as string,
+	profile: {} as Record<string, unknown>,
+	firstProviderCallAt: undefined as number | undefined,
+}));
 
 /** A provider call in the current mode. */
 const providerCall = vi.hoisted(() => () => {
-	provider.calls++;
-	if (provider.mode === 'hang') return new Promise<never>(() => undefined);
-	return new Promise<never>((_, reject) =>
-		setTimeout(() => reject(new Error('provider failed slowly')), 20_000)
-	);
+	state.firstProviderCallAt ??= Date.now();
+	if (state.mode === 'provider-fails-slowly') {
+		return new Promise<never>((_, reject) =>
+			setTimeout(() => reject(new Error('provider failed slowly')), 20_000)
+		);
+	}
+	return new Promise<never>(() => undefined);
 });
 
 /**
@@ -63,90 +66,65 @@ vi.mock('@/services/takedown/blocklist', async (importOriginal) => ({
 	getBlocklist: async () => ({ hashes: new Set<string>() }),
 }));
 
-/** A profile every route accepts: an API key, or the Easynews key encoding of one. */
-const PROFILE = { apiKey: btoa('viewer:secret'), refreshToken: null };
+const DB_MS = 2_000;
 vi.mock('@/services/repository', () => ({
 	repository: new Proxy(
 		{},
 		{
-			get: (_, name) => () =>
-				new Promise((resolve) =>
-					setTimeout(
-						() =>
-							resolve(
-								typeof name === 'string' && /^get\w*CastProfile$/.test(name)
-									? PROFILE
-									: null
-							),
-						DB_MS
-					)
-				),
+			get: (_, name) => () => {
+				const isProfile = typeof name === 'string' && /^get\w*CastProfile$/.test(name);
+				if (isProfile && state.mode === 'profile-hangs')
+					return new Promise(() => undefined);
+				return new Promise((resolve) =>
+					setTimeout(() => resolve(isProfile ? state.profile : null), 2_000)
+				);
+			},
 		}
 	),
 }));
 
-type Handler = (req: any, res: any) => Promise<unknown>;
-type Route = [load: () => Promise<{ default: Handler }>, query: Record<string, string>];
+/** A key every route accepts: an API key, which is also the Easynews key encoding. */
+const API_KEY_PROFILE = { apiKey: btoa('viewer:secret'), refreshToken: null };
+/** A Real-Debrid OAuth sign-in, so the play mints a token first. */
+const RD_OAUTH_PROFILE = { clientId: 'client', clientSecret: 'secret', refreshToken: 'refresh' };
 
 const HASH = 'a'.repeat(40);
 
 /** Every DMM Cast play route, with a query that gets it as far as its provider. */
-const ROUTES: Record<string, Route> = {
-	'stremio/[userid]/play/[link].ts': [
-		() => import('@/pages/api/stremio/[userid]/play/[link]'),
-		{ link: 'ABCDEFGHIJKLM' },
-	],
-	'stremio-tb/[userid]/play/[hash].ts': [
-		() => import('@/pages/api/stremio-tb/[userid]/play/[hash]'),
-		{ hash: HASH },
-	],
-	'stremio-ad/[userid]/play/[hash].ts': [
-		() => import('@/pages/api/stremio-ad/[userid]/play/[hash]'),
-		{ hash: '123456:0' },
-	],
-	'stremio-pm/[userid]/play/[hash].ts': [
-		() => import('@/pages/api/stremio-pm/[userid]/play/[hash]'),
-		{ hash: HASH },
-	],
-	'stremio-pm/[userid]/play/item/[id].ts': [
-		() => import('@/pages/api/stremio-pm/[userid]/play/item/[id]'),
-		{ id: 'item1' },
-	],
-	'stremio-oc/[userid]/play/[hash].ts': [
-		() => import('@/pages/api/stremio-oc/[userid]/play/[hash]'),
-		{ hash: HASH },
-	],
-	'stremio-oc/[userid]/play/item/[id].ts': [
-		() => import('@/pages/api/stremio-oc/[userid]/play/item/[id]'),
-		{ id: '000000000000000000000000' },
-	],
-	'stremio-dl/[userid]/play/[hash].ts': [
-		() => import('@/pages/api/stremio-dl/[userid]/play/[hash]'),
-		{ hash: HASH },
-	],
-	'stremio-dl/[userid]/play/item/[id].ts': [
-		() => import('@/pages/api/stremio-dl/[userid]/play/item/[id]'),
-		{ id: 's86ee5b544e2d8c1a1ac6414' },
-	],
-	'stremio-en/[userid]/play/[hash].ts': [
-		() => import('@/pages/api/stremio-en/[userid]/play/[hash]'),
-		{ hash: HASH, path: `${HASH}.mkv/Movie.mkv` },
-	],
-};
+const ROUTES: Array<
+	[route: string, query: Record<string, string>, profile?: Record<string, unknown>]
+> = [
+	['stremio/[userid]/play/[link].ts', { link: 'ABCDEFGHIJKLM' }],
+	['stremio/[userid]/play/[link].ts', { link: 'ABCDEFGHIJKLM' }, RD_OAUTH_PROFILE],
+	['stremio-tb/[userid]/play/[hash].ts', { hash: HASH }],
+	['stremio-ad/[userid]/play/[hash].ts', { hash: '123456:0' }],
+	['stremio-pm/[userid]/play/[hash].ts', { hash: HASH }],
+	['stremio-pm/[userid]/play/item/[id].ts', { id: 'item1' }],
+	['stremio-oc/[userid]/play/[hash].ts', { hash: HASH }],
+	['stremio-oc/[userid]/play/item/[id].ts', { id: '000000000000000000000000' }],
+	['stremio-dl/[userid]/play/[hash].ts', { hash: HASH }],
+	['stremio-dl/[userid]/play/item/[id].ts', { id: 's86ee5b544e2d8c1a1ac6414' }],
+	['stremio-en/[userid]/play/[hash].ts', { hash: HASH, path: `${HASH}.mkv/Movie.mkv` }],
+];
+
+/** Debrid-Link reads its stored keyless link once after the deadline, as its fallback. */
+const AFTER_DEADLINE_READ = new Set(['stremio-dl/[userid]/play/[hash].ts']);
+const SLACK_MS = 50;
+
+const API_ROOT = path.join(process.cwd(), 'src/pages/api');
 
 /** Every source file under src/pages/api/stremio* that a play URL can reach. */
 const playRoutes = (): string[] => {
-	const root = path.join(process.cwd(), 'src/pages/api');
 	const found: string[] = [];
 	const walk = (dir: string) => {
 		for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
 			const full = path.join(dir, entry.name);
 			if (entry.isDirectory()) walk(full);
-			else if (/\.[cm]?[jt]sx?$/.test(entry.name)) found.push(path.relative(root, full));
+			else if (/\.[cm]?[jt]sx?$/.test(entry.name)) found.push(path.relative(API_ROOT, full));
 		}
 	};
-	for (const dir of fs.readdirSync(root)) {
-		if (dir.startsWith('stremio')) walk(path.join(root, dir));
+	for (const dir of fs.readdirSync(API_ROOT)) {
+		if (dir.startsWith('stremio')) walk(path.join(API_ROOT, dir));
 	}
 	return found
 		.map((route) => route.split(path.sep).join('/'))
@@ -154,15 +132,31 @@ const playRoutes = (): string[] => {
 		.sort();
 };
 
-/** A whole answer: a redirect, or a status with its body. */
-const answered = (res: ReturnType<typeof createMockResponse>) =>
-	vi.mocked(res.redirect).mock.calls.length > 0 ||
-	(vi.mocked(res.status).mock.calls.length > 0 &&
-		vi.mocked(res.json).mock.calls.length + vi.mocked(res.end).mock.calls.length > 0);
+/** Records when the route sent a whole answer: a redirect, or a status with its body. */
+const watch = (res: ReturnType<typeof createMockResponse>) => {
+	const seen = { at: undefined as number | undefined, status: undefined as number | undefined };
+	const originals = {
+		status: vi.mocked(res.status).getMockImplementation()!,
+		json: vi.mocked(res.json).getMockImplementation()!,
+		end: vi.mocked(res.end).getMockImplementation()!,
+		redirect: vi.mocked(res.redirect).getMockImplementation()!,
+	} as Record<string, (...args: unknown[]) => unknown>;
+	vi.mocked(res.status).mockImplementation(((code: number) => {
+		seen.status = code;
+		return originals.status(code);
+	}) as never);
+	for (const name of ['json', 'end', 'redirect'] as const) {
+		vi.mocked(res[name]).mockImplementation(((...args: unknown[]) => {
+			seen.at ??= Date.now();
+			return originals[name](...args);
+		}) as never);
+	}
+	return seen;
+};
 
 beforeEach(() => {
 	vi.useFakeTimers();
-	provider.calls = 0;
+	state.firstProviderCallAt = undefined;
 	vi.stubGlobal('fetch', providerCall);
 	vi.spyOn(console, 'error').mockImplementation(() => undefined);
 	vi.spyOn(console, 'log').mockImplementation(() => undefined);
@@ -174,28 +168,78 @@ afterEach(() => {
 	vi.restoreAllMocks();
 });
 
+const play = async (
+	route: string,
+	query: Record<string, string>,
+	profile?: Record<string, unknown>
+) => {
+	state.profile = profile ?? API_KEY_PROFILE;
+	const { default: handler } = await import(/* @vite-ignore */ path.join(API_ROOT, route));
+	const res = createMockResponse();
+	const seen = watch(res);
+	const started = Date.now();
+	void handler(createMockRequest({ query: { userid: 'u', ...query } }), res);
+	return { seen, started };
+};
+
 describe('DMM Cast play deadline', () => {
-	it('keeps the deadline well inside the proxy cut', () => {
-		expect(ANSWER_BY_MS + DB_MS).toBeLessThanOrEqual(30_000);
-	});
-
 	it('covers every play route', () => {
-		expect(playRoutes()).toEqual(Object.keys(ROUTES).sort());
+		expect(playRoutes()).toEqual([...new Set(ROUTES.map(([route]) => route))].sort());
 	});
 
-	describe.each(['hang', 'slow-fail'] as const)('when every provider call %s', (mode) => {
-		it.each(Object.entries(ROUTES))('%s answers in time', async (route, [load, query]) => {
-			provider.mode = mode;
-			const { default: handler } = await load();
-			const res = createMockResponse();
-			void handler(createMockRequest({ query: { userid: 'u', ...query } }), res);
+	it('keeps the deadline well inside the proxy cut', () => {
+		expect(CAST_PLAY_DEADLINE_MS + DB_MS + SLACK_MS).toBeLessThanOrEqual(30_000);
+	});
 
-			await vi.advanceTimersByTimeAsync(
-				ANSWER_BY_MS + (AFTER_DEADLINE_READ.has(route) ? DB_MS : 0)
+	it.each(ROUTES)(
+		'%s answers 503 at the deadline when its provider never does',
+		async (route, query, profile) => {
+			state.mode = 'provider-hangs' satisfies Mode;
+			const { seen, started } = await play(route, query, profile);
+			const allowance = AFTER_DEADLINE_READ.has(route) ? DB_MS : 0;
+
+			await vi.advanceTimersByTimeAsync(CAST_PLAY_DEADLINE_MS - 1_000);
+			expect(seen.at).toBeUndefined();
+			await vi.advanceTimersByTimeAsync(1_000 + allowance + SLACK_MS);
+
+			expect(state.firstProviderCallAt).toBeDefined();
+			expect(seen.at).toBeDefined();
+			expect(seen.at! - started).toBeLessThanOrEqual(
+				CAST_PLAY_DEADLINE_MS + allowance + SLACK_MS
 			);
+			expect(seen.status).toBe(503);
+		}
+	);
 
-			expect(provider.calls).toBeGreaterThan(0);
-			expect(answered(res)).toBe(true);
-		});
-	});
+	it.each(ROUTES)(
+		'%s answers in time when every provider call fails slowly',
+		async (route, query, profile) => {
+			state.mode = 'provider-fails-slowly' satisfies Mode;
+			const { seen, started } = await play(route, query, profile);
+			const allowance = AFTER_DEADLINE_READ.has(route) ? DB_MS : 0;
+
+			await vi.advanceTimersByTimeAsync(CAST_PLAY_DEADLINE_MS + allowance + SLACK_MS);
+
+			expect(state.firstProviderCallAt).toBeDefined();
+			expect(seen.at).toBeDefined();
+			expect(seen.at!).toBeGreaterThanOrEqual(state.firstProviderCallAt!);
+			expect(seen.at! - started).toBeLessThanOrEqual(
+				CAST_PLAY_DEADLINE_MS + allowance + SLACK_MS
+			);
+		}
+	);
+
+	it.each(ROUTES)(
+		'%s answers 503 in time when its profile read never does',
+		async (route, query, profile) => {
+			state.mode = 'profile-hangs' satisfies Mode;
+			const { seen, started } = await play(route, query, profile);
+
+			await vi.advanceTimersByTimeAsync(CAST_PLAY_DEADLINE_MS + SLACK_MS);
+
+			expect(seen.at).toBeDefined();
+			expect(seen.at! - started).toBeLessThanOrEqual(CAST_PLAY_DEADLINE_MS + SLACK_MS);
+			expect(seen.status).toBe(503);
+		}
+	);
 });
