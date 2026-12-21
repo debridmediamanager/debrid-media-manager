@@ -57,22 +57,29 @@ export function isAudiobookSearchType(value: string): value is AudiobookSearchTy
 /** Newznab's Audio parent and its Audio/Audiobook subcategory, always emitted together. */
 export const AUDIOBOOK_CATEGORIES = [3000, 3030];
 
+/** The main feed's Movies and TV parents (categories.ts). */
+const MAIN_FEED_PARENTS = [2000, 5000];
+
 /**
  * Whether a request on the main feed is for audiobooks: a book search, or a plain
- * search whose categories are all audio and include an audiobook one. Everything
- * else is the main feed's, as before: a search naming no category (Prowlarr's
- * Test, an *arr sync that sends none) and one mixing audio with film or TV
- * categories, which the main feed answers with what matches the rest.
+ * search naming an audiobook category and no film or TV one. Other categories
+ * beside it (Readarr's ebook 7000s, Lidarr's other audio ones) are ones DMM never
+ * labels anything with, so they do not take the request away from audiobooks.
+ * Everything else is the main feed's, as before: a search naming no category
+ * (Prowlarr's Test, an *arr sync that sends none) and one naming film or TV
+ * categories, which the main feed answers with what matches them.
  */
 export function isAudiobookRequest(t: string, query: NextApiRequest['query']): boolean {
 	if (t === 'book') return true;
 	if (t !== 'search') return false;
 	const raw = query.cat;
 	const categories = parseCategoryFilter((Array.isArray(raw) ? raw[0] : raw)?.trim() ?? '');
+	// No category at all matches everything in `matchesCategoryFilter`, and is
+	// the main feed's here.
 	return (
 		categories.length > 0 &&
-		categories.every((id) => id >= 3000 && id < 4000) &&
-		matchesCategoryFilter(AUDIOBOOK_CATEGORIES, categories)
+		matchesCategoryFilter(AUDIOBOOK_CATEGORIES, categories) &&
+		!categories.some((id) => MAIN_FEED_PARENTS.includes(Math.floor(id / 1000) * 1000))
 	);
 }
 

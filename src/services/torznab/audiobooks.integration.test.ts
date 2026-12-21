@@ -242,6 +242,41 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab search on MySQL 8.0.36 (Int
 		expect((await feed.runAudiobookSearch('search', newest, feedOf('oc', true))).total).toBe(0);
 	});
 
+	it("takes a torrent's TorBox and Premiumize flags from whichever post the check reached", async () => {
+		// 207271 reposts 207270's torrent; as if synced after the last daily check.
+		const disbelief = 'bfa1dd296152b902a88442856447f6badffb3e4f';
+		const before = await db.audioBook.findMany({ where: { id: { in: [207270, 207271] } } });
+		// Retitled so that a search reaches the repost alone, as one past the
+		// candidates or the newest hundred would be.
+		await db.audioBook.update({
+			where: { id: 207271 },
+			data: {
+				title: 'Disbelief (Unabridged Repost) - Will Gervais',
+				cachedTb: false,
+				cachedPm: false,
+				checkedAt: null,
+			},
+		});
+		await db.audioBook.update({ where: { id: 207270 }, data: { cachedPm: true } });
+		try {
+			const found = await feed.runAudiobookSearch(
+				'search',
+				{ t: 'search', q: 'Unabridged Repost' },
+				feedOf('pm')
+			);
+			expect(found.items.map((i) => [i.infoHash, i.seeders])).toEqual([[disbelief, 100]]);
+			const cached = await feed.runAudiobookSearch(
+				'search',
+				{ t: 'search', q: 'Unabridged Repost' },
+				feedOf('pm', true)
+			);
+			expect(cached.items.map((i) => i.infoHash)).toEqual([disbelief]);
+		} finally {
+			for (const row of before)
+				await db.audioBook.update({ where: { id: row.id }, data: row });
+		}
+	});
+
 	it('leaves out torrents taken down, from a search and from the newest', async () => {
 		setBlocklistForTests(['bfa1dd296152b902a88442856447f6badffb3e4f']);
 		const newest = await feed.runAudiobookSearch('search', { t: 'search' }, any);

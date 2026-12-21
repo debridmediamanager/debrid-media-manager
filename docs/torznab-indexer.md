@@ -528,11 +528,22 @@ caps of its own (`audiobookCapsXml`) for anyone who added it.
   `audiobook`, and uses `t=book` only when `supportedParams` names both `author` and
   `title`.
 - **Which requests are audiobooks** (`isAudiobookRequest`): `t=book`, and `t=search`
-  whose `cat` is all in the 3000s and names 3000 or 3030. Everything else is the main
-  search as before: a search with no `cat` (Prowlarr's Test, an RSS sync naming none),
-  and one mixing audio with film or TV categories, which the main search answers with
-  what matches the rest. The main search resolves `q` through the IMDb index, so a book
-  sent there would come back as films.
+  naming 3000 or 3030 and no film or TV category. Other categories beside it (Readarr's
+  ebook 7000s, Lidarr's other audio ones, as either sends them when added without
+  Prowlarr) label nothing DMM serves, so they do not take the request away. Everything
+  else is the main search as before: a search with no `cat` (Prowlarr's Test, a search
+  across all categories in Prowlarr's UI) and one naming film or TV categories. The main
+  search resolves `q` through the IMDb index, so a book sent there would come back as
+  films.
+- **Lidarr gets them too.** Prowlarr syncs an indexer to every app whose sync categories
+  it shares: Lidarr's defaults (3000, 3010, 3030, 3040, 3050, 3060) include 3030 as
+  Readarr's do. Lidarr's album search then arrives as
+  `t=search&cat=3030,3000&q=<artist> <album>`, the same as a book search, and its RSS
+  sync as the newest-posts request every 15 minutes. On zen (2026-12-21, Prowlarr 3.1.0)
+  Lidarr parsed the audiobook it got as an album and dropped it ("No matching artist").
+  An existing indexer picks the new caps up without being saved again, once Prowlarr
+  fetches them afresh (after a restart in that test). Captured requests:
+  `src/test/fixtures/torznab/arr-apps-merged-caps-2026-12-21.json`.
 - **What clients send**, captured from Prowlarr 2.5.2 on zen and read from LazyLibrarian's
   source on 2026-12-21 (`src/test/fixtures/torznab/audiobook-clients-2026-12-21.json`):
   Prowlarr's Test is `t=search&extended=1` with nothing else; a search
@@ -551,7 +562,9 @@ caps of its own (`audiobookCapsXml`) for anyone who added it.
   (`Project Hail Mary - Andy Weir [M4B 128 Kbps]`), because Readarr reads the audio
   quality off the release name and several posts of one book are otherwise identical.
 - **Cache**: TorBox and Premiumize are the `cachedTb` / `cachedPm` flags from the
-  scraper's daily checks, so no TorBox or Premiumize key is needed and nothing is probed.
+  scraper's daily checks, taken for the torrent (any post of the hash) since a repost
+  synced after the check has none yet. No TorBox or Premiumize key is needed and nothing
+  is probed.
   Real-Debrid, AllDebrid and Debrid-Link are DMM's records (`Available`, `AvailableAd`,
   `AvailableDl`), read with the main feed's conditions and RD's name rule; on 2026-12-21
   RD held 158 posts, 75 of them on neither TorBox nor Premiumize, and AllDebrid 30.
@@ -564,9 +577,7 @@ caps of its own (`audiobookCapsXml`) for anyone who added it.
 - **Download**: the post's own magnet with its trackers (`audioBookMagnet`), because an
   uncached audiobook has to come off its swarm.
 - **One item per hash**: some torrents were posted twice (1,589 hashes on 2026-12-21);
-  the first in rank order is kept so no two items share a guid, with the TorBox and
-  Premiumize flags of every post of it, since a repost synced after the daily check has
-  none yet.
+  the first in rank order is kept so no two items share a guid.
 - **pubDate** is the post date, `YYYY-MM-DD` at midnight UTC. Prowlarr drops an item whose
   weekday does not match its date.
 - **Takedowns**: the blocklist applies to every answer, and a replica that has not loaded

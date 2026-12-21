@@ -80,9 +80,18 @@ export type AudioBookFilter = {
 	cachedIn?: AudioBookCacheSource[];
 };
 
+/**
+ * TorBox's and Premiumize's flags for the torrent rather than the post: some
+ * torrents were posted twice (1,589 hashes on 2026-12-21), and a repost synced
+ * after the daily check has no flags until the next one, while the post it
+ * repeats does. One indexed lookup on btih per row.
+ */
+const HELD_TB = Prisma.sql`EXISTS (SELECT 1 FROM AudioBook h WHERE h.btih = a.btih AND h.cachedTb)`;
+const HELD_PM = Prisma.sql`EXISTS (SELECT 1 FROM AudioBook h WHERE h.btih = a.btih AND h.cachedPm)`;
+
 const CACHED_IN: Record<AudioBookCacheSource, Prisma.Sql> = {
-	tb: Prisma.sql`a.cachedTb`,
-	pm: Prisma.sql`a.cachedPm`,
+	tb: HELD_TB,
+	pm: HELD_PM,
 	rd: Prisma.sql`EXISTS (SELECT 1 FROM Available v WHERE v.hash = a.btih AND v.status = 'downloaded')`,
 	ad: Prisma.sql`EXISTS (SELECT 1 FROM AvailableAd v WHERE v.hash = a.btih AND v.status = 'Ready' AND v.statusCode = 4)`,
 	dl: Prisma.sql`EXISTS (SELECT 1 FROM AvailableDl v WHERE v.hash = a.btih)`,
@@ -111,7 +120,8 @@ async function blockedHashes(): Promise<string[]> {
 }
 
 const COLUMNS = Prisma.sql`a.id, a.btih, a.title, a.authors, a.narrators, a.format, a.bitrate,
-	a.language, a.published, a.size, a.fileCount, a.trackers, a.cachedTb, a.cachedPm, a.checkedAt`;
+	a.language, a.published, a.size, a.fileCount, a.trackers, ${HELD_TB} AS cachedTb,
+	${HELD_PM} AS cachedPm, a.checkedAt`;
 
 function toResult(r: Row): AudioBookResult {
 	return {

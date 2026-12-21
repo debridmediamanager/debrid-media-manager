@@ -183,6 +183,23 @@ describe('the cache signal', () => {
 		expect(attr(tb, 'seeders')).toEqual([String(UNCACHED_SEEDERS)]);
 	});
 
+	it('reads the TorBox and Premiumize flags of the torrent, not only of the post', async () => {
+		queryRaw.mockResolvedValue([]);
+		await run({ t: 'search', q: 'Project Hail Mary', apikey: SPONSOR_KEY }, [
+			'audiobooks',
+			'pm',
+			'cached',
+			'api',
+		]);
+		const text = sql(queryRaw.mock.calls[0]).text;
+		expect(text).toContain(
+			'FROM AudioBook h WHERE h.btih = a.btih AND h.cachedPm) AS cachedPm'
+		);
+		expect(text).toContain(
+			'AND (EXISTS (SELECT 1 FROM AudioBook h WHERE h.btih = a.btih AND h.cachedPm))'
+		);
+	});
+
 	it('asks the database for cached books only on a cached path', async () => {
 		queryRaw.mockResolvedValue([]);
 		await run({ t: 'search', q: 'Project Hail Mary', apikey: SPONSOR_KEY }, [
@@ -191,10 +208,10 @@ describe('the cache signal', () => {
 			'cached',
 			'api',
 		]);
-		expect(sql(queryRaw.mock.calls[0]).text).toContain('AND (a.cachedPm)');
+		expect(sql(queryRaw.mock.calls[0]).text).toContain('AND (EXISTS');
 		queryRaw.mockClear();
 		await run({ t: 'search', q: 'Project Hail Mary', apikey: SPONSOR_KEY });
-		expect(sql(queryRaw.mock.calls[0]).text).not.toContain('a.cachedPm)');
+		expect(sql(queryRaw.mock.calls[0]).text).not.toContain('AND (EXISTS');
 	});
 
 	it("reads Real-Debrid's holdings from DMM's record, in the query on a cached path", async () => {
@@ -359,7 +376,7 @@ describe('on the main feed', () => {
 		const text = sql(queryRaw.mock.calls[0]).text;
 		expect(text).toContain('FROM Available v');
 		expect(text).toContain('FROM AvailableAd v');
-		expect(text).not.toMatch(/(\(| OR )a\.cached(Tb|Pm)/);
+		expect(text).not.toMatch(/(\(| OR )EXISTS \(SELECT 1 FROM AudioBook h/);
 	});
 
 	it('marks nothing cached on Offcloud, which no record covers', async () => {
@@ -399,7 +416,12 @@ describe('helpers', () => {
 		// Prowlarr's Test and an *arr sync that names no category stay the main feed's.
 		expect(isAudiobookRequest('search', { extended: '1' })).toBe(false);
 		expect(isAudiobookRequest('search', { cat: '2000,3030' })).toBe(false);
+		expect(isAudiobookRequest('search', { cat: '3030,5040' })).toBe(false);
 		expect(isAudiobookRequest('search', { cat: '3010' })).toBe(false);
+		expect(isAudiobookRequest('search', { cat: '7020' })).toBe(false);
+		// Readarr and Lidarr added without Prowlarr send their own category lists.
+		expect(isAudiobookRequest('search', { cat: '3030,7000,7020' })).toBe(true);
+		expect(isAudiobookRequest('search', { cat: '3000,3010,3030,3040' })).toBe(true);
 		expect(isAudiobookRequest('movie', { cat: '3030' })).toBe(false);
 		expect(isAudiobookRequest('tvsearch', { cat: '5000' })).toBe(false);
 	});
