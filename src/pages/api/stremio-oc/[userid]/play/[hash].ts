@@ -179,15 +179,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			}
 			throw error;
 		});
-		// Only a play that has to choose the largest of several videos needs
-		// the sizes, so only that one waits for them, within the play's deadline.
-		// Any other never holds up a link that is ready for longer than a moment.
-		const needsSizes =
-			!wantedName && offcloudVideoFiles(joinExploreWithCacheInfo(links, [])).length > 1;
-		const info = needsSizes
+		// The decoded basenames are enough unless the play must choose: the
+		// largest of several videos for a play without a file name, or between
+		// videos that share the requested name (Disc1/ and Disc2/ of a Blu-ray),
+		// which only the folders tell apart. Those wait for the metadata within
+		// the play's deadline; any other waits a moment at most.
+		const bare = offcloudVideoFiles(joinExploreWithCacheInfo(links, []));
+		const wantedBase = wantedName?.split('/').pop()?.toLowerCase();
+		const needsInfo = wantedBase
+			? bare.filter((video) => video.filename.toLowerCase() === wantedBase).length > 1
+			: bare.length > 1;
+		const left = started + CAST_PLAY_DEADLINE_MS - Date.now() - 250;
+		const info = needsInfo
 			? await cacheInfo
-			: await settleWithin(cacheInfo, CACHE_INFO_MS).then((outcome) =>
-					outcome.timedOut ? [] : outcome.value
+			: await settleWithin(cacheInfo, Math.max(0, Math.min(CACHE_INFO_MS, left))).then(
+					(outcome) => (outcome.timedOut ? [] : outcome.value)
 				);
 		const files = offcloudVideoFiles(joinExploreWithCacheInfo(links, info[0]?.files ?? []));
 		if (files.length === 0) {

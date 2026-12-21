@@ -387,4 +387,66 @@ describe('/api/stremio-oc/[userid]/play/[hash]', () => {
 		await vi.advanceTimersByTimeAsync(30_000);
 		await pending;
 	});
+
+	it('answers a named play in time after a slow explore when sizes are slower still', async () => {
+		vi.useFakeTimers();
+		mockExplore.mockImplementation(
+			() =>
+				new Promise((resolve) =>
+					setTimeout(
+						() => resolve([`${CDN}/Show.S01E01.mkv`, `${CDN}/Show.S01E02.mkv`]),
+						21_000
+					)
+				)
+		);
+		mockCacheInfo.mockImplementation(
+			() => new Promise((resolve) => setTimeout(() => resolve([]), 27_000))
+		);
+
+		const pending = handler(request({ file: 'Show.S01E02.mkv' }), res);
+		await vi.advanceTimersByTimeAsync(24_900);
+
+		expect(res.redirect).toHaveBeenCalledWith(`${CDN}/Show.S01E02.mkv`);
+		await vi.advanceTimersByTimeAsync(10_000);
+		await pending;
+	});
+
+	// Two discs of a Blu-ray share file names; only the folders tell them apart.
+	it('waits for folders to play the right one of two same-named files', async () => {
+		vi.useFakeTimers();
+		mockExplore.mockResolvedValue([`${CDN}/a/00001.m2ts`, `${CDN}/b/00001.m2ts`]);
+		mockCacheInfo.mockImplementation(
+			() =>
+				new Promise((resolve) =>
+					setTimeout(
+						() =>
+							resolve([
+								{
+									source: '',
+									cached: true,
+									files: [
+										{
+											folder: 'Disc1/BDMV/STREAM',
+											filename: '00001.m2ts',
+											size: 900,
+										},
+										{
+											folder: 'Disc2/BDMV/STREAM',
+											filename: '00001.m2ts',
+											size: 800,
+										},
+									],
+								},
+							]),
+						6_000
+					)
+				)
+		);
+
+		const pending = handler(request({ file: 'Disc2/BDMV/STREAM/00001.m2ts' }), res);
+		await vi.advanceTimersByTimeAsync(6_100);
+		await pending;
+
+		expect(res.redirect).toHaveBeenCalledWith(`${CDN}/b/00001.m2ts`);
+	});
 });
