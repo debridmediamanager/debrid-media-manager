@@ -164,30 +164,31 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			return { still: status };
 		}
 
-		const [links, info] = await Promise.all([
-			// The id came from this play's own add or history read a moment ago,
-			// so "not found" here means a concurrent play of the same release
-			// removed it, not that the release is gone: the next try works.
-			exploreOffcloudCloud(apiKey, requestId).catch((error) => {
-				if (classifyCastError(error) === 'gone') {
-					throw Object.assign(new Error(`request ${requestId} vanished during play`), {
-						code: 'raced',
-					});
-				}
-				throw error;
-			}),
-			// Names, folders and sizes. Best effort: without it the join still
-			// yields the decoded basenames out of the CDN paths, which is all the
-			// file match needs - so it never holds up a link that is ready. A play
-			// without a file name picks the largest file, though, and only this
-			// carries sizes, so that one waits for it within the play's deadline.
-			(wantedName
-				? settleWithin(getOffcloudCacheInfo(apiKey, [hash]), CACHE_INFO_MS).then((info) =>
-						info.timedOut ? [] : info.value
-					)
-				: getOffcloudCacheInfo(apiKey, [hash])
-			).catch(() => []),
-		]);
+		// Names, folders and sizes. Best effort: without it the join still
+		// yields the decoded basenames out of the CDN paths, which is all the
+		// file match needs. Started now so it runs beside `explore`.
+		const cacheInfo = getOffcloudCacheInfo(apiKey, [hash]).catch(() => []);
+		// The id came from this play's own add or history read a moment ago,
+		// so "not found" here means a concurrent play of the same release
+		// removed it, not that the release is gone: the next try works.
+		const links = await exploreOffcloudCloud(apiKey, requestId).catch((error) => {
+			if (classifyCastError(error) === 'gone') {
+				throw Object.assign(new Error(`request ${requestId} vanished during play`), {
+					code: 'raced',
+				});
+			}
+			throw error;
+		});
+		// Only a play that has to choose the largest of several videos needs
+		// the sizes, so only that one waits for them, within the play's deadline.
+		// Any other never holds up a link that is ready for longer than a moment.
+		const needsSizes =
+			!wantedName && offcloudVideoFiles(joinExploreWithCacheInfo(links, [])).length > 1;
+		const info = needsSizes
+			? await cacheInfo
+			: await settleWithin(cacheInfo, CACHE_INFO_MS).then((outcome) =>
+					outcome.timedOut ? [] : outcome.value
+				);
 		const files = offcloudVideoFiles(joinExploreWithCacheInfo(links, info[0]?.files ?? []));
 		if (files.length === 0) {
 			return { failure: 'unplayable', detail: `no video files in ${hash}` };

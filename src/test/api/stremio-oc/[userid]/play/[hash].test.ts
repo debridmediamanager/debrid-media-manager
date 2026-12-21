@@ -372,4 +372,19 @@ describe('/api/stremio-oc/[userid]/play/[hash]', () => {
 
 		expect(res.redirect).toHaveBeenCalledWith(`${CDN}/Feature.mkv`);
 	});
+
+	it('plays the only video of a release played without a file name without waiting on sizes', async () => {
+		vi.useFakeTimers();
+		mockExplore.mockResolvedValue([`${CDN}/Feature.mkv`, `${CDN}/poster.jpg`]);
+		mockCacheInfo.mockImplementation(
+			() => new Promise((resolve) => setTimeout(() => resolve([]), 27_000))
+		);
+
+		const pending = handler(request(), res);
+		await vi.advanceTimersByTimeAsync(5_100);
+
+		expect(res.redirect).toHaveBeenCalledWith(`${CDN}/Feature.mkv`);
+		await vi.advanceTimersByTimeAsync(30_000);
+		await pending;
+	});
 });
