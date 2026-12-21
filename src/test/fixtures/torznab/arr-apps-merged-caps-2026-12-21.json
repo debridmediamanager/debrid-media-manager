@@ -1,0 +1,130 @@
+{
+	"captured": "2026-12-21 on zen: Prowlarr 3.1.0.5799 syncing Radarr, Sonarr, Lidarr and Readarr 0.4.18, against a capture server serving the main caps before (phase before) and after (phase after) book-search and Audio 3000/3030 were added. apikey removed. routedTo is where DMM sends each request. Readarr book search was sent in Readarr's shape to Prowlarr's indexer proxy by hand, since Readarr's metadata server is gone.",
+	"requests": [
+		{
+			"client": "Prowlarr indexer Test",
+			"routedTo": "main",
+			"phase": "before",
+			"query": {
+				"t": "search",
+				"extended": "1"
+			}
+		},
+		{
+			"client": "Prowlarr sync test for Radarr",
+			"routedTo": "main",
+			"phase": "before",
+			"query": {
+				"t": "search",
+				"extended": "1",
+				"cat": "2030,2040,2045,2000",
+				"limit": "100",
+				"offset": "0"
+			}
+		},
+		{
+			"client": "Prowlarr sync test for Sonarr",
+			"routedTo": "main",
+			"phase": "before",
+			"query": {
+				"t": "search",
+				"extended": "1",
+				"cat": "5030,5040,5045,5000",
+				"limit": "100",
+				"offset": "0"
+			}
+		},
+		{
+			"client": "Lidarr sync test or RSS sync through Prowlarr",
+			"routedTo": "audiobooks",
+			"phase": "after",
+			"query": {
+				"t": "search",
+				"extended": "1",
+				"cat": "3030,3000",
+				"limit": "100",
+				"offset": "0"
+			}
+		},
+		{
+			"client": "Readarr sync test or RSS sync through Prowlarr",
+			"routedTo": "audiobooks",
+			"phase": "after",
+			"query": {
+				"t": "search",
+				"extended": "1",
+				"cat": "3030",
+				"limit": "100",
+				"offset": "0"
+			}
+		},
+		{
+			"client": "Lidarr album search through Prowlarr",
+			"routedTo": "audiobooks",
+			"phase": "after",
+			"query": {
+				"t": "search",
+				"extended": "1",
+				"cat": "3030,3000",
+				"q": "Daft Punk Discovery",
+				"limit": "100",
+				"offset": "0"
+			}
+		},
+		{
+			"client": "Readarr book search through Prowlarr",
+			"routedTo": "audiobooks",
+			"phase": "after",
+			"query": {
+				"t": "book",
+				"extended": "1",
+				"cat": "3030",
+				"author": "Andy Weir",
+				"title": "Project Hail Mary"
+			}
+		},
+		{
+			"client": "Readarr sync test or RSS sync through Prowlarr",
+			"routedTo": "audiobooks",
+			"phase": "after",
+			"query": {
+				"t": "search",
+				"extended": "1",
+				"cat": "3030"
+			}
+		},
+		{
+			"client": "Prowlarr search, category Audio/Audiobook",
+			"routedTo": "audiobooks",
+			"phase": "after",
+			"query": {
+				"t": "search",
+				"extended": "1",
+				"cat": "3030",
+				"q": "Project Hail Mary"
+			}
+		},
+		{
+			"client": "Prowlarr search, no category",
+			"routedTo": "main",
+			"phase": "after",
+			"query": {
+				"t": "search",
+				"extended": "1",
+				"q": "Project Hail Mary"
+			}
+		},
+		{
+			"client": "Prowlarr search, category Audio",
+			"routedTo": "audiobooks",
+			"phase": "after",
+			"query": {
+				"t": "search",
+				"extended": "1",
+				"cat": "3030,3000",
+				"q": "Project Hail Mary"
+			}
+		}
+	],
+	"userAgent": "Prowlarr/3.1.0.5799 (alpine 3.24.4)"
+}

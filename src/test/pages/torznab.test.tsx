@@ -80,20 +80,16 @@ describe('Torznab setup page, for a sponsor', () => {
 		);
 	});
 
-	it('gives the audiobook feed its own URL, and says why ebooks are not in it', async () => {
+	it('says the same URL serves audiobooks, and why ebooks are not in it', () => {
 		asSponsor();
 		render(<TorznabSetupPage />);
 
-		await waitFor(() =>
-			expect(
-				within(field('Audiobooks URL')).getByText(
-					`${window.location.origin}/api/torznab/audiobooks`
-				)
-			).toBeTruthy()
-		);
 		const card = screen.getByTestId('audiobook-feed');
+		expect(card).toHaveTextContent(/The same URL also serves LazyLibrarian, Readarr/);
 		expect(card).toHaveTextContent('3030');
+		expect(card).toHaveTextContent(/Offcloud never/);
 		expect(card).toHaveTextContent(/Ebooks are not in it/);
+		expect(within(card).queryByText(/\/api\/torznab\/audiobooks/)).toBeNull();
 	});
 
 	it('gives the API path *arr appends to that URL', () => {

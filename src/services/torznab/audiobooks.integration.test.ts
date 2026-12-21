@@ -1,12 +1,15 @@
 // @vitest-environment node
 /**
- * The audiobook feed's SQL against a real MySQL 8.0.36, the server dmmdb runs.
+ * The audiobook search's SQL against a real MySQL 8.0.36, the server dmmdb runs.
  *
  * Rows are real AudiobookBay posts as abb-scraper's sync writes them: the eight of
- * audiobooks-2026-12-20.tsv, plus audiobooks-torznab-2026-12-21.tsv with the three
- * Project Hail Mary posts and one torrent posted twice (207270 and 207271). The
- * queries are what Prowlarr and LazyLibrarian send
- * (src/test/fixtures/torznab/audiobook-clients-2026-12-21.json).
+ * audiobooks-2026-12-20.tsv, audiobooks-torznab-2026-12-21.tsv with the three
+ * Project Hail Mary posts and one torrent posted twice (207270 and 207271), and
+ * audiobooks-held-elsewhere-2026-12-21.tsv with three that Real-Debrid or
+ * AllDebrid holds, with their real `Available` and `AvailableAd` rows
+ * (audiobooks-availability-2026-12-21.tsv) in dmmdb's own DDL
+ * (availability-ddl-2026-12-21.sql). The queries are what Prowlarr and
+ * LazyLibrarian send (src/test/fixtures/torznab/audiobook-clients-2026-12-21.json).
  *
  * Needs Docker. Skipped without it, like the other integration tests.
  */
@@ -17,6 +20,7 @@ import { readFileSync } from 'fs';
 import path from 'path';
 import { GenericContainer, StartedTestContainer, Wait } from 'testcontainers';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import type { TorznabFeedOptions } from './search';
 
 let dockerAvailable = false;
 try {
@@ -27,25 +31,29 @@ try {
 	dockerAvailable = false;
 }
 
-const DDL = readFileSync(
-	path.resolve(__dirname, '../../../prisma/migrations/20261220_audiobooks/migration.sql'),
-	'utf8'
-)
-	.split(';')
-	.map((s) =>
-		s
-			.split('\n')
-			.filter((line) => !line.startsWith('--'))
-			.join('\n')
-			.trim()
-	)
-	.filter(Boolean);
+const FIXTURES = path.resolve(__dirname, '../../test/fixtures/books');
+
+const statements = (file: string) =>
+	readFileSync(file, 'utf8')
+		.split(';')
+		.map((s) =>
+			s
+				.split('\n')
+				.filter((line) => !line.startsWith('--'))
+				.join('\n')
+				.trim()
+		)
+		.filter(Boolean);
+
+const DDL = [
+	...statements(
+		path.resolve(__dirname, '../../../prisma/migrations/20261220_audiobooks/migration.sql')
+	),
+	...statements(path.join(FIXTURES, 'availability-ddl-2026-12-21.sql')),
+];
 
 const rows = (file: string) => {
-	const [head, ...lines] = readFileSync(
-		path.resolve(__dirname, '../../test/fixtures/books', file),
-		'utf8'
-	)
+	const [head, ...lines] = readFileSync(path.join(FIXTURES, file), 'utf8')
 		.trimEnd()
 		.split('\n')
 		.map((l) => l.split('\t'));
@@ -55,7 +63,16 @@ const rows = (file: string) => {
 const sent = (match: (q: Record<string, string>) => boolean) =>
 	clients.requests.map((r) => r.query as unknown as Record<string, string>).find(match)!;
 
-describe.skipIf(!dockerAvailable)('Audiobook Torznab feed on MySQL 8.0.36 (Integration)', () => {
+const feedOf = (cache: TorznabFeedOptions['cache'], cachedOnly = false): TorznabFeedOptions => ({
+	cache,
+	cachedOnly,
+});
+
+const LONG_RUN = '93d3ee99990703153604b50205f3c4b1e4b1ed91'; // RD only
+const ENCANTO = '46c2549d1b65cd71963a947086b21c7987a258e9'; // RD and Premiumize
+const SILENT_HILL = '2e54ace6c1ebe5b76f9a6876862da71eecd614d4'; // AllDebrid and Premiumize
+
+describe.skipIf(!dockerAvailable)('Audiobook Torznab search on MySQL 8.0.36 (Integration)', () => {
 	let container: StartedTestContainer;
 	let db: PrismaClient;
 	let feed: typeof import('./audiobooks');
@@ -74,6 +91,7 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab feed on MySQL 8.0.36 (Integ
 		const all = [
 			...rows('audiobooks-2026-12-20.tsv'),
 			...rows('audiobooks-torznab-2026-12-21.tsv'),
+			...rows('audiobooks-held-elsewhere-2026-12-21.tsv'),
 		];
 		await db.audioBook.createMany({
 			data: all.map((r) => ({
@@ -94,6 +112,28 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab feed on MySQL 8.0.36 (Integ
 				cachedPm: r.cachedPm === '1',
 			})),
 		});
+		const now = new Date('2026-12-21T00:00:00Z');
+		for (const held of rows('audiobooks-availability-2026-12-21.tsv')) {
+			const common = {
+				hash: held.hash,
+				imdbId: '',
+				// The last row's empty trailing fields do not survive `trimEnd`.
+				filename: held.filename ?? '',
+				originalFilename: held.originalFilename ?? '',
+				bytes: BigInt(0),
+				originalBytes: BigInt(0),
+				host: '',
+				progress: 100,
+				status: held.status,
+				ended: now,
+				updatedAt: now,
+			};
+			if (held.table === 'Available') await db.available.create({ data: common });
+			else
+				await db.availableAd.create({
+					data: { ...common, statusCode: Number(held.statusCode) },
+				});
+		}
 		process.env.DATABASE_URL = url;
 		feed = await import('./audiobooks');
 	}, 240_000);
@@ -106,24 +146,25 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab feed on MySQL 8.0.36 (Integ
 		await container?.stop();
 	});
 
-	const any = { scope: 'any', cachedOnly: false } as const;
+	const any = feedOf('any');
 
-	it("answers Prowlarr's Test with the newest posts, each torrent once", async () => {
-		const page = await feed.runAudiobookSearch(
-			'search',
-			sent((q) => q.t === 'search' && !q.q),
-			any
-		);
+	it('lists the newest posts, each torrent once, when asked for nothing', async () => {
+		const page = await feed.runAudiobookSearch('search', { t: 'search', cat: '3030' }, any);
 		// Without the `[format bitrate]` the feed adds.
 		const posts = page.items.map((i) => i.title.replace(/ \[[^\]]*\]$/, ''));
-		expect(posts.slice(0, 3)).toEqual([
+		// Held books first, each group newest first. The Long Run is held through
+		// Real-Debrid alone, so it is among them.
+		expect(posts.slice(0, 5)).toEqual([
 			'Misinformation and the Aging American: The Paradox of Engagement and Truth Discernment - Benjamin Lyons',
 			'Disbelief: The Origins of Atheism in a Religious Species - Will Gervais',
 			'The Primal Hunter Book 16 - Zogarth',
+			'The Long Run: Interstellar Medic, Book 1 - Patrick Chiles',
+			'Encanto Novelization - Angela Cervantes',
 		]);
-		// 13 posts, two of them one torrent, all on the one page Prowlarr reads.
-		expect(page.total).toBe(12);
-		expect(page.items).toHaveLength(12);
+		expect(posts.slice(-3)).toEqual(['Dune', 'Children of Dune', 'Dune (complete series)']);
+		// 16 posts, two of them one torrent, all on the one page Prowlarr reads.
+		expect(page.total).toBe(15);
+		expect(page.items).toHaveLength(15);
 		expect(new Set(page.items.map((i) => i.infoHash)).size).toBe(page.items.length);
 	});
 
@@ -147,14 +188,47 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab feed on MySQL 8.0.36 (Integ
 
 	it('serves only what the named service holds on a cached path', async () => {
 		const dune = { t: 'search', q: 'Dune' };
-		const pm = await feed.runAudiobookSearch('search', dune, { scope: 'pm', cachedOnly: true });
-		const tb = await feed.runAudiobookSearch('search', dune, { scope: 'tb', cachedOnly: true });
+		const pm = await feed.runAudiobookSearch('search', dune, feedOf('pm', true));
+		const tb = await feed.runAudiobookSearch('search', dune, feedOf('tb', true));
 		const all = await feed.runAudiobookSearch('search', dune, any);
 		expect(all.total).toBe(6);
 		expect(pm.items.every((i) => i.cachedOn?.includes('pm'))).toBe(true);
 		expect(tb.items.every((i) => i.cachedOn?.includes('tb'))).toBe(true);
 		expect(pm.items.map((i) => i.title)).toContain('Dune Messiah');
 		expect(tb.items.length).toBeLessThan(all.items.length);
+	});
+
+	it("reads Real-Debrid's and AllDebrid's holdings from DMM's records", async () => {
+		const newest = { t: 'search', cat: '3030' };
+		const rd = await feed.runAudiobookSearch('search', newest, feedOf('rd', true));
+		expect(rd.items.map((i) => i.infoHash)).toEqual([LONG_RUN, ENCANTO]);
+		expect(rd.items.every((i) => i.cachedOn?.join() === 'rd' && i.seeders === 100)).toBe(true);
+
+		const ad = await feed.runAudiobookSearch('search', newest, feedOf('ad', true));
+		expect(ad.items.map((i) => i.infoHash)).toEqual([SILENT_HILL]);
+
+		// The plain feed counts every cache DMM has an answer for.
+		const plain = await feed.runAudiobookSearch('search', newest, any);
+		const on = Object.fromEntries(plain.items.map((i) => [i.infoHash, i.cachedOn?.join()]));
+		expect(on[LONG_RUN]).toBe('rd');
+		expect(on[ENCANTO]).toBe('pm,rd');
+		expect(on[SILENT_HILL]).toBe('pm,ad');
+
+		// Named in a search too, and over several providers.
+		const found = await feed.runAudiobookSearch(
+			'search',
+			{ t: 'search', q: 'Encanto' },
+			{ cache: 'any', providers: ['ad', 'rd'], cachedOnly: true }
+		);
+		expect(found.items.map((i) => [i.infoHash, i.cachedOn?.join()])).toEqual([[ENCANTO, 'rd']]);
+	});
+
+	it('marks nothing cached on Offcloud, which no record covers', async () => {
+		const newest = { t: 'search', cat: '3030' };
+		const oc = await feed.runAudiobookSearch('search', newest, feedOf('oc'));
+		expect(oc.total).toBe(15);
+		expect(oc.items.every((i) => i.seeders === 1 && !i.cachedOn)).toBe(true);
+		expect((await feed.runAudiobookSearch('search', newest, feedOf('oc', true))).total).toBe(0);
 	});
 
 	it('leaves out torrents taken down, from a search and from the newest', async () => {
@@ -168,14 +242,7 @@ describe.skipIf(!dockerAvailable)('Audiobook Torznab feed on MySQL 8.0.36 (Integ
 	});
 
 	it('serves the newest cached posts on a cached path asked for nothing', async () => {
-		const page = await feed.runAudiobookSearch(
-			'search',
-			{ t: 'search' },
-			{
-				scope: 'tb',
-				cachedOnly: true,
-			}
-		);
+		const page = await feed.runAudiobookSearch('search', { t: 'search' }, feedOf('tb', true));
 		expect(page.total).toBeGreaterThan(0);
 		expect(page.items.every((i) => i.cachedOn?.includes('tb'))).toBe(true);
 	});

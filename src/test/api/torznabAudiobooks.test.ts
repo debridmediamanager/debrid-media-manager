@@ -4,11 +4,12 @@ import { resetBlocklistForTests, setBlocklistForTests } from '@/services/takedow
 import {
 	audiobookCapsXml,
 	audiobookQuery,
-	parseAudiobookFeedOptions,
+	isAudiobookRequest,
 	postDate,
 	releaseTitle,
 } from '@/services/torznab/audiobooks';
 import { CACHED_SEEDERS, UNCACHED_SEEDERS } from '@/services/torznab/search';
+import apps from '@/test/fixtures/torznab/arr-apps-merged-caps-2026-12-21.json';
 import clients from '@/test/fixtures/torznab/audiobook-clients-2026-12-21.json';
 import { createMockRequest, createMockResponse, MockResponse } from '@/test/utils/api';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -101,6 +102,10 @@ beforeEach(() => {
 	queryRaw.mockReset();
 	setBlocklistForTests([]);
 	testIp = `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
+	mockRepo.getCachedRdNames = vi.fn().mockResolvedValue(new Map());
+	mockRepo.filterCachedHashesAd = vi.fn().mockResolvedValue(new Set());
+	mockRepo.filterCachedHashesDl = vi.fn().mockResolvedValue(new Set());
+	mockRepo.getSponsorProviderKey = vi.fn().mockResolvedValue(null);
 	mockRepo.getSponsorByDmmApiKey = vi.fn().mockResolvedValue({
 		isSponsor: true,
 		sources: ['github'],
@@ -186,7 +191,28 @@ describe('the cache signal', () => {
 			'cached',
 			'api',
 		]);
-		expect(sql(queryRaw.mock.calls[0]).text).toContain('AND a.cachedPm');
+		expect(sql(queryRaw.mock.calls[0]).text).toContain('AND (a.cachedPm)');
+		queryRaw.mockClear();
+		await run({ t: 'search', q: 'Project Hail Mary', apikey: SPONSOR_KEY });
+		expect(sql(queryRaw.mock.calls[0]).text).not.toContain('a.cachedPm)');
+	});
+
+	it("reads Real-Debrid's holdings from DMM's record, in the query on a cached path", async () => {
+		queryRaw.mockResolvedValue([row(1, '1'.repeat(40)), row(2, '2'.repeat(40))]);
+		mockRepo.getCachedRdNames = vi
+			.fn()
+			.mockResolvedValue(
+				new Map([['2'.repeat(40), { filename: 'x.m4b', originalFilename: 'x.m4b' }]])
+			);
+		const xml = body(
+			await run({ t: 'search', cat: '3030', apikey: SPONSOR_KEY }, ['rd', 'cached', 'api'])
+		);
+		expect(sql(queryRaw.mock.calls[0]).text).toContain(
+			'FROM Available v WHERE v.hash = a.btih'
+		);
+		expect(attr(xml, 'infohash')).toEqual(['2'.repeat(40)]);
+		expect(attr(xml, 'cachedon')).toEqual(['rd']);
+		expect(attr(xml, 'seeders')).toEqual([String(CACHED_SEEDERS)]);
 	});
 });
 
@@ -243,9 +269,9 @@ describe('paging and filtering', () => {
 });
 
 describe('refusals', () => {
-	it('refuses a service the scraper never checks, and a misplaced segment', async () => {
+	it('refuses an unknown, misplaced or repeated segment', async () => {
 		for (const route of [
-			['audiobooks', 'rd', 'api'],
+			['audiobooks', 'realdebrid', 'api'],
 			['audiobooks', 'cached', 'tb', 'api'],
 			['audiobooks', 'tb', 'tb', 'api'],
 		]) {
@@ -276,26 +302,81 @@ describe('refusals', () => {
 		expect(body(res)).toContain('takedown list');
 		expect(queryRaw).not.toHaveBeenCalled();
 	});
+});
 
-	it('leaves the main feed as it was', async () => {
-		const res = await run({ t: 'caps' }, ['api']);
-		expect(body(res)).toContain('<category id="2000" name="Movies">');
-		expect(body(res)).not.toContain('Audiobook');
+describe('on the main feed', () => {
+	it('advertises book search and the audiobook categories beside films and TV', async () => {
+		const xml = body(await run({ t: 'caps' }, ['tb', 'api']));
+		expect(xml).toContain('<category id="2000" name="Movies">');
+		expect(xml).toContain('<category id="5000" name="TV">');
+		expect(xml).toContain('<subcat id="3030" name="Audio/Audiobook"/>');
+		expect(xml).toContain('<book-search available="yes" supportedParams="q,title,author"/>');
+	});
+
+	it('answers what book clients send there with audiobooks', async () => {
+		const sent = clients.requests.map((r) => r.query as unknown as Record<string, string>);
+		for (const query of sent.filter((q) => q.cat)) {
+			queryRaw.mockReset();
+			queryRaw.mockResolvedValue([row(106629, 'a'.repeat(40), { cachedTb: 1 })]);
+			const xml = body(await run({ ...query, apikey: SPONSOR_KEY }, ['tb', 'api']));
+			expect(xml, JSON.stringify(query)).toContain(
+				'<title>Project Hail Mary - Andy Weir [MP3 128 Kbps]</title>'
+			);
+			expect(attr(xml, 'seeders'), JSON.stringify(query)).toEqual([String(CACHED_SEEDERS)]);
+		}
+		// TorBox's mark is the scraper's, so no TorBox key is needed for it.
+		expect(mockRepo.getSponsorProviderKey).not.toHaveBeenCalled();
+	});
+
+	it('serves a full page of the newest audiobooks to an audiobook sync', async () => {
+		queryRaw.mockResolvedValue(
+			Array.from({ length: 25 }, (_, i) => row(1000 - i, i.toString(16).padStart(40, '0')))
+		);
+		const xml = body(await run({ t: 'search', cat: '3030', apikey: SPONSOR_KEY }, ['api']));
+		expect(attr(xml, 'infohash')).toHaveLength(25);
+		expect(sql(queryRaw.mock.calls[0]).text).toContain('ORDER BY a.id DESC');
+	});
+
+	it('marks nothing cached on Offcloud, which no record covers', async () => {
+		queryRaw.mockResolvedValue([row(1, '1'.repeat(40), { cachedTb: 1, cachedPm: 1 })]);
+		const xml = body(
+			await run({ t: 'book', title: 'Project Hail Mary', apikey: SPONSOR_KEY }, ['oc', 'api'])
+		);
+		expect(attr(xml, 'seeders')).toEqual([String(UNCACHED_SEEDERS)]);
+		queryRaw.mockClear();
+		const cached = body(
+			await run({ t: 'book', title: 'Project Hail Mary', apikey: SPONSOR_KEY }, [
+				'oc',
+				'cached',
+				'api',
+			])
+		);
+		expect(cached).not.toContain('<item>');
+		expect(sql(queryRaw.mock.calls[0]).text).toContain('AND FALSE');
 	});
 });
 
 describe('helpers', () => {
-	it('reads the path segments after audiobooks', () => {
-		expect(parseAudiobookFeedOptions([])).toEqual({ scope: 'any', cachedOnly: false });
-		expect(parseAudiobookFeedOptions(['tb', 'cached'])).toEqual({
-			scope: 'tb',
-			cachedOnly: true,
-		});
-		expect(parseAudiobookFeedOptions(['pm', 'tb', 'cached'])).toEqual({
-			scope: 'any',
-			cachedOnly: true,
-		});
-		expect(parseAudiobookFeedOptions(['ad'])).toBeNull();
+	it('routes what Prowlarr sent for each app it syncs to where it belongs', () => {
+		// Lidarr's album searches arrive as audiobook searches: Prowlarr syncs the
+		// indexer to it for Audio/Audiobook and sends `cat=3030,3000` either way.
+		for (const { client, routedTo, query } of apps.requests) {
+			const asked = query as unknown as Record<string, string>;
+			expect(isAudiobookRequest(asked.t, asked), client).toBe(routedTo === 'audiobooks');
+		}
+	});
+
+	it('tells an audiobook request on the main feed from a film or TV one', () => {
+		expect(isAudiobookRequest('book', {})).toBe(true);
+		expect(isAudiobookRequest('search', { cat: '3030' })).toBe(true);
+		expect(isAudiobookRequest('search', { cat: '3030,3000' })).toBe(true);
+		expect(isAudiobookRequest('search', { cat: '3000' })).toBe(true);
+		// Prowlarr's Test and an *arr sync that names no category stay the main feed's.
+		expect(isAudiobookRequest('search', { extended: '1' })).toBe(false);
+		expect(isAudiobookRequest('search', { cat: '2000,3030' })).toBe(false);
+		expect(isAudiobookRequest('search', { cat: '3010' })).toBe(false);
+		expect(isAudiobookRequest('movie', { cat: '3030' })).toBe(false);
+		expect(isAudiobookRequest('tvsearch', { cat: '5000' })).toBe(false);
 	});
 
 	it('names the format and bitrate, which Readarr reads the quality from', () => {

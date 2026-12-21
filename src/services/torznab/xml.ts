@@ -46,6 +46,9 @@ export const DEFAULT_LIMIT = 10;
  * entry here even though the Newznab endpoint has one: the torrent library
  * carries no anime flag to label a release with.
  *
+ * Audio/Audiobook and `book-search` are the AudiobookBay audiobooks, which the
+ * same URLs serve to book clients (services/torznab/audiobooks.ts).
+ *
  * `available="no"` rows are spelled out rather than omitted; some clients only
  * detect a capability as absent when the element says so.
  */
@@ -59,7 +62,7 @@ export function capsXml(): string {
 		<tv-search available="yes" supportedParams="q,imdbid,tvdbid,season,ep"/>
 		<movie-search available="yes" supportedParams="q,imdbid"/>
 		<audio-search available="no" supportedParams=""/>
-		<book-search available="no" supportedParams=""/>
+		<book-search available="yes" supportedParams="q,title,author"/>
 	</searching>
 	<categories>
 		<category id="2000" name="Movies">
@@ -71,6 +74,9 @@ export function capsXml(): string {
 			<subcat id="5030" name="TV/SD"/>
 			<subcat id="5040" name="TV/HD"/>
 			<subcat id="5045" name="TV/UHD"/>
+		</category>
+		<category id="3000" name="Audio">
+			<subcat id="3030" name="Audio/Audiobook"/>
 		</category>
 	</categories>
 </caps>`;

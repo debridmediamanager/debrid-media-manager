@@ -513,39 +513,53 @@ page — the ordering depends on it, and a `/cached` feed's `total` and every pa
 the first would be wrong if the filter were applied after slicing. Lookups are chunked at
 500 hashes.
 
-## The audiobook feed
+## Audiobooks
 
-`/api/torznab/audiobooks[/tb|/pm][/cached]`, API Path `/api`, the same key, auth and
-search budget. It serves the AudiobookBay posts in `AudioBook` (abb-scraper's `sync`, see
-the Books page) to book clients: LazyLibrarian, Readarr and its forks, Shelfmark, directly
-or through Prowlarr. Its own path and caps rather than more categories on the main feed,
-because that feed resolves `q` through the IMDb index and its caps are static.
+The same URLs, `/api/torznab[/<provider>…][/cached]`, also serve the AudiobookBay posts in
+`AudioBook` (abb-scraper's `sync`, see the Books page) to book clients: LazyLibrarian,
+Readarr and its forks, Shelfmark, directly or through Prowlarr. Same key, auth and search
+budget. They shared one URL from 2026-12-21 (Ben); for a few hours before that they had
+their own, `/api/torznab/audiobooks[/…]`, which still answers with only audiobooks and
+caps of its own (`audiobookCapsXml`) for anyone who added it.
 
-- **Caps**: `search` (`q`) and `book-search` (`q,title,author`); one category, `3000`
-  Audio with `3030` Audio/Audiobook, both on every item. LazyLibrarian takes its audiobook
+- **Caps**: the main caps add `book-search` (`q,title,author`) and `3000` Audio with
+  `3030` Audio/Audiobook, both on every audiobook item. LazyLibrarian takes its audiobook
   category from the first category named `Audio…` and the subcategories naming
   `audiobook`, and uses `t=book` only when `supportedParams` names both `author` and
-  `title`. `t=movie`, `t=tvsearch` and `t=music` answer 202.
+  `title`.
+- **Which requests are audiobooks** (`isAudiobookRequest`): `t=book`, and `t=search`
+  whose `cat` is all in the 3000s and names 3000 or 3030. Everything else is the main
+  search as before: a search with no `cat` (Prowlarr's Test, an RSS sync naming none),
+  and one mixing audio with film or TV categories, which the main search answers with
+  what matches the rest. The main search resolves `q` through the IMDb index, so a book
+  sent there would come back as films.
 - **What clients send**, captured from Prowlarr 2.5.2 on zen and read from LazyLibrarian's
   source on 2026-12-21 (`src/test/fixtures/torznab/audiobook-clients-2026-12-21.json`):
   Prowlarr's Test is `t=search&extended=1` with nothing else; a search
   `t=search&q=…&cat=3030`; a book search `t=book&author=…&title=…&cat=3030,3000`;
   LazyLibrarian puts author and title in `q`.
 - **Search** is the Books page's (`rankAudioBooks`): fulltext over title, authors and
-  narrators, the 500 best, ranked by how much of the title the query covers, then cached,
-  then fulltext order. A book search joins `q`, `title` and `author` into one query; the
+  narrators, the 500 best, ranked by how much of the title the query covers, then cached
+  by the path's sources, then fulltext order. A book search joins `q`, `title` and `author` into one query; the
   title holds the author too (`Project Hail Mary - Andy Weir`). A query with no indexable
   word answers nothing rather than the newest posts.
-- **No query** (Test, RSS sync) lists the newest 100 posts by post id.
+- **No query** (an audiobook RSS sync) lists the newest 100 posts by post id, held ones
+  first.
 - **Page size**: a request naming no `limit` gets 100 (`<limits default="100">`), not the
   main feed's 10. Prowlarr sends none and reads one page, and a day brings 30 to 60 posts.
 - **Title**: the post title with `[format bitrate]` after it when the post states them
   (`Project Hail Mary - Andy Weir [M4B 128 Kbps]`), because Readarr reads the audio
   quality off the release name and several posts of one book are otherwise identical.
-- **Cache**: the `cachedTb` / `cachedPm` flags from the scraper's daily checks. `100`
-  seeders when the path's service (either, with none named) held it, otherwise `1`;
-  `cachedon` names the services that did. `/cached` filters in SQL. Only `tb` and `pm` can
-  be named, since nothing checks the others; anything else is 202.
+- **Cache**: TorBox and Premiumize are the `cachedTb` / `cachedPm` flags from the
+  scraper's daily checks, so no TorBox or Premiumize key is needed and nothing is probed.
+  Real-Debrid, AllDebrid and Debrid-Link are DMM's records (`Available`, `AvailableAd`,
+  `AvailableDl`), read with the main feed's conditions and RD's name rule; on 2026-12-21
+  RD held 158 posts, 75 of them on neither TorBox nor Premiumize, and AllDebrid 30.
+  Offcloud has neither, so an `/oc` path marks nothing cached. The plain feed counts
+  TorBox, Premiumize, RD and AllDebrid; a path naming several counts any of them. `100`
+  seeders when a counted source holds it, otherwise `1`; `cachedon` names those sources.
+  `/cached` filters in SQL with an `EXISTS` per record table, so the `LIMIT` counts held
+  posts (the newest hundred RD holds took 0.36 s on dmmdb).
 - **Download**: the post's own magnet with its trackers (`audioBookMagnet`), because an
   uncached audiobook has to come off its swarm.
 - **One item per hash**: some torrents were posted twice (1,589 hashes on 2026-12-21);
@@ -569,7 +583,7 @@ because that feed resolves `q` through the IMDb index and its caps are static.
 | `src/services/torznab/redisWithMemory.ts` | Redis shared by the instances, memory fallback, for both stores |
 | `src/services/torznab/categories.ts`      | Category derivation and `cat=` matching                         |
 | `src/services/torznab/xml.ts`             | Hand-rolled caps / RSS writers                                  |
-| `src/services/torznab/audiobooks.ts`      | The audiobook feed: path, caps, query, items                    |
+| `src/services/torznab/audiobooks.ts`      | Audiobooks: routing, caps, query, cache marks, items            |
 | `src/pages/torznab.tsx`                   | Sponsor setup page (client gate is cosmetic)                    |
 
 Supporting additions elsewhere: `getScrapedTrueRow` / `getScrapedTrueSeasonKeys` /
@@ -610,8 +624,10 @@ stored lists and the memory cap), `getNewlyCached` in
 `src/services/database/scraped.test.ts` and, on MySQL 8.0.36 with production's DDL,
 `src/services/database/scraped.integration.test.ts`,
 `src/test/services/torznab{Resolve,Categories,Xml}.test.ts`,
-`src/test/api/torznabAudiobooks.test.ts` (the audiobook feed through the route, driven by
-the captured client requests) and, on MySQL 8.0.36,
+`src/test/api/torznabAudiobooks.test.ts` (audiobooks through the route, on the main
+feed's paths and the old one, driven by the captured client requests) and, on MySQL
+8.0.36 with dmmdb's availability DDL,
 `src/services/torznab/audiobooks.integration.test.ts` (real posts, including the Project
-Hail Mary posts and a torrent posted twice),
+Hail Mary posts, a torrent posted twice and three that RD or AllDebrid holds, with their
+real record rows),
 `src/test/pages/torznab.test.tsx`.

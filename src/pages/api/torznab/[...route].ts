@@ -5,8 +5,8 @@ import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/with
 import {
 	AUDIOBOOK_FEED,
 	audiobookCapsXml,
+	isAudiobookRequest,
 	isAudiobookSearchType,
-	parseAudiobookFeedOptions,
 	runAudiobookSearch,
 } from '@/services/torznab/audiobooks';
 import { MissingProviderKeyError, ProviderProbeError } from '@/services/torznab/providerCache';
@@ -33,8 +33,10 @@ import type { NextApiRequest, NextApiResponse } from 'next';
  * plain feed and `/api/torznab/rd/cached` is "only what Real-Debrid already
  * holds" — see `parseFeedOptions` for why this is not a query parameter.
  *
- * `/api/torznab/audiobooks/…` is a separate feed with its own caps: the
- * AudiobookBay posts, for book clients. See services/torznab/audiobooks.ts.
+ * The same URLs serve the AudiobookBay audiobooks to book clients: a book
+ * search, or a search naming only audio categories, goes there instead. The
+ * feed's first URL, `/api/torznab/audiobooks/…`, still serves only them. See
+ * services/torznab/audiobooks.ts.
  *
  * Errors are Torznab `<error/>` documents with **HTTP 200**, the same protocol
  * Newznab uses, for the same reason: several clients treat a non-200 as an
@@ -96,11 +98,9 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	}
 
 	const segments = feedSegments(req);
-	const audiobooks = segments?.[0] === AUDIOBOOK_FEED;
-	const audiobookOptions =
-		segments && audiobooks ? parseAudiobookFeedOptions(segments.slice(1)) : null;
-	const options = segments && !audiobooks ? parseFeedOptions(segments) : null;
-	if (!options && !audiobookOptions) return sendError(res, 200, 202, 'No such function');
+	const audiobooksOnly = segments?.[0] === AUDIOBOOK_FEED;
+	const options = segments && parseFeedOptions(audiobooksOnly ? segments.slice(1) : segments);
+	if (!options) return sendError(res, 200, 202, 'No such function');
 
 	const t = firstValue(req.query.t).toLowerCase();
 
@@ -110,16 +110,16 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	if (t === 'caps') {
 		res.setHeader('Cache-Control', 'public, s-maxage=3600');
 		res.setHeader('Content-Type', XML_CONTENT_TYPE);
-		return res.status(200).send(audiobookOptions ? audiobookCapsXml() : capsXml());
+		return res.status(200).send(audiobooksOnly ? audiobookCapsXml() : capsXml());
 	}
 
-	const search = audiobookOptions
-		? isAudiobookSearchType(t)
-			? () => runAudiobookSearch(t, req.query, audiobookOptions)
-			: null
-		: options && isSearchType(t)
-			? (shortId: string) => runSearch(t, req.query, options, { shortId })
-			: null;
+	const audiobooks = audiobooksOnly ? isAudiobookSearchType(t) : isAudiobookRequest(t, req.query);
+	const search =
+		audiobooks && isAudiobookSearchType(t)
+			? () => runAudiobookSearch(t, req.query, options)
+			: !audiobooksOnly && isSearchType(t)
+				? (shortId: string) => runSearch(t, req.query, options, { shortId })
+				: null;
 	if (!search) return sendError(res, 200, 202, 'No such function');
 
 	try {
@@ -167,8 +167,8 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 				`${error.message}. Link one on DMM's Torznab page (debridmediamanager.com/torznab) to use this feed.`
 			);
 		}
-		// The audiobook feed hands out magnets DMM picked, so it answers nothing
-		// until it knows which ones were taken down.
+		// Audiobooks are magnets DMM picked, so it answers none until it knows
+		// which ones were taken down.
 		if (error instanceof BlocklistUnavailableError) {
 			return sendError(
 				res,

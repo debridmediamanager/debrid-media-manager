@@ -1,14 +1,18 @@
-// The audiobook feed: `/api/torznab/audiobooks[/tb|/pm][/cached]/api`.
+// Audiobooks on the main Torznab feed: `/api/torznab[/<provider>…][/cached]/api`.
 //
-// The AudiobookBay posts in `AudioBook` as a Torznab indexer, for Prowlarr and
-// the book clients behind it (LazyLibrarian, Readarr and its forks, Shelfmark).
-// Each post is one torrent of one book, so an item's download is the post's own
-// magnet, trackers included: unlike a library release, an audiobook no service
-// has cached yet has to be fetched from its swarm.
+// The AudiobookBay posts in `AudioBook`, for Prowlarr and the book clients behind
+// it (LazyLibrarian, Readarr and its forks, Shelfmark). Each post is one torrent
+// of one book, so an item's download is the post's own magnet, trackers included:
+// unlike a library release, an audiobook no service has cached yet has to be
+// fetched from its swarm.
 //
-// Its own path and caps rather than more categories on the main feed: that feed
-// resolves `q` through the IMDb index and its caps are static, so a book search
-// there would answer with films.
+// They share the main feed's URLs (Ben, 2026-12-21) rather than a feed of their
+// own, so a sponsor adds DMM to Prowlarr once and the book apps get it with the
+// rest. The main caps carry book-search and Audio 3000/3030, and a request is
+// one or the other by what it asks for (`isAudiobookRequest`): the main search
+// resolves `q` through the IMDb index and would answer a book with films.
+// `/api/torznab/audiobooks[/…]/api`, the feed's first URL (live 2026-12-21 for a
+// few hours), still answers with only audiobooks and its own caps.
 //
 // Ebooks are not here. Every one of them is a file inside a collection torrent
 // (none of the 925 holds a single book, 2026-12-21), and a magnet would hand the
@@ -21,14 +25,26 @@
 // LazyLibrarian puts author and title in `q`.
 
 import { audioBookMagnet } from '@/services/books/audiobookMagnet';
-import type { AudioBookFilter, AudioBookResult, AudioBookScope } from '@/services/books/audiobooks';
-import { newestAudioBooks, rankAudioBooks } from '@/services/books/audiobooks';
+import type {
+	AudioBookCacheSource,
+	AudioBookResult,
+	RankedAudioBook,
+} from '@/services/books/audiobooks';
+import { cachedFirst, newestAudioBooks, rankAudioBooks } from '@/services/books/audiobooks';
+import { repository as db } from '@/services/repository';
+import { isRdBlockedName } from '@/utils/deInfringe';
 import type { NextApiRequest } from 'next';
-import { matchesCategoryFilter } from './categories';
-import { CACHED_SEEDERS, normalizeSearchQuery, UNCACHED_SEEDERS } from './search';
+import { matchesCategoryFilter, parseCategoryFilter } from './categories';
+import {
+	CACHED_SEEDERS,
+	normalizeSearchQuery,
+	type TorznabFeedOptions,
+	type TorznabProvider,
+	UNCACHED_SEEDERS,
+} from './search';
 import { MAX_LIMIT, type TorznabRssItem } from './xml';
 
-/** The first path segment that selects this feed. */
+/** The first path segment of the feed's first URL, which serves only audiobooks. */
 export const AUDIOBOOK_FEED = 'audiobooks';
 
 export const AUDIOBOOK_SEARCH_TYPES = ['search', 'book'] as const;
@@ -42,37 +58,53 @@ export function isAudiobookSearchType(value: string): value is AudiobookSearchTy
 export const AUDIOBOOK_CATEGORIES = [3000, 3030];
 
 /**
+ * Whether a request on the main feed is for audiobooks: a book search, or a plain
+ * search whose categories are all audio and include an audiobook one. Everything
+ * else is the main feed's, as before: a search naming no category (Prowlarr's
+ * Test, an *arr sync that sends none) and one mixing audio with film or TV
+ * categories, which the main feed answers with what matches the rest.
+ */
+export function isAudiobookRequest(t: string, query: NextApiRequest['query']): boolean {
+	if (t === 'book') return true;
+	if (t !== 'search') return false;
+	const raw = query.cat;
+	const categories = parseCategoryFilter((Array.isArray(raw) ? raw[0] : raw)?.trim() ?? '');
+	return (
+		categories.length > 0 &&
+		categories.every((id) => id >= 3000 && id < 4000) &&
+		matchesCategoryFilter(AUDIOBOOK_CATEGORIES, categories)
+	);
+}
+
+/**
  * How many of the newest posts a request naming nothing (Prowlarr's Test, an RSS
  * sync) can page through: a fixed cost whatever the table holds.
  */
 export const NEWEST_POSTS = MAX_LIMIT;
 
-export type AudiobookFeedOptions = Required<AudioBookFilter>;
-
-/**
- * The segments after `audiobooks`: none, `tb`, `pm` or both (either service), then
- * an optional `cached` last. The cache flags are the scraper's daily TorBox and
- * Premiumize checks, so no other service can be named; an unknown, repeated or
- * misplaced segment is refused rather than served the plain feed, as on the main
- * feed.
- */
-export function parseAudiobookFeedOptions(segments: string[]): AudiobookFeedOptions | null {
-	const named: Exclude<AudioBookScope, 'any'>[] = [];
-	let cachedOnly = false;
-	for (const [index, segment] of segments.entries()) {
-		if (segment === 'cached' && index === segments.length - 1) cachedOnly = true;
-		else if ((segment === 'tb' || segment === 'pm') && !named.includes(segment))
-			named.push(segment);
-		else return null;
-	}
-	return { scope: named.length === 1 ? named[0] : 'any', cachedOnly };
+/** The providers a path names, or null for the plain feed, which names none. */
+function namedProviders(options: TorznabFeedOptions): TorznabProvider[] | null {
+	if (options.providers) return options.providers;
+	return options.cache === 'any' ? null : [options.cache];
 }
 
 /**
- * The capabilities document. LazyLibrarian takes its audiobook category from the
- * first category whose name starts with "Audio" and the subcategories whose name
- * holds "audiobook"; Prowlarr maps the ids. `book-search` names both `author` and
- * `title`, which LazyLibrarian requires before it uses `t=book`.
+ * The caches a path's cached mark is read from. The plain feed counts all four
+ * DMM has an answer for; Offcloud is in none of them (the scraper does not check
+ * it and DMM keeps no record of it), so an Offcloud path marks nothing cached.
+ */
+function cacheSources(options: TorznabFeedOptions): AudioBookCacheSource[] {
+	const named = namedProviders(options);
+	if (!named) return ['tb', 'pm', 'rd', 'ad'];
+	return named.filter((provider): provider is AudioBookCacheSource => provider !== 'oc');
+}
+
+/**
+ * The capabilities document of `/api/torznab/audiobooks`. LazyLibrarian takes its
+ * audiobook category from the first category whose name starts with "Audio" and
+ * the subcategories whose name holds "audiobook"; Prowlarr maps the ids.
+ * `book-search` names both `author` and `title`, which LazyLibrarian requires
+ * before it uses `t=book`.
  */
 export function audiobookCapsXml(): string {
 	return `<?xml version="1.0" encoding="UTF-8"?>
@@ -133,11 +165,63 @@ export function releaseTitle(book: Pick<AudioBookResult, 'title' | 'format' | 'b
 	return quality.length ? `${book.title} [${quality.join(' ')}]` : book.title;
 }
 
-function toItem(book: AudioBookResult, scope: AudioBookScope): TorznabRssItem {
-	const held = scope === 'any' ? book.cached.length > 0 : book.cached.includes(scope);
-	const seeders = held ? CACHED_SEEDERS : UNCACHED_SEEDERS;
+/** One post per hash: reposts of the same torrent would share a guid. */
+function uniqueByHash<T extends AudioBookResult>(books: T[]): T[] {
+	const seen = new Set<string>();
+	return books.filter((book) => {
+		if (seen.has(book.btih)) return false;
+		seen.add(book.btih);
+		return true;
+	});
+}
+
+interface CacheVerdict {
+	/** The sources holding each book, in the order the path names them. */
+	heldBy: Map<string, AudioBookCacheSource[]>;
+	/** Books Real-Debrid refuses by name, so no RD account can be handed them. */
+	refusedByRd: Set<string>;
+}
+
+/**
+ * Which of the path's sources hold each book. TorBox and Premiumize are the flags
+ * on the row; the rest are DMM's records, read the way the main feed reads them,
+ * Real-Debrid's name rule included (see `isRefusedByRd` in search.ts): a book RD
+ * holds under a name it refuses does not count as held on RD.
+ */
+async function cacheVerdict(
+	books: AudioBookResult[],
+	sources: AudioBookCacheSource[]
+): Promise<CacheVerdict> {
+	const hashes = books.map((book) => book.btih);
+	const [rd, ad, dl] = await Promise.all([
+		sources.includes('rd') ? db.getCachedRdNames(hashes) : null,
+		sources.includes('ad') ? db.filterCachedHashesAd(hashes) : null,
+		sources.includes('dl') ? db.filterCachedHashesDl(hashes) : null,
+	]);
+	const refusedByRd = new Set<string>();
+	const heldBy = new Map<string, AudioBookCacheSource[]>();
+	for (const book of books) {
+		const rdNames = rd?.get(book.btih);
+		const refused = isRdBlockedName(
+			book.title,
+			rdNames ? [rdNames.originalFilename, rdNames.filename] : []
+		);
+		if (refused) refusedByRd.add(book.btih);
+		const held = sources.filter((source) => {
+			if (source === 'tb' || source === 'pm') return book.cached.includes(source);
+			if (source === 'rd') return Boolean(rdNames) && !refused;
+			if (source === 'ad') return ad!.has(book.btih);
+			return dl!.has(book.btih);
+		});
+		if (held.length) heldBy.set(book.btih, held);
+	}
+	return { heldBy, refusedByRd };
+}
+
+function toItem(book: AudioBookResult, heldBy: AudioBookCacheSource[] | undefined): TorznabRssItem {
+	const seeders = heldBy ? CACHED_SEEDERS : UNCACHED_SEEDERS;
 	return {
-		...(book.cached.length > 0 && { cachedOn: book.cached }),
+		...(heldBy && { cachedOn: heldBy }),
 		title: releaseTitle(book),
 		infoHash: book.btih,
 		magnetUrl: audioBookMagnet(book),
@@ -149,20 +233,10 @@ function toItem(book: AudioBookResult, scope: AudioBookScope): TorznabRssItem {
 	};
 }
 
-/** One post per hash: reposts of the same torrent would share a guid. */
-function uniqueByHash(books: AudioBookResult[]): AudioBookResult[] {
-	const seen = new Set<string>();
-	return books.filter((book) => {
-		if (seen.has(book.btih)) return false;
-		seen.add(book.btih);
-		return true;
-	});
-}
-
 export async function runAudiobookSearch(
 	t: AudiobookSearchType,
 	query: NextApiRequest['query'],
-	options: AudiobookFeedOptions
+	options: TorznabFeedOptions
 ): Promise<{ items: TorznabRssItem[]; offset: number; total: number }> {
 	// Prowlarr sends no `limit` and reads one page, so a client that names none gets
 	// the largest page rather than the main feed's ten: a day brings 30 to 60 new
@@ -174,24 +248,39 @@ export async function runAudiobookSearch(
 	const empty = { items: [], offset: params.offset, total: 0 };
 	if (!matchesCategoryFilter(AUDIOBOOK_CATEGORIES, params.categories)) return empty;
 
+	const sources = cacheSources(options);
+	const filter = options.cachedOnly ? { cachedIn: sources } : {};
 	const asked = audiobookQuery(t, query);
-	let books: AudioBookResult[];
+	let books: (AudioBookResult & { coverage?: number })[];
 	if (asked) {
-		const ranked = await rankAudioBooks(asked.text, options, asked.titleText);
+		const ranked: RankedAudioBook[] | null = await rankAudioBooks(
+			asked.text,
+			filter,
+			asked.titleText
+		);
 		// A query with no word the index can use matches nothing, rather than
 		// falling back to the newest posts as if nothing had been asked.
 		if (!ranked) return empty;
 		books = ranked;
 	} else {
-		books = await newestAudioBooks(NEWEST_POSTS, options);
+		books = await newestAudioBooks(NEWEST_POSTS, filter);
 	}
 
 	const unique = uniqueByHash(books);
+	const { heldBy, refusedByRd } = await cacheVerdict(unique, sources);
+	// As on the main feed: a Real-Debrid path leaves out what RD refuses by name,
+	// and a cached path what none of its sources holds after that rule.
+	const kept = unique.filter(
+		(book) =>
+			!(options.cache === 'rd' && refusedByRd.has(book.btih)) &&
+			(!options.cachedOnly || heldBy.has(book.btih))
+	);
+	const ordered = cachedFirst(kept, (book) => heldBy.has(book.btih));
 	return {
-		items: unique
+		items: ordered
 			.slice(params.offset, params.offset + params.limit)
-			.map((book) => toItem(book, options.scope)),
+			.map((book) => toItem(book, heldBy.get(book.btih))),
 		offset: params.offset,
-		total: unique.length,
+		total: ordered.length,
 	};
 }
