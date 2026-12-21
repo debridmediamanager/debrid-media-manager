@@ -41,6 +41,8 @@ const describeTorBoxError = (error: unknown) => {
 //    - With ?file=filename: matches specific file by name (for TV episodes)
 //    - Without ?file: uses biggest file (for movies)
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+	// The deadline counts from the request, the profile lookup included.
+	const started = Date.now();
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
@@ -226,7 +228,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	};
 
 	try {
-		const outcome = await settleWithin(resolveStreamUrl(), TORBOX_PLAY_DEADLINE_MS);
+		const outcome = await settleWithin(
+			resolveStreamUrl(),
+			TORBOX_PLAY_DEADLINE_MS - (Date.now() - started)
+		);
 		if (outcome.timedOut) {
 			return sendPlayFailure(
 				res,

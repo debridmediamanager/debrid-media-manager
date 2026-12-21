@@ -116,6 +116,8 @@ async function premiumStatus(apiKey: string): Promise<boolean | undefined> {
 // Play an AllDebrid file from an existing magnet
 // Format: magnetId:fileIndex (e.g., "123456:0")
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+	// The deadline counts from the request, the profile lookup included.
+	const started = Date.now();
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
@@ -240,7 +242,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		}
 	};
 
-	const outcome = await settleWithin(play(), ALLDEBRID_PLAY_DEADLINE_MS);
+	const outcome = await settleWithin(play(), ALLDEBRID_PLAY_DEADLINE_MS - (Date.now() - started));
 	if (outcome.timedOut) {
 		return sendPlayFailure(
 			res,

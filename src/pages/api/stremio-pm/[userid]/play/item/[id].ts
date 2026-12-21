@@ -1,6 +1,6 @@
 import { getPremiumizeItemDetails } from '@/services/premiumize';
 import { repository as db } from '@/services/repository';
-import { classifyCastError } from '@/utils/castAddonFailure';
+import { CAST_PLAY_DEADLINE_MS, classifyCastError, settleWithin } from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import { NextApiRequest, NextApiResponse } from 'next';
 
@@ -15,6 +15,7 @@ import { NextApiRequest, NextApiResponse } from 'next';
 // A player never shows a response body, so a failure the member can act on
 // redirects to a short video that says what to do, as the cast play route does.
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+	const started = Date.now();
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
@@ -44,7 +45,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	let details;
 	try {
-		details = await getPremiumizeItemDetails(profile.apiKey, id);
+		const outcome = await settleWithin(
+			getPremiumizeItemDetails(profile.apiKey, id),
+			CAST_PLAY_DEADLINE_MS - (Date.now() - started)
+		);
+		if (outcome.timedOut) {
+			return sendPlayFailure(
+				res,
+				'pm',
+				'unavailable',
+				`no answer within ${CAST_PLAY_DEADLINE_MS / 1000}s`
+			);
+		}
+		details = outcome.value;
 	} catch (error) {
 		const code = (error as { code?: unknown } | null)?.code;
 		const message = error instanceof Error ? error.message : 'Unknown error';

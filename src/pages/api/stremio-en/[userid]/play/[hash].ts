@@ -5,6 +5,7 @@ import {
 	resolveEasynewsLink,
 } from '@/services/easynews';
 import { repository as db } from '@/services/repository';
+import { CAST_PLAY_DEADLINE_MS, settleWithin } from '@/utils/castAddonFailure';
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import { easynewsCredentialsOf } from '@/utils/easynewsCastKey';
 import { NextApiRequest, NextApiResponse } from 'next';
@@ -14,6 +15,7 @@ import { NextApiRequest, NextApiResponse } from 'next';
 // list owner's account and the player is sent to it. The file path rides in the
 // URL because a search result has no cast row to look up.
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+	const started = Date.now();
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
@@ -48,7 +50,20 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	if (!credentials) return sendPlayFailure(res, 'en', 'credential', 'stored key unreadable');
 
 	try {
-		res.redirect(await resolveEasynewsLink(credentials, path));
+		// Easynews can take two 20 s requests; the proxy cuts at 60 s.
+		const outcome = await settleWithin(
+			resolveEasynewsLink(credentials, path),
+			CAST_PLAY_DEADLINE_MS - (Date.now() - started)
+		);
+		if (outcome.timedOut) {
+			return sendPlayFailure(
+				res,
+				'en',
+				'unavailable',
+				`no answer within ${CAST_PLAY_DEADLINE_MS / 1000}s`
+			);
+		}
+		res.redirect(outcome.value);
 	} catch (error) {
 		const detail = error instanceof Error ? error.message : 'Unknown error';
 		if (error instanceof EasynewsAuthError) {
