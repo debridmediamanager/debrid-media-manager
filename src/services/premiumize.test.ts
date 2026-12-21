@@ -153,7 +153,7 @@ describe('isEnergyCdnLink', () => {
 });
 
 describe('checkPremiumizeCache', () => {
-	it('zips the four parallel arrays and normalises filesize', async () => {
+	it('zips the parallel arrays and normalises filesize', async () => {
 		fetchMock.mockResolvedValue(
 			jsonResponse({
 				status: 'success',
@@ -168,8 +168,14 @@ describe('checkPremiumizeCache', () => {
 		const results = await checkPremiumizeCache('key', ['aaa', 'bbb']);
 
 		expect(results).toEqual([
-			{ hash: 'aaa', cached: true, filename: 'Big Buck Bunny', filesize: 276445467 },
-			{ hash: 'bbb', cached: false, filename: null, filesize: null },
+			{
+				hash: 'aaa',
+				cached: true,
+				filename: 'Big Buck Bunny',
+				filesize: 276445467,
+				transcoded: true,
+			},
+			{ hash: 'bbb', cached: false, filename: null, filesize: null, transcoded: null },
 		]);
 	});
 

@@ -128,6 +128,13 @@ export interface PremiumizeCacheResult {
 	filename: string | null;
 	/** Bytes. Premiumize reports this as a string on a hit and `0` on a miss. */
 	filesize: number | null;
+	/**
+	 * Premiumize's `transcoded` answer: `false` for every disc image, archive
+	 * and Blu-ray folder release measured 2026-12-21, `true` for the rest. Only
+	 * a hint - a Blu-ray folder's `.m2ts` plays though it reads `false` - and
+	 * `null` when Premiumize sent anything but a boolean.
+	 */
+	transcoded?: boolean | null;
 }
 
 export class PremiumizeError extends Error {
@@ -314,6 +321,7 @@ export async function checkPremiumizeCache(
 				response: boolean[];
 				filename: (string | null)[];
 				filesize: (string | number | null)[];
+				transcoded?: (boolean | null)[];
 			}
 		>(apiKey, 'cache/check', { 'items[]': chunk });
 
@@ -332,6 +340,7 @@ export async function checkPremiumizeCache(
 				cached,
 				filename: body.filename?.[i] ?? null,
 				filesize: cached ? toBytes(body.filesize?.[i]) : null,
+				transcoded: typeof body.transcoded?.[i] === 'boolean' ? body.transcoded[i] : null,
 			});
 		}
 	}

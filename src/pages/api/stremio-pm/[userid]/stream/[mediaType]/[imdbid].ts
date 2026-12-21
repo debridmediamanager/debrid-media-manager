@@ -6,6 +6,7 @@ import { repository as db } from '@/services/repository';
 import { sendStreamError, sendStreamFailure } from '@/utils/castAddonResponses';
 import { biggestOtherStreams } from '@/utils/castOtherStreams';
 import { effectiveOtherStreamsLimit } from '@/utils/castOtherStreamsLimit';
+import { premiumizeReleasesWithoutVideo } from '@/utils/premiumizeNoVideo';
 import {
 	audioLanguages,
 	extractStreamMetadata,
@@ -109,12 +110,17 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 			])
 		);
 		const cached = new Set<string>();
+		/** Cached hashes Premiumize did not mark `transcoded`, lowercased. */
+		const untranscoded = new Set<string>();
 		let cacheProbeFailed = false;
 		if (uniqueHashes.length > 0) {
 			try {
 				const results = await checkPremiumizeCache(profile.apiKey, uniqueHashes);
 				for (const result of results) {
 					if (result.cached) cached.add(result.hash.toLowerCase());
+					if (result.cached && result.transcoded === false) {
+						untranscoded.add(result.hash.toLowerCase());
+					}
 				}
 			} catch (error) {
 				// A failed probe must not empty the list - fall back to offering
@@ -130,12 +136,22 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 			}
 		}
 
+		// A cached release can still hold only a disc image or an archive. The
+		// member's own casts point at a video they picked, so only the shared
+		// and scraped releases are checked.
+		const noVideo = await premiumizeReleasesWithoutVideo(
+			profile.apiKey,
+			[...otherItems, ...troveCandidatesToProbe]
+				.map((item) => item.hash)
+				.filter((hash) => untranscoded.has(hash.toLowerCase()))
+		);
 		const isPlayable = (hash: string) => cached.has(hash.toLowerCase());
+		const isOffered = (hash: string) => isPlayable(hash) && !noVideo.has(hash.toLowerCase());
 		const playableUserItems = userCastItems.filter((item) => isPlayable(item.hash));
-		const playableOtherItems = otherItems.filter((item) => isPlayable(item.hash));
+		const playableOtherItems = otherItems.filter((item) => isOffered(item.hash));
 		const playableTrove = cacheProbeFailed
 			? []
-			: troveCandidatesToProbe.filter((item) => isPlayable(item.hash));
+			: troveCandidatesToProbe.filter((item) => isOffered(item.hash));
 
 		const snapshots = await db.getSnapshotsByHashes(uniqueHashes);
 		const snapshotMap = new Map(snapshots.map((s) => [s.hash, s]));
@@ -145,6 +161,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 			troveStreams: playableTrove.length,
 			droppedUncached:
 				candidates.length - (playableUserItems.length + playableOtherItems.length),
+			droppedNoVideo: noVideo.size,
 			uniqueHashes: uniqueHashes.length,
 			snapshotsFound: snapshots.length,
 		});
