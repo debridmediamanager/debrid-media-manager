@@ -340,4 +340,36 @@ describe('/api/stremio-oc/[userid]/play/[hash]', () => {
 		await vi.advanceTimersByTimeAsync(30_000);
 		await pending;
 	});
+
+	// Without a file name the play takes the largest file, and only cache info
+	// carries sizes. Cut short, every size read zero and an extra could play.
+	it('waits for sizes to pick the feature of a release played without a file name', async () => {
+		vi.useFakeTimers();
+		mockExplore.mockResolvedValue([`${CDN}/Extras.mkv`, `${CDN}/Feature.mkv`]);
+		mockCacheInfo.mockImplementation(
+			() =>
+				new Promise((resolve) =>
+					setTimeout(
+						() =>
+							resolve([
+								{
+									source: '',
+									cached: true,
+									files: [
+										{ folder: 'R', filename: 'Extras.mkv', size: 100 },
+										{ folder: 'R', filename: 'Feature.mkv', size: 900 },
+									],
+								},
+							]),
+						6_000
+					)
+				)
+		);
+
+		const pending = handler(request(), res);
+		await vi.advanceTimersByTimeAsync(6_100);
+		await pending;
+
+		expect(res.redirect).toHaveBeenCalledWith(`${CDN}/Feature.mkv`);
+	});
 });

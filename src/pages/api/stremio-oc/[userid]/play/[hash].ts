@@ -35,7 +35,7 @@ const POLL_INTERVAL_MS = 1_500;
 type Answer =
 	{ link: string } | { still: OffcloudStatus } | { failure: CastPlayFailure; detail: string };
 
-/** How long the play waits for the optional names and sizes. */
+/** How long a play for a named file waits for the optional names and sizes. */
 const CACHE_INFO_MS = 5_000;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -119,6 +119,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	}
 
 	const apiKey = profile.apiKey;
+	const wantedName = typeof file === 'string' && file ? file : undefined;
 	let requestId = '';
 	let ours = false;
 
@@ -177,10 +178,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			}),
 			// Names, folders and sizes. Best effort: without it the join still
 			// yields the decoded basenames out of the CDN paths, which is all the
-			// file match needs - so it never holds up a link that is ready.
-			settleWithin(getOffcloudCacheInfo(apiKey, [hash]), CACHE_INFO_MS)
-				.then((info) => (info.timedOut ? [] : info.value))
-				.catch(() => []),
+			// file match needs - so it never holds up a link that is ready. A play
+			// without a file name picks the largest file, though, and only this
+			// carries sizes, so that one waits for it within the play's deadline.
+			(wantedName
+				? settleWithin(getOffcloudCacheInfo(apiKey, [hash]), CACHE_INFO_MS).then((info) =>
+						info.timedOut ? [] : info.value
+					)
+				: getOffcloudCacheInfo(apiKey, [hash])
+			).catch(() => []),
 		]);
 		const files = offcloudVideoFiles(joinExploreWithCacheInfo(links, info[0]?.files ?? []));
 		if (files.length === 0) {
