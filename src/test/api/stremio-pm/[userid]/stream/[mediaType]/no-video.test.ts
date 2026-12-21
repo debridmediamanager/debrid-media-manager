@@ -50,8 +50,10 @@ const trove = recorded.hashes.map((hash, i) => ({
 const json = (body: unknown) =>
 	new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json' } });
 
-/** Serves the recorded answers; `slow` delays a hash's directdl, `fail` errors it. */
-const serve = (options: { slow?: Record<string, number>; fail?: string[] } = {}) => {
+/** Serves the recorded answers; `slow` delays a hash's directdl, `fail` errors it, `empty` lists nothing. */
+const serve = (
+	options: { slow?: Record<string, number>; fail?: string[]; empty?: string[] } = {}
+) => {
 	const directdlCalls: string[] = [];
 	vi.stubGlobal(
 		'fetch',
@@ -81,6 +83,9 @@ const serve = (options: { slow?: Record<string, number>; fail?: string[] } = {})
 					hash.startsWith(p)
 				)?.[1];
 				if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
+				if (options.empty?.some((prefix) => hash.startsWith(prefix))) {
+					return json({ status: 'success', content: [] });
+				}
 				return json(directdl[hash].body);
 			}
 			throw new Error(`unexpected fetch ${href}`);
@@ -189,5 +194,18 @@ describe('Premiumize stream list and cached releases without a video', () => {
 		]);
 
 		expect(offered(await run())).toContain('add04ce4');
+	});
+
+	it('does not hold an empty directdl listing against a release', async () => {
+		const iso = ['add04ce4', '08ada5a7'];
+		mockRepository.getAllScrapedTrueResults = vi
+			.fn()
+			.mockResolvedValue(trove.filter((row) => iso.includes(row.hash.slice(0, 8))));
+		serve({ empty: ['add04ce4'] });
+		expect(offered(await run())).toContain('add04ce4');
+
+		const calls = serve();
+		expect(offered(await run())).not.toContain('add04ce4');
+		expect(calls.some((hash) => hash.startsWith('add04ce4'))).toBe(true);
 	});
 });

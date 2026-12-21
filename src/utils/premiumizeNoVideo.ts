@@ -33,6 +33,9 @@ const remember = (hash: string, hasVideo: boolean) => {
 async function probe(apiKey: string, hash: string): Promise<void> {
 	try {
 		const content = await directDownloadPremiumize(apiKey, hash);
+		// An empty listing says nothing about the files; only a listing that
+		// holds files and no video counts against the release.
+		if (content.length === 0) return;
 		remember(hash, premiumizeVideoFiles(content).length > 0);
 	} catch {
 		// An outage or a refused key says nothing about the files.
