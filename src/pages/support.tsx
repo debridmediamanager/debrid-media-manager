@@ -32,8 +32,9 @@ export default function SupportPage() {
 						debridmediamanager.com, or choose &ldquo;Enter an API key instead&rdquo;.
 					</li>
 					<li>
-						To look around without an account, enter <code>dmmdemo</code> as the API key
-						of any service. It opens a sample library of open movies.
+						To look around without an account, choose &ldquo;Try the demo library&rdquo;
+						on the sign-in screen, or enter <code>dmmdemo</code> as the API key of any
+						service. It opens a sample library of open movies.
 					</li>
 				</ul>
 			</section>
