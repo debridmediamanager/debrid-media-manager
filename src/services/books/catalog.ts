@@ -62,6 +62,7 @@ export type BookResult = {
 };
 
 export type BookRecord = {
+	rdHeaderOffset?: number;
 	md5: string | null;
 	id: number;
 	btih: string;
@@ -92,14 +93,19 @@ type Row = {
 	cachedTb: number | boolean;
 	cachedPm: number | boolean;
 	cachedAd: number | boolean;
+	cachedRd: number | boolean;
+	rdHeaderOffset: bigint | null;
 };
 
-const providersOf = (r: Pick<Row, 'cachedTb' | 'cachedPm' | 'cachedAd'>): BookProvider[] =>
+const providersOf = (
+	r: Pick<Row, 'cachedTb' | 'cachedPm' | 'cachedAd' | 'cachedRd'>
+): BookProvider[] =>
 	(
 		[
 			['tb', r.cachedTb],
 			['pm', r.cachedPm],
 			['ad', r.cachedAd],
+			['rd', r.cachedRd],
 		] as const
 	)
 		.filter(([p, cached]) => Boolean(Number(cached)) && ENABLED_PROVIDERS.includes(p))
@@ -139,12 +145,13 @@ export async function searchBooks(
 	const blocked = [...(await getBlocklist()).hashes];
 	const rows = await prisma.$queryRaw<Row[]>(Prisma.sql`
 		SELECT b.id, b.md5, b.btih, b.path, b.member, b.memberOffset, b.size, b.title, b.author, b.year, b.ext,
-			b.language, b.collection, t.cachedTb, t.cachedPm, t.cachedAd
+			b.language, b.collection, t.cachedTb, t.cachedPm, t.cachedAd, (t.cachedRd AND rd.btih IS NOT NULL) AS cachedRd, rd.headerOffset AS rdHeaderOffset
 		FROM Book b
 		JOIN BookTorrent t ON t.btih = b.btih
+		LEFT JOIN BookRdFile rd ON t.cachedRd AND rd.btih = b.btih AND rd.path = CAST(b.path AS BINARY)
 		WHERE ${match}
 			${blocked.length ? Prisma.sql`AND b.btih NOT IN (${Prisma.join(blocked)})` : Prisma.empty}
-		ORDER BY ${doi ? Prisma.empty : Prisma.sql`(t.cachedTb OR t.cachedPm) DESC, ${match} DESC, CHAR_LENGTH(b.title),`} b.id
+		ORDER BY ${doi ? Prisma.empty : Prisma.sql`(t.cachedTb OR t.cachedPm OR t.cachedAd OR (t.cachedRd AND rd.btih IS NOT NULL)) DESC, ${match} DESC, CHAR_LENGTH(b.title),`} b.id
 		LIMIT ${CANDIDATES}`);
 	const ranked = doi
 		? rows
@@ -179,8 +186,9 @@ export async function searchBooks(
 export async function getBook(id: number): Promise<BookRecord | null> {
 	const [r] = await prisma.$queryRaw<Row[]>(Prisma.sql`
 		SELECT b.id, b.md5, b.btih, b.path, b.member, b.memberOffset, b.size, b.title, b.author, b.year, b.ext,
-			b.language, b.collection, t.cachedTb, t.cachedPm, t.cachedAd
+			b.language, b.collection, t.cachedTb, t.cachedPm, t.cachedAd, (t.cachedRd AND rd.btih IS NOT NULL) AS cachedRd, rd.headerOffset AS rdHeaderOffset
 		FROM Book b JOIN BookTorrent t ON t.btih = b.btih
+		LEFT JOIN BookRdFile rd ON t.cachedRd AND rd.btih = b.btih AND rd.path = CAST(b.path AS BINARY)
 		WHERE b.id = ${id}`);
 	if (!r || (await isHashBlocked(r.btih))) return null;
 	return {
@@ -188,6 +196,7 @@ export async function getBook(id: number): Promise<BookRecord | null> {
 		md5: r.md5?.toLowerCase() ?? null,
 		btih: r.btih,
 		path: r.path,
+		rdHeaderOffset: r.rdHeaderOffset == null ? undefined : Number(r.rdHeaderOffset),
 		member: r.member === 'tar' || r.member === 'zip' ? r.member : null,
 		memberOffset: r.memberOffset === null ? null : Number(r.memberOffset),
 		size: Number(r.size),

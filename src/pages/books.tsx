@@ -1,12 +1,18 @@
 import BookCounts from '@/components/BookCounts';
 import { BackToDashboard, SponsorStrip } from '@/components/IndexerSetup';
 import OpenAlexPdf from '@/components/OpenAlexPdf';
-import { usePremiumizeCredential, useTorBoxAccessToken } from '@/hooks/auth';
+import {
+	useAllDebridApiKey,
+	usePremiumizeCredential,
+	useRealDebridAccessToken,
+	useTorBoxAccessToken,
+} from '@/hooks/auth';
 import { sponsorHeaders, useSponsor } from '@/hooks/useSponsor';
 import { audioBookMagnet } from '@/services/books/audiobookMagnet';
 import type { AudioBookResult } from '@/services/books/audiobooks';
 import type { BookResult } from '@/services/books/catalog';
 import { parseDoi } from '@/services/books/doi';
+import { downloadLocalBook, ExtensionRequired } from '@/services/books/localDownload';
 import type { BookProvider } from '@/services/books/providers';
 import { handleAddAsMagnetInPm, handleAddAsMagnetInTb } from '@/utils/addMagnet';
 import { getLocalStorageBoolean } from '@/utils/browserStorage';
@@ -31,10 +37,12 @@ const PROVIDER_LABEL: Record<BookProvider, string> = {
 	tb: 'TorBox',
 	pm: 'Premiumize',
 	ad: 'AllDebrid',
+	rd: 'Real-Debrid',
 };
 const PROVIDER_STYLE: Record<BookProvider, string> = {
 	tb: 'border-emerald-500 bg-emerald-900/30 text-emerald-100 hover:bg-emerald-800/50',
 	pm: 'border-amber-500 bg-amber-900/30 text-amber-100 hover:bg-amber-800/50',
+	rd: 'border-violet-500 bg-violet-900/30 text-violet-100 hover:bg-violet-800/50',
 	ad: 'border-sky-500 bg-sky-900/30 text-sky-100 hover:bg-sky-800/50',
 };
 const COLLECTION_LABEL: Record<string, string> = {
@@ -125,7 +133,7 @@ function NotCached() {
 	return (
 		<span
 			className="inline-flex items-center rounded border border-gray-700 px-2 py-0.5 text-xs text-gray-500"
-			title="Neither TorBox nor Premiumize was seen holding it"
+			title="No downloadable copy was found on the supported services"
 		>
 			Not cached
 		</span>
@@ -137,9 +145,10 @@ export default function BooksPage() {
 	const keys: Record<BookProvider, string | null | undefined> = {
 		tb: useTorBoxAccessToken(),
 		pm: usePremiumizeCredential(),
-		// AllDebrid stays off until its path has run once (see ENABLED_PROVIDERS).
-		ad: null,
+		ad: useAllDebridApiKey(),
+		rd: useRealDebridAccessToken()[0],
 	};
+	const [needsExtension, setNeedsExtension] = useState(false);
 	const [kind, setKind] = useState<Kind>('ebook');
 	// The kind the shown results were searched as, for More.
 	const [searchedKind, setSearchedKind] = useState<Kind>('ebook');
@@ -198,12 +207,14 @@ export default function BooksPage() {
 		const id = `${book.id}:${provider}`;
 		setBusy(id);
 		try {
+			const local = provider === 'ad' || provider === 'rd';
+			setNeedsExtension(false);
 			const ask = (stream: boolean) =>
 				fetch('/api/books/download', {
 					method: 'POST',
 					headers: {
 						...sponsorHeaders(),
-						Authorization: `Bearer ${key}`,
+						...(local ? {} : { Authorization: `Bearer ${key}` }),
 						'Content-Type': 'application/json',
 					},
 					body: JSON.stringify({ id: book.id, md5: book.md5, provider, stream }),
@@ -211,6 +222,23 @@ export default function BooksPage() {
 			const res = await ask(false);
 			const body = await res.json().catch(() => ({}));
 			if (!res.ok) throw new Error(body.error || `Download failed (${res.status})`);
+			if (local) {
+				if (
+					body.kind !== 'local' ||
+					body.book?.md5 !== book.md5 ||
+					body.book?.size !== book.size
+				)
+					throw new Error('Reload Books and search again.');
+				const file = await downloadLocalBook(provider, key, body.book, body.ip, () =>
+					toast.error(
+						'Check your ' +
+							PROVIDER_LABEL[provider] +
+							' library. The temporary collection may still be there.'
+					)
+				);
+				await saveBook(file.blob, file.filename, book);
+				return;
+			}
 			let blob: Blob;
 			let filename = body.filename;
 			try {
@@ -228,7 +256,14 @@ export default function BooksPage() {
 			// Integrity failures must not retry the same file through a second path.
 			await saveBook(blob, filename, book);
 		} catch (error) {
-			toast.error((error as Error).message);
+			if (error instanceof ExtensionRequired) {
+				setNeedsExtension(true);
+				toast.error(
+					'Install or update the DMM extension and allow access to ' +
+						PROVIDER_LABEL[provider] +
+						'.'
+				);
+			} else toast.error((error as Error).message);
 		} finally {
 			setBusy(null);
 		}
@@ -267,7 +302,7 @@ export default function BooksPage() {
 		}
 	}
 
-	const linked = (Object.keys(keys) as BookProvider[]).filter((p) => keys[p]);
+	const linked = keys.tb || keys.pm || (kind === 'ebook' && (keys.ad || keys.rd));
 	const doi = kind === 'ebook' && query.trim() === searched ? parseDoi(searched) : null;
 	const shown = kind === 'audio' ? audio.length : results.length;
 	// Read on render (it is only in this browser); the add reads it again on click.
@@ -309,10 +344,11 @@ export default function BooksPage() {
 				))}
 			</div>
 			{!isSponsor && <SponsorStrip sponsorRef="books" />}
-			{isSponsor && linked.length === 0 && (
+			{isSponsor && !linked && (
 				<p className="rounded border border-gray-700 bg-gray-800/60 px-3 py-2 text-sm text-gray-300">
-					Books download and audiobooks are added through your own TorBox or Premiumize
-					account. Log in to one of them to get the buttons.
+					{kind === 'audio'
+						? 'Log in to TorBox or Premiumize to add audiobooks.'
+						: 'Log in to TorBox, Premiumize, AllDebrid or Real-Debrid to download books.'}
 				</p>
 			)}
 			<form onSubmit={onSubmit} className="flex gap-2">
@@ -344,6 +380,34 @@ export default function BooksPage() {
 					Nothing found for &ldquo;{searched}&rdquo;.
 				</p>
 			)}
+			{kind === 'ebook' &&
+				isSponsor &&
+				(keys.ad || keys.rd) &&
+				(needsExtension ||
+					results.some((b) =>
+						b.providers.some((p) => (p === 'rd' || p === 'ad') && keys[p])
+					)) && (
+					<p
+						role={needsExtension ? 'alert' : undefined}
+						className={
+							needsExtension ? 'text-sm text-amber-200' : 'text-xs text-gray-400'
+						}
+					>
+						{needsExtension
+							? 'Install or update the DMM extension, then reload Books and try again. '
+							: ''}
+						Real-Debrid and AllDebrid need the{' '}
+						<a
+							className="underline"
+							href="https://github.com/debridmediamanager/browser-extension#books"
+							target="_blank"
+							rel="noreferrer"
+						>
+							DMM extension 1.8.23 or later
+						</a>{' '}
+						to read just this book on your connection.
+					</p>
+				)}
 			{isSponsor && doi && !loading && <OpenAlexPdf key={doi} doi={doi} />}
 			<ul className="flex flex-col gap-2" data-testid="books-results">
 				{groupCopies(results).map(({ book, sources }) => (

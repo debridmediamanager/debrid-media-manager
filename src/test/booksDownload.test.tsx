@@ -14,6 +14,8 @@ vi.mock('@/components/IndexerSetup', () => ({
 }));
 vi.mock('@/hooks/auth', () => ({
 	usePremiumizeCredential: () => 'test',
+	useRealDebridAccessToken: () => ['rd-test', false, false],
+	useAllDebridApiKey: () => 'ad-test',
 	useTorBoxAccessToken: () => null,
 }));
 vi.mock('@/hooks/useSponsor', () => ({
@@ -112,3 +114,46 @@ it('groups identical bytes across result pages without losing either provider pa
 	expect(screen.getAllByRole('listitem')).toHaveLength(1);
 	expect(screen.getByTestId('books-results').querySelectorAll('button')).toHaveLength(2);
 });
+
+it.each([
+	['ad', 'AllDebrid'],
+	['rd', 'Real-Debrid'],
+])(
+	'preflights %s without sending the service key and explains missing extension',
+	async (provider, label) => {
+		const book = {
+			id: 1,
+			title: 'Example',
+			size: bytes.length,
+			md5,
+			providers: [provider],
+			ext: 'pdf',
+		};
+		const fetch = vi
+			.fn()
+			.mockResolvedValueOnce(Response.json({ results: [book], hasMore: false }))
+			.mockResolvedValueOnce(Response.json({ kind: 'local', book }));
+		vi.stubGlobal('fetch', fetch);
+		const post = vi.spyOn(window, 'postMessage').mockImplementation((req, origin) => {
+			window.dispatchEvent(
+				new MessageEvent('message', {
+					source: window,
+					origin: String(origin),
+					data: { type: 'dmm-books-response', id: req.id, ok: false },
+				})
+			);
+		});
+		render(<BooksPage />);
+		fireEvent.change(screen.getByTestId('books-query'), { target: { value: 'Example' } });
+		fireEvent.click(screen.getByRole('button', { name: 'Search' }));
+		fireEvent.click(await screen.findByRole('button', { name: label }));
+		expect((await screen.findByRole('alert')).textContent).toMatch(/Install or update/);
+		expect(fetch).toHaveBeenCalledTimes(2);
+		expect(fetch.mock.calls[1][1].headers).not.toHaveProperty('Authorization');
+		expect(post).toHaveBeenCalledWith(
+			expect.objectContaining({ op: 'ping', provider }),
+			location.origin
+		);
+		expect(JSON.stringify(post.mock.calls)).not.toContain(provider + '-test');
+	}
+);

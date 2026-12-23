@@ -1,0 +1,34 @@
+{
+	"listing": {
+		"filename": "1402000",
+		"bytes": 11334686146,
+		"status": "downloaded",
+		"original_filename": "1402000",
+		"original_bytes": 11334686146,
+		"progress": 100,
+		"hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"id": "example",
+		"links": ["https://real-debrid.com/d/EXAMPLE"],
+		"files": [
+			{
+				"id": 1,
+				"path": "/00139b2d050a94898a146d43e3511782",
+				"bytes": 46914760,
+				"selected": 1
+			},
+			{
+				"id": 427,
+				"path": "/6c130fb514849ce3751a170514501704",
+				"bytes": 354219,
+				"selected": 1
+			},
+			{
+				"id": 962,
+				"path": "/f4c04f9484d6b3d3377c3ed42a495d00",
+				"bytes": 812207,
+				"selected": 1
+			}
+		]
+	},
+	"unrestrict": { "filename": "1402000.rar", "filesize": 11334755173 }
+}

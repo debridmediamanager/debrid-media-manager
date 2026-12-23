@@ -1,0 +1,22 @@
+{
+	"listing": {
+		"filename": "pilimi-zlib2-18610000-18699999.tar",
+		"bytes": 525020364800,
+		"status": "downloaded",
+		"original_filename": "pilimi-zlib2-18610000-18699999.tar",
+		"original_bytes": 525020364800,
+		"progress": 100,
+		"hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"id": "example",
+		"links": ["https://real-debrid.com/d/EXAMPLE"],
+		"files": [
+			{
+				"id": 1,
+				"path": "/pilimi-zlib2-18610000-18699999.tar",
+				"bytes": 525020364800,
+				"selected": 1
+			}
+		]
+	},
+	"unrestrict": { "filename": "pilimi-zlib2-18610000-18699999.tar", "filesize": 525020364800 }
+}

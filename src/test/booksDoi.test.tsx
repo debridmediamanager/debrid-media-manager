@@ -9,6 +9,8 @@ vi.mock('@/components/IndexerSetup', () => ({
 	SponsorStrip: () => null,
 }));
 vi.mock('@/hooks/auth', () => ({
+	useRealDebridAccessToken: () => [null, false, false],
+	useAllDebridApiKey: () => null,
 	useTorBoxAccessToken: () => null,
 	usePremiumizeCredential: () => null,
 }));

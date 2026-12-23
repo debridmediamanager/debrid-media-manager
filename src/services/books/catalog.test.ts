@@ -61,7 +61,9 @@ describe('searchBooks ranking', () => {
 		const sql = queryRaw.mock.calls[0][0] as { strings: string[] };
 		const text = sql.strings.join('?');
 		// Cached matches fill the 500 candidates first, so uncached ones never crowd them out.
-		expect(text).toMatch(/ORDER BY \(t\.cachedTb OR t\.cachedPm\) DESC/);
+		expect(text).toContain(
+			'ORDER BY (t.cachedTb OR t.cachedPm OR t.cachedAd OR (t.cachedRd AND rd.btih IS NOT NULL)) DESC'
+		);
 		expect(text).not.toMatch(/AND \(t\.cachedTb OR t\.cachedPm\)/);
 		vi.doUnmock('@/utils/prisma');
 	});

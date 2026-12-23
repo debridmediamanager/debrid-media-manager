@@ -190,12 +190,22 @@ describe('POST /api/books/download', () => {
 		expect(res._getData()).toEqual({ error: 'Premiumize no longer has this book cached' });
 	});
 
-	it('refuses AllDebrid, whose path has never run against a real account', async () => {
-		vi.mocked(getBook).mockResolvedValue({ ...BOOK, providers: ['pm', 'ad'] });
-		const { res } = await download({ id: 7, md5: BOOK.md5, provider: 'ad' }, sponsor());
-		expect(res._getStatusCode()).toBe(400);
-		expect(resolveBook).not.toHaveBeenCalled();
-	});
+	it.each(['ad', 'rd'] as const)(
+		'checks the selection before preparing %s locally',
+		async (provider) => {
+			vi.mocked(getBook).mockResolvedValue({ ...BOOK, providers: [provider] });
+			const headers = { 'x-dmm-sponsor': activeSponsor() };
+			const { res } = await download({ id: 7, md5: BOOK.md5, provider }, headers);
+			expect(res._getStatusCode()).toBe(200);
+			expect(res._getData()).toMatchObject({
+				kind: 'local',
+				book: { btih: BOOK.btih, path: BOOK.path, md5: BOOK.md5 },
+			});
+			const stale = await download({ id: 7, md5: '0'.repeat(32), provider }, headers);
+			expect(stale.res._getStatusCode()).toBe(409);
+			expect(resolveBook).not.toHaveBeenCalled();
+		}
+	);
 
 	it('hands a slice over as the ranges the browser reads from the service, across parts', async () => {
 		vi.mocked(getBook).mockResolvedValue(BOOK);

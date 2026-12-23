@@ -1,0 +1,29 @@
+{
+	"converting": {
+		"s1": "magnet_conversion"
+	},
+	"miss": {
+		"s1": "waiting_files_selection",
+		"files": 1000,
+		"s2": "downloading"
+	},
+	"queued": {
+		"s1": "waiting_files_selection",
+		"files": 1000,
+		"s2": "queued"
+	},
+	"rar": {
+		"s1": "waiting_files_selection",
+		"files": 1000,
+		"s2": "downloaded",
+		"bytes": 11334686146,
+		"links": 1
+	},
+	"tar": {
+		"s1": "waiting_files_selection",
+		"files": 1,
+		"s2": "downloaded",
+		"bytes": 525020364800,
+		"links": 1
+	}
+}

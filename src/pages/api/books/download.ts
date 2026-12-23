@@ -10,6 +10,7 @@ import {
 import { resolveBook, streamSpan } from '@/services/books/resolve';
 import { RATE_LIMIT_CONFIGS } from '@/services/rateLimit/configs';
 import { checkRateLimitFor } from '@/services/rateLimit/withRateLimit';
+import { getClientIpFromRequest } from '@/utils/clientIp';
 import { readBearerKey } from '@/utils/providerKeyHeader';
 import { requireSponsor } from '@/utils/requireSponsor';
 import { NextApiRequest, NextApiResponse } from 'next';
@@ -21,7 +22,8 @@ const PROVIDERS = new Set<BookProvider>(ENABLED_PROVIDERS);
 /**
  * POST {id, md5, provider[, stream]} with the user's key for that service as `Authorization: Bearer`.
  *
- * DMM finds the book and answers `{kind: 'ranges', ranges, length, filename}`: the
+ * For Real-Debrid and AllDebrid, omit the key. Returns the selected record for local resolution.
+ * For TorBox and Premiumize, DMM finds the book and answers `{kind: 'ranges', ranges, length, filename}`: the
  * byte ranges of the user's own links that hold it (the whole file, a member of a
  * tar or zip, or of the zip TorBox and Premiumize pack a many-file torrent into,
  * which is most of them). The browser fetches them from the service itself, so no
@@ -49,7 +51,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	const key = readBearerKey(req);
 	const id = Number(req.body?.id);
 	const provider = req.body?.provider as BookProvider;
-	if (!key) return res.status(400).json({ error: 'Log in to the debrid service first' });
+	if (provider !== 'ad' && provider !== 'rd' && !key)
+		return res.status(400).json({ error: 'Log in to the debrid service first' });
 	if (!Number.isInteger(id) || id <= 0 || !PROVIDERS.has(provider)) {
 		return res.status(400).json({ error: 'Unknown book or service' });
 	}
@@ -68,9 +71,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return res.status(409).json({ error: `${name} was not seen holding this book` });
 	}
 
+	// The extension reads these providers on the sponsor's IP. The caller needs
+	// the current catalog coordinates, never a server-side unlock or proxy.
+	if (provider === 'ad' || provider === 'rd') {
+		res.setHeader('Cache-Control', 'private, no-store');
+		return res.status(200).json({
+			kind: 'local',
+			book,
+			...(provider === 'rd' ? { ip: getClientIpFromRequest(req) } : {}),
+		});
+	}
 	let resolved;
 	try {
-		resolved = await resolveBook(book, provider, key);
+		resolved = await resolveBook(book, provider, key!);
 	} catch (error) {
 		if (error instanceof NotCachedError) {
 			return res.status(410).json({ error: `${name} no longer has this book cached` });

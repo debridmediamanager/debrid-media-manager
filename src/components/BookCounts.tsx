@@ -2,7 +2,7 @@ import type { BookHolder, BookCounts as Counts } from '@/services/books/counts';
 import { Zap } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-const PROVIDERS: { id: BookHolder; label: string; style: string; note?: string }[] = [
+const PROVIDERS: { id: BookHolder; label: string; style: string }[] = [
 	{ id: 'tb', label: 'TorBox', style: 'border-emerald-500 bg-emerald-900/30 text-emerald-100' },
 	// Offcloud held exactly Premiumize's set in every check, all 1,020 book torrents on 2026-12-23 included.
 	{
@@ -14,13 +14,11 @@ const PROVIDERS: { id: BookHolder; label: string; style: string; note?: string }
 		id: 'rd',
 		label: 'Real-Debrid',
 		style: 'border-violet-500 bg-violet-900/30 text-violet-100',
-		note: 'No downloads here yet',
 	},
 	{
 		id: 'ad',
 		label: 'AllDebrid',
 		style: 'border-sky-500 bg-sky-900/30 text-sky-100',
-		note: 'No downloads here yet',
 	},
 ];
 
@@ -50,19 +48,16 @@ export default function BookCounts({ kind }: { kind: 'ebook' | 'audio' }) {
 				search. Last seen cached on:
 			</p>
 			<ul className="flex flex-wrap gap-2">
-				{PROVIDERS.filter(({ id }) => shown.cached[id]).map(
-					({ id, label, style, note }) => (
-						<li key={id} className={`min-w-28 rounded border px-3 py-1.5 ${style}`}>
-							<div className="text-lg leading-tight font-bold tabular-nums">
-								{number(shown.cached[id]!)}
-							</div>
-							<div className="flex items-center gap-1 text-xs">
-								<Zap className="h-3 w-3" aria-hidden /> {label}
-							</div>
-							{note && <div className="text-xs opacity-75">{note}</div>}
-						</li>
-					)
-				)}
+				{PROVIDERS.filter(({ id }) => shown.cached[id]).map(({ id, label, style }) => (
+					<li key={id} className={`min-w-28 rounded border px-3 py-1.5 ${style}`}>
+						<div className="text-lg leading-tight font-bold tabular-nums">
+							{number(shown.cached[id]!)}
+						</div>
+						<div className="flex items-center gap-1 text-xs">
+							<Zap className="h-3 w-3" aria-hidden /> {label}
+						</div>
+					</li>
+				))}
 			</ul>
 		</section>
 	);

@@ -14,7 +14,7 @@ import { deleteTorrent, getTorrentList } from '@/services/torbox';
 import { createHash } from 'crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BookRecord } from './catalog';
-import { BookProvider } from './providers';
+import { ServerBookProvider } from './providers';
 import { resolveBook, streamSpan } from './resolve';
 
 const PM = process.env.PM_LIVE_KEY;
@@ -56,7 +56,7 @@ const sciHub = book({
 	ext: 'pdf',
 });
 
-async function md5Of(b: BookRecord, provider: BookProvider, key: string) {
+async function md5Of(b: BookRecord, provider: ServerBookProvider, key: string) {
 	const resolved = await resolveBook(b, provider, key);
 	const hash = createHash('md5');
 	for await (const chunk of streamSpan(resolved.span)) hash.update(chunk);

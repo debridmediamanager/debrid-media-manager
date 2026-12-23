@@ -8,6 +8,8 @@ vi.mock('@/components/IndexerSetup', () => ({
 }));
 vi.mock('@/hooks/auth', () => ({
 	usePremiumizeCredential: () => null,
+	useRealDebridAccessToken: () => [null, false, false],
+	useAllDebridApiKey: () => null,
 	useTorBoxAccessToken: () => 'test',
 }));
 vi.mock('@/hooks/useSponsor', () => ({
@@ -40,8 +42,8 @@ it('shows what each service holds until something is searched', async () => {
 	expect(box.getAllByRole('listitem').map((li) => li.textContent?.trim())).toEqual([
 		'3,139,166 TorBox',
 		'799,558 Premiumize & Offcloud',
-		'240,350 Real-DebridNo downloads here yet',
-		'204,509 AllDebridNo downloads here yet',
+		'240,350 Real-Debrid',
+		'204,509 AllDebrid',
 	]);
 	fireEvent.change(screen.getByTestId('books-query'), { target: { value: 'Example' } });
 	expect(screen.getByTestId('books-counts')).toBeInTheDocument();

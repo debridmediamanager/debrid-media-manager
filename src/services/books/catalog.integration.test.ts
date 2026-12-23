@@ -27,7 +27,7 @@ try {
 	dockerAvailable = false;
 }
 
-const DDL = ['20261219_books', '20261223_books_realdebrid']
+const DDL = ['20261219_books', '20261223_books_realdebrid', '20261223_books_rd_files']
 	.map((name) =>
 		readFileSync(
 			path.resolve(__dirname, `../../../prisma/migrations/${name}/migration.sql`),
@@ -186,13 +186,24 @@ describe.skipIf(!dockerAvailable)('Books catalog on MySQL 8.0.36 (Integration)',
 			const found = (await catalog.searchBooks('Schneegestöber'))!.results;
 			expect(found).toHaveLength(3);
 			expect(found.every((b) => b.providers.length === 0)).toBe(true);
-			// AllDebrid stays off on the page, so a torrent only it holds counts as uncached.
-			await db.bookTorrent.update({ where: { btih: ZLIB_TAR }, data: { cachedAd: true } });
-			expect((await catalog.searchBooks('Schneegestöber'))!.results[0].providers).toEqual([]);
+			// A cache sighting alone cannot tell us where to read a Real-Debrid collection.
+			await db.bookTorrent.update({
+				where: { btih: ZLIB_TAR },
+				data: { cachedAd: true, cachedRd: true },
+			});
+			const first = (await catalog.searchBooks('Schneegestöber'))!.results[0];
+			expect(first.providers).toEqual(['ad']);
+			const record = await catalog.getBook(first.id);
+			await db.$executeRaw`INSERT INTO BookRdFile (btih,path) VALUES (${ZLIB_TAR},${record!.path})`;
+			expect((await catalog.searchBooks('Schneegestöber'))!.results[0].providers).toEqual([
+				'ad',
+				'rd',
+			]);
+			expect((await catalog.getBook(first.id))!.providers).toEqual(['ad', 'rd']);
 		} finally {
 			await db.bookTorrent.update({
 				where: { btih: ZLIB_TAR },
-				data: { cachedPm: true, cachedAd: false },
+				data: { cachedPm: true, cachedAd: false, cachedRd: false },
 			});
 		}
 	});

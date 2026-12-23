@@ -5,13 +5,12 @@ import type { BookProvider } from './providers';
 
 /**
  * How many books the page lists and how many each service was last seen holding, for
- * the page before a search. Real-Debrid and AllDebrid are counted although the page has no
- * button for them.
+ * the page before a search. A cached collection can still be waiting for its file offsets.
  *
  * Counting reads the whole btih index (2.5 s over 4.1M rows on 2026-12-23), so each
  * replica counts at most once an hour and answers with the last counts while it does.
  */
-export type BookHolder = BookProvider | 'rd';
+export type BookHolder = BookProvider;
 export type KindCounts = { total: number; cached: Partial<Record<BookHolder, number>> };
 export type BookCounts = { ebook: KindCounts; audio: KindCounts };
 

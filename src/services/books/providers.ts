@@ -1,10 +1,3 @@
-import {
-	deleteMagnetAd,
-	flattenMagnetFiles,
-	getMagnetFiles,
-	unlockLink,
-	uploadMagnetAd,
-} from '@/services/allDebrid';
 import { directDownloadPremiumize } from '@/services/premiumize';
 import {
 	createTorrent,
@@ -19,8 +12,7 @@ import { ListedFile } from './locate';
  * The files a debrid service holds for a torrent, on the user's own account.
  *
  * Only cached torrents are ever asked for: TorBox is told `add_only_if_cached`,
- * Premiumize's directdl resolves nothing uncached, and an AllDebrid upload that
- * does not come back `ready` is deleted again. A torrent the service no longer
+ * Premiumize's directdl resolves nothing uncached. A torrent the service no longer
  * has is a NotCachedError, which the page reports instead of a download.
  *
  * Nothing is left on the account. Premiumize's directdl adds nothing. TorBox has
@@ -31,14 +23,9 @@ import { ListedFile } from './locate';
  * with its original `created_at`) is the user's own and stays.
  */
 
-export type BookProvider = 'tb' | 'pm' | 'ad';
-
-/**
- * The services the page offers. AllDebrid's path is written but has never run
- * against a real account (the test account sat at its magnet cap), so it stays
- * off until it has.
- */
-export const ENABLED_PROVIDERS: BookProvider[] = ['tb', 'pm'];
+export type ServerBookProvider = 'tb' | 'pm';
+export type BookProvider = ServerBookProvider | 'ad' | 'rd';
+export const ENABLED_PROVIDERS: BookProvider[] = ['tb', 'pm', 'ad', 'rd'];
 
 export type TorrentFiles = { files: ListedFile[]; release: () => Promise<void> };
 
@@ -49,6 +36,7 @@ export const PROVIDER_NAMES: Record<BookProvider, string> = {
 	tb: 'TorBox',
 	pm: 'Premiumize',
 	ad: 'AllDebrid',
+	rd: 'Real-Debrid',
 };
 
 export class NotCachedError extends Error {}
@@ -113,27 +101,8 @@ async function premiumizeFiles(key: string, hash: string): Promise<TorrentFiles>
 	};
 }
 
-async function allDebridFiles(key: string, hash: string): Promise<TorrentFiles> {
-	const upload = await uploadMagnetAd(key, hash);
-	if (!upload.id) throw new Error(upload.error?.message || 'AllDebrid refused the magnet');
-	if (!upload.ready) {
-		await deleteMagnetAd(key, upload.id).catch(() => undefined);
-		throw new NotCachedError('AllDebrid does not have it cached');
-	}
-	const files = (await getMagnetFiles(key, [upload.id])).magnets[0]?.files ?? [];
-	return {
-		files: flattenMagnetFiles(files).map((f) => ({
-			path: f.n,
-			size: Number(f.s ?? 0),
-			link: async () => (await unlockLink(key, f.l!)).link,
-		})),
-		// Untested: whether AllDebrid links outlive the magnet is unknown, so it stays.
-		release: async () => undefined,
-	};
-}
-
 export function listTorrentFiles(
-	provider: BookProvider,
+	provider: ServerBookProvider,
 	key: string,
 	hash: string
 ): Promise<TorrentFiles> {
@@ -142,7 +111,5 @@ export function listTorrentFiles(
 			return torboxFiles(key, hash);
 		case 'pm':
 			return premiumizeFiles(key, hash);
-		case 'ad':
-			return allDebridFiles(key, hash);
 	}
 }

@@ -1,0 +1,42 @@
+{
+	"files": {
+		"magnets": [
+			{
+				"files": [
+					{
+						"n": "pilimi-zlib2-18610000-18699999.tar",
+						"s": 525020364800,
+						"l": "https://alldebrid.com/f/REDACTED"
+					}
+				],
+				"id": "101"
+			}
+		]
+	},
+	"status": {
+		"id": 101,
+		"hash": "cccccccccccccccccccccccccccccccccccccccc",
+		"filename": "pilimi-zlib2-18610000-18699999.tar",
+		"size": 525020364800,
+		"uploadDate": 1798037711,
+		"completionDate": 1798037711,
+		"status": "Ready",
+		"statusCode": 4,
+		"type": "m",
+		"version": 2
+	},
+	"unlock": {
+		"host": "magnet",
+		"filesize": 525020364800,
+		"filename": "pilimi-zlib2-18610000-18699999.tar",
+		"link": "https://example.invalid/redacted"
+	},
+	"upload": {
+		"id": 101,
+		"hash": "cccccccccccccccccccccccccccccccccccccccc",
+		"name": "pilimi-zlib2-18610000-18699999.tar",
+		"size": 525020364800,
+		"ready": true,
+		"magnet": "magnet:?xt=urn:btih:cccccccccccccccccccccccccccccccccccccccc"
+	}
+}

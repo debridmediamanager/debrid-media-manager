@@ -1859,9 +1859,19 @@ model BookTorrent {
   cachedTb   Boolean  @default(false)
   cachedPm   Boolean  @default(false)
   cachedAd   Boolean  @default(false)
-  /// Counted on /books only: the page has no Real-Debrid download.
+  /// Downloads also require a verified BookRdFile entry.
   cachedRd   Boolean  @default(false)
   checkedAt  DateTime @default(now())
+}
+
+/// A known Real-Debrid file in the complete selection. NULL means a direct link.
+/// This mapping survives reloads that change numeric Book IDs.
+model BookRdFile {
+  btih         String @db.Char(40)
+  path         Bytes  @db.VarBinary(1024)
+  headerOffset BigInt?
+
+  @@id([btih, path])
 }
 
 /// One book (or paper) inside a BookTorrent. Most are a file of their own at `path`. A `tar`

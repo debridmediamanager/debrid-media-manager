@@ -1,6 +1,8 @@
+import { resolveBookSpan } from './bookSpan';
 import { BookRecord } from './catalog';
-import { locateFile, RangeReader, rangesAcross, Span, tarMember, zipMember } from './locate';
-import { BookProvider, listTorrentFiles } from './providers';
+import { locateFile, RangeReader, rangesAcross, Span } from './locate';
+import { listTorrentFiles, ServerBookProvider } from './providers';
+export { bookFilename } from './bookSpan';
 
 /**
  * Where a book's bytes are on one service: a span of the user's own links (the
@@ -9,36 +11,6 @@ import { BookProvider, listTorrentFiles } from './providers';
  * browser always saves it under that name rather than the service's md5 name.
  */
 export type ResolvedBook = { span: Span; filename: string };
-
-const unsafe = /[\\/:*?"<>|\u0000-\u001f]+/g;
-
-/**
- * "Title - Author.ext", trimmed to a length every filesystem takes. The author is
- * left off when the title already names them, as many Z-Library titles do
- * ("Dune collection: … - Frank Herbert").
- */
-export function bookFilename(book: Pick<BookRecord, 'title' | 'author'>, ext: string): string {
-	const fold = (s: string) =>
-		s
-			.toLowerCase()
-			.replace(/[^\p{L}\p{N}]+/gu, ' ')
-			.trim();
-	const author = book.author && !fold(book.title).includes(fold(book.author)) ? book.author : '';
-	const base = [book.title, author]
-		.filter(Boolean)
-		.join(' - ')
-		.replace(unsafe, ' ')
-		.replace(/\s+/g, ' ')
-		.trim();
-	const clipped = base.slice(0, 180).trim() || 'book';
-	return ext ? `${clipped}.${ext.replace(/^\./, '')}` : clipped;
-}
-
-const extOf = (name: string) => {
-	const leaf = name.slice(name.lastIndexOf('/') + 1);
-	const dot = leaf.lastIndexOf('.');
-	return dot > 0 ? leaf.slice(dot + 1).toLowerCase() : '';
-};
 
 /** Reads byte ranges with fetch; the services' CDNs answer 206. */
 export const fetchRange: RangeReader = async (url, start, end) => {
@@ -51,25 +23,14 @@ export const fetchRange: RangeReader = async (url, start, end) => {
 
 export async function resolveBook(
 	book: BookRecord,
-	provider: BookProvider,
+	provider: ServerBookProvider,
 	key: string,
 	read: RangeReader = fetchRange
 ): Promise<ResolvedBook> {
 	const torrent = await listTorrentFiles(provider, key, book.btih);
 	try {
 		const located = await locateFile(torrent.files, book.path, read);
-		if (book.member === 'tar' && book.memberOffset !== null) {
-			const { span, name } = await tarMember(located, book.memberOffset, book.size, read);
-			return { span, filename: bookFilename(book, book.ext || extOf(name)) };
-		}
-		if (book.member === 'zip' && book.memberOffset !== null) {
-			const span = await zipMember(located, book.memberOffset, book.size, read);
-			return { span, filename: bookFilename(book, book.ext) };
-		}
-		return {
-			span: { ...located, length: book.size || located.length },
-			filename: bookFilename(book, book.ext || extOf(book.path)),
-		};
+		return await resolveBookSpan(book, located, read);
 	} finally {
 		await torrent.release();
 	}
