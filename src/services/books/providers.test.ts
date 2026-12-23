@@ -4,7 +4,7 @@ import {
 	getTorrentList,
 	requestDownloadLink,
 } from '@/services/torbox';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { listTorrentFiles, NotCachedError } from './providers';
 
 vi.mock('@/services/torbox', () => ({
@@ -68,6 +68,56 @@ describe('TorBox', () => {
 		);
 		await torrent.release();
 		expect(deleteTorrent).not.toHaveBeenCalled();
+	});
+
+	describe('when the torrent it just added is not listed yet', () => {
+		// Live on 2026-12-23: mylist?id= answered 404 for 5 of 20 torrents createtorrent had just
+		// accepted. The download failed and the torrent stayed on the account.
+		const notListed = Object.assign(new Error('Request failed with status code 404'), {
+			response: { status: 404 },
+		});
+		beforeEach(() => {
+			vi.useFakeTimers();
+		});
+		afterEach(() => {
+			vi.useRealTimers();
+		});
+
+		it('asks again, then downloads and deletes it as usual', async () => {
+			vi.mocked(getTorrentList)
+				.mockRejectedValueOnce(notListed)
+				.mockResolvedValueOnce({ success: true, data: null } as never)
+				.mockResolvedValue(listing(new Date().toISOString()) as never);
+			const pending = listTorrentFiles('tb', 'key', 'a'.repeat(40));
+			pending.catch(() => undefined);
+			await vi.runAllTimersAsync();
+			const torrent = await pending;
+			expect(torrent.files.map((f) => f.path)).toEqual(['752000/752000.zip']);
+			await torrent.release();
+			expect(deleteTorrent).toHaveBeenCalledWith('key', 177207379);
+			expect(createTorrent).toHaveBeenCalledOnce();
+		});
+
+		it('gives up after a few seconds', async () => {
+			vi.mocked(getTorrentList).mockReset().mockRejectedValue(notListed);
+			const pending = listTorrentFiles('tb', 'key', 'a'.repeat(40));
+			pending.catch(() => undefined);
+			await vi.runAllTimersAsync();
+			await expect(pending).rejects.toThrow('404');
+			expect(getTorrentList).toHaveBeenCalledTimes(6);
+		});
+
+		it('does not ask again after any other error', async () => {
+			vi.mocked(getTorrentList)
+				.mockReset()
+				.mockRejectedValue(
+					Object.assign(new Error('bad token'), { response: { status: 403 } })
+				);
+			await expect(listTorrentFiles('tb', 'key', 'a'.repeat(40))).rejects.toThrow(
+				'bad token'
+			);
+			expect(getTorrentList).toHaveBeenCalledOnce();
+		});
 	});
 
 	it('reports a torrent TorBox no longer has cached', async () => {

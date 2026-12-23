@@ -53,16 +53,34 @@ export const PROVIDER_NAMES: Record<BookProvider, string> = {
 
 export class NotCachedError extends Error {}
 
+/** Times to ask for a torrent TorBox just accepted, a second apart, before giving up. */
+const LISTING_TRIES = 6;
+
+/**
+ * The torrent as TorBox lists it. For a moment after an add, asking for it can answer
+ * 404 or no files (5 of 20 live downloads on 2026-12-23), so that is asked again.
+ */
+async function listedTorrent(key: string, id: number): Promise<TorBoxTorrentInfo | null> {
+	for (let attempt = 1; ; attempt++) {
+		try {
+			const { data } = await getTorrentList(key, { id });
+			const torrent = (Array.isArray(data) ? data[0] : data) as TorBoxTorrentInfo | null;
+			if (torrent?.files?.length || attempt === LISTING_TRIES) return torrent;
+		} catch (error) {
+			const status = (error as { response?: { status?: number } })?.response?.status;
+			if (status !== 404 || attempt === LISTING_TRIES) throw error;
+		}
+		await new Promise((resolve) => setTimeout(resolve, 1000));
+	}
+}
+
 async function torboxFiles(key: string, hash: string): Promise<TorrentFiles> {
 	const addedAt = Date.now();
 	const added = await createTorrent(key, { magnet: hash, add_only_if_cached: true, seed: '3' });
 	const torrentId = added.data?.torrent_id;
 	if (!added.success || !torrentId)
 		throw new NotCachedError(added.detail || 'TorBox does not have it cached');
-	const listed = await getTorrentList(key, { id: torrentId });
-	const torrent = (
-		Array.isArray(listed.data) ? listed.data[0] : listed.data
-	) as TorBoxTorrentInfo | null;
+	const torrent = await listedTorrent(key, torrentId);
 	const created = Date.parse(torrent?.created_at ?? '');
 	const ours = Number.isFinite(created) && created >= addedAt - ADDED_JUST_NOW_MS;
 	return {
