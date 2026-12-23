@@ -37,7 +37,7 @@ export default function BookCounts({ kind }: { kind: 'ebook' | 'audio' }) {
 		>
 			<p className="text-xs text-gray-400">
 				{number(shown.total)} {kind === 'audio' ? 'audiobooks' : 'books and papers'} to
-				search. Cached and ready on:
+				search. Last seen cached on:
 			</p>
 			<ul className="flex flex-wrap gap-2">
 				{PROVIDERS.filter(({ id }) => shown.cached[id]).map(
