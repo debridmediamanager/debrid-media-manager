@@ -42,6 +42,8 @@ const COLLECTION_LABEL: Record<string, string> = {
 	zlib3: 'Z-Library 3',
 	ia: 'Internet Archive',
 	scihub: 'Sci-Hub',
+	upload: "Anna's Archive uploads",
+	duxiu: 'DuXiu',
 };
 
 const formatSize = (bytes: number) =>
