@@ -16,7 +16,7 @@ import { PrismaClient } from '@prisma/client';
 import { readFileSync } from 'fs';
 import path from 'path';
 import { GenericContainer, StartedTestContainer, Wait } from 'testcontainers';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 let dockerAvailable = false;
 try {
@@ -27,10 +27,14 @@ try {
 	dockerAvailable = false;
 }
 
-const DDL = readFileSync(
-	path.resolve(__dirname, '../../../prisma/migrations/20261219_books/migration.sql'),
-	'utf8'
-)
+const DDL = ['20261219_books', '20261223_books_realdebrid']
+	.map((name) =>
+		readFileSync(
+			path.resolve(__dirname, `../../../prisma/migrations/${name}/migration.sql`),
+			'utf8'
+		)
+	)
+	.join('\n')
 	.split(';')
 	.map((s) =>
 		s
@@ -195,5 +199,26 @@ describe.skipIf(!dockerAvailable)('Books catalog on MySQL 8.0.36 (Integration)',
 
 	it('refuses a query the index holds no word of', async () => {
 		expect(await catalog.searchBooks('ab')).toBeNull();
+	});
+
+	// Keep this last: resetting modules leaves the shared setup clearing another copy of the blocklist.
+	it('counts books per service, without torrents taken down', async () => {
+		setBlocklistForTests([]);
+		await db.$executeRawUnsafe(
+			'CREATE TABLE AudioBook (btih CHAR(40), cachedTb BOOLEAN, cachedPm BOOLEAN)'
+		);
+		await db.bookTorrent.update({ where: { btih: ZLIB_TAR }, data: { cachedRd: true } });
+		const inTar = await db.book.count({ where: { btih: ZLIB_TAR } });
+		const { bookCounts } = await import('./counts');
+		const counts = await bookCounts();
+		expect(inTar).toBeGreaterThan(0);
+		expect(counts?.ebook.total).toBe(await db.book.count());
+		expect(counts?.ebook.cached.rd).toBe(inTar);
+		expect(counts?.audio).toEqual({ total: 0, cached: { tb: 0, pm: 0 } });
+
+		vi.resetModules();
+		const fresh = await import('./counts');
+		(await import('@/services/takedown/blocklist')).setBlocklistForTests([ZLIB_TAR]);
+		expect((await fresh.bookCounts())?.ebook.cached.rd).toBe(0);
 	});
 });

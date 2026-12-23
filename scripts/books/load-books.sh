@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Loads the books catalog into the Book and BookTorrent tables (prisma/migrations/20261219_books).
+# Loads the books catalog into the Book and BookTorrent tables (prisma/migrations/20261219_books, 20261223_books_realdebrid).
 #
 #   scripts/books/load-books.sh <catalog dir with torrents.tsv and books.tsv> <mysql args...>
 #
@@ -33,6 +33,9 @@ LOAD DATA LOCAL INFILE '$dir/books.tsv' INTO TABLE Book_load
   CHARACTER SET utf8mb4 FIELDS TERMINATED BY '\t' ESCAPED BY '' LINES TERMINATED BY '\n' IGNORE 1 LINES
   (btih, path, @member, @memberOffset, size, title, author, year, ext, language, @md5, collection)
   SET member = NULLIF(@member, ''), memberOffset = NULLIF(@memberOffset, ''), md5 = NULLIF(@md5, '');
+-- The TSV has no Real-Debrid column: that check is run by hand, so keep what it last saw.
+UPDATE BookTorrent_load n JOIN BookTorrent o ON o.btih = n.btih
+  SET n.cachedRd = 1 WHERE o.cachedRd = 1;
 -- A missing digest leaves a visible book that cannot be saved. Stop before
 -- the swap if the source is empty, malformed or from a pre-verification build.
 CREATE TEMPORARY TABLE VerifiedBooks (ok INT NOT NULL CHECK (ok = 1));

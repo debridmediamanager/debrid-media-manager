@@ -1859,6 +1859,8 @@ model BookTorrent {
   cachedTb   Boolean  @default(false)
   cachedPm   Boolean  @default(false)
   cachedAd   Boolean  @default(false)
+  /// Counted on /books only: the page has no Real-Debrid download.
+  cachedRd   Boolean  @default(false)
   checkedAt  DateTime @default(now())
 }
 

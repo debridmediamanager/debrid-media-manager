@@ -18,7 +18,7 @@ vi.mock('react-hot-toast', () => ({ toast: { error: vi.fn() }, Toaster: () => nu
 
 // Production on 2026-12-23.
 const counts = {
-	ebook: { total: 4092509, cached: { tb: 3139166, pm: 799558, ad: 204509 } },
+	ebook: { total: 4092509, cached: { tb: 3139166, pm: 799558, ad: 204509, rd: 240350 } },
 	audio: { total: 175769, cached: { tb: 13865, pm: 13691 } },
 };
 const serve = (answer: () => Response) =>
@@ -40,6 +40,7 @@ it('shows what each service holds until something is searched', async () => {
 	expect(box.getAllByRole('listitem').map((li) => li.textContent?.trim())).toEqual([
 		'3,139,166 TorBox',
 		'799,558 Premiumize & Offcloud',
+		'240,350 Real-DebridNo downloads here yet',
 		'204,509 AllDebridNo downloads here yet',
 	]);
 	fireEvent.change(screen.getByTestId('books-query'), { target: { value: 'Example' } });

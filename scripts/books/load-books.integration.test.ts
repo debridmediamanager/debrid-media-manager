@@ -74,6 +74,13 @@ describe.skipIf(!dockerAvailable)('load-books.sh on MySQL 8.0.36 (Integration)',
 					target: '/tmp/migration.sql',
 				},
 				{
+					source: path.join(
+						ROOT,
+						'prisma/migrations/20261223_books_realdebrid/migration.sql'
+					),
+					target: '/tmp/migration-rd.sql',
+				},
+				{
 					source: path.join(FIXTURES, 'book-torrents-2026-12-19.tsv'),
 					target: '/tmp/catalog/torrents.tsv',
 				},
@@ -88,7 +95,7 @@ describe.skipIf(!dockerAvailable)('load-books.sh on MySQL 8.0.36 (Integration)',
 		const r = await container.exec([
 			'bash',
 			'-c',
-			'mysql -uroot -ptest dmm_test < /tmp/migration.sql',
+			'cat /tmp/migration.sql /tmp/migration-rd.sql | mysql -uroot -ptest dmm_test',
 		]);
 		if (r.exitCode !== 0) throw new Error(r.stderr || r.output);
 	}, 240_000);
@@ -123,6 +130,14 @@ describe.skipIf(!dockerAvailable)('load-books.sh on MySQL 8.0.36 (Integration)',
 				"SELECT title FROM Book WHERE MATCH(title, author) AGAINST ('+dune* +herbert*' IN BOOLEAN MODE) ORDER BY CHAR_LENGTH(title), id LIMIT 1"
 			)
 		).toBe('Dune');
+	}, 120_000);
+
+	it('keeps the Real-Debrid flags, which the catalog file does not carry', async () => {
+		await load();
+		const btih = await sql('SELECT MIN(btih) FROM BookTorrent');
+		await sql(`UPDATE BookTorrent SET cachedRd = 1 WHERE btih = '${btih}'`);
+		await load();
+		expect(await sql('SELECT btih FROM BookTorrent WHERE cachedRd = 1')).toBe(btih);
 	}, 120_000);
 
 	it('keeps the previous catalog when a refresh lacks an expected digest', async () => {

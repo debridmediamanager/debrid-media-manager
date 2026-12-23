@@ -1,15 +1,20 @@
-import type { BookCounts as Counts } from '@/services/books/counts';
-import type { BookProvider } from '@/services/books/providers';
+import type { BookHolder, BookCounts as Counts } from '@/services/books/counts';
 import { Zap } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-const PROVIDERS: { id: BookProvider; label: string; style: string; note?: string }[] = [
+const PROVIDERS: { id: BookHolder; label: string; style: string; note?: string }[] = [
 	{ id: 'tb', label: 'TorBox', style: 'border-emerald-500 bg-emerald-900/30 text-emerald-100' },
 	// Offcloud held exactly Premiumize's set in every check, all 1,020 book torrents on 2026-12-23 included.
 	{
 		id: 'pm',
 		label: 'Premiumize & Offcloud',
 		style: 'border-amber-500 bg-amber-900/30 text-amber-100',
+	},
+	{
+		id: 'rd',
+		label: 'Real-Debrid',
+		style: 'border-violet-500 bg-violet-900/30 text-violet-100',
+		note: 'No downloads here yet',
 	},
 	{
 		id: 'ad',

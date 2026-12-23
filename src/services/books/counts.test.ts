@@ -6,8 +6,10 @@ vi.mock('@/utils/prisma', () => ({ prisma: { $queryRaw: queryRaw } }));
 // As Prisma returns them: COUNT is a bigint, SUM a Decimal, and SUM over no rows null.
 const answer = (total: bigint) =>
 	queryRaw
-		.mockResolvedValueOnce([{ total, tb: '3139166', pm: '799558', ad: '204509' }])
-		.mockResolvedValueOnce([{ total: BigInt(175769), tb: '13865', pm: null, ad: BigInt(0) }]);
+		.mockResolvedValueOnce([{ total, tb: '3139166', pm: '799558', ad: '204509', rd: '240350' }])
+		.mockResolvedValueOnce([
+			{ total: BigInt(175769), tb: '13865', pm: null, ad: BigInt(0), rd: BigInt(0) },
+		]);
 
 let setBlocklistForTests: typeof import('@/services/takedown/blocklist').setBlocklistForTests;
 let bookCounts: typeof import('./counts').bookCounts;
@@ -28,7 +30,7 @@ it('counts once for everyone who asks at the same time, then keeps the answer fo
 	answer(BigInt(4092509));
 	const [a, b] = await Promise.all([bookCounts(), bookCounts()]);
 	expect(a).toEqual({
-		ebook: { total: 4092509, cached: { tb: 3139166, pm: 799558, ad: 204509 } },
+		ebook: { total: 4092509, cached: { tb: 3139166, pm: 799558, ad: 204509, rd: 240350 } },
 		audio: { total: 175769, cached: { tb: 13865, pm: 0 } },
 	});
 	expect(b).toBe(a);
