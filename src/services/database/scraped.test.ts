@@ -1,3 +1,4 @@
+import recent from '@/test/fixtures/browse-recent-2026-12-23.json';
 import { MAX_SIZE_MB } from '@/utils/releaseSize';
 import { Prisma } from '@prisma/client';
 import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
@@ -31,6 +32,9 @@ const prismaMock = vi.hoisted(() => ({
 	blockedHash: {
 		createMany: vi.fn(),
 	},
+	imdbTitleBasics: { findMany: vi.fn() },
+	imdbGenres: { findUnique: vi.fn() },
+	imdbTitleGenres: { findMany: vi.fn() },
 	$queryRaw: vi.fn(),
 	$transaction: vi.fn(),
 }));
@@ -480,15 +484,68 @@ describe('ScrapedService', () => {
 		expect(prismaMock.scraped.deleteMany).toHaveBeenCalledTimes(2);
 	});
 
-	it('merges recently updated scraped content', async () => {
-		const now = new Date();
-		prismaMock.scraped.findMany.mockResolvedValueOnce([{ key: 'movie:tt1', updatedAt: now }]);
-		prismaMock.scrapedTrue.findMany.mockResolvedValueOnce([
-			{ key: 'tv:tt2', updatedAt: new Date(now.getTime() - 1000) },
-		]);
+	describe('recently updated titles', () => {
+		type Row = { key: string; updatedAt: string };
+		const adultIds = new Set(
+			recent.basics.filter((b) => b.isAdult || b.adultGenre).map((b) => b.tconst)
+		);
+		const serve = (scraped: Row[], scrapedTrue: Row[], basics = recent.basics) => {
+			const page =
+				(rows: Row[]) =>
+				async ({ take }: { take: number }) =>
+					rows.slice(0, take).map((r) => ({ ...r, updatedAt: new Date(r.updatedAt) }));
+			prismaMock.scraped.findMany.mockImplementationOnce(page(scraped));
+			prismaMock.scrapedTrue.findMany.mockImplementationOnce(page(scrapedTrue));
+			prismaMock.imdbTitleBasics.findMany.mockImplementation(async ({ where }) =>
+				basics
+					.filter((b) => where.tconst.in.includes(b.tconst))
+					.map((b) => ({ tconst: b.tconst, isAdult: b.isAdult === 1 }))
+			);
+			prismaMock.imdbGenres.findUnique.mockResolvedValue({ id: recent.adultGenreId });
+			prismaMock.imdbTitleGenres.findMany.mockImplementation(async ({ where }) =>
+				basics
+					.filter((b) => where.titleId.in.includes(b.tconst))
+					.filter((b) => b.adultGenre && where.genreId === recent.adultGenreId)
+					.map((b) => ({ titleId: b.tconst }))
+			);
+		};
 
-		const recent = await service.getRecentlyUpdatedContent();
-		expect(recent).toEqual(['movie:tt1', 'tv:tt2']);
+		it('lists the page of 2026-12-23 without its adult videos, and still full', async () => {
+			serve(recent.scraped, recent.scrapedTrue);
+			const keys = await service.getRecentlyUpdatedContent();
+
+			expect(keys.filter((key) => adultIds.has(key.split(':')[1]))).toEqual([]);
+			expect(keys).toHaveLength(200);
+			expect(keys.every((key) => /^(movie|tv):tt\d+$/.test(key))).toBe(true);
+		});
+
+		it('leaves out films of the genre Adult that are not flagged', async () => {
+			serve([], recent.adultGenreOnly);
+			expect(await service.getRecentlyUpdatedContent()).toEqual([]);
+		});
+
+		it('leaves out an id IMDb does not know, newest first otherwise', async () => {
+			const at = (key: string, minute: number) => ({
+				key,
+				updatedAt: `2026-12-23T12:0${minute}:00.000Z`,
+			});
+			serve([at('movie:tt0055614', 1)], [at('movie:tt99999999', 3), at('tv:tt0108778:2', 2)]);
+			expect(await service.getRecentlyUpdatedContent()).toEqual([
+				'tv:tt0108778',
+				'movie:tt0055614',
+			]);
+		});
+
+		it('lists everything on a copy without the IMDb import', async () => {
+			serve([], recent.scrapedTrue, []);
+			expect(await service.getRecentlyUpdatedContent()).toHaveLength(100);
+		});
+
+		it('fails rather than serving an unchecked list', async () => {
+			serve([], recent.scrapedTrue);
+			prismaMock.imdbTitleBasics.findMany.mockRejectedValue(new Error('down'));
+			await expect(service.getRecentlyUpdatedContent()).rejects.toThrow('down');
+		});
 	});
 
 	it('returns a library page with the timestamp the feed dates it from', async () => {

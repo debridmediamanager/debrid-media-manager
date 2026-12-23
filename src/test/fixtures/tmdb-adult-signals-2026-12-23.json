@@ -1,0 +1,345 @@
+{
+	"note": "TMDB /find and /movie|tv/{id}?append_to_response=keywords on 2026-12-23, cut to the fields the adult check reads.",
+	"titles": {
+		"tt0412902": {
+			"find": {
+				"movie_results": [
+					{
+						"id": 689239,
+						"title": "Lady Vices",
+						"adult": true,
+						"softcore": false
+					}
+				],
+				"tv_results": []
+			},
+			"details": {
+				"id": 689239,
+				"title": "Lady Vices",
+				"adult": true,
+				"softcore": false,
+				"keywords": {
+					"keywords": []
+				}
+			}
+		},
+		"tt43646838": {
+			"find": {
+				"movie_results": [
+					{
+						"id": 1734414,
+						"title": "Sex In Public",
+						"adult": false,
+						"softcore": true
+					}
+				],
+				"tv_results": []
+			},
+			"details": {
+				"id": 1734414,
+				"title": "Sex In Public",
+				"adult": false,
+				"softcore": true,
+				"keywords": {
+					"keywords": [
+						{
+							"id": 321739,
+							"name": "sexy"
+						}
+					]
+				}
+			}
+		},
+		"tt0238506": {
+			"find": {
+				"movie_results": [
+					{
+						"id": 134320,
+						"title": "Penthouse Satin & Lace",
+						"adult": false,
+						"softcore": true
+					}
+				],
+				"tv_results": []
+			},
+			"details": {
+				"id": 134320,
+				"title": "Penthouse Satin & Lace",
+				"adult": false,
+				"softcore": true,
+				"keywords": {
+					"keywords": []
+				}
+			}
+		},
+		"tt1142368": {
+			"find": {
+				"movie_results": [
+					{
+						"id": 125175,
+						"title": "Female Student",
+						"adult": false,
+						"softcore": false
+					}
+				],
+				"tv_results": []
+			},
+			"details": {
+				"id": 125175,
+				"title": "Female Student",
+				"adult": false,
+				"softcore": false,
+				"keywords": {
+					"keywords": [
+						{
+							"id": 9890,
+							"name": "jail"
+						},
+						{
+							"id": 155477,
+							"name": "softcore"
+						},
+						{
+							"id": 158713,
+							"name": "bdsm"
+						},
+						{
+							"id": 190370,
+							"name": "erotic movie"
+						},
+						{
+							"id": 206704,
+							"name": "confined"
+						}
+					]
+				}
+			}
+		},
+		"tt10241122": {
+			"find": {
+				"movie_results": [
+					{
+						"id": 591543,
+						"title": "Educating Brittney",
+						"adult": false,
+						"softcore": false
+					}
+				],
+				"tv_results": []
+			},
+			"details": {
+				"id": 591543,
+				"title": "Educating Brittney",
+				"adult": false,
+				"softcore": false,
+				"keywords": {
+					"keywords": [
+						{
+							"id": 155477,
+							"name": "softcore"
+						}
+					]
+				}
+			}
+		},
+		"tt0159206": {
+			"find": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 105,
+						"name": "Sex and the City",
+						"adult": false,
+						"softcore": false
+					}
+				]
+			},
+			"details": {
+				"id": 105,
+				"name": "Sex and the City",
+				"adult": false,
+				"softcore": false,
+				"keywords": {
+					"results": [
+						{
+							"name": "new york city",
+							"id": 242
+						},
+						{
+							"name": "beauty",
+							"id": 3258
+						},
+						{
+							"name": "female friendship",
+							"id": 5248
+						},
+						{
+							"name": "love",
+							"id": 9673
+						},
+						{
+							"name": "dating",
+							"id": 13043
+						},
+						{
+							"name": "newspaper reporter",
+							"id": 163098
+						},
+						{
+							"name": "manhattan, new york city",
+							"id": 168346
+						},
+						{
+							"name": "sitcom",
+							"id": 193171
+						}
+					]
+				}
+			}
+		},
+		"tt0102510": {
+			"find": {
+				"movie_results": [
+					{
+						"id": 37137,
+						"title": "The Naked Gun 2½: The Smell of Fear",
+						"adult": false,
+						"softcore": false
+					}
+				],
+				"tv_results": []
+			},
+			"details": {
+				"id": 37137,
+				"title": "The Naked Gun 2½: The Smell of Fear",
+				"adult": false,
+				"softcore": false,
+				"keywords": {
+					"keywords": [
+						{
+							"id": 840,
+							"name": "usa president"
+						},
+						{
+							"id": 521,
+							"name": "washington dc, usa"
+						},
+						{
+							"id": 833,
+							"name": "the white house"
+						},
+						{
+							"id": 6149,
+							"name": "police"
+						},
+						{
+							"id": 10123,
+							"name": "dark comedy"
+						},
+						{
+							"id": 8201,
+							"name": "satire"
+						},
+						{
+							"id": 9755,
+							"name": "parody"
+						},
+						{
+							"id": 9663,
+							"name": "sequel"
+						},
+						{
+							"id": 9253,
+							"name": "slapstick comedy"
+						},
+						{
+							"id": 11931,
+							"name": "spoof"
+						},
+						{
+							"id": 12670,
+							"name": "los angeles, california"
+						},
+						{
+							"id": 269233,
+							"name": "good versus evil"
+						},
+						{
+							"id": 269769,
+							"name": "based on tv series"
+						}
+					]
+				}
+			}
+		},
+		"tt11212276": {
+			"find": {
+				"movie_results": [],
+				"tv_results": [
+					{
+						"id": 134373,
+						"name": "The Sex Lives of College Girls",
+						"adult": false,
+						"softcore": false
+					}
+				]
+			},
+			"details": {
+				"id": 134373,
+				"name": "The Sex Lives of College Girls",
+				"adult": false,
+				"softcore": false,
+				"keywords": {
+					"results": [
+						{
+							"name": "college",
+							"id": 3616
+						},
+						{
+							"name": "friendship",
+							"id": 6054
+						},
+						{
+							"name": "promiscuity",
+							"id": 10505
+						},
+						{
+							"name": "vermont",
+							"id": 156799
+						},
+						{
+							"name": "exploring sexuality",
+							"id": 189464
+						},
+						{
+							"name": "sex life",
+							"id": 267804
+						}
+					]
+				}
+			}
+		},
+		"tt0418622": {
+			"find": {
+				"movie_results": [
+					{
+						"id": 737553,
+						"title": "Darling Ko",
+						"adult": false,
+						"softcore": false
+					}
+				],
+				"tv_results": []
+			},
+			"details": {
+				"id": 737553,
+				"title": "Darling Ko",
+				"adult": false,
+				"softcore": false,
+				"keywords": {
+					"keywords": []
+				}
+			}
+		}
+	}
+}

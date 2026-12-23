@@ -48,6 +48,16 @@ export class MdblistCacheService extends DatabaseClient {
 		}
 	}
 
+	/** Many rows in one query, by id. Ids with no row are absent; a failed read throws. */
+	async getManyWithMetadata(ids: string[]): Promise<Map<string, { data: any; updatedAt: Date }>> {
+		if (ids.length === 0) return new Map();
+		const rows = await this.prisma.mdblistCache.findMany({
+			where: { id: { in: ids } },
+			select: { id: true, data: true, updatedAt: true },
+		});
+		return new Map(rows.map(({ id, data, updatedAt }) => [id, { data, updatedAt }]));
+	}
+
 	/**
 	 * Save data to the cache. A refresh that fetched exactly what the row already
 	 * holds only moves `updatedAt`: on 2026-12-13 most refreshes changed nothing

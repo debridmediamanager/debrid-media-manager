@@ -2,6 +2,7 @@ import shawshankCinemeta from '@/test/fixtures/metadata/cinemeta-tt0111161-the-s
 import wednesdayCinemeta from '@/test/fixtures/metadata/cinemeta-tt13443470-wednesday.json';
 import thundermansCinemeta from '@/test/fixtures/metadata/cinemeta-tt37752275-clash-of-the-thundermans.json';
 import giftSeoul from '@/test/fixtures/placement/gift-seoul-busters.json';
+import adultSignals from '@/test/fixtures/tmdb-adult-signals-2026-12-23.json';
 import { RECENT_METADATA_TTL } from '@/utils/metadataFreshness';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MetadataCacheService, getMetadataCache } from './metadataCache';
@@ -30,6 +31,7 @@ vi.mock('axios', () => ({
 
 type CacheStub = {
 	getWithMetadata: ReturnType<typeof vi.fn>;
+	getManyWithMetadata: ReturnType<typeof vi.fn>;
 	set: ReturnType<typeof vi.fn>;
 };
 
@@ -37,6 +39,7 @@ const originalEnv = { ...process.env };
 
 const buildCache = (): CacheStub => ({
 	getWithMetadata: vi.fn(),
+	getManyWithMetadata: vi.fn().mockResolvedValue(new Map()),
 	set: vi.fn(),
 });
 
@@ -166,6 +169,134 @@ describe('TMDB lookup by IMDb id', () => {
 		});
 		expect(await new MetadataCacheService().searchTmdbByImdb('tt47963072')).toEqual(data);
 		expect(axiosMocks.get).not.toHaveBeenCalled();
+	});
+});
+
+describe('Titles TMDB calls adult', () => {
+	const DAY = 86400000;
+	const titles = adultSignals.titles as Record<string, { find: any; details: any }>;
+	const answer = async (url: string) => {
+		const { pathname } = new URL(url);
+		const id = pathname.split('/').pop()!;
+		const title = pathname.includes('/find/')
+			? titles[id].find
+			: Object.values(titles).find(({ details }) => String(details?.id) === id)!.details;
+		return { data: title };
+	};
+	const cachedAs = (adult: boolean, ageMs: number, id = 'tt0159206') =>
+		cacheFactory.current!.getManyWithMetadata.mockResolvedValue(
+			new Map([
+				[`tmdb_adult_${id}`, { data: { adult }, updatedAt: new Date(Date.now() - ageMs) }],
+			])
+		);
+
+	beforeEach(() => {
+		vi.stubEnv('TMDB_KEY', 'tmdb');
+		vi.useFakeTimers();
+		axiosMocks.get.mockImplementation(answer);
+	});
+	afterEach(() => {
+		vi.useRealTimers();
+		vi.unstubAllEnvs();
+	});
+
+	const clean = async (ids: string[], service = new MetadataCacheService()) => {
+		const result = service.idsTmdbDoesNotCallAdult(ids);
+		await vi.advanceTimersByTimeAsync(3000);
+		return [...(await result)].sort();
+	};
+
+	it('leaves out the adult and softcore flags and the softcore keyword only', async () => {
+		expect(await clean(Object.keys(titles))).toEqual([
+			'tt0102510', // The Naked Gun 2½
+			'tt0159206', // Sex and the City
+			'tt0418622', // Darling Ko, which has no keywords
+			'tt11212276', // The Sex Lives of College Girls
+		]);
+		expect(cacheFactory.current!.set).toHaveBeenCalledWith(
+			'tmdb_adult_tt1142368',
+			'tmdb_adult',
+			{ adult: true }
+		);
+	});
+
+	it('keeps a title TMDB does not have', async () => {
+		axiosMocks.get.mockResolvedValue({ data: { movie_results: [], tv_results: [] } });
+		expect(await clean(['tt1'])).toEqual(['tt1']);
+	});
+
+	it('checks both records of an id that is a film and a show', async () => {
+		const film = titles.tt1142368;
+		const show = titles.tt0159206;
+		axiosMocks.get.mockImplementation(async (url: string) =>
+			url.includes('/find/')
+				? {
+						data: {
+							movie_results: titles.tt0102510.find.movie_results,
+							tv_results: [{ ...show.find.tv_results[0], id: film.details.id }],
+						},
+					}
+				: url.includes('/tv/')
+					? {
+							data: {
+								...film.details,
+								keywords: { results: film.details.keywords.keywords },
+							},
+						}
+					: answer(url)
+		);
+		expect(await clean(['tt1'])).toEqual([]);
+	});
+
+	it('does not take an answer without keywords for a clean one', async () => {
+		vi.spyOn(console, 'error').mockImplementation(() => {});
+		axiosMocks.get.mockImplementation(async (url: string) => {
+			const { data } = await answer(url);
+			return { data: { ...data, keywords: undefined } };
+		});
+		expect(await clean(['tt1142368'])).toEqual([]);
+		expect(cacheFactory.current!.set).not.toHaveBeenCalled();
+	});
+
+	it('answers from the cache without asking TMDB', async () => {
+		cachedAs(true, 29 * DAY);
+		expect(await clean(['tt0159206'])).toEqual([]);
+		cachedAs(false, DAY);
+		expect(await clean(['tt0159206'])).toEqual(['tt0159206']);
+		expect(axiosMocks.get).not.toHaveBeenCalled();
+	});
+
+	it('asks again about a clean title after two days', async () => {
+		cachedAs(false, 3 * DAY, 'tt43646838');
+		expect(await clean(['tt43646838'])).toEqual([]);
+	});
+
+	it('leaves out an unchecked title when TMDB fails, and caches nothing', async () => {
+		vi.spyOn(console, 'error').mockImplementation(() => {});
+		axiosMocks.get.mockRejectedValue(new Error('down'));
+		expect(await clean(['tt0159206'])).toEqual([]);
+		expect(cacheFactory.current!.set).not.toHaveBeenCalled();
+		// An outdated answer still stands.
+		cachedAs(false, 3 * DAY);
+		expect(await clean(['tt0159206'])).toEqual(['tt0159206']);
+	});
+
+	it('answers in time with a slow TMDB, shares checks and paces them', async () => {
+		const ids = Array.from({ length: 40 }, (_, i) => `tt${i}`);
+		axiosMocks.get.mockResolvedValue({ data: { movie_results: [], tv_results: [] } });
+		const service = new MetadataCacheService();
+		const [first, second] = await Promise.all([clean(ids, service), clean(ids, service)]);
+		expect(first.length).toBeGreaterThan(10);
+		expect(first.length).toBeLessThan(40);
+		expect(second.length).toBeGreaterThanOrEqual(first.length);
+		await vi.advanceTimersByTimeAsync(10000);
+		expect(axiosMocks.get).toHaveBeenCalledTimes(40);
+	});
+
+	it('checks nothing without a TMDB credential', async () => {
+		vi.stubEnv('TMDB_KEY', '');
+		vi.stubEnv('TMDB_READ_TOKEN', '');
+		expect(await clean(['tt0412902'])).toEqual(['tt0412902']);
 	});
 });
 

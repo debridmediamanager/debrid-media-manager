@@ -48,6 +48,13 @@ function logProviderFailure(prefix: string, error: unknown): void {
 	else console.error(prefix, error);
 }
 
+/**
+ * TMDB keywords that mark a title as adult. Softcore films often carry the keyword
+ * without the `softcore` flag. "erotic movie" is left out: Antichrist and Sliver have it.
+ */
+const ADULT_KEYWORDS = new Set(['softcore', 'hardcore', 'hentai']);
+const ADULT_CHECK_SPACING_MS = 200;
+
 export class MetadataCacheService {
 	private cache = getMdblistCacheService();
 
@@ -87,6 +94,10 @@ export class MetadataCacheService {
 		// expiry that pre-release snapshot is served forever.
 		MOVIE: 2592000000, // 30 days
 		TMDB_FIND_MISS: 86400000, // 1 day
+		// Whether TMDB calls a title adult. New titles are often tagged days after
+		// they are added, so a clean answer is asked again sooner.
+		TMDB_ADULT: 2592000000, // 30 days
+		TMDB_NOT_ADULT: 172800000, // 2 days
 		// Id-to-id mappings barely move, but a title TVmaze does not know yet may
 		// be added, so a miss is remembered for a week rather than forever.
 		ID_MAPPING: 2592000000, // 30 days
@@ -375,6 +386,103 @@ export class MetadataCacheService {
 					? this.CACHE_DURATIONS.ID_MAPPING
 					: this.CACHE_DURATIONS.TMDB_FIND_MISS
 		);
+	}
+
+	/**
+	 * The ids TMDB does not call adult: neither its `adult` nor its `softcore` flag,
+	 * nor one of `ADULT_KEYWORDS`. Only the answer is cached, not the record, and all
+	 * answers are read in one query. A title that could not be checked within
+	 * `budgetMs` is left out, and is back once a later call has checked it. Without a
+	 * TMDB credential there is nothing to ask, so every id is returned.
+	 */
+	async idsTmdbDoesNotCallAdult(imdbIds: string[], budgetMs = 3000): Promise<Set<string>> {
+		const auth = getTmdbAuth(this.runtimeConfig.tmdbKey);
+		if (!auth) return new Set(imdbIds);
+
+		const keyOf = (imdbId: string) => `tmdb_adult_${imdbId}`;
+		const cached = await this.cache.getManyWithMetadata(imdbIds.map(keyOf));
+		const clean = new Set<string>();
+		const due: string[] = [];
+		for (const imdbId of imdbIds) {
+			const row = cached.get(keyOf(imdbId));
+			// An outdated answer stands until the new one is in.
+			if (row?.data?.adult === false) clean.add(imdbId);
+			const maxAge = row?.data?.adult
+				? this.CACHE_DURATIONS.TMDB_ADULT
+				: this.CACHE_DURATIONS.TMDB_NOT_ADULT;
+			if (!row || this.isCacheExpired(row.updatedAt, maxAge)) due.push(imdbId);
+		}
+
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		await Promise.race([
+			Promise.all(
+				due.map(async (imdbId) => {
+					const adult = await this.checkTmdbAdult(imdbId, auth);
+					if (adult === true) clean.delete(imdbId);
+					if (adult === false) clean.add(imdbId);
+				})
+			),
+			new Promise((resolve) => (timer = setTimeout(resolve, budgetMs))),
+		]);
+		clearTimeout(timer);
+		return new Set(clean);
+	}
+
+	private adultChecks = new Map<string, Promise<boolean | null>>();
+	private nextAdultCheckAt = 0;
+
+	/**
+	 * Asks TMDB about one title and caches the answer; null when it could not say.
+	 * Concurrent callers share a check, and checks start `ADULT_CHECK_SPACING_MS`
+	 * apart: a 429 would stop every other TMDB call in the app too. A check goes on
+	 * after its caller stopped waiting, so a cold page fills up.
+	 */
+	private checkTmdbAdult(imdbId: string, auth: TmdbAuth): Promise<boolean | null> {
+		const running = this.adultChecks.get(imdbId);
+		if (running) return running;
+
+		const now = Date.now();
+		const startAt = Math.max(now, this.nextAdultCheckAt);
+		this.nextAdultCheckAt = startAt + ADULT_CHECK_SPACING_MS;
+		const check = (async () => {
+			try {
+				await new Promise((resolve) => setTimeout(resolve, startAt - now));
+				const adult = await this.fetchTmdbAdult(imdbId, auth);
+				await this.store(`tmdb_adult_${imdbId}`, 'tmdb_adult', { adult });
+				return adult;
+			} catch (error) {
+				logProviderFailure(`[MetadataCache] Adult check failed for ${imdbId}`, error);
+				return null;
+			} finally {
+				this.adultChecks.delete(imdbId);
+			}
+		})();
+		this.adultChecks.set(imdbId, check);
+		return check;
+	}
+
+	/** TMDB's own word on whether a title is adult. False for a title it does not have. */
+	private async fetchTmdbAdult(imdbId: string, auth: TmdbAuth): Promise<boolean> {
+		const get = async (path: string, params: Record<string, string>) =>
+			(await this.upstreamGet(tmdbUrl(path, params, auth), tmdbRequestConfig(auth))).data;
+
+		const found = await get(`/find/${imdbId}`, { external_source: 'imdb_id' });
+		// An id can have both a film and a show record; either one can be the adult one.
+		const records: Array<{ path: string; adult?: boolean; softcore?: boolean }> = [
+			...(found.movie_results ?? []).map((m: any) => ({ ...m, path: `/movie/${m.id}` })),
+			...(found.tv_results ?? []).map((t: any) => ({ ...t, path: `/tv/${t.id}` })),
+		];
+		if (records.some((record) => record.adult || record.softcore)) return true;
+
+		for (const { path } of records) {
+			const details = await get(path, { append_to_response: 'keywords' });
+			// A film's keywords come under `keywords`, a show's under `results`.
+			const keywords = details.keywords?.keywords ?? details.keywords?.results;
+			if (!Array.isArray(keywords)) throw new Error(`TMDB sent no keywords for ${path}`);
+			if (details.adult || details.softcore) return true;
+			if (keywords.some(({ name }) => ADULT_KEYWORDS.has(name))) return true;
+		}
+		return false;
 	}
 
 	/**

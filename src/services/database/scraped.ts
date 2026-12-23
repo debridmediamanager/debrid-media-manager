@@ -12,6 +12,10 @@ import {
 import { DatabaseClient } from './client';
 import { EXECUTABLE_NOTICE_ID } from './takedown';
 
+/** Rows of each table the recently updated page lists, and rows read to find them. */
+const RECENT_ROWS_PER_TABLE = 100;
+const RECENT_ROWS_READ = 300;
+
 /**
  * A stored size the library cannot mean, read as unknown. Scrapers have written
  * sizes in the wrong unit, and the uindex spider read a "29 TB" banner ad as the
@@ -723,50 +727,68 @@ export class ScrapedService extends DatabaseClient {
 		}
 	}
 
+	/**
+	 * The title pages that most recently changed, newest first, without anything
+	 * IMDb calls adult. About one page in eleven was porn on 2026-12-23, so each
+	 * table is read past the 100 rows it contributes and cut after the filter.
+	 */
 	public async getRecentlyUpdatedContent(): Promise<string[]> {
-		const [scrapedRows, scrapedTrueRows] = await Promise.all([
-			this.prisma.scraped.findMany({
-				take: 100,
-				orderBy: {
-					updatedAt: 'desc',
-				},
-				where: {
-					OR: [{ key: { startsWith: 'movie:tt' } }, { key: { startsWith: 'tv:tt' } }],
-				},
-				select: {
-					key: true,
-					updatedAt: true,
-				},
-			}),
-			this.prisma.scrapedTrue.findMany({
-				take: 100,
-				orderBy: {
-					updatedAt: 'desc',
-				},
-				where: {
-					OR: [{ key: { startsWith: 'movie:tt' } }, { key: { startsWith: 'tv:tt' } }],
-				},
-				select: {
-					key: true,
-					updatedAt: true,
-				},
-			}),
+		const query = {
+			take: RECENT_ROWS_READ,
+			orderBy: { updatedAt: 'desc' as const },
+			where: {
+				OR: [{ key: { startsWith: 'movie:tt' } }, { key: { startsWith: 'tv:tt' } }],
+			},
+			select: { key: true, updatedAt: true },
+		};
+		const tables = await Promise.all([
+			this.prisma.scraped.findMany(query),
+			this.prisma.scrapedTrue.findMany(query),
 		]);
 
-		// Combine and sort by updatedAt
-		const allRows = [...scrapedRows, ...scrapedTrueRows]
-			.sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
-			.slice(0, 200);
+		const idOf = (key: string) => key.split(':')[1];
+		const allowed = await this.idsImdbDoesNotCallAdult([
+			...new Set(tables.flat().map((row) => idOf(row.key))),
+		]);
 
-		return allRows
-			.map((row: any) => {
-				const match = row.key.match(/^(movie|tv):([^:]+)/);
-				if (match) {
-					return `${match[1]}:${match[2]}`;
-				}
-				return '';
-			})
-			.filter((key: any) => key !== '');
+		return tables
+			.flatMap((rows) =>
+				rows.filter((row) => allowed.has(idOf(row.key))).slice(0, RECENT_ROWS_PER_TABLE)
+			)
+			.sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
+			.map((row) => row.key.split(':').slice(0, 2).join(':'));
+	}
+
+	/**
+	 * The ids IMDb knows and calls neither adult nor of the genre Adult, which it
+	 * gives some films without setting the flag. An id it does not know is left out,
+	 * since nothing says what it is, unless it knows none of them: that is a
+	 * self-hosted copy without the IMDb import. A failed read throws, so the list is
+	 * never served unchecked.
+	 */
+	private async idsImdbDoesNotCallAdult(ids: string[]): Promise<Set<string>> {
+		if (ids.length === 0) return new Set();
+		const [basics, adultGenre] = await Promise.all([
+			this.prisma.imdbTitleBasics.findMany({
+				where: { tconst: { in: ids } },
+				select: { tconst: true, isAdult: true },
+			}),
+			this.prisma.imdbGenres.findUnique({ where: { name: 'Adult' }, select: { id: true } }),
+		]);
+		if (basics.length === 0) return new Set(ids);
+
+		const ofAdultGenre = adultGenre
+			? await this.prisma.imdbTitleGenres.findMany({
+					where: { titleId: { in: ids }, genreId: adultGenre.id },
+					select: { titleId: true },
+				})
+			: [];
+		const adult = new Set(ofAdultGenre.map((row) => row.titleId));
+		return new Set(
+			basics
+				.filter((row) => row.isAdult !== true && !adult.has(row.tconst))
+				.map((row) => row.tconst)
+		);
 	}
 
 	public async getContentSize(): Promise<number> {
