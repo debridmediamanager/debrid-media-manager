@@ -1,3 +1,4 @@
+import BookCounts from '@/components/BookCounts';
 import { BackToDashboard, SponsorStrip } from '@/components/IndexerSetup';
 import OpenAlexPdf from '@/components/OpenAlexPdf';
 import { usePremiumizeCredential, useTorBoxAccessToken } from '@/hooks/auth';
@@ -337,6 +338,7 @@ export default function BooksPage() {
 					Search
 				</button>
 			</form>
+			{!searched && !loading && <BookCounts kind={kind} />}
 			{searched && !loading && shown === 0 && (
 				<p className="text-sm break-words text-gray-400">
 					Nothing found for &ldquo;{searched}&rdquo;.

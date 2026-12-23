@@ -2,6 +2,7 @@ import BooksPage from '@/pages/books';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 
+vi.mock('@/components/BookCounts', () => ({ default: () => null }));
 vi.mock('@/components/IndexerSetup', () => ({
 	BackToDashboard: () => null,
 	SponsorStrip: () => null,

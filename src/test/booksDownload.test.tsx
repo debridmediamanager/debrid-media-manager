@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { toast } from 'react-hot-toast';
 import { afterEach, expect, it, vi } from 'vitest';
 
+vi.mock('@/components/BookCounts', () => ({ default: () => null }));
 vi.mock('@/components/IndexerSetup', () => ({
 	BackToDashboard: () => null,
 	SponsorStrip: () => null,

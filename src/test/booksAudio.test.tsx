@@ -3,6 +3,7 @@ import { handleAddAsMagnetInPm, handleAddAsMagnetInTb } from '@/utils/addMagnet'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 
+vi.mock('@/components/BookCounts', () => ({ default: () => null }));
 vi.mock('@/components/IndexerSetup', () => ({
 	BackToDashboard: () => null,
 	SponsorStrip: () => null,
