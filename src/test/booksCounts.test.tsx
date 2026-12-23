@@ -39,7 +39,7 @@ it('shows what each service holds until something is searched', async () => {
 	expect(box.getByText(/4,092,509 books and papers/)).toBeInTheDocument();
 	expect(box.getAllByRole('listitem').map((li) => li.textContent?.trim())).toEqual([
 		'3,139,166 TorBox',
-		'799,558 Premiumize',
+		'799,558 Premiumize & Offcloud',
 		'204,509 AllDebridNo downloads here yet',
 	]);
 	fireEvent.change(screen.getByTestId('books-query'), { target: { value: 'Example' } });

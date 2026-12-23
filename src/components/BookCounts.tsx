@@ -5,7 +5,12 @@ import { useEffect, useState } from 'react';
 
 const PROVIDERS: { id: BookProvider; label: string; style: string; note?: string }[] = [
 	{ id: 'tb', label: 'TorBox', style: 'border-emerald-500 bg-emerald-900/30 text-emerald-100' },
-	{ id: 'pm', label: 'Premiumize', style: 'border-amber-500 bg-amber-900/30 text-amber-100' },
+	// Offcloud held exactly Premiumize's set in every check, all 1,020 book torrents on 2026-12-23 included.
+	{
+		id: 'pm',
+		label: 'Premiumize & Offcloud',
+		style: 'border-amber-500 bg-amber-900/30 text-amber-100',
+	},
 	{
 		id: 'ad',
 		label: 'AllDebrid',
