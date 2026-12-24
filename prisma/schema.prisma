@@ -103,6 +103,7 @@ model MusicMetadata {
   enrichedAt       DateTime?
 
   @@index([artist])
+  @@index([artistMbid])
   @@index([year])
   @@fulltext([artist, album])
 }
@@ -258,6 +259,7 @@ model Cast {
   @@unique([imdbId, userId, hash])
   @@index([imdbId, userId, updatedAt])
   @@index([userId, updatedAt])
+  @@index([link])
 }
 
 model CastProfile {
@@ -320,6 +322,7 @@ model AllDebridCast {
   @@unique([imdbId, userId, hash])
   @@index([imdbId, userId, updatedAt])
   @@index([userId, updatedAt])
+  @@index([magnetId, fileIndex])
 }
 
 // Premiumize casts store a hash and a file path, never a link.

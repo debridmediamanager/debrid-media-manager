@@ -136,6 +136,18 @@ export function episodeOfFile(path: string): ParsedEpisodeInfo | null {
 	return extractEpisodeInfo(name) ?? extractEpisodeInfo(path);
 }
 
+/** Hashes looked up at once: past about 1,450, MySQL's default settings scan the whole table. */
+const LOOKUP_HASHES = 1000;
+
+/** Every row `find` has for a list of any length. */
+async function inParts<T>(hashes: string[], find: (some: string[]) => Promise<T[]>): Promise<T[]> {
+	const rows: T[] = [];
+	for (let at = 0; at < hashes.length; at += LOOKUP_HASHES) {
+		rows.push(...(await find(hashes.slice(at, at + LOOKUP_HASHES))));
+	}
+	return rows;
+}
+
 export class AvailabilityService extends DatabaseClient {
 	/** The rows of a bulk availability import that may be filed under `imdbId`. */
 	public fittingReleases<T extends { hash: string; filename: string }>(
@@ -595,10 +607,12 @@ export class AvailabilityService extends DatabaseClient {
 	 */
 	public async getCachedRdNames(hashes: string[]): Promise<Map<string, RdCachedNames>> {
 		if (hashes.length === 0) return new Map();
-		const rows = await this.prisma.available.findMany({
-			where: { hash: { in: hashes }, status: 'downloaded' },
-			select: { hash: true, filename: true, originalFilename: true },
-		});
+		const rows = await inParts(hashes, (some) =>
+			this.prisma.available.findMany({
+				where: { hash: { in: some }, status: 'downloaded' },
+				select: { hash: true, filename: true, originalFilename: true },
+			})
+		);
 		return new Map(
 			rows.map((row) => [
 				row.hash.toLowerCase(),
@@ -654,14 +668,16 @@ export class AvailabilityService extends DatabaseClient {
 	 */
 	public async filterCachedHashesAd(hashes: string[]): Promise<Set<string>> {
 		if (hashes.length === 0) return new Set();
-		const rows = await this.prisma.availableAd.findMany({
-			where: {
-				hash: { in: hashes.map((hash) => hash.toLowerCase()) },
-				status: 'Ready',
-				statusCode: 4,
-			},
-			select: { hash: true },
-		});
+		const rows = await inParts(hashes, (some) =>
+			this.prisma.availableAd.findMany({
+				where: {
+					hash: { in: some.map((hash) => hash.toLowerCase()) },
+					status: 'Ready',
+					statusCode: 4,
+				},
+				select: { hash: true },
+			})
+		);
 		return new Set(rows.map((row) => row.hash.toLowerCase()));
 	}
 
@@ -675,10 +691,12 @@ export class AvailabilityService extends DatabaseClient {
 	 */
 	public async filterPlayableCachedHashes(hashes: string[]): Promise<Set<string>> {
 		if (hashes.length === 0) return new Set();
-		const rows = await this.prisma.available.findMany({
-			where: { hash: { in: hashes }, status: 'downloaded' },
-			select: { hash: true, files: { select: { path: true, link: true } } },
-		});
+		const rows = await inParts(hashes, (some) =>
+			this.prisma.available.findMany({
+				where: { hash: { in: some }, status: 'downloaded' },
+				select: { hash: true, files: { select: { path: true, link: true } } },
+			})
+		);
 		return playableHashes(rows);
 	}
 
@@ -689,13 +707,13 @@ export class AvailabilityService extends DatabaseClient {
 	 */
 	public async filterExecutableOnlyHashes(hashes: string[]): Promise<Set<string>> {
 		if (hashes.length === 0) return new Set();
-		const query = {
-			where: { hash: { in: hashes.map((hash) => hash.toLowerCase()) } },
+		const query = (some: string[]) => ({
+			where: { hash: { in: some.map((hash) => hash.toLowerCase()) } },
 			select: { hash: true, files: { select: { path: true } } },
-		};
+		});
 		const [rd, ad] = await Promise.all([
-			this.prisma.available.findMany(query),
-			this.prisma.availableAd.findMany(query),
+			inParts(hashes, (some) => this.prisma.available.findMany(query(some))),
+			inParts(hashes, (some) => this.prisma.availableAd.findMany(query(some))),
 		]);
 		return new Set(
 			[...rd, ...ad]
@@ -709,14 +727,16 @@ export class AvailabilityService extends DatabaseClient {
 	/** The AllDebrid counterpart of `filterPlayableCachedHashes`. */
 	public async filterPlayableCachedHashesAd(hashes: string[]): Promise<Set<string>> {
 		if (hashes.length === 0) return new Set();
-		const rows = await this.prisma.availableAd.findMany({
-			where: {
-				hash: { in: hashes.map((hash) => hash.toLowerCase()) },
-				status: 'Ready',
-				statusCode: 4,
-			},
-			select: { hash: true, files: { select: { path: true, link: true } } },
-		});
+		const rows = await inParts(hashes, (some) =>
+			this.prisma.availableAd.findMany({
+				where: {
+					hash: { in: some.map((hash) => hash.toLowerCase()) },
+					status: 'Ready',
+					statusCode: 4,
+				},
+				select: { hash: true, files: { select: { path: true, link: true } } },
+			})
+		);
 		return playableHashes(rows);
 	}
 
@@ -1144,20 +1164,24 @@ export class AvailabilityService extends DatabaseClient {
 	/** Which of these hashes DMM has recorded whole on Debrid-Link, lower-cased (Torznab's `/dl`). */
 	public async filterCachedHashesDl(hashes: string[]): Promise<Set<string>> {
 		if (hashes.length === 0) return new Set();
-		const rows = await this.prisma.availableDl.findMany({
-			where: { hash: { in: hashes.map((hash) => hash.toLowerCase()) } },
-			select: { hash: true },
-		});
+		const rows = await inParts(hashes, (some) =>
+			this.prisma.availableDl.findMany({
+				where: { hash: { in: some.map((hash) => hash.toLowerCase()) } },
+				select: { hash: true },
+			})
+		);
 		return new Set(rows.map((row) => row.hash.toLowerCase()));
 	}
 
 	/** The Debrid-Link counterpart of `filterPlayableCachedHashes`: recorded with a video file. */
 	public async filterPlayableCachedHashesDl(hashes: string[]): Promise<Set<string>> {
 		if (hashes.length === 0) return new Set();
-		const rows = await this.prisma.availableDl.findMany({
-			where: { hash: { in: hashes.map((hash) => hash.toLowerCase()) } },
-			select: { hash: true, files: { select: { path: true } } },
-		});
+		const rows = await inParts(hashes, (some) =>
+			this.prisma.availableDl.findMany({
+				where: { hash: { in: some.map((hash) => hash.toLowerCase()) } },
+				select: { hash: true, files: { select: { path: true } } },
+			})
+		);
 		return new Set(
 			rows.filter((row) => row.files.some(isVideo)).map((row) => row.hash.toLowerCase())
 		);

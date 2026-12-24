@@ -9,9 +9,10 @@ vi.mock('@/services/database/takedown', () => ({
 	},
 }));
 
-import { resetBlocklistForTests } from '@/services/takedown/blocklist';
+import { _resetSharedAnswersForTest } from '@/services/sharedAnswers';
+import { resetBlocklistForTests, setBlocklistForTests } from '@/services/takedown/blocklist';
 import { audioBookMagnet } from './audiobookMagnet';
-import { BlocklistUnavailableError, searchAudioBooks } from './audiobooks';
+import { BlocklistUnavailableError, newestAudioBooks, searchAudioBooks } from './audiobooks';
 
 const row = (id: number, title: string, cachedTb: number, cachedPm: number) => ({
 	id,
@@ -97,5 +98,31 @@ describe('audioBookMagnet', () => {
 		const params = new URLSearchParams(magnet.slice(magnet.indexOf('?') + 1));
 		expect(params.get('dn')).toBe('Children of Dune [2007 recording]');
 		expect(params.getAll('tr')).toHaveLength(2);
+	});
+});
+
+describe('newestAudioBooks', () => {
+	beforeEach(() => {
+		_resetSharedAnswersForTest();
+		setBlocklistForTests([]);
+	});
+
+	// the hundred newest Real-Debrid holds took up to 0.9 s a call (2026-12-24)
+	it('reads one list once, and another source or length apart', async () => {
+		queryRaw.mockResolvedValue([row(2942, 'Dune', 0, 0)]);
+		const first = await newestAudioBooks(100, { cachedIn: ['rd'] });
+		expect(await newestAudioBooks(100, { cachedIn: ['rd'] })).toEqual(first);
+		expect(queryRaw).toHaveBeenCalledTimes(1);
+		await newestAudioBooks(100, { cachedIn: ['tb'] });
+		await newestAudioBooks(50, { cachedIn: ['rd'] });
+		await newestAudioBooks(100);
+		expect(queryRaw).toHaveBeenCalledTimes(4);
+	});
+
+	it('leaves out a torrent taken down since the list was read', async () => {
+		queryRaw.mockResolvedValue([row(2942, 'Dune', 0, 0)]);
+		expect(await newestAudioBooks(100)).toHaveLength(1);
+		setBlocklistForTests(['a'.repeat(40)]);
+		expect(await newestAudioBooks(100)).toEqual([]);
 	});
 });

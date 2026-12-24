@@ -1,3 +1,4 @@
+import { sharedAnswer } from '@/services/sharedAnswers';
 import { getBlocklist, hasLoadedBlocklist } from '@/services/takedown/blocklist';
 import { prisma } from '@/utils/prisma';
 import { Prisma } from '@prisma/client';
@@ -202,10 +203,28 @@ export function cachedFirst<T extends { coverage?: number }>(
 	);
 }
 
+/** Posts come in once a day; the newest a service holds take up to 0.9 s to find. */
+const NEWEST_KEPT_SECONDS = 10 * 60;
+
 /** The newest posts (by post id), for a feed asked for nothing in particular. */
 export async function newestAudioBooks(
 	limit: number,
 	filter: AudioBookFilter = {}
+): Promise<AudioBookResult[]> {
+	const sources = filter.cachedIn ? [...filter.cachedIn].sort().join() : 'any';
+	const books = await sharedAnswer(
+		`audiobooks:newest:v1:${limit}:${sources}`,
+		NEWEST_KEPT_SECONDS,
+		() => readNewestAudioBooks(limit, filter)
+	);
+	// a takedown since then counts at once
+	const blocked = new Set((await blockedHashes()).map((hash) => hash.toLowerCase()));
+	return books.filter((book) => !blocked.has(book.btih));
+}
+
+async function readNewestAudioBooks(
+	limit: number,
+	filter: AudioBookFilter
 ): Promise<AudioBookResult[]> {
 	const blocked = await blockedHashes();
 	const rows = await prisma.$queryRaw<Row[]>(Prisma.sql`

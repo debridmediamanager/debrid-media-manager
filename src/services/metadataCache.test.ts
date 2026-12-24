@@ -293,6 +293,27 @@ describe('Titles TMDB calls adult', () => {
 		expect(axiosMocks.get).toHaveBeenCalledTimes(40);
 	});
 
+	// 68 of the 157 newest titles were unchecked on 2026-12-24: every call took the 3 s
+	it('answers at once with a page of clean titles, and checks the rest after', async () => {
+		const known = Array.from({ length: 50 }, (_, i) => `tt1${i}`);
+		cacheFactory.current!.getManyWithMetadata.mockResolvedValue(
+			new Map(
+				known.map((id) => [
+					`tmdb_adult_${id}`,
+					{ data: { adult: false }, updatedAt: new Date() },
+				])
+			)
+		);
+		axiosMocks.get.mockResolvedValue({ data: { movie_results: [], tv_results: [] } });
+		const result = new MetadataCacheService().idsTmdbDoesNotCallAdult([...known, 'tt2', 'tt3']);
+		await vi.advanceTimersByTimeAsync(0);
+		expect(await Promise.race([result, 'waiting'])).toEqual(new Set(known));
+		await vi.advanceTimersByTimeAsync(1000);
+		expect(cacheFactory.current!.set).toHaveBeenCalledWith('tmdb_adult_tt3', 'tmdb_adult', {
+			adult: false,
+		});
+	});
+
 	it('checks nothing without a TMDB credential', async () => {
 		vi.stubEnv('TMDB_KEY', '');
 		vi.stubEnv('TMDB_READ_TOKEN', '');

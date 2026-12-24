@@ -54,6 +54,8 @@ function logProviderFailure(prefix: string, error: unknown): void {
  */
 const ADULT_KEYWORDS = new Set(['softcore', 'hardcore', 'hentai']);
 const ADULT_CHECK_SPACING_MS = 200;
+/** Clean titles that make an answer worth sending without waiting on TMDB for more. */
+const CLEAN_ENOUGH = 50;
 
 export class MetadataCacheService {
 	private cache = getMdblistCacheService();
@@ -413,15 +415,20 @@ export class MetadataCacheService {
 			if (!row || this.isCacheExpired(row.updatedAt, maxAge)) due.push(imdbId);
 		}
 
+		const checks = Promise.all(
+			due.map(async (imdbId) => {
+				const adult = await this.checkTmdbAdult(imdbId, auth);
+				if (adult === true) clean.delete(imdbId);
+				if (adult === false) clean.add(imdbId);
+			})
+		);
+		// Some of the newest titles are always unchecked, and every call waited its whole budget
+		// for a few of them. With a page of clean ones, the rest are left for the next call.
+		if (clean.size >= CLEAN_ENOUGH) return new Set(clean);
+
 		let timer: ReturnType<typeof setTimeout> | undefined;
 		await Promise.race([
-			Promise.all(
-				due.map(async (imdbId) => {
-					const adult = await this.checkTmdbAdult(imdbId, auth);
-					if (adult === true) clean.delete(imdbId);
-					if (adult === false) clean.add(imdbId);
-				})
-			),
+			checks,
 			new Promise((resolve) => (timer = setTimeout(resolve, budgetMs))),
 		]);
 		clearTimeout(timer);

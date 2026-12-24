@@ -1,5 +1,6 @@
 import handler from '@/pages/api/torznab/[...route]';
 import { repository } from '@/services/repository';
+import { _resetSharedAnswersForTest } from '@/services/sharedAnswers';
 import { resetBlocklistForTests, setBlocklistForTests } from '@/services/takedown/blocklist';
 import {
 	audiobookCapsXml,
@@ -98,6 +99,7 @@ beforeAll(() => {
 });
 
 beforeEach(() => {
+	_resetSharedAnswersForTest();
 	vi.clearAllMocks();
 	queryRaw.mockReset();
 	setBlocklistForTests([]);
