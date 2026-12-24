@@ -40,6 +40,22 @@ describe('useExternalSources', () => {
 		expect(mockGet.mock.calls[0][0]).toContain('legacy-hash');
 	});
 
+	it('asks MediaFusion on a first visit, once its key is in', async () => {
+		let deliver = (_: unknown) => {};
+		mockPost.mockReturnValue(new Promise((resolve) => (deliver = resolve)));
+		mockGet.mockResolvedValue({ data: { streams: [] } });
+		const { result } = renderHook(() => useExternalSources('rd-key'));
+
+		await act(async () => {
+			const search = result.current.fetchMovieFromExternalSource('tt123', 'mediafusion');
+			deliver({ data: { encrypted_str: 'new-key' } });
+			await search;
+		});
+
+		expect(mockGet.mock.calls[0]?.[0]).toContain('/new-key/stream/movie/tt123.json');
+		expect(mockPost).toHaveBeenCalledTimes(1);
+	});
+
 	it('transforms torrentio streams into search results', async () => {
 		localStorage.setItem('mediafusion_hash', 'hash');
 		mockGet.mockResolvedValue({

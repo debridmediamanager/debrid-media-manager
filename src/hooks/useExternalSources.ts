@@ -3,7 +3,7 @@ import { getLocalStorageBoolean } from '@/utils/browserStorage';
 import { normalizeHash } from '@/utils/extractHashes';
 import { generateTokenAndHash } from '@/utils/token';
 import axios from 'axios';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 // Addons render size as "💾 4.5 GB", but units vary between decimal (GB) and
 // binary (GiB), and some locales use a comma decimal separator. Returns MB.
@@ -124,157 +124,155 @@ export function transformExternalStream(stream: any, source: string): SearchResu
 	};
 }
 
+/** The key MediaFusion's URLs carry: its own encoding of the search settings, fetched once. */
+async function loadMediafusionKey(): Promise<string> {
+	const cacheKey = 'mediafusion_hash';
+	const cachedData = localStorage.getItem(cacheKey);
+
+	if (cachedData) {
+		// Handle old format (JSON object) and new format (plain string)
+		try {
+			const parsed = JSON.parse(cachedData);
+			if (parsed.hash) {
+				// Old format - extract hash and update storage
+				localStorage.setItem(cacheKey, parsed.hash);
+				return parsed.hash;
+			}
+		} catch (e) {
+			// Not JSON, assume it's already a plain string
+			return cachedData;
+		}
+	}
+
+	// Generate new hash
+	try {
+		const config = {
+			streaming_provider: null,
+			selected_catalogs: [],
+			selected_resolutions: [
+				'4k',
+				'2160p',
+				'1440p',
+				'1080p',
+				'720p',
+				'576p',
+				'480p',
+				'360p',
+				'240p',
+				null,
+			],
+			enable_catalogs: true,
+			enable_imdb_metadata: false,
+			max_size: 'inf',
+			// Must be a number - MediaFusion rejects the whole config with
+			// "invalid type: string, expected u32" if this is quoted
+			max_streams_per_resolution: 10,
+			torrent_sorting_priority: [
+				{ key: 'language', direction: 'desc' },
+				{ key: 'cached', direction: 'desc' },
+				{ key: 'resolution', direction: 'desc' },
+				{ key: 'quality', direction: 'desc' },
+				{ key: 'size', direction: 'desc' },
+				{ key: 'seeders', direction: 'desc' },
+				{ key: 'created_at', direction: 'desc' },
+			],
+			show_full_torrent_name: true,
+			show_language_country_flag: false,
+			nudity_filter: ['Disable'],
+			certification_filter: ['Disable'],
+			language_sorting: [
+				'English',
+				'Tamil',
+				'Hindi',
+				'Malayalam',
+				'Kannada',
+				'Telugu',
+				'Chinese',
+				'Russian',
+				'Arabic',
+				'Japanese',
+				'Korean',
+				'Taiwanese',
+				'Latino',
+				'French',
+				'Spanish',
+				'Portuguese',
+				'Italian',
+				'German',
+				'Ukrainian',
+				'Polish',
+				'Czech',
+				'Thai',
+				'Indonesian',
+				'Vietnamese',
+				'Dutch',
+				'Bengali',
+				'Turkish',
+				'Greek',
+				'Swedish',
+				'Romanian',
+				'Hungarian',
+				'Finnish',
+				'Norwegian',
+				'Danish',
+				'Hebrew',
+				'Lithuanian',
+				'Punjabi',
+				'Marathi',
+				'Gujarati',
+				'Bhojpuri',
+				'Nepali',
+				'Urdu',
+				'Tagalog',
+				'Filipino',
+				'Malay',
+				'Mongolian',
+				'Armenian',
+				'Georgian',
+				null,
+			],
+			quality_filter: ['BluRay/UHD', 'WEB/HD', 'DVD/TV/SAT', 'CAM/Screener', 'Unknown'],
+			api_password: null,
+			mediaflow_config: null,
+			rpdb_config: null,
+			live_search_streams: false,
+			contribution_streams: false,
+			mdblist_config: null,
+		};
+
+		const response = await axios.post(
+			'https://mediafusion.elfhosted.com/encrypt-user-data',
+			config,
+			{ headers: { 'content-type': 'application/json' }, timeout: 3000 }
+		);
+
+		if (response.data?.encrypted_str) {
+			// Cache the hash permanently
+			localStorage.setItem(cacheKey, response.data.encrypted_str);
+			return response.data.encrypted_str;
+		}
+	} catch (error) {
+		console.error('Error generating MediaFusion hash:', error);
+	}
+	return '';
+}
+
 export function useExternalSources(
 	rdKey: string | null,
 	adKey?: string | null,
 	tbKey?: string | null
 ) {
 	const hasAnyDebridKey = !!(rdKey || adKey || tbKey);
-	const [mediafusionHash, setMediafusionHash] = useState<string>('');
-
-	// Get or generate MediaFusion hash
-	useEffect(() => {
-		async function getHash() {
-			const cacheKey = 'mediafusion_hash';
-			const cachedData = localStorage.getItem(cacheKey);
-
-			if (cachedData) {
-				// Handle old format (JSON object) and new format (plain string)
-				try {
-					const parsed = JSON.parse(cachedData);
-					if (parsed.hash) {
-						// Old format - extract hash and update storage
-						localStorage.setItem(cacheKey, parsed.hash);
-						setMediafusionHash(parsed.hash);
-						return;
-					}
-				} catch (e) {
-					// Not JSON, assume it's already a plain string
-					setMediafusionHash(cachedData);
-					return;
-				}
-			}
-
-			// Generate new hash
-			try {
-				const config = {
-					streaming_provider: null,
-					selected_catalogs: [],
-					selected_resolutions: [
-						'4k',
-						'2160p',
-						'1440p',
-						'1080p',
-						'720p',
-						'576p',
-						'480p',
-						'360p',
-						'240p',
-						null,
-					],
-					enable_catalogs: true,
-					enable_imdb_metadata: false,
-					max_size: 'inf',
-					// Must be a number - MediaFusion rejects the whole config with
-					// "invalid type: string, expected u32" if this is quoted
-					max_streams_per_resolution: 10,
-					torrent_sorting_priority: [
-						{ key: 'language', direction: 'desc' },
-						{ key: 'cached', direction: 'desc' },
-						{ key: 'resolution', direction: 'desc' },
-						{ key: 'quality', direction: 'desc' },
-						{ key: 'size', direction: 'desc' },
-						{ key: 'seeders', direction: 'desc' },
-						{ key: 'created_at', direction: 'desc' },
-					],
-					show_full_torrent_name: true,
-					show_language_country_flag: false,
-					nudity_filter: ['Disable'],
-					certification_filter: ['Disable'],
-					language_sorting: [
-						'English',
-						'Tamil',
-						'Hindi',
-						'Malayalam',
-						'Kannada',
-						'Telugu',
-						'Chinese',
-						'Russian',
-						'Arabic',
-						'Japanese',
-						'Korean',
-						'Taiwanese',
-						'Latino',
-						'French',
-						'Spanish',
-						'Portuguese',
-						'Italian',
-						'German',
-						'Ukrainian',
-						'Polish',
-						'Czech',
-						'Thai',
-						'Indonesian',
-						'Vietnamese',
-						'Dutch',
-						'Bengali',
-						'Turkish',
-						'Greek',
-						'Swedish',
-						'Romanian',
-						'Hungarian',
-						'Finnish',
-						'Norwegian',
-						'Danish',
-						'Hebrew',
-						'Lithuanian',
-						'Punjabi',
-						'Marathi',
-						'Gujarati',
-						'Bhojpuri',
-						'Nepali',
-						'Urdu',
-						'Tagalog',
-						'Filipino',
-						'Malay',
-						'Mongolian',
-						'Armenian',
-						'Georgian',
-						null,
-					],
-					quality_filter: [
-						'BluRay/UHD',
-						'WEB/HD',
-						'DVD/TV/SAT',
-						'CAM/Screener',
-						'Unknown',
-					],
-					api_password: null,
-					mediaflow_config: null,
-					rpdb_config: null,
-					live_search_streams: false,
-					contribution_streams: false,
-					mdblist_config: null,
-				};
-
-				const response = await axios.post(
-					'https://mediafusion.elfhosted.com/encrypt-user-data',
-					config,
-					{ headers: { 'content-type': 'application/json' } }
-				);
-
-				if (response.data?.encrypted_str) {
-					// Cache the hash permanently
-					localStorage.setItem(cacheKey, response.data.encrypted_str);
-					setMediafusionHash(response.data.encrypted_str);
-				}
-			} catch (error) {
-				console.error('Error generating MediaFusion hash:', error);
-			}
-		}
-
-		getHash();
+	// A search waits for the key. Read from state instead, it was still empty on a
+	// first visit, and MediaFusion was left out without a word.
+	const mediafusionKey = useRef<Promise<string> | null>(null);
+	const getMediafusionKey = useCallback(async () => {
+		mediafusionKey.current ??= loadMediafusionKey();
+		const key = await mediafusionKey.current;
+		if (!key) mediafusionKey.current = null;
+		return key;
 	}, []);
+	useEffect(() => void getMediafusionKey(), [getMediafusionKey]);
 
 	const fetchExternalSource = useCallback(
 		async (url: string, source: string, imdbId: string): Promise<SearchResult[]> => {
@@ -331,14 +329,18 @@ export function useExternalSources(
 				case 'torrentio-tor':
 					url = `https://torrentio.strem.fun/realdebrid=real-debrid-key/stream/movie/${imdbId}.json`;
 					break;
-				case 'mediafusion':
+				case 'mediafusion': {
+					const mediafusionHash = await getMediafusionKey();
 					if (!mediafusionHash) return [];
 					url = `https://mediafusion.elfhosted.com/${mediafusionHash}/stream/movie/${imdbId}.json`;
 					break;
-				case 'mediafusion-tor':
+				}
+				case 'mediafusion-tor': {
+					const mediafusionHash = await getMediafusionKey();
 					if (!mediafusionHash) return [];
 					url = `https://mediafusion.elfhosted.com/${mediafusionHash}/stream/movie/${imdbId}.json`;
 					break;
+				}
 				case 'peerflix':
 					url = `https://addon.peerflix.mov/realdebrid=real-debrid-key/stream/movie/${imdbId}.json`;
 					break;
@@ -349,7 +351,7 @@ export function useExternalSources(
 
 			return fetchExternalSource(url, source, imdbId);
 		},
-		[mediafusionHash, fetchExternalSource]
+		[getMediafusionKey, fetchExternalSource]
 	);
 
 	const fetchEpisodeFromExternalSource = useCallback(
@@ -368,14 +370,18 @@ export function useExternalSources(
 				case 'torrentio-tor':
 					url = `https://torrentio.strem.fun/realdebrid=real-debrid-key/stream/series/${imdbId}:${seasonNum}:${episodeNum}.json`;
 					break;
-				case 'mediafusion':
+				case 'mediafusion': {
+					const mediafusionHash = await getMediafusionKey();
 					if (!mediafusionHash) return [];
 					url = `https://mediafusion.elfhosted.com/${mediafusionHash}/stream/series/${imdbId}:${seasonNum}:${episodeNum}.json`;
 					break;
-				case 'mediafusion-tor':
+				}
+				case 'mediafusion-tor': {
+					const mediafusionHash = await getMediafusionKey();
 					if (!mediafusionHash) return [];
 					url = `https://mediafusion.elfhosted.com/${mediafusionHash}/stream/series/${imdbId}:${seasonNum}:${episodeNum}.json`;
 					break;
+				}
 				case 'peerflix':
 					url = `https://addon.peerflix.mov/realdebrid=real-debrid-key/stream/series/${imdbId}:${seasonNum}:${episodeNum}.json`;
 					break;
@@ -386,7 +392,7 @@ export function useExternalSources(
 
 			return fetchExternalSource(url, source, imdbId);
 		},
-		[mediafusionHash, fetchExternalSource]
+		[getMediafusionKey, fetchExternalSource]
 	);
 
 	const getEnabledSources = useCallback(() => {
