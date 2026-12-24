@@ -20,7 +20,10 @@ import { useEffect, useState } from 'react';
 
 // Dynamic imports with ssr: false to avoid Recharts SSR compatibility issues
 const HistoryCharts = dynamic(
-	() => import('@/components/observability/HistoryCharts').then((mod) => mod.HistoryCharts),
+	() =>
+		import(/* webpackChunkName: 'charts' */ '@/components/observability/HistoryCharts').then(
+			(mod) => mod.HistoryCharts
+		),
 	{ ssr: false }
 );
 

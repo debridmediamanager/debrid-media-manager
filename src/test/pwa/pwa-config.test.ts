@@ -1,3 +1,4 @@
+import { globSync } from 'glob';
 import { describe, expect, it } from 'vitest';
 
 const config = require('../../../pwa.config.js');
@@ -12,8 +13,18 @@ describe('pwa.config', () => {
 	});
 
 	// Cast notice MP4s are downloaded only when a cast needs one.
-	it('leaves noprecache out of the public precache', () => {
-		expect(config.globPublicPatterns).toEqual(['!(noprecache){,/**}']);
+	it('precaches the icons and nothing visitors do not need from public', () => {
+		const files = globSync(config.globPublicPatterns, { cwd: 'public', nodir: true });
+		expect(files).toContain('favicon.ico');
+		expect(files).toContain('android-chrome-192x192.png');
+		expect(files.filter((f) => /^(noprecache|repo)|social-card|api-docs/.test(f))).toEqual([]);
+	});
+
+	it('leaves scripts most visitors never run to load when they are needed', () => {
+		expect(excluded('static/chunks/polyfills-42372ed1.js')).toBe(true);
+		expect(excluded('static/chunks/pages/admin/settings-1a2b.js')).toBe(true);
+		expect(excluded('static/chunks/charts.6d4faf08.js')).toBe(true);
+		expect(excluded('static/chunks/pages/library-1a2b.js')).toBe(false);
 	});
 
 	it('adds the offline page to the precache', async () => {

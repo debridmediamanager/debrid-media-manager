@@ -21,9 +21,9 @@ import { useEffect, useState } from 'react';
 // Dynamic import with ssr: false to avoid Recharts SSR compatibility issues
 const TorBoxHistoryCharts = dynamic(
 	() =>
-		import('@/components/observability/TorBoxHistoryCharts').then(
-			(mod) => mod.TorBoxHistoryCharts
-		),
+		import(
+			/* webpackChunkName: 'charts' */ '@/components/observability/TorBoxHistoryCharts'
+		).then((mod) => mod.TorBoxHistoryCharts),
 	{ ssr: false }
 );
 
