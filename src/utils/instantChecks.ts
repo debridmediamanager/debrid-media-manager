@@ -148,8 +148,6 @@ const applyProviderFiles = <T extends SearchResult | EnrichedHashlistTorrent>(
 	// cached on Premiumize). It leaves an earlier verdict as it was.
 	if (videoFiles.length > 0) torrent.noVideos = false;
 	else if (!archiveOnly[service]) torrent.noVideos = true;
-	// Before settling, which reads it: a manual check may have marked it from a finished add
-	torrent[`${service}Available`] = videoFiles.length > 0;
 	settleCloudMarks(torrent);
 	return videoFiles.length > 0;
 };
@@ -591,7 +589,7 @@ const processPlayableCheck = async (
 			const next = prev.map((torrent) => {
 				if (torrent[flag] || !cached.has(torrent.hash.toLowerCase())) return torrent;
 				changed = true;
-				const marked = { ...torrent, [flag]: true };
+				const marked = { ...torrent, [flag]: true, playable: true };
 				settleCloudMarks(marked);
 				return marked;
 			});

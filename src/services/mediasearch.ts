@@ -85,6 +85,8 @@ export interface EnrichedHashlistTorrent extends HashlistTorrent {
 	mediaType: 'movie' | 'tv';
 	info: ParsedFilename;
 	noVideos: boolean;
+	// A provider said it plays, without listing files (processPlayableCheck)
+	playable?: boolean;
 	rdAvailable: boolean;
 	adAvailable: boolean;
 	tbAvailable: boolean; // TorBox

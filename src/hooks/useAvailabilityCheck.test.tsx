@@ -401,6 +401,18 @@ describe('useAvailabilityCheck', () => {
 			expect(searchResults[0]).toMatchObject({ adAvailable: false, pmAvailable: false });
 		});
 
+		it('leaves a Premiumize mark off when AD holds a release listed without videos', async () => {
+			searchResults = [createSearchResult({ noVideos: true, cloudHits: { pm: true } })];
+			mockCheckDatabaseAvailabilityAd.mockResolvedValue(0);
+			const { result } = renderAvailabilityHook({ rdKey: null, torboxKey: null });
+
+			await act(async () => {
+				await result.current.checkServiceAvailability(searchResults[0], ['AD']);
+			});
+
+			expect(searchResults[0]).toMatchObject({ adAvailable: true, pmAvailable: false });
+		});
+
 		it('shows already cached message for AD', async () => {
 			window.localStorage.removeItem('settings:availabilityCheckLimit');
 			const cachedResult = createSearchResult({ adAvailable: true });

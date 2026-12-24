@@ -115,7 +115,7 @@ const markAvailableServices = (
 			const cloudHits = { ...result.cloudHits };
 			if (availableHashesByService.PM?.has(result.hash)) cloudHits.pm = true;
 			if (availableHashesByService.OC?.has(result.hash)) cloudHits.oc = true;
-			const settled = { ...result, rdAvailable, adAvailable, dlAvailable, cloudHits };
+			const settled = { ...result, cloudHits };
 			settleCloudMarks(settled);
 			const { pmAvailable, ocAvailable } = settled;
 
