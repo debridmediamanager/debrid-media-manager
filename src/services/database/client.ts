@@ -28,14 +28,10 @@ export class DatabaseClient {
 					globalForPrisma.prisma = DatabaseClient.instance;
 				}
 
-				// Handle cleanup on process termination (skip in test environment)
+				// Skipped in the test environment
 				if (process.env.NODE_ENV !== 'test') {
-					['SIGINT', 'SIGTERM'].forEach((signal) => {
-						process.on(signal, async () => {
-							await DatabaseClient.instance?.$disconnect();
-						});
-					});
-
+					// Never on SIGTERM: Next answers the requests in flight first, up to 30 s, and
+					// each of them then failed on a closed engine at every deploy (2026-12-24).
 					// Handle connection cleanup
 					process.on('beforeExit', async () => {
 						await DatabaseClient.instance?.$disconnect();
