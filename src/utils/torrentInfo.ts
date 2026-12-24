@@ -14,7 +14,6 @@ import UserTorrentDB from '@/torrent/db';
 import { UserTorrent, UserTorrentStatus } from '@/torrent/userTorrent';
 import { filenameParse } from '@/utils/filenameParse';
 import { defaultPlayer } from '@/utils/settings';
-import { every, some } from 'lodash';
 import { Dispatch, SetStateAction } from 'react';
 import Modal from '../components/modals/modal';
 import type { DialogPoster } from '../components/modals/types';
@@ -71,7 +70,7 @@ export async function handleShowInfoForRD(
 		// the user has said what it is
 	} else if (
 		t.mediaType !== 'other' &&
-		(every(torrentAndFiles, (f) => !isVideo({ path: f })) ||
+		(torrentAndFiles.every((f) => !isVideo({ path: f })) ||
 			(info.progress === 100 &&
 				info.files.filter((f) => f.selected).length !== info.links.length &&
 				info.links.length === 1))
@@ -80,19 +79,19 @@ export async function handleShowInfoForRD(
 	} else if (
 		t.mediaType === 'movie' &&
 		(hasEpisodes ||
-			some(torrentAndFiles, (f) => /s\d\d\d?.?e\d\d\d?/i.test(f)) ||
-			some(torrentAndFiles, (f) => /season.?\d+/i.test(f)) ||
-			some(torrentAndFiles, (f) => /episodes?\s?\d+/i.test(f)) ||
-			some(torrentAndFiles, (f) => /\b[a-fA-F0-9]{8}\b/.test(f)))
+			torrentAndFiles.some((f) => /s\d\d\d?.?e\d\d\d?/i.test(f)) ||
+			torrentAndFiles.some((f) => /season.?\d+/i.test(f)) ||
+			torrentAndFiles.some((f) => /episodes?\s?\d+/i.test(f)) ||
+			torrentAndFiles.some((f) => /\b[a-fA-F0-9]{8}\b/.test(f)))
 	) {
 		Object.assign(changes, { mediaType: 'tv', info: filenameParse(t.filename, true) });
 	} else if (
 		t.mediaType === 'tv' &&
 		!hasEpisodes &&
-		every(torrentAndFiles, (f) => !/s\d\d\d?.?e\d\d\d?/i.test(f)) &&
-		every(torrentAndFiles, (f) => !/season.?\d+/i.test(f)) &&
-		every(torrentAndFiles, (f) => !/episodes?\s?\d+/i.test(f)) &&
-		every(torrentAndFiles, (f) => !/\b[a-fA-F0-9]{8}\b/.test(f))
+		torrentAndFiles.every((f) => !/s\d\d\d?.?e\d\d\d?/i.test(f)) &&
+		torrentAndFiles.every((f) => !/season.?\d+/i.test(f)) &&
+		torrentAndFiles.every((f) => !/episodes?\s?\d+/i.test(f)) &&
+		torrentAndFiles.every((f) => !/\b[a-fA-F0-9]{8}\b/.test(f))
 	) {
 		Object.assign(changes, { mediaType: 'movie', info: filenameParse(t.filename) });
 	}

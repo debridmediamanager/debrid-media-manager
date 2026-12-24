@@ -1,4 +1,4 @@
-import { deburr } from 'lodash';
+import deburr from 'lodash/deburr';
 
 // Any of these makes a term a deliberate pattern; a dot does not, since names are dotted.
 const PATTERN = /[\\^$*+?()[\]{}|]/;

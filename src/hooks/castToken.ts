@@ -1,7 +1,7 @@
 import { getLocalStorageBoolean, getLocalStorageItemOrDefault } from '@/utils/browserStorage';
 import { saveCastProfile, type RdCastCredentialsInput } from '@/utils/castApiClient';
-import { isLegacyToken } from '@/utils/castApiHelpers';
 import { readHide4k } from '@/utils/castResolution';
+import { isLegacyToken } from '@/utils/legacyCastToken';
 import { defaultEpisodeSize, defaultMovieSize, defaultOtherStreamsLimit } from '@/utils/settings';
 import { useEffect } from 'react';
 import toast from 'react-hot-toast';

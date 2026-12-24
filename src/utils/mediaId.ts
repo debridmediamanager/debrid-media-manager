@@ -1,5 +1,5 @@
 import { ParsedMovie, ParsedShow } from '@ctrl/video-filename-parser';
-import { deburr, replace, toLower } from 'lodash';
+import deburr from 'lodash/deburr';
 
 // Prefixes a number with a character and leading zero if necessary
 const prefix = (char: string, num: number): string => `${char}${num < 10 ? '0' : ''}${num}`;
@@ -14,7 +14,9 @@ function isArrayContinuouslyIncreasing(array: number[]) {
 }
 
 export function normalize(str: string) {
-	return replace(toLower(deburr(str)), /[^a-z0-9\p{L}\p{N}]/gu, '');
+	return deburr(str)
+		.toLowerCase()
+		.replace(/[^a-z0-9\p{L}\p{N}]/gu, '');
 }
 
 export const getMediaId = (

@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const pwaConfig = require('./pwa.config.js');
 const { LookbehindFallbackPlugin } = require('./lookbehind-fallback.js');
+const { ServerOnlyGuardPlugin } = require('./server-only-guard.js');
 
 // Every path except / and image, icon and manifest files (see headers() below).
 const NOINDEX_SOURCE = '/:path((?!.*\\.(?:png|ico|svg|webmanifest|jpg|jpeg|webp)$).+)';
@@ -15,10 +16,18 @@ const nextConfig = {
 		config.cache = {
 			type: 'filesystem',
 			buildDependencies: {
-				config: [__filename, require.resolve('./lookbehind-fallback.js')],
+				config: [
+					__filename,
+					require.resolve('./lookbehind-fallback.js'),
+					require.resolve('./server-only-guard.js'),
+				],
 			},
 		};
-		if (!isServer && !dev) config.plugins.push(new LookbehindFallbackPlugin());
+		if (!isServer) config.resolve.alias.moment$ = require.resolve('./browser-moment.js');
+		if (!isServer && !dev) {
+			config.plugins.push(new LookbehindFallbackPlugin());
+			config.plugins.push(new ServerOnlyGuardPlugin());
+		}
 		return config;
 	},
 	async rewrites() {

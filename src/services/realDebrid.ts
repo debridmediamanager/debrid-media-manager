@@ -8,7 +8,6 @@ import { readRdOAuthCredentials, writeAccessToken } from '@/utils/rdTokenStorage
 import { torrentNameOf } from '@/utils/torrentFile';
 import axios, { type AxiosError, AxiosRequestConfig, InternalAxiosRequestConfig } from 'axios';
 import getConfig from 'next/config';
-import qs from 'qs';
 import { recordRdAddOutcome } from './rdAddOutcomes';
 import {
 	AccessTokenResponse,
@@ -995,7 +994,7 @@ export const addHashAsMagnet = async (
 		try {
 			const response = await realDebridAxios.post(
 				`${bare ? 'https://app.real-debrid.com' : getProxyUrl(config.authProxy) + config.realDebridHostname}/rest/1.0/torrents/addMagnet`,
-				qs.stringify({ magnet }),
+				`magnet=${encodeURIComponent(magnet)}`,
 				rdAddRequest({
 					'Content-Type': 'application/x-www-form-urlencoded',
 					Authorization: `Bearer ${accessToken}`,
@@ -1049,7 +1048,7 @@ export const selectFiles = async (
 	try {
 		const response = await realDebridAxios.post(
 			`${bare ? 'https://app.real-debrid.com' : getProxyUrl(config.authProxy) + config.realDebridHostname}/rest/1.0/torrents/selectFiles/${id}`,
-			qs.stringify({ files: files.join(',') }),
+			`files=${encodeURIComponent(files.join(','))}`,
 			{
 				headers: {
 					'Content-Type': 'application/x-www-form-urlencoded',

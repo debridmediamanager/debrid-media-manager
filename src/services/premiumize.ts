@@ -479,18 +479,22 @@ export const deletePremiumizeItem = (apiKey: string, id: string): Promise<Premiu
  * re-encoded rather than sliced out of the original bytes so a non-canonical
  * ordering cannot shift the boundaries.
  *
- * `bencode` and node's `crypto` are imported lazily because this module is also
- * bundled for the browser, where neither belongs and only the proxy path runs.
+ * `bencode` is imported lazily because this module is also bundled for the browser,
+ * where only the proxy path runs. The hash is Web Crypto's, as in torrentFile.ts:
+ * even a lazy import of node's `crypto` gives the browser a 360 KB polyfill.
  */
 export async function infoHashFromTorrentFile(body: Uint8Array): Promise<string | null> {
 	try {
-		const [{ default: bencode }, { createHash }] = await Promise.all([
-			import('bencode'),
-			import('crypto'),
-		]);
+		const { default: bencode } = await import('bencode');
 		const decoded = bencode.decode(body as Buffer) as { info?: unknown };
 		if (!decoded?.info) return null;
-		return createHash('sha1').update(bencode.encode(decoded.info)).digest('hex');
+		const digest = await crypto.subtle.digest(
+			'SHA-1',
+			new Uint8Array(bencode.encode(decoded.info))
+		);
+		return Array.from(new Uint8Array(digest), (byte) =>
+			byte.toString(16).padStart(2, '0')
+		).join('');
 	} catch {
 		return null;
 	}

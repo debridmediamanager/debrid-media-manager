@@ -1,46 +1,24 @@
-// Thin wrapper around the repository for recording RD API operations.
-// Provides fire-and-forget functions for use in realDebrid.ts and anticors.ts.
+// Counts Real-Debrid API calls for the status page, for realDebrid.ts and the anticors proxy.
 
-import { repository } from '@/services/repository';
+import type { RealDebridOperation } from './rdOperations';
 
-export type {
-	RdOperationStats,
-	RdOverallStats,
-	RealDebridOperation,
-} from '@/services/database/rdOperational';
-
-export { resolveRealDebridOperation } from '@/services/database/rdOperational';
+export { resolveRealDebridOperation } from './rdOperations';
+export type { RdOperationStats, RdOverallStats, RealDebridOperation } from './rdOperations';
 
 /**
- * Records a Real-Debrid API operation event.
- * This is a fire-and-forget operation - errors are logged but not thrown.
- * Only runs on server-side (not in browser).
+ * Records a Real-Debrid API operation event, on the server only. Fire-and-forget: a
+ * failure is logged, never thrown.
+ *
+ * The repository is imported inside the `typeof window` branch, which the browser
+ * build drops. A plain import put Prisma and every database service into the bundle
+ * of every page, two thirds of `_app` (2026-12-24).
  */
-export function recordRdOperationEvent(
-	operation: Parameters<typeof repository.recordRdOperation>[0],
-	status: number
-): void {
-	// Only record on server-side
-	if (typeof window !== 'undefined' && process.env.NODE_ENV !== 'test') {
-		return;
+export function recordRdOperationEvent(operation: RealDebridOperation, status: number): void {
+	if (typeof window === 'undefined' || process.env.NODE_ENV === 'test') {
+		import('@/services/repository')
+			.then(({ repository }) => repository.recordRdOperation(operation, status))
+			.catch((error) => {
+				console.error('Failed to record RD operation:', error);
+			});
 	}
-
-	// Fire-and-forget
-	repository.recordRdOperation(operation, status).catch((error) => {
-		console.error('Failed to record RD operation:', error);
-	});
-}
-
-/**
- * Gets RD API stats for the last N hours.
- */
-export function getRdStats(hoursBack?: number) {
-	return repository.getRdStats(hoursBack);
-}
-
-/**
- * Gets hourly history for charts.
- */
-export function getRdHourlyHistory(hoursBack?: number) {
-	return repository.getRdHourlyHistory(hoursBack);
 }

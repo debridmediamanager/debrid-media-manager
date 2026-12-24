@@ -102,6 +102,10 @@ describe('TorBox browser routing', () => {
 });
 
 describe('TorBox operation recording', () => {
+	// The repository is imported when a call is counted, so the count lands a tick later.
+	// Waiting matters most to the tests that expect no count at all.
+	const recorded = () => vi.dynamicImportSettled();
+
 	function respond(url: string, method: string, status: number) {
 		return mocks.onResponse!({
 			config: { url, method, __slotAcquired: false },
@@ -119,6 +123,7 @@ describe('TorBox operation recording', () => {
 	it('records a successful call', async () => {
 		respond(`${TB}/v1/api/torrents/mylist`, 'get', 200);
 
+		await recorded();
 		expect(mocks.recordTorBoxOperation).toHaveBeenCalledWith('GET /torrents/mylist', 200);
 	});
 
@@ -129,12 +134,14 @@ describe('TorBox operation recording', () => {
 			200
 		);
 
+		await recorded();
 		expect(mocks.recordTorBoxOperation).toHaveBeenCalledWith('GET /torrents/checkcached', 200);
 	});
 
 	it('ignores an endpoint that is not monitored', async () => {
 		respond(`${TB}/v1/api/stats`, 'get', 200);
 
+		await recorded();
 		expect(mocks.recordTorBoxOperation).not.toHaveBeenCalled();
 	});
 
@@ -143,6 +150,7 @@ describe('TorBox operation recording', () => {
 			reject(`${TB}/v1/api/torrents/mylist`, 'get', { response: { status: 401 } })
 		).rejects.toBeDefined();
 
+		await recorded();
 		expect(mocks.recordTorBoxOperation).toHaveBeenCalledWith('GET /torrents/mylist', 401);
 	});
 
@@ -153,6 +161,7 @@ describe('TorBox operation recording', () => {
 			reject(`${TB}/v1/api/user/me`, 'get', { message: 'socket hang up' })
 		).rejects.toBeDefined();
 
+		await recorded();
 		expect(mocks.recordTorBoxOperation).toHaveBeenCalledWith('GET /user/me', 500);
 	});
 
@@ -164,6 +173,7 @@ describe('TorBox operation recording', () => {
 			})
 		).rejects.toBeDefined();
 
+		await recorded();
 		expect(mocks.recordTorBoxOperation).toHaveBeenCalledWith('GET /torrents/mylist', 503);
 	});
 
@@ -175,6 +185,7 @@ describe('TorBox operation recording', () => {
 		await reject(`${TB}/v1/api/torrents/mylist`, 'get', { response: { status: 500 } });
 
 		expect(mocks.requestMock).toHaveBeenCalled();
+		await recorded();
 		expect(mocks.recordTorBoxOperation).not.toHaveBeenCalled();
 	});
 
@@ -186,6 +197,7 @@ describe('TorBox operation recording', () => {
 			})
 		).rejects.toBeDefined();
 
+		await recorded();
 		expect(mocks.recordTorBoxOperation).toHaveBeenCalledTimes(1);
 		expect(mocks.recordTorBoxOperation).toHaveBeenCalledWith('GET /torrents/mylist', 500);
 	});
@@ -206,6 +218,7 @@ describe('TorBox operation recording', () => {
 		).rejects.toBeDefined();
 
 		expect(mocks.requestMock).not.toHaveBeenCalled();
+		await recorded();
 		expect(mocks.recordTorBoxOperation).toHaveBeenCalledTimes(1);
 		expect(mocks.recordTorBoxOperation).toHaveBeenCalledWith(
 			'POST /torrents/controltorrent',
@@ -221,6 +234,7 @@ describe('TorBox operation recording', () => {
 		await reject(`${TB}/v1/api/torrents/mylist`, 'get', { response: { status: 502 } });
 
 		expect(mocks.requestMock).toHaveBeenCalled();
+		await recorded();
 		expect(mocks.recordTorBoxOperation).not.toHaveBeenCalled();
 	});
 
@@ -232,6 +246,7 @@ describe('TorBox operation recording', () => {
 		});
 
 		expect(mocks.requestMock).toHaveBeenCalled();
+		await recorded();
 		expect(mocks.recordTorBoxOperation).not.toHaveBeenCalled();
 	});
 
@@ -250,6 +265,7 @@ describe('TorBox operation recording', () => {
 	it('survives an error with no config at all', async () => {
 		await expect(mocks.onResponseError!({ message: 'boom' })).rejects.toBeDefined();
 
+		await recorded();
 		expect(mocks.recordTorBoxOperation).not.toHaveBeenCalled();
 	});
 });

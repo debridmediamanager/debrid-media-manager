@@ -23,7 +23,6 @@ import { UserTorrent, UserTorrentStatus } from '@/torrent/userTorrent';
 import { delay } from '@/utils/delay';
 import { ParsedFilename } from '@ctrl/video-filename-parser';
 import { AxiosError } from 'axios';
-import { every, some } from 'lodash';
 import toast from 'react-hot-toast';
 import { getDebridLinkServiceStatus, getDebridLinkUserTorrentStatus } from './debridLinkStatus';
 import { filenameParse } from './filenameParse';
@@ -335,17 +334,17 @@ export function convertToAllDebridUserTorrent(magnetInfo: MagnetStatus): UserTor
 	const torrentAndFiles = [magnetInfo.filename, ...filenames];
 	const hasEpisodes = checkArithmeticSequenceInFilenames(filenames);
 	const noPlayableFiles =
-		filenames.length > 0 && every(torrentAndFiles, (f) => !isVideo({ path: f }));
+		filenames.length > 0 && torrentAndFiles.every((f) => !isVideo({ path: f }));
 
 	// Refine media type detection
 	if (noPlayableFiles) {
 		mediaType = 'other';
 	} else if (
 		hasEpisodes ||
-		some(torrentAndFiles, (f) => /s\d\d\d?.?e\d\d\d?/i.test(f)) ||
-		some(torrentAndFiles, (f) => /season.?\d+/i.test(f)) ||
-		some(torrentAndFiles, (f) => /episodes?\s?\d+/i.test(f)) ||
-		some(torrentAndFiles, (f) => /\b[a-fA-F0-9]{8}\b/.test(f))
+		torrentAndFiles.some((f) => /s\d\d\d?.?e\d\d\d?/i.test(f)) ||
+		torrentAndFiles.some((f) => /season.?\d+/i.test(f)) ||
+		torrentAndFiles.some((f) => /episodes?\s?\d+/i.test(f)) ||
+		torrentAndFiles.some((f) => /\b[a-fA-F0-9]{8}\b/.test(f))
 	) {
 		mediaType = 'tv';
 	} else {
@@ -507,16 +506,16 @@ const buildTbUserTorrent = (
 	const torrentAndFiles = [info.name, ...filenames];
 	const hasEpisodes = checkArithmeticSequenceInFilenames(filenames);
 	const noPlayableFiles =
-		filenames.length > 0 && every(torrentAndFiles, (f) => !isVideo({ path: f }));
+		filenames.length > 0 && torrentAndFiles.every((f) => !isVideo({ path: f }));
 
 	if (noPlayableFiles) {
 		mediaType = 'other';
 	} else if (
 		hasEpisodes ||
-		some(torrentAndFiles, (f) => /s\d\d\d?.?e\d\d\d?/i.test(f)) ||
-		some(torrentAndFiles, (f) => /season.?\d+/i.test(f)) ||
-		some(torrentAndFiles, (f) => /episodes?\s?\d+/i.test(f)) ||
-		some(torrentAndFiles, (f) => /\b[a-fA-F0-9]{8}\b/.test(f))
+		torrentAndFiles.some((f) => /s\d\d\d?.?e\d\d\d?/i.test(f)) ||
+		torrentAndFiles.some((f) => /season.?\d+/i.test(f)) ||
+		torrentAndFiles.some((f) => /episodes?\s?\d+/i.test(f)) ||
+		torrentAndFiles.some((f) => /\b[a-fA-F0-9]{8}\b/.test(f))
 	) {
 		mediaType = 'tv';
 	} else {
@@ -766,16 +765,16 @@ export function convertToPremiumizeUserTorrent(
 	const torrentAndFiles = [source.name, ...filenames];
 	const hasEpisodes = checkArithmeticSequenceInFilenames(filenames);
 	const noPlayableFiles =
-		filenames.length > 0 && every(torrentAndFiles, (f) => !isVideo({ path: f }));
+		filenames.length > 0 && torrentAndFiles.every((f) => !isVideo({ path: f }));
 
 	let mediaType: UserTorrent['mediaType'] = getTypeByNameAndFileCount(source.name);
 	if (noPlayableFiles) {
 		mediaType = 'other';
 	} else if (
 		hasEpisodes ||
-		some(torrentAndFiles, (f) => /s\d\d\d?.?e\d\d\d?/i.test(f)) ||
-		some(torrentAndFiles, (f) => /season.?\d+/i.test(f)) ||
-		some(torrentAndFiles, (f) => /episodes?\s?\d+/i.test(f))
+		torrentAndFiles.some((f) => /s\d\d\d?.?e\d\d\d?/i.test(f)) ||
+		torrentAndFiles.some((f) => /season.?\d+/i.test(f)) ||
+		torrentAndFiles.some((f) => /episodes?\s?\d+/i.test(f))
 	) {
 		mediaType = 'tv';
 	}
@@ -1212,16 +1211,16 @@ export function convertToDlUserTorrent(
 	const torrentAndFiles = [filename, ...filenames];
 	const hasEpisodes = checkArithmeticSequenceInFilenames(filenames);
 	const noPlayableFiles =
-		filenames.length > 0 && every(torrentAndFiles, (f) => !isVideo({ path: f }));
+		filenames.length > 0 && torrentAndFiles.every((f) => !isVideo({ path: f }));
 
 	let mediaType: UserTorrent['mediaType'] = getTypeByNameAndFileCount(filename);
 	if (noPlayableFiles) {
 		mediaType = 'other';
 	} else if (
 		hasEpisodes ||
-		some(torrentAndFiles, (f) => /s\d\d\d?.?e\d\d\d?/i.test(f)) ||
-		some(torrentAndFiles, (f) => /season.?\d+/i.test(f)) ||
-		some(torrentAndFiles, (f) => /episodes?\s?\d+/i.test(f))
+		torrentAndFiles.some((f) => /s\d\d\d?.?e\d\d\d?/i.test(f)) ||
+		torrentAndFiles.some((f) => /season.?\d+/i.test(f)) ||
+		torrentAndFiles.some((f) => /episodes?\s?\d+/i.test(f))
 	) {
 		mediaType = 'tv';
 	}

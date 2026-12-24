@@ -1,46 +1,24 @@
-// Thin wrapper around the repository for recording TorBox API operations.
-// Provides fire-and-forget functions for use in torbox.ts and anticors.ts.
+// Counts TorBox API calls for the status page, for torbox.ts and the anticors proxy.
 
-import { repository } from '@/services/repository';
+import type { TorBoxOperation } from './torboxOperations';
 
-export type {
-	TorBoxOperation,
-	TorBoxOperationStats,
-	TorBoxOverallStats,
-} from '@/services/database/torboxOperational';
-
-export { resolveTorBoxOperation } from '@/services/database/torboxOperational';
+export { resolveTorBoxOperation } from './torboxOperations';
+export type { TorBoxOperation, TorBoxOperationStats, TorBoxOverallStats } from './torboxOperations';
 
 /**
- * Records a TorBox API operation event.
- * This is a fire-and-forget operation - errors are logged but not thrown.
- * Only runs on server-side (not in browser).
+ * Records a TorBox API operation event, on the server only. Fire-and-forget: a
+ * failure is logged, never thrown.
+ *
+ * The repository is imported inside the `typeof window` branch, which the browser
+ * build drops. A plain import put Prisma and every database service into the bundle
+ * of every page, two thirds of `_app` (2026-12-24).
  */
-export function recordTorBoxOperationEvent(
-	operation: Parameters<typeof repository.recordTorBoxOperation>[0],
-	status: number
-): void {
-	// Only record on server-side
-	if (typeof window !== 'undefined' && process.env.NODE_ENV !== 'test') {
-		return;
+export function recordTorBoxOperationEvent(operation: TorBoxOperation, status: number): void {
+	if (typeof window === 'undefined' || process.env.NODE_ENV === 'test') {
+		import('@/services/repository')
+			.then(({ repository }) => repository.recordTorBoxOperation(operation, status))
+			.catch((error) => {
+				console.error('Failed to record TorBox operation:', error);
+			});
 	}
-
-	// Fire-and-forget
-	repository.recordTorBoxOperation(operation, status).catch((error) => {
-		console.error('Failed to record TorBox operation:', error);
-	});
-}
-
-/**
- * Gets TorBox API stats for the last N hours.
- */
-export function getTorBoxOperationalStats(hoursBack?: number) {
-	return repository.getTorBoxOperationalStats(hoursBack);
-}
-
-/**
- * Gets hourly history for charts.
- */
-export function getTorBoxOperationalHourlyHistory(hoursBack?: number) {
-	return repository.getTorBoxOperationalHourlyHistory(hoursBack);
 }

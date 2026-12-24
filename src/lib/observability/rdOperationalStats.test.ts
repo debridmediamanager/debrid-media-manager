@@ -3,17 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@/services/repository', () => ({
 	repository: {
 		recordRdOperation: vi.fn(),
-		getRdStats: vi.fn(),
-		getRdHourlyHistory: vi.fn(),
 	},
 }));
 
 import { repository } from '@/services/repository';
-import { getRdHourlyHistory, getRdStats, recordRdOperationEvent } from './rdOperationalStats';
+import { recordRdOperationEvent } from './rdOperationalStats';
 
 const mockRecordRdOperation = vi.mocked(repository.recordRdOperation);
-const mockGetRdStats = vi.mocked(repository.getRdStats);
-const mockGetRdHourlyHistory = vi.mocked(repository.getRdHourlyHistory);
 
 beforeEach(() => {
 	vi.clearAllMocks();
@@ -21,10 +17,12 @@ beforeEach(() => {
 });
 
 describe('recordRdOperationEvent', () => {
-	it('calls repository.recordRdOperation', () => {
+	it('calls repository.recordRdOperation', async () => {
 		recordRdOperationEvent('unrestrict' as any, 200);
 
-		expect(mockRecordRdOperation).toHaveBeenCalledWith('unrestrict', 200);
+		await vi.waitFor(() =>
+			expect(mockRecordRdOperation).toHaveBeenCalledWith('unrestrict', 200)
+		);
 	});
 
 	it('catches and logs errors without throwing', async () => {
@@ -38,7 +36,7 @@ describe('recordRdOperationEvent', () => {
 		});
 	});
 
-	it('is no-op in browser environment', () => {
+	it('is no-op in browser environment', async () => {
 		const originalWindow = globalThis.window;
 		const originalEnv = process.env.NODE_ENV;
 		Object.defineProperty(globalThis, 'window', {
@@ -49,6 +47,7 @@ describe('recordRdOperationEvent', () => {
 		(process.env as any).NODE_ENV = 'production';
 
 		recordRdOperationEvent('unrestrict' as any, 200);
+		await vi.dynamicImportSettled();
 
 		expect(mockRecordRdOperation).not.toHaveBeenCalled();
 
@@ -58,29 +57,5 @@ describe('recordRdOperationEvent', () => {
 			configurable: true,
 		});
 		(process.env as any).NODE_ENV = originalEnv;
-	});
-});
-
-describe('getRdStats', () => {
-	it('delegates to repository', async () => {
-		const mockResult = { total: 100, success: 90 };
-		mockGetRdStats.mockResolvedValue(mockResult as any);
-
-		const result = await getRdStats(6);
-
-		expect(mockGetRdStats).toHaveBeenCalledWith(6);
-		expect(result).toBe(mockResult);
-	});
-});
-
-describe('getRdHourlyHistory', () => {
-	it('delegates to repository', async () => {
-		const mockResult = [{ hour: '2024-01-01', count: 10 }];
-		mockGetRdHourlyHistory.mockResolvedValue(mockResult as any);
-
-		const result = await getRdHourlyHistory(24);
-
-		expect(mockGetRdHourlyHistory).toHaveBeenCalledWith(24);
-		expect(result).toBe(mockResult);
 	});
 });

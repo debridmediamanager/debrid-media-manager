@@ -3,6 +3,8 @@ import { castSalt } from '@/utils/castSalt';
 import crypto from 'crypto';
 import { NextApiRequest, NextApiResponse } from 'next';
 
+export { isLegacyToken } from './legacyCastToken';
+
 export const validateMethod = (
 	req: NextApiRequest,
 	res: NextApiResponse,
@@ -91,12 +93,6 @@ export const generateLegacyUserId = async (token: string): Promise<string> => {
 	} catch (error) {
 		throw new Error('Failed to generate user ID');
 	}
-};
-
-export const isLegacyToken = (token: string): boolean => {
-	// Legacy tokens are exactly 5 characters long
-	// New tokens are 12 characters long
-	return token.length === 5;
 };
 
 export const handleApiError = (error: any, res: NextApiResponse, customMessage?: string) => {

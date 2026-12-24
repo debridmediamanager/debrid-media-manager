@@ -1,4 +1,4 @@
-import { escapeRegExp } from 'lodash';
+import escapeRegExp from 'lodash/escapeRegExp';
 import { FC, useMemo } from 'react';
 
 interface SearchTokensProps {
