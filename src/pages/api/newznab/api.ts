@@ -37,6 +37,7 @@ import { nzbAttachment, safeNzbName } from '@/utils/nzbName';
 import {
 	isIndexerToken,
 	nzbHeadName,
+	removedHeader,
 	NzbSanitizeError,
 	sanitizeNzbAsync,
 	withAlternatesMeta,
@@ -106,7 +107,7 @@ async function sendNzb(
 	res: NextApiResponse,
 	link: GrabLink,
 	xml: string,
-	removed: string,
+	removed: string[],
 	alternates: string[],
 	served: string
 ): Promise<boolean> {
@@ -126,7 +127,7 @@ async function sendNzb(
 	// On this response only; what was stored stays as it was cleaned.
 	const title = linkTitleAsName(link);
 	const named = title ? withNameMeta(xml, title) : xml;
-	res.setHeader('X-Nzb-Removed', removed.replace(/[^\x20-\x7e]/g, '') || '-');
+	res.setHeader('X-Nzb-Removed', removedHeader(removed));
 	res.setHeader('Content-Type', 'application/x-nzb; charset=utf-8');
 	res.setHeader('Content-Disposition', nzbAttachment(name));
 	res.status(200).send(withAlternatesMeta(named, alternates, served));
@@ -344,7 +345,7 @@ async function servePosting(
 				res,
 				link,
 				recleaned.xml,
-				recleaned.removed.join('; '),
+				recleaned.removed,
 				alternates,
 				servedToken
 			);
@@ -422,7 +423,7 @@ async function servePosting(
 	});
 
 	res.setHeader('X-DMM-Grab', 'fetched');
-	return sendNzb(res, link, cleaned.xml, cleaned.removed.join('; '), alternates, servedToken);
+	return sendNzb(res, link, cleaned.xml, cleaned.removed, alternates, servedToken);
 }
 
 /** The same header fold `withRateLimit` applies, for the same proxy chain. */

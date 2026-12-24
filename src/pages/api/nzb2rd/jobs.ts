@@ -13,6 +13,7 @@ import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRa
 import { repository as db } from '@/services/repository';
 import { BLOCKED_MESSAGE, isNzbBlocked, isReleaseBlocked } from '@/services/takedown/blocklist';
 import { orderCopies } from '@/services/usenetCopies';
+import { NzbSanitizeError, sanitizeNzbAsync } from '@/utils/nzbSanitize';
 import { safeNzbName } from '@/utils/nzbName';
 import { sponsorIdOfRequest } from '@/utils/requireSponsor';
 import { safeReturnPath } from '@/utils/transferContext';
@@ -159,6 +160,13 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	}
 	if (await isNzbBlocked(nzbText)) {
 		return res.status(451).json({ error: BLOCKED_MESSAGE });
+	}
+	// nzb2rd keeps the NZB it is given, so it gets the cleaned one like everyone else.
+	try {
+		nzbText = (await sanitizeNzbAsync(nzbText)).xml;
+	} catch (error) {
+		if (!(error instanceof NzbSanitizeError)) throw error;
+		return res.status(502).json({ error: error.message });
 	}
 
 	try {

@@ -51,13 +51,13 @@
  * The DOCTYPE, `poster` and `date` are all optional, so none of them are
  * emitted, and `<head>` appears only when a whitelisted meta survived.
  *
- * Four head metas can survive: `name`, `title`, `category` and `password`, the
- * same whitelist zurg's `internal/nzbclean` keeps, because each normally
- * describes the release rather than the download and SABnzbd names the job from
- * them. `title` is newznab's spelling of `name` and is written back out as
+ * Three head metas can survive: `name`, `title` and `password`, the same
+ * whitelist zurg's `internal/nzbclean` keeps, because each normally describes
+ * the release rather than the download. `category` does not: its wording is the
+ * server's own ("TV - DE > HD"), and names the server a copy came from. `title` is newznab's spelling of `name` and is written back out as
  * `name`, but only when there is no `name`: in all 1,140 library NZBs carrying
  * both, the title was an indexer's token. A value shaped like that token is dropped
- * from any of the four. Everything else in `<head>` goes, a future indexer's
+ * from any of the three. Everything else in `<head>` goes, a future indexer's
  * inventions included, which is the point of a whitelist. zurg applies the same
  * rules; keep the two in step.
  */
@@ -284,6 +284,15 @@ export function quoteFilenameInSubject(subject: string): string {
 }
 
 /**
+ * One space wherever the subject has a run of them, outside quoted names. One
+ * server writes two before the part count where every other copy of the same
+ * posting has one, which tells its copies apart.
+ */
+function evenSpacing(subject: string): string {
+	return subject.replace(/"[^"]*"|\s+/g, (part) => (part[0] === '"' ? part : ' '));
+}
+
+/**
  * How many segments are handled between two chances to yield. A single-file
  * post of a large video holds tens of thousands of segments, so yielding per
  * file alone would still hold the loop for most of the document.
@@ -331,7 +340,9 @@ function* parseFiles(
 		const subject = (file.attrs.subject ?? '').trim();
 		const stamp = SUBJECT_STAMP_RE.exec(subject);
 		files.push({
-			subject: quoteFilenameInSubject(stamp ? subject.slice(stamp[0].length) : subject),
+			subject: evenSpacing(
+				quoteFilenameInSubject(stamp ? subject.slice(stamp[0].length) : subject)
+			),
 			stamped: stamp !== null,
 			groups: [...file.body.matchAll(GROUP_RE)]
 				.map((match) => decodeEntities(match[1]).trim())
@@ -344,8 +355,9 @@ function* parseFiles(
 	return { files, droppedSegments };
 }
 
-// This report goes into X-Nzb-Removed. Both the value and the field name
-// can be unique to a download. Only use fixed labels in client responses.
+// This report is shown to people who clean their own NZB. Both the value and the
+// field name can be unique to a download, so only fixed labels go in it. For an
+// NZB DMM fetched, even those say whose it was: see `removedHeader`.
 const REPORTABLE_META_TYPES = new Set([
 	'tag',
 	'name',
@@ -355,6 +367,14 @@ const REPORTABLE_META_TYPES = new Set([
 	'x-dmm-id',
 	'x-dmm-alternates',
 ]);
+
+/**
+ * `X-Nzb-Removed` for an NZB from an indexer: whether anything came off, never
+ * what. Which metas, comments or DOCTYPE an NZB had is one server's format.
+ */
+export function removedHeader(removed: string[]): string {
+	return removed.length > 0 ? 'identifying metadata' : '-';
+}
 
 function describeStripped(
 	xml: string,
@@ -523,7 +543,6 @@ function* sanitizeSteps(xml: string, options: SanitizeOptions): Generator<void, 
 	const name = nameMeta ?? titleMeta;
 	const release = (value: string | undefined) =>
 		value && !isIndexerToken(value) ? value : undefined;
-	const category = release(metas.category);
 	const password = keepPassword ? release(metas.password) : undefined;
 
 	const { files: parsed, droppedSegments } = yield* parseFiles(xml);
@@ -548,7 +567,6 @@ function* sanitizeSteps(xml: string, options: SanitizeOptions): Generator<void, 
 	// what makes the cleaned file cacheable per release rather than per source.
 	const head: string[] = [];
 	if (name) head.push(`\t\t<meta type="name">${escapeText(name)}</meta>`);
-	if (category) head.push(`\t\t<meta type="category">${escapeText(category)}</meta>`);
 	if (password) head.push(`\t\t<meta type="password">${escapeText(password)}</meta>`);
 	if (head.length > 0) {
 		lines.push('\t<head>', ...head, '\t</head>');
@@ -580,7 +598,6 @@ function* sanitizeSteps(xml: string, options: SanitizeOptions): Generator<void, 
 	const kept: string[] = [];
 	if (name) kept.push('name');
 	if (name !== undefined && metas.title === name) kept.push('title');
-	if (category) kept.push('category');
 	if (password) kept.push('password');
 	const removed = describeStripped(xml, metas, kept, usable);
 

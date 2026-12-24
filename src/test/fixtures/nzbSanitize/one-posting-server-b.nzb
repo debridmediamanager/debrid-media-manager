@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nzb PUBLIC "-//newzBin//DTD NZB 1.1//EN" "http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd">
+<nzb xmlns="http://www.newzbin.com/DTD/2003/nzb">
+<file poster="cmVs@example.invalid" date="1700000007" subject="[1/3] &quot;Example.Show.S01E01.1080p.WEB-DL-GRP.mkv.vol0+1.par2&quot; yEnc  (1/2)">
+ <groups>
+  <group>alt.binaries.sample</group>
+ </groups>
+ <segments>
+  <segment bytes="738999" number="1">f1p1AbCd@example</segment>
+  <segment bytes="738998" number="2">f1p2AbCd@example</segment>
+ </segments>
+</file>
+<file poster="cmVs@example.invalid" date="1700000014" subject="[2/3] &quot;Example.Show.S01E01.1080p.WEB-DL-GRP.mkv.par2&quot; yEnc  (1/1)">
+ <groups>
+  <group>alt.binaries.sample</group>
+ </groups>
+ <segments>
+  <segment bytes="738999" number="1">f2p1AbCd@example</segment>
+ </segments>
+</file>
+<file poster="cmVs@example.invalid" date="1700000021" subject="[3/3] &quot;Example.Show.S01E01.1080p.WEB-DL-GRP.mkv&quot; yEnc  (1/3)">
+ <groups>
+  <group>alt.binaries.sample</group>
+ </groups>
+ <segments>
+  <segment bytes="738999" number="1">f3p1AbCd@example</segment>
+  <segment bytes="738998" number="2">f3p2AbCd@example</segment>
+  <segment bytes="738997" number="3">f3p3AbCd@example</segment>
+ </segments>
+</file>
+</nzb>

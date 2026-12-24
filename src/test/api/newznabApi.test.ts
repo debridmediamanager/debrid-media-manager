@@ -1145,8 +1145,8 @@ describe('GET /api/newznab/api grab', () => {
 		expect(res._getHeaders()['Content-Disposition']).toContain(
 			'filename="Some.Release.2160p.WEB.nzb"'
 		);
-		expect(res._getHeaders()['X-Nzb-Removed']).toContain('<meta type="tag">');
-		expect(res._getHeaders()['X-Nzb-Removed']).not.toContain('0a624180.27889905291');
+		// Which metas, comments or DOCTYPE came off tells one server's NZBs from another's.
+		expect(res._getHeaders()['X-Nzb-Removed']).toBe('identifying metadata');
 	});
 
 	it('stores what it served, so the next grab of it is free', async () => {
@@ -1226,8 +1226,7 @@ describe('GET /api/newznab/api grab', () => {
 		expect(xml).toContain('<group>alt.binaries.misc</group>');
 		expect(xml).toContain('first-article@news');
 		expect(xml).toContain('<meta type="name">Some.Release.2160p.WEB</meta>');
-		expect(res._getHeaders()['X-Nzb-Removed']).toContain('newsgroups');
-		expect(res._getHeaders()['X-Nzb-Removed']).not.toContain('private-');
+		expect(res._getHeaders()['X-Nzb-Removed']).toBe('identifying metadata');
 		// And the stale object is replaced, so the next grab of it is current.
 		expect(mockPutStored).toHaveBeenCalledWith('ds', 'first-native-id', sanitizeNzb(xml).xml);
 		expect(xml).toBe(withAlternatesMeta(sanitizeNzb(xml).xml, [], token()));
@@ -2255,7 +2254,7 @@ describe('GET /api/newznab/api names the NZB it serves after the release', () =>
 		expect(body(res).match(/<head>/g)).toHaveLength(1);
 	});
 
-	it('adds the name ahead of a category and a password the NZB kept', async () => {
+	it('adds the name ahead of the password the NZB kept, and serves no category', async () => {
 		nzbBody = DS_NZB.replace(
 			'\t\t<meta type="tag">',
 			'\t\t<meta type="category">Movies &gt; HD</meta>\n\t\t<meta type="password">pw&amp;1</meta>\n\t\t<meta type="tag">'
@@ -2265,11 +2264,11 @@ describe('GET /api/newznab/api names the NZB it serves after the release', () =>
 		expect(parses(body(res))).toBe(true);
 		expect(body(res).match(/<head>/g)).toHaveLength(1);
 		expect(metas(res, 'name')).toEqual([LIMITED]);
-		expect(metas(res, 'category')).toEqual(['Movies &gt; HD']);
+		expect(metas(res, 'category')).toEqual([]);
 		expect(metas(res, 'password')).toEqual(['pw&amp;1']);
 		// Today's sanitizer reads it back as it wrote it, name first.
 		expect(sanitizeNzb(body(res)).xml).toContain(
-			`<head>\n\t\t<meta type="name">${LIMITED}</meta>\n\t\t<meta type="category">`
+			`<head>\n\t\t<meta type="name">${LIMITED}</meta>\n\t\t<meta type="password">`
 		);
 	});
 

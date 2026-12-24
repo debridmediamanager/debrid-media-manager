@@ -76,9 +76,8 @@ describe('GET /api/nzb2rd/download', () => {
 		expect(headers['Content-Type']).toBe('application/x-nzb; charset=utf-8');
 		expect(headers['Content-Disposition']).toContain('filename="My.Release.1080p.nzb"');
 		expect(headers['Content-Disposition']).toContain("filename*=UTF-8''My.Release.1080p.nzb");
-		expect(headers['X-Nzb-Removed']).toContain('<meta type="tag">');
-		expect(headers['X-Nzb-Removed']).not.toContain('0a624180.27889905291');
-		expect(headers['X-Nzb-Removed']).toContain('DOCTYPE');
+		// Which metas, comments or DOCTYPE came off tells one server's NZBs from another's.
+		expect(headers['X-Nzb-Removed']).toBe('identifying metadata');
 	});
 
 	it('falls back to the release id when no title is given', async () => {

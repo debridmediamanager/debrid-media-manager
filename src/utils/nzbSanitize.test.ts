@@ -270,7 +270,7 @@ describe('sanitizeNzb', () => {
 
 // --- the head whitelist --------------------------------------------------
 //
-// `name`, `title`, `category` and `password` describe the release, not the
+// `name`, `title` and `password` describe the release, not the
 // download: identical for everyone who grabs it, and what SABnzbd names the job
 // from. Everything else in <head> is still dropped, watermarks included.
 
@@ -279,7 +279,7 @@ describe('sanitizeNzb head metas', () => {
 			<segment bytes="739000" number="1">part1@news</segment>
 		</segments></file>`;
 
-	it('keeps name and category beside the password, in a fixed order', () => {
+	it('keeps the name beside the password, in a fixed order, and drops the category', () => {
 		const result = sanitizeNzb(
 			`<nzb><head>
 				<meta type="password">houseofusenet</meta>
@@ -290,11 +290,11 @@ describe('sanitizeNzb head metas', () => {
 
 		expect(result.xml).toContain(`\t<head>
 \t\t<meta type="name">Some.Release.S01E01.1080p</meta>
-\t\t<meta type="category">TV &gt; HD</meta>
 \t\t<meta type="password">houseofusenet</meta>
 \t</head>`);
-		expect(result.removed).toEqual([]);
+		expect(result.removed).toEqual(['<meta type="category">']);
 	});
+
 
 	// newznab's spelling of the same field. Emitting both would let a downstream
 	// reader pick either one and get a different job name.
@@ -729,5 +729,39 @@ describe('withAlternatesMeta', () => {
 	it('leaves an NZB with no posting to name as it is', () => {
 		const cleaned = sanitizeNzb(GEEK_A).xml;
 		expect(withAlternatesMeta(cleaned, [])).toBe(cleaned);
+	});
+});
+
+// --- one posting, two servers --------------------------------------------
+//
+// On 2026-12-24 five postings the store held from two servers each were compared.
+// Articles, sizes and order were the same in every pair. What still told the
+// copies apart after cleaning was one server's category wording and another's
+// second space before the part count. The fixtures keep that structure with
+// made-up names, ids and values.
+
+describe('sanitizeNzb across servers', () => {
+	const copy = (server: string) =>
+		readFileSync(
+			path.join(process.cwd(), `src/test/fixtures/nzbSanitize/one-posting-${server}.nzb`),
+			'utf8'
+		);
+
+	it('cleans two servers\u2019 copies of one posting to the same bytes', () => {
+		const a = sanitizeNzb(copy('server-a')).xml;
+		const b = sanitizeNzb(copy('server-b')).xml;
+
+		expect(a).toBe(b);
+		expect(a).not.toMatch(/category|HD<|poster|newznab/i);
+	});
+
+	it('leaves the spaces inside a quoted filename alone', () => {
+		const { xml } = sanitizeNzb(
+			`<nzb><file subject="[1/1]  - &quot;Two  Spaces.mkv&quot;  yEnc  (1/1)"><groups><group>a.b.c</group></groups><segments>
+			<segment bytes="739000" number="1">part1@news</segment>
+		</segments></file></nzb>`
+		);
+
+		expect(xml).toContain('subject="[1/1] - &quot;Two  Spaces.mkv&quot; yEnc (1/1)"');
 	});
 });

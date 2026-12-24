@@ -279,8 +279,8 @@ before, and the stale fallback is unchanged.
    write the cleaned XML to the store best-effort (a write failure logs and still
    serves), serve.
 6. Response: `Content-Type: application/x-nzb`, RFC-5987 dual-filename
-   `Content-Disposition`, and `X-Nzb-Removed` describing what sanitization stripped
-   (`-` on a store hit). When the release has other postings, the served NZB carries
+   `Content-Disposition`, and `X-Nzb-Removed`: `identifying metadata` when sanitization
+   took something off, else `-`. Never what: that would describe the upstream. When the release has other postings, the served NZB carries
    `<meta type="x-dmm-alternates">token1,token2</meta>` in its `<head>` (one is made
    when absent): their grab tokens, never qualified ids, dead ones last, for nzb2rd's
    SABnzbd `addfile` to fetch in turn through `/api/nzb2rd/download`, which takes a
@@ -319,8 +319,8 @@ fetch count).
 
 `src/utils/nzbSanitize.ts` — a whitelist rebuild, not a strip-list (see the module
 docstring for the measured watermarks that motivated it). For this endpoint it also
-preserves the `name`/`title` (normalized to `name`), `category`, and `password` head
-metas — per-release rather than per-download, and the password meta is load-bearing for
+preserves the `name`/`title` (normalized to `name`) and `password` head metas (not
+`category`, whose wording names the upstream) — per-release rather than per-download, and the password meta is load-bearing for
 upstreams that serve header-encrypted RAR releases with the password in the NZB — and
 flags (never drops) files whose summed segment bytes fall under 4 KB
 (`plantedSuspects`): a genuine Usenet file is never that small; a planted one-segment

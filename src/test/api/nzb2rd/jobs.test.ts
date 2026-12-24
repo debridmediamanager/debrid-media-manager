@@ -41,6 +41,10 @@ const body = (over: Record<string, unknown> = {}) => ({
 	...over,
 });
 
+/** As an indexer serves it: a per-download tag, its category wording, a poster and a date. */
+const SERVED_NZB = `<nzb><head><meta type="tag">0a1b2c3d.111</meta><meta type="category">TV - XX &gt; HD</meta><meta type="password">pw1</meta></head>
+<file poster="stamp@example.invalid" date="1700000000" subject="[1/1] &quot;a.mkv&quot; yEnc (1/1)"><groups><group>alt.binaries.example</group></groups><segments><segment bytes="739000" number="1">part1@news</segment></segments></file></nzb>`;
+
 const run = async (over: Record<string, unknown> = {}) => {
 	const req = createMockRequest({ method: 'POST', body: body(over) });
 	const res = createMockResponse();
@@ -59,7 +63,7 @@ beforeEach(() => {
 	mockRepo.getNzb2rdTransfers = vi.fn().mockResolvedValue([]);
 	mockRepo.getUsenetDead = vi.fn().mockResolvedValue([]);
 	mockOwnJobs.mockResolvedValue(new Set());
-	mockFetchNzb.mockResolvedValue('<nzb></nzb>');
+	mockFetchNzb.mockResolvedValue(SERVED_NZB);
 	mockSubmit.mockResolvedValue({ status: 201, data: { id: 'job-1', status: 'pending' } });
 	global.fetch = vi.fn().mockResolvedValue({
 		status: 200,
@@ -394,6 +398,26 @@ describe('POST /api/nzb2rd/jobs — takedown', () => {
 		);
 		const res = await run({ title: 'innocent.name' });
 		expect(res.status).toHaveBeenCalledWith(451);
+		expect(mockSubmit).not.toHaveBeenCalled();
+	});
+});
+
+describe('the NZB handed to nzb2rd', () => {
+	it('is cleaned first, with its articles and password kept', async () => {
+		await run();
+
+		const { nzbText } = mockSubmit.mock.calls[0][0];
+		expect(nzbText).not.toMatch(/0a1b2c3d|category|poster|date=|alt\.binaries\.example/);
+		expect(nzbText).toContain('<meta type="password">pw1</meta>');
+		expect(nzbText).toContain('&quot;a.mkv&quot;');
+		expect(nzbText).toContain('>part1@news</segment>');
+	});
+
+	it('is never sent when it cannot be cleaned', async () => {
+		mockFetchNzb.mockResolvedValue('<nzb></nzb>');
+		const res = await run();
+
+		expect(res._getStatusCode()).toBe(502);
 		expect(mockSubmit).not.toHaveBeenCalled();
 	});
 });

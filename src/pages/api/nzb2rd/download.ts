@@ -5,7 +5,7 @@ import { BLOCKED_MESSAGE, isNzbBlocked } from '@/services/takedown/blocklist';
 import { asTokens, orderCopies } from '@/services/usenetCopies';
 import { getClientIpFromRequest } from '@/utils/clientIp';
 import { nzbAttachment, safeNzbName } from '@/utils/nzbName';
-import { NzbSanitizeError, sanitizeNzbAsync, withAlternatesMeta } from '@/utils/nzbSanitize';
+import { NzbSanitizeError, removedHeader, sanitizeNzbAsync, withAlternatesMeta } from '@/utils/nzbSanitize';
 import { validateOwnPageRequest } from '@/utils/ownPageRequest';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
@@ -87,7 +87,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 
 	// Readable by the fetch that asked for it, so the toast can say what came off
 	// rather than claiming a clean-up that may have found nothing to do.
-	res.setHeader('X-Nzb-Removed', cleaned.removed.join('; ').replace(/[^\x20-\x7e]/g, '') || '-');
+	res.setHeader('X-Nzb-Removed', removedHeader(cleaned.removed));
 	res.setHeader('Content-Type', 'application/x-nzb; charset=utf-8');
 	res.setHeader('Content-Disposition', nzbAttachment(name));
 	// The cleaned file is byte-identical for every caller, and each miss spends an
