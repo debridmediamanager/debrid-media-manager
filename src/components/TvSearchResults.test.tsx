@@ -4,6 +4,7 @@ import myLoveEunDong from '@/test/fixtures/torbox/my-love-eun-dong-checkcached.j
 import { OUTER_LIMITS, outerLimitsVideos } from '@/test/utils/internetArchiveFixtures';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import ptt from 'parse-torrent-title';
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import TvSearchResults from './TvSearchResults';
@@ -95,6 +96,25 @@ describe('TvSearchResults', () => {
 
 	afterEach(() => {
 		cleanup();
+	});
+
+	// A season page draws again on every key typed in its search box. Reading each
+	// file name again each time froze a page of season packs for over a second a key.
+	it('reads each file name once, however often it draws', () => {
+		const parse = vi.spyOn(ptt, 'parse');
+		const files = outerLimitsVideos().map((file, index) => ({
+			fileId: index,
+			filename: file.path,
+			filesize: file.bytes,
+		}));
+		const names = new Set(files.map((file) => file.filename.split('/').pop()));
+		const pack = { ...baseTvResult, files, rdFiles: files, tbFiles: files };
+		const { rerender, props } = renderTv({ filteredResults: [pack] });
+		expect(parse.mock.calls.length).toBeLessThanOrEqual(names.size);
+		parse.mockClear();
+		rerender(<TvSearchResults {...props} filteredResults={[{ ...pack }]} />);
+		expect(parse).not.toHaveBeenCalled();
+		parse.mockRestore();
 	});
 
 	// Names, displayed sizes, video counts and RD states from the two reported screenshots.

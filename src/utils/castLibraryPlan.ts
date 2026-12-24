@@ -25,8 +25,25 @@ const SEASON_IN_CHAPTER = /\bcap(?:[ií]tulo)?[ ._]?(\d{1,2})(\d{2})(?!\d)/i;
  * always done for absolutely numbered fansubs. A movie's file never comes here:
  * `Part 2` of a film is not an episode.
  */
-export const showEpisodeOf = (filename: string): FileEpisode | null => {
+export const showEpisodeOf = (filename: string): Readonly<FileEpisode> | null => {
 	const name = filename.split('/').pop() || filename;
+	const known = readEpisodes.get(name);
+	if (known !== undefined) return known;
+	const episode = readShowEpisode(name);
+	if (readEpisodes.size >= MAX_READ_EPISODES) readEpisodes.clear();
+	readEpisodes.set(name, episode);
+	return episode;
+};
+
+/**
+ * Names already read. The season page asks for every file of every pack each
+ * time it draws, once per provider's copy of the list, and parsing them again
+ * made each key typed in its search box take over a second.
+ */
+const readEpisodes = new Map<string, Readonly<FileEpisode> | null>();
+const MAX_READ_EPISODES = 50_000;
+
+const readShowEpisode = (name: string): FileEpisode | null => {
 	const info = ptt.parse(name);
 	if (info.episode == null) return null;
 	if (info.season != null) return { season: info.season, episode: info.episode };
