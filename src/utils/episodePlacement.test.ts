@@ -517,6 +517,27 @@ describe('tokens a name runs in, pads or brackets (PlacementMiss, 2026-12-24)', 
 	])('numbers no extra by one: %s', (file) => {
 		const release = 'South.Park.S13.1080p.BluRay.x264-FLHD';
 		expect(fileNumbers(release, 'Extras', file, false)).toBeNull();
+		expect(fileNumbers(release, '', file, false)).toBeNull();
+	});
+
+	it('numbers no extra in a folder of them by a season of three digits', () => {
+		const release = 'House.Hunters.International.S197.1080p.WEB-DL';
+		const file = 'House.Hunters.International.S197E01.Deleted.Scenes.mkv';
+		expect(fileNumbers(release, 'Extras', file, false)).toBeNull();
+		expect(fileNumbers(release, '', 'House.Hunters.International.S197E01.mkv', false)).toEqual({
+			season: 197,
+			episode: 1,
+			end: null,
+		});
+	});
+
+	it('takes a pack that holds extras beside its episodes for no folder of them', () => {
+		const pack = 'American Horror Story Seasons 1 to 9 with Extras [NetflixRip]';
+		const file = '[S01.E03] American Horror Story - Murder House.mp4';
+		expect(fileNumbers(pack, `${pack}/Season 1`, file, false)).toMatchObject({
+			season: 1,
+			episode: 3,
+		});
 	});
 
 	it('titles a run-in token by what follows it', () => {

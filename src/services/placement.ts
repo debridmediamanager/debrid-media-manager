@@ -1346,34 +1346,24 @@ async function namesakeLook(
 	};
 	// a name that is a show's whole is that show's: `This.Is.Us` is no American `This Is`
 	const named = [dated, exact, local].find((ids) => ids.length) ?? [];
-	const fitting = await ofYear(
-		named === dated ? null : parsed.year,
-		named,
-		await on(named),
-		sources
-	);
-	if (short && parsed.year && fitting.unsure) return placed;
-	// the show begun that year does not list the episode, which may only be behind: another's title
-	// says whose it is (`S02E114.Dave`, a British contestant, on the South African series)
-	if (fitting.unsure) {
-		const sure: PlacedRelease[] = [];
-		for (const there of fitting.shows) {
-			const { alike, other } = await titledSo(release, there, sources);
-			if (alike > other) sure.push(there);
-		}
-		return sure.length === 1 ? sure[0] : placed;
-	}
-	const better = fitting.shows;
+	const listed = await on(named);
+	// a title that is an episode's says more than any year: `Shameless.2010.S07E05.Own.Your.Shit` is
+	// the American series', though the British aired its S7E5 that year
+	const titled = await titledAlike(release, listed, sources);
+	const dating = await ofYear(named === dated ? null : parsed.year, named, listed, sources);
+	const ofThen = dating.unsure ? [] : dating.shows;
+	const better = !titled.alike.length
+		? ofThen.filter((there) => titled.contradicted || !titled.other.includes(there))
+		: titled.sure
+			? titled.alike
+			: titled.alike.filter((there) => ofThen.includes(there));
 	const most = better.filter((there) => count(there) === Math.max(...better.map(count)));
-	const agreed = most.length > 1 ? await titledAlike(release, most, sources) : most;
-	const made = agreed.length > 1 ? await streamedOn(release, agreed, sources) : agreed;
-	const timed = made.length > 1 ? await runsAsLong(release, made, sources) : made;
 	// a show named otherwise is the release's where its episodes are titled as the files are, and no
 	// show of the very name could be: `101.Dalmatians.S02E53`, TMDB's 101 Dalmatians: The Series
 	if (
 		unnamed &&
 		!short &&
-		(!named.length || (most.length > 1 && !agreed.length)) &&
+		(!named.length || titled.contradicted) &&
 		titlesOf(release).some((own) => letters(own).length >= 8)
 	) {
 		const proven: PlacedRelease[] = [];
@@ -1385,11 +1375,15 @@ async function namesakeLook(
 		}
 		if (proven.length === 1) return proven[0];
 	}
-	// a dub's title is none of theirs, but the service made one: `Big.Mouth.S01E02.Todos.Sangran.NF`
-	if (most.length > 1 && !agreed.length) {
-		const own = await madeFor(release, most, sources);
-		return own.length === 1 ? own[0] : placed;
-	}
+	// a title none of them gives is a dub's, or another show's: then only one the service made is
+	// taken by it (`Big.Mouth.S01E02.Todos.Sangran.NF`), never one for want of a rival's
+	const made =
+		most.length < 2
+			? most
+			: titled.contradicted && servedBy(release.name)
+				? await madeFor(release, most, sources)
+				: await streamedOn(release, most, sources);
+	const timed = made.length > 1 ? await runsAsLong(release, made, sources) : made;
 	// a rip of a streaming service leaves the year out of a remake's name too (both MacGyvers are on
 	// Prime Video), so there a name without one says nothing
 	const [best, ...tied] =
@@ -1559,76 +1553,97 @@ function titlesOf(release: PlaceRequest): string[] {
 }
 
 /**
- * How many of a release's files are titled as the episode they are placed on, and how many
- * otherwise, with the letters of the longest title alike. Where TMDB calls it `Episode 5`, which says
- * neither, TVDB's title at the file's own numbers does: the British Shameless' S6E5 is its
- * "Miscarriage of Marriage", as the file is.
+ * How many of a release's files are titled as the episode of their own numbers, which they are
+ * placed on, and how many otherwise, with the letters of the longest title alike. Where TMDB calls
+ * it `Episode 5`, which says neither, TVDB's title does: the British Shameless' S6E5 is its
+ * "Miscarriage of Marriage", as the file is. An episode found by its title at other numbers counts
+ * half, and only by a long title: `Spider.Man.S01E12.Halloween.Moon` is TMDB's S1E11, but every
+ * Deal or No Deal has a Dave.
  */
 async function titledSo(
 	release: PlaceRequest,
 	there: PlacedRelease,
 	sources: PlacementSources
-): Promise<{ alike: number; other: number; letters: number }> {
+): Promise<{ alike: number; other: number; letters: number; sure: boolean }> {
 	const single = release.files.length === 1;
 	const tvdbId = (await sources.show(there.tmdbId!))?.external_ids?.tvdb_id;
 	const listed = (tvdbId ? await sources.tvdbEpisodes?.(tvdbId) : null) ?? [];
 	const titles = titlesOf(release);
-	const score = { alike: 0, other: 0, letters: 0 };
+	const score = { alike: 0, other: 0, letters: 0, sure: false };
 	const own = (name: unknown) => {
 		const text = typeof name === 'string' ? titleText(name)?.whole : undefined;
 		return text && !GENERIC.test(text) ? letters(text) : '';
 	};
+	const same = (asked: string, name: string) =>
+		asked === name ||
+		(Math.min(asked.length, name.length) >= 4 &&
+			(asked.includes(name) ||
+				name.includes(asked) ||
+				distance(asked, name) <= Math.floor(name.length / 5)));
 	for (const [at, file] of there.files.entries()) {
 		if (file.season === null || file.episode === null) continue;
 		const { folder, path } = release.files[at];
 		const numbers = titles[at] ? fileNumbers(release.name, folder, path, single) : null;
-		if (!numbers) continue;
 		const asked = letters(titles[at]);
+		if (!numbers || !asked) continue;
 		const rows = (await sources.season(there.tmdbId!, file.season))?.episodes ?? [];
-		const name =
-			own(rows.find((row: any) => row?.episode_number === file.episode)?.name) ||
-			own(
-				listed.find(
-					(row) => row.seasonNumber === numbers.season && row.number === numbers.episode
-				)?.name
-			);
-		if (!asked || !name) continue;
-		const alike =
-			asked === name ||
-			(Math.min(asked.length, name.length) >= 4 &&
-				(asked.includes(name) ||
-					name.includes(asked) ||
-					distance(asked, name) <= Math.floor(name.length / 5)));
-		// a title of two or three letters is as likely a tag
-		if (!alike && asked.length < 4) continue;
-		score[alike ? 'alike' : 'other']++;
-		if (alike) score.letters = Math.max(score.letters, Math.min(asked.length, name.length));
+		const tmdb = own(rows.find((row: any) => row?.episode_number === file.episode)?.name);
+		const tvdb = own(
+			listed.find(
+				(row) => row.seasonNumber === numbers.season && row.number === numbers.episode
+			)?.name
+		);
+		const name = tmdb || tvdb;
+		if (!name) continue;
+		if (!same(asked, name)) {
+			// a title of two or three letters is as likely a tag
+			if (asked.length >= 4) score.other++;
+			continue;
+		}
+		const numbered =
+			numbers.season === null ||
+			(numbers.season === file.season && numbers.episode === file.episode);
+		const sure = numbered || (tvdb && same(asked, tvdb));
+		if (!sure && Math.min(asked.length, name.length) < 8) continue;
+		score.alike += sure ? 1 : 0.5;
+		score.sure ||= Boolean(sure);
+		score.letters = Math.max(score.letters, Math.min(asked.length, name.length));
 	}
 	return score;
 }
 
 /**
- * Of shows a release places as well on, those whose episodes are titled as its files are:
- * `Shameless.S07E05.Own.Your.Shit` is the American series', not the British. Shows whose own
- * titles there differ are ruled out even where none agrees, as `Horizon.High` rules out every
- * Spider-Man whose S1E2 is another story.
+ * Of shows a release is placed on, those whose episodes are titled as its files are, best first
+ * told apart (`Shameless.S07E05.Own.Your.Shit` is the American series', not the British), and
+ * those titled otherwise. `contradicted` where the files' titles are none of the shows': the one
+ * that titles nothing is no more the release's for that (`Shameless.S01E05.Tres.Chicos` is no
+ * Russian Shameless).
  */
 async function titledAlike(
 	release: PlaceRequest,
 	shows: PlacedRelease[],
 	sources: PlacementSources
-): Promise<PlacedRelease[]> {
+): Promise<{
+	alike: PlacedRelease[];
+	other: PlacedRelease[];
+	contradicted: boolean;
+	sure: boolean;
+}> {
 	const scores = await Promise.all(
 		shows.map(async (there) => {
-			const { alike, other } = await titledSo(release, there, sources);
-			return alike - other;
+			const { alike, other, sure } = await titledSo(release, there, sources);
+			return { net: alike - other, sure };
 		})
 	);
-	const best = Math.max(...scores);
-	const left = shows.filter((_, at) => scores[at] === best);
-	// nor is one the release's only because nothing titles its episode and the others' differ:
-	// `Shameless.S01E05.Tres.Chicos` is no Russian Shameless
-	return best < 0 || (best === 0 && left.length === 1) ? [] : left;
+	const best = Math.max(0, ...scores.map(({ net }) => net));
+	const alike = best > 0 ? shows.filter((_, at) => scores[at].net === best) : [];
+	const other = shows.filter((_, at) => scores[at].net < 0);
+	return {
+		alike,
+		other,
+		contradicted: shows.length > 1 && !alike.length && other.length >= shows.length - 1,
+		sure: scores.some(({ net, sure }) => net === best && sure),
+	};
 }
 
 /** The year a show a release is placed on began, and those the season and episode it is placed on aired. */

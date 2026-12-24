@@ -268,6 +268,8 @@ const EXTRAS_FOLDER =
 // or one named for them beside other words: Farscape's `Farscape Extras/Season 02 Extras`, La Femme
 // Nikita's `LFN - Deleted Scenes`
 const EXTRAS_WORD = /\b(?:extras?|bonus|featurettes?|behind the scenes|deleted scenes)\b/i;
+// but a pack that holds them beside its episodes is no folder of them: `… Seasons 1 to 9 with Extras`
+const WITH_EXTRAS = /(?:\b(?:with|including|incl\.?)|[+&])\s+(?:extras?|bonus|featurettes?)\b/gi;
 // A number in brackets before the title, no group's name: La Femme Nikita's `[1x01] Nikita`, My
 // Life as a Teenage Robot's `Season 1/[10] Speak No Evil [The Cyclonus Horde]`; never a season 0,
 // which is a group (`[0x539] Seishun Buta Yarou…`)
@@ -624,7 +626,8 @@ export function fileNumbers(
 	// Suits' `Extras/Season 03/Episode 16 Alternate Opening`; never the show's own name (Ricky
 	// Gervais' `Extras Season 1`) nor the release's own folder (`Adventure Time … + Extras`)
 	const extras = (part: string) => {
-		const word = EXTRAS_WORD.exec(part)?.[0];
+		// a pack that holds extras beside its episodes is no folder of them: `Seasons 1 to 9 with Extras`
+		const word = EXTRAS_WORD.exec(part.replace(WITH_EXTRAS, ' '))?.[0];
 		return Boolean(
 			word &&
 			part.trim() !== release.trim() &&
@@ -634,12 +637,13 @@ export function fileNumbers(
 	const extra = Boolean(
 		folder?.split('/').some((part) => EXTRAS_FOLDER.test(part.trim()) || extras(part))
 	);
-	// a padded or bracketed token numbers no extra
 	const bare = file.replace(EXTENSION, '');
-	const named =
-		extra && !sceneNumbers(bare.replace(LEADING_GROUPS, ''))
-			? bare
-			: unbracketed(tokened(bare));
+	// a padded, long, bracketed or run-in token numbers no extra, in a folder of them or named so
+	const unusual = [PADDED_SEASON, LONG_SEASON, BRACKETED_TOKEN, RUN_IN_TOKEN].some(
+		(token) => bare.search(token) >= 0
+	);
+	if (unusual && (extra || extras(bare.replace(/[._-]+/g, ' ')))) return null;
+	const named = unbracketed(tokened(bare));
 	const stem = OVA_NUMBER.test(named) ? named.replace(ZURG_EXTRA, '') : named;
 	if (SAMPLE.test(stem) || EXTRA_SUFFIX.test(stem)) return null;
 	const below = (folder?.split('/').pop() ?? '').trim();

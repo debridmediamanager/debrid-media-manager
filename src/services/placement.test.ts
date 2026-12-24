@@ -3513,10 +3513,10 @@ describe('releases zurg asked about that DMM placed nowhere (PlacementMiss, 2026
 	});
 
 	// names made up from the recorded releases of the same shows, over the answers recorded for those
-	const askAs = async (like: string, name: string, path = `${name}.mkv`) => {
+	const askAs = async (like: string, name: string, path = `${name}.mkv`, duration?: number) => {
 		const { request } = showsOfOneName.cases.find((c) => c.request.name.startsWith(like))!;
 		const { releases } = await place(
-			[{ ...(request as PlaceRequest), name, files: [{ path, folder: '' }] }],
+			[{ ...(request as PlaceRequest), name, files: [{ path, folder: '', duration }] }],
 			Infinity,
 			recordedSources(showsOfOneName.answers),
 			async (list) => list.map(() => null)
@@ -3534,6 +3534,10 @@ describe('releases zurg asked about that DMM placed nowhere (PlacementMiss, 2026
 		// the country leaves the year to be read: 2005's series lists it, 2023's not yet
 		['Deal.or.No.Deal.2023.S03E23', 'Deal.or.No.Deal.UK.2023.S03E23-Geri.1080p.WEB-DL'],
 		['Deal.or.No.Deal.2023.S02E114', 'Deal.or.No.Deal.S2025.E114.Dave.1080p.WEB-DL'],
+		// a first name is some other episode's too, at other numbers
+		['Deal.or.No.Deal.2023.S02E114', 'Deal.or.No.Deal.S02E114.Dave.1080p.WEB-DL'],
+		// the series of 1994 titles its S1E11 so, and that of 2017 its S1E24
+		['Spider.Man.S01E12', 'Spider.Man.2017.S01E24.The.Hobgoblin.1.1080p.DSNP.WEB-DL'],
 	])('and takes no show only for want of another: %s as %s', async (like, name) => {
 		expect(await askAs(like, name)).toEqual([null, null, null]);
 	});
@@ -3542,6 +3546,16 @@ describe('releases zurg asked about that DMM placed nowhere (PlacementMiss, 2026
 		// the American series began in 2011, the British aired this one then, on the service named
 		const name = 'Shameless.2011.S08E01.The.Night.Before.1080p.ALL4.WEB-DL';
 		expect(await askAs('Shameless.S01E04', name)).toEqual([1906, 8, 1]);
+	});
+
+	it('takes the show that titles the episode so over the one that aired its own that year', async () => {
+		const name = 'Shameless.2010.S07E05.Own.Your.Shit.1080p.AMZN.WEB-DL';
+		expect(await askAs('Shameless.S07E05', name)).toEqual([34307, 7, 5]);
+	});
+
+	it('tells shows apart by running time where a dub titles the episode', async () => {
+		const name = 'Big.Mouth.S01E02.Todos.Sangran.1080p.WEB-DL';
+		expect(await askAs('Big.Mouth.S01E01', name, undefined, 1500)).toEqual([74204, 1, 2]);
 	});
 
 	it.each([
