@@ -149,6 +149,10 @@
 	content-visibility: visible;
 }
 
+[data-scroll-restoring] {
+	overflow-anchor: none;
+}
+
 .result-grid .haptic-sm {
 	min-height: 1.5rem;
 	max-width: 100%;

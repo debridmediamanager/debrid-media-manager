@@ -123,6 +123,13 @@ describe('App', () => {
 		vi.useFakeTimers();
 		const scrollToSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 		Object.defineProperty(window, 'scrollY', { value: 42, writable: true });
+		vi.stubGlobal(
+			'ResizeObserver',
+			class {
+				observe() {}
+				disconnect() {}
+			}
+		);
 		const Page = () => <div>Library</div>;
 		sessionStorage.setItem('scrollPos_/library', '150');
 		mockRouter.pathname = '/library';
@@ -130,13 +137,15 @@ describe('App', () => {
 
 		renderApp(Page);
 
+		expect(scrollToSpy).toHaveBeenCalledWith(0, 150);
+
 		expect(routeChangeHandlers.routeChangeStart).toHaveLength(1);
+		window.dispatchEvent(new Event('wheel'));
+		window.dispatchEvent(new Event('scroll'));
 		routeChangeHandlers.routeChangeStart[0]('/browse');
 		expect(sessionStorage.getItem('scrollPos_/library')).toBe('42');
 
-		vi.advanceTimersByTime(1000);
-		expect(scrollToSpy).toHaveBeenCalled();
-
+		vi.unstubAllGlobals();
 		scrollToSpy.mockRestore();
 		vi.useRealTimers();
 	});

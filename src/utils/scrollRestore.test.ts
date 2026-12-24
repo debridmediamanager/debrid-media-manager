@@ -3,13 +3,126 @@ import { restoreScroll, saveScroll } from './scrollRestore';
 
 const drawsEveryCard = () => document.documentElement.hasAttribute('data-scroll-restored');
 
+let resize = () => {};
+let pageHeight = 0;
+
 describe('restoreScroll', () => {
 	beforeEach(() => {
 		vi.useFakeTimers();
 		sessionStorage.clear();
-		window.scrollTo = vi.fn();
+		vi.stubGlobal(
+			'ResizeObserver',
+			class {
+				constructor(callback: () => void) {
+					resize = callback;
+				}
+				observe() {}
+				disconnect() {
+					resize = () => {};
+				}
+			}
+		);
+		pageHeight = 10_000;
+		vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockImplementation(
+			() => pageHeight
+		);
+		vi.stubGlobal('innerHeight', 800);
+		vi.stubGlobal('scrollY', 0);
+		window.scrollTo = vi.fn((_x: number, y: number) => {
+			vi.stubGlobal('scrollY', Math.min(y, pageHeight - 800));
+		}) as unknown as typeof window.scrollTo;
 	});
-	afterEach(() => vi.useRealTimers());
+	afterEach(() => {
+		restoreScroll('/nowhere');
+		vi.useRealTimers();
+		vi.restoreAllMocks();
+		vi.unstubAllGlobals();
+	});
+
+	const growTo = (height: number) => {
+		pageHeight = height;
+		resize();
+	};
+
+	it('waits for a search slower than a second', () => {
+		sessionStorage.setItem('scrollPos_/movie/tt1', '4200');
+		pageHeight = 900;
+		restoreScroll('/movie/tt1');
+		expect(window.scrollY).toBe(100);
+
+		vi.advanceTimersByTime(8000);
+		growTo(10_000);
+		expect(window.scrollY).toBe(4200);
+	});
+
+	it('keeps the saved place when the reader leaves before the page is back', () => {
+		sessionStorage.setItem('scrollPos_/movie/tt1', '4200');
+		pageHeight = 900;
+		restoreScroll('/movie/tt1');
+		// Clicking the link that leaves
+		window.dispatchEvent(new Event('pointerdown'));
+		saveScroll('/movie/tt1');
+		expect(sessionStorage.getItem('scrollPos_/movie/tt1')).toBe('4200');
+	});
+
+	it.each(['wheel', 'keydown'])(
+		'saves the place a reader reached by %s on the short page',
+		(type) => {
+			sessionStorage.setItem('scrollPos_/movie/tt1', '4200');
+			pageHeight = 900;
+			restoreScroll('/movie/tt1');
+			window.dispatchEvent(new Event(type));
+			window.scrollTo(0, 60);
+			window.dispatchEvent(new Event('scroll'));
+			saveScroll('/movie/tt1');
+			expect(sessionStorage.getItem('scrollPos_/movie/tt1')).toBe('60');
+		}
+	);
+
+	it.each(['wheel', 'touchmove', 'keydown', 'pointerdown'])('lets go on %s', (type) => {
+		sessionStorage.setItem('scrollPos_/movie/tt1', '4200');
+		restoreScroll('/movie/tt1');
+		window.dispatchEvent(new Event(type));
+		window.scrollTo(0, 900);
+		growTo(12_000);
+		expect(window.scrollY).toBe(900);
+		expect(document.documentElement.hasAttribute('data-scroll-restoring')).toBe(false);
+	});
+
+	it('holds on when a scroll of the short page is only reported once it has grown', () => {
+		sessionStorage.setItem('scrollPos_/movie/tt1', '4200');
+		pageHeight = 900;
+		restoreScroll('/movie/tt1');
+		pageHeight = 10_000;
+		window.dispatchEvent(new Event('scroll'));
+		resize();
+		expect(window.scrollY).toBe(4200);
+	});
+
+	it('lets go of a page still too short when its scrollbar is dragged', () => {
+		sessionStorage.setItem('scrollPos_/movie/tt1', '4200');
+		pageHeight = 2000;
+		restoreScroll('/movie/tt1');
+		window.scrollTo(0, 300);
+		window.dispatchEvent(new Event('scroll'));
+		growTo(10_000);
+		expect(window.scrollY).toBe(300);
+	});
+
+	it('lets go when the scrollbar is dragged, not when the page shrinks', () => {
+		sessionStorage.setItem('scrollPos_/movie/tt1', '4200');
+		restoreScroll('/movie/tt1');
+		pageHeight = 900;
+		vi.stubGlobal('scrollY', 100);
+		window.dispatchEvent(new Event('scroll'));
+		growTo(10_000);
+		expect(window.scrollY).toBe(4200);
+
+		window.scrollTo(0, 2000);
+		window.dispatchEvent(new Event('scroll'));
+		growTo(12_000);
+		expect(window.scrollY).toBe(2000);
+	});
 
 	it('goes back to the saved offset with every card laid out', () => {
 		sessionStorage.setItem('scrollPos_/movie/tt1', '4200');
@@ -42,7 +155,8 @@ describe('restoreScroll', () => {
 		sessionStorage.setItem('scrollPos_/movie/tt1', '4200');
 		restoreScroll('/movie/tt1');
 		restoreScroll('/settings');
-		vi.advanceTimersByTime(1000);
+		vi.mocked(window.scrollTo).mockClear();
+		growTo(12_000);
 		expect(window.scrollTo).not.toHaveBeenCalled();
 	});
 
@@ -59,7 +173,6 @@ describe('restoreScroll', () => {
 
 		saveScroll('/movie/tt1');
 		expect(sessionStorage.getItem('scrollPos_/movie/tt1')).toBe('4100');
-		vi.unstubAllGlobals();
 		document.body.innerHTML = '';
 	});
 });
