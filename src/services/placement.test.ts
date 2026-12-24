@@ -82,6 +82,7 @@ import oneSeasonComplete from '@/test/fixtures/placement/one-season-complete.jso
 import otherShows from '@/test/fixtures/placement/other-show-files.json';
 import filmsInParts from '@/test/fixtures/placement/pack-season-of-films-in-parts.json';
 import packSeasonsSized from '@/test/fixtures/placement/pack-seasons-sized-as-tmdb.json';
+import packsOfOneName from '@/test/fixtures/placement/packs-of-one-name.json';
 import pairedPartList from '@/test/fixtures/placement/paired-codes-part-list.json';
 import partFigures from '@/test/fixtures/placement/part-figures.json';
 import partBeforeEpisode from '@/test/fixtures/placement/part-number-before-episode.json';
@@ -3511,6 +3512,22 @@ describe('releases zurg asked about that DMM placed nowhere (PlacementMiss, 2026
 	])('leaves %s unnamed', async (name) => {
 		expect(await ask(showsOfOneName, name)).toEqual([null, [null, null]]);
 	});
+
+	it.each(packsOfOneName.cases.map((c) => [c.request.name, c] as const))(
+		'gives a pack to the show that places most of it, in the year named: %s',
+		async (_name, { request, placed }) => {
+			const { releases } = await place(
+				[request as PlaceRequest],
+				Infinity,
+				recordedSources(packsOfOneName.answers),
+				async (list) => list.map(() => null)
+			);
+			expect({
+				tmdbId: releases[0].tmdbId,
+				files: releases[0].files.map((f) => [f.season, f.episode]),
+			}).toEqual(placed);
+		}
+	);
 
 	// names made up from the recorded releases of the same shows, over the answers recorded for those
 	const askAs = async (like: string, name: string, path = `${name}.mkv`, duration?: number) => {

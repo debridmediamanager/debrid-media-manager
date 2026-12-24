@@ -1352,12 +1352,17 @@ async function namesakeLook(
 	const titled = await titledAlike(release, listed, sources);
 	const dating = await ofYear(named === dated ? null : parsed.year, named, listed, sources);
 	const ofThen = dating.unsure ? [] : dating.shows;
-	const better = !titled.alike.length
-		? ofThen.filter((there) => titled.contradicted || !titled.other.includes(there))
-		: titled.sure
-			? titled.alike
-			: titled.alike.filter((there) => ofThen.includes(there));
-	const most = better.filter((there) => count(there) === Math.max(...better.map(count)));
+	// never one that places fewer of a pack's files than those the year leaves
+	const top = Math.max(0, ...(dating.unsure ? listed : ofThen).map(count));
+	const alike = titled.alike.filter(
+		(there) => count(there) >= top && (titled.sure || ofThen.includes(there))
+	);
+	const full = ofThen.filter((there) => count(there) === top);
+	const most = alike.length
+		? alike
+		: full.length > 1 && !titled.contradicted
+			? full.filter((there) => !titled.other.includes(there))
+			: full;
 	// a show named otherwise is the release's where its episodes are titled as the files are, and no
 	// show of the very name could be: `101.Dalmatians.S02E53`, TMDB's 101 Dalmatians: The Series
 	if (
