@@ -1272,8 +1272,9 @@ async function namesakeLook(
 		country &&
 		shown?.origin_country?.length &&
 		!shown.origin_country.includes(country.code) &&
-		![shown.name, shown.original_name].some(
-			(name) => typeof name === 'string' && letters(name) === title
+		// never one named otherwise: a title can end in a word a country's tag is spelt as
+		[shown.name, shown.original_name].some(
+			(name) => typeof name === 'string' && letters(name) === letters(country.title)
 		)
 	);
 	const here = foreign ? 0 : count(placed);
@@ -1353,8 +1354,16 @@ async function namesakeLook(
 	// and a short title's one show is no other year's: `24.2013.S01E05.Hindi` is India's 24, not Fox's
 	if (short && parsed.year && !dated.length && !begun.length) return placed;
 	// a name that is a show's whole is that show's: `This.Is.Us` is no American `This Is`
-	const named = [dated, begun, exact, local].find((ids) => ids.length) ?? [];
-	const better = await on(named);
+	let named = [dated, begun, exact, local].find((ids) => ids.length) ?? [];
+	let better = await on(named);
+	// the year may be the episode's: where the one show it names lists nothing, another of the name
+	// that aired the episode then does (a namesake only began that year)
+	if (!better.length && parsed.year && (named === dated || begun.length === 1)) {
+		const others = await on(exact.filter((id) => !named.includes(id)));
+		const aired = await Promise.all(others.map((there) => yearsOf(there, sources)));
+		better = others.filter((_, at) => aired[at].aired.includes(parsed.year));
+		named = [...named, ...exact];
+	}
 	// two begun that year, and one lists the episode: the other's list may only be behind, so its
 	// title says whose it is (`S02E114.Dave`, a British contestant, on the South African series)
 	if (named === begun && begun.length > 1 && better.length === 1) {
@@ -1622,6 +1631,27 @@ async function titledAlike(
 	return best < 0 || (best === 0 && left.length === 1) ? [] : left;
 }
 
+/** The year a show a release is placed on began, and those the season and episode it is placed on aired. */
+async function yearsOf(
+	there: PlacedRelease,
+	sources: PlacementSources
+): Promise<{ began: number | null; aired: (number | null)[] }> {
+	const yearIn = (date: unknown) =>
+		typeof date === 'string' && date ? Number(date.slice(0, 4)) : null;
+	const details = await sources.show(there.tmdbId!);
+	const file = there.files.find((file) => file.season);
+	const season = details?.seasons?.find((row: any) => row?.season_number === file?.season);
+	const episode = file?.season
+		? (await sources.season(there.tmdbId!, file.season))?.episodes?.find(
+				(row: any) => row?.episode_number === file.episode
+			)
+		: undefined;
+	return {
+		began: yearIn(details?.first_air_date),
+		aired: [yearIn(season?.air_date), yearIn(episode?.air_date)],
+	};
+}
+
 /**
  * Of shows a release places as well on, the one that began in the year its name gives, else the
  * one whose season or episode it is placed on aired then, else the one that began a year either side of it:
@@ -1634,26 +1664,7 @@ async function begunIn(
 	sources: PlacementSources
 ): Promise<PlacedRelease[]> {
 	if (!year) return shows;
-	const yearIn = (date: unknown) =>
-		typeof date === 'string' && date ? Number(date.slice(0, 4)) : null;
-	const years = await Promise.all(
-		shows.map(async (there) => {
-			const details = await sources.show(there.tmdbId!);
-			const file = there.files.find((file) => file.season);
-			const season = details?.seasons?.find(
-				(row: any) => row?.season_number === file?.season
-			);
-			const episode = file?.season
-				? (await sources.season(there.tmdbId!, file.season))?.episodes?.find(
-						(row: any) => row?.episode_number === file.episode
-					)
-				: undefined;
-			return {
-				began: yearIn(details?.first_air_date),
-				aired: [yearIn(season?.air_date), yearIn(episode?.air_date)],
-			};
-		})
-	);
+	const years = await Promise.all(shows.map((there) => yearsOf(there, sources)));
 	for (const fits of [
 		(at: number) => years[at].began === year,
 		(at: number) => years[at].aired.includes(year),

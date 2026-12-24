@@ -3518,6 +3518,8 @@ describe('releases zurg asked about that DMM placed nowhere (PlacementMiss, 2026
 		['Shameless.S01E04', 'Shameless.S01E04.Tres.Chicos.1080p.AMZN.WEB-DL'],
 		// India's 24, beside the one show titled just so
 		['24.S06E10', '24.2013.S06E10.Hindi.1080p.WEB-DL'],
+		// one Deal or No Deal began in 2009, and none aired its S3E20 then
+		['Deal.or.No.Deal.2023.S03E11', 'Deal.or.No.Deal.2009.S03E20.1080p.WEB-DL'],
 	])('and takes no show only for want of another: %s as %s', async (like, name) => {
 		const { request } = showsOfOneName.cases.find((c) => c.request.name.startsWith(like))!;
 		const { releases } = await place(
@@ -3533,6 +3535,24 @@ describe('releases zurg asked about that DMM placed nowhere (PlacementMiss, 2026
 			async (list) => list.map(() => null)
 		);
 		expect(releases[0].tmdbId).toBeNull();
+	});
+
+	it('takes the show that aired the episode in the year named where the one begun then lists none', async () => {
+		// the American Shameless of 2011 aired its S7E5 in 2016. The Danish one, which has no season 7,
+		// is given that year as its first here: no recorded show of the name began in it
+		const { request } = showsOfOneName.cases.find((c) =>
+			c.request.name.startsWith('Shameless.S07E05')
+		)!;
+		const answers = structuredClone(showsOfOneName.answers) as any;
+		answers.show['120399'].first_air_date = '2016-01-01';
+		const name = 'Shameless.2016.S07E05.1080p.WEB-DL';
+		const { releases } = await place(
+			[{ ...(request as PlaceRequest), name, files: [{ path: `${name}.mkv`, folder: '' }] }],
+			Infinity,
+			recordedSources(answers),
+			async (list) => list.map(() => null)
+		);
+		expect([releases[0].tmdbId, releases[0].files[0].season]).toEqual([34307, 7]);
 	});
 
 	it.each([
