@@ -190,6 +190,7 @@ export function parseName(name: string): ParsedName {
 	return { ...parsed };
 }
 
+const YEAR_SEASON = /[\s._-]+S(?:19|20)\d{2}[\s._-]*E\d{1,4}(?!\d)/i;
 function readName(name: string): ParsedName {
 	let stripped = name.replace(LEADING_GROUPS, '');
 	let parsed = ptt.parse(stripped);
@@ -214,6 +215,11 @@ function readName(name: string): ParsedName {
 			stripped.replace(/saga/gi, (word) => `${word[0]}\u200b${word.slice(1)}`)
 		);
 	}
+	// a season named by its year is none ptt knows: it reads `A Place In The Sun S2026E47` as "A Place In
+	// The Sun S" of 2026
+	const dated = YEAR_SEASON.exec(stripped);
+	if (dated?.index)
+		parsed = { title: ptt.parse(`${stripped.slice(0, dated.index)} S01E01`).title };
 	const seasons = parsed.seasons ?? [];
 	// a fansub's version tag is no part of the title: ptt keeps `Mushishi v2.1` and `Mushishi 01v2`
 	const title = (parsed.title ?? '')
@@ -270,7 +276,10 @@ const BRACKETED_NUMBER = /^\[(\d{1,3}|0?[1-9]\d?x\d{1,3})\](?=\s)/i;
 // Reborn! - S02 - 034` is the group 224's S2E34
 const NUMBERED_AFTER =
 	/(?:^|[\s._([-])(?:s\d{1,2}(?:e\d{1,4})?|e\d{1,4}|ep\.?\s?\d{1,4})(?![a-z0-9])|\s-\s\d{1,4}(?![\dx])/i;
+// The episode's own token in brackets before the name: `[S01.E11] American Horror Story - Birth`
+const BRACKETED_TOKEN = /^\[(s\d{1,2}[\s._-]*e\d{1,3})\](?=[\s._-])/i;
 const unbracketed = (stem: string) => {
+	if (BRACKETED_TOKEN.test(stem)) return stem.replace(BRACKETED_TOKEN, '$1');
 	const bracket = BRACKETED_NUMBER.exec(stem);
 	return bracket && !NUMBERED_AFTER.test(stem.slice(bracket[0].length))
 		? stem.replace(BRACKETED_NUMBER, '$1')
@@ -365,8 +374,16 @@ const RUN_INTO_NAME = /(?<=\p{Ll})(?=S\d{1,2}[xE]\d{1,3}(?!\d))/gu;
 const TEMPORADA = /(?<![\p{L}\d])T(?=\d{1,2}E\d{1,3}(?!\d))/gu;
 // A season aired in halves, each numbered from 1: Vikings' `S06P02E05.All.At.Sea` is TMDB's S6E15
 const HALF_SEASON = /(?:^|[^a-z0-9])s(\d{1,2})p\d{1,2}e(\d{1,3})(?![0-9])/i;
+// A season padded to three digits: Outback Opal Hunters' `S016E10`, Futurama's `S003E01`
+const PADDED_SEASON = /(?<![\p{L}\d])S0(?=\d{2}[\s._-]*E\d{1,3}(?!\d))/giu;
+// A season past 99: `House.Hunters.International.S197E01.A.New.Beginning.in.Kaiserslautern`
+const LONG_SEASON = /(?:^|[^a-z0-9])s([1-9]\d{2})[\s._-]*e(\d{1,3})(?!\d)/i;
+// A scene group's short name run into the token, `flhd-sps13e01`, `hthesopranoss01e12`: read only
+// where the release names that season, and never before a real token
+const RUN_IN_TOKEN = /(?<=[a-z])s(\d{2})e(\d{2,3})(?![a-z\d])/i;
 const tokened = (stem: string) =>
 	stem
+		.replace(PADDED_SEASON, 'S')
 		.replace(LOOKALIKE_E, '$1E')
 		.replace(LOOKALIKE_X, '$1x')
 		.replace(RUN_INTO_NAME, ' ')
@@ -433,6 +450,10 @@ function sceneNumbers(name: string): FileNumbers | null {
 					end: last > first ? last : null,
 					...(running ? { running } : {}),
 				};
+	}
+	const long = LONG_SEASON.exec(name);
+	if (long && positive(long[2])) {
+		return { season: Number(long[1]), episode: Number(long[2]), end: null };
 	}
 	const underscored = UNDERSCORE_SEASON_EP.exec(name);
 	const dashed = underscored ?? SEASON_DASH_EP.exec(name);
@@ -626,6 +647,16 @@ export function fileNumbers(
 	if (scene) {
 		const part = partToken(unchecked);
 		return withSeason(part ? { ...scene, part } : scene);
+	}
+	const runIn = RUN_IN_TOKEN.exec(unchecked);
+	if (
+		runIn &&
+		positive(runIn[2]) &&
+		(season === null
+			? namedSeasons(release).has(Number(runIn[1]))
+			: season === Number(runIn[1]))
+	) {
+		return { season: Number(runIn[1]), episode: Number(runIn[2]), end: null };
 	}
 	// a season's episode 0 is a special `specialOf` places, and the tags after it number nothing:
 	// `Would.I.Lie.to.You.S15E00.At.Christmas.1080p.iP.WEB-DL.AAC2.0.H.264-NTb` is no S2E64
@@ -1976,7 +2007,8 @@ const words = (text: string): string[] => {
 	return [...cached];
 };
 // TMDB's placeholders name no episode: `Episode 5` is in every season of some shows
-const GENERIC = /^(?:episode|ep|part|chapter|folge|episodio|capitulo) \d+$/;
+/** An episode's name that is only its number: TMDB's `Episode 5`, which says nothing of what it is. */
+export const GENERIC = /^(?:episode|ep|part|chapter|folge|episodio|capitulo) \d+$/;
 
 // What a release puts after the episode in place of a title, or after its title; a second fix numbered
 // (`Hall.Monitor.REPACK2`)
@@ -2292,7 +2324,7 @@ const SHOW_CODE_LEAD = /^\D*?\S\s+-\s+(?=[1-9]\d{2}[ab]\s+-\s)/i;
 const TITLE_LEAD = /^-?\d+(?:\.\d+)?(?:[a-z](?:-[a-z])?|-\d{1,2})?\.?\s*(?:-\s+)?/;
 // The episode token of a scene name, and further episodes of a multi-episode file after it.
 const SCENE_TOKEN =
-	/(?:^|[^a-z0-9])(?:s\d{1,2}(?:p\d{1,2})?[\s._-]*e\d{1,3}|s?\d{1,2}x\d{1,3}|s?(?:19|20)\d{2}[xe]\d{2})(?![0-9])/i;
+	/(?:^|[^a-z0-9])(?:s\d{1,3}(?:p\d{1,2})?[\s._-]*e\d{1,3}|s?\d{1,2}x\d{1,3}|s?(?:19|20)\d{2}[xe]\d{2})(?![0-9])/i;
 // Or the next one written whole after an `&`: Jimmy Neutron's `S03E09 & S03E10 - The League of Villains`.
 const MORE_EPISODES =
 	/^(?:[\s._-]*-?[\s._-]*e\d{1,3}(?![0-9])|[\s._]*&[\s._]*s\d{1,2}[\s._-]*e\d{1,3}(?![0-9]))*/i;
@@ -2340,7 +2372,12 @@ function titleRest(file: string, numbers: FileNumbers): string {
 	const grouped = /^\[s\d{1,2}[\s._-]*e\d{1,3}\]/i.test(stem)
 		? 0
 		: (stem.match(LEADING_GROUPS)?.[0].length ?? 0);
-	const token = SCENE_TOKEN.exec(stem.slice(grouped));
+	const runIn = RUN_IN_TOKEN.exec(stem.slice(grouped));
+	const token =
+		SCENE_TOKEN.exec(stem.slice(grouped)) ??
+		(runIn && Number(runIn[1]) === numbers.season && Number(runIn[2]) === numbers.episode
+			? runIn
+			: null);
 	// its season before it too: `Happy Days - 4-04 - A place of his own` is titled after `4-04`
 	const number =
 		new RegExp(`(?<!\\d)0*${numbers.season}-0*${numbers.episode}(?!\\d)`).exec(stem) ??

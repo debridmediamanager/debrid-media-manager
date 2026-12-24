@@ -16,6 +16,7 @@ import {
 	parseName,
 	releaseSeasons,
 	stackedParts,
+	titleOf,
 	titleText,
 	type ListedEpisode,
 } from '@/utils/episodePlacement';
@@ -473,5 +474,43 @@ describe('releaseSeasons', () => {
 			const named = namedSeasons(name);
 			expect(releaseSeasons(name).filter((s) => !named.has(s))).toEqual([]);
 		}
+	});
+});
+
+describe('tokens a name runs in, pads or brackets (PlacementMiss, 2026-12-24)', () => {
+	it.each([
+		['South.Park.S13.1080p.BluRay.x264-FLHD[rartv]', 'flhd-sps13e01.mkv', 13, 1],
+		['Supernatural.S02.1080p.BluRay.x264-TENEIGHTY', 'tenenighty-sns02e16.mkv', 2, 16],
+		['Alfred Hitchcock Presents (1955) Seasons 01-07', 'ahps01e01-revenge.avi', 1, 1],
+		['Outback Opal Hunters S16 E10-E13', 'Outback.Opal.Hunters.S016E10.1080p.mp4', 16, 10],
+		['House Hunters', 'House.Hunters.International.S197E01.A.New.Beginning.mkv', 197, 1],
+		[
+			'American Horror Story Seasons 1 to 9',
+			'[S01.E11] American Horror Story - Birth.mp4',
+			1,
+			11,
+		],
+	])('reads the number of %s in %s', (release, file, season, episode) => {
+		expect(fileNumbers(release, '', file, false)).toEqual({ season, episode, end: null });
+	});
+
+	it('reads no run-in token of a season the release is not of', () => {
+		expect(fileNumbers('South.Park.S13.1080p', '', 'flhd-sps12e01.mkv', false)).toBeNull();
+	});
+
+	it('titles a run-in token by what follows it', () => {
+		const file = 'ahps01e01-revenge.avi';
+		const numbers = fileNumbers('Alfred Hitchcock Presents Seasons 01-07', '', file, false)!;
+		expect(titleOf(file, numbers)?.whole).toBe('revenge');
+	});
+
+	it('reads a season named by its year apart from the title', () => {
+		expect(
+			parseName('A Place In The Sun S2026E47-The Dordogne France 720p WEB H264-JFF')
+		).toEqual({
+			title: 'A Place In The Sun',
+			year: null,
+			season: null,
+		});
 	});
 });
