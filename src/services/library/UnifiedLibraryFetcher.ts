@@ -460,6 +460,19 @@ export class UnifiedLibraryFetcher {
 		let hasMore = true;
 		let loop = 0;
 
+		// Web downloads are a second, separately paginated list on the same account,
+		// asked for alongside the torrents unless a row limit makes one depend on the
+		// other. Losing them must not cost the user their torrents, so a failure here
+		// is logged and the torrents are returned regardless.
+		const listWebDownloads = (alreadyFetched: number) =>
+			this.fetchTorboxWebDownloads(token, options, alreadyFetched).catch(
+				(error): UserTorrent[] => {
+					console.error('[Fetcher] Torbox web downloads failed', error);
+					return [];
+				}
+			);
+		const webDownloads = options.maxItems ? null : listWebDownloads(0);
+
 		while (hasMore && (!options.maxItems || allTorrents.length < options.maxItems)) {
 			if (options.signal?.aborted) {
 				throw new Error('Fetch aborted');
@@ -523,16 +536,7 @@ export class UnifiedLibraryFetcher {
 			hasMore = torrentsData.length === pageSize;
 		}
 
-		// Web downloads are a second, separately paginated list on the same
-		// account. Losing them must not cost the user their torrents, so a
-		// failure here is logged and the torrents are returned regardless.
-		try {
-			allTorrents.push(
-				...(await this.fetchTorboxWebDownloads(token, options, allTorrents.length))
-			);
-		} catch (error) {
-			console.error('[Fetcher] Torbox web downloads failed', error);
-		}
+		allTorrents.push(...(await (webDownloads ?? listWebDownloads(allTorrents.length))));
 
 		// Cache the results
 		const cacheStart = Date.now();

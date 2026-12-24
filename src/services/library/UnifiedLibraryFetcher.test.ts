@@ -284,7 +284,6 @@ describe('UnifiedLibraryFetcher', () => {
 		);
 		expect(cache.set).not.toHaveBeenCalled();
 		expect(cachedLibraries.has('tb:library:tb-token')).toBe(false);
-		expect(mockGetWebDownloadList).not.toHaveBeenCalled();
 
 		const result = await fetcher.fetchLibrary('torbox', 'tb-token');
 
@@ -349,6 +348,22 @@ describe('UnifiedLibraryFetcher', () => {
 			expect.objectContaining({ id: 77 })
 		);
 		expect(result).toEqual([{ id: 'tb:tb1' }, { id: 'tb:w77' }]);
+	});
+
+	it('asks for web downloads without waiting for the torrents', async () => {
+		const { fetcher, cache } = createFetcher();
+		mockGetTorrentList.mockReset();
+		mockGetWebDownloadList.mockReset();
+		cache.get.mockResolvedValueOnce(null);
+		let answerTorrents!: (value: any) => void;
+		mockGetTorrentList.mockReturnValueOnce(new Promise((r) => (answerTorrents = r)));
+		mockGetWebDownloadList.mockResolvedValueOnce({ success: true, data: [{ id: 77 }] } as any);
+
+		const pending = fetcher.fetchLibrary('torbox', 'tb-token');
+		await vi.waitFor(() => expect(mockGetWebDownloadList).toHaveBeenCalled());
+		answerTorrents({ success: true, data: [{ id: 'tb1' }] });
+
+		expect(await pending).toEqual([{ id: 'tb:tb1' }, { id: 'tb:w77' }]);
 	});
 
 	it('keeps Torbox torrents when the web download list fails', async () => {
