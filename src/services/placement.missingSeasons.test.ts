@@ -7,7 +7,7 @@ import {
 	type PlaceRequest,
 } from '@/services/placement';
 import recorded from '@/test/fixtures/placement/namesakes-without-the-seasons.json';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/repository');
 vi.mock('@/services/metadataCache', () => ({ getMetadataCache: vi.fn() }));
@@ -23,7 +23,7 @@ const httpError = (status: number, data: unknown) =>
 		response: { status, data },
 	});
 
-/** TMDB's season pages as recorded, each path asked counted, and how many were asked at once. */
+/** TMDB's season pages as recorded, each path asked counted, and how many it lacks were asked at once. */
 function tmdb() {
 	const asked = new Map<string, number>();
 	let running = 0;
@@ -32,10 +32,10 @@ function tmdb() {
 		const [, id, n] = /^tv\/(\d+)\/season\/(\d+)$/.exec(path)!;
 		const key = `${id}/${n}`;
 		asked.set(key, (asked.get(key) ?? 0) + 1);
+		if (seasons[key]) return structuredClone(seasons[key]);
 		at.most = Math.max(at.most, ++running);
 		await new Promise((resolve) => setTimeout(resolve, 1));
 		running--;
-		if (seasons[key]) return structuredClone(seasons[key]);
 		throw httpError(404, recorded.notFound);
 	});
 	vi.mocked(getMetadataCache).mockReturnValue({ getTmdbPassthrough } as any);
@@ -61,9 +61,12 @@ const place = () => placeReleases([pack], async (list) => list.map(() => null), 
 
 describe('a pack tried on namesakes that lack its seasons (Saturday Night Live, 2026-12-24)', () => {
 	beforeEach(() => {
+		// never the Redis a shell's settings name
+		vi.stubEnv('REDIS_URL', '');
 		_resetMissingSeasonsForTest();
 		vi.spyOn(console, 'warn').mockImplementation(() => {});
 	});
+	afterEach(() => vi.unstubAllEnvs());
 
 	it('asks TMDB once for each season page, those it lacks included', async () => {
 		const { asked } = tmdb();
@@ -78,6 +81,17 @@ describe('a pack tried on namesakes that lack its seasons (Saturday Night Live, 
 		await place();
 		expect(at.most).toBeGreaterThan(3);
 		expect(at.most).toBeLessThanOrEqual(5);
+	});
+
+	it('keeps to that limit across batches placed at the same time, each reading its own pages', async () => {
+		const { asked, at } = tmdb();
+		const alone = await place();
+		_resetMissingSeasonsForTest();
+		asked.clear();
+		at.most = 0;
+		expect(await Promise.all([place(), place(), place()])).toEqual([alone, alone, alone]);
+		expect(at.most).toBeLessThanOrEqual(5);
+		expect(Math.max(...asked.values())).toBeLessThanOrEqual(3);
 	});
 
 	it('does not ask again for a missing season in the next call, and answers the same', async () => {

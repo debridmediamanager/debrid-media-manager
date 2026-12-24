@@ -62,7 +62,7 @@ import {
 import { eventLoopSlicer } from '@/utils/eventLoopSlice';
 import { getTmdbAuth } from '@/utils/tmdbAuth';
 import { distance } from 'fastest-levenshtein';
-import { AsyncLocalStorage } from 'node:async_hooks';
+import { AsyncLocalStorage, AsyncResource } from 'node:async_hooks';
 
 /**
  * The rules an answer was placed by. Bump it with any change that places a release differently:
@@ -1913,8 +1913,21 @@ function seasonPage(tmdbId: number, season: number): Promise<any> {
 	return page;
 }
 
-/** How many seasons a show does not list are asked for at once. */
+/** How many seasons shows do not list are asked for at once, by every batch of this process. */
 const UNLISTED_AT_ONCE = 5;
+const unlisted: (() => Promise<unknown>)[] = [];
+let askingUnlisted = 0;
+
+/** Asks what waits in `unlisted`, in turn. */
+async function drainUnlisted() {
+	if (askingUnlisted >= UNLISTED_AT_ONCE) return;
+	askingUnlisted++;
+	try {
+		for (let next = unlisted.shift(); next; next = unlisted.shift()) await next();
+	} finally {
+		askingUnlisted--;
+	}
+}
 
 /**
  * Asks for the seasons a pack numbers and TMDB's record of the show does not list, several at once:
@@ -1924,11 +1937,24 @@ const UNLISTED_AT_ONCE = 5;
  */
 async function askUnlisted(placement: PlacementShow, seasons: Iterable<number>) {
 	const listed = new Set(placement.seasons.map((row) => row.season));
-	const ask = [...seasons].filter((season) => !listed.has(season));
-	const worker = async () => {
-		while (ask.length) await placement.episodes(ask.shift()!);
-	};
-	await Promise.all(Array.from({ length: UNLISTED_AT_ONCE }, worker));
+	await Promise.all(
+		[...seasons]
+			.filter((season) => !listed.has(season))
+			.map(
+				(season) =>
+					new Promise<void>((done) => {
+						// each asks from its own batch, whose pages it reads into
+						const ask = AsyncResource.bind(() => placement.episodes(season));
+						unlisted.push(() =>
+							ask().then(
+								() => done(),
+								() => done()
+							)
+						);
+						void drainUnlisted();
+					})
+			)
+	);
 }
 keepParsedNames(() => batches.getStore()?.reads?.names);
 
