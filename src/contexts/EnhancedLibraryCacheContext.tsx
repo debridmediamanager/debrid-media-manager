@@ -23,6 +23,7 @@ import { UnifiedRateLimiter, getGlobalRateLimiter } from '@/services/rateLimit/U
 import UserTorrentDB from '@/torrent/db';
 import { UserTorrent } from '@/torrent/userTorrent';
 import { getTypeByNameAndFileCount } from '@/utils/mediaType';
+import { sameStoredValue } from '@/utils/sameStoredValue';
 import {
 	ReactNode,
 	createContext,
@@ -120,16 +121,6 @@ const persistServiceLastSync = (service: LibraryService, when: Date) => {
 const reportDbWriteFailure = (operation: string) => (error: unknown) =>
 	console.error(`[LibraryCache] IndexedDB ${operation} failed`, error);
 
-const torrentSnapshotReplacer = (_key: string, value: unknown) => {
-	if (value instanceof Date) {
-		return value.toISOString();
-	}
-	return value;
-};
-
-const buildTorrentSignature = (torrent: UserTorrent): string =>
-	JSON.stringify(torrent, torrentSnapshotReplacer);
-
 /**
  * Whether IndexedDB already holds this row. The object last read from or written to it
  * settles most rows by identity (rows are replaced, never edited in place). Only a new
@@ -138,9 +129,7 @@ const buildTorrentSignature = (torrent: UserTorrent): string =>
  * 10,000-row library held in memory on every page.
  */
 const isPersisted = (persisted: UserTorrent | undefined, torrent: UserTorrent): boolean =>
-	persisted === torrent ||
-	(persisted !== undefined &&
-		buildTorrentSignature(persisted) === buildTorrentSignature(torrent));
+	persisted !== undefined && sameStoredValue(persisted, torrent);
 
 const upsertTorrentById = (torrents: UserTorrent[], torrent: UserTorrent): UserTorrent[] => {
 	const existingIndex = torrents.findIndex((item) => item.id === torrent.id);
