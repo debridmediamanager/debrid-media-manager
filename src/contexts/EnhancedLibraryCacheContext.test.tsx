@@ -618,6 +618,23 @@ describe('EnhancedLibraryCacheContext refreshLibrary', () => {
 		unmount();
 	});
 
+	it('never logs a provider token', async () => {
+		const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+		mockedUseRealDebridAccessToken.mockReturnValue(['rd-secret', false, false]);
+		mockedUseAllDebridApiKey.mockReturnValue('ad-secret');
+		mockedUseTorBoxAccessToken.mockReturnValue('tb-secret');
+		fetchLibraryMock.mockResolvedValue([]);
+
+		const { unmount } = renderHook(() => useEnhancedLibraryCache(), { wrapper });
+		await waitFor(() => expect(fetchLibraryMock).toHaveBeenCalledTimes(3));
+		await settle();
+
+		expect(JSON.stringify(log.mock.calls)).toContain('token transition');
+		expect(JSON.stringify(log.mock.calls)).not.toContain('-secret');
+		log.mockRestore();
+		unmount();
+	});
+
 	it('upserts manually added torrents instead of duplicating service entries', async () => {
 		const { result } = renderHook(() => useEnhancedLibraryCache(), { wrapper });
 

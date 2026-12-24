@@ -182,9 +182,10 @@ const logTokenTransition = (
 	previous: string | null,
 	meta: Record<string, unknown> = {}
 ) => {
+	// Never the token itself: people paste their console into public support threads.
 	console.log(`[LibraryCache] ${label} token transition`, {
-		current,
-		previous,
+		signedIn: current !== null,
+		wasSignedIn: previous !== null,
 		changed: current !== previous,
 		...meta,
 	});
