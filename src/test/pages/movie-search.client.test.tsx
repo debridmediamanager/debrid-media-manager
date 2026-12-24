@@ -869,6 +869,54 @@ describe('Movie search page across client-side navigation', () => {
 		}
 	});
 
+	it('drops what a check of the last movie says about a release in both', async () => {
+		torrentResults.push({ ...addonRow('a', 100), title: 'Both 1998 2019' });
+		let finish = () => {};
+		vi.mocked(checkDatabaseAvailabilityRd).mockImplementationOnce(
+			(_t, _h, _id, _hashes, setResults) =>
+				new Promise((resolve) => {
+					finish = () => {
+						setResults((prev) => prev.map((r) => ({ ...r, title: 'stale' })));
+						resolve(1);
+					};
+				})
+		);
+		const titles = () =>
+			searchResultsProps.current?.filteredResults.map((r: { title: string }) => r.title);
+		const { rerender } = render(<MovieSearchPage />);
+		await waitFor(() => expect(titles()).toEqual(['Both 1998 2019']));
+
+		routerQuery.imdbid = 'tt2222222';
+		rerender(<MovieSearchPage />);
+		await waitFor(() => expect(torrentUrls).toHaveLength(2));
+		await waitFor(() => expect(titles()).toEqual(['Both 1998 2019']));
+		await act(async () => finish());
+		expect(titles()).toEqual(['Both 1998 2019']);
+	});
+
+	it("does not take a late 'still processing' for one movie as the next one's", async () => {
+		torrentResults.push(addonRow('a', 100));
+		let deliver = (_: unknown) => {};
+		const answered = axiosGetMock.getMockImplementation()!;
+		axiosGetMock.mockImplementation((url: string) =>
+			url.includes('/api/torrents/movie?imdbId=tt1111111')
+				? new Promise((resolve) => (deliver = resolve))
+				: answered(url)
+		);
+		const { rerender } = render(<MovieSearchPage />);
+		await waitFor(() =>
+			expect(axiosGetMock.mock.calls.some(([url]) => url.includes('imdbId=tt1111111'))).toBe(
+				true
+			)
+		);
+		routerQuery.imdbid = 'tt2222222';
+		rerender(<MovieSearchPage />);
+		await screen.findByText('Show More Results');
+
+		await act(async () => deliver({ status: 204, headers: { status: 'processing' } }));
+		expect(screen.getByText('Show More Results')).toBeInTheDocument();
+	});
+
 	it("takes one movie's releases down when the next gets no search token", async () => {
 		torrentResults.push(addonRow('a', 100));
 		const { rerender } = render(<MovieSearchPage />);

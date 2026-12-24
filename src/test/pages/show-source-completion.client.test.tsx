@@ -1,28 +1,38 @@
 /* oxlint-disable nextjs/no-img-element */
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { axiosGetMock, toastMock, AxiosErrorMock, posterMock, fetchEpisodeMock, storage } =
-	vi.hoisted(() => {
-		class AxiosError extends Error {
-			response?: { status?: number };
-		}
-		const toast = Object.assign(vi.fn(), {
-			success: vi.fn(),
-			error: vi.fn(),
-		});
-		return {
-			axiosGetMock: vi.fn(),
-			toastMock: toast,
-			AxiosErrorMock: AxiosError,
-			posterMock: vi.fn(({ title }: { title: string }) => (
-				<div data-testid="poster-fallback">{title}</div>
-			)),
-			fetchEpisodeMock: vi.fn(),
-			storage: { hideRdBlocked: false },
-		};
+const {
+	axiosGetMock,
+	toastMock,
+	AxiosErrorMock,
+	posterMock,
+	fetchEpisodeMock,
+	storage,
+	route,
+	shown,
+} = vi.hoisted(() => {
+	class AxiosError extends Error {
+		response?: { status?: number };
+	}
+	const toast = Object.assign(vi.fn(), {
+		success: vi.fn(),
+		error: vi.fn(),
 	});
+	return {
+		axiosGetMock: vi.fn(),
+		toastMock: toast,
+		AxiosErrorMock: AxiosError,
+		posterMock: vi.fn(({ title }: { title: string }) => (
+			<div data-testid="poster-fallback">{title}</div>
+		)),
+		fetchEpisodeMock: vi.fn(),
+		storage: { hideRdBlocked: false },
+		route: { season: '1', tab: '' },
+		shown: { titles: null as string[] | null },
+	};
+});
 
 vi.mock('@/components/poster', () => ({
 	__esModule: true,
@@ -43,7 +53,15 @@ vi.mock('@/components/SearchTokens', () => ({
 
 vi.mock('@/components/TvSearchResults', () => ({
 	__esModule: true,
-	default: () => <div data-testid="tv-search-results" />,
+	default: ({ filteredResults }: { filteredResults: { title: string }[] }) => {
+		shown.titles = filteredResults.map((r) => r.title);
+		return <div data-testid="tv-search-results" />;
+	},
+}));
+
+vi.mock('@/components/UsenetReleases', () => ({
+	__esModule: true,
+	default: () => <div data-testid="usenet-results" />,
 }));
 
 vi.mock('@/components/showInfo', () => ({
@@ -205,7 +223,8 @@ vi.mock('next/image', () => ({
 vi.mock('next/router', () => ({
 	__esModule: true,
 	useRouter: () => ({
-		query: { imdbid: 'tt1234567', seasonNum: '1' },
+		pathname: `/show/[imdbid]/[seasonNum]${route.tab}`,
+		query: { imdbid: 'tt1234567', seasonNum: route.season },
 		push: vi.fn(),
 		prefetch: vi.fn(),
 	}),
@@ -257,6 +276,9 @@ describe('Show page source completion', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		storage.hideRdBlocked = false;
+		route.season = '1';
+		route.tab = '';
+		shown.titles = null;
 
 		axiosGetMock.mockImplementation((url: string) => {
 			if (url.startsWith('/api/info/show')) {
@@ -290,6 +312,48 @@ describe('Show page source completion', () => {
 
 			return Promise.resolve({ status: 200, data: {} });
 		});
+	});
+
+	const searches = () =>
+		axiosGetMock.mock.calls.filter(([url]) => url.startsWith('/api/torrents/tv'));
+
+	it("keeps a slow addon's episodes of one season off the next", async () => {
+		const answered = axiosGetMock.getMockImplementation()!;
+		axiosGetMock.mockImplementation(async (url: string) => {
+			const answer = await answered(url);
+			if (!url.startsWith('/api/info/show')) return answer;
+			return { ...answer, data: { ...answer.data, season_count: 2 } };
+		});
+		let deliver = (_: unknown[]) => {};
+		const late = new Promise((resolve) => (deliver = resolve));
+		fetchEpisodeMock.mockImplementation((_id: string, season: number, episode: number) =>
+			season === 1 && episode === 1 ? late : Promise.resolve([])
+		);
+
+		const { rerender } = render(<ShowSeasonPage />);
+		await waitFor(() => expect(shown.titles).toHaveLength(2));
+		route.season = '2';
+		rerender(<ShowSeasonPage />);
+		await waitFor(() => expect(searches()).toHaveLength(2));
+		await waitFor(() => expect(shown.titles).toHaveLength(2));
+
+		await act(async () => deliver([{ ...externalResult('c', 1), title: 'Late S01E01' }]));
+		expect(shown.titles).not.toContain('Late S01E01');
+	});
+
+	it('searches when the Usenet tab gives way to Torrents, once', async () => {
+		fetchEpisodeMock.mockResolvedValue([]);
+		route.tab = '/usenet';
+		const { rerender } = render(<ShowSeasonPage />);
+		await screen.findByTestId('usenet-results');
+		expect(searches()).toHaveLength(0);
+
+		for (const tab of ['', '/usenet', '']) {
+			route.tab = tab;
+			rerender(<ShowSeasonPage />);
+			await waitFor(() => expect(searches()).toHaveLength(1));
+		}
+		await waitFor(() => expect(shown.titles).toHaveLength(2));
 	});
 
 	it('waits for every external episode batch before reporting the total', async () => {
