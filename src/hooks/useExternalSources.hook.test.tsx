@@ -56,6 +56,32 @@ describe('useExternalSources', () => {
 		expect(mockPost).toHaveBeenCalledTimes(1);
 	});
 
+	it('asks again for a key that failed on the next search, not on the next episode', async () => {
+		mockPost.mockRejectedValueOnce(new Error('timeout of 3000ms exceeded'));
+		mockPost.mockResolvedValue({ data: { encrypted_str: 'new-key' } });
+		mockGet.mockResolvedValue({ data: { streams: [] } });
+		const { result } = renderHook(() => useExternalSources('rd-key'));
+		const episode = (number: number) =>
+			act(async () => {
+				await result.current.fetchEpisodeFromExternalSource(
+					'tt123',
+					1,
+					number,
+					'mediafusion'
+				);
+			});
+
+		result.current.getEnabledSources();
+		await episode(1);
+		await episode(2);
+		expect(mockGet).not.toHaveBeenCalled();
+		expect(mockPost).toHaveBeenCalledTimes(1);
+
+		result.current.getEnabledSources();
+		await episode(1);
+		expect(mockGet.mock.calls[0]?.[0]).toContain('/new-key/stream/series/tt123:1:1.json');
+	});
+
 	it('transforms torrentio streams into search results', async () => {
 		localStorage.setItem('mediafusion_hash', 'hash');
 		mockGet.mockResolvedValue({

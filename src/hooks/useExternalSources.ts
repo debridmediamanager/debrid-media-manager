@@ -266,10 +266,13 @@ export function useExternalSources(
 	// A search waits for the key. Read from state instead, it was still empty on a
 	// first visit, and MediaFusion was left out without a word.
 	const mediafusionKey = useRef<Promise<string> | null>(null);
-	const getMediafusionKey = useCallback(
-		() => (mediafusionKey.current ??= loadMediafusionKey()),
-		[]
-	);
+	const mediafusionKeyFailed = useRef(false);
+	const getMediafusionKey = useCallback(async () => {
+		mediafusionKey.current ??= loadMediafusionKey();
+		const key = await mediafusionKey.current;
+		mediafusionKeyFailed.current = !key;
+		return key;
+	}, []);
 	useEffect(() => void getMediafusionKey(), [getMediafusionKey]);
 
 	const fetchExternalSource = useCallback(
@@ -393,8 +396,15 @@ export function useExternalSources(
 		[getMediafusionKey, fetchExternalSource]
 	);
 
+	/** The sources of a search about to start. */
 	const getEnabledSources = useCallback(() => {
 		const sources: ExternalSource[] = [];
+		// A key that failed is asked for again by the next search, not by the next
+		// episode: a season would then go on without the episodes already asked.
+		if (mediafusionKeyFailed.current) {
+			mediafusionKeyFailed.current = false;
+			mediafusionKey.current = null;
+		}
 
 		// Same helper and the same defaults the settings screen uses. These used to
 		// be raw `getItem(...) !== 'false'` checks, which treats "never set" as
