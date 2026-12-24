@@ -247,6 +247,8 @@ const torrentDB = new UserTorrentDB();
 
 const TvSearch: FunctionComponent = () => {
 	const isMounted = useRef(true);
+	/** Counts first-page searches: an answer to an earlier one belongs to another title. */
+	const searchRun = useRef(0);
 	const hasLoadedTrackerStats = useRef(false);
 	const player = getLocalStorageItemOrDefault('settings:player', defaultPlayer);
 	const episodeMaxSize = getLocalStorageItemOrDefault(
@@ -901,6 +903,9 @@ const TvSearch: FunctionComponent = () => {
 		// the function and `initializeData` does not catch, so an unguarded rejection
 		// escapes as an unhandled promise and leaves the page blank — no results, no
 		// spinner, no message. Surface it the way a failed search is surfaced instead.
+		if (firstLoad) searchRun.current++;
+		const run = searchRun.current;
+		const isCurrent = () => isMounted.current && searchRun.current === run;
 		let tokenWithTimestamp: string;
 		let tokenHash: string;
 		try {
@@ -918,6 +923,7 @@ const TvSearch: FunctionComponent = () => {
 			setHasMoreResults(false);
 			return;
 		}
+		if (!isCurrent()) return;
 		if (firstLoad) {
 			setSearchResults([]);
 		}
@@ -940,7 +946,7 @@ const TvSearch: FunctionComponent = () => {
 
 		// Helper to check if everything is done and show toast only once
 		const checkAndShowFinalToast = () => {
-			if (toastShown) return;
+			if (toastShown || !isCurrent()) return;
 			if (!allSourcesCompleted || pendingAvailabilityChecks > 0) return;
 
 			toastShown = true;
@@ -954,6 +960,7 @@ const TvSearch: FunctionComponent = () => {
 		// streams in many batches, and counting those overran totalSources and
 		// completed the search while results were still arriving
 		const markSourceComplete = (source: string, status: SearchSourceStatus = 'done') => {
+			if (!isCurrent()) return;
 			setSourceStates((prev) => markSourceStatus(prev, source, status));
 			completedSources++;
 			if (completedSources < totalSources) return;
@@ -966,7 +973,7 @@ const TvSearch: FunctionComponent = () => {
 
 		// Helper to process results from any source
 		const processSourceResults = async (sourceResults: SearchResult[], sourceName: string) => {
-			if (!isMounted.current) return;
+			if (!isCurrent()) return;
 
 			let hashesToCheck: string[] = [];
 			let addedCount = 0;
@@ -1068,7 +1075,7 @@ const TvSearch: FunctionComponent = () => {
 						let consecutiveEmpty = 0;
 
 						// Keep fetching episodes, 2 at a time
-						while (episodeNum <= episodeCount + 10) {
+						while (isCurrent() && episodeNum <= episodeCount + 10) {
 							// Allow some buffer beyond expected
 							const batch = [episodeNum, episodeNum + 1];
 							const batchPromises = batch.map((ep) =>
@@ -1115,6 +1122,7 @@ const TvSearch: FunctionComponent = () => {
 
 			// Process DMM results
 			const response = await dmmPromise;
+			if (!isCurrent()) return;
 
 			if (response.status !== 200) {
 				// 204 carries no results, but DMM still has to count as done or the
@@ -1148,6 +1156,7 @@ const TvSearch: FunctionComponent = () => {
 				'Error fetching torrents:',
 				error instanceof Error ? error.message : 'Unknown error'
 			);
+			if (!isCurrent()) return;
 			recordRead(false);
 			if ((error as AxiosError).response?.status === 403) {
 				setErrorMessage(
@@ -1159,9 +1168,9 @@ const TvSearch: FunctionComponent = () => {
 				);
 				setHasMoreResults(false);
 			}
-			// DMM failed outright - stop showing it as still searching
-			setSourceStates((prev) => markSourceStatus(prev, DMM_SOURCE, 'error'));
-			setSearchState('loaded');
+			// Counted like any other source, or the search never ends and the addons'
+			// rows are never sorted
+			markSourceComplete(DMM_SOURCE, 'error');
 		}
 	}
 

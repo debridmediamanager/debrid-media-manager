@@ -1,5 +1,5 @@
 /* oxlint-disable nextjs/no-img-element */
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 
@@ -836,6 +836,57 @@ describe('Movie search page across client-side navigation', () => {
 					searchResultsProps.current?.filteredResults.map((r: any) => r.title)
 				).toEqual(['First Movie 2019 1080p DMM'])
 			);
+		} finally {
+			delete addonResults.peerflix;
+		}
+	});
+
+	const addonRow = (letter: string, fileSize: number) => ({
+		title: `First Movie 2019 ${letter}`,
+		hash: letter.repeat(40),
+		fileSize,
+		files: [],
+	});
+	const shownHashes = () =>
+		searchResultsProps.current?.filteredResults.map((r: { hash: string }) => r.hash[0]);
+
+	it('still sorts what the addons found when DMM fails', async () => {
+		const actual = await vi.importActual<typeof import('@/utils/results')>('@/utils/results');
+		sortByBiggestMock.mockImplementation(actual.sortByBiggest);
+		addonResults.peerflix = [addonRow('a', 100)];
+		addonResults.torrentio = new Promise((resolve) =>
+			setTimeout(() => resolve([addonRow('b', 900)]), 50)
+		) as any;
+		const answered = axiosGetMock.getMockImplementation()!;
+		axiosGetMock.mockImplementation((url: string) =>
+			url.includes('/api/torrents/movie')
+				? Promise.reject(new Error('Request failed with status code 500'))
+				: answered(url)
+		);
+		try {
+			render(<MovieSearchPage />);
+			await waitFor(() => expect(shownHashes()).toEqual(['b', 'a']));
+		} finally {
+			for (const source of Object.keys(addonResults)) delete addonResults[source];
+			sortByBiggestMock.mockImplementation((results: any[]) => results);
+		}
+	});
+
+	it("keeps a slow addon's rows for one movie off the next", async () => {
+		let deliver = (_: unknown[]) => {};
+		addonResults.peerflix = new Promise((resolve) => (deliver = resolve)) as any;
+		torrentResults.push(addonRow('c', 500));
+		try {
+			const { rerender } = render(<MovieSearchPage />);
+			await waitFor(() => expect(torrentUrls).toHaveLength(1));
+			addonResults.peerflix = [];
+			torrentResults[0] = { ...addonRow('d', 500), title: 'Second Movie 1998' };
+			routerQuery.imdbid = 'tt2222222';
+			rerender(<MovieSearchPage />);
+			await waitFor(() => expect(shownHashes()).toEqual(['d']));
+
+			await act(async () => deliver([{ ...addonRow('e', 900), title: 'First Movie 1998' }]));
+			expect(shownHashes()).toEqual(['d']);
 		} finally {
 			delete addonResults.peerflix;
 		}

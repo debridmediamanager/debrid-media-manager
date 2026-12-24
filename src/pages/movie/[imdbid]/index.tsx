@@ -147,6 +147,8 @@ const MovieSearch: FunctionComponent = () => {
 	}, [router, usenetTab]);
 	const { imdbid } = router.query;
 	const isMounted = useRef(true);
+	/** Counts first-page searches: an answer to an earlier one belongs to another title. */
+	const searchRun = useRef(0);
 	const hasLoadedTrackerStats = useRef(false);
 	// An anime film is its own AniDB entry; this links to its anime page.
 	const animeEntries = useAnimeEntries(typeof imdbid === 'string' ? [imdbid] : []);
@@ -451,6 +453,9 @@ const MovieSearch: FunctionComponent = () => {
 		// the function and `initializeData` does not catch, so an unguarded rejection
 		// escapes as an unhandled promise and leaves the page blank — no results, no
 		// spinner, no message. Surface it the way a failed search is surfaced instead.
+		if (page === 0) searchRun.current++;
+		const run = searchRun.current;
+		const isCurrent = () => isMounted.current && searchRun.current === run;
 		let tokenWithTimestamp: string;
 		let tokenHash: string;
 		try {
@@ -465,6 +470,7 @@ const MovieSearch: FunctionComponent = () => {
 			setHasMoreResults(false);
 			return;
 		}
+		if (!isCurrent()) return;
 		if (page === 0) {
 			setSearchResults([]);
 		}
@@ -486,7 +492,7 @@ const MovieSearch: FunctionComponent = () => {
 
 		// Helper to check if everything is done and show toast only once
 		const checkAndShowFinalToast = () => {
-			if (toastShown) return;
+			if (toastShown || !isCurrent()) return;
 			if (!allSourcesCompleted || pendingAvailabilityChecks > 0) return;
 
 			toastShown = true;
@@ -499,6 +505,7 @@ const MovieSearch: FunctionComponent = () => {
 		// Counted once per source, never per batch of results, so the completion
 		// toast reports the full set rather than whatever had arrived first
 		const markSourceComplete = (source: string, status: SearchSourceStatus = 'done') => {
+			if (!isCurrent()) return;
 			setSourceStates((prev) => markSourceStatus(prev, source, status));
 			completedSources++;
 			if (completedSources < totalSources) return;
@@ -510,7 +517,7 @@ const MovieSearch: FunctionComponent = () => {
 		};
 
 		const processSourceResults = async (sourceResults: SearchResult[], sourceName: string) => {
-			if (!isMounted.current) return;
+			if (!isCurrent()) return;
 
 			let hashesToCheck: string[] = [];
 			let addedCount = 0;
@@ -616,6 +623,7 @@ const MovieSearch: FunctionComponent = () => {
 
 			// Process DMM results
 			const dmmResults = await dmmPromise;
+			if (!isCurrent()) return;
 			setHasMoreResults(dmmResults.length > 0);
 
 			const formattedDmmResults = dmmResults.map((r) => ({
@@ -635,6 +643,7 @@ const MovieSearch: FunctionComponent = () => {
 				'Error fetching torrents:',
 				error instanceof Error ? error.message : 'Unknown error'
 			);
+			if (!isCurrent()) return;
 			if ((error as any).response?.status === 403) {
 				setErrorMessage(
 					'Please check the time in your device. If it is correct, please try again.'
@@ -645,9 +654,9 @@ const MovieSearch: FunctionComponent = () => {
 				);
 				setHasMoreResults(false);
 			}
-			// DMM failed outright - stop showing it as still searching
-			setSourceStates((prev) => markSourceStatus(prev, DMM_SOURCE, 'error'));
-			setSearchState('loaded');
+			// Counted like any other source, or the search never ends and the addons'
+			// rows are never sorted
+			markSourceComplete(DMM_SOURCE, 'error');
 		}
 	}
 
