@@ -290,6 +290,20 @@ describe('useAvailabilityCheck', () => {
 	// =========================================================================
 
 	describe('checkServiceAvailability (single)', () => {
+		it('adds tracker stats to the list as it is by then, not as it was at the start', async () => {
+			mockCheckCachedStatus.mockResolvedValue(makeTbCachedResponse([]));
+			const { result } = renderAvailabilityHook({ rdKey: null, adKey: null });
+			mockGetCachedTrackerStats.mockImplementation(async () => {
+				searchResults = [...searchResults, createSearchResult({ hash: 'late-row' })];
+				return { seeders: 2, leechers: 0, downloads: 10 };
+			});
+			await act(async () => {
+				await result.current.checkServiceAvailability(searchResults[0]);
+			});
+			expect(searchResults.map((r) => r.hash)).toContain('late-row');
+			expect(searchResults[0].trackerStats?.seeders).toBe(2);
+		});
+
 		it('checks all services and triggers RD/AD/TB database refresh', async () => {
 			const { result } = renderAvailabilityHook();
 

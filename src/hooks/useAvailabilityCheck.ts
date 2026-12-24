@@ -558,23 +558,22 @@ export function useAvailabilityCheck(
 					const trackerStats = trackerStatsResult.value;
 
 					// Update the search result with tracker stats
-					const updatedResults = searchResults.map((r) => {
-						if (r.hash === result.hash) {
-							return {
-								...r,
-								trackerStats: {
-									seeders: trackerStats.seeders,
-									leechers: trackerStats.leechers,
-									downloads: trackerStats.downloads,
-									hasActivity:
-										trackerStats.seeders >= 1 &&
-										trackerStats.leechers + trackerStats.downloads >= 1,
-								},
-							};
-						}
-						return r;
-					});
-					setSearchResults(updatedResults);
+					// In the list as it is now: sources and checks add to it meanwhile
+					const withStats = (r: SearchResult) =>
+						r.hash !== result.hash
+							? r
+							: {
+									...r,
+									trackerStats: {
+										seeders: trackerStats.seeders,
+										leechers: trackerStats.leechers,
+										downloads: trackerStats.downloads,
+										hasActivity:
+											trackerStats.seeders >= 1 &&
+											trackerStats.leechers + trackerStats.downloads >= 1,
+									},
+								};
+					setSearchResults((prev) => prev.map(withStats));
 				} else if (
 					trackerStatsResult.status === 'rejected' &&
 					!isCachedInRD &&

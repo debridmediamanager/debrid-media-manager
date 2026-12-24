@@ -205,3 +205,46 @@ describe('RD and TorBox file lists for the same hash', () => {
 		expect(row.pmAvailable).toBe(false);
 	});
 });
+
+// A row from DMM has no video stats; one from an addon has them, and the name of
+// the file it streams. Both must end up the same after the same answers.
+describe('rows described by an addon or by DMM', () => {
+	const named = [{ fileId: 0, filename: 'Spider-Man 3.mkv', filesize: 0 }];
+	const addonRow = () => ({
+		...freshRow(),
+		files: named,
+		medianFileSize: 0,
+		origin: { source: 'peerflix', sizeSource: 'peerflix', row: { files: named } },
+	});
+	const dmmRow = () => {
+		const { medianFileSize: _, ...row } = freshRow();
+		return row;
+	};
+
+	it.each([
+		['an addon', addonRow],
+		['DMM', dmmRow],
+	])("takes Premiumize's size for a row from %s", async (_, row) => {
+		vi.mocked(checkPremiumizeCache).mockResolvedValue([
+			{ hash: HASH, cached: true, filesize: 5 * 1024 * 1024 },
+		] as any);
+		const { getState, setter } = createStateHarness([row() as any]);
+		await runPm(setter);
+		expect(getState()[0].fileSize).toBe(5);
+	});
+
+	it.each([
+		['an addon', addonRow],
+		['DMM', dmmRow],
+	])('believes a listing without a video for a row from %s', async (_, row) => {
+		vi.mocked(checkCachedStatus).mockResolvedValue({
+			success: true,
+			data: {
+				[HASH]: { hash: HASH, name: 'x', size: 9, files: [{ name: 'x.nfo', size: 9 }] },
+			},
+		} as any);
+		const { getState, setter } = createStateHarness([row() as any]);
+		await runTb(setter);
+		expect(getState()[0]).toMatchObject({ noVideos: true, tbAvailable: false });
+	});
+});

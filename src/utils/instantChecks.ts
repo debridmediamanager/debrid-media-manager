@@ -52,7 +52,7 @@ const backfillMissingFileSize = <T extends SearchResult | EnrichedHashlistTorren
 	torrent: T,
 	files: FileData[]
 ) => {
-	if (!('medianFileSize' in torrent)) return;
+	if (!('fileSize' in torrent)) return;
 	const result = torrent as SearchResult;
 	if (result.fileSize > 0) return;
 	const total = files.reduce((acc, curr) => acc + (curr.filesize || 0), 0);
@@ -124,7 +124,10 @@ const applyProviderFiles = <T extends SearchResult | EnrichedHashlistTorrent>(
 	}
 	torrent.archiveOnly = Object.keys(archiveOnly).length ? archiveOnly : undefined;
 
-	if (videoFiles.length === 0 && (torrent.files ?? []).some(playsAsVideo)) {
+	// The file an addon named with its stream is no provider's listing
+	const named = 'origin' in torrent ? torrent.origin?.row.files : undefined;
+	const listed = torrent.files === named ? [] : (torrent.files ?? []);
+	if (videoFiles.length === 0 && listed.some(playsAsVideo)) {
 		return false;
 	}
 
@@ -476,7 +479,7 @@ const processPmInstantCheck = async <T extends SearchResult | EnrichedHashlistTo
 
 			// Scraped rows and external addons often report no size at all; the
 			// cache probe knows the real total even though it lists no files.
-			if ('medianFileSize' in torrent && hit.filesize) {
+			if ('fileSize' in torrent && hit.filesize) {
 				const result = torrent as SearchResult;
 				if (result.fileSize <= 0) result.fileSize = hit.filesize / 1024 / 1024;
 			}

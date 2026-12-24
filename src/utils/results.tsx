@@ -226,9 +226,8 @@ export const sortByMedian = (
 		if (bySize !== 0) return bySize;
 
 		// If sizes are equal, sort by video count
-		if (a.videoCount !== b.videoCount) {
-			return b.videoCount - a.videoCount;
-		}
+		const byVideos = (b.videoCount ?? 0) - (a.videoCount ?? 0);
+		if (byVideos !== 0) return byVideos;
 
 		// If video counts are equal, sort alphabetically, then by hash so the
 		// order never depends on the order rows arrived in

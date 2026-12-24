@@ -262,6 +262,17 @@ describe('results utils', () => {
 			expect(sortByMedian(results).map((r) => r.hash)).toEqual(['cached', 'uncached']);
 		});
 
+		it('orders equal sizes the same way when only some rows know their video count', () => {
+			const rows = () => [
+				searchResult({ hash: 'dmm-b', title: 'B', fileSize: 100, videoCount: undefined }),
+				searchResult({ hash: 'addon', title: 'C', fileSize: 100, videoCount: 1 }),
+				searchResult({ hash: 'dmm-a', title: 'A', fileSize: 100, videoCount: undefined }),
+			];
+			const order = (list: SearchResult[]) => sortByMedian(list).map((r) => r.hash);
+			expect(order(rows())).toEqual(['addon', 'dmm-a', 'dmm-b']);
+			expect(order(rows().reverse())).toEqual(['addon', 'dmm-a', 'dmm-b']);
+		});
+
 		it('ranks available torrents by median video size, not by total', () => {
 			const results = [
 				// bigger pack, but 20 episodes - the smaller median
