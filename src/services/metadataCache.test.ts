@@ -298,9 +298,13 @@ describe('Titles TMDB calls adult', () => {
 		const known = Array.from({ length: 50 }, (_, i) => `tt1${i}`);
 		cacheFactory.current!.getManyWithMetadata.mockResolvedValue(
 			new Map(
-				known.map((id) => [
+				[...known, 'tt2'].map((id) => [
 					`tmdb_adult_${id}`,
-					{ data: { adult: false }, updatedAt: new Date() },
+					{
+						data: { adult: false },
+						// tt2's answer is outdated, tt3 has none
+						updatedAt: new Date(Date.now() - (id === 'tt2' ? 3 * DAY : 0)),
+					},
 				])
 			)
 		);

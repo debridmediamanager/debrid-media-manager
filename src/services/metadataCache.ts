@@ -423,8 +423,11 @@ export class MetadataCacheService {
 			})
 		);
 		// Some of the newest titles are always unchecked, and every call waited its whole budget
-		// for a few of them. With a page of clean ones, the rest are left for the next call.
-		if (clean.size >= CLEAN_ENOUGH) return new Set(clean);
+		// for a few of them. With a page of clean ones, the rest are left for the next
+		// call, and so are those whose answer is outdated: TMDB may call them adult by now.
+		const overdue = new Set(due);
+		const current = [...clean].filter((imdbId) => !overdue.has(imdbId));
+		if (current.length >= CLEAN_ENOUGH) return new Set(current);
 
 		let timer: ReturnType<typeof setTimeout> | undefined;
 		await Promise.race([
