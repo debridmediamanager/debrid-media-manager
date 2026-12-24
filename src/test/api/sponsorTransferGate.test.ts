@@ -27,6 +27,9 @@ const mockRepo = vi.mocked(repository);
 const mockSubmit = vi.mocked(submitNzb);
 const mockPromote = vi.mocked(promoteJob);
 const HASH = 'a'.repeat(40);
+/** One nzb2rd is sent: an NZB with no articles is refused before it, as it cannot be cleaned. */
+const NZB =
+	'<nzb><file subject="[1/1] &quot;a.mkv&quot; yEnc (1/1)"><groups><group>alt.binaries.example</group></groups><segments><segment bytes="739000" number="1">part1@news</segment></segments></file></nzb>';
 
 /** Mints the token *and* seeds the live row it names — the gate needs both. */
 function sponsorToken(): string {
@@ -44,7 +47,7 @@ beforeEach(() => {
 	mockRepo.recordDebridTransferPending = vi.fn().mockResolvedValue(undefined);
 	mockRepo.recordDebridJobServer = vi.fn().mockResolvedValue(undefined);
 	mockRepo.checkAvailabilityByHashes = vi.fn().mockResolvedValue([]);
-	vi.mocked(fetchNzb).mockResolvedValue('<nzb></nzb>');
+	vi.mocked(fetchNzb).mockResolvedValue(NZB);
 	mockSubmit.mockResolvedValue({ status: 201, data: { id: 'job-1', status: 'pending' } });
 	mockPromote.mockResolvedValue(true);
 });
