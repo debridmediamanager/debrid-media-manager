@@ -6767,8 +6767,28 @@ describe('films by their own names (zurgde, 2026-12-24)', () => {
 		'Toy Story 4 (2019) - Deleted Scenes.mkv',
 		'GoldenEye (1995) - Tina Turner (Official Music Video).mp4',
 		'02 - Toy Story 4 (2019) - Animation Breakdown.mp4',
+		'Toy Story 4 (2019) E04-E05.mkv',
+		'2012.Moonrise.Kingdom.E01-E02.mkv',
+		'Toy Story 4 (2019) - 04.mkv',
+		'GoldenEye (1995)-deleted.mkv',
+		'GoldenEye (1995)-behindthescenes.mkv',
 	])('takes no episode, extra or lesson for the film it names: %s', async (path) => {
 		const { files } = await packed(path);
+		expect(files.map((f) => f.tmdbId ?? null)).toEqual([null, 11545]);
+	});
+
+	it.each([
+		'1995.GoldenEye.1080p.H.265.mkv',
+		'GoldenEye.1995.1080p.WEB-DL.DDP5.1.H.264.mkv',
+		'GoldenEye (1995) - BluRay 1080p.mkv',
+		'GoldenEye (1995) - Extended Cut.mkv',
+	])('reads no codec, source or edition as an episode or an extra: %s', async (path) => {
+		const { files } = await packed(path);
+		expect(files.map((f) => f.tmdbId ?? null)).toEqual([710, 11545]);
+	});
+
+	it('reads a folder of extras left URL-encoded', async () => {
+		const { files } = await packed('GoldenEye%20%281995%29.mkv', 'Deleted%20Scenes');
 		expect(files.map((f) => f.tmdbId ?? null)).toEqual([null, 11545]);
 	});
 
@@ -6793,7 +6813,7 @@ describe('films by their own names (zurgde, 2026-12-24)', () => {
 		expect(releases[0].files.map((f) => f.tmdbId ?? null)).toEqual([null, null, null, null]);
 	});
 
-	it.each(['searchMovie', 'movieIds'] as const)(
+	it.each(['searchMovie', 'movieIds', 'find'] as const)(
 		'answers "ask again" where TMDB could not be asked for one film: %s',
 		async (asks) => {
 			const sources = recordedSources(packsOfFilms.answers);

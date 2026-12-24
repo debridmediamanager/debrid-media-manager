@@ -387,7 +387,11 @@ async function placeBatch(
 	const releases = asked.map((release) => ({
 		...release,
 		name: unescaped(release.name),
-		files: release.files.map((file) => ({ ...file, path: unescaped(file.path) })),
+		files: release.files.map((file) => ({
+			...file,
+			path: unescaped(file.path),
+			folder: file.folder && unescaped(file.folder),
+		})),
 	}));
 	// each file is answered under the path it was asked by
 	const done = (at: number, answer: PlacedRelease): PlacedRelease => ({
@@ -624,9 +628,16 @@ async function taggedFilms(
 	return { ...placed, files };
 }
 
-// What comes with a film, not films: a folder's name, or the words after a file's title
+// What comes with a film, not films: a folder's name, or the words after a file's title, Plex's
+// `-deleted` and `-behindthescenes` among them
 const BESIDE_FILMS =
-	/\b(?:extras?|bonus|featurettes?|samples?|trailers?|teasers?|behind the scenes|deleted scenes?|making of|interviews?|commentary|breakdown|music videos?|soundtrack|lessons?)\b/i;
+	/\b(?:extras?|bonus|featurettes?|samples?|trailers?|teasers?|behind ?the ?scenes|deleted(?: ?scenes?)?|making of|interviews?|commentary|breakdown|music videos?|soundtrack|lessons?)\b|-(?:scene|short|other)\s*$/i;
+// An episode's number after a film's title and year: `E04-E05`, `2x05`, `- 04`, `(2019) 04`
+const EPISODE_AFTER =
+	/\b(?:s\d{1,3}[\s-]*)?e(?:p|pisode)?[\s-]*\d{1,4}(?=\b|e\d)|\bs\d{1,2}\b|\b\d{1,2}x\d{2,3}\b|\s-\s\d{1,3}\b|\b(?:19|20)\d{2}[)\]]?\s+\d{1,3}(?=\s|$)/i;
+// Words of its own after the year, `(2019) - Animation Breakdown`, and not its edition or source
+const WORDS_AFTER =
+	/\b(?:19|20)\d{2}[)\]]?\s+-\s+(?!(?:blu-?ray|b[dr]-?rip|bd|web|hd|uhd|dvd|remux|extended|theatrical|director|final cut|unrated|uncut|remaster|imax|special edition|multi|dual|[hx] ?26|hevc|av1)\w*)[a-z]/i;
 
 /**
  * The films of a pack that is no one title (`The James Bond Collection (1962-2021)`, 25 films, or
@@ -662,6 +673,7 @@ async function filmsNamed(
 		...sources,
 		searchMovie: async (query, year) => heard(await searchMovie(query, year)),
 		movieIds: async (id) => heard(await movieIds(id)),
+		find: async (id) => heard(await sources.find(id)),
 	};
 	const film = async (at: number): Promise<PlacedFile> => {
 		const file = placed.files[at];
@@ -681,21 +693,12 @@ async function filmsNamed(
 			const name = (rest && !rest.year && rest.title ? `${rest.title} (${first[1]})` : stem)
 				// `1080p H.265 [UKR_ENG]` reads as an episode 265
 				.replace(/\b[hx][. ]?26[45]\b/gi, ' ');
-			// what the name says after the title: `E04`, `- Deleted Scenes`, `Official Music Video`
+			// what the name says after the title
 			const spaced = (rest && !rest.year && first ? first[2] : name).replace(/[._]+/g, ' ');
 			const title = parseName(name).title.replace(/[._]+/g, ' ');
 			const from = spaced.toLowerCase().indexOf(title.toLowerCase());
 			const tail = from < 0 ? spaced : spaced.slice(from + title.length);
-			const numbered = {
-				...release,
-				name: 'Film',
-				files: [{ path: `Film ${tail}`, folder: null }],
-			};
-			if (
-				BESIDE_FILMS.test(tail) ||
-				/\b(?:19|20)\d{2}[)\]]?\s+-\s+[a-z]/i.test(tail) ||
-				releaseNumbers(numbered).some(Boolean)
-			)
+			if (BESIDE_FILMS.test(tail) || EPISODE_AFTER.test(tail) || WORDS_AFTER.test(tail))
 				continue;
 			const own = await filmByTitle(
 				{
