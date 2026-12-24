@@ -30,7 +30,7 @@ export const getTypeByNameAndFileCount = (filename: string): 'tv' | 'movie' => {
  * "Dune Complete UHD BluRay" for shows.
  */
 export const namesEpisodes = (filename: string): boolean =>
-	/(?<![\p{L}\p{N}])(?:s\d\d|saison[ ._]?\d+|stage[ ._]?\d+)(?!\p{N})/iu.test(filename) ||
+	/(?:^|[^\p{L}\p{N}])(?:s\d\d|saison[ ._]?\d+|stage[ ._]?\d+)(?!\p{N})/iu.test(filename) ||
 	/[\s_]-[\s_](?!(?:19|20)\d\d(?!\d)|(?:480|576|720|1080|2160)(?!\d))\d{2,4}(?:v\d)?(?![\p{L}\p{N}])/u.test(
 		filename
 	);

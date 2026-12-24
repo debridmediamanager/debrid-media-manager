@@ -43,16 +43,11 @@ export async function handleShowInfoForRD(
 	}
 
 	// A row is drawn again only when it is a new object, so it is replaced, never edited
-	let row = t;
-	const change = async (changes: Partial<UserTorrent>) => {
-		row = { ...row, ...changes };
-		setUserTorrentsList((prev) => prev.map((i) => (i.id === t.id ? { ...i, ...changes } : i)));
-		await torrentDB.add(row);
-	};
+	const changes: Partial<UserTorrent> = {};
 
 	if (t.status === UserTorrentStatus.waiting || t.status === UserTorrentStatus.downloading) {
 		const selectedFiles = info.files.filter((f) => f.selected);
-		await change({
+		Object.assign(changes, {
 			progress: info.progress,
 			seeders: info.seeders,
 			speed: info.speed,
@@ -81,7 +76,7 @@ export async function handleShowInfoForRD(
 				info.files.filter((f) => f.selected).length !== info.links.length &&
 				info.links.length === 1))
 	) {
-		await change({ mediaType: 'other', title: t.filename, info: undefined });
+		Object.assign(changes, { mediaType: 'other', title: t.filename, info: undefined });
 	} else if (
 		t.mediaType === 'movie' &&
 		(hasEpisodes ||
@@ -90,7 +85,7 @@ export async function handleShowInfoForRD(
 			some(torrentAndFiles, (f) => /episodes?\s?\d+/i.test(f)) ||
 			some(torrentAndFiles, (f) => /\b[a-fA-F0-9]{8}\b/.test(f)))
 	) {
-		await change({ mediaType: 'tv', info: filenameParse(t.filename, true) });
+		Object.assign(changes, { mediaType: 'tv', info: filenameParse(t.filename, true) });
 	} else if (
 		t.mediaType === 'tv' &&
 		!hasEpisodes &&
@@ -99,7 +94,15 @@ export async function handleShowInfoForRD(
 		every(torrentAndFiles, (f) => !/episodes?\s?\d+/i.test(f)) &&
 		every(torrentAndFiles, (f) => !/\b[a-fA-F0-9]{8}\b/.test(f))
 	) {
-		await change({ mediaType: 'movie', info: filenameParse(t.filename) });
+		Object.assign(changes, { mediaType: 'movie', info: filenameParse(t.filename) });
+	}
+
+	// In one go: the library's setter starts from the list as it was drawn, so a second
+	// update in a row would undo the first
+	const row: UserTorrent = { ...t, ...changes };
+	if (Object.keys(changes).length > 0) {
+		setUserTorrentsList((prev) => prev.map((i) => (i.id === t.id ? { ...i, ...changes } : i)));
+		await torrentDB.add(row);
 	}
 
 	// Define handlers and pass into the modal to avoid window globals

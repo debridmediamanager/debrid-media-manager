@@ -348,9 +348,9 @@ export function convertToAllDebridUserTorrent(magnetInfo: MagnetStatus): UserTor
 		some(torrentAndFiles, (f) => /\b[a-fA-F0-9]{8}\b/.test(f))
 	) {
 		mediaType = 'tv';
-	} else if (!namesEpisodes(magnetInfo.filename)) {
+	} else {
 		// "One Piece - 890" is an episode without a season; "Complete.UHD.BluRay" is a film
-		mediaType = 'movie';
+		mediaType = namesEpisodes(magnetInfo.filename) ? 'tv' : 'movie';
 	}
 
 	// Parse filename for media info
@@ -519,9 +519,9 @@ const buildTbUserTorrent = (
 		some(torrentAndFiles, (f) => /\b[a-fA-F0-9]{8}\b/.test(f))
 	) {
 		mediaType = 'tv';
-	} else if (!namesEpisodes(info.name)) {
+	} else {
 		// "One Piece - 890" is an episode without a season; "Complete.UHD.BluRay" is a film
-		mediaType = 'movie';
+		mediaType = namesEpisodes(info.name) ? 'tv' : 'movie';
 	}
 
 	// Parse filename for media info

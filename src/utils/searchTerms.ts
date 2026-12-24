@@ -2,10 +2,17 @@ import { deburr } from 'lodash';
 
 // Any of these makes a term a deliberate pattern; a dot does not, since names are dotted.
 const PATTERN = /[\\^$*+?()[\]{}|]/;
-// "[SubsPlease]" or "[WEB-DL]" as a pattern is "any one of these letters", which every
-// name has. "[12]" and "[a-z0-9_]" are nobody's tag.
-const BRACKETED_TAG =
-	/^\[(?!\^)(?!(?:.-.)+\])(?![^\]]*(?:a-z|A-Z|0-9))(?=[^\]]*\p{L})[^\]\\]{3,}\]$/u;
+// "[SubsPlease]", "[WEB-DL]" or "[4K]" as a pattern is "any one of these letters", which
+// nearly every name has. "[12]", "[a-z0-9_]" and the brackets in "gr[ae]y" are no tags.
+const TAG = /^(?:\d+[kK]|(?!\^)(?!(?:.-.)+$)(?!.*(?:a-z|A-Z|0-9))(?=.*\p{L})[^\\]{3,})$/u;
+const literalTags = (term: string) =>
+	term.replace(/\[([^\][]*)\]/g, (all, inside: string, at: number) =>
+		/[\p{L}\p{N}\\]$/u.test(term.slice(0, at)) ||
+		/^[\p{L}\p{N}*+?{]/u.test(term.slice(at + all.length)) ||
+		!TAG.test(inside)
+			? all
+			: `\\[${inside.replace(/[$()*+.?^{|}]/g, '\\$&')}\\]`
+	);
 // "rd:" asks for a provider's rows, not for names with "rd" in them.
 const PROVIDER = /^(?:rd|ad|tb|pm|oc|dl|pt):/i;
 
@@ -42,9 +49,8 @@ export function searchTextOf(row: object, ...raw: string[]): SearchText {
 }
 
 function patternOf(term: string): RegExp | null {
-	if (BRACKETED_TAG.test(term)) return null;
 	try {
-		return new RegExp(term, 'i');
+		return new RegExp(literalTags(term), 'i');
 	} catch {
 		return null;
 	}

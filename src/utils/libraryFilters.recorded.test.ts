@@ -46,6 +46,18 @@ describe('the Movies and TV shows filters on a TorBox library', () => {
 		expect(withIdentifiedTypes(typed, found)).toBe(typed);
 	});
 
+	it.each(['ONE PIECE - 890.mkv', 'One Piece - 890v2.mkv', 'Show.S02.1080p.mkv'])(
+		'files %s under TV shows',
+		(name) => {
+			const row = convertToTbUserTorrent({
+				...library.data[0],
+				name,
+				files: [{ ...library.data[0].files[0], name, short_name: name }],
+			} as any);
+			expect(row.mediaType).toBe('tv');
+		}
+	);
+
 	it.each([
 		'Dune.2021.Complete.UHD.BluRay.mkv',
 		'Apollo-13.1995.1080p.mkv',
@@ -175,6 +187,10 @@ describe('the library search box', () => {
 		expect(names(quickSearchLibrary('[0-9]', list))).toHaveLength(2);
 		expect(quickSearchLibrary('[a-zA-Z0-9_]', list)).toHaveLength(3);
 		expect(names(quickSearchLibrary('[WEB-DL]', list))).toEqual(['Dune [WEB-DL].mkv']);
+		expect(names(quickSearchLibrary('[WEB-DL].mkv', list))).toEqual(['Dune [WEB-DL].mkv']);
+		expect(quickSearchLibrary('[4K]', list)).toEqual([]);
+		expect(quickSearchLibrary('[SubsPlease][1080p]', list)).toEqual([]);
+		expect(names(quickSearchLibrary('d[aeiou]ne', list))).toEqual(['Dune [WEB-DL].mkv']);
 	});
 
 	it('does not find a short dotted word inside others', () => {

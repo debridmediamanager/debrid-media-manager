@@ -331,6 +331,11 @@ it('leaves a type picked by hand alone when the info window opens', async () => 
 // The library page draws a row again only when it is a new object.
 it.each([
 	['progress', { status: UserTorrentStatus.downloading, mediaType: 'movie' }, { progress: 40 }],
+	[
+		'progress and type',
+		{ status: UserTorrentStatus.downloading, mediaType: 'movie' },
+		{ progress: 40, mediaType: 'tv' },
+	],
 	['type', { status: UserTorrentStatus.finished, mediaType: 'movie' }, { mediaType: 'tv' }],
 ])('replaces and stores a row whose %s the info window changed', async (_what, was, becomes) => {
 	const torrent = {
@@ -341,7 +346,9 @@ it.each([
 		progress: 5,
 		...was,
 	} as UserTorrent;
-	let list = [torrent];
+	// The library's own setter hands every update the list as it was last drawn
+	const drawn = [torrent];
+	let list = drawn;
 	vi.mocked(getTorrentInfo).mockResolvedValue({
 		id: '1',
 		status: 'downloading',
@@ -354,7 +361,7 @@ it.each([
 	await handleShowInfoForRD(
 		torrent,
 		'key',
-		(update) => (list = update(list)),
+		(update) => (list = update(drawn)),
 		{ add } as any,
 		vi.fn()
 	);
