@@ -190,7 +190,7 @@ export function parseName(name: string): ParsedName {
 	return { ...parsed };
 }
 
-const YEAR_SEASON = /[\s._-]+S(?:19|20)\d{2}[\s._-]*E\d{1,4}(?!\d)/i;
+const YEAR_SEASON = /[\s._-]+S(?:19|20)\d{2}E\d{2}(?!\d)/i;
 function readName(name: string): ParsedName {
 	let stripped = name.replace(LEADING_GROUPS, '');
 	let parsed = ptt.parse(stripped);
@@ -384,7 +384,7 @@ const PADDED_SEASON = /(?<![\p{L}\d])S0(?=\d{2}[\s._-]*E\d{1,3}(?!\d))/giu;
 const LONG_SEASON = /(?:^|[^a-z0-9])s([1-9]\d{2})[\s._-]*e(\d{1,3})(?!\d)/i;
 // A scene group's short name run into the token, `flhd-sps13e01`, `hthesopranoss01e12`: read only
 // where the release names that season, and never before a real token
-const RUN_IN_TOKEN = /(?<=[a-z])s(\d{2})e(\d{2,3})(?![a-z\d])/i;
+const RUN_IN_TOKEN = /(?<=[a-z])s(\d{2})e(\d{2,3})(?=e\d|[^a-z\d]|$)/i;
 const tokened = (stem: string) =>
 	stem
 		.replace(PADDED_SEASON, 'S')
@@ -457,7 +457,9 @@ function sceneNumbers(name: string): FileNumbers | null {
 	}
 	const long = LONG_SEASON.exec(name);
 	if (long && positive(long[2])) {
-		return { season: Number(long[1]), episode: Number(long[2]), end: null };
+		// read as a season 1's, for the run after it: `S197E01E02`
+		const read = sceneNumbers(name.slice(long.index).replace(/s\d{3}/i, ' S01'));
+		return read && { ...read, season: Number(long[1]) };
 	}
 	const underscored = UNDERSCORE_SEASON_EP.exec(name);
 	const dashed = underscored ?? SEASON_DASH_EP.exec(name);
@@ -619,7 +621,25 @@ export function fileNumbers(
 	single: boolean
 ): FileNumbers | null {
 	const file = path.split('/').pop() ?? path;
-	const named = unbracketed(tokened(file.replace(EXTENSION, '')));
+	// Suits' `Extras/Season 03/Episode 16 Alternate Opening`; never the show's own name (Ricky
+	// Gervais' `Extras Season 1`) nor the release's own folder (`Adventure Time … + Extras`)
+	const extras = (part: string) => {
+		const word = EXTRAS_WORD.exec(part)?.[0];
+		return Boolean(
+			word &&
+			part.trim() !== release.trim() &&
+			!` ${words(parseName(release).title).join(' ')} `.includes(` ${words(word).join(' ')} `)
+		);
+	};
+	const extra = Boolean(
+		folder?.split('/').some((part) => EXTRAS_FOLDER.test(part.trim()) || extras(part))
+	);
+	// a padded or bracketed token numbers no extra
+	const bare = file.replace(EXTENSION, '');
+	const named =
+		extra && !sceneNumbers(bare.replace(LEADING_GROUPS, ''))
+			? bare
+			: unbracketed(tokened(bare));
 	const stem = OVA_NUMBER.test(named) ? named.replace(ZURG_EXTRA, '') : named;
 	if (SAMPLE.test(stem) || EXTRA_SUFFIX.test(stem)) return null;
 	const below = (folder?.split('/').pop() ?? '').trim();
@@ -652,6 +672,10 @@ export function fileNumbers(
 		const part = partToken(unchecked);
 		return withSeason(part ? { ...scene, part } : scene);
 	}
+	// a season's episode 0 is a special `specialOf` places, and the tags after it number nothing:
+	// `Would.I.Lie.to.You.S15E00.At.Christmas.1080p.iP.WEB-DL.AAC2.0.H.264-NTb` is no S2E64
+	if (SPECIAL_ZERO.test(unchecked)) return null;
+	if (extra) return null;
 	const runIn = RUN_IN_TOKEN.exec(unchecked);
 	if (
 		runIn &&
@@ -660,23 +684,8 @@ export function fileNumbers(
 			? namedSeasons(release).has(Number(runIn[1]))
 			: season === Number(runIn[1]))
 	) {
-		return { season: Number(runIn[1]), episode: Number(runIn[2]), end: null };
+		return sceneNumbers(unchecked.slice(runIn.index));
 	}
-	// a season's episode 0 is a special `specialOf` places, and the tags after it number nothing:
-	// `Would.I.Lie.to.You.S15E00.At.Christmas.1080p.iP.WEB-DL.AAC2.0.H.264-NTb` is no S2E64
-	if (SPECIAL_ZERO.test(unchecked)) return null;
-	// Suits' `Extras/Season 03/Episode 16 Alternate Opening`; never the show's own name (Ricky
-	// Gervais' `Extras Season 1`) nor the release's own folder (`Adventure Time … + Extras`)
-	const extras = (part: string) => {
-		const word = EXTRAS_WORD.exec(part)?.[0];
-		return Boolean(
-			word &&
-			part.trim() !== release.trim() &&
-			!` ${words(parseName(release).title).join(' ')} `.includes(` ${words(word).join(' ')} `)
-		);
-	};
-	if (folder?.split('/').some((part) => EXTRAS_FOLDER.test(part.trim()) || extras(part)))
-		return null;
 	const chaptered = chapter(unchecked);
 	if (chaptered) return chaptered;
 	// how far the halves before it run is TMDB's to say, so only its title places it

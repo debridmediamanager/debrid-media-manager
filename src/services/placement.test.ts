@@ -3512,29 +3512,43 @@ describe('releases zurg asked about that DMM placed nowhere (PlacementMiss, 2026
 		expect(await ask(showsOfOneName, name)).toEqual([null, [null, null]]);
 	});
 
+	// names made up from the recorded releases of the same shows, over the answers recorded for those
+	const askAs = async (like: string, name: string, path = `${name}.mkv`) => {
+		const { request } = showsOfOneName.cases.find((c) => c.request.name.startsWith(like))!;
+		const { releases } = await place(
+			[{ ...(request as PlaceRequest), name, files: [{ path, folder: '' }] }],
+			Infinity,
+			recordedSources(showsOfOneName.answers),
+			async (list) => list.map(() => null)
+		);
+		return [releases[0].tmdbId, releases[0].files[0].season, releases[0].files[0].episode];
+	};
+
 	it.each([
-		// named over the recorded releases of the same shows, whose answers these need
 		// a dub's title differs from both English lists; the Russian Shameless titles nothing
 		['Shameless.S01E04', 'Shameless.S01E04.Tres.Chicos.1080p.AMZN.WEB-DL'],
 		// India's 24, beside the one show titled just so
 		['24.S06E10', '24.2013.S06E10.Hindi.1080p.WEB-DL'],
 		// one Deal or No Deal began in 2009, and none aired its S3E20 then
 		['Deal.or.No.Deal.2023.S03E11', 'Deal.or.No.Deal.2009.S03E20.1080p.WEB-DL'],
+		// the country leaves the year to be read: 2005's series lists it, 2023's not yet
+		['Deal.or.No.Deal.2023.S03E23', 'Deal.or.No.Deal.UK.2023.S03E23-Geri.1080p.WEB-DL'],
+		['Deal.or.No.Deal.2023.S02E114', 'Deal.or.No.Deal.S2025.E114.Dave.1080p.WEB-DL'],
 	])('and takes no show only for want of another: %s as %s', async (like, name) => {
-		const { request } = showsOfOneName.cases.find((c) => c.request.name.startsWith(like))!;
-		const { releases } = await place(
-			[
-				{
-					...(request as PlaceRequest),
-					name,
-					files: [{ ...request.files[0], path: `${name}.mkv` }],
-				},
-			],
-			Infinity,
-			recordedSources(showsOfOneName.answers),
-			async (list) => list.map(() => null)
-		);
-		expect(releases[0].tmdbId).toBeNull();
+		expect(await askAs(like, name)).toEqual([null, null, null]);
+	});
+
+	it('weighs the year a show began no more than the year its episode aired', async () => {
+		// the American series began in 2011, the British aired this one then, on the service named
+		const name = 'Shameless.2011.S08E01.The.Night.Before.1080p.ALL4.WEB-DL';
+		expect(await askAs('Shameless.S01E04', name)).toEqual([1906, 8, 1]);
+	});
+
+	it.each([
+		['Big.Mouth.S01E02.1080p.NF.WEB-DL', '[S01E02] Big Mouth.mkv'],
+		['Big.Mouth.S01E02.Todos.Sangran.1080p.NF.WEB-DL', undefined],
+	])("takes the service's own show where no title agrees: %s", async (name, path) => {
+		expect(await askAs('Big.Mouth.S01E01', name, path)).toEqual([74204, 1, 2]);
 	});
 
 	it('takes the show that aired the episode in the year named where the one begun then lists none', async () => {

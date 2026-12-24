@@ -503,6 +503,22 @@ describe('tokens a name runs in, pads or brackets (PlacementMiss, 2026-12-24)', 
 		expect(fileNumbers('Shameless.S01', '', file, false)?.episode).toBe(5);
 	});
 
+	it.each([
+		['House Hunters', 'House.Hunters.International.S197E01E02.1080p.mkv', 197],
+		['South.Park.S13.1080p.BluRay.x264-FLHD', 'flhd-sps13e01-e02.mkv', 13],
+	])('reads the run of episodes after such a token: %s', (release, file, season) => {
+		expect(fileNumbers(release, '', file, false)).toEqual({ season, episode: 1, end: 2 });
+	});
+
+	it.each([
+		'flhd-sps13e01-deleted-scenes.mkv',
+		'South.Park.S013E01.Deleted.Scenes.mkv',
+		'[S13E01] South Park - Deleted Scenes.mkv',
+	])('numbers no extra by one: %s', (file) => {
+		const release = 'South.Park.S13.1080p.BluRay.x264-FLHD';
+		expect(fileNumbers(release, 'Extras', file, false)).toBeNull();
+	});
+
 	it('titles a run-in token by what follows it', () => {
 		const file = 'ahps01e01-revenge.avi';
 		const numbers = fileNumbers('Alfred Hitchcock Presents Seasons 01-07', '', file, false)!;

@@ -1344,36 +1344,29 @@ async function namesakeLook(
 		}
 		return better;
 	};
-	// of shows of one name, those begun in the year it gives are what it means: `Deal.or.No.Deal.2023`
-	// is not 2005's, though only that lists its S3E23
-	const begun: number[] = [];
-	for (const id of parsed.year ? exact : []) {
-		if (String((await sources.show(id))?.first_air_date ?? '').startsWith(`${parsed.year}`))
-			begun.push(id);
-	}
-	// and a short title's one show is no other year's: `24.2013.S01E05.Hindi` is India's 24, not Fox's
-	if (short && parsed.year && !dated.length && !begun.length) return placed;
 	// a name that is a show's whole is that show's: `This.Is.Us` is no American `This Is`
-	let named = [dated, begun, exact, local].find((ids) => ids.length) ?? [];
-	let better = await on(named);
-	// the year may be the episode's: where the one show it names lists nothing, another of the name
-	// that aired the episode then does (a namesake only began that year)
-	if (!better.length && parsed.year && (named === dated || begun.length === 1)) {
-		const others = await on(exact.filter((id) => !named.includes(id)));
-		const aired = await Promise.all(others.map((there) => yearsOf(there, sources)));
-		better = others.filter((_, at) => aired[at].aired.includes(parsed.year));
-		named = [...named, ...exact];
+	const named = [dated, exact, local].find((ids) => ids.length) ?? [];
+	const fitting = await ofYear(
+		named === dated ? null : parsed.year,
+		named,
+		await on(named),
+		sources
+	);
+	if (short && parsed.year && fitting.unsure) return placed;
+	// the show begun that year does not list the episode, which may only be behind: another's title
+	// says whose it is (`S02E114.Dave`, a British contestant, on the South African series)
+	if (fitting.unsure) {
+		const sure: PlacedRelease[] = [];
+		for (const there of fitting.shows) {
+			const { alike, other } = await titledSo(release, there, sources);
+			if (alike > other) sure.push(there);
+		}
+		return sure.length === 1 ? sure[0] : placed;
 	}
-	// two begun that year, and one lists the episode: the other's list may only be behind, so its
-	// title says whose it is (`S02E114.Dave`, a British contestant, on the South African series)
-	if (named === begun && begun.length > 1 && better.length === 1) {
-		const { alike, other } = await titledSo(release, better[0], sources);
-		return alike > other ? better[0] : placed;
-	}
+	const better = fitting.shows;
 	const most = better.filter((there) => count(there) === Math.max(...better.map(count)));
 	const agreed = most.length > 1 ? await titledAlike(release, most, sources) : most;
-	const then = agreed.length > 1 ? await begunIn(parsed.year, agreed, sources) : agreed;
-	const made = then.length > 1 ? await streamedOn(release, then, sources) : then;
+	const made = agreed.length > 1 ? await streamedOn(release, agreed, sources) : agreed;
 	const timed = made.length > 1 ? await runsAsLong(release, made, sources) : made;
 	// a show named otherwise is the release's where its episodes are titled as the files are, and no
 	// show of the very name could be: `101.Dalmatians.S02E53`, TMDB's 101 Dalmatians: The Series
@@ -1390,7 +1383,12 @@ async function namesakeLook(
 			const { alike, other, letters: length } = await titledSo(release, there, sources);
 			if (alike && !other && length >= 8) proven.push(there);
 		}
-		return proven.length === 1 ? proven[0] : placed;
+		if (proven.length === 1) return proven[0];
+	}
+	// a dub's title is none of theirs, but the service made one: `Big.Mouth.S01E02.Todos.Sangran.NF`
+	if (most.length > 1 && !agreed.length) {
+		const own = await madeFor(release, most, sources);
+		return own.length === 1 ? own[0] : placed;
 	}
 	// a rip of a streaming service leaves the year out of a remake's name too (both MacGyvers are on
 	// Prime Video), so there a name without one says nothing
@@ -1548,13 +1546,15 @@ function countryOf(name: string): { title: string; code: string; names: string[]
 /** Each file's title after its numbers, a lone file's as its release gives it where its name has none. */
 function titlesOf(release: PlaceRequest): string[] {
 	const single = release.files.length === 1;
+	const show = letters(parseName(release.name).title);
 	return release.files.map(({ folder, path }) => {
 		const numbers = fileNumbers(release.name, folder, path, single);
 		if (!numbers) return '';
 		const title =
 			titleOf(path.split('/').pop() ?? path, numbers)?.whole ??
 			(single ? titleOf(release.name, numbers)?.whole : undefined);
-		return title && !GENERIC.test(title) ? title : '';
+		// a show's name after a token that comes first is no title: `[S01E02] Big Mouth`
+		return title && !GENERIC.test(title) && letters(title) !== show ? title : '';
 	});
 }
 
@@ -1653,51 +1653,66 @@ async function yearsOf(
 }
 
 /**
- * Of shows a release places as well on, the one that began in the year its name gives, else the
- * one whose season or episode it is placed on aired then, else the one that began a year either side of it:
- * `Deal.or.No.Deal.UK.2023.S02E66` is the series of 2023, `The.Equalizer.2023.S03E10` the one
- * that aired it.
+ * Of shows a release is placed on, those of the year its name gives: begun in it, or airing the
+ * episode or its season then (`Deal.or.No.Deal.UK.2023.S02E66` is the series of 2023,
+ * `The.Equalizer.2023.S03E10` the one that aired it), else begun a year either side of it.
+ * `unsure` where one of the name begun that year does not list the episode and none aired it then.
  */
-async function begunIn(
+async function ofYear(
 	year: number | null,
+	named: number[],
+	shows: PlacedRelease[],
+	sources: PlacementSources
+): Promise<{ shows: PlacedRelease[]; unsure: boolean }> {
+	if (!year) return { shows, unsure: false };
+	const years = await Promise.all(shows.map((there) => yearsOf(there, sources)));
+	const placedOn = new Set(shows.map((there) => there.tmdbId));
+	let unlisted = false;
+	for (const id of named)
+		unlisted ||=
+			!placedOn.has(id) &&
+			String((await sources.show(id))?.first_air_date ?? '').startsWith(`${year}`);
+	const aired = shows.filter((_, at) => years[at].aired.includes(year));
+	const begun = shows.filter((_, at) => years[at].began === year);
+	if (unlisted) {
+		const others = aired.filter((there) => !begun.includes(there));
+		return others.length ? { shows: others, unsure: false } : { shows: begun, unsure: true };
+	}
+	const then = shows.filter((there) => begun.includes(there) || aired.includes(there));
+	if (then.length) return { shows: then, unsure: false };
+	const near = shows.filter((_, at) => Math.abs((years[at].began ?? 0) - year) === 1);
+	return { shows: near.length ? near : shows, unsure: !near.length };
+}
+
+const networksOf = async (there: PlacedRelease, sources: PlacementSources): Promise<number[]> =>
+	((await sources.show(there.tmdbId!))?.networks ?? []).map((row: any) => row?.id);
+
+/** Of shows a release places as well on, those TMDB lists as made for the service its name says it was taken from. */
+async function madeFor(
+	release: PlaceRequest,
 	shows: PlacedRelease[],
 	sources: PlacementSources
 ): Promise<PlacedRelease[]> {
-	if (!year) return shows;
-	const years = await Promise.all(shows.map((there) => yearsOf(there, sources)));
-	for (const fits of [
-		(at: number) => years[at].began === year,
-		(at: number) => years[at].aired.includes(year),
-		(at: number) => Math.abs((years[at].began ?? 0) - year) === 1,
-	]) {
-		const then = shows.filter((_, at) => fits(at));
-		if (then.length) return then;
-	}
-	return shows;
+	const networks = servedBy(release.name) ?? [];
+	const own = await Promise.all(shows.map((there) => networksOf(there, sources)));
+	return shows.filter((_, at) => own[at].some((id) => networks.includes(id)));
 }
 
-/** Of shows a release places as well on, those TMDB lists as made for the service its name says it was taken from. */
+/**
+ * Those made for that service, else those no rival made: a service carries what others made too, but
+ * never a rival's own, so `Big.Mouth.S01E01.1080p.DSNP` is the Korean drama, not Netflix's cartoon.
+ */
 async function streamedOn(
 	release: PlaceRequest,
 	shows: PlacedRelease[],
 	sources: PlacementSources
 ): Promise<PlacedRelease[]> {
-	const networks = servedBy(release.name);
-	if (!networks) return shows;
-	const networksOf = await Promise.all(
-		shows.map(async (there) =>
-			((await sources.show(there.tmdbId!))?.networks ?? []).map((row: any) => row?.id)
-		)
-	);
-	const made = shows.filter((_, at) =>
-		networksOf[at].some((id: number) => networks.includes(id))
-	);
+	if (!servedBy(release.name)) return shows;
+	const made = await madeFor(release, shows, sources);
 	if (made.length) return made;
-	// a service carries what others made too, but never a rival's own: `Big.Mouth.S01E01.1080p.DSNP`
-	// is the Korean drama, not Netflix's cartoon
+	const own = await Promise.all(shows.map((there) => networksOf(there, sources)));
 	return shows.filter(
-		(_, at) =>
-			!networksOf[at].length || networksOf[at].some((id: number) => !STREAMERS.includes(id))
+		(_, at) => !own[at].length || own[at].some((id) => !STREAMERS.includes(id))
 	);
 }
 
