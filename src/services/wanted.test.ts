@@ -352,7 +352,7 @@ describe('seasonsTmdbLacks', () => {
 	});
 });
 
-// DrunkenSlug files Przesluchanie (1982) under An Affair (1982, tt0186488), and
+// Indexer 1 files Przesluchanie (1982) under An Affair (1982, tt0186488), and
 // zurg fetched it on 2026-10-25: the year agrees, only the titles tell them apart.
 describe('film titles', () => {
 	beforeEach(() => {

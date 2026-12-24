@@ -22,7 +22,7 @@ vi.mock('next/head', () => ({
 import AnonymizeNzbPage from '@/pages/anonymize-nzb';
 
 /**
- * Shaped on a real DrunkenSlug grab (2026-09-01), plus the head fields a
+ * Shaped on a real Indexer 1 grab (2026-09-01), plus the head fields a
  * passworded release carries: the `tag` is the per-download token this page
  * exists to take off, the rest belong to the release.
  */
@@ -32,7 +32,7 @@ const TAGGED = `<?xml version="1.0" encoding="UTF-8"?>
 	<head>
 		<meta type="tag">0a624180.27889905291</meta>
 		<meta type="name">Some.Release.S01E01.1080p</meta>
-		<meta type="password">houseofusenet</meta>
+		<meta type="password">indexer-password</meta>
 	</head>
 	<file poster="JWPKEi710Ds54]CxtEUoEzw0dz@9LbPyEir.Kul" date="1788097954" subject="[1/1] - &quot;My.File.mkv&quot; yEnc (1/2) 33571884">
 		<groups>
@@ -153,11 +153,11 @@ describe('Anonymize NZB page', () => {
 		choose(nzbFile('a.nzb', TAGGED));
 
 		fireEvent.click(await screen.findByRole('button', { name: /Download/ }));
-		expect((await lastSaved()).xml).toContain('<meta type="password">houseofusenet</meta>');
+		expect((await lastSaved()).xml).toContain('<meta type="password">indexer-password</meta>');
 
 		fireEvent.click(screen.getByRole('checkbox', { name: /Keep the archive password/ }));
 		fireEvent.click(screen.getByRole('button', { name: /Download/ }));
-		expect((await lastSaved()).xml).not.toContain('houseofusenet');
+		expect((await lastSaved()).xml).not.toContain('indexer-password');
 	});
 
 	it('says so when a file is not an NZB, and offers nothing to download', async () => {

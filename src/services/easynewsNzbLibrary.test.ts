@@ -69,7 +69,7 @@ describe('saveEasynewsNzb', () => {
 		const [prefix, nativeId, xml] = vi.mocked(putStoredNzb).mock.calls[0];
 		expect([prefix, nativeId]).toEqual(['en', HASH]);
 		expect(xml).not.toMatch(/poster=|date=/);
-		expect(xml).toContain('01d1ff232a0648ee96640f13d937b273@YWx0aHVi');
+		expect(xml).toContain('01d1ff232a0648ee96640f13d937b273@aW5kZXgy');
 		expect(repository.addEasynewsNzb).toHaveBeenCalledWith('tt15398776', undefined, {
 			id: `en:${HASH}`,
 			title: FILM,

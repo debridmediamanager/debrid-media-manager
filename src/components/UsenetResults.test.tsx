@@ -505,16 +505,16 @@ describe('UsenetResults', () => {
 				id: 'ds:a',
 				title: 'Bravo.Release.1080p',
 				size: 3 * 1024 ** 3,
-				indexer: 'DrunkenSlug',
+				indexer: 'Indexer 1',
 			},
-			{ id: 'ah:b', title: 'Alpha.Release.2160p', size: 9 * 1024 ** 3, indexer: 'altHUB' },
+			{ id: 'ah:b', title: 'Alpha.Release.2160p', size: 9 * 1024 ** 3, indexer: 'Indexer 2' },
 		]);
 		render(<UsenetResults imdbId="tt1418646" rdKey="rd-key" />);
 
 		await waitFor(() => expect(screen.getByRole('table')).toBeInTheDocument());
 		expect(renderedTitles()).toEqual(['Alpha.Release.2160p', 'Bravo.Release.1080p']);
-		expect(screen.queryByText(/drunkenslug/i)).not.toBeInTheDocument();
-		expect(screen.queryByText(/althub/i)).not.toBeInTheDocument();
+		expect(screen.queryByText(/indexer1/i)).not.toBeInTheDocument();
+		expect(screen.queryByText(/indexer2/i)).not.toBeInTheDocument();
 	});
 
 	it('passes the season through for a show', async () => {

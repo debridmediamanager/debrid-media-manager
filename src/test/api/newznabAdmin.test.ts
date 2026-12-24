@@ -27,8 +27,8 @@ const call = async (
 
 const row = (over: Partial<NewznabIndexerRow> = {}): NewznabIndexerRow => ({
 	prefix: 'tm',
-	name: 'Treasure Maps',
-	url: 'https://treasure-maps.com/api',
+	name: 'Indexer 4',
+	url: 'https://indexer4.example/api',
 	apiKey: KEY,
 	keyless: false,
 	enabled: true,
@@ -79,8 +79,8 @@ describe('/api/newznab/admin', () => {
 			indexers: [
 				{
 					prefix: 'tm',
-					name: 'Treasure Maps',
-					url: 'https://treasure-maps.com/api',
+					name: 'Indexer 4',
+					url: 'https://indexer4.example/api',
 					keyHint: '…e08',
 					keyless: false,
 					enabled: true,
@@ -97,7 +97,12 @@ describe('/api/newznab/admin', () => {
 	it('shows the env list, keys hidden, while the table is empty', async () => {
 		vi.spyOn(NewznabIndexerService.prototype, 'listIndexers').mockResolvedValue([]);
 		process.env.NEWZNAB_INDEXERS = JSON.stringify([
-			{ prefix: 'ng', name: 'NZBgeek', url: 'https://api.nzbgeek.info/api', apiKey: KEY },
+			{
+				prefix: 'ng',
+				name: 'Indexer 3',
+				url: 'https://api.indexer3.example/api',
+				apiKey: KEY,
+			},
 		]);
 		const res = await call({ method: 'GET' });
 		expect(res._getData()).toMatchObject({
@@ -116,8 +121,8 @@ describe('/api/newznab/admin', () => {
 			method: 'POST',
 			body: {
 				prefix: 'ng',
-				name: ' NZBgeek ',
-				url: 'https://api.nzbgeek.info/api/',
+				name: ' Indexer 3 ',
+				url: 'https://api.indexer3.example/api/',
 				apiKey: KEY,
 				pacing: { rateLimit: 100, windowSeconds: 3600 },
 				grabLimit: null,
@@ -126,8 +131,8 @@ describe('/api/newznab/admin', () => {
 		expect(res._getStatusCode()).toBe(201);
 		expect(create).toHaveBeenCalledWith({
 			prefix: 'ng',
-			name: 'NZBgeek',
-			url: 'https://api.nzbgeek.info/api',
+			name: 'Indexer 3',
+			url: 'https://api.indexer3.example/api',
 			apiKey: KEY,
 			keyless: false,
 			enabled: true,
@@ -287,7 +292,7 @@ describe('/api/newznab/admin', () => {
 			(
 				await call({
 					method: 'PATCH',
-					body: { prefix: 'tm', url: 'https://treasure-maps.com/api/v2' },
+					body: { prefix: 'tm', url: 'https://indexer4.example/api/v2' },
 				})
 			)._getStatusCode()
 		).toBe(200);

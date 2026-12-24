@@ -45,7 +45,7 @@ describe('nzbSearchCacheKey', () => {
 
 	// Every earlier version holds results the current code would serve wrongly:
 	// pre-v2 entries have a season's packs and none of its episodes, and v2
-	// entries have DrunkenSlug-only results under bare, unqualified ids. Reading
+	// entries have Indexer 1-only results under bare, unqualified ids. Reading
 	// either back reintroduces the bug for the rest of its week-long TTL.
 	it('cannot read an entry written by any previous version', () => {
 		expect(nzbSearchCacheKey('tt27497393', 1)).not.toBe('nzbsearch:tt27497393:s1');

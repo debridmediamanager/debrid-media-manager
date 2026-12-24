@@ -100,7 +100,7 @@ describe('POST /api/easynews/send', () => {
 		expect([prefix, nativeId]).toEqual(['en', HASH]);
 		// Cleaned on the way in: the posters are gone, the segments stay.
 		expect(xml).not.toContain('poster=');
-		expect(xml).toContain('01d1ff232a0648ee96640f13d937b273@YWx0aHVi');
+		expect(xml).toContain('01d1ff232a0648ee96640f13d937b273@aW5kZXgy');
 		expect(repository.pinWanted).toHaveBeenCalledWith(
 			'ZP1M',
 			{ imdbId: 'tt15398776', kind: 'movie', title: 'Oppenheimer' },

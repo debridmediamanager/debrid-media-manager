@@ -8,7 +8,7 @@
 			"pubDate": "Fri, 30 Oct 2026 14:38:02 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:150784a2e5c4a235b331dfdf45ec8a7eb8d6b21e"]
 		},
 		{
@@ -18,7 +18,7 @@
 			"pubDate": "Thu, 29 Oct 2026 16:24:07 +0000",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:6afbbc9224c2b93fb28606b87129ecadb04b86ab"]
 		},
 		{
@@ -28,7 +28,7 @@
 			"pubDate": "Mon, 03 Aug 2026 20:19:01 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:d7d93071bd56e8e8d985818d36e01ac7ff45949e"]
 		},
 		{
@@ -38,7 +38,7 @@
 			"pubDate": "Mon, 27 Jul 2026 13:08:15 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:627e228e0d9850de3c6e18effb4fa76b7afc1d8e"]
 		},
 		{
@@ -48,7 +48,7 @@
 			"pubDate": "Sun, 19 Jul 2026 14:48:03 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:5f380e7b5e0f872a50738a606726cd6c96527f44"]
 		},
 		{
@@ -58,7 +58,7 @@
 			"pubDate": "Sat, 13 Jun 2026 09:42:02 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:51d1a02570c3ba6fac6b854f0eb38c12386435d7"]
 		},
 		{
@@ -68,7 +68,7 @@
 			"pubDate": "Mon, 04 May 2026 22:04:08 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:f26ae92a2261d3241546570a520f19270b395194"]
 		},
 		{
@@ -78,7 +78,7 @@
 			"pubDate": "Tue, 17 Mar 2026 11:47:03 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:e00d6c04cec6fa69d279517ea66248f7f7c5ef4e",
@@ -87,7 +87,7 @@
 			"pubDate": "Tue, 17 Mar 2026 06:03:04 +0000",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:fad9ecffdf512c60fb9dcf227303497daa56b1c1",
@@ -96,7 +96,7 @@
 			"pubDate": "Tue, 17 Mar 2026 06:01:03 +0000",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:c7e11c2acf2741a5500640dd788eece28d47006c",
@@ -105,7 +105,7 @@
 			"pubDate": "Tue, 17 Mar 2026 05:57:02 +0000",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:57adb6c37c3bfd90140d47e8378489cc084059e2",
@@ -114,7 +114,7 @@
 			"pubDate": "Wed, 04 Mar 2026 04:44:02 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:94193cf9a20f5b1ec86cfaba24a6b9653b841a1d"]
 		},
 		{
@@ -124,7 +124,7 @@
 			"pubDate": "Mon, 23 Feb 2026 10:23:02 +0000",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:054b8e2a3b78bf11c900d578c848fe2b94a2506f"]
 		},
 		{
@@ -134,7 +134,7 @@
 			"pubDate": "Tue, 13 Jan 2026 22:27:02 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:a3d3b8e348b234410ddee8fed76e69f9c541c4a3",
@@ -143,7 +143,7 @@
 			"pubDate": "Mon, 12 Jan 2026 20:13:02 +0000",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:131a63a54f275d34eb13037635e6ec74567bcd6a",
@@ -152,7 +152,7 @@
 			"pubDate": "Sun, 11 Jan 2026 14:32:02 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:56b41a4f0f500e5474ae4bf5b6b961ff8754bbd8",
@@ -161,7 +161,7 @@
 			"pubDate": "Wed, 24 Dec 2025 11:26:02 +0000",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:9fe2c4afe68a04c0090bc7c3776862e62cf168be",
@@ -170,7 +170,7 @@
 			"pubDate": "Sun, 26 Oct 2025 00:27:02 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:46a2c8c1660a7c96330ac88fff40db27a4269799",
@@ -179,7 +179,7 @@
 			"pubDate": "Sun, 26 Oct 2025 00:14:02 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:51dcc791def8e8dea8be1bc1dff3302064cb6779",
@@ -188,7 +188,7 @@
 			"pubDate": "Mon, 06 Oct 2025 23:18:02 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:da6a3f2700f059d752dfdaeb777ae39600bd1baf",
@@ -197,7 +197,7 @@
 			"pubDate": "Mon, 29 Sep 2025 12:39:02 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:2f6c974a434376a73763e0637a8f85ae96d7bd6c",
@@ -206,7 +206,7 @@
 			"pubDate": "Tue, 05 Aug 2025 05:56:52 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:ff9a9352591c0565fe59204b9469606589ed2dc8",
@@ -215,7 +215,7 @@
 			"pubDate": "Mon, 17 Mar 2025 13:24:03 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": [
 				"ds:a97b4453e11763632910b16cdc51751b6e9f778b",
 				"ds:b5f5c9bb1a164c993ec03df2c92e517b407ace0a"
@@ -228,7 +228,7 @@
 			"pubDate": "Tue, 11 Feb 2025 15:24:02 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:8ff81669d55dccdfa08d66e3a697ff1019fc1824",
@@ -237,7 +237,7 @@
 			"pubDate": "Thu, 21 Nov 2024 17:20:46 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:98702e8b495edbe97de264f87dab8d5215a19883",
@@ -246,7 +246,7 @@
 			"pubDate": "Thu, 08 Aug 2024 10:03:03 +0100",
 			"category": ["2030"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:54ead87622c12581d948ba34a1f3c818afbc421b"]
 		},
 		{
@@ -256,7 +256,7 @@
 			"pubDate": "Tue, 06 Aug 2024 21:51:02 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:17019b71bade70343a681c8a165e339c6b1281ec",
@@ -265,7 +265,7 @@
 			"pubDate": "Mon, 29 Jul 2024 12:03:02 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:951ca51fcab8e9617570961cd8db121e5ebc82c2",
@@ -274,7 +274,7 @@
 			"pubDate": "Sat, 18 May 2024 15:45:03 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:48aad34df6d88ff0f5b3e027a2c24c190948b249",
@@ -283,7 +283,7 @@
 			"pubDate": "Wed, 10 Apr 2024 21:51:01 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:3c145b70723a4d474ab03e89ffe9ab7bffc356fd"]
 		},
 		{
@@ -293,7 +293,7 @@
 			"pubDate": "Wed, 10 Apr 2024 09:51:02 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:8d55304a19410a23b87e8d4a2ba091e4782daca3",
@@ -302,7 +302,7 @@
 			"pubDate": "Wed, 10 Apr 2024 09:15:02 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:1dc22508ecec2008b889ff7fd48a6197dcc6d122",
@@ -311,7 +311,7 @@
 			"pubDate": "Mon, 08 Apr 2024 07:33:02 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:da78b8ab9e00968bc0a07f1fe54ceca695369dbe",
@@ -320,7 +320,7 @@
 			"pubDate": "Wed, 17 Jan 2024 22:32:02 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:30b9343e60ab633c73d3e55fc9c55ad8b3d6dca6",
@@ -329,7 +329,7 @@
 			"pubDate": "Sun, 29 Oct 2023 15:18:05 +0000",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:fbf3fd11bd31eea9da11606a823da88edde5d12e"]
 		},
 		{
@@ -339,7 +339,7 @@
 			"pubDate": "Sun, 15 Oct 2023 19:02:05 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:0cf173a65083ea26bc236352cc1b1442b93b2a2e",
@@ -348,7 +348,7 @@
 			"pubDate": "Thu, 05 Oct 2023 09:42:04 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:6150a726ed1dce8383643fd8c3546675895d71a6",
@@ -357,7 +357,7 @@
 			"pubDate": "Sun, 10 Sep 2023 03:46:02 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:91da7fa009adad6b876b779630a2911e0cdaeac7"]
 		},
 		{
@@ -367,7 +367,7 @@
 			"pubDate": "Thu, 15 Jun 2023 20:00:03 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:33c5f61e81c9734d2414dcba4312f9927dfb7018",
@@ -376,7 +376,7 @@
 			"pubDate": "Thu, 15 Jun 2023 12:02:03 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:a6c9aff0809fe1532e6b7dd95c3eee98ff5ce22a"]
 		},
 		{
@@ -386,7 +386,7 @@
 			"pubDate": "Tue, 26 Sep 2023 09:27:50 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:c0639a31ab1721c7baad13b37341b7e9a0eb7605",
@@ -395,7 +395,7 @@
 			"pubDate": "Tue, 13 Jun 2023 18:32:05 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:eb422572937ecbded874e74504cb34edda4c93bb"]
 		},
 		{
@@ -405,7 +405,7 @@
 			"pubDate": "Mon, 12 Jun 2023 21:04:05 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:076a7caed2cbf67b57fb2b9ac023e9a28675039e",
@@ -414,7 +414,7 @@
 			"pubDate": "Sat, 10 Jun 2023 10:02:03 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:c6ae624b8b129fa296977fcaca5606dc94862120",
@@ -423,7 +423,7 @@
 			"pubDate": "Fri, 09 Jun 2023 16:58:04 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:06692d2af13dd051aef5b3d307b810a6f3a6b331",
@@ -432,7 +432,7 @@
 			"pubDate": "Fri, 09 Jun 2023 00:12:04 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:6057c4d57855190bc1acdb4172a6fe84e26b3ca4",
@@ -441,7 +441,7 @@
 			"pubDate": "Thu, 08 Jun 2023 06:14:04 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:0c4fce87dde2b002ad17c925c10429f3b5ec42bd",
@@ -450,7 +450,7 @@
 			"pubDate": "Wed, 07 Jun 2023 22:22:06 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:ec823f7ce72f4ca6ceec59a1dc01ec800bf22c51",
@@ -459,7 +459,7 @@
 			"pubDate": "Wed, 07 Jun 2023 20:48:05 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:5f2082b8800d5cb4650d96c74fc22c1d18ee1dbd",
@@ -468,7 +468,7 @@
 			"pubDate": "Wed, 07 Jun 2023 18:04:05 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:744200943859e9158617f8c94532781390931149",
@@ -477,7 +477,7 @@
 			"pubDate": "Wed, 07 Jun 2023 17:20:04 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:3c35b7e9052908ab6f2392fdc63a571b7e29adfc",
@@ -486,7 +486,7 @@
 			"pubDate": "Wed, 07 Jun 2023 16:54:03 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:41552563e286758928827cb9dad191ef6a45a968",
@@ -495,7 +495,7 @@
 			"pubDate": "Wed, 07 Jun 2023 13:20:04 +0100",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:5766deb65f0b3a68626e9760a89c9f52f27a61a4",
@@ -504,7 +504,7 @@
 			"pubDate": "Sat, 06 May 2023 17:54:04 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:f3865a8c3232ed22e751a3a6b504a17732355fbd",
@@ -513,7 +513,7 @@
 			"pubDate": "Mon, 24 Apr 2023 09:20:03 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:15e6a3b4afa1ce7f0865d6e2e141b525a42ada1f",
@@ -522,7 +522,7 @@
 			"pubDate": "Sat, 15 Apr 2023 20:52:03 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:bd4fdc79361acb5445d224efdf03d3a9a8cfd745"]
 		},
 		{
@@ -532,7 +532,7 @@
 			"pubDate": "Wed, 12 Apr 2023 11:04:05 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:1d53a16549f84351e1ea910208fb8887bd133029",
@@ -541,7 +541,7 @@
 			"pubDate": "Wed, 12 Apr 2023 11:00:03 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:bb662b7007627bfc55ad5f73aa03e694f803ba8e",
@@ -550,7 +550,7 @@
 			"pubDate": "Tue, 11 Apr 2023 02:58:03 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:de568699f776b3887e6ee27c2bddb86ea0ace16b",
@@ -559,7 +559,7 @@
 			"pubDate": "Mon, 10 Apr 2023 20:22:05 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:ccfa17c1c7fa3f7ebe09b3a89ca7cf3ec577ad85",
@@ -568,7 +568,7 @@
 			"pubDate": "Mon, 10 Apr 2023 17:44:06 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:918a0d5afd6d63348abf99f7b637fc7440bc517c",
@@ -577,7 +577,7 @@
 			"pubDate": "Sun, 09 Apr 2023 15:30:03 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:c064a2163e20e45bf8da43861935718a9b9c5cd5",
@@ -586,7 +586,7 @@
 			"pubDate": "Sun, 09 Apr 2023 13:28:03 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:f0b8e94bc5769ba651ebe5c075cb644cc7ae8149",
@@ -595,7 +595,7 @@
 			"pubDate": "Sun, 09 Apr 2023 04:52:06 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:a660aab3361876a4dcfe94217f2c803c9dd65447",
@@ -604,7 +604,7 @@
 			"pubDate": "Sat, 08 Apr 2023 20:32:02 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:1a6b80f96b21b43162274e20ad856e6826524c59",
@@ -613,7 +613,7 @@
 			"pubDate": "Fri, 07 Apr 2023 03:10:04 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:19b3afab15245120099b151f80fa9e5c2d897b06",
@@ -622,7 +622,7 @@
 			"pubDate": "Thu, 06 Apr 2023 21:38:04 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:9a1fafeff4acd2b606bf2ea4b5077a129de93c59",
@@ -631,7 +631,7 @@
 			"pubDate": "Thu, 06 Apr 2023 19:00:02 +0100",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:4ee5716cd56dab1639b039f4e960119690167df5",
@@ -640,7 +640,7 @@
 			"pubDate": "Sun, 19 Mar 2023 20:12:07 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:1de9994d704713f883e2e72b0f27e55c2e8877bb",
@@ -649,7 +649,7 @@
 			"pubDate": "Sat, 18 Mar 2023 00:27:39 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:08d68df3613c89535ff100bbd1af52b659bd6c52",
@@ -658,7 +658,7 @@
 			"pubDate": "Fri, 17 Mar 2023 21:45:57 +0000",
 			"category": ["2070"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:b08c0abacaf64d17eff5df0cb5167d04566b27d1",
@@ -667,7 +667,7 @@
 			"pubDate": "Wed, 15 Mar 2023 13:42:04 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug",
+			"indexer": "Indexer 1",
 			"alternates": ["ds:19cbbeed6262abcaa1a97af8bba40d7a24a1ba36"]
 		},
 		{
@@ -677,7 +677,7 @@
 			"pubDate": "Tue, 14 Mar 2023 21:20:03 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:584772a914d023fbdd0e1605269f1b13566399a9",
@@ -686,7 +686,7 @@
 			"pubDate": "Tue, 14 Mar 2023 17:26:02 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:a2e2190eed7693bc02474924c806240bc7f1b22b",
@@ -695,7 +695,7 @@
 			"pubDate": "Tue, 14 Mar 2023 16:34:03 +0000",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:7b1a97e93fb77fe633d19189084d77e9fcec7317",
@@ -704,7 +704,7 @@
 			"pubDate": "Tue, 14 Mar 2023 16:34:03 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:44c1c8a7339e594752115002e412d58aa19860a2",
@@ -713,7 +713,7 @@
 			"pubDate": "Tue, 14 Mar 2023 15:28:02 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:8141e6484fef992aa097568948e23334de624a0f",
@@ -722,7 +722,7 @@
 			"pubDate": "Tue, 14 Mar 2023 11:42:08 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:2db7ddcdeab9f895783c9ad765b75eb068027da8",
@@ -731,7 +731,7 @@
 			"pubDate": "Tue, 14 Mar 2023 06:50:06 +0000",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:ee291f190134a5dd2d9afc319fe1806f93dd5d7f",
@@ -740,7 +740,7 @@
 			"pubDate": "Tue, 14 Mar 2023 06:46:07 +0000",
 			"category": ["2045"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		},
 		{
 			"id": "ds:a44173d2edd0592af7bb2b00791eff1da4493680",
@@ -749,7 +749,7 @@
 			"pubDate": "Tue, 14 Mar 2023 06:44:03 +0000",
 			"category": ["2040"],
 			"imdb": "14209916",
-			"indexer": "DrunkenSlug"
+			"indexer": "Indexer 1"
 		}
 	]
 }

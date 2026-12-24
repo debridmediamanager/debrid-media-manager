@@ -3,17 +3,17 @@
 		"version": "1.0"
 	},
 	"channel": {
-		"title": "api.nzbgeek.info",
-		"description": "NZBgeek API",
-		"link": "http://api.nzbgeek.info/",
+		"title": "api.indexer3.example",
+		"description": "Indexer 3 API",
+		"link": "http://api.indexer3.example/",
 		"language": "en-gb",
-		"webMaster": "info@nzbgeek.info (NZBgeek)",
+		"webMaster": "info@indexer3.example (Indexer 3)",
 		"category": {},
 		"image": {
-			"url": "https://api.nzbgeek.info/covers/nzbgeek.png",
-			"title": "api.nzbgeek.info",
-			"link": "http://api.nzbgeek.info/",
-			"description": "NZBgeek"
+			"url": "https://api.indexer3.example/covers/indexer3.png",
+			"title": "api.indexer3.example",
+			"link": "http://api.indexer3.example/",
+			"description": "Indexer 3"
 		},
 		"response": {
 			"@attributes": {
@@ -24,15 +24,15 @@
 		"item": [
 			{
 				"title": "Practical.Magic.2.2026.1080p.MA.WEB-DL.DDP5.1.Atmos.H.264-ASTRiD",
-				"guid": "https://nzbgeek.info/geekseek.php?guid=d665f62cde919a53dc86cfc5d4803986",
-				"link": "https://api.nzbgeek.info/api?t=get&id=d665f62cde919a53dc86cfc5d4803986&apikey=__KEY__",
-				"comments": "https://nzbgeek.info/geekseek.php?guid=d665f62cde919a53dc86cfc5d4803986",
+				"guid": "https://indexer3.example/details.php?guid=d665f62cde919a53dc86cfc5d4803986",
+				"link": "https://api.indexer3.example/api?t=get&id=d665f62cde919a53dc86cfc5d4803986&apikey=__KEY__",
+				"comments": "https://indexer3.example/details.php?guid=d665f62cde919a53dc86cfc5d4803986",
 				"pubDate": "Wed, 28 Oct 2026 09:43:38 +0000",
 				"category": "Movies > HD",
 				"description": "Practical.Magic.2.2026.1080p.MA.WEB-DL.DDP5.1.Atmos.H.264-ASTRiD",
 				"enclosure": {
 					"@attributes": {
-						"url": "http://api.nzbgeek.info/api?t=get&id=d665f62cde919a53dc86cfc5d4803986&apikey=__KEY__",
+						"url": "http://api.indexer3.example/api?t=get&id=d665f62cde919a53dc86cfc5d4803986&apikey=__KEY__",
 						"length": "8950912000",
 						"type": "application/x-nzb"
 					}
@@ -113,7 +113,7 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.nzbgeek.info/covers/movies/32588798-cover.jpg"
+							"value": "https://api.indexer3.example/covers/movies/32588798-cover.jpg"
 						}
 					},
 					{

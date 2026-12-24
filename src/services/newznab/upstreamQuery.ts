@@ -2,12 +2,12 @@
 // read from its own caps, instead of every id to every upstream.
 //
 // Measured 2026-11-16 over seven shows (fixture upstream-caps-2026-11-16.json):
-//   * NZBgeek and NzbLife take no IMDb id in a TV search. NZBgeek answers one with
-//     nothing, NzbLife with that episode of every show (see ignoredIds).
-//   * Sent both ids at once, altHUB and NZBgeek answer nothing or another show.
+//   * Indexer 3 and Indexer 5 take no IMDb id in a TV search. Indexer 3 answers one with
+//     nothing, Indexer 5 with that episode of every show (see ignoredIds).
+//   * Sent both ids at once, Indexer 2 and Indexer 3 answer nothing or another show.
 //   * A TVDB id alone found at least as many of the show's posts as any other
-//     choice on every upstream: DrunkenSlug has Frieren only by TVDB id, altHUB
-//     The Bear S02 only by TVDB id, NZBAtlas finds nothing by IMDb id at all.
+//     choice on every upstream: Indexer 1 has Frieren only by TVDB id, Indexer 2
+//     The Bear S02 only by TVDB id, Indexer 6 finds nothing by IMDb id at all.
 // So a TV search sends one id, the TVDB id first, looked up from the IMDb id when
 // the client sent only that, and an upstream that can take none of the ids it
 // was given is not asked: its answer would be about another title.

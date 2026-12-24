@@ -13,10 +13,10 @@ import {
 } from './nzbSanitize';
 
 /**
- * Shaped on a real DrunkenSlug grab (2026-09-01): the `<meta type="tag">` is
+ * Shaped on a real Indexer 1 grab (2026-09-01): the `<meta type="tag">` is
  * that indexer's per-download token, and it is the reason this module exists.
  */
-const DRUNKENSLUG = `<?xml version="1.0" encoding="UTF-8"?>
+const INDEXER1 = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nzb PUBLIC "-//newzBin//DTD NZB 1.1//EN" "http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd">
 <nzb xmlns="http://www.newzbin.com/DTD/2003/nzb">
 	<head>
@@ -41,16 +41,16 @@ const DRUNKENSLUG = `<?xml version="1.0" encoding="UTF-8"?>
 	</file>
 </nzb>`;
 
-/** altHUB's shape: no head, a branded poster, and a trailing generator comment. */
-const ALTHUB = `<?xml version="1.0" encoding="UTF-8"?>
+/** Indexer 2's shape: no head, a branded poster, and a trailing generator comment. */
+const INDEXER2 = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nzb PUBLIC "-//newzBin//DTD NZB 1.1//EN" "http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd">
 <nzb xmlns="http://www.newzbin.com/DTD/2003/nzb">
-<file poster="cmVsZWFzZXM@YWx0aHViLmNvLnph.com" date="1783805536" subject="[01/26] - &quot;TVnJ5cnoKPRUnRw4m.par2&quot; yEnc  23672 (1/1)">
+<file poster="cmVsZWFzZXM@aW5kZXhlcjIuZXhhbXBsZQ.com" date="1783805536" subject="[01/26] - &quot;TVnJ5cnoKPRUnRw4m.par2&quot; yEnc  23672 (1/1)">
  <groups>
   <group>alt.binaries.newznzb.yankee</group>
  </groups>
  <segments>
-  <segment bytes="23672" number="1">d9ee5d0649364bbbad12e1fd634b6128@YWx0aHVi</segment>
+  <segment bytes="23672" number="1">d9ee5d0649364bbbad12e1fd634b6128@aW5kZXgy</segment>
  </segments>
 </file>
 <!-- newznab 2026-07-11 21:32:26 -->
@@ -67,7 +67,7 @@ function articles(xml: string): string[] {
 
 describe('sanitizeNzb', () => {
 	it('strips the indexer watermark, DOCTYPE, poster and dates', () => {
-		const result = sanitizeNzb(DRUNKENSLUG);
+		const result = sanitizeNzb(INDEXER1);
 
 		expect(result.xml).not.toContain('0a624180.27889905291');
 		expect(result.xml).not.toContain('<head>');
@@ -81,8 +81,8 @@ describe('sanitizeNzb', () => {
 		expect(result.removed).toContain('post dates');
 	});
 
-	it('names the comment altHUB appends', () => {
-		const result = sanitizeNzb(ALTHUB);
+	it('names the comment Indexer 2 appends', () => {
+		const result = sanitizeNzb(INDEXER2);
 
 		expect(result.xml).not.toContain('<!--');
 		expect(result.xml).not.toContain('cmVsZWFzZXM');
@@ -92,9 +92,9 @@ describe('sanitizeNzb', () => {
 	// The whole point of cleaning rather than rewriting: the download has to be
 	// the same download afterwards.
 	it('keeps every article, in order, byte for byte', () => {
-		const result = sanitizeNzb(DRUNKENSLUG);
+		const result = sanitizeNzb(INDEXER1);
 
-		expect(articles(result.xml)).toEqual(articles(DRUNKENSLUG));
+		expect(articles(result.xml)).toEqual(articles(INDEXER1));
 		expect(result.files).toBe(2);
 		expect(result.segments).toBe(3);
 		expect(result.droppedFiles).toBe(0);
@@ -103,7 +103,7 @@ describe('sanitizeNzb', () => {
 	});
 
 	it('emits the declaration, root and namespace both readers expect', () => {
-		const result = sanitizeNzb(ALTHUB);
+		const result = sanitizeNzb(INDEXER2);
 
 		expect(result.xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n')).toBe(true);
 		expect(result.xml).toContain('<nzb xmlns="http://www.newzbin.com/DTD/2003/nzb">');
@@ -113,7 +113,7 @@ describe('sanitizeNzb', () => {
 	// SAB treats a missing <segments> as fatal for the entire NZB, not just the
 	// file it belongs to, so it is emitted even around a single segment.
 	it('always wraps segments in <segments>', () => {
-		const result = sanitizeNzb(ALTHUB);
+		const result = sanitizeNzb(INDEXER2);
 
 		expect(result.xml).toContain('<segments>');
 		expect(result.xml).toContain('</segments>');
@@ -222,18 +222,18 @@ describe('sanitizeNzb', () => {
 	});
 
 	it('keeps an archive password by default and drops it on request', () => {
-		const withPassword = `<nzb><head><meta type="password">houseofusenet</meta><meta type="tag">abc.123</meta></head>
+		const withPassword = `<nzb><head><meta type="password">indexer-password</meta><meta type="tag">abc.123</meta></head>
 			<file subject="&quot;a.mkv&quot;"><groups><group>a.b.c</group></groups><segments>
 				<segment bytes="100" number="1">part1@news</segment>
 			</segments></file></nzb>`;
 
 		const kept = sanitizeNzb(withPassword);
-		expect(kept.xml).toContain('<meta type="password">houseofusenet</meta>');
+		expect(kept.xml).toContain('<meta type="password">indexer-password</meta>');
 		expect(kept.xml).not.toContain('abc.123');
 		expect(kept.removed.some((entry) => entry.includes('password'))).toBe(false);
 
 		const dropped = sanitizeNzb(withPassword, { keepPassword: false });
-		expect(dropped.xml).not.toContain('houseofusenet');
+		expect(dropped.xml).not.toContain('indexer-password');
 		expect(dropped.removed.some((entry) => entry.includes('password'))).toBe(true);
 	});
 
@@ -260,7 +260,7 @@ describe('sanitizeNzb', () => {
 	});
 
 	it('is a fixed point: cleaning a cleaned NZB changes nothing', () => {
-		const once = sanitizeNzb(DRUNKENSLUG);
+		const once = sanitizeNzb(INDEXER1);
 		const twice = sanitizeNzb(once.xml);
 
 		expect(twice.xml).toBe(once.xml);
@@ -282,7 +282,7 @@ describe('sanitizeNzb head metas', () => {
 	it('keeps the name beside the password, in a fixed order, and drops the category', () => {
 		const result = sanitizeNzb(
 			`<nzb><head>
-				<meta type="password">houseofusenet</meta>
+				<meta type="password">indexer-password</meta>
 				<meta type="category">TV &gt; HD</meta>
 				<meta type="name">Some.Release.S01E01.1080p</meta>
 			</head>${file}</nzb>`
@@ -290,7 +290,7 @@ describe('sanitizeNzb head metas', () => {
 
 		expect(result.xml).toContain(`\t<head>
 \t\t<meta type="name">Some.Release.S01E01.1080p</meta>
-\t\t<meta type="password">houseofusenet</meta>
+\t\t<meta type="password">indexer-password</meta>
 \t</head>`);
 		expect(result.removed).toEqual(['<meta type="category">']);
 	});
@@ -326,7 +326,7 @@ describe('sanitizeNzb head metas', () => {
 
 	// The reason this module exists still holds: a kept meta beside the watermark
 	// must not carry the watermark through with it.
-	it('still strips the DrunkenSlug tag from a head it keeps other metas from', () => {
+	it('still strips the Indexer 1 tag from a head it keeps other metas from', () => {
 		const result = sanitizeNzb(
 			`<nzb><head>
 				<meta type="name">Some.Release.1080p</meta>
@@ -341,7 +341,7 @@ describe('sanitizeNzb head metas', () => {
 
 	it('emits no head at all when the source had no whitelisted meta', () => {
 		expect(sanitizeNzb(`<nzb>${file}</nzb>`).xml).not.toContain('<head>');
-		expect(sanitizeNzb(DRUNKENSLUG).xml).not.toContain('<head>');
+		expect(sanitizeNzb(INDEXER1).xml).not.toContain('<head>');
 	});
 
 	it('is still a fixed point with a full head', () => {
@@ -349,7 +349,7 @@ describe('sanitizeNzb head metas', () => {
 			`<nzb><head>
 				<meta type="title">Some.Release.1080p</meta>
 				<meta type="category">TV &gt; HD</meta>
-				<meta type="password">houseofusenet</meta>
+				<meta type="password">indexer-password</meta>
 				<meta type="tag">0a624180.27889905291</meta>
 			</head>${file}</nzb>`
 		);
@@ -413,8 +413,8 @@ describe('sanitizeNzb planted-file flagging', () => {
 	});
 
 	it('finds nothing to flag in a healthy NZB from either indexer', () => {
-		expect(sanitizeNzb(DRUNKENSLUG).plantedSuspects).toEqual([]);
-		expect(sanitizeNzb(ALTHUB).plantedSuspects).toEqual([]);
+		expect(sanitizeNzb(INDEXER1).plantedSuspects).toEqual([]);
+		expect(sanitizeNzb(INDEXER2).plantedSuspects).toEqual([]);
 	});
 });
 
@@ -455,7 +455,7 @@ describe('quoteFilenameInSubject', () => {
 // These keep those shapes with every identifier replaced and the token
 // encoding intact, because that is what the cleaner recognises.
 
-const GEEK_A = `<?xml version="1.0" encoding="UTF-8"?>
+const SERVER_A = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nzb PUBLIC "-//newzBin//DTD NZB 1.1//EN" "http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd">
 <!-- Provided by SomeIndexer Thursday 10th September 2026 - 21:47:05pm UTC -->
 <nzb xmlns="http://www.newzbin.com/DTD/2003/nzb">
@@ -482,7 +482,7 @@ const GEEK_A = `<?xml version="1.0" encoding="UTF-8"?>
 </nzb>`;
 
 /** The same release again: another token, no password, the title ahead of the name. */
-const GEEK_B = `<?xml version="1.0" encoding="UTF-8"?>
+const SERVER_B = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nzb PUBLIC "-//newzBin//DTD NZB 1.1//EN" "http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd">
 <!-- Provided by SomeIndexer Thursday 10th September 2026 - 21:47:10pm UTC -->
 <nzb xmlns="http://www.newzbin.com/DTD/2003/nzb">
@@ -555,7 +555,7 @@ describe('sanitizeNzb per-download watermarks', () => {
 					return `<meta type="${type}">${value}</meta>`;
 				})
 				.join('');
-			const source = DRUNKENSLUG.replace(/<head>[^]*?<\/head>/, `<head>${head}</head>`);
+			const source = INDEXER1.replace(/<head>[^]*?<\/head>/, `<head>${head}</head>`);
 			const report = sanitizeNzb(source).removed;
 			expect(report.join('; ')).not.toMatch(/private-|40682s15/);
 			for (const type of fields) {
@@ -570,7 +570,7 @@ describe('sanitizeNzb per-download watermarks', () => {
 	// The whole point of an anonymized NZB: two people who grabbed the same
 	// release publish the same bytes, so nothing in it says which one it was.
 	it.each([
-		['token-stamping', GEEK_A, GEEK_B],
+		['token-stamping', SERVER_A, SERVER_B],
 		['subject-stamping', LIFE_A, LIFE_B],
 		['poster-stamping', SLUG_A, SLUG_B],
 	])('cleans two %s grabs of one release to the same bytes', (_indexer, first, second) => {
@@ -590,7 +590,7 @@ describe('sanitizeNzb per-download watermarks', () => {
 			'poster=',
 			'date=',
 		];
-		for (const source of [GEEK_A, GEEK_B, LIFE_A, LIFE_B, SLUG_A, SLUG_B]) {
+		for (const source of [SERVER_A, SERVER_B, LIFE_A, LIFE_B, SLUG_A, SLUG_B]) {
 			const { xml, removed } = sanitizeNzb(source);
 			for (const token of forbidden) {
 				expect(xml).not.toContain(token);
@@ -605,10 +605,10 @@ describe('sanitizeNzb per-download watermarks', () => {
 	});
 
 	it('says what it took off', () => {
-		expect(sanitizeNzb(GEEK_A).removed.join(' | ')).toMatch(/password/);
-		expect(sanitizeNzb(GEEK_B).removed.join(' | ')).toMatch(/title/);
+		expect(sanitizeNzb(SERVER_A).removed.join(' | ')).toMatch(/password/);
+		expect(sanitizeNzb(SERVER_B).removed.join(' | ')).toMatch(/title/);
 		expect(sanitizeNzb(LIFE_A).removed.join(' | ')).toMatch(/subject/);
-		expect(sanitizeNzb(GEEK_A).removed.join(' | ')).toMatch(/group/);
+		expect(sanitizeNzb(SERVER_A).removed.join(' | ')).toMatch(/group/);
 	});
 
 	// A token is dropped wherever it sits, and only a token. The six of that
@@ -621,7 +621,7 @@ describe('sanitizeNzb per-download watermarks', () => {
 		);
 		expect(titleOnly.xml).not.toContain('<meta type="name">');
 
-		for (const real of ['houseofusenet', 'YFHcE3qKxY8WVXQ', '0684-real-pass']) {
+		for (const real of ['indexer-password', 'YFHcE3qKxY8WVXQ', '0684-real-pass']) {
 			expect(
 				sanitizeNzb(`<nzb><head><meta type="password">${real}</meta></head>${file}</nzb>`)
 					.xml
@@ -637,7 +637,7 @@ describe('sanitizeNzb per-download watermarks', () => {
 
 describe('sanitizeNzbAsync', () => {
 	// Big enough to cross several yield points: a 2,500-segment file.
-	const LONG = DRUNKENSLUG.replace(
+	const LONG = INDEXER1.replace(
 		/(<segment bytes="512000" number="2">[^<]*<\/segment>)/,
 		Array.from(
 			{ length: 2500 },
@@ -646,8 +646,8 @@ describe('sanitizeNzbAsync', () => {
 	);
 
 	it.each([
-		['DrunkenSlug', DRUNKENSLUG],
-		['altHUB', ALTHUB],
+		['Indexer 1', INDEXER1],
+		['Indexer 2', INDEXER2],
 		['a long post', LONG],
 	])('cleans %s exactly as the synchronous pass does', async (_name, xml) => {
 		expect(await sanitizeNzbAsync(xml, {}, 0)).toEqual(sanitizeNzb(xml));
@@ -680,7 +680,7 @@ describe('withAlternatesMeta', () => {
 
 	it.each([
 		['adds a <head> after <nzb> when the NZB has none', EASYNEWS],
-		['adds the meta to the <head> the NZB has', GEEK_A],
+		['adds the meta to the <head> the NZB has', SERVER_A],
 	])('%s, and the result still parses and cleans back', (_label, source) => {
 		const cleaned = sanitizeNzb(source).xml;
 
@@ -708,7 +708,7 @@ describe('withAlternatesMeta', () => {
 	});
 
 	it('keeps the meta the NZB had', () => {
-		const served = withAlternatesMeta(sanitizeNzb(GEEK_A).xml, ALTERNATES);
+		const served = withAlternatesMeta(sanitizeNzb(SERVER_A).xml, ALTERNATES);
 		expect(served).toContain(
 			'\t<head>\n\t\t<meta type="name">Some.Show.S02E10.1080p.WEB.h264-GRP</meta>'
 		);
@@ -726,7 +726,7 @@ describe('withAlternatesMeta', () => {
 	});
 
 	it('leaves an NZB with no posting to name as it is', () => {
-		const cleaned = sanitizeNzb(GEEK_A).xml;
+		const cleaned = sanitizeNzb(SERVER_A).xml;
 		expect(withAlternatesMeta(cleaned, [])).toBe(cleaned);
 	});
 });

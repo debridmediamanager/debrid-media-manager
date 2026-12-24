@@ -1,7 +1,7 @@
 import { getStoredNzb } from '@/services/newznab/store';
-import althubMovie from '@/test/fixtures/newznab-fresh/althub-movie-2026-10-31.json';
-import drunkenslugMovie from '@/test/fixtures/newznab-fresh/drunkenslug-movie-2026-10-31.json';
-import nzbgeekMovie from '@/test/fixtures/newznab/nzbgeek-movie-2026-11-01.json';
+import indexer1Movie from '@/test/fixtures/newznab-fresh/indexer1-movie-2026-10-31.json';
+import indexer2Movie from '@/test/fixtures/newznab-fresh/indexer2-movie-2026-10-31.json';
+import indexer3Movie from '@/test/fixtures/newznab/indexer3-movie-2026-11-01.json';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -162,18 +162,18 @@ describe('parseNewznabItem', () => {
 	});
 });
 
-describe('parseNewznabItem on the NZBgeek shape', () => {
-	// `t=get&id=geekseek.php?guid=<id>` answers `300 No such file`; the bare id
+describe('parseNewznabItem on the Indexer 3 shape', () => {
+	// `t=get&id=details.php?guid=<id>` answers `300 No such file`; the bare id
 	// returns the NZB (measured on dmm-01, 2026-11-01).
 	it('takes the id from the guid query, not the last path segment', () => {
-		expect(parseNewznabResponse(nzbgeekMovie)[0].id).toBe('d665f62cde919a53dc86cfc5d4803986');
+		expect(parseNewznabResponse(indexer3Movie)[0].id).toBe('d665f62cde919a53dc86cfc5d4803986');
 	});
 
 	it('reads an id already stored in the old form the same way', () => {
 		expect(
 			parseNewznabItem({
 				title: 'A',
-				guid: 'geekseek.php?guid=d665f62cde919a53dc86cfc5d4803986',
+				guid: 'details.php?guid=d665f62cde919a53dc86cfc5d4803986',
 			})?.id
 		).toBe('d665f62cde919a53dc86cfc5d4803986');
 	});
@@ -182,7 +182,7 @@ describe('parseNewznabItem on the NZBgeek shape', () => {
 describe('parseNewznabResponse', () => {
 	const one = { title: 'A', guid: 'a', 'newznab:attr': [{ _name: 'size', _value: '10' }] };
 
-	it('reads the DrunkenSlug shape, where item sits at the top level', () => {
+	it('reads the Indexer 1 shape, where item sits at the top level', () => {
 		expect(parseNewznabResponse({ item: [one] })).toHaveLength(1);
 	});
 
@@ -223,9 +223,7 @@ describe('searchUsenet', () => {
 
 		const results = await searchUsenet({ imdbId: 'tt1418646' });
 
-		expect(results).toEqual([
-			{ id: 'ds:abc123', title: 'A', size: 10, indexer: 'DrunkenSlug' },
-		]);
+		expect(results).toEqual([{ id: 'ds:abc123', title: 'A', size: 10, indexer: 'Indexer 1' }]);
 		expect(JSON.stringify(results)).not.toContain('secret-key');
 	});
 
@@ -659,40 +657,46 @@ describe('searchUsenet with a show title', () => {
 	});
 });
 
-// --- altHUB, the second indexer ------------------------------------------
+// --- Indexer 2, the second indexer ------------------------------------------
 //
-// Everything below is shape-checked against real altHUB responses: it wraps
+// Everything below is shape-checked against real Indexer 2 responses: it wraps
 // attributes as {"@attributes":{name,value}} under an `attr` key, keeps the
-// `channel` wrapper DrunkenSlug drops, and puts enclosure length inside
+// `channel` wrapper Indexer 1 drops, and puts enclosure length inside
 // @attributes too.
 
-const withAlthub = () => {
-	process.env.ALTHUB_URL = 'https://althub.test/api';
-	process.env.ALTHUB_API_KEY = 'althub-key';
+const withIndexer2 = () => {
+	process.env.NEWZNAB_URL_2 = 'https://indexer2.test/api';
+	process.env.NEWZNAB_API_KEY_2 = 'indexer2-key';
 };
 
 describe('getIndexers', () => {
-	it('leaves out an indexer with no api key, so althub stays dormant until set', () => {
+	it('leaves out an indexer with no api key, so indexer2 stays dormant until set', () => {
 		expect(getIndexers().map((i) => i.prefix)).toEqual(['ds']);
 	});
 
-	it('puts DrunkenSlug first, so it wins a title collision', () => {
-		withAlthub();
+	it('leaves out an indexer with a key but no url, and asks no default server', () => {
+		withIndexer2();
+		delete process.env.NEWZNAB_URL_2;
+		expect(getIndexers().map((i) => i.prefix)).toEqual(['ds']);
+	});
+
+	it('puts Indexer 1 first, so it wins a title collision', () => {
+		withIndexer2();
 		expect(getIndexers().map((i) => i.prefix)).toEqual(['ds', 'ah']);
 	});
 
-	it('drops DrunkenSlug too when only althub is configured', () => {
+	it('drops Indexer 1 too when only indexer2 is configured', () => {
 		process.env.NEWZNAB_API_KEY = '';
-		withAlthub();
+		withIndexer2();
 		expect(getIndexers().map((i) => i.prefix)).toEqual(['ah']);
 	});
 });
 
-describe('parseNewznabItem on the altHUB shape', () => {
+describe('parseNewznabItem on the Indexer 2 shape', () => {
 	it('reads @attributes-wrapped attrs under the `attr` key', () => {
 		const parsed = parseNewznabItem({
 			title: 'The Shawshank Redemption (1994) (1080p BluRay x265)',
-			guid: 'https://api.althub.co.za/details/059b7d67b61d504fd66ff052be4d8a0f',
+			guid: 'https://api.indexer2.example/details/059b7d67b61d504fd66ff052be4d8a0f',
 			attr: [
 				{ '@attributes': { name: 'size', value: '10481372683' } },
 				{ '@attributes': { name: 'imdb', value: '0111161' } },
@@ -710,12 +714,12 @@ describe('parseNewznabItem on the altHUB shape', () => {
 		const parsed = parseNewznabItem({
 			title: 'A',
 			guid: 'x',
-			enclosure: { '@attributes': { url: 'https://althub.test/getnzb/x', length: '4321' } },
+			enclosure: { '@attributes': { url: 'https://indexer2.test/getnzb/x', length: '4321' } },
 		});
 		expect(parsed?.size).toBe(4321);
 	});
 
-	it('still reads the DrunkenSlug shape, so one parser serves both', () => {
+	it('still reads the Indexer 1 shape, so one parser serves both', () => {
 		const parsed = parseNewznabItem({
 			title: 'A',
 			guid: 'x',
@@ -762,15 +766,15 @@ describe('dedupeResults', () => {
 	});
 });
 
-// The newest film posts DrunkenSlug and altHUB answered on 2026-10-31, qualified
+// The newest film posts Indexer 1 and Indexer 2 answered on 2026-10-31, qualified
 // the way fetchResults qualifies them. Both carry The Big Lebowski's HDMaNiAcS
-// and TERMiNAL releases, and altHUB lists Hell House and True Romance twice each,
+// and TERMiNAL releases, and Indexer 2 lists Hell House and True Romance twice each,
 // as separate postings of one name. A dead posting used to leave nothing to try.
 describe('dedupeResults keeps the other postings of a release', () => {
 	const qualified = (prefix: string, body: unknown) =>
 		parseNewznabResponse(body).map((r) => ({ ...r, id: qualifyReleaseId(prefix, r.id) }));
-	const ds = qualified('ds', drunkenslugMovie);
-	const ah = qualified('ah', althubMovie);
+	const ds = qualified('ds', indexer1Movie);
+	const ah = qualified('ah', indexer2Movie);
 	const merged = dedupeResults([ds, ah]);
 	const row = (title: string) => merged.find((r) => r.title === title);
 
@@ -841,16 +845,16 @@ describe('dedupeResults keeps the other postings of a release', () => {
 
 describe('parseReleaseId', () => {
 	it('routes a qualified id to its indexer', () => {
-		withAlthub();
+		withIndexer2();
 		expect(parseReleaseId('ah:abc')).toMatchObject({
 			nativeId: 'abc',
-			indexer: { prefix: 'ah', name: 'altHUB' },
+			indexer: { prefix: 'ah', name: 'Indexer 2' },
 		});
 	});
 
-	// Ids were bare before althub existed and are already stored that way in
+	// Ids were bare before indexer2 existed and are already stored that way in
 	// transfer records and users' localStorage.
-	it('reads a bare id as DrunkenSlug', () => {
+	it('reads a bare id as Indexer 1', () => {
 		expect(parseReleaseId('abc123')).toMatchObject({
 			nativeId: 'abc123',
 			indexer: { prefix: 'ds' },
@@ -864,16 +868,16 @@ describe('parseReleaseId', () => {
 
 describe('fetchNzb across indexers', () => {
 	it('downloads from the indexer named in the id, with that indexer key', async () => {
-		withAlthub();
+		withIndexer2();
 		const fetchMock = vi.fn().mockResolvedValue({ ok: true, text: async () => '<nzb/>' });
 		vi.stubGlobal('fetch', fetchMock);
 
 		await fetchNzb('ah:059b7d');
 
 		const url = new URL(fetchMock.mock.calls[0][0]);
-		expect(url.origin + url.pathname).toBe('https://althub.test/api');
+		expect(url.origin + url.pathname).toBe('https://indexer2.test/api');
 		expect(url.searchParams.get('id')).toBe('059b7d');
-		expect(url.searchParams.get('apikey')).toBe('althub-key');
+		expect(url.searchParams.get('apikey')).toBe('indexer2-key');
 	});
 
 	it('refuses an id whose indexer is not configured', async () => {
@@ -887,7 +891,7 @@ describe('searchUsenet across indexers', () => {
 	});
 
 	it('merges both indexers and tags each result with its source', async () => {
-		withAlthub();
+		withIndexer2();
 		vi.stubGlobal(
 			'fetch',
 			vi
@@ -905,14 +909,14 @@ describe('searchUsenet across indexers', () => {
 		const results = await searchUsenet({ imdbId: 'tt1418646' });
 
 		expect(results.map((r) => [r.id, r.indexer])).toEqual([
-			['ds:a', 'DrunkenSlug'],
-			['ah:b', 'altHUB'],
+			['ds:a', 'Indexer 1'],
+			['ah:b', 'Indexer 2'],
 		]);
 	});
 
 	// One indexer being down must degrade coverage, not empty the section.
 	it('returns the surviving indexer results when the other fails', async () => {
-		withAlthub();
+		withIndexer2();
 		vi.stubGlobal(
 			'fetch',
 			vi
@@ -929,7 +933,7 @@ describe('searchUsenet across indexers', () => {
 	});
 
 	it('asks every indexer for packs as well as episodes', async () => {
-		withAlthub();
+		withIndexer2();
 		const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ item: [] }) });
 		vi.stubGlobal('fetch', fetchMock);
 
@@ -940,7 +944,7 @@ describe('searchUsenet across indexers', () => {
 	});
 });
 
-// altHUB reports failure in the body with HTTP 200 and ignores `o=json` while
+// Indexer 2 reports failure in the body with HTTP 200 and ignores `o=json` while
 // doing it: a bad key is `<error code="100">`, a dead release id `<error
 // code="300">`. Status checks alone therefore pass an error document straight
 // through — as an NZB, in fetchNzb's case, which the caller then posts to nzb2rd.
@@ -1007,7 +1011,7 @@ describe('newznab error envelopes returned with HTTP 200', () => {
 			})
 		);
 		const results = await searchUsenet({ imdbId: 'tt1418646' });
-		expect(results).toEqual([{ id: 'ds:x', title: 'A', size: 5, indexer: 'DrunkenSlug' }]);
+		expect(results).toEqual([{ id: 'ds:x', title: 'A', size: 5, indexer: 'Indexer 1' }]);
 	});
 });
 
@@ -1021,9 +1025,9 @@ describe('newznab error envelopes returned with HTTP 200', () => {
 describe('fetchNzbFrom', () => {
 	const indexer = {
 		prefix: 'ah',
-		name: 'altHUB',
-		url: 'https://althub.test/api',
-		apiKey: 'althub-key',
+		name: 'Indexer 2',
+		url: 'https://indexer2.test/api',
+		apiKey: 'indexer2-key',
 	};
 
 	const animeTosho = {
@@ -1069,10 +1073,10 @@ describe('fetchNzbFrom', () => {
 		await expect(fetchNzbFrom(indexer, '059b7d')).resolves.toBe('<nzb/>');
 
 		const url = new URL(fetchMock.mock.calls[0][0]);
-		expect(url.origin + url.pathname).toBe('https://althub.test/api');
+		expect(url.origin + url.pathname).toBe('https://indexer2.test/api');
 		expect(url.searchParams.get('t')).toBe('get');
 		expect(url.searchParams.get('id')).toBe('059b7d');
-		expect(url.searchParams.get('apikey')).toBe('althub-key');
+		expect(url.searchParams.get('apikey')).toBe('indexer2-key');
 	});
 
 	// The whole reason it takes an Indexer rather than a qualified id: an indexer
@@ -1099,23 +1103,23 @@ describe('fetchNzbFrom', () => {
 			})
 		);
 		await expect(fetchNzbFrom(indexer, 'x')).rejects.toThrow(
-			'altHUB refused the NZB: No such item'
+			'Indexer 2 refused the NZB: No such item'
 		);
 	});
 });
 
 describe('fetchNzb delegating to fetchNzbFrom', () => {
 	it('resolves the prefix and downloads from the indexer it names', async () => {
-		withAlthub();
+		withIndexer2();
 		const fetchMock = vi.fn().mockResolvedValue({ ok: true, text: async () => '<nzb/>' });
 		vi.stubGlobal('fetch', fetchMock);
 
 		await fetchNzb('ah:059b7d');
-		const althubUrl = new URL(fetchMock.mock.calls[0][0]);
-		expect(althubUrl.origin + althubUrl.pathname).toBe('https://althub.test/api');
-		expect(althubUrl.searchParams.get('apikey')).toBe('althub-key');
+		const indexer2Url = new URL(fetchMock.mock.calls[0][0]);
+		expect(indexer2Url.origin + indexer2Url.pathname).toBe('https://indexer2.test/api');
+		expect(indexer2Url.searchParams.get('apikey')).toBe('indexer2-key');
 
-		await fetchNzb('abc123'); // bare, so DrunkenSlug
+		await fetchNzb('abc123'); // bare, so Indexer 1
 		const dsUrl = new URL(fetchMock.mock.calls[1][0]);
 		expect(dsUrl.origin + dsUrl.pathname).toBe('https://indexer.test/api');
 		expect(dsUrl.searchParams.get('id')).toBe('abc123');
@@ -1131,7 +1135,7 @@ describe('fanOut with an explicit indexer list', () => {
 	// A request that names its indexer must not spend a grab on the others, nor
 	// answer from one it was not asked for.
 	it('queries only the indexers it is given', async () => {
-		withAlthub();
+		withIndexer2();
 		const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => body('b') });
 		vi.stubGlobal('fetch', fetchMock);
 
@@ -1139,15 +1143,15 @@ describe('fanOut with an explicit indexer list', () => {
 		const { ok, lists } = await fanOut((indexer) => `${indexer.url}?q=x`, 'test', only);
 
 		expect(fetchMock).toHaveBeenCalledTimes(1);
-		expect(new URL(fetchMock.mock.calls[0][0]).origin).toBe('https://althub.test');
+		expect(new URL(fetchMock.mock.calls[0][0]).origin).toBe('https://indexer2.test');
 		expect(ok).toBe(true);
-		expect(lists.flat().map((r) => [r.id, r.indexer])).toEqual([['ah:b', 'altHUB']]);
+		expect(lists.flat().map((r) => [r.id, r.indexer])).toEqual([['ah:b', 'Indexer 2']]);
 	});
 
 	// The Newznab cache records which upstreams gave no answer, so a failure has
 	// to be told apart from an empty list per indexer, not just overall.
 	it('says per indexer whether it answered, an empty answer included', async () => {
-		withAlthub();
+		withIndexer2();
 		const fetchMock = vi
 			.fn()
 			.mockResolvedValueOnce({ ok: true, json: async () => ({ item: [] }) })
@@ -1160,7 +1164,7 @@ describe('fanOut with an explicit indexer list', () => {
 	});
 
 	it('still asks every configured indexer when no list is given', async () => {
-		withAlthub();
+		withIndexer2();
 		const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => body('b') });
 		vi.stubGlobal('fetch', fetchMock);
 
@@ -1192,11 +1196,11 @@ describe('fanOut with an explicit indexer list', () => {
 // `category` repeats, which is why it is collected as a list.
 
 describe('parseNewznabItem capturing pubDate and category', () => {
-	const DRUNKENSLUG_ITEM = {
+	const INDEXER1_ITEM = {
 		title: 'Beneath.Hill.60.2010.1080p.BluRay.x264-nikt0',
 		guid: {
 			_isPermaLink: 'true',
-			text: 'https://drunkenslug.com/details/dcfa8ce0e7f355442d63bff0dde1e5c066045185',
+			text: 'https://indexer1.example/details/dcfa8ce0e7f355442d63bff0dde1e5c066045185',
 		},
 		pubDate: 'Mon, 17 Nov 2025 22:08:02 +0000',
 		category: 'Movies > HD',
@@ -1207,9 +1211,9 @@ describe('parseNewznabItem capturing pubDate and category', () => {
 		],
 	};
 
-	const ALTHUB_ITEM = {
+	const INDEXER2_ITEM = {
 		title: 'Beneath.Hill.60.2010.BluRay.Remux.1080p.AVC.DTS-HD.MA-5.1-ZQ',
-		guid: 'https://api.althub.co.za/details/17de128214448f2bdbd7e79ea33e649f',
+		guid: 'https://api.indexer2.example/details/17de128214448f2bdbd7e79ea33e649f',
 		pubDate: 'Fri, 06 Oct 2023 20:42:41 +0000',
 		category: 'Movies > HD',
 		attr: [
@@ -1220,7 +1224,7 @@ describe('parseNewznabItem capturing pubDate and category', () => {
 	};
 
 	it('reads the nZEDb flat item', () => {
-		expect(parseNewznabItem(DRUNKENSLUG_ITEM)).toEqual({
+		expect(parseNewznabItem(INDEXER1_ITEM)).toEqual({
 			id: 'dcfa8ce0e7f355442d63bff0dde1e5c066045185',
 			title: 'Beneath.Hill.60.2010.1080p.BluRay.x264-nikt0',
 			size: 6459339787,
@@ -1229,8 +1233,8 @@ describe('parseNewznabItem capturing pubDate and category', () => {
 		});
 	});
 
-	it('reads the altHUB @attributes item, keeping every category it sends', () => {
-		expect(parseNewznabItem(ALTHUB_ITEM)).toEqual({
+	it('reads the Indexer 2 @attributes item, keeping every category it sends', () => {
+		expect(parseNewznabItem(INDEXER2_ITEM)).toEqual({
 			id: '17de128214448f2bdbd7e79ea33e649f',
 			title: 'Beneath.Hill.60.2010.BluRay.Remux.1080p.AVC.DTS-HD.MA-5.1-ZQ',
 			size: 22170715450,
@@ -1243,7 +1247,7 @@ describe('parseNewznabItem capturing pubDate and category', () => {
 	// The ids are what a Newznab client filters on; the `<category>` element is
 	// prose for a human and differs between indexers for the same release.
 	it('takes the category ids, not the human category element', () => {
-		expect(parseNewznabItem(DRUNKENSLUG_ITEM)?.category).not.toContain('Movies > HD');
+		expect(parseNewznabItem(INDEXER1_ITEM)?.category).not.toContain('Movies > HD');
 	});
 
 	// These rows are cached as JSON per title, so an absent field must stay absent
@@ -1264,14 +1268,14 @@ describe('parseNewznabItem capturing pubDate and category', () => {
 	});
 
 	it('carries both fields through the response parser, in either dialect', () => {
-		const [fromDs] = parseNewznabResponse({ item: [DRUNKENSLUG_ITEM] });
+		const [fromDs] = parseNewznabResponse({ item: [INDEXER1_ITEM] });
 		expect([fromDs.pubDate, fromDs.category]).toEqual([
 			'Mon, 17 Nov 2025 22:08:02 +0000',
 			['2040'],
 		]);
 
-		// altHUB keeps the channel wrapper DrunkenSlug drops.
-		const [fromAh] = parseNewznabResponse({ channel: { item: [ALTHUB_ITEM] } });
+		// Indexer 2 keeps the channel wrapper Indexer 1 drops.
+		const [fromAh] = parseNewznabResponse({ channel: { item: [INDEXER2_ITEM] } });
 		expect([fromAh.pubDate, fromAh.category]).toEqual([
 			'Fri, 06 Oct 2023 20:42:41 +0000',
 			['2000', '2040'],
@@ -1286,7 +1290,7 @@ describe('parseNewznabItem capturing pubDate and category', () => {
 			'fetch',
 			vi.fn().mockResolvedValue({
 				ok: true,
-				json: async () => ({ item: [{ ...DRUNKENSLUG_ITEM, link: leaky }] }),
+				json: async () => ({ item: [{ ...INDEXER1_ITEM, link: leaky }] }),
 			})
 		);
 

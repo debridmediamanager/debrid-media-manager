@@ -28,14 +28,14 @@ import type { SpotIn } from '@/services/spotnet/spots';
 import { setBlocklistForTests } from '@/services/takedown/blocklist';
 import { WANTED_NZB_PREFIX } from '@/services/wantedHistory';
 import cocaineBear from '@/test/fixtures/easynews/nzb2rd-search-cocaine-bear-2023-2026-11-08.json';
-import althubMovie from '@/test/fixtures/newznab-fresh/althub-movie-2026-10-31.json';
-import drunkenslugMovie from '@/test/fixtures/newznab-fresh/drunkenslug-movie-2026-10-31.json';
+import indexer1Movie from '@/test/fixtures/newznab-fresh/indexer1-movie-2026-10-31.json';
+import indexer2Movie from '@/test/fixtures/newznab-fresh/indexer2-movie-2026-10-31.json';
 import failedRetries from '@/test/fixtures/newznab/failed-grab-retries-2026-12-14.json';
 import recovery from '@/test/fixtures/newznab/grab-recovery-2026-12-12.json';
-import finderMovie from '@/test/fixtures/newznab/nzbfinder-movie-2026-12-12.json';
-import nzbgeekMovie from '@/test/fixtures/newznab/nzbgeek-movie-2026-11-01.json';
+import indexer3Movie from '@/test/fixtures/newznab/indexer3-movie-2026-11-01.json';
 import tvIdAnswers from '@/test/fixtures/newznab/tv-id-search-answers-2026-11-15.json';
 import upstreamCapsCorpus from '@/test/fixtures/newznab/upstream-caps-2026-11-16.json';
+import finderMovie from '@/test/fixtures/newznab/xml-only-indexer-movie-2026-12-12.json';
 import recordedMarkers from '@/test/fixtures/transfers/failed-marker-polls-2026-10-07.json';
 import { createMockRequest, createMockResponse, MockResponse } from '@/test/utils/api';
 import { spyOnLapsedKeyHits } from '@/test/utils/lapsedKeyHits';
@@ -192,7 +192,7 @@ const FIRST_RESPONSE = {
 	],
 };
 
-/** The altHUB dialect: a `channel` wrapper, `attr`/`@attributes`, one item. */
+/** The Indexer 2 dialect: a `channel` wrapper, `attr`/`@attributes`, one item. */
 const SECOND_RESPONSE = {
 	channel: {
 		item: {
@@ -208,7 +208,7 @@ const SECOND_RESPONSE = {
 	},
 };
 
-/** Carries a DrunkenSlug-style per-download watermark and a branded poster. */
+/** Carries a Indexer 1-style per-download watermark and a branded poster. */
 const RAW_NZB = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nzb PUBLIC "-//newzBin//DTD NZB 1.1//EN" "http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd">
 <nzb xmlns="http://www.newzbin.com/DTD/2003/nzb">
@@ -325,6 +325,7 @@ beforeAll(() => {
 });
 
 beforeEach(() => {
+	vi.unstubAllEnvs();
 	vi.clearAllMocks();
 
 	process.env.NEWZNAB_TOKEN_SECRET = SECRET;
@@ -491,10 +492,12 @@ describe('GET /api/newznab/api authentication', () => {
 });
 
 describe('GET /api/newznab/api search', () => {
-	it('requests XML from NZB Finder on the first attempt and keeps JSON for other servers', async () => {
+	it('requests XML from a host set to need it on the first attempt and keeps JSON for other servers', async () => {
 		// 2026-12-12: the same movie query in both formats. The RSS capture is
 		// trimmed to the first result and its release id is replaced.
-		const finder = { ...INDEXERS[0], url: 'https://nzbfinder.ws/api', prefix: 'nf' };
+		vi.stubEnv('NEWZNAB_XML_HOSTS', 'other.example, xml-only.example');
+		vi.stubEnv('NEWZNAB_IDENTIFY_HOSTS', 'xml-only.example');
+		const finder = { ...INDEXERS[0], url: 'https://xml-only.example/api', prefix: 'nf' };
 		setIndexers([finder, INDEXERS[1]]);
 		fetchMock.mockImplementation(async (input: string) => {
 			const params = new URL(input).searchParams;
@@ -510,7 +513,7 @@ describe('GET /api/newznab/api search', () => {
 		const res = await run({ t: 'movie', imdbid: finderMovie.imdbid, apikey: SPONSOR_KEY });
 		expect(itemTitles(res)).toHaveLength(2);
 		expect(body(res)).toContain('4804885425');
-		expect(body(res)).not.toContain('nzbfinder.ws');
+		expect(body(res)).not.toContain('xml-only.example');
 		expect(body(res)).not.toContain(FIRST_KEY);
 		expect(fetchedUrls().map((url) => new URL(url).searchParams.get('o'))).toEqual([
 			'xml',
@@ -592,7 +595,7 @@ describe('GET /api/newznab/api search', () => {
 
 	it('forwards the normalised query upstream, imdb id stripped of its tt', async () => {
 		await run({ t: 'movie', imdbid: 'tt0111161', apikey: SPONSOR_KEY });
-		// Bare digits: House-of-Usenet and NinjaCentral return nothing for `tt…`.
+		// Bare digits: Indexer 7 and Indexer 8 return nothing for `tt…`.
 		expect(new URL(fetchedUrls()[0]).searchParams.get('imdbid')).toBe('0111161');
 
 		await run({
@@ -1557,19 +1560,19 @@ describe('GET /api/newznab/api grab naming the other postings', () => {
 	});
 });
 
-// NZBgeek's guid is `https://nzbgeek.info/geekseek.php?guid=<id>`, and its t=get
+// Indexer 3's guid is `https://indexer3.example/details.php?guid=<id>`, and its t=get
 // answers `300 No such file` to anything but the bare id. Ids were cut at the
 // last `/` until 2026-11-01, so a week of cached answers and every token an *arr
-// was handed hold `geekseek.php?guid=<id>`. Driven by an answer captured on dmm-01.
-describe('GET /api/newznab/api NZBgeek guids', () => {
+// was handed hold `details.php?guid=<id>`. Driven by an answer captured on dmm-01.
+describe('GET /api/newznab/api Indexer 3 guids', () => {
 	const NATIVE = 'd665f62cde919a53dc86cfc5d4803986';
-	const OLD_ID = `geekseek.php?guid=${NATIVE}`;
+	const OLD_ID = `details.php?guid=${NATIVE}`;
 	const TITLE = 'Practical.Magic.2.2026.1080p.MA.WEB-DL.DDP5.1.Atmos.H.264-ASTRiD';
 
 	beforeEach(() => {
 		setIndexers([{ prefix: 'ng', name: 'First Upstream', url: FIRST_HOST, apiKey: FIRST_KEY }]);
 		fetchMock.mockImplementation(async (input: unknown) =>
-			String(input).includes('t=get') ? textResponse(nzbBody) : jsonResponse(nzbgeekMovie)
+			String(input).includes('t=get') ? textResponse(nzbBody) : jsonResponse(indexer3Movie)
 		);
 	});
 
@@ -1711,8 +1714,8 @@ describe('GET /api/newznab/api result order', () => {
 	});
 });
 
-// The newest film posts DrunkenSlug and altHUB answered on 2026-10-31. Both list
-// The Big Lebowski's HDMaNiAcS and TERMiNAL releases, and altHUB lists Hell House
+// The newest film posts Indexer 1 and Indexer 2 answered on 2026-10-31. Both list
+// The Big Lebowski's HDMaNiAcS and TERMiNAL releases, and Indexer 2 lists Hell House
 // and True Romance twice each. Sonarr and Radarr blocklist a failed grab only for
 // the same indexer and the exact same publish date (ReleaseComparer.SameNzb), so
 // every posting listed with its own guid and pubDate is one they can fail over to.
@@ -1721,11 +1724,13 @@ describe('GET /api/newznab/api with one release posted on both upstreams', () =>
 
 	beforeEach(() => {
 		fetchMock.mockImplementation(async (input: unknown) =>
-			jsonResponse(String(input).startsWith(FIRST_HOST) ? drunkenslugMovie : althubMovie)
+			jsonResponse(String(input).startsWith(FIRST_HOST) ? indexer1Movie : indexer2Movie)
 		);
 		// The indexers /api/nzb2rd/download fetches from: copies are recorded for them.
+		vi.stubEnv('NEWZNAB_URL', 'https://indexer1.example/api');
+		vi.stubEnv('NEWZNAB_URL_2', 'https://api.indexer2.example/api');
 		vi.stubEnv('NEWZNAB_API_KEY', 'ds-key');
-		vi.stubEnv('ALTHUB_API_KEY', 'ah-key');
+		vi.stubEnv('NEWZNAB_API_KEY_2', 'ah-key');
 	});
 	afterEach(() => {
 		vi.unstubAllEnvs();
@@ -1757,7 +1762,7 @@ describe('GET /api/newznab/api with one release posted on both upstreams', () =>
 		expect(
 			postings(body(res), 'The.Big.Lebowski.1998.COMPLETE.UHD.BLURAY-TERMiNAL')
 		).toHaveLength(2);
-		// 30 + 30: nothing folded, the two Lebowskis and altHUB's repeats included.
+		// 30 + 30: nothing folded, the two Lebowskis and Indexer 2's repeats included.
 		expect(body(res)).toContain('total="60"');
 	});
 
@@ -1817,7 +1822,7 @@ describe('GET /api/newznab/api with one release posted on both upstreams', () =>
 
 	it('merges a missing upstream in by id, never by name', async () => {
 		const cachedAt = new Date(Date.now() - 2 * 60 * 60 * 1000);
-		const fromFirst = parseNewznabResponse(drunkenslugMovie).map((row) => ({
+		const fromFirst = parseNewznabResponse(indexer1Movie).map((row) => ({
 			...row,
 			id: `ds:${row.id}`,
 		}));
@@ -1834,7 +1839,7 @@ describe('GET /api/newznab/api with one release posted on both upstreams', () =>
 		expect(postings(body(res), LIMITED)).toHaveLength(2);
 		const [, merged] = (mockRepo.setCachedNewznabApiSearch as any).mock.calls[0];
 		expect(merged).toHaveLength(60);
-		// The cached DrunkenSlug rows and the fresh altHUB ones, grouped together.
+		// The cached Indexer 1 rows and the fresh Indexer 2 ones, grouped together.
 		const [copies] = (mockRepo.recordUsenetCopies as any).mock.calls[0];
 		expect(copies.get('ds:6b6440fdc833ed29b90954956d7de0d729e17a35')).toEqual([
 			'ah:b12393c9fe8c7f1b109fa030215a5ca2',
@@ -2048,7 +2053,7 @@ describe('sweepFreshPosts', () => {
 	beforeEach(() => {
 		mockRepo.recordNewznabFreshPosts = vi.fn().mockResolvedValue(undefined);
 		mockRepo.markNewznabSwept = vi.fn().mockResolvedValue(undefined);
-		fetchMock.mockImplementation(async () => jsonResponse(drunkenslugMovie));
+		fetchMock.mockImplementation(async () => jsonResponse(indexer1Movie));
 	});
 
 	it("records the films every upstream's newest posts name, and keeps the watch's start", async () => {
@@ -2123,7 +2128,7 @@ describe('sweepFreshPosts', () => {
 	});
 });
 
-// A grab answered with the token as its filename (`<token>.nzb`). DrunkenSlug's
+// A grab answered with the token as its filename (`<token>.nzb`). Indexer 1's
 // NZBs carry no name in their head, only its per-download tag, so a file saved
 // from an enclosure link and dropped into zurg's NZB folder was named by the
 // token: zurg takes the filename unless it looks like a hash, and then the
@@ -2134,7 +2139,7 @@ describe('sweepFreshPosts', () => {
 describe('GET /api/newznab/api names the NZB it serves after the release', () => {
 	const LIMITED = 'The.Big.Lebowski.1998.LIMITED.1080p.BluRay.DTS.x264-HDMaNiAcS';
 	const DS_ID = () => encryptReleaseId('ds', '6b6440fdc833ed29b90954956d7de0d729e17a35');
-	/** DrunkenSlug's head, as nzbSanitize documents it: a tag and no name. */
+	/** Indexer 1's head, as nzbSanitize documents it: a tag and no name. */
 	const DS_NZB = RAW_NZB.replace('\t\t<meta type="name">Some.Release.2160p.WEB</meta>\n', '');
 	/** A real Easynews dl-nzb answer: no `<head>` at all. */
 	const HEADLESS_NZB = readFileSync(
@@ -2148,7 +2153,7 @@ describe('GET /api/newznab/api names the NZB it serves after the release', () =>
 		fetchMock.mockImplementation(async (input: unknown) => {
 			const url = String(input);
 			if (url.includes('t=get')) return textResponse(nzbBody);
-			return jsonResponse(url.startsWith(FIRST_HOST) ? drunkenslugMovie : althubMovie);
+			return jsonResponse(url.startsWith(FIRST_HOST) ? indexer1Movie : indexer2Movie);
 		});
 		nzbBody = DS_NZB;
 	});

@@ -6,8 +6,8 @@ vi.mock('@/services/nzb2rd', () => ({
 	getIndexers: vi.fn(() => [
 		{
 			prefix: 'ds',
-			name: 'DrunkenSlug',
-			url: 'https://drunkenslug.com/api',
+			name: 'Indexer 1',
+			url: 'https://indexer1.example/api',
 			apiKey: 'fallback-key',
 		},
 	]),
@@ -47,25 +47,25 @@ describe('getUpstreamIndexers', () => {
 			JSON.stringify([
 				{
 					prefix: 'ds',
-					name: 'DrunkenSlug',
-					url: 'https://drunkenslug.com/api',
+					name: 'Indexer 1',
+					url: 'https://indexer1.example/api',
 					apiKey: 'k1',
 				},
 				{
 					prefix: 'tm',
-					name: 'Treasure Maps',
-					url: 'https://treasure-maps.com/api',
+					name: 'Indexer 4',
+					url: 'https://indexer4.example/api',
 					apiKey: 'k2',
 				},
 			])
 		);
 
 		expect(getUpstreamIndexers()).toEqual([
-			{ prefix: 'ds', name: 'DrunkenSlug', url: 'https://drunkenslug.com/api', apiKey: 'k1' },
+			{ prefix: 'ds', name: 'Indexer 1', url: 'https://indexer1.example/api', apiKey: 'k1' },
 			{
 				prefix: 'tm',
-				name: 'Treasure Maps',
-				url: 'https://treasure-maps.com/api',
+				name: 'Indexer 4',
+				url: 'https://indexer4.example/api',
 				apiKey: 'k2',
 			},
 		]);
@@ -87,12 +87,17 @@ describe('getUpstreamIndexers', () => {
 			JSON.stringify([
 				{
 					prefix: 'ds',
-					name: 'DrunkenSlug',
-					url: 'https://drunkenslug.com/api',
+					name: 'Indexer 1',
+					url: 'https://indexer1.example/api',
 					apiKey: '',
 				},
-				{ prefix: 'tm', name: 'Treasure Maps', url: 'https://treasure-maps.com/api' },
-				{ prefix: 'ng', name: 'NZBgeek', url: 'https://api.nzbgeek.info/api', apiKey: 'k' },
+				{ prefix: 'tm', name: 'Indexer 4', url: 'https://indexer4.example/api' },
+				{
+					prefix: 'ng',
+					name: 'Indexer 3',
+					url: 'https://api.indexer3.example/api',
+					apiKey: 'k',
+				},
 			])
 		);
 
@@ -151,11 +156,11 @@ describe('getUpstreamIndexers', () => {
 
 	it('strips trailing slashes and defaults the name to the prefix', () => {
 		setConfig(
-			JSON.stringify([{ prefix: 'ds', url: 'https://drunkenslug.com/api//', apiKey: 'k' }])
+			JSON.stringify([{ prefix: 'ds', url: 'https://indexer1.example/api//', apiKey: 'k' }])
 		);
 
 		expect(getUpstreamIndexers()).toEqual([
-			{ prefix: 'ds', name: 'ds', url: 'https://drunkenslug.com/api', apiKey: 'k' },
+			{ prefix: 'ds', name: 'ds', url: 'https://indexer1.example/api', apiKey: 'k' },
 		]);
 	});
 
@@ -164,24 +169,24 @@ describe('getUpstreamIndexers', () => {
 			JSON.stringify([
 				{
 					prefix: 'tm',
-					name: 'Treasure Maps',
-					url: 'https://treasure-maps.com/api',
+					name: 'Indexer 4',
+					url: 'https://indexer4.example/api',
 					apiKey: 'k',
 					pacing: { rateLimit: 6, windowSeconds: 60 },
 				},
 				{
 					prefix: 'ng',
-					name: 'NZBgeek',
-					url: 'https://api.nzbgeek.info/api',
+					name: 'Indexer 3',
+					url: 'https://api.indexer3.example/api',
 					apiKey: 'k',
 					pacing: { rateLimit: 'lots' },
 				},
 			])
 		);
 
-		const [treasureMaps, nzbgeek] = getUpstreamIndexers();
-		expect(treasureMaps.pacing).toEqual({ rateLimit: 6, windowSeconds: 60 });
-		expect(nzbgeek.pacing).toBeUndefined();
+		const [indexer4, indexer3] = getUpstreamIndexers();
+		expect(indexer4.pacing).toEqual({ rateLimit: 6, windowSeconds: 60 });
+		expect(indexer3.pacing).toBeUndefined();
 	});
 
 	it('carries a grab limit through, and ignores a malformed one', () => {
@@ -211,8 +216,8 @@ describe('getUpstreamIndexers', () => {
 		expect(getUpstreamIndexers()).toEqual([
 			{
 				prefix: 'ds',
-				name: 'DrunkenSlug',
-				url: 'https://drunkenslug.com/api',
+				name: 'Indexer 1',
+				url: 'https://indexer1.example/api',
 				apiKey: 'fallback-key',
 			},
 		]);
@@ -229,7 +234,7 @@ describe('getUpstreamIndexers', () => {
 	it('returns an empty list when every configured entry is dropped', () => {
 		// Not the fallback: the operator did configure indexers, they are just all
 		// unusable. Falling back here would query servers they did not ask for.
-		setConfig(JSON.stringify([{ prefix: 'ds', url: 'https://drunkenslug.com/api' }]));
+		setConfig(JSON.stringify([{ prefix: 'ds', url: 'https://indexer1.example/api' }]));
 		expect(getUpstreamIndexers()).toEqual([]);
 	});
 
@@ -251,8 +256,8 @@ describe('getUpstreamIndexers', () => {
 function row(over: Partial<NewznabIndexerRow>): NewznabIndexerRow {
 	return {
 		prefix: 'tm',
-		name: 'Treasure Maps',
-		url: 'https://treasure-maps.com/api',
+		name: 'Indexer 4',
+		url: 'https://indexer4.example/api',
 		apiKey: 'db-key',
 		keyless: false,
 		enabled: true,
@@ -286,20 +291,20 @@ describe('loadUpstreamIndexers', () => {
 		list.mockResolvedValue([
 			row({ prefix: 'tm', grabRate: 200, grabWindow: 86400 }),
 			row({ prefix: 'off', enabled: false }),
-			row({ prefix: 'at', name: 'NZBAtlas', pacingRate: 200, pacingWindow: 3600 }),
+			row({ prefix: 'at', name: 'Indexer 6', pacingRate: 200, pacingWindow: 3600 }),
 		]);
 		expect(await loadUpstreamIndexers()).toEqual([
 			{
 				prefix: 'tm',
-				name: 'Treasure Maps',
-				url: 'https://treasure-maps.com/api',
+				name: 'Indexer 4',
+				url: 'https://indexer4.example/api',
 				apiKey: 'db-key',
 				grabLimit: { rateLimit: 200, windowSeconds: 86400 },
 			},
 			{
 				prefix: 'at',
-				name: 'NZBAtlas',
-				url: 'https://treasure-maps.com/api',
+				name: 'Indexer 6',
+				url: 'https://indexer4.example/api',
 				apiKey: 'db-key',
 				pacing: { rateLimit: 200, windowSeconds: 3600 },
 			},

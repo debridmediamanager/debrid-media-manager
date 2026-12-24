@@ -31,11 +31,16 @@ function answer(body: string, contentType = 'application/xml; charset=UTF-8') {
 	);
 }
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+	vi.restoreAllMocks();
+	vi.unstubAllEnvs();
+});
 
 describe('an upstream that answers Newznab XML instead of JSON', () => {
-	it('uses the same NZB Finder format for title and pack searches and identifies the downloader', async () => {
-		const finder = { ...upstream('nf'), url: 'https://nzbfinder.ws/api' };
+	it('asks a host set to need it for XML in title and pack searches and names the caller to it', async () => {
+		vi.stubEnv('NEWZNAB_XML_HOSTS', 'xml-only.example');
+		vi.stubEnv('NEWZNAB_IDENTIFY_HOSTS', 'xml-only.example');
+		const finder = { ...upstream('nf'), url: 'https://xml-only.example/api' };
 		const movie = buildSearchUrl({ imdbId: 'tt0245429' }, finder);
 		const pack = buildTextSearchUrl('Frieren S01', 100, finder);
 		for (const url of [movie, pack]) expect(new URL(url).searchParams.get('o')).toBe('xml');

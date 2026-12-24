@@ -39,7 +39,7 @@ export const NZB_SEARCH_EMPTY_TTL_MS = 60 * 60 * 1000; // 1 hour
  * and 1080p Remuxes were posted from 03:34 and stayed off the page, while the
  * week ran, until the row was deleted by hand. Its newest cached post was 23 days
  * old. A post within the last month marks a title in its release window, at
- * most four searches a day per such title; DrunkenSlug, which most results come
+ * most four searches a day per such title; Indexer 1, which most results come
  * from, does not meter API calls (5,122 in 12 days, no limit errors).
  */
 export const NZB_SEARCH_RECENT_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
@@ -63,8 +63,8 @@ export function hasRecentPost(results: UsenetResult[], searchedAt: Date): boolea
  * before it holds a season's packs and none of its episodes.
  *
  * v3: results are merged across indexers and their ids are indexer-qualified
- * (`ds:abc123`). A v2 entry holds bare ids and DrunkenSlug-only results, so
- * serving one would both hide altHUB for a week and hand unqualified ids to a
+ * (`ds:abc123`). A v2 entry holds bare ids and Indexer 1-only results, so
+ * serving one would both hide Indexer 2 for a week and hand unqualified ids to a
  * two-indexer `fetchNzb`.
  */
 const KEY_PREFIX = 'nzbsearch:v3:';

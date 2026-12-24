@@ -4,11 +4,11 @@
  * An indexer stamps the NZBs it serves. Measured 2026-09-01 against the two
  * indexers behind the Usenet panel:
  *
- *   DrunkenSlug  `<head><meta type="tag">0a624180.27889905291</meta></head>`
+ *   Indexer 1  `<head><meta type="tag">0a624180.27889905291</meta></head>`
  *                — an opaque per-download token.
- *   altHUB       `<!-- newznab 2026-07-11 21:32:26 -->` before `</nzb>`, and a
- *                branded `poster` (`cmVsZWFzZXM@YWx0aHViLmNvLnph.com`, which is
- *                base64 for releases@althub.co.za).
+ *   Indexer 2       `<!-- newznab 2026-07-11 21:32:26 -->` before `</nzb>`, and a
+ *                branded `poster` (`cmVsZWFzZXM@aW5kZXhlcjIuZXhhbXBsZQ.com`, which is
+ *                base64 for releases@indexer2.example).
  *   both         a `<!DOCTYPE nzb PUBLIC …>` line and per-file `poster`/`date`.
  *
  * One copy cannot show what changes per download, so on 2026-09-10 six
@@ -155,7 +155,7 @@ export interface SanitizeOptions {
 	 * Keep `<head><meta type="password">`. On by default: the password belongs to
 	 * the archive and is identical for everyone who downloads it, so it identifies
 	 * nobody, and dropping it silently breaks extraction of the releases that
-	 * carry one (House-of-Usenet posts all do).
+	 * carry one (Indexer 7 posts all do).
 	 */
 	keepPassword?: boolean;
 }

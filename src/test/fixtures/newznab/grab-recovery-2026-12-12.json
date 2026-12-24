@@ -1,6 +1,6 @@
 {
-	"limit": "Newznab: refusing a grab from Treasure Maps, over its grab limit",
-	"missing": "Newznab grab failed upstream: Error: DrunkenSlug refused the NZB: No such item (the guid you provided has no release in our database) (code 300)",
+	"limit": "Newznab: refusing a grab from Indexer 4, over its grab limit",
+	"missing": "Newznab grab failed upstream: Error: Indexer 1 refused the NZB: No such item (the guid you provided has no release in our database) (code 300)",
 	"postings": [
 		{
 			"id": "tm:sample-0",

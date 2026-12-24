@@ -13,7 +13,7 @@
 //     the operator's API key in its `&r=` parameter and even a bare qualified id
 //     (`ds:abc123`) names which paid accounts DMM fans out to.
 //   * Outbound pacing is checked before an indexer is included, not after it
-//     answers. Treasure Maps refuses roughly six rapid calls with its own
+//     answers. Indexer 4 refuses roughly six rapid calls with its own
 //     `Request limit reached`, and Sonarr turns a refusal into a 24h backoff —
 //     so an indexer over budget is skipped for this query rather than asked.
 
@@ -130,7 +130,7 @@ export function grabUrl(token: string, apiKey: string, title?: string): string {
  * Reads the client's query into the small set of parameters this endpoint
  * forwards, dropping anything malformed rather than passing it on.
  *
- * `imdbid` loses its `tt` prefix: House-of-Usenet and NinjaCentral both return
+ * `imdbid` loses its `tt` prefix: Indexer 7 and Indexer 8 both return
  * zero results for `tt0111161` and the right ones for `0111161`, which reads as
  * a broken indexer rather than as a malformed query. Every upstream accepts the
  * bare form, so it is sent unconditionally.
@@ -320,7 +320,7 @@ function toRssItem(result: CachedUsenetResult, apiKey: string): NewznabRssItem |
 	if (split <= 0) return null;
 
 	const prefix = result.id.slice(0, split);
-	// Old cached NZBgeek rows hold `geekseek.php?guid=<id>`; mint the token a fresh answer gets.
+	// Old cached Indexer 3 rows hold `details.php?guid=<id>`; mint the token a fresh answer gets.
 	const nativeId = nativeReleaseId(result.id.slice(split + 1));
 	if (!nativeId) return null;
 
@@ -437,16 +437,16 @@ export async function runSearch(t: string, query: NewznabQuery): Promise<SearchP
  * re-search on their own timers. On 2026-10-31 DMM sent about 6,800 searches a
  * day upstream, 3,234 of them for films by IMDb id and 928 of those answered
  * with nothing, and the five accounts it searches with are the ones fun's own
- * Prowlarr uses, so the daily caps of altHUB and NzbLife ran out every day.
+ * Prowlarr uses, so the daily caps of Indexer 2 and Indexer 5 ran out every day.
  *
  * So DMM reads what is new on every upstream (the sweep, every quarter hour) and
  * remembers when a post last named each IMDb id. A cached answer to a film search
  * by IMDb id is then good for FRESH_ID_TTL_MS, nothing found included, for as
  * long as no post naming that film has appeared: a newer post is the only thing
  * that could change the answer. Measured on 2026-10-31, the newest 100 movie
- * posts named an IMDb id on every upstream (DrunkenSlug 89, NZBgeek 91, altHUB,
- * NzbLife and Treasure Maps 100) and spanned two to six hours. Shows are left to
- * their TTLs: altHUB and NzbLife name no TheTVDB id on their TV posts, so a new
+ * posts named an IMDb id on every upstream (Indexer 1 89, Indexer 3 91, Indexer 2,
+ * Indexer 5 and Indexer 4 100) and spanned two to six hours. Shows are left to
+ * their TTLs: Indexer 2 and Indexer 5 name no TheTVDB id on their TV posts, so a new
  * episode there would go unseen. A film post naming no id is the one thing the
  * sweep cannot see, which FRESH_ID_TTL_MS bounds.
  */
@@ -547,7 +547,7 @@ export async function sweepFreshPosts(
 	const last = await db.newznabSweptAt();
 	if (last && now - last.at.getTime() < FRESH_SWEEP_EVERY_MS) return { swept: false, ids: 0 };
 	const since = last ? last.at.getTime() : now - FRESH_WATCH_STALE_MS;
-	// An upstream with no film search (AniFix) is not asked for films.
+	// An upstream with no film search (Indexer 9) is not asked for films.
 	const filmIndexers = await upstreamPlan('movie', { cat: '2000' }, await loadUpstreamIndexers());
 	const indexers = await pacedIndexers([...filmIndexers.keys()]);
 	const found: UsenetResult[] = [];

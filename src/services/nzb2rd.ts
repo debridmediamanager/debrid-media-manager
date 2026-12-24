@@ -3,7 +3,7 @@
 // Two kinds of external service sit behind this file, and neither may be
 // reached from the browser:
 //
-//   * The Newznab indexers (DrunkenSlug and altHUB). Their API keys are
+//   * The Newznab indexers of the title pages. Their API keys are
 //     secrets, and — the part that is easy to miss — every `link`/`enclosure`
 //     URL in a search response has the key embedded in its `&r=` parameter.
 //     Shipping a raw item to the client leaks the key, so `searchUsenet`
@@ -21,15 +21,13 @@ import { isVideo } from '@/utils/selectable';
 import { addHashAsMagnet, getTorrentInfo, selectFiles } from './realDebrid';
 
 const DEFAULT_NZB2RD_URL = 'http://localhost:3200';
-const DEFAULT_NEWZNAB_URL = 'https://drunkenslug.com/api';
-const DEFAULT_ALTHUB_URL = 'https://api.althub.co.za/api';
 
 export function getNzb2rdUrl(): string {
 	return (process.env.NZB2RD_URL || DEFAULT_NZB2RD_URL).replace(/\/+$/, '');
 }
 
 export function getNewznabUrl(): string {
-	return (process.env.NEWZNAB_URL || DEFAULT_NEWZNAB_URL).replace(/\/+$/, '');
+	return (process.env.NEWZNAB_URL || '').replace(/\/+$/, '');
 }
 
 export function getNewznabApiKey(): string {
@@ -48,16 +46,15 @@ export interface Indexer {
 	apiKey: string;
 }
 
-export const DRUNKENSLUG_PREFIX = 'ds';
+export const DEFAULT_PREFIX = 'ds';
 
 /**
- * Every configured indexer, in priority order. An indexer with no API key is
- * left out entirely, so althub stays dormant until its key is set and DMM keeps
- * working exactly as before.
+ * Every configured indexer, in priority order. An indexer with no URL
+ * or no API key is left out entirely, so a half-filled config queries nobody.
  *
- * DrunkenSlug is first deliberately: on a title collision its id is the one
+ * The first indexer is first deliberately: on a title collision its id is the one
  * kept, which keeps already-stored transfer records matching (they hold bare
- * DrunkenSlug ids, and `parseReleaseId` reads those as DrunkenSlug).
+ * ids, and `parseReleaseId` reads those as its own).
  */
 export function getIndexers(): Indexer[] {
 	return fromTable ?? envIndexers();
@@ -86,25 +83,25 @@ export async function loadIndexers(): Promise<Indexer[]> {
 function envIndexers(): Indexer[] {
 	return [
 		{
-			prefix: DRUNKENSLUG_PREFIX,
-			name: 'DrunkenSlug',
+			prefix: DEFAULT_PREFIX,
+			name: 'Indexer 1',
 			url: getNewznabUrl(),
 			apiKey: getNewznabApiKey(),
 		},
 		{
 			prefix: 'ah',
-			name: 'altHUB',
-			url: (process.env.ALTHUB_URL || DEFAULT_ALTHUB_URL).replace(/\/+$/, ''),
-			apiKey: process.env.ALTHUB_API_KEY || '',
+			name: 'Indexer 2',
+			url: (process.env.NEWZNAB_URL_2 || '').replace(/\/+$/, ''),
+			apiKey: process.env.NEWZNAB_API_KEY_2 || '',
 		},
-	].filter((indexer) => indexer.apiKey);
+	].filter((indexer) => indexer.url && indexer.apiKey);
 }
 
 /**
  * Release ids are indexer-qualified (`ds:abc123`), because the id is the handle
  * for a later `t=get` and two indexers number their releases independently.
  *
- * An unqualified id is read as DrunkenSlug: ids were bare before althub existed
+ * An unqualified id is read as Indexer 1: ids were bare before a second indexer existed
  * and are already stored that way in transfer records and users' localStorage.
  */
 export function qualifyReleaseId(prefix: string, nativeId: string): string {
@@ -113,7 +110,7 @@ export function qualifyReleaseId(prefix: string, nativeId: string): string {
 
 export function parseReleaseId(id: string): { indexer: Indexer; nativeId: string } | null {
 	const split = id.indexOf(':');
-	const prefix = split === -1 ? DRUNKENSLUG_PREFIX : id.slice(0, split);
+	const prefix = split === -1 ? DEFAULT_PREFIX : id.slice(0, split);
 	const nativeId = split === -1 ? id : id.slice(split + 1);
 	if (!nativeId) return null;
 	const indexer = getIndexers().find((candidate) => candidate.prefix === prefix);
@@ -147,7 +144,7 @@ export interface UsenetResult {
 	pubDate?: string;
 	/**
 	 * Newznab category ids from the item's `category` attrs, e.g. `['2000',
-	 * '2040']`. Several per item is normal — altHUB sends the parent and the
+	 * '2040']`. Several per item is normal — Indexer 2 sends the parent and the
 	 * child both — which is why this is a list and not `attrValue`'s first hit.
 	 *
 	 * Deliberately not the human `<category>` element (`Movies > HD`): the ids
@@ -199,9 +196,9 @@ export function isValidImdbId(value: unknown): value is string {
  * The two indexers serialise Newznab JSON differently, and nothing in the spec
  * settles it:
  *
- *   DrunkenSlug (nZEDb)  "newznab:attr": [{ _name: "size", _value: "123" }]
+ *   Indexer 1 (nZEDb)  "newznab:attr": [{ _name: "size", _value: "123" }]
  *                        enclosure:      { _length: "123" }
- *   altHUB               "attr":         [{ "@attributes": { name, value } }]
+ *   Indexer 2               "attr":         [{ "@attributes": { name, value } }]
  *                        enclosure:      { "@attributes": { length: "123" } }
  *
  * Both forms are read here so the rest of the file never has to care which
@@ -229,7 +226,7 @@ function attrValue(attrs: NewznabAttr[], name: string): string | undefined {
 
 /**
  * Every value under `name`, not just the first: `category` legitimately repeats
- * (one altHUB movie carries `2000` and `2040`, the parent and the child).
+ * (one Indexer 2 movie carries `2000` and `2040`, the parent and the child).
  *
  * Kept beside `attrValue` rather than folded into it: that one stops at the
  * first entry whose name matches and hands back whatever it held, `undefined`
@@ -262,9 +259,9 @@ function enclosureLength(enclosure: unknown): string | undefined {
  * only the last segment. Some indexers already send the bare id, so the split
  * has to be tolerant of both.
  *
- * NZBgeek's is `https://nzbgeek.info/geekseek.php?guid=<id>`, and its `t=get`
+ * Indexer 3's is `https://indexer3.example/details.php?guid=<id>`, and its `t=get`
  * answers `300 No such file` to anything but the bare id. Until 2026-11-01 the
- * split kept `geekseek.php?guid=<id>`, and cached answers and tokens already
+ * split kept `details.php?guid=<id>`, and cached answers and tokens already
  * handed out still carry that, so a grab runs its id back through here too.
  */
 export function nativeReleaseId(guid: unknown): string {
@@ -328,8 +325,8 @@ function plainId(value: string | undefined): string | undefined {
 }
 
 /**
- * DrunkenSlug flattens the RSS channel away and puts `item` at the top level;
- * altHUB and other Newznab servers keep the `channel` wrapper. Accept both, and
+ * Indexer 1 flattens the RSS channel away and puts `item` at the top level;
+ * Indexer 2 and other Newznab servers keep the `channel` wrapper. Accept both, and
  * treat a single-result response (an object, not an array) as a one-item list.
  *
  * Ids come back native (unqualified) — `fetchResults` attaches the indexer,
@@ -514,7 +511,7 @@ async function fetchResults(url: string, indexer: Indexer): Promise<UsenetResult
 	});
 	if (!response.ok) throw new Error(`${indexer.name} returned ${response.status}`);
 
-	// altHUB answers a bad key with `<error code="100" …/>` and HTTP 200, ignoring
+	// Indexer 2 answers a bad key with `<error code="100" …/>` and HTTP 200, ignoring
 	// `o=json` entirely. The raw parse failure reads as an unexpected `<`, which
 	// looks like a transport fault rather than a credential problem — so say what
 	// it actually means, since a wrong key would otherwise present as this
@@ -637,7 +634,7 @@ export async function searchUsenet(params: SearchUsenetParams): Promise<UsenetRe
 }
 
 /**
- * Newznab's error envelope, which altHUB returns with **HTTP 200** — a bad key
+ * Newznab's error envelope, which Indexer 2 returns with **HTTP 200** — a bad key
  * is `<error code="100" description="Incorrect user credentials"/>` and a dead
  * release id is `<error code="300" description="No such item"/>`, both 200.
  *
@@ -672,7 +669,7 @@ function nzbDownloadUrl(indexer: Indexer, nativeId: string): string {
  * Download one NZB from a named indexer, by that indexer's own release id.
  * Returns the raw XML.
  *
- * altHUB answers `t=get` with a 302 to its own `/getnzb` path; `fetch` follows
+ * Indexer 2 answers `t=get` with a 302 to its own `/getnzb` path; `fetch` follows
  * redirects by default, so both indexers work through the same call.
  *
  * Split out from `fetchNzb` for the caller that already knows which indexer it

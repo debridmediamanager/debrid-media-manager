@@ -37,8 +37,8 @@ import { nzbAttachment, safeNzbName } from '@/utils/nzbName';
 import {
 	isIndexerToken,
 	nzbHeadName,
-	removedHeader,
 	NzbSanitizeError,
+	removedHeader,
 	sanitizeNzbAsync,
 	withAlternatesMeta,
 	withNameMeta,
@@ -122,7 +122,7 @@ async function sendNzb(
 	// else the NZB's own name: a file named by the token is what a watch folder
 	// then calls the release. The token only when there is neither.
 	const name = safeNzbName(link.title || nzbHeadName(xml) || link.token);
-	// And the same title inside, for an NZB whose head names nothing (DrunkenSlug
+	// And the same title inside, for an NZB whose head names nothing (Indexer 1
 	// writes only its tag): a downloader that reads the head has nothing else.
 	// On this response only; what was stored stays as it was cleaned.
 	const title = linkTitleAsName(link);
@@ -197,7 +197,7 @@ async function handleGrab(req: NextApiRequest, res: NextApiResponse) {
 	// Forged, truncated, or minted under a rotated secret. All of them are "no
 	// such item" to the client; which one it was is not its business.
 	if (!release) return sendError(res, 200, 300, 'No such item');
-	// Tokens an *arr already holds may carry NZBgeek's old `geekseek.php?guid=<id>`.
+	// Tokens an *arr already holds may carry Indexer 3's old `details.php?guid=<id>`.
 	release.nativeId = nativeReleaseId(release.nativeId);
 
 	// A posting an nzb2rd job already found without its articles is swapped for
@@ -341,14 +341,7 @@ async function servePosting(
 				);
 			}
 			res.setHeader('X-DMM-Grab', 'stored');
-			return sendNzb(
-				res,
-				link,
-				recleaned.xml,
-				recleaned.removed,
-				alternates,
-				servedToken
-			);
+			return sendNzb(res, link, recleaned.xml, recleaned.removed, alternates, servedToken);
 		}
 	}
 

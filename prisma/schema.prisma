@@ -1775,7 +1775,7 @@ model MusicPlayerState {
 model NewznabIndexer {
   prefix       String   @id @db.VarChar(16)
   name         String   @db.VarChar(100)
-  /// The FULL API endpoint, e.g. `https://drunkenslug.com/api`.
+  /// The FULL API endpoint, e.g. `https://indexer1.example/api`.
   url          String   @db.VarChar(512)
   /// Empty only when `keyless`. Never sent to a browser.
   apiKey       String   @default("") @db.VarChar(255)

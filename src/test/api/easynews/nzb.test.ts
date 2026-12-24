@@ -64,7 +64,7 @@ describe('POST /api/easynews/nzb', () => {
 		expect(fetchEasynewsNzb).toHaveBeenCalledWith(login, row.path, row.sig);
 		const xml = vi.mocked(res.send).mock.calls[0][0] as string;
 		expect(xml).not.toContain('poster=');
-		expect(xml).toContain('01d1ff232a0648ee96640f13d937b273@YWx0aHVi');
+		expect(xml).toContain('01d1ff232a0648ee96640f13d937b273@aW5kZXgy');
 		expect(header(res, 'Content-Type')).toBe('application/x-nzb; charset=utf-8');
 		expect(header(res, 'Content-Disposition')).toContain(
 			`filename="${FILM.replace(/\.mkv$/, '.nzb')}"`

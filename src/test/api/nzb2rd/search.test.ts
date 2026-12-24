@@ -18,7 +18,7 @@ vi.mock('@/services/nzb2rd', async (importOriginal) => {
 		loadIndexers: async () => [
 			{
 				prefix: 'ds',
-				name: 'DrunkenSlug',
+				name: 'Indexer 1',
 				url: 'https://indexer.test/api',
 				apiKey: 'test-key',
 			},
@@ -54,8 +54,10 @@ describe('GET /api/nzb2rd/search other postings', () => {
 	const FOLDED = [{ id: 'ds:a', title, size: 100, alternates: ['ah:b'] }];
 
 	beforeEach(() => {
+		vi.stubEnv('NEWZNAB_URL', 'https://indexer1.example/api');
+		vi.stubEnv('NEWZNAB_URL_2', 'https://api.indexer2.example/api');
 		vi.stubEnv('NEWZNAB_API_KEY', 'ds-key');
-		vi.stubEnv('ALTHUB_API_KEY', 'ah-key');
+		vi.stubEnv('NEWZNAB_API_KEY_2', 'ah-key');
 	});
 	afterEach(() => {
 		vi.unstubAllEnvs();

@@ -18,8 +18,8 @@ import NewznabAdminPage from '@/pages/admin/newznab';
 
 const indexer = (over: Record<string, unknown> = {}) => ({
 	prefix: 'tm',
-	name: 'Treasure Maps',
-	url: 'https://treasure-maps.com/api',
+	name: 'Indexer 4',
+	url: 'https://indexer4.example/api',
 	keyHint: '…970',
 	keyless: false,
 	enabled: true,

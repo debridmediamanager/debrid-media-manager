@@ -4,12 +4,12 @@ import { fetchNzb, getIndexers, loadIndexers, parseReleaseId } from '@/services/
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // The title page's Usenet search reads its indexers from the NewznabIndexer table
-// (`mediaPage`), and keeps the environment's DrunkenSlug + altHUB while the table is empty.
+// (`mediaPage`), and keeps the environment's Indexer 1 + Indexer 2 while the table is empty.
 
 const row = (over: Partial<NewznabIndexerRow>): NewznabIndexerRow => ({
 	prefix: 'ds',
-	name: 'DrunkenSlug',
-	url: 'https://drunkenslug.com/api',
+	name: 'Indexer 1',
+	url: 'https://indexer1.example/api',
 	apiKey: 'ds-key',
 	keyless: false,
 	enabled: true,
@@ -28,9 +28,11 @@ const env = { ...process.env };
 let list: ReturnType<typeof vi.spyOn>;
 
 beforeEach(() => {
-	process.env.NEWZNAB_URL = 'https://drunkenslug.com/api';
+	process.env.NEWZNAB_URL = 'https://indexer1.example/api';
+	process.env.NEWZNAB_URL = 'https://indexer1.example/api';
+	process.env.NEWZNAB_URL_2 = 'https://api.indexer2.example/api';
 	process.env.NEWZNAB_API_KEY = 'env-ds-key';
-	process.env.ALTHUB_API_KEY = 'env-ah-key';
+	process.env.NEWZNAB_API_KEY_2 = 'env-ah-key';
 	_resetIndexerTableForTest();
 	list = vi.spyOn(NewznabIndexerService.prototype, 'listIndexers');
 });
@@ -55,10 +57,10 @@ describe('title-page Usenet indexers', () => {
 	it('come from the table rows ticked for the title page, in table order', async () => {
 		list.mockResolvedValue([
 			row({ prefix: 'ds', mediaPage: true }),
-			row({ prefix: 'ah', name: 'altHUB', mediaPage: false }),
+			row({ prefix: 'ah', name: 'Indexer 2', mediaPage: false }),
 			row({
 				prefix: 'ng',
-				name: 'NZBgeek',
+				name: 'Indexer 3',
 				url: 'https://ng/api',
 				apiKey: 'ng-key',
 				mediaPage: true,
@@ -81,7 +83,7 @@ describe('title-page Usenet indexers', () => {
 			row({ prefix: 'ds', mediaPage: true }),
 			row({
 				prefix: 'ng',
-				name: 'NZBgeek',
+				name: 'Indexer 3',
 				url: 'https://ng/api',
 				apiKey: 'ng-key',
 				mediaPage: true,

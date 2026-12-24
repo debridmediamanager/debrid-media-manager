@@ -1,7 +1,7 @@
 import { dedupeResults, parseNewznabResponse, qualifyReleaseId } from '@/services/nzb2rd';
 import { repository } from '@/services/repository';
-import althubMovie from '@/test/fixtures/newznab-fresh/althub-movie-2026-10-31.json';
-import drunkenslugMovie from '@/test/fixtures/newznab-fresh/drunkenslug-movie-2026-10-31.json';
+import indexer1Movie from '@/test/fixtures/newznab-fresh/indexer1-movie-2026-10-31.json';
+import indexer2Movie from '@/test/fixtures/newznab-fresh/indexer2-movie-2026-10-31.json';
 import recordedMarkers from '@/test/fixtures/transfers/failed-marker-polls-2026-10-07.json';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { copiesOf, groupCopies, orderCopies, recordCopies } from './usenetCopies';
@@ -13,20 +13,22 @@ const ORIGINAL_ENV = { ...process.env };
 beforeEach(() => {
 	vi.clearAllMocks();
 	// Both indexers the Usenet tab and /api/nzb2rd/download can fetch from.
+	process.env.NEWZNAB_URL = 'https://indexer1.example/api';
+	process.env.NEWZNAB_URL_2 = 'https://api.indexer2.example/api';
 	process.env.NEWZNAB_API_KEY = 'ds-key';
-	process.env.ALTHUB_API_KEY = 'ah-key';
+	process.env.NEWZNAB_API_KEY_2 = 'ah-key';
 });
 afterEach(() => {
 	process.env = { ...ORIGINAL_ENV };
 });
 
-// The newest film posts DrunkenSlug and altHUB answered on 2026-10-31, qualified
+// The newest film posts Indexer 1 and Indexer 2 answered on 2026-10-31, qualified
 // the way fetchResults qualifies them: The Big Lebowski's HDMaNiAcS and TERMiNAL
-// releases are on both, and altHUB lists Hell House and True Romance twice each.
+// releases are on both, and Indexer 2 lists Hell House and True Romance twice each.
 const qualified = (prefix: string, body: unknown) =>
 	parseNewznabResponse(body).map((r) => ({ ...r, id: qualifyReleaseId(prefix, r.id) }));
-const ds = qualified('ds', drunkenslugMovie);
-const ah = qualified('ah', althubMovie);
+const ds = qualified('ds', indexer1Movie);
+const ah = qualified('ah', indexer2Movie);
 
 const FIXTURE_COPIES = new Map([
 	['ds:8ec039dfffc1781aae35f29ea7f35f54bb6fd1c1', ['ah:61bd8e1892dadf84e4a42d1494ba9cef']],
@@ -164,7 +166,7 @@ describe('orderCopies', () => {
 	});
 
 	// The Big Lebowski's TERMiNAL release, on both indexers (FIXTURE_COPIES). No job
-	// of DMM's failed on the DrunkenSlug posting; nzb2rd or a sponsor's zurg
+	// of DMM's failed on the Indexer 1 posting; nzb2rd or a sponsor's zurg
 	// reported it through /api/usenet/dead.
 	it('puts a posting reported dead last as well', async () => {
 		const [reported, copy] = [...FIXTURE_COPIES].find(([id]) => id.startsWith('ds:6b64'))!;

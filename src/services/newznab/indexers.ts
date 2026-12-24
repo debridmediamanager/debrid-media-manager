@@ -1,7 +1,7 @@
 // The upstream indexers the aggregation endpoint fans a search out to.
 //
 // Deliberately separate from `getIndexers()` in @/services/nzb2rd: that list is
-// what the Usenet section of a media page searches, hard-codes two servers and
+// what the Usenet section of a media page searches, knows two servers at most and
 // exists to feed nzb2rd. This one lives in the `NewznabIndexer` table, edited at
 // `/admin/newznab`, so a sponsor-facing aggregator can carry the whole *arr
 // indexer fleet without a code change or a redeploy. The `NEWZNAB_INDEXERS` env
@@ -20,8 +20,8 @@ import {
 
 /**
  * One upstream Newznab server. `url` is the FULL API endpoint
- * (`https://drunkenslug.com/api`), not a host — the indexers here disagree on
- * the path (House-of-Usenet answers on `/api/v1/api`), so there is no prefix
+ * (`https://indexer1.example/api`), not a host — the indexers here disagree on
+ * the path (Indexer 7 answers on `/api/v1/api`), so there is no prefix
  * this code could append.
  *
  * `prefix` is baked into every opaque release id this indexer produces, so it

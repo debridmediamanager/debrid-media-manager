@@ -3,17 +3,17 @@
 		"version": "2.0"
 	},
 	"channel": {
-		"title": "altHUB",
-		"description": "altHUB Feed",
-		"link": "https://api.althub.co.za/",
+		"title": "Indexer 2",
+		"description": "Indexer 2 Feed",
+		"link": "https://api.indexer2.example/",
 		"language": "en-gb",
-		"webMaster": "admin@althub.co.za (altHUB)",
+		"webMaster": "admin@indexer2.example (Indexer 2)",
 		"category": {},
 		"image": {
-			"url": "https://api.althub.co.za/templates/Tabler/images/banner.jpg",
-			"title": "altHUB",
-			"link": "https://api.althub.co.za/",
-			"description": "Visit altHUB - The alt.binary hub"
+			"url": "https://api.indexer2.example/templates/Tabler/images/banner.jpg",
+			"title": "Indexer 2",
+			"link": "https://api.indexer2.example/",
+			"description": "Visit Indexer 2 - The alt.binary hub"
 		},
 		"response": {
 			"@attributes": {
@@ -24,15 +24,15 @@
 		"item": [
 			{
 				"title": "The.Big.Lebowski.1998.LIMITED.1080p.BluRay.DTS.x264-HDMaNiAcS",
-				"guid": "https://api.althub.co.za/details/b12393c9fe8c7f1b109fa030215a5ca2",
-				"link": "https://api.althub.co.za/getnzb/b12393c9fe8c7f1b109fa030215a5ca2.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/b12393c9fe8c7f1b109fa030215a5ca2#comments",
+				"guid": "https://api.indexer2.example/details/b12393c9fe8c7f1b109fa030215a5ca2",
+				"link": "https://api.indexer2.example/getnzb/b12393c9fe8c7f1b109fa030215a5ca2.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/b12393c9fe8c7f1b109fa030215a5ca2#comments",
 				"pubDate": "Sat, 31 Oct 2026 09:38:09 +0000",
 				"category": "Movies > HD",
 				"description": "The.Big.Lebowski.1998.LIMITED.1080p.BluRay.DTS.x264-HDMaNiAcS",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/b12393c9fe8c7f1b109fa030215a5ca2.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/b12393c9fe8c7f1b109fa030215a5ca2.nzb&i=REDACTED&r=REDACTED",
 						"length": "16029789892",
 						"type": "application/x-nzb"
 					}
@@ -125,13 +125,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/0118715-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0118715-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/0118715-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0118715-backdrop.jpg"
 						}
 					},
 					{
@@ -161,7 +161,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=b12393c9fe8c7f1b109fa030215a5ca2&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=b12393c9fe8c7f1b109fa030215a5ca2&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -180,15 +180,15 @@
 			},
 			{
 				"title": "The.Big.Lebowski.1998.COMPLETE.UHD.BLURAY-TERMiNAL",
-				"guid": "https://api.althub.co.za/details/61bd8e1892dadf84e4a42d1494ba9cef",
-				"link": "https://api.althub.co.za/getnzb/61bd8e1892dadf84e4a42d1494ba9cef.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/61bd8e1892dadf84e4a42d1494ba9cef#comments",
+				"guid": "https://api.indexer2.example/details/61bd8e1892dadf84e4a42d1494ba9cef",
+				"link": "https://api.indexer2.example/getnzb/61bd8e1892dadf84e4a42d1494ba9cef.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/61bd8e1892dadf84e4a42d1494ba9cef#comments",
 				"pubDate": "Sat, 31 Oct 2026 09:30:34 +0000",
 				"category": "Movies > UHD",
 				"description": "The.Big.Lebowski.1998.COMPLETE.UHD.BLURAY-TERMiNAL",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/61bd8e1892dadf84e4a42d1494ba9cef.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/61bd8e1892dadf84e4a42d1494ba9cef.nzb&i=REDACTED&r=REDACTED",
 						"length": "68339692258",
 						"type": "application/x-nzb"
 					}
@@ -281,13 +281,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/0118715-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0118715-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/0118715-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0118715-backdrop.jpg"
 						}
 					},
 					{
@@ -317,7 +317,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=61bd8e1892dadf84e4a42d1494ba9cef&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=61bd8e1892dadf84e4a42d1494ba9cef&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -336,15 +336,15 @@
 			},
 			{
 				"title": "Whos.Coming.for.Christmas.2026.720p.AMZN.WEB-DL.DDP5.1.H.264-Kitsune",
-				"guid": "https://api.althub.co.za/details/b25bbcb5bf342f45d137746b92ff1fe9",
-				"link": "https://api.althub.co.za/getnzb/b25bbcb5bf342f45d137746b92ff1fe9.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/b25bbcb5bf342f45d137746b92ff1fe9#comments",
+				"guid": "https://api.indexer2.example/details/b25bbcb5bf342f45d137746b92ff1fe9",
+				"link": "https://api.indexer2.example/getnzb/b25bbcb5bf342f45d137746b92ff1fe9.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/b25bbcb5bf342f45d137746b92ff1fe9#comments",
 				"pubDate": "Sat, 31 Oct 2026 09:23:06 +0000",
 				"category": "Movies > HD",
 				"description": "Whos.Coming.for.Christmas.2026.720p.AMZN.WEB-DL.DDP5.1.H.264-Kitsune",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/b25bbcb5bf342f45d137746b92ff1fe9.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/b25bbcb5bf342f45d137746b92ff1fe9.nzb&i=REDACTED&r=REDACTED",
 						"length": "2751502424",
 						"type": "application/x-nzb"
 					}
@@ -389,7 +389,7 @@
 					{
 						"@attributes": {
 							"name": "poster",
-							"value": "cmVsZWFzZXM@YWx0aHViLmNvLnph.com"
+							"value": "cmVsZWFzZXM@aW5kZXhlcjIuZXhhbXBsZQ.com"
 						}
 					},
 					{
@@ -425,13 +425,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/46075371-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/46075371-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/46075371-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/46075371-backdrop.jpg"
 						}
 					},
 					{
@@ -474,15 +474,15 @@
 			},
 			{
 				"title": "Whos.Coming.for.Christmas.2026.1080p.AMZN.WEB-DL.DDP5.1.H.264-Kitsune",
-				"guid": "https://api.althub.co.za/details/4dd5c00b9d384869f8e832d2dc5ff8cb",
-				"link": "https://api.althub.co.za/getnzb/4dd5c00b9d384869f8e832d2dc5ff8cb.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/4dd5c00b9d384869f8e832d2dc5ff8cb#comments",
+				"guid": "https://api.indexer2.example/details/4dd5c00b9d384869f8e832d2dc5ff8cb",
+				"link": "https://api.indexer2.example/getnzb/4dd5c00b9d384869f8e832d2dc5ff8cb.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/4dd5c00b9d384869f8e832d2dc5ff8cb#comments",
 				"pubDate": "Sat, 31 Oct 2026 09:22:48 +0000",
 				"category": "Movies > HD",
 				"description": "Whos.Coming.for.Christmas.2026.1080p.AMZN.WEB-DL.DDP5.1.H.264-Kitsune",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/4dd5c00b9d384869f8e832d2dc5ff8cb.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/4dd5c00b9d384869f8e832d2dc5ff8cb.nzb&i=REDACTED&r=REDACTED",
 						"length": "5272303854",
 						"type": "application/x-nzb"
 					}
@@ -527,7 +527,7 @@
 					{
 						"@attributes": {
 							"name": "poster",
-							"value": "cmVsZWFzZXM@YWx0aHViLmNvLnph.com"
+							"value": "cmVsZWFzZXM@aW5kZXhlcjIuZXhhbXBsZQ.com"
 						}
 					},
 					{
@@ -563,13 +563,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/46075371-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/46075371-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/46075371-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/46075371-backdrop.jpg"
 						}
 					},
 					{
@@ -612,15 +612,15 @@
 			},
 			{
 				"title": "Dastaar.2026.2160p.AMZN.WEB-DL.DDP5.1.H.265-Telly",
-				"guid": "https://api.althub.co.za/details/6ed57303828a9674b256effbd26b7c6f",
-				"link": "https://api.althub.co.za/getnzb/6ed57303828a9674b256effbd26b7c6f.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/6ed57303828a9674b256effbd26b7c6f#comments",
+				"guid": "https://api.indexer2.example/details/6ed57303828a9674b256effbd26b7c6f",
+				"link": "https://api.indexer2.example/getnzb/6ed57303828a9674b256effbd26b7c6f.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/6ed57303828a9674b256effbd26b7c6f#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:51:43 +0000",
 				"category": "Movies > Foreign",
 				"description": "Dastaar.2026.2160p.AMZN.WEB-DL.DDP5.1.H.265-Telly",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/6ed57303828a9674b256effbd26b7c6f.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/6ed57303828a9674b256effbd26b7c6f.nzb&i=REDACTED&r=REDACTED",
 						"length": "18324444436",
 						"type": "application/x-nzb"
 					}
@@ -701,13 +701,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/38286460-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/38286460-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/38286460-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/38286460-backdrop.jpg"
 						}
 					},
 					{
@@ -737,7 +737,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=6ed57303828a9674b256effbd26b7c6f&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=6ed57303828a9674b256effbd26b7c6f&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -756,15 +756,15 @@
 			},
 			{
 				"title": "How.to.Train.Your.Dragon.2.2014.UHD.BluRay.2160p.DDP.7.1.HDR.x265-hallowed",
-				"guid": "https://api.althub.co.za/details/af6165cd4f3e19ac39a547bbea5ca6f2",
-				"link": "https://api.althub.co.za/getnzb/af6165cd4f3e19ac39a547bbea5ca6f2.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/af6165cd4f3e19ac39a547bbea5ca6f2#comments",
+				"guid": "https://api.indexer2.example/details/af6165cd4f3e19ac39a547bbea5ca6f2",
+				"link": "https://api.indexer2.example/getnzb/af6165cd4f3e19ac39a547bbea5ca6f2.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/af6165cd4f3e19ac39a547bbea5ca6f2#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:50:33 +0000",
 				"category": "Movies > UHD",
 				"description": "How.to.Train.Your.Dragon.2.2014.UHD.BluRay.2160p.DDP.7.1.HDR.x265-hallowed",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/af6165cd4f3e19ac39a547bbea5ca6f2.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/af6165cd4f3e19ac39a547bbea5ca6f2.nzb&i=REDACTED&r=REDACTED",
 						"length": "14497085682",
 						"type": "application/x-nzb"
 					}
@@ -857,13 +857,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/1646971-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/1646971-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/1646971-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/1646971-backdrop.jpg"
 						}
 					},
 					{
@@ -893,7 +893,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=af6165cd4f3e19ac39a547bbea5ca6f2&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=af6165cd4f3e19ac39a547bbea5ca6f2&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -912,15 +912,15 @@
 			},
 			{
 				"title": "Deadpool.2.2018.Super.Duper.Cut.Unrated.2160p.UHD.BDRip.HEVC.10bit.HDR.TrueHD.7.1.Atmos-MUSHR00M",
-				"guid": "https://api.althub.co.za/details/025182fe84b2e02d34a3d1acfdc2bebe",
-				"link": "https://api.althub.co.za/getnzb/025182fe84b2e02d34a3d1acfdc2bebe.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/025182fe84b2e02d34a3d1acfdc2bebe#comments",
+				"guid": "https://api.indexer2.example/details/025182fe84b2e02d34a3d1acfdc2bebe",
+				"link": "https://api.indexer2.example/getnzb/025182fe84b2e02d34a3d1acfdc2bebe.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/025182fe84b2e02d34a3d1acfdc2bebe#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:45:14 +0000",
 				"category": "Movies > UHD",
 				"description": "Deadpool.2.2018.Super.Duper.Cut.Unrated.2160p.UHD.BDRip.HEVC.10bit.HDR.TrueHD.7.1.Atmos-MUSHR00M",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/025182fe84b2e02d34a3d1acfdc2bebe.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/025182fe84b2e02d34a3d1acfdc2bebe.nzb&i=REDACTED&r=REDACTED",
 						"length": "30362881652",
 						"type": "application/x-nzb"
 					}
@@ -1013,13 +1013,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/5463162-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/5463162-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/5463162-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/5463162-backdrop.jpg"
 						}
 					},
 					{
@@ -1049,7 +1049,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=025182fe84b2e02d34a3d1acfdc2bebe&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=025182fe84b2e02d34a3d1acfdc2bebe&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -1068,15 +1068,15 @@
 			},
 			{
 				"title": "Deadpool.2016.2160p.UHD.BDRip.HEVC.10bit.HDR.TrueHD.7.1.Atmos-MUSHR00M",
-				"guid": "https://api.althub.co.za/details/1229ac804759f496b2aeb6873bf98812",
-				"link": "https://api.althub.co.za/getnzb/1229ac804759f496b2aeb6873bf98812.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/1229ac804759f496b2aeb6873bf98812#comments",
+				"guid": "https://api.indexer2.example/details/1229ac804759f496b2aeb6873bf98812",
+				"link": "https://api.indexer2.example/getnzb/1229ac804759f496b2aeb6873bf98812.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/1229ac804759f496b2aeb6873bf98812#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:44:49 +0000",
 				"category": "Movies > UHD",
 				"description": "Deadpool.2016.2160p.UHD.BDRip.HEVC.10bit.HDR.TrueHD.7.1.Atmos-MUSHR00M",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/1229ac804759f496b2aeb6873bf98812.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/1229ac804759f496b2aeb6873bf98812.nzb&i=REDACTED&r=REDACTED",
 						"length": "26974996503",
 						"type": "application/x-nzb"
 					}
@@ -1169,13 +1169,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/1431045-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/1431045-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/1431045-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/1431045-backdrop.jpg"
 						}
 					},
 					{
@@ -1205,7 +1205,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=1229ac804759f496b2aeb6873bf98812&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=1229ac804759f496b2aeb6873bf98812&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -1224,15 +1224,15 @@
 			},
 			{
 				"title": "Comrade.Kalyan.2026.1080p.AMZN.WEB-DL.MULTi.DDP5.1.H.264-Telly",
-				"guid": "https://api.althub.co.za/details/a2537caeaefd85a66fbf7e7bd628ac81",
-				"link": "https://api.althub.co.za/getnzb/a2537caeaefd85a66fbf7e7bd628ac81.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/a2537caeaefd85a66fbf7e7bd628ac81#comments",
+				"guid": "https://api.indexer2.example/details/a2537caeaefd85a66fbf7e7bd628ac81",
+				"link": "https://api.indexer2.example/getnzb/a2537caeaefd85a66fbf7e7bd628ac81.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/a2537caeaefd85a66fbf7e7bd628ac81#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:39:02 +0000",
 				"category": "Movies > Foreign",
 				"description": "Comrade.Kalyan.2026.1080p.AMZN.WEB-DL.MULTi.DDP5.1.H.264-Telly",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/a2537caeaefd85a66fbf7e7bd628ac81.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/a2537caeaefd85a66fbf7e7bd628ac81.nzb&i=REDACTED&r=REDACTED",
 						"length": "9119693924",
 						"type": "application/x-nzb"
 					}
@@ -1319,13 +1319,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/32089596-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/32089596-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/32089596-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/32089596-backdrop.jpg"
 						}
 					},
 					{
@@ -1355,7 +1355,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=a2537caeaefd85a66fbf7e7bd628ac81&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=a2537caeaefd85a66fbf7e7bd628ac81&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -1374,15 +1374,15 @@
 			},
 			{
 				"title": "The.Big.Lebowski.1998.EXTRAS.1080p.BluRay.AC3.VC-1.Remux-decibeL",
-				"guid": "https://api.althub.co.za/details/fe65b4f76ea487a7c0399fa3f1a26d1d",
-				"link": "https://api.althub.co.za/getnzb/fe65b4f76ea487a7c0399fa3f1a26d1d.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/fe65b4f76ea487a7c0399fa3f1a26d1d#comments",
+				"guid": "https://api.indexer2.example/details/fe65b4f76ea487a7c0399fa3f1a26d1d",
+				"link": "https://api.indexer2.example/getnzb/fe65b4f76ea487a7c0399fa3f1a26d1d.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/fe65b4f76ea487a7c0399fa3f1a26d1d#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:38:38 +0000",
 				"category": "Movies > HD",
 				"description": "The.Big.Lebowski.1998.EXTRAS.1080p.BluRay.AC3.VC-1.Remux-decibeL",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/fe65b4f76ea487a7c0399fa3f1a26d1d.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/fe65b4f76ea487a7c0399fa3f1a26d1d.nzb&i=REDACTED&r=REDACTED",
 						"length": "5573980317",
 						"type": "application/x-nzb"
 					}
@@ -1475,13 +1475,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/0118715-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0118715-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/0118715-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0118715-backdrop.jpg"
 						}
 					},
 					{
@@ -1511,7 +1511,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=fe65b4f76ea487a7c0399fa3f1a26d1d&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=fe65b4f76ea487a7c0399fa3f1a26d1d&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -1530,15 +1530,15 @@
 			},
 			{
 				"title": "Looney Tunes Collector's Vault - Volume 3 2026 1080p USA Blu-ray AVC DTS-HD MA 2.0",
-				"guid": "https://api.althub.co.za/details/ba74363fa57470e3fc02369654772763",
-				"link": "https://api.althub.co.za/getnzb/ba74363fa57470e3fc02369654772763.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/ba74363fa57470e3fc02369654772763#comments",
+				"guid": "https://api.indexer2.example/details/ba74363fa57470e3fc02369654772763",
+				"link": "https://api.indexer2.example/getnzb/ba74363fa57470e3fc02369654772763.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/ba74363fa57470e3fc02369654772763#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:36:04 +0000",
 				"category": "Movies > HD",
 				"description": "Looney Tunes Collector's Vault - Volume 3 2026 1080p USA Blu-ray AVC DTS-HD MA 2.0",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/ba74363fa57470e3fc02369654772763.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/ba74363fa57470e3fc02369654772763.nzb&i=REDACTED&r=REDACTED",
 						"length": "102504655857",
 						"type": "application/x-nzb"
 					}
@@ -1619,7 +1619,7 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/42329338-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/42329338-cover.jpg"
 						}
 					},
 					{
@@ -1649,7 +1649,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=ba74363fa57470e3fc02369654772763&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=ba74363fa57470e3fc02369654772763&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -1668,15 +1668,15 @@
 			},
 			{
 				"title": "The.SpongeBob.Movie.Search.for.SquarePants.2025.MULTI.1080p.SKST.WEB-DL.DDP5.1.x264-AndreMor",
-				"guid": "https://api.althub.co.za/details/87475c2dcf6f7bc097a85f65cd8182e0",
-				"link": "https://api.althub.co.za/getnzb/87475c2dcf6f7bc097a85f65cd8182e0.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/87475c2dcf6f7bc097a85f65cd8182e0#comments",
+				"guid": "https://api.indexer2.example/details/87475c2dcf6f7bc097a85f65cd8182e0",
+				"link": "https://api.indexer2.example/getnzb/87475c2dcf6f7bc097a85f65cd8182e0.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/87475c2dcf6f7bc097a85f65cd8182e0#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:35:49 +0000",
 				"category": "Movies > HD",
 				"description": "The.SpongeBob.Movie.Search.for.SquarePants.2025.MULTI.1080p.SKST.WEB-DL.DDP5.1.x264-AndreMor",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/87475c2dcf6f7bc097a85f65cd8182e0.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/87475c2dcf6f7bc097a85f65cd8182e0.nzb&i=REDACTED&r=REDACTED",
 						"length": "11674388500",
 						"type": "application/x-nzb"
 					}
@@ -1769,13 +1769,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/23572848-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/23572848-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/23572848-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/23572848-backdrop.jpg"
 						}
 					},
 					{
@@ -1805,7 +1805,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=87475c2dcf6f7bc097a85f65cd8182e0&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=87475c2dcf6f7bc097a85f65cd8182e0&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -1824,15 +1824,15 @@
 			},
 			{
 				"title": "Comrade.Kalyan.2026.2160p.AMZN.WEB-DL.MULTi.DDP5.1.H.265-Telly",
-				"guid": "https://api.althub.co.za/details/1aee84a5c45221394c32bcc010209e9a",
-				"link": "https://api.althub.co.za/getnzb/1aee84a5c45221394c32bcc010209e9a.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/1aee84a5c45221394c32bcc010209e9a#comments",
+				"guid": "https://api.indexer2.example/details/1aee84a5c45221394c32bcc010209e9a",
+				"link": "https://api.indexer2.example/getnzb/1aee84a5c45221394c32bcc010209e9a.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/1aee84a5c45221394c32bcc010209e9a#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:32:37 +0000",
 				"category": "Movies > Foreign",
 				"description": "Comrade.Kalyan.2026.2160p.AMZN.WEB-DL.MULTi.DDP5.1.H.265-Telly",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/1aee84a5c45221394c32bcc010209e9a.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/1aee84a5c45221394c32bcc010209e9a.nzb&i=REDACTED&r=REDACTED",
 						"length": "20565299472",
 						"type": "application/x-nzb"
 					}
@@ -1919,13 +1919,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/32089596-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/32089596-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/32089596-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/32089596-backdrop.jpg"
 						}
 					},
 					{
@@ -1955,7 +1955,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=1aee84a5c45221394c32bcc010209e9a&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=1aee84a5c45221394c32bcc010209e9a&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -1974,15 +1974,15 @@
 			},
 			{
 				"title": "The.Dark.Heaven.2026.720p.AMZN.WEB-DL.DDP5.1.H.264-Telly",
-				"guid": "https://api.althub.co.za/details/6456a6cf2533896aad5ec620daf24792",
-				"link": "https://api.althub.co.za/getnzb/6456a6cf2533896aad5ec620daf24792.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/6456a6cf2533896aad5ec620daf24792#comments",
+				"guid": "https://api.indexer2.example/details/6456a6cf2533896aad5ec620daf24792",
+				"link": "https://api.indexer2.example/getnzb/6456a6cf2533896aad5ec620daf24792.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/6456a6cf2533896aad5ec620daf24792#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:16:35 +0000",
 				"category": "Movies > Foreign",
 				"description": "The.Dark.Heaven.2026.720p.AMZN.WEB-DL.DDP5.1.H.264-Telly",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/6456a6cf2533896aad5ec620daf24792.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/6456a6cf2533896aad5ec620daf24792.nzb&i=REDACTED&r=REDACTED",
 						"length": "1962518416",
 						"type": "application/x-nzb"
 					}
@@ -2063,13 +2063,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/45370533-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/45370533-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/45370533-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/45370533-backdrop.jpg"
 						}
 					},
 					{
@@ -2099,7 +2099,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=6456a6cf2533896aad5ec620daf24792&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=6456a6cf2533896aad5ec620daf24792&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -2118,15 +2118,15 @@
 			},
 			{
 				"title": "The.Dark.Heaven.2026.1080p.AMZN.WEB-DL.DDP5.1.H.265-Telly",
-				"guid": "https://api.althub.co.za/details/28f88013a483b9a73e9053d9862e2ca3",
-				"link": "https://api.althub.co.za/getnzb/28f88013a483b9a73e9053d9862e2ca3.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/28f88013a483b9a73e9053d9862e2ca3#comments",
+				"guid": "https://api.indexer2.example/details/28f88013a483b9a73e9053d9862e2ca3",
+				"link": "https://api.indexer2.example/getnzb/28f88013a483b9a73e9053d9862e2ca3.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/28f88013a483b9a73e9053d9862e2ca3#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:14:15 +0000",
 				"category": "Movies > Foreign",
 				"description": "The.Dark.Heaven.2026.1080p.AMZN.WEB-DL.DDP5.1.H.265-Telly",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/28f88013a483b9a73e9053d9862e2ca3.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/28f88013a483b9a73e9053d9862e2ca3.nzb&i=REDACTED&r=REDACTED",
 						"length": "3429599772",
 						"type": "application/x-nzb"
 					}
@@ -2207,13 +2207,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/45370533-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/45370533-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/45370533-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/45370533-backdrop.jpg"
 						}
 					},
 					{
@@ -2243,7 +2243,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=28f88013a483b9a73e9053d9862e2ca3&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=28f88013a483b9a73e9053d9862e2ca3&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -2262,15 +2262,15 @@
 			},
 			{
 				"title": "The.Dark.Heaven.2026.1080p.AMZN.WEB-DL.DDP5.1.H.264-Telly",
-				"guid": "https://api.althub.co.za/details/52f4dc5d1c17ac601c803b7fedfc79dc",
-				"link": "https://api.althub.co.za/getnzb/52f4dc5d1c17ac601c803b7fedfc79dc.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/52f4dc5d1c17ac601c803b7fedfc79dc#comments",
+				"guid": "https://api.indexer2.example/details/52f4dc5d1c17ac601c803b7fedfc79dc",
+				"link": "https://api.indexer2.example/getnzb/52f4dc5d1c17ac601c803b7fedfc79dc.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/52f4dc5d1c17ac601c803b7fedfc79dc#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:11:42 +0000",
 				"category": "Movies > Foreign",
 				"description": "The.Dark.Heaven.2026.1080p.AMZN.WEB-DL.DDP5.1.H.264-Telly",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/52f4dc5d1c17ac601c803b7fedfc79dc.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/52f4dc5d1c17ac601c803b7fedfc79dc.nzb&i=REDACTED&r=REDACTED",
 						"length": "5247854100",
 						"type": "application/x-nzb"
 					}
@@ -2351,13 +2351,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/45370533-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/45370533-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/45370533-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/45370533-backdrop.jpg"
 						}
 					},
 					{
@@ -2387,7 +2387,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=52f4dc5d1c17ac601c803b7fedfc79dc&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=52f4dc5d1c17ac601c803b7fedfc79dc&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -2406,15 +2406,15 @@
 			},
 			{
 				"title": "Sethu.1999.720p.AMZN.WEB-DL.Tamil.DDP5.1.H.264-JeRi",
-				"guid": "https://api.althub.co.za/details/1d31f3e508c02ea70e5c0ea7edb2ed02",
-				"link": "https://api.althub.co.za/getnzb/1d31f3e508c02ea70e5c0ea7edb2ed02.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/1d31f3e508c02ea70e5c0ea7edb2ed02#comments",
+				"guid": "https://api.indexer2.example/details/1d31f3e508c02ea70e5c0ea7edb2ed02",
+				"link": "https://api.indexer2.example/getnzb/1d31f3e508c02ea70e5c0ea7edb2ed02.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/1d31f3e508c02ea70e5c0ea7edb2ed02#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:07:55 +0000",
 				"category": "Movies > Foreign",
 				"description": "Sethu.1999.720p.AMZN.WEB-DL.Tamil.DDP5.1.H.264-JeRi",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/1d31f3e508c02ea70e5c0ea7edb2ed02.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/1d31f3e508c02ea70e5c0ea7edb2ed02.nzb&i=REDACTED&r=REDACTED",
 						"length": "2136073392",
 						"type": "application/x-nzb"
 					}
@@ -2501,13 +2501,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/0265730-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0265730-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/0265730-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0265730-backdrop.jpg"
 						}
 					},
 					{
@@ -2537,7 +2537,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=1d31f3e508c02ea70e5c0ea7edb2ed02&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=1d31f3e508c02ea70e5c0ea7edb2ed02&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -2556,15 +2556,15 @@
 			},
 			{
 				"title": "True.Romance.1993.Directors.Cut.BluRay.1080p.DDP.5.1.x264-hallowed",
-				"guid": "https://api.althub.co.za/details/3905d618d35bdda502c7ca4c1a35a545",
-				"link": "https://api.althub.co.za/getnzb/3905d618d35bdda502c7ca4c1a35a545.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/3905d618d35bdda502c7ca4c1a35a545#comments",
+				"guid": "https://api.indexer2.example/details/3905d618d35bdda502c7ca4c1a35a545",
+				"link": "https://api.indexer2.example/getnzb/3905d618d35bdda502c7ca4c1a35a545.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/3905d618d35bdda502c7ca4c1a35a545#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:05:33 +0000",
 				"category": "Movies > HD",
 				"description": "True.Romance.1993.Directors.Cut.BluRay.1080p.DDP.5.1.x264-hallowed",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/3905d618d35bdda502c7ca4c1a35a545.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/3905d618d35bdda502c7ca4c1a35a545.nzb&i=REDACTED&r=REDACTED",
 						"length": "14163700203",
 						"type": "application/x-nzb"
 					}
@@ -2657,13 +2657,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/0108399-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0108399-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/0108399-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0108399-backdrop.jpg"
 						}
 					},
 					{
@@ -2693,7 +2693,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=3905d618d35bdda502c7ca4c1a35a545&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=3905d618d35bdda502c7ca4c1a35a545&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -2712,15 +2712,15 @@
 			},
 			{
 				"title": "Hell.House.2001.1080p.Blu-ray.Remux.AVC.FLAC.1.0-CiNEPHiLES",
-				"guid": "https://api.althub.co.za/details/d0b5b5d0478acd6eb6f96a243d001985",
-				"link": "https://api.althub.co.za/getnzb/d0b5b5d0478acd6eb6f96a243d001985.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/d0b5b5d0478acd6eb6f96a243d001985#comments",
+				"guid": "https://api.indexer2.example/details/d0b5b5d0478acd6eb6f96a243d001985",
+				"link": "https://api.indexer2.example/getnzb/d0b5b5d0478acd6eb6f96a243d001985.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/d0b5b5d0478acd6eb6f96a243d001985#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:04:17 +0000",
 				"category": "Movies > HD",
 				"description": "Hell.House.2001.1080p.Blu-ray.Remux.AVC.FLAC.1.0-CiNEPHiLES",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/d0b5b5d0478acd6eb6f96a243d001985.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/d0b5b5d0478acd6eb6f96a243d001985.nzb&i=REDACTED&r=REDACTED",
 						"length": "24052869095",
 						"type": "application/x-nzb"
 					}
@@ -2765,7 +2765,7 @@
 					{
 						"@attributes": {
 							"name": "poster",
-							"value": "c3Jy@YWx0aHViLmNvLnph.com"
+							"value": "c3Jy@aW5kZXhlcjIuZXhhbXBsZQ.com"
 						}
 					},
 					{
@@ -2813,13 +2813,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/0301235-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0301235-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/0301235-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0301235-backdrop.jpg"
 						}
 					},
 					{
@@ -2862,15 +2862,15 @@
 			},
 			{
 				"title": "Hell.House.2001.1080p.Blu-ray.Remux.AVC.FLAC.1.0-CiNEPHiLES",
-				"guid": "https://api.althub.co.za/details/11a69cda89c294bc2242eb8f9819cd52",
-				"link": "https://api.althub.co.za/getnzb/11a69cda89c294bc2242eb8f9819cd52.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/11a69cda89c294bc2242eb8f9819cd52#comments",
+				"guid": "https://api.indexer2.example/details/11a69cda89c294bc2242eb8f9819cd52",
+				"link": "https://api.indexer2.example/getnzb/11a69cda89c294bc2242eb8f9819cd52.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/11a69cda89c294bc2242eb8f9819cd52#comments",
 				"pubDate": "Sat, 31 Oct 2026 08:02:55 +0000",
 				"category": "Movies > HD",
 				"description": "Hell.House.2001.1080p.Blu-ray.Remux.AVC.FLAC.1.0-CiNEPHiLES",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/11a69cda89c294bc2242eb8f9819cd52.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/11a69cda89c294bc2242eb8f9819cd52.nzb&i=REDACTED&r=REDACTED",
 						"length": "24052869095",
 						"type": "application/x-nzb"
 					}
@@ -2915,7 +2915,7 @@
 					{
 						"@attributes": {
 							"name": "poster",
-							"value": "cmVsZWFzZXM@YWx0aHViLmNvLnph.com"
+							"value": "cmVsZWFzZXM@aW5kZXhlcjIuZXhhbXBsZQ.com"
 						}
 					},
 					{
@@ -2963,13 +2963,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/0301235-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0301235-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/0301235-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0301235-backdrop.jpg"
 						}
 					},
 					{
@@ -3012,15 +3012,15 @@
 			},
 			{
 				"title": "True.Romance.1993.Directors.Cut.BluRay.1080p.DDP.5.1.x264-hallowed",
-				"guid": "https://api.althub.co.za/details/de0d2e9ed275e2ae9b3990663e3cb02c",
-				"link": "https://api.althub.co.za/getnzb/de0d2e9ed275e2ae9b3990663e3cb02c.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/de0d2e9ed275e2ae9b3990663e3cb02c#comments",
+				"guid": "https://api.indexer2.example/details/de0d2e9ed275e2ae9b3990663e3cb02c",
+				"link": "https://api.indexer2.example/getnzb/de0d2e9ed275e2ae9b3990663e3cb02c.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/de0d2e9ed275e2ae9b3990663e3cb02c#comments",
 				"pubDate": "Sat, 31 Oct 2026 07:57:47 +0000",
 				"category": "Movies > HD",
 				"description": "True.Romance.1993.Directors.Cut.BluRay.1080p.DDP.5.1.x264-hallowed",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/de0d2e9ed275e2ae9b3990663e3cb02c.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/de0d2e9ed275e2ae9b3990663e3cb02c.nzb&i=REDACTED&r=REDACTED",
 						"length": "12107805359",
 						"type": "application/x-nzb"
 					}
@@ -3065,7 +3065,7 @@
 					{
 						"@attributes": {
 							"name": "poster",
-							"value": "c3Jy@YWx0aHViLmNvLnph.com"
+							"value": "c3Jy@aW5kZXhlcjIuZXhhbXBsZQ.com"
 						}
 					},
 					{
@@ -3113,13 +3113,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/0108399-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0108399-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/0108399-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0108399-backdrop.jpg"
 						}
 					},
 					{
@@ -3162,15 +3162,15 @@
 			},
 			{
 				"title": "Baskan (2024) Yerli 1080p TVP WEBDL H264 TR AAC20 TSRG",
-				"guid": "https://api.althub.co.za/details/b508cec5b351783a2665aec4ecd726cd",
-				"link": "https://api.althub.co.za/getnzb/b508cec5b351783a2665aec4ecd726cd.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/b508cec5b351783a2665aec4ecd726cd#comments",
+				"guid": "https://api.indexer2.example/details/b508cec5b351783a2665aec4ecd726cd",
+				"link": "https://api.indexer2.example/getnzb/b508cec5b351783a2665aec4ecd726cd.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/b508cec5b351783a2665aec4ecd726cd#comments",
 				"pubDate": "Sat, 31 Oct 2026 07:50:19 +0000",
 				"category": "Movies > Foreign",
 				"description": "Baskan (2024) Yerli 1080p TVP WEBDL H264 TR AAC20 TSRG",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/b508cec5b351783a2665aec4ecd726cd.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/b508cec5b351783a2665aec4ecd726cd.nzb&i=REDACTED&r=REDACTED",
 						"length": "6499455720",
 						"type": "application/x-nzb"
 					}
@@ -3257,13 +3257,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/29551302-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/29551302-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/29551302-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/29551302-backdrop.jpg"
 						}
 					},
 					{
@@ -3293,7 +3293,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=b508cec5b351783a2665aec4ecd726cd&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=b508cec5b351783a2665aec4ecd726cd&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -3312,15 +3312,15 @@
 			},
 			{
 				"title": "Stand.Up.Comedy.Mincu.Singur.acasa.2.2026.2160p.WEB-DL.AVC.AAC2.0.H.264-SPWEB",
-				"guid": "https://api.althub.co.za/details/ed6c34d3434e5a36c6c945d499a8ecf6",
-				"link": "https://api.althub.co.za/getnzb/ed6c34d3434e5a36c6c945d499a8ecf6.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/ed6c34d3434e5a36c6c945d499a8ecf6#comments",
+				"guid": "https://api.indexer2.example/details/ed6c34d3434e5a36c6c945d499a8ecf6",
+				"link": "https://api.indexer2.example/getnzb/ed6c34d3434e5a36c6c945d499a8ecf6.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/ed6c34d3434e5a36c6c945d499a8ecf6#comments",
 				"pubDate": "Sat, 31 Oct 2026 07:50:07 +0000",
 				"category": "Movies > Foreign",
 				"description": "Stand.Up.Comedy.Mincu.Singur.acasa.2.2026.2160p.WEB-DL.AVC.AAC2.0.H.264-SPWEB",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/ed6c34d3434e5a36c6c945d499a8ecf6.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/ed6c34d3434e5a36c6c945d499a8ecf6.nzb&i=REDACTED&r=REDACTED",
 						"length": "2653376744",
 						"type": "application/x-nzb"
 					}
@@ -3401,7 +3401,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=ed6c34d3434e5a36c6c945d499a8ecf6&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=ed6c34d3434e5a36c6c945d499a8ecf6&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -3420,15 +3420,15 @@
 			},
 			{
 				"title": "Stand.Up.Comedy.Maria.Popovici.Stati.sa.va.zic.2026.2160p.WEB-DL.AVC.AAC2.0.H.264-SPWEB",
-				"guid": "https://api.althub.co.za/details/3666b30df0601871f9582dfd34f52e88",
-				"link": "https://api.althub.co.za/getnzb/3666b30df0601871f9582dfd34f52e88.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/3666b30df0601871f9582dfd34f52e88#comments",
+				"guid": "https://api.indexer2.example/details/3666b30df0601871f9582dfd34f52e88",
+				"link": "https://api.indexer2.example/getnzb/3666b30df0601871f9582dfd34f52e88.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/3666b30df0601871f9582dfd34f52e88#comments",
 				"pubDate": "Sat, 31 Oct 2026 07:50:04 +0000",
 				"category": "Movies > Foreign",
 				"description": "Stand.Up.Comedy.Maria.Popovici.Stati.sa.va.zic.2026.2160p.WEB-DL.AVC.AAC2.0.H.264-SPWEB",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/3666b30df0601871f9582dfd34f52e88.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/3666b30df0601871f9582dfd34f52e88.nzb&i=REDACTED&r=REDACTED",
 						"length": "2084291591",
 						"type": "application/x-nzb"
 					}
@@ -3509,7 +3509,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=3666b30df0601871f9582dfd34f52e88&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=3666b30df0601871f9582dfd34f52e88&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -3528,15 +3528,15 @@
 			},
 			{
 				"title": "Steak.2007.1080poBluray.Remux.AVC.DTS-HD.MA5.1-PTP",
-				"guid": "https://api.althub.co.za/details/9dc6b45e980491d2383b112567460ac4",
-				"link": "https://api.althub.co.za/getnzb/9dc6b45e980491d2383b112567460ac4.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/9dc6b45e980491d2383b112567460ac4#comments",
+				"guid": "https://api.indexer2.example/details/9dc6b45e980491d2383b112567460ac4",
+				"link": "https://api.indexer2.example/getnzb/9dc6b45e980491d2383b112567460ac4.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/9dc6b45e980491d2383b112567460ac4#comments",
 				"pubDate": "Sat, 31 Oct 2026 07:49:59 +0000",
 				"category": "Movies > Foreign",
 				"description": "Steak.2007.1080poBluray.Remux.AVC.DTS-HD.MA5.1-PTP",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/9dc6b45e980491d2383b112567460ac4.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/9dc6b45e980491d2383b112567460ac4.nzb&i=REDACTED&r=REDACTED",
 						"length": "22927906311",
 						"type": "application/x-nzb"
 					}
@@ -3623,13 +3623,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/0889665-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0889665-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/0889665-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0889665-backdrop.jpg"
 						}
 					},
 					{
@@ -3659,7 +3659,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=9dc6b45e980491d2383b112567460ac4&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=9dc6b45e980491d2383b112567460ac4&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -3678,15 +3678,15 @@
 			},
 			{
 				"title": "Alien.1979.Directors.Cut.480p.BluRay.x264",
-				"guid": "https://api.althub.co.za/details/6a778e8c9610961292b99d1bc9ff44b8",
-				"link": "https://api.althub.co.za/getnzb/6a778e8c9610961292b99d1bc9ff44b8.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/6a778e8c9610961292b99d1bc9ff44b8#comments",
+				"guid": "https://api.indexer2.example/details/6a778e8c9610961292b99d1bc9ff44b8",
+				"link": "https://api.indexer2.example/getnzb/6a778e8c9610961292b99d1bc9ff44b8.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/6a778e8c9610961292b99d1bc9ff44b8#comments",
 				"pubDate": "Sat, 31 Oct 2026 07:41:56 +0000",
 				"category": "Movies > BluRay",
 				"description": "Alien.1979.Directors.Cut.480p.BluRay.x264",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/6a778e8c9610961292b99d1bc9ff44b8.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/6a778e8c9610961292b99d1bc9ff44b8.nzb&i=REDACTED&r=REDACTED",
 						"length": "2705062756",
 						"type": "application/x-nzb"
 					}
@@ -3779,13 +3779,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/0078748-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0078748-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/0078748-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0078748-backdrop.jpg"
 						}
 					},
 					{
@@ -3815,7 +3815,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=6a778e8c9610961292b99d1bc9ff44b8&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=6a778e8c9610961292b99d1bc9ff44b8&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -3834,15 +3834,15 @@
 			},
 			{
 				"title": "Nine.to.Five.1980.2160p.DSNP.WEB-DL.AAC2.0.DoVi.HDR.H.265-playWEB",
-				"guid": "https://api.althub.co.za/details/ad4872b0e3e8a6effa63b8f1469d7a84",
-				"link": "https://api.althub.co.za/getnzb/ad4872b0e3e8a6effa63b8f1469d7a84.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/ad4872b0e3e8a6effa63b8f1469d7a84#comments",
+				"guid": "https://api.indexer2.example/details/ad4872b0e3e8a6effa63b8f1469d7a84",
+				"link": "https://api.indexer2.example/getnzb/ad4872b0e3e8a6effa63b8f1469d7a84.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/ad4872b0e3e8a6effa63b8f1469d7a84#comments",
 				"pubDate": "Sat, 31 Oct 2026 07:40:51 +0000",
 				"category": "Movies > UHD",
 				"description": "Nine.to.Five.1980.2160p.DSNP.WEB-DL.AAC2.0.DoVi.HDR.H.265-playWEB",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/ad4872b0e3e8a6effa63b8f1469d7a84.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/ad4872b0e3e8a6effa63b8f1469d7a84.nzb&i=REDACTED&r=REDACTED",
 						"length": "14344317614",
 						"type": "application/x-nzb"
 					}
@@ -3935,13 +3935,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/0080319-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0080319-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/0080319-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0080319-backdrop.jpg"
 						}
 					},
 					{
@@ -3971,7 +3971,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=ad4872b0e3e8a6effa63b8f1469d7a84&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=ad4872b0e3e8a6effa63b8f1469d7a84&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -3990,15 +3990,15 @@
 			},
 			{
 				"title": "How.to.Train.Your.Dragon.2010.UHD.BluRay.2160p.DDP.7.1.HDR.x265-hallowed",
-				"guid": "https://api.althub.co.za/details/1d9bb80e6057f3876960baf73a595e78",
-				"link": "https://api.althub.co.za/getnzb/1d9bb80e6057f3876960baf73a595e78.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/1d9bb80e6057f3876960baf73a595e78#comments",
+				"guid": "https://api.indexer2.example/details/1d9bb80e6057f3876960baf73a595e78",
+				"link": "https://api.indexer2.example/getnzb/1d9bb80e6057f3876960baf73a595e78.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/1d9bb80e6057f3876960baf73a595e78#comments",
 				"pubDate": "Sat, 31 Oct 2026 07:35:32 +0000",
 				"category": "Movies > UHD",
 				"description": "How.to.Train.Your.Dragon.2010.UHD.BluRay.2160p.DDP.7.1.HDR.x265-hallowed",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/1d9bb80e6057f3876960baf73a595e78.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/1d9bb80e6057f3876960baf73a595e78.nzb&i=REDACTED&r=REDACTED",
 						"length": "13962069253",
 						"type": "application/x-nzb"
 					}
@@ -4091,13 +4091,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/0892769-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0892769-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/0892769-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0892769-backdrop.jpg"
 						}
 					},
 					{
@@ -4127,7 +4127,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=1d9bb80e6057f3876960baf73a595e78&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=1d9bb80e6057f3876960baf73a595e78&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -4146,15 +4146,15 @@
 			},
 			{
 				"title": "Alien.1979.Theatrical.Cut.1080p.BluRay.DTS.x264-Geek",
-				"guid": "https://api.althub.co.za/details/fc03acfa2a56ef38056fbf46182c94de",
-				"link": "https://api.althub.co.za/getnzb/fc03acfa2a56ef38056fbf46182c94de.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/fc03acfa2a56ef38056fbf46182c94de#comments",
+				"guid": "https://api.indexer2.example/details/fc03acfa2a56ef38056fbf46182c94de",
+				"link": "https://api.indexer2.example/getnzb/fc03acfa2a56ef38056fbf46182c94de.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/fc03acfa2a56ef38056fbf46182c94de#comments",
 				"pubDate": "Sat, 31 Oct 2026 07:35:21 +0000",
 				"category": "Movies > HD",
 				"description": "Alien.1979.Theatrical.Cut.1080p.BluRay.DTS.x264-Geek",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/fc03acfa2a56ef38056fbf46182c94de.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/fc03acfa2a56ef38056fbf46182c94de.nzb&i=REDACTED&r=REDACTED",
 						"length": "20022535600",
 						"type": "application/x-nzb"
 					}
@@ -4247,13 +4247,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/0078748-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0078748-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/0078748-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/0078748-backdrop.jpg"
 						}
 					},
 					{
@@ -4283,7 +4283,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=fc03acfa2a56ef38056fbf46182c94de&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=fc03acfa2a56ef38056fbf46182c94de&apikey=REDACTED&raw=1"
 						}
 					},
 					{
@@ -4302,15 +4302,15 @@
 			},
 			{
 				"title": "Aagey.Se.Right.2009.1080p.AMZN.WEB-DL.DDP5.1.H.264-KHN",
-				"guid": "https://api.althub.co.za/details/49380d54c7773f6245ff6efef45855a3",
-				"link": "https://api.althub.co.za/getnzb/49380d54c7773f6245ff6efef45855a3.nzb&i=REDACTED&r=REDACTED",
-				"comments": "https://api.althub.co.za/details/49380d54c7773f6245ff6efef45855a3#comments",
+				"guid": "https://api.indexer2.example/details/49380d54c7773f6245ff6efef45855a3",
+				"link": "https://api.indexer2.example/getnzb/49380d54c7773f6245ff6efef45855a3.nzb&i=REDACTED&r=REDACTED",
+				"comments": "https://api.indexer2.example/details/49380d54c7773f6245ff6efef45855a3#comments",
 				"pubDate": "Sat, 31 Oct 2026 07:27:47 +0000",
 				"category": "Movies > Foreign",
 				"description": "Aagey.Se.Right.2009.1080p.AMZN.WEB-DL.DDP5.1.H.264-KHN",
 				"enclosure": {
 					"@attributes": {
-						"url": "https://api.althub.co.za/getnzb/49380d54c7773f6245ff6efef45855a3.nzb&i=REDACTED&r=REDACTED",
+						"url": "https://api.indexer2.example/getnzb/49380d54c7773f6245ff6efef45855a3.nzb&i=REDACTED&r=REDACTED",
 						"length": "9451945890",
 						"type": "application/x-nzb"
 					}
@@ -4397,13 +4397,13 @@
 					{
 						"@attributes": {
 							"name": "coverurl",
-							"value": "https://api.althub.co.za/covers/movies/1479667-cover.jpg"
+							"value": "https://api.indexer2.example/covers/movies/1479667-cover.jpg"
 						}
 					},
 					{
 						"@attributes": {
 							"name": "backdropurl",
-							"value": "https://api.althub.co.za/covers/movies/1479667-backdrop.jpg"
+							"value": "https://api.indexer2.example/covers/movies/1479667-backdrop.jpg"
 						}
 					},
 					{
@@ -4433,7 +4433,7 @@
 					{
 						"@attributes": {
 							"name": "info",
-							"value": "https://api.althub.co.za/api?t=getnfo&id=49380d54c7773f6245ff6efef45855a3&apikey=REDACTED&raw=1"
+							"value": "https://api.indexer2.example/api?t=getnfo&id=49380d54c7773f6245ff6efef45855a3&apikey=REDACTED&raw=1"
 						}
 					},
 					{

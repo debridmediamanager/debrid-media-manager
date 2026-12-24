@@ -28,7 +28,7 @@ vi.mock('@/services/takedown/blocklist', async (importOriginal) => {
 
 const mockFetchNzb = vi.mocked(fetchNzb);
 
-/** As DrunkenSlug serves it: watermarked head, DOCTYPE, poster and date. */
+/** As Indexer 1 serves it: watermarked head, DOCTYPE, poster and date. */
 const RAW = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nzb PUBLIC "-//newzBin//DTD NZB 1.1//EN" "http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd">
 <nzb xmlns="http://www.newzbin.com/DTD/2003/nzb">
@@ -133,7 +133,7 @@ describe('GET /api/nzb2rd/download', () => {
 	});
 
 	it('reports an indexer that would not serve the NZB', async () => {
-		mockFetchNzb.mockRejectedValue(new Error('DrunkenSlug refused the NZB: No such item'));
+		mockFetchNzb.mockRejectedValue(new Error('Indexer 1 refused the NZB: No such item'));
 
 		const res = await run({ id: 'ds:abc123' });
 

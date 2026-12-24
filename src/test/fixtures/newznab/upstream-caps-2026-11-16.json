@@ -54,7 +54,7 @@
 	],
 	"upstreams": [
 		{
-			"name": "DrunkenSlug",
+			"name": "Indexer 1",
 			"searching": "<searching> <search available=\"yes\" supportedParams=\"q\"/> <tv-search available=\"yes\" supportedParams=\"q,vid,tvdbid,traktid,rid,tvmazeid,imdbid,tmdbid,season,ep\"/> <movie-search available=\"yes\" supportedParams=\"q,imdbid\"/> <audio-search available=\"no\" supportedParams=\"\"/> </searching>",
 			"found": {
 				"tt0944947": {
@@ -95,7 +95,7 @@
 			}
 		},
 		{
-			"name": "altHUB",
+			"name": "Indexer 2",
 			"searching": "<searching> <search available=\"yes\" supportedParams=\"q\" /> <tv-search available=\"yes\" supportedParams=\"q,rid,tvdbid,imdbid,tvmazeid,season,ep\" /> <movie-search available=\"yes\" supportedParams=\"q,imdbid,genre\"/> </searching>",
 			"found": {
 				"tt0944947": {
@@ -136,7 +136,7 @@
 			}
 		},
 		{
-			"name": "NZBgeek",
+			"name": "Indexer 3",
 			"searching": "<searching><search available=\"yes\" supportedParams=\"q,group\"/><tv-search available=\"yes\" supportedParams=\"q,rid,tvdbid,tvmazeid,season,ep\"/><movie-search available=\"yes\" supportedParams=\"q,imdbid,genre\"/><audio-search available=\"yes\" supportedParams=\"q\"/></searching>",
 			"found": {
 				"tt0944947": {
@@ -177,7 +177,7 @@
 			}
 		},
 		{
-			"name": "NzbLife",
+			"name": "Indexer 5",
 			"searching": "<searching> <search available=\"yes\" supportedParams=\"q\" /> <tv-search available=\"yes\" supportedParams=\"q,rid,tvdbid,tvmazeid,season,ep\" /> <movie-search available=\"yes\" supportedParams=\"q,imdbid,genre\"/> </searching>",
 			"found": {
 				"tt0944947": {
@@ -218,7 +218,7 @@
 			}
 		},
 		{
-			"name": "Treasure Maps",
+			"name": "Indexer 4",
 			"searching": "<searching> <search available=\"yes\" supportedParams=\"q\" /> <tv-search available=\"yes\" supportedParams=\"q,rid,rageid,tvdbid,tmdbid,tvmazeid,imdbid,season,ep,year,genre\" /> <movie-search available=\"yes\" supportedParams=\"q,imdbid,tmdbid,genre,rating,year,genre,director,actors\"/> <music-search available=\"yes\" supportedParams=\"q,artist,publisher,tracks,year,deezeralbumid\"/> <book-search available=\"yes\" supportedParams=\"q,author,publisher,isbn,isbn_13\"/> <console-search available=\"yes\" supportedParams=\"q,platform,publisher,igdbid\"/> <trending-search available=\"yes\" supportedParams=\"media,feed,limit,lang\"/> </searching>",
 			"found": {
 				"tt0944947": {
@@ -259,7 +259,7 @@
 			}
 		},
 		{
-			"name": "NZBAtlas",
+			"name": "Indexer 6",
 			"searching": "<searching> <search available=\"yes\" supportedParams=\"q\" /> <tv-search available=\"yes\" supportedParams=\"q,rid,tvdbid,imdbid,tvmazeid,season,ep\" /> <movie-search available=\"yes\" supportedParams=\"q,imdbid,genre\"/> </searching>",
 			"found": {
 				"tt0944947": {
@@ -300,7 +300,7 @@
 			}
 		},
 		{
-			"name": "ameNZB",
+			"name": "Indexer 10",
 			"searching": "<searching> <search available=\"yes\" supportedParams=\"q,cat,limit,offset\"/> <tv-search available=\"yes\" supportedParams=\"q,cat,limit,offset,tvdbid,tvmazeid,rid,tvrageid,traktid,imdbid,season,ep\"/> <movie-search available=\"yes\" supportedParams=\"q,cat,limit,offset,imdbid,tmdbid,traktid\"/> <audio-search available=\"no\" supportedParams=\"\"/> <book-search available=\"no\" supportedParams=\"\"/> </searching>",
 			"found": {
 				"tt0944947": {
@@ -341,7 +341,7 @@
 			}
 		},
 		{
-			"name": "AniFix",
+			"name": "Indexer 9",
 			"searching": "<searching><search available=\"yes\" supportedParams=\"q,cat,maxage,limit,offset\" /><tv-search available=\"yes\" supportedParams=\"q,tvdbid,season,ep,cat,maxage,limit,offset\" /><movie-search available=\"no\" supportedParams=\"\" /></searching>",
 			"found": {
 				"tt0944947": {
