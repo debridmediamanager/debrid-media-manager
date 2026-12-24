@@ -6747,4 +6747,102 @@ describe('films by their own names (zurgde, 2026-12-24)', () => {
 		expect(placed).toMatchObject({ kind: 'movie', tmdbId: id });
 		expect(placed.files.map((f) => f.path)).toEqual(request.files.map((f) => f.path));
 	});
+
+	// names made up on the recorded films, each a file that is no such film
+	const packed = (path: string, folder = '') =>
+		answer({
+			name: 'A Mixed Folder',
+			hash: null,
+			imdbId: null,
+			shows: true,
+			files: [
+				{ path, folder },
+				{ path: 'Rushmore (1998).mkv', folder: '' },
+			],
+		});
+	it.each([
+		'2012.Moonrise.Kingdom.S01E01.Ambush.mkv',
+		'Toy Story 4 (2019) E04.mkv',
+		'Quantum.Of.Solace.2008-trailer.mp4',
+		'Toy Story 4 (2019) - Deleted Scenes.mkv',
+		'GoldenEye (1995) - Tina Turner (Official Music Video).mp4',
+		'02 - Toy Story 4 (2019) - Animation Breakdown.mp4',
+	])('takes no episode, extra or lesson for the film it names: %s', async (path) => {
+		const { files } = await packed(path);
+		expect(files.map((f) => f.tmdbId ?? null)).toEqual([null, 11545]);
+	});
+
+	it('names no film of a pack where two of its year have the title', async () => {
+		const request = asked('The James Bond Collection');
+		const sources = recordedSources(packsOfFilms.answers);
+		const { releases } = await place(
+			[request],
+			Infinity,
+			{
+				...sources,
+				searchMovie: async (query, year) => {
+					const found: any = await sources.searchMovie!(query, year);
+					const [row] = found.results;
+					return {
+						results: [...found.results, { ...row, id: 1, original_title: 'Another' }],
+					} as any;
+				},
+			},
+			async (list) => list.map(() => null)
+		);
+		expect(releases[0].files.map((f) => f.tmdbId ?? null)).toEqual([null, null, null, null]);
+	});
+
+	it.each(['searchMovie', 'movieIds'] as const)(
+		'answers "ask again" where TMDB could not be asked for one film: %s',
+		async (asks) => {
+			const sources = recordedSources(packsOfFilms.answers);
+			let asked1 = 0;
+			const { releases } = await place(
+				[asked('The James Bond Collection')],
+				Infinity,
+				{
+					...sources,
+					[asks]: async (...args: [any, any]) =>
+						asked1++ ? (sources[asks] as any)(...args) : null,
+				},
+				async (list) => list.map(() => null)
+			);
+			expect(releases[0].skipped).toBe(true);
+		}
+	);
+
+	it('keeps the films ids name where the time runs out on the others', async () => {
+		const request = asked('The James Bond Collection');
+		const sources = recordedSources(packsOfFilms.answers);
+		const now = vi.spyOn(Date, 'now');
+		const from = Date.now();
+		const { releases } = await place(
+			[
+				{
+					...request,
+					files: [
+						{ path: 'Quantum of Solace (2008) {imdb-tt0830515}.mkv', folder: '' },
+						...request.files.slice(1),
+					],
+				},
+			],
+			from + 1000,
+			{
+				...sources,
+				find: async () => {
+					now.mockReturnValue(from + 2000);
+					return { movie_results: [{ id: 10764 }] } as any;
+				},
+			},
+			async (list) => list.map(() => null)
+		).finally(() => now.mockRestore());
+		expect(releases[0].files.map((f) => f.tmdbId ?? null)).toEqual([10764, null, null, null]);
+	});
+
+	it('reads an encoded slash as no folder', async () => {
+		const path = '1995.GoldenEye.1080p%20%5BENG%2FGER%5D.mkv';
+		const { files } = await packed(path);
+		expect(files[0]).toMatchObject({ path, tmdbId: 710 });
+	});
 });

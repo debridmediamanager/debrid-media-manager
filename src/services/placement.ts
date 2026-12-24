@@ -369,7 +369,8 @@ const unescaped = (name: string): string => {
 	if (/\s/.test(name) || !/%20/.test(name)) return name;
 	return name.replace(/(?:%[0-9a-f]{2})+/gi, (escapes) => {
 		try {
-			return decodeURIComponent(escapes);
+			// a slash would name a folder: `Firefly.S01E02…%20%5BENG%2FGER%5D.mkv`
+			return decodeURIComponent(escapes).replace(/[\\/\0-\x1f]/g, ' ');
 		} catch {
 			return escapes;
 		}
@@ -623,9 +624,9 @@ async function taggedFilms(
 	return { ...placed, files };
 }
 
-// A folder of what comes with a film, not films
+// What comes with a film, not films: a folder's name, or the words after a file's title
 const BESIDE_FILMS =
-	/(?:^|\/)[^/]*\b(?:extras?|bonus|featurettes?|samples?|trailers?|behind the scenes|deleted scenes|interviews?)\b[^/]*(?:\/|$)/i;
+	/\b(?:extras?|bonus|featurettes?|samples?|trailers?|teasers?|behind the scenes|deleted scenes?|making of|interviews?|commentary|breakdown|music videos?|soundtrack|lessons?)\b/i;
 
 /**
  * The films of a pack that is no one title (`The James Bond Collection (1962-2021)`, 25 films, or
@@ -649,10 +650,26 @@ async function filmsNamed(
 	const COUNT = /^\s*(?:\[(\d{1,3})\]|(\d{1,3})(?=[\s._-]))[\s._-]*/;
 	const counts = stems.map((stem) => COUNT.exec(stem)).map((m) => m?.[1] ?? m?.[2]);
 	const counted = counts.filter(Boolean).length > counts.length / 2;
+	// a search or an id that could not be had is no answer: the pack is asked about again
+	let unanswered = false;
+	const heard = <T>(answer: T): T => {
+		if (answer === null) unanswered = true;
+		return answer;
+	};
+	const { searchMovie, movieIds } = sources;
+	if (!searchMovie || !movieIds) return placed;
+	const asking: PlacementSources = {
+		...sources,
+		searchMovie: async (query, year) => heard(await searchMovie(query, year)),
+		movieIds: async (id) => heard(await movieIds(id)),
+	};
 	const film = async (at: number): Promise<PlacedFile> => {
 		const file = placed.files[at];
 		const { folder } = release.files[at];
-		if (file.kind || (folder && folder !== release.name && BESIDE_FILMS.test(folder)))
+		if (
+			file.kind ||
+			(folder && folder !== release.name && BESIDE_FILMS.test(folder.replace(/[._]/g, ' ')))
+		)
 			return file;
 		// as written first: `12 Angry Men (1957)` is no twelfth film
 		for (const stem of new Set([
@@ -664,6 +681,22 @@ async function filmsNamed(
 			const name = (rest && !rest.year && rest.title ? `${rest.title} (${first[1]})` : stem)
 				// `1080p H.265 [UKR_ENG]` reads as an episode 265
 				.replace(/\b[hx][. ]?26[45]\b/gi, ' ');
+			// what the name says after the title: `E04`, `- Deleted Scenes`, `Official Music Video`
+			const spaced = (rest && !rest.year && first ? first[2] : name).replace(/[._]+/g, ' ');
+			const title = parseName(name).title.replace(/[._]+/g, ' ');
+			const from = spaced.toLowerCase().indexOf(title.toLowerCase());
+			const tail = from < 0 ? spaced : spaced.slice(from + title.length);
+			const numbered = {
+				...release,
+				name: 'Film',
+				files: [{ path: `Film ${tail}`, folder: null }],
+			};
+			if (
+				BESIDE_FILMS.test(tail) ||
+				/\b(?:19|20)\d{2}[)\]]?\s+-\s+[a-z]/i.test(tail) ||
+				releaseNumbers(numbered).some(Boolean)
+			)
+				continue;
 			const own = await filmByTitle(
 				{
 					...release,
@@ -673,7 +706,7 @@ async function filmsNamed(
 					files: [{ ...release.files[at], path: name }],
 				},
 				{ ...placed, imdbId: null, tmdbId: null, files: [file] },
-				sources,
+				asking,
 				true
 			);
 			if (own.kind === 'movie' && own.tmdbId !== null)
@@ -688,12 +721,17 @@ async function filmsNamed(
 	};
 	const files: PlacedFile[] = [];
 	for (let at = 0; at < stems.length; at += CONCURRENCY) {
-		// asked again, the films found so far are known
-		if (Date.now() > deadline) return skipped(release);
+		await slice();
+		// asked again, the films found so far are known; one an id already names is kept
+		if (Date.now() > deadline || unanswered)
+			return placed.files.some((file) => file.kind)
+				? { ...placed, files: [...files, ...placed.files.slice(at)] }
+				: skipped(release);
 		files.push(
 			...(await Promise.all(stems.slice(at, at + CONCURRENCY).map((_, n) => film(at + n))))
 		);
 	}
+	if (unanswered && !placed.files.some((file) => file.kind)) return skipped(release);
 	return { ...placed, files };
 }
 
@@ -2261,7 +2299,8 @@ async function filmByTitle(
 			.find((rows) => rows.length) ?? aliased();
 	const exact = titled.filter((row: any) => yearOf(row) === year);
 	let found = exact.length ? exact : titled;
-	if (found.length > 1)
+	// nor by its original title there: `Macbeth (2010) [Makbet]` is not the English one
+	if (found.length > 1 && !inPack)
 		found = found.filter((row: any) => letters(row?.original_title) === letters(title));
 	if (found.length !== 1) return placed;
 	const imdbId = (await sources.movieIds(found[0].id))?.imdb_id;
