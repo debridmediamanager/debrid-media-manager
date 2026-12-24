@@ -23,7 +23,8 @@ export function quickSearchLibrary(
 		.split(/\s+/)
 		.map((word) => ({ word: word.toLowerCase(), term: searchTerm(word) }));
 	const named = words.filter(({ term }) => !term.blank);
-	const terms = named.length ? named : words;
+	// ("rd: -" still asks for the hyphen: a provider alone would be all of its rows)
+	const terms = named.some(({ word }) => !PROVIDER.test(word)) ? named : words;
 	const byProvider = words.some(({ word }) => PROVIDER.test(word));
 
 	return unfiltered.filter((t) => {

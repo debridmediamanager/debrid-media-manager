@@ -370,3 +370,35 @@ it.each([
 	expect(list[0]).toMatchObject(becomes);
 	expect(add).toHaveBeenLastCalledWith(expect.objectContaining(becomes));
 });
+
+it('reinserts a row with what the info window corrected', async () => {
+	const torrent = {
+		id: 'rd:1',
+		filename: 'Show',
+		title: 'Show',
+		hash: 'abc',
+		status: UserTorrentStatus.finished,
+		mediaType: 'movie',
+	} as UserTorrent;
+	const drawn = [torrent];
+	let list = drawn;
+	const set = (update: (prev: UserTorrent[]) => UserTorrent[]) => (list = update(drawn));
+	vi.mocked(getTorrentInfo).mockResolvedValue({
+		id: '1',
+		status: 'downloaded',
+		progress: 100,
+		files: [{ id: 1, path: '/Show.S01E01.mkv', bytes: 1, selected: 1 }],
+		links: ['link'],
+	} as unknown as TorrentInfoResponse);
+	vi.mocked(handleReinsertTorrentinRd).mockResolvedValue('rd:2');
+	let handlers: any;
+	showInfoSpy.mockImplementation(async (...args: any[]) => {
+		handlers = args[6];
+	});
+	const db = { add: vi.fn(), upsert: vi.fn(), deleteById: vi.fn(), getById: vi.fn() } as any;
+
+	await handleShowInfoForRD(torrent, 'key', set, db, vi.fn());
+	await handlers.onReinsertRd('key', { id: 'rd:1', hash: 'abc' }, true);
+
+	expect(list[0]).toMatchObject({ id: 'rd:2', mediaType: 'tv' });
+});

@@ -153,7 +153,7 @@ export async function handleShowInfoForRD(
 
 		setUserTorrentsList((prev) => {
 			const existing = prev.find((item) => item.id === torrent.id);
-			const base = existing ? { ...existing } : { ...baseForReinsert };
+			const base = existing ? { ...existing, ...changes } : { ...baseForReinsert };
 			updatedTorrent = {
 				...base,
 				id: newId,

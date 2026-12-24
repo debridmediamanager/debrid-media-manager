@@ -62,6 +62,7 @@ describe('the Movies and TV shows filters on a TorBox library', () => {
 		'Dune.2021.Complete.UHD.BluRay.mkv',
 		'Apollo-13.1995.1080p.mkv',
 		'Catch-22.1970.mkv',
+		'Dune (2021) - 1080p - 10-bit.mkv',
 		'Some Film - 1080 - x264.mkv',
 	])('files %s under Movies', (name) => {
 		const disc = convertToTbUserTorrent({
@@ -173,6 +174,7 @@ describe('the library search box', () => {
 		expect(quickSearchLibrary('rd:', [bird, dune])).toEqual([dune]);
 		const dead = { ...bird, title: 'The Walking Dead: Daryl Dixon (2023)' };
 		expect(quickSearchLibrary('ad:', [dead, dune])).toEqual([]);
+		expect(quickSearchLibrary('rd: -', [bird, dune])).toEqual([]);
 		expect(quickSearchLibrary('tb: dead', [dead, dune])).toEqual([dead]);
 	});
 
@@ -189,6 +191,7 @@ describe('the library search box', () => {
 		expect(names(quickSearchLibrary('[WEB-DL]', list))).toEqual(['Dune [WEB-DL].mkv']);
 		expect(names(quickSearchLibrary('[WEB-DL].mkv', list))).toEqual(['Dune [WEB-DL].mkv']);
 		expect(quickSearchLibrary('[4K]', list)).toEqual([]);
+		expect(names(quickSearchLibrary('^[DEF]', list))).toEqual(['Dune [WEB-DL].mkv']);
 		expect(quickSearchLibrary('[SubsPlease][1080p]', list)).toEqual([]);
 		expect(names(quickSearchLibrary('d[aeiou]ne', list))).toEqual(['Dune [WEB-DL].mkv']);
 	});

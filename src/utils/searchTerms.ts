@@ -7,7 +7,7 @@ const PATTERN = /[\\^$*+?()[\]{}|]/;
 const TAG = /^(?:\d+[kK]|(?!\^)(?!(?:.-.)+$)(?!.*(?:a-z|A-Z|0-9))(?=.*\p{L})[^\\]{3,})$/u;
 const literalTags = (term: string) =>
 	term.replace(/\[([^\][]*)\]/g, (all, inside: string, at: number) =>
-		/[\p{L}\p{N}\\]$/u.test(term.slice(0, at)) ||
+		/[\p{L}\p{N}\\^(|]$/u.test(term.slice(0, at)) ||
 		/^[\p{L}\p{N}*+?{]/u.test(term.slice(at + all.length)) ||
 		!TAG.test(inside)
 			? all
