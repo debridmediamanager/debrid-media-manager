@@ -352,6 +352,8 @@ const TITLE_NUMBER = /^(.*?\S)\s+(\d{2,4})(?:v\d)?(?:\s.*)?$/;
 const NOT_EPISODE =
 	/\b(?:nc(?:op|ed)\w*|ova|oad|op|ed|sp|pv|cm|special|specials|movie|menu|preview|trailer|recap|extra|extras|bonus|featurette|interview|behind|making|creditless|clean|teaser|promo|omake)\b/i;
 // Plex's local-extra suffixes: `002 - Deleted Scene Episodes 2-4 [iKaos]-deleted`.
+// a show's advertisement, named so last: `flhd-sps13e02-promo`, never `S197E03.Trailer.Homes`
+const PROMO = /\b(?:promo|trailer|preview|teaser)s?(?: \d+)?\s*$/i;
 const EXTRA_SUFFIX =
 	/-(?:behindthescenes|deleted|featurette|interview|scene|short|trailer|other)$/i;
 // zurg's own `-other` on a file its season map could not number, asked about under that name: an
@@ -460,7 +462,9 @@ function sceneNumbers(name: string): FileNumbers | null {
 	const long = LONG_SEASON.exec(name);
 	if (long && positive(long[2])) {
 		// read as a season 1's, for the run after it: `S197E01E02`
-		const read = sceneNumbers(name.slice(long.index).replace(/s\d{3}/i, ' S01'));
+		const read = sceneNumbers(
+			name.slice(long.index).replace(new RegExp(`s${long[1]}(?=\\W*e\\d)`, 'gi'), ' S01')
+		);
 		return read && { ...read, season: Number(long[1]) };
 	}
 	const underscored = UNDERSCORE_SEASON_EP.exec(name);
@@ -638,11 +642,13 @@ export function fileNumbers(
 		folder?.split('/').some((part) => EXTRAS_FOLDER.test(part.trim()) || extras(part))
 	);
 	const bare = file.replace(EXTENSION, '');
-	// a padded, long, bracketed or run-in token numbers no extra, in a folder of them or named so
-	const unusual = [PADDED_SEASON, LONG_SEASON, BRACKETED_TOKEN, RUN_IN_TOKEN].some(
-		(token) => bare.search(token) >= 0
-	);
-	if (unusual && (extra || extras(bare.replace(/[._-]+/g, ' ')))) return null;
+	// a padded, long, bracketed or run-in token numbers no extra, in a folder of them or named so;
+	// a plain one does (`SisterWivesS07E08.Kody.Behind.The.Scenes`)
+	const unusual =
+		[PADDED_SEASON, LONG_SEASON, BRACKETED_TOKEN].some((token) => bare.search(token) >= 0) ||
+		(RUN_IN_TOKEN.test(bare) && !/[a-z]S\d{2}E\d/.test(bare));
+	const spaced = bare.replace(/[._-]+/g, ' ');
+	if (unusual && (extra || extras(spaced) || PROMO.test(spaced))) return null;
 	const named = unbracketed(tokened(bare));
 	const stem = OVA_NUMBER.test(named) ? named.replace(ZURG_EXTRA, '') : named;
 	if (SAMPLE.test(stem) || EXTRA_SUFFIX.test(stem)) return null;

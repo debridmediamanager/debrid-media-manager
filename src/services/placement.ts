@@ -1542,6 +1542,14 @@ function countryOf(name: string): { title: string; code: string; names: string[]
 	return { title, code, names: [own, ...words.flatMap((word) => [own + word, word + own])] };
 }
 
+/** Whether an episode's title tells one show from another: every show has a `Pilot`, and a `2화` ("episode 2"). */
+const telling = (title: string): boolean =>
+	!GENERIC.test(title) &&
+	!/^(?:the )?(?:(?:series|season) )?(?:pilot|finale|premiere)(?: (?:episode|part))?(?: \d+)?$/.test(
+		title
+	) &&
+	!/^第?\s*\d+\s*(?:화|회|話|话|集|回)?$/.test(title.normalize('NFC'));
+
 /** Each file's title after its numbers, a lone file's as its release gives it where its name has none. */
 function titlesOf(release: PlaceRequest): string[] {
 	const single = release.files.length === 1;
@@ -1549,11 +1557,10 @@ function titlesOf(release: PlaceRequest): string[] {
 	return release.files.map(({ folder, path }) => {
 		const numbers = fileNumbers(release.name, folder, path, single);
 		if (!numbers) return '';
-		const title =
-			titleOf(path.split('/').pop() ?? path, numbers)?.whole ??
-			(single ? titleOf(release.name, numbers)?.whole : undefined);
+		const given = [titleOf(path.split('/').pop() ?? path, numbers)?.whole];
+		if (single) given.push(titleOf(release.name, numbers)?.whole);
 		// a show's name after a token that comes first is no title: `[S01E02] Big Mouth`
-		return title && !GENERIC.test(title) && letters(title) !== show ? title : '';
+		return given.find((title) => title && telling(title) && letters(title) !== show) ?? '';
 	});
 }
 
@@ -1577,7 +1584,7 @@ async function titledSo(
 	const score = { alike: 0, other: 0, letters: 0, sure: false };
 	const own = (name: unknown) => {
 		const text = typeof name === 'string' ? titleText(name)?.whole : undefined;
-		return text && !GENERIC.test(text) ? letters(text) : '';
+		return text && telling(text) ? letters(text) : '';
 	};
 	const same = (asked: string, name: string) =>
 		asked === name ||
@@ -1659,24 +1666,30 @@ async function yearsOf(
 	const yearIn = (date: unknown) =>
 		typeof date === 'string' && date ? Number(date.slice(0, 4)) : null;
 	const details = await sources.show(there.tmdbId!);
-	const file = there.files.find((file) => file.season);
-	const season = details?.seasons?.find((row: any) => row?.season_number === file?.season);
-	const episode = file?.season
-		? (await sources.season(there.tmdbId!, file.season))?.episodes?.find(
-				(row: any) => row?.episode_number === file.episode
-			)
-		: undefined;
-	return {
-		began: yearIn(details?.first_air_date),
-		aired: [yearIn(season?.air_date), yearIn(episode?.air_date)],
-	};
+	const aired: (number | null)[] = [];
+	// all of them: a season's episodes air in two years as often as in one
+	for (const number of new Set(there.files.map((file) => file.season))) {
+		if (!number) continue;
+		aired.push(
+			yearIn(details?.seasons?.find((row: any) => row?.season_number === number)?.air_date)
+		);
+		const placed = new Set(
+			there.files.filter((file) => file.season === number).map((file) => file.episode)
+		);
+		for (const row of (await sources.season(there.tmdbId!, number))?.episodes ?? [])
+			if (placed.has(row?.episode_number)) aired.push(yearIn(row?.air_date));
+	}
+	return { began: yearIn(details?.first_air_date), aired };
 }
+
+const TWO_YEARS_MS = 2 * 365 * 24 * 60 * 60 * 1000;
 
 /**
  * Of shows a release is placed on, those of the year its name gives: begun in it, or airing the
  * episode or its season then (`Deal.or.No.Deal.UK.2023.S02E66` is the series of 2023,
  * `The.Equalizer.2023.S03E10` the one that aired it), else begun a year either side of it.
- * `unsure` where one of the name begun that year does not list the episode and none aired it then.
+ * `unsure` where one of the name begun that year does not list the episode, though it may yet, and
+ * none aired it then.
  */
 async function ofYear(
 	year: number | null,
@@ -1688,19 +1701,28 @@ async function ofYear(
 	const years = await Promise.all(shows.map((there) => yearsOf(there, sources)));
 	const placedOn = new Set(shows.map((there) => there.tmdbId));
 	let unlisted = false;
-	for (const id of named)
-		unlisted ||=
-			!placedOn.has(id) &&
-			String((await sources.show(id))?.first_air_date ?? '').startsWith(`${year}`);
+	let behind = false;
+	for (const id of named) {
+		if (placedOn.has(id)) continue;
+		const show = await sources.show(id);
+		if (!String(show?.first_air_date ?? '').startsWith(`${year}`)) continue;
+		unlisted = true;
+		// the list of a show long over is whole: 2005's American Deal or No Deal has no season 11
+		behind ||= (show?.seasons ?? []).some(
+			(row: any) => Date.parse(row?.air_date ?? '') > Date.now() - TWO_YEARS_MS
+		);
+	}
 	const aired = shows.filter((_, at) => years[at].aired.includes(year));
 	const begun = shows.filter((_, at) => years[at].began === year);
-	if (unlisted) {
+	if (behind) {
 		const others = aired.filter((there) => !begun.includes(there));
 		return others.length ? { shows: others, unsure: false } : { shows: begun, unsure: true };
 	}
 	const then = shows.filter((there) => begun.includes(there) || aired.includes(there));
 	if (then.length) return { shows: then, unsure: false };
-	const near = shows.filter((_, at) => Math.abs((years[at].began ?? 0) - year) === 1);
+	const near = shows.filter(
+		(_, at) => !unlisted && Math.abs((years[at].began ?? 0) - year) === 1
+	);
 	return { shows: near.length ? near : shows, unsure: !near.length };
 }
 

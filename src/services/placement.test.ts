@@ -3576,6 +3576,60 @@ describe('releases zurg asked about that DMM placed nowhere (PlacementMiss, 2026
 	});
 
 	it.each([
+		// TheTVDB titles the Korean series' own so, which says only its number
+		[
+			'Big.Mouth.S01E01',
+			'Big.Mouth.2017.S01E02.1080p.NF.WEB-DL',
+			'S01E02 - 2화.mkv',
+			1500,
+			[74204, 1, 2],
+		],
+		// every show has a pilot; the release titles it as the Australian series does
+		[
+			'The.Office.S01E05',
+			'The.Office.2024.S01E01.IRL.1080p.AMZN.WEB-DL',
+			'S01E01 - Pilot.mkv',
+			1380,
+			[256480, 1, 1],
+		],
+		// the American series of that year ended years ago with no season 11
+		[
+			'Deal.or.No.Deal.2023.S03E11',
+			'Deal.or.No.Deal.2005.S11E02.1080p.ALL4.WEB-DL',
+			undefined,
+			undefined,
+			[2462, 11, 2],
+		],
+	] as const)(
+		'keeps what was placed rightly before: %s as %s',
+		async (like, name, path, duration, placed) => {
+			expect(await askAs(like, name, path, duration)).toEqual(placed);
+		}
+	);
+
+	it('takes the year of any episode of a pack for its year', async () => {
+		// S9E9 aired in December 2012, S9E10 in January 2013
+		const { request } = showsOfOneName.cases.find((c) =>
+			c.request.name.startsWith('The.Office')
+		)!;
+		const { releases } = await place(
+			[
+				{
+					...(request as PlaceRequest),
+					name: 'The.Office.S09.2013.1080p.WEB-DL',
+					files: ['S09E09.mkv', 'S09E10.mkv'].map((path) => ({ path, folder: '' })),
+				},
+			],
+			Infinity,
+			recordedSources(showsOfOneName.answers),
+			async (list) => list.map(() => null)
+		);
+		expect([releases[0].tmdbId, ...releases[0].files.map((f) => f.episode)]).toEqual([
+			2316, 9, 10,
+		]);
+	});
+
+	it.each([
 		['Big.Mouth.S01E02.1080p.NF.WEB-DL', '[S01E02] Big Mouth.mkv'],
 		['Big.Mouth.S01E02.Todos.Sangran.1080p.NF.WEB-DL', undefined],
 	])("takes the service's own show where no title agrees: %s", async (name, path) => {
