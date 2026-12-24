@@ -26,6 +26,7 @@ vi.mock('@/services/rateLimit/withRateLimit', async (importOriginal) => ({
 }));
 vi.mock('@/services/placement', () => ({
 	placeReleases: vi.fn(),
+	readOnce: (sources: object) => sources,
 	skipped: () => ({ kind: null, imdbId: null, tmdbId: null, files: [], skipped: true }),
 	titled: vi.fn(async (release: object) => ({ ...release, title: 'Titled' })),
 	cachedSources: { show: vi.fn(async () => null), find: vi.fn(async () => null) },

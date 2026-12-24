@@ -4,6 +4,7 @@ import { PlacementMissService } from '@/services/database/placementMisses';
 import {
 	cachedSources,
 	PLACEMENT_RULES,
+	readOnce,
 	skipped,
 	titled,
 	type Identify,
@@ -134,7 +135,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			// a name content-identifier could not be asked about is answered `skipped`
 			return results.map((result) => result ?? (complete ? null : undefined));
 		};
-		const placed = await placeWithin(releases, identify, cachedSources, {
+		// one set of answers for the placing and the names after it
+		const sources = readOnce(cachedSources);
+		const placed = await placeWithin(releases, identify, sources, {
 			deadline: started + BUDGET_MS,
 			answerBy: started + ANSWER_MS,
 		});
@@ -148,7 +151,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		const unnamed = new Set<number>();
 		const named = await Promise.all(
 			placed.releases.map(async (r, at) => {
-				let release = await Promise.race([titled(r, cachedSources), limit]);
+				let release = await Promise.race([titled(r, sources), limit]);
 				if (!release) {
 					unnamed.add(at);
 					release = skipped(releases[at]);

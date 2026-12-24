@@ -21,11 +21,13 @@ vi.mock('./database/mdblistCache', () => ({
 
 const axiosMocks = vi.hoisted(() => ({
 	get: vi.fn(),
+	post: vi.fn(),
 }));
 
 vi.mock('axios', () => ({
 	default: {
 		get: axiosMocks.get,
+		post: axiosMocks.post,
 	},
 }));
 
@@ -805,5 +807,59 @@ describe('MetadataCacheService getTmdbPassthrough', () => {
 			'tmdb_api',
 			season
 		);
+	});
+
+	// 618 of the 697 season pages placement fetched again in an hour had ended over two years
+	// before (production, 2026-12-24): each pack of an old show waited for TMDB season by season.
+	const daysAgo = (days: number) =>
+		new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+	const readSeason = async (path: string, episodes: unknown, ageHours: number) => {
+		process.env.TMDB_KEY = 'dmm-key';
+		delete process.env.TMDB_READ_TOKEN;
+		const fresh = { episodes: [{ episode_number: 1, name: 'fresh' }] };
+		cacheFactory.current!.getWithMetadata.mockResolvedValue({
+			data: { episodes },
+			updatedAt: new Date(Date.now() - ageHours * 3600000),
+		});
+		axiosMocks.get.mockResolvedValue({ data: fresh });
+		const answer = await new MetadataCacheService().getTmdbPassthrough(path, {});
+		return answer === fresh ? 'fetched' : 'cached';
+	};
+
+	it('keeps a season that ended years ago for a week', async () => {
+		const ended = [{ air_date: '1996-03-01' }, { air_date: '1996-03-08' }, { air_date: null }];
+		expect(await readSeason('tv/100/season/2', ended, 6 * 24)).toBe('cached');
+		expect(await readSeason('tv/100/season/2', ended, 8 * 24)).toBe('fetched');
+	});
+
+	it('still asks for a season airing, lately ended or undated after 12 hours', async () => {
+		for (const last of [-7, 3, 400])
+			expect(
+				await readSeason(
+					'tv/100/season/2',
+					[{ air_date: '1996-03-01' }, { air_date: daysAgo(last) }],
+					13
+				)
+			).toBe('fetched');
+		expect(await readSeason('tv/100/season/2', [{ air_date: null }], 13)).toBe('fetched');
+		expect(await readSeason('tv/100/season/2', [], 13)).toBe('fetched');
+	});
+
+	it("keeps TheTVDB's list of a show long ended for three days, and an airing one for 12 hours", async () => {
+		process.env.TVDB_API_KEY = 'tvdb-key';
+		const read = async (aired: string, ageHours: number) => {
+			const fresh = { data: { episodes: [] } };
+			cacheFactory.current!.getWithMetadata.mockResolvedValue({
+				data: { data: { episodes: [{ aired: '1990-01-01' }, { aired }] } },
+				updatedAt: new Date(Date.now() - ageHours * 3600000),
+			});
+			axiosMocks.post.mockResolvedValue({ data: { data: { token: 't' } } });
+			axiosMocks.get.mockResolvedValue({ data: fresh });
+			const answer = await new MetadataCacheService().getTvdb('series/1/episodes/default');
+			return answer === fresh ? 'fetched' : 'cached';
+		};
+		expect(await read('1994-05-01', 70)).toBe('cached');
+		expect(await read('1994-05-01', 74)).toBe('fetched');
+		expect(await read(daysAgo(5), 13)).toBe('fetched');
 	});
 });

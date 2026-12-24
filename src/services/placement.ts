@@ -262,6 +262,40 @@ export interface PlacementSources {
 	onePace?(): OnePaceCatalogue;
 }
 
+const readsOnce = new WeakSet<PlacementSources>();
+
+/**
+ * `sources`, each question asked once however many times placement needs its answer: every look
+ * reads its show again, so twelve releases of Shameless asked for shows 218 times (2026-12-24),
+ * each a row read from the database and parsed. For one batch, as what it holds is never read
+ * again; an answer that could not be had (null) is asked for again. Callers never change an answer.
+ */
+export function readOnce(sources: PlacementSources): PlacementSources {
+	if (readsOnce.has(sources)) return sources;
+	const answers = new Map<string, Promise<unknown>>();
+	const once = new Proxy(sources, {
+		get: (target, name, receiver) => {
+			const read = Reflect.get(target, name, receiver);
+			// One Pace's list is held by the process, and is no promise
+			if (typeof read !== 'function' || name === 'onePace') return read;
+			return (...args: unknown[]) => {
+				const key = `${String(name)}|${JSON.stringify(args)}`;
+				const known = answers.get(key);
+				if (known) return known;
+				const answer = Promise.resolve(read.apply(target, args));
+				const forget = () => {
+					if (answers.get(key) === answer) answers.delete(key);
+				};
+				answers.set(key, answer);
+				answer.then((value) => value == null && forget(), forget);
+				return answer;
+			};
+		},
+	});
+	readsOnce.add(once);
+	return once;
+}
+
 /** Releases placed at once; each one's files go one after another, sharing its lookups. */
 const CONCURRENCY = 4;
 
@@ -313,7 +347,7 @@ export async function placeReleases(
 	};
 	try {
 		return await batches.run(batch, () =>
-			placeBatch(releases, identify, sources, deadline, onPlaced)
+			placeBatch(releases, identify, readOnce(sources), deadline, onPlaced)
 		);
 	} finally {
 		// work the batch started and left running, such as a cache's refresh, keeps its store

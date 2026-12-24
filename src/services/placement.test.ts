@@ -7,6 +7,7 @@ import {
 	cachedSources,
 	namedPlacesFewer,
 	placeReleases,
+	readOnce,
 	titled,
 	type Identify,
 	type PlacedRelease,
@@ -676,6 +677,51 @@ describe("a batch's reads of its files' names", () => {
 			[[1, 3, 'tmdb']],
 			[[1, 3, 'absolute']],
 		]);
+	});
+});
+
+describe("a batch's reads of its sources", () => {
+	// every look read its show again: twelve releases of one show asked for shows 218 times
+	// (2026-12-24), each a database row fetched and parsed
+	it('ask each question once a batch, and never change an answer', async () => {
+		const freeze = (value: any): any => {
+			if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+				Object.freeze(value);
+				Object.values(value).forEach(freeze);
+			}
+			return value;
+		};
+		const asked: string[] = [];
+		const recorded = recordedSources(freeze(structuredClone(kitchenNightmares.answers))) as any;
+		const counted = Object.fromEntries(
+			Object.entries(recorded).map(([name, read]: [string, any]) => [
+				name,
+				async (...args: unknown[]) => {
+					const answer = await read(...args);
+					if (answer !== null) asked.push(`${name}|${JSON.stringify(args)}`);
+					return answer;
+				},
+			])
+		) as unknown as PlacementSources;
+		const request = kitchenNightmares.request as PlaceRequest;
+		const alone = await place(
+			[request],
+			Infinity,
+			recordedSources(kitchenNightmares.answers)
+		);
+		const { releases } = await place([request, request, request], Infinity, counted);
+		expect(releases).toEqual([1, 2, 3].map(() => alone.releases[0]));
+		expect(asked).toEqual([...new Set(asked)]);
+	});
+
+	it('ask again for an answer that could not be had', async () => {
+		const show = vi.fn().mockResolvedValueOnce(null).mockResolvedValue({ name: 'Lost' });
+		const sources = readOnce({ show } as unknown as PlacementSources);
+		expect(await sources.show(1)).toBeNull();
+		expect(await sources.show(1)).toEqual({ name: 'Lost' });
+		expect(await sources.show(1)).toEqual({ name: 'Lost' });
+		expect(show).toHaveBeenCalledTimes(2);
+		expect(readOnce(sources)).toBe(sources);
 	});
 });
 

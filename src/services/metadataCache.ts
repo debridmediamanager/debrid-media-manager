@@ -1,5 +1,7 @@
 import {
 	cinemetaReleaseSignals,
+	episodeListReleaseSignals,
+	isMetadataStillMoving,
 	metadataMaxAge,
 	omdbReleaseSignals,
 	tmdbMovieReleaseSignals,
@@ -88,6 +90,8 @@ export class MetadataCacheService {
 		POPULAR: 21600000, // 6 hours
 		TOP_LISTS: 86400000, // 24 hours
 		EPISODE_SCHEDULE: 43200000, // 12 hours
+		// TheTVDB's list of a show whose last episode is years old: a revival joins it
+		SETTLED_EPISODES: 259200000, // 3 days
 		// TV series metadata can change as new seasons are added
 		TV_SERIES: 604800000, // 7 days
 		// Movie metadata looks static, but a row is written the first time anyone
@@ -146,6 +150,20 @@ export class MetadataCacheService {
 		settledMaxAge: number
 	): MaxAge {
 		return (cached: unknown) => metadataMaxAge(signals(cached), settledMaxAge);
+	}
+
+	/**
+	 * The lifetime of a list of episodes, by its newest one: a season that ended years ago is kept
+	 * for `settledMaxAge`, one still airing or with no dates for 12 hours. Of the season pages
+	 * placement fetched again in an hour, 89% were of seasons over two years old (2026-12-24).
+	 */
+	private episodesMaxAge(settledMaxAge: number): MaxAge {
+		return (cached: unknown) => {
+			const signals = episodeListReleaseSignals(cached);
+			return signals.latestEpisode && !isMetadataStillMoving(signals)
+				? settledMaxAge
+				: this.CACHE_DURATIONS.EPISODE_SCHEDULE;
+		};
 	}
 
 	/** Writes a row, logging rather than failing when the cache table is unavailable. */
@@ -590,7 +608,7 @@ export class MetadataCacheService {
 				{ headers: { Authorization: `Bearer ${token}` } },
 				path.startsWith('search/')
 					? this.CACHE_DURATIONS.ID_MAPPING
-					: this.CACHE_DURATIONS.EPISODE_SCHEDULE
+					: this.episodesMaxAge(this.CACHE_DURATIONS.SETTLED_EPISODES)
 			);
 		} catch (error) {
 			this.tvdbToken = null;
@@ -614,7 +632,9 @@ export class MetadataCacheService {
 			: path.startsWith('find/')
 				? this.CACHE_DURATIONS.ID_MAPPING
 				: /^tv\/\d+\/season\/|^tv\/(\d+\/episode_groups|episode_group\/)/.test(path)
-					? this.CACHE_DURATIONS.EPISODE_SCHEDULE
+					? /^tv\/\d+\/season\/\d+$/.test(path)
+						? this.episodesMaxAge(this.CACHE_DURATIONS.TV_SERIES)
+						: this.CACHE_DURATIONS.EPISODE_SCHEDULE
 					: /^tv\/\d+$/.test(path)
 						? this.freshnessMaxAge(tmdbTvReleaseSignals, this.CACHE_DURATIONS.TV_SERIES)
 						: /^movie\/\d+$/.test(path)

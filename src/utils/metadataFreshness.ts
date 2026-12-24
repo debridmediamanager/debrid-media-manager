@@ -183,6 +183,18 @@ export function tmdbTvReleaseSignals(data: any): ReleaseSignals {
 	};
 }
 
+/** Release signals out of TMDB's `/tv/{id}/season/{n}`, or a page of TheTVDB's `/series/{id}/episodes`. */
+export function episodeListReleaseSignals(data: any): ReleaseSignals {
+	const episodes = data?.episodes ?? data?.data?.episodes;
+	return {
+		latestEpisode: latestDate(
+			(Array.isArray(episodes) ? episodes : []).map(
+				(episode: any) => episode?.air_date ?? episode?.aired
+			)
+		),
+	};
+}
+
 /** Release signals out of Trakt's `/shows/{id}/seasons?extended=full`. */
 export function traktSeasonsReleaseSignals(data: any): ReleaseSignals {
 	const seasons = Array.isArray(data) ? data : [];
