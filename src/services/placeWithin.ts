@@ -40,8 +40,8 @@ export async function placeWithin(
 ): Promise<
 	Placed & {
 		settled: Promise<unknown> | null;
-		/** To call with whether the caller was still there when the answer was written. */
-		sent: (reached: boolean) => Promise<void>;
+		/** To call once answered, with which releases the caller was there to get. */
+		sent: (reached: (at: number) => boolean) => Promise<void>;
 	}
 > {
 	const keys = releases.map(keyOf);
@@ -60,13 +60,11 @@ export async function placeWithin(
 			releases: all,
 			complete: all.every((release) => !release.skipped),
 			settled,
-			sent: async (reached: boolean) => {
-				if (!reached) await Promise.all(left.map((at) => keep(at, out[at])));
-				else {
-					// an empty value reads as none
-					const taken = keys.filter((_, at) => kept[at]);
-					if (taken.length) await cache().set(taken.map((key) => [key, '', 1]));
-				}
+			sent: async (reached: (at: number) => boolean) => {
+				await Promise.all(left.map((at) => !reached(at) && keep(at, out[at])));
+				// an empty value reads as none
+				const taken = keys.filter((_, at) => kept[at] && reached(at));
+				if (taken.length) await cache().set(taken.map((key) => [key, '', 1]));
 			},
 		};
 	};

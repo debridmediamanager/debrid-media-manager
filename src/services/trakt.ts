@@ -64,7 +64,7 @@ export const getMediaData = async (
 		const response = await axios.get<TraktMediaItem[]>(`${TRAKT_API_URL}/${endpoint}`, {
 			headers,
 			params: { extended: 'full' },
-			timeout: 10_000,
+			signal: AbortSignal.timeout(10_000),
 		});
 
 		return response.data;

@@ -56,7 +56,7 @@ describe('placeWithin', () => {
 	it('keeps everything placed for a caller that hung up, before its limit or after', async () => {
 		slow = { 'gone-b': 150 };
 		const first = await ask(['gone-a', 'gone-b'], 50);
-		await first.sent(false);
+		await first.sent(() => false);
 		await first.settled;
 		work.length = 0;
 		const second = await ask(['gone-a', 'gone-b'], 1000);
@@ -65,10 +65,10 @@ describe('placeWithin', () => {
 	});
 
 	it('places again what a caller already has, so a changed source is read', async () => {
-		await (await ask(['fresh'], 1000)).sent(false);
-		await (await ask(['fresh'], 1000)).sent(true);
+		await (await ask(['fresh'], 1000)).sent(() => false);
+		await (await ask(['fresh'], 1000)).sent(() => true);
 		expect(work).toEqual(['fresh']);
-		await (await ask(['fresh'], 1000)).sent(true);
+		await (await ask(['fresh'], 1000)).sent(() => true);
 		await ask(['fresh'], 1000);
 		expect(work).toEqual(['fresh', 'fresh', 'fresh']);
 	});

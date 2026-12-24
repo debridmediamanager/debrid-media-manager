@@ -145,12 +145,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		const limit = new Promise<null>((resolve) => {
 			timer = setTimeout(() => resolve(null), Math.max(0, started + NAMED_MS - Date.now()));
 		});
-		let unnamed = false;
+		const unnamed = new Set<number>();
 		const named = await Promise.all(
 			placed.releases.map(async (r, at) => {
 				let release = await Promise.race([titled(r, cachedSources), limit]);
 				if (!release) {
-					unnamed = true;
+					unnamed.add(at);
 					release = skipped(releases[at]);
 				}
 				return parts
@@ -165,13 +165,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		void misses
 			.record(releases, placed.releases, PLACEMENT_RULES)
 			.catch((error) => console.error('Failed to record placement misses', error));
-		const reached = !res.destroyed && !unnamed;
+		const reached = !res.destroyed;
 		res.status(200).json({
 			releases: named,
-			complete: placed.complete && !unnamed,
+			complete: placed.complete && !unnamed.size,
 			rules: PLACEMENT_RULES,
 		});
-		await placed.sent(reached);
+		await placed.sent((at) => reached && !unnamed.has(at));
 		return;
 	} catch (error) {
 		console.error('Failed to place sponsor releases', error);
