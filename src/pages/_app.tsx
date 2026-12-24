@@ -8,7 +8,7 @@ import '@/styles/globals.css';
 import { markHydrated } from '@/utils/bootGuard';
 import { redeemBrowserHandoff } from '@/utils/browserHandoff';
 import { bridgePageCache } from '@/utils/pageCacheBridge';
-import { restoreScroll } from '@/utils/scrollRestore';
+import { restoreScroll, saveScroll } from '@/utils/scrollRestore';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -41,7 +41,7 @@ export default function App({ Component, pageProps }: AppWithProvidersProps) {
 	useEffect(() => {
 		// Save scroll position before route changes
 		const handleRouteChangeStart = (url: string) => {
-			sessionStorage.setItem(`scrollPos_${router.asPath}`, window.scrollY.toString());
+			saveScroll(router.asPath);
 		};
 
 		// Restore scroll position after route changes
