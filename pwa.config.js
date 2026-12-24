@@ -1,6 +1,18 @@
 const { randomUUID } = require('node:crypto');
 const offlineRevision = randomUUID();
 
+// Recharts, 370 KB, is drawn by the two status pages only. Webpack gives its chunk a bare
+// number, so it is known by what is in it.
+const isCharts = (module) => /[\\/]node_modules[\\/]recharts[\\/]/.test(module.resource ?? '');
+const holdsCharts = (file, { chunks, chunkGraph }) =>
+	Array.from(chunks).some(
+		(chunk) =>
+			chunk.files.has(file) &&
+			Array.from(chunkGraph.getChunkModulesIterable(chunk)).some((module) =>
+				(module.modules ?? [module]).some(isCharts)
+			)
+	);
+
 module.exports = {
 	swSrc: 'src/service-worker.ts',
 	swDest: 'public/service-worker.js',
@@ -23,7 +35,7 @@ module.exports = {
 		// browser with a service worker), the admin pages, and the status pages' charts.
 		/chunks\/polyfills-/,
 		/chunks\/pages\/admin\//,
-		/chunks\/charts[.-]/,
+		({ asset, compilation }) => holdsCharts(asset.name, compilation),
 	],
 	manifestTransforms: [
 		async (entries) => ({

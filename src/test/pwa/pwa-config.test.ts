@@ -2,7 +2,20 @@ import { globSync } from 'glob';
 import { describe, expect, it } from 'vitest';
 
 const config = require('../../../pwa.config.js');
-const excluded = (path: string) => config.exclude.some((re: RegExp) => re.test(path));
+const RECHARTS = { resource: '/app/node_modules/recharts/es6/index.js' };
+const chunk = (file: string, modules: object[]) => ({ files: new Set([file]), modules });
+const compilation = {
+	chunks: new Set([
+		chunk('static/chunks/4729.js', [RECHARTS]),
+		chunk('static/chunks/4730.js', [{ modules: [{ resource: '/app/src/a.ts' }, RECHARTS] }]),
+		chunk('static/chunks/main.js', [{ resource: '/app/src/a.ts' }]),
+	]),
+	chunkGraph: { getChunkModulesIterable: (c: { modules: object[] }) => c.modules },
+};
+const excluded = (path: string) =>
+	config.exclude.some((rule: RegExp | ((of: object) => boolean)) =>
+		rule instanceof RegExp ? rule.test(path) : rule({ asset: { name: path }, compilation })
+	);
 
 describe('pwa.config', () => {
 	it('precaches neither source maps, manifests nor the dynamic css manifest', () => {
@@ -23,7 +36,8 @@ describe('pwa.config', () => {
 	it('leaves scripts most visitors never run to load when they are needed', () => {
 		expect(excluded('static/chunks/polyfills-42372ed1.js')).toBe(true);
 		expect(excluded('static/chunks/pages/admin/settings-1a2b.js')).toBe(true);
-		expect(excluded('static/chunks/charts.6d4faf08.js')).toBe(true);
+		expect(excluded('static/chunks/4729.js')).toBe(true);
+		expect(excluded('static/chunks/4730.js')).toBe(true);
 		expect(excluded('static/chunks/pages/library-1a2b.js')).toBe(false);
 	});
 
