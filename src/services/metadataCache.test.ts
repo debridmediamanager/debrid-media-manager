@@ -863,3 +863,66 @@ describe('MetadataCacheService getTmdbPassthrough', () => {
 		expect(await read(daysAgo(5), 13)).toBe('fetched');
 	});
 });
+
+describe('MetadataCacheService getTmdbEpisodeIds', () => {
+	// TMDB's answers for Breaking Bad's S1E1 and E2, and what it leaves out for an episode it does
+	// not have (`tv/1396?append_to_response=season/1/episode/99/external_ids,…`, 2026-12-24)
+	const PILOT = { imdb_id: 'tt0959621', tvdb_id: 349232 };
+	const SECOND = { imdb_id: 'tt1054724', tvdb_id: 349233 };
+	const part = (episode: number) => `season/1/episode/${episode}/external_ids`;
+	const appended = () =>
+		axiosMocks.get.mock.calls.map(([url]) =>
+			new URL(url).searchParams.get('append_to_response')!.split(',')
+		);
+	beforeEach(() => {
+		process.env.TMDB_KEY = 'dmm-key';
+		delete process.env.TMDB_READ_TOKEN;
+	});
+
+	it('asks TMDB for the episodes not cached together, and keeps each', async () => {
+		cacheFactory.current!.getManyWithMetadata.mockResolvedValue(
+			new Map([[`tmdb_api_tv/1396/${part(1)}`, { data: PILOT, updatedAt: new Date() }]])
+		);
+		axiosMocks.get.mockResolvedValue({ data: { name: 'Breaking Bad', [part(2)]: SECOND } });
+		const service = new MetadataCacheService();
+		const answers = await Promise.all(
+			[1, 2, 99, 2].map((episode) => service.getTmdbEpisodeIds(1396, 1, episode))
+		);
+		expect(answers).toEqual([PILOT, SECOND, null, SECOND]);
+		expect(appended()).toEqual([[part(2), part(99)]]);
+		expect(cacheFactory.current!.set.mock.calls).toEqual([
+			[`tmdb_api_tv/1396/${part(2)}`, 'tmdb_api', SECOND],
+		]);
+	});
+
+	it('asks for no more than the twenty TMDB answers at once', async () => {
+		axiosMocks.get.mockImplementation(async (url: string) => ({
+			data: Object.fromEntries(
+				new URL(url).searchParams
+					.get('append_to_response')!
+					.split(',')
+					.map((key) => [key, { key }])
+			),
+		}));
+		const service = new MetadataCacheService();
+		const answers = await Promise.all(
+			Array.from({ length: 45 }, (_, n) => service.getTmdbEpisodeIds(456, 1, n + 1))
+		);
+		expect(answers).toEqual(Array.from({ length: 45 }, (_, n) => ({ key: part(n + 1) })));
+		expect(appended().map((parts) => parts.length)).toEqual([20, 20, 5]);
+	});
+
+	it('serves an old answer, and fails only the episodes it holds none of, when TMDB cannot be asked', async () => {
+		cacheFactory.current!.getManyWithMetadata.mockResolvedValue(
+			new Map([[`tmdb_api_tv/1396/${part(1)}`, { data: PILOT, updatedAt: new Date(0) }]])
+		);
+		axiosMocks.get.mockRejectedValue(new Error('socket hang up'));
+		const service = new MetadataCacheService();
+		const [first, second] = await Promise.allSettled([
+			service.getTmdbEpisodeIds(1396, 1, 1),
+			service.getTmdbEpisodeIds(1396, 1, 2),
+		]);
+		expect(first).toEqual({ status: 'fulfilled', value: PILOT });
+		expect(second.status).toBe('rejected');
+	});
+});

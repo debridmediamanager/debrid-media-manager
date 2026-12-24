@@ -59,6 +59,9 @@ const ADULT_CHECK_SPACING_MS = 200;
 /** Clean titles that make an answer worth sending without waiting on TMDB for more. */
 const CLEAN_ENOUGH = 50;
 
+/** The most answers TMDB appends to one request; it refuses 21. */
+const TMDB_APPENDS = 20;
+
 export class MetadataCacheService {
 	private cache = getMdblistCacheService();
 
@@ -618,6 +621,96 @@ export class MetadataCacheService {
 			if (config) config.data = undefined;
 			throw error;
 		}
+	}
+
+	private episodeIdsAsked = new Map<
+		string,
+		{ part: string; resolve: (ids: any) => void; reject: (error: unknown) => void }[]
+	>();
+
+	/**
+	 * TMDB's external ids of an episode (`tv/{id}/season/{n}/episode/{e}/external_ids`), null where
+	 * it has no such episode. Those asked for in one turn are read together, and the ones not cached
+	 * asked of TMDB twenty to a request: placement asked for each apart, 611 of its 3,700 provider
+	 * requests in an hour (2026-12-24), a long show's by the hundred at once.
+	 */
+	async getTmdbEpisodeIds(tmdbId: number, season: number, episode: number): Promise<any | null> {
+		this.requireTmdbAuth();
+		try {
+			return await new Promise((resolve, reject) => {
+				const show = String(tmdbId);
+				const waiting = this.episodeIdsAsked.get(show);
+				const ask = {
+					part: `season/${season}/episode/${episode}/external_ids`,
+					resolve,
+					reject,
+				};
+				if (waiting) {
+					waiting.push(ask);
+					return;
+				}
+				this.episodeIdsAsked.set(show, [ask]);
+				setImmediate(() => {
+					const asked = this.episodeIdsAsked.get(show)!;
+					this.episodeIdsAsked.delete(show);
+					void this.readEpisodeIds(show, [...new Set(asked.map(({ part }) => part))]).then(
+						(read) =>
+							asked.forEach((one) => {
+								const answer = read.get(one.part);
+								if (answer && 'error' in answer) one.reject(answer.error);
+								else one.resolve(answer?.ids ?? null);
+							}),
+						(error) => asked.forEach((one) => one.reject(error))
+					);
+				});
+			});
+		} catch (error) {
+			if (error instanceof ProviderCooldownError) noteProviderGap(error.retryAfterMs);
+			throw error;
+		}
+	}
+
+	/** Each part's ids, or the error TMDB's request for them ended in where no older answer is held. */
+	private async readEpisodeIds(
+		show: string,
+		parts: string[]
+	): Promise<Map<string, { ids: any } | { error: unknown }>> {
+		const auth = this.requireTmdbAuth();
+		const keyOf = (part: string) => `tmdb_api_tv/${show}/${part}`;
+		const held = await this.cache.getManyWithMetadata(parts.map(keyOf)).catch((error) => {
+			console.error('[MetadataCache] Failed to read episode ids', error);
+			return new Map<string, { data: any; updatedAt: Date }>();
+		});
+		const out = new Map<string, { ids: any } | { error: unknown }>();
+		const due: string[] = [];
+		for (const part of parts) {
+			const row = held.get(keyOf(part));
+			if (row) out.set(part, { ids: row.data });
+			if (!row || this.isCacheExpired(row.updatedAt, this.CACHE_DURATIONS.ID_MAPPING))
+				due.push(part);
+		}
+		for (let at = 0; at < due.length; at += TMDB_APPENDS) {
+			const chunk = due.slice(at, at + TMDB_APPENDS);
+			try {
+				const { data } = await this.upstreamGet(
+					tmdbUrl(`/tv/${show}`, { append_to_response: chunk.join(',') }, auth),
+					tmdbRequestConfig(auth)
+				);
+				// an episode TMDB does not have is left out of its answer
+				const found = chunk.filter((part) => data?.[part]);
+				for (const part of found) out.set(part, { ids: data[part] });
+				await Promise.all(
+					found.map((part) => this.store(keyOf(part), 'tmdb_api', data[part]))
+				);
+			} catch (error) {
+				logProviderFailure(
+					`[MetadataCache] Fetch failed for ${chunk.length} episodes' ids of tv/${show}`,
+					error
+				);
+				for (const part of chunk) if (!out.has(part)) out.set(part, { error });
+			}
+		}
+		return out;
 	}
 
 	async getTmdbPassthrough(path: string, params: Record<string, string>): Promise<any> {

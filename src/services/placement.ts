@@ -262,7 +262,8 @@ export interface PlacementSources {
 	onePace?(): OnePaceCatalogue;
 }
 
-const readsOnce = new WeakSet<PlacementSources>();
+/** The sources each `readOnce` reads: what outlives a batch is kept by them, and read from them. */
+const origins = new WeakMap<PlacementSources, PlacementSources>();
 
 /**
  * `sources`, each question asked once however many times placement needs its answer: every look
@@ -271,7 +272,7 @@ const readsOnce = new WeakSet<PlacementSources>();
  * again; an answer that could not be had (null) is asked for again. Callers never change an answer.
  */
 export function readOnce(sources: PlacementSources): PlacementSources {
-	if (readsOnce.has(sources)) return sources;
+	if (origins.has(sources)) return sources;
 	const answers = new Map<string, Promise<unknown>>();
 	const once = new Proxy(sources, {
 		get: (target, name, receiver) => {
@@ -292,12 +293,16 @@ export function readOnce(sources: PlacementSources): PlacementSources {
 			};
 		},
 	});
-	readsOnce.add(once);
+	origins.set(once, sources);
 	return once;
 }
 
-/** Releases placed at once; each one's files go one after another, sharing its lookups. */
-const CONCURRENCY = 4;
+/**
+ * Releases placed at once; each one's files go one after another, sharing its lookups. Placing is
+ * mostly waiting on the database: 600 of zurg's releases, a hundred a call, took 41 s four at once,
+ * 29 s eight at once and no less twelve at once (2026-12-24), for the same CPU.
+ */
+const CONCURRENCY = 8;
 
 const unplaced = (path: string): PlacedFile => ({
 	path,
@@ -3748,9 +3753,10 @@ function showAlignment(
 	showId: number,
 	details: any,
 	tvdbId: number,
-	sources: PlacementSources,
+	asked: PlacementSources,
 	order?: 'dvd' | 'alternate'
 ) {
+	const sources = origins.get(asked) ?? asked;
 	const shows = alignments.get(sources) ?? new Map();
 	alignments.set(sources, shows);
 	const at = `${showId}/${order ?? 'default'}`;
@@ -4004,7 +4010,8 @@ const episodeIdCache = new WeakMap<
 >();
 
 /** `showEpisodeIds`, kept as long as TVDB's alignment of the show is. */
-function cachedEpisodeIds(tmdbId: number, sources: PlacementSources): Promise<EpisodeIds | null> {
+function cachedEpisodeIds(tmdbId: number, asked: PlacementSources): Promise<EpisodeIds | null> {
+	const sources = origins.get(asked) ?? asked;
 	const shows = episodeIdCache.get(sources) ?? new Map();
 	episodeIdCache.set(sources, shows);
 	let cached = shows.get(tmdbId);
@@ -4453,12 +4460,7 @@ export const cachedSources: PlacementSources = {
 			: Promise.resolve(null),
 	episodeIds: (tmdbId, season, episode) =>
 		getTmdbAuth()
-			? settle(() =>
-					getMetadataCache().getTmdbPassthrough(
-						`tv/${tmdbId}/season/${season}/episode/${episode}/external_ids`,
-						{}
-					)
-				)
+			? settle(() => getMetadataCache().getTmdbEpisodeIds(tmdbId, season, episode))
 			: Promise.resolve(null),
 	movieTitles: (tmdbId) =>
 		getTmdbAuth()

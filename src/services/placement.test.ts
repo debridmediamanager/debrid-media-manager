@@ -714,6 +714,26 @@ describe("a batch's reads of its sources", () => {
 		expect(asked).toEqual([...new Set(asked)]);
 	});
 
+	// what outlives a batch (TVDB's alignment of a show, its episodes' ids) is kept by the sources
+	// themselves: kept by a batch's own, each batch aligned every show again
+	it("leave a show's alignment to the next batch", async () => {
+		const seasons: string[] = [];
+		const recorded = recordedSources(lost.answers);
+		const sources = {
+			...recorded,
+			season: (id: number, n: number) => {
+				seasons.push(`${id}/${n}`);
+				return recorded.season(id, n);
+			},
+		};
+		const request = { ...lost.requests.rovers, parts: true } as PlaceRequest;
+		const first = await place([request], Infinity, sources);
+		const asked = seasons.splice(0).length;
+		const second = await place([request], Infinity, sources);
+		expect(second.releases).toEqual(first.releases);
+		expect(seasons.length).toBeLessThan(asked);
+	});
+
 	it('ask again for an answer that could not be had', async () => {
 		const show = vi.fn().mockResolvedValueOnce(null).mockResolvedValue({ name: 'Lost' });
 		const sources = readOnce({ show } as unknown as PlacementSources);
