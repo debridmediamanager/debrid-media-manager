@@ -298,6 +298,25 @@ describe('withAuth', () => {
 		expect(localStorage.getItem('dmm_return_url')).toBe('/test?param=value');
 	});
 
+	it('still knows the title when the renewal is refused after going there', async () => {
+		for (const key of ['rd:refreshToken', 'rd:clientId', 'rd:clientSecret'])
+			localStorage.setItem(key, 'x');
+		localStorage.setItem('dmm_return_url', '/show/tt0903747/1');
+		mockUseRealDebridAccessToken.mockReturnValue([null, true, false]);
+		mockUseAllDebridApiKey.mockReturnValue(null);
+		const WrappedComponent = withAuth(() => null);
+		const { rerender } = render(<WrappedComponent />);
+		expect(mockPush).toHaveBeenCalledWith('/show/tt0903747/1');
+
+		mockRouter.asPath = '/show/tt0903747/1';
+		for (const key of ['rd:refreshToken', 'rd:clientId', 'rd:clientSecret'])
+			localStorage.removeItem(key);
+		mockUseRealDebridAccessToken.mockReturnValue([null, false, false]);
+		rerender(<WrappedComponent />);
+		await waitFor(() => expect(mockPush).toHaveBeenLastCalledWith('/start'));
+		expect(localStorage.getItem('dmm_return_url')).toBe('/show/tt0903747/1');
+	});
+
 	it('does not redirect when on start route', () => {
 		mockUseRealDebridAccessToken.mockReturnValue([null, false, false]);
 		mockUseAllDebridApiKey.mockReturnValue(null);
