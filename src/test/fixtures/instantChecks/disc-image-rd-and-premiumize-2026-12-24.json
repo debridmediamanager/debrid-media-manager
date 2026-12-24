@@ -1,0 +1,19 @@
+{
+	"captured": "2026-12-24: the files DMM recorded for one Real-Debrid torrent and Premiumize cache/check for the same hash",
+	"hash": "2f58c5d10c7f7496fc5b5a1da38260971aa48f88",
+	"imdbId": "tt4688366",
+	"premiumize": {
+		"status": "success",
+		"response": [true],
+		"transcoded": [false],
+		"filename": ["."],
+		"filesize": ["7780171776"]
+	},
+	"rdFiles": [
+		{
+			"file_id": 1,
+			"path": "/CSI-Immortality-2015-[DVD9-1-1]-I-Cabarettisti.iso",
+			"bytes": 7780171776
+		}
+	]
+}

@@ -1,16 +1,18 @@
 import { checkOffcloudCache } from '@/services/offcloud';
 import { checkPremiumizeCache } from '@/services/premiumize';
 import { checkCachedStatus } from '@/services/torbox';
+import discImage from '@/test/fixtures/instantChecks/disc-image-rd-and-premiumize-2026-12-24.json';
 import pmCacheCheck from '@/test/fixtures/instantChecks/spiderman3-uhd-premiumize-cache-check.json';
 import rdCheck2 from '@/test/fixtures/instantChecks/spiderman3-uhd-rd-check2.json';
 import tbCheckcached from '@/test/fixtures/instantChecks/spiderman3-uhd-torbox-checkcached.json';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { checkAvailability } from './availability';
+import { checkAvailability, checkPlayableCachedHashes } from './availability';
 import {
 	checkAvailabilityOc,
 	checkAvailabilityPm,
 	checkDatabaseAvailabilityRd,
 	checkDatabaseAvailabilityTb,
+	checkPlayableAvailabilityRd,
 } from './instantChecks';
 
 // Real answers for one hash, captured 2026-10-03 (Fizzy card 169, reported by a
@@ -23,6 +25,8 @@ import {
 
 vi.mock('./availability', () => ({
 	checkAvailabilityByHashes: vi.fn(),
+	checkPlayableCachedHashes: vi.fn(),
+	MAX_PLAYABLE_HASHES: 1000,
 	checkAvailability: vi.fn(),
 	checkAvailabilityAd: vi.fn(),
 	checkAvailabilityAdByHashes: vi.fn(),
@@ -246,5 +250,97 @@ describe('rows described by an addon or by DMM', () => {
 		const { getState, setter } = createStateHarness([row() as any]);
 		await runTb(setter);
 		expect(getState()[0]).toMatchObject({ noVideos: true, tbAvailable: false });
+	});
+});
+
+// Real answers for one DVD, 2026-12-24: Real-Debrid lists a single .iso, which nothing here
+// plays, and Premiumize has it cached. The checks run at once, so any may land first.
+describe('a release without videos that Premiumize and Offcloud hold', () => {
+	const video = [{ file_id: 1, path: '/Example/film.mkv', bytes: 9e9 }];
+	const listing = (files: unknown[]) =>
+		vi
+			.mocked(checkAvailability)
+			.mockResolvedValue({ available: [{ hash: discImage.hash, files }] } as any);
+	const row = () => ({ ...freshRow(), hash: discImage.hash });
+	const checks = {
+		rd: (setter: any) =>
+			checkDatabaseAvailabilityRd(
+				'k',
+				's',
+				discImage.imdbId,
+				[discImage.hash],
+				setter,
+				identity
+			),
+		pm: (setter: any) => checkAvailabilityPm('k', [discImage.hash], setter, identity),
+		oc: (setter: any) => checkAvailabilityOc('k', [discImage.hash], setter, identity),
+	};
+	const orders = [
+		['rd', 'pm', 'oc'],
+		['pm', 'oc', 'rd'],
+		['pm', 'rd', 'oc'],
+		['oc', 'rd', 'pm'],
+	] as (keyof typeof checks)[][];
+	const after = async (order: (keyof typeof checks)[]) => {
+		const { setter, getState } = createStateHarness([row()]);
+		for (const check of order) await checks[check](setter);
+		const { noVideos, pmAvailable, ocAvailable, fileSize } = getState()[0];
+		return { noVideos, pmAvailable, ocAvailable, sized: fileSize > 0 };
+	};
+
+	beforeEach(() => {
+		vi.clearAllMocks();
+		vi.mocked(checkPremiumizeCache).mockResolvedValue([
+			{
+				hash: discImage.hash,
+				cached: discImage.premiumize.response[0],
+				filename: discImage.premiumize.filename[0],
+				filesize: Number(discImage.premiumize.filesize[0]),
+			},
+		]);
+		vi.mocked(checkOffcloudCache).mockResolvedValue([{ hash: discImage.hash, cached: true }]);
+	});
+
+	it.each(orders)('is not marked, in the order %s %s %s', async (...order) => {
+		listing(discImage.rdFiles);
+		expect(await after(order)).toEqual({
+			noVideos: true,
+			pmAvailable: false,
+			ocAvailable: false,
+			sized: true,
+		});
+	});
+
+	it('is not marked once a listing shows that a finished add holds no video', async () => {
+		const added = { ...row(), rdAvailable: true, pmAvailable: true, cloudHits: { pm: true } };
+		const { setter, getState } = createStateHarness([added]);
+		listing(discImage.rdFiles);
+		await checks.rd(setter);
+		expect(getState()[0]).toMatchObject({ rdAvailable: false, pmAvailable: false });
+	});
+
+	it('is marked after all once a listing with a video comes in', async () => {
+		const { setter, getState } = createStateHarness([row()]);
+		listing(discImage.rdFiles);
+		await checks.rd(setter);
+		await checks.pm(setter);
+		await checks.oc(setter);
+		listing(video);
+		await checks.rd(setter);
+		expect(getState()[0]).toMatchObject({ pmAvailable: true, ocAvailable: true });
+	});
+
+	// A hashlist asks RD, AD and Debrid-Link only whether a hash plays, and gets no files
+	it.each([
+		['before', ['rd', 'pm']],
+		['after', ['pm', 'rd']],
+	])('is marked when RD says it plays %s the Premiumize hit', async (_when, order) => {
+		vi.mocked(checkPlayableCachedHashes).mockResolvedValue([discImage.hash]);
+		const { setter, getState } = createStateHarness([{ ...row(), noVideos: true }]);
+		for (const check of order) {
+			if (check === 'pm') await checks.pm(setter);
+			else await checkPlayableAvailabilityRd('k', 's', [discImage.hash], setter);
+		}
+		expect(getState()[0]).toMatchObject({ rdAvailable: true, pmAvailable: true });
 	});
 });

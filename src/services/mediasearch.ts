@@ -13,6 +13,9 @@ export interface FileData {
 	marker?: boolean;
 }
 
+// A Premiumize or Offcloud hit, kept apart from the mark it gives: neither lists files,
+// so the mark also waits on what the other providers' listings say about videos.
+type CloudHits = { pm?: true; oc?: true };
 export type CacheCheck = { state: 'hit' | 'miss' | 'failed' | 'unknown' | 'record'; at: number };
 type CacheChecks = Partial<Record<'tb' | 'rd' | 'ad' | 'dl' | 'pm' | 'oc', CacheCheck>>;
 export type SearchResult = {
@@ -40,6 +43,7 @@ export type SearchResult = {
 	archiveOnly?: ArchiveOnly;
 	cacheChecks?: CacheChecks;
 	noVideos: boolean;
+	cloudHits?: CloudHits;
 	// for cached results in RD
 	medianFileSize: number;
 	biggestFileSize: number;
@@ -92,6 +96,7 @@ export interface EnrichedHashlistTorrent extends HashlistTorrent {
 	tbFiles?: FileData[];
 	archiveOnly?: ArchiveOnly;
 	cacheChecks?: CacheChecks;
+	cloudHits?: CloudHits;
 }
 
 export type ArchiveOnly = Partial<Record<'rd' | 'ad' | 'tb' | 'dl', true>>;

@@ -122,6 +122,7 @@ const createSearchResult = (overrides: Partial<SearchResult> = {}): SearchResult
 	videoCount: overrides.videoCount ?? 1,
 	trackerStats: overrides.trackerStats,
 	tbTransferred: overrides.tbTransferred ?? false,
+	cloudHits: overrides.cloudHits,
 });
 
 const makeTbCachedResponse = (hashes: string[]) => {
@@ -382,6 +383,22 @@ describe('useAvailabilityCheck', () => {
 
 			expect(searchResults[0].adAvailable).toBe(true);
 			expect(mockCheckDatabaseAvailabilityAd).toHaveBeenCalled();
+		});
+
+		it('does not bring back a Premiumize mark a listing cleared while it ran', async () => {
+			// The card as it was clicked; by the end a listing without videos is in
+			const clicked = createSearchResult({ cloudHits: { pm: true } });
+			clicked.pmAvailable = true;
+			searchResults = [{ ...clicked, noVideos: true, pmAvailable: false }];
+			addAd.mockResolvedValue({ id: '123', statusCode: 1, status: 'Downloading' });
+			const { result } = renderAvailabilityHook({ rdKey: null, torboxKey: null });
+
+			await act(async () => {
+				await result.current.checkServiceAvailability(clicked, ['AD']);
+			});
+
+			expect(setSearchResults).toHaveBeenCalled();
+			expect(searchResults[0]).toMatchObject({ adAvailable: false, pmAvailable: false });
 		});
 
 		it('shows already cached message for AD', async () => {

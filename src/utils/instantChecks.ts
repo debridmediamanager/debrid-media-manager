@@ -7,6 +7,7 @@ import {
 import { checkOffcloudCache } from '@/services/offcloud';
 import { checkPremiumizeCache } from '@/services/premiumize';
 import { checkCachedStatus } from '@/services/torbox';
+import { settleCloudMarks } from '@/utils/cloudMarks';
 import { delay } from '@/utils/delay';
 import { Dispatch, SetStateAction } from 'react';
 import { toast } from 'react-hot-toast';
@@ -147,6 +148,9 @@ const applyProviderFiles = <T extends SearchResult | EnrichedHashlistTorrent>(
 	// cached on Premiumize). It leaves an earlier verdict as it was.
 	if (videoFiles.length > 0) torrent.noVideos = false;
 	else if (!archiveOnly[service]) torrent.noVideos = true;
+	// Before settling, which reads it: a manual check may have marked it from a finished add
+	torrent[`${service}Available`] = videoFiles.length > 0;
+	settleCloudMarks(torrent);
 	return videoFiles.length > 0;
 };
 
@@ -470,12 +474,12 @@ const processPmInstantCheck = async <T extends SearchResult | EnrichedHashlistTo
 	setTorrentList((prevSearchResults) => {
 		const newSearchResults = [...prevSearchResults];
 		for (const torrent of newSearchResults) {
-			if (torrent.noVideos) continue;
 			const hit = cached.get(torrent.hash.toLowerCase());
 			if (!hit) continue;
 
-			torrent.pmAvailable = true;
-			instantCount += 1;
+			torrent.cloudHits = { ...torrent.cloudHits, pm: true };
+			settleCloudMarks(torrent);
+			if (torrent.pmAvailable) instantCount += 1;
 
 			// Scraped rows and external addons often report no size at all; the
 			// cache probe knows the real total even though it lists no files.
@@ -533,11 +537,11 @@ const processOcInstantCheck = async <T extends SearchResult | EnrichedHashlistTo
 	setTorrentList((prevSearchResults) => {
 		const newSearchResults = [...prevSearchResults];
 		for (const torrent of newSearchResults) {
-			if (torrent.noVideos) continue;
 			if (!cached.has(torrent.hash.toLowerCase())) continue;
 
-			torrent.ocAvailable = true;
-			instantCount += 1;
+			torrent.cloudHits = { ...torrent.cloudHits, oc: true };
+			settleCloudMarks(torrent);
+			if (torrent.ocAvailable) instantCount += 1;
 		}
 		return sortFn ? sortFn(newSearchResults) : newSearchResults;
 	});
@@ -587,7 +591,9 @@ const processPlayableCheck = async (
 			const next = prev.map((torrent) => {
 				if (torrent[flag] || !cached.has(torrent.hash.toLowerCase())) return torrent;
 				changed = true;
-				return { ...torrent, [flag]: true };
+				const marked = { ...torrent, [flag]: true };
+				settleCloudMarks(marked);
+				return marked;
 			});
 			return changed ? next : prev;
 		});

@@ -8,6 +8,7 @@ import { CACHE_CHECK_CHUNK_SIZE, checkPremiumizeCache } from '@/services/premium
 import { isRdThrottling, RD_BULK_ADD_SPACING_MS } from '@/services/realDebrid';
 import { checkCachedStatus, TorBoxCachedResponse } from '@/services/torbox';
 import { recordDlAvailability } from '@/utils/availability';
+import { settleCloudMarks } from '@/utils/cloudMarks';
 import { isRdBlockedName } from '@/utils/deInfringe';
 import { delay } from '@/utils/delay';
 import {
@@ -108,12 +109,15 @@ const markAvailableServices = (
 				result.adAvailable || Boolean(availableHashesByService.AD?.has(result.hash));
 			const tbAvailable =
 				result.tbAvailable || Boolean(availableHashesByService.TB?.has(result.hash));
-			const pmAvailable =
-				result.pmAvailable || Boolean(availableHashesByService.PM?.has(result.hash));
-			const ocAvailable =
-				result.ocAvailable || Boolean(availableHashesByService.OC?.has(result.hash));
 			const dlAvailable =
 				result.dlAvailable || Boolean(availableHashesByService.DL?.has(result.hash));
+			// A listing may have cleared the mark since this check read the row
+			const cloudHits = { ...result.cloudHits };
+			if (availableHashesByService.PM?.has(result.hash)) cloudHits.pm = true;
+			if (availableHashesByService.OC?.has(result.hash)) cloudHits.oc = true;
+			const settled = { ...result, rdAvailable, adAvailable, dlAvailable, cloudHits };
+			settleCloudMarks(settled);
+			const { pmAvailable, ocAvailable } = settled;
 
 			if (
 				rdAvailable === result.rdAvailable &&
@@ -121,6 +125,8 @@ const markAvailableServices = (
 				tbAvailable === result.tbAvailable &&
 				pmAvailable === result.pmAvailable &&
 				ocAvailable === result.ocAvailable &&
+				cloudHits.pm === result.cloudHits?.pm &&
+				cloudHits.oc === result.cloudHits?.oc &&
 				dlAvailable === result.dlAvailable
 			) {
 				return result;
@@ -135,6 +141,7 @@ const markAvailableServices = (
 				pmAvailable,
 				ocAvailable,
 				dlAvailable,
+				cloudHits,
 			};
 			delete updated.trackerStats;
 			return updated;
