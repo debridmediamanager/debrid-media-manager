@@ -20,6 +20,7 @@ afterEach(() => {
 describe('DatabaseClient when its container is stopped', () => {
 	it('stays connected for the requests Next still answers', async () => {
 		vi.stubEnv('NODE_ENV', 'production');
+		vi.stubEnv('NEXT_RUNTIME', 'nodejs');
 		vi.resetModules();
 		const { DatabaseClient } = await import('./client');
 		new DatabaseClient();
@@ -33,5 +34,16 @@ describe('DatabaseClient when its container is stopped', () => {
 		// and lets go once nothing is left to do
 		for (const listener of added('beforeExit')) await (listener as () => unknown)();
 		expect(disconnect).toHaveBeenCalledOnce();
+	});
+
+	it('lets a script stopped by a signal finish what it is writing', async () => {
+		vi.stubEnv('NODE_ENV', 'production');
+		vi.stubEnv('NEXT_RUNTIME', '');
+		vi.resetModules();
+		const { DatabaseClient } = await import('./client');
+		new DatabaseClient();
+		// a process with a listener of its own is not ended by the signal
+		for (const signal of ['SIGTERM', 'SIGINT'] as const)
+			expect(process.listeners(signal).length).toBeGreaterThan(before.get(signal)!.length);
 	});
 });

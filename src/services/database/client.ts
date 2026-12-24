@@ -33,9 +33,15 @@ export class DatabaseClient {
 					// Disconnects once nothing is left to run, never on SIGTERM: Next answers the
 					// requests in flight first, up to 30 s, and each of them failed on a closed
 					// engine at every deploy (2026-12-24)
-					process.on('beforeExit', async () => {
+					const release = async () => {
 						await DatabaseClient.instance?.$disconnect();
-					});
+					};
+					process.on('beforeExit', release);
+					// a script has no such handler: with one of its own it finishes what it is writing
+					if (!process.env.NEXT_RUNTIME) {
+						process.on('SIGINT', release);
+						process.on('SIGTERM', release);
+					}
 				}
 			}
 		}
