@@ -8,11 +8,14 @@ import '@/styles/globals.css';
 import { markHydrated } from '@/utils/bootGuard';
 import { redeemBrowserHandoff } from '@/utils/browserHandoff';
 import { bridgePageCache } from '@/utils/pageCacheBridge';
+import { quietAxiosErrors } from '@/utils/quietAxiosErrors';
 import { restoreScroll, saveScroll } from '@/utils/scrollRestore';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
+
+if (typeof window !== 'undefined') quietAxiosErrors();
 
 type AppWithProvidersProps = AppProps & {
 	Component: AppProps['Component'] & {
