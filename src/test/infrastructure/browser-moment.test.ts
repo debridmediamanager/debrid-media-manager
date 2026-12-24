@@ -90,6 +90,38 @@ describe('browser-moment.js', () => {
 		expect(Math.min(...matched)).toBeGreaterThan(1000);
 	});
 
+	// The parser itself, as the browser runs it: with this file where it asks for moment.
+	it('parses release names the same inside the parser', () => {
+		const load = () => {
+			for (const id of Object.keys(require.cache))
+				if (id.includes('parse-torrent-title')) delete require.cache[id];
+			return require('parse-torrent-title');
+		};
+		const id = require.resolve('moment');
+		const real = load();
+		const cached = require.cache[id]!;
+		const own = cached.exports;
+		cached.exports = browserMoment;
+		try {
+			const browser = load();
+			expect(browser).not.toBe(real);
+			const titles = [
+				'The.Daily.Show.2024.03.05.Guest.1080p.WEB.h264-EDITH',
+				'Some Show 5th Jan 2021 720p HDTV',
+				'WWE.Raw.12.25.23.1080p.HDTV',
+				'Show.20240229.1080p',
+				'Show 31.02.2024 720p',
+				'Dune.Part.Two.2024.2160p.UHD.BluRay.REMUX-GRP',
+				...Array.from(names()).filter((_, i) => i % 97 === 0),
+			];
+			for (const title of titles) expect(browser.parse(title)).toEqual(real.parse(title));
+			expect(browser.parse(titles[0]).date).toBe('2024-03-05');
+		} finally {
+			cached.exports = own;
+			load();
+		}
+	});
+
 	it('refuses a format it was not checked against', () => {
 		expect(() => browserMoment('2020', 'YYYY')).toThrow('does not read');
 	});
