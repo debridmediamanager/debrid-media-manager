@@ -34,7 +34,7 @@ module.exports = {
 		// Scripts a visitor may never run: polyfills browsers with modules skip (every
 		// browser with a service worker), the admin pages, and the status pages' charts.
 		/chunks\/polyfills-/,
-		/chunks\/pages\/admin\//,
+		/chunks\/pages\/admin[/-]/,
 		({ asset, compilation }) => holdsCharts(asset.name, compilation),
 	],
 	manifestTransforms: [

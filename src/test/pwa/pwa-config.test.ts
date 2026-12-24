@@ -36,6 +36,7 @@ describe('pwa.config', () => {
 	it('leaves scripts most visitors never run to load when they are needed', () => {
 		expect(excluded('static/chunks/polyfills-42372ed1.js')).toBe(true);
 		expect(excluded('static/chunks/pages/admin/settings-1a2b.js')).toBe(true);
+		expect(excluded('static/chunks/pages/admin-1a2b.js')).toBe(true);
 		expect(excluded('static/chunks/4729.js')).toBe(true);
 		expect(excluded('static/chunks/4730.js')).toBe(true);
 		expect(excluded('static/chunks/pages/library-1a2b.js')).toBe(false);

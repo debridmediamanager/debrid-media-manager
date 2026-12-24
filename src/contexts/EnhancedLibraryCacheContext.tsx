@@ -123,7 +123,8 @@ const reportDbWriteFailure = (operation: string) => (error: unknown) =>
 
 /**
  * Whether IndexedDB already holds this row. The object last read from or written to it
- * settles most rows by identity (rows are replaced, never edited in place). Only a new
+ * settles most rows by identity: an edit replaces the row (opening an AllDebrid one fills
+ * in its file links, which are fetched again anyway). Only a new
  * object for a known id, as every refresh brings, is compared by content, and nothing of
  * that comparison is kept: a signature per row, stored twice, was over half of what a
  * 10,000-row library held in memory on every page.
