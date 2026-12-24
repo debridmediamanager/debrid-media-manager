@@ -132,6 +132,8 @@ export const withAuth = <P extends object>(
 		}, [isGuest, hasCredential, hasRefreshCredentials]);
 
 		useEffect(() => {
+			// A refused renewal clears the login this page opened with
+			const canRefresh = hasRefreshCredentials && !!localStorage.getItem('rd:refreshToken');
 			// Don't redirect if token is refreshing
 			if (rdIsRefreshing && !refreshWaitElapsed) {
 				return;
@@ -141,7 +143,7 @@ export const withAuth = <P extends object>(
 			// /start would offer a login they already declined, and the return
 			// URL stored on that path would send them straight back here on the
 			// next render - a loop, because guest mode never resolves it.
-			if (actsAsGuest && !allowGuest && !hasCredential && !hasRefreshCredentials) {
+			if (actsAsGuest && !allowGuest && !hasCredential && !canRefresh) {
 				router.push(HOME_ROUTE);
 				return;
 			}
@@ -153,7 +155,7 @@ export const withAuth = <P extends object>(
 				router.pathname !== START_ROUTE &&
 				!router.pathname.endsWith(LOGIN_ROUTE) &&
 				!rdLoading &&
-				!hasRefreshCredentials
+				!canRefresh
 			) {
 				if (LoggedOutView) {
 					setLoggedOut(true);
@@ -161,14 +163,25 @@ export const withAuth = <P extends object>(
 					return;
 				}
 				// Store full URL including query parameters
-				localStorage.setItem(RETURN_URL_KEY, router.asPath);
+				// Until the router is ready, asPath is the route's pattern (/movie/[imdbid])
+				const { pathname, search, hash } = window.location;
+				localStorage.setItem(
+					RETURN_URL_KEY,
+					router.isReady ? router.asPath : pathname + search + hash
+				);
 				router.push(START_ROUTE);
 			} else {
 				setLoggedOut(false);
-				const returnUrl = localStorage.getItem(RETURN_URL_KEY);
+				// Kept until someone is signed in: used while the login was still being
+				// read, it sent a signed-out visitor to the page they had opened before
+				const returnUrl =
+					hasCredential || canRefresh || actsAsGuest
+						? localStorage.getItem(RETURN_URL_KEY)
+						: null;
 				if (returnUrl && returnUrl !== START_ROUTE && !returnUrl.endsWith(LOGIN_ROUTE)) {
 					localStorage.removeItem(RETURN_URL_KEY);
-					router.push(returnUrl);
+					// A pattern an older version stored names no page
+					if (!returnUrl.split('?')[0].includes('[')) router.push(returnUrl);
 				}
 				setIsLoading(false);
 			}

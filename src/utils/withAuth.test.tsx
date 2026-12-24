@@ -7,6 +7,7 @@ const mockPush = vi.fn();
 const mockRouter = {
 	pathname: '/test',
 	asPath: '/test?param=value',
+	isReady: true,
 	push: mockPush,
 };
 
@@ -32,6 +33,7 @@ describe('withAuth', () => {
 		vi.clearAllMocks();
 		mockRouter.pathname = '/test';
 		mockRouter.asPath = '/test?param=value';
+		mockRouter.isReady = true;
 	});
 
 	it('renders wrapped component when authenticated with RD', async () => {
@@ -226,6 +228,74 @@ describe('withAuth', () => {
 		await waitFor(() => {
 			expect(localStorage.getItem('dmm_return_url')).toBe('/library?genre=action');
 		});
+	});
+
+	// A title page's asPath is its route's pattern until the router is ready, and the
+	// sign-in then led to "/show/[imdbid]/[seasonNum]", which Next refuses to open.
+	it('stores the address of a title page, not the pattern of its route', async () => {
+		mockUseRealDebridAccessToken.mockReturnValue([null, false, false]);
+		mockUseAllDebridApiKey.mockReturnValue(null);
+		mockRouter.isReady = false;
+		mockRouter.pathname = '/show/[imdbid]/[seasonNum]';
+		mockRouter.asPath = '/show/[imdbid]/[seasonNum]';
+		window.history.replaceState(null, '', '/show/tt0903747/1?tab=torrents');
+		const WrappedComponent = withAuth(() => null);
+
+		try {
+			render(<WrappedComponent />);
+			await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/start'));
+			expect(localStorage.getItem('dmm_return_url')).toBe('/show/tt0903747/1?tab=torrents');
+		} finally {
+			window.history.replaceState(null, '', '/');
+		}
+	});
+
+	it('keeps the return URL while the login is still being read', () => {
+		mockUseRealDebridAccessToken.mockReturnValue([null, true, false]);
+		mockUseAllDebridApiKey.mockReturnValue(null);
+		localStorage.setItem('dmm_return_url', '/show/tt0903747/1');
+		const WrappedComponent = withAuth(() => null);
+
+		render(<WrappedComponent />);
+		expect(mockPush).not.toHaveBeenCalled();
+		expect(localStorage.getItem('dmm_return_url')).toBe('/show/tt0903747/1');
+	});
+
+	it('drops a pattern stored before, rather than opening it', () => {
+		mockUseRealDebridAccessToken.mockReturnValue(['rd-token', false, false]);
+		mockUseAllDebridApiKey.mockReturnValue(null);
+		localStorage.setItem('dmm_return_url', '/show/[imdbid]/[seasonNum]');
+		const WrappedComponent = withAuth(() => null);
+
+		render(<WrappedComponent />);
+		expect(mockPush).not.toHaveBeenCalled();
+		expect(localStorage.getItem('dmm_return_url')).toBeNull();
+	});
+
+	it('returns to a search with brackets in it', () => {
+		mockUseRealDebridAccessToken.mockReturnValue(['rd-token', false, false]);
+		mockUseAllDebridApiKey.mockReturnValue(null);
+		localStorage.setItem('dmm_return_url', '/search?query=[SubsPlease]');
+		const WrappedComponent = withAuth(() => null);
+
+		render(<WrappedComponent />);
+		expect(mockPush).toHaveBeenCalledWith('/search?query=[SubsPlease]');
+	});
+
+	it('asks for a login again once the renewal was refused and cleared it', async () => {
+		for (const key of ['rd:refreshToken', 'rd:clientId', 'rd:clientSecret'])
+			localStorage.setItem(key, 'x');
+		mockUseRealDebridAccessToken.mockReturnValue([null, true, true]);
+		mockUseAllDebridApiKey.mockReturnValue(null);
+		const WrappedComponent = withAuth(() => null);
+		const { rerender } = render(<WrappedComponent />);
+		expect(mockPush).not.toHaveBeenCalled();
+
+		localStorage.clear();
+		mockUseRealDebridAccessToken.mockReturnValue([null, false, false]);
+		rerender(<WrappedComponent />);
+		await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/start'));
+		expect(localStorage.getItem('dmm_return_url')).toBe('/test?param=value');
 	});
 
 	it('does not redirect when on start route', () => {
