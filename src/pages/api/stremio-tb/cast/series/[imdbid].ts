@@ -6,6 +6,10 @@ import { NextApiRequest, NextApiResponse } from 'next';
 
 /** Links asked of TorBox together: a season's one by one took 8 s, and up to a minute. */
 const FILES_AT_ONCE = 4;
+/** Of a pack too long for TorBox's 80 links a minute, four links start this often: past the 80,
+ * `torbox.ts` fails a link rather than wait longer than 5 s. */
+const PACED_FILES = 60;
+const PACED_MS = 3_200;
 
 // SERIES cast: gets stream URLs for multiple episodes from TorBox and saves them to the database
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -86,6 +90,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		const errorEpisodes: string[] = [];
 		for (let start = 0; start < fileIdArray.length; start += FILES_AT_ONCE) {
 			const batch = fileIdArray.slice(start, start + FILES_AT_ONCE);
+			const last = start + FILES_AT_ONCE >= fileIdArray.length;
+			const pace =
+				fileIdArray.length > PACED_FILES && !last
+					? new Promise((resolve) => setTimeout(resolve, PACED_MS))
+					: null;
 			// saved in order: two files of one episode share a row, and the later one keeps it
 			for (const [at, linked] of (await Promise.all(batch.map(linkFile))).entries()) {
 				if (typeof linked === 'string') {
@@ -99,6 +108,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 					errorEpisodes.push(`File ${parseInt(batch[at], 10)}`);
 				}
 			}
+			await pace;
 		}
 
 		res.status(200).json({

@@ -124,4 +124,28 @@ describe('/api/stremio-tb/cast/series/[imdbid]', () => {
 		expect(readyTorBoxTorrent).toHaveBeenCalledTimes(2);
 		expect((res._getData() as any).errorEpisodes).toEqual([]);
 	});
+
+	it('keeps a long pack under the 80 links a minute DMM allows itself', async () => {
+		vi.useFakeTimers();
+		try {
+			vi.mocked(readyTorBoxTorrent).mockResolvedValue({ id: 42 } as any);
+			const asked: number[] = [];
+			mockStreamUrl.mockImplementation(async (_key, _hash, fileId) => {
+				asked.push(Date.now());
+				return [`https://tb/${fileId}`, 1, fileId, 700, 42, fileId, `${fileId}.mkv`];
+			});
+			const fileIds = Array.from({ length: 120 }, (_, i) => String(i + 1));
+			const query = { imdbid: 'tt999', apiKey: 'key', hash: 'hash', fileIds };
+			const done = handler(createMockRequest({ query }), res);
+			await vi.advanceTimersByTimeAsync(120_000);
+			await done;
+			expect(asked).toHaveLength(120);
+			const inOneMinute = asked.map(
+				(from) => asked.filter((at) => at >= from && at < from + 60_000).length
+			);
+			expect(Math.max(...inOneMinute)).toBeLessThanOrEqual(80);
+		} finally {
+			vi.useRealTimers();
+		}
+	});
 });
