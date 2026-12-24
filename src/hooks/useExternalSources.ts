@@ -266,12 +266,10 @@ export function useExternalSources(
 	// A search waits for the key. Read from state instead, it was still empty on a
 	// first visit, and MediaFusion was left out without a word.
 	const mediafusionKey = useRef<Promise<string> | null>(null);
-	const getMediafusionKey = useCallback(async () => {
-		mediafusionKey.current ??= loadMediafusionKey();
-		const key = await mediafusionKey.current;
-		if (!key) mediafusionKey.current = null;
-		return key;
-	}, []);
+	const getMediafusionKey = useCallback(
+		() => (mediafusionKey.current ??= loadMediafusionKey()),
+		[]
+	);
 	useEffect(() => void getMediafusionKey(), [getMediafusionKey]);
 
 	const fetchExternalSource = useCallback(
