@@ -13,8 +13,9 @@ import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRa
 import { repository as db } from '@/services/repository';
 import { BLOCKED_MESSAGE, isNzbBlocked, isReleaseBlocked } from '@/services/takedown/blocklist';
 import { orderCopies } from '@/services/usenetCopies';
-import { NzbSanitizeError, sanitizeNzbAsync } from '@/utils/nzbSanitize';
+import { openReleaseId, sealReleaseId } from '@/services/usenetReleaseIds';
 import { safeNzbName } from '@/utils/nzbName';
+import { NzbSanitizeError, sanitizeNzbAsync } from '@/utils/nzbSanitize';
 import { sponsorIdOfRequest } from '@/utils/requireSponsor';
 import { safeReturnPath } from '@/utils/transferContext';
 import type { NextApiRequest, NextApiResponse } from 'next';
@@ -58,10 +59,10 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
 
-	const { id, title, imdbId, rdKey, oauth, returnPath } = req.body ?? {};
+	const { id: sentId, title, imdbId, rdKey, oauth, returnPath } = req.body ?? {};
 
-	// The colon separates the indexer prefix from the native id (`ds:abc123`).
-	if (typeof id !== 'string' || !/^[A-Za-z0-9._:-]{1,128}$/.test(id)) {
+	const id = openReleaseId(sentId);
+	if (!id) {
 		return res.status(400).json({ error: 'id must be an indexer result id' });
 	}
 	if (!isValidImdbId(imdbId)) {
@@ -172,7 +173,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	try {
 		const { status, data } = await submitNzb({
 			nzbText,
-			nzbName: safeNzbName(typeof title === 'string' ? title : id),
+			nzbName: safeNzbName(typeof title === 'string' ? title : sealReleaseId(id)),
 			imdbId,
 			rdKey,
 			// Forwarded so nzb2rd can mint its own token when the job finally runs.

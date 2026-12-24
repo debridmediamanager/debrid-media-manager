@@ -118,7 +118,7 @@ describe('GET /api/nzb2rd/download', () => {
 	});
 
 	it('rejects anything that is not an indexer result id', async () => {
-		for (const id of ['', 'has spaces', 'x'.repeat(129), 'semi;colon']) {
+		for (const id of ['', 'has spaces', 'x'.repeat(513), 'semi;colon']) {
 			const res = await run({ id });
 			expect(res.status).toHaveBeenCalledWith(400);
 		}

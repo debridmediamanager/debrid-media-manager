@@ -117,9 +117,12 @@ export function parseReleaseId(id: string): { indexer: Indexer; nativeId: string
 	return indexer ? { indexer, nativeId } : null;
 }
 
-/** The only fields that reach the browser. Deliberately excludes `link`. */
+/** One release of a search. Deliberately excludes `link`, which carries the API key. */
 export interface UsenetResult {
-	/** Indexer-qualified id (`ds:abc123`), the handle for a later `t=get`. */
+	/**
+	 * Indexer-qualified id (`ds:abc123`), the handle for a later `t=get`. The browser
+	 * gets it as a token (see services/usenetReleaseIds).
+	 */
 	id: string;
 	title: string;
 	/** Bytes. 0 when the indexer reported no size. */
@@ -127,8 +130,8 @@ export interface UsenetResult {
 	/** A whole-season release rather than a single episode. Shows only. */
 	isPack?: boolean;
 	/**
-	 * Which indexer supplied it. Kept for parsing and diagnostics only —
-	 * the results table deliberately shows no indexer name.
+	 * Which indexer supplied it. Kept for parsing and diagnostics only:
+	 * it never reaches the browser.
 	 */
 	indexer?: string;
 	/**

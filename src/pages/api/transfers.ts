@@ -15,6 +15,7 @@ import {
 	registerCompletedDebridJob,
 	registerCompletedNzb2rdJob,
 } from '@/services/transferRegistration';
+import { sealReleaseId } from '@/services/usenetReleaseIds';
 import { transferContextFromPath } from '@/utils/transferContext';
 import type { TransferRow, TransfersResponse } from '@/utils/transfers';
 import type { NextApiRequest, NextApiResponse } from 'next';
@@ -236,7 +237,13 @@ async function handler(
 			);
 		}
 
-		return res.status(200).json({ transfers: enriched, degraded, next });
+		return res.status(200).json({
+			transfers: enriched.map((row) =>
+				row.releaseId ? { ...row, releaseId: sealReleaseId(row.releaseId) } : row
+			),
+			degraded,
+			next,
+		});
 	} catch (error) {
 		console.error('Listing transfers failed:', error);
 		return res.status(502).json({ error: 'Could not reach the transfer services' });

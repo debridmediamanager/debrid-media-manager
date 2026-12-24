@@ -1,8 +1,9 @@
-import { decryptReleaseId, hasTokenSecret } from '@/services/newznab/opaqueId';
-import { fetchNzb, qualifyReleaseId } from '@/services/nzb2rd';
+import { hasTokenSecret } from '@/services/newznab/opaqueId';
+import { fetchNzb } from '@/services/nzb2rd';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { BLOCKED_MESSAGE, isNzbBlocked } from '@/services/takedown/blocklist';
 import { asTokens, orderCopies } from '@/services/usenetCopies';
+import { openReleaseId } from '@/services/usenetReleaseIds';
 import { getClientIpFromRequest } from '@/utils/clientIp';
 import { nzbAttachment, safeNzbName } from '@/utils/nzbName';
 import {
@@ -45,15 +46,11 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 
 	const { id, title } = req.query;
 
-	// The colon separates the indexer prefix from the native id (`ds:abc123`).
-	if (typeof id !== 'string' || !/^[A-Za-z0-9._:-]{1,128}$/.test(id)) {
+	// A token from a title page or a Newznab grab, or nzb2rd's qualified id.
+	const releaseId = openReleaseId(id);
+	if (!releaseId) {
 		return res.status(400).json({ error: 'id must be an indexer result id' });
 	}
-
-	// A Newznab grab names a release's other postings by token (see asTokens), and
-	// nzb2rd fetches them back here.
-	const token = id.includes(':') ? null : decryptReleaseId(id);
-	const releaseId = token ? qualifyReleaseId(token.prefix, token.nativeId) : id;
 
 	// A posting an earlier nzb2rd job found without its articles is swapped for a
 	// copy not known dead. `id` stays the name the caller knows it by.

@@ -3,6 +3,7 @@ import { ownNzb2rdJobIds } from '@/services/nzb2rd';
 import { settleNzb2rdMarker } from '@/services/nzb2rdMarkers';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
+import { openReleaseId } from '@/services/usenetReleaseIds';
 import type { ProgressFields } from '@/utils/transferPhase';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
@@ -157,9 +158,17 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		return res.status(400).json({ error: 'too many ids (max 200)' });
 	}
 
-	const valid = ids.filter(
-		(id: unknown): id is string => typeof id === 'string' && /^[A-Za-z0-9._:-]{1,128}$/.test(id)
-	);
+	// Stored id, in the case markers are keyed by, to the ids the caller sent: the answer
+	// names each release the way it was asked for, never by the indexer's own id.
+	const sent = new Map<string, Set<string>>();
+	const valid: string[] = [];
+	for (const raw of ids) {
+		const id = openReleaseId(raw);
+		if (!id) continue;
+		valid.push(id);
+		const key = id.toLowerCase();
+		sent.set(key, (sent.get(key) ?? new Set()).add(raw));
+	}
 	if (valid.length === 0) {
 		return res.status(200).json({ transfers: [] });
 	}
@@ -182,7 +191,14 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		];
 		const rdKey = req.headers['x-rd-api-key'];
 		if (typeof rdKey === 'string' && rdKey) await markYours(transfers, rdKey);
-		return res.status(200).json({ transfers });
+		return res.status(200).json({
+			transfers: transfers.flatMap((t) =>
+				[...(sent.get(t.releaseId.toLowerCase()) ?? [])].map((releaseId) => ({
+					...t,
+					releaseId,
+				}))
+			),
+		});
 	} catch (error) {
 		console.error('nzb2rd transfer lookup failed:', error);
 		return res.status(500).json({ error: 'lookup failed' });

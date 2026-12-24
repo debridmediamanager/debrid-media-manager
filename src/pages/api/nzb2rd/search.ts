@@ -5,8 +5,13 @@ import { repository as db } from '@/services/repository';
 import { withoutBlockedReleases } from '@/services/takedown/blocklist';
 import { resolveTvdbId } from '@/services/tvdbLookup';
 import { recordCopies } from '@/services/usenetCopies';
+import { sealResults } from '@/services/usenetReleaseIds';
 import { validateOwnPageRequest } from '@/utils/ownPageRequest';
 import type { NextApiRequest, NextApiResponse } from 'next';
+
+/** What the browser gets: nothing under a copyright notice, and no indexer's own ids. */
+const forBrowser = async (results: UsenetResult[]) =>
+	sealResults(await withoutBlockedReleases(results));
 
 const sameRelease = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '');
 
@@ -72,7 +77,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	if (cached?.isFresh) {
 		res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=1800');
 		return res.status(200).json({
-			results: await withoutBlockedReleases(
+			results: await forBrowser(
 				withEasynews(cached.results, await db.getEasynewsNzbs(imdbId, season))
 			),
 			cached: true,
@@ -101,7 +106,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		]);
 		res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=1800');
 		return res.status(200).json({
-			results: await withoutBlockedReleases(withEasynews(results, easynews)),
+			results: await forBrowser(withEasynews(results, easynews)),
 			cached: false,
 		});
 	} catch (error) {
@@ -109,7 +114,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		if (cached) {
 			// Serve what we have rather than breaking the section.
 			return res.status(200).json({
-				results: await withoutBlockedReleases(
+				results: await forBrowser(
 					withEasynews(cached.results, await db.getEasynewsNzbs(imdbId, season))
 				),
 				cached: true,

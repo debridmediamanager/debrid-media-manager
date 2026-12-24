@@ -2,6 +2,7 @@ import { getNzb2rdUrl } from '@/services/nzb2rd';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
 import { registerCompletedNzb2rdJob } from '@/services/transferRegistration';
+import { openReleaseId } from '@/services/usenetReleaseIds';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -13,10 +14,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	if (typeof id !== 'string' || !/^[A-Za-z0-9-]{1,64}$/.test(id)) {
 		return res.status(400).json({ error: 'Invalid job id' });
 	}
-	const release =
-		typeof releaseId === 'string' && /^[A-Za-z0-9._:-]{1,128}$/.test(releaseId)
-			? releaseId
-			: undefined;
+	const release = openReleaseId(releaseId) ?? undefined;
 
 	try {
 		// The caller's RD key is forwarded, never interpreted: nzb2rd authorizes
