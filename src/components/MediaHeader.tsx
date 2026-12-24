@@ -1,6 +1,7 @@
 import Poster from '@/components/poster';
 import RelatedMedia from '@/components/RelatedMedia';
 import TrailerModal from '@/components/TrailerModal';
+import { tmdbImageAt } from '@/utils/tmdbImage';
 import { Info, Play } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -115,7 +116,7 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 						<Image
 							fill
 							sizes="(max-width: 640px) 25vw, 200px"
-							src={posterUrl}
+							src={tmdbImageAt(posterUrl, 'w500')}
 							alt={`${mediaType === 'movie' ? 'Movie' : isAnime ? 'Anime' : 'Show'} poster`}
 							className="object-cover"
 							onError={() => setFailedPoster(posterUrl)}

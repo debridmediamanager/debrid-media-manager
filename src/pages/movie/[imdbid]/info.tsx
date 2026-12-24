@@ -92,7 +92,7 @@ export default function MovieInfoPage() {
 				<div
 					className="h-24 bg-cover bg-center md:h-64"
 					style={{
-						backgroundImage: `linear-gradient(to bottom, rgba(17, 24, 39, 0.7), rgba(17, 24, 39, 1)), url(https://image.tmdb.org/t/p/original${movieDetails.backdropPath})`,
+						backgroundImage: `linear-gradient(to bottom, rgba(17, 24, 39, 0.7), rgba(17, 24, 39, 1)), url(https://image.tmdb.org/t/p/w1280${movieDetails.backdropPath})`,
 					}}
 				/>
 			)}
