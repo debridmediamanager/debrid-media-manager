@@ -39,7 +39,7 @@ const TOKEN = 'reinsert-account';
 const OTHER_TOKEN = 'other-account';
 
 type Answer = { status: number; data: unknown; headers?: Record<string, string> };
-type Sent = { url: string; token: string; at: number };
+type Sent = { url: string; token: string; at: number; body: string };
 
 const realAxios = __testing.realDebridAxios;
 const originalAdapter = realAxios.defaults.adapter;
@@ -64,7 +64,12 @@ const answerAdds = (token: string, ...queue: Answer[]) => answers.set(token, que
 const adapter = async (config: InternalAxiosRequestConfig) => {
 	const auth = String(config.headers?.Authorization ?? '');
 	const token = auth.replace(/^Bearer\s+/i, '');
-	sent.push({ url: String(config.url), token, at: Date.now() });
+	sent.push({
+		url: String(config.url),
+		token,
+		at: Date.now(),
+		body: String(config.data ?? ''),
+	});
 	let answer: Answer;
 	if (String(config.url).includes('/torrents/addMagnet')) {
 		const queue = answers.get(token) ?? [created('NEW')];
@@ -118,6 +123,23 @@ beforeEach(() => {
 afterEach(() => {
 	realAxios.defaults.adapter = originalAdapter;
 	vi.useRealTimers();
+});
+
+describe('what an RD add sends', () => {
+	it('carries a magnet whole through the form encoding', async () => {
+		answerAdds(TOKEN, created('NEW'));
+		const magnet =
+			`magnet:?xt=urn:btih:${HASH}&dn=` +
+			encodeURIComponent("Amélie (2001) [1080p] Rock & Roll + it's 100% *new*!") +
+			'&tr=udp%3A%2F%2Ftracker.example%3A1337%2Fannounce';
+		const add = settle(addHashAsMagnet(TOKEN, magnet));
+		await vi.advanceTimersByTimeAsync(20_000);
+
+		expect(add).toMatchObject({ done: true, value: 'NEW' });
+		const form = new URLSearchParams(addsOf(TOKEN)[0].body);
+		expect([...form.keys()]).toEqual(['magnet']);
+		expect(form.get('magnet')).toBe(magnet);
+	});
 });
 
 describe('an RD add refused with 429', () => {
