@@ -51,7 +51,7 @@ export function restoreScroll(path: string): void {
 
 	const listeners = new AbortController();
 	const listening = { passive: true, signal: listeners.signal };
-	const isNear = (offset: number) => Math.abs(window.scrollY - offset) <= NEAR_PX;
+	const isNear = (offset: number, by = NEAR_PX) => Math.abs(window.scrollY - offset) <= by;
 	// Where goBack last left the page, and how tall it was then.
 	let leftAt = 0;
 	let height = 0;
@@ -70,6 +70,8 @@ export function restoreScroll(path: string): void {
 		resized.disconnect();
 		clearTimeout(timer);
 		root().removeAttribute('data-scroll-restoring');
+		// Until the reader's place is back, a scroll still says they have a new one
+		if (unreached !== path) listeners.abort();
 	};
 	const timer = setTimeout(letGo, GIVE_UP_MS);
 	stopWatching = () => {
@@ -83,9 +85,9 @@ export function restoreScroll(path: string): void {
 		() => {
 			// A page that shrank or grew moves by itself; at the same height it is the
 			// reader, whose scrollbar sends no input event.
-			if (holding && (isNear(leftAt) || root().scrollHeight !== height)) return;
-			letGo();
+			if (holding && (isNear(leftAt, 2) || root().scrollHeight !== height)) return;
 			unreached = null;
+			letGo();
 		},
 		listening
 	);

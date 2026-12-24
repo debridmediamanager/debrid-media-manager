@@ -103,10 +103,10 @@ describe('restoreScroll', () => {
 		sessionStorage.setItem('scrollPos_/movie/tt1', '4200');
 		pageHeight = 2000;
 		restoreScroll('/movie/tt1');
-		window.scrollTo(0, 300);
+		window.scrollTo(0, 1170);
 		window.dispatchEvent(new Event('scroll'));
 		growTo(10_000);
-		expect(window.scrollY).toBe(300);
+		expect(window.scrollY).toBe(1170);
 	});
 
 	it('lets go when the scrollbar is dragged, not when the page shrinks', () => {
