@@ -631,13 +631,13 @@ async function taggedFilms(
 // What comes with a film, not films: a folder's name, or the words after a file's title, Plex's
 // `-deleted` and `-behindthescenes` among them
 const BESIDE_FILMS =
-	/\b(?:extras?|bonus|featurettes?|samples?|trailers?|teasers?|behind ?the ?scenes|deleted(?: ?scenes?)?|making of|interviews?|commentary|breakdown|music videos?|soundtrack|lessons?)\b|-(?:scene|short|other)\s*$/i;
+	/\b(?:extras?|bonus|featurettes?|samples?|trailers?|teasers?|behind ?the ?scenes|introduction|(?:extended|alternate) scenes?|deleted(?: ?scenes?)?|making of|interviews?|commentary|breakdown|music videos?|soundtrack|lessons?)\b|-(?:scene|short|other)\s*$/i;
 // An episode's number after a film's title and year: `E04-E05`, `2x05`, `- 04`, `(2019) 04`
 const EPISODE_AFTER =
-	/\b(?:s\d{1,3}[\s-]*)?e(?:p|pisode)?[\s-]*\d{1,4}(?=\b|e\d)|\bs\d{1,2}\b|\b\d{1,2}x\d{2,3}\b|\s-\s\d{1,3}\b|\b(?:19|20)\d{2}[)\]]?\s+\d{1,3}(?=\s|$)/i;
+	/\b(?:s\d{1,3}[\s-]*)?e(?:p|pisode)?[\s-]*\d{1,4}(?=\b|e\d)|\bs\d{1,2}\b|\b\d{1,2}x\d{1,3}\b|\b\d{1,3} ?of ?\d{1,3}\b|(?:\s-|\b(?:19|20)\d{2}[)\]]?)\s+\d{1,3}(?=[\s-]|$)(?![\s-]?bit|\s\d\b)/i;
 // Words of its own after the year, `(2019) - Animation Breakdown`, and not its edition or source
 const WORDS_AFTER =
-	/\b(?:19|20)\d{2}[)\]]?\s+-\s+(?!(?:blu-?ray|b[dr]-?rip|bd|web|hd|uhd|dvd|remux|extended|theatrical|director|final cut|unrated|uncut|remaster|imax|special edition|multi|dual|[hx] ?26|hevc|av1)\w*)[a-z]/i;
+	/\b(?:19|20)\d{2}[)\]]?\s+-\s+(?!(?:blu-?ray|b[dr]-?rip|bd|web|hd|uhd|dvd|remux|extended(?: cut| edition| version|$)|theatrical|director\W?s (?:cut|edition)|final cut|unrated|uncut|remaster|imax|special edition|multi|dual|[hx] ?26|hevc|av1)\w*)[a-z]/i;
 
 /**
  * The films of a pack that is no one title (`The James Bond Collection (1962-2021)`, 25 films, or
@@ -677,10 +677,13 @@ async function filmsNamed(
 	};
 	const film = async (at: number): Promise<PlacedFile> => {
 		const file = placed.files[at];
-		const { folder } = release.files[at];
+		const { folder, path } = release.files[at];
+		const folders = [folder ?? '', ...path.split('/').slice(0, -1)];
 		if (
 			file.kind ||
-			(folder && folder !== release.name && BESIDE_FILMS.test(folder.replace(/[._]/g, ' ')))
+			folders.some(
+				(name) => name !== release.name && BESIDE_FILMS.test(name.replace(/[._]/g, ' '))
+			)
 		)
 			return file;
 		// as written first: `12 Angry Men (1957)` is no twelfth film

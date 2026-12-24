@@ -6772,6 +6772,12 @@ describe('films by their own names (zurgde, 2026-12-24)', () => {
 		'Toy Story 4 (2019) - 04.mkv',
 		'GoldenEye (1995)-deleted.mkv',
 		'GoldenEye (1995)-behindthescenes.mkv',
+		'2012.Moonrise.Kingdom.1x1.1080p.mkv',
+		'2012.Moonrise.Kingdom.01of05.1080p.mkv',
+		'Toy Story 4 (2019) 01-02.mkv',
+		'Toy Story 4 (2019) - Extended Scenes.mp4',
+		'GoldenEye (1995) - Director’s Introduction.mkv',
+		'Trailers/GoldenEye (1995).mp4',
 	])('takes no episode, extra or lesson for the film it names: %s', async (path) => {
 		const { files } = await packed(path);
 		expect(files.map((f) => f.tmdbId ?? null)).toEqual([null, 11545]);
@@ -6782,6 +6788,9 @@ describe('films by their own names (zurgde, 2026-12-24)', () => {
 		'GoldenEye.1995.1080p.WEB-DL.DDP5.1.H.264.mkv',
 		'GoldenEye (1995) - BluRay 1080p.mkv',
 		'GoldenEye (1995) - Extended Cut.mkv',
+		'GoldenEye (1995) - Director’s Cut.mkv',
+		'GoldenEye (1995) - 10-bit HEVC 1080p BluRay.mkv',
+		'GoldenEye.1995.5.1.DTS.1080p.BluRay.x264.mkv',
 	])('reads no codec, source or edition as an episode or an extra: %s', async (path) => {
 		const { files } = await packed(path);
 		expect(files.map((f) => f.tmdbId ?? null)).toEqual([710, 11545]);
