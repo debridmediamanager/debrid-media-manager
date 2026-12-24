@@ -45,6 +45,15 @@ describe('ReportButton', () => {
 		generateTokenAndHashMock.mockReset().mockResolvedValue(['token', 'hash']);
 	});
 
+	it('draws its dialog outside the release card, which clips what it holds', () => {
+		const { container } = render(<ReportButton hash="hash" imdbId="tt123" userId="user1" />);
+		fireEvent.click(screen.getByRole('button', { name: /Report/i }));
+
+		expect(container).not.toContainElement(screen.getByText('Report Content'));
+		fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+		expect(screen.queryByText('Report Content')).toBeNull();
+	});
+
 	it('opens the dialog and submits a report successfully', async () => {
 		axiosPostMock.mockResolvedValue({});
 		render(<ReportButton hash="hash" imdbId="tt123" userId="user1" isShow />);

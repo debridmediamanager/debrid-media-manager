@@ -141,7 +141,12 @@
    stands in for a card never drawn yet, `auto` remembers the real one after that. */
 .result-grid > * {
 	content-visibility: auto;
-	contain-intrinsic-size: auto 19rem auto 13rem;
+	contain-intrinsic-size: auto 19rem auto 11rem;
+}
+
+/* See scrollRestore.ts. */
+[data-scroll-restored] .result-grid > * {
+	content-visibility: visible;
 }
 
 .result-grid .haptic-sm {

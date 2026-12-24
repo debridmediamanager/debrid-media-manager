@@ -8,6 +8,7 @@ import '@/styles/globals.css';
 import { markHydrated } from '@/utils/bootGuard';
 import { redeemBrowserHandoff } from '@/utils/browserHandoff';
 import { bridgePageCache } from '@/utils/pageCacheBridge';
+import { restoreScroll } from '@/utils/scrollRestore';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -45,42 +46,14 @@ export default function App({ Component, pageProps }: AppWithProvidersProps) {
 
 		// Restore scroll position after route changes
 		const handleRouteChangeComplete = (url: string) => {
-			const savedPosition = sessionStorage.getItem(`scrollPos_${url}`);
-			if (savedPosition) {
-				const targetScroll = parseInt(savedPosition);
-
-				// Try multiple times with increasing delays to handle async content
-				const attempts = [100, 300, 600, 1000];
-				attempts.forEach((delay) => {
-					setTimeout(() => {
-						// Only scroll if we haven't reached the target position yet
-						if (Math.abs(window.scrollY - targetScroll) > 50) {
-							window.scrollTo(0, targetScroll);
-						}
-					}, delay);
-				});
-			}
+			restoreScroll(url);
 		};
 
 		router.events.on('routeChangeStart', handleRouteChangeStart);
 		router.events.on('routeChangeComplete', handleRouteChangeComplete);
 
 		// Restore on initial load (browser back/forward)
-		const savedPosition = sessionStorage.getItem(`scrollPos_${router.asPath}`);
-		if (savedPosition) {
-			const targetScroll = parseInt(savedPosition);
-
-			// Try multiple times with increasing delays to handle async content
-			const attempts = [100, 300, 600, 1000];
-			attempts.forEach((delay) => {
-				setTimeout(() => {
-					// Only scroll if we haven't reached the target position yet
-					if (Math.abs(window.scrollY - targetScroll) > 50) {
-						window.scrollTo(0, targetScroll);
-					}
-				}, delay);
-			});
-		}
+		restoreScroll(router.asPath);
 
 		return () => {
 			router.events.off('routeChangeStart', handleRouteChangeStart);
