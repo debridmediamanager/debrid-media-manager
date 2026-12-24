@@ -3,8 +3,9 @@ import { deburr } from 'lodash';
 // Any of these makes a term a deliberate pattern; a dot does not, since names are dotted.
 const PATTERN = /[\\^$*+?()[\]{}|]/;
 // "[SubsPlease]" or "[WEB-DL]" as a pattern is "any one of these letters", which every
-// name has. "[12]" and "[a-z0-9]" are nobody's tag.
-const BRACKETED_TAG = /^\[(?!\^)(?!(?:.-.)+\])(?=[^\]]*\p{L})[^\]\\]{3,}\]$/u;
+// name has. "[12]" and "[a-z0-9_]" are nobody's tag.
+const BRACKETED_TAG =
+	/^\[(?!\^)(?!(?:.-.)+\])(?![^\]]*(?:a-z|A-Z|0-9))(?=[^\]]*\p{L})[^\]\\]{3,}\]$/u;
 // "rd:" asks for a provider's rows, not for names with "rd" in them.
 const PROVIDER = /^(?:rd|ad|tb|pm|oc|dl|pt):/i;
 

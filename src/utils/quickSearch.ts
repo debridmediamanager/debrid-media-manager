@@ -3,6 +3,9 @@ import { UserTorrent } from '@/torrent/userTorrent';
 import { searchTerm, searchTextOf } from '@/utils/searchTerms';
 import { subtitleVerdict, type SubtitleLanguageMap } from '@/utils/subtitleCoverage';
 
+// "tb:" is the rows TorBox holds, never a name with "tb:" in it: people bulk delete by it
+const PROVIDER = /^(?:rd|ad|tb|pm|oc|dl|pt):$/;
+
 /**
  * Library rows whose filename or shown title has every word of `query`, or whose id,
  * hash or provider status is that word. Each word may be a regex; one that is not
@@ -21,20 +24,21 @@ export function quickSearchLibrary(
 		.map((word) => ({ word: word.toLowerCase(), term: searchTerm(word) }));
 	const named = words.filter(({ term }) => !term.blank);
 	const terms = named.length ? named : words;
+	const byProvider = words.some(({ word }) => PROVIDER.test(word));
 
 	return unfiltered.filter((t) => {
 		const text = searchTextOf(t, t.filename ?? '', titleOf(t) ?? '');
 		return (
 			terms.every(
 				({ word, term }) =>
-					term.matches(text) ||
 					t.id.substring(0, 3).toLowerCase() === word ||
+					(!PROVIDER.test(word) && term.matches(text)) ||
 					t.id.substring(3).toLowerCase() === word ||
 					t.hash.toLowerCase() === word ||
 					t.serviceStatus?.toLowerCase() === word
 			) ||
 			// a pasted filename, whose brackets would otherwise read as a pattern
-			text.raw.some((name) => name.toLowerCase().includes(whole))
+			(!byProvider && text.raw.some((name) => name.toLowerCase().includes(whole)))
 		);
 	});
 }

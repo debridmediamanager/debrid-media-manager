@@ -703,4 +703,23 @@ describe('EnhancedLibraryCacheContext refreshLibrary', () => {
 			typeSetByHand: true,
 		});
 	});
+
+	it('takes the new title of a renamed row whose type was picked by hand', async () => {
+		mockedUseTorBoxAccessToken.mockReturnValue('tb-token');
+		const fresh = convertToTbUserTorrent(tbLibrary.data[0] as any);
+		torrentDbMocks.all.mockResolvedValueOnce([
+			{ ...fresh, filename: 'Working.Title', title: 'Working Title', typeSetByHand: true },
+		]);
+		fetchLibraryMock.mockResolvedValue([fresh]);
+		const { result } = renderHook(() => useEnhancedLibraryCache(), { wrapper });
+		await waitFor(() => expect(result.current.tbLibrary).toHaveLength(1));
+		await act(async () => {
+			await result.current.refreshLibrary('torbox', true);
+		});
+
+		expect(result.current.tbLibrary[0]).toMatchObject({
+			title: fresh.title,
+			typeSetByHand: true,
+		});
+	});
 });

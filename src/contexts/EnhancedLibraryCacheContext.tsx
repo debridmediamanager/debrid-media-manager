@@ -152,7 +152,11 @@ const keepKnownTypes = (prev: UserTorrent[], fresh: UserTorrent[]): UserTorrent[
 		const old = known.get(t.id);
 		if (!old) return t;
 		const kept = { ...t, mediaType: old.mediaType, info: old.info, title: old.title };
-		if (old.typeSetByHand) return { ...kept, typeSetByHand: true };
+		if (old.typeSetByHand) {
+			// a renamed row, or one whose type now agrees, takes its new title
+			const same = old.filename === t.filename && old.mediaType !== t.mediaType;
+			return { ...(same ? kept : t), mediaType: old.mediaType, typeSetByHand: true };
+		}
 		if (
 			old.mediaType === t.mediaType ||
 			t.mediaType !== getTypeByNameAndFileCount(t.filename) ||

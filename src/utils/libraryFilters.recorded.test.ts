@@ -46,8 +46,12 @@ describe('the Movies and TV shows filters on a TorBox library', () => {
 		expect(withIdentifiedTypes(typed, found)).toBe(typed);
 	});
 
-	it('files a complete disc of one film under Movies', () => {
-		const name = 'Dune.2021.Complete.UHD.BluRay.mkv';
+	it.each([
+		'Dune.2021.Complete.UHD.BluRay.mkv',
+		'Apollo-13.1995.1080p.mkv',
+		'Catch-22.1970.mkv',
+		'Some Film - 1080 - x264.mkv',
+	])('files %s under Movies', (name) => {
 		const disc = convertToTbUserTorrent({
 			...library.data[0],
 			name,
@@ -155,6 +159,9 @@ describe('the library search box', () => {
 		const bird = { ...rows[0], id: 'tb:1', filename: 'Birdman.2014.mkv', title: 'Birdman' };
 		const dune = { ...rows[0], id: 'rd:2', filename: 'Dune.2021.mkv', title: 'Dune' };
 		expect(quickSearchLibrary('rd:', [bird, dune])).toEqual([dune]);
+		const dead = { ...bird, title: 'The Walking Dead: Daryl Dixon (2023)' };
+		expect(quickSearchLibrary('ad:', [dead, dune])).toEqual([]);
+		expect(quickSearchLibrary('tb: dead', [dead, dune])).toEqual([dead]);
 	});
 
 	it('tells a bracketed tag from a set of characters', () => {
@@ -166,6 +173,7 @@ describe('the library search box', () => {
 		expect(names(quickSearchLibrary('movie.[12]', list))).toEqual(['Movie.1.mkv']);
 		expect(names(quickSearchLibrary('[12]', list))).toEqual(['Movie.1.mkv']);
 		expect(names(quickSearchLibrary('[0-9]', list))).toHaveLength(2);
+		expect(quickSearchLibrary('[a-zA-Z0-9_]', list)).toHaveLength(3);
 		expect(names(quickSearchLibrary('[WEB-DL]', list))).toEqual(['Dune [WEB-DL].mkv']);
 	});
 
