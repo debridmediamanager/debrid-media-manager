@@ -104,7 +104,7 @@ export const SettingsSection = () => {
 		getLocalStorageBoolean('settings:enableTorrentio', true)
 	);
 	const [enableMediaFusion, setEnableMediaFusion] = useState(() =>
-		getLocalStorageBoolean('settings:enableMediaFusion', true)
+		getLocalStorageBoolean('settings:enableMediaFusion', false)
 	);
 	const [enablePeerflix, setEnablePeerflix] = useState(() =>
 		getLocalStorageBoolean('settings:enablePeerflix', true)

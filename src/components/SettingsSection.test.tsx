@@ -226,6 +226,12 @@ describe('SettingsSection', () => {
 		expect(localStorage.getItem('settings:player')).toBe('windows2/plush');
 	});
 
+	it('shows MediaFusion off until it is switched on, as searches treat it', () => {
+		render(<SettingsSection />);
+		expect(screen.getByLabelText('Enable MediaFusion')).not.toBeChecked();
+		expect(screen.getByLabelText('Enable Torrentio')).toBeChecked();
+	});
+
 	it('loads persisted preferences and updates each toggle', async () => {
 		localStorage.setItem('settings:player', 'ios/infuse');
 		localStorage.setItem('settings:movieMaxSize', '15');

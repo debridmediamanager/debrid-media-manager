@@ -3,7 +3,7 @@ import { getLocalStorageBoolean } from '@/utils/browserStorage';
 import { normalizeHash } from '@/utils/extractHashes';
 import { generateTokenAndHash } from '@/utils/token';
 import axios from 'axios';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 
 // Addons render size as "💾 4.5 GB", but units vary between decimal (GB) and
 // binary (GiB), and some locales use a comma decimal separator. Returns MB.
@@ -27,6 +27,9 @@ export function parseSizeToMb(text?: string): number {
 export type ExternalSource =
 	'torrentio' | 'mediafusion' | 'peerflix' | 'torrentio-tor' | 'mediafusion-tor' | 'peerflix-tor';
 
+/** How long an addon may take. Its rows join the list whenever they arrive. */
+const ADDON_TIMEOUT_MS = 10000;
+
 /**
  * Single source of truth for which addons a search queries.
  * `defaultEnabled` must stay in step with the settings screen - the Tor variants
@@ -38,7 +41,8 @@ export const EXTERNAL_SOURCE_SETTINGS: {
 	defaultEnabled: boolean;
 }[] = [
 	{ key: 'settings:enableTorrentio', source: 'torrentio', defaultEnabled: true },
-	{ key: 'settings:enableMediaFusion', source: 'mediafusion', defaultEnabled: true },
+	// Off since 2026-12-24, when it answered every title with an empty list
+	{ key: 'settings:enableMediaFusion', source: 'mediafusion', defaultEnabled: false },
 	{ key: 'settings:enablePeerflix', source: 'peerflix', defaultEnabled: true },
 	{ key: 'settings:enableTorrentioTor', source: 'torrentio-tor', defaultEnabled: false },
 	{ key: 'settings:enableMediaFusionTor', source: 'mediafusion-tor', defaultEnabled: false },
@@ -243,7 +247,7 @@ async function loadMediafusionKey(): Promise<string> {
 		const response = await axios.post(
 			'https://mediafusion.elfhosted.com/encrypt-user-data',
 			config,
-			{ headers: { 'content-type': 'application/json' }, timeout: 3000 }
+			{ headers: { 'content-type': 'application/json' }, timeout: ADDON_TIMEOUT_MS }
 		);
 
 		if (response.data?.encrypted_str) {
@@ -273,48 +277,43 @@ export function useExternalSources(
 		mediafusionKeyFailed.current = !key;
 		return key;
 	}, []);
-	useEffect(() => void getMediafusionKey(), [getMediafusionKey]);
 
+	// A failed request rejects: the page shows that source as failed, not as empty
 	const fetchExternalSource = useCallback(
 		async (url: string, source: string, imdbId: string): Promise<SearchResult[]> => {
 			if (!hasAnyDebridKey) return [];
 
-			try {
-				let response;
-				const isTorService = source.includes('-tor');
+			let response;
+			const isTorService = source.includes('-tor');
 
-				if (isTorService) {
-					// Use our proxy endpoint for Tor services. It only answers
-					// callers carrying a token the server signed, so that the Tor
-					// circuit it opens is spent on this site's own searches.
-					const [dmmProblemKey, solution] = await generateTokenAndHash();
-					response = await axios.get('/api/proxy/stream', {
-						params: { url, service: source, dmmProblemKey, solution },
-						timeout: 30000,
-					});
-				} else {
-					// Direct request for non-Tor services
-					response = await axios.get(url, { timeout: 3000 });
-				}
-
-				if (response.data?.streams && response.data.streams.length > 0) {
-					const transformedResults: SearchResult[] = response.data.streams
-						.map((stream: any) => {
-							const result = transformExternalStream(stream, source);
-							if (result) {
-								result.imdbId = imdbId;
-							}
-							return result;
-						})
-						.filter((r: SearchResult | null) => r !== null);
-
-					return transformedResults;
-				}
-				return [];
-			} catch (error) {
-				// Silently fail - external sources are supplementary
-				return [];
+			if (isTorService) {
+				// Use our proxy endpoint for Tor services. It only answers
+				// callers carrying a token the server signed, so that the Tor
+				// circuit it opens is spent on this site's own searches.
+				const [dmmProblemKey, solution] = await generateTokenAndHash();
+				response = await axios.get('/api/proxy/stream', {
+					params: { url, service: source, dmmProblemKey, solution },
+					timeout: 30000,
+				});
+			} else {
+				// Direct request for non-Tor services
+				response = await axios.get(url, { timeout: ADDON_TIMEOUT_MS });
 			}
+
+			if (response.data?.streams && response.data.streams.length > 0) {
+				const transformedResults: SearchResult[] = response.data.streams
+					.map((stream: any) => {
+						const result = transformExternalStream(stream, source);
+						if (result) {
+							result.imdbId = imdbId;
+						}
+						return result;
+					})
+					.filter((r: SearchResult | null) => r !== null);
+
+				return transformedResults;
+			}
+			return [];
 		},
 		[hasAnyDebridKey]
 	);
@@ -332,13 +331,13 @@ export function useExternalSources(
 					break;
 				case 'mediafusion': {
 					const mediafusionHash = await getMediafusionKey();
-					if (!mediafusionHash) return [];
+					if (!mediafusionHash) throw new Error('MediaFusion gave no key');
 					url = `https://mediafusion.elfhosted.com/${mediafusionHash}/stream/movie/${imdbId}.json`;
 					break;
 				}
 				case 'mediafusion-tor': {
 					const mediafusionHash = await getMediafusionKey();
-					if (!mediafusionHash) return [];
+					if (!mediafusionHash) throw new Error('MediaFusion gave no key');
 					url = `https://mediafusion.elfhosted.com/${mediafusionHash}/stream/movie/${imdbId}.json`;
 					break;
 				}
@@ -373,13 +372,13 @@ export function useExternalSources(
 					break;
 				case 'mediafusion': {
 					const mediafusionHash = await getMediafusionKey();
-					if (!mediafusionHash) return [];
+					if (!mediafusionHash) throw new Error('MediaFusion gave no key');
 					url = `https://mediafusion.elfhosted.com/${mediafusionHash}/stream/series/${imdbId}:${seasonNum}:${episodeNum}.json`;
 					break;
 				}
 				case 'mediafusion-tor': {
 					const mediafusionHash = await getMediafusionKey();
-					if (!mediafusionHash) return [];
+					if (!mediafusionHash) throw new Error('MediaFusion gave no key');
 					url = `https://mediafusion.elfhosted.com/${mediafusionHash}/stream/series/${imdbId}:${seasonNum}:${episodeNum}.json`;
 					break;
 				}

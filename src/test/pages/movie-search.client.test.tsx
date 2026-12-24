@@ -138,6 +138,12 @@ vi.mock('@/hooks/useExternalSources', () => ({
 }));
 
 const { addonResults } = vi.hoisted(() => ({ addonResults: {} as Record<string, any[]> }));
+/** An addon request that has failed; handled here, as the page only asks for it later. */
+const failedAnswer = (): any => {
+	const answer = Promise.reject(new Error('timeout'));
+	answer.catch(() => {});
+	return answer;
+};
 
 const { bulkCheckMock } = vi.hoisted(() => ({ bulkCheckMock: vi.fn() }));
 vi.mock('@/hooks/useAvailabilityCheck', () => ({
@@ -915,6 +921,41 @@ describe('Movie search page across client-side navigation', () => {
 
 		await act(async () => deliver({ status: 204, headers: { status: 'processing' } }));
 		expect(screen.getByText('Show More Results')).toBeInTheDocument();
+	});
+
+	it('says which addon failed once the search is over, and nothing when none did', async () => {
+		torrentResults.push(addonRow('a', 100));
+		addonResults.peerflix = [];
+		addonResults.torrentio = failedAnswer();
+		try {
+			const { unmount } = render(<MovieSearchPage />);
+			expect(await screen.findByTestId('search-source-failed')).toHaveTextContent(
+				/^Torrentio failed$/
+			);
+			unmount();
+
+			delete (addonResults as any).torrentio;
+			render(<MovieSearchPage />);
+			await screen.findByText('Show More Results');
+			expect(screen.queryByTestId('search-source-failed')).toBeNull();
+		} finally {
+			for (const source of Object.keys(addonResults)) delete addonResults[source];
+		}
+	});
+
+	it('does not blame an addon for the last movie when the next gets no search token', async () => {
+		addonResults.torrentio = failedAnswer();
+		try {
+			const { rerender } = render(<MovieSearchPage />);
+			await screen.findByTestId('search-source-failed');
+			generateTokenAndHashMock.mockRejectedValue(new Error('challenge failed'));
+			routerQuery.imdbid = 'tt2222222';
+			rerender(<MovieSearchPage />);
+			await screen.findByText(/There was an error searching/);
+			expect(screen.queryByTestId('search-source-failed')).toBeNull();
+		} finally {
+			delete (addonResults as any).torrentio;
+		}
 	});
 
 	it("takes one movie's releases down when the next gets no search token", async () => {

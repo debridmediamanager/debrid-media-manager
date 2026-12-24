@@ -414,6 +414,63 @@ describe('Show page source completion', () => {
 		);
 	});
 
+	it('keeps the episodes an addon did answer and says that it failed', async () => {
+		fetchEpisodeMock.mockImplementation((_id: string, _season: number, episode: number) =>
+			episode === 1
+				? Promise.reject(new Error('timeout'))
+				: Promise.resolve(episode === 2 ? [externalResult('c', 2)] : [])
+		);
+		render(<ShowSeasonPage />);
+
+		expect(await screen.findByTestId('search-source-failed')).toHaveTextContent(
+			'Torrentio failed'
+		);
+		expect(shown.titles).toHaveLength(3);
+	});
+
+	it('stops asking an addon that keeps failing, so a season does not wait on each', async () => {
+		const answered = axiosGetMock.getMockImplementation()!;
+		axiosGetMock.mockImplementation(async (url: string) => {
+			const answer = await answered(url);
+			if (!url.startsWith('/api/info/show')) return answer;
+			return { ...answer, data: { ...answer.data, season_episode_counts: { 1: 24 } } };
+		});
+		// Every other episode fails, so no batch is ever empty
+		fetchEpisodeMock.mockImplementation((_id: string, _season: number, episode: number) =>
+			episode % 2
+				? Promise.reject(new Error('timeout'))
+				: Promise.resolve([externalResult('cdef'[episode % 4], 2)])
+		);
+		render(<ShowSeasonPage />);
+
+		await screen.findByTestId('search-source-failed');
+		expect(fetchEpisodeMock).toHaveBeenCalledTimes(6);
+	});
+
+	it('stops asking an addon that answers each episode slowly', async () => {
+		const answered = axiosGetMock.getMockImplementation()!;
+		axiosGetMock.mockImplementation(async (url: string) => {
+			const answer = await answered(url);
+			if (!url.startsWith('/api/info/show')) return answer;
+			return { ...answer, data: { ...answer.data, season_episode_counts: { 1: 24 } } };
+		});
+		let now = Date.now();
+		const clock = vi.spyOn(Date, 'now').mockImplementation(() => now);
+		fetchEpisodeMock.mockImplementation(
+			async (_id: string, _season: number, episode: number) => {
+				if (episode % 2) now += 9_900;
+				return [externalResult('cdef'[episode % 4], 2)];
+			}
+		);
+		try {
+			render(<ShowSeasonPage />);
+			await screen.findByTestId('search-source-failed');
+			expect(fetchEpisodeMock).toHaveBeenCalledTimes(10);
+		} finally {
+			clock.mockRestore();
+		}
+	});
+
 	it('names every source it is waiting on in the loading indicator', async () => {
 		// hold DMM open so the indicator stays mounted for the assertions
 		let releaseDmm: (value: unknown) => void = () => {};

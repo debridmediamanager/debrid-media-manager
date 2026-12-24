@@ -125,6 +125,11 @@ import { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } 
 import { flushSync } from 'react-dom';
 import toast, { Toaster } from 'react-hot-toast';
 
+// Failed episode requests after which a season stops asking that addon.
+const MAX_ADDON_FAILURES = 3;
+// How long a season keeps asking one addon: Show More waits for the last of them.
+const ADDON_SEASON_MS = 40_000;
+
 /**
  * The services the Instant buttons can promise "cached only" on, and how each
  * one's buttons are drawn. Debrid-Link's is its bare-hash add, which takes only what it holds.
@@ -797,6 +802,7 @@ const TvSearch: FunctionComponent = () => {
 		searchRun.current++;
 		searchedFor.current = null;
 		setSearchResults([]);
+		setSourceStates({});
 	}, [imdbid]);
 
 	useEffect(() => {
@@ -821,6 +827,7 @@ const TvSearch: FunctionComponent = () => {
 
 		// Clear previous results and query input when the show or season changes
 		setSearchResults([]);
+		setSourceStates({});
 		setQuery(storedTorrentsFilter);
 		setCurrentPage(0);
 		setHasMoreResults(true);
@@ -1089,7 +1096,8 @@ const TvSearch: FunctionComponent = () => {
 
 				// Process each source in parallel
 				enabledSources.forEach(async (source) => {
-					let failed = false;
+					let failures = 0;
+					const startedAt = Date.now();
 					try {
 						let episodeNum = 1;
 						let consecutiveEmpty = 0;
@@ -1102,7 +1110,14 @@ const TvSearch: FunctionComponent = () => {
 								fetchEpisodeFromExternalSource(imdbId, seasonNum, ep, source)
 							);
 
-							const batchResults = await Promise.all(batchPromises);
+							// One episode failing must not cost the season the others
+							const batchResults = (await Promise.allSettled(batchPromises)).map(
+								(answer) => {
+									if (answer.status === 'fulfilled') return answer.value;
+									failures++;
+									return [];
+								}
+							);
 
 							// Process each episode's results immediately
 							let allEmpty = true;
@@ -1113,6 +1128,13 @@ const TvSearch: FunctionComponent = () => {
 									// Send results immediately for progressive display
 									await processSourceResults(episodeResults, source);
 								}
+							}
+
+							// Each failure may have cost ADDON_TIMEOUT_MS, and the season waits
+							if (failures >= MAX_ADDON_FAILURES) break;
+							if (Date.now() - startedAt > ADDON_SEASON_MS) {
+								failures++;
+								break;
 							}
 
 							if (allEmpty) {
@@ -1132,10 +1154,10 @@ const TvSearch: FunctionComponent = () => {
 						}
 					} catch (error) {
 						console.error(`Error fetching ${source}:`, error);
-						failed = true;
+						failures++;
 					} finally {
 						// Source completed
-						markSourceComplete(source, failed ? 'error' : 'done');
+						markSourceComplete(source, failures > 0 ? 'error' : 'done');
 					}
 				});
 			}
@@ -2240,8 +2262,11 @@ const TvSearch: FunctionComponent = () => {
 				active={usenetTab ? 'usenet' : 'torrents'}
 				query={episodeFilter !== null ? { episode: String(episodeFilter) } : undefined}
 				extra={
-					!usenetTab && searchState === 'loading' ? (
-						<SearchSourceProgress sources={sourceStates} />
+					!usenetTab ? (
+						<SearchSourceProgress
+							sources={sourceStates}
+							searching={searchState === 'loading'}
+						/>
 					) : null
 				}
 			/>

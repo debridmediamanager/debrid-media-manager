@@ -451,6 +451,7 @@ const MovieSearch: FunctionComponent = () => {
 		searchRun.current++;
 		searchedFor.current = null;
 		setSearchResults([]);
+		setSourceStates({});
 		setQuery(defaultTorrentsFilter);
 		setCurrentPage(0);
 		setHasMoreResults(true);
@@ -1032,8 +1033,11 @@ const MovieSearch: FunctionComponent = () => {
 				basePath={`/movie/${imdbid}`}
 				active={usenetTab ? 'usenet' : 'torrents'}
 				extra={
-					!usenetTab && searchState === 'loading' ? (
-						<SearchSourceProgress sources={sourceStates} />
+					!usenetTab ? (
+						<SearchSourceProgress
+							sources={sourceStates}
+							searching={searchState === 'loading'}
+						/>
 					) : null
 				}
 			/>

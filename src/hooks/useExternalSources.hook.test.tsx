@@ -63,19 +63,18 @@ describe('useExternalSources', () => {
 		const { result } = renderHook(() => useExternalSources('rd-key'));
 		const episode = (number: number) =>
 			act(async () => {
-				await result.current.fetchEpisodeFromExternalSource(
-					'tt123',
-					1,
-					number,
-					'mediafusion'
-				);
+				await result.current
+					.fetchEpisodeFromExternalSource('tt123', 1, number, 'mediafusion')
+					.catch(() => failed.push(number));
 			});
+		const failed: number[] = [];
 
 		result.current.getEnabledSources();
 		await episode(1);
 		await episode(2);
 		expect(mockGet).not.toHaveBeenCalled();
 		expect(mockPost).toHaveBeenCalledTimes(1);
+		expect(failed).toEqual([1, 2]);
 
 		result.current.getEnabledSources();
 		await episode(1);
@@ -125,6 +124,50 @@ describe('useExternalSources', () => {
 		// The proxy only answers callers carrying a server-signed token.
 		expect(mockGet.mock.calls[0][1]?.params?.dmmProblemKey).toBe('token-abc');
 		expect(mockGet.mock.calls[0][1]?.params?.solution).toBe('hash-abc');
+	});
+
+	it('says an addon failed instead of passing for an empty answer', async () => {
+		mockGet.mockRejectedValue(new Error('timeout exceeded'));
+		const { result } = renderHook(() => useExternalSources('rd-key'));
+
+		await expect(
+			result.current.fetchMovieFromExternalSource('tt123', 'torrentio')
+		).rejects.toThrow('timeout exceeded');
+		await expect(
+			result.current.fetchEpisodeFromExternalSource('tt123', 1, 1, 'peerflix')
+		).rejects.toThrow('timeout exceeded');
+	});
+
+	it('waits for an addon that needs longer than 3 seconds', async () => {
+		vi.useFakeTimers();
+		try {
+			// As axios does: the answer, unless the limit it was given passes first
+			mockGet.mockImplementation(
+				(_url: string, { timeout }: { timeout: number }) =>
+					new Promise((resolve, reject) => {
+						setTimeout(() => reject(new Error('timeout')), timeout);
+						const stream = { title: 'Some Movie 2024', infoHash: 'a'.repeat(40) };
+						setTimeout(() => resolve({ data: { streams: [stream] } }), 4000);
+					})
+			);
+			const { result } = renderHook(() => useExternalSources('rd-key'));
+			const search = result.current
+				.fetchMovieFromExternalSource('tt123', 'torrentio')
+				.catch((error: Error) => error.message);
+			await vi.advanceTimersByTimeAsync(10_000);
+			expect(await search).toMatchObject([{ title: 'Some Movie 2024' }]);
+		} finally {
+			vi.useRealTimers();
+		}
+	});
+
+	it('leaves MediaFusion alone until it is switched on', () => {
+		const { result } = renderHook(() => useExternalSources('rd-key'));
+		expect(result.current.getEnabledSources()).toEqual(['torrentio', 'peerflix']);
+		expect(mockPost).not.toHaveBeenCalled();
+
+		localStorage.setItem('settings:enableMediaFusion', 'true');
+		expect(result.current.getEnabledSources()).toContain('mediafusion');
 	});
 
 	it('reads enabled sources from localStorage flags', () => {

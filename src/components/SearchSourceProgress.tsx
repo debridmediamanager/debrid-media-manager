@@ -1,18 +1,36 @@
-import { SearchSourceStates, formatSourceLabel } from '@/utils/searchSources';
+import { DMM_SOURCE, SearchSourceStates, formatSourceLabel } from '@/utils/searchSources';
 import { Check, Loader2, X } from 'lucide-react';
 import { FunctionComponent } from 'react';
 
 type Props = {
 	sources: SearchSourceStates;
+	searching?: boolean;
 };
 
 /**
  * "Searching 3/6" with a spinner, sized to sit in the results tab bar so the
  * page does not jump when it goes. Tapping it opens what each source has
- * contributed so far.
+ * contributed so far. Once the search is over only the addons that failed are
+ * named; DMM's own failure has its error box.
  */
-const SearchSourceProgress: FunctionComponent<Props> = ({ sources }) => {
+const SearchSourceProgress: FunctionComponent<Props> = ({ sources, searching = true }) => {
 	const entries = Object.entries(sources);
+	if (!searching) {
+		const failed = entries
+			.filter(([source, state]) => source !== DMM_SOURCE && state.status === 'error')
+			.map(([source]) => formatSourceLabel(source));
+		if (failed.length === 0) return null;
+		return (
+			<span
+				className="flex items-center px-1 py-1 text-xs text-gray-400"
+				title="Some of its results may be missing. Reload the page to ask again."
+				data-testid="search-source-failed"
+			>
+				<X className="mr-1 h-3 w-3 shrink-0 text-red-500" />
+				{failed.join(', ')} failed
+			</span>
+		);
+	}
 	const finished = entries.filter(([, state]) => state.status !== 'loading').length;
 
 	return (
@@ -33,7 +51,7 @@ const SearchSourceProgress: FunctionComponent<Props> = ({ sources }) => {
 									state.status === 'error'
 										? `${label} failed`
 										: state.status === 'done' && state.count === 0
-											? `${label}: nothing new (or unreachable)`
+											? `${label}: nothing new`
 											: `${label}: ${state.count} unique result${state.count === 1 ? '' : 's'}`
 								}
 								className={`inline-flex items-center whitespace-nowrap ${
@@ -43,9 +61,7 @@ const SearchSourceProgress: FunctionComponent<Props> = ({ sources }) => {
 								{state.status === 'loading' && (
 									<Loader2 className="mr-1 h-3 w-3 animate-spin text-gray-400" />
 								)}
-								{/* green only when the source actually contributed - addons that
-								    fail are swallowed into an empty list, so a bare finish is
-								    "nothing from here", not a confirmed success */}
+								{/* green only when the source actually contributed */}
 								{state.status === 'done' && (
 									<Check
 										className={`mr-1 h-3 w-3 ${

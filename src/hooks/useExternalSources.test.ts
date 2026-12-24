@@ -47,9 +47,13 @@ describe('EXTERNAL_SOURCE_SETTINGS', () => {
 		expect(torEntries.every((entry) => entry.defaultEnabled === false)).toBe(true);
 	});
 
-	it('keeps the direct addons on by default', () => {
-		expect(directEntries).toHaveLength(3);
-		expect(directEntries.every((entry) => entry.defaultEnabled === true)).toBe(true);
+	// MediaFusion answered every title with an empty list on 2026-12-24
+	it('keeps the direct addons on by default, but for MediaFusion', () => {
+		expect(directEntries.map((entry) => [entry.source, entry.defaultEnabled])).toEqual([
+			['torrentio', true],
+			['mediafusion', false],
+			['peerflix', true],
+		]);
 	});
 
 	it('uses the same storage keys the settings screen writes', () => {
