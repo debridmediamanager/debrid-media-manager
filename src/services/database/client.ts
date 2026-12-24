@@ -30,9 +30,9 @@ export class DatabaseClient {
 
 				// Skipped in the test environment
 				if (process.env.NODE_ENV !== 'test') {
-					// Never on SIGTERM: Next answers the requests in flight first, up to 30 s, and
-					// each of them then failed on a closed engine at every deploy (2026-12-24).
-					// Handle connection cleanup
+					// Disconnects once nothing is left to run, never on SIGTERM: Next answers the
+					// requests in flight first, up to 30 s, and each of them failed on a closed
+					// engine at every deploy (2026-12-24)
 					process.on('beforeExit', async () => {
 						await DatabaseClient.instance?.$disconnect();
 					});
