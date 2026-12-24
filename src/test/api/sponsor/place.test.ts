@@ -381,4 +381,24 @@ describe('/api/sponsor/place', () => {
 
 		expect(res.status).toHaveBeenCalledWith(405);
 	});
+
+	// zurg hangs up at 60 s: names that TMDB never sends must not cost it the rest
+	it('answers what it could name by 50 s and leaves the rest skipped', async () => {
+		vi.useFakeTimers();
+		try {
+			const placed = { kind: 'tv', imdbId: 'tt1', tmdbId: 1, files: [] } as any;
+			mockPlace.mockResolvedValue({ releases: [placed, placed], complete: true });
+			vi.mocked(titled).mockImplementationOnce(() => new Promise(() => {}));
+			const res = createMockResponse();
+			const done = handler(post({ releases: [CONAN, CONAN] }), res);
+			await vi.advanceTimersByTimeAsync(50_500);
+			await done;
+			expect(res._getData()).toMatchObject({
+				complete: false,
+				releases: [{ skipped: true }, { title: 'Titled' }],
+			});
+		} finally {
+			vi.useRealTimers();
+		}
+	});
 });

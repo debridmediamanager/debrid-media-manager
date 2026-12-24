@@ -60,7 +60,6 @@ describe('HashImdbService', () => {
 			expect(results).toEqual([{ id: 'abc123', created: true }]);
 			expect(prismaMock.hashImdb.createMany).toHaveBeenCalledWith({
 				data: [{ id: 'abc123', hash: 'abc123', imdbId: 'tt0000001' }],
-				skipDuplicates: true,
 			});
 			expect(prismaMock.hashImdb.updateMany).not.toHaveBeenCalled();
 		});
@@ -103,15 +102,36 @@ describe('HashImdbService', () => {
 			});
 		});
 
-		it('numbers a title again when another request took its id meanwhile', async () => {
+		// two requests adding the same hash at once: the loser's whole insert fails
+		it('numbers a batch again when another request took one of its ids meanwhile', async () => {
 			prismaMock.hashImdb.findMany
 				.mockResolvedValueOnce([])
-				.mockResolvedValueOnce([{ id: 'abc123', hash: 'abc123', imdbId: 'tt0000009' }]);
-			prismaMock.hashImdb.createMany.mockResolvedValueOnce({ count: 0 });
+				.mockResolvedValueOnce([{ id: 'abc123', hash: 'abc123', imdbId: 'tt0000002' }]);
+			prismaMock.hashImdb.createMany.mockRejectedValueOnce(
+				Object.assign(new Error('Unique constraint failed'), { code: 'P2002' })
+			);
 
-			const results = await service.upsertBatch([{ hash: 'abc123', imdbId: 'tt0000001' }]);
+			const results = await service.upsertBatch([
+				{ hash: 'abc123', imdbId: 'tt0000001' },
+				{ hash: 'abc123', imdbId: 'tt0000002' },
+			]);
 
-			expect(results).toEqual([{ id: 'abc123-1', created: true }]);
+			expect(results).toEqual([
+				{ id: 'abc123-1', created: true },
+				{ id: 'abc123', created: false },
+			]);
+			expect(prismaMock.hashImdb.createMany).toHaveBeenLastCalledWith({
+				data: [{ id: 'abc123-1', hash: 'abc123', imdbId: 'tt0000001' }],
+			});
+		});
+
+		it('passes on a failure that is not a taken id', async () => {
+			prismaMock.hashImdb.findMany.mockResolvedValue([]);
+			prismaMock.hashImdb.createMany.mockRejectedValueOnce(new Error('gone'));
+			await expect(
+				service.upsertBatch([{ hash: 'abc123', imdbId: 'tt0000001' }])
+			).rejects.toThrow('gone');
+			expect(prismaMock.hashImdb.createMany).toHaveBeenCalledTimes(1);
 		});
 
 		it('handles empty batch', async () => {

@@ -57,7 +57,8 @@ const handler: NextApiHandler = async (req, res) => {
 		}
 
 		/** Stores the stats for future use; a failure never costs the answer. */
-		const store = async (stats: Awaited<ReturnType<typeof torrentScraper.scrapeTorrent>>) => {
+		type Stats = Awaited<ReturnType<typeof torrentScraper.scrapeTorrent>>;
+		const write = async (stats: Stats) => {
 			try {
 				await new TrackerStatsService().upsertTrackerStats({
 					hash: hash.toLowerCase(),
@@ -70,6 +71,14 @@ const handler: NextApiHandler = async (req, res) => {
 			} catch (dbError) {
 				console.error('Failed to store tracker stats in database:', dbError);
 			}
+		};
+		// one write after the other, and never a smaller count over the whole one
+		let written = Promise.resolve();
+		let most = -1;
+		const store = (stats: Stats) => {
+			if (stats.successfulTrackers < most) return written;
+			most = stats.successfulTrackers;
+			return (written = written.then(() => write(stats)));
 		};
 		// Scrape torrent stats; what slower trackers add after the answer is stored too
 		const stats = await torrentScraper.scrapeTorrent(hash, (whole) => void store(whole));

@@ -174,4 +174,29 @@ describe('/api/torrents/stats', () => {
 		expect(res.status).toHaveBeenCalledWith(403);
 		expect(mockScrapeTorrent).not.toHaveBeenCalled();
 	});
+
+	it('never writes the early count over the whole one', async () => {
+		const early = {
+			seeders: 2,
+			leechers: 0,
+			downloads: 0,
+			successfulTrackers: 1,
+			totalTrackers: 9,
+		};
+		const whole = { ...early, seeders: 200, successfulTrackers: 5 };
+		mockScrapeTorrent.mockImplementationOnce(async (_hash: string, onComplete: any) => {
+			setTimeout(() => onComplete(whole), 1);
+			return early;
+		});
+		const order: number[] = [];
+		mockUpsertTrackerStats.mockImplementation(async (row: any) => {
+			if (row.seeders === 2) await new Promise((resolve) => setTimeout(resolve, 20));
+			order.push(row.seeders);
+		});
+		await handler(
+			createMockRequest({ method: 'GET', query: { ...authQuery(), hash: 'a'.repeat(40) } }),
+			createMockResponse()
+		);
+		await vi.waitFor(() => expect(order).toEqual([2, 200]));
+	});
 });

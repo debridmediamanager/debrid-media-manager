@@ -108,4 +108,20 @@ describe('/api/stremio-tb/cast/series/[imdbid]', () => {
 		).toEqual(['tt999:1:1', 'tt999:1:2', 'tt999:1:3', 'tt999:1:5']);
 		expect((res._getData() as any).errorEpisodes).toEqual(['Invalid fileId: x']);
 	});
+
+	it('asks for the torrent once more when the first lookup fails', async () => {
+		const found = { id: 42 } as any;
+		vi.mocked(readyTorBoxTorrent)
+			.mockReset()
+			.mockRejectedValueOnce(new Error('502'))
+			.mockResolvedValue(found);
+		mockStreamUrl.mockImplementation(async (_key, _hash, fileId, _type, torrent) => {
+			expect(await torrent).toBe(found);
+			return [`https://tb/${fileId}`, 1, fileId, 700, 42, fileId, `S01E0${fileId}.mkv`];
+		});
+		const query = { imdbid: 'tt999', apiKey: 'key', hash: 'hash', fileIds: ['1', '2'] };
+		await handler(createMockRequest({ query }), res);
+		expect(readyTorBoxTorrent).toHaveBeenCalledTimes(2);
+		expect((res._getData() as any).errorEpisodes).toEqual([]);
+	});
 });

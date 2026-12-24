@@ -115,7 +115,10 @@ export async function searchKitsuAnimeIds(
 		const url =
 			`${KITSU_API_BASE}/anime?filter%5Btext%5D=${encodeURIComponent(query)}` +
 			`&page%5Blimit%5D=${limit}`;
-		const res = await fetcher(url, { headers: JSON_API_HEADERS });
+		const res = await fetcher(url, {
+			headers: JSON_API_HEADERS,
+			signal: AbortSignal.timeout(10_000),
+		});
 		if (!res.ok) return null;
 		const body = await res.json();
 		if (!Array.isArray(body?.data)) return null;

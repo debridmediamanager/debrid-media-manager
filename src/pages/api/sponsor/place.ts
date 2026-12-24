@@ -4,6 +4,7 @@ import { PlacementMissService } from '@/services/database/placementMisses';
 import {
 	cachedSources,
 	PLACEMENT_RULES,
+	skipped,
 	titled,
 	type Identify,
 	type PlaceRequest,
@@ -18,6 +19,8 @@ export const MAX_FILES = 2000;
 const BUDGET_MS = 25_000;
 /** When a call answers with what it has, releases still being placed `skipped`: zurg hangs up at 60 s. */
 const ANSWER_MS = 40_000;
+/** When it stops waiting for the names of what it placed. */
+const NAMED_MS = 50_000;
 /**
  * Placements one replica works on at once. A rules bump makes every sponsor's zurg ask again
  * about its whole library, and placing is CPU work on the same event loop as every other route:
@@ -137,9 +140,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		});
 		settled = placed.settled;
 		const parts = releases[0].parts;
+		// the names come from TMDB too: a release still waiting for them is asked about again
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		const limit = new Promise<null>((resolve) => {
+			timer = setTimeout(() => resolve(null), Math.max(0, started + NAMED_MS - Date.now()));
+		});
+		let unnamed = false;
 		const named = await Promise.all(
-			placed.releases.map(async (r) => {
-				const release = await titled(r, cachedSources);
+			placed.releases.map(async (r, at) => {
+				let release = await Promise.race([titled(r, cachedSources), limit]);
+				if (!release) {
+					unnamed = true;
+					release = skipped(releases[at]);
+				}
 				return parts
 					? {
 							...release,
@@ -147,15 +160,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 						}
 					: release;
 			})
-		);
+		).finally(() => clearTimeout(timer));
 		// kept to improve the rules; never fails or holds up the answer
 		void misses
 			.record(releases, placed.releases, PLACEMENT_RULES)
 			.catch((error) => console.error('Failed to record placement misses', error));
-		const reached = !res.destroyed;
+		const reached = !res.destroyed && !unnamed;
 		res.status(200).json({
 			releases: named,
-			complete: placed.complete,
+			complete: placed.complete && !unnamed,
 			rules: PLACEMENT_RULES,
 		});
 		await placed.sent(reached);

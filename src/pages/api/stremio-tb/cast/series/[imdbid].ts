@@ -32,11 +32,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	try {
 		const userid = await generateTorBoxUserId(apiKey);
-		// one lookup for the season; a failed one is asked again by the next files
+		// one lookup for the season; a failed one is asked once more, then by the next files
 		let torrent: ReturnType<typeof readyTorBoxTorrent> | undefined;
 		const lookUp = () => {
 			if (!torrent) {
-				const asked = readyTorBoxTorrent(apiKey, hash);
+				const asked = readyTorBoxTorrent(apiKey, hash)?.catch(() =>
+					readyTorBoxTorrent(apiKey, hash)
+				);
 				torrent = asked;
 				asked?.catch(() => {
 					if (torrent === asked) torrent = undefined;

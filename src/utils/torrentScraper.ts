@@ -128,7 +128,10 @@ class TorrentScraper {
 		if (!results.some((result) => result?.complete))
 			await Promise.race([all, ...scrapePromises.map(seeded)]);
 		const early = results.some((result) => result?.complete) && !finished;
-		if (early && onComplete) void all.then(() => onComplete(count()));
+		if (early && onComplete)
+			void all
+				.then(() => onComplete(count()))
+				.catch((error) => console.error('Failed to pass on the whole count', error));
 		return count();
 	}
 }

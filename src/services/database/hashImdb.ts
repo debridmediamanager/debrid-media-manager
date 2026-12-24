@@ -401,18 +401,13 @@ export class HashImdbService extends DatabaseClient {
 		}
 
 		if (fresh.length) {
-			const { count } = await this.prisma.hashImdb.createMany({
-				data: fresh,
-				skipDuplicates: true,
-			});
-			// another request took one of these ids since they were read: number again what is left
-			if (count < fresh.length) {
-				if (tries <= 1) throw new Error('hash-imdb ids kept being taken');
-				const again = await this.upsertBatch(pairs, tries - 1);
-				return again.map((row, at) => ({
-					...row,
-					created: row.created || (results[at].created && row.id === results[at].id),
-				}));
+			try {
+				// one statement, so all of them are written or none
+				await this.prisma.hashImdb.createMany({ data: fresh });
+			} catch (error) {
+				// another request took one of these ids since they were read: number them again
+				if ((error as { code?: unknown })?.code !== 'P2002' || tries <= 1) throw error;
+				return this.upsertBatch(pairs, tries - 1);
 			}
 		}
 		// Same imdbId — just bump updatedAt
