@@ -1,0 +1,663 @@
+{
+	"_note": "One file of each season of the 1,029-file pack zurg asked about 5,912 times by 2026-12-24, and TMDB's records of the three shows it was tried on. TMDB answers a season they lack with notFound.",
+	"notFound": {
+		"success": false,
+		"status_code": 34,
+		"status_message": "The resource you requested could not be found."
+	},
+	"request": {
+		"name": "Saturday Night Live (1975) REPACK 1080p S01-S51 WebDL H265 AAC Stereo",
+		"hash": "4b3ca68ab7cbf4489780bcee449c2c331fa26e50",
+		"imdbId": null,
+		"files": [
+			{
+				"path": "Saturday Night Live S01e01 George Carlin  October 11, 1975.mkv",
+				"folder": "S01"
+			},
+			{
+				"path": "Saturday Night Live S02e01 Lily Tomlin  September 18, 1976.mkv",
+				"folder": "S02"
+			},
+			{
+				"path": "Saturday Night Live S03e01 Steve Martin  September 24, 1977.mkv",
+				"folder": "S03"
+			},
+			{
+				"path": "Saturday Night Live S04e01 The Rolling Stones  October 7, 1978.mkv",
+				"folder": "S04"
+			},
+			{
+				"path": "Saturday Night Live S05e01 Steve Martin  October 13, 1979.mkv",
+				"folder": "S05"
+			},
+			{
+				"path": "Saturday Night Live S06e01 Elliott Gould  November 15, 1980.mkv",
+				"folder": "S06"
+			},
+			{
+				"path": "Saturday Night Live S07e01 Season Premiere  October 3, 1981.mkv",
+				"folder": "S07"
+			},
+			{
+				"path": "Saturday Night Live S08e01 Chevy Chase  September 25, 1982.mkv",
+				"folder": "S08"
+			},
+			{
+				"path": "Saturday Night Live S09e01 Brandon Tartikoff  October 8, 1983.mkv",
+				"folder": "S09"
+			},
+			{
+				"path": "Saturday Night Live S10e01 Billy Crystal And More  October 6, 1984.mkv",
+				"folder": "S10"
+			},
+			{
+				"path": "Saturday Night Live S11e01 Madonna  November 9, 1985.mkv",
+				"folder": "S11"
+			},
+			{
+				"path": "Saturday Night Live S12e01 Sigourney Weaver  October 11, 1986.mkv",
+				"folder": "S12"
+			},
+			{
+				"path": "Saturday Night Live S13e01 Steve Martin  October 17, 1987.mkv",
+				"folder": "S13"
+			},
+			{
+				"path": "Saturday Night Live S14e01 Tom Hanks  October 8, 1988.mkv",
+				"folder": "S14"
+			},
+			{
+				"path": "Saturday Night Live S15e01 Bruce Willis  September 30, 1989.mkv",
+				"folder": "S15"
+			},
+			{
+				"path": "Saturday Night Live S16e01 Kyle Maclachlan  September 29, 1990.mkv",
+				"folder": "S16"
+			},
+			{
+				"path": "Saturday Night Live S17e01 Michael Jordan  September 28, 1991.mkv",
+				"folder": "S17"
+			},
+			{
+				"path": "Saturday Night Live S18e01 Nicolas Cage  September 26, 1992.mkv",
+				"folder": "S18"
+			},
+			{
+				"path": "Saturday Night Live S19e01 Charles Barkley  September 25, 1993.mkv",
+				"folder": "S19"
+			},
+			{
+				"path": "Saturday Night Live S20e01 Steve Martin  September 24, 1994.mkv",
+				"folder": "S20"
+			},
+			{
+				"path": "Saturday Night Live S21e01 Mariel Hemingway  September 30, 1995.mkv",
+				"folder": "S21"
+			},
+			{
+				"path": "Saturday Night Live S22e01 Tom Hanks  September 28, 1996.mkv",
+				"folder": "S22"
+			},
+			{
+				"path": "Saturday Night Live S23e01 Sylvester Stallone  September 27, 1997.mkv",
+				"folder": "S23"
+			},
+			{
+				"path": "Saturday Night Live S24e01 Cameron Diaz  September 26, 1998.mkv",
+				"folder": "S24"
+			},
+			{
+				"path": "Saturday Night Live S25e01 Jerry Seinfeld  October 2, 1999.mkv",
+				"folder": "S25"
+			},
+			{
+				"path": "Saturday Night Live S26e01 Rob Lowe  October 7, 2000.mkv",
+				"folder": "S26"
+			},
+			{
+				"path": "Saturday Night Live S27e01 Reese Witherspoon  September 29, 2001.mkv",
+				"folder": "S27"
+			},
+			{
+				"path": "Saturday Night Live S28e01 Matt Damon  October 5, 2002.mkv",
+				"folder": "S28"
+			},
+			{
+				"path": "Saturday Night Live S29e01 Jack Black  October 4, 2003.mkv",
+				"folder": "S29"
+			},
+			{
+				"path": "Saturday Night Live S30e01 Ben Affleck  October 2, 2004.mkv",
+				"folder": "S30"
+			},
+			{
+				"path": "Saturday Night Live S31e01 Steve Carell  October 1, 2005.mkv",
+				"folder": "S31"
+			},
+			{
+				"path": "Saturday Night Live S32e01 Dane Cook  September 30, 2006.mkv",
+				"folder": "S32"
+			},
+			{
+				"path": "Saturday Night Live S33e01 Lebron James  September 29, 2007.mkv",
+				"folder": "S33"
+			},
+			{
+				"path": "Saturday Night Live S34e01 Michael Phelps  September 13, 2008.mkv",
+				"folder": "S34"
+			},
+			{
+				"path": "Saturday Night Live S35e01 Megan Fox  September 26, 2009.mkv",
+				"folder": "S35"
+			},
+			{
+				"path": "Saturday Night Live S36e01 Amy Poehler  September 25, 2010.mkv",
+				"folder": "S36"
+			},
+			{
+				"path": "Saturday Night Live S37e01 Alec Baldwin  September 24, 2011.mkv",
+				"folder": "S37"
+			},
+			{
+				"path": "Saturday Night Live S38e01 Seth Macfarlane  September 15, 2012.mkv",
+				"folder": "S38"
+			},
+			{
+				"path": "Saturday Night Live S39e01 Tina Fey  September 28, 2013.mkv",
+				"folder": "S39"
+			},
+			{
+				"path": "Saturday Night Live S40e01 Chris Pratt  September 27, 2014.mkv",
+				"folder": "S40"
+			},
+			{
+				"path": "Saturday Night Live S41e01 Miley Cyrus  October 3, 2015.mkv",
+				"folder": "S41"
+			},
+			{
+				"path": "Saturday Night Live S42e01 Margot Robbie  October 1, 2016.mkv",
+				"folder": "S42"
+			},
+			{
+				"path": "Saturday Night Live S43e01 Ryan Gosling  September 30, 2017.mkv",
+				"folder": "S43"
+			},
+			{
+				"path": "Saturday Night Live S44e01 Adam Driver  September 29, 2018.mkv",
+				"folder": "S44"
+			},
+			{
+				"path": "Saturday Night Live S45e01 Woody Harrelson  September 28, 2019.mkv",
+				"folder": "S45"
+			},
+			{
+				"path": "Saturday Night Live S46e01 Chris Rock  October 3, 2020.mkv",
+				"folder": "S46"
+			},
+			{
+				"path": "Saturday Night Live S47e01 Owen Wilson  October 2, 2021.mkv",
+				"folder": "S47"
+			},
+			{
+				"path": "Saturday Night Live S48e01 Miles Teller  October 1, 2022.mkv",
+				"folder": "S48"
+			},
+			{
+				"path": "Saturday Night Live S49e01 Pete Davidson  October 14, 2023.mkv",
+				"folder": "S49"
+			},
+			{
+				"path": "Saturday Night Live S50e01 Jean Smart  September 28, 2024.mkv",
+				"folder": "S50"
+			},
+			{
+				"path": "Saturday Night Live S51e01 Bad Bunny  October 4, 2025.mkv",
+				"folder": "S51"
+			},
+			{
+				"path": "Saturday Night Live S00212 The Best Of Will Ferrell Vol  3.mkv",
+				"folder": "Specials"
+			}
+		]
+	},
+	"season": {
+		"156102/1": {
+			"episodes": [
+				{
+					"id": 3461362,
+					"season_number": 1,
+					"episode_number": 1,
+					"name": "Episode 1",
+					"air_date": "2012-05-27",
+					"runtime": null
+				},
+				{
+					"id": 3461365,
+					"season_number": 1,
+					"episode_number": 2,
+					"name": "Episode 2",
+					"air_date": "2012-06-03",
+					"runtime": null
+				},
+				{
+					"id": 3461366,
+					"season_number": 1,
+					"episode_number": 3,
+					"name": "Episode 3",
+					"air_date": "2012-06-10",
+					"runtime": null
+				},
+				{
+					"id": 3461367,
+					"season_number": 1,
+					"episode_number": 4,
+					"name": "Episode 4",
+					"air_date": "2012-06-17",
+					"runtime": null
+				},
+				{
+					"id": 3461368,
+					"season_number": 1,
+					"episode_number": 5,
+					"name": "Episode 5",
+					"air_date": "2012-06-24",
+					"runtime": null
+				},
+				{
+					"id": 3461369,
+					"season_number": 1,
+					"episode_number": 6,
+					"name": "Episode 6",
+					"air_date": "2012-07-01",
+					"runtime": null
+				},
+				{
+					"id": 3461370,
+					"season_number": 1,
+					"episode_number": 7,
+					"name": "Episode 7",
+					"air_date": "2012-07-08",
+					"runtime": null
+				},
+				{
+					"id": 3461372,
+					"season_number": 1,
+					"episode_number": 8,
+					"name": "Episode 8",
+					"air_date": "2012-07-15",
+					"runtime": null
+				},
+				{
+					"id": 3461373,
+					"season_number": 1,
+					"episode_number": 9,
+					"name": "Episode 9",
+					"air_date": "2012-07-22",
+					"runtime": null
+				},
+				{
+					"id": 3461374,
+					"season_number": 1,
+					"episode_number": 10,
+					"name": "Episode 10",
+					"air_date": "2012-07-29",
+					"runtime": null
+				},
+				{
+					"id": 3461376,
+					"season_number": 1,
+					"episode_number": 11,
+					"name": "Episode 11",
+					"air_date": "2012-08-05",
+					"runtime": null
+				},
+				{
+					"id": 3461377,
+					"season_number": 1,
+					"episode_number": 12,
+					"name": "Episode 12",
+					"air_date": "2012-08-12",
+					"runtime": null
+				},
+				{
+					"id": 3461378,
+					"season_number": 1,
+					"episode_number": 13,
+					"name": "Episode 13",
+					"air_date": "2012-08-18",
+					"runtime": null
+				},
+				{
+					"id": 3461379,
+					"season_number": 1,
+					"episode_number": 14,
+					"name": "Episode 14",
+					"air_date": "2012-08-25",
+					"runtime": null
+				},
+				{
+					"id": 3461380,
+					"season_number": 1,
+					"episode_number": 15,
+					"name": "Episode 15",
+					"air_date": "2012-09-01",
+					"runtime": null
+				},
+				{
+					"id": 3461381,
+					"season_number": 1,
+					"episode_number": 16,
+					"name": "Episode 16",
+					"air_date": "2012-09-08",
+					"runtime": null
+				},
+				{
+					"id": 3461382,
+					"season_number": 1,
+					"episode_number": 17,
+					"name": "Episode 17",
+					"air_date": "2012-09-15",
+					"runtime": null
+				},
+				{
+					"id": 3461383,
+					"season_number": 1,
+					"episode_number": 18,
+					"name": "Episode 18",
+					"air_date": "2012-09-22",
+					"runtime": null
+				},
+				{
+					"id": 3461384,
+					"season_number": 1,
+					"episode_number": 19,
+					"name": "Episode 19",
+					"air_date": "2012-09-29",
+					"runtime": null
+				},
+				{
+					"id": 3461385,
+					"season_number": 1,
+					"episode_number": 20,
+					"name": "Episode 20",
+					"air_date": "2012-10-06",
+					"runtime": null
+				},
+				{
+					"id": 3461386,
+					"season_number": 1,
+					"episode_number": 21,
+					"name": "Episode 21",
+					"air_date": "2012-10-13",
+					"runtime": null
+				},
+				{
+					"id": 3461387,
+					"season_number": 1,
+					"episode_number": 22,
+					"name": "Episode 22",
+					"air_date": "2012-10-20",
+					"runtime": null
+				}
+			]
+		},
+		"65597/1": {
+			"episodes": [
+				{
+					"id": 1165606,
+					"season_number": 1,
+					"episode_number": 1,
+					"name": "Episode 1",
+					"air_date": "2016-02-06",
+					"runtime": 60
+				},
+				{
+					"id": 1165607,
+					"season_number": 1,
+					"episode_number": 2,
+					"name": "Episode 2",
+					"air_date": "2016-02-13",
+					"runtime": 60
+				},
+				{
+					"id": 1165608,
+					"season_number": 1,
+					"episode_number": 3,
+					"name": "Episode 3",
+					"air_date": "2016-02-20",
+					"runtime": 60
+				}
+			]
+		},
+		"288670/1": {
+			"episodes": [
+				{
+					"id": 6122079,
+					"season_number": 1,
+					"episode_number": 1,
+					"name": "21 March - Tina Fey",
+					"air_date": "2026-03-21",
+					"runtime": 63
+				},
+				{
+					"id": 7040044,
+					"season_number": 1,
+					"episode_number": 2,
+					"name": "28 March - Jamie Dornan",
+					"air_date": "2026-03-28",
+					"runtime": 59
+				},
+				{
+					"id": 7040045,
+					"season_number": 1,
+					"episode_number": 3,
+					"name": "4 April - Riz Ahmed",
+					"air_date": "2026-04-04",
+					"runtime": 58
+				},
+				{
+					"id": 7040046,
+					"season_number": 1,
+					"episode_number": 4,
+					"name": "11 April - Jack Whitehall",
+					"air_date": "2026-04-11",
+					"runtime": 58
+				},
+				{
+					"id": 7040047,
+					"season_number": 1,
+					"episode_number": 5,
+					"name": "25 April - Nicola Coughlan",
+					"air_date": "2026-04-25",
+					"runtime": 58
+				},
+				{
+					"id": 7040048,
+					"season_number": 1,
+					"episode_number": 6,
+					"name": "2 May - Aimee Lou Wood",
+					"air_date": "2026-05-02",
+					"runtime": 62
+				},
+				{
+					"id": 7065724,
+					"season_number": 1,
+					"episode_number": 7,
+					"name": "9 May - Hannah Waddingam",
+					"air_date": "2026-05-09",
+					"runtime": 58
+				},
+				{
+					"id": 7065725,
+					"season_number": 1,
+					"episode_number": 8,
+					"name": "16 May - Ncuti Gatwa",
+					"air_date": "2026-05-16",
+					"runtime": 58
+				}
+			]
+		},
+		"288670/2": {
+			"episodes": [
+				{
+					"id": 7243618,
+					"season_number": 2,
+					"episode_number": 1,
+					"name": "12 September - Jeff Goldblum",
+					"air_date": "2026-09-12",
+					"runtime": 58
+				},
+				{
+					"id": 7243619,
+					"season_number": 2,
+					"episode_number": 2,
+					"name": "19 September - Jamie Demetriou",
+					"air_date": "2026-09-19",
+					"runtime": 57
+				},
+				{
+					"id": 7243620,
+					"season_number": 2,
+					"episode_number": 3,
+					"name": "26 September - Amelia Dimoldenberg",
+					"air_date": "2026-09-26",
+					"runtime": null
+				},
+				{
+					"id": 7243621,
+					"season_number": 2,
+					"episode_number": 4,
+					"name": "10 October - Danny Dyer",
+					"air_date": "2026-10-10",
+					"runtime": null
+				},
+				{
+					"id": 7243622,
+					"season_number": 2,
+					"episode_number": 5,
+					"name": "17 October - James Norton",
+					"air_date": "2026-10-17",
+					"runtime": null
+				},
+				{
+					"id": 7243623,
+					"season_number": 2,
+					"episode_number": 6,
+					"name": "24 October - Cynthia Erivo",
+					"air_date": "2026-10-24",
+					"runtime": null
+				},
+				{
+					"id": 7890917,
+					"season_number": 2,
+					"episode_number": 7,
+					"name": "Episode 7",
+					"air_date": "2027-01-16",
+					"runtime": null
+				},
+				{
+					"id": 7890918,
+					"season_number": 2,
+					"episode_number": 8,
+					"name": "Episode 8",
+					"air_date": "2027-01-23",
+					"runtime": null
+				},
+				{
+					"id": 7890919,
+					"season_number": 2,
+					"episode_number": 9,
+					"name": "Episode 9",
+					"air_date": "2027-01-30",
+					"runtime": null
+				},
+				{
+					"id": 7890920,
+					"season_number": 2,
+					"episode_number": 10,
+					"name": "Episode 10",
+					"air_date": "2027-02-13",
+					"runtime": null
+				},
+				{
+					"id": 7890921,
+					"season_number": 2,
+					"episode_number": 11,
+					"name": "Episode 11",
+					"air_date": "2027-02-20",
+					"runtime": null
+				},
+				{
+					"id": 7890922,
+					"season_number": 2,
+					"episode_number": 12,
+					"name": "Episode 12",
+					"air_date": "2027-02-27",
+					"runtime": null
+				}
+			]
+		}
+	},
+	"show": {
+		"156102": {
+			"id": 156102,
+			"name": "Saturday Night Live",
+			"original_name": "Saturday Night Live",
+			"first_air_date": "2012-05-27",
+			"external_ids": {
+				"imdb_id": "tt2173702",
+				"tvdb_id": null
+			},
+			"seasons": [
+				{
+					"season_number": 1,
+					"episode_count": 22,
+					"air_date": "2012-05-27",
+					"name": "Season 1"
+				}
+			]
+		},
+		"65597": {
+			"id": 65597,
+			"name": "Saturday Night Live",
+			"original_name": "Saturday Night Live",
+			"first_air_date": "2016-02-06",
+			"external_ids": {
+				"imdb_id": "tt5293078",
+				"tvdb_id": null
+			},
+			"seasons": [
+				{
+					"season_number": 1,
+					"episode_count": 3,
+					"air_date": "2016-02-06",
+					"name": "Season 1"
+				}
+			]
+		},
+		"288670": {
+			"id": 288670,
+			"name": "Saturday Night Live UK",
+			"original_name": "Saturday Night Live UK",
+			"first_air_date": "2026-03-21",
+			"external_ids": {
+				"imdb_id": "tt36505443",
+				"tvdb_id": null
+			},
+			"seasons": [
+				{
+					"season_number": 1,
+					"episode_count": 8,
+					"air_date": "2026-03-21",
+					"name": "Series 1"
+				},
+				{
+					"season_number": 2,
+					"episode_count": 12,
+					"air_date": "2026-09-12",
+					"name": "Series 2"
+				}
+			]
+		}
+	}
+}

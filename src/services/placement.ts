@@ -15,6 +15,7 @@ import {
 import type { ImdbSeries, NamesakeSeries } from '@/services/database/hashImdb';
 import { settle, TMDB_TV_APPEND } from '@/services/metadata';
 import { getMetadataCache } from '@/services/metadataCache';
+import { seasonUnlessMissing } from '@/services/missingSeasons';
 import {
 	isOnePace,
 	onePaceCatalogue,
@@ -303,7 +304,12 @@ export async function placeReleases(
 	onPlaced?: (at: number, placed: PlacedRelease) => void
 ): Promise<{ releases: PlacedRelease[]; complete: boolean }> {
 	const batch: Batch = {
-		reads: { names: new Map(), numbers: new Map(), counted: new WeakMap() },
+		reads: {
+			names: new Map(),
+			numbers: new Map(),
+			counted: new WeakMap(),
+			seasons: new Map(),
+		},
 	};
 	try {
 		return await batches.run(batch, () =>
@@ -1872,17 +1878,58 @@ type Read = FileNumbers | null | undefined;
  * times while it places a pack (12,040 reads of 1,025 files for five 205-file TMNT packs), with
  * no break in between, and parses its name again for each. Numbers by release, folder (null
  * kept apart from every name), path, and whether the file is its release's only one; counted
- * runs by release; names as `parseName` reads them. Null once the batch is placed, so nothing
- * one sponsor's batch read outlives it or reaches another's.
+ * runs by release; names as `parseName` reads them; TMDB's season pages, each read about five
+ * times over. Null once the batch is placed, so nothing one sponsor's batch read outlives it or
+ * reaches another's.
  */
 interface Batch {
 	reads: {
 		numbers: Map<string, Map<string | null, Map<string, [Read, Read]>>>;
 		counted: WeakMap<PlaceRequest, FileNumbers[] | null>;
 		names: Map<string, ParsedName>;
+		seasons: Map<string, Promise<any>>;
 	} | null;
 }
 const batches = new AsyncLocalStorage<Batch>();
+
+/** A season's page, read once a batch; one that could not be read is asked for again. */
+function seasonPage(tmdbId: number, season: number): Promise<any> {
+	const read = () =>
+		settle(() =>
+			seasonUnlessMissing(tmdbId, season, () =>
+				getMetadataCache().getTmdbPassthrough(`tv/${tmdbId}/season/${season}`, {})
+			)
+		);
+	const pages = batches.getStore()?.reads?.seasons;
+	if (!pages) return read();
+	const key = `${tmdbId}/${season}`;
+	const known = pages.get(key);
+	if (known) return known;
+	const page = read().then((answer) => {
+		if (answer === null) pages.delete(key);
+		return answer;
+	});
+	pages.set(key, page);
+	return page;
+}
+
+/** How many seasons a show does not list are asked for at once. */
+const UNLISTED_AT_ONCE = 5;
+
+/**
+ * Asks for the seasons a pack numbers and TMDB's record of the show does not list, several at once:
+ * each file asks for its own as it is placed, one after another, and a pack of 51 seasons tried on
+ * a namesake of one waited for 50 answers in turn. They are asked for all the same, as the record
+ * may be older than a season TMDB has added.
+ */
+async function askUnlisted(placement: PlacementShow, seasons: Iterable<number>) {
+	const listed = new Set(placement.seasons.map((row) => row.season));
+	const ask = [...seasons].filter((season) => !listed.has(season));
+	const worker = async () => {
+		while (ask.length) await placement.episodes(ask.shift()!);
+	};
+	await Promise.all(Array.from({ length: UNLISTED_AT_ONCE }, worker));
+}
 keepParsedNames(() => batches.getStore()?.reads?.names);
 
 /** `fileNumbers` of `@/utils/episodePlacement`, read once a batch; callers get a copy. */
@@ -2583,6 +2630,7 @@ async function placeFiles(
 		packSeasons: new Map([...packSeasons].map(([season, set]) => [season, set.size])),
 		packFirst,
 	};
+	await askUnlisted(placement, packSeasons.keys());
 	await slice();
 	// a release's one file named by a hash is titled as the release: Usenet's
 	// `SpongeBob.SquarePants.1999.S10E25.Yeti.Krabs.…` holds `1501ec8cb21ed376ee71db04c4bb2dfb.mkv`
@@ -4304,11 +4352,7 @@ export const cachedSources: PlacementSources = {
 				)
 			: Promise.resolve(null),
 	season: (tmdbId, season) =>
-		getTmdbAuth()
-			? settle(() =>
-					getMetadataCache().getTmdbPassthrough(`tv/${tmdbId}/season/${season}`, {})
-				)
-			: Promise.resolve(null),
+		getTmdbAuth() ? seasonPage(tmdbId, season) : Promise.resolve(null),
 	seasonTranslations: (tmdbId, season) =>
 		getTmdbAuth()
 			? settle(() =>
