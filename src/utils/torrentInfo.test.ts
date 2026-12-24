@@ -298,3 +298,32 @@ describe('handleShowInfoForRD reinsert handler', () => {
 		expect(modalMock.close).toHaveBeenCalled();
 	});
 });
+
+it('leaves a type picked by hand alone when the info window opens', async () => {
+	const torrent = {
+		id: 'rd:890',
+		filename: 'One Piece - 890.mkv',
+		title: 'One Piece',
+		hash: 'abc',
+		status: UserTorrentStatus.finished,
+		mediaType: 'tv',
+		typeSetByHand: true,
+	} as UserTorrent;
+	let list = [torrent];
+	vi.mocked(getTorrentInfo).mockResolvedValue({
+		id: '890',
+		progress: 100,
+		files: [{ id: 1, path: '/One Piece - 890.mkv', bytes: 1, selected: 1 }],
+		links: ['link'],
+	} as unknown as TorrentInfoResponse);
+
+	await handleShowInfoForRD(
+		torrent,
+		'key',
+		(update) => (list = update(list)),
+		{ add: vi.fn() } as any,
+		vi.fn()
+	);
+
+	expect(list[0].mediaType).toBe('tv');
+});

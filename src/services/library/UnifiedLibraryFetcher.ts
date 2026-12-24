@@ -450,6 +450,47 @@ export class UnifiedLibraryFetcher {
 			console.log('[Fetcher] No cached data found for Torbox');
 		}
 
+		// Web downloads are a second, separately paginated list on the same account,
+		// asked for alongside the torrents unless a row limit makes one depend on the
+		// other. Losing them must not cost the user their torrents, so a failure here
+		// is logged and the torrents are returned regardless.
+		const stop = new AbortController();
+		const listWebDownloads = (alreadyFetched: number) =>
+			this.fetchTorboxWebDownloads(token, options, alreadyFetched, stop.signal).catch(
+				(error): UserTorrent[] => {
+					console.error('[Fetcher] Torbox web downloads failed', error);
+					return [];
+				}
+			);
+		const webDownloads = options.maxItems ? null : listWebDownloads(0);
+
+		let allTorrents: UserTorrent[];
+		try {
+			allTorrents = await this.fetchTorboxTorrents(token, options);
+		} catch (error) {
+			stop.abort();
+			throw error;
+		}
+		allTorrents.push(...(await (webDownloads ?? listWebDownloads(allTorrents.length))));
+		// a cancelled web download list comes back empty: never cache that as the library
+		if (options.signal?.aborted) throw new Error('Fetch aborted');
+
+		// Cache the results
+		const cacheStart = Date.now();
+		console.log(`[Fetcher] Caching Torbox results (${allTorrents.length} items)`);
+		await this.cache.set(cacheKey, allTorrents, undefined, 5 * 60 * 1000);
+		console.log(`[Fetcher] Torbox cache write completed in ${Date.now() - cacheStart}ms`);
+		console.log(
+			`[Fetcher] Torbox fetch completed in ${Date.now() - tbStart}ms - ${allTorrents.length} items`
+		);
+
+		return allTorrents;
+	}
+
+	private async fetchTorboxTorrents(
+		token: string,
+		options: FetchOptions
+	): Promise<UserTorrent[]> {
 		// Torbox supports pagination but doesn't return total count reliably
 		// Fetch in batches until we get an empty response. TorBox allows 100
 		// mylist calls a minute, so 100-row pages could not list 10,000+ torrents
@@ -459,19 +500,6 @@ export class UnifiedLibraryFetcher {
 		let offset = 0;
 		let hasMore = true;
 		let loop = 0;
-
-		// Web downloads are a second, separately paginated list on the same account,
-		// asked for alongside the torrents unless a row limit makes one depend on the
-		// other. Losing them must not cost the user their torrents, so a failure here
-		// is logged and the torrents are returned regardless.
-		const listWebDownloads = (alreadyFetched: number) =>
-			this.fetchTorboxWebDownloads(token, options, alreadyFetched).catch(
-				(error): UserTorrent[] => {
-					console.error('[Fetcher] Torbox web downloads failed', error);
-					return [];
-				}
-			);
-		const webDownloads = options.maxItems ? null : listWebDownloads(0);
 
 		while (hasMore && (!options.maxItems || allTorrents.length < options.maxItems)) {
 			if (options.signal?.aborted) {
@@ -536,17 +564,6 @@ export class UnifiedLibraryFetcher {
 			hasMore = torrentsData.length === pageSize;
 		}
 
-		allTorrents.push(...(await (webDownloads ?? listWebDownloads(allTorrents.length))));
-
-		// Cache the results
-		const cacheStart = Date.now();
-		console.log(`[Fetcher] Caching Torbox results (${allTorrents.length} items)`);
-		await this.cache.set(cacheKey, allTorrents, undefined, 5 * 60 * 1000);
-		console.log(`[Fetcher] Torbox cache write completed in ${Date.now() - cacheStart}ms`);
-		console.log(
-			`[Fetcher] Torbox fetch completed in ${Date.now() - tbStart}ms - ${allTorrents.length} items`
-		);
-
 		return allTorrents;
 	}
 
@@ -557,7 +574,8 @@ export class UnifiedLibraryFetcher {
 	private async fetchTorboxWebDownloads(
 		token: string,
 		options: FetchOptions,
-		alreadyFetched: number
+		alreadyFetched: number,
+		stop: AbortSignal
 	): Promise<UserTorrent[]> {
 		const pageSize = TORBOX_PAGE_SIZE;
 		const webDownloads: UserTorrent[] = [];
@@ -569,7 +587,7 @@ export class UnifiedLibraryFetcher {
 			hasMore &&
 			(!options.maxItems || alreadyFetched + webDownloads.length < options.maxItems)
 		) {
-			if (options.signal?.aborted) {
+			if (options.signal?.aborted || stop.aborted) {
 				throw new Error('Fetch aborted');
 			}
 
@@ -585,6 +603,10 @@ export class UnifiedLibraryFetcher {
 					limit: pageSize,
 				})
 			);
+
+			if (options.signal?.aborted || stop.aborted) {
+				throw new Error('Fetch aborted');
+			}
 
 			if (!result.success || !result.data) {
 				hasMore = false;

@@ -122,6 +122,13 @@ vi.mock('@/utils/torBoxStatus', () => ({
 	},
 }));
 
+// The query the list still shows while it catches up with the box
+const lag = vi.hoisted(() => ({ query: null as string | null }));
+vi.mock('react', async (original) => {
+	const actual = await original<typeof import('react')>();
+	return { ...actual, useDeferredValue: (value: unknown) => lag.query ?? value };
+});
+
 import LibraryPage from '@/pages/library';
 
 const base = library.data.map((t) => convertToTbUserTorrent(t as any));
@@ -164,6 +171,7 @@ beforeEach(() => {
 });
 afterEach(() => {
 	cleanup();
+	lag.query = null;
 	vi.unstubAllGlobals();
 	localStorage.clear();
 });
@@ -216,4 +224,21 @@ it('does not draw rows again that a keystroke leaves on screen', async () => {
 
 	expect(rowCount()).toBe(100);
 	expect(drawn.rows).toBe(0);
+});
+
+// Delete List a moment after typing would have taken the rows of the search before.
+it('acts on the shown list only once it is the list that was searched for', async () => {
+	mockLibraryCache.libraryItems = many;
+	const { rerender } = render(at({ page: '1' }));
+	lag.query = '';
+	await type('nothing has this name');
+	fireEvent.click(screen.getByText('Select Shown'));
+	expect(document.querySelectorAll('tbody tr')).toHaveLength(100);
+	expect(screen.queryByText(/\(100\)/)).toBeNull();
+
+	await type('');
+	lag.query = null;
+	rerender(at({ page: '1' }));
+	fireEvent.click(screen.getByText('Select Shown'));
+	expect(screen.getAllByText(/\(100\)/).length).toBeGreaterThan(0);
 });

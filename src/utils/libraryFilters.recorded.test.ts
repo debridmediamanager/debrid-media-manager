@@ -46,6 +46,26 @@ describe('the Movies and TV shows filters on a TorBox library', () => {
 		expect(withIdentifiedTypes(typed, found)).toBe(typed);
 	});
 
+	it('files a complete disc of one film under Movies', () => {
+		const name = 'Dune.2021.Complete.UHD.BluRay.mkv';
+		const disc = convertToTbUserTorrent({
+			...library.data[0],
+			name,
+			files: [{ ...library.data[0].files[0], name, short_name: name }],
+		} as any);
+		expect(disc.mediaType).toBe('movie');
+	});
+
+	it('keeps a row it filed when the next batch of names lands', () => {
+		const row = rows.find((t) => t.filename.startsWith('[HorribleSubs] One Piece   811'))!;
+		const first = withIdentifiedTypes(rows, { [row.id]: onePiece });
+		const next = withIdentifiedTypes(rows, {
+			[row.id]: onePiece,
+			'tb:0': { ...onePiece, title: 'Another' },
+		});
+		expect(next.map((t, i) => t === first[i])).not.toContain(false);
+	});
+
 	it('leaves a type picked by hand and a release without video alone', () => {
 		const byHand = { ...rows[0], mediaType: 'movie' as const, typeSetByHand: true };
 		const other = { ...rows[1], mediaType: 'other' as const };
@@ -131,6 +151,33 @@ describe('the library search box', () => {
 		expect(search('^big\\D+$')).toEqual(['Big Buck Bunny']);
 	});
 
+	it('takes a provider prefix as the provider, never as letters in a name', () => {
+		const bird = { ...rows[0], id: 'tb:1', filename: 'Birdman.2014.mkv', title: 'Birdman' };
+		const dune = { ...rows[0], id: 'rd:2', filename: 'Dune.2021.mkv', title: 'Dune' };
+		expect(quickSearchLibrary('rd:', [bird, dune])).toEqual([dune]);
+	});
+
+	it('tells a bracketed tag from a set of characters', () => {
+		const list = ['Movie.1.mkv', 'Movie.3.mkv', 'Dune [WEB-DL].mkv'].map((filename) => ({
+			...rows[0],
+			filename,
+			title: filename,
+		}));
+		expect(names(quickSearchLibrary('movie.[12]', list))).toEqual(['Movie.1.mkv']);
+		expect(names(quickSearchLibrary('[12]', list))).toEqual(['Movie.1.mkv']);
+		expect(names(quickSearchLibrary('[0-9]', list))).toHaveLength(2);
+		expect(names(quickSearchLibrary('[WEB-DL]', list))).toEqual(['Dune [WEB-DL].mkv']);
+	});
+
+	it('does not find a short dotted word inside others', () => {
+		const list = ['The.House.mkv', 'Used.Cars.mkv', 'U.S.Marshals.mkv'].map((filename) => ({
+			...rows[0],
+			filename,
+			title: filename,
+		}));
+		expect(names(quickSearchLibrary('u.s.', list))).toEqual(['U.S.Marshals.mkv']);
+	});
+
 	it('does not join words nobody wrote together', () => {
 		// "Shawshank Redemption" holds "kred" only across its space
 		expect(search('kred')).toEqual([]);
@@ -146,6 +193,14 @@ describe('the filter box on movie and show pages', () => {
 	it('matches whatever the punctuation', () => {
 		expect(quickSearch("grey's anatomy: s01", results)).toHaveLength(2);
 		expect(quickSearch('web-dl', results)).toHaveLength(2);
+	});
+
+	it('hides releases by video count', () => {
+		const counted = [1, 2, 9].map((videoCount) => ({ ...results[0], videoCount }));
+		const left = (q: string) => quickSearch(q, counted).map((r) => r.videoCount);
+		expect(left('-videos:1')).toEqual([2, 9]);
+		expect(left('-videos:>2')).toEqual([1, 2]);
+		expect(left('videos:<9')).toEqual([1, 2]);
 	});
 
 	it('hides exactly what an exclusion names', () => {

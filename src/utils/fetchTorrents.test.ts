@@ -31,7 +31,8 @@ vi.mock('./mediaId', () => ({
 		return null;
 	}),
 }));
-vi.mock('./mediaType', () => ({
+vi.mock('./mediaType', async (original) => ({
+	...(await original<typeof import('./mediaType')>()),
 	getTypeByNameAndFileCount: vi.fn((filename: string) => {
 		if (filename.includes('S01E01') || filename.includes('season')) return 'tv';
 		return 'movie';

@@ -63,22 +63,17 @@ export function quickSearch(
 				const value = q.substring(7);
 				const count = t.videoCount || 0;
 
-				// Exact match (videos:N)
-				if (/^\d+$/.test(value)) {
-					return count === parseInt(value);
-				}
-
-				// Less than (videos:<N)
-				if (value.startsWith('<') && /^\d+$/.test(value.substring(1))) {
-					return count < parseInt(value.substring(1));
-				}
-
-				// Greater than (videos:>N)
-				if (value.startsWith('>') && /^\d+$/.test(value.substring(1))) {
-					return count > parseInt(value.substring(1));
-				}
-
-				return false;
+				// videos:N, videos:<N, videos:>N
+				const [, sign, number] = /^([<>]?)(\d+)$/.exec(value) ?? [];
+				if (!number) return false;
+				const wanted = parseInt(number);
+				const matches =
+					sign === '<'
+						? count < wanted
+						: sign === '>'
+							? count > wanted
+							: count === wanted;
+				return matches !== isExclusion;
 			}
 
 			if (q.startsWith('subs:')) {

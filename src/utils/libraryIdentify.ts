@@ -95,6 +95,25 @@ export function identifiedTitle(found: LibraryIdentification, parsedTitle: strin
 	return `${found.title}${found.year ? ` (${found.year})` : ''}${seasons}`;
 }
 
+// Each batch of names files the whole library again; a row filed before keeps its new self.
+const filed = new WeakMap<UserTorrent, UserTorrent>();
+
+function fileAs(t: UserTorrent, kind: 'movie' | 'tv'): UserTorrent {
+	const before = filed.get(t);
+	if (before?.mediaType === kind) return before;
+	let row: UserTorrent = { ...t, mediaType: kind };
+	try {
+		const info = kind === 'tv' ? filenameParse(t.filename, true) : filenameParse(t.filename);
+		if (info.title && /\w/.test(info.title)) {
+			row = { ...row, info, title: getMediaId(info, kind, false) || t.title };
+		}
+	} catch {
+		// a name that only parses as the other type keeps the title it has
+	}
+	filed.set(t, row);
+	return row;
+}
+
 /**
  * The library with each identified row filed as what it was identified as, so the Movies
  * and TV shows filters agree with the title and link the row shows. A type picked by hand
@@ -109,21 +128,7 @@ export function withIdentifiedTypes(
 		const kind = identifications[t.id]?.kind;
 		if (!kind || kind === t.mediaType || t.mediaType === 'other' || t.typeSetByHand) return t;
 		changed = true;
-		try {
-			const info =
-				kind === 'tv' ? filenameParse(t.filename, true) : filenameParse(t.filename);
-			if (info.title && /\w/.test(info.title)) {
-				return {
-					...t,
-					mediaType: kind,
-					info,
-					title: getMediaId(info, kind, false) || t.title,
-				};
-			}
-		} catch {
-			// a name that only parses as the other type keeps the title it has
-		}
-		return { ...t, mediaType: kind };
+		return fileAs(t, kind);
 	});
 	return changed ? typed : torrents;
 }

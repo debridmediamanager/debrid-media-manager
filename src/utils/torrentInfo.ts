@@ -70,7 +70,9 @@ export async function handleShowInfoForRD(
 	const torrentAndFiles = [t.filename, ...filenames];
 	const hasEpisodes = checkArithmeticSequenceInFilenames(filenames);
 
-	if (
+	if (t.typeSetByHand) {
+		// the user has said what it is
+	} else if (
 		t.mediaType !== 'other' &&
 		(every(torrentAndFiles, (f) => !isVideo({ path: f })) ||
 			(info.progress === 100 &&

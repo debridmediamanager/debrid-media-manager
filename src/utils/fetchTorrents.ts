@@ -28,7 +28,7 @@ import toast from 'react-hot-toast';
 import { getDebridLinkServiceStatus, getDebridLinkUserTorrentStatus } from './debridLinkStatus';
 import { filenameParse } from './filenameParse';
 import { getMediaId } from './mediaId';
-import { getTypeByNameAndFileCount } from './mediaType';
+import { getTypeByNameAndFileCount, namesEpisodes } from './mediaType';
 import { toOffcloudRowId } from './offcloudRow';
 import { getOffcloudUserTorrentStatus } from './offcloudStatus';
 import { toPremiumizeRowId, type PremiumizeRowKind } from './premiumizeRow';
@@ -348,8 +348,10 @@ export function convertToAllDebridUserTorrent(magnetInfo: MagnetStatus): UserTor
 		some(torrentAndFiles, (f) => /\b[a-fA-F0-9]{8}\b/.test(f))
 	) {
 		mediaType = 'tv';
+	} else if (!namesEpisodes(magnetInfo.filename)) {
+		// "One Piece - 890" is an episode without a season; "Complete.UHD.BluRay" is a film
+		mediaType = 'movie';
 	}
-	// Otherwise the name decides: "One Piece - 890" has no season or episode token.
 
 	// Parse filename for media info
 	let info: ParsedFilename | undefined;
@@ -517,8 +519,10 @@ const buildTbUserTorrent = (
 		some(torrentAndFiles, (f) => /\b[a-fA-F0-9]{8}\b/.test(f))
 	) {
 		mediaType = 'tv';
+	} else if (!namesEpisodes(info.name)) {
+		// "One Piece - 890" is an episode without a season; "Complete.UHD.BluRay" is a film
+		mediaType = 'movie';
 	}
-	// Otherwise the name decides: "One Piece - 890" has no season or episode token.
 
 	// Parse filename for media info
 	let parsedInfo: ParsedFilename | undefined;

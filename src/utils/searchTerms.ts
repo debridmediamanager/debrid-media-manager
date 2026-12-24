@@ -2,8 +2,11 @@ import { deburr } from 'lodash';
 
 // Any of these makes a term a deliberate pattern; a dot does not, since names are dotted.
 const PATTERN = /[\\^$*+?()[\]{}|]/;
-// "[SubsPlease]" as a pattern is "any one of these letters", which every name has.
-const BRACKETED_TAG = /^\[[^\]^-]+\]$/;
+// "[SubsPlease]" or "[WEB-DL]" as a pattern is "any one of these letters", which every
+// name has. "[12]" and "[a-z0-9]" are nobody's tag.
+const BRACKETED_TAG = /^\[(?!\^)(?!(?:.-.)+\])(?=[^\]]*\p{L})[^\]\\]{3,}\]$/u;
+// "rd:" asks for a provider's rows, not for names with "rd" in them.
+const PROVIDER = /^(?:rd|ad|tb|pm|oc|dl|pt):/i;
 
 /** Lowercase words with no accents, apostrophes or punctuation: "Grey’s.Anatomy" is "greys anatomy". */
 const plainWords = (text: string) =>
@@ -16,17 +19,11 @@ const plainWords = (text: string) =>
 /** What a row shows, one entry per name, with its plain words worked out when first needed. */
 export class SearchText {
 	private words?: string[];
-	private runs?: string[];
 
 	constructor(readonly raw: string[]) {}
 
 	get plain(): string[] {
 		return (this.words ??= this.raw.map(plainWords));
-	}
-
-	/** `plain` without its spaces. */
-	get joined(): string[] {
-		return (this.runs ??= this.plain.map((words) => words.replace(/ /g, '')));
 	}
 }
 
@@ -69,20 +66,23 @@ export function searchTerm(term: string): SearchTerm {
 		text.raw.some((name) =>
 			pattern ? pattern.test(name) : name.toLowerCase().includes(literal)
 		);
-	if (PATTERN.test(term)) return { blank: false, exact, matches: exact };
+	if (PATTERN.test(term) || PROVIDER.test(term)) return { blank: false, exact, matches: exact };
 
 	const plain = plainWords(term);
-	const joined = plain.replace(/ /g, '');
 	// Only a term written with punctuation may ignore where the words break, so that
-	// "spider-man" finds "Spiderman" while "her" never finds "The.Rest".
-	const punctuated = plain !== deburr(term).toLowerCase();
+	// "spider-man" finds "Spiderman" while "her" never finds "The.Rest". It starts where a
+	// word does, and a short one keeps its breaks: "u.s." is not in "The House" or "Used".
+	const joined = plain.replace(/ /g, '');
+	const loose =
+		plain && plain !== deburr(term).toLowerCase()
+			? new RegExp(`(?:^| )${joined.length < 4 ? plain : [...joined].join(' ?')}`, 'u')
+			: null;
 	return {
 		blank: !plain,
 		exact,
 		matches: (text) =>
 			exact(text) ||
 			(!!plain &&
-				(text.plain.some((words) => words.includes(plain)) ||
-					(punctuated && text.joined.some((words) => words.includes(joined))))),
+				text.plain.some((words) => (loose ? loose.test(words) : words.includes(plain)))),
 	};
 }

@@ -379,6 +379,46 @@ describe('UnifiedLibraryFetcher', () => {
 		expect(result).toEqual([{ id: 'tb:tb1' }]);
 	});
 
+	it('stops listing web downloads once the torrent list has failed', async () => {
+		const { fetcher, cache } = createFetcher();
+		mockGetTorrentList.mockReset();
+		mockGetWebDownloadList.mockReset();
+		cache.get.mockResolvedValueOnce(null);
+		mockGetTorrentList.mockRejectedValueOnce(new Error('torrents down'));
+		let answerWeb!: (value: any) => void;
+		mockGetWebDownloadList.mockReturnValue(new Promise((r) => (answerWeb = r)));
+		const onBatchComplete = vi.fn();
+
+		await expect(
+			fetcher.fetchLibrary('torbox', 'tb-token', { onBatchComplete })
+		).rejects.toThrow('torrents down');
+		answerWeb({ success: true, data: Array.from({ length: 1000 }, (_, id) => ({ id })) });
+		await new Promise((r) => setTimeout(r, 20));
+
+		expect(mockGetWebDownloadList.mock.calls.length).toBeLessThanOrEqual(1);
+		expect(onBatchComplete).not.toHaveBeenCalled();
+		mockGetWebDownloadList.mockReset();
+	});
+
+	it('never caches a library whose web downloads were cancelled', async () => {
+		const { fetcher, cache } = createFetcher();
+		mockGetTorrentList.mockReset();
+		mockGetWebDownloadList.mockReset();
+		cache.get.mockResolvedValueOnce(null);
+		const cancel = new AbortController();
+		mockGetTorrentList.mockResolvedValueOnce({ success: true, data: [{ id: 'tb1' }] } as any);
+		mockGetWebDownloadList.mockImplementationOnce(async () => {
+			await new Promise((r) => setTimeout(r, 10));
+			cancel.abort();
+			return { success: true, data: [{ id: 77 }] } as any;
+		});
+
+		await expect(
+			fetcher.fetchLibrary('torbox', 'tb-token', { signal: cancel.signal })
+		).rejects.toThrow('Fetch aborted');
+		expect(cache.set).not.toHaveBeenCalled();
+	});
+
 	it('does not fetch web downloads once maxItems is already reached', async () => {
 		const { fetcher, cache } = createFetcher();
 		mockGetTorrentList.mockReset();

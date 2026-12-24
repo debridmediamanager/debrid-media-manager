@@ -2096,35 +2096,43 @@ function TorrentsPage() {
 						hasDl={!!dlKey}
 						hasPt={!!ptKey}
 					/>
-					<LibraryActionButtons
-						onSelectShown={() => selectShown(currentPageData, setSelectedTorrents)}
-						onResetSelection={() => resetSelection(setSelectedTorrents)}
-						onReinsertTorrents={handleReinsertTorrents}
-						onGenerateHashlist={handleGenerateHashlist}
-						onDeleteShownTorrents={handleDeleteShownTorrents}
-						onAddMagnet={handleAddMagnet}
-						onLocalRestore={wrapLocalRestoreFn}
-						onLocalBackup={localBackup}
-						onDedupeBySize={dedupeBySize}
-						onDedupeByRecency={dedupeByRecency}
-						onCombineSameHash={combineSameHash}
-						selectedTorrentsSize={selectedTorrents.size}
-						rdKey={rdKey}
-						adKey={adKey}
-						tbKey={tbKey}
-						pmKey={pmKey}
-						ocKey={ocKey}
-						dlKey={dlKey}
-						ptKey={ptKey}
-						showDedupe={
-							router.query.status === 'sametitle' ||
-							(!!titleFilter && filteredList.length > 1)
-						}
-						showHashCombine={
-							router.query.status === 'samehash' ||
-							(!!hashFilter && filteredList.length > 1)
-						}
-					/>
+					{/* Until the list has caught up with the box, these would act on the last search's rows */}
+					<div
+						className="contents"
+						onClickCapture={(e) => {
+							if (shownQuery !== query) e.stopPropagation();
+						}}
+					>
+						<LibraryActionButtons
+							onSelectShown={() => selectShown(currentPageData, setSelectedTorrents)}
+							onResetSelection={() => resetSelection(setSelectedTorrents)}
+							onReinsertTorrents={handleReinsertTorrents}
+							onGenerateHashlist={handleGenerateHashlist}
+							onDeleteShownTorrents={handleDeleteShownTorrents}
+							onAddMagnet={handleAddMagnet}
+							onLocalRestore={wrapLocalRestoreFn}
+							onLocalBackup={localBackup}
+							onDedupeBySize={dedupeBySize}
+							onDedupeByRecency={dedupeByRecency}
+							onCombineSameHash={combineSameHash}
+							selectedTorrentsSize={selectedTorrents.size}
+							rdKey={rdKey}
+							adKey={adKey}
+							tbKey={tbKey}
+							pmKey={pmKey}
+							ocKey={ocKey}
+							dlKey={dlKey}
+							ptKey={ptKey}
+							showDedupe={
+								router.query.status === 'sametitle' ||
+								(!!titleFilter && filteredList.length > 1)
+							}
+							showHashCombine={
+								router.query.status === 'samehash' ||
+								(!!hashFilter && filteredList.length > 1)
+							}
+						/>
+					</div>
 				</div>
 				<div className="flex-1 overflow-hidden">
 					<div className="h-full overflow-y-auto pb-6">
