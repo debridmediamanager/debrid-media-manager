@@ -97,6 +97,27 @@ type TraktBrowseResponseCache = {
 const responseCache: Record<string, TraktBrowseResponseCache> = {};
 const traktClientID = process.env.TRAKT_CLIENT_ID;
 
+/** One of Trakt's lists, from this process, the database or Trakt; null when none could be had. */
+async function traktList(endpoint: string): Promise<TraktMediaItem[] | null> {
+	const held = responseCache[endpoint];
+	if (held?.results.length && held.lastUpdated > Date.now() - 1000 * 60 * 10) return held.results;
+	try {
+		// `full:` key namespace: extended=full payloads carry release
+		// dates that the older cache entries lack. Bumping the key forces
+		// a fresh fetch instead of waiting out the 48h cache TTL.
+		let results = await db.getSearchResults<TraktMediaItem[]>(`trakt:full:${endpoint}`);
+		if (!results?.length) {
+			results = await getMediaData(traktClientID!, endpoint);
+			await db.saveSearchResults(`trakt:full:${endpoint}`, results);
+		}
+		responseCache[endpoint] = { lastUpdated: Date.now(), results };
+		return results;
+	} catch (error: any) {
+		console.error(`Error fetching ${endpoint}:`, error);
+		return null;
+	}
+}
+
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 	const { browse } = req.query;
 
@@ -110,47 +131,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	try {
 		const endpoints = mediaType === 'movie' ? movieEndpoints : showEndpoints;
 
+		// read together: one after another, eleven lists took 0.3 s from the cache alone
+		const lists = new Map(
+			await Promise.all(
+				endpoints
+					.flatMap((category) => category.items)
+					.map(async ([, endpoint]) => [endpoint, await traktList(endpoint)] as const)
+			)
+		);
 		for (const category of endpoints) {
-			const categoryResults: Record<string, TraktMediaItem[]> = {};
-
+			const results: Record<string, TraktMediaItem[]> = {};
 			for (const [key, endpoint] of category.items) {
-				if (
-					responseCache[endpoint] &&
-					responseCache[endpoint].results.length &&
-					responseCache[endpoint].lastUpdated > new Date().getTime() - 1000 * 60 * 10
-				) {
-					categoryResults[key] = responseCache[endpoint].results;
-					continue;
-				}
-
-				try {
-					// `full:` key namespace: extended=full payloads carry release
-					// dates that the older cache entries lack. Bumping the key forces
-					// a fresh fetch instead of waiting out the 48h cache TTL.
-					let searchResults = await db.getSearchResults<TraktMediaItem[]>(
-						`trakt:full:${endpoint}`
-					);
-					if (!searchResults?.length) {
-						searchResults = await getMediaData(traktClientID!, endpoint);
-						await db.saveSearchResults(`trakt:full:${endpoint}`, searchResults);
-					}
-					responseCache[endpoint] = {
-						lastUpdated: new Date().getTime(),
-						results: searchResults,
-					};
-					categoryResults[key] = responseCache[endpoint].results;
-				} catch (error: any) {
-					console.error(`Error fetching ${endpoint}:`, error);
-					continue;
-				}
+				const list = lists.get(endpoint);
+				if (list) results[key] = list;
 			}
-
-			if (Object.keys(categoryResults).length > 0) {
-				categories.push({
-					name: category.name,
-					results: categoryResults,
-				});
-			}
+			if (Object.keys(results).length > 0) categories.push({ name: category.name, results });
 		}
 
 		res.status(200).json({

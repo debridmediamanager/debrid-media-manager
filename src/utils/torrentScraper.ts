@@ -15,6 +15,13 @@ interface TorrentStats {
 	totalTrackers: number;
 }
 
+/** When a scrape stops waiting for more trackers than have answered. */
+const SETTLED_ENOUGH_MS = 3000;
+
+/** Resolves once this tracker names seeders, never if it does not. */
+const seeded = (scrape: Promise<TrackerResult | null>) =>
+	new Promise<void>((resolve) => void scrape.then((result) => result?.complete && resolve()));
+
 class TorrentScraper {
 	private async scrapeTracker(
 		infoHash: Buffer,
@@ -70,7 +77,21 @@ class TorrentScraper {
 		// Scrape all trackers in parallel
 		const scrapePromises = trackers.map((tracker) => this.scrapeTracker(hashBytes, tracker));
 
-		const results = await Promise.all(scrapePromises);
+		// Some of a hundred trackers are always dead, and every call took their whole 10 s: once one
+		// has named seeders, the rest get `SETTLED_ENOUGH_MS` from the start. A torrent none has
+		// seeders for yet is still waited out.
+		const results: (TrackerResult | null)[] = trackers.map(() => null);
+		const all = Promise.all(
+			scrapePromises.map(async (scrape, at) => {
+				results[at] = await scrape;
+			})
+		);
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		const enough = new Promise((resolve) => (timer = setTimeout(resolve, SETTLED_ENOUGH_MS)));
+		await Promise.race([all, enough]);
+		clearTimeout(timer);
+		if (!results.some((result) => result?.complete))
+			await Promise.race([all, ...scrapePromises.map(seeded)]);
 
 		// Aggregate results
 		let totalSeeders = 0;

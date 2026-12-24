@@ -6,8 +6,8 @@ const prismaMock = vi.hoisted(() => ({
 	hashImdb: {
 		findFirst: vi.fn(),
 		findMany: vi.fn(),
-		update: vi.fn(),
-		create: vi.fn(),
+		createMany: vi.fn(),
+		updateMany: vi.fn(),
 	},
 	available: { findMany: vi.fn() },
 	availableAd: { findMany: vi.fn() },
@@ -30,68 +30,75 @@ describe('HashImdbService', () => {
 		service = new HashImdbService();
 		(prismaMock.hashImdb.findFirst as Mock).mockReset();
 		(prismaMock.hashImdb.findMany as Mock).mockReset();
-		(prismaMock.hashImdb.update as Mock).mockReset();
-		(prismaMock.hashImdb.create as Mock).mockReset();
+		(prismaMock.hashImdb.updateMany as Mock).mockReset();
+		(prismaMock.hashImdb.createMany as Mock).mockReset();
 	});
 
 	describe('upsertBatch', () => {
 		it('updates updatedAt when exact hash+imdbId already exists', async () => {
-			prismaMock.hashImdb.findFirst.mockResolvedValue({
-				id: 'abc123',
-				hash: 'abc123',
-				imdbId: 'tt0000001',
-			});
-			prismaMock.hashImdb.update.mockResolvedValue({});
+			prismaMock.hashImdb.findMany.mockResolvedValue([
+				{ id: 'abc123', hash: 'abc123', imdbId: 'tt0000001' },
+			]);
 
 			const results = await service.upsertBatch([{ hash: 'abc123', imdbId: 'tt0000001' }]);
 
 			expect(results).toEqual([{ id: 'abc123', created: false }]);
-			expect(prismaMock.hashImdb.update).toHaveBeenCalledWith({
-				where: { id: 'abc123' },
+			expect(prismaMock.hashImdb.updateMany).toHaveBeenCalledWith({
+				where: { id: { in: ['abc123'] } },
 				data: { updatedAt: expect.any(Date) },
 			});
-			expect(prismaMock.hashImdb.create).not.toHaveBeenCalled();
+			expect(prismaMock.hashImdb.createMany).not.toHaveBeenCalled();
 		});
 
 		it('creates with hash as id when no existing entries for hash', async () => {
-			prismaMock.hashImdb.findFirst.mockResolvedValue(null);
 			prismaMock.hashImdb.findMany.mockResolvedValue([]);
-			prismaMock.hashImdb.create.mockResolvedValue({});
 
 			const results = await service.upsertBatch([{ hash: 'abc123', imdbId: 'tt0000001' }]);
 
 			expect(results).toEqual([{ id: 'abc123', created: true }]);
-			expect(prismaMock.hashImdb.create).toHaveBeenCalledWith({
-				data: { id: 'abc123', hash: 'abc123', imdbId: 'tt0000001' },
+			expect(prismaMock.hashImdb.createMany).toHaveBeenCalledWith({
+				data: [{ id: 'abc123', hash: 'abc123', imdbId: 'tt0000001' }],
+				skipDuplicates: true,
 			});
+			expect(prismaMock.hashImdb.updateMany).not.toHaveBeenCalled();
 		});
 
 		it('creates with incremented suffix when other entries exist for hash', async () => {
-			prismaMock.hashImdb.findFirst.mockResolvedValue(null);
-			prismaMock.hashImdb.findMany.mockResolvedValue([{ id: 'abc123' }, { id: 'abc123-1' }]);
-			prismaMock.hashImdb.create.mockResolvedValue({});
+			prismaMock.hashImdb.findMany.mockResolvedValue([
+				{ id: 'abc123', hash: 'abc123', imdbId: 'tt0000001' },
+				{ id: 'abc123-1', hash: 'abc123', imdbId: 'tt0000003' },
+			]);
 
 			const results = await service.upsertBatch([{ hash: 'abc123', imdbId: 'tt0000002' }]);
 
 			expect(results).toEqual([{ id: 'abc123-2', created: true }]);
 		});
 
-		it('handles multiple pairs in a single batch', async () => {
-			prismaMock.hashImdb.findFirst
-				.mockResolvedValueOnce(null)
-				.mockResolvedValueOnce({ id: 'def456', hash: 'def456', imdbId: 'tt0000002' });
-			prismaMock.hashImdb.findMany.mockResolvedValueOnce([]);
-			prismaMock.hashImdb.create.mockResolvedValue({});
-			prismaMock.hashImdb.update.mockResolvedValue({});
+		// a hundred pairs took up to 400 statements one after another, and up to 11 s
+		it('reads and writes a batch in three statements, whatever its size', async () => {
+			prismaMock.hashImdb.findMany.mockResolvedValue([
+				{ id: 'def456', hash: 'def456', imdbId: 'tt0000002' },
+			]);
 
 			const results = await service.upsertBatch([
 				{ hash: 'abc123', imdbId: 'tt0000001' },
-				{ hash: 'def456', imdbId: 'tt0000002' },
+				{ hash: 'DEF456', imdbId: 'tt0000002' },
+				{ hash: 'abc123', imdbId: 'tt0000009' },
+				{ hash: 'abc123', imdbId: 'tt0000001' },
 			]);
 
-			expect(results).toHaveLength(2);
-			expect(results[0]).toEqual({ id: 'abc123', created: true });
-			expect(results[1]).toEqual({ id: 'def456', created: false });
+			expect(results).toEqual([
+				{ id: 'abc123', created: true },
+				{ id: 'def456', created: false },
+				{ id: 'abc123-1', created: true },
+				{ id: 'abc123', created: false },
+			]);
+			expect(prismaMock.hashImdb.findMany).toHaveBeenCalledTimes(1);
+			expect(prismaMock.hashImdb.createMany).toHaveBeenCalledTimes(1);
+			expect(prismaMock.hashImdb.updateMany).toHaveBeenCalledExactlyOnceWith({
+				where: { id: { in: ['def456'] } },
+				data: { updatedAt: expect.any(Date) },
+			});
 		});
 
 		it('handles empty batch', async () => {

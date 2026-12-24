@@ -1,4 +1,5 @@
 import handler from '@/pages/api/trakt/search';
+import { _resetSharedAnswersForTest } from '@/services/sharedAnswers';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
 import axios from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -10,6 +11,7 @@ const mockAxios = vi.mocked(axios);
 describe('/api/trakt/search', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+		_resetSharedAnswersForTest();
 	});
 
 	it('rejects non-GET methods', async () => {
@@ -117,5 +119,20 @@ describe('/api/trakt/search', () => {
 
 		const url = (mockAxios.get as ReturnType<typeof vi.fn>).mock.calls[0][0] as string;
 		expect(url).toContain(encodeURIComponent('test show & movie'));
+	});
+
+	// 22,000 searches in 30 hours each waited half a second on Trakt
+	it('answers the same search again without asking Trakt', async () => {
+		(mockAxios.get as ReturnType<typeof vi.fn>).mockResolvedValue({ data: [{ score: 1 }] });
+		const ask = async (types: string) => {
+			const res = createMockResponse();
+			await handler(createMockRequest({ query: { query: 'dune', types } }), res);
+			return res;
+		};
+		await ask('movie');
+		expect((await ask('movie')).json).toHaveBeenCalledWith([{ score: 1 }]);
+		expect(mockAxios.get).toHaveBeenCalledTimes(1);
+		await ask('show');
+		expect(mockAxios.get).toHaveBeenCalledTimes(2);
 	});
 });

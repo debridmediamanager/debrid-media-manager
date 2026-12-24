@@ -2,15 +2,13 @@ import { searchKitsuAnimeIds } from '@/services/anime/kitsu';
 import { AnimeSearchResult } from '@/services/database/anime';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
-import { BoundedTtlCache } from '@/utils/boundedTtlCache';
+import { sharedAnswer } from '@/services/sharedAnswers';
+import { createHash } from 'crypto';
 import { NextApiHandler } from 'next';
 
-// Kitsu's catalogue changes by the season, not by the hour. Every distinct
-// keyword used to stay in memory for the life of the process, answered forever
-// with whatever it matched the first time.
-const KEYWORD_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
-const KEYWORD_CACHE_MAX_ENTRIES = 1000;
-const keywordCache = new BoundedTtlCache<number[]>(KEYWORD_CACHE_TTL_MS, KEYWORD_CACHE_MAX_ENTRIES);
+// Kitsu's catalogue changes by the season, not by the hour. Shared by the replicas:
+// kept by each alone, most searches asked the addon again.
+const KEYWORD_KEPT_SECONDS = 6 * 60 * 60;
 
 // The keyword is a path segment here, so `Fate/Zero` or a trailing `?` used to
 // change which resource was asked for; the addon answers those with a 404.
@@ -39,6 +37,21 @@ async function searchViaStremioAddon(keyword: string): Promise<number[] | null> 
 	}
 }
 
+async function idsMatching(keyword: string): Promise<number[]> {
+	// The addon stays primary; Kitsu's own API answers the same search
+	// when it is down, so an outage no longer empties anime search.
+	const viaAddon = await searchViaStremioAddon(keyword);
+	if (viaAddon?.length) return viaAddon;
+	const viaKitsu = await searchKitsuAnimeIds(keyword);
+	// Both upstreams unreachable is an error, not an empty result set:
+	// answering "no matches" would be a lie the caller cannot detect.
+	// Either one answering "no matches" is a real answer, though.
+	if (viaAddon === null && viaKitsu === null) {
+		throw new Error('anime search upstreams are unavailable');
+	}
+	return viaKitsu ?? [];
+}
+
 const handler: NextApiHandler = async (req, res) => {
 	const { keyword } = req.query;
 
@@ -52,29 +65,13 @@ const handler: NextApiHandler = async (req, res) => {
 
 	try {
 		const normalized = keyword.toLocaleLowerCase();
-		let kitsuIds = keywordCache.get(normalized);
-
-		if (!kitsuIds) {
-			// The addon stays primary; Kitsu's own API answers the same search
-			// when it is down, so an outage no longer empties anime search.
-			const viaAddon = await searchViaStremioAddon(normalized);
-
-			if (viaAddon !== null && viaAddon.length > 0) {
-				kitsuIds = viaAddon;
-			} else {
-				const viaKitsu = await searchKitsuAnimeIds(normalized);
-				// Both upstreams unreachable is an error, not an empty result set:
-				// answering "no matches" would be a lie the caller cannot detect.
-				// Either one answering "no matches" is a real answer, though.
-				if (viaAddon === null && viaKitsu === null) {
-					throw new Error('anime search upstreams are unavailable');
-				}
-				kitsuIds = viaKitsu ?? [];
-			}
-
+		const kitsuIds = await sharedAnswer(
+			`anime:search:v1:${createHash('sha1').update(normalized).digest('hex')}`,
+			KEYWORD_KEPT_SECONDS,
+			() => idsMatching(normalized),
 			// A failed lookup must not be cached as "this keyword has no results".
-			if (kitsuIds.length > 0) keywordCache.set(normalized, kitsuIds);
-		}
+			(ids) => ids.length > 0
+		);
 
 		const results: AnimeSearchResult[] =
 			kitsuIds.length > 0 ? await db.getAnimeByKitsuIds(kitsuIds) : [];

@@ -412,13 +412,64 @@ export const getBiggestFileTorBoxStreamUrl = async (
 	return [streamUrl, fileSize, torrentId, fileId, filename];
 };
 
+/**
+ * A cached torrent in the account with its files listed, added if it is not there yet. Asked once
+ * for a season: every file of it used to check, list and wait for the same torrent again.
+ */
+export const readyTorBoxTorrent = async (
+	apiKey: string,
+	hash: string
+): Promise<TorBoxTorrentInfo> => {
+	// First check if the torrent is cached
+	const cachedStatus = await checkCachedStatus({ hash, list_files: true }, apiKey);
+	if (!cachedStatus.success || !cachedStatus.data) {
+		throw new Error('Failed to check cached status');
+	}
+
+	const cachedData = cachedStatus.data as Record<string, any>;
+	if (!cachedData[hash]) {
+		throw new CastItemGoneError('Torrent not cached on TorBox');
+	}
+
+	const { torrent: existing } = await findUserTorrentByHash(apiKey, hash);
+	let torrent: TorBoxTorrentInfo | null = null;
+	if (existing) {
+		torrent =
+			existing.download_finished && existing.download_present
+				? existing
+				: await waitForTorrentReady(apiKey, existing.id);
+	} else {
+		const createResult = await createTorrent(apiKey, {
+			magnet: `magnet:?xt=urn:btih:${hash}`,
+		});
+
+		if (
+			!createResult.success ||
+			!createResult.data ||
+			createResult.data.torrent_id === undefined
+		) {
+			throw new Error('Failed to add torrent to TorBox');
+		}
+
+		torrent = await waitForTorrentReady(apiKey, createResult.data.torrent_id);
+	}
+
+	if (!torrent) {
+		throw new Error('Torrent did not become ready in time');
+	}
+
+	return torrent;
+};
+
 // Get stream URL for a specific file without deleting the torrent
 // This is useful when casting multiple files from the same torrent
 export const getTorBoxStreamUrlKeepTorrent = async (
 	apiKey: string,
 	hash: string,
 	fileId: number,
-	mediaType: string
+	mediaType: string,
+	/** The torrent, where the caller has it already (`readyTorBoxTorrent`). */
+	ready?: Promise<TorBoxTorrentInfo>
 ): Promise<[string, number, number, number, number, number, string]> => {
 	let streamUrl = '';
 	let seasonNumber = -1;
@@ -428,45 +479,8 @@ export const getTorBoxStreamUrlKeepTorrent = async (
 	let filename = '';
 
 	try {
-		// First check if the torrent is cached
-		const cachedStatus = await checkCachedStatus({ hash, list_files: true }, apiKey);
-		if (!cachedStatus.success || !cachedStatus.data) {
-			throw new Error('Failed to check cached status');
-		}
-
-		const cachedData = cachedStatus.data as Record<string, any>;
-		if (!cachedData[hash]) {
-			throw new CastItemGoneError('Torrent not cached on TorBox');
-		}
-
-		const { torrent: existing } = await findUserTorrentByHash(apiKey, hash);
-		let torrent: TorBoxTorrentInfo | null = null;
-		if (existing) {
-			torrentId = existing.id;
-			torrent =
-				existing.download_finished && existing.download_present
-					? existing
-					: await waitForTorrentReady(apiKey, torrentId);
-		} else {
-			const createResult = await createTorrent(apiKey, {
-				magnet: `magnet:?xt=urn:btih:${hash}`,
-			});
-
-			if (
-				!createResult.success ||
-				!createResult.data ||
-				createResult.data.torrent_id === undefined
-			) {
-				throw new Error('Failed to add torrent to TorBox');
-			}
-
-			torrentId = createResult.data.torrent_id;
-			torrent = await waitForTorrentReady(apiKey, torrentId);
-		}
-
-		if (!torrent) {
-			throw new Error('Torrent did not become ready in time');
-		}
+		const torrent = await (ready ?? readyTorBoxTorrent(apiKey, hash));
+		torrentId = torrent.id;
 
 		// Find the file
 		const file = torrent.files?.find((f) => f.id === fileId);

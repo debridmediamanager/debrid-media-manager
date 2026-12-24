@@ -1,7 +1,7 @@
 import handler from '@/pages/api/stremio-tb/cast/series/[imdbid]';
 import { repository } from '@/services/repository';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
-import { getTorBoxStreamUrlKeepTorrent } from '@/utils/getTorBoxStreamUrl';
+import { getTorBoxStreamUrlKeepTorrent, readyTorBoxTorrent } from '@/utils/getTorBoxStreamUrl';
 import { generateTorBoxUserId } from '@/utils/torboxCastApiHelpers';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -74,5 +74,38 @@ describe('/api/stremio-tb/cast/series/[imdbid]', () => {
 		const payload = res._getData() as any;
 		expect(payload.status).toBe('partial');
 		expect(payload.errorEpisodes).toEqual(['File 7 (no episode number in filename)']);
+	});
+
+	// a season was cast file by file, each checking, listing and waiting for the same torrent
+	// again: 8 s at the median, up to a minute
+	it('looks the torrent up once and saves the files in the order asked', async () => {
+		const torrent = Promise.resolve({ id: 42 } as any);
+		vi.mocked(readyTorBoxTorrent).mockReturnValue(torrent);
+		let running = 0;
+		let most = 0;
+		mockStreamUrl.mockImplementation(async (_key, _hash, fileId) => {
+			most = Math.max(most, ++running);
+			await new Promise((resolve) => setTimeout(resolve, fileId === 1 ? 20 : 1));
+			running--;
+			return [`https://tb/${fileId}`, 1, fileId, 700, 42, fileId, `S01E0${fileId}.mkv`];
+		});
+
+		const req = createMockRequest({
+			query: {
+				imdbid: 'tt999',
+				apiKey: 'key',
+				hash: 'hash',
+				fileIds: ['1', '2', '3', 'x', '5'],
+			},
+		});
+		await handler(req, res);
+
+		expect(readyTorBoxTorrent).toHaveBeenCalledTimes(1);
+		expect(mockStreamUrl).toHaveBeenCalledWith('key', 'hash', 2, 'series', torrent);
+		expect(most).toBeGreaterThan(1);
+		expect(
+			vi.mocked(mockRepository.saveTorBoxCast).mock.calls.map(([castKey]) => castKey)
+		).toEqual(['tt999:1:1', 'tt999:1:2', 'tt999:1:3', 'tt999:1:5']);
+		expect((res._getData() as any).errorEpisodes).toEqual(['Invalid fileId: x']);
 	});
 });

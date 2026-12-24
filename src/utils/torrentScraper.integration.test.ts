@@ -161,7 +161,7 @@ describe('torrentScraper real local tracker compatibility (Integration)', () => 
 		});
 	});
 
-	it('keeps the ten-second consumer deadline while another real tracker succeeds', async () => {
+	it('stops at three seconds once a real tracker has named seeders', async () => {
 		const owned = await tracker('http');
 		await announce(owned.url, 31, 0);
 		let release!: () => void;
@@ -186,7 +186,8 @@ describe('torrentScraper real local tracker compatibility (Integration)', () => 
 				successfulTrackers: 1,
 				totalTrackers: 2,
 			});
-			expect(Date.now() - started).toBeGreaterThanOrEqual(9900);
+			expect(Date.now() - started).toBeGreaterThanOrEqual(2900);
+			expect(Date.now() - started).toBeLessThan(6000);
 		} finally {
 			await released;
 			await new Promise((resolve) => setTimeout(resolve, 100));

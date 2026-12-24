@@ -1,8 +1,11 @@
 import { repository as db } from '@/services/repository';
-import { getTorBoxStreamUrlKeepTorrent } from '@/utils/getTorBoxStreamUrl';
+import { getTorBoxStreamUrlKeepTorrent, readyTorBoxTorrent } from '@/utils/getTorBoxStreamUrl';
 import { readProviderKey } from '@/utils/providerKeyHeader';
 import { generateTorBoxUserId, logTorBoxCastError } from '@/utils/torboxCastApiHelpers';
 import { NextApiRequest, NextApiResponse } from 'next';
+
+/** Links asked of TorBox together: a season's one by one took 8 s, and up to a minute. */
+const FILES_AT_ONCE = 4;
 
 // SERIES cast: gets stream URLs for multiple episodes from TorBox and saves them to the database
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -29,31 +32,33 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	try {
 		const userid = await generateTorBoxUserId(apiKey);
-		const errorEpisodes: string[] = [];
+		const torrent = fileIdArray.some((id) => !isNaN(parseInt(id, 10)))
+			? readyTorBoxTorrent(apiKey, hash)
+			: undefined;
+		// each file reports it
+		torrent?.catch(() => {});
 
-		for (const fileIdStr of fileIdArray) {
+		/** One file's save, or what to call the file where it has no link to save. */
+		const linkFile = async (fileIdStr: string): Promise<string | (() => Promise<unknown>)> => {
 			const fileId = parseInt(fileIdStr, 10);
-			if (isNaN(fileId)) {
-				errorEpisodes.push(`Invalid fileId: ${fileIdStr}`);
-				continue;
-			}
+			if (isNaN(fileId)) return `Invalid fileId: ${fileIdStr}`;
 
 			try {
 				const [streamUrl, seasonNumber, episodeNumber, fileSize, torrentId, , filename] =
-					await getTorBoxStreamUrlKeepTorrent(apiKey, hash, fileId, 'series');
+					await getTorBoxStreamUrlKeepTorrent(apiKey, hash, fileId, 'series', torrent);
 
 				// The bare imdb id is the movie key and TorBoxCast is unique on
 				// (imdbId, userId, hash), so an unparsed episode overwrites
 				// whatever this torrent cast before it.
 				if (streamUrl && (seasonNumber < 0 || episodeNumber < 0)) {
-					errorEpisodes.push(`File ${fileId} (no episode number in filename)`);
-					continue;
+					return `File ${fileId} (no episode number in filename)`;
 				}
 
-				if (streamUrl) {
-					const episodeImdbId = `${imdbid}:${seasonNumber}:${episodeNumber}`;
+				if (!streamUrl) return `File ${fileId}`;
+				const episodeImdbId = `${imdbid}:${seasonNumber}:${episodeNumber}`;
 
-					await db.saveTorBoxCast(
+				return () =>
+					db.saveTorBoxCast(
 						episodeImdbId,
 						userid,
 						hash,
@@ -63,12 +68,27 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 						torrentId,
 						fileId
 					);
-				} else {
-					errorEpisodes.push(`File ${fileId}`);
-				}
 			} catch (e) {
 				logTorBoxCastError(`cast file ${fileId}`, e);
-				errorEpisodes.push(`File ${fileId}`);
+				return `File ${fileId}`;
+			}
+		};
+
+		const errorEpisodes: string[] = [];
+		for (let start = 0; start < fileIdArray.length; start += FILES_AT_ONCE) {
+			const batch = fileIdArray.slice(start, start + FILES_AT_ONCE);
+			// saved in order: two files of one episode share a row, and the later one keeps it
+			for (const [at, linked] of (await Promise.all(batch.map(linkFile))).entries()) {
+				if (typeof linked === 'string') {
+					errorEpisodes.push(linked);
+					continue;
+				}
+				try {
+					await linked();
+				} catch (e) {
+					logTorBoxCastError(`cast file ${batch[at]}`, e);
+					errorEpisodes.push(`File ${parseInt(batch[at], 10)}`);
+				}
 			}
 		}
 

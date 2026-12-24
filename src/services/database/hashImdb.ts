@@ -358,55 +358,54 @@ export class HashImdbService extends DatabaseClient {
 		return identities;
 	}
 
+	/**
+	 * Read and written as a batch: pair by pair, zurg's hundred took four statements each and up to
+	 * 11 s. The columns compare without case, so the lookups here do too.
+	 */
 	public async upsertBatch(pairs: HashImdbPair[]) {
+		if (pairs.length === 0) return [];
+		const rows = await this.prisma.hashImdb.findMany({
+			where: { hash: { in: [...new Set(pairs.map((pair) => pair.hash))] } },
+			select: { id: true, hash: true, imdbId: true },
+			orderBy: { id: 'asc' },
+		});
+		const byHash = new Map<string, { id: string; imdbId: string }[]>();
+		for (const { id, hash, imdbId } of rows) {
+			const key = hash.toLowerCase();
+			byHash.set(key, [...(byHash.get(key) ?? []), { id, imdbId: imdbId.toLowerCase() }]);
+		}
+
 		const results: { id: string; created: boolean }[] = [];
-
+		const seen: string[] = [];
+		const fresh: { id: string; hash: string; imdbId: string }[] = [];
 		for (const { hash, imdbId } of pairs) {
-			// Check if this exact hash+imdbId combo already exists
-			const existing = await this.prisma.hashImdb.findFirst({
-				where: { hash, imdbId },
-			});
-
+			const held = byHash.get(hash.toLowerCase()) ?? [];
+			const existing = held.find((row) => row.imdbId === imdbId.toLowerCase());
 			if (existing) {
-				// Same imdbId — just bump updatedAt
-				await this.prisma.hashImdb.update({
-					where: { id: existing.id },
-					data: { updatedAt: new Date() },
-				});
+				seen.push(existing.id);
 				results.push({ id: existing.id, created: false });
 				continue;
 			}
-
-			// Different imdbId or first entry — find next available id
-			const existingForHash = await this.prisma.hashImdb.findMany({
-				where: { hash },
-				select: { id: true },
-				orderBy: { id: 'asc' },
-			});
-
-			let id: string;
-			if (existingForHash.length === 0) {
-				id = hash;
-			} else {
-				// Find the next index: hash-1, hash-2, etc.
-				let maxIdx = 0;
-				for (const row of existingForHash) {
-					if (row.id === hash) continue;
-					const suffix = row.id.slice(hash.length + 1);
-					const idx = parseInt(suffix, 10);
-					if (!isNaN(idx) && idx > maxIdx) {
-						maxIdx = idx;
-					}
-				}
-				id = `${hash}-${maxIdx + 1}`;
-			}
-
-			await this.prisma.hashImdb.create({
-				data: { id, hash, imdbId },
-			});
+			// the next free id: hash, then hash-1, hash-2, …
+			const highest = held.reduce((max, { id }) => {
+				const index = parseInt(id.slice(hash.length + 1), 10);
+				return index > max ? index : max;
+			}, 0);
+			const id = held.length === 0 ? hash : `${hash}-${highest + 1}`;
+			byHash.set(hash.toLowerCase(), [...held, { id, imdbId: imdbId.toLowerCase() }]);
+			fresh.push({ id, hash, imdbId });
 			results.push({ id, created: true });
 		}
 
+		if (fresh.length)
+			await this.prisma.hashImdb.createMany({ data: fresh, skipDuplicates: true });
+		// Same imdbId — just bump updatedAt
+		const known = seen.filter((id) => !fresh.some((row) => row.id === id));
+		if (known.length)
+			await this.prisma.hashImdb.updateMany({
+				where: { id: { in: known } },
+				data: { updatedAt: new Date() },
+			});
 		return results;
 	}
 

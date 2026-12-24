@@ -19,12 +19,16 @@ model Scraped {
   key       String   @id
   value     Json
   updatedAt DateTime @updatedAt
+
+  @@index([updatedAt])
 }
 
 model ScrapedTrue {
   key       String   @id
   value     Json
   updatedAt DateTime @updatedAt
+
+  @@index([updatedAt])
 }
 
 /// One verdict per (movie, hash, filename): whether a scraped result belongs on
@@ -253,6 +257,7 @@ model Cast {
 
   @@unique([imdbId, userId, hash])
   @@index([imdbId, userId, updatedAt])
+  @@index([userId, updatedAt])
 }
 
 model CastProfile {
@@ -286,6 +291,7 @@ model TorBoxCast {
 
   @@unique([imdbId, userId, hash])
   @@index([imdbId, userId, updatedAt])
+  @@index([userId, updatedAt])
 }
 
 model TorBoxCastProfile {
@@ -313,6 +319,7 @@ model AllDebridCast {
 
   @@unique([imdbId, userId, hash])
   @@index([imdbId, userId, updatedAt])
+  @@index([userId, updatedAt])
 }
 
 // Premiumize casts store a hash and a file path, never a link.
@@ -336,6 +343,7 @@ model PremiumizeCast {
 
   @@unique([imdbId, userId, hash])
   @@index([imdbId, userId, updatedAt])
+  @@index([userId, updatedAt])
 }
 
 model PremiumizeCastProfile {
@@ -364,6 +372,7 @@ model EasynewsCast {
 
   @@unique([imdbId, userId, hash])
   @@index([imdbId, userId, updatedAt])
+  @@index([userId, updatedAt])
 }
 
 model EasynewsCastProfile {
@@ -391,6 +400,7 @@ model OffcloudCast {
 
   @@unique([imdbId, userId, hash])
   @@index([imdbId, userId, updatedAt])
+  @@index([userId, updatedAt])
 }
 
 model OffcloudCastProfile {
@@ -438,6 +448,7 @@ model DebridLinkCast {
 
   @@unique([imdbId, userId, hash])
   @@index([imdbId, userId, updatedAt])
+  @@index([userId, updatedAt])
 }
 
 model DebridLinkCastProfile {

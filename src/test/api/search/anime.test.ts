@@ -281,21 +281,6 @@ describe('/api/search/anime', () => {
 			await search(handler, 'Frieren');
 			expect(fetchMock).toHaveBeenCalledTimes(2);
 		});
-
-		it('holds a bounded number of keywords, dropping the least recently used', async () => {
-			const handler = await loadHandler();
-			const fetchMock = global.fetch as unknown as Mock;
-
-			for (let i = 0; i < 1000; i++) await search(handler, `keyword ${i}`);
-			await search(handler, 'keyword 0'); // a hit: now the most recent
-			await search(handler, 'one more'); // the cache is full: evicts keyword 1
-			fetchMock.mockClear();
-
-			await search(handler, 'keyword 0');
-			expect(fetchMock).not.toHaveBeenCalled();
-			await search(handler, 'keyword 1');
-			expect(fetchMock).toHaveBeenCalledTimes(1);
-		});
 	});
 
 	it('does not cache a failed lookup as an empty result', async () => {

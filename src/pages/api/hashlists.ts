@@ -112,29 +112,24 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	try {
 		const octokit = new Octokit({ auth: token });
 
-		// Get reference to the latest commit in the main branch
-		const { data: refData } = await octokit.rest.git.getRef({
-			owner: OWNER,
-			repo: REPO,
-			ref: REF,
-		});
-
 		const files: { path: string; content: string }[] = [
 			{ path: `${uuid}.html`, content: hashlistPageHtml(iframeSrc) },
 		];
 		if (!fitsInUrl) files.push({ path: hashlistDataPath(uuid), content: list });
 
-		// Create the blobs, then one tree and one commit holding all of them
-		const blobs = await Promise.all(
-			files.map((file) =>
+		// The latest commit in the main branch beside the blobs, which need nothing from it, then one
+		// tree and one commit holding all of them
+		const [{ data: refData }, ...blobs] = await Promise.all([
+			octokit.rest.git.getRef({ owner: OWNER, repo: REPO, ref: REF }),
+			...files.map((file) =>
 				octokit.rest.git.createBlob({
 					owner: OWNER,
 					repo: REPO,
 					content: file.content,
 					encoding: 'utf-8',
 				})
-			)
-		);
+			),
+		]);
 
 		const { data: treeData } = await octokit.rest.git.createTree({
 			owner: OWNER,
