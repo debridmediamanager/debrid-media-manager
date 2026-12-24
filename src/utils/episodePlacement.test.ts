@@ -506,6 +506,7 @@ describe('tokens a name runs in, pads or brackets (PlacementMiss, 2026-12-24)', 
 	it.each([
 		['House Hunters', 'House.Hunters.International.S197E01E02.1080p.mkv', 197],
 		['House Hunters', 'House.Hunters.International.S197E01-S197E02.1080p.mkv', 197],
+		['House Hunters', 'House.Hunters.International.S197_E01-S197_E02.1080p.mkv', 197],
 		['South.Park.S13.1080p.BluRay.x264-FLHD', 'flhd-sps13e01-e02.mkv', 13],
 	])('reads the run of episodes after such a token: %s', (release, file, season) => {
 		expect(fileNumbers(release, '', file, false)).toEqual({ season, episode: 1, end: 2 });
@@ -516,6 +517,7 @@ describe('tokens a name runs in, pads or brackets (PlacementMiss, 2026-12-24)', 
 		'South.Park.S013E01.Deleted.Scenes.mkv',
 		'[S13E01] South Park - Deleted Scenes.mkv',
 		'flhd-sps13e02-promo.mkv',
+		'[S13E01] South Park - The Ring - Promo (HD).mkv',
 		'[S13E01] South Park - Trailer.mkv',
 		'South.Park.S013E03.Trailer.mkv',
 	])('numbers no extra by one: %s', (file) => {
@@ -527,6 +529,9 @@ describe('tokens a name runs in, pads or brackets (PlacementMiss, 2026-12-24)', 
 	it.each([
 		['Sister.Wives.S07.1080p.WEB-DL', 'SisterWivesS07E08.Kody.Behind.The.Scenes.mkv', 7, 8],
 		['Scrubs.S05E15.1080p.WEB-DL', 'ScrubsS05E15.My.Extra.Mile.mkv', 5, 15],
+		['Sister.Wives.S07', '[S07E08] Sister Wives - Kody Behind the Scenes.mkv', 7, 8],
+		['House Hunters', 'House.Hunters.International.S197_E01.A.New.Beginning.mkv', 197, 1],
+		['House Hunters', 'House.Hunters.International.S197E03.Trailer.Homes.mkv', 197, 3],
 	])('reads an episode titled as an extra is: %s', (release, file, season, episode) => {
 		expect(fileNumbers(release, '', file, false)).toMatchObject({ season, episode });
 	});

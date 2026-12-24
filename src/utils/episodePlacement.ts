@@ -352,8 +352,6 @@ const TITLE_NUMBER = /^(.*?\S)\s+(\d{2,4})(?:v\d)?(?:\s.*)?$/;
 const NOT_EPISODE =
 	/\b(?:nc(?:op|ed)\w*|ova|oad|op|ed|sp|pv|cm|special|specials|movie|menu|preview|trailer|recap|extra|extras|bonus|featurette|interview|behind|making|creditless|clean|teaser|promo|omake)\b/i;
 // Plex's local-extra suffixes: `002 - Deleted Scene Episodes 2-4 [iKaos]-deleted`.
-// a show's advertisement, named so last: `flhd-sps13e02-promo`, never `S197E03.Trailer.Homes`
-const PROMO = /\b(?:promo|trailer|preview|teaser)s?(?: \d+)?\s*$/i;
 const EXTRA_SUFFIX =
 	/-(?:behindthescenes|deleted|featurette|interview|scene|short|trailer|other)$/i;
 // zurg's own `-other` on a file its season map could not number, asked about under that name: an
@@ -461,11 +459,16 @@ function sceneNumbers(name: string): FileNumbers | null {
 	}
 	const long = LONG_SEASON.exec(name);
 	if (long && positive(long[2])) {
-		// read as a season 1's, for the run after it: `S197E01E02`
-		const read = sceneNumbers(
-			name.slice(long.index).replace(new RegExp(`s${long[1]}(?=\\W*e\\d)`, 'gi'), ' S01')
-		);
-		return read && { ...read, season: Number(long[1]) };
+		// read as a season 1's, for the run after it: `S197E01E02`, `S197_E01-S197_E02`
+		const rest = name
+			.slice(long.index)
+			.replace(new RegExp(`s${long[1]}[\\W_]*(?=e\\d)`, 'gi'), ' S01');
+		const read = LONG_SEASON.test(rest) ? null : sceneNumbers(rest);
+		return {
+			season: Number(long[1]),
+			episode: Number(long[2]),
+			end: read?.episode === Number(long[2]) ? read.end : null,
+		};
 	}
 	const underscored = UNDERSCORE_SEASON_EP.exec(name);
 	const dashed = underscored ?? SEASON_DASH_EP.exec(name);
@@ -613,6 +616,30 @@ function releaseSeason(release: string): number | null {
 }
 
 /**
+ * Whether a file is named as an extra of the episode its token numbers: the word comes first after
+ * the token and show, or after a dash (`[S13E01] South Park - Deleted Scenes`), or an advertisement's
+ * comes last (`flhd-sps13e02-promo`). `[S07E08] Sister Wives - Kody Behind the Scenes` is an episode.
+ */
+function namedExtra(bare: string, show: string): boolean {
+	const after = bare
+		.replace(/^.*?s\d{1,3}[\s._-]*e\d{1,4}(?:[\s._-]*e\d{1,4})*\]?/i, '')
+		.replace(/[([{][^)\]}]*[)\]}]/g, ' ')
+		.replace(/\s-+\s/g, ' | ')
+		.replace(/[._-]+/g, ' ')
+		.trim();
+	const name = words(show).join(' ');
+	return after
+		.split('|')
+		.map((part) => words(part).join(' '))
+		.map((part) => (name && part.startsWith(name) ? part.slice(name.length).trim() : part))
+		.some(
+			(part) =>
+				/^(?:extras?|bonus|featurettes?|behind the scenes|deleted scenes?)\b/.test(part) ||
+				/\b(?:promo|trailer|preview|teaser)s?(?: \d+)?$/.test(part)
+		);
+}
+
+/**
  * A show file's numbers: its name's scene notation; else the shapes that number a file only
  * beside its season (Smallville's `Stagione 6/01 - …` is numbered from 01 in every season of
  * its pack, so a leading number counts only under a season folder, or a release of one season);
@@ -647,8 +674,7 @@ export function fileNumbers(
 	const unusual =
 		[PADDED_SEASON, LONG_SEASON, BRACKETED_TOKEN].some((token) => bare.search(token) >= 0) ||
 		(RUN_IN_TOKEN.test(bare) && !/[a-z]S\d{2}E\d/.test(bare));
-	const spaced = bare.replace(/[._-]+/g, ' ');
-	if (unusual && (extra || extras(spaced) || PROMO.test(spaced))) return null;
+	if (unusual && (extra || namedExtra(bare, parseName(release).title))) return null;
 	const named = unbracketed(tokened(bare));
 	const stem = OVA_NUMBER.test(named) ? named.replace(ZURG_EXTRA, '') : named;
 	if (SAMPLE.test(stem) || EXTRA_SUFFIX.test(stem)) return null;

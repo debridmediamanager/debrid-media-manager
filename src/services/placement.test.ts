@@ -3551,6 +3551,10 @@ describe('releases zurg asked about that DMM placed nowhere (PlacementMiss, 2026
 		// the country leaves the year to be read: 2005's series lists it, 2023's not yet
 		['Deal.or.No.Deal.2023.S03E23', 'Deal.or.No.Deal.UK.2023.S03E23-Geri.1080p.WEB-DL'],
 		['Deal.or.No.Deal.2023.S02E114', 'Deal.or.No.Deal.S2025.E114.Dave.1080p.WEB-DL'],
+		// John of 2023's S2E10 is not TheTVDB's of S3E18, which TMDB does not list yet
+		['Deal.or.No.Deal.2023.S03E23', 'Deal.or.No.Deal.2023.S03E18-John.1080p.WEB-DL'],
+		// nor is 2005's S3E23 this one, which TheTVDB lists on the revival
+		['Deal.or.No.Deal.2023.S03E23', 'Deal.or.No.Deal.UK.S03E23-Geri.1080p.WEB-DL'],
 		// a first name is some other episode's too, at other numbers
 		['Deal.or.No.Deal.2023.S02E114', 'Deal.or.No.Deal.S02E114.Dave.1080p.WEB-DL'],
 		// the series of 1994 titles its S1E11 so, and that of 2017 its S1E24
@@ -3606,6 +3610,11 @@ describe('releases zurg asked about that DMM placed nowhere (PlacementMiss, 2026
 			expect(await askAs(like, name, path, duration)).toEqual(placed);
 		}
 	);
+
+	it('takes the year a special aired for its year', async () => {
+		const name = 'The.Office.2003.S00E01E02.DVDRip.XviD';
+		expect(await askAs('The.Office.S01E05', name)).toEqual([2996, 0, 1]);
+	});
 
 	it('takes the year of any episode of a pack for its year', async () => {
 		// S9E9 aired in December 2012, S9E10 in January 2013

@@ -1346,14 +1346,22 @@ async function namesakeLook(
 	};
 	// a name that is a show's whole is that show's: `This.Is.Us` is no American `This Is`
 	const named = [dated, exact, local].find((ids) => ids.length) ?? [];
-	const listed = await on(named);
+	const listed: PlacedRelease[] = [];
+	// never by another episode that shares only a short title: `S03E18-John` is no S2E10
+	for (const there of await on(named))
+		if (!(await titledSo(release, there, sources)).stray) listed.push(there);
 	// a title that is an episode's says more than any year: `Shameless.2010.S07E05.Own.Your.Shit` is
 	// the American series', though the British aired its S7E5 that year
 	const titled = await titledAlike(release, listed, sources);
 	const dating = await ofYear(named === dated ? null : parsed.year, named, listed, sources);
-	const ofThen = dating.unsure ? [] : dating.shows;
+	const unsure =
+		dating.unsure ||
+		(!parsed.year &&
+			!titled.alike.length &&
+			(await rivalLists(release, named, listed, sources)));
+	const ofThen = unsure ? [] : dating.shows;
 	// never one that places fewer of a pack's files than those the year leaves
-	const top = Math.max(0, ...(dating.unsure ? listed : ofThen).map(count));
+	const top = Math.max(0, ...(unsure ? listed : ofThen).map(count));
 	const alike = titled.alike.filter(
 		(there) => count(there) >= top && (titled.sure || ofThen.includes(there))
 	);
@@ -1570,18 +1578,18 @@ function titlesOf(release: PlaceRequest): string[] {
  * it `Episode 5`, which says neither, TVDB's title does: the British Shameless' S6E5 is its
  * "Miscarriage of Marriage", as the file is. An episode found by its title at other numbers counts
  * half, and only by a long title: `Spider.Man.S01E12.Halloween.Moon` is TMDB's S1E11, but every
- * Deal or No Deal has a Dave.
+ * Deal or No Deal has a Dave. A lone file placed so is a "stray".
  */
 async function titledSo(
 	release: PlaceRequest,
 	there: PlacedRelease,
 	sources: PlacementSources
-): Promise<{ alike: number; other: number; letters: number; sure: boolean }> {
+): Promise<{ alike: number; other: number; letters: number; sure: boolean; stray: boolean }> {
 	const single = release.files.length === 1;
 	const tvdbId = (await sources.show(there.tmdbId!))?.external_ids?.tvdb_id;
 	const listed = (tvdbId ? await sources.tvdbEpisodes?.(tvdbId) : null) ?? [];
 	const titles = titlesOf(release);
-	const score = { alike: 0, other: 0, letters: 0, sure: false };
+	const score = { alike: 0, other: 0, letters: 0, sure: false, stray: false };
 	const own = (name: unknown) => {
 		const text = typeof name === 'string' ? titleText(name)?.whole : undefined;
 		return text && telling(text) ? letters(text) : '';
@@ -1599,12 +1607,11 @@ async function titledSo(
 		const asked = letters(titles[at]);
 		if (!numbers || !asked) continue;
 		const rows = (await sources.season(there.tmdbId!, file.season))?.episodes ?? [];
-		const tmdb = own(rows.find((row: any) => row?.episode_number === file.episode)?.name);
-		const tvdb = own(
-			listed.find(
-				(row) => row.seasonNumber === numbers.season && row.number === numbers.episode
-			)?.name
+		const placed = rows.find((row: any) => row?.episode_number === file.episode);
+		const meant = listed.find(
+			(row) => row.seasonNumber === numbers.season && row.number === numbers.episode
 		);
+		const [tmdb, tvdb] = [own(placed?.name), own(meant?.name)];
 		const name = tmdb || tvdb;
 		if (!name) continue;
 		if (!same(asked, name)) {
@@ -1615,8 +1622,15 @@ async function titledSo(
 		const numbered =
 			numbers.season === null ||
 			(numbers.season === file.season && numbers.episode === file.episode);
-		const sure = numbered || (tvdb && same(asked, tvdb));
-		if (!sure && Math.min(asked.length, name.length) < 8) continue;
+		const long = Math.min(asked.length, name.length) >= 8;
+		// TheTVDB's episode of those numbers is TMDB's of others where they air the same week
+		const apart = Math.abs(Date.parse(placed?.air_date ?? '') - Date.parse(meant?.aired ?? ''));
+		const sure =
+			numbered || (tvdb && same(asked, tvdb) && (long || apart <= 7 * 24 * 60 * 60 * 1000));
+		if (!sure && !long) {
+			score.stray ||= single;
+			continue;
+		}
 		score.alike += sure ? 1 : 0.5;
 		score.sure ||= Boolean(sure);
 		score.letters = Math.max(score.letters, Math.min(asked.length, name.length));
@@ -1669,7 +1683,7 @@ async function yearsOf(
 	const aired: (number | null)[] = [];
 	// all of them: a season's episodes air in two years as often as in one
 	for (const number of new Set(there.files.map((file) => file.season))) {
-		if (!number) continue;
+		if (number === null) continue;
 		aired.push(
 			yearIn(details?.seasons?.find((row: any) => row?.season_number === number)?.air_date)
 		);
@@ -1683,6 +1697,38 @@ async function yearsOf(
 }
 
 const TWO_YEARS_MS = 2 * 365 * 24 * 60 * 60 * 1000;
+/** Whether a show had a season lately, so that TMDB's list of it may be behind. */
+const growing = (show: any): boolean =>
+	(show?.seasons ?? []).some(
+		(row: any) => Date.parse(row?.air_date ?? '') > Date.now() - TWO_YEARS_MS
+	);
+
+/**
+ * Whether another show of the name still airs and TheTVDB lists the release's episode of it, where
+ * TMDB does not yet: 2023's British Deal or No Deal has an S3E23, "Geri", as 2005's has.
+ */
+async function rivalLists(
+	release: PlaceRequest,
+	named: number[],
+	shows: PlacedRelease[],
+	sources: PlacementSources
+): Promise<boolean> {
+	const single = release.files.length === 1;
+	const asked = release.files
+		.map(({ folder, path }) => fileNumbers(release.name, folder, path, single))
+		.find((numbers) => numbers?.season);
+	if (!asked || !shows.length) return false;
+	for (const id of named) {
+		if (shows.some((there) => there.tmdbId === id)) continue;
+		const show = await sources.show(id);
+		const tvdbId = show?.external_ids?.tvdb_id;
+		if (!growing(show) || !tvdbId) continue;
+		const rows = (await sources.tvdbEpisodes?.(tvdbId)) ?? [];
+		if (rows.some((row) => row.seasonNumber === asked.season && row.number === asked.episode))
+			return true;
+	}
+	return false;
+}
 
 /**
  * Of shows a release is placed on, those of the year its name gives: begun in it, or airing the
@@ -1708,9 +1754,7 @@ async function ofYear(
 		if (!String(show?.first_air_date ?? '').startsWith(`${year}`)) continue;
 		unlisted = true;
 		// the list of a show long over is whole: 2005's American Deal or No Deal has no season 11
-		behind ||= (show?.seasons ?? []).some(
-			(row: any) => Date.parse(row?.air_date ?? '') > Date.now() - TWO_YEARS_MS
-		);
+		behind ||= growing(show);
 	}
 	const aired = shows.filter((_, at) => years[at].aired.includes(year));
 	const begun = shows.filter((_, at) => years[at].began === year);
