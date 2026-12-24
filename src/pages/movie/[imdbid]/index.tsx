@@ -38,6 +38,7 @@ import { handleCopyOrDownloadMagnet } from '@/utils/copyMagnet';
 import { isCyrillicLed } from '@/utils/cyrillicLed';
 import { handleCastMovieDebridLink } from '@/utils/debridLinkCastApiClient';
 import { markTransferredHashes } from '@/utils/debridUploader';
+import { mergeSearchResults } from '@/utils/mergeSearchResults';
 import { isMovieDigitallyReleased, upcomingDigitalRelease } from '@/utils/movieReleaseDates';
 import { handleCastMovieOffcloud } from '@/utils/offcloudCastApiClient';
 import { handleCastMoviePremiumize } from '@/utils/premiumizeCastApiClient';
@@ -518,22 +519,23 @@ const MovieSearch: FunctionComponent = () => {
 			// is populated before the availability checks below.
 			flushSync(() => {
 				setSearchResults((prevResults) => {
-					const existingHashes = new Set(prevResults.map((r) => r.hash));
-					const newUniqueResults = sourceResults.filter(
-						(r) =>
-							r.hash &&
-							!existingHashes.has(r.hash) &&
-							hasSubstantialTitle(r.title) &&
-							(titleStartsWithYear || !/^\d{4}\)/.test(r.title))
+					const { rows, added: newUniqueResults } = mergeSearchResults(
+						prevResults,
+						sourceResults.filter(
+							(r) =>
+								hasSubstantialTitle(r.title) &&
+								(titleStartsWithYear || !/^\d{4}\)/.test(r.title))
+						),
+						sourceName
 					);
 
 					if (newUniqueResults.length === 0) {
-						return prevResults;
+						return rows;
 					}
 
 					// Rows already on screen keep their place while the search runs;
 					// the whole list is sorted once, when every check is in (#370)
-					const sorted = [...prevResults, ...sortByBiggest(newUniqueResults)];
+					const sorted = [...rows, ...sortByBiggest(newUniqueResults)];
 
 					hashesToCheck = newUniqueResults
 						.filter(

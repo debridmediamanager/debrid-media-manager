@@ -30,6 +30,7 @@ import { getLocalStorageItemOrDefault, hideRdBlockedTorrentsDefault } from '@/ut
 import { handleCopyOrDownloadMagnet } from '@/utils/copyMagnet';
 import { markTransferredHashes } from '@/utils/debridUploader';
 import { getColorScale, getQueryForEpisodeCount } from '@/utils/episodeUtils';
+import { mergeSearchResults } from '@/utils/mergeSearchResults';
 import { quickSearch } from '@/utils/quickSearch';
 import { foundTorrentsMessage, isRdBlockedFilename } from '@/utils/rdFilenameFilter';
 import { isAvailable, sortByMedian } from '@/utils/results';
@@ -352,9 +353,10 @@ const AnimePage: FunctionComponent = () => {
 			let hashesToCheck: string[] = [];
 			flushSync(() => {
 				setSearchResults((prev) => {
-					const seen = new Set(prev.map((r) => r.hash));
-					const fresh = formatted.filter(
-						(r) => r.hash && !seen.has(r.hash) && hasSubstantialTitle(r.title)
+					const { added: fresh } = mergeSearchResults(
+						prev,
+						formatted.filter((r) => hasSubstantialTitle(r.title)),
+						DMM_SOURCE
 					);
 					hashesToCheck = fresh.map((r) => r.hash);
 					const next = fresh.length > 0 ? [...prev, ...sortPacks(fresh)] : prev;

@@ -57,6 +57,7 @@ import {
 	getExpectedEpisodeCount,
 	getQueryForEpisodeCount,
 } from '@/utils/episodeUtils';
+import { mergeSearchResults } from '@/utils/mergeSearchResults';
 import { handleCastTvShowOffcloud } from '@/utils/offcloudCastApiClient';
 import { handleCastTvShowPremiumize } from '@/utils/premiumizeCastApiClient';
 import { quickSearch } from '@/utils/quickSearch';
@@ -975,27 +976,23 @@ const TvSearch: FunctionComponent = () => {
 					// An addon lists a pack once per file it holds, so one answer can
 					// name a hash many times. Rows are keyed by hash: a hash held twice
 					// left its cards on screen after the filter hid them.
-					const existingHashes = new Set(prevResults.map((r) => r.hash));
-					const newUniqueResults = sourceResults.filter((r) => {
-						if (
-							!r.hash ||
-							existingHashes.has(r.hash) ||
-							!hasSubstantialTitle(r.title) ||
-							(!titleStartsWithYear && /^\d{4}\)/.test(r.title))
-						) {
-							return false;
-						}
-						existingHashes.add(r.hash);
-						return true;
-					});
+					const { rows, added: newUniqueResults } = mergeSearchResults(
+						prevResults,
+						sourceResults.filter(
+							(r) =>
+								hasSubstantialTitle(r.title) &&
+								(titleStartsWithYear || !/^\d{4}\)/.test(r.title))
+						),
+						sourceName
+					);
 
 					if (newUniqueResults.length === 0) {
-						return prevResults;
+						return rows;
 					}
 
 					// Rows already on screen keep their place while the search runs;
 					// the whole list is sorted once, when every check is in (#370)
-					const sorted = [...prevResults, ...sortPacks(newUniqueResults)];
+					const sorted = [...rows, ...sortPacks(newUniqueResults)];
 
 					hashesToCheck = newUniqueResults
 						.filter(

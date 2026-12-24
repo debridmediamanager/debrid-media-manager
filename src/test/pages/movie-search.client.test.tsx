@@ -131,10 +131,13 @@ vi.mock('@/hooks/auth', () => ({
 
 vi.mock('@/hooks/useExternalSources', () => ({
 	useExternalSources: () => ({
-		fetchMovieFromExternalSource: vi.fn().mockResolvedValue([]),
-		getEnabledSources: () => [],
+		fetchMovieFromExternalSource: async (_id: string, source: string) =>
+			addonResults[source] ?? [],
+		getEnabledSources: () => Object.keys(addonResults),
 	}),
 }));
+
+const { addonResults } = vi.hoisted(() => ({ addonResults: {} as Record<string, any[]> }));
 
 const { bulkCheckMock } = vi.hoisted(() => ({ bulkCheckMock: vi.fn() }));
 vi.mock('@/hooks/useAvailabilityCheck', () => ({
@@ -811,6 +814,33 @@ describe('Movie search page across client-side navigation', () => {
 
 	// #370: availability answers land for up to ~30 s, and re-sorting the list on
 	// each one made rows jump back and forth while the user read it.
+	it("shows a release under DMM's name, once, when an addon answers first", async () => {
+		const hash = 'a'.repeat(40);
+		addonResults.peerflix = [
+			{ title: 'First Movie 2019 peer', hash, fileSize: 900, files: [] },
+			{ title: 'First Movie 2019 peer again', hash, fileSize: 900, files: [] },
+		];
+		torrentResults.push({ title: 'First Movie 2019 1080p DMM', hash, fileSize: 1000 });
+		const answered = axiosGetMock.getMockImplementation()!;
+		axiosGetMock.mockImplementation(async (url: string) => {
+			if (url.includes('/api/torrents/movie'))
+				await waitFor(() =>
+					expect(searchResultsProps.current?.filteredResults).toHaveLength(1)
+				);
+			return answered(url);
+		});
+		try {
+			render(<MovieSearchPage />);
+			await waitFor(() =>
+				expect(
+					searchResultsProps.current?.filteredResults.map((r: any) => r.title)
+				).toEqual(['First Movie 2019 1080p DMM'])
+			);
+		} finally {
+			delete addonResults.peerflix;
+		}
+	});
+
 	describe('while availability checks are in flight', () => {
 		afterEach(() => {
 			sortByBiggestMock.mockImplementation((results: any[]) => results);

@@ -45,6 +45,8 @@ export type SearchResult = {
 	biggestFileSize: number;
 	videoCount: number;
 	imdbId?: string;
+	// Who names and sizes this row and what they said, before any check (mergeSearchResults)
+	origin?: { source: string; sizeSource: string; row: SearchResult };
 	// a completed TB → RD transfer already exists for this hash (its content is
 	// in RD under a different, rewritten hash), so the "TB → RD" button is redundant
 	tbTransferred?: boolean;
