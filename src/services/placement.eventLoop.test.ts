@@ -1,5 +1,5 @@
 import tmnt from '@/test/fixtures/placement/tmnt-1987-pack-on-2003-series.json';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { placeReleases, type PlaceRequest, type PlacementSources } from './placement';
 
 const r: any = tmnt.answers;
@@ -41,5 +41,21 @@ describe('placement and the event loop', () => {
 		expect(releases).toHaveLength(5);
 		expect(took).toBeGreaterThan(200); // enough work that holding the loop throughout would show
 		expect(longest).toBeLessThan(100);
+	}, 60_000);
+
+	// On 2026-12-24 matching titles was 58% of all dmm_web CPU: for every file, and every run of words
+	// in its title, each episode's name was normalised again. Counted in rewrites, not milliseconds.
+	it("reads an episode's name once, not again for every file of a pack", async () => {
+		const rewrite = vi.spyOn(String.prototype, 'replace');
+		await placeReleases(
+			[tmnt.request as PlaceRequest],
+			async (list) => list.map(() => null),
+			sources,
+			Infinity
+		);
+		const perFile = rewrite.mock.calls.length / tmnt.request.files.length;
+		rewrite.mockRestore();
+		// 7,814 before, 1,251 after
+		expect(perFile).toBeLessThan(2500);
 	}, 60_000);
 });

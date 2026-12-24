@@ -119,7 +119,9 @@ export async function identifyItems(
 		? await repository.getHashTitleIds(doubted.map((i) => i.hash!))
 		: new Map<string, Set<string>>();
 	for (const i of doubted) {
-		if (backing.get(i.hash!)?.has(known(i)!.imdbId!)) stale.add(`${i.hash}|${i.titleKey}`);
+		// read from `stored`: a release listed twice is already stale by its second copy
+		const key = `${i.hash}|${i.titleKey}`;
+		if (backing.get(i.hash!)?.has(stored.get(key)!.imdbId!)) stale.add(key);
 	}
 
 	const missing = [...new Set(items.filter((i) => !known(i)).map((i) => i.filename))];

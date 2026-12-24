@@ -293,18 +293,22 @@ interface Title {
  * identifier or a TMDB answer that could not be had, is skipped: `kind`, `imdbId`, `tmdbId`
  * and every file's numbers null, which zurg reads as "ask again", and `complete` is false.
  * A release looked at and not identified answers what DMM does know, such as the id sent.
+ * `onPlaced` hears each release's final answer as it is reached.
  */
 export async function placeReleases(
 	releases: PlaceRequest[],
 	identify: Identify,
 	sources: PlacementSources,
-	deadline: number
+	deadline: number,
+	onPlaced?: (at: number, placed: PlacedRelease) => void
 ): Promise<{ releases: PlacedRelease[]; complete: boolean }> {
 	const batch: Batch = {
 		reads: { names: new Map(), numbers: new Map(), counted: new WeakMap() },
 	};
 	try {
-		return await batches.run(batch, () => placeBatch(releases, identify, sources, deadline));
+		return await batches.run(batch, () =>
+			placeBatch(releases, identify, sources, deadline, onPlaced)
+		);
 	} finally {
 		// work the batch started and left running, such as a cache's refresh, keeps its store
 		batch.reads = null;
@@ -315,7 +319,8 @@ async function placeBatch(
 	releases: PlaceRequest[],
 	identify: Identify,
 	sources: PlacementSources,
-	deadline: number
+	deadline: number,
+	onPlaced?: (at: number, placed: PlacedRelease) => void
 ): Promise<{ releases: PlacedRelease[]; complete: boolean }> {
 	const anime = await sources.anime();
 	// One Pace is numbered by its own list alone: the id zurg holds for it (One Piece's) and its
@@ -361,6 +366,7 @@ async function placeBatch(
 			const release = releases[at];
 			if (onePace[at]) {
 				out[at] = placeOnePace(release, sources.onePace?.() ?? onePaceCatalogue());
+				onPlaced?.(at, out[at]);
 				continue;
 			}
 			// without the anime index a fansub cour would be placed on its own numbers
@@ -390,6 +396,7 @@ async function placeBatch(
 			if (!waits) out[at] = await tvdbTitleLook(release, out[at], sources);
 			// extra ids only within the time asked: a release past it is answered without them
 			if (!waits && Date.now() <= deadline) out[at] = await episodeIdsLook(out[at], sources);
+			onPlaced?.(at, out[at]);
 		}
 	};
 	await Promise.all(Array.from({ length: CONCURRENCY }, worker));
@@ -1923,7 +1930,7 @@ async function slicedReleaseNumbers(release: PlaceRequest): Promise<(FileNumbers
 }
 
 /** The answer zurg reads as "skipped, ask again": nothing known, every file unplaced, in order. */
-function skipped(release: PlaceRequest): PlacedRelease {
+export function skipped(release: PlaceRequest): PlacedRelease {
 	return {
 		kind: null,
 		imdbId: null,

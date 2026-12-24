@@ -26,6 +26,7 @@ vi.mock('@/services/rateLimit/withRateLimit', async (importOriginal) => ({
 }));
 vi.mock('@/services/placement', () => ({
 	placeReleases: vi.fn(),
+	skipped: () => ({ kind: null, imdbId: null, tmdbId: null, files: [], skipped: true }),
 	titled: vi.fn(async (release: object) => ({ ...release, title: 'Titled' })),
 	cachedSources: { show: vi.fn(async () => null), find: vi.fn(async () => null) },
 	PLACEMENT_RULES: '2026-10-23',
@@ -233,11 +234,13 @@ describe('/api/sponsor/place', () => {
 	// reached rex-fun's releases only that much later (2026-10-22); a caller holding answers
 	// from older rules asks about them again
 	it('names the rules its answer was placed by', async () => {
+		const placed = { kind: null, imdbId: null, tmdbId: null, files: [] };
+		mockPlace.mockResolvedValueOnce({ releases: [placed], complete: true });
 		const res = createMockResponse();
 		await handler(post({ releases: [CONAN] }), res);
 
 		expect(res.json).toHaveBeenCalledWith({
-			releases: [],
+			releases: [{ ...placed, title: 'Titled' }],
 			complete: true,
 			rules: '2026-10-23',
 		});

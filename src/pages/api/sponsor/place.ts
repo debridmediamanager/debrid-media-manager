@@ -4,11 +4,11 @@ import { PlacementMissService } from '@/services/database/placementMisses';
 import {
 	cachedSources,
 	PLACEMENT_RULES,
-	placeReleases,
 	titled,
 	type Identify,
 	type PlaceRequest,
 } from '@/services/placement';
+import { placeWithin } from '@/services/placeWithin';
 import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/withRateLimit';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
@@ -16,6 +16,8 @@ export const MAX_RELEASES = 100;
 export const MAX_FILES = 2000;
 /** Releases still waiting past this are answered `skipped`, for zurg to ask again. */
 const BUDGET_MS = 25_000;
+/** When a call answers with what it has, releases still being placed `skipped`: zurg hangs up at 60 s. */
+const ANSWER_MS = 40_000;
 /**
  * Placements one replica works on at once. A rules bump makes every sponsor's zurg ask again
  * about its whole library, and placing is CPU work on the same event loop as every other route:
@@ -118,8 +120,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return res.status(429).json({ error: 'Placement is busy, ask again later' });
 	}
 	placing++;
+	// the slot is held until the work is done, not only until the answer is sent
+	let settled: Promise<unknown> | null = null;
 	try {
-		const deadline = Date.now() + BUDGET_MS;
+		const started = Date.now();
 		const identify: Identify = async (unknown) => {
 			const { results, complete } = await identifyItems(
 				unknown.map((release) => identificationItem(release.name, release.hash))
@@ -127,7 +131,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			// a name content-identifier could not be asked about is answered `skipped`
 			return results.map((result) => result ?? (complete ? null : undefined));
 		};
-		const placed = await placeReleases(releases, identify, cachedSources, deadline);
+		const placed = await placeWithin(releases, identify, cachedSources, {
+			deadline: started + BUDGET_MS,
+			answerBy: started + ANSWER_MS,
+			gone: () => res.destroyed,
+		});
+		settled = placed.settled;
 		const parts = releases[0].parts;
 		const named = await Promise.all(
 			placed.releases.map(async (r) => {
@@ -144,11 +153,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		await misses
 			.record(releases, placed.releases, PLACEMENT_RULES)
 			.catch((error) => console.error('Failed to record placement misses', error));
-		return res.status(200).json({ ...placed, releases: named, rules: PLACEMENT_RULES });
+		return res
+			.status(200)
+			.json({ releases: named, complete: placed.complete, rules: PLACEMENT_RULES });
 	} catch (error) {
 		console.error('Failed to place sponsor releases', error);
 		return res.status(500).json({ error: 'Internal server error' });
 	} finally {
-		placing--;
+		if (settled) void (settled as Promise<unknown>).finally(() => placing--);
+		else placing--;
 	}
 }

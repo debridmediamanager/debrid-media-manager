@@ -297,6 +297,42 @@ describe('/api/library/identify', () => {
 		expect(res.json).toHaveBeenCalledWith({ results: [null], complete: true });
 	});
 
+	// one zurg's library listed a release twice, and every placement of it answered 500, 107 times
+	// in 30 hours (2026-12-24): the second copy was read as already stale
+	it('takes a backed doubt listed twice in one call', async () => {
+		const name = 'Some.Show.S01E01.1080p';
+		mockRepository.getFilenameIdentifications = vi.fn().mockResolvedValue([
+			{
+				hash: H1,
+				titleKey: key(name),
+				filename: name,
+				kind: 'tv',
+				imdbId: 'tt0000009',
+				title: 'Some Show',
+				year: 2024,
+				score: 0.5,
+				confident: false,
+			},
+		]);
+		mockRepository.getHashTitleIds = vi
+			.fn()
+			.mockResolvedValue(new Map([[H1, new Set(['tt0000009'])]]));
+		mockIdentify.mockResolvedValue([
+			{
+				kind: 'tv',
+				probability: 0.5,
+				parsedYear: null,
+				confident: false,
+				matches: [{ imdbId: 'tt0000009', title: 'Some Show', year: 2024, score: 1 }],
+			},
+		]);
+
+		const item = { hash: H1, filename: name };
+		const res = await call({ items: [item, item] });
+		const named = expect.objectContaining({ imdbId: 'tt0000009', kind: 'tv' });
+		expect(res.json).toHaveBeenCalledWith({ results: [named, named], complete: true });
+	});
+
 	// ymsita's library, 2026-10-12: a One Piece Log episode stored as doubted the day
 	// before TorrentSnapshot joined the hash map; without a second look it stayed unnamed
 	it('asks again about a doubted stored answer the hash map has come to back', async () => {
@@ -520,7 +556,9 @@ describe('/api/library/identify', () => {
 
 		const { results } = vi.mocked(res.json).mock.calls[0][0];
 		expect(results.slice(0, 11)).toEqual(Array(11).fill(null));
-		expect(results.some((r: { imdbId?: string } | null) => r?.imdbId === 'tt0098784')).toBe(false);
+		expect(results.some((r: { imdbId?: string } | null) => r?.imdbId === 'tt0098784')).toBe(
+			false
+		);
 		// the controls: the language tag alone, a Cyrillic name, a tag before the title, the film Eng
 		expect(results[11]).toMatchObject({ imdbId: 'tt0117738', kind: 'movie' });
 		expect(results[12]).toMatchObject({ imdbId: 'tt31510819', kind: 'tv', seasons: [2] });

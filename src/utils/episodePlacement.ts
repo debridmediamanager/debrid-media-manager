@@ -923,6 +923,14 @@ async function spinOffSpecial(
 	return hits.length === 1 ? [0, hits[0].episode] : null;
 }
 
+/** Words run together, no "and" and no leading article among them. */
+const segmentKey = (list: string[]) => {
+	const out = list.filter((word) => word !== 'and' && word !== '&');
+	while (out.length > 1 && /^(?:the|a|an)$/.test(out[0])) out.shift();
+	return out.join('');
+};
+const segmentTitleKey = remembered((title) => segmentKey(words(title)));
+
 /**
  * The first of two segments a file's title glues together with no mark between, each the title of
  * exactly one of the show's regular episodes (`Shell.Games.Senior.Discount`: "Shell Games" and
@@ -939,11 +947,6 @@ async function gluedSegments(
 	// `S11E07.Spin.the.BottleTheres.a.Sponge.in.My.Soup`
 	const title = titleOf(file.replace(/(?<=\p{Ll})(?=\p{Lu})/gu, '.'), numbers)?.whole;
 	if (!title || numbers.season === null) return null;
-	const key = (list: string[]) => {
-		const out = list.filter((word) => word !== 'and' && word !== '&');
-		while (out.length > 1 && /^(?:the|a|an)$/.test(out[0])) out.shift();
-		return out.join('');
-	};
 	const own = title.split(' ');
 	// only titles glued with no mark: a file that joins its segments with `&`, `and` or `+` is the
 	// segment rules' (two apart are left unplaced there: `Karen.2.0.and.InSpongeiac`)
@@ -952,7 +955,7 @@ async function gluedSegments(
 	const byKey = new Map<string, { season: number; episode: number }[]>();
 	for (const row of show.seasons.filter((r) => r.season > 0)) {
 		for (const ep of (await show.episodes(row.season)) ?? []) {
-			const k = key(words(ep.name));
+			const k = segmentTitleKey(ep.name);
 			if (k.length >= 5)
 				byKey.set(k, [
 					...(byKey.get(k) ?? []),
@@ -963,9 +966,9 @@ async function gluedSegments(
 	const at = ((await show.episodes(numbers.season)) ?? []).find(
 		(ep) => ep.episode === numbers.episode
 	);
-	const atKey = at ? key(words(at.name)) : '';
+	const atKey = at ? segmentTitleKey(at.name) : '';
 	for (let cut = 1; cut < own.length; cut++) {
-		const [a, b] = [key(own.slice(0, cut)), key(own.slice(cut))];
+		const [a, b] = [segmentKey(own.slice(0, cut)), segmentKey(own.slice(cut))];
 		const [first, second] = [byKey.get(a), byKey.get(b)];
 		if (first?.length !== 1 || second?.length !== 1) continue;
 		if (atKey === a || atKey === b) return null;
@@ -1920,6 +1923,23 @@ function heldParts(listed: { runtime?: number }[], row: { runtime?: number }): n
 	return fit >= 1.5 ? Math.round(fit) : 0;
 }
 
+/**
+ * What `read` makes of a text, remembered by the text. One pack asks about the same few hundred
+ * episode names for every file and every run of words in it: reading them afresh was 58% of all
+ * dmm_web CPU on 2026-12-24 and held each replica up to 1.5 s, every other route waiting.
+ */
+function remembered<T extends {}>(read: (text: string) => T, most = 100_000): (text: string) => T {
+	const known = new Map<string, T>();
+	return (text) => {
+		let found = known.get(text);
+		if (found === undefined) {
+			if (known.size >= most) known.clear();
+			known.set(text, (found = read(text)));
+		}
+		return found;
+	};
+}
+
 /** A title's words: lowercase letters and digits, apostrophes dropped (`Don't` is `dont`). */
 // `Gary & Spot` is `Gary.and.Spot`, `Hulk vs the World` "Hulk Versus the World", `Pokemon` "Pokémon"
 // Remembered by text: placement asks the same episode names again for every file of a pack,
@@ -1957,7 +1977,6 @@ const words = (text: string): string[] => {
 };
 // TMDB's placeholders name no episode: `Episode 5` is in every season of some shows
 const GENERIC = /^(?:episode|ep|part|chapter|folge|episodio|capitulo) \d+$/;
-const wordsOf = new WeakMap<object, string>();
 
 // What a release puts after the episode in place of a title, or after its title; a second fix numbered
 // (`Hall.Monitor.REPACK2`)
@@ -1989,15 +2008,7 @@ function utf8(text: string): string {
 	return text;
 }
 
-const spacedCache = new Map<string, string>();
-const spacedWords = (name: string) => {
-	let found = spacedCache.get(name);
-	if (found === undefined) {
-		if (spacedCache.size >= 100_000) spacedCache.clear();
-		spacedCache.set(name, (found = ` ${words(name).join(' ')} `));
-	}
-	return found;
-};
+const spacedWords = remembered((name) => ` ${words(name).join(' ')} `);
 
 /**
  * A title as a file names it, the whole and its first segment, each cut where the release's
@@ -2058,6 +2069,34 @@ function unprefixed<T extends { name: string }>(show: PlacementShow, listed: T[]
 	return rows.map(({ row, rest }) => ({ ...row, name: rest ?? row.name }));
 }
 
+/** An episode's title in each form `titled` compares; all empty for one too short or generic to name it. */
+const titleKeys = remembered((title): readonly string[] => {
+	const name = words(title).join(' ');
+	const usable = name.replace(/ /g, '').length >= 3 && !GENERIC.test(name);
+	// spacing aside (`Bulletproof.Water` is "Bullet Proof Water"), a part TMDB numbers
+	// that the file does not (`Pirate.Special` is "Pirate Special (1)"), and a leading
+	// article or a part written out on either side; and, asked for specials, the title
+	// before a subtitle TMDB sets between dashes or tildes: Steins;Gate 0's `Valentine's of
+	// Crystal Polymorphism` is its S0E1 "Valentine's of Crystal Polymorphism -Bittersweet
+	// Intermedio-"
+	const head = SUBTITLED.exec(title)?.[1];
+	const short = head ? words(head) : [];
+	// and a list's "and" before its last: Jimmy Neutron's `Win, Lose, Kaboom! (Part 2)` is TMDB's S0E5
+	// "Win, Lose, and Kaboom!"
+	const listed = /,\s+and\s/i.test(title)
+		? plain(words(title.replace(/,\s+and\s+/gi, ', ')).join(' '))
+		: '';
+	return usable
+		? [
+				name.replace(/ /g, ''),
+				name.replace(PART, '').replace(/ /g, ''),
+				plain(name),
+				short.length >= 3 ? short.join('') : '',
+				listed,
+			]
+		: ['', '', '', '', ''];
+});
+
 /**
  * The one candidate titled as the file is, word for word (so `The Beast that Shouted 'Love'`
  * is no "The Beast"): by its whole title, else by its first segment. Null when none is, or
@@ -2068,37 +2107,11 @@ function titled<T extends { name: string }>(
 	candidates: T[],
 	forms = [0, 1, 2]
 ): T | null {
-	const keys = candidates.map((item) => {
-		if (!wordsOf.has(item)) wordsOf.set(item, words(item.name).join(' '));
-		const name = wordsOf.get(item)!;
-		const usable = name.replace(/ /g, '').length >= 3 && !GENERIC.test(name);
-		// spacing aside (`Bulletproof.Water` is "Bullet Proof Water"), a part TMDB numbers
-		// that the file does not (`Pirate.Special` is "Pirate Special (1)"), and a leading
-		// article or a part written out on either side; and, asked for specials, the title
-		// before a subtitle TMDB sets between dashes or tildes: Steins;Gate 0's `Valentine's of
-		// Crystal Polymorphism` is its S0E1 "Valentine's of Crystal Polymorphism -Bittersweet
-		// Intermedio-"
-		const head = SUBTITLED.exec(item.name)?.[1];
-		const short = head ? words(head) : [];
-		// and a list's "and" before its last: Jimmy Neutron's `Win, Lose, Kaboom! (Part 2)` is TMDB's S0E5
-		// "Win, Lose, and Kaboom!"
-		const listed = /,\s+and\s/i.test(item.name)
-			? plain(words(item.name.replace(/,\s+and\s+/gi, ', ')).join(' '))
-			: '';
-		return usable
-			? [
-					name.replace(/ /g, ''),
-					name.replace(PART, '').replace(/ /g, ''),
-					plain(name),
-					short.length >= 3 ? short.join('') : '',
-					listed,
-				]
-			: ['', '', '', '', ''];
-	});
+	const keys = candidates.map((item) => titleKeys(item.name));
 	// a first segment cut before the part its whole title numbers names no other part: Freakazoid's
 	// `The Chip (2)` is not TMDB's "The Chip: Part 1"
 	const part = (text: string) => / (?:part |pt )?(\d{1,2})$/.exec(words(text).join(' '))?.[1];
-	const own = part(title.whole);
+	const own = title.first === title.whole ? undefined : part(title.whole);
 	for (const text of new Set([title.whole, title.first])) {
 		for (const form of forms) {
 			const key = form === 2 ? plain(text) : text.replace(/ /g, '');
@@ -2388,13 +2401,21 @@ function glued(rest: string, candidates: { name: string }[]): string[] | null {
 	// every candidate's title as titled() compares it, to try only the runs of words that name one
 	const keys = new Set(
 		candidates.flatMap((item) => {
-			const name = words(item.name).join(' ');
-			return [name.replace(/ /g, ''), plain(name)];
+			const { joined, bare } = titleForms(item.name);
+			return [joined, bare];
 		})
 	);
-	const one = (part: string) =>
-		(keys.has(part.replace(/ /g, '')) || keys.has(plain(part))) &&
-		titled({ whole: part, first: part }, candidates, [0, 2]) !== null;
+	const ones = new Map<string, boolean>();
+	const one = (part: string) => {
+		let is = ones.get(part);
+		if (is === undefined) {
+			is =
+				(keys.has(part.replace(/ /g, '')) || keys.has(plain(part))) &&
+				titled({ whole: part, first: part }, candidates, [0, 2]) !== null;
+			ones.set(part, is);
+		}
+		return is;
+	};
 	const exact = divide(list, one);
 	if (exact) return exact;
 	// or, where they divide no way so, two titles: one of one episode, the other one episode's title
@@ -2402,26 +2423,51 @@ function glued(rest: string, candidates: { name: string }[]): string[] | null {
 	// among them (`slippedTitle`): the JHS SpongeBob pack's `S13E08.Food.PBFTT.Truck.Upturn.Girls`
 	// is TMDB's "Food PBBFT! Truck" and "Upturn Girls", its `S13E15.The.Flower.Plot.SpongeBob.on.Parade`
 	// "The Flower Plot" and "SpongeBob's on Parade"
+	// (asked of the candidates that begin and end as it does alone, as `slippedTitle` requires: a long
+	// title has thousands of runs of words)
+	const ends = (joined: string) => `${joined.slice(0, 3)}|${joined.slice(-3)}`;
+	const byEnds = new Map<string, string[]>();
+	for (const { name } of candidates) {
+		const key = ends(titleForms(name).joined);
+		const alike = byEnds.get(key);
+		if (alike) alike.push(name);
+		else byEnds.set(key, [name]);
+	}
 	const slipped = (part: string) =>
-		candidates.filter((item) => slippedTitle(part, item.name)).length === 1;
+		(byEnds.get(ends(part.replace(/ /g, ''))) ?? []).filter((name) => slippedTitle(part, name))
+			.length === 1;
 	const loose = divide(list, (part) => one(part) || slipped(part));
 	// two titles alone: of three or more, a slip can as well hide where one ends (Animaniacs' `It, Dot - The
 	// Macadamia Nut & Bully for Skippy` read "It Dot the Macadamia Nut" as "Dot - The Macadamia Nut")
 	return loose?.length === 2 && loose.some(one) && !loose.every(one) ? loose : null;
 }
 
+/** An episode's title run together, as `plain` has it, its figures alone, and how many words it is. */
+const titleForms = remembered((title) => {
+	const list = words(title);
+	const joined = list.join('');
+	return {
+		joined,
+		bare: plain(list.join(' ')),
+		digits: joined.replace(/\D/g, ''),
+		count: list.length,
+	};
+});
+
 /**
  * Whether a run of words is an episode's title of three words or more but for two slips at most of
  * its letters, one in six, inside it, no number among them (`glued`).
  */
 function slippedTitle(part: string, name: string): boolean {
-	const other = words(name);
-	if (other.length < 3) return false;
-	const [own, theirs] = [part.replace(/ /g, ''), other.join('')];
-	if (own.replace(/\D/g, '') !== theirs.replace(/\D/g, '')) return false;
+	const { joined: theirs, count: held, digits } = titleForms(name);
+	if (held < 3) return false;
+	const own = part.replace(/ /g, '');
+	// two slips change its length by two at most
+	if (Math.abs(own.length - theirs.length) > 2) return false;
 	// within it, never at either end, where a slip can as well be another title's word: Animaniacs' `It,
 	// Dot - The Macadamia Nut` is two
 	if (own.slice(0, 3) !== theirs.slice(0, 3) || own.slice(-3) !== theirs.slice(-3)) return false;
+	if (own.replace(/\D/g, '') !== digits) return false;
 	const count = slips(own, theirs);
 	return count <= 2 && count * 6 <= Math.max(own.length, theirs.length);
 }
@@ -2973,6 +3019,26 @@ async function byName(
 	// QI's two letters too, before a title only: its `s00e07 - QI Comic Relief 2022 Special` is S0E11
 	// "Comic Relief 2022 Special"
 	const shows = show.names.map((name) => words(name).join('')).filter((name) => name.length >= 2);
+	const key = keyWithoutShow(shows);
+	const own = key(title.whole);
+	const all = [...(listed ?? []).map((row) => ({ ...row, season: season! })), ...others.flat()];
+	const shown =
+		own.length >= 6 && numbers.end === null ? all.filter((row) => key(row.name) === own) : [];
+	if (shown.length === 1) return [shown[0].season, shown[0].episode];
+	// else in any season
+	const whole = partOf(all);
+	return whole ? [whole.season, whole.episode, undefined, Number(parted![2])] : null;
+}
+
+/**
+ * A title run together without its show's name (`shows`, each run together) and its leading article,
+ * remembered per show: a pack asks it of every episode of the show for every file.
+ */
+const keysWithoutShow = new Map<string, (text: string) => string>();
+function keyWithoutShow(shows: string[]): (text: string) => string {
+	const id = shows.join('|');
+	const before = keysWithoutShow.get(id);
+	if (before) return before;
 	// and the show's name after an article: Robot Chicken's `S07E16 Bitch Pudding Special` is "The
 	// Robot Chicken Bitch Pudding Special"
 	const unshown = (text: string) => {
@@ -2998,18 +3064,13 @@ async function byName(
 	};
 	// what is left, its leading article aside: MythBusters' `S16E10_MythBusters-The_Reunion` is S14E11
 	// "Reunion"
-	const key = (text: string) => {
+	const known = remembered((text) => {
 		const rest = unshown(text);
 		return (rest.length > 1 && /^(?:the|a|an)$/.test(rest[0]) ? rest.slice(1) : rest).join('');
-	};
-	const own = key(title.whole);
-	const all = [...(listed ?? []).map((row) => ({ ...row, season: season! })), ...others.flat()];
-	const shown =
-		own.length >= 6 && numbers.end === null ? all.filter((row) => key(row.name) === own) : [];
-	if (shown.length === 1) return [shown[0].season, shown[0].episode];
-	// else in any season
-	const whole = partOf(all);
-	return whole ? [whole.season, whole.episode, undefined, Number(parted![2])] : null;
+	}, 10_000);
+	if (keysWithoutShow.size >= 50) keysWithoutShow.clear();
+	keysWithoutShow.set(id, known);
+	return known;
 }
 
 // What names a special as one beside its title: `- OVA - Water Slide`, `DC Comics Special II`.
