@@ -179,3 +179,25 @@ describe('CacheManager', () => {
 		expect(second).toBe(first);
 	});
 });
+
+describe('what the cache logs', () => {
+	it('names a library without the provider token its key ends in', async () => {
+		const calls = (['log', 'warn', 'error'] as const).map((level) =>
+			vi.spyOn(console, level).mockImplementation(() => {})
+		);
+		const cache = new CacheManager();
+		const key = 'rd:library:secret-token';
+		await cache.get(key);
+		await cache.get(key, async () => ['row']);
+		await cache.get(key);
+		await cache.get(key, async () => ['row'], { forceRefresh: true });
+		await cache
+			.get(key, () => Promise.reject(new Error('down')), { forceRefresh: true })
+			.catch(() => {});
+
+		const logged = JSON.stringify(calls.map((spy) => spy.mock.calls));
+		expect(logged).toContain('rd:library');
+		expect(logged).not.toContain('secret-token');
+		calls.forEach((spy) => spy.mockRestore());
+	});
+});

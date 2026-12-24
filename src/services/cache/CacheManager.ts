@@ -17,6 +17,12 @@ interface CacheConfig {
 	namespace: string;
 }
 
+/**
+ * A cache key as it may be logged: `rd:library:<token>` ends in the user's provider
+ * token, and people paste their console into public support threads.
+ */
+const loggedKey = (key: string): string => key.split(':').slice(0, 2).join(':');
+
 export class CacheManager {
 	private memoryCache: Map<string, CacheEntry<any>> = new Map();
 	private dbName: string;
@@ -84,7 +90,9 @@ export class CacheManager {
 			etag?: string;
 		} = {}
 	): Promise<T | null> {
-		console.log(`[Cache] Getting key: ${key}, forceRefresh: ${options.forceRefresh}`);
+		console.log(
+			`[Cache] Getting key: ${loggedKey(key)}, forceRefresh: ${options.forceRefresh}`
+		);
 
 		// Cleanup old entries periodically
 		if (Date.now() - this.lastCleanup > this.cleanupInterval) {
@@ -97,7 +105,9 @@ export class CacheManager {
 			const memEntry = this.memoryCache.get(key);
 			if (memEntry) {
 				const isExpired = Date.now() >= (memEntry.expiresAt || Infinity);
-				console.log(`[Cache] Memory cache hit for ${key}, expired: ${isExpired}`);
+				console.log(
+					`[Cache] Memory cache hit for ${loggedKey(key)}, expired: ${isExpired}`
+				);
 
 				if (!isExpired) {
 					// Check etag for validation
@@ -105,68 +115,72 @@ export class CacheManager {
 						return memEntry.data as T;
 					}
 				} else {
-					console.log(`[Cache] Memory cache entry for ${key} is expired`);
+					console.log(`[Cache] Memory cache entry for ${loggedKey(key)} is expired`);
 				}
 			} else {
-				console.log(`[Cache] Memory cache miss for ${key}`);
+				console.log(`[Cache] Memory cache miss for ${loggedKey(key)}`);
 			}
 		} else {
-			console.log(`[Cache] Skipping memory cache due to forceRefresh for ${key}`);
+			console.log(`[Cache] Skipping memory cache due to forceRefresh for ${loggedKey(key)}`);
 		}
 
 		// Check IndexedDB (unless force refresh)
 		if (!options.forceRefresh && this.db) {
 			try {
-				console.log(`[Cache] Checking IndexedDB for ${key}...`);
+				console.log(`[Cache] Checking IndexedDB for ${loggedKey(key)}...`);
 				await this.ensureDB();
 				const dbEntry = await this.getFromDB(key);
 				if (dbEntry) {
 					const isExpired = Date.now() >= (dbEntry.expiresAt || Infinity);
 					console.log(
-						`[Cache] IndexedDB hit for ${key}, expired: ${isExpired}, expires: ${new Date(dbEntry.expiresAt || 0).toISOString()}`
+						`[Cache] IndexedDB hit for ${loggedKey(key)}, expired: ${isExpired}, expires: ${new Date(dbEntry.expiresAt || 0).toISOString()}`
 					);
 
 					if (!isExpired) {
 						// Promote to memory cache
-						console.log(`[Cache] Promoting IndexedDB entry to memory cache for ${key}`);
+						console.log(
+							`[Cache] Promoting IndexedDB entry to memory cache for ${loggedKey(key)}`
+						);
 						this.setMemory(key, dbEntry.data, dbEntry.etag, options.ttl);
 						return dbEntry.data as T;
 					} else {
-						console.log(`[Cache] IndexedDB entry for ${key} is expired`);
+						console.log(`[Cache] IndexedDB entry for ${loggedKey(key)} is expired`);
 					}
 				} else {
-					console.log(`[Cache] IndexedDB miss for ${key}`);
+					console.log(`[Cache] IndexedDB miss for ${loggedKey(key)}`);
 				}
 			} catch (error) {
-				console.warn(`[Cache] IndexedDB read error for ${key}:`, error);
+				console.warn(`[Cache] IndexedDB read error for ${loggedKey(key)}:`, error);
 			}
 		} else if (!this.db) {
-			console.log(`[Cache] IndexedDB not available for ${key}`);
+			console.log(`[Cache] IndexedDB not available for ${loggedKey(key)}`);
 		} else {
-			console.log(`[Cache] Skipping IndexedDB due to forceRefresh for ${key}`);
+			console.log(`[Cache] Skipping IndexedDB due to forceRefresh for ${loggedKey(key)}`);
 		}
 
 		// Fetch fresh data if provided
 		if (fetchFn) {
-			console.log(`[Cache] No cache hit for ${key}, calling fetchFn`);
+			console.log(`[Cache] No cache hit for ${loggedKey(key)}, calling fetchFn`);
 			try {
 				const data = await fetchFn();
-				console.log(`[Cache] FetchFn returned data for ${key}`);
+				console.log(`[Cache] FetchFn returned data for ${loggedKey(key)}`);
 				await this.set(key, data, options.etag, options.ttl);
 				return data;
 			} catch (error) {
 				// On fetch error, return stale data if available
 				const staleEntry = this.memoryCache.get(key);
 				if (staleEntry) {
-					console.warn(`[Cache] Returning stale data due to fetch error for ${key}`);
+					console.warn(
+						`[Cache] Returning stale data due to fetch error for ${loggedKey(key)}`
+					);
 					return staleEntry.data as T;
 				}
-				console.error(`[Cache] FetchFn failed for ${key}:`, error);
+				console.error(`[Cache] FetchFn failed for ${loggedKey(key)}:`, error);
 				throw error;
 			}
 		}
 
-		console.log(`[Cache] No data available for ${key} (no fetchFn provided)`);
+		console.log(`[Cache] No data available for ${loggedKey(key)} (no fetchFn provided)`);
 		return null;
 	}
 
