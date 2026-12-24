@@ -59,8 +59,8 @@ describe('handleShowInfoForRD reinsert handler', () => {
 	it('preserves torrent metadata when reinserting from modal', async () => {
 		const baseTorrent: UserTorrent = {
 			id: 'rd:123',
-			filename: 'Sample.mkv',
-			title: 'Sample',
+			filename: 'Film.2020.mkv',
+			title: 'Film',
 			hash: 'abc',
 			bytes: 123,
 			progress: 100,
@@ -91,8 +91,8 @@ describe('handleShowInfoForRD reinsert handler', () => {
 
 		const torrentInfo: TorrentInfoResponse = {
 			id: '123',
-			filename: 'Sample.mkv',
-			original_filename: 'Sample.mkv',
+			filename: 'Film.2020.mkv',
+			original_filename: 'Film.2020.mkv',
 			hash: 'abc',
 			bytes: 123,
 			original_bytes: 123,
@@ -104,7 +104,7 @@ describe('handleShowInfoForRD reinsert handler', () => {
 			files: [
 				{
 					id: 1,
-					path: 'Sample.mkv',
+					path: 'Film.2020.mkv',
 					bytes: 123,
 					selected: 1,
 				},
@@ -205,8 +205,8 @@ describe('handleShowInfoForRD reinsert handler', () => {
 	it('removes torrent from list and selection when deleting from modal', async () => {
 		const baseTorrent: UserTorrent = {
 			id: 'rd:123',
-			filename: 'Sample.mkv',
-			title: 'Sample',
+			filename: 'Film.2020.mkv',
+			title: 'Film',
 			hash: 'abc',
 			bytes: 123,
 			progress: 100,
@@ -237,8 +237,8 @@ describe('handleShowInfoForRD reinsert handler', () => {
 
 		const torrentInfo: TorrentInfoResponse = {
 			id: '123',
-			filename: 'Sample.mkv',
-			original_filename: 'Sample.mkv',
+			filename: 'Film.2020.mkv',
+			original_filename: 'Film.2020.mkv',
 			hash: 'abc',
 			bytes: 123,
 			original_bytes: 123,
@@ -250,7 +250,7 @@ describe('handleShowInfoForRD reinsert handler', () => {
 			files: [
 				{
 					id: 1,
-					path: 'Sample.mkv',
+					path: 'Film.2020.mkv',
 					bytes: 123,
 					selected: 1,
 				},
@@ -326,4 +326,40 @@ it('leaves a type picked by hand alone when the info window opens', async () => 
 	);
 
 	expect(list[0].mediaType).toBe('tv');
+});
+
+// The library page draws a row again only when it is a new object.
+it.each([
+	['progress', { status: UserTorrentStatus.downloading, mediaType: 'movie' }, { progress: 40 }],
+	['type', { status: UserTorrentStatus.finished, mediaType: 'movie' }, { mediaType: 'tv' }],
+])('replaces and stores a row whose %s the info window changed', async (_what, was, becomes) => {
+	const torrent = {
+		id: 'rd:1',
+		filename: 'Show',
+		title: 'Show',
+		hash: 'abc',
+		progress: 5,
+		...was,
+	} as UserTorrent;
+	let list = [torrent];
+	vi.mocked(getTorrentInfo).mockResolvedValue({
+		id: '1',
+		status: 'downloading',
+		progress: 40,
+		files: [{ id: 1, path: '/Show.S01E01.mkv', bytes: 1, selected: 1 }],
+		links: [],
+	} as unknown as TorrentInfoResponse);
+	const add = vi.fn();
+
+	await handleShowInfoForRD(
+		torrent,
+		'key',
+		(update) => (list = update(list)),
+		{ add } as any,
+		vi.fn()
+	);
+
+	expect(list[0]).not.toBe(torrent);
+	expect(list[0]).toMatchObject(becomes);
+	expect(add).toHaveBeenLastCalledWith(expect.objectContaining(becomes));
 });

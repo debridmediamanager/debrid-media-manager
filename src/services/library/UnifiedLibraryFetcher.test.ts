@@ -386,7 +386,9 @@ describe('UnifiedLibraryFetcher', () => {
 		cache.get.mockResolvedValueOnce(null);
 		mockGetTorrentList.mockRejectedValueOnce(new Error('torrents down'));
 		let answerWeb!: (value: any) => void;
-		mockGetWebDownloadList.mockReturnValue(new Promise((r) => (answerWeb = r)));
+		mockGetWebDownloadList
+			.mockReturnValueOnce(new Promise((r) => (answerWeb = r)))
+			.mockResolvedValue({ success: true, data: [{ id: 1001 }] } as any);
 		const onBatchComplete = vi.fn();
 
 		await expect(

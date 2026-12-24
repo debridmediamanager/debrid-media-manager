@@ -42,28 +42,30 @@ export async function handleShowInfoForRD(
 		throw error;
 	}
 
+	// A row is drawn again only when it is a new object, so it is replaced, never edited
+	let row = t;
+	const change = async (changes: Partial<UserTorrent>) => {
+		row = { ...row, ...changes };
+		setUserTorrentsList((prev) => prev.map((i) => (i.id === t.id ? { ...i, ...changes } : i)));
+		await torrentDB.add(row);
+	};
+
 	if (t.status === UserTorrentStatus.waiting || t.status === UserTorrentStatus.downloading) {
-		setUserTorrentsList((prev) => {
-			const newList = [...prev];
-			const idx = prev.findIndex((i) => i.id === t.id);
-			if (idx >= 0) {
-				newList[idx].progress = info.progress;
-				newList[idx].seeders = info.seeders;
-				newList[idx].speed = info.speed;
-				newList[idx].status = getRdStatus(info);
-				newList[idx].serviceStatus = info.status;
-				newList[idx].links = info.links;
-				const selectedFiles = info.files.filter((f) => f.selected);
-				newList[idx].selectedFiles = selectedFiles.map((f, idx) => ({
-					fileId: f.id,
-					filename: f.path,
-					filesize: f.bytes,
-					link: selectedFiles.length === info.links.length ? info.links[idx] : '',
-				}));
-			}
-			return newList;
+		const selectedFiles = info.files.filter((f) => f.selected);
+		await change({
+			progress: info.progress,
+			seeders: info.seeders,
+			speed: info.speed,
+			status: getRdStatus(info),
+			serviceStatus: info.status,
+			links: info.links,
+			selectedFiles: selectedFiles.map((f, idx) => ({
+				fileId: f.id,
+				filename: f.path,
+				filesize: f.bytes,
+				link: selectedFiles.length === info.links.length ? info.links[idx] : '',
+			})),
 		});
-		await torrentDB.add(t);
 	}
 
 	const filenames = info.files.map((f) => f.path);
@@ -79,17 +81,7 @@ export async function handleShowInfoForRD(
 				info.files.filter((f) => f.selected).length !== info.links.length &&
 				info.links.length === 1))
 	) {
-		setUserTorrentsList((prev) => {
-			const newList = [...prev];
-			const idx = prev.findIndex((i) => i.id === t.id);
-			if (idx >= 0) {
-				newList[idx].mediaType = 'other';
-				newList[idx].title = newList[idx].filename;
-				newList[idx].info = undefined;
-			}
-			return newList;
-		});
-		await torrentDB.add(t);
+		await change({ mediaType: 'other', title: t.filename, info: undefined });
 	} else if (
 		t.mediaType === 'movie' &&
 		(hasEpisodes ||
@@ -98,16 +90,7 @@ export async function handleShowInfoForRD(
 			some(torrentAndFiles, (f) => /episodes?\s?\d+/i.test(f)) ||
 			some(torrentAndFiles, (f) => /\b[a-fA-F0-9]{8}\b/.test(f)))
 	) {
-		setUserTorrentsList((prev) => {
-			const newList = [...prev];
-			const idx = prev.findIndex((i) => i.id === t.id);
-			if (idx >= 0) {
-				newList[idx].mediaType = 'tv';
-				newList[idx].info = filenameParse(t.filename, true);
-			}
-			return newList;
-		});
-		await torrentDB.add(t);
+		await change({ mediaType: 'tv', info: filenameParse(t.filename, true) });
 	} else if (
 		t.mediaType === 'tv' &&
 		!hasEpisodes &&
@@ -116,16 +99,7 @@ export async function handleShowInfoForRD(
 		every(torrentAndFiles, (f) => !/episodes?\s?\d+/i.test(f)) &&
 		every(torrentAndFiles, (f) => !/\b[a-fA-F0-9]{8}\b/.test(f))
 	) {
-		setUserTorrentsList((prev) => {
-			const newList = [...prev];
-			const idx = prev.findIndex((i) => i.id === t.id);
-			if (idx >= 0) {
-				newList[idx].mediaType = 'movie';
-				newList[idx].info = filenameParse(t.filename);
-			}
-			return newList;
-		});
-		await torrentDB.add(t);
+		await change({ mediaType: 'movie', info: filenameParse(t.filename) });
 	}
 
 	// Define handlers and pass into the modal to avoid window globals
@@ -147,7 +121,7 @@ export async function handleShowInfoForRD(
 		selectedFileIds?: string[]
 	) => {
 		const baseForReinsert: UserTorrent = {
-			...t,
+			...row,
 			id: torrent.id,
 			hash: torrent.hash,
 		};
