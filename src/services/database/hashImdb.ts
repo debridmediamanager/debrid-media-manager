@@ -364,7 +364,7 @@ export class HashImdbService extends DatabaseClient {
 	 */
 	public async upsertBatch(
 		pairs: HashImdbPair[],
-		tries = 3
+		tries = 8
 	): Promise<{ id: string; created: boolean }[]> {
 		if (pairs.length === 0) return [];
 		const rows = await this.prisma.hashImdb.findMany({
@@ -405,8 +405,10 @@ export class HashImdbService extends DatabaseClient {
 				// one statement, so all of them are written or none
 				await this.prisma.hashImdb.createMany({ data: fresh });
 			} catch (error) {
-				// another request took one of these ids since they were read: number them again
-				if ((error as { code?: unknown })?.code !== 'P2002' || tries <= 1) throw error;
+				// another request took one of these ids since they were read (P2002), or waited on
+				// this one (P2034): number them again. One request gets through each time.
+				const code = String((error as { code?: unknown })?.code);
+				if (!['P2002', 'P2034'].includes(code) || tries <= 1) throw error;
 				return this.upsertBatch(pairs, tries - 1);
 			}
 		}
