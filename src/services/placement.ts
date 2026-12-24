@@ -361,13 +361,38 @@ export async function placeReleases(
 	}
 }
 
+/**
+ * A name a site left URL-encoded, as it reads: `Faithful%201996%201080p%20WEBRip…`. Only one with
+ * no space of its own, so `100% Wolf` stays; what is no whole escape is kept, as names are cut short.
+ */
+const unescaped = (name: string): string => {
+	if (/\s/.test(name) || !/%20/.test(name)) return name;
+	return name.replace(/(?:%[0-9a-f]{2})+/gi, (escapes) => {
+		try {
+			return decodeURIComponent(escapes);
+		} catch {
+			return escapes;
+		}
+	});
+};
+
 async function placeBatch(
-	releases: PlaceRequest[],
+	asked: PlaceRequest[],
 	identify: Identify,
 	sources: PlacementSources,
 	deadline: number,
 	onPlaced?: (at: number, placed: PlacedRelease) => void
 ): Promise<{ releases: PlacedRelease[]; complete: boolean }> {
+	const releases = asked.map((release) => ({
+		...release,
+		name: unescaped(release.name),
+		files: release.files.map((file) => ({ ...file, path: unescaped(file.path) })),
+	}));
+	// each file is answered under the path it was asked by
+	const done = (at: number, answer: PlacedRelease): PlacedRelease => ({
+		...answer,
+		files: answer.files.map((file, n) => ({ ...file, path: asked[at].files[n].path })),
+	});
 	const anime = await sources.anime();
 	// One Pace is numbered by its own list alone: the id zurg holds for it (One Piece's) and its
 	// name would place its files on One Piece's episodes
@@ -412,6 +437,7 @@ async function placeBatch(
 			const release = releases[at];
 			if (onePace[at]) {
 				out[at] = placeOnePace(release, sources.onePace?.() ?? onePaceCatalogue());
+				out[at] = done(at, out[at]);
 				onPlaced?.(at, out[at]);
 				continue;
 			}
@@ -439,9 +465,11 @@ async function placeBatch(
 			if (!waits) out[at] = await otherShowLook(release, out[at], sources, anime);
 			if (!waits) out[at] = await taggedFilms(release, out[at], sources);
 			if (!waits) out[at] = await filmsApart(release, out[at], sources);
+			if (!waits) out[at] = await filmsNamed(release, out[at], sources, deadline);
 			if (!waits) out[at] = await tvdbTitleLook(release, out[at], sources);
 			// extra ids only within the time asked: a release past it is answered without them
 			if (!waits && Date.now() <= deadline) out[at] = await episodeIdsLook(out[at], sources);
+			out[at] = done(at, out[at]);
 			onPlaced?.(at, out[at]);
 		}
 	};
@@ -591,6 +619,80 @@ async function taggedFilms(
 			if (!year || !dated || Math.abs(dated - year) > 1 || !titled) continue;
 		}
 		files[at] = { ...file, kind: 'movie', imdbId, tmdbId: film.id };
+	}
+	return { ...placed, files };
+}
+
+// A folder of what comes with a film, not films
+const BESIDE_FILMS =
+	/(?:^|\/)[^/]*\b(?:extras?|bonus|featurettes?|samples?|trailers?|behind the scenes|deleted scenes|interviews?)\b[^/]*(?:\/|$)/i;
+
+/**
+ * The films of a pack that is no one title (`The James Bond Collection (1962-2021)`, 25 films, or
+ * `Epic Films 3`, 69), each by the title and year its own file gives, under the rules of a film
+ * released alone (`filmByTitle`): the title as TMDB has it, and one film alone of that year. A year
+ * first is read as one after (`2008.Quantum.Of.Solace`), and a number most of the pack counts by is
+ * left out (`[07] Moonrise Kingdom (2012)`). 54 of 3,000 releases asked about on 2026-12-24 were
+ * such packs, and held 2,000 files placed nowhere.
+ */
+async function filmsNamed(
+	release: PlaceRequest,
+	placed: PlacedRelease,
+	sources: PlacementSources,
+	deadline: number
+): Promise<PlacedRelease> {
+	if (placed.skipped || placed.kind || !release.shows || release.files.length < 2) return placed;
+	if (placed.files.some((file) => file.season !== null)) return placed;
+	const stems = release.files.map(({ path }) =>
+		(path.split('/').pop() ?? path).replace(/\.[a-z0-9]{2,4}$/i, '')
+	);
+	const COUNT = /^\s*(?:\[(\d{1,3})\]|(\d{1,3})(?=[\s._-]))[\s._-]*/;
+	const counts = stems.map((stem) => COUNT.exec(stem)).map((m) => m?.[1] ?? m?.[2]);
+	const counted = counts.filter(Boolean).length > counts.length / 2;
+	const film = async (at: number): Promise<PlacedFile> => {
+		const file = placed.files[at];
+		const { folder } = release.files[at];
+		if (file.kind || (folder && folder !== release.name && BESIDE_FILMS.test(folder)))
+			return file;
+		// as written first: `12 Angry Men (1957)` is no twelfth film
+		for (const stem of new Set([
+			stems[at],
+			counted ? stems[at].replace(COUNT, '') : stems[at],
+		])) {
+			const first = /^[([]?((?:19|20)\d{2})[)\]]?[\s._-]+(?=\S)(.+)$/.exec(stem);
+			const rest = first && parseName(first[2]);
+			const name = (rest && !rest.year && rest.title ? `${rest.title} (${first[1]})` : stem)
+				// `1080p H.265 [UKR_ENG]` reads as an episode 265
+				.replace(/\b[hx][. ]?26[45]\b/gi, ' ');
+			const own = await filmByTitle(
+				{
+					...release,
+					name,
+					hash: null,
+					imdbId: null,
+					files: [{ ...release.files[at], path: name }],
+				},
+				{ ...placed, imdbId: null, tmdbId: null, files: [file] },
+				sources,
+				true
+			);
+			if (own.kind === 'movie' && own.tmdbId !== null)
+				return {
+					...file,
+					kind: 'movie',
+					imdbId: own.imdbId ?? undefined,
+					tmdbId: own.tmdbId,
+				};
+		}
+		return file;
+	};
+	const files: PlacedFile[] = [];
+	for (let at = 0; at < stems.length; at += CONCURRENCY) {
+		// asked again, the films found so far are known
+		if (Date.now() > deadline) return skipped(release);
+		files.push(
+			...(await Promise.all(stems.slice(at, at + CONCURRENCY).map((_, n) => film(at + n))))
+		);
 	}
 	return { ...placed, files };
 }
@@ -2117,11 +2219,15 @@ async function secondLook(
 async function filmByTitle(
 	release: PlaceRequest,
 	placed: PlacedRelease,
-	sources: PlacementSources
+	sources: PlacementSources,
+	inPack = false
 ): Promise<PlacedRelease> {
 	if (placed.skipped || !sources.searchMovie || !sources.movieIds) return placed;
-	if (releaseNumbers(release).some(Boolean)) return placed;
 	const { title, year } = parseName(release.name);
+	// a pack's `Toy Story 4 (2019)` is numbered by its own title, no fourth episode
+	const titleNumber = (n: FileNumbers) =>
+		inPack && n.season === null && new RegExp(`\\b0*${n.episode}\\b`).test(title);
+	if (releaseNumbers(release).some((n) => n && !titleNumber(n))) return placed;
 	if (!year || letters(title).length < 3) return placed;
 	if ((placed.kind || placed.imdbId) && !(await laterShow(placed, year, sources))) return placed;
 	const yearOf = (row: any) => Number(String(row?.release_date ?? '').slice(0, 4));
@@ -2149,7 +2255,8 @@ async function filmByTitle(
 				)
 			: [];
 	const titled =
-		[letters, unarticled, (text = '') => letters(text.split(':')[0])]
+		// never in a franchise's pack, where `Batman.2018.Batman.Ninja.PL` would be any Batman of 2018
+		[letters, unarticled, ...(inPack ? [] : [(text = '') => letters(text.split(':')[0])])]
 			.map(titledAs)
 			.find((rows) => rows.length) ?? aliased();
 	const exact = titled.filter((row: any) => yearOf(row) === year);

@@ -82,6 +82,7 @@ import oneSeasonComplete from '@/test/fixtures/placement/one-season-complete.jso
 import otherShows from '@/test/fixtures/placement/other-show-files.json';
 import filmsInParts from '@/test/fixtures/placement/pack-season-of-films-in-parts.json';
 import packSeasonsSized from '@/test/fixtures/placement/pack-seasons-sized-as-tmdb.json';
+import packsOfFilms from '@/test/fixtures/placement/packs-of-films.json';
 import packsOfOneName from '@/test/fixtures/placement/packs-of-one-name.json';
 import pairedPartList from '@/test/fixtures/placement/paired-codes-part-list.json';
 import partFigures from '@/test/fixtures/placement/part-figures.json';
@@ -6648,5 +6649,102 @@ describe("an anime special the dataset numbers past TMDB's specials", () => {
 			[0, 8, 1163755],
 			[0, 9, 1163756],
 		]);
+	});
+});
+
+describe('films by their own names (zurgde, 2026-12-24)', () => {
+	const asked = (like: string) =>
+		packsOfFilms.cases.find((c) => c.request.name.startsWith(like))!.request as PlaceRequest;
+	const answer = async (request: PlaceRequest, deadline = Infinity) => {
+		const { releases } = await place(
+			[request],
+			deadline,
+			recordedSources(packsOfFilms.answers),
+			async (list) => list.map((r) => (packsOfFilms.answers.identify as any)[r.name] ?? null)
+		);
+		return releases[0];
+	};
+	const films = async (request: PlaceRequest) =>
+		Object.fromEntries(
+			(await answer(request)).files.map((f) => [f.path, f.kind === 'movie' ? f.tmdbId : null])
+		);
+
+	it('places each film of a pack that is no one title, its year first', async () => {
+		const placed = await answer(asked('The James Bond Collection'));
+		expect(placed).toMatchObject({ kind: null, tmdbId: null });
+		expect(placed.files.map((f) => [f.kind, f.imdbId, f.tmdbId])).toEqual([
+			['movie', 'tt0830515', 10764],
+			['movie', 'tt0057076', 657],
+			['movie', 'tt0055928', 646],
+			['movie', 'tt0113189', 710],
+		]);
+	});
+
+	it.each([
+		['Wes Anderson. Collection', [83666, 11545, 10315]],
+		['Collection Disney Pixar', [301528, 10193, null, 10895]],
+		['The Lord of the Rings - Complete', [121, 122, 120]],
+	])('leaves out the number a pack counts its films by: %s', async (like, ids) => {
+		expect(Object.values(await films(asked(like)))).toEqual(ids);
+	});
+
+	it('names no film by its franchise and year alone', async () => {
+		expect(Object.values(await films(asked('Batman DC Filmy')))).toEqual([
+			null,
+			null,
+			null,
+			null,
+		]);
+	});
+
+	it('leaves the files of a pack alone for a caller that reads no film of a file', async () => {
+		const { shows: _, ...request } = asked('The James Bond Collection');
+		expect(Object.values(await films(request))).toEqual([null, null, null, null]);
+	});
+
+	it.each(['Extras', 'Bonus Disc', 'James Bond/Featurettes'])(
+		'takes nothing in a folder of extras for a film: %s',
+		async (folder) => {
+			const request = asked('The James Bond Collection');
+			const files = request.files.map((f, at) => (at ? f : { ...f, folder }));
+			expect(Object.values(await films({ ...request, files }))).toEqual([
+				null,
+				657,
+				646,
+				710,
+			]);
+		}
+	);
+
+	it('answers "ask again", never half a pack, where the time runs out on its films', async () => {
+		const request = asked('The James Bond Collection');
+		const now = vi.spyOn(Date, 'now');
+		const sources = recordedSources(packsOfFilms.answers);
+		const from = Date.now();
+		const { releases, complete } = await place(
+			[{ ...request, files: Array.from({ length: 40 }, () => request.files).flat() }],
+			from + 1000,
+			{
+				...sources,
+				searchMovie: async (query, year) => {
+					now.mockReturnValue(from + 2000);
+					return sources.searchMovie!(query, year);
+				},
+			},
+			async (list) => list.map(() => null)
+		).finally(() => now.mockRestore());
+		expect(complete).toBe(false);
+		expect(releases[0].skipped).toBe(true);
+	});
+
+	it.each([
+		['Faithful%201996', 47502],
+		['Tire%20Pas', 566126],
+		['Watchmen%20-%20Chapter', 1155058],
+	])('reads a name left URL-encoded, and answers under the paths asked: %s', async (like, id) => {
+		const request = asked(like);
+		const placed = await answer(request);
+		expect(placed).toMatchObject({ kind: 'movie', tmdbId: id });
+		expect(placed.files.map((f) => f.path)).toEqual(request.files.map((f) => f.path));
 	});
 });
