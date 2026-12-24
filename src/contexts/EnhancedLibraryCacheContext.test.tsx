@@ -618,6 +618,63 @@ describe('EnhancedLibraryCacheContext refreshLibrary', () => {
 		unmount();
 	});
 
+	// What is saved is decided against the rows last read or written, not signatures kept
+	// for each of them: a refresh brings a new object for every row it lists.
+	it('writes only the rows a refresh really changed', async () => {
+		window.localStorage.setItem('library:lastSync', new Date().toISOString());
+		const cached = ['rd:same', 'rd:renamed', 'rd:gone'].map(buildTorrent);
+		torrentDbMocks.all.mockResolvedValueOnce(cached);
+		mockedUseRealDebridAccessToken.mockReturnValue(['rd-token', false, false]);
+		const renamed = { ...buildTorrent('rd:renamed'), title: 'new name' };
+		fetchLibraryMock.mockResolvedValue([buildTorrent('rd:same'), renamed]);
+
+		const { result, unmount } = renderHook(() => useEnhancedLibraryCache(), { wrapper });
+		await waitFor(() => expect(result.current.rdLibrary).toHaveLength(3));
+		await act(() => result.current.refreshLibrary('realdebrid', true));
+
+		await waitFor(() => expect(torrentDbMocks.deleteById).toHaveBeenCalledWith('rd:gone'), {
+			timeout: 3000,
+		});
+		expect(torrentDbMocks.upsert.mock.calls.map(([row]) => row)).toEqual([renamed]);
+		expect(torrentDbMocks.addAll).not.toHaveBeenCalled();
+		expect(torrentDbMocks.replaceAll).not.toHaveBeenCalled();
+
+		unmount();
+	});
+
+	it('does not save again when a refresh brings the same rows', async () => {
+		window.localStorage.setItem('library:lastSync', new Date().toISOString());
+		torrentDbMocks.all.mockResolvedValueOnce([buildTorrent('rd:a'), buildTorrent('rd:b')]);
+		mockedUseRealDebridAccessToken.mockReturnValue(['rd-token', false, false]);
+		fetchLibraryMock.mockResolvedValue([buildTorrent('rd:a'), buildTorrent('rd:b')]);
+
+		const { result, unmount } = renderHook(() => useEnhancedLibraryCache(), { wrapper });
+		await waitFor(() => expect(result.current.rdLibrary).toHaveLength(2));
+		await act(() => result.current.refreshLibrary('realdebrid', true));
+		await new Promise((resolve) => setTimeout(resolve, 1200));
+
+		expect(torrentDbMocks.upsert).not.toHaveBeenCalled();
+		expect(torrentDbMocks.addAll).not.toHaveBeenCalled();
+		expect(torrentDbMocks.replaceAll).not.toHaveBeenCalled();
+
+		unmount();
+	});
+
+	it('hands readers the same value when a render changes nothing', async () => {
+		window.localStorage.setItem('library:lastSync', new Date().toISOString());
+		const { result, rerender, unmount } = renderHook(() => useEnhancedLibraryCache(), {
+			wrapper,
+		});
+		await waitFor(() => expect(result.current.syncStatus.isLoading).toBe(false));
+		await settle();
+
+		const before = result.current;
+		rerender();
+		expect(result.current).toBe(before);
+
+		unmount();
+	});
+
 	it('never logs a provider token', async () => {
 		const log = vi.spyOn(console, 'log').mockImplementation(() => {});
 		mockedUseRealDebridAccessToken.mockReturnValue(['rd-secret', false, false]);

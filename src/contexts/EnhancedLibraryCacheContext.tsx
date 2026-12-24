@@ -29,6 +29,7 @@ import {
 	useCallback,
 	useContext,
 	useEffect,
+	useMemo,
 	useRef,
 	useState,
 } from 'react';
@@ -128,6 +129,18 @@ const torrentSnapshotReplacer = (_key: string, value: unknown) => {
 
 const buildTorrentSignature = (torrent: UserTorrent): string =>
 	JSON.stringify(torrent, torrentSnapshotReplacer);
+
+/**
+ * Whether IndexedDB already holds this row. The object last read from or written to it
+ * settles most rows by identity (rows are replaced, never edited in place). Only a new
+ * object for a known id, as every refresh brings, is compared by content, and nothing of
+ * that comparison is kept: a signature per row, stored twice, was over half of what a
+ * 10,000-row library held in memory on every page.
+ */
+const isPersisted = (persisted: UserTorrent | undefined, torrent: UserTorrent): boolean =>
+	persisted === torrent ||
+	(persisted !== undefined &&
+		buildTorrentSignature(persisted) === buildTorrentSignature(torrent));
 
 const upsertTorrentById = (torrents: UserTorrent[], torrent: UserTorrent): UserTorrent[] => {
 	const existingIndex = torrents.findIndex((item) => item.id === torrent.id);
@@ -323,13 +336,8 @@ export function EnhancedLibraryCacheProvider({ children }: { children: ReactNode
 	const libraryItemsRef = useRef<UserTorrent[]>([]);
 	const syncInFlightRef = useRef(0);
 	const lastWakeRef = useRef(0);
-	const lastPersistedSnapshotRef = useRef<Map<string, string>>(new Map());
-	// id -> the object we last stringified and its signature. Callers that change
-	// one torrent keep every other object's identity, so this skips re-serialising
-	// the whole library on each edit.
-	const signatureCacheRef = useRef<Map<string, { ref: UserTorrent; signature: string }>>(
-		new Map()
-	);
+	// id -> the row as IndexedDB has it; see isPersisted
+	const persistedRowsRef = useRef<Map<string, UserTorrent>>(new Map());
 	const previousTokenStateRef = useRef({
 		rd: normalizeToken(rdKey),
 		ad: normalizeToken(adKey),
@@ -423,11 +431,7 @@ export function EnhancedLibraryCacheProvider({ children }: { children: ReactNode
 
 				updateStats(cachedTorrents);
 
-				const snapshot = new Map<string, string>();
-				for (const torrent of cachedTorrents) {
-					snapshot.set(torrent.id, buildTorrentSignature(torrent));
-				}
-				lastPersistedSnapshotRef.current = snapshot;
+				persistedRowsRef.current = new Map(cachedTorrents.map((t) => [t.id, t]));
 			}
 		} catch (error) {
 			console.error('Failed to load cached data:', error);
@@ -551,40 +555,30 @@ export function EnhancedLibraryCacheProvider({ children }: { children: ReactNode
 		}
 
 		if (shouldLogAndPersist) {
-			const previousSnapshot = lastPersistedSnapshotRef.current;
-			const nextSnapshot = new Map<string, string>();
-			const previousSignatures = signatureCacheRef.current;
-			const nextSignatures = new Map<string, { ref: UserTorrent; signature: string }>();
+			const persistedRows = persistedRowsRef.current;
+			const nextRows = new Map<string, UserTorrent>();
 			const toUpsert: UserTorrent[] = [];
 			const toRemove: string[] = [];
 
 			for (const torrent of combined) {
-				const cached = previousSignatures.get(torrent.id);
-				const signature =
-					cached && cached.ref === torrent
-						? cached.signature
-						: buildTorrentSignature(torrent);
-				nextSignatures.set(torrent.id, { ref: torrent, signature });
-				nextSnapshot.set(torrent.id, signature);
-				if (previousSnapshot.get(torrent.id) !== signature) {
+				nextRows.set(torrent.id, torrent);
+				if (!isPersisted(persistedRows.get(torrent.id), torrent)) {
 					toUpsert.push(torrent);
 				}
 			}
-			signatureCacheRef.current = nextSignatures;
 
-			for (const id of previousSnapshot.keys()) {
-				if (!nextSnapshot.has(id)) {
+			for (const id of persistedRows.keys()) {
+				if (!nextRows.has(id)) {
 					toRemove.push(id);
 				}
 			}
 
 			if (toUpsert.length === 0 && toRemove.length === 0) {
-				lastPersistedSnapshotRef.current = nextSnapshot;
+				persistedRowsRef.current = nextRows;
 			} else {
 				const combinedCopy = combined.map((torrent) => torrent);
 				const upserts = toUpsert.slice();
 				const removals = toRemove.slice();
-				const snapshotForPersist = new Map(nextSnapshot);
 				const bulkThreshold = 400;
 				const shouldBulkReplace = upserts.length + removals.length > bulkThreshold;
 
@@ -615,7 +609,7 @@ export function EnhancedLibraryCacheProvider({ children }: { children: ReactNode
 									await torrentDB.deleteMany(removals);
 								}
 							}
-							lastPersistedSnapshotRef.current = snapshotForPersist;
+							persistedRowsRef.current = nextRows;
 							console.log(
 								`[LibraryCache] IndexedDB save completed in ${Date.now() - dbStart}ms`
 							);
@@ -1167,17 +1161,17 @@ export function EnhancedLibraryCacheProvider({ children }: { children: ReactNode
 	}, [ptKey, ptLibrary.length, scheduleServiceRefresh, hasLoadedInitialData, wakeTick]);
 
 	// Clear cache
-	const clearCache = async (service?: string) => {
+	const clearCache = useCallback(async (service?: string) => {
 		if (service) {
 			await libraryFetcher.clearCache(service);
 		} else {
 			await cacheManager.clear();
 		}
 		toast.success('Cache cleared.');
-	};
+	}, []);
 
 	// Individual item operations
-	const addTorrent = (torrent: UserTorrent) => {
+	const addTorrent = useCallback((torrent: UserTorrent) => {
 		setLibraryItems((prev) => upsertTorrentById(prev, torrent));
 		// Adapt to current DB API
 		torrentDB.add(torrent).catch(reportDbWriteFailure('add'));
@@ -1198,9 +1192,9 @@ export function EnhancedLibraryCacheProvider({ children }: { children: ReactNode
 		} else if (torrent.id.startsWith('pt:')) {
 			setPtLibrary((prev) => upsertTorrentById(prev, torrent));
 		}
-	};
+	}, []);
 
-	const removeTorrent = (torrentId: string) => {
+	const removeTorrent = useCallback((torrentId: string) => {
 		setLibraryItems((prev) => prev.filter((t) => t.id !== torrentId));
 		// Adapt to current DB API
 		torrentDB.deleteById(torrentId).catch(reportDbWriteFailure('deleteById'));
@@ -1221,9 +1215,9 @@ export function EnhancedLibraryCacheProvider({ children }: { children: ReactNode
 		} else if (torrentId.startsWith('pt:')) {
 			setPtLibrary((prev) => prev.filter((t) => t.id !== torrentId));
 		}
-	};
+	}, []);
 
-	const removeTorrents = (torrentIds: string[]) => {
+	const removeTorrents = useCallback((torrentIds: string[]) => {
 		if (torrentIds.length === 0) return;
 		const idSet = new Set(torrentIds);
 		setLibraryItems((prev) => prev.filter((t) => !idSet.has(t.id)));
@@ -1264,7 +1258,7 @@ export function EnhancedLibraryCacheProvider({ children }: { children: ReactNode
 			const ptSet = new Set(ptIds);
 			setPtLibrary((prev) => prev.filter((t) => !ptSet.has(t.id)));
 		}
-	};
+	}, []);
 
 	/**
 	 * Replace the whole library in a single pass. Callers that hand over a new
@@ -1299,7 +1293,7 @@ export function EnhancedLibraryCacheProvider({ children }: { children: ReactNode
 		setPtLibrary(pt);
 	}, []);
 
-	const updateTorrent = (torrentId: string, updates: Partial<UserTorrent>) => {
+	const updateTorrent = useCallback((torrentId: string, updates: Partial<UserTorrent>) => {
 		const updateFn = (prev: UserTorrent[]) =>
 			prev.map((t) => (t.id === torrentId ? { ...t, ...updates } : t));
 
@@ -1330,28 +1324,53 @@ export function EnhancedLibraryCacheProvider({ children }: { children: ReactNode
 			// No explicit update method; re-add to replace existing
 			torrentDB.add({ ...torrent, ...updates }).catch(reportDbWriteFailure('update'));
 		}
-	};
+	}, []);
 
-	const contextValue: EnhancedLibraryCacheContextType = {
-		libraryItems,
-		rdLibrary,
-		adLibrary,
-		tbLibrary,
-		pmLibrary,
-		ocLibrary,
-		dlLibrary,
-		ptLibrary,
-		syncStatus,
-		stats,
-		refreshLibrary,
-		refreshAll,
-		clearCache,
-		addTorrent,
-		removeTorrent,
-		removeTorrents,
-		updateTorrent,
-		replaceLibrary,
-	};
+	// The provider renders again for reasons no reader of the library cares about (auth
+	// hooks settling, a wake with nothing stale). A fresh object each time rendered every
+	// reader, the library page and the results grid included, along with it.
+	const contextValue = useMemo<EnhancedLibraryCacheContextType>(
+		() => ({
+			libraryItems,
+			rdLibrary,
+			adLibrary,
+			tbLibrary,
+			pmLibrary,
+			ocLibrary,
+			dlLibrary,
+			ptLibrary,
+			syncStatus,
+			stats,
+			refreshLibrary,
+			refreshAll,
+			clearCache,
+			addTorrent,
+			removeTorrent,
+			removeTorrents,
+			updateTorrent,
+			replaceLibrary,
+		}),
+		[
+			libraryItems,
+			rdLibrary,
+			adLibrary,
+			tbLibrary,
+			pmLibrary,
+			ocLibrary,
+			dlLibrary,
+			ptLibrary,
+			syncStatus,
+			stats,
+			refreshLibrary,
+			refreshAll,
+			clearCache,
+			addTorrent,
+			removeTorrent,
+			removeTorrents,
+			updateTorrent,
+			replaceLibrary,
+		]
+	);
 
 	return (
 		<EnhancedLibraryCacheContext.Provider value={contextValue}>
