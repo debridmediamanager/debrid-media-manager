@@ -1,32 +1,42 @@
 import { SearchResult } from '@/services/mediasearch';
 import { UserTorrent } from '@/torrent/userTorrent';
+import { searchTerm, searchTextOf } from '@/utils/searchTerms';
 import { subtitleVerdict, type SubtitleLanguageMap } from '@/utils/subtitleCoverage';
 
-// given a list, filter by query and paginate
-export function quickSearchLibrary(query: string, unfiltered: UserTorrent[]) {
-	return query
-		? unfiltered.filter((t) =>
-				query.split(' ').every((subquery) => {
-					const q = subquery.toLowerCase();
-					try {
-						return (
-							new RegExp(q, 'i').test(t.filename) ||
-							t.id.substring(0, 3).toLowerCase() === q ||
-							t.id.substring(3).toLowerCase() === q ||
-							t.hash.toLowerCase() === q ||
-							(t.serviceStatus && t.serviceStatus.toLowerCase() === q)
-						);
-					} catch (e) {
-						return (
-							t.id.substring(0, 3).toLowerCase() === q ||
-							t.id.substring(3).toLowerCase() === q ||
-							t.hash.toLowerCase() === q ||
-							(t.serviceStatus && t.serviceStatus.toLowerCase() === q)
-						);
-					}
-				})
-			)
-		: unfiltered;
+/**
+ * Library rows whose filename or shown title has every word of `query`, or whose id,
+ * hash or provider status is that word. Each word may be a regex; one that is not
+ * matches whatever the punctuation, so "grey's anatomy" finds Greys.Anatomy.
+ */
+export function quickSearchLibrary(
+	query: string,
+	unfiltered: UserTorrent[],
+	titleOf: (torrent: UserTorrent) => string = (t) => t.title
+) {
+	const whole = query.trim().toLowerCase();
+	if (!whole) return unfiltered;
+	const words = query
+		.trim()
+		.split(/\s+/)
+		.map((word) => ({ word: word.toLowerCase(), term: searchTerm(word) }));
+	const named = words.filter(({ term }) => !term.blank);
+	const terms = named.length ? named : words;
+
+	return unfiltered.filter((t) => {
+		const text = searchTextOf(t, t.filename ?? '', titleOf(t) ?? '');
+		return (
+			terms.every(
+				({ word, term }) =>
+					term.matches(text) ||
+					t.id.substring(0, 3).toLowerCase() === word ||
+					t.id.substring(3).toLowerCase() === word ||
+					t.hash.toLowerCase() === word ||
+					t.serviceStatus?.toLowerCase() === word
+			) ||
+			// a pasted filename, whose brackets would otherwise read as a pattern
+			text.raw.some((name) => name.toLowerCase().includes(whole))
+		);
+	});
 }
 
 export function quickSearch(
@@ -36,13 +46,17 @@ export function quickSearch(
 	includePartial = false
 ) {
 	if (!query) return unfiltered;
+	const words = query.split(/\s+/).map((subquery) => {
+		const isExclusion = subquery.startsWith('-');
+		const q = (isExclusion ? subquery.substring(1) : subquery).toLowerCase();
+		return { subquery, isExclusion, q, term: searchTerm(q) };
+	});
+	const hasNamedTerm = words.some(({ q, term }) => q && !term.blank);
 	return unfiltered.filter((t) =>
-		query.split(/\s+/).every((subquery) => {
-			// Skip if the term is just a hyphen
+		words.every(({ subquery, isExclusion, q, term }) => {
+			// Skip if the term is just a hyphen, or other punctuation between words
 			if (subquery === '-') return true;
-
-			const isExclusion = subquery.startsWith('-');
-			const q = (isExclusion ? subquery.substring(1) : subquery).toLowerCase();
+			if (term.blank && !isExclusion && hasNamedTerm) return true;
 
 			// Handle video count queries
 			if (q.startsWith('videos:')) {
@@ -118,14 +132,12 @@ export function quickSearch(
 				return isExclusion ? !available : available;
 			}
 
-			// Regular title/hash search
-			try {
-				const matches = new RegExp(q, 'i').test(t.title) || t.hash === q;
-				return isExclusion ? !matches : matches;
-			} catch (e) {
-				const matches = t.hash === q;
-				return isExclusion ? !matches : matches;
-			}
+			// Regular title/hash search. Only what a term asks for is matched loosely:
+			// an exclusion hides exactly what it names.
+			const text = searchTextOf(t, t.title);
+			return isExclusion
+				? !(term.exact(text) || t.hash === q)
+				: term.matches(text) || t.hash === q;
 		})
 	);
 }

@@ -62,6 +62,7 @@ import { getMediaId } from '@/utils/mediaId';
 import { getTypeByName } from '@/utils/mediaType';
 import { removeProviderRows } from '@/utils/removeProviderRows';
 import getReleaseTags from '@/utils/score';
+import { searchTerm, searchTextOf } from '@/utils/searchTerms';
 import { fansubShaped, namedSeasons, SPANISH_CHAPTER } from '@/utils/seasonNaming';
 import { fetchBlockedHashes } from '@/utils/takedownClient';
 import { genericToastOptions, toasterPosition } from '@/utils/toastOptions';
@@ -489,16 +490,14 @@ function HashlistPage() {
 		return unfiltered.filter((t) => !hashes.has(t.hash));
 	}
 	function applyQuickSearch(unfiltered: EnrichedHashlistTorrent[]) {
-		let regexFilters: RegExp[] = [];
-		for (const q of searchQuery.split(' ')) {
-			try {
-				regexFilters.push(new RegExp(q, 'i'));
-			} catch (error) {
-				continue;
-			}
-		}
-		return searchQuery
-			? unfiltered.filter((t) => regexFilters.every((regex) => regex.test(t.filename)))
+		const words = searchQuery.trim().split(/\s+/).filter(Boolean).map(searchTerm);
+		const named = words.filter((term) => !term.blank);
+		const terms = named.length ? named : words;
+		return terms.length
+			? unfiltered.filter((t) => {
+					const text = searchTextOf(t, t.filename);
+					return terms.every((term) => term.matches(text));
+				})
 			: unfiltered;
 	}
 	// Each availability batch starts a pass; only the latest may set the list.
@@ -1117,7 +1116,7 @@ function HashlistPage() {
 					placeholder="quick search on filename, hash, or id; supports regex"
 					value={query}
 					onChange={(e) => {
-						setQuery(e.target.value.toLocaleLowerCase());
+						setQuery(e.target.value);
 					}}
 				/>
 			</div>

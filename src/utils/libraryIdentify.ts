@@ -1,4 +1,6 @@
 import type { UserTorrent } from '@/torrent/userTorrent';
+import { filenameParse } from '@/utils/filenameParse';
+import { getMediaId } from '@/utils/mediaId';
 
 /** A movie or show content-identifier confidently named from a release filename. */
 export interface LibraryIdentification {
@@ -91,4 +93,37 @@ export function identifiedTitle(found: LibraryIdentification, parsedTitle: strin
 		? parsedTitle.slice(parsedTitle.indexOf(' ➡️ '))
 		: '';
 	return `${found.title}${found.year ? ` (${found.year})` : ''}${seasons}`;
+}
+
+/**
+ * The library with each identified row filed as what it was identified as, so the Movies
+ * and TV shows filters agree with the title and link the row shows. A type picked by hand
+ * stands, and a row that already agrees keeps its identity.
+ */
+export function withIdentifiedTypes(
+	torrents: UserTorrent[],
+	identifications: Readonly<Record<string, LibraryIdentification>>
+): UserTorrent[] {
+	let changed = false;
+	const typed = torrents.map((t) => {
+		const kind = identifications[t.id]?.kind;
+		if (!kind || kind === t.mediaType || t.mediaType === 'other' || t.typeSetByHand) return t;
+		changed = true;
+		try {
+			const info =
+				kind === 'tv' ? filenameParse(t.filename, true) : filenameParse(t.filename);
+			if (info.title && /\w/.test(info.title)) {
+				return {
+					...t,
+					mediaType: kind,
+					info,
+					title: getMediaId(info, kind, false) || t.title,
+				};
+			}
+		} catch {
+			// a name that only parses as the other type keeps the title it has
+		}
+		return { ...t, mediaType: kind };
+	});
+	return changed ? typed : torrents;
 }

@@ -78,7 +78,13 @@ import {
 	duplicateLibraryTorrents,
 	sameHashMergeGroups,
 } from '@/utils/libraryGrouping';
-import { identifiable, identifyLibrary, type LibraryIdentification } from '@/utils/libraryIdentify';
+import {
+	identifiable,
+	identifiedTitle,
+	identifyLibrary,
+	withIdentifiedTypes,
+	type LibraryIdentification,
+} from '@/utils/libraryIdentify';
 import { handleSelectTorrent, resetSelection, selectShown } from '@/utils/librarySelection';
 import { handleChangeType } from '@/utils/libraryTypeManagement';
 import { magnetTargets, pickMagnetProvider, type MagnetProvider } from '@/utils/magnetProviderPick';
@@ -103,7 +109,15 @@ import { BookOpen, Home } from 'lucide-react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+	useCallback,
+	useDeferredValue,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+	useState,
+} from 'react';
 import { toast, Toaster } from 'react-hot-toast';
 import Modal from '../components/modals/modal';
 
@@ -189,6 +203,8 @@ function TorrentsPage() {
 		service,
 	} = router.query;
 	const [query, setQuery] = useState('');
+	// The box keeps up with typing; the list follows when the browser has time
+	const shownQuery = useDeferredValue(query);
 	const [currentPage, setCurrentPage] = useState(1);
 
 	// Use cached library data
@@ -238,8 +254,11 @@ function TorrentsPage() {
 		});
 	}, [cacheLoading, isFetching, cachedLibraryItems, rdKey, adKey, dlKey]);
 
-	// Use cached items directly instead of duplicating state
-	const userTorrentsList = cachedLibraryItems;
+	// The cached items, each filed as what it was identified as
+	const userTorrentsList = useMemo(
+		() => withIdentifiedTypes(cachedLibraryItems, identifications),
+		[cachedLibraryItems, identifications]
+	);
 	const loading = cacheLoading;
 	const setUserTorrentsList = setCachedLibraryItems;
 	const [sortBy, setSortBy] = useState<SortBy>({ column: 'added', direction: 'desc' });
@@ -531,10 +550,20 @@ function TorrentsPage() {
 	const hasNoQueryParamsBut = (...params: string[]) =>
 		Object.keys(router.query).filter((p) => !params.includes(p)).length === 0;
 
+	// what the row shows as its title, so searching for that finds it
+	const titleOf = useCallback(
+		(t: UserTorrent) =>
+			identifications[t.id] ? identifiedTitle(identifications[t.id], t.title) : t.title,
+		[identifications]
+	);
+
 	// filter the list - derived, so turning a page doesn't refilter the whole library
 	const { list: filteredList, helpText: filterHelpText } = useMemo(() => {
 		if (hasNoQueryParamsBut('page')) {
-			return { list: quickSearchLibrary(query, userTorrentsList), helpText: null };
+			return {
+				list: quickSearchLibrary(shownQuery, userTorrentsList, titleOf),
+				helpText: null,
+			};
 		}
 		const { list: filteredItems, helpText: nextHelpText } = filterLibraryItems({
 			torrents: userTorrentsList,
@@ -547,11 +576,15 @@ function TorrentsPage() {
 			selectedTorrents,
 			grouping,
 		});
-		return { list: quickSearchLibrary(query, filteredItems), helpText: nextHelpText };
+		return {
+			list: quickSearchLibrary(shownQuery, filteredItems, titleOf),
+			helpText: nextHelpText,
+		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [
 		userTorrentsList,
-		query,
+		shownQuery,
+		titleOf,
 		status,
 		titleFilter,
 		tvTitleFilter,
@@ -569,6 +602,9 @@ function TorrentsPage() {
 
 	const handlePrevPage = useCallback(() => {
 		if (currentPage <= 1) return;
+		// Searching goes to page 1 without touching the URL, so the URL can already say
+		// the page asked for, and pushing it alone would change nothing
+		setCurrentPage(currentPage - 1);
 		router.push({
 			query: { ...router.query, page: currentPage - 1 },
 		});
@@ -576,6 +612,9 @@ function TorrentsPage() {
 
 	const handleNextPage = useCallback(() => {
 		if (currentPage >= maxPages) return;
+		// Searching goes to page 1 without touching the URL, so the URL can already say
+		// the page asked for, and pushing it alone would change nothing
+		setCurrentPage(currentPage + 1);
 		router.push({
 			query: { ...router.query, page: currentPage + 1 },
 		});
@@ -1812,6 +1851,123 @@ function TorrentsPage() {
 		}
 	}
 
+	// What a row can do. The rows are memoized, so they get functions that never change and
+	// read the latest closure: inline ones re-rendered all 100 rows on every key typed.
+	const showInfo = async (t: UserTorrent) => {
+		const found = identifications[t.id];
+		const poster = found
+			? {
+					imdbId: found.imdbId,
+					title: found.title,
+				}
+			: undefined;
+		if (t.id.startsWith('rd:') && rdKey) {
+			const info = await getTorrentInfo(rdKey, t.id.substring(3));
+			if (
+				t.status === UserTorrentStatus.waiting ||
+				t.status === UserTorrentStatus.downloading
+			) {
+				const selectedFiles = info.files.filter((f: RDFileInfo) => f.selected === 1);
+				updateInCache(t.id, {
+					progress: info.progress,
+					seeders: info.seeders,
+					speed: info.speed,
+					status: getRdStatus(info),
+					serviceStatus: info.status,
+					links: info.links,
+					selectedFiles: selectedFiles.map((f: RDFileInfo, idx: number) => ({
+						fileId: f.id,
+						filename: f.path,
+						filesize: f.bytes,
+						link: selectedFiles.length === info.links.length ? info.links[idx] : '',
+					})),
+				});
+				await torrentDB.add(t);
+			}
+			// Show the info dialog
+			await handleShowInfoForRD(
+				t,
+				rdKey,
+				setUserTorrentsList,
+				torrentDB,
+				setSelectedTorrents,
+				poster
+			);
+		} else if (t.id.startsWith('ad:') && adKey) {
+			await handleShowInfoForAD(t, adKey, poster);
+		} else if (t.id.startsWith('tb:') && tbKey) {
+			await handleShowInfoForTB(t, tbKey, setUserTorrentsList, setSelectedTorrents, poster);
+		} else if (t.id.startsWith('pm:') && pmKey) {
+			await handleShowInfoForPM(
+				t,
+				pmKey,
+				setUserTorrentsList,
+				setSelectedTorrents,
+				shouldDownloadMagnets,
+				poster
+			);
+		} else if (t.id.startsWith('oc:') && ocKey) {
+			await handleShowInfoForOC(
+				t,
+				ocKey,
+				setUserTorrentsList,
+				setSelectedTorrents,
+				shouldDownloadMagnets,
+				poster
+			);
+		} else if (t.id.startsWith('pt:') && ptKey) {
+			await handleShowInfoForPT(
+				t,
+				ptKey,
+				setUserTorrentsList,
+				setSelectedTorrents,
+				shouldDownloadMagnets,
+				poster
+			);
+		} else if (t.id.startsWith('dl:') && dlKey) {
+			await handleShowInfoForDL(
+				t,
+				dlKey,
+				setUserTorrentsList,
+				setSelectedTorrents,
+				shouldDownloadMagnets,
+				poster
+			);
+		} else {
+			console.error('Cannot show info: missing debrid service key');
+		}
+	};
+	const rowActions = {
+		select: (id: string) => handleSelectTorrent(id, selectedTorrents, setSelectedTorrents),
+		remove: (id: string) => {
+			// Use optimistic update from cache
+			removeFromCache(id);
+			setSelectedTorrents((prev) => {
+				const newSet = new Set(prev);
+				newSet.delete(id);
+				return newSet;
+			});
+		},
+		refresh: refreshLibrary,
+		showInfo,
+		changeType: (t: UserTorrent) => handleChangeType(t, setUserTorrentsList, torrentDB),
+	};
+	const latestRowActions = useRef(rowActions);
+	useLayoutEffect(() => {
+		latestRowActions.current = rowActions;
+	});
+	const onRowSelect = useCallback((id: string) => latestRowActions.current.select(id), []);
+	const onRowDelete = useCallback((id: string) => latestRowActions.current.remove(id), []);
+	const onRowRefresh = useCallback(() => latestRowActions.current.refresh(), []);
+	const onRowShowInfo = useCallback(
+		(t: UserTorrent) => void latestRowActions.current.showInfo(t),
+		[]
+	);
+	const onRowTypeChange = useCallback(
+		(t: UserTorrent) => void latestRowActions.current.changeType(t),
+		[]
+	);
+
 	const resetFilters = () => {
 		setQuery('');
 		setSortBy({ column: 'added', direction: 'desc' });
@@ -1902,12 +2058,15 @@ function TorrentsPage() {
 							className="mr-3 w-full appearance-none border-none bg-transparent px-2 py-0.5 text-xs leading-tight text-gray-100 focus:outline-hidden"
 							type="text"
 							id="query"
-							aria-label="Search by filename, hash or ID. Supports regex."
-							placeholder="search by filename/hash/id, supports regex"
+							aria-label="Search by title, filename, hash or ID. Supports regex."
+							placeholder="search by title/filename/hash/id, supports regex"
+							autoCapitalize="none"
+							autoCorrect="off"
+							spellCheck={false}
 							value={query}
 							onChange={(e) => {
 								setCurrentPage(1);
-								setQuery(e.target.value.toLocaleLowerCase());
+								setQuery(e.target.value);
 							}}
 						/>
 					</div>
@@ -2014,139 +2173,12 @@ function TorrentsPage() {
 												titleFilter={titleFilter as string}
 												tvTitleFilter={tvTitleFilter as string}
 												isSelected={selectedTorrents.has(torrent.id)}
-												onSelect={(id) =>
-													handleSelectTorrent(
-														id,
-														selectedTorrents,
-														setSelectedTorrents
-													)
-												}
-												onDelete={async (id) => {
-													// Use optimistic update from cache
-													removeFromCache(id);
-													setSelectedTorrents((prev) => {
-														const newSet = new Set(prev);
-														newSet.delete(id);
-														return newSet;
-													});
-												}}
-												onRefreshLibrary={refreshLibrary}
+												onSelect={onRowSelect}
+												onDelete={onRowDelete}
+												onRefreshLibrary={onRowRefresh}
 												identification={identifications[torrent.id]}
-												onShowInfo={async (t) => {
-													const found = identifications[t.id];
-													const poster = found
-														? {
-																imdbId: found.imdbId,
-																title: found.title,
-															}
-														: undefined;
-													if (t.id.startsWith('rd:') && rdKey) {
-														const info = await getTorrentInfo(
-															rdKey,
-															t.id.substring(3)
-														);
-														if (
-															t.status ===
-																UserTorrentStatus.waiting ||
-															t.status ===
-																UserTorrentStatus.downloading
-														) {
-															const selectedFiles = info.files.filter(
-																(f: RDFileInfo) => f.selected === 1
-															);
-															updateInCache(t.id, {
-																progress: info.progress,
-																seeders: info.seeders,
-																speed: info.speed,
-																status: getRdStatus(info),
-																serviceStatus: info.status,
-																links: info.links,
-																selectedFiles: selectedFiles.map(
-																	(
-																		f: RDFileInfo,
-																		idx: number
-																	) => ({
-																		fileId: f.id,
-																		filename: f.path,
-																		filesize: f.bytes,
-																		link:
-																			selectedFiles.length ===
-																			info.links.length
-																				? info.links[idx]
-																				: '',
-																	})
-																),
-															});
-															await torrentDB.add(t);
-														}
-														// Show the info dialog
-														await handleShowInfoForRD(
-															t,
-															rdKey,
-															setUserTorrentsList,
-															torrentDB,
-															setSelectedTorrents,
-															poster
-														);
-													} else if (t.id.startsWith('ad:') && adKey) {
-														await handleShowInfoForAD(t, adKey, poster);
-													} else if (t.id.startsWith('tb:') && tbKey) {
-														await handleShowInfoForTB(
-															t,
-															tbKey,
-															setUserTorrentsList,
-															setSelectedTorrents,
-															poster
-														);
-													} else if (t.id.startsWith('pm:') && pmKey) {
-														await handleShowInfoForPM(
-															t,
-															pmKey,
-															setUserTorrentsList,
-															setSelectedTorrents,
-															shouldDownloadMagnets,
-															poster
-														);
-													} else if (t.id.startsWith('oc:') && ocKey) {
-														await handleShowInfoForOC(
-															t,
-															ocKey,
-															setUserTorrentsList,
-															setSelectedTorrents,
-															shouldDownloadMagnets,
-															poster
-														);
-													} else if (t.id.startsWith('pt:') && ptKey) {
-														await handleShowInfoForPT(
-															t,
-															ptKey,
-															setUserTorrentsList,
-															setSelectedTorrents,
-															shouldDownloadMagnets,
-															poster
-														);
-													} else if (t.id.startsWith('dl:') && dlKey) {
-														await handleShowInfoForDL(
-															t,
-															dlKey,
-															setUserTorrentsList,
-															setSelectedTorrents,
-															shouldDownloadMagnets,
-															poster
-														);
-													} else {
-														console.error(
-															'Cannot show info: missing debrid service key'
-														);
-													}
-												}}
-												onTypeChange={(t) => {
-													handleChangeType(
-														t,
-														setUserTorrentsList,
-														torrentDB
-													);
-												}}
+												onShowInfo={onRowShowInfo}
+												onTypeChange={onRowTypeChange}
 											/>
 										))}
 									</tbody>

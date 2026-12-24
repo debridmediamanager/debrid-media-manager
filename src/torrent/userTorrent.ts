@@ -3,10 +3,10 @@ import { TorBoxTorrentInfo, TorrentInfoResponse } from '@/services/types';
 import { ParsedFilename } from '@ctrl/video-filename-parser';
 
 export enum UserTorrentStatus {
-	'waiting' = 'waiting',
-	'downloading' = 'downloading',
-	'finished' = 'finished',
-	'error' = 'error',
+	waiting = 'waiting',
+	downloading = 'downloading',
+	finished = 'finished',
+	error = 'error',
 }
 
 export interface UserTorrent {
@@ -21,6 +21,8 @@ export interface UserTorrent {
 	added: Date;
 	// score: number;
 	mediaType: 'movie' | 'tv' | 'other';
+	/** The type was picked by clicking the row's icon; nothing guesses over it. */
+	typeSetByHand?: boolean;
 	info?: ParsedFilename;
 	links: string[];
 	selectedFiles: any[];

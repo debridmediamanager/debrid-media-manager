@@ -1,0 +1,281 @@
+{
+	"_about": "Rows of a real 555-torrent TorBox library, GET /torrents/mylist, recorded 2026-12-24. Row ids renumbered, at most four files kept, and account fields, links and paths left out.",
+	"data": [
+		{
+			"id": 1000,
+			"hash": "fe4f3eec9a4225450142fdee10b2fae6742dfb51",
+			"name": "[HorribleSubs] One Piece - 890 [1080p].mkv",
+			"size": 1049127784,
+			"download_state": "stalled (no seeds)",
+			"download_finished": true,
+			"download_present": true,
+			"progress": 1,
+			"seeds": 0,
+			"download_speed": 0,
+			"created_at": "2026-08-16T18:10:48Z",
+			"active": false,
+			"files": [
+				{
+					"id": 0,
+					"name": "[HorribleSubs] One Piece - 890 [1080p]/[HorribleSubs] One Piece - 890 [1080p].mkv",
+					"size": 1049127784
+				}
+			]
+		},
+		{
+			"id": 1001,
+			"hash": "3a3145aa049db8b31b63ee1140be223019a24185",
+			"name": "[HorribleSubs] One Piece - 831 [1080p].mkv",
+			"size": 574274089,
+			"download_state": "stalled (no seeds)",
+			"download_finished": true,
+			"download_present": true,
+			"progress": 1,
+			"seeds": 5,
+			"download_speed": 0,
+			"created_at": "2026-08-21T17:28:51Z",
+			"active": false,
+			"files": [
+				{
+					"id": 0,
+					"name": "[HorribleSubs] One Piece - 831 [1080p]/[HorribleSubs] One Piece - 831 [1080p].mkv",
+					"size": 574274089
+				}
+			]
+		},
+		{
+			"id": 1002,
+			"hash": "35aebfbc19a370a1568e1a31ea38eaef8fa2a5c9",
+			"name": "[HorribleSubs] One Piece   811 [1080p].mkv",
+			"size": 573645792,
+			"download_state": "stalled (no seeds)",
+			"download_finished": true,
+			"download_present": true,
+			"progress": 1,
+			"seeds": 0,
+			"download_speed": 0,
+			"created_at": "2026-08-16T18:07:04Z",
+			"active": false,
+			"files": [
+				{
+					"id": 0,
+					"name": "[HorribleSubs] One Piece - 811 [1080p]/[HorribleSubs] One Piece - 811 [1080p].mkv",
+					"size": 573645792
+				}
+			]
+		},
+		{
+			"id": 1003,
+			"hash": "932f78f5cb2a5dd906ea04ce26b710329463b848",
+			"name": "[SubsPlease] One Piece - 1141 (1080p) [6B935659].mkv",
+			"size": 1439775865,
+			"download_state": "stalled (no seeds)",
+			"download_finished": true,
+			"download_present": true,
+			"progress": 1,
+			"seeds": 0,
+			"download_speed": 0,
+			"created_at": "2026-08-16T18:11:45Z",
+			"active": false,
+			"files": [
+				{
+					"id": 0,
+					"name": "[SubsPlease] One Piece - 1141 (1080p) [6B935659]/[SubsPlease] One Piece - 1141 (1080p) [6B935659].mkv",
+					"size": 1439775865
+				}
+			]
+		},
+		{
+			"id": 1004,
+			"hash": "ef989b781535a6d984107580de8dde6778853608",
+			"name": "Gilmore Girls S01E09 Rorys Dance 1080p BluRay Remux FLAC2 0 H 264-NTb.mkv",
+			"size": 8210658723,
+			"download_state": "cached",
+			"download_finished": true,
+			"download_present": true,
+			"progress": 1,
+			"seeds": 0,
+			"download_speed": 0,
+			"created_at": "2026-09-27T22:41:27Z",
+			"active": false,
+			"files": [
+				{
+					"id": 2,
+					"name": "www.UIndex.org    -    Gilmore Girls S01E09 Rorys Dance 1080p BluRay Remux FLAC2 0 H 264-NTb/Gilmore Girls S01E09 Rorys Dance 1080p BluRay Remux FLAC2 0 H 264-NTb.mkv",
+					"size": 8210657732
+				},
+				{
+					"id": 0,
+					"name": "www.UIndex.org    -    Gilmore Girls S01E09 Rorys Dance 1080p BluRay Remux FLAC2 0 H 264-NTb/Gilmore Girls S01E09 Rorys Dance 1080p BluRay Remux FLAC2 0 H 264-NTb.mkv.nfo",
+					"size": 864
+				},
+				{
+					"id": 1,
+					"name": "www.UIndex.org    -    Gilmore Girls S01E09 Rorys Dance 1080p BluRay Remux FLAC2 0 H 264-NTb/Torrent Downloaded From     UIndex.org      .txt",
+					"size": 127
+				}
+			]
+		},
+		{
+			"id": 1005,
+			"hash": "ff4b362f86cdd74347c17a9f8bef91b79283669e",
+			"name": "-Gilmore-Girls-S05E18-To-Live-and-Let-Diorama-1080p-BluRay-Remux-FLAC2-0-H-264-NTb",
+			"size": 6855195367,
+			"download_state": "cached",
+			"download_finished": true,
+			"download_present": true,
+			"progress": 1,
+			"seeds": 0,
+			"download_speed": 0,
+			"created_at": "2026-09-27T22:41:33Z",
+			"active": false,
+			"files": [
+				{
+					"id": 2,
+					"name": "www.UIndex.org    -    Gilmore Girls S05E18 To Live and Let Diorama 1080p BluRay Remux FLAC2 0 H 264-NTb/Gilmore Girls S05E18 To Live and Let Diorama 1080p BluRay Remux FLAC2 0 H 264-NTb.mkv",
+					"size": 6855194337
+				},
+				{
+					"id": 0,
+					"name": "www.UIndex.org    -    Gilmore Girls S05E18 To Live and Let Diorama 1080p BluRay Remux FLAC2 0 H 264-NTb/Gilmore Girls S05E18 To Live and Let Diorama 1080p BluRay Remux FLAC2 0 H 264-NTb.mkv.nfo",
+					"size": 903
+				},
+				{
+					"id": 1,
+					"name": "www.UIndex.org    -    Gilmore Girls S05E18 To Live and Let Diorama 1080p BluRay Remux FLAC2 0 H 264-NTb/Torrent Downloaded From     UIndex.org      .txt",
+					"size": 127
+				}
+			]
+		},
+		{
+			"id": 1006,
+			"hash": "5cbde36450f6486135e11a9aca46c909d9563e91",
+			"name": "Gilmore Girls S05E07 You Jump I Jump Jack 1080p BluRay Remux FLAC2 0 H 264-",
+			"size": 6903983324,
+			"download_state": "cached",
+			"download_finished": true,
+			"download_present": true,
+			"progress": 1,
+			"seeds": 0,
+			"download_speed": 0,
+			"created_at": "2026-09-27T22:40:14Z",
+			"active": false,
+			"files": [
+				{
+					"id": 2,
+					"name": "www.UIndex.org    -    Gilmore Girls S05E07 You Jump I Jump Jack 1080p BluRay Remux FLAC2 0 H 264-NTb/Gilmore Girls S05E07 You Jump I Jump Jack 1080p BluRay Remux FLAC2 0 H 264-NTb.mkv",
+					"size": 6903982297
+				},
+				{
+					"id": 0,
+					"name": "www.UIndex.org    -    Gilmore Girls S05E07 You Jump I Jump Jack 1080p BluRay Remux FLAC2 0 H 264-NTb/Gilmore Girls S05E07 You Jump I Jump Jack 1080p BluRay Remux FLAC2 0 H 264-NTb.mkv.nfo",
+					"size": 900
+				},
+				{
+					"id": 1,
+					"name": "www.UIndex.org    -    Gilmore Girls S05E07 You Jump I Jump Jack 1080p BluRay Remux FLAC2 0 H 264-NTb/Torrent Downloaded From     UIndex.org      .txt",
+					"size": 127
+				}
+			]
+		},
+		{
+			"id": 1007,
+			"hash": "21a2d54c2526202822647bdbd637c50a7a135fea",
+			"name": "The Shawshank Redemption (1994) (1080p DS4K BluRay x265 10-bit HDR AAC 5.1) [WeSLeY]",
+			"size": 7307847812,
+			"download_state": "stalled (no seeds)",
+			"download_finished": true,
+			"download_present": true,
+			"progress": 1,
+			"seeds": 0,
+			"download_speed": 0,
+			"created_at": "2026-08-16T03:59:22Z",
+			"active": false,
+			"files": [
+				{
+					"id": 0,
+					"name": "The Shawshank Redemption (1994) (1080p DS4K BluRay x265 10-bit HDR AAC 5.1) [WeSLeY]/The Shawshank Redemption (1994) (1080p DS4K BluRay x265 10-bit HDR AAC 5.1) [WeSLeY].mkv",
+					"size": 7307847812
+				}
+			]
+		},
+		{
+			"id": 1008,
+			"hash": "32e8850a16a991178009a4faeed37b5b664a725a",
+			"name": "Thunderbolts.2025.2160p.UHD.BluRay.REMUX.DV.P7.HDR.MULTi.TrueHD.Atmos.7.1.H265-BEN.THE.MEN",
+			"size": 60965146444,
+			"download_state": "stalled (no seeds)",
+			"download_finished": true,
+			"download_present": true,
+			"progress": 1,
+			"seeds": 0,
+			"download_speed": 0,
+			"created_at": "2026-08-06T17:21:17Z",
+			"active": false,
+			"files": [
+				{
+					"id": 0,
+					"name": "Thunderbolts.2025.2160p.UHD.BluRay.REMUX.DV.P7.HDR.MULTi.TrueHD.Atmos.7.1.H265-BEN.THE.MEN/AUDIOS LIST ENG LATINO SPANISH ITALIAN FRENCH POLISH RUSSIAN.txt",
+					"size": 62
+				},
+				{
+					"id": 1,
+					"name": "Thunderbolts.2025.2160p.UHD.BluRay.REMUX.DV.P7.HDR.MULTi.TrueHD.Atmos.7.1.H265-BEN.THE.MEN/Thunderbolts.2025.2160p.UHD.BluRay.REMUX.DV.HDR.HEVC.TrueHD.Atmos.7.1-SpaceHD13.mkv",
+					"size": 60965146382
+				}
+			]
+		},
+		{
+			"id": 1009,
+			"hash": "dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c",
+			"name": "Big Buck Bunny",
+			"size": 276445467,
+			"download_state": "cached",
+			"download_finished": true,
+			"download_present": true,
+			"progress": 1,
+			"seeds": 0,
+			"download_speed": 0,
+			"created_at": "2026-12-12T10:12:42Z",
+			"active": false,
+			"files": [
+				{
+					"id": 1,
+					"name": "Big Buck Bunny/Big Buck Bunny.en.srt",
+					"size": 140
+				},
+				{
+					"id": 2,
+					"name": "Big Buck Bunny/Big Buck Bunny.mp4",
+					"size": 276134947
+				},
+				{
+					"id": 0,
+					"name": "Big Buck Bunny/poster.jpg",
+					"size": 310380
+				}
+			]
+		},
+		{
+			"id": 1010,
+			"hash": "871c23676ffa5c82d937668c28fbe0a52f04c7c9",
+			"name": "[HorribleSubs] One Piece (01-700) [1080p] (Batch) [HorribleSubs] One Piece - 06 [1080p].mkv 👤 7 💾 570.49 MB ⚙️ NyaaSi",
+			"size": 402228100536,
+			"download_state": "stalled (no seeds)",
+			"download_finished": true,
+			"download_present": true,
+			"progress": 1,
+			"seeds": 0,
+			"download_speed": 0,
+			"created_at": "2026-08-16T18:04:59Z",
+			"active": false,
+			"files": [
+				{
+					"id": 0,
+					"name": "[HorribleSubs] One Piece (01-700) [1080p] (Batch)/[HorribleSubs] One Piece (01-700) [1080p] (Batch).zip",
+					"size": 402228100536
+				}
+			]
+		}
+	]
+}

@@ -37,6 +37,8 @@ describe('handleChangeType', () => {
 		expect(torrent.mediaType).toBe('movie');
 		expect(updatedTorrent.mediaType).toBe('tv');
 		expect(updatedList?.[0].mediaType).toBe('tv');
+		expect(updatedList[0].typeSetByHand).toBe(true);
+		expect(updatedList[1].typeSetByHand).toBeUndefined();
 		expect(addMock).toHaveBeenCalledWith(updatedTorrent);
 	});
 });

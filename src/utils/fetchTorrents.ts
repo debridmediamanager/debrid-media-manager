@@ -348,15 +348,8 @@ export function convertToAllDebridUserTorrent(magnetInfo: MagnetStatus): UserTor
 		some(torrentAndFiles, (f) => /\b[a-fA-F0-9]{8}\b/.test(f))
 	) {
 		mediaType = 'tv';
-	} else if (
-		!hasEpisodes &&
-		every(torrentAndFiles, (f) => !/s\d\d\d?.?e\d\d\d?/i.test(f)) &&
-		every(torrentAndFiles, (f) => !/season.?\d+/i.test(f)) &&
-		every(torrentAndFiles, (f) => !/episodes?\s?\d+/i.test(f)) &&
-		every(torrentAndFiles, (f) => !/\b[a-fA-F0-9]{8}\b/.test(f))
-	) {
-		mediaType = 'movie';
 	}
+	// Otherwise the name decides: "One Piece - 890" has no season or episode token.
 
 	// Parse filename for media info
 	let info: ParsedFilename | undefined;
@@ -469,6 +462,9 @@ const webDownloadAsTorrentInfo = (info: TorBoxWebDownload): TorBoxTorrentInfo =>
 	availability: info.availability ?? 0,
 });
 
+// "failed (Aborted, cannot be completed)", "expired", "reported missing", "missingFiles"
+const TORBOX_FAILED = /^(error|failed|expired|reported missing|missing)/i;
+
 const buildTbUserTorrent = (
 	info: TorBoxTorrentInfo | TorBoxWebDownload,
 	isWebDownload: boolean
@@ -490,12 +486,17 @@ const buildTbUserTorrent = (
 			case 'checking':
 				status = UserTorrentStatus.waiting;
 				break;
-			case 'downloading':
-			case 'uploading':
-				status = UserTorrentStatus.downloading;
+			case 'metadl':
+			case 'paused':
+				status = UserTorrentStatus.waiting;
 				break;
 			default:
-				status = UserTorrentStatus.error;
+				// An unfinished torrent TorBox has no seeds for says "stalled (no seeds)" at
+				// progress 0. That, or a state added later, is no failure: rows shown as
+				// failed get bulk deleted.
+				status = TORBOX_FAILED.test(info.download_state ?? '')
+					? UserTorrentStatus.error
+					: UserTorrentStatus.downloading;
 				break;
 		}
 	}
@@ -516,15 +517,8 @@ const buildTbUserTorrent = (
 		some(torrentAndFiles, (f) => /\b[a-fA-F0-9]{8}\b/.test(f))
 	) {
 		mediaType = 'tv';
-	} else if (
-		!hasEpisodes &&
-		every(torrentAndFiles, (f) => !/s\d\d\d?.?e\d\d\d?/i.test(f)) &&
-		every(torrentAndFiles, (f) => !/season.?\d+/i.test(f)) &&
-		every(torrentAndFiles, (f) => !/episodes?\s?\d+/i.test(f)) &&
-		every(torrentAndFiles, (f) => !/\b[a-fA-F0-9]{8}\b/.test(f))
-	) {
-		mediaType = 'movie';
 	}
+	// Otherwise the name decides: "One Piece - 890" has no season or episode token.
 
 	// Parse filename for media info
 	let parsedInfo: ParsedFilename | undefined;

@@ -143,15 +143,24 @@ const upsertTorrentById = (torrents: UserTorrent[], torrent: UserTorrent): UserT
 // An RD listing has no files, so a refresh typed rows from their name alone and
 // turned rows retyped from their files on opening, or by hand, back into movies
 // (#356). Where the fresh type is only that name guess, keep the settled one.
+// TorBox and AllDebrid listings do have files, and until 2026-12-24 a row whose files
+// settled nothing was stored as a movie whatever its name said, so there a stored
+// "movie" gives way to a name that reads as a show.
 const keepKnownTypes = (prev: UserTorrent[], fresh: UserTorrent[]): UserTorrent[] => {
 	const known = new Map(prev.map((t) => [t.id, t]));
 	return fresh.map((t) => {
 		const old = known.get(t.id);
-		return old &&
-			old.mediaType !== t.mediaType &&
-			t.mediaType === getTypeByNameAndFileCount(t.filename)
-			? { ...t, mediaType: old.mediaType, info: old.info, title: old.title }
-			: t;
+		if (!old) return t;
+		const kept = { ...t, mediaType: old.mediaType, info: old.info, title: old.title };
+		if (old.typeSetByHand) return { ...kept, typeSetByHand: true };
+		if (
+			old.mediaType === t.mediaType ||
+			t.mediaType !== getTypeByNameAndFileCount(t.filename) ||
+			(old.mediaType === 'movie' && /^(tb|ad):/.test(t.id))
+		) {
+			return t;
+		}
+		return kept;
 	});
 };
 

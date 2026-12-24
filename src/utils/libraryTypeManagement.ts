@@ -8,10 +8,12 @@ export async function handleChangeType(
 ) {
 	const mediaType: UserTorrent['mediaType'] =
 		t.mediaType === 'movie' ? 'tv' : t.mediaType === 'tv' ? 'other' : 'movie';
-	const updatedTorrent = { ...t, mediaType };
+	const updatedTorrent = { ...t, mediaType, typeSetByHand: true };
 
 	setUserTorrentsList((prev) => {
-		return prev.map((torrent) => (torrent.id === t.id ? { ...torrent, mediaType } : torrent));
+		return prev.map((torrent) =>
+			torrent.id === t.id ? { ...torrent, mediaType, typeSetByHand: true } : torrent
+		);
 	});
 	await torrentDB.add(updatedTorrent);
 	return updatedTorrent;

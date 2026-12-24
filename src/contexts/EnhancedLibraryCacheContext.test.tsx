@@ -12,8 +12,9 @@ import {
 	useTorBoxAccessToken,
 } from '@/hooks/auth';
 import deathInParadise from '@/test/fixtures/rd-death-in-paradise.json';
+import tbLibrary from '@/test/fixtures/torbox/mylist-library-2026-12-24.json';
 import { UserTorrent, UserTorrentStatus } from '@/torrent/userTorrent';
-import { convertToUserTorrent } from '@/utils/fetchTorrents';
+import { convertToTbUserTorrent, convertToUserTorrent } from '@/utils/fetchTorrents';
 import {
 	EnhancedLibraryCacheProvider,
 	useEnhancedLibraryCache,
@@ -670,5 +671,36 @@ describe('EnhancedLibraryCacheContext refreshLibrary', () => {
 		});
 
 		expect(result.current.tbLibrary[0].mediaType).toBe('tv');
+	});
+
+	// Every library stored before 2026-12-24 has these episodes down as movies.
+	it('takes a stored TorBox row out of Movies once its name reads as a show', async () => {
+		mockedUseTorBoxAccessToken.mockReturnValue('tb-token');
+		const fresh = convertToTbUserTorrent(tbLibrary.data[0] as any);
+		torrentDbMocks.all.mockResolvedValueOnce([{ ...fresh, mediaType: 'movie' }]);
+		fetchLibraryMock.mockResolvedValue([fresh]);
+		const { result } = renderHook(() => useEnhancedLibraryCache(), { wrapper });
+		await waitFor(() => expect(callsForService('torbox')).toBe(1));
+
+		await waitFor(() => expect(result.current.tbLibrary[0]?.mediaType).toBe('tv'));
+	});
+
+	it('keeps a type picked by hand across a refresh', async () => {
+		mockedUseTorBoxAccessToken.mockReturnValue('tb-token');
+		const fresh = convertToTbUserTorrent(tbLibrary.data[0] as any);
+		torrentDbMocks.all.mockResolvedValueOnce([
+			{ ...fresh, mediaType: 'movie', typeSetByHand: true },
+		]);
+		fetchLibraryMock.mockResolvedValue([fresh]);
+		const { result } = renderHook(() => useEnhancedLibraryCache(), { wrapper });
+		await waitFor(() => expect(result.current.tbLibrary).toHaveLength(1));
+		await act(async () => {
+			await result.current.refreshLibrary('torbox', true);
+		});
+
+		expect(result.current.tbLibrary[0]).toMatchObject({
+			mediaType: 'movie',
+			typeSetByHand: true,
+		});
 	});
 });

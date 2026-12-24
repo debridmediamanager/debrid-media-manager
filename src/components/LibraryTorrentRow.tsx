@@ -488,7 +488,11 @@ function TorrentRow({
 			) : (
 				statusText
 			);
-	} else if (torrent.status === UserTorrentStatus.error || !DONE_STATUS_TEXTS.has(statusText)) {
+	} else if (
+		torrent.status === UserTorrentStatus.error ||
+		// TorBox says this of nearly every finished torrent it no longer seeds; it plays fine
+		!(DONE_STATUS_TEXTS.has(statusText) || (isTbTorrent && /^stalled/i.test(statusText)))
+	) {
 		statusLine = statusText;
 	}
 	const added = new Date(torrent.added);

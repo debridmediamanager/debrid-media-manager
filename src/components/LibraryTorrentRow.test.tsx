@@ -26,6 +26,7 @@ import { beforeEach, describe, expect, it, vi, type MockedFunction } from 'vites
 import adFixture from '../test/fixtures/alldebrid-library-magnet.json';
 import tbFixture from '../test/fixtures/torbox-reannounce-finished.json';
 import tbMylistEntry from '../test/fixtures/torbox/mylist-entry-349-files-2026-10-22.json';
+import tbLibrary from '../test/fixtures/torbox/mylist-library-2026-12-24.json';
 import TorrentRow from './LibraryTorrentRow';
 
 type StandaloneRowProps = Omit<ComponentProps<typeof TorrentRow>, 'grouping'>;
@@ -1102,5 +1103,24 @@ describe('LibraryTorrentRow Reinsert Functionality', () => {
 				'/show/tt12057106'
 			);
 		});
+	});
+
+	// 413 of 555 rows in a real library: finished and playable, only no longer seeded
+	it('does not call a finished TorBox torrent stalled', () => {
+		const row = convertToTbUserTorrent(tbLibrary.data[0] as any);
+		expect(row.serviceStatus).toBe('stalled (no seeds)');
+		const { rerender } = render(<LibraryTorrentRow {...defaultProps} torrent={row} />, {
+			container: document.body.appendChild(document.createElement('tbody')),
+		});
+		expect(screen.queryByText(/stalled/)).not.toBeInTheDocument();
+
+		const dead = convertToTbUserTorrent({
+			...tbLibrary.data[0],
+			download_finished: false,
+			download_present: false,
+			progress: 0,
+		} as any);
+		rerender(<LibraryTorrentRow {...defaultProps} torrent={dead} />);
+		expect(screen.getByText('stalled (no seeds)')).toBeInTheDocument();
 	});
 });
