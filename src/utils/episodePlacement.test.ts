@@ -498,6 +498,11 @@ describe('tokens a name runs in, pads or brackets (PlacementMiss, 2026-12-24)', 
 		expect(fileNumbers('South.Park.S13.1080p', '', 'flhd-sps12e01.mkv', false)).toBeNull();
 	});
 
+	it('reads the number after the name where a bracket before it gives another', () => {
+		const file = '[S01E01] Shameless - S01E05 - Three Boys.mkv';
+		expect(fileNumbers('Shameless.S01', '', file, false)?.episode).toBe(5);
+	});
+
 	it('titles a run-in token by what follows it', () => {
 		const file = 'ahps01e01-revenge.avi';
 		const numbers = fileNumbers('Alfred Hitchcock Presents Seasons 01-07', '', file, false)!;

@@ -3513,6 +3513,29 @@ describe('releases zurg asked about that DMM placed nowhere (PlacementMiss, 2026
 	});
 
 	it.each([
+		// named over the recorded releases of the same shows, whose answers these need
+		// a dub's title differs from both English lists; the Russian Shameless titles nothing
+		['Shameless.S01E04', 'Shameless.S01E04.Tres.Chicos.1080p.AMZN.WEB-DL'],
+		// India's 24, beside the one show titled just so
+		['24.S06E10', '24.2013.S06E10.Hindi.1080p.WEB-DL'],
+	])('and takes no show only for want of another: %s as %s', async (like, name) => {
+		const { request } = showsOfOneName.cases.find((c) => c.request.name.startsWith(like))!;
+		const { releases } = await place(
+			[
+				{
+					...(request as PlaceRequest),
+					name,
+					files: [{ ...request.files[0], path: `${name}.mkv` }],
+				},
+			],
+			Infinity,
+			recordedSources(showsOfOneName.answers),
+			async (list) => list.map(() => null)
+		);
+		expect(releases[0].tmdbId).toBeNull();
+	});
+
+	it.each([
 		['South.Park.S13', [2190, [13, 1], [13, 2]]],
 		['Futurama Przygody', [615, [3, 1], [3, 4]]],
 		['Outback Opal Hunters S16', [77974, [16, 10], [16, 11]]],

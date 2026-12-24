@@ -279,7 +279,11 @@ const NUMBERED_AFTER =
 // The episode's own token in brackets before the name: `[S01.E11] American Horror Story - Birth`
 const BRACKETED_TOKEN = /^\[(s\d{1,2}[\s._-]*e\d{1,3})\](?=[\s._-])/i;
 const unbracketed = (stem: string) => {
-	if (BRACKETED_TOKEN.test(stem)) return stem.replace(BRACKETED_TOKEN, '$1');
+	const token = BRACKETED_TOKEN.exec(stem);
+	if (token)
+		return NUMBERED_AFTER.test(stem.slice(token[0].length))
+			? stem
+			: stem.replace(BRACKETED_TOKEN, '$1');
 	const bracket = BRACKETED_NUMBER.exec(stem);
 	return bracket && !NUMBERED_AFTER.test(stem.slice(bracket[0].length))
 		? stem.replace(BRACKETED_NUMBER, '$1')

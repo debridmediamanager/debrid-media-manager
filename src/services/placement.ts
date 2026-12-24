@@ -1350,6 +1350,8 @@ async function namesakeLook(
 		if (String((await sources.show(id))?.first_air_date ?? '').startsWith(`${parsed.year}`))
 			begun.push(id);
 	}
+	// and a short title's one show is no other year's: `24.2013.S01E05.Hindi` is India's 24, not Fox's
+	if (short && parsed.year && !dated.length && !begun.length) return placed;
 	// a name that is a show's whole is that show's: `This.Is.Us` is no American `This Is`
 	const named = [dated, begun, exact, local].find((ids) => ids.length) ?? [];
 	const better = await on(named);
@@ -1366,7 +1368,12 @@ async function namesakeLook(
 	const timed = made.length > 1 ? await runsAsLong(release, made, sources) : made;
 	// a show named otherwise is the release's where its episodes are titled as the files are, and no
 	// show of the very name could be: `101.Dalmatians.S02E53`, TMDB's 101 Dalmatians: The Series
-	if (unnamed && !short && (!named.length || (most.length > 1 && !agreed.length))) {
+	if (
+		unnamed &&
+		!short &&
+		(!named.length || (most.length > 1 && !agreed.length)) &&
+		titlesOf(release).some((own) => letters(own).length >= 8)
+	) {
 		const proven: PlacedRelease[] = [];
 		for (const there of await on(
 			found.map((row) => row.id).filter((id: number) => !named.includes(id))
@@ -1529,6 +1536,19 @@ function countryOf(name: string): { title: string; code: string; names: string[]
 	return { title, code, names: [own, ...words.flatMap((word) => [own + word, word + own])] };
 }
 
+/** Each file's title after its numbers, a lone file's as its release gives it where its name has none. */
+function titlesOf(release: PlaceRequest): string[] {
+	const single = release.files.length === 1;
+	return release.files.map(({ folder, path }) => {
+		const numbers = fileNumbers(release.name, folder, path, single);
+		if (!numbers) return '';
+		const title =
+			titleOf(path.split('/').pop() ?? path, numbers)?.whole ??
+			(single ? titleOf(release.name, numbers)?.whole : undefined);
+		return title && !GENERIC.test(title) ? title : '';
+	});
+}
+
 /**
  * How many of a release's files are titled as the episode they are placed on, and how many
  * otherwise, with the letters of the longest title alike. Where TMDB calls it `Episode 5`, which says
@@ -1543,6 +1563,7 @@ async function titledSo(
 	const single = release.files.length === 1;
 	const tvdbId = (await sources.show(there.tmdbId!))?.external_ids?.tvdb_id;
 	const listed = (tvdbId ? await sources.tvdbEpisodes?.(tvdbId) : null) ?? [];
+	const titles = titlesOf(release);
 	const score = { alike: 0, other: 0, letters: 0 };
 	const own = (name: unknown) => {
 		const text = typeof name === 'string' ? titleText(name)?.whole : undefined;
@@ -1551,13 +1572,9 @@ async function titledSo(
 	for (const [at, file] of there.files.entries()) {
 		if (file.season === null || file.episode === null) continue;
 		const { folder, path } = release.files[at];
-		const numbers = fileNumbers(release.name, folder, path, single);
+		const numbers = titles[at] ? fileNumbers(release.name, folder, path, single) : null;
 		if (!numbers) continue;
-		const title =
-			titleOf(path.split('/').pop() ?? path, numbers)?.whole ??
-			(single ? titleOf(release.name, numbers)?.whole : undefined);
-		if (!title || GENERIC.test(title)) continue;
-		const asked = letters(title);
+		const asked = letters(titles[at]);
 		const rows = (await sources.season(there.tmdbId!, file.season))?.episodes ?? [];
 		const name =
 			own(rows.find((row: any) => row?.episode_number === file.episode)?.name) ||
@@ -1599,7 +1616,10 @@ async function titledAlike(
 		})
 	);
 	const best = Math.max(...scores);
-	return best < 0 ? [] : shows.filter((_, at) => scores[at] === best);
+	const left = shows.filter((_, at) => scores[at] === best);
+	// nor is one the release's only because nothing titles its episode and the others' differ:
+	// `Shameless.S01E05.Tres.Chicos` is no Russian Shameless
+	return best < 0 || (best === 0 && left.length === 1) ? [] : left;
 }
 
 /**
