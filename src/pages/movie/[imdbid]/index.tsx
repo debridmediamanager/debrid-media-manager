@@ -149,6 +149,8 @@ const MovieSearch: FunctionComponent = () => {
 	const isMounted = useRef(true);
 	/** Counts first-page searches: an answer to an earlier one belongs to another title. */
 	const searchRun = useRef(0);
+	/** The movie whose releases are on screen or on their way. */
+	const searchedFor = useRef<string | null>(null);
 	const hasLoadedTrackerStats = useRef(false);
 	// An anime film is its own AniDB entry; this links to its anime page.
 	const animeEntries = useAnimeEntries(typeof imdbid === 'string' ? [imdbid] : []);
@@ -372,6 +374,9 @@ const MovieSearch: FunctionComponent = () => {
 	// The Usenet tab searches on its own and never shows the torrents.
 	useEffect(() => {
 		if (!imdbid || infoImdbId !== imdbid || usenetTab || opensOnUsenet(router.query)) return;
+		// Back from the Usenet tab, which keeps the page mounted
+		if (searchedFor.current === imdbid) return;
+		searchedFor.current = imdbid as string;
 
 		const initializeData = async () => {
 			await torrentDB.initializeDB();
@@ -380,7 +385,7 @@ const MovieSearch: FunctionComponent = () => {
 
 		initializeData();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [imdbid, infoImdbId]);
+	}, [imdbid, infoImdbId, usenetTab]);
 
 	useEffect(() => {
 		return () => {
@@ -441,6 +446,11 @@ const MovieSearch: FunctionComponent = () => {
 	// Reset per-title state when navigating to another movie - the component stays
 	// mounted across client-side routing, so nothing resets on its own
 	useEffect(() => {
+		// Now, not once the next search has its token: until then, or if it gets none,
+		// the last movie's releases would stand under this one's title
+		searchRun.current++;
+		searchedFor.current = null;
+		setSearchResults([]);
 		setQuery(defaultTorrentsFilter);
 		setCurrentPage(0);
 		setHasMoreResults(true);
@@ -565,10 +575,14 @@ const MovieSearch: FunctionComponent = () => {
 				setSourceStates((prev) => markSourceResults(prev, sourceName, addedCount));
 			}
 
+			// A check that outlives its search has nothing to say about the next one
+			const setCurrentResults: typeof setSearchResults = (update) => {
+				if (isCurrent()) setSearchResults(update);
+			};
 			// Fire availability checks outside the state updater
 			if (hashesToCheck.length > 0) {
 				pendingAvailabilityChecks++;
-				checkSearchBatch(imdbId, hashesToCheck, setSearchResults, {
+				checkSearchBatch(imdbId, hashesToCheck, setCurrentResults, {
 					rdKey,
 					adKey,
 					torboxKey,
@@ -583,7 +597,7 @@ const MovieSearch: FunctionComponent = () => {
 				// Suppress the redundant "TB → RD" button on rows already transferred
 				// to RD by any user (content lives in RD under a rewritten hash).
 				if (rdKey && torboxKey) {
-					markTransferredHashes(hashesToCheck, setSearchResults);
+					markTransferredHashes(hashesToCheck, setCurrentResults);
 				}
 			}
 
@@ -601,7 +615,8 @@ const MovieSearch: FunctionComponent = () => {
 				const response = await axiosWithRetry.get<SearchApiResponse>(endpoint);
 
 				if (response.status !== 200) {
-					setSearchState(searchStateFromStatusHeader(response.headers.status));
+					if (isCurrent())
+						setSearchState(searchStateFromStatusHeader(response.headers.status));
 					return [];
 				}
 

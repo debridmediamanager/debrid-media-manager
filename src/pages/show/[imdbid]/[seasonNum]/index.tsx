@@ -249,6 +249,8 @@ const TvSearch: FunctionComponent = () => {
 	const isMounted = useRef(true);
 	/** Counts first-page searches: an answer to an earlier one belongs to another title. */
 	const searchRun = useRef(0);
+	/** The season whose releases are on screen or on their way. */
+	const searchedFor = useRef<string | null>(null);
 	const hasLoadedTrackerStats = useRef(false);
 	const player = getLocalStorageItemOrDefault('settings:player', defaultPlayer);
 	const episodeMaxSize = getLocalStorageItemOrDefault(
@@ -790,6 +792,13 @@ const TvSearch: FunctionComponent = () => {
 		}
 	}, [showInfo, infoImdbId, seasonNum, imdbid, router]);
 
+	// Another show's releases go at once, not when this one's info is in
+	useEffect(() => {
+		searchRun.current++;
+		searchedFor.current = null;
+		setSearchResults([]);
+	}, [imdbid]);
+
 	useEffect(() => {
 		// The Usenet tab searches on its own and never shows the torrents.
 		if (
@@ -802,6 +811,13 @@ const TvSearch: FunctionComponent = () => {
 			return;
 		const parsedSeason = parseInt(seasonNum as string, 10);
 		if (isNaN(parsedSeason)) return;
+
+		// Back from the Usenet tab, which keeps the page mounted
+		const season = `${imdbid}:${parsedSeason}:${storedTorrentsFilter}`;
+		if (searchedFor.current === season) return;
+		searchedFor.current = season;
+		// What the last season's search still brings is not this one's
+		searchRun.current++;
 
 		// Clear previous results and query input when the show or season changes
 		setSearchResults([]);
@@ -828,7 +844,7 @@ const TvSearch: FunctionComponent = () => {
 
 		initializeData();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [imdbid, seasonNum, infoImdbId, storedTorrentsFilter]);
+	}, [imdbid, seasonNum, infoImdbId, storedTorrentsFilter, usenetTab]);
 
 	// A chip not read yet reads DMM's first page for that chip into the list, so
 	// it shows its episode's largest releases, not the few the season's first
@@ -1022,10 +1038,14 @@ const TvSearch: FunctionComponent = () => {
 				setSourceStates((prev) => markSourceResults(prev, sourceName, addedCount));
 			}
 
+			// A check that outlives its search has nothing to say about the next one
+			const setCurrentResults: typeof setSearchResults = (update) => {
+				if (isCurrent()) setSearchResults(update);
+			};
 			// Fire availability checks outside the state updater
 			if (hashesToCheck.length > 0) {
 				pendingAvailabilityChecks++;
-				checkSearchBatch(imdbId, hashesToCheck, setSearchResults, {
+				checkSearchBatch(imdbId, hashesToCheck, setCurrentResults, {
 					rdKey,
 					adKey,
 					torboxKey,
@@ -1040,7 +1060,7 @@ const TvSearch: FunctionComponent = () => {
 				// Suppress the redundant "TB → RD" button on rows already transferred
 				// to RD by any user (content lives in RD under a rewritten hash).
 				if (rdKey && torboxKey) {
-					markTransferredHashes(hashesToCheck, setSearchResults);
+					markTransferredHashes(hashesToCheck, setCurrentResults);
 				}
 			}
 

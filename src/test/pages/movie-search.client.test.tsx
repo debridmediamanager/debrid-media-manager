@@ -850,6 +850,40 @@ describe('Movie search page across client-side navigation', () => {
 	const shownHashes = () =>
 		searchResultsProps.current?.filteredResults.map((r: { hash: string }) => r.hash[0]);
 
+	it('searches when the Usenet tab gives way to Torrents, once', async () => {
+		routerPath.current = '/movie/[imdbid]/usenet';
+		torrentResults.push(addonRow('a', 100));
+		try {
+			const { rerender } = render(<MovieSearchPage />);
+			await screen.findByTestId('usenet-results');
+			expect(torrentUrls).toEqual([]);
+
+			for (const path of ['', '/usenet', '']) {
+				routerPath.current = `/movie/[imdbid]${path}`;
+				rerender(<MovieSearchPage />);
+				await waitFor(() => expect(torrentUrls).toHaveLength(1));
+			}
+			await waitFor(() => expect(shownHashes()).toEqual(['a']));
+		} finally {
+			routerPath.current = '/movie/[imdbid]';
+		}
+	});
+
+	it("takes one movie's releases down when the next gets no search token", async () => {
+		torrentResults.push(addonRow('a', 100));
+		const { rerender } = render(<MovieSearchPage />);
+		await waitFor(() => expect(shownHashes()).toEqual(['a']));
+
+		generateTokenAndHashMock.mockRejectedValue(new Error('challenge failed'));
+		routerQuery.imdbid = 'tt2222222';
+		rerender(<MovieSearchPage />);
+		await screen.findByText(/There was an error searching/);
+		// The mock keeps the last props it got: ask what is drawn now
+		searchResultsProps.current = null;
+		rerender(<MovieSearchPage />);
+		expect(shownHashes() ?? []).toEqual([]);
+	});
+
 	it('still sorts what the addons found when DMM fails', async () => {
 		const actual = await vi.importActual<typeof import('@/utils/results')>('@/utils/results');
 		sortByBiggestMock.mockImplementation(actual.sortByBiggest);
