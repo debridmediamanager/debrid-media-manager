@@ -45,6 +45,7 @@ import betweenPairs from '@/test/fixtures/placement/episodes-between-aligned-pai
 import episodesSentFilmIds from '@/test/fixtures/placement/episodes-sent-film-ids.json';
 import extrasNamedSo from '@/test/fixtures/placement/extras-folders-named-so.json';
 import fairyTail from '@/test/fixtures/placement/fairy-tail-ovas.json';
+import fileTokens from '@/test/fixtures/placement/file-tokens-run-in-or-padded.json';
 import filmNumbered from '@/test/fixtures/placement/film-numbered-specials.json';
 import filmsBeforeShows from '@/test/fixtures/placement/films-before-shows.json';
 import filmsByTitle from '@/test/fixtures/placement/films-by-title.json';
@@ -140,6 +141,7 @@ import showNamedTitles from '@/test/fixtures/placement/show-named-titles.json';
 import showPrefixedTitles from '@/test/fixtures/placement/show-prefixed-titles.json';
 import showTitledLaterSeason from '@/test/fixtures/placement/show-titled-pack-later-season.json';
 import showsByTitle from '@/test/fixtures/placement/shows-named-by-title.json';
+import showsOfOneName from '@/test/fixtures/placement/shows-of-one-name.json';
 import byRuntime from '@/test/fixtures/placement/shows-told-apart-by-runtime.json';
 import siblingShows from '@/test/fixtures/placement/sibling-shows.json';
 import spanPastTitled from '@/test/fixtures/placement/span-past-titled-episode.json';
@@ -704,11 +706,7 @@ describe("a batch's reads of its sources", () => {
 			])
 		) as unknown as PlacementSources;
 		const request = kitchenNightmares.request as PlaceRequest;
-		const alone = await place(
-			[request],
-			Infinity,
-			recordedSources(kitchenNightmares.answers)
-		);
+		const alone = await place([request], Infinity, recordedSources(kitchenNightmares.answers));
 		const { releases } = await place([request, request, request], Infinity, counted);
 		expect(releases).toEqual([1, 2, 3].map(() => alone.releases[0]));
 		expect(asked).toEqual([...new Set(asked)]);
@@ -3463,6 +3461,67 @@ describe('a release DMM names nothing, on the show TMDB titles as it', () => {
 		'Freeze.25.03.21.J.Pop.Fanatic.1080p',
 	])('leaves %s unnamed where nothing tells the shows apart', async (name) => {
 		expect((await ask(name)).kind).toBe(null);
+	});
+});
+
+describe('releases zurg asked about that DMM placed nowhere (PlacementMiss, 2026-12-24)', () => {
+	const ask = async (from: typeof showsOfOneName | typeof fileTokens, name: string) => {
+		const c = from.cases.find((c) => c.request.name.startsWith(name))!;
+		const { releases } = await place(
+			[{ ...(c.request as PlaceRequest), parts: true }],
+			Infinity,
+			recordedSources(from.answers),
+			async (list) => list.map(({ name }) => (from.answers.identify as any)[name] ?? null)
+		);
+		return [releases[0].tmdbId, ...releases[0].files.map((f) => [f.season, f.episode])];
+	};
+
+	it.each([
+		// the Korean drama: the other Big Mouth is Netflix's own, and this is off Disney+
+		['Big.Mouth.S01E01.1080p.DSNP', [155226, [1, 1]]],
+		// Channel 4's Shameless by the service, the same by TVDB's title, and Showtime's by TMDB's
+		['Shameless.S01E04.1080p.ALL4', [1906, [1, 4]]],
+		['Shameless.S06E05.Miscarriage.of.Marriage', [1906, [6, 5]]],
+		['Shameless.S07E05.Own.Your.Shit', [34307, [7, 5]]],
+		// a country after the title: named as the American Survivor before
+		['Survivor AU S11E23', [10957, [9, 23]]],
+		['Love.Island.US.S05E05', [90521, [5, 5]]],
+		// the year the series began, or the one its episode aired
+		['Deal.or.No.Deal.2023.S03E11', [239962, [3, 11]]],
+		['The.Equalizer.2023.S03E10', [95205, [3, 10]]],
+		['24.S06E10', [1973, [6, 10]]],
+		// a year that is the title's own
+		['Space.1999.S02', [134, [2, 1], [2, 2]]],
+		// a show TMDB names otherwise, by its episode's title
+		['101.Dalmatians.S02E21', [2198, [2, 21]]],
+		['Spider.Man.S01E12.Halloween.Moon', [72705, [1, 11]]],
+	])('names the show of %s', async (name, expected) => {
+		expect(await ask(showsOfOneName, name)).toEqual(expected);
+	});
+
+	it.each([
+		// both MacGyvers are on Prime Video, and neither was made for it
+		'MacGyver S01E12 1080p AMZN',
+		// of the two begun in 2023 only the South African lists it, a British contestant's episode
+		'Deal.or.No.Deal.2023.S02E114.Dave',
+		// and only the series of 2005 this one
+		'Deal.or.No.Deal.2023.S03E23-Geri',
+		// an Office whose S1E5 is another story in every one TMDB lists
+		'The.Office.S01E05.Village.Trouble',
+	])('leaves %s unnamed', async (name) => {
+		expect(await ask(showsOfOneName, name)).toEqual([null, [null, null]]);
+	});
+
+	it.each([
+		['South.Park.S13', [2190, [13, 1], [13, 2]]],
+		['Futurama Przygody', [615, [3, 1], [3, 4]]],
+		['Outback Opal Hunters S16', [77974, [16, 10], [16, 11]]],
+		['House.Hunters.International.S197E01', [29173, [197, 1]]],
+		// a year in the name that is its pilot's, two before the first season
+		['A Bit of Fry and Laurie 1987', [192, [1, 1], [2, 2]]],
+		['The.Chosen.(2017).S02E01', [85077, [2, 1]]],
+	])('places the files of %s', async (name, expected) => {
+		expect(await ask(fileTokens, name)).toEqual(expected);
 	});
 });
 

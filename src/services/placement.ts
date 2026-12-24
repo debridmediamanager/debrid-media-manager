@@ -30,6 +30,7 @@ import {
 	alignTvdb,
 	buildAnimeIndex,
 	fansubShaped,
+	GENERIC,
 	keepImdbOrder,
 	keepParsedNames,
 	lookupAnime,
@@ -74,7 +75,7 @@ import { AsyncLocalStorage, AsyncResource } from 'node:async_hooks';
  * releases they discarded). A caller that starts reading a field decides for itself whether to
  * ask again (zurg's placementReader). Deploys that place nothing differently keep it.
  */
-export const PLACEMENT_RULES = '2026-12-17.1';
+export const PLACEMENT_RULES = '2026-12-24.1';
 
 export interface PlaceRequest {
 	name: string;
@@ -1261,40 +1262,126 @@ async function namesakeLook(
 	).length;
 	const count = (answer: PlacedRelease) =>
 		answer.files.filter((file) => file.season !== null).length;
-	if (!numbered || count(placed) >= numbered) return placed;
+	const parsed = parseName(release.name);
+	const title = letters(parsed.title);
+	const country = countryOf(parsed.title);
+	// a release named for another country's series than the show it was placed on, which numbers its
+	// episodes too, is not that show's: `survivor.au.s10e23` on the American Survivor
+	const shown = country && placed.tmdbId !== null ? await sources.show(placed.tmdbId) : null;
+	const foreign = Boolean(
+		country &&
+		shown?.origin_country?.length &&
+		!shown.origin_country.includes(country.code) &&
+		![shown.name, shown.original_name].some(
+			(name) => typeof name === 'string' && letters(name) === title
+		)
+	);
+	const here = foreign ? 0 : count(placed);
+	if (!numbered || here >= numbered) return placed;
 	// a number by a day written year, month and day is a site's scene, no episode: `Freeze.25.03.21…`
 	if (unnamed && SHORT_DATE.test(release.name)) return placed;
-	const title = letters(parseName(release.name).title);
-	if (title.length < 4) return placed;
-	const named = ((await sources.searchTv(parseName(release.name).title))?.results ?? [])
-		.map((row: any) => row?.id)
-		.filter((id: unknown): id is number => typeof id === 'number' && id !== placed.tmdbId)
-		.slice(0, 8);
-	const better: PlacedRelease[] = [];
-	for (const tmdbId of named) {
-		const details = await sources.show(tmdbId);
+	// a title of three letters or fewer is searched for only beside a season's number, and only one
+	// show of that name answers it: `24.S04E18.1080p.DSNP.WEB-DL`, never Time Bokan's season "24"
+	const short = title.length < 4;
+	if (
+		!title ||
+		(short && !/(?:^|[\s._-])s\d{1,2}(?:[\s._-]*e\d{1,3})?(?![a-z\d])/i.test(release.name))
+	)
+		return placed;
+	const rows = async (query: string) =>
+		((await sources.searchTv(query))?.results ?? []).filter(
+			(row: any) => typeof row?.id === 'number' && row.id !== placed.tmdbId
+		);
+	const found: any[] = (await rows(parsed.title)).slice(0, 8);
+	const add = (more: any[]) => {
+		const known = new Set(found.map((row) => row.id));
+		found.push(...more.filter((row) => !known.has(row.id)).slice(0, 8));
+	};
+	// a year its name gives may be the title's own: `Space.1999.S02` is Space: 1999
+	const whole = parsed.year ? `${title}${parsed.year}` : null;
+	if (whole) add(await rows(`${parsed.title} ${parsed.year}`));
+	if (country)
+		add(
+			(await rows(country.title)).filter((row: any) =>
+				row.origin_country?.includes(country.code)
+			)
+		);
+	const dated: number[] = [];
+	const exact: number[] = [];
+	const local: number[] = [];
+	for (const { id } of found) {
+		const details = await sources.show(id);
 		const names = [
 			details?.name,
 			details?.original_name,
-			...((details?.seasons as any[]) ?? []).map((row) => row?.name),
-		];
-		if (!names.some((name) => typeof name === 'string' && letters(name) === title)) continue;
-		const external = details?.external_ids?.imdb_id;
-		const imdbId =
-			typeof external === 'string' && /^tt\d{7,}$/.test(external) ? external : null;
-		const there = await placeOnShow(
-			release,
-			{ kind: 'tv', imdbId, tmdbId },
-			false,
-			sources,
-			anime
-		);
-		if (!there.skipped && count(there) > count(placed)) better.push(there);
+			...(short ? [] : ((details?.seasons as any[]) ?? []).map((row) => row?.name)),
+		].flatMap((name) => (typeof name === 'string' ? [letters(name)] : []));
+		if (whole && names.includes(whole)) dated.push(id);
+		else if (names.includes(title)) exact.push(id);
+		else if (
+			country &&
+			details?.origin_country?.includes(country.code) &&
+			names.some((name) => country.names.includes(name))
+		)
+			local.push(id);
+	}
+	if (short && exact.length !== 1) return placed;
+	const on = async (ids: number[]) => {
+		const better: PlacedRelease[] = [];
+		for (const tmdbId of ids) {
+			const external = (await sources.show(tmdbId))?.external_ids?.imdb_id;
+			const imdbId =
+				typeof external === 'string' && /^tt\d{7,}$/.test(external) ? external : null;
+			const there = await placeOnShow(
+				release,
+				{ kind: 'tv', imdbId, tmdbId },
+				false,
+				sources,
+				anime
+			);
+			if (!there.skipped && count(there) > here) better.push(there);
+		}
+		return better;
+	};
+	// of shows of one name, those begun in the year it gives are what it means: `Deal.or.No.Deal.2023`
+	// is not 2005's, though only that lists its S3E23
+	const begun: number[] = [];
+	for (const id of parsed.year ? exact : []) {
+		if (String((await sources.show(id))?.first_air_date ?? '').startsWith(`${parsed.year}`))
+			begun.push(id);
+	}
+	// a name that is a show's whole is that show's: `This.Is.Us` is no American `This Is`
+	const named = [dated, begun, exact, local].find((ids) => ids.length) ?? [];
+	const better = await on(named);
+	// two begun that year, and one lists the episode: the other's list may only be behind, so its
+	// title says whose it is (`S02E114.Dave`, a British contestant, on the South African series)
+	if (named === begun && begun.length > 1 && better.length === 1) {
+		const { alike, other } = await titledSo(release, better[0], sources);
+		return alike > other ? better[0] : placed;
 	}
 	const most = better.filter((there) => count(there) === Math.max(...better.map(count)));
-	const made = most.length > 1 ? await streamedOn(release, most, sources) : most;
+	const agreed = most.length > 1 ? await titledAlike(release, most, sources) : most;
+	const then = agreed.length > 1 ? await begunIn(parsed.year, agreed, sources) : agreed;
+	const made = then.length > 1 ? await streamedOn(release, then, sources) : then;
 	const timed = made.length > 1 ? await runsAsLong(release, made, sources) : made;
-	const [best, ...tied] = timed.length > 1 ? await tvdbTitled(release, timed, sources) : timed;
+	// a show named otherwise is the release's where its episodes are titled as the files are, and no
+	// show of the very name could be: `101.Dalmatians.S02E53`, TMDB's 101 Dalmatians: The Series
+	if (unnamed && !short && (!named.length || (most.length > 1 && !agreed.length))) {
+		const proven: PlacedRelease[] = [];
+		for (const there of await on(
+			found.map((row) => row.id).filter((id: number) => !named.includes(id))
+		)) {
+			const { alike, other, letters: length } = await titledSo(release, there, sources);
+			if (alike && !other && length >= 8) proven.push(there);
+		}
+		return proven.length === 1 ? proven[0] : placed;
+	}
+	// a rip of a streaming service leaves the year out of a remake's name too (both MacGyvers are on
+	// Prime Video), so there a name without one says nothing
+	const [best, ...tied] =
+		timed.length > 1 && !servedBy(release.name)
+			? await tvdbTitled(release, timed, sources)
+			: timed;
 	return best && !tied.length ? best : placed;
 }
 
@@ -1408,13 +1495,155 @@ const SHORT_DATE = /(?<!\d)\d{2}([\s._-])(?:0[1-9]|1[0-2])\1(?:0[1-9]|[12]\d|3[0
 
 // The service a scene name says it was taken from, as TMDB's network id: `Kingdom.S02E02.1080p.NF.
 // WEB-DL…-ExREN` is Netflix's Korean Kingdom, beside three other Kingdoms that hold an S02E02
-const SERVICES: [RegExp, number][] = [
-	[/(?:^|[\s._-])NF(?=[\s._-]|$)/i, 213], // Netflix
-	[/(?:^|[\s._-])AMZN(?=[\s._-]|$)/i, 1024], // Prime Video
-	[/(?:^|[\s._-])DSNP(?=[\s._-]|$)/i, 2739], // Disney+
-	[/(?:^|[\s._-])ATVP(?=[\s._-]|$)/i, 2552], // Apple TV
-	[/(?:^|[\s._-])HULU(?=[\s._-]|$)/i, 453], // Hulu
+const SERVICES: [RegExp, number[]][] = [
+	[/(?:^|[\s._-])NF(?=[\s._-]|$)/i, [213]], // Netflix
+	[/(?:^|[\s._-])AMZN(?=[\s._-]|$)/i, [1024]], // Prime Video
+	[/(?:^|[\s._-])DSNP(?=[\s._-]|$)/i, [2739]], // Disney+
+	[/(?:^|[\s._-])ATVP(?=[\s._-]|$)/i, [2552]], // Apple TV
+	[/(?:^|[\s._-])HULU(?=[\s._-]|$)/i, [453]], // Hulu
+	[/(?:^|[\s._-])ALL4(?=[\s._-]|$)/i, [26]], // Channel 4
+	[/(?:^|[\s._-])iP(?=[\s._-]|$)/, [4, 332]], // BBC iPlayer: BBC One, BBC Two
 ];
+
+const servedBy = (name: string) => SERVICES.find(([tag]) => tag.test(name))?.[1];
+// the networks above whose shows are on no rival service
+const STREAMERS = [213, 1024, 2739, 2552];
+
+// The country a release's name says a show is of, after its title: `Survivor.AU`, `Love.Island.US`.
+// ponytail: the countries releases were seen to name; add one when it turns up
+const COUNTRIES: [RegExp, string, string[]][] = [
+	[/\s(?:USA?)$/i, 'US', ['us', 'usa']],
+	[/\s(?:UK|GB)$/i, 'GB', ['uk']],
+	[/\s(?:AU|AUS)$/i, 'AU', ['au', 'australia', 'australian']],
+	[/\sNZ$/i, 'NZ', ['nz', 'newzealand']],
+	[/\s(?:ZA|SA)$/i, 'ZA', ['za', 'southafrica']],
+	[/\sCA$/i, 'CA', ['ca', 'canada']],
+	[/\sKR$/i, 'KR', ['kr', 'korea']],
+];
+function countryOf(name: string): { title: string; code: string; names: string[] } | null {
+	const [tag, code, words] = COUNTRIES.find(([ending]) => ending.test(name)) ?? [];
+	if (!tag || !code || !words) return null;
+	const title = name.replace(tag, '').trim();
+	const own = letters(title);
+	if (own.length < 3) return null;
+	return { title, code, names: [own, ...words.flatMap((word) => [own + word, word + own])] };
+}
+
+/**
+ * How many of a release's files are titled as the episode they are placed on, and how many
+ * otherwise, with the letters of the longest title alike. Where TMDB calls it `Episode 5`, which says
+ * neither, TVDB's title at the file's own numbers does: the British Shameless' S6E5 is its
+ * "Miscarriage of Marriage", as the file is.
+ */
+async function titledSo(
+	release: PlaceRequest,
+	there: PlacedRelease,
+	sources: PlacementSources
+): Promise<{ alike: number; other: number; letters: number }> {
+	const single = release.files.length === 1;
+	const tvdbId = (await sources.show(there.tmdbId!))?.external_ids?.tvdb_id;
+	const listed = (tvdbId ? await sources.tvdbEpisodes?.(tvdbId) : null) ?? [];
+	const score = { alike: 0, other: 0, letters: 0 };
+	const own = (name: unknown) => {
+		const text = typeof name === 'string' ? titleText(name)?.whole : undefined;
+		return text && !GENERIC.test(text) ? letters(text) : '';
+	};
+	for (const [at, file] of there.files.entries()) {
+		if (file.season === null || file.episode === null) continue;
+		const { folder, path } = release.files[at];
+		const numbers = fileNumbers(release.name, folder, path, single);
+		if (!numbers) continue;
+		const title =
+			titleOf(path.split('/').pop() ?? path, numbers)?.whole ??
+			(single ? titleOf(release.name, numbers)?.whole : undefined);
+		if (!title || GENERIC.test(title)) continue;
+		const asked = letters(title);
+		const rows = (await sources.season(there.tmdbId!, file.season))?.episodes ?? [];
+		const name =
+			own(rows.find((row: any) => row?.episode_number === file.episode)?.name) ||
+			own(
+				listed.find(
+					(row) => row.seasonNumber === numbers.season && row.number === numbers.episode
+				)?.name
+			);
+		if (!asked || !name) continue;
+		const alike =
+			asked === name ||
+			(Math.min(asked.length, name.length) >= 4 &&
+				(asked.includes(name) ||
+					name.includes(asked) ||
+					distance(asked, name) <= Math.floor(name.length / 5)));
+		// a title of two or three letters is as likely a tag
+		if (!alike && asked.length < 4) continue;
+		score[alike ? 'alike' : 'other']++;
+		if (alike) score.letters = Math.max(score.letters, Math.min(asked.length, name.length));
+	}
+	return score;
+}
+
+/**
+ * Of shows a release places as well on, those whose episodes are titled as its files are:
+ * `Shameless.S07E05.Own.Your.Shit` is the American series', not the British. Shows whose own
+ * titles there differ are ruled out even where none agrees, as `Horizon.High` rules out every
+ * Spider-Man whose S1E2 is another story.
+ */
+async function titledAlike(
+	release: PlaceRequest,
+	shows: PlacedRelease[],
+	sources: PlacementSources
+): Promise<PlacedRelease[]> {
+	const scores = await Promise.all(
+		shows.map(async (there) => {
+			const { alike, other } = await titledSo(release, there, sources);
+			return alike - other;
+		})
+	);
+	const best = Math.max(...scores);
+	return best < 0 ? [] : shows.filter((_, at) => scores[at] === best);
+}
+
+/**
+ * Of shows a release places as well on, the one that began in the year its name gives, else the
+ * one whose season or episode it is placed on aired then, else the one that began a year either side of it:
+ * `Deal.or.No.Deal.UK.2023.S02E66` is the series of 2023, `The.Equalizer.2023.S03E10` the one
+ * that aired it.
+ */
+async function begunIn(
+	year: number | null,
+	shows: PlacedRelease[],
+	sources: PlacementSources
+): Promise<PlacedRelease[]> {
+	if (!year) return shows;
+	const yearIn = (date: unknown) =>
+		typeof date === 'string' && date ? Number(date.slice(0, 4)) : null;
+	const years = await Promise.all(
+		shows.map(async (there) => {
+			const details = await sources.show(there.tmdbId!);
+			const file = there.files.find((file) => file.season);
+			const season = details?.seasons?.find(
+				(row: any) => row?.season_number === file?.season
+			);
+			const episode = file?.season
+				? (await sources.season(there.tmdbId!, file.season))?.episodes?.find(
+						(row: any) => row?.episode_number === file.episode
+					)
+				: undefined;
+			return {
+				began: yearIn(details?.first_air_date),
+				aired: [yearIn(season?.air_date), yearIn(episode?.air_date)],
+			};
+		})
+	);
+	for (const fits of [
+		(at: number) => years[at].began === year,
+		(at: number) => years[at].aired.includes(year),
+		(at: number) => Math.abs((years[at].began ?? 0) - year) === 1,
+	]) {
+		const then = shows.filter((_, at) => fits(at));
+		if (then.length) return then;
+	}
+	return shows;
+}
 
 /** Of shows a release places as well on, those TMDB lists as made for the service its name says it was taken from. */
 async function streamedOn(
@@ -1422,16 +1651,23 @@ async function streamedOn(
 	shows: PlacedRelease[],
 	sources: PlacementSources
 ): Promise<PlacedRelease[]> {
-	const network = SERVICES.find(([tag]) => tag.test(release.name))?.[1];
-	if (network === undefined) return shows;
-	const made = await Promise.all(
+	const networks = servedBy(release.name);
+	if (!networks) return shows;
+	const networksOf = await Promise.all(
 		shows.map(async (there) =>
-			((await sources.show(there.tmdbId!))?.networks ?? []).some(
-				(row: any) => row?.id === network
-			)
+			((await sources.show(there.tmdbId!))?.networks ?? []).map((row: any) => row?.id)
 		)
 	);
-	return shows.filter((_, at) => made[at]);
+	const made = shows.filter((_, at) =>
+		networksOf[at].some((id: number) => networks.includes(id))
+	);
+	if (made.length) return made;
+	// a service carries what others made too, but never a rival's own: `Big.Mouth.S01E01.1080p.DSNP`
+	// is the Korean drama, not Netflix's cartoon
+	return shows.filter(
+		(_, at) =>
+			!networksOf[at].length || networksOf[at].some((id: number) => !STREAMERS.includes(id))
+	);
 }
 
 // A film a show's release carries beside its episodes: `[Movie 02] Heroes Rising`, `One Piece Movie
@@ -2931,10 +3167,12 @@ async function placeFiles(
 		numbers[at]!.season === null || Boolean(numbers[at]!.coded || numbers[at]!.borrowed);
 	// a file its name dates, before its number, to years before the show began is another show's: the
 	// 1939 serial's `Buck Rogers 1939 E02 Tragedy on Saturn`, in a pack of 1979's Buck Rogers in the
-	// 25th Century, is no S1E2 of it
+	// 25th Century, is no S1E2 of it. Its specials count: A Bit of Fry and Laurie's pilot is of 1987 and
+	// The Chosen's of 2017, the year their packs give (`A Bit of Fry and Laurie 1987 S01E01`), two
+	// years before their first seasons
 	const began = Math.min(
 		...placement.seasons.flatMap((row) =>
-			row.season > 0 && row.airDate ? [Number(row.airDate.slice(0, 4))] : []
+			row.airDate ? [Number(row.airDate.slice(0, 4))] : []
 		)
 	);
 	const earlier = (at: number) => {
