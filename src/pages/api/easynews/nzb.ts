@@ -10,7 +10,7 @@ import { isStoreConfigured } from '@/services/newznab/store';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { BLOCKED_MESSAGE } from '@/services/takedown/blocklist';
 import { nzbAttachment, safeNzbName } from '@/utils/nzbName';
-import { NzbSanitizeError } from '@/utils/nzbSanitize';
+import { NzbSanitizeError, removedHeader } from '@/utils/nzbSanitize';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 /**
@@ -68,7 +68,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	}
 
 	res.setHeader('Cache-Control', 'private, no-store');
-	res.setHeader('X-Nzb-Removed', cleaned.removed.join('; ').replace(/[^\x20-\x7e]/g, '') || '-');
+	res.setHeader('X-Nzb-Removed', removedHeader(cleaned.removed));
 	res.setHeader('Content-Type', 'application/x-nzb; charset=utf-8');
 	res.setHeader('Content-Disposition', nzbAttachment(safeNzbName(splitEasynewsPath(path).name)));
 	return res.status(200).send(cleaned.xml);

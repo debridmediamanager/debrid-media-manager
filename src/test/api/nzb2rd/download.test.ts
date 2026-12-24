@@ -4,7 +4,7 @@ import { fetchNzb } from '@/services/nzb2rd';
 import { repository } from '@/services/repository';
 import recordedMarkers from '@/test/fixtures/transfers/failed-marker-polls-2026-10-07.json';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/repository');
 vi.mock('@/services/nzb2rd', async (importOriginal) => {
@@ -47,11 +47,18 @@ const run = async (query: Record<string, string>, method = 'GET') => {
 };
 
 beforeEach(() => {
+	vi.stubEnv('NEWZNAB_TOKEN_SECRET', 'a'.repeat(64));
+	_resetTokenSecretForTest();
 	vi.clearAllMocks();
 	mockFetchNzb.mockResolvedValue(RAW);
 	vi.mocked(repository).getUsenetCopies = vi.fn().mockResolvedValue([]);
 	vi.mocked(repository).getNzb2rdTransfers = vi.fn().mockResolvedValue([]);
 	vi.mocked(repository).getUsenetDead = vi.fn().mockResolvedValue([]);
+});
+
+afterAll(() => {
+	vi.unstubAllEnvs();
+	_resetTokenSecretForTest();
 });
 
 describe('GET /api/nzb2rd/download', () => {
@@ -83,7 +90,9 @@ describe('GET /api/nzb2rd/download', () => {
 	it('falls back to the release id when no title is given', async () => {
 		const res = await run({ id: 'ds:abc123' });
 
-		expect(res._getHeaders()['Content-Disposition']).toContain('filename="dsabc123.nzb"');
+		expect(res._getHeaders()['Content-Disposition']).toContain(
+			`filename="${encryptReleaseId('ds', 'abc123')}.nzb"`
+		);
 	});
 
 	// A colon is illegal in a filename on Windows and is what separates the
@@ -210,9 +219,13 @@ describe('GET /api/nzb2rd/download of a posting known dead', () => {
 			'filename="My.Release.1080p.nzb"'
 		);
 		// The rest for nzb2rd to fall back to, the dead one last.
-		expect(res._getData()).toContain('<meta type="x-dmm-alternates">ds:c,ds:abc123</meta>');
+		expect(res._getData()).toContain(
+			`<meta type="x-dmm-alternates">${encryptReleaseId('ds', 'c')},${encryptReleaseId('ds', 'abc123')}</meta>`
+		);
 		// Named as what it is, so a report of it marks the copy.
-		expect(res._getData()).toContain('<meta type="x-dmm-id">ah:b</meta>');
+		expect(res._getData()).toContain(
+			`<meta type="x-dmm-id">${encryptReleaseId('ah', 'b')}</meta>`
+		);
 	});
 });
 
@@ -225,20 +238,45 @@ describe('GET /api/nzb2rd/download naming the other postings', () => {
 		const res = await run({ id: 'ds:abc123', title: 'My.Release.1080p' });
 
 		expect(res._getData()).toMatch(
-			/<nzb [^>]*>\n\t<head>\n\t\t<meta type="x-dmm-id">ds:abc123<\/meta>\n\t\t<meta type="x-dmm-alternates">ah:b,ds:c<\/meta>\n\t<\/head>\n\t<file /
+			/<nzb [^>]*>\n\t<head>\n\t\t<meta type="x-dmm-id">[\w-]+<\/meta>\n\t\t<meta type="x-dmm-alternates">[\w-]+,[\w-]+<\/meta>\n\t<\/head>\n\t<file /
 		);
 	});
 
 	it('names only the posting itself for a release posted once', async () => {
 		const res = await run({ id: 'ds:abc123', title: 'My.Release.1080p' });
-		expect(res._getData()).toContain('<meta type="x-dmm-id">ds:abc123</meta>');
+		expect(res._getData()).toContain(
+			`<meta type="x-dmm-id">${encryptReleaseId('ds', 'abc123')}</meta>`
+		);
 		expect(res._getData()).not.toContain('x-dmm-alternates');
+	});
+
+	// The meta and the file name reach whoever is handed the NZB, and `ds:` names a server.
+	it('leaves the ids out when no secret is set to hide them with', async () => {
+		vi.stubEnv('NEWZNAB_TOKEN_SECRET', '');
+		_resetTokenSecretForTest();
+		const res = await run({ id: 'ds:abc123' });
+
+		expect(res.status).toHaveBeenCalledWith(200);
+		expect(res._getData()).not.toMatch(/x-dmm|abc123/);
+		expect(res._getHeaders()['Content-Disposition']).toContain('filename="release.nzb"');
+	});
+
+	it('names no indexer prefix in what a title page downloads, title or none', async () => {
+		mockRepo.getUsenetCopies = vi.fn().mockResolvedValue(['ah:b']);
+
+		const res = await run({ id: 'ds:abc123' });
+		expect(res._getData()).toContain(
+			`<meta type="x-dmm-id">${encryptReleaseId('ds', 'abc123')}</meta>`
+		);
+		expect(res._getData()).toContain(
+			`<meta type="x-dmm-alternates">${encryptReleaseId('ah', 'b')}</meta>`
+		);
+		expect(res._getData()).not.toMatch(/ds:|ah:|abc123/);
+		expect(res._getHeaders()['Content-Disposition']).not.toMatch(/ds|abc123/);
 	});
 
 	// The copies a Newznab grab lists are tokens, and nzb2rd fetches them back here.
 	it('takes a Newznab token, and answers with tokens', async () => {
-		vi.stubEnv('NEWZNAB_TOKEN_SECRET', 'a'.repeat(64));
-		_resetTokenSecretForTest();
 		mockRepo.getUsenetCopies = vi.fn().mockResolvedValue(['ah:b']);
 
 		const res = await run({ id: encryptReleaseId('ds', 'abc123'), title: 'My.Release.1080p' });
@@ -253,7 +291,5 @@ describe('GET /api/nzb2rd/download naming the other postings', () => {
 		);
 		expect(res._getData()).not.toContain('ah:b');
 		expect(res._getData()).not.toContain('ds:abc123');
-		vi.unstubAllEnvs();
-		_resetTokenSecretForTest();
 	});
 });

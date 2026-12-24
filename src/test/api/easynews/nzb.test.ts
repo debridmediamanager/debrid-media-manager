@@ -86,8 +86,7 @@ describe('POST /api/easynews/nzb', () => {
 			NZB.replace('<file ', '<head><meta type="tag">private-value</meta></head><file ')
 		);
 		const report = header(await run(row), 'X-Nzb-Removed');
-		expect(report).toContain('<meta type="tag">');
-		expect(report).not.toContain('private-value');
+		expect(report).toBe('identifying metadata');
 	});
 
 	it('still hands the NZB over when it cannot be kept', async () => {

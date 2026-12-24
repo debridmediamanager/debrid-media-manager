@@ -1,11 +1,16 @@
-import { decryptReleaseId } from '@/services/newznab/opaqueId';
+import { decryptReleaseId, hasTokenSecret } from '@/services/newznab/opaqueId';
 import { fetchNzb, qualifyReleaseId } from '@/services/nzb2rd';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { BLOCKED_MESSAGE, isNzbBlocked } from '@/services/takedown/blocklist';
 import { asTokens, orderCopies } from '@/services/usenetCopies';
 import { getClientIpFromRequest } from '@/utils/clientIp';
 import { nzbAttachment, safeNzbName } from '@/utils/nzbName';
-import { NzbSanitizeError, removedHeader, sanitizeNzbAsync, withAlternatesMeta } from '@/utils/nzbSanitize';
+import {
+	NzbSanitizeError,
+	removedHeader,
+	sanitizeNzbAsync,
+	withAlternatesMeta,
+} from '@/utils/nzbSanitize';
 import { validateOwnPageRequest } from '@/utils/ownPageRequest';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
@@ -83,7 +88,14 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		return res.status(451).json({ error: BLOCKED_MESSAGE });
 	}
 
-	const name = safeNzbName(typeof title === 'string' && title.trim() ? title : id);
+	// By token whatever it was asked for by: a qualified id names an upstream DMM
+	// uses, and this file and its name may be handed on. nzb2rd takes either.
+	const [served, ...alternates] = hasTokenSecret()
+		? asTokens([copies.id, ...copies.alternates])
+		: [];
+	const name = safeNzbName(
+		typeof title === 'string' && title.trim() ? title : (served ?? 'release')
+	);
 
 	// Readable by the fetch that asked for it, so the toast can say what came off
 	// rather than claiming a clean-up that may have found nothing to do.
@@ -95,10 +107,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	// ten minutes, so a swap for a copy or a changed meta is not an hour stale.
 	res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=86400');
 	// The posting served and the other postings, dead ones last, for nzb2rd to
-	// fall back to; named the way this one was asked for.
-	const [served, ...alternates] = token
-		? asTokens([copies.id, ...copies.alternates])
-		: [copies.id, ...copies.alternates];
+	// fall back to.
 	return res.status(200).send(withAlternatesMeta(cleaned.xml, alternates, served));
 }
 

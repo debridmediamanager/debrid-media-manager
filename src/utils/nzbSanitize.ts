@@ -95,7 +95,7 @@ export function isIndexerToken(value: string): boolean {
  * account number, `\::`, ahead of the real subject. It sat on exactly one
  * subject in each of the 258 library NZBs that carried it.
  */
-const SUBJECT_STAMP_RE = /^\[N3wZ\] \\[A-Za-z0-9]{6}\d{3,8}\\::/;
+const SUBJECT_STAMP_RE = /^\[N3wZ\]\s*\\[A-Za-z0-9]{6}\d{3,8}\\::/;
 
 /**
  * A file whose segments total less than this is a planted-payload candidate.
@@ -176,12 +176,14 @@ interface ParsedFile {
 
 const ATTR_RE = /([\w:.-]+)\s*=\s*("([^"]*)"|'([^']*)')/g;
 const GROUP_RE = /<group\b[^>]*>([\s\S]*?)<\/group>/gi;
-const META_RE = /<meta\b([^>]*)>([\s\S]*?)<\/meta>/gi;
+// A self-closing meta holds nothing, and must not swallow the one after it.
+const META_RE = /<meta\b([^>]*)(?<!\/)>([\s\S]*?)<\/meta>/gi;
 const COMMENT_RE = /<!--[\s\S]*?-->/g;
 const DOCTYPE_RE = /<!DOCTYPE\b/i;
 const QUOTED_NAME_RE = /"([^"]+)"/;
+// Tried only where a word starts, or a long unbroken subject costs its square.
 const BARE_NAME_RE =
-	/(\S+\.(?:par2|rar|r\d{2,3}|\d{3}|mkv|mp4|avi|m4v|mov|ts|nfo|sfv|zip|7z))(?=\s|$)/i;
+	/((?<!\S)\S+\.(?:par2|rar|r\d{2,3}|\d{3}|mkv|mp4|avi|m4v|mov|ts|nfo|sfv|zip|7z))(?=\s|$)/i;
 
 const NAMED_ENTITIES: Record<string, string> = {
 	amp: '&',
@@ -284,12 +286,16 @@ export function quoteFilenameInSubject(subject: string): string {
 }
 
 /**
- * One space wherever the subject has a run of them, outside quoted names. One
- * server writes two before the part count where every other copy of the same
- * posting has one, which tells its copies apart.
+ * One space after the subject's last yEnc marker, past its file name. One server
+ * writes two there where every other copy of the same posting has one, which tells
+ * its copies apart. No other spacing changes: it can be part of an unquoted name.
  */
 function evenSpacing(subject: string): string {
-	return subject.replace(/"[^"]*"|\s+/g, (part) => (part[0] === '"' ? part : ' '));
+	const at = subject.toLowerCase().lastIndexOf('yenc');
+	if (at < 0) return subject;
+	const rest = subject.slice(at + 4);
+	if (!/^\s/.test(rest) || rest.includes('"')) return subject;
+	return `${subject.slice(0, at + 4)} ${rest.trimStart()}`.trimEnd();
 }
 
 /**

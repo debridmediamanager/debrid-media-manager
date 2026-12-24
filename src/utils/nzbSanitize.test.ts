@@ -295,7 +295,6 @@ describe('sanitizeNzb head metas', () => {
 		expect(result.removed).toEqual(['<meta type="category">']);
 	});
 
-
 	// newznab's spelling of the same field. Emitting both would let a downstream
 	// reader pick either one and get a different job name.
 	it('normalises title to name on output', () => {
@@ -757,11 +756,45 @@ describe('sanitizeNzb across servers', () => {
 
 	it('leaves the spaces inside a quoted filename alone', () => {
 		const { xml } = sanitizeNzb(
-			`<nzb><file subject="[1/1]  - &quot;Two  Spaces.mkv&quot;  yEnc  (1/1)"><groups><group>a.b.c</group></groups><segments>
+			`<nzb><file subject="[1/1] - &quot;Two  Spaces.mkv&quot; yEnc  (1/1)"><groups><group>a.b.c</group></groups><segments>
 			<segment bytes="739000" number="1">part1@news</segment>
 		</segments></file></nzb>`
 		);
 
 		expect(xml).toContain('subject="[1/1] - &quot;Two  Spaces.mkv&quot; yEnc (1/1)"');
+	});
+});
+
+describe('sanitizeNzb review cases', () => {
+	const nzb = (subject: string, head = '') =>
+		`<nzb>${head}<file subject="${subject}"><groups><group>a.b.c</group></groups><segments><segment bytes="739000" number="1">part1@news</segment></segments></file></nzb>`;
+
+	it('cuts an account stamp however it is spaced', () => {
+		const { xml } = sanitizeNzb(
+			nzb('[N3wZ]  \\Ab3Cd9100001\\::[1/1] &quot;a.mkv&quot; yEnc (1/1)')
+		);
+		expect(xml).not.toMatch(/N3wZ|9100001/);
+		expect(xml).toContain('subject="[1/1] &quot;a.mkv&quot; yEnc (1/1)"');
+	});
+
+	it('keeps the password that follows a self-closing meta', () => {
+		const { xml } = sanitizeNzb(
+			nzb(
+				'&quot;a.mkv&quot;',
+				'<head><meta type="category"/><meta type="password">pw1</meta></head>'
+			)
+		);
+		expect(xml).toContain('<meta type="password">pw1</meta>');
+	});
+
+	it('changes no spacing but the run after yEnc, so an unquoted name keeps its own', () => {
+		const { xml } = sanitizeNzb(nzb('[Two  Spaces]  Some  Name.flac yEnc  (1/1)'));
+		expect(xml).toContain('subject="[Two  Spaces]  Some  Name.flac yEnc (1/1)"');
+	});
+
+	it('reads a long subject without a file name in linear time', () => {
+		const started = performance.now();
+		sanitizeNzb(nzb('a'.repeat(60_000)));
+		expect(performance.now() - started).toBeLessThan(500);
 	});
 });
