@@ -136,6 +136,14 @@
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
 }
 
+/* A title can list hundreds of releases. Cards away from the screen are not laid out or
+   painted until they come near it; find-in-page and links still reach them. The size
+   stands in for a card never drawn yet, `auto` remembers the real one after that. */
+.result-grid > * {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 19rem auto 13rem;
+}
+
 .result-grid .haptic-sm {
 	min-height: 1.5rem;
 	max-width: 100%;
