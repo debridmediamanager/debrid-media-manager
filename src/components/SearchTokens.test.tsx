@@ -1,3 +1,4 @@
+import { quickSearch } from '@/utils/quickSearch';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -111,6 +112,22 @@ describe('SearchTokens', () => {
 
 		// The hyphen should become optional: spider-?man
 		expect(onTokenClick).toHaveBeenCalledWith('spider-?man');
+	});
+
+	it.each([
+		['(500) Days of Summer', '2009', '(500)', '500.Days.of.Summer.2009.1080p'],
+		['[REC]', '2007', '[rec]', 'REC.2007.1080p'],
+		['*batteries not included', '1987', '*batteries', 'Batteries.Not.Included.1987'],
+	])('offers a token for %s that finds its releases', async (title, year, label, release) => {
+		const onTokenClick = vi.fn();
+		render(<SearchTokens title={title} year={year} onTokenClick={onTokenClick} />);
+		await userEvent.setup().click(screen.getByText(label));
+
+		const rows = [
+			{ title: release, hash: 'a' },
+			{ title: 'Unrelated.Film', hash: 'b' },
+		];
+		expect(quickSearch(onTokenClick.mock.calls[0][0], rows as any[])).toEqual([rows[0]]);
 	});
 
 	it('leaves alphanumeric-only tokens unchanged in filter', async () => {

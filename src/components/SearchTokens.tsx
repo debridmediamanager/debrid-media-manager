@@ -1,3 +1,4 @@
+import { escapeRegExp } from 'lodash';
 import { FC, useMemo } from 'react';
 
 interface SearchTokensProps {
@@ -9,10 +10,11 @@ interface SearchTokensProps {
 
 /**
  * Make non-alphanumeric characters optional in the regex filter value
- * e.g. "spider-man" → "spider-?man", "re:coded" → "re:?coded"
+ * e.g. "spider-man" → "spider-?man", "re:coded" → "re:?coded". One that means
+ * something in a regex is escaped: "(500)" → "\\(?500\\)?"
  */
 function makeSymbolsOptional(word: string): string {
-	return word.replace(/([^a-z0-9])/g, '$1?');
+	return word.replace(/[^a-z0-9]/g, (c) => `${escapeRegExp(c)}?`);
 }
 
 interface Token {
