@@ -64,7 +64,16 @@ async function listedTorrent(key: string, id: number): Promise<TorBoxTorrentInfo
 
 async function torboxFiles(key: string, hash: string): Promise<TorrentFiles> {
 	const addedAt = Date.now();
-	const added = await createTorrent(key, { magnet: hash, add_only_if_cached: true, seed: '3' });
+	const added = await createTorrent(key, {
+		magnet: hash,
+		add_only_if_cached: true,
+		seed: '3',
+	}).catch((error) => {
+		// a miss is an error status: 400 in September, 404 on 2026-12-24, told apart by its body
+		if (error?.response?.data?.error === 'DOWNLOAD_NOT_CACHED')
+			throw new NotCachedError(error.response.data.detail);
+		throw error;
+	});
 	const torrentId = added.data?.torrent_id;
 	if (!added.success || !torrentId)
 		throw new NotCachedError(added.detail || 'TorBox does not have it cached');

@@ -58,6 +58,35 @@ describe('TorBox', () => {
 		expect(deleteTorrent).toHaveBeenCalledWith('key', 177207379);
 	});
 
+	it.each([400, 404])('takes a cached-only miss answered %s for not cached', async (status) => {
+		// TorBox's answer to a hash it does not hold, 404 on 2026-12-24 (400 on 2026-09-18). Read as
+		// a failure, it told readers TorBox could not be reached, 330 times that day.
+		vi.mocked(createTorrent).mockRejectedValue(
+			Object.assign(new Error(`Request failed with status code ${status}`), {
+				response: {
+					status,
+					data: {
+						success: false,
+						error: 'DOWNLOAD_NOT_CACHED',
+						detail: 'Torrent not found in cache. Disable the add only if cached parameter to add the download.',
+						data: null,
+					},
+				},
+			})
+		);
+		await expect(listTorrentFiles('tb', 'key', 'a'.repeat(40))).rejects.toBeInstanceOf(
+			NotCachedError
+		);
+	});
+
+	it('leaves any other 404 of the add a failure', async () => {
+		const notFound = Object.assign(new Error('Request failed with status code 404'), {
+			response: { status: 404, data: { detail: 'Not Found' } },
+		});
+		vi.mocked(createTorrent).mockRejectedValue(notFound);
+		await expect(listTorrentFiles('tb', 'key', 'a'.repeat(40))).rejects.toBe(notFound);
+	});
+
 	it("never deletes a torrent the user's list already held", async () => {
 		// Re-adding returns the existing torrent with its original created_at.
 		vi.mocked(getTorrentList).mockResolvedValue(listing('2026-11-02T08:00:00Z') as never);
