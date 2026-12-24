@@ -31,7 +31,9 @@ describe('HashImdbService', () => {
 		(prismaMock.hashImdb.findFirst as Mock).mockReset();
 		(prismaMock.hashImdb.findMany as Mock).mockReset();
 		(prismaMock.hashImdb.updateMany as Mock).mockReset();
-		(prismaMock.hashImdb.createMany as Mock).mockReset();
+		(prismaMock.hashImdb.createMany as Mock)
+			.mockReset()
+			.mockImplementation(async ({ data }) => ({ count: data.length }));
 	});
 
 	describe('upsertBatch', () => {
@@ -99,6 +101,17 @@ describe('HashImdbService', () => {
 				where: { id: { in: ['def456'] } },
 				data: { updatedAt: expect.any(Date) },
 			});
+		});
+
+		it('numbers a title again when another request took its id meanwhile', async () => {
+			prismaMock.hashImdb.findMany
+				.mockResolvedValueOnce([])
+				.mockResolvedValueOnce([{ id: 'abc123', hash: 'abc123', imdbId: 'tt0000009' }]);
+			prismaMock.hashImdb.createMany.mockResolvedValueOnce({ count: 0 });
+
+			const results = await service.upsertBatch([{ hash: 'abc123', imdbId: 'tt0000001' }]);
+
+			expect(results).toEqual([{ id: 'abc123-1', created: true }]);
 		});
 
 		it('handles empty batch', async () => {

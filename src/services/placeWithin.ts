@@ -25,50 +25,63 @@ type Placed = { releases: PlacedRelease[]; complete: boolean };
 
 /**
  * `placeReleases`, answered by `answerBy` whatever is still being placed: those releases are
- * `skipped`, and `settled` resolves once their work ends (null where none is left). `deadline` starts no release past it but
- * never cut one short, so a batch of long packs outran zurg's 60 s; zurg dropped the answer and sent
- * the same batch ten minutes on, for ever (2026-12-24: eight of them, a tenth of dmm_web's CPU).
- * What such a call places is kept an hour, so the next one starts where it ended. An answer its
- * caller got is never kept: placing it again reads whatever has changed since.
+ * `skipped`, and `settled` resolves once their work ends (null where none is left). `deadline`
+ * starts no release past it but never cut one short, so a batch of long packs outran zurg's 60 s;
+ * zurg dropped the answer and sent the same batch ten minutes on, for ever (2026-12-24: eight of
+ * them, a tenth of dmm_web's CPU). What is placed for a caller that is not there to take it is
+ * kept an hour, so its next call starts where this one ended, and dropped once a caller has it:
+ * placing it again reads whatever has changed since.
  */
 export async function placeWithin(
 	releases: PlaceRequest[],
 	identify: Identify,
 	sources: PlacementSources,
-	{
-		deadline,
-		answerBy,
-		gone = () => false,
-	}: { deadline: number; answerBy: number; gone?: () => boolean }
-): Promise<Placed & { settled: Promise<unknown> | null }> {
+	{ deadline, answerBy }: { deadline: number; answerBy: number }
+): Promise<
+	Placed & {
+		settled: Promise<unknown> | null;
+		/** To call with whether the caller was still there when the answer was written. */
+		sent: (reached: boolean) => Promise<void>;
+	}
+> {
 	const keys = releases.map(keyOf);
 	const kept = await cache().get(keys);
 	const out: (PlacedRelease | undefined)[] = kept.map((value) =>
 		value ? (JSON.parse(value) as PlacedRelease) : undefined
 	);
 	const left = releases.flatMap((_, at) => (out[at] ? [] : [at]));
-	let late = false;
-	const keep = (at: number, placed: PlacedRelease) =>
-		placed.skipped
-			? Promise.resolve()
-			: cache()
-					.set([[keys[at], JSON.stringify(placed), KEPT_SECONDS]])
-					.catch((error) => console.error('Failed to keep a late placement', error));
-	const answer = (): Placed => {
-		const all = releases.map((release, at) => out[at] ?? skipped(release));
-		return { releases: all, complete: all.every((release) => !release.skipped) };
+	const keep = async (at: number, placed: PlacedRelease | undefined) => {
+		if (!placed || placed.skipped) return;
+		await cache().set([[keys[at], JSON.stringify(placed), KEPT_SECONDS]]);
 	};
-	if (!left.length) return { ...answer(), settled: null };
+	const answer = (settled: Promise<unknown> | null) => {
+		const all = releases.map((release, at) => out[at] ?? skipped(release));
+		return {
+			releases: all,
+			complete: all.every((release) => !release.skipped),
+			settled,
+			sent: async (reached: boolean) => {
+				if (!reached) await Promise.all(left.map((at) => keep(at, out[at])));
+				else {
+					// an empty value reads as none
+					const taken = keys.filter((_, at) => kept[at]);
+					if (taken.length) await cache().set(taken.map((key) => [key, '', 1]));
+				}
+			},
+		};
+	};
+	if (!left.length) return answer(null);
 
+	let late = false;
 	const work = placeReleases(
 		left.map((at) => releases[at]),
 		identify,
 		sources,
 		deadline,
 		(n, placed) => {
-			// an answer already sent stays as it was sent
-			if (!late) out[left[n]] = placed;
-			if (late || gone()) void keep(left[n], placed);
+			// an answer already given stays as it was
+			if (late) void keep(left[n], placed);
+			else out[left[n]] = placed;
 		}
 	);
 	let timer: ReturnType<typeof setTimeout> | undefined;
@@ -78,10 +91,8 @@ export async function placeWithin(
 	const first = await Promise.race([work, limit]).finally(() => clearTimeout(timer));
 	if (first === 'late') {
 		late = true;
-		const settled = work.catch((error) => console.error('Late placement failed', error));
-		return { ...answer(), settled };
+		return answer(work.catch((error) => console.error('Late placement failed', error)));
 	}
 	first.releases.forEach((placed, n) => (out[left[n]] = placed));
-	if (gone()) await Promise.all(left.map((at) => keep(at, out[at] ?? skipped(releases[at]))));
-	return { ...answer(), settled: null };
+	return answer(null);
 }

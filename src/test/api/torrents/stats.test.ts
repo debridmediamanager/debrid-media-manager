@@ -81,7 +81,7 @@ describe('/api/torrents/stats', () => {
 
 		await handler(req, res);
 
-		expect(mockScrapeTorrent).toHaveBeenCalledWith('a'.repeat(40));
+		expect(mockScrapeTorrent).toHaveBeenCalledWith('a'.repeat(40), expect.any(Function));
 		expect(mockUpsertTrackerStats).toHaveBeenCalledWith(
 			expect.objectContaining({ hash: 'a'.repeat(40) })
 		);

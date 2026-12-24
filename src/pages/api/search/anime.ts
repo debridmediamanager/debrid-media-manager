@@ -22,7 +22,7 @@ const CATALOG_URL = (keyword: string) =>
  */
 async function searchViaStremioAddon(keyword: string): Promise<number[] | null> {
 	try {
-		const res = await fetch(CATALOG_URL(keyword));
+		const res = await fetch(CATALOG_URL(keyword), { signal: AbortSignal.timeout(10_000) });
 		if (res.ok === false) return null;
 		const body = await res.json();
 		if (!Array.isArray(body?.metas)) return null;

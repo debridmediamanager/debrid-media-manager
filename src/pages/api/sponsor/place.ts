@@ -134,7 +134,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		const placed = await placeWithin(releases, identify, cachedSources, {
 			deadline: started + BUDGET_MS,
 			answerBy: started + ANSWER_MS,
-			gone: () => res.destroyed,
 		});
 		settled = placed.settled;
 		const parts = releases[0].parts;
@@ -149,13 +148,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 					: release;
 			})
 		);
-		// kept to improve the rules; never fails the answer
-		await misses
+		// kept to improve the rules; never fails or holds up the answer
+		void misses
 			.record(releases, placed.releases, PLACEMENT_RULES)
 			.catch((error) => console.error('Failed to record placement misses', error));
-		return res
-			.status(200)
-			.json({ releases: named, complete: placed.complete, rules: PLACEMENT_RULES });
+		const reached = !res.destroyed;
+		res.status(200).json({
+			releases: named,
+			complete: placed.complete,
+			rules: PLACEMENT_RULES,
+		});
+		await placed.sent(reached);
+		return;
 	} catch (error) {
 		console.error('Failed to place sponsor releases', error);
 		return res.status(500).json({ error: 'Internal server error' });

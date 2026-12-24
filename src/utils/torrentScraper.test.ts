@@ -62,13 +62,20 @@ describe('torrentScraper', () => {
 				if (opts.announce.includes('one'))
 					cb(null, { complete: 5, incomplete: 3, downloaded: 100 });
 			});
-			const stats = torrentScraper.scrapeTorrent('abcdef0123456789abcdef0123456789abcdef01');
+			const whole = vi.fn();
+			const stats = torrentScraper.scrapeTorrent(
+				'abcdef0123456789abcdef0123456789abcdef01',
+				whole
+			);
 			await vi.advanceTimersByTimeAsync(3500);
+			expect(whole).not.toHaveBeenCalled();
 			await expect(Promise.race([stats, Promise.resolve('waiting')])).resolves.toMatchObject({
 				seeders: 5,
 				successfulTrackers: 1,
 				totalTrackers: 3,
 			});
+			await vi.advanceTimersByTimeAsync(7000);
+			expect(whole).toHaveBeenCalledTimes(1);
 		} finally {
 			vi.useRealTimers();
 		}

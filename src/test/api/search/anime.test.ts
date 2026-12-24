@@ -73,7 +73,8 @@ describe('/api/search/anime', () => {
 
 		expect(global.fetch).toHaveBeenCalledTimes(1);
 		expect(global.fetch).toHaveBeenCalledWith(
-			'https://anime-kitsu.strem.fun/catalog/anime/kitsu-anime-list/search=one%20piece.json'
+			'https://anime-kitsu.strem.fun/catalog/anime/kitsu-anime-list/search=one%20piece.json',
+			expect.objectContaining({ signal: expect.any(AbortSignal) })
 		);
 		expect(mockGetAnimeByKitsuIds).toHaveBeenCalledWith([1, 2]);
 		expect(res.status).toHaveBeenCalledWith(200);
@@ -224,7 +225,7 @@ describe('/api/search/anime', () => {
 		await handler(createMockRequest({ query: { keyword: 'Fate/Zero' } }), res);
 
 		const encoded = addonFateZero.requests.find((r) => r.status === 200)!;
-		expect(fetchMock).toHaveBeenCalledWith(encoded.url);
+		expect(fetchMock).toHaveBeenCalledWith(encoded.url, expect.anything());
 		expect(res.status).toHaveBeenCalledWith(200);
 		const metas = (encoded.body as { metas: { id: string }[] }).metas;
 		expect(mockGetAnimeByKitsuIds).toHaveBeenCalledWith(
@@ -246,7 +247,8 @@ describe('/api/search/anime', () => {
 		);
 
 		expect(fetchMock).toHaveBeenCalledWith(
-			'https://anime-kitsu.strem.fun/catalog/anime/kitsu-anime-list/search=kaguya-sama%20wa%20kokurasetai%3F%20%232.json'
+			'https://anime-kitsu.strem.fun/catalog/anime/kitsu-anime-list/search=kaguya-sama%20wa%20kokurasetai%3F%20%232.json',
+			expect.objectContaining({ signal: expect.any(AbortSignal) })
 		);
 	});
 

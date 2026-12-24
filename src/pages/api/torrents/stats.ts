@@ -56,24 +56,24 @@ const handler: NextApiHandler = async (req, res) => {
 			});
 		}
 
-		// Scrape torrent stats
-		const stats = await torrentScraper.scrapeTorrent(hash);
-
-		// Store the stats in the database for future use
-		try {
-			const trackerStatsService = new TrackerStatsService();
-			await trackerStatsService.upsertTrackerStats({
-				hash: hash.toLowerCase(),
-				seeders: stats.seeders,
-				leechers: stats.leechers,
-				downloads: stats.downloads,
-				successfulTrackers: stats.successfulTrackers,
-				totalTrackers: stats.totalTrackers,
-			});
-		} catch (dbError) {
-			console.error('Failed to store tracker stats in database:', dbError);
-			// Continue with the response even if database storage fails
-		}
+		/** Stores the stats for future use; a failure never costs the answer. */
+		const store = async (stats: Awaited<ReturnType<typeof torrentScraper.scrapeTorrent>>) => {
+			try {
+				await new TrackerStatsService().upsertTrackerStats({
+					hash: hash.toLowerCase(),
+					seeders: stats.seeders,
+					leechers: stats.leechers,
+					downloads: stats.downloads,
+					successfulTrackers: stats.successfulTrackers,
+					totalTrackers: stats.totalTrackers,
+				});
+			} catch (dbError) {
+				console.error('Failed to store tracker stats in database:', dbError);
+			}
+		};
+		// Scrape torrent stats; what slower trackers add after the answer is stored too
+		const stats = await torrentScraper.scrapeTorrent(hash, (whole) => void store(whole));
+		await store(stats);
 
 		// Return the stats
 		return res.status(200).json({

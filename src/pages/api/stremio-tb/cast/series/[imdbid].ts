@@ -32,11 +32,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 	try {
 		const userid = await generateTorBoxUserId(apiKey);
-		const torrent = fileIdArray.some((id) => !isNaN(parseInt(id, 10)))
-			? readyTorBoxTorrent(apiKey, hash)
-			: undefined;
-		// each file reports it
-		torrent?.catch(() => {});
+		// one lookup for the season; a failed one is asked again by the next files
+		let torrent: ReturnType<typeof readyTorBoxTorrent> | undefined;
+		const lookUp = () => {
+			if (!torrent) {
+				const asked = readyTorBoxTorrent(apiKey, hash);
+				torrent = asked;
+				asked?.catch(() => {
+					if (torrent === asked) torrent = undefined;
+				});
+			}
+			return torrent;
+		};
 
 		/** One file's save, or what to call the file where it has no link to save. */
 		const linkFile = async (fileIdStr: string): Promise<string | (() => Promise<unknown>)> => {
@@ -45,7 +52,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 			try {
 				const [streamUrl, seasonNumber, episodeNumber, fileSize, torrentId, , filename] =
-					await getTorBoxStreamUrlKeepTorrent(apiKey, hash, fileId, 'series', torrent);
+					await getTorBoxStreamUrlKeepTorrent(apiKey, hash, fileId, 'series', lookUp());
 
 				// The bare imdb id is the movie key and TorBoxCast is unique on
 				// (imdbId, userId, hash), so an unparsed episode overwrites

@@ -29,6 +29,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			async () =>
 				(
 					await axios.get(url, {
+						timeout: 10_000,
 						headers: {
 							'Content-Type': 'application/json',
 							'trakt-api-version': '2',

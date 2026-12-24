@@ -362,7 +362,10 @@ export class HashImdbService extends DatabaseClient {
 	 * Read and written as a batch: pair by pair, zurg's hundred took four statements each and up to
 	 * 11 s. The columns compare without case, so the lookups here do too.
 	 */
-	public async upsertBatch(pairs: HashImdbPair[]) {
+	public async upsertBatch(
+		pairs: HashImdbPair[],
+		tries = 3
+	): Promise<{ id: string; created: boolean }[]> {
 		if (pairs.length === 0) return [];
 		const rows = await this.prisma.hashImdb.findMany({
 			where: { hash: { in: [...new Set(pairs.map((pair) => pair.hash))] } },
@@ -397,8 +400,21 @@ export class HashImdbService extends DatabaseClient {
 			results.push({ id, created: true });
 		}
 
-		if (fresh.length)
-			await this.prisma.hashImdb.createMany({ data: fresh, skipDuplicates: true });
+		if (fresh.length) {
+			const { count } = await this.prisma.hashImdb.createMany({
+				data: fresh,
+				skipDuplicates: true,
+			});
+			// another request took one of these ids since they were read: number again what is left
+			if (count < fresh.length) {
+				if (tries <= 1) throw new Error('hash-imdb ids kept being taken');
+				const again = await this.upsertBatch(pairs, tries - 1);
+				return again.map((row, at) => ({
+					...row,
+					created: row.created || (results[at].created && row.id === results[at].id),
+				}));
+			}
+		}
 		// Same imdbId — just bump updatedAt
 		const known = seen.filter((id) => !fresh.some((row) => row.id === id));
 		if (known.length)

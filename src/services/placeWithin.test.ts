@@ -13,11 +13,10 @@ const answerOf = (name: string) =>
 	({ kind: 'tv', imdbId: name, tmdbId: 1, files: [] }) as unknown as PlacedRelease;
 const work: string[] = [];
 let slow: Record<string, number> = {};
-const ask = (names: string[], answerIn: number, gone = () => false) =>
+const ask = (names: string[], answerIn: number) =>
 	placeWithin(names.map(release), async () => [], {} as never, {
 		deadline: Infinity,
 		answerBy: Date.now() + answerIn,
-		gone,
 	});
 
 describe('placeWithin', () => {
@@ -54,16 +53,23 @@ describe('placeWithin', () => {
 		expect(work).toEqual(['late-a']);
 	});
 
-	it('keeps the answer of a caller that hung up', async () => {
-		await ask(['gone'], 1000, () => true);
+	it('keeps everything placed for a caller that hung up, before its limit or after', async () => {
+		slow = { 'gone-b': 150 };
+		const first = await ask(['gone-a', 'gone-b'], 50);
+		await first.sent(false);
+		await first.settled;
 		work.length = 0;
-		expect((await ask(['gone'], 1000)).releases).toEqual([answerOf('gone')]);
+		const second = await ask(['gone-a', 'gone-b'], 1000);
+		expect(second.releases).toEqual([answerOf('gone-a'), answerOf('gone-b')]);
 		expect(work).toEqual([]);
 	});
 
-	it('places a release its caller got again, so a changed source is read', async () => {
+	it('places again what a caller already has, so a changed source is read', async () => {
+		await (await ask(['fresh'], 1000)).sent(false);
+		await (await ask(['fresh'], 1000)).sent(true);
+		expect(work).toEqual(['fresh']);
+		await (await ask(['fresh'], 1000)).sent(true);
 		await ask(['fresh'], 1000);
-		await ask(['fresh'], 1000);
-		expect(work).toEqual(['fresh', 'fresh']);
+		expect(work).toEqual(['fresh', 'fresh', 'fresh']);
 	});
 });
