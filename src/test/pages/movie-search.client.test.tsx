@@ -934,6 +934,15 @@ describe('Movie search page across client-side navigation', () => {
 			);
 			unmount();
 
+			addonResults.torrentio = failedAnswer();
+			addonResults.peerflix = failedAnswer();
+			const second = render(<MovieSearchPage />);
+			const note = await screen.findByTestId('search-source-failed');
+			expect(note).toHaveTextContent(/^2 addons failed$/);
+			expect(note.parentElement).toHaveTextContent('from Peerflix, Torrentio.');
+			second.unmount();
+
+			addonResults.peerflix = [];
 			delete (addonResults as any).torrentio;
 			render(<MovieSearchPage />);
 			await screen.findByText('Show More Results');

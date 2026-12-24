@@ -125,10 +125,10 @@ import { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } 
 import { flushSync } from 'react-dom';
 import toast, { Toaster } from 'react-hot-toast';
 
-// Failed episode requests after which a season stops asking that addon.
-const MAX_ADDON_FAILURES = 3;
-// How long a season keeps asking one addon: Show More waits for the last of them.
-const ADDON_SEASON_MS = 40_000;
+// Failed requests and slow pairs of episodes after which a season stops asking an addon:
+// Show More waits for the last one, and a long season has hundreds.
+const MAX_ADDON_STRIKES = 3;
+const SLOW_ADDON_MS = 5000;
 
 /**
  * The services the Instant buttons can promise "cached only" on, and how each
@@ -1097,7 +1097,7 @@ const TvSearch: FunctionComponent = () => {
 				// Process each source in parallel
 				enabledSources.forEach(async (source) => {
 					let failures = 0;
-					const startedAt = Date.now();
+					let slowPairs = 0;
 					try {
 						let episodeNum = 1;
 						let consecutiveEmpty = 0;
@@ -1106,6 +1106,8 @@ const TvSearch: FunctionComponent = () => {
 						while (isCurrent() && episodeNum <= episodeCount + 10) {
 							// Allow some buffer beyond expected
 							const batch = [episodeNum, episodeNum + 1];
+							const askedAt = Date.now();
+							const failedBefore = failures;
 							const batchPromises = batch.map((ep) =>
 								fetchEpisodeFromExternalSource(imdbId, seasonNum, ep, source)
 							);
@@ -1119,6 +1121,9 @@ const TvSearch: FunctionComponent = () => {
 								}
 							);
 
+							if (failures === failedBefore && Date.now() - askedAt > SLOW_ADDON_MS)
+								slowPairs++;
+
 							// Process each episode's results immediately
 							let allEmpty = true;
 							for (let i = 0; i < batchResults.length; i++) {
@@ -1128,13 +1133,6 @@ const TvSearch: FunctionComponent = () => {
 									// Send results immediately for progressive display
 									await processSourceResults(episodeResults, source);
 								}
-							}
-
-							// Each failure may have cost ADDON_TIMEOUT_MS, and the season waits
-							if (failures >= MAX_ADDON_FAILURES) break;
-							if (Date.now() - startedAt > ADDON_SEASON_MS) {
-								failures++;
-								break;
 							}
 
 							if (allEmpty) {
@@ -1148,6 +1146,12 @@ const TvSearch: FunctionComponent = () => {
 							}
 
 							episodeNum += 2;
+
+							if (failures + slowPairs >= MAX_ADDON_STRIKES) {
+								// Did not finish if it still had episodes of the season to give
+								if (episodeNum <= episodeCount) failures++;
+								break;
+							}
 
 							// Add a small delay to avoid hammering the API
 							await delay(100);

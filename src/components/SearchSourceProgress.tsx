@@ -21,14 +21,18 @@ const SearchSourceProgress: FunctionComponent<Props> = ({ sources, searching = t
 			.map(([source]) => formatSourceLabel(source));
 		if (failed.length === 0) return null;
 		return (
-			<span
-				className="flex items-center px-1 py-1 text-xs text-gray-400"
-				title="Some of its results may be missing. Reload the page to ask again."
-				data-testid="search-source-failed"
-			>
-				<X className="mr-1 h-3 w-3 shrink-0 text-red-500" />
-				{failed.join(', ')} failed
-			</span>
+			<details className="relative text-xs text-gray-400">
+				<summary
+					className="flex cursor-pointer list-none items-center px-1 py-1 whitespace-nowrap [&::-webkit-details-marker]:hidden"
+					data-testid="search-source-failed"
+				>
+					<X className="mr-1 h-3 w-3 shrink-0 text-red-500" />
+					{failed.length === 1 ? failed[0] : `${failed.length} addons`} failed
+				</summary>
+				<div className="absolute right-0 z-20 mt-1 w-max max-w-[80vw] rounded border border-gray-600 bg-gray-900 p-2 text-gray-100 shadow-lg">
+					No complete answer from {failed.join(', ')}. Reload the page to ask again.
+				</div>
+			</details>
 		);
 	}
 	const finished = entries.filter(([, state]) => state.status !== 'loading').length;

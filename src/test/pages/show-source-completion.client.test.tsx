@@ -1,7 +1,7 @@
 /* oxlint-disable nextjs/no-img-element */
 import { act, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const {
 	axiosGetMock,
@@ -447,28 +447,69 @@ describe('Show page source completion', () => {
 		expect(fetchEpisodeMock).toHaveBeenCalledTimes(6);
 	});
 
-	it('stops asking an addon that answers each episode slowly', async () => {
-		const answered = axiosGetMock.getMockImplementation()!;
-		axiosGetMock.mockImplementation(async (url: string) => {
-			const answer = await answered(url);
-			if (!url.startsWith('/api/info/show')) return answer;
-			return { ...answer, data: { ...answer.data, season_episode_counts: { 1: 24 } } };
-		});
-		let now = Date.now();
-		const clock = vi.spyOn(Date, 'now').mockImplementation(() => now);
-		fetchEpisodeMock.mockImplementation(
-			async (_id: string, _season: number, episode: number) => {
-				if (episode % 2) now += 9_900;
+	describe('an addon asked for a long season', () => {
+		let now = 0;
+		const season = (episodes: number, pairMs: number) => {
+			const answered = axiosGetMock.getMockImplementation()!;
+			axiosGetMock.mockImplementation(async (url: string) => {
+				const answer = await answered(url);
+				if (!url.startsWith('/api/info/show')) return answer;
+				const season_episode_counts = { 1: episodes };
+				return { ...answer, data: { ...answer.data, season_episode_counts } };
+			});
+			now = Date.now();
+			vi.spyOn(Date, 'now').mockImplementation(() => now);
+			fetchEpisodeMock.mockImplementation(async (_i: string, _s: number, episode: number) => {
+				if (episode % 2) now += pairMs;
 				return [externalResult('cdef'[episode % 4], 2)];
-			}
-		);
-		try {
+			});
+		};
+		afterEach(() => vi.mocked(Date.now).mockRestore());
+
+		it('is dropped when it keeps answering slowly', async () => {
+			season(24, 9_900);
 			render(<ShowSeasonPage />);
 			await screen.findByTestId('search-source-failed');
-			expect(fetchEpisodeMock).toHaveBeenCalledTimes(10);
-		} finally {
-			clock.mockRestore();
-		}
+			expect(fetchEpisodeMock).toHaveBeenCalledTimes(6);
+		});
+
+		it('is dropped for slowness after a request of it failed too', async () => {
+			season(300, 9_000);
+			const answers = fetchEpisodeMock.getMockImplementation()!;
+			fetchEpisodeMock.mockImplementation(async (...asked: [string, number, number]) => {
+				const answer = await answers(...asked);
+				if (asked[2] === 1) throw new Error('timeout');
+				return answer;
+			});
+			render(<ShowSeasonPage />);
+			await screen.findByTestId('search-source-failed');
+			expect(fetchEpisodeMock).toHaveBeenCalledTimes(6);
+		});
+
+		it('has not failed when it was slow but gave the whole season', async () => {
+			season(2, 6_000);
+			const answers = fetchEpisodeMock.getMockImplementation()!;
+			fetchEpisodeMock.mockImplementation(async (...asked: [string, number, number]) => {
+				const answer = await answers(...asked);
+				return asked[2] > 2 ? [] : answer;
+			});
+			render(<ShowSeasonPage />);
+			await waitFor(() => expect(fetchEpisodeMock).toHaveBeenCalledTimes(6));
+			await waitFor(() =>
+				expect(screen.queryByTestId('search-source-progress')).not.toBeInTheDocument()
+			);
+			expect(screen.queryByTestId('search-source-failed')).not.toBeInTheDocument();
+		});
+
+		it('is asked for every episode when it answers normally', async () => {
+			season(300, 400);
+			render(<ShowSeasonPage />);
+			await waitFor(() => expect(fetchEpisodeMock).toHaveBeenCalledTimes(310));
+			await waitFor(() =>
+				expect(screen.queryByTestId('search-source-progress')).not.toBeInTheDocument()
+			);
+			expect(screen.queryByTestId('search-source-failed')).not.toBeInTheDocument();
+		});
 	});
 
 	it('names every source it is waiting on in the loading indicator', async () => {
