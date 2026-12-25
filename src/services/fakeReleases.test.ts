@@ -186,11 +186,11 @@ describe('sweepFakeReleases', () => {
 	it('stops at the tick budget and carries on from there', async () => {
 		torBox();
 		const many = (from: number) =>
-			rows(Array.from({ length: 3000 }, (_, i) => (from + i).toString(16).padStart(40, 'a')));
+			rows(Array.from({ length: 6000 }, (_, i) => (from + i).toString(16).padStart(40, 'a')));
 		const db = fakeDb({
 			'movie:tt1': many(0),
-			'movie:tt2': many(5000),
-			'movie:tt3': many(9000),
+			'movie:tt2': many(10000),
+			'movie:tt3': many(20000),
 		});
 		await sweepFakeReleases(asDb(db), locks, now, memoryStore());
 		expect(asked.every((batch) => batch.length <= 100)).toBe(true);

@@ -17,9 +17,10 @@ import { repository } from './repository';
 export const PAGES_PER_TICK = 150;
 /**
  * Hashes asked about per tick, 100 to a request, one at a time; the last page may go
- * over. TorBox refused about 260 requests sent within 50 s on 2026-12-25.
+ * over. TorBox refused about 260 requests sent within 50 s on 2026-12-25; 50 take 18 s.
+ * At 5,000 the sweep only kept pace, 55 minutes behind, over its first six ticks.
  */
-export const HASHES_PER_TICK = 5_000;
+export const HASHES_PER_TICK = 10_000;
 const BATCH = 100;
 /** Hashes gathered before they are asked about, so a refusal costs little. */
 const STEP = 500;
