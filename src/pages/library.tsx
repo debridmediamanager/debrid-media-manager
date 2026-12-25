@@ -88,6 +88,7 @@ import {
 import { handleSelectTorrent, resetSelection, selectShown } from '@/utils/librarySelection';
 import { handleChangeType } from '@/utils/libraryTypeManagement';
 import { magnetTargets, pickMagnetProvider, type MagnetProvider } from '@/utils/magnetProviderPick';
+import { clearedToAdd } from '@/utils/programGuard';
 import { quickSearchLibrary } from '@/utils/quickSearch';
 import { getRdExportLinks } from '@/utils/rdExportLinks';
 import { isFailed, isInProgress, isSlowOrNoLinks } from '@/utils/slow';
@@ -489,6 +490,7 @@ function TorrentsPage() {
 			promises.push(
 				(async () => {
 					try {
+						if (!(await clearedToAdd('pm', pmKey, hash, { askAgain: false }))) return;
 						await handleAddAsMagnetInPm(pmKey, source, async (userTorrent) => {
 							addTorrent(userTorrent);
 						});
@@ -503,6 +505,7 @@ function TorrentsPage() {
 			promises.push(
 				(async () => {
 					try {
+						if (!(await clearedToAdd('oc', ocKey, hash, { askAgain: false }))) return;
 						await handleAddAsMagnetInOc(ocKey, source, async (userTorrent) => {
 							addTorrent(userTorrent);
 						});

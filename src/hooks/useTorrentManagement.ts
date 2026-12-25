@@ -47,6 +47,7 @@ import {
 } from '@/utils/deleteTorrent';
 import { shareDlAnswer } from '@/utils/dlAvailability';
 import { convertToUserTorrent } from '@/utils/fetchTorrents';
+import { clearedToAdd } from '@/utils/programGuard';
 import { removeProviderRows } from '@/utils/removeProviderRows';
 import { tbHeldUnderAnotherHash } from '@/utils/tbHeldElsewhere';
 import { generateTokenAndHash } from '@/utils/token';
@@ -666,6 +667,7 @@ export function useTorrentManagement(
 	const addPm = useCallback(
 		async (hash: string) => {
 			if (!premiumizeKey) return;
+			if (!(await clearedToAdd('pm', premiumizeKey, hash))) return;
 
 			await handleAddAsMagnetInPm(premiumizeKey, hash, async (userTorrent: UserTorrent) => {
 				await torrentDB.add(userTorrent);
@@ -685,6 +687,7 @@ export function useTorrentManagement(
 	const addOc = useCallback(
 		async (hash: string) => {
 			if (!offcloudKey) return;
+			if (!(await clearedToAdd('oc', offcloudKey, hash))) return;
 
 			await handleAddAsMagnetInOc(offcloudKey, hash, async (userTorrent: UserTorrent) => {
 				await torrentDB.add(userTorrent);
@@ -1100,6 +1103,14 @@ export function useTorrentManagement(
 			const capture = async (userTorrent: UserTorrent) => {
 				added = userTorrent;
 			};
+			if (
+				service !== 'tb' &&
+				!(await clearedToAdd(service, key, hash, {
+					askAgain: false,
+					silent: opts?.silent,
+				}))
+			)
+				return false;
 			// The handlers always run silent: their "added" toast would land
 			// before the verdict below, and then the add may be removed again.
 			// Their failure toasts are lost with it, so this says it instead.

@@ -22,6 +22,7 @@ import {
 } from './availability';
 import { runConcurrentFunctions } from './batch';
 import { groupBy } from './groupBy';
+import { findProgram } from './programFiles';
 import { isVideo } from './selectable';
 import { searchToastOptions } from './toastOptions';
 
@@ -115,6 +116,11 @@ const applyProviderFiles = <T extends SearchResult | EnrichedHashlistTorrent>(
 	// A DMM record has no provider check timestamp. Keep its age unknown.
 	if (service === 'rd') torrent.rdFiles = files;
 	if (service === 'tb') torrent.tbFiles = files;
+
+	// Providers list a hash differently (RD often only its videos), so one that
+	// lists no program does not clear what another found.
+	const program = findProgram(files.map((f) => ({ path: f.filename, bytes: f.filesize })));
+	if (program && !torrent.program?.fake) torrent.program = program;
 
 	const videoFiles = files.filter(playsAsVideo);
 	const archiveOnly = { ...torrent.archiveOnly };

@@ -1,3 +1,5 @@
+import type { ProgramFinding } from '@/utils/programFiles';
+
 import { ParsedFilename } from '@ctrl/video-filename-parser';
 
 export type SearchApiResponse = {
@@ -43,6 +45,8 @@ export type SearchResult = {
 	archiveOnly?: ArchiveOnly;
 	cacheChecks?: CacheChecks;
 	noVideos: boolean;
+	// A program some provider's listing of this hash holds
+	program?: ProgramFinding;
 	cloudHits?: CloudHits;
 	// for cached results in RD
 	medianFileSize: number;
@@ -98,6 +102,7 @@ export interface EnrichedHashlistTorrent extends HashlistTorrent {
 	tbFiles?: FileData[];
 	archiveOnly?: ArchiveOnly;
 	cacheChecks?: CacheChecks;
+	program?: ProgramFinding;
 	cloudHits?: CloudHits;
 }
 

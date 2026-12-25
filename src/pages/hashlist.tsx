@@ -1,4 +1,5 @@
 import Modal from '@/components/modals/modal';
+import ProgramWarning from '@/components/ProgramWarning';
 import { useLibraryCache } from '@/contexts/LibraryCacheContext';
 import {
 	useAllDebridApiKey,
@@ -60,6 +61,7 @@ import {
 } from '@/utils/libraryIdentify';
 import { getMediaId } from '@/utils/mediaId';
 import { getTypeByName } from '@/utils/mediaType';
+import { clearedToAdd } from '@/utils/programGuard';
 import { removeProviderRows } from '@/utils/removeProviderRows';
 import getReleaseTags from '@/utils/score';
 import { searchTerm, searchTextOf } from '@/utils/searchTerms';
@@ -507,9 +509,9 @@ function HashlistPage() {
 		const notYetDownloaded = await filterOutAlreadyDownloaded(userTorrentsList);
 		if (pass !== filterPassRef.current) return;
 		// userTorrentsList is already unique by hash; see fetchUserTorrentsList
-		let tmpList = packsOnly
-			? notYetDownloaded.filter((row) => row.seasonPack)
-			: notYetDownloaded;
+		let tmpList = notYetDownloaded.filter(
+			(row) => !row.program?.fake && (!packsOnly || row.seasonPack)
+		);
 
 		// Filter for instantly available torrents if enabled and keys are present
 		if (showOnlyAvailable && anyDebridKey) {
@@ -857,6 +859,8 @@ function HashlistPage() {
 	}
 
 	async function addPm(hash: string, bulk = false): Promise<AddOutcome> {
+		// One look per press; a bulk add would cost a request a row.
+		if (!bulk && !(await clearedToAdd('pm', pmKey!, hash))) return 'skipped';
 		try {
 			await handleAddAsMagnetInPm(
 				pmKey!,
@@ -989,6 +993,7 @@ function HashlistPage() {
 	}
 
 	async function addOc(hash: string, bulk = false): Promise<AddOutcome> {
+		if (!bulk && !(await clearedToAdd('oc', ocKey!, hash))) return 'skipped';
 		try {
 			await handleAddAsMagnetInOc(
 				ocKey!,
@@ -1428,6 +1433,7 @@ function HashlistPage() {
 											</>
 										)}
 										{t.filename}
+										<ProgramWarning program={t.program} />
 									</td>
 
 									<td className="border-0 px-4 py-2 whitespace-nowrap max-sm:px-1 max-sm:py-0.5 max-sm:text-xs max-sm:text-gray-300">
