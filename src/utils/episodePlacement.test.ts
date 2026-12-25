@@ -294,6 +294,13 @@ describe('titleText', () => {
 			first: 'one of us',
 		});
 		expect(titleText('.1080p.BluRay.REMUX.AVC.DD.5.1-NOGRP.mkv')).toBeNull();
+		// a release's version (zurg on fun, 2026-12-26)
+		expect(
+			titleText('.Wolf.and.the.Amber.Melancholy.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.mkv')
+				?.whole
+		).toBe('wolf and the amber melancholy');
+		// but a title that ends so, with nothing after it, is its own
+		expect(titleText(' - Rocket V2.mkv')?.whole).toBe('rocket v2');
 		expect(titleText(' END (2160p).mp4')).toBeNull();
 	});
 	it('reads a title written as UTF-8 and read as Latin-1 as written', () => {
