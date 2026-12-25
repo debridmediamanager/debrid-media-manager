@@ -655,15 +655,19 @@ MEASURE = r"""(() => {
   const shownBox = el => {
     const r = collisionBox(el);
     const box = {left: r.left, top: r.top, right: r.right, bottom: r.bottom};
+    const clip = (cs, c) => {
+      if (cs.overflowX !== 'visible') { box.left = Math.max(box.left, c.left); box.right = Math.min(box.right, c.right); }
+      if (cs.overflowY !== 'visible') { box.top = Math.max(box.top, c.top); box.bottom = Math.min(box.bottom, c.bottom); }
+    };
+    // Its own overflow first: the text of an ellipsized line runs on past its box.
+    clip(getComputedStyle(el), el.getBoundingClientRect());
     let position = getComputedStyle(el).position;
     for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
       const cs = getComputedStyle(node);
       if (position === 'fixed' && !holdsFixed(cs)) continue;
       if (position === 'absolute' && cs.position === 'static' && !holdsFixed(cs)) continue;
       position = cs.position;
-      const c = node.getBoundingClientRect();
-      if (cs.overflowX !== 'visible') { box.left = Math.max(box.left, c.left); box.right = Math.min(box.right, c.right); }
-      if (cs.overflowY !== 'visible') { box.top = Math.max(box.top, c.top); box.bottom = Math.min(box.bottom, c.bottom); }
+      clip(cs, node.getBoundingClientRect());
     }
     return box;
   };

@@ -361,13 +361,13 @@
 	"/simkl/list/1": {
 		"status": "verified",
 		"observedStates": ["rendered", "unauthenticated"],
-		"expectText": ["Sign in to Simkl"],
+		"expectText": ["Simkl Login"],
 		"expectPath": "/simkl/list/1"
 	},
 	"/simkl/mylists": {
 		"status": "verified",
 		"observedStates": ["rendered", "unauthenticated"],
-		"expectText": ["Sign in to Simkl"],
+		"expectText": ["Simkl Login"],
 		"expectPath": "/simkl/mylists"
 	},
 	"/sponsor/login": {
