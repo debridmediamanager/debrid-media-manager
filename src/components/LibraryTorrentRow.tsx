@@ -559,7 +559,7 @@ function TorrentRow({
 										target="_blank"
 										aria-label={`Go to ${identification.kind === 'tv' ? 'show' : 'movie'} page`}
 										title={`Verified: identified from the filename as ${identification.imdbId}. Open the ${identification.kind === 'tv' ? 'show' : 'movie'} page`}
-										className="inline-block align-[-3px]"
+										className="-m-1 inline-block p-1 align-[-3px]"
 										onClick={(e) => e.stopPropagation()}
 									>
 										<BadgeCheck
@@ -586,7 +586,7 @@ function TorrentRow({
 										target="_blank"
 										aria-label="Search again"
 										title="Search again"
-										className="inline-block align-text-bottom text-blue-400 hover:text-blue-300"
+										className="-m-1 inline-block p-1 align-text-bottom text-blue-400 hover:text-blue-300"
 										onClick={(e) => e.stopPropagation()}
 									>
 										<Search className="h-4 w-4" />
@@ -654,7 +654,7 @@ function TorrentRow({
 					{rdKey && torrent.id.startsWith('rd:') && (
 						<button
 							title="Cast (RD)"
-							className="cursor-pointer p-2.5 text-green-400 disabled:opacity-50 sm:mr-2 sm:p-0 lg:mb-2"
+							className="cursor-pointer p-2.5 text-green-400 disabled:opacity-50 lg:p-1"
 							onClick={(e) => {
 								e.stopPropagation();
 								handleCastClick();
@@ -667,7 +667,7 @@ function TorrentRow({
 					{adKey && torrent.id.startsWith('ad:') && (
 						<button
 							title="Cast (AD)"
-							className="cursor-pointer p-2.5 text-purple-400 disabled:opacity-50 sm:mr-2 sm:p-0 lg:mb-2"
+							className="cursor-pointer p-2.5 text-purple-400 disabled:opacity-50 lg:p-1"
 							onClick={(e) => {
 								e.stopPropagation();
 								handleAdCastClick();
@@ -680,7 +680,7 @@ function TorrentRow({
 					{tbKey && torrent.id.startsWith('tb:') && (
 						<button
 							title="Cast (TB)"
-							className="cursor-pointer p-2.5 text-cyan-400 disabled:opacity-50 sm:mr-2 sm:p-0 lg:mb-2"
+							className="cursor-pointer p-2.5 text-cyan-400 disabled:opacity-50 lg:p-1"
 							onClick={(e) => {
 								e.stopPropagation();
 								handleTbCastClick();
@@ -693,7 +693,7 @@ function TorrentRow({
 					{pmKey && torrent.id.startsWith('pm:') && torrent.hash && (
 						<button
 							title="Cast (PM)"
-							className="cursor-pointer p-2.5 text-yellow-400 disabled:opacity-50 sm:mr-2 sm:p-0 lg:mb-2"
+							className="cursor-pointer p-2.5 text-yellow-400 disabled:opacity-50 lg:p-1"
 							onClick={(e) => {
 								e.stopPropagation();
 								handlePmCastClick();
@@ -706,7 +706,7 @@ function TorrentRow({
 					{ocKey && torrent.id.startsWith('oc:') && torrent.hash && (
 						<button
 							title="Cast (OC)"
-							className="cursor-pointer p-2.5 text-orange-400 disabled:opacity-50 sm:mr-2 sm:p-0 lg:mb-2"
+							className="cursor-pointer p-2.5 text-orange-400 disabled:opacity-50 lg:p-1"
 							onClick={(e) => {
 								e.stopPropagation();
 								handleOcCastClick();
@@ -719,7 +719,7 @@ function TorrentRow({
 					{dlKey && torrent.id.startsWith('dl:') && torrent.hash && (
 						<button
 							title="Cast (DL)"
-							className="cursor-pointer p-2.5 text-sky-400 disabled:opacity-50 sm:mr-2 sm:p-0 lg:mb-2"
+							className="cursor-pointer p-2.5 text-sky-400 disabled:opacity-50 lg:p-1"
 							onClick={(e) => {
 								e.stopPropagation();
 								handleDlCastClick();
@@ -732,7 +732,7 @@ function TorrentRow({
 					{canSendToRd && (
 						<button
 							title="Send to Real-Debrid"
-							className="cursor-pointer p-2.5 text-indigo-400 disabled:opacity-50 sm:mr-2 sm:p-0 lg:mb-2"
+							className="cursor-pointer p-2.5 text-indigo-400 disabled:opacity-50 lg:p-1"
 							onClick={(e) => {
 								e.stopPropagation();
 								setShowSendModal(true);
@@ -749,7 +749,7 @@ function TorrentRow({
 					{!isTbWebDownload && hasInfoHash && (
 						<button
 							title="Share"
-							className="cursor-pointer p-2.5 text-indigo-600 sm:mr-2 sm:p-0 lg:mb-2"
+							className="cursor-pointer p-2.5 text-indigo-600 lg:p-1"
 							onClick={async (e) => {
 								e.stopPropagation();
 								router.push(await handleShare(torrent));
@@ -760,7 +760,7 @@ function TorrentRow({
 					)}
 					<button
 						title="Delete"
-						className="cursor-pointer p-2.5 text-red-500 sm:mr-2 sm:p-0 lg:mb-2"
+						className="cursor-pointer p-2.5 text-red-500 lg:p-1"
 						onClick={async (e) => {
 							e.stopPropagation();
 							let success = false;
@@ -797,7 +797,7 @@ function TorrentRow({
 					{!isTbWebDownload && hasInfoHash && (
 						<button
 							title="Copy magnet url"
-							className="cursor-pointer p-2.5 text-pink-500 sm:mr-2 sm:p-0 lg:mb-2"
+							className="cursor-pointer p-2.5 text-pink-500 lg:p-1"
 							onClick={(e) => {
 								e.stopPropagation();
 								void handleCopyOrDownloadMagnet(
@@ -812,7 +812,7 @@ function TorrentRow({
 					{canReinsert(torrent) && (
 						<button
 							title="Reinsert"
-							className="cursor-pointer p-2.5 text-green-500 sm:mr-2 sm:p-0 lg:mb-2"
+							className="cursor-pointer p-2.5 text-green-500 lg:p-1"
 							onClick={async (e) => {
 								e.stopPropagation();
 								try {

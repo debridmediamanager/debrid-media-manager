@@ -68,7 +68,7 @@ export default function LibraryTableHeader({
 				}
 			>
 				<span
-					className={sortableClass('bytes')}
+					className={`py-2 ${sortableClass('bytes')}`}
 					onClick={() => onSort('bytes')}
 					role="button"
 				>
@@ -76,7 +76,7 @@ export default function LibraryTableHeader({
 				</span>
 				{' · '}
 				<span
-					className={sortableClass('progress')}
+					className={`py-2 ${sortableClass('progress')}`}
 					onClick={() => onSort('progress')}
 					role="button"
 				>

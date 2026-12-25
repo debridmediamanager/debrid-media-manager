@@ -142,6 +142,18 @@ describe('LibraryTorrentRow Reinsert Functionality', () => {
 		(useRouter as any).mockReturnValue?.(mockRouter);
 	});
 
+	// At 640 to 1023px, a phone on its side, the icons had shrunk to bare 16px glyphs
+	it('keeps the row actions tappable until the table layout takes over', () => {
+		const torrent = { ...defaultProps.torrent, hash: 'a'.repeat(40) };
+		const { container } = render(<LibraryTorrentRow {...defaultProps} torrent={torrent} />);
+		const buttons = [...container.querySelectorAll('button[title]')];
+		expect(buttons.length).toBeGreaterThan(3);
+		for (const button of buttons) {
+			expect(button.className).toMatch(/(^| )p-2\.5( |$)/);
+			expect(button.className).not.toMatch(/(sm|lg):p-0/);
+		}
+	});
+
 	// Delete has no confirmation. 8f1225f7 moved it into the slot Reinsert used to
 	// hold, so a member clicking by position deleted instead of reinserting.
 	it('keeps Delete beside Share, ahead of Copy magnet and Reinsert', () => {
@@ -186,7 +198,7 @@ describe('LibraryTorrentRow Reinsert Functionality', () => {
 			const { container } = render(<LibraryTorrentRow {...pmProps()} />);
 			const actions = container.querySelectorAll('td button[title]');
 			expect(actions.length).toBeGreaterThan(0);
-			actions.forEach((b) => expect(b).toHaveClass('p-2.5', 'sm:p-0'));
+			actions.forEach((b) => expect(b).toHaveClass('p-2.5', 'lg:p-1'));
 		});
 
 		// A row whose transfer record was cleared reports no info hash, and

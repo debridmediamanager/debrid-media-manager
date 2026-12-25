@@ -1986,7 +1986,9 @@ function TorrentsPage() {
 			</Head>
 			<Toaster position={toasterPosition()} />
 			<div className="flex flex-1 flex-col">
-				<div className="sticky top-0 z-20 bg-gray-900 pb-2">
+				{/* On a phone held sideways the heading and search scroll away and the two rows of
+				    buttons stay: pinned whole, this took nearly half the screen. */}
+				<div className="sticky top-0 z-20 bg-gray-900 pb-2 short:contents">
 					<div className="mb-1 flex items-center justify-between pt-2">
 						<div className="flex items-center gap-2">
 							<h1
@@ -2073,68 +2075,72 @@ function TorrentsPage() {
 							}}
 						/>
 					</div>
-					<LibraryMenuButtons
-						currentPage={currentPage}
-						maxPages={maxPages}
-						onPrevPage={handlePrevPage}
-						onNextPage={handleNextPage}
-						onResetFilters={resetFilters}
-						sameHashSize={grouping.duplicateHashes}
-						sameTitleSize={grouping.duplicateTitleGroups}
-						selectedTorrentsSize={selectedTorrents.size}
-						inProgressCount={memoInProgressCount}
-						slowCount={memoSlowCount}
-						failedCount={memoFailedCount}
-						rdBlockedCount={memoRdBlockedCount}
-						activeMediaType={mediaType as string | undefined}
-						activeStatus={status as string | undefined}
-						activeService={service as string | undefined}
-						searchQuery={query}
-						hasUrlFilter={!!titleFilter || !!tvTitleFilter || !!hashFilter}
-						hasRd={!!rdKey}
-						hasAd={!!adKey}
-						hasTb={!!tbKey}
-						hasPm={!!pmKey}
-						hasOc={!!ocKey}
-						hasDl={!!dlKey}
-						hasPt={!!ptKey}
-					/>
-					{/* Until the list has caught up with the box, these would act on the last search's rows */}
-					<div
-						className="contents"
-						onClickCapture={(e) => {
-							if (shownQuery !== query) e.stopPropagation();
-						}}
-					>
-						<LibraryActionButtons
-							onSelectShown={() => selectShown(currentPageData, setSelectedTorrents)}
-							onResetSelection={() => resetSelection(setSelectedTorrents)}
-							onReinsertTorrents={handleReinsertTorrents}
-							onGenerateHashlist={handleGenerateHashlist}
-							onDeleteShownTorrents={handleDeleteShownTorrents}
-							onAddMagnet={handleAddMagnet}
-							onLocalRestore={wrapLocalRestoreFn}
-							onLocalBackup={localBackup}
-							onDedupeBySize={dedupeBySize}
-							onDedupeByRecency={dedupeByRecency}
-							onCombineSameHash={combineSameHash}
+					<div className="short:sticky short:top-0 short:z-20 short:bg-gray-900 short:pt-1 short:pb-2">
+						<LibraryMenuButtons
+							currentPage={currentPage}
+							maxPages={maxPages}
+							onPrevPage={handlePrevPage}
+							onNextPage={handleNextPage}
+							onResetFilters={resetFilters}
+							sameHashSize={grouping.duplicateHashes}
+							sameTitleSize={grouping.duplicateTitleGroups}
 							selectedTorrentsSize={selectedTorrents.size}
-							rdKey={rdKey}
-							adKey={adKey}
-							tbKey={tbKey}
-							pmKey={pmKey}
-							ocKey={ocKey}
-							dlKey={dlKey}
-							ptKey={ptKey}
-							showDedupe={
-								router.query.status === 'sametitle' ||
-								(!!titleFilter && filteredList.length > 1)
-							}
-							showHashCombine={
-								router.query.status === 'samehash' ||
-								(!!hashFilter && filteredList.length > 1)
-							}
+							inProgressCount={memoInProgressCount}
+							slowCount={memoSlowCount}
+							failedCount={memoFailedCount}
+							rdBlockedCount={memoRdBlockedCount}
+							activeMediaType={mediaType as string | undefined}
+							activeStatus={status as string | undefined}
+							activeService={service as string | undefined}
+							searchQuery={query}
+							hasUrlFilter={!!titleFilter || !!tvTitleFilter || !!hashFilter}
+							hasRd={!!rdKey}
+							hasAd={!!adKey}
+							hasTb={!!tbKey}
+							hasPm={!!pmKey}
+							hasOc={!!ocKey}
+							hasDl={!!dlKey}
+							hasPt={!!ptKey}
 						/>
+						{/* Until the list has caught up with the box, these would act on the last search's rows */}
+						<div
+							className="contents"
+							onClickCapture={(e) => {
+								if (shownQuery !== query) e.stopPropagation();
+							}}
+						>
+							<LibraryActionButtons
+								onSelectShown={() =>
+									selectShown(currentPageData, setSelectedTorrents)
+								}
+								onResetSelection={() => resetSelection(setSelectedTorrents)}
+								onReinsertTorrents={handleReinsertTorrents}
+								onGenerateHashlist={handleGenerateHashlist}
+								onDeleteShownTorrents={handleDeleteShownTorrents}
+								onAddMagnet={handleAddMagnet}
+								onLocalRestore={wrapLocalRestoreFn}
+								onLocalBackup={localBackup}
+								onDedupeBySize={dedupeBySize}
+								onDedupeByRecency={dedupeByRecency}
+								onCombineSameHash={combineSameHash}
+								selectedTorrentsSize={selectedTorrents.size}
+								rdKey={rdKey}
+								adKey={adKey}
+								tbKey={tbKey}
+								pmKey={pmKey}
+								ocKey={ocKey}
+								dlKey={dlKey}
+								ptKey={ptKey}
+								showDedupe={
+									router.query.status === 'sametitle' ||
+									(!!titleFilter && filteredList.length > 1)
+								}
+								showHashCombine={
+									router.query.status === 'samehash' ||
+									(!!hashFilter && filteredList.length > 1)
+								}
+							/>
+						</div>
 					</div>
 				</div>
 				<div className="flex-1 overflow-hidden">
