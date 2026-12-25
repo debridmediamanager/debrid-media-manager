@@ -113,7 +113,8 @@ export const buildPlayerIntent = (
 	}
 	// Plush registers plush://play?url=<encoded>; the stream is one query value,
 	// so a TorBox token's `&` stays inside it rather than starting a new parameter.
-	if (os === 'windows2') {
+	// VisionMPV answers the same link on Windows and macOS.
+	if (os === 'windows2' || os === 'mac6') {
 		return `${player}://play?url=${encodeURIComponent(downloadUrl)}`;
 	}
 	return fallbackUrl;

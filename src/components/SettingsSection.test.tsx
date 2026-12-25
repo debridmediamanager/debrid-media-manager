@@ -250,6 +250,29 @@ describe('SettingsSection', () => {
 		expect(localStorage.getItem('settings:player')).toBe('windows2/plush');
 	});
 
+	// Requested in #dmm-support. Android ships as two apps, one for phones and one for TVs.
+	it.each([
+		['android/com.visionmpv.vision_mpv_mobile', 'Android'],
+		['android/com.visionmpv.tv', 'Android'],
+		['mac6/visionmpv', 'MacOS'],
+		['windows2/visionmpv', 'Windows'],
+	])('offers VisionMPV as %s', async (value, group) => {
+		render(<SettingsSection />);
+		const user = userEvent.setup();
+
+		const playerContainer = screen.getByText('Video player').closest('div')!;
+		const playerSelect = within(playerContainer).getByRole('combobox');
+		await user.selectOptions(playerSelect, value);
+
+		expect(localStorage.getItem('settings:player')).toBe(value);
+		expect(
+			within(within(playerSelect).getByRole('group', { name: group })).getAllByRole(
+				'option',
+				{ name: /^VisionMPV/ }
+			).length
+		).toBeGreaterThan(0);
+	});
+
 	it('shows MediaFusion off until it is switched on, as searches treat it', () => {
 		render(<SettingsSection />);
 		expect(screen.getByLabelText('Enable MediaFusion')).not.toBeChecked();

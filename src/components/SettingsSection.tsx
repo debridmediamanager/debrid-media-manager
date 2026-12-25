@@ -544,6 +544,12 @@ export const SettingsSection = () => {
 										<option value="android/com.brouken.player">
 											JustPlayer
 										</option>
+										<option value="android/com.visionmpv.vision_mpv_mobile">
+											VisionMPV
+										</option>
+										<option value="android/com.visionmpv.tv">
+											VisionMPV (Android TV)
+										</option>
 									</optgroup>
 									<optgroup label="iOS">
 										<option value="ios2/open-vidhub">VidHub</option>
@@ -562,11 +568,13 @@ export const SettingsSection = () => {
 										<option value="mac3/nplayer-mac">nPlayer</option>
 										<option value="mac5/senplayer">SenPlayer</option>
 										<option value="mac5/aether">Aether</option>
+										<option value="mac6/visionmpv">VisionMPV</option>
 									</optgroup>
 									<optgroup label="Windows">
 										<option value="windows/vlc">VLC</option>
 										<option value="windows/potplayer">PotPlayer</option>
 										<option value="windows2/plush">Plush</option>
+										<option value="windows2/visionmpv">VisionMPV</option>
 									</optgroup>
 								</select>
 							</div>

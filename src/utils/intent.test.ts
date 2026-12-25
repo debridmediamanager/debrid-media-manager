@@ -186,6 +186,18 @@ describe('buildPlayerIntent', () => {
 		expect(new URL(intent).searchParams.get('url')).toBe(withQuery);
 	});
 
+	// VisionMPV's desktop app answers visionmpv://play?url=<encoded>. Its Linux 1.38.15 build
+	// opened a Premiumize link with this query string intact on 2026-12-25; the Windows and
+	// macOS 1.39.2 builds carry the same link.
+	it.each(['windows2', 'mac6'])('builds a VisionMPV intent for %s', (os) => {
+		const withQuery = 'https://store-01.torbox.app/dl/movie.mkv?token=abc%2B123&redirect=true';
+
+		const intent = buildPlayerIntent(os, 'visionmpv', withQuery, 'fallback');
+
+		expect(intent).toBe(`visionmpv://play?url=${encodeURIComponent(withQuery)}`);
+		expect(new URL(intent).searchParams.get('url')).toBe(withQuery);
+	});
+
 	it('uses the caller-supplied fallback for an unknown os', () => {
 		expect(buildPlayerIntent('realdebrid', 'infuse', url, 'https://fallback')).toBe(
 			'https://fallback'
