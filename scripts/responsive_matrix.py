@@ -30,6 +30,10 @@ VIEWPORTS = [
     (1280, 800),
     (1440, 900),
     (1920, 1080),
+    (2560, 1440),
+    # Phones on their side: wider than Tailwind's sm, with almost no height.
+    (568, 320),
+    (844, 390),
 ]
 
 
@@ -301,6 +305,12 @@ class Page:
             "Emulation.setDeviceMetricsOverride",
             {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": False},
         )
+        # Phones and tablets are touch screens: the pointer:coarse rules (16px fields,
+        # controls that otherwise wait for a hover) only show up when Chrome says so.
+        touch = width < 1280
+        self.call("Emulation.setTouchEmulationEnabled", {"enabled": touch, "maxTouchPoints": 5})
+        if touch and not self.evaluate("matchMedia('(pointer: coarse)').matches"):
+            raise RuntimeError(f"{width}x{height}: touch emulation did not take effect")
 
     def settle(self, timeout=14.0):
         """Wait for route identity/content to stop changing, not for a fixed delay.
@@ -859,7 +869,7 @@ def main():
     parser.add_argument("--keep-storage", action="store_true",
                         help="Leave the sign-in in place (parallel shards share the origin's storage).")
     parser.add_argument("--settle-timeout", type=float, default=14.0)
-    parser.add_argument("--viewports", nargs="+", help="Subset such as 390x844 (default: all eight).")
+    parser.add_argument("--viewports", nargs="+", help="Subset such as 390x844 (default: all eleven).")
     args = parser.parse_args()
     manifest = load_json(args.state_manifest)
     viewports = [tuple(int(n) for n in v.split("x")) for v in args.viewports] if args.viewports else VIEWPORTS

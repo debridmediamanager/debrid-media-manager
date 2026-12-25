@@ -11,12 +11,36 @@
 		"expectText": ["Looks like you are offline"],
 		"expectPath": "/_offline"
 	},
+	"/admin": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Reported releases"],
+		"expectPath": "/admin"
+	},
 	"/admin/copyright": {
 		"status": "verified",
 		"observedStates": ["rendered", "unauthenticated"],
 		"expectText": ["Copyright notices"],
 		"expectPath": "/admin/copyright",
 		"reason": "Measured without an admin token: the token form. The populated review queue needs the production admin token and is not measured."
+	},
+	"/admin/newznab": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Newznab indexers"],
+		"expectPath": "/admin/newznab"
+	},
+	"/admin/reports": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Reported releases"],
+		"expectPath": "/admin/reports"
+	},
+	"/admin/settings": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Site settings"],
+		"expectPath": "/admin/settings"
 	},
 	"/albums": {
 		"status": "verified",
@@ -53,6 +77,24 @@
 		"expectText": ["Anonymize an NZB"],
 		"expectPath": "/anonymize-nzb"
 	},
+	"/apple": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["DMM Mobile for iPhone"],
+		"expectPath": "/apple"
+	},
+	"/auth/simkl": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Simkl sign-in failed"],
+		"expectPath": "/auth/simkl"
+	},
+	"/books": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Ebooks"],
+		"expectPath": "/books"
+	},
 	"/browse": {
 		"status": "verified",
 		"observedStates": ["rendered"],
@@ -83,6 +125,12 @@
 		"expectText": ["Episode Calendar", "\\d+ episodes"],
 		"expectPath": "/calendar"
 	},
+	"/choose-your-setup": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Choose your setup"],
+		"expectPath": "/choose-your-setup"
+	},
 	"/copyright": {
 		"status": "verified",
 		"observedStates": ["rendered"],
@@ -94,6 +142,12 @@
 		"observedStates": ["unauthenticated"],
 		"expectText": ["Connect Debrid-Link"],
 		"expectPath": "/debridlink/login"
+	},
+	"/easynews/login": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Log in with Easynews"],
+		"expectPath": "/easynews/login"
 	},
 	"/emby": {
 		"status": "verified",
@@ -131,10 +185,28 @@
 		"expectText": ["Put your library in Jellyfin"],
 		"expectPath": "/jellyfin"
 	},
+	"/kodi": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Watch in Kodi"],
+		"expectPath": "/kodi"
+	},
 	"/library": {
 		"status": "verified",
 		"observedStates": ["rendered", "unauthenticated", "loading"],
 		"expectText": ["Real-Debrid|login|Guest"]
+	},
+	"/mcp": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["MCP server"],
+		"expectPath": "/mcp"
+	},
+	"/mobile": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["DMM Mobile"],
+		"expectPath": "/mobile"
 	},
 	"/movie/tt0111161": {
 		"status": "verified",
@@ -153,6 +225,12 @@
 		"observedStates": ["rendered"],
 		"expectText": ["Related Movies", "Cool Hand Luke"],
 		"expectPath": "/movie/tt0111161/related"
+	},
+	"/movie/tt0111161/usenet": {
+		"status": "verified",
+		"observedStates": ["rendered"],
+		"expectText": ["Usenet"],
+		"expectPath": "/movie/tt0111161/usenet"
 	},
 	"/music": {
 		"status": "verified",
@@ -201,6 +279,18 @@
 		"expectText": ["Connect Premiumize"],
 		"expectPath": "/premiumize/login"
 	},
+	"/privacy": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Privacy policy"],
+		"expectPath": "/privacy"
+	},
+	"/putio/login": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Connect put.io"],
+		"expectPath": "/putio/login"
+	},
 	"/realdebrid/login": {
 		"status": "verified",
 		"observedStates": ["unauthenticated"],
@@ -212,6 +302,12 @@
 		"observedStates": ["rendered", "unauthenticated"],
 		"expectText": ["Requests"],
 		"expectPath": "/requests"
+	},
+	"/rex-zurg": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Set up rex \\+ zurg"],
+		"expectPath": "/rex-zurg"
 	},
 	"/sabnzbd": {
 		"status": "verified",
@@ -244,6 +340,12 @@
 		"expectText": ["Game of Thrones - Season 1", "Total: \\d"],
 		"expectPath": "/show/tt0944947/1"
 	},
+	"/show/tt0944947/1/usenet": {
+		"status": "verified",
+		"observedStates": ["rendered"],
+		"expectText": ["Usenet"],
+		"expectPath": "/show/tt0944947/1/usenet"
+	},
 	"/show/tt0944947/info": {
 		"status": "verified",
 		"observedStates": ["rendered"],
@@ -255,6 +357,24 @@
 		"observedStates": ["rendered"],
 		"expectText": ["Related Shows", "House of the Dragon"],
 		"expectPath": "/show/tt0944947/related"
+	},
+	"/simkl/list/1": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Sign in to Simkl"],
+		"expectPath": "/simkl/list/1"
+	},
+	"/simkl/mylists": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Sign in to Simkl"],
+		"expectPath": "/simkl/mylists"
+	},
+	"/sponsor/login": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Log in with your DMM key"],
+		"expectPath": "/sponsor/login"
 	},
 	"/start": {
 		"status": "verified",
@@ -334,6 +454,12 @@
 		"expectText": ["Real-Debrid Required"],
 		"expectPath": "/stremio/manage"
 	},
+	"/support": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Help and support"],
+		"expectPath": "/support"
+	},
 	"/torbox/login": {
 		"status": "verified",
 		"observedStates": ["unauthenticated"],
@@ -378,6 +504,18 @@
 		"observedStates": ["rendered", "unauthenticated"],
 		"expectText": ["Transfers"],
 		"expectPath": "/transfers"
+	},
+	"/tv": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["DMM Mobile on your TV"],
+		"expectPath": "/tv"
+	},
+	"/wanted": {
+		"status": "verified",
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Wanted"],
+		"expectPath": "/wanted"
 	},
 	"/x/tt0111161": {
 		"status": "verified",
