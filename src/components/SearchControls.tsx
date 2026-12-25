@@ -70,7 +70,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 				/>
 				<button
 					type="button"
-					className="haptic-sm inline-flex cursor-pointer items-center rounded bg-yellow-900 px-2.5 py-0.5 text-xs font-medium text-yellow-300 hover:bg-yellow-800"
+					className="haptic-sm inline-flex min-h-6 cursor-pointer items-center rounded bg-yellow-900 px-2.5 py-0.5 text-xs font-medium text-yellow-300 hover:bg-yellow-800"
 					onClick={() => onQueryChange('')}
 					title="Reset search"
 					aria-label="Reset search"
@@ -100,7 +100,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 						<div className="flex basis-full flex-wrap gap-2">
 							<button
 								type="button"
-								className="cursor-pointer rounded border border-red-500 bg-red-900/30 px-2 py-0.5 text-xs whitespace-nowrap text-red-100 transition-colors hover:bg-red-800/50"
+								className="min-h-6 cursor-pointer rounded border border-red-500 bg-red-900/30 px-2 py-0.5 text-xs whitespace-nowrap text-red-100 transition-colors hover:bg-red-800/50"
 								onClick={() => onMassReport('porn')}
 								title="Report all filtered torrents as pornographic content"
 							>
@@ -108,7 +108,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 							</button>
 							<button
 								type="button"
-								className="cursor-pointer rounded border border-red-500 bg-red-900/30 px-2 py-0.5 text-xs whitespace-nowrap text-red-100 transition-colors hover:bg-red-800/50"
+								className="min-h-6 cursor-pointer rounded border border-red-500 bg-red-900/30 px-2 py-0.5 text-xs whitespace-nowrap text-red-100 transition-colors hover:bg-red-800/50"
 								onClick={() => onMassReport('wrong_imdb')}
 								title="Report all filtered torrents as wrong IMDB ID"
 							>
@@ -117,7 +117,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 							{mediaType === 'tv' && (
 								<button
 									type="button"
-									className="cursor-pointer rounded border border-red-500 bg-red-900/30 px-2 py-0.5 text-xs whitespace-nowrap text-red-100 transition-colors hover:bg-red-800/50"
+									className="min-h-6 cursor-pointer rounded border border-red-500 bg-red-900/30 px-2 py-0.5 text-xs whitespace-nowrap text-red-100 transition-colors hover:bg-red-800/50"
 									onClick={() => onMassReport('wrong_season')}
 									title="Report all filtered torrents as wrong season"
 								>

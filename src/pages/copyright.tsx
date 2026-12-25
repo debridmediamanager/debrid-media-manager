@@ -88,7 +88,7 @@ export default function CopyrightPage() {
 			<div className="mt-6 flex w-full max-w-3xl flex-col gap-5 pb-16">
 				<Link
 					href="/"
-					className="inline-flex w-full items-center gap-2 text-sm text-gray-400 transition-colors hover:text-gray-200"
+					className="-my-1 inline-flex w-full items-center gap-2 py-1 text-sm text-gray-400 transition-colors hover:text-gray-200"
 				>
 					<ArrowLeft className="h-4 w-4" />
 					<span>Back to dashboard</span>

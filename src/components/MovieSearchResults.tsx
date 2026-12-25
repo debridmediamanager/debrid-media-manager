@@ -701,7 +701,7 @@ const MovieSearchResults = ({
 										))}
 								</div>
 							)}
-							<div className="flex flex-wrap items-center gap-1">
+							<div className="flex flex-wrap items-start gap-1">
 								{rdKey && (
 									<span
 										data-action-group="rd"

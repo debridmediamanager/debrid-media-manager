@@ -514,7 +514,7 @@ function IndexPage() {
 							</button>
 						</div>
 						<div className="-mt-4 flex justify-center gap-4 text-xs text-gray-400">
-							<Link href="/copyright" className="underline">
+							<Link href="/copyright" className="-my-1 py-1 underline">
 								Report copyright infringement
 							</Link>
 						</div>

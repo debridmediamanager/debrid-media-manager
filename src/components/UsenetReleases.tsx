@@ -115,7 +115,7 @@ const UsenetReleases = ({
 				/>
 				<button
 					type="button"
-					className="haptic-sm inline-flex cursor-pointer items-center rounded bg-yellow-900 px-2.5 py-0.5 text-xs font-medium text-yellow-300 hover:bg-yellow-800"
+					className="haptic-sm inline-flex min-h-6 cursor-pointer items-center rounded bg-yellow-900 px-2.5 py-0.5 text-xs font-medium text-yellow-300 hover:bg-yellow-800"
 					onClick={() => setQuery('')}
 					title="Reset search"
 					aria-label="Reset search"

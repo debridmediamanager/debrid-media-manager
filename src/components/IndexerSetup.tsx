@@ -208,7 +208,7 @@ export function BackToDashboard() {
 	return (
 		<Link
 			href="/"
-			className="inline-flex w-full items-center gap-2 text-sm text-gray-400 transition-colors hover:text-gray-200"
+			className="-my-1 inline-flex w-full items-center gap-2 py-1 text-sm text-gray-400 transition-colors hover:text-gray-200"
 		>
 			<ArrowLeft className="h-4 w-4" />
 			<Logo className="h-6 w-6" />

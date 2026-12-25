@@ -27,7 +27,7 @@ export function SiteLinks({ children }: { children?: React.ReactNode }) {
 					href={href}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="text-blue-300 underline hover:text-blue-200"
+					className="py-1 text-blue-300 underline hover:text-blue-200"
 				>
 					{label}
 				</a>

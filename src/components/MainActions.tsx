@@ -261,7 +261,7 @@ export function MainActions({
 						<Link
 							href="/is-real-debrid-down-or-just-me"
 							title="Is Real-Debrid down or just me?"
-							className="text-blue-300 underline hover:text-blue-200"
+							className="py-1 text-blue-300 underline hover:text-blue-200"
 						>
 							Real-Debrid
 						</Link>
@@ -271,7 +271,7 @@ export function MainActions({
 						<Link
 							href="/is-torbox-down-or-just-me"
 							title="Is TorBox down or just me?"
-							className="text-blue-300 underline hover:text-blue-200"
+							className="py-1 text-blue-300 underline hover:text-blue-200"
 						>
 							TorBox
 						</Link>

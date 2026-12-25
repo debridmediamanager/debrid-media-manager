@@ -50,7 +50,7 @@ const SearchTokens: FC<SearchTokensProps> = ({ title, year, isShow = false, onTo
 					type="button"
 					key={index}
 					onClick={() => onTokenClick(token.filter)}
-					className="cursor-pointer rounded border border-blue-500 bg-blue-900/30 px-2 py-0.5 text-xs whitespace-nowrap text-blue-100 transition-colors hover:bg-blue-800/50"
+					className="min-h-6 cursor-pointer rounded border border-blue-500 bg-blue-900/30 px-2 py-0.5 text-xs whitespace-nowrap text-blue-100 transition-colors hover:bg-blue-800/50"
 				>
 					{token.display}
 				</button>

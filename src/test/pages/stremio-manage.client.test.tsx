@@ -202,6 +202,13 @@ describe('Stremio manage page poster integration', () => {
 	// width, so one long name widened the card past a phone screen and zoomed the
 	// page out (512px wide at 360). overflow-wrap:anywhere breaks the same way and
 	// lets the card shrink.
+	it('names each link’s checkbox after the file it selects', async () => {
+		render(<ManagePage />);
+		expect(
+			await screen.findByRole('checkbox', { name: /^Select .*Example\.Show\.S01E01/ })
+		).toBeInTheDocument();
+	});
+
 	it('wraps casted filenames at word boundaries', async () => {
 		render(<ManagePage />);
 

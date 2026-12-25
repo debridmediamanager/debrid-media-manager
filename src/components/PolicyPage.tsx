@@ -27,7 +27,7 @@ export function PolicyPage({
 				{backLink && (
 					<Link
 						href="/"
-						className="inline-flex items-center gap-2 text-sm text-gray-400 no-underline transition-colors hover:text-gray-200"
+						className="-my-1 inline-flex items-center gap-2 py-1 text-sm text-gray-400 no-underline transition-colors hover:text-gray-200"
 					>
 						<ArrowLeft className="h-4 w-4" />
 						<span>Back to dashboard</span>

@@ -64,7 +64,7 @@ export function ZurgBanner() {
 				</a>
 				<Link
 					href="/rex-zurg"
-					className="haptic-sm text-xs font-medium text-sky-200 underline underline-offset-2 hover:text-white"
+					className="haptic-sm -my-1 inline-block py-1 text-xs font-medium text-sky-200 underline underline-offset-2 hover:text-white"
 				>
 					Set up rex or Plex with Docker Compose
 				</Link>

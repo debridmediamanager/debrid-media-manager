@@ -521,14 +521,17 @@ export function CastManagePage({
 												className="flex items-center justify-between rounded bg-gray-700 p-2"
 											>
 												<div className="mr-2 flex min-w-0 flex-1 items-center gap-2">
-													<input
-														type="checkbox"
-														checked={selectedLinks.has(link.url)}
-														onChange={() =>
-															toggleLinkSelection(link.url)
-														}
-														className={`h-4 w-4 rounded border-gray-300 bg-gray-600 ${theme.checkbox}`}
-													/>
+													<label className="-m-2 shrink-0 cursor-pointer p-2">
+														<input
+															type="checkbox"
+															aria-label={`Select ${[episodeLabel, getFilename(link.url)].filter(Boolean).join(' ')}`}
+															checked={selectedLinks.has(link.url)}
+															onChange={() =>
+																toggleLinkSelection(link.url)
+															}
+															className={`block h-4 w-4 rounded border-gray-300 bg-gray-600 ${theme.checkbox}`}
+														/>
+													</label>
 													<div className="flex min-w-0 flex-1 flex-col">
 														{episodeLabel && (
 															<span

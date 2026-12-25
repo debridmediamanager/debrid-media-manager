@@ -4,7 +4,7 @@ import { Handshake } from 'lucide-react';
 import Link from 'next/link';
 import { SponsorBadge } from './SponsorBadge';
 
-const linkClass = 'text-blue-300 underline hover:text-blue-200';
+const linkClass = 'py-1 text-blue-300 underline hover:text-blue-200';
 
 const EXTENSIONS = [
 	{

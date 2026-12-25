@@ -409,7 +409,7 @@ export default function BooksPage() {
 						aria-pressed={kind === k}
 						onClick={() => switchKind(k)}
 						data-testid={`books-kind-${k}`}
-						className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs ${
+						className={`inline-flex min-h-6 items-center gap-1 rounded border px-2 py-0.5 text-xs ${
 							kind === k
 								? 'border-rose-500 bg-rose-900/40 text-rose-100'
 								: 'border-gray-600 text-gray-300 hover:bg-gray-800'
@@ -519,7 +519,7 @@ export default function BooksPage() {
 												: `Log in to ${PROVIDER_LABEL[p]} first`
 										}
 										onClick={() => download(sources, source)}
-										className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs disabled:opacity-40 ${PROVIDER_STYLE[p]}`}
+										className={`inline-flex min-h-6 items-center gap-1 rounded border px-2 py-0.5 text-xs disabled:opacity-40 ${PROVIDER_STYLE[p]}`}
 									>
 										{busy === id ? (
 											<Loader2 className="h-3 w-3 animate-spin" />
@@ -576,7 +576,7 @@ export default function BooksPage() {
 																: `Not checked on ${PROVIDER_LABEL[p]} yet: adding it may start a download there`
 											}
 											onClick={() => addAudioBook(book, p)}
-											className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs disabled:opacity-40 ${
+											className={`inline-flex min-h-6 items-center gap-1 rounded border px-2 py-0.5 text-xs disabled:opacity-40 ${
 												cached
 													? PROVIDER_STYLE[p]
 													: 'border-gray-600 text-gray-300 hover:bg-gray-700'
