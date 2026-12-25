@@ -1,8 +1,8 @@
 {
 	"_about": [
 		"Real release names, each with what it is: type is film or show, and seasons/episodes, where given, are what the show parse must find (an empty list: none). A field left out is not judged; those names are only here for their type.",
-		"Sources: archive.org = the item https://archive.org/metadata/big-buck-bunny-2008-4k-60fps ('Big Buck Bunny (2008) - 4K UHD 60 FPS', mediatype movies), whose torrent is named after the identifier, and its one video file, both fetched 2026-11-14. aster = Aster's hashlist (fixtures/hashlist/421ab9ff-....fragment.txt). library = production HashIdentification.filename, the names DMM members' libraries sent to be identified, read 2026-11-14 (read-only). pm = the Premiumize test account's transfer list, 2026-11-14. fixture = an existing fixture's release name.",
-		"The shapes: a film's `name-YEAR` slug or `Title - YEAR` read as an episode (`bunny-2008`, `Trolls Holiday-2017` as S20E17); a frame rate read as an absolute episode (`60fps` as E60, `50fps` as E50); and the episode names, HFR tags and frame rates in show names that must keep reading as they did."
+		"Sources: archive.org = the item https://archive.org/metadata/big-buck-bunny-2008-4k-60fps ('Big Buck Bunny (2008) - 4K UHD 60 FPS', mediatype movies), whose torrent is named after the identifier, and its one video file, both fetched 2026-11-14. aster = Aster's hashlist (fixtures/hashlist/421ab9ff-....fragment.txt). library = production HashIdentification.filename, the names DMM members' libraries sent to be identified, read 2026-11-14 (read-only). pm = the Premiumize test account's transfer list, 2026-11-14. fixture = an existing fixture's release name. nyaa = release titles from nyaa.si's public feed, fetched 2026-12-25.",
+		"The shapes: a film's `name-YEAR` slug or `Title - YEAR` read as an episode (`bunny-2008`, `Trolls Holiday-2017` as S20E17); a frame rate read as an absolute episode (`60fps` as E60, `50fps` as E50); and the episode names, HFR tags and frame rates in show names that must keep reading as they did; and fansub episodes from 1000 up, read as a season and an episode (1165 as S11E65) or as the 10 of 10bit."
 	],
 	"names": [
 		{
@@ -190,6 +190,62 @@
 			"type": "tv",
 			"seasons": [1, 2, 3],
 			"episodes": []
+		},
+		{
+			"source": "nyaa",
+			"name": "[Erai-raws] One Piece - 1165 [1080p CR WEB-DL AVC AAC][ECE6D210]",
+			"type": "tv",
+			"title": "One Piece",
+			"seasons": [],
+			"episodes": [1165]
+		},
+		{
+			"source": "nyaa",
+			"name": "[ASW] One Piece - 1165 [1080p HEVC x265 10Bit][AAC]",
+			"type": "tv",
+			"title": "One Piece",
+			"seasons": [],
+			"episodes": [1165]
+		},
+		{
+			"source": "nyaa",
+			"name": "[Judas] One Piece - 1100 [1080p][HEVC x265 10bit][Multi-Subs] (Weekly)",
+			"type": "tv",
+			"title": "One Piece",
+			"seasons": [],
+			"episodes": [1100]
+		},
+		{
+			"source": "nyaa",
+			"name": "[KiyoshiiSubs] One Piece -1100 [1080p][H.265 - 10Bit].mkv",
+			"type": "tv",
+			"title": "One Piece",
+			"seasons": [],
+			"episodes": [1100]
+		},
+		{
+			"source": "nyaa",
+			"name": "[APTX-Fansub] Detective Conan - 1180 FHD [2B35D0E6].mp4",
+			"type": "tv",
+			"title": "Detective Conan",
+			"seasons": [],
+			"episodes": [1180]
+		},
+		{
+			"source": "nyaa",
+			"name": "[Koi-Raws] Detective Conan - 1150 「怪盗キッドと王冠マジック(前編)」 (NTV 1920x1080 x264 AAC).mkv",
+			"type": "tv",
+			"title": "Detective Conan",
+			"seasons": [],
+			"episodes": [1150]
+		},
+		{
+			"source": "nyaa",
+			"name": "[SubsPlease] Detective Conan - 1150 (1080p) [B5379377].mkv",
+			"type": "tv",
+			"title": "Detective Conan",
+			"seasons": [],
+			"episodes": [1150]
 		}
 	]
 }
