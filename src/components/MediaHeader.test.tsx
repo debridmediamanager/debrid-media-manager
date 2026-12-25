@@ -91,8 +91,12 @@ describe('MediaHeader', () => {
 		expect(synopsis).toHaveAttribute('aria-expanded', 'false');
 		await userEvent.click(synopsis);
 		expect(synopsis).toHaveAttribute('aria-expanded', 'true');
-		const descriptionNode = screen.getByText(/^A dream with/);
-		await userEvent.click(descriptionNode);
+		// Already whole: a tap must not lift the limit for good, or hiding the synopsis
+		// and turning the phone sideways would bring all of it back
+		await userEvent.click(screen.getByText(/^A dream with/));
+		expect(props.onDescToggle).not.toHaveBeenCalled();
+		await userEvent.click(synopsis);
+		await userEvent.click(screen.getByText(/^A dream with/));
 		expect(props.onDescToggle).toHaveBeenCalledTimes(1);
 		expect(screen.getByTestId('actions').parentElement).toHaveClass(
 			'col-span-2',

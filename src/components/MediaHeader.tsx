@@ -91,6 +91,8 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 	const posterUrl = poster && poster !== failedPoster ? poster : '';
 	const backdropStyle = headerBackgroundStyle(backdrop);
 
+	const cut = !showSynopsis && descLimit > 0 && description.length > descLimit;
+
 	const displayTitle =
 		mediaType === 'movie'
 			? `${title} (${year})`
@@ -189,12 +191,12 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 										? 'order-last w-full bg-slate-900/75 [overflow-wrap:anywhere] sm:inline'
 										: 'hidden sm:inline'
 								}
-								onClick={onDescToggle}
+								onClick={cut ? onDescToggle : undefined}
 							>
 								{/* Only a description the limit cuts is marked as cut. An anime entry
 						    with no metadata has none, and its header read a lone '..'. One opened
 						    with the button was asked for by name, so it is whole. */}
-								{!showSynopsis && descLimit > 0 && description.length > descLimit
+								{cut
 									? description.substring(0, descLimit) + '..'
 									: description}{' '}
 							</span>
