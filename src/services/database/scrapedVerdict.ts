@@ -313,6 +313,29 @@ export class ScrapedVerdictService extends DatabaseClient {
 		};
 	}
 
+	/** Every title IMDb lists for a work, in every language. */
+	public async getWorkTitles(imdbId: string): Promise<string[]> {
+		const akas = await this.prisma.imdbTitleAkas.findMany({
+			where: { titleId: imdbId },
+			select: { title: true },
+		});
+		return [...new Set(akas.map((a) => a.title).filter((t): t is string => !!t))];
+	}
+
+	/** The years of the films IMDb lists under any of these titles. */
+	public async getFilmYears(titles: string[]): Promise<number[]> {
+		if (titles.length === 0) return [];
+		const films = await this.prisma.imdbTitleBasics.findMany({
+			where: {
+				primaryTitle: { in: titles },
+				titleType: { in: [...MOVIE_TITLE_TYPES] },
+				startYear: { not: null },
+			},
+			select: { startYear: true },
+		});
+		return [...new Set(films.map((f) => Number(f.startYear)))];
+	}
+
 	/** The season numbers IMDb lists episodes under for a show (idx_parent). */
 	public async getShowSeasons(imdbId: string): Promise<Set<number>> {
 		const rows = await this.prisma.imdbTitleEpisode.findMany({

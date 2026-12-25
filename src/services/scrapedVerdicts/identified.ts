@@ -69,11 +69,15 @@ export async function identifiedAnswers(
  * 1-24` as Episodes (2011), `Ковчег / The Ark / Сезон: 3` as From, `24 Season 1`
  * as 24: India. So a release that names the show is trashed only when the other
  * title is the show's name and more, and the filename carries all of it: Big
- * Brother Canada, Love Is Blind: Germany, Law & Order: Organized Crime.
+ * Brother Canada, Love Is Blind: Germany, Law & Order: Organized Crime. It may
+ * carry any of the other title's names, or its long one with a letter off: Harry
+ * Potter (2026) kept `Harry Potter: Magos Pasteleros S01E03` and `Harry Potter
+ * Wizzard s of Baking S01E03`, both named Harry Potter: Wizards of Baking with 99%.
  */
 export async function identifiedShowVerdicts(
 	show: { imdbId: string; titles: string[] },
-	filenames: string[]
+	filenames: string[],
+	otherTitles: (imdbId: string) => Promise<string[]> = async () => []
 ): Promise<{ verdicts: Map<string, Verdict>; deferred: Set<string> } | null> {
 	const found = await named(show, filenames);
 	if (!found) return null;
@@ -89,11 +93,53 @@ export async function identifiedShowVerdicts(
 		const other = fold(top.title);
 		if (shown.length > 0) {
 			if (!shown.some((t) => other.includes(t))) continue;
-			if (!folded.includes(withoutArticle(top.title))) continue;
+			if (
+				!folded.includes(withoutArticle(top.title)) &&
+				!carriesLonger(folded, shown, [top.title, ...(await otherTitles(top.imdbId))])
+			)
+				continue;
 		}
 		verdicts.set(name, 'trash');
 	}
 	return { verdicts, deferred: found.deferred };
+}
+
+/** Letters the other title adds to the show's before one of them may be off: `UK` and `USA` are too few. */
+const SLIP_NEEDS = 8;
+
+/**
+ * Whether the name carries one of the other work's titles that is the show's title
+ * and more, exactly or, where it adds enough, with one letter off and its spaces
+ * anywhere.
+ */
+function carriesLonger(folded: string, shown: string[], others: string[]): boolean {
+	const joined = folded.replace(/ /g, '');
+	return others.some((title) => {
+		const other = withoutArticle(title);
+		const own = shown.filter((t) => other.includes(t) && other.trim() !== t.trim());
+		if (own.length === 0) return false;
+		if (folded.includes(other)) return true;
+		const letters = other.replace(/ /g, '');
+		const added = letters.length - Math.max(...own.map((t) => t.replace(/ /g, '').length));
+		return added >= SLIP_NEEDS && holdsWithOneSlip(joined, letters);
+	});
+}
+
+/** Whether `text` holds `wanted` with at most one letter added, dropped or changed. */
+function holdsWithOneSlip(text: string, wanted: string): boolean {
+	for (let at = 0; at <= text.length - wanted.length + 1; at++) {
+		let same = 0;
+		while (same < wanted.length && text[at + same] === wanted[same]) same++;
+		if (same === wanted.length) return true;
+		const rest = wanted.slice(same);
+		if (
+			text.startsWith(rest.slice(1), at + same + 1) || // changed
+			text.startsWith(rest, at + same + 1) || // added
+			text.startsWith(rest.slice(1), at + same) // dropped
+		)
+			return true;
+	}
+	return false;
 }
 
 /**

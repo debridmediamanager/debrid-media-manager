@@ -10,6 +10,7 @@ import { getSiteSetting } from '@/services/siteSettings';
 import { namedEpisodes, namedSeasons } from '@/utils/seasonNaming';
 import { identifiedAnswers, identifiedShowVerdicts } from './identified';
 import { classifyFilenames, modelKey, type ModelAnswer } from './model';
+import { countsMoreThanSeasons, isOtherMedia } from './otherMedia';
 import { adultTagged, decide, decideWithoutModel, fold, foundTitles, type Verdict } from './rules';
 
 /**
@@ -39,10 +40,11 @@ const DEFAULT_DAILY_TOKENS = 10_000_000;
 
 /**
  * The show-page pass: content-identifier, the season reader and the adult check
- * (the XXX tag, then the model for names nothing else settled). Bump it when a
- * rule changes so every season page is checked again.
+ * (the XXX tag, then the model for names nothing else settled), whose answers also
+ * remove music, games, books and films (`isOtherMedia`). Bump it when a rule changes
+ * so every season page is checked again.
  */
-export const SHOW_ENGINE = 'show-v2+identified+adult';
+export const SHOW_ENGINE = 'show-v3+identified+media';
 
 const inFlight = new Set<string>();
 let service: ScrapedVerdictService | undefined;
@@ -254,8 +256,8 @@ export function namesOnlyOtherSeasons(title: string, season: number, seasons: Se
  * One pass over a show's season page: results content-identifier names as
  * another title are trashed (and the verdict kept under the show, as it holds
  * on every season page), and results that belong on another season page are
- * moved off this one. Nothing is asked of Jev, so a release the identifier is
- * unsure of stays.
+ * moved off this one. What neither settles is asked of the model, which removes
+ * porn and what is plainly music, a game, a book or a film.
  */
 export async function judgeShowPage(
 	imdbId: string,
@@ -292,10 +294,15 @@ export async function judgeShowPage(
 		const storedVerdicts = new Map<string, Verdict>();
 		// filenames the model has answered for, whatever decided the verdict
 		const modelAsked = new Set<string>();
+		// its answers on names it decided; a keep content-identifier gave stands
+		const storedMedia = new Map<string, string>();
+		const namedOurs = new Set<string>();
 		for (const v of stored) {
 			if (byTitle.get(v.titleKey) !== 'trash') byTitle.set(v.titleKey, v.verdict);
 			storedVerdicts.set(`${v.hash.toLowerCase()}:${v.titleKey}`, v.verdict);
 			if (v.media) modelAsked.add(v.titleKey);
+			if (v.media) storedMedia.set(v.titleKey, v.media);
+			if (v.rule === 'identified' && v.verdict === 'keep') namedOurs.add(v.titleKey);
 		}
 		const titles = [...new Set(pairs.map((p) => p.title))];
 		// An adult show's own releases are adult content: the check would empty its pages.
@@ -312,13 +319,16 @@ export async function judgeShowPage(
 		);
 		// null when content-identifier could not be asked; either way, and while
 		// names wait for a later pass, the page stays due
-		const asked = await identifiedShowVerdicts({ imdbId, ...show }, unjudged);
+		const asked = await identifiedShowVerdicts({ imdbId, ...show }, unjudged, (id) =>
+			db.getWorkTitles(id)
+		);
 		const identified = asked?.verdicts ?? new Map<string, Verdict>();
 		let done = asked !== null && asked.deferred.size === 0;
 
 		// Asked about every name nothing trashed yet, content-identifier's own included:
 		// it names `Peep Show #3, Scene 1` and 72 Sex Education porn releases as the show.
-		// A name that carries the show's title and a season or episode is its own.
+		// A name that carries the show's title and a season or episode is its own, but
+		// for a film series counted as `Series 1-7`.
 		const adult = await adultShowVerdicts(
 			show,
 			titles.filter((title) => {
@@ -331,7 +341,7 @@ export async function judgeShowPage(
 					byTitle.get(key) !== 'trash' &&
 					identified.get(title) !== 'trash' &&
 					!modelAsked.has(key) &&
-					!ownRelease(title, show.titles)
+					(!ownRelease(title, show.titles) || countsMoreThanSeasons(title, seasons))
 				);
 			}),
 			db
@@ -339,6 +349,18 @@ export async function judgeShowPage(
 		if (adult.left > 0) done = false;
 		const engine = adult.model ? `${SHOW_ENGINE}/${adult.model}` : SHOW_ENGINE;
 		const isAdult = (title: string) => adult.answers.get(title)?.media === 'ADULT';
+
+		const mediaOf = (title: string) => {
+			const key = titleKeyOf(title);
+			if (show.adult || namedOurs.has(key) || identified.get(title) === 'keep') return null;
+			return adult.answers.get(title)?.media ?? storedMedia.get(key) ?? null;
+		};
+		const filmYears = titles.some((title) => mediaOf(title) === 'FILM')
+			? await db.getFilmYears(show.titles)
+			: [];
+		const facts = { titles: show.titles, year: show.year, seasons, filmYears };
+		const other = new Set(titles.filter((title) => isOtherMedia(title, mediaOf(title), facts)));
+		const trashedByModel = (title: string) => isAdult(title) || other.has(title);
 
 		const recorded = new Set<string>();
 		const newVerdicts: NewVerdict[] = [];
@@ -359,8 +381,11 @@ export async function judgeShowPage(
 						media: answer.media,
 						titleMatch: answer.titleMatch,
 						engine,
-						...(isAdult(pair.title) ? { verdict: 'trash', rule: 'jev' } : {}),
+						...(trashedByModel(pair.title) ? { verdict: 'trash', rule: 'jev' } : {}),
 					});
+				} else if (other.has(pair.title) && storedVerdicts.get(id) !== 'trash') {
+					// answered on an earlier view, when only ADULT removed anything
+					updates.push({ ...pair, engine, verdict: 'trash', rule: 'jev' });
 				}
 				continue;
 			}
@@ -368,7 +393,7 @@ export async function judgeShowPage(
 			let verdict: Verdict | undefined;
 			let rule: NewVerdict['rule'] = 'jev';
 			if (tagged.has(pair.title)) [verdict, rule] = ['trash', 'rules'];
-			else if (isAdult(pair.title)) verdict = 'trash';
+			else if (trashedByModel(pair.title)) verdict = 'trash';
 			else if (identifiedAs) [verdict, rule] = [identifiedAs, 'identified'];
 			else if (answer) verdict = 'keep';
 			if (!verdict) continue;
@@ -378,7 +403,7 @@ export async function judgeShowPage(
 				title: pair.title,
 				verdict,
 				rule,
-				media: answer?.media ?? null,
+				media: answer?.media ?? mediaOf(pair.title),
 				titleMatch: answer?.titleMatch ?? null,
 				engine,
 			});
@@ -398,7 +423,7 @@ export async function judgeShowPage(
 			const verdict = known ?? identified.get(pair.title);
 			if (verdict === 'trash')
 				toTrash.push({ ...pair, rule: known ? 'reused' : 'identified' });
-			else if (isAdult(pair.title)) toTrash.push({ ...pair, rule: 'jev' });
+			else if (trashedByModel(pair.title)) toTrash.push({ ...pair, rule: 'jev' });
 			else if (namesOnlyOtherSeasons(pair.title, season, seasons)) {
 				toTrash.push({ ...pair, rule: 'season' });
 			}
@@ -452,7 +477,8 @@ async function showBudget(db: ScrapedVerdictService): Promise<'off' | 'spent' | 
 }
 
 /**
- * The model's one question on a show page: is this release adult content? Asked
+ * The model's question on a show page: is this release adult content, or some other
+ * medium than the show (`isOtherMedia`)? Asked
  * about each name once, never about a release that names the show with a season
  * or episode, nor on a show IMDb lists as adult. On Peep Show's first season
  * (2026-12-15) it answered ADULT for 194 of 467 names: Brazzers' "Peep Show And
@@ -460,8 +486,8 @@ async function showBudget(db: ScrapedVerdictService): Promise<'off' | 'spent' | 
  * like, all porn by their names but `Peep Show**`, 963 MB and in no cache to
  * look inside. On Sex and the City, Masters of Sex and Sex Education it called
  * none of the 1,855 releases naming the show with a season or episode adult. It
- * also calls real season packs a game now and then, so no other answer removes
- * anything. `left` counts the names the budget, the per-view cap or a failure
+ * also calls real season packs a game now and then, so its other answers remove
+ * only names without a season or episode. `left` counts the names the budget, the per-view cap or a failure
  * left for a later view.
  */
 async function adultShowVerdicts(

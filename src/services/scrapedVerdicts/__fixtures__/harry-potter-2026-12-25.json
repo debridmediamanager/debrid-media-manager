@@ -1,0 +1,3590 @@
+{
+	"_note": [
+		"The first season page of Harry Potter (2026, tt13918446) read from production on 2026-12-25 (read-only), when 74 of its 144 visible results were the films, audiobooks, games and Harry Potter: Wizards of Baking. The last 12 results are Russian series the page stores but never shows.",
+		"stored are the verdicts it had; identifier is content-identifier's answer that day for each name without one; model is liquid/d1.3-ultra's for the five film sets counted as Series 1-7, never asked before. Titles and film years are IMDb's, without TMDB translations.",
+		"belongs is labelled by hand: an episode of the show. Each info hash is replaced by the sha1 of its lower-case hex, as the repository does not publish them."
+	],
+	"filmYears": [],
+	"identifier": {
+		"HARRY POTTER SERIES 1-7 1080p BluRay QEBS AAC PS3 MP4-FASM": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2033193",
+					"score": -4.0959,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt32374361",
+					"score": -5.2575,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt2331972",
+					"score": -5.4266,
+					"title": "Harry",
+					"year": 2013
+				}
+			],
+			"parsedTitle": "HARRY POTTER SERIES 1-7",
+			"parsedYear": null,
+			"probability": 0.1052
+		},
+		"HARRY POTTER SERIES 1-7 540p BluRay QEBS AAC MP4-FASM": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2033193",
+					"score": -3.6714,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt32374361",
+					"score": -5.0066,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -5.1575,
+					"title": "Icons Unearthed",
+					"year": 2022
+				}
+			],
+			"parsedTitle": "HARRY POTTER SERIES 1-7",
+			"parsedYear": null,
+			"probability": 0.108
+		},
+		"HARRY POTTER SERIES 1-7 810p BluRay QEBS AAC MP4-FASM": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2033193",
+					"score": -3.9876,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt32374361",
+					"score": -5.3012,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt2331972",
+					"score": -5.3833,
+					"title": "Harry",
+					"year": 2013
+				}
+			],
+			"parsedTitle": "HARRY POTTER SERIES 1-7",
+			"parsedYear": null,
+			"probability": 0.1056
+		},
+		"HARRY_POTTER_SERIES_1-7_720p_BluRay_QEBS_AAC_XBOX_WDTV_MP4-FASM": {
+			"confident": false,
+			"kind": "movie",
+			"matches": [
+				{
+					"imdbId": "tt0241527",
+					"score": -0.9949,
+					"title": "Harry Potter and the Sorcerer's Stone",
+					"year": 2001
+				},
+				{
+					"imdbId": "tt0251031",
+					"score": -1.6317,
+					"title": "Series 7: The Contenders",
+					"year": 2001
+				},
+				{
+					"imdbId": "tt1201607",
+					"score": -1.6373,
+					"title": "Harry Potter and the Deathly Hallows: Part 2",
+					"year": 2011
+				}
+			],
+			"parsedTitle": "HARRY POTTER SERIES 1-7",
+			"parsedYear": null,
+			"probability": 0.2962
+		},
+		"HARRY_POTTER_SERIES_1-8_1080p_BluRay_QEBS_AAC_PS3_MP4-FASM": {
+			"confident": false,
+			"kind": "movie",
+			"matches": [
+				{
+					"imdbId": "tt0241527",
+					"score": -0.8916,
+					"title": "Harry Potter and the Sorcerer's Stone",
+					"year": 2001
+				},
+				{
+					"imdbId": "tt1810644",
+					"score": -3.2332,
+					"title": "I Am Harry Potter",
+					"year": 2010
+				},
+				{
+					"imdbId": "tt0926084",
+					"score": -3.5105,
+					"title": "Harry Potter and the Deathly Hallows: Part 1",
+					"year": 2010
+				}
+			],
+			"parsedTitle": "HARRY POTTER SERIES 1-8",
+			"parsedYear": null,
+			"probability": 0.3778
+		},
+		"Harry Potter (2026) WEB-DL [H.265/2160p] [4K, HDR10+, DV 8.1 10-bit] S01E01-E02 Movie Dubbing, Postmodern": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2266639",
+					"score": -3.4669,
+					"title": "1600 Penn",
+					"year": 2012
+				},
+				{
+					"imdbId": "tt4277922",
+					"score": -4.9451,
+					"title": "Call My Agent!",
+					"year": 2015
+				},
+				{
+					"imdbId": "tt13563300",
+					"score": -6.004,
+					"title": "021",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "2160p]",
+			"parsedYear": null,
+			"probability": 0.0164
+		},
+		"Harry Potter (2026) WEB-DL [H.265/2160p] [4K, SDR 10-bit] S01E01-E02 Movie Dubbing, Postmodern": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2266639",
+					"score": -3.4669,
+					"title": "1600 Penn",
+					"year": 2012
+				},
+				{
+					"imdbId": "tt13563300",
+					"score": -5.9336,
+					"title": "021",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt27303338",
+					"score": -6.1423,
+					"title": "IQ 160",
+					"year": 2023
+				}
+			],
+			"parsedTitle": "2160p]",
+			"parsedYear": null,
+			"probability": 0.0097
+		},
+		"Harry Potter El Torneo de las Casas de Hogwarts S01E01": {
+			"confident": true,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt15431326",
+					"score": 3.4113,
+					"title": "Harry Potter: Hogwarts Tournament of Houses",
+					"year": 2021
+				},
+				{
+					"imdbId": "tt32374361",
+					"score": -4.3846,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt15340954",
+					"score": -4.8028,
+					"title": "Dabba Cartel",
+					"year": 2025
+				}
+			],
+			"parsedTitle": "Harry Potter El Torneo de las Casas de Hogwarts",
+			"parsedYear": null,
+			"probability": 0.975
+		},
+		"Harry Potter El Torneo de las Casas de Hogwarts S01E02": {
+			"confident": true,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt15431326",
+					"score": 3.1256,
+					"title": "Harry Potter: Hogwarts Tournament of Houses",
+					"year": 2021
+				},
+				{
+					"imdbId": "tt32374361",
+					"score": -4.2806,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt15340954",
+					"score": -4.6824,
+					"title": "Dabba Cartel",
+					"year": 2025
+				}
+			],
+			"parsedTitle": "Harry Potter El Torneo de las Casas de Hogwarts",
+			"parsedYear": null,
+			"probability": 0.9825
+		},
+		"Harry Potter El Torneo de las Casas de Hogwarts S01E03": {
+			"confident": true,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt15431326",
+					"score": 3.1256,
+					"title": "Harry Potter: Hogwarts Tournament of Houses",
+					"year": 2021
+				},
+				{
+					"imdbId": "tt32374361",
+					"score": -4.3629,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt15340954",
+					"score": -4.8506,
+					"title": "Dabba Cartel",
+					"year": 2025
+				}
+			],
+			"parsedTitle": "Harry Potter El Torneo de las Casas de Hogwarts",
+			"parsedYear": null,
+			"probability": 0.9821
+		},
+		"Harry Potter S01E01 1080p HMAX WEB-DL DDP5.1…": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2033193",
+					"score": -1.9762,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -2.1261,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -2.4945,
+					"title": "Harry Potter",
+					"year": 2026
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.0692
+		},
+		"Harry Potter S01E01 2160p HMAX WEB-DL DDP5.1…": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt21267394",
+					"score": -2.065,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.075,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -2.6487,
+					"title": "Harry Potter",
+					"year": 2026
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1363
+		},
+		"Harry Potter S01E01 720p x264-FENiX": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -1.1579,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -1.3471,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt32374361",
+					"score": -2.4757,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1588
+		},
+		"Harry Potter S01E01 720p x264-FENiX EZTV": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -1.5788,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -1.5982,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt6361278",
+					"score": -2.6237,
+					"title": "Fenix",
+					"year": 2018
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.164
+		},
+		"Harry Potter S01E01 The Boy Who Lived 1080p…": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2033193",
+					"score": -1.0856,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -1.2054,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt2331972",
+					"score": -2.1306,
+					"title": "Harry",
+					"year": 2013
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.0853
+		},
+		"Harry Potter S01E02 1080p HMAX WEB-DL DDP5.1…": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -1.7987,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -1.9439,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -2.1694,
+					"title": "Icons Unearthed",
+					"year": 2022
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.2009
+		},
+		"Harry Potter S01E02 1080p x265-ELiTE": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -1.3216,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -1.523,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt32374361",
+					"score": -2.1211,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.241
+		},
+		"Harry Potter S01E02 2160p HMAX WEB-DL DDP5.1…": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt21267394",
+					"score": -1.6936,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -2.1218,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.1553,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1619
+		},
+		"Harry Potter S01E02 720p WEB H264-AFO EZTV": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -1.6074,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -2.0387,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.2166,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.3315
+		},
+		"Harry Potter S01E02 720p x264-FENiX": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.8407,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -1.2692,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt32374361",
+					"score": -2.5074,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1543
+		},
+		"Harry Potter S01E02 The Sorting Hat 1080p…": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2033193",
+					"score": -1.133,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -1.2746,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt32374361",
+					"score": -1.6649,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1128
+		},
+		"Harry Potter Wizzard s of Baking S01E03 Diagon Alley 1080P HEVC X265 POOTLED mkv": {
+			"confident": true,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt32374361",
+					"score": 2.3024,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -4.5585,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -5.5446,
+					"title": "Icons Unearthed",
+					"year": 2022
+				}
+			],
+			"parsedTitle": "Harry Potter Wizzard s of Baking",
+			"parsedYear": null,
+			"probability": 0.992
+		},
+		"Harry Potter and the Philosophers Stone S01E01 1080p HEVC x265-MeGusta EZTV": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": 0.1175,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -2.019,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.7819,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.617
+		},
+		"Harry Potter and the Philosophers Stone S01E01 1080p WEB H264-CAKES EZTV": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": 0.0909,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -2.4569,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.5659,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.6244
+		},
+		"Harry Potter and the Philosophers Stone S01E01 480p x264-mSD EZTV": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.2804,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -2.2758,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.5825,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.6143
+		},
+		"Harry Potter and the Philosophers Stone S01E01 720p HEVC x265-MeGusta EZTV": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": 0.1246,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -2.1573,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.5279,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.611
+		},
+		"Harry Potter and the Philosophers Stone S01E01 XviD-AFG EZTV": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.4275,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -2.0967,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.4757,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.4598
+		},
+		"Harry Potter and the Philosophers Stone S01E02 1080p HEVC x265-MeGusta EZTV": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.1759,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -1.8029,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.6859,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.5921
+		},
+		"Harry Potter and the Philosophers Stone S01E02 1080p WEB H264-CAKES EZTV": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.241,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -1.779,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.4702,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.5694
+		},
+		"Harry Potter and the Philosophers Stone S01E02 480p x264-mSD EZTV": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.1654,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -1.6771,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.6136,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.5814
+		},
+		"Harry Potter and the Philosophers Stone S01E02 720p HEVC x265-MeGusta EZTV": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.241,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -2.0947,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.4575,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.5433
+		},
+		"Harry Potter and the Philosophers Stone S01E02 XviD-AFG EZTV": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.161,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -1.9109,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt1043128",
+					"score": -4.3834,
+					"title": "The Great Philosophers",
+					"year": 1987
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.5067
+		},
+		"Harry Potter: Magos Pasteleros S01E02": {
+			"confident": true,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt32374361",
+					"score": 3.8501,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.5607,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt2335590",
+					"score": -4.176,
+					"title": "Harry Potter and the Ten Years Later",
+					"year": 2012
+				}
+			],
+			"parsedTitle": "Harry Potter: Magos Pasteleros",
+			"parsedYear": null,
+			"probability": 0.9864
+		},
+		"Harry Potter: Magos Pasteleros S01E03": {
+			"confident": true,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt32374361",
+					"score": 3.8501,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.4998,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt2335590",
+					"score": -4.0557,
+					"title": "Harry Potter and the Ten Years Later",
+					"year": 2012
+				}
+			],
+			"parsedTitle": "Harry Potter: Magos Pasteleros",
+			"parsedYear": null,
+			"probability": 0.9852
+		},
+		"Harry Potter: Magos Pasteleros S01E04": {
+			"confident": true,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt32374361",
+					"score": 3.8501,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.5607,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt2335590",
+					"score": -3.977,
+					"title": "Harry Potter and the Ten Years Later",
+					"year": 2012
+				}
+			],
+			"parsedTitle": "Harry Potter: Magos Pasteleros",
+			"parsedYear": null,
+			"probability": 0.9862
+		},
+		"Harry Potter: Magos Pasteleros S01E05": {
+			"confident": true,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt32374361",
+					"score": 3.288,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.4906,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt2335590",
+					"score": -3.935,
+					"title": "Harry Potter and the Ten Years Later",
+					"year": 2012
+				}
+			],
+			"parsedTitle": "Harry Potter: Magos Pasteleros",
+			"parsedYear": null,
+			"probability": 0.9853
+		},
+		"Harry Potter: Magos Pasteleros S01E06": {
+			"confident": true,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt32374361",
+					"score": 3.8501,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.5607,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt2335590",
+					"score": -4.176,
+					"title": "Harry Potter and the Ten Years Later",
+					"year": 2012
+				}
+			],
+			"parsedTitle": "Harry Potter: Magos Pasteleros",
+			"parsedYear": null,
+			"probability": 0.9864
+		},
+		"Harry.Potter.2026.S01E01.AD.MULTi.VFF.2160p.WEBRip.10bits.DV.HDR10PLUS.EAC3.5.1.AV1-WHY7726": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -1.2294,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.9815,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -3.2811,
+					"title": "Icons Unearthed",
+					"year": 2022
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": 2026,
+			"probability": 0.4316
+		},
+		"Harry.Potter.2026.S01E01.PROPER.AD.MULTi.VFF.2160p.10bit.WEB.DV.HDR10PLUS.EAC3.5.1.H265-SUPPLY": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -1.0337,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -3.0137,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -3.1218,
+					"title": "Icons Unearthed",
+					"year": 2022
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": 2026,
+			"probability": 0.6494
+		},
+		"Harry.Potter.2026.S01E02.MULTi.VFF.1080p.WEB.EAC3.5.1.H265-FRQC": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.4734,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -2.6616,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -3.0746,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": 2026,
+			"probability": 0.646
+		},
+		"Harry.Potter.2026.S01E02.MULTi.VFF.AD.1080p.WEB.AC3.5.1.H264-FRQC": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.5697,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -2.7036,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -3.0746,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": 2026,
+			"probability": 0.5921
+		},
+		"Harry.Potter.2026.S01E02.PROPER.AD.MULTi.VFF.2160p.10bit.WEB.DV.HDR10PLUS.EAC3.5.1.H265-SUPPLY": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -1.167,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -3.0372,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -3.2519,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": 2026,
+			"probability": 0.5948
+		},
+		"Harry.Potter.S01E01.1080p.x265-ELiTE": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -1.2428,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -1.5051,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt32374361",
+					"score": -2.7101,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.2604
+		},
+		"Harry.Potter.S01E01.AD.Multi.VFF.2160p.Webrip.DV.HDR10.EAC3.5.1.x265-Neostark": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2033193",
+					"score": -2.1237,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -3.1809,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -3.2192,
+					"title": "Harry Potter",
+					"year": 2026
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.0825
+		},
+		"Harry.Potter.S01E01.MULTi.2160p.HMAX.WEB.DV.HDR.H265-BYOR": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt21267394",
+					"score": -2.3155,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.7723,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -2.9115,
+					"title": "Harry Potter",
+					"year": 2026
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1413
+		},
+		"Harry.Potter.S01E01.MULTi.VFF.1080p.WEB.EAC3.5.1.H265-GL0P": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt21267394",
+					"score": -1.8722,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.1018,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -2.6098,
+					"title": "Harry Potter",
+					"year": 2026
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1252
+		},
+		"Harry.Potter.S01E01.MULTi.VFF.2160p.WEB.DV.HDR.EAC3.5.1.H265-BYOR": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt21267394",
+					"score": -2.7132,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -3.0224,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -3.0999,
+					"title": "Harry Potter",
+					"year": 2026
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1234
+		},
+		"Harry.Potter.S01E01.MULTi.VFF.AD.1080p.WEB.EAC3.5.1.H264-BYOR": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt21267394",
+					"score": -2.4491,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.7163,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -3.1067,
+					"title": "Harry Potter",
+					"year": 2026
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1467
+		},
+		"Harry.Potter.S01E01.MULTi.VFF.AD.1080p.WEB.EAC3.5.1.H265-BYOR": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt21267394",
+					"score": -2.4491,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.7163,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -3.1067,
+					"title": "Harry Potter",
+					"year": 2026
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1253
+		},
+		"Harry.Potter.S01E01.MULTi.VFF.AD.2160p.HYBRiD.WEB.DV.HDR10Plus.EAC3.5.1.H265-BYOR": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2033193",
+					"score": -3.0533,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt32374361",
+					"score": -3.183,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -3.2155,
+					"title": "Icons Unearthed",
+					"year": 2022
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.0697
+		},
+		"Harry.Potter.S01E02.AD.Multi.VFF.2160p.Webrip.DV.HDR10.EAC3.5.1.x265-Neostark": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2033193",
+					"score": -1.4925,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -2.3715,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -3.165,
+					"title": "Harry Potter",
+					"year": 2026
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1111
+		},
+		"Harry.Potter.S01E02.MULTi.VFF.1080p.WEB.EAC3.5.1.H265-GL0P": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2033193",
+					"score": -1.9884,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -2.1676,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -2.2576,
+					"title": "Icons Unearthed",
+					"year": 2022
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1337
+		},
+		"Harry.Potter.S01E02.MULTi.VFF.2160p.WEB.DV.HDR.EAC3.5.1.H265-BYOR": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -2.6636,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -2.9102,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -2.9552,
+					"title": "Icons Unearthed",
+					"year": 2022
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.2404
+		},
+		"Harry.Potter.S01E02.MULTi.VFF.AD.1080p.WEB.EAC3.5.1.H264-BYOR": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2033193",
+					"score": -1.9925,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -2.6307,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -2.6629,
+					"title": "Icons Unearthed",
+					"year": 2022
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1239
+		},
+		"Harry.Potter.S01E02.MULTi.VFF.AD.1080p.WEB.EAC3.5.1.H265-BYOR": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2033193",
+					"score": -1.9925,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt13918446",
+					"score": -2.6307,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -2.6629,
+					"title": "Icons Unearthed",
+					"year": 2022
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.1247
+		},
+		"Harry.Potter.S01E02.MULTi.VFF.AD.2160p.HYBRiD.WEB.DV.HDR10Plus.EAC3.5.1.H265-BYOR": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt2033193",
+					"score": -2.9917,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt32374361",
+					"score": -3.183,
+					"title": "Harry Potter: Wizards of Baking",
+					"year": 2024
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -3.3479,
+					"title": "Icons Unearthed",
+					"year": 2022
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": null,
+			"probability": 0.0679
+		},
+		"Harry.Potter.and.the.Philosophers.Stone.S01E01.1080p.HEVC.x265-MeGusta": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": 0.0909,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -2.4569,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.5236,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.6259
+		},
+		"Harry.Potter.and.the.Philosophers.Stone.S01E01.1080p.WEB.H264-CAKES": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": 0.5378,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -2.174,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.6837,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.6289
+		},
+		"Harry.Potter.and.the.Philosophers.Stone.S01E01.1080p.WEBRip.AAC5.1.10bits.x265-R": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.3624,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -2.0693,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.6519,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.5687
+		},
+		"Harry.Potter.and.the.Philosophers.Stone.S01E01.2160p.WEB.H265-CAKES": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": 0.5378,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -2.174,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt1043128",
+					"score": -4.6431,
+					"title": "The Great Philosophers",
+					"year": 1987
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.4468
+		},
+		"Harry.Potter.and.the.Philosophers.Stone.S01E01.Il.bambino.che.e.sopravvissuto.ITA.ENG.1080p.AMZN.WEB-DL.DDP5.1.H264-MeM.GP.mkv": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.6247,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -2.5031,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt0770659",
+					"score": -3.4591,
+					"title": "Survivorman",
+					"year": 2004
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.5408
+		},
+		"Harry.Potter.and.the.Philosophers.Stone.S01E01.Il.bambino.che.e.sopravvissuto.ITA.ENG.2160p.AMZN.WEB-DL.DDP5.1.DV.HDR.H265-MeM.GP.mkv": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.8597,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -2.4621,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt0770659",
+					"score": -3.6201,
+					"title": "Survivorman",
+					"year": 2004
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.5051
+		},
+		"Harry.Potter.and.the.Philosophers.Stone.S01E02.1080p.WEB.H264-CAKES": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": 0.2059,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -1.6771,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.6058,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.5026
+		},
+		"Harry.Potter.and.the.Philosophers.Stone.S01E02.1080p.WEBRip.AAC5.1.10bits.x265-R": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.5428,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -2.3284,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.3618,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.5044
+		},
+		"Harry.Potter.and.the.Philosophers.Stone.S01E02.2160p.WEB.H265-CAKES": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": 0.2059,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt14149634",
+					"score": -1.6771,
+					"title": "Lego Harry Potter and the Philosopher's Stone",
+					"year": 2020
+				},
+				{
+					"imdbId": "tt12464204",
+					"score": -4.8319,
+					"title": "Peter Grill and the Philosopher's Time",
+					"year": 2020
+				}
+			],
+			"parsedTitle": "Harry Potter and the Philosophers Stone",
+			"parsedYear": null,
+			"probability": 0.5317
+		},
+		"Гарри Поттер / Harry Potter [01x01-02 из 08] (2026) WEB-DL 1080p | Movie Dubbing": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.2718,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -2.6068,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -3.457,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": 2026,
+			"probability": 0.3178
+		},
+		"Гарри Поттер / Harry Potter [01x01-02 из 08] (2026) WEB-DL 2160p | 4K | HDR | HDR10 | Dolby Vision P8 | Movie Dubbing": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.966,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -3.3956,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -3.4266,
+					"title": "Icons Unearthed",
+					"year": 2022
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": 2026,
+			"probability": 0.1812
+		},
+		"Гарри Поттер / Harry Potter [01x01-02 из 08] (2026) WEB-DLRip-AVC от DoMiNo & селезень | Movie Dubbing": {
+			"confident": false,
+			"kind": "tv",
+			"matches": [
+				{
+					"imdbId": "tt13918446",
+					"score": -0.3689,
+					"title": "Harry Potter",
+					"year": 2026
+				},
+				{
+					"imdbId": "tt21267394",
+					"score": -2.9167,
+					"title": "Icons Unearthed",
+					"year": 2022
+				},
+				{
+					"imdbId": "tt2033193",
+					"score": -3.4282,
+					"title": "A Very Potter Musical",
+					"year": 2009
+				}
+			],
+			"parsedTitle": "Harry Potter",
+			"parsedYear": 2026,
+			"probability": 0.2372
+		}
+	},
+	"imdbId": "tt13918446",
+	"model": {
+		"HARRY_POTTER_SERIES_1-8_1080p_BluRay_QEBS_AAC_PS3_MP4-FASM": {
+			"media": "FILM",
+			"titleMatch": "SAME_TITLE"
+		},
+		"HARRY POTTER SERIES 1-7 1080p BluRay QEBS AAC PS3 MP4-FASM": {
+			"media": "FILM",
+			"titleMatch": "SAME_TITLE"
+		},
+		"HARRY POTTER SERIES 1-7 810p BluRay QEBS AAC MP4-FASM": {
+			"media": "FILM",
+			"titleMatch": "SAME_TITLE"
+		},
+		"HARRY_POTTER_SERIES_1-7_720p_BluRay_QEBS_AAC_XBOX_WDTV_MP4-FASM": {
+			"media": "FILM",
+			"titleMatch": "SAME_TITLE"
+		},
+		"HARRY POTTER SERIES 1-7 540p BluRay QEBS AAC MP4-FASM": {
+			"media": "FILM",
+			"titleMatch": "SAME_TITLE"
+		}
+	},
+	"results": [
+		{
+			"source": "ScrapedTrue",
+			"hash": "e729a0b16ae9c5b9bc4afb53937437993dce9c0f",
+			"title": "Harry.Potter.(2001-2011).MULTI.BLURAY.REMUX.HEVC.10bits.2160p.x265-chrisj72",
+			"fileSize": 660684.8,
+			"belongs": false
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "2106aea35e2a47b14b9e803182e852b8a1e8c248",
+			"title": "Harry Potter Anthology 1080p BluRay x264-nikt0",
+			"fileSize": 53248.0,
+			"belongs": false
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "23249514e1b334559728a877d65df67f1aec3c7a",
+			"title": "HARRY_POTTER_SERIES_1-8_1080p_BluRay_QEBS_AAC_PS3_MP4-FASM",
+			"fileSize": 21606.4,
+			"belongs": false
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "14d2b08fab8c9a64f1ba29739da0432614a8d710",
+			"title": "HARRY POTTER SERIES 1-7 1080p BluRay QEBS AAC PS3 MP4-FASM",
+			"fileSize": 18534.4,
+			"belongs": false
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "fa50b8d80f0eee2f280dae7ccd037c170f04807b",
+			"title": "HARRY POTTER SERIES 1-7 810p BluRay QEBS AAC MP4-FASM",
+			"fileSize": 11673.6,
+			"belongs": false
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "35b7a30357432ed5139eee62f8a503d358c622b1",
+			"title": "HARRY_POTTER_SERIES_1-7_720p_BluRay_QEBS_AAC_XBOX_WDTV_MP4-FASM",
+			"fileSize": 11264.0,
+			"belongs": false
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "3d332b8706b2ce0d5497fbf0c7d481b6779391e7",
+			"title": "Гарри Поттер / Harry Potter [01x01-02 из 08] (2026) WEB-DL 1080p | Movie Dubbing",
+			"fileSize": 9113.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "e8ad6adacdcb3b252a748b5484958b53d74e3fea",
+			"title": "Гарри Поттер / Harry Potter [01x01-02 из 08] (2026) WEB-DL 2160p | 4K | HDR | HDR10 | Dolby Vision P8 | Movie Dubbing",
+			"fileSize": 9011.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "6d182039692171c3ae10a0b01b8b2351d4e01e1a",
+			"title": "Harry.Potter.And.The.Philosophers.Stone.2026.S01E02.AD.MULTi.VFF.2160p.DV.HDR10P.WEB.EAC3.5.1.H265-FRQC",
+			"fileSize": 7884.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "8fc45fb7269e8690127a7d46e1fb83a6a98c9fb7",
+			"title": "Harry.Potter.And.The.Philosophers.Stone.2026.S01E01.AD.MULTi.VFF.2160p.DV.HDR10P.WEB.EAC3.5.1.H265-FRQC",
+			"fileSize": 7680.0,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "0958a18823f1b6378d246d1b0a2e0faf3cf35b99",
+			"title": "Harry.Potter.S01E02.MULTi.VFF.AD.1080p.WEB.EAC3.5.1.H264-BYOR",
+			"fileSize": 5017.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "171cd265dd958b8e5a62f80d5420d9b8d725b693",
+			"title": "Harry.Potter.S01E01.MULTi.VFF.AD.1080p.WEB.EAC3.5.1.H264-BYOR",
+			"fileSize": 4812.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "5f003391aa79a9aab9697d94fca188315de91352",
+			"title": "Harry.Potter.and.the.Philosophers.Stone.2026.S01E02.AD.MULTi.VFF.2160p.DV.HDR.WEB.EAC3.5.1.H265-FRQC",
+			"fileSize": 4608.0,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "d957f0b19b204d69093132aebaf9115563fbc7cd",
+			"title": "Harry.Potter.S01E02.MULTi.VFF.2160p.WEB.DV.HDR.EAC3.5.1.H265-BYOR",
+			"fileSize": 4403.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "f3ff7926c29106ba8a3998ae56eef165cdff9852",
+			"title": "Harry.Potter.and.the.Philosophers.Stone.S01E02.1080p.WEB.H264-CAKES",
+			"fileSize": 4198.4,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "eefa4f24067cb54476cddcd632b7e08f7bc14d52",
+			"title": "Harry.Potter.and.the.Philosophers.Stone.2026.S01E01.AD.MULTi.VFF.2160p.DV.HDR.WEB.EAC3.5.1.H265-FRQC",
+			"fileSize": 4198.4,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "35186d6088267de810f475e90e4d2beb364f7258",
+			"title": "Harry Potter and the Philosophers Stone S01E02 1080p WEB H264-CAKES EZTV",
+			"fileSize": 4096.0,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "d97e21c4d9390e3c26a153b09a636640b32da3d8",
+			"title": "Harry.Potter.and.the.Philosophers.Stone.S01E01.1080p.WEB.H264-CAKES",
+			"fileSize": 3993.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "bcbae635dfd428dfa793c9b85d74530b22fd96d4",
+			"title": "Harry.Potter.S01E01.MULTi.VFF.2160p.WEB.DV.HDR.EAC3.5.1.H265-BYOR",
+			"fileSize": 3993.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "8bb0b659c55344479b8a65dd0758d0ee6eed6f34",
+			"title": "Harry.Potter.S01E01.MULTi.2160p.HMAX.WEB.DV.HDR.H265-BYOR",
+			"fileSize": 3993.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "731bfc7fae741fdbb39cd58743818d35d5fc2d42",
+			"title": "Harry Potter and the Philosophers Stone S01E01 1080p WEB H264-CAKES EZTV",
+			"fileSize": 3993.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "517942fb089080959dfaeeb16f2f543cee2f7b81",
+			"title": "HARRY POTTER SERIES 1-7 540p BluRay QEBS AAC MP4-FASM",
+			"fileSize": 3891.2,
+			"belongs": false
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "67ae441f29fe1576a6b036171bc3c8f9e46b0b38",
+			"title": "Harry.Potter.and.the.Philosophers.Stone.S01E02.2160p.WEB.H265-CAKES",
+			"fileSize": 3481.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "e6679fefa00f910ad26914d877d7632e8c0400cb",
+			"title": "Harry potter (1-6) BrRip 720p - Mkv - 3.41 GB -by Yash",
+			"fileSize": 3481.6,
+			"belongs": false
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "8932272814c7a83e8c141da4e6b1096477b5701e",
+			"title": "Harry.Potter.S01E02.MULTi.VFF.AD.1080p.WEB.EAC3.5.1.H265-BYOR",
+			"fileSize": 3379.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "6101bd9ef566ad66ecaedaae3fed635f4c08fd54",
+			"title": "Harry.Potter.2026.S01E02.MULTi.VFF.AD.1080p.WEB.AC3.5.1.H264-FRQC",
+			"fileSize": 3379.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "c23b794ee91abf5fc2ef38bc2e8b5205d974bbe1",
+			"title": "Harry.Potter.S01E01.MULTi.VFF.AD.1080p.WEB.EAC3.5.1.H265-BYOR",
+			"fileSize": 3276.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "35d25e4123a4924fda12b6adaf0d97ecfa8a6e8d",
+			"title": "Harry.Potter.2026.S01E01.MULTi.VFF.AD.1080p.WEB.AC3.5.1.H264-FRQC",
+			"fileSize": 3174.4,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "7dc2cd3eec4bed0b24bd80052a2e37f0b16e4048",
+			"title": "Harry.Potter.and.the.Philosophers.Stone.S01E01.2160p.WEB.H265-CAKES",
+			"fileSize": 2764.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "625415411f8daf7817c59022fa0de4531462eb13",
+			"title": "Harry.Potter.S01E02.MULTi.VFF.1080p.WEB.EAC3.5.1.H265-GL0P",
+			"fileSize": 1740.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "a9af67817c13b466d2c113e7b6550edcbb82d481",
+			"title": "Harry.Potter.2026.S01E02.MULTi.VFF.1080p.WEB.EAC3.5.1.H265-FRQC",
+			"fileSize": 1740.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "2a1bc1f9a1eb3dd411512747ec4946215153e398",
+			"title": "Harry.Potter.S01E01.MULTi.VFF.1080p.WEB.EAC3.5.1.H265-GL0P",
+			"fileSize": 1740.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "4cc371195c972a8b8aa83871951b28bd726f6031",
+			"title": "Harry.Potter.2026.S01E01.MULTi.VFF.1080p.WEB.EAC3.5.1.H265-FRQC",
+			"fileSize": 1740.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "5619baed95dfe651dfeab132ccf77b63f15e053a",
+			"title": "Harry Potter and the Philosophers Stone S01E01 1080p HEVC x265-MeGusta EZTV",
+			"fileSize": 819.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "89cc9f564db3245be0548065d85afa9357533e0a",
+			"title": "Harry Potter and the Philosophers Stone S01E02 XviD-AFG EZTV",
+			"fileSize": 819.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "d8914fac2424dbfd939bb9df3afa7362183d5715",
+			"title": "1. Harry Potter and The Philosopher's Stone [Dual Audio] by AniX.mkv",
+			"fileSize": 819.2,
+			"belongs": false
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "c9a2a1d890c843cd0a116107956c0940d4e9a2e5",
+			"title": "Harry Potter and the Philosophers Stone S01E02 720p HEVC x265-MeGusta EZTV",
+			"fileSize": 716.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "d5dd0049c97ebd5223c4fe7ac44851e7a4a4dba4",
+			"title": "Harry Potter and the Philosophers Stone S01E01 XviD-AFG EZTV",
+			"fileSize": 614.4,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "b003735725e19498e6d23e2b90b73c60a4ff4cfa",
+			"title": "Harry Potter and the Philosophers Stone S01E01 720p HEVC x265-MeGusta EZTV",
+			"fileSize": 614.4,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "7c69ec44d875a7889a8bc0e81e4d4282f6a3cbab",
+			"title": "Harry Potter and the Philosophers Stone S01E02 480p x264-mSD EZTV",
+			"fileSize": 512.0,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "ef486772567a7ce1abb28584bef669ca57d8baac",
+			"title": "Harry Potter and the Philosophers Stone S01E01 480p x264-mSD EZTV",
+			"fileSize": 409.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "117d54ffe4f482a9632cb46a7004b2c2336eb6db",
+			"title": "Духовные беседы/Протоиерей Андрей Лемешонок / Диск 1",
+			"fileSize": 409.6,
+			"belongs": false
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "c759d157bfce4b92afc82f83c739010a4034bd45",
+			"title": "Harry Potter and the Philosophers Stone S01E02 1080p HEVC x265-MeGusta EZTV",
+			"fileSize": 921.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "e704ab75a6ca341af4024f4ade913f0f1924c7b9",
+			"title": "Harry.Potter.and.the.Philosophers.Stone.S01E02.1080p.WEBRip.AAC5.1.10bits.x265-R",
+			"fileSize": 819.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "a9736b80fb32bdc4a909b38b23b8e09b39b90e8d",
+			"title": "Harry Potter S01E01 The Boy Who Lived 1080p…",
+			"fileSize": 716.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "538d6877af8facc3bf8244f5039b349319853aed",
+			"title": "Harry Potter S01E01 720p x264-FENiX",
+			"fileSize": 819.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "ee3adbbaab5480a52e8f296dd314ee056b38378e",
+			"title": "Harry Potter S01E01 720p x264-FENiX EZTV",
+			"fileSize": 819.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "8638c4156b929af78df475eb267bb89f8ceee61d",
+			"title": "Harry Potter (2026) WEB-DL [H.265/2160p] [4K, SDR 10-bit] S01E01-E02 Movie Dubbing, Postmodern",
+			"fileSize": 7372.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "5a86201e8000a097013097fce68d81d6e3c85f29",
+			"title": "Harry Potter (2026) WEB-DL [H.265/2160p] [4K, HDR10+, DV 8.1 10-bit] S01E01-E02 Movie Dubbing, Postmodern",
+			"fileSize": 17203.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "e7d19dacfc5eec30982dbfa9069aa5f96bea8197",
+			"title": "Harry.Potter.and.the.Philosophers.Stone.S01E01.1080p.WEBRip.AAC5.1.10bits.x265-R",
+			"fileSize": 716.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "f32eed3a09da65e9fa5c9cc086c6d50073bef111",
+			"title": "Harry.Potter.and.the.Philosophers.Stone.S01E01.1080p.HEVC.x265-MeGusta",
+			"fileSize": 819.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "885da4c3b2187e7bd4af317b37ad14c540f11000",
+			"title": "Harry.Potter.and.the.Philosophers.Stone.S01E02.Il.Cappello.Parlante.ITA.ENG.1080p.AMZN.WEB-DL.DDP5.1.H264-MeM.GP.mkv",
+			"fileSize": 3993.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "924249deb3edeb8828cb68be400f5c5b23ba6dfd",
+			"title": "Harry.Potter.and.the.Philosophers.Stone.S01E01.Il.bambino.che.e.sopravvissuto.ITA.ENG.1080p.AMZN.WEB-DL.DDP5.1.H264-MeM.GP.mkv",
+			"fileSize": 3788.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "e5307ccdcc135b704fa94349f7386a808331e61b",
+			"title": "Harry.Potter.2026.S01E01.AD.MULTi.VFF.2160p.WEBRip.10bits.DV.HDR10PLUS.EAC3.5.1.AV1-WHY7726",
+			"fileSize": 2867.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "ebf91460ccd6534d53530e353aa1614382108923",
+			"title": "Harry.Potter.S01E02.MULTi.VFF.AD.2160p.HYBRiD.WEB.DV.HDR10Plus.EAC3.5.1.H265-BYOR",
+			"fileSize": 7884.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "de182ceded49576146bb3dbef3997e7ff5341eb0",
+			"title": "Harry.Potter.S01E01.MULTi.VFF.AD.2160p.HYBRiD.WEB.DV.HDR10Plus.EAC3.5.1.H265-BYOR",
+			"fileSize": 7782.4,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "a935fa28d17be12a6f95bb49db4c2b2e0e42d4b1",
+			"title": "Harry.Potter.2026.S01E02.PROPER.AD.MULTi.VFF.2160p.10bit.WEB.DV.HDR10PLUS.EAC3.5.1.H265-SUPPLY",
+			"fileSize": 7577.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "46bc501a5c294563cf7d126f745113b50ea74acc",
+			"title": "Harry.Potter.2026.S01E01.PROPER.AD.MULTi.VFF.2160p.10bit.WEB.DV.HDR10PLUS.EAC3.5.1.H265-SUPPLY",
+			"fileSize": 7475.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "6420707dec6e8bf85c82230810ac46bf9b38e6de",
+			"title": "Harry.Potter.S01E02.AD.Multi.VFF.2160p.Webrip.DV.HDR10.EAC3.5.1.x265-Neostark",
+			"fileSize": 1945.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "3f7c8501d72d2ce145c8b4057e1cdc587ddad11d",
+			"title": "Harry.Potter.S01E01.AD.Multi.VFF.2160p.Webrip.DV.HDR10.EAC3.5.1.x265-Neostark",
+			"fileSize": 1740.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "98a396c52bf18bc2663ed91bffa7ed0c4e8e93fa",
+			"title": "Harry.Potter.2026.S01E02.AD.MULTi.VFF.PROPER.1080p.WEB.EAC3.5.1.x265-FRQC",
+			"fileSize": 3379.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "dc36e2dea053a4471a3962b9abf048d8965885ee",
+			"title": "Harry.Potter.2026.S01E01.AD.MULTi.VFF.PROPER.1080p.WEB.EAC3.5.1.x265-FRQC",
+			"fileSize": 3072.0,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "b198bbf1465687c317cf9bcfa2b43767a60864f7",
+			"title": "Harry.Potter.2026.S01E02.AD.MULTi.VFF.PROPER.1080p.WEB.EAC3.5.1.H264-FRQC",
+			"fileSize": 5017.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "d6b193f26fd12eadf44fd6e3f48342b7a7bb7601",
+			"title": "Harry.Potter.2026.S01E01.AD.MULTi.VFF.PROPER.1080p.WEB.EAC3.5.1.H264-FRQC",
+			"fileSize": 4812.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "8b23bc670782ee33b474ff5cc071d1fffdc1cbc3",
+			"title": "Harry Potter S01E01 1080p HMAX WEB-DL DDP5.1…",
+			"fileSize": 1740.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "33dffc446079c12fc45e772057ffb8698d1eaf4a",
+			"title": "Harry Potter S01E02 1080p HMAX WEB-DL DDP5.1…",
+			"fileSize": 1740.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "7dc1d4a20c0d831a2fe2acd6a96cd44b3270d927",
+			"title": "Harry Potter S01E02 2160p HMAX WEB-DL DDP5.1…",
+			"fileSize": 3481.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "b2eb900040fef6bcbd131677de07784ceecdd925",
+			"title": "Harry Potter S01E01 2160p HMAX WEB-DL DDP5.1…",
+			"fileSize": 2764.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "7017356cea4f358875996c1dbe4da87cb3cd0150",
+			"title": "Harry Potter S01E02 The Sorting Hat 1080p…",
+			"fileSize": 921.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "a23c467d788ca69a9fad317ad7477eece80989b0",
+			"title": "Harry Potter S01E02 720p WEB H264-AFO EZTV",
+			"fileSize": 1638.4,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "8bf39e436a14f52441536e5af20bd447b04f2a53",
+			"title": "Harry.Potter.S01E01.1080p.x265-ELiTE",
+			"fileSize": 1024.0,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "c343edd222fe6995d5925487175c249f113da8ee",
+			"title": "Гарри Поттер / Harry Potter [01x01-02 из 08] (2026) WEB-DLRip-AVC от DoMiNo & селезень | Movie Dubbing",
+			"fileSize": 1843.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "ab068e1ecc4703b498f3dc43e8c3ad04ce0512ad",
+			"title": "Harry Potter S01E01 720p x264-FENiX",
+			"fileSize": 819.2,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "7111292969cea202330eb09ed0a01311c0b5bc3c",
+			"title": "Harry Potter S01E02 720p x264-FENiX",
+			"fileSize": 921.6,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "4e9494d3a43b70788bed762b3aa5049e4a586317",
+			"title": "Harry Potter S01E02 1080p x265-ELiTE",
+			"fileSize": 1228.8,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "53c7b6a198a113dcecaefc6af13d6b1cc081b82d",
+			"title": "Harry.Potter.and.the.Philosophers.Stone.S01E02.Il.Cappello.Parlante.ITA.ENG.2160p.AMZN.WEB-DL.DDP5.1.DV.HDR.H265-MeM.GP.mkv",
+			"fileSize": 6656.0,
+			"belongs": true
+		},
+		{
+			"source": "ScrapedTrue",
+			"hash": "c4599a0d22e128858d1bd9b971409728e9283b63",
+			"title": "Harry.Potter.and.the.Philosophers.Stone.S01E01.Il.bambino.che.e.sopravvissuto.ITA.ENG.2160p.AMZN.WEB-DL.DDP5.1.DV.HDR.H265-MeM.GP.mkv",
+			"fileSize": 6451.2,
+			"belongs": true
+		},
+		{
+			"source": "Scraped",
+			"hash": "17d999a36f2bc097c66a725d3718415e07c1a0e6",
+			"title": "Harry Potter y las Reliquias de la Muerte-Parte 1 [4K UHDrip][2160p][HDR][AC3 5.1 Castellano DTS 5.…",
+			"fileSize": 17203.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "90d3fb5aada7d7517213ecc51e9f8d702b46342f",
+			"title": "Harry Potter 1-7 (Immersive SFX Audio) read by Jim Dale - J.K. Rowling",
+			"fileSize": 16076.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "5ff9028e310a7ab2bd86afee3719fdf507e9aa24",
+			"title": "Harry Potter Complete 8 Movie Series(1080)p DeLtA_Sn1p3r",
+			"fileSize": 15052.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "ed3105e6aef5d70d58ea8644950745051f04de39",
+			"title": "Harry.Potter.BDRip.Rus.Eng.Sub.(1-6)",
+			"fileSize": 13414.4,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "fc7e32160eb9d1a2d94fa963dc4af3c76af0e0bf",
+			"title": "LEGO Harry Potter Collection SKIDROW",
+			"fileSize": 13107.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "e53a2390692e35959e97c71d9bae3aec802b6b1d",
+			"title": "The Complete Harry Potter: Updated With Improved Binaural Surround: 256kps - J.K. Rowling",
+			"fileSize": 12697.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "f7b3a0fae26b104f7e60016da503f884fdebfbcb",
+			"title": "Harry Potter and the Philosopher's Stone (Extended Cut) mkv",
+			"fileSize": 12185.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "fa50b8d80f0eee2f280dae7ccd037c170f04807b",
+			"title": "HARRY POTTER SERIES 1-7 810p BluRay QEBS AAC MP4-FASM",
+			"fileSize": 11673.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "72d03304b533cbf2e28cc578546d01e11d9bcfd7",
+			"title": "Harry Potter and the Philosopher's Stone (Complete DVD) Eng/Span/Port br",
+			"fileSize": 7884.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "68050989826e517d8b6c54835e8ca3e8e32a12ce",
+			"title": "Harry Potter And The Philosopher's Stone HD",
+			"fileSize": 7680.0,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "31391d155edb7f583e486264a72b19dc4f12c140",
+			"title": "Complete Harry Potter (Fullcast) Opus 5.1ch Surround encode - J.K. Rowling",
+			"fileSize": 7577.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "5a4dd2dcbf353ad8a493e3e66e5c129fa8e853cf",
+			"title": "Harry Potter 1-7 (Immersive Music SFX Audio) read by Stephen Fry - J.K. Rowling",
+			"fileSize": 6963.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "d2f88465c17b8d1fb80da27ca5aa998a6e5f8156",
+			"title": "Harry Potter Full-Cast Audio Editions Audiobooks",
+			"fileSize": 6246.4,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "bbcc8ae4df56f553ff4cccb1492ee2cc6cc696f8",
+			"title": "The Complete Harry Potter Full Cast Editions - 128kbps Stereo - J.K. Rowling",
+			"fileSize": 6246.4,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "975a50d96cacef1454f39b9d39238068a1f467d4",
+			"title": "The Complete Harry Potter: Updated With Improved Binaural Surround: 128kps - J.K. Rowling",
+			"fileSize": 6246.4,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "df1b31411e2d13420ca652e0fe4b3430a9a91e10",
+			"title": "[PS4 PS2 Classics] Harry Potter and the Philosopher&#039;s Stone [PAL] [Multi+RUS] [1.00]",
+			"fileSize": 5427.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "eb152b99e22c0be331203369f18f0100dbea7207",
+			"title": "Harry Potter and the Philosopher s Stone AKA Harry Potter and the",
+			"fileSize": 4915.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "ca02c3d8c628cd75b6e9551122705f4ac1342667",
+			"title": "1   Harry Potter y la Piedra Filosofal / Harry Potter and the Philosopher&acu...",
+			"fileSize": 4403.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "dbca1cf03aec30e54ab76f9fc54a954bd15f07eb",
+			"title": "Harry Potter and the Philosopher's Stone avi",
+			"fileSize": 4403.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "c11b0cad164a24b50d1f3efdee70f5bde817903a",
+			"title": "Ð¡ÐµÐ½Ñ-Ð¨Ð¿Ñ€Ð¾Ñ‚Ð¾Ð²-Ð¸-Ð¡Ð²ÑÑ‚Ð°Ñ-�..",
+			"fileSize": 4300.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "517942fb089080959dfaeeb16f2f543cee2f7b81",
+			"title": "HARRY POTTER SERIES 1-7 540p BluRay QEBS AAC MP4-FASM",
+			"fileSize": 3891.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "5d65a4483a01e089769093f84d51c20fbdb64af2",
+			"title": "[Английский] Rowling Joanne / Роулинг Джоан - Harry Potter 1 // Harry Potter and the Philosopher&#039;s Stone / Гарри Поттер и философский камень [Full Cast, 2025, Fantasy, 768 kbps]",
+			"fileSize": 2867.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "bf98076c1cbd56bd6a2603613953339eb3d96247",
+			"title": "[Английский] Rowling Joanne / Роулинг Джоан - Harry Potter 1 // Harry Potter and the Philosopher&#039;s Stone / Гарри Поттер и философский камень [Full Cast, 2025, Fantasy, 768 kbps, 6ch Dolby Atmos]",
+			"fileSize": 2867.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "033553ffa99980d1ed811a2172a64d570b04b2ce",
+			"title": "Harry Potter and the Philosopher s Stone",
+			"fileSize": 2764.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "c688c6b5649dfd8570101c9a76dab45e783f3796",
+			"title": "Harry Potter and the Philosopher s Stone SKIDROW",
+			"fileSize": 2662.4,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "8496c37a395e554a2b97269f3324fe808d7ed2a8",
+			"title": "Harry Potter and the Order of the Phoenix Full Cast Edition Aud",
+			"fileSize": 2048.0,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "91cfdd80486857d205e2c4ff0f16743c782ace9c",
+			"title": "Harry Potter - Gold colection",
+			"fileSize": 1740.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "97875a5b8c6e074e9063a41b5eeb10675559aab0",
+			"title": "Harry Potter e la Pietra Filosofale - Harry Potter and the Philosopher's Ston...",
+			"fileSize": 1433.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "0cf77d0d9297e90dba4c506e38515eadc669ff31",
+			"title": "[PS5] Harry Potter and the Philosopher's Stone [Region Free / RUS / 1.0 / Port / ffpkg]",
+			"fileSize": 1228.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "28fb04a4cc66464acd3c749e33a220c6aaa496fd",
+			"title": "Harry Potter Wizzard s of Baking S01E03 Diagon Alley 1080P HEVC X265 POOTLED mkv",
+			"fileSize": 1228.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "00e5b6cfb44287705eb00ca992622155381c8309",
+			"title": "J.K.Rowling - Harry Potter and the Philosopher&#x27;s Stone - CD1-7 read by Stephen Fry - flac",
+			"fileSize": 1126.4,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "207e5a6a5317ac4a3b535518fcdfa8deaf69e8a7",
+			"title": "1 HARRY POTTER AND THE PHILOSOPHER&#x27;S STONE.zip",
+			"fileSize": 1024.0,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "f5f2310deb2b96b80cf84b929c23dcb67263eb5c",
+			"title": "Harry Potter and the Philosopher&#039;s Stone / Гарри Поттер и Философский Камень [P] [RUS] (1.0) [WineSkin]",
+			"fileSize": 1024.0,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "d6fc5c8e7c4e189b11f9e986f6335be76b262683",
+			"title": "Harry Potter and the Philosopher's Stone 7z",
+			"fileSize": 1024.0,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "48202cff5b0d301766b24dea891a8491118ce971",
+			"title": "Harry Potter: Magos Pasteleros S01E03",
+			"fileSize": 921.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "b45f42e861c46745994b03af2b7010dceab1064c",
+			"title": "Harry Potter And The Philosopher's stone",
+			"fileSize": 921.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "bd35af4867b961a7017c8a092ab5e90f6fc35dfd",
+			"title": "(1) Harry Potter And The Philosopher's Stone avi",
+			"fileSize": 819.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "dcfc66e994823fe1e0321969941c5db57b283e69",
+			"title": "Harry Potter: Magos Pasteleros S01E02",
+			"fileSize": 819.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "4f84ffc9394574d996913054d080007f66d8962f",
+			"title": "Harry Potter and the Chamber of Secrets Full Cast Edition Audio",
+			"fileSize": 716.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "d02bad7e4cbe45eb67f842b02f6bc639dbbde4f5",
+			"title": "Harry Potter e la Pietra Filosofale - Harry Potter and the Philosopher's Ston...",
+			"fileSize": 716.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "ce1d1634cbca56149821506eee47c417f26757eb",
+			"title": "Harry-Potter-and-the-Philosopher’s-Stone--Full-Cast-Edition-(2025)--Stereo--mp..",
+			"fileSize": 716.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "1dec0893d42dd9bb9b36ad93be31c9f9f36a4ebb",
+			"title": "[PS] Harry Potter and the Philosopher's Stone [SLUS-01415] [Лисы] [Full RUS/Multi3]",
+			"fileSize": 614.4,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "a1ac726f330a215a525ea1716652eef66334a45e",
+			"title": "[PCGame - 1 CD - Multi3] Harry Potter and the philosopher's stone [TNT Village]",
+			"fileSize": 614.4,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "08e1d5531b6db15d2c75ef6b634bf112f9e024d2",
+			"title": "Harry Potter and the Philosopher's Stone Video Game_Shoo Birds",
+			"fileSize": 512.0,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "df654db27da65aed1da506e9fa817a09676c1835",
+			"title": "Harry Potter El Torneo de las Casas de Hogwarts S01E02",
+			"fileSize": 512.0,
+			"belongs": true
+		},
+		{
+			"source": "Scraped",
+			"hash": "682444d40dfd660b90c3e35529141e5b39c9d1fc",
+			"title": "Harry Potter El Torneo de las Casas de Hogwarts S01E01",
+			"fileSize": 512.0,
+			"belongs": true
+		},
+		{
+			"source": "Scraped",
+			"hash": "9779e38ad33d3e20948ff39eb72dc8d88453d2bd",
+			"title": "Harry Potter El Torneo de las Casas de Hogwarts S01E03",
+			"fileSize": 512.0,
+			"belongs": true
+		},
+		{
+			"source": "Scraped",
+			"hash": "578fed8f7844fdb70028621fe94c2949d3f26dac",
+			"title": "Harry Potter and the Philosopher’s Stone (Full Cast Edition)",
+			"fileSize": 512.0,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "a886504f98991934028249d459c04599c1190f32",
+			"title": "Harry Potter and the Half-Blood Prince - J. K. Rowling",
+			"fileSize": 512.0,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "a79c2d641281dcd8301c89aa924be8538f2c9cf4",
+			"title": "J.K. Rowling - Harry Potter and the Philosopher&amp;#039;s Stone [Book 01] --- OldSc..",
+			"fileSize": 409.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "c5c7aa36b54c651c04b5d81eab3b83e960b2e136",
+			"title": "Harry Potter [1] And The Philosopher&#x27;s Stone",
+			"fileSize": 409.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "a3736b1e02960522e950a208f8065ecaa79c40b0",
+			"title": "Harry Potter and The Philosopher s Stone",
+			"fileSize": 409.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "5c5ba14f9fd3ccdf8303018bfa7a3ada2c82ad28",
+			"title": "Harry Potter and the Philosopher's Stone",
+			"fileSize": 409.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "56f27c0fafab1eedeaa8a51056ed20238c64e96a",
+			"title": "Harry Potter and the Philosopher's Stone",
+			"fileSize": 409.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "e971aee3b752e8c66d84eb6f574de89e9737f874",
+			"title": "Harry Potter: Magos Pasteleros S01E05",
+			"fileSize": 409.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "74d301e133bf141087e78e0724d846d34efa2aa3",
+			"title": "Harry Potter: Magos Pasteleros S01E06",
+			"fileSize": 409.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "bf7e6bca0addec7e520ceb8d2f5cba90f926ae85",
+			"title": "Harry Potter: Magos Pasteleros S01E04",
+			"fileSize": 409.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "6632fd8c1cb0982e6f094f646718802953ee501f",
+			"title": "[PS] Harry Potter and the Sorcerer's(Philosopher's) Stone [SLUS-01415] [Лисы/brill-fix-только текст] [RUS]",
+			"fileSize": 307.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "6bd024bd5550363753437ac22cb94232dd03aff1",
+			"title": "Harry Potter and the Philosophers Stone (Full Cast Edition) - J.K. Rowling",
+			"fileSize": 204.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "38335923cb54b65b18cfa5f158cfd921cbb78a53",
+			"title": "01   Harry Potter and the Philosopher's Stone iso",
+			"fileSize": 204.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "9481b6032eac95b700224d473f4fb87155f150cf",
+			"title": "01 - Harry Potter and the Philosopher&#x27;s Stone.iso",
+			"fileSize": 204.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "ca71454d44b72b433524d657565c4d9367c849ea",
+			"title": "1 Harry Potter and the Philosopher&#x27;s Stone",
+			"fileSize": 204.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "88f9e5d47309310401377220867dc0f26c299e51",
+			"title": "Harry Potter (1) And The Philosopher&#039;s Stone (Chapters) -56kbps",
+			"fileSize": 204.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "82e65e56f6e64e8c45a85f0d9b1b98da6c53bbff",
+			"title": "Harry Potter.-.01 And The Philosopher&#039;s Stone_Audiobook.mp3",
+			"fileSize": 204.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "5f6af349501e35a332dc2a4d31e103f3ea0f81db",
+			"title": "Book 1 - Harry Potter and the Philosopher&#x27;s Stone - J K Rowling - (Wentloog Whix) - UK AudioBook.mp3",
+			"fileSize": 102.4,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "b0d7ed05995cd1c995706675d4565328844f861a",
+			"title": "1 HARRY POTTER AND THE PHILOSOPHER&amp;#039;S STONE",
+			"fileSize": 102.4,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "dc1c8343d0860fbc8d1bb5dfc7e84d9ef2fb6d4a",
+			"title": "Harry Potter And The Philosopher's Stone Audiobook Jim Dale ameyk123",
+			"fileSize": 102.4,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "355dcb05082e36e22503e5e4b9ca74b6fb1be2ef",
+			"title": "Невский [S01-08] (2014-2026) WEBRip-AVC, WEB-DLRip-AVC",
+			"fileSize": 162611.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "6cb4c61be05cd43abe52bff8023e280816f4107a",
+			"title": "Скорая помощь [S01-09] (2018-2026) WEB-DLRip-AVC",
+			"fileSize": 136908.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "9add7b8ab4e164a019496cbdb021f6f836e2f9db",
+			"title": "Шеф [S01-07] (2011-2025) WEB-DLRip-AVC от ExKinoRay",
+			"fileSize": 124723.2,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "35b5ee16a4592fde157359156a5475e5846d26e7",
+			"title": "Смерш [S01-04] (2019-2025) WEB-DL 1080p от ExKinoRay",
+			"fileSize": 62668.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "b8a642d84c1d496e401442f55dd5798811547b1c",
+			"title": "Пилигрим [S01-05] (2023-2026) WEB-DL 1080p от ExKinoRay",
+			"fileSize": 51404.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "a1e1c94443a19454a9f841cc5e33c4ec142dba0f",
+			"title": "Анна Медиум  [S01-05] (2021-2026) WEBRip от Files-x",
+			"fileSize": 50892.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "53f4c7f2736d7c6822828e8af5391be1bf15f942",
+			"title": "Анна Медиум  [S01-05] (2021-2026) WEBRip от Files-x",
+			"fileSize": 50892.8,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "72d46779ad47d5b9a97bf26d4bc50f7bbf03bfdb",
+			"title": "Похищение [S01] (2025) WEB-DL-HEVC 2160p от ExKinoRay",
+			"fileSize": 50278.4,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "2fd8b6ad195af666b3ec934340024e58b8e229e6",
+			"title": "Дельфин [S01-03] (2019-2026) WEB-DLRip-AVC",
+			"fileSize": 47718.4,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "28164fdbdcfa4bd6801622185baca60368f199c8",
+			"title": "Дельфин [S01-03] (2019-2026) WEBRip, WEB-DLRip от ExKinoRay",
+			"fileSize": 44953.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "47f2e20255d4370f20e06423223a8bb84ba98190",
+			"title": "Мажор [S01-05 + Мажор. Фильм + Мажор в Сочи + Мажор в Дубае] (2014-2025) WEB-DLRip, WEBRip от ExKinoRay",
+			"fileSize": 43417.6,
+			"belongs": false
+		},
+		{
+			"source": "Scraped",
+			"hash": "d8cf56c95d79a125bfa0aa552e868533a46532bd",
+			"title": "Леший [S01] (2026) WEB-DL 1080p от ExKinoRay",
+			"fileSize": 33689.6,
+			"belongs": false
+		}
+	],
+	"season": 1,
+	"seasons": [1, 2],
+	"show": {
+		"name": "Harry Potter",
+		"titles": [
+			"Harry Potter",
+			"Harry Potter and the Philosopher's Stone",
+			"Harry Potter e a Pedra Filosofal",
+			"Harry Potter a Kámen mudrců",
+			"Harry Potter i Kamień Filozoficzny",
+			"Harry Potter och de vises sten",
+			"Harry Potter y la piedra filosofal",
+			"Гаррі Поттер",
+			"Хари Потер",
+			"哈利波特"
+		],
+		"droppedTitles": [],
+		"year": 2026,
+		"adult": false
+	},
+	"stored": [
+		{
+			"hash": "e729a0b16ae9c5b9bc4afb53937437993dce9c0f",
+			"titleKey": "bb2d953932812f3a8eb69d1b9084bc3cb38977e0",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "2106aea35e2a47b14b9e803182e852b8a1e8c248",
+			"titleKey": "9628793564869e54f9dcd79cc43af5b45ed106e0",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "6d182039692171c3ae10a0b01b8b2351d4e01e1a",
+			"titleKey": "ca9bee3ba26d85a7a01582ad71d69a08ee128e83",
+			"verdict": "keep",
+			"rule": "identified",
+			"media": null
+		},
+		{
+			"hash": "8fc45fb7269e8690127a7d46e1fb83a6a98c9fb7",
+			"titleKey": "f35d6fd6fbb88b1bba551a374516f08b94a35a30",
+			"verdict": "keep",
+			"rule": "identified",
+			"media": null
+		},
+		{
+			"hash": "5f003391aa79a9aab9697d94fca188315de91352",
+			"titleKey": "48e7ee1ad06f722d43b549bd465dcb45bf79bb87",
+			"verdict": "keep",
+			"rule": "identified",
+			"media": null
+		},
+		{
+			"hash": "eefa4f24067cb54476cddcd632b7e08f7bc14d52",
+			"titleKey": "c46a5a8101061cb6ace766af1da234dd10dd759d",
+			"verdict": "keep",
+			"rule": "identified",
+			"media": null
+		},
+		{
+			"hash": "e6679fefa00f910ad26914d877d7632e8c0400cb",
+			"titleKey": "f54c5b763573f948db3e74778e30cdea0c2b9770",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "35d25e4123a4924fda12b6adaf0d97ecfa8a6e8d",
+			"titleKey": "9c35bc28e364053ef4f543e7c0db962c9a2f8642",
+			"verdict": "keep",
+			"rule": "identified",
+			"media": null
+		},
+		{
+			"hash": "4cc371195c972a8b8aa83871951b28bd726f6031",
+			"titleKey": "8516d789f2b577c249c9ed70e43a28971babf909",
+			"verdict": "keep",
+			"rule": "identified",
+			"media": null
+		},
+		{
+			"hash": "d8914fac2424dbfd939bb9df3afa7362183d5715",
+			"titleKey": "004b490749a6b62e5a6e5cb3d62885b3a80c5150",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "117d54ffe4f482a9632cb46a7004b2c2336eb6db",
+			"titleKey": "e726e423c3b00da20adcea76b00dd770e5282fba",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "885da4c3b2187e7bd4af317b37ad14c540f11000",
+			"titleKey": "ee75ba67a334e6a0c94aa9f6fbbb7814ad356f51",
+			"verdict": "keep",
+			"rule": "identified",
+			"media": null
+		},
+		{
+			"hash": "98a396c52bf18bc2663ed91bffa7ed0c4e8e93fa",
+			"titleKey": "c7ab6da922f50e15b2349000c78aecaa776e1040",
+			"verdict": "keep",
+			"rule": "identified",
+			"media": null
+		},
+		{
+			"hash": "dc36e2dea053a4471a3962b9abf048d8965885ee",
+			"titleKey": "a2579c8331f05abf159b0bf87bf53e2f7142c5ad",
+			"verdict": "keep",
+			"rule": "identified",
+			"media": null
+		},
+		{
+			"hash": "b198bbf1465687c317cf9bcfa2b43767a60864f7",
+			"titleKey": "46d5a80f070c7f538e4618a8e5dc46310c905540",
+			"verdict": "keep",
+			"rule": "identified",
+			"media": null
+		},
+		{
+			"hash": "d6b193f26fd12eadf44fd6e3f48342b7a7bb7601",
+			"titleKey": "987e861e09fd54c6f56b764b37f725fb25b33c13",
+			"verdict": "keep",
+			"rule": "identified",
+			"media": null
+		},
+		{
+			"hash": "53c7b6a198a113dcecaefc6af13d6b1cc081b82d",
+			"titleKey": "367b7c6b8a7a6fc97882c1fe15a87516e36ca9bc",
+			"verdict": "keep",
+			"rule": "identified",
+			"media": null
+		},
+		{
+			"hash": "17d999a36f2bc097c66a725d3718415e07c1a0e6",
+			"titleKey": "d3e30b4323c96ecf67c52adebb5da4bbd727b125",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "90d3fb5aada7d7517213ecc51e9f8d702b46342f",
+			"titleKey": "989793c5a58f0bf2594f5cd0b2a4725f83c933ab",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "5ff9028e310a7ab2bd86afee3719fdf507e9aa24",
+			"titleKey": "8a09e200919d5e0c6ab7645761b889f33e51c603",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "ed3105e6aef5d70d58ea8644950745051f04de39",
+			"titleKey": "8e9ac3ab8792806ee77a27e0206882562089865b",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "fc7e32160eb9d1a2d94fa963dc4af3c76af0e0bf",
+			"titleKey": "441118d21fea706b0d08a9bdd34aaadbf050d9c1",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "GAME_SOFTWARE"
+		},
+		{
+			"hash": "e53a2390692e35959e97c71d9bae3aec802b6b1d",
+			"titleKey": "e7a43c4fe71f2a7b4c2432be83b655b80ed085fa",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "f7b3a0fae26b104f7e60016da503f884fdebfbcb",
+			"titleKey": "8d33d1d8a1febf5e2520757b4e201e7aeea569a6",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "72d03304b533cbf2e28cc578546d01e11d9bcfd7",
+			"titleKey": "2c58d912de29ed03186bf8bcec31cc4a057df1fa",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "68050989826e517d8b6c54835e8ca3e8e32a12ce",
+			"titleKey": "8ebdad3f9d5f6d05e0d51e8518255a2244d6ebc8",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "31391d155edb7f583e486264a72b19dc4f12c140",
+			"titleKey": "927362e0246d27188457072c0309f1c74933f7cc",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "5a4dd2dcbf353ad8a493e3e66e5c129fa8e853cf",
+			"titleKey": "9fa5e45685afd644893b190ca42807ba3452288a",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "d2f88465c17b8d1fb80da27ca5aa998a6e5f8156",
+			"titleKey": "c0166d2c3e17e75a8ffce0b128302fe21c3d1ccb",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "bbcc8ae4df56f553ff4cccb1492ee2cc6cc696f8",
+			"titleKey": "ea7490112bc879f76bd10046385d0a9ee8ea833e",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "975a50d96cacef1454f39b9d39238068a1f467d4",
+			"titleKey": "18daea0971266f1a2d1797757da5894d3929e418",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "df1b31411e2d13420ca652e0fe4b3430a9a91e10",
+			"titleKey": "48e33263d5c7a72f34407e0d2e0fb979605b0fda",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "GAME_SOFTWARE"
+		},
+		{
+			"hash": "eb152b99e22c0be331203369f18f0100dbea7207",
+			"titleKey": "a93a2b9816a2d3e6ce5ab0b2df5b0b916b1190aa",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "UNCLEAR"
+		},
+		{
+			"hash": "ca02c3d8c628cd75b6e9551122705f4ac1342667",
+			"titleKey": "3c251f2ec52e44fd4229ab2bc44cc94b4d886fce",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "dbca1cf03aec30e54ab76f9fc54a954bd15f07eb",
+			"titleKey": "f02ae2addd9def51505fd3b4c541541c67c9e79d",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "c11b0cad164a24b50d1f3efdee70f5bde817903a",
+			"titleKey": "511a798c259aedd90401ec94fbb5efd76079c134",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "UNCLEAR"
+		},
+		{
+			"hash": "5d65a4483a01e089769093f84d51c20fbdb64af2",
+			"titleKey": "849d2545ef53274099131c65bc086f26e0e85c9d",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "bf98076c1cbd56bd6a2603613953339eb3d96247",
+			"titleKey": "c39e842e9c339cc7399ae17a908453bbccac479c",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "033553ffa99980d1ed811a2172a64d570b04b2ce",
+			"titleKey": "16990d14d835954dfbea6a8eb4eb3238d102144b",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "c688c6b5649dfd8570101c9a76dab45e783f3796",
+			"titleKey": "66334262a724f542d3320034d14bca503654e337",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "GAME_SOFTWARE"
+		},
+		{
+			"hash": "8496c37a395e554a2b97269f3324fe808d7ed2a8",
+			"titleKey": "8987204e4e5b0fdfc43b5f121a76a9de2394961f",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "91cfdd80486857d205e2c4ff0f16743c782ace9c",
+			"titleKey": "747b5f454349c6ff0197aa970cc8cc60301a1b5d",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "UNCLEAR"
+		},
+		{
+			"hash": "97875a5b8c6e074e9063a41b5eeb10675559aab0",
+			"titleKey": "f0cb0678c8029cde250fd6309c6995f7b017a7bb",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "0cf77d0d9297e90dba4c506e38515eadc669ff31",
+			"titleKey": "010858f7ab5c9f722d94eaa67bd7bdf4453f46ae",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "GAME_SOFTWARE"
+		},
+		{
+			"hash": "00e5b6cfb44287705eb00ca992622155381c8309",
+			"titleKey": "623efd18d292687b7bd3f7fb903eb378397b8c7e",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "207e5a6a5317ac4a3b535518fcdfa8deaf69e8a7",
+			"titleKey": "c73515d4c5c6d57d173132e1ab9c3eb43b8f8414",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "UNCLEAR"
+		},
+		{
+			"hash": "f5f2310deb2b96b80cf84b929c23dcb67263eb5c",
+			"titleKey": "535a9d22591daf6905fe5a25849e56458db056dc",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "GAME_SOFTWARE"
+		},
+		{
+			"hash": "d6fc5c8e7c4e189b11f9e986f6335be76b262683",
+			"titleKey": "e61268fd812ec17a45301798f9bc2363474f4a6c",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "UNCLEAR"
+		},
+		{
+			"hash": "b45f42e861c46745994b03af2b7010dceab1064c",
+			"titleKey": "8b71bb9e34c99cc39e7e7a5ef612fc46c30337f3",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "bd35af4867b961a7017c8a092ab5e90f6fc35dfd",
+			"titleKey": "7c1501df592b5c01dd26eb2e328e6280f01768a1",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "4f84ffc9394574d996913054d080007f66d8962f",
+			"titleKey": "2c3acfe5326a9021d0c11c9d618f07faf7f49361",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "d02bad7e4cbe45eb67f842b02f6bc639dbbde4f5",
+			"titleKey": "f0cb0678c8029cde250fd6309c6995f7b017a7bb",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "FILM"
+		},
+		{
+			"hash": "ce1d1634cbca56149821506eee47c417f26757eb",
+			"titleKey": "7393306e93a84e8910eece4d7a5075b849869aba",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "1dec0893d42dd9bb9b36ad93be31c9f9f36a4ebb",
+			"titleKey": "230de1a59c01ef225a4591a9fb9a947ddac8223e",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "GAME_SOFTWARE"
+		},
+		{
+			"hash": "a1ac726f330a215a525ea1716652eef66334a45e",
+			"titleKey": "f5525fde621e2b75d3a6e299c0e8c461d4e9da94",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "GAME_SOFTWARE"
+		},
+		{
+			"hash": "08e1d5531b6db15d2c75ef6b634bf112f9e024d2",
+			"titleKey": "7e9ac91a5634539594a3bce227d14444b5fe366b",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "GAME_SOFTWARE"
+		},
+		{
+			"hash": "578fed8f7844fdb70028621fe94c2949d3f26dac",
+			"titleKey": "e22b0ac1b08bc27e09c1d9295318c0b5a89537be",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "a886504f98991934028249d459c04599c1190f32",
+			"titleKey": "00bbdb72deacc9fb0a254164b8ecdd0b47f56d2d",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "BOOK_IMAGES"
+		},
+		{
+			"hash": "a79c2d641281dcd8301c89aa924be8538f2c9cf4",
+			"titleKey": "f45d0234e6ca50aa762fb9feb3ff7f05cf9dedc1",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "BOOK_IMAGES"
+		},
+		{
+			"hash": "c5c7aa36b54c651c04b5d81eab3b83e960b2e136",
+			"titleKey": "843ca7b87b480741790bf6d998dd9956e0b4d1b3",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "UNCLEAR"
+		},
+		{
+			"hash": "a3736b1e02960522e950a208f8065ecaa79c40b0",
+			"titleKey": "528acb103b6738d94a01eb02aba4a7682377228d",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "UNCLEAR"
+		},
+		{
+			"hash": "5c5ba14f9fd3ccdf8303018bfa7a3ada2c82ad28",
+			"titleKey": "bd999107723319d520534f2b22715c3d204c9323",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "UNCLEAR"
+		},
+		{
+			"hash": "56f27c0fafab1eedeaa8a51056ed20238c64e96a",
+			"titleKey": "bd999107723319d520534f2b22715c3d204c9323",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "UNCLEAR"
+		},
+		{
+			"hash": "6632fd8c1cb0982e6f094f646718802953ee501f",
+			"titleKey": "4d5086e9fe5eade925c841840cdcdd222a2e2724",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "GAME_SOFTWARE"
+		},
+		{
+			"hash": "6bd024bd5550363753437ac22cb94232dd03aff1",
+			"titleKey": "4bd7794f58487925206b398fb31ae883d43c69cf",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "38335923cb54b65b18cfa5f158cfd921cbb78a53",
+			"titleKey": "b9de1bf65d986c50821c30053bd4f65f9b393a82",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "UNCLEAR"
+		},
+		{
+			"hash": "9481b6032eac95b700224d473f4fb87155f150cf",
+			"titleKey": "6468ca34257c5b811d0e4ddbb9c8b5ccb9d3d572",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "UNCLEAR"
+		},
+		{
+			"hash": "ca71454d44b72b433524d657565c4d9367c849ea",
+			"titleKey": "3079efea0b91a2af8eb4728318921eecb3367f4f",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "UNCLEAR"
+		},
+		{
+			"hash": "88f9e5d47309310401377220867dc0f26c299e51",
+			"titleKey": "82fda1cc8ad90e73a1495c669a0a29ceee7dda2d",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "82e65e56f6e64e8c45a85f0d9b1b98da6c53bbff",
+			"titleKey": "2e471743e873bad3d967f2aa26ed567c9c8848b6",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "5f6af349501e35a332dc2a4d31e103f3ea0f81db",
+			"titleKey": "bd053fe0b0dea61f62aded479c6e94e1eea34b25",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "b0d7ed05995cd1c995706675d4565328844f861a",
+			"titleKey": "aa500aaa4cfaf302acceba416c4a06b95b48cee9",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "UNCLEAR"
+		},
+		{
+			"hash": "dc1c8343d0860fbc8d1bb5dfc7e84d9ef2fb6d4a",
+			"titleKey": "0ac981c06fe32a24fef9e7d202260f23ffac941e",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "AUDIO"
+		},
+		{
+			"hash": "355dcb05082e36e22503e5e4b9ca74b6fb1be2ef",
+			"titleKey": "3319be86ae0956d9c59d52d5174b60132f882f4f",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "TV"
+		},
+		{
+			"hash": "6cb4c61be05cd43abe52bff8023e280816f4107a",
+			"titleKey": "b6769d81d473948d0eabd6fd4b8b60382defc31f",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "TV"
+		},
+		{
+			"hash": "9add7b8ab4e164a019496cbdb021f6f836e2f9db",
+			"titleKey": "ad9c28b46a47fe02e1a4a1fe194f46bd29130225",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "TV"
+		},
+		{
+			"hash": "35b5ee16a4592fde157359156a5475e5846d26e7",
+			"titleKey": "96a79be6681f6e8df04aa76f2211a0641401ca02",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "TV"
+		},
+		{
+			"hash": "b8a642d84c1d496e401442f55dd5798811547b1c",
+			"titleKey": "2f5273991fe41d82c85e17b2aa54899b852f24bd",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "TV"
+		},
+		{
+			"hash": "a1e1c94443a19454a9f841cc5e33c4ec142dba0f",
+			"titleKey": "3291d9b727c0dae5ddd70e34745b0539df08b112",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "TV"
+		},
+		{
+			"hash": "53f4c7f2736d7c6822828e8af5391be1bf15f942",
+			"titleKey": "3291d9b727c0dae5ddd70e34745b0539df08b112",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "TV"
+		},
+		{
+			"hash": "72d46779ad47d5b9a97bf26d4bc50f7bbf03bfdb",
+			"titleKey": "11d3a5cb3ec47bfb7d0a69dc6b012e099ea24504",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "TV"
+		},
+		{
+			"hash": "2fd8b6ad195af666b3ec934340024e58b8e229e6",
+			"titleKey": "184300d2549564cc41a4cdc7476d2e3fe4cf4314",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "TV"
+		},
+		{
+			"hash": "28164fdbdcfa4bd6801622185baca60368f199c8",
+			"titleKey": "e80943e0fe3f8ee2c9c37b85506115fff1b42230",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "TV"
+		},
+		{
+			"hash": "47f2e20255d4370f20e06423223a8bb84ba98190",
+			"titleKey": "c363750e240045d67e7cc8035538848aa56c08b3",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "TV"
+		},
+		{
+			"hash": "d8cf56c95d79a125bfa0aa552e868533a46532bd",
+			"titleKey": "f34e649b667c7b02739cc07ef0f724141e0d4eb9",
+			"verdict": "keep",
+			"rule": "jev",
+			"media": "TV"
+		}
+	],
+	"workTitles": {
+		"tt32374361": [
+			"Harry Potter: Wizards of Baking",
+			"Harry Potter: Bruxos da Confeitaria",
+			"Harry Potter: Les Sorciers de la Pâtisserie",
+			"Harry Potter: Los magos de la repostería",
+			"Harry Potter: Magos Pasteleros",
+			"Harry Potter: Sütivarázslók"
+		]
+	}
+}

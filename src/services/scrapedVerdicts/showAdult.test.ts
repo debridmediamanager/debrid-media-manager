@@ -1,5 +1,6 @@
 import { forgetIdentifications } from '@/services/contentIdentifier';
 import { titleKeyOf, type ScrapedVerdictService } from '@/services/database/scrapedVerdict';
+import { namedEpisodes, namedSeasons } from '@/utils/seasonNaming';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fixture from './__fixtures__/show-adult-2026-12-15.json';
 import { judgeShowPage, MODEL_PER_PASS, ownRelease, SHOW_ENGINE } from './job';
@@ -76,6 +77,8 @@ function fakeDb(
 		releaseLock: vi.fn().mockResolvedValue(undefined),
 		getShowTitles: vi.fn().mockResolvedValue(p.show),
 		getShowSeasons: vi.fn().mockResolvedValue(new Set(p.seasons)),
+		getWorkTitles: vi.fn().mockResolvedValue([]),
+		getFilmYears: vi.fn().mockResolvedValue([]),
 		getVerdicts: vi.fn().mockImplementation(async () => [...rows.values()]),
 		saveVerdicts: vi.fn().mockImplementation(async (verdicts: any[]) => {
 			for (const v of verdicts) {
@@ -191,7 +194,7 @@ describe('judgeShowPage adult content', () => {
 		});
 	});
 
-	it('removes only what the model reads as adult or what is tagged XXX, on every page', async () => {
+	it('removes only what the model reads as adult or another medium, or what is tagged XXX, on every page', async () => {
 		for (const p of mainstream) {
 			recordedAnswers(p);
 			const db = fakeDb(p);
@@ -202,7 +205,18 @@ describe('judgeShowPage adult content', () => {
 					rule === 'jev' || (rule === 'rules' && adultTagged(title, p.show.titles))
 			);
 			const marked = new Set(adult(p));
-			expect([p.key, byAdultCheck.filter(([t]) => !marked.has(t))]).toEqual([p.key, []]);
+			// music, books and games go too since 2026-12-25, never a name with a season or episode
+			const otherMedia = byAdultCheck.filter(([t]) => !marked.has(t));
+			const kinds = ['AUDIO', 'BOOK_IMAGES', 'GAME_SOFTWARE'];
+			expect([
+				p.key,
+				otherMedia.filter(
+					([t]) =>
+						!kinds.includes(p.model[t]?.media ?? '') ||
+						namedSeasons(t).size > 0 ||
+						namedEpisodes(t).size > 0
+				),
+			]).toEqual([p.key, []]);
 			expect([p.key, [...marked].filter((n) => !gone.has(n))]).toEqual([p.key, []]);
 		}
 	});

@@ -72,6 +72,8 @@ function fakeDb(stored: typeof fixture.stored) {
 		releaseLock: vi.fn().mockResolvedValue(undefined),
 		getShowTitles: vi.fn().mockResolvedValue(show),
 		getShowSeasons: vi.fn().mockResolvedValue(new Set(fixture.seasons)),
+		getWorkTitles: vi.fn().mockResolvedValue([]),
+		getFilmYears: vi.fn().mockResolvedValue([]),
 		getVerdicts: vi.fn().mockImplementation(async () => [...rows.values()]),
 		saveVerdicts: vi.fn().mockResolvedValue(undefined),
 		updateVerdicts: vi.fn().mockImplementation(async (_id: string, updates: any[]) => {
