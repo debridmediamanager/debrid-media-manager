@@ -2,7 +2,7 @@
 
 > Debrid Media Manager (DMM) is a free and open source web app to search, add and manage releases on Real-Debrid, AllDebrid, TorBox, Premiumize, Debrid-Link, Offcloud and put.io. It shows what is already cached and plays it in Stremio, Kodi, Jellyfin, Plex and other players.
 
-DMM runs at https://debridmediamanager.com/ in your browser. Searching works without an account. Adding and playing releases uses your own account with one of those services, which holds the files, so a library takes no space on your disk. Sponsors also get Torznab and Newznab feeds for Sonarr, Radarr and Prowlarr.
+DMM runs at https://debridmediamanager.com/ in your browser. You sign in with your own account at one of those services. It holds the files, so a library takes no space on your disk. Easynews users can sign in without a debrid account. Sponsors also get Torznab and Newznab feeds for Sonarr, Radarr and Prowlarr.
 
 ## Start here
 
