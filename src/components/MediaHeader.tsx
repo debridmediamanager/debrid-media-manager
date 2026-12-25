@@ -114,7 +114,7 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 				className="grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] items-start gap-2 max-lg:[--shade-edge:0.75] max-lg:[--shade-mid:0.65]"
 				style={backdropStyle}
 			>
-				<div className="relative col-start-1 row-start-1 aspect-[2/3] w-[25vw] shrink-0 self-start shadow-lg sm:row-span-3 sm:w-[200px] sm:short:w-[100px]">
+				<div className="relative col-start-1 row-start-1 aspect-[2/3] w-[25vw] shrink-0 self-start shadow-lg sm:row-span-3 sm:w-[200px] min-[30rem]:short:row-span-3 min-[30rem]:short:w-[100px]">
 					{posterUrl ? (
 						<Image
 							fill
@@ -132,7 +132,7 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 				{/* A phone held sideways has about 300px of height: a smaller poster and
 				    Go Home beside the title leave room for the first results. */}
 				<div className="relative col-start-2 row-start-1 flex min-w-0 flex-col gap-2">
-					<div className="flex justify-end pt-2 pr-2 sm:p-2 sm:short:absolute sm:short:top-0 sm:short:right-0">
+					<div className="flex justify-end pt-2 pr-2 sm:p-2 min-[30rem]:short:absolute min-[30rem]:short:top-0 min-[30rem]:short:right-0">
 						<Link
 							href="/"
 							className="h-fit w-fit rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-0.5 text-xs text-cyan-100 transition-colors hover:bg-cyan-800/50 sm:py-1 sm:text-sm"
@@ -141,7 +141,7 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 						</Link>
 					</div>
 
-					<div className="flex min-w-0 flex-wrap items-center gap-2 sm:short:pt-2 sm:short:pr-24">
+					<div className="flex min-w-0 flex-wrap items-center gap-2 min-[30rem]:short:pt-2 min-[30rem]:short:pr-24">
 						<h2 className="min-w-0 text-[1.05rem] leading-snug font-bold [overflow-wrap:anywhere] [text-shadow:_0_2px_0_rgb(0_0_0_/_80%)] sm:text-xl sm:leading-7">
 							{displayTitle}
 						</h2>
@@ -230,13 +230,13 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 				</div>
 
 				{additionalInfo && (
-					<div className="col-span-2 flex min-w-0 flex-col gap-2 max-sm:px-2 sm:col-span-1 sm:col-start-2">
+					<div className="col-span-2 flex min-w-0 flex-col gap-2 max-sm:px-2 sm:col-span-1 sm:col-start-2 min-[30rem]:short:col-span-1 min-[30rem]:short:col-start-2">
 						{additionalInfo}
 					</div>
 				)}
 				{/* Phones: the buttons wrap as one row set with 36px tap targets. The
 				    show and anime pages wrap theirs in a div, which drops out here. */}
-				<div className="col-span-2 flex flex-wrap items-center gap-2 max-sm:gap-1.5 max-sm:px-2 max-sm:pb-2 sm:col-span-1 sm:col-start-2 max-sm:[&_:is(button,a)]:m-0 max-sm:[&_:is(button,a)]:inline-flex max-sm:[&_:is(button,a)]:min-h-9 max-sm:[&_:is(button,a)]:items-center max-sm:[&_:is(button,a)]:px-2 max-sm:[&>[data-testid=media-header-actions]]:contents">
+				<div className="col-span-2 flex flex-wrap items-center gap-2 max-sm:gap-1.5 max-sm:px-2 max-sm:pb-2 sm:col-span-1 sm:col-start-2 min-[30rem]:short:col-span-1 min-[30rem]:short:col-start-2 max-sm:[&_:is(button,a)]:m-0 max-sm:[&_:is(button,a)]:inline-flex max-sm:[&_:is(button,a)]:min-h-9 max-sm:[&_:is(button,a)]:items-center max-sm:[&_:is(button,a)]:px-2 max-sm:[&>[data-testid=media-header-actions]]:contents">
 					{actionButtons}
 				</div>
 			</div>

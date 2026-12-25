@@ -278,11 +278,16 @@ describe('MediaHeader', () => {
 
 		expect(screen.getByAltText('Movie poster').parentElement).toHaveClass(
 			'sm:w-[200px]',
-			'sm:short:w-[100px]'
+			'min-[30rem]:short:w-[100px]'
 		);
 		const goHome = screen.getByRole('link', { name: 'Go Home' }).parentElement;
-		expect(goHome).toHaveClass('sm:short:absolute');
+		expect(goHome).toHaveClass('min-[30rem]:short:absolute');
 		// the title keeps clear of the link that now sits beside it
-		expect(screen.getByRole('heading').parentElement).toHaveClass('sm:short:pr-24');
+		expect(screen.getByRole('heading').parentElement).toHaveClass('min-[30rem]:short:pr-24');
+		// small phones are under 640px even sideways: their buttons go beside the poster too
+		expect(screen.getByTestId('actions').parentElement).toHaveClass(
+			'min-[30rem]:short:col-start-2',
+			'min-[30rem]:short:col-span-1'
+		);
 	});
 });
