@@ -77,6 +77,17 @@ describe('torbox service helpers', () => {
 		expect(torrent[2].__skipRetry).toBe(true);
 		expect(nzb[2].__skipRetry).toBe(true);
 	});
+
+	it('waits as long for an add as the caller says, else the usual time', async () => {
+		mocks.postMock.mockResolvedValue({ data: { success: true } });
+		const params = { magnet: 'a'.repeat(40), add_only_if_cached: true };
+		await createTorrent('token', params, { timeout: 25_000 });
+		await createTorrent('token', params, { timeout: undefined });
+		const [patient, usual] = mocks.postMock.mock.calls.slice(-2);
+		expect(patient[2]).toMatchObject({ timeout: 25_000, __skipRetry: true });
+		// An undefined timeout would override the client's own.
+		expect(usual[2]).not.toHaveProperty('timeout');
+	});
 	it('controls and deletes torrents through helper', async () => {
 		await controlTorrent('token', { operation: 'stop_seeding', torrent_id: 5 });
 		expect(axiosInstance.post).toHaveBeenCalledWith(

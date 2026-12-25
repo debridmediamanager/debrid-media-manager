@@ -131,6 +131,21 @@ describe('resolveBook when TorBox fails', () => {
 		expect(deleteTorrent).toHaveBeenCalledOnce();
 	});
 
+	it('waits out a slow spell the second time', async () => {
+		// Live on 2026-12-25 TorBox took 27 to 30 s over an add; asked 11 s in, it has under 20 left.
+		const spellEnds = Date.now() + 30_000;
+		vi.mocked(createTorrent).mockImplementation(async (_key, _params, options) => {
+			const patience = options?.timeout ?? 10_000;
+			const left = Math.max(0, spellEnds - Date.now());
+			await new Promise((resolve) => setTimeout(resolve, Math.min(left, patience)));
+			if (left > patience) throw timedOut();
+			return { success: true, data: { torrent_id: 5 } } as never;
+		});
+		const { value } = await settle();
+		expect(value?.filename).toBe('One.epub');
+		expect(createTorrent).toHaveBeenCalledTimes(2);
+	});
+
 	it('adds again when TorBox never lists the torrent it accepted', async () => {
 		vi.mocked(createTorrent)
 			.mockResolvedValueOnce({ success: true, data: { torrent_id: 4 } } as never)

@@ -503,7 +503,8 @@ export const createTorrent = async (
 		name?: string;
 		as_queued?: boolean;
 		add_only_if_cached?: boolean;
-	}
+	},
+	options?: { timeout?: number }
 ): Promise<TorBoxResponse<TorBoxCreateTorrentResponse>> => {
 	const formData = new FormData();
 
@@ -519,7 +520,11 @@ export const createTorrent = async (
 	const response = await torBoxAxios.post<TorBoxResponse<TorBoxCreateTorrentResponse>>(
 		`${getTorBoxBaseUrl()}/${API_VERSION}/api/torrents/createtorrent`,
 		formData,
-		{ ...getAxiosConfig(accessToken), ...(params.add_only_if_cached && { __skipRetry: true }) }
+		{
+			...getAxiosConfig(accessToken),
+			...(params.add_only_if_cached && { __skipRetry: true }),
+			...(options?.timeout && { timeout: options.timeout }),
+		}
 	);
 	return response.data;
 };

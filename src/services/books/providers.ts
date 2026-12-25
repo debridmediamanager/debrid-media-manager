@@ -62,13 +62,13 @@ async function listedTorrent(key: string, id: number): Promise<TorBoxTorrentInfo
 	}
 }
 
-async function torboxFiles(key: string, hash: string): Promise<TorrentFiles> {
+async function torboxFiles(key: string, hash: string, addTimeout?: number): Promise<TorrentFiles> {
 	const addedAt = Date.now();
-	const added = await createTorrent(key, {
-		magnet: hash,
-		add_only_if_cached: true,
-		seed: '3',
-	}).catch((error) => {
+	const added = await createTorrent(
+		key,
+		{ magnet: hash, add_only_if_cached: true, seed: '3' },
+		{ timeout: addTimeout }
+	).catch((error) => {
 		// a miss is an error status: 400 in September, 404 on 2026-12-24, told apart by its body
 		if (error?.response?.data?.error === 'DOWNLOAD_NOT_CACHED')
 			throw new NotCachedError(error.response.data.detail);
@@ -113,11 +113,12 @@ async function premiumizeFiles(key: string, hash: string): Promise<TorrentFiles>
 export function listTorrentFiles(
 	provider: ServerBookProvider,
 	key: string,
-	hash: string
+	hash: string,
+	addTimeout?: number
 ): Promise<TorrentFiles> {
 	switch (provider) {
 		case 'tb':
-			return torboxFiles(key, hash);
+			return torboxFiles(key, hash, addTimeout);
 		case 'pm':
 			return premiumizeFiles(key, hash);
 	}

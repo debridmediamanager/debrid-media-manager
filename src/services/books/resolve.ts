@@ -26,6 +26,11 @@ export const fetchRange: RangeReader = async (url, start, end) => {
 const RETRY_AFTER_MS = 1000;
 /** No second try after this long: the proxy in front of DMM hangs up at 60 s. */
 const RETRY_WITHIN_MS = 15_000;
+/**
+ * How long the second add may take. TorBox's slow spells last about 30 s, so a second 10 s
+ * wait ended inside the same one: 6 of 12 timed-out downloads failed twice (2026-12-25).
+ */
+const RETRY_ADD_TIMEOUT_MS = 25_000;
 
 /** Whether asking again could help: the service said nothing final about the book, the login or the pace. */
 function mayPass(error: unknown): boolean {
@@ -63,7 +68,7 @@ export async function resolveBook(
 			error: (error as Error)?.message,
 		});
 		await new Promise((resolve) => setTimeout(resolve, RETRY_AFTER_MS));
-		return resolveOnce(book, provider, key, read);
+		return resolveOnce(book, provider, key, read, RETRY_ADD_TIMEOUT_MS);
 	}
 }
 
@@ -71,9 +76,10 @@ async function resolveOnce(
 	book: BookRecord,
 	provider: ServerBookProvider,
 	key: string,
-	read: RangeReader
+	read: RangeReader,
+	addTimeout?: number
 ): Promise<ResolvedBook> {
-	const torrent = await listTorrentFiles(provider, key, book.btih);
+	const torrent = await listTorrentFiles(provider, key, book.btih, addTimeout);
 	try {
 		const located = await locateFile(torrent.files, book.path, read);
 		return await resolveBookSpan(book, located, read);

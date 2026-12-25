@@ -47,11 +47,15 @@ describe('TorBox', () => {
 			'key',
 			'0110649ba72712e0cfe6355963c28a9c5b1b8a1d'
 		);
-		expect(createTorrent).toHaveBeenCalledWith('key', {
-			magnet: '0110649ba72712e0cfe6355963c28a9c5b1b8a1d',
-			add_only_if_cached: true,
-			seed: '3',
-		});
+		expect(createTorrent).toHaveBeenCalledWith(
+			'key',
+			{
+				magnet: '0110649ba72712e0cfe6355963c28a9c5b1b8a1d',
+				add_only_if_cached: true,
+				seed: '3',
+			},
+			{ timeout: undefined }
+		);
 		expect(torrent.files.map((f) => f.path)).toEqual(['752000/752000.zip']);
 		expect(await torrent.files[0].link()).toBe('https://tb.example/zip');
 		await torrent.release();
