@@ -20,6 +20,26 @@ describe('resolutionsOf', () => {
 	});
 
 	it.each([
+		['Film.2024.1920x800.BluRay.x264', '1080p'],
+		['Film.2024.3840x1608.WEB-DL.HDR', '2160p'],
+		['Show.S01E01.1280x536.WEB-DL', '720p'],
+		['Planet.Earth.II.2560x1440.WEB-DL.x265', '1440p'],
+		['Show.S01E01.BD1080.x264', '1080p'],
+		// real spots, read from UsenetSpot on 2026-12-25
+		['Allo Allo (1982-1994) Re-mastered 1440x1080 Seizoen 09 van 9 Finale', '1080p'],
+		['Apartment 7a 20241080p web h264-GP-M-Eng', '1080p'],
+		['A Man for All Seasons (1966) - 4KHDR - Topaz - NLsub - 19 Mbit', '2160p'],
+		['Joy.2015.1080.BluRay.x264-SECTOR7', '1080p'],
+		['Push.2009.PROPER.UHD.BluRay.1080p.DD+Atmos.5.1.DoVi.HDR10.x265-SM737', '1080p'],
+		['The Testaments S01E07 Commitment 2160 H265', '2160p'],
+	])('reads %s as %s', (title, resolution) => {
+		expect(resolutionsOf(title)).toEqual([resolution]);
+	});
+
+	it.each([
+		'One.Piece.1080.WEB-DL',
+		'Show.S01E01.720.MB.WEB-DL',
+		'Movie.2000x264.mkv',
 		'One.Piece.S01E1080.WEB-DL.mkv',
 		'[Group] One Piece - 1080.mkv',
 		'Film.720MB.DVDRip',

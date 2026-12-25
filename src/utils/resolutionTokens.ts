@@ -5,31 +5,64 @@
 /** The ones a button is offered for; `res:` also takes 1440p, 576p and 480p. */
 export const RESOLUTIONS = ['2160p', '1080p', '720p'] as const;
 
-// With its p or i, or as the height of a frame size: `1080p`, `1080i`, `1280x720`.
-const NAMED =
-	/(?:^|\D)(2160|1440|1080|720|576|480)[pi]|\d{3,4}\s?x[\s-]?(2160|1440|1080|720|576|480)(?!\d)/gi;
-// Alone: `BluRay.1080.x264`, `HD720`. Not the episode in `S01E1080` or `One Piece - 1080`, the
-// size in `720MB`, the bitrate in `720kbps` or the width in `720x400`; `1080x265` is 1080 and x265.
+// `20241080p` is a year and a resolution run together.
+const NAMED = /(?:^|\D|(?:19|20)\d\d)(2160|1440|1080|720|576|480)[pi]/gi;
+// A cropped `1920x800` and a 4:3 `1440x1080` are both 1080p. `2000x264` is no frame size.
+const FRAME = /(?:^|\D)(\d{3,4})\s?x[\s-]?(?!26[456](?!\d))(\d{3,4})(?!\d)/gi;
+const LEAST: [width: number, height: number, resolution: string][] = [
+	[3200, 2000, '2160p'],
+	[2400, 1400, '1440p'],
+	[1800, 1000, '1080p'],
+	[1200, 700, '720p'],
+];
+// Alone: `BluRay.1080.x264`, `HD720`. Not the size in `720MB`, the bitrate in `720kbps` or the
+// width in `720x400`; `1080x265` is 1080 and x265.
 const BARE =
-	/(?:^|[^a-z\d\s]|[^-\s]\s|[^a-z](?:hd|m))(2160|1080|720)(?!\d|\s?(?:[kmg]b|[mg]ib)|\s?x(?!26[45])\s?\d)/gi;
-const FOUR_K = /(?:^|[^a-z\d])4k(?![a-z\d])/i;
+	/(?:^|[^a-z\d\s]|[^-\s]\s|[^a-z](?:hd|bd|m))(2160|1080|720)(?!\d|[\s._]?(?:[kmg]b|[mg]ib)|\s?x(?!26[45])\s?\d)/gi;
+// An anime episode can be 720 or 1080 (`One.Piece.1080.WEB-DL`), so one of those counts only once
+// the title is over: after a year, a season or a quality, in brackets, or glued to `HD`.
+const TITLE_OVER =
+	/(?:^|\D)(?:19|20)\d\d(?!\d)|(?:^|[^a-z])[st]\d{1,2}(?!\d)|season|hdtv|hdrip|web|blu-?ray|bd-?rip|br-?rip|remux|hevc|avc|[xh][. ]?26[45]|(?:[[({]|[^a-z](?:hd|bd|m))$/i;
+const FOUR_K = /(?:^|[^a-z\d])4k(?:hdr|uhd)?(?![a-z\d])/i;
 const UHD = /(?:^|[^a-z\d])uhd(?![a-z\d])/i;
 // `4K Remaster` names the scan, whatever the file is.
 const UHD_SCAN =
 	/(?:^|[^a-z\d])4k[-_. ]?(?:digital(?:ly)?[-_. ]?)?(?:remaster|restor|scan)[a-z]*/gi;
 
 const heights = (title: string, pattern: RegExp) =>
-	[...title.matchAll(pattern)].map((m) => `${m[1] ?? m[2]}p`);
+	[...title.matchAll(pattern)].map((m) => `${m[1]}p`);
+
+function framesOf(title: string): string[] {
+	return [...title.matchAll(FRAME)].flatMap(([, width, height]) => {
+		const large = LEAST.find(([w, h]) => Number(width) >= w || Number(height) >= h);
+		return large?.[2] ?? (/^(?:576|480)$/.test(height) ? `${height}p` : []);
+	});
+}
+
+function bareHeights(title: string): string[] {
+	return [...title.matchAll(BARE)].flatMap((m) => {
+		const before = title.slice(0, m.index + m[0].length - m[1].length);
+		return m[1] === '2160' || TITLE_OVER.test(before) ? `${m[1]}p` : [];
+	});
+}
 
 /** The resolutions a release name states: none when it says nothing, several for a mixed pack. */
 export function resolutionsOf(title: string): string[] {
-	const named = heights(title, NAMED);
+	const named = [...heights(title, NAMED), ...framesOf(title)];
 	if (named.length) return [...new Set(named)];
 	// Before a bare number, which may still be an episode; UHD may name the disc it came from.
 	if (FOUR_K.test(title.replace(UHD_SCAN, ' '))) return ['2160p'];
-	const bare = heights(title, BARE);
+	const bare = bareHeights(title);
 	if (bare.length) return [...new Set(bare)];
 	return UHD.test(title.replace(UHD_SCAN, ' ')) ? ['2160p'] : [];
+}
+
+/** The indexer feeds' subcategory for a release name, by its best resolution; null when it states none. */
+export function resolutionTier(title: string): 'uhd' | 'hd' | 'sd' | null {
+	const held = resolutionsOf(title);
+	if (held.includes('2160p')) return 'uhd';
+	if (held.some((r) => ['1440p', '1080p', '720p'].includes(r))) return 'hd';
+	return held.length ? 'sd' : null;
 }
 
 /** `1080`, `1080p` and `1080i` are one resolution, and 4k and uhd are 2160p. */

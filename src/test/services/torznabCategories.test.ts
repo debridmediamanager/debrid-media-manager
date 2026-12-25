@@ -3,6 +3,7 @@ import {
 	matchesCategoryFilter,
 	parseCategoryFilter,
 } from '@/services/torznab/categories';
+import fixture from '@/test/fixtures/search/release-resolutions-2026-12-25.json';
 import { describe, expect, it } from 'vitest';
 
 describe('categoriesFor', () => {
@@ -18,6 +19,14 @@ describe('categoriesFor', () => {
 		expect(categoriesFor('movie', 'Film.1080i.HDTV')).toEqual([2000, 2040]);
 		expect(categoriesFor('movie', 'Film.480p.DVDRip')).toEqual([2000, 2030]);
 	});
+
+	it.each(Object.entries(fixture.titles as Record<string, string[]>))(
+		'files %s by the resolution it has, not the disc it came from',
+		(title, held) => {
+			const sub = held.includes('2160p') ? [2045] : held.length ? [2040] : [];
+			expect(categoriesFor('movie', title)).toEqual([2000, ...sub]);
+		}
+	);
 
 	it('prefers UHD when a title names two resolutions', () => {
 		expect(categoriesFor('tv', 'Show.S01.2160p.and.1080p.pack')).toEqual([5000, 5045]);

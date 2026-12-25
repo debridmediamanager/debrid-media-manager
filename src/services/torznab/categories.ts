@@ -12,17 +12,15 @@
 // subcategory: a client that mapped only HD and UHD drops the release outright,
 // whereas the parent is mapped by default everywhere.
 
+import { resolutionTier } from '@/utils/resolutionTokens';
+
 export type LibraryKind = 'movie' | 'tv';
 
 /** Newznab's two parent ids, and the offsets of the subcategories under them. */
 const PARENT: Record<LibraryKind, number> = { movie: 2000, tv: 5000 };
-const SD = 30;
-const HD = 40;
-const UHD = 45;
+const TIER = { sd: 30, hd: 40, uhd: 45 };
 
-const UHD_TOKEN = /\b(?:2160p|4k|uhd)\b/i;
-const HD_TOKEN = /\b(?:1080[pi]|720p)\b/i;
-const SD_TOKEN = /\b(?:480p|576p|360p|dvdrip|sdtv)\b/i;
+const SD_TOKEN = /\b(?:360p|dvdrip|sdtv)\b/i;
 
 /**
  * Both the parent and, when the title says so, the subcategory. Both are always
@@ -31,10 +29,8 @@ const SD_TOKEN = /\b(?:480p|576p|360p|dvdrip|sdtv)\b/i;
  */
 export function categoriesFor(kind: LibraryKind, title: string): number[] {
 	const parent = PARENT[kind];
-	if (UHD_TOKEN.test(title)) return [parent, parent + UHD];
-	if (HD_TOKEN.test(title)) return [parent, parent + HD];
-	if (SD_TOKEN.test(title)) return [parent, parent + SD];
-	return [parent];
+	const tier = resolutionTier(title) ?? (SD_TOKEN.test(title) ? 'sd' : null);
+	return tier ? [parent, parent + TIER[tier]] : [parent];
 }
 
 /** `cat=` as a client sends it: a comma-separated id list, junk entries dropped. */

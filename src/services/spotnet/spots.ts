@@ -8,6 +8,7 @@
 // Measured on 44k spots of 2026-12-16: 83% are video, and of those 49% erotic (`z03`), 19%
 // series (`z01`), 17% films (`z00`) and 13% books (`z02`). 9% of video spots carry an IMDb link.
 
+import { resolutionTier } from '@/utils/resolutionTokens';
 import ptt from 'parse-torrent-title';
 
 /** A spot as the reader sends it. */
@@ -147,12 +148,9 @@ export function episodeOf(title: string): SpotEpisode {
  * the caps document already advertises (2000/2040/2045, 5000/5030/5040/5045).
  */
 export function newznabCategory(kind: SpotKind, title: string): string {
-	const resolution = (ptt.parse(title).resolution ?? '').toLowerCase();
-	const uhd =
-		resolution === '2160p' || resolution === '4k' || /\b(?:2160p|uhd|4k)\b/i.test(title);
-	const hd = ['1080p', '1080i', '720p'].includes(resolution);
-	if (kind === 'movie') return uhd ? '2045' : hd ? '2040' : '2000';
-	return uhd ? '5045' : hd ? '5040' : '5030';
+	const tier = resolutionTier(title);
+	if (kind === 'movie') return tier === 'uhd' ? '2045' : tier === 'hd' ? '2040' : '2000';
+	return tier === 'uhd' ? '5045' : tier === 'hd' ? '5040' : '5030';
 }
 
 /** The parent category a client filtering on `2000` or `5000` expects alongside. */

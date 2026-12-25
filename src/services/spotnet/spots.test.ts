@@ -1,5 +1,7 @@
+import releaseNames from '@/test/fixtures/search/release-resolutions-2026-12-25.json';
 import { describe, expect, it } from 'vitest';
 import fixture from './__fixtures__/spots-2026-12-16.json';
+import { toResult } from './search';
 import {
 	categoryWithParent,
 	droppedBecause,
@@ -109,4 +111,30 @@ describe('what a spot is', () => {
 		expect(categoryWithParent('2045')).toEqual(['2000', '2045']);
 		expect(categoryWithParent('5000')).toEqual(['5000']);
 	});
+});
+
+describe('newznabCategory on real release names', () => {
+	it.each(Object.entries(releaseNames.titles as Record<string, string[]>))(
+		'files %s by the resolution it has, not the disc it came from',
+		(title, held) => {
+			const category = held.includes('2160p') ? '2045' : held.length ? '2040' : '2000';
+			expect(newznabCategory('movie', title)).toBe(category);
+		}
+	);
+});
+
+it('serves a spot stored under the wrong category as what its title says', () => {
+	const stored = {
+		messageId: 'x@spot',
+		postedAt: new Date('2026-12-20T00:00:00Z'),
+		title: 'Push.2009.PROPER.UHD.BluRay.1080p.DD+Atmos.5.1.DoVi.HDR10.x265-SM737',
+		size: BigInt(1),
+		kind: 'movie',
+		category: '2045',
+		imdbId: null,
+		season: null,
+		episode: null,
+		episodeEnd: null,
+	};
+	expect(toResult(stored).category).toEqual(['2000', '2040']);
 });

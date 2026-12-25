@@ -5,7 +5,7 @@
 import type { CachedUsenetResult } from '@/services/database/newznabApiCache';
 import type { ListedSpot, UsenetSpotService } from '@/services/database/usenetSpots';
 import { resolveImdbIdFromTvdbId } from '@/services/tvdbLookup';
-import { categoryWithParent } from './spots';
+import { categoryWithParent, newznabCategory, type SpotKind } from './spots';
 
 export const SPOT_PREFIX = 'sp';
 
@@ -32,7 +32,8 @@ export function toResult(spot: ListedSpot): CachedUsenetResult {
 		title: spot.title,
 		size: Number(spot.size),
 		pubDate: spot.postedAt.toUTCString(),
-		category: categoryWithParent(spot.category),
+		// Read off the title again, so a better rule reaches the spots already stored.
+		category: categoryWithParent(newznabCategory(spot.kind as SpotKind, spot.title)),
 		...(spot.imdbId ? { imdb: String(Number(spot.imdbId.slice(2))) } : {}),
 	};
 }
