@@ -34,6 +34,7 @@ import { withoutIgnoredIds } from './ignoredIds';
 import { loadUpstreamIndexers, UpstreamIndexer } from './indexers';
 import { encryptReleaseId } from './opaqueId';
 import { cleanNamesFirst } from './order';
+import { refiled } from './refile';
 import { searchOutput } from './requests';
 import { getUpstreamLimiter } from './upstreamLimiter';
 import { upstreamPlan } from './upstreamQuery';
@@ -392,7 +393,7 @@ export async function runSearch(t: string, query: NewznabQuery): Promise<SearchP
 		return [];
 	});
 	const page = async (upstream: CachedUsenetResult[]) => {
-		const results = withSpots(upstream, spots, targeted);
+		const results = withSpots(refiled(upstream, params.cat), spots, targeted);
 		return toPage(
 			await withoutBlockedReleases(byShowId ? withoutIgnoredIds(results) : results),
 			apiKey,

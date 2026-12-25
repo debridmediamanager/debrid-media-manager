@@ -108,6 +108,7 @@ describe('capsXml', () => {
 				id: '2000',
 				name: 'Movies',
 				subcats: [
+					['2030', 'Movies/SD'],
 					['2040', 'Movies/HD'],
 					['2045', 'Movies/UHD'],
 				],

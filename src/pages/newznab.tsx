@@ -55,6 +55,7 @@ const LIMITS = [
 
 const CATEGORIES = [
 	{ id: '2000', name: 'Movies' },
+	{ id: '2030', name: 'Movies / SD' },
 	{ id: '2040', name: 'Movies / HD' },
 	{ id: '2045', name: 'Movies / UHD' },
 	{ id: '5000', name: 'TV' },

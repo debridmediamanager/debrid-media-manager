@@ -81,6 +81,7 @@ export function capsXml(): string {
 	</searching>
 	<categories>
 		<category id="2000" name="Movies">
+			<subcat id="2030" name="Movies/SD"/>
 			<subcat id="2040" name="Movies/HD"/>
 			<subcat id="2045" name="Movies/UHD"/>
 		</category>

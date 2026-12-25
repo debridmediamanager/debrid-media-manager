@@ -585,7 +585,8 @@ describe('GET /api/newznab/api search', () => {
 		expect(xml).toContain('<title>Some.Release.2160p.WEB</title>');
 		expect(xml).toContain('<pubDate>Mon, 17 Nov 2025 22:08:02 +0000</pubDate>');
 		expect(xml).toContain('<newznab:attr name="size" value="1234567"/>');
-		expect(xml).toContain('<newznab:attr name="category" value="2040"/>');
+		// labelled 2040 by the indexer, and 2160p by its title
+		expect(xml).toContain('<newznab:attr name="category" value="2045"/>');
 
 		expect(xml).toContain('<title>Another.Release.1080p</title>');
 		expect(xml).toContain('<pubDate>Tue, 18 Nov 2025 10:00:00 +0000</pubDate>');
