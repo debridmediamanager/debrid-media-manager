@@ -1439,6 +1439,44 @@ async function withPart(
 		: found;
 }
 
+/**
+ * The special a file numbered in a season's run is titled as, where TMDB titles several of the show's
+ * specials so: the one aired in that season's run. Would I Lie to You?'s `S08E08.At.Christmas` aired
+ * 2014-12-22, between S8E7 and S8E8 (2015-01-08), and is S0E3, one of fourteen named "At Christmas";
+ * by its numbers it was S8E8 "Adrian Chiles, Seann Walsh…" (fun, 2026-12-25).
+ */
+async function seasonsSpecial(
+	show: PlacementShow,
+	season: number,
+	title: string,
+	file: string
+): Promise<number | null> {
+	// a part's or an episode's label is no title
+	if (
+		title.split(' ').length < 2 ||
+		/^(?:part|pt|episode|ep|chapter|volume|vol) \w+$/.test(title)
+	)
+		return null;
+	const has = (n: number) => show.seasons.some((row) => row.season === n);
+	if (!has(0) || !has(season)) return null;
+	const named = (row: { name: string }) => words(row.name).join(' ') === title;
+	const alike = ((await show.episodes(0)) ?? []).filter(named);
+	if (alike.length < 2) return null;
+	const listed = (await show.episodes(season)) ?? [];
+	if (listed.some(named)) return null;
+	const days = listed.flatMap((row) => row.airDate ?? []).sort();
+	// (the year the file writes after its numbers, `S08E08.At.Christmas.2015`, is the special's)
+	const year = /e\d{1,3}\b.*?\b((?:19|20)\d\d)\b(?!p)/i.exec(file.replace(/[._]/g, ' '))?.[1];
+	const during = alike.filter(
+		(row) =>
+			row.airDate &&
+			(year
+				? row.airDate.startsWith(year)
+				: row.airDate > days[0] && row.airDate < days[days.length - 1])
+	);
+	return during.length === 1 ? during[0].episode : null;
+}
+
 async function placeCounted(
 	show: PlacementShow,
 	anime: AnimeIndex | null,
@@ -1581,6 +1619,16 @@ async function placeByRules(
 			titled: true,
 		};
 	if (numbers.titledOnly) return null;
+	if (byTitle && season !== null && season > 0 && numbers.end === null) {
+		const special = await seasonsSpecial(
+			show,
+			season,
+			titleOf(file, numbers)?.whole ?? '',
+			file
+		);
+		const found = special && (await placed([0, special], 'tmdb'));
+		if (found) return { ...found, titled: true };
+	}
 	// two segments' titles a file glues together, each one of TMDB's: the first's episode, unless the
 	// one at the file's number is either (`S12E03.FarmerBob.Gary.Spot` is SpongeBob's S11E48
 	// "FarmerBob", not S12E3 "The Krusty Slammer")

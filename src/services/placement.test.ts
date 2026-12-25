@@ -30,6 +30,7 @@ import bleachSlots from '@/test/fixtures/placement/bleach-series-slots.json';
 import bracketedNumber from '@/test/fixtures/placement/bracketed-number.json';
 import bracketedNxm from '@/test/fixtures/placement/bracketed-nxm.json';
 import bracketed from '@/test/fixtures/placement/bracketed-titles.json';
+import christmas from '@/test/fixtures/placement/christmas-in-a-season.json';
 import cjkSeasons from '@/test/fixtures/placement/cjk-season-titles.json';
 import datedSerial from '@/test/fixtures/placement/dated-serial-in-pack.json';
 import datedTitleYear from '@/test/fixtures/placement/dated-title-year.json';
@@ -410,6 +411,51 @@ describe("anime counted through its seasons under the show's Japanese title (fun
 				files: [{ path: '[OZR] Re.Zero.2.E25.mkv', folder: null }],
 			})
 		).toEqual([[1, 50]]);
+	});
+});
+
+describe('a special numbered in the run of a season', () => {
+	const from = recordedSources(christmas.answers as any);
+	const at = async (name: string, path: string) => {
+		const request = { ...christmas.requests[0], name, files: [{ path, folder: null }] };
+		const { releases } = await place([request as PlaceRequest], Infinity, from);
+		return releases[0].files.map((f) => [f.season, f.episode])[0];
+	};
+	it.each([
+		['S08E08', 3],
+		['S09E09', 4],
+		['S13E06', 9],
+	])('places %s "At Christmas" on the one aired in that season', async (code, special) => {
+		const request = christmas.requests.find((r) => r.name.includes(code))!;
+		expect(await at(request.name, request.files[0].path)).toEqual([0, special]);
+	});
+	it('takes the special of the year the file writes', async () => {
+		const dated = 'Would.I.Lie.To.You.S08E08.At.Christmas.2015.720p.HDTV.x264-C4TV';
+		expect(await at(dated, `${dated}.mkv`)).toEqual([0, 4]);
+	});
+	it("takes a part's label for no title, though specials are named so", async () => {
+		const parts = {
+			...from,
+			season: async (show: number, n: number) => {
+				const season = await from.season(show, n);
+				if (n !== 0) return season;
+				const episodes = season.episodes.map((e: any) =>
+					e.name === 'At Christmas' ? { ...e, name: 'Part 2' } : e
+				);
+				return { ...season, episodes };
+			},
+		};
+		const name = 'Would.I.Lie.To.You.S08E08.Part.2.720p.HDTV.x264-C4TV';
+		const request = { ...christmas.requests[0], name };
+		request.files = [{ path: `${name}.mkv`, folder: null }];
+		const { releases } = await place([request as PlaceRequest], Infinity, parts);
+		expect(releases[0].files[0].season).not.toBe(0);
+	});
+	it('leaves a file titled as no special, or not titled, at its numbers', async () => {
+		const bare = 'Would.I.Lie.To.You.S08E08.720p.HDTV.x264-C4TV';
+		expect(await at(bare, `${bare}.mkv`)).toEqual([8, 8]);
+		const other = 'Would.I.Lie.To.You.S08E08.At.Home.720p.HDTV.x264-C4TV';
+		expect(await at(other, `${other}.mkv`)).toEqual([8, 8]);
 	});
 });
 
