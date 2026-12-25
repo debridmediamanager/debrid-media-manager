@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/PageHeader';
 import Poster from '@/components/poster';
 import { useCachedList } from '@/hooks/useCachedList';
 import { TraktMediaItem } from '@/services/trakt';
@@ -99,46 +100,32 @@ export const TraktBrowse: FunctionComponent = () => {
 
 	const ranked = useMemo(() => (data ? rankItems(data.categories) : []), [data]);
 
-	if (!browseKey || (loading && !data)) {
-		return <div className="mx-2 my-1 min-h-screen bg-gray-900 text-white">Loading...</div>;
-	}
-
-	if (error) {
+	if (!browseKey || error || !data) {
 		return (
-			<div className="mx-2 my-1 min-h-screen bg-gray-900 text-white">
-				Error: Failed to load data
+			<div className="dmm-page">
+				<PageHeader title="Trakt" className="mb-3" />
+				{!browseKey || (loading && !data) ? (
+					<p role="status">Loading...</p>
+				) : error ? (
+					<p role="alert">Error: Failed to load data</p>
+				) : (
+					<p>No data available</p>
+				)}
 			</div>
 		);
 	}
-
-	if (!data) {
-		return (
-			<div className="mx-2 my-1 min-h-screen bg-gray-900 text-white">No data available</div>
-		);
-	}
-
 	const title = data.mediaType === 'movie' ? 'Movies' : 'Shows';
 
 	return (
-		<div className="mx-2 my-1 min-h-screen bg-gray-900">
+		<div className="dmm-page">
 			<Head>
 				<title>Debrid Media Manager - Trakt - {title}</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
 
-			<div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-				<h1 className="min-w-0 text-xl font-bold [overflow-wrap:anywhere] text-white">
-					Trakt - {title}
-				</h1>
-				<Link
-					href="/"
-					className="shrink-0 rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-1 text-sm whitespace-nowrap text-cyan-100 transition-colors hover:bg-cyan-800/50"
-				>
-					Go Home
-				</Link>
-			</div>
+			<PageHeader className="mb-3" title={<>Trakt - {title}</>} />
 
-			<div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
+			<div className="dmm-poster-grid">
 				{ranked.map((item) => (
 					<Link key={item.imdbid} href={`/${data.mediaType}/${item.imdbid}`}>
 						<Poster imdbId={item.imdbid} title={item.title} />

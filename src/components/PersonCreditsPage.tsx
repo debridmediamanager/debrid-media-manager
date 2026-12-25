@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/PageHeader';
 import Poster from '@/components/poster';
 import { useCachedList } from '@/hooks/useCachedList';
 import axios from 'axios';
@@ -124,23 +125,25 @@ export default function PersonCreditsPage({ tab }: { tab: 'movies' | 'shows' }) 
 		[item.job, item.character && `as ${item.character}`].filter(Boolean).join(' · ');
 
 	return (
-		<div className="min-h-screen bg-gray-900 text-gray-100">
+		<div className="dmm-page">
 			<Head>
 				<title>{`${personName} • ${tab === 'movies' ? 'Movies' : 'TV Shows'}`}</title>
 			</Head>
-			<main className="mx-auto max-w-6xl px-4 py-8">
-				<h1 className="mb-4 text-2xl font-bold">{personName}</h1>
+			<main className="mx-auto max-w-6xl">
+				<PageHeader title={personName} className="mb-3" />
 
 				{personSlug && (
 					<div className="mb-4 flex gap-2">
 						<Link
 							href={`/person/${personSlug}/movies`}
+							aria-current={tab === 'movies' ? 'page' : undefined}
 							className={tabClass(tab === 'movies')}
 						>
 							Movies{data ? ` (${data.movies.length})` : ''}
 						</Link>
 						<Link
 							href={`/person/${personSlug}/shows`}
+							aria-current={tab === 'shows' ? 'page' : undefined}
 							className={tabClass(tab === 'shows')}
 						>
 							TV Shows{data ? ` (${data.shows.length})` : ''}

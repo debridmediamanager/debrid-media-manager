@@ -9,7 +9,40 @@
 		<style>
 			body {
 				margin: 0;
-				background: #0f0f0f;
+				background: #111827;
+			}
+			.dmm-heading {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 8px;
+				padding: 12px 16px;
+				border-bottom: 1px solid #374151;
+				font:
+					700 20px/28px system-ui,
+					sans-serif;
+				color: white;
+			}
+			.dmm-heading h1 {
+				font: inherit;
+				margin: 0;
+			}
+			.dmm-heading a {
+				border-radius: 6px;
+				border: 1px solid #0891b2;
+				padding: 4px 8px;
+				font:
+					500 12px/18px system-ui,
+					sans-serif;
+				background: #083344;
+				color: #cffafe;
+				text-decoration: none;
+				white-space: nowrap;
+			}
+			.dmm-heading a:hover,
+			.dmm-heading a:focus-visible {
+				background: #164e63;
+				border-color: #67e8f9;
 			}
 		</style>
 	</head>
@@ -17,6 +50,10 @@
 		<!-- Served outside the Next app so DMM's shell (library pill, debrid fetches)
 		     stays off the page. Never the id api-reference: Scalar auto-mounts a second, empty
 		     app on that id. -->
+		<header class="dmm-heading">
+			<h1>API docs</h1>
+			<a href="/">Go Home</a>
+		</header>
 		<noscript>
 			<p style="color: #ddd; padding: 16px">
 				The API reference needs JavaScript. The OpenAPI document is at

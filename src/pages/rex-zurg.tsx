@@ -1,4 +1,5 @@
 import { Logo } from '@/components/Logo';
+import { PageHeader } from '@/components/PageHeader';
 import { sponsorUrl } from '@/utils/gatekeeper';
 import {
 	githubLogin,
@@ -19,7 +20,6 @@ import {
 } from '@/utils/rexCompose';
 import { initialForm, readSetupHash, setupHash, type ComposeForm } from '@/utils/rexComposeLink';
 import {
-	ArrowLeft,
 	ArrowRight,
 	Check,
 	ChevronDown,
@@ -31,7 +31,6 @@ import {
 	Server,
 } from 'lucide-react';
 import Head from 'next/head';
-import Link from 'next/link';
 import { readFile } from 'node:fs/promises';
 import { useEffect, useState } from 'react';
 
@@ -290,94 +289,90 @@ export default function RexZurgPage(helpers: Helpers) {
 		window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 	}
 	return (
-		<main className="min-h-screen bg-gray-900 px-4 py-6 text-gray-100 sm:py-10">
+		<main className="dmm-page">
 			<Head>
 				<title>
 					zurg with rex or Plex Media Server · Docker Compose | Debrid Media Manager
 				</title>
 			</Head>
 			<div className="mx-auto max-w-6xl">
-				<Link
-					href="/"
-					className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white"
-				>
-					<ArrowLeft size={16} aria-hidden />
-					<Logo className="h-6 w-6" />
-					Back to dashboard
-				</Link>
-				<header className="mt-7 mb-6">
-					<div className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-widest text-cyan-300 uppercase">
-						<Layers size={16} aria-hidden />
-						Docker Compose
-					</div>
-					<div className="flex flex-wrap items-center justify-between gap-3">
-						<h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+				<PageHeader
+					title={
+						<span className="flex items-center gap-2">
+							<Logo className="h-6 w-6 shrink-0" />
 							{plex ? 'Set up Plex Media Server + zurg' : 'Set up rex + zurg'}
-						</h1>
+						</span>
+					}
+				>
+					<div className="mt-2 flex flex-wrap items-start justify-between gap-2">
+						<div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-cyan-300 uppercase">
+							<Layers size={16} aria-hidden /> Docker Compose
+						</div>
 						<ShareSetup key={hash} hash={hash} />
 					</div>
-					{!form && (
-						<p role="alert" className="mt-3 text-sm text-amber-300">
-							This setup link is invalid or unsupported. Showing the default settings.
-						</p>
-					)}
-					<fieldset className="mt-5 grid gap-2 md:grid-cols-3">
-						<legend className="sr-only">Choose your server and zurg version</legend>
-						{(
-							[
-								[
-									'2.x',
-									'zurg 2.x · rex + Plex apps',
-									'Sponsor nightly · Multiple sources',
-								],
-								[
-									'1.x-rex',
-									'zurg 1.x · rex + Plex apps',
-									'Public release · Real-Debrid via addon',
-								],
-								[
-									'1.x-plex',
-									'zurg 1.x · Plex Media Server',
-									'Public release · Real-Debrid via rclone',
-								],
-							] as const
-						).map(([version, title, subtitle]) => (
-							<label
-								key={version}
-								className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 focus-within:ring-2 focus-within:ring-cyan-400 ${stack.version === version ? 'border-cyan-500 bg-cyan-950/40' : 'border-gray-700 hover:bg-gray-800'}`}
-							>
-								<input
-									type="radio"
-									name="version"
-									value={version}
-									checked={stack.version === version}
-									onChange={() => change({ version })}
-									className="size-4 accent-cyan-400"
-								/>
-								<span className="grid gap-1">
-									<strong className="text-sm">{title}</strong>
-									<span className="text-xs text-gray-300">{subtitle}</span>
-								</span>
-							</label>
-						))}
-					</fieldset>
-					<p className="mt-3 max-w-3xl text-sm leading-6 text-gray-300">
-						{plex ? (
-							'Run the official Plex Media Server without rex. zurg mounts your Real-Debrid files as folders that Plex can scan.'
-						) : addon ? (
-							'The zurg 1.x addon scans Real-Debrid every ten minutes and streams videos to rex. It uses filenames and IMDb IDs when available. Choose 2.x for more providers or Usenet.'
-						) : (
-							<>
-								Run one rex server and one zurg per source on Linux. The zurg 2.x
-								image requires{' '}
-								<a href={sponsorUrl('rex-zurg')} className={link}>
-									sponsor access
-								</a>
-								.
-							</>
-						)}
+				</PageHeader>
+				{!form && (
+					<p role="alert" className="mt-3 text-sm text-amber-300">
+						This setup link is invalid or unsupported. Showing the default settings.
 					</p>
-				</header>
+				)}
+				<fieldset className="mt-4 grid gap-2 md:grid-cols-3">
+					<legend className="sr-only">Choose your server and zurg version</legend>
+					{(
+						[
+							[
+								'2.x',
+								'zurg 2.x · rex + Plex apps',
+								'Sponsor nightly · Multiple sources',
+							],
+							[
+								'1.x-rex',
+								'zurg 1.x · rex + Plex apps',
+								'Public release · Real-Debrid via addon',
+							],
+							[
+								'1.x-plex',
+								'zurg 1.x · Plex Media Server',
+								'Public release · Real-Debrid via rclone',
+							],
+						] as const
+					).map(([version, title, subtitle]) => (
+						<label
+							key={version}
+							className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 focus-within:ring-2 focus-within:ring-cyan-400 ${stack.version === version ? 'border-cyan-500 bg-cyan-950/40' : 'border-gray-700 hover:bg-gray-800'}`}
+						>
+							<input
+								type="radio"
+								name="version"
+								value={version}
+								checked={stack.version === version}
+								onChange={() => change({ version })}
+								className="size-4 accent-cyan-400"
+							/>
+							<span className="grid gap-1">
+								<strong className="text-sm">{title}</strong>
+								<span className="text-xs text-gray-300">{subtitle}</span>
+							</span>
+						</label>
+					))}
+				</fieldset>
+				<p className="mt-3 mb-4 max-w-3xl text-sm leading-6 text-gray-300">
+					{plex ? (
+						'Run the official Plex Media Server without rex. zurg mounts your Real-Debrid files as folders that Plex can scan.'
+					) : addon ? (
+						'The zurg 1.x addon scans Real-Debrid every ten minutes and streams videos to rex. It uses filenames and IMDb IDs when available. Choose 2.x for more providers or Usenet.'
+					) : (
+						<>
+							Run one rex server and one zurg per source on Linux. The zurg 2.x image
+							requires{' '}
+							<a href={sponsorUrl('rex-zurg')} className={link}>
+								sponsor access
+							</a>
+							.
+						</>
+					)}
+				</p>
+
 				<div className="grid items-start gap-5 lg:grid-cols-[1.15fr_1fr]">
 					<div className="grid min-w-0 gap-5">
 						{plex ? (

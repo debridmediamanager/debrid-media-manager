@@ -3,7 +3,6 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { afterEach, expect, it, vi } from 'vitest';
 
 vi.mock('@/components/IndexerSetup', () => ({
-	BackToDashboard: () => null,
 	SponsorStrip: () => null,
 }));
 vi.mock('@/hooks/auth', () => ({

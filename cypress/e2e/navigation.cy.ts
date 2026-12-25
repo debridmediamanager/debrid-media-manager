@@ -36,7 +36,7 @@ describe('Navigation', () => {
 
 	it('navigates from settings back to home', () => {
 		cy.visit('/settings', authSetup);
-		cy.contains('Back to dashboard').click();
+		cy.contains('Go Home').click();
 		cy.url().should('eq', Cypress.config().baseUrl + '/');
 	});
 

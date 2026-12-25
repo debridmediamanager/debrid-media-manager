@@ -1,4 +1,5 @@
 import Modal from '@/components/modals/modal';
+import { PageHeader } from '@/components/PageHeader';
 import ProgramWarning from '@/components/ProgramWarning';
 import { useLibraryCache } from '@/contexts/LibraryCacheContext';
 import {
@@ -1031,12 +1032,24 @@ function HashlistPage() {
 	}, []);
 
 	return (
-		<div className="mx-2 my-1 min-h-screen bg-gray-900 text-gray-100">
+		<div className="dmm-page">
 			<Head>
 				<title>{`Debrid Media Manager - Hash list (${userTorrentsList.length} files)`}</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
 
+			<PageHeader
+				className="mb-3"
+				title={
+					<>
+						{hashlistTitle}{' '}
+						<span className="text-sm font-normal text-gray-400">
+							· {userTorrentsList.length} files ·{' '}
+							{(totalBytes / ONE_GIGABYTE / 1024).toFixed(1)} TB
+						</span>
+					</>
+				}
+			/>
 			{/* Hashlist Navigation Bar (when browsing from /hashlists) */}
 			{mounted && navState && (
 				<div className="mb-2 flex items-center justify-between border-b border-gray-700 bg-gray-800 px-2 py-2">
@@ -1097,27 +1110,12 @@ function HashlistPage() {
 					</button>
 				</div>
 			)}
-
-			<div className="mb-2 flex items-center justify-between gap-2">
-				<h1 className="min-w-0 text-xl font-bold break-words text-white">
-					{hashlistTitle}{' '}
-					<span className="text-sm font-normal whitespace-nowrap text-gray-400">
-						· {userTorrentsList.length} files ·{' '}
-						{(totalBytes / ONE_GIGABYTE / 1024).toFixed(1)} TB
-					</span>
-				</h1>
-				<Link
-					href="/"
-					className="shrink-0 rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-1 text-sm text-cyan-100 transition-colors hover:bg-cyan-800/50"
-				>
-					Go Home
-				</Link>
-			</div>
-			<div className="mb-4 flex items-center border-b-2 border-gray-600 py-2">
+			<div className="mb-3 flex items-center">
 				<input
-					className="mr-3 w-full appearance-none border-none bg-transparent px-2 py-1 leading-tight text-gray-100 focus:outline-hidden"
+					className="dmm-search-field"
 					type="text"
 					id="query"
+					aria-label="Filter by filename, hash or ID"
 					placeholder="quick search on filename, hash, or id; supports regex"
 					value={query}
 					onChange={(e) => {

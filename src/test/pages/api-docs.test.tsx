@@ -123,6 +123,11 @@ describe('/api-docs OpenAPI document', () => {
 describe('/api-docs page', () => {
 	const html = readFileSync(join(__dirname, '../../../public/api-docs.html'), 'utf8');
 
+	it('offers the same Home destination even before Scalar loads', () => {
+		const chrome = html.split('<div id="app">')[0];
+		expect(chrome).toMatch(/<a [^>]*href="\/"[^>]*>\s*Go Home\s*<\/a>/);
+	});
+
 	// Scalar's standalone bundle auto-mounts an empty second app on id="api-reference":
 	// the page then opened on loading skeletons with a second, blank sidebar.
 	it('mounts Scalar once, on an element Scalar does not claim itself', () => {

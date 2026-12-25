@@ -38,9 +38,6 @@ describe('SettingsPage', () => {
 		expect(screen.getByRole('heading', { name: 'Settings' })).toBeInTheDocument();
 		expect(screen.getByTestId('toaster')).toBeInTheDocument();
 		expect(screen.getByTestId('settings-section')).toBeInTheDocument();
-		expect(screen.getByRole('link', { name: /back to dashboard/i })).toHaveAttribute(
-			'href',
-			'/'
-		);
+		expect(screen.getByRole('link', { name: /Go Home/i })).toHaveAttribute('href', '/');
 	});
 });

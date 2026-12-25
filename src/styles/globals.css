@@ -128,11 +128,42 @@
 	}
 	body {
 		background-color: rgb(17, 24, 39);
-		color: azure;
+		color: var(--color-gray-100);
 	}
 
 	a {
 		color: inherit;
+	}
+}
+
+/* Page primitives live below utilities so dense or full-bleed views can opt
+   into individual pieces without changing their scrolling or sticky controls. */
+@layer components {
+	.dmm-page {
+		@apply min-h-screen bg-gray-900 px-3 py-3 text-gray-100 sm:p-4 short:py-2;
+	}
+
+	.dmm-nav-link {
+		@apply inline-flex min-h-7 items-center justify-center gap-1.5 rounded-md border border-cyan-500/60 bg-cyan-950/60 px-2 py-1 text-xs font-medium whitespace-nowrap text-cyan-100 transition-colors hover:border-cyan-400 hover:bg-cyan-900;
+	}
+
+	.dmm-search-field {
+		@apply min-w-0 flex-1 rounded-md border border-gray-600 bg-gray-800 px-3 py-1.5 text-sm text-gray-100 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 focus:outline-hidden;
+	}
+
+	.dmm-search-action {
+		@apply shrink-0 rounded-md border border-cyan-500/60 bg-cyan-900/50 px-3 py-1 text-sm font-medium text-cyan-100 transition-colors hover:bg-cyan-800;
+	}
+
+	.dmm-poster-grid {
+		@apply grid w-full grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10;
+	}
+}
+
+@layer base {
+	:where(a, button, summary, [role='button'], [tabindex]):focus-visible {
+		outline: 2px solid var(--color-cyan-300);
+		outline-offset: 2px;
 	}
 }
 

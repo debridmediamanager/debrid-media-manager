@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/PageHeader';
 import { useConnectivity } from '@/hooks/useConnectivity';
 import type { TorBoxObservabilityStats } from '@/lib/observability/getTorBoxObservabilityStats';
 import { TORBOX_REFERRAL_URL } from '@/utils/referrals';
@@ -158,7 +159,7 @@ const TorBoxStatusPage: NextPage & { disableLibraryProvider?: boolean } = () => 
 					<title>{pageTitle}</title>
 					<meta name="description" content={defaultDescription} />
 				</Head>
-				<main className="min-h-screen bg-slate-950 px-4 py-8 text-slate-100">
+				<main className="dmm-page">
 					<div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-center gap-4 py-32">
 						<Loader2 className="h-8 w-8 animate-spin text-slate-400" />
 						<p className="text-slate-400">Checking TorBox status...</p>
@@ -260,7 +261,7 @@ const TorBoxStatusPage: NextPage & { disableLibraryProvider?: boolean } = () => 
 				<meta name="description" content={defaultDescription} />
 			</Head>
 
-			<main className="min-h-screen bg-slate-950 text-slate-100">
+			<main className="dmm-page">
 				{!isOnline && (
 					<div className="bg-amber-500/10 px-4 py-2 text-center text-sm font-medium text-amber-500">
 						<div className="mx-auto flex max-w-5xl items-center justify-center gap-2">
@@ -286,25 +287,25 @@ const TorBoxStatusPage: NextPage & { disableLibraryProvider?: boolean } = () => 
 					</div>
 				)}
 
-				<div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8">
-					<header className="flex flex-col items-center gap-3 text-center">
-						<h1 className="flex items-center justify-center gap-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-							<span className="relative flex h-3 w-3 shrink-0">
-								<span
-									className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${currentStatus.pingClass}`}
-								></span>
-								<span
-									className={`relative inline-flex h-3 w-3 rounded-full ${currentStatus.dotClass}`}
-								></span>
+				<div className="mx-auto flex w-full max-w-5xl flex-col gap-4">
+					<PageHeader
+						title={
+							<span className="flex items-center gap-2">
+								<span className="relative flex h-3 w-3 shrink-0">
+									<span
+										className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${currentStatus.pingClass}`}
+									></span>
+									<span
+										className={`relative inline-flex h-3 w-3 rounded-full ${currentStatus.dotClass}`}
+									></span>
+								</span>
+								<span data-testid="status-answer">{currentStatus.label}</span>
 							</span>
-							<span data-testid="status-answer">{currentStatus.label}</span>
-						</h1>
+						}
+					>
+						<p className="mt-2 text-sm text-gray-400">{currentStatus.description}</p>
 
-						<p className="max-w-2xl text-sm text-slate-400 sm:text-lg">
-							{currentStatus.description}
-						</p>
-
-						<div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-slate-400">
+						<div className="flex flex-wrap items-center gap-x-4 text-xs font-medium text-gray-400">
 							<div className="flex items-center gap-1.5">
 								<Clock className="h-3.5 w-3.5" />
 								<span data-testid="status-freshness">
@@ -322,12 +323,12 @@ const TorBoxStatusPage: NextPage & { disableLibraryProvider?: boolean } = () => 
 								<span>Refresh</span>
 							</button>
 						</div>
-					</header>
+					</PageHeader>
 
-					<div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+					<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
 						<div
 							data-testid="tb-api-card"
-							className="rounded-xl border border-white/10 bg-white/5 p-6 lg:col-span-2"
+							className="rounded-lg border border-gray-700 bg-gray-800/50 p-4 lg:col-span-2"
 						>
 							<h3 className="flex items-center gap-2 text-sm font-medium text-slate-300">
 								<Users className="h-4 w-4" />
@@ -404,7 +405,7 @@ const TorBoxStatusPage: NextPage & { disableLibraryProvider?: boolean } = () => 
 
 						<div
 							data-testid="volume-card"
-							className="rounded-xl border border-white/10 bg-white/5 p-6"
+							className="rounded-lg border border-gray-700 bg-gray-800/50 p-4"
 						>
 							<h3 className="flex items-center gap-2 text-sm font-medium text-slate-300">
 								<Activity className="h-4 w-4" />
@@ -451,7 +452,7 @@ const TorBoxStatusPage: NextPage & { disableLibraryProvider?: boolean } = () => 
 
 						<TorBoxCdnPanel />
 
-						<div className="rounded-xl border border-white/10 bg-white/5 p-6 md:col-span-2 lg:col-span-3">
+						<div className="rounded-lg border border-gray-700 bg-gray-800/50 p-4 md:col-span-2 lg:col-span-3">
 							<h3 className="flex items-center gap-2 text-lg font-medium text-white">
 								<span className="flex h-2.5 w-2.5 rounded-full bg-[#4f46e5]"></span>
 								Is it just you?
@@ -473,7 +474,7 @@ const TorBoxStatusPage: NextPage & { disableLibraryProvider?: boolean } = () => 
 							</p>
 						</div>
 
-						<div className="rounded-xl border border-white/10 bg-white/5 p-6 md:col-span-2 lg:col-span-3">
+						<div className="rounded-lg border border-gray-700 bg-gray-800/50 p-4 md:col-span-2 lg:col-span-3">
 							<div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 								<div className="text-xs text-slate-400">
 									<h3 className="text-sm font-medium text-slate-300">
@@ -523,7 +524,7 @@ const TorBoxStatusPage: NextPage & { disableLibraryProvider?: boolean } = () => 
 
 					<TorBoxHistoryCharts />
 
-					<div className="rounded-xl border border-white/10 bg-white/5 p-6">
+					<div className="rounded-lg border border-gray-700 bg-gray-800/50 p-4">
 						<h3 className="text-lg font-medium text-white">About this data</h3>
 						<p className="mt-2 text-sm text-slate-400">
 							This status page is powered by{' '}

@@ -12,7 +12,6 @@ import copies from './fixtures/books/repeated-file.json';
 const keys = vi.hoisted(() => ({}) as Record<string, string | null>);
 vi.mock('@/components/BookCounts', () => ({ default: () => null }));
 vi.mock('@/components/IndexerSetup', () => ({
-	BackToDashboard: () => null,
 	SponsorStrip: () => null,
 }));
 vi.mock('@/hooks/auth', () => ({

@@ -1,3 +1,4 @@
+import { accountAction, loginAction, loginField, LoginLayout } from '@/components/LoginLayout';
 import { SavedAccountsPicker } from '@/components/SavedAccountsPicker';
 import useLocalStorage from '@/hooks/localStorage';
 import { checkPinOnce, getAllDebridUser, getPin } from '@/services/allDebrid';
@@ -110,14 +111,11 @@ export default function AllDebridLoginPage() {
 	};
 
 	return (
-		<div className="flex min-h-screen flex-col items-center px-4 pt-[12vh] pb-8">
+		<>
 			<Head>
 				<title>Debrid Media Manager - AllDebrid Login</title>
 			</Head>
-			<div className="sibling-space-y-4 w-full max-w-md p-4">
-				<h1 className="text-center text-2xl font-bold">Connect AllDebrid</h1>
-				{error && <p className="text-center text-red-500">{error}</p>}
-
+			<LoginLayout title="Connect AllDebrid" error={error}>
 				{pin ? (
 					<div className="sibling-space-y-3 rounded-md border-2 border-[#aa0000] bg-[#aa0000]/20 p-4 text-center">
 						<p className="text-sm">Enter this PIN on AllDebrid to finish:</p>
@@ -131,7 +129,7 @@ export default function AllDebridLoginPage() {
 							href={pin.user_url}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-block rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+							className={loginAction}
 						>
 							Open {pin.user_url.replace(/^https?:\/\//, '').split('/')[0]}
 						</a>
@@ -152,7 +150,7 @@ export default function AllDebridLoginPage() {
 							type="button"
 							onClick={startPinLogin}
 							disabled={checking}
-							className="w-full rounded border-2 border-[#aa0000] bg-[#aa0000]/30 px-4 py-2 text-red-100 transition-colors hover:bg-[#aa0000]/50 disabled:opacity-50"
+							className="w-full rounded border-2 border-[#aa0000] bg-[#aa0000]/30 px-4 py-2 text-sm font-medium text-red-100 transition-colors hover:bg-[#aa0000]/50 disabled:opacity-50"
 						>
 							{checking ? 'Starting...' : 'Sign in with AllDebrid'}
 						</button>
@@ -177,23 +175,19 @@ export default function AllDebridLoginPage() {
 									id="apiKey"
 									value={inputApiKey}
 									onChange={(e) => setInputApiKey(e.target.value)}
-									className="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-hidden"
+									className={loginField}
 									placeholder="Enter your AllDebrid API key"
 									required
 								/>
 							</div>
 							<div className="sibling-space-y-2 flex flex-col">
-								<button
-									type="submit"
-									disabled={checking}
-									className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
-								>
+								<button type="submit" disabled={checking} className={loginAction}>
 									{checking ? 'Checking...' : 'Save API Key'}
 								</button>
 								<button
 									type="button"
 									onClick={() => window.open(ALLDEBRID_APIKEYS_URL, '_blank')}
-									className="rounded bg-green-700 px-4 py-2 text-white hover:bg-green-800"
+									className={accountAction}
 								>
 									Get API Key from AllDebrid
 								</button>
@@ -201,7 +195,7 @@ export default function AllDebridLoginPage() {
 						</form>
 					</>
 				)}
-			</div>
-		</div>
+			</LoginLayout>
+		</>
 	);
 }

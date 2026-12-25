@@ -2,6 +2,7 @@ import AnimeEntryLinks, { animeTypeLabel } from '@/components/AnimeEntryLinks';
 import CheckAvailabilityButtons from '@/components/CheckAvailabilityButtons';
 import EpisodeChips from '@/components/EpisodeChips';
 import MediaHeader from '@/components/MediaHeader';
+import { PageHeader } from '@/components/PageHeader';
 import SearchControls from '@/components/SearchControls';
 import SearchSourceProgress from '@/components/SearchSourceProgress';
 import TvSearchResults from '@/components/TvSearchResults';
@@ -533,17 +534,20 @@ const AnimePage: FunctionComponent = () => {
 
 	if (pageId === null) {
 		return (
-			<div className="mx-2 my-1 min-h-screen bg-gray-900 text-white">
-				<p className="mb-2">That is not an AniDB id.</p>
-				<Link href="/" className="text-cyan-300 underline">
-					Go Home
-				</Link>
+			<div className="dmm-page">
+				<PageHeader className="mb-3" title="Anime" />
+				<p>That is not an AniDB id.</p>
 			</div>
 		);
 	}
 
 	if (isInfoLoading) {
-		return <div className="mx-2 my-1 min-h-screen bg-gray-900 text-white">Loading...</div>;
+		return (
+			<div className="dmm-page">
+				<PageHeader title="Anime" className="mb-3" />
+				<p role="status">Loading...</p>
+			</div>
+		);
 	}
 
 	const metadataKnown = Boolean(info && info.title && info.title !== UNKNOWN_TITLE);
@@ -560,11 +564,11 @@ const AnimePage: FunctionComponent = () => {
 
 	if (!isKnown && searchState === 'loaded' && searchResults.length === 0 && !errorMessage) {
 		return (
-			<div className="min-h-screen bg-gray-900 p-2 text-gray-100" data-testid="anime-unknown">
+			<div className="dmm-page" data-testid="anime-unknown">
 				<Head>
 					<title>Debrid Media Manager - Anime - {idLabel}</title>
 				</Head>
-				<h1 className="mb-2 text-xl font-bold">{idLabel}</h1>
+				<PageHeader className="mb-3" title={idLabel} />
 				<p className="mb-2">
 					DMM has no anime entry with this id, and nothing has been scraped for it.
 				</p>
@@ -575,12 +579,6 @@ const AnimePage: FunctionComponent = () => {
 						className="rounded border-2 border-gray-500 bg-gray-800/30 px-2 py-1 text-sm"
 					>
 						Look it up on {pageId.source === 'anidb' ? 'AniDB' : 'MyAnimeList'}
-					</Link>
-					<Link
-						href="/"
-						className="rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-1 text-sm text-cyan-100"
-					>
-						Go Home
 					</Link>
 				</div>
 			</div>

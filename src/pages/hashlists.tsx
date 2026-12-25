@@ -1,7 +1,7 @@
+import { PageHeader } from '@/components/PageHeader';
 import { hashlistFileUrl } from '@/utils/hashlistSource';
-import { ChevronLeft, ChevronRight, Home, Shuffle } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Shuffle } from 'lucide-react';
 import Head from 'next/head';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -96,24 +96,15 @@ export default function HashlistsPage() {
 	const currentFile = files[currentIndex];
 
 	return (
-		<div className="flex min-h-dvh flex-col items-center justify-center bg-gray-900">
+		<div className="dmm-page">
 			<Head>
 				<title>Debrid Media Manager - Hash Lists</title>
 			</Head>
 
 			{/* Control Panel */}
-			<div className="flex w-full max-w-md flex-col items-center gap-4 p-4">
-				<h1 className="text-xl font-bold text-white">Hash Lists Browser</h1>
-
+			<div className="mx-auto flex w-full max-w-md flex-col items-center gap-4">
+				<PageHeader title="Hash Lists Browser" />
 				<div className="flex items-center gap-2">
-					<Link
-						href="/"
-						className="rounded border-2 border-cyan-500 bg-cyan-900/30 p-2 text-cyan-100 transition-colors hover:bg-cyan-800/50"
-						title="Go Home"
-						aria-label="Go Home"
-					>
-						<Home className="h-4 w-4" />
-					</Link>
 					<button
 						onClick={handlePrevious}
 						disabled={currentIndex <= 0 || loading || loadingHash}
@@ -152,7 +143,7 @@ export default function HashlistsPage() {
 					</button>
 				</div>
 
-				<div className="text-center text-sm text-gray-300">
+				<div className="max-w-full text-center text-sm [overflow-wrap:anywhere] text-gray-300">
 					{loading ? (
 						'Loading hashlists...'
 					) : loadingHash ? (

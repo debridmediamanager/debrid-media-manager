@@ -27,9 +27,9 @@ describe('Settings Page', () => {
 		cy.title().should('include', 'Settings');
 	});
 
-	it('has a back to dashboard link', () => {
+	it('has a Go Home link', () => {
 		cy.visit('/settings', authSetup);
-		cy.contains('Back to dashboard').should('be.visible').click();
+		cy.contains('Go Home').should('be.visible').click();
 		cy.url().should('eq', Cypress.config().baseUrl + '/');
 	});
 });

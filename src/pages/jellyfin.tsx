@@ -1,8 +1,8 @@
 import {
-	BackToDashboard,
 	Card,
 	Field,
 	maskApiKey,
+	SetupHeader,
 	SponsorStrip,
 	SupportLine,
 } from '@/components/IndexerSetup';
@@ -275,19 +275,15 @@ export default function JellyfinSetupPage() {
 	}, []);
 
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center">
 			<Head>
 				<title>Debrid Media Manager - Jellyfin plugins</title>
 				<meta name="robots" content="noindex, nofollow" />
 			</Head>
 			<Toaster position={toasterPosition()} />
 
-			<div className="flex w-full max-w-3xl flex-col gap-5 pb-16">
-				<BackToDashboard />
-				<header>
-					<h1 className="flex items-center gap-2 text-2xl font-bold text-gray-100">
-						Put your library in Jellyfin
-					</h1>
+			<div className="flex w-full max-w-3xl flex-col gap-4 pb-16">
+				<SetupHeader title="Put your library in Jellyfin">
 					<p className="mt-2 text-sm text-gray-400">
 						Seven plugins that add your Real-Debrid, AllDebrid, TorBox, Premiumize,
 						Offcloud, Debrid-Link and Usenet libraries to Jellyfin as ordinary movies
@@ -300,7 +296,7 @@ export default function JellyfinSetupPage() {
 						Using Emby? Six of these come as Emby plugins too
 						<ArrowRight className="h-3.5 w-3.5" />
 					</Link>
-				</header>
+				</SetupHeader>
 
 				{isSponsor ? null : <SponsorStrip sponsorRef="jellyfin" />}
 				<SetupGuide origin={origin} apiKey={apiKey} needsKeySource={isSponsor && !apiKey} />

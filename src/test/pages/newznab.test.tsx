@@ -138,9 +138,7 @@ describe('Newznab setup page, for a sponsor', () => {
 		asSponsor();
 		render(<NewznabSetupPage />);
 
-		expect(screen.getByRole('link', { name: 'Back to dashboard' }).getAttribute('href')).toBe(
-			'/'
-		);
+		expect(screen.getByRole('link', { name: 'Go Home' }).getAttribute('href')).toBe('/');
 	});
 
 	it('sends the sponsor to gatekeeper for a key it does not have', () => {

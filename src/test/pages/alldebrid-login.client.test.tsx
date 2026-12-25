@@ -145,7 +145,10 @@ describe('AllDebridLoginPage', () => {
 			await advance(0);
 
 			expect(screen.getByTestId('ad-pin-code')).toHaveTextContent('1234');
-			expect(screen.getByRole('link')).toHaveAttribute('href', pin.user_url);
+			expect(screen.getByRole('link', { name: /^Open /i })).toHaveAttribute(
+				'href',
+				pin.user_url
+			);
 			expect(navigator.clipboard.writeText).toHaveBeenCalledWith('1234');
 		});
 

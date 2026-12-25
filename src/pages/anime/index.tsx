@@ -1,4 +1,5 @@
 import { animeTypeLabel } from '@/components/AnimeEntryLinks';
+import { PageHeader } from '@/components/PageHeader';
 import { useCachedList } from '@/hooks/useCachedList';
 import type { AnimeEntryRow } from '@/services/database/anime';
 import { toasterPosition } from '@/utils/toastOptions';
@@ -31,30 +32,22 @@ export function AnimeHome() {
 	};
 
 	return (
-		<div className="mx-2 my-1 max-w-full">
+		<div className="dmm-page">
 			<Head>
 				<title>Debrid Media Manager - Anime</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
-			<div className="mb-2 flex items-center justify-between">
-				<h1 className="text-xl font-bold">Anime</h1>
-				<Link
-					href="/"
-					className="rounded bg-cyan-800 px-2 py-1 text-sm text-white hover:bg-cyan-700"
-				>
-					Go Home
-				</Link>
-			</div>
-			<form onSubmit={search} className="mb-3 flex gap-2">
+			<PageHeader className="mb-3" title="Anime" />
+			<form onSubmit={search} className="mb-3 flex max-w-3xl gap-2">
 				<input
 					type="search"
 					value={typed}
 					onChange={(e) => setTyped(e.target.value)}
 					placeholder="Search anime..."
 					aria-label="Search anime"
-					className="flex-1 rounded border border-gray-600 bg-gray-800 px-2 py-1 text-sm"
+					className="dmm-search-field"
 				/>
-				<button type="submit" className="rounded bg-cyan-800 px-3 py-1 text-sm">
+				<button type="submit" className="haptic-sm dmm-search-action">
 					Search
 				</button>
 			</form>
@@ -85,7 +78,7 @@ export function AnimeHome() {
 				</div>
 			)}
 			{entries.length > 0 && (
-				<div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
+				<div className="dmm-poster-grid">
 					{entries.map((entry) => {
 						const href = animeHref(entry);
 						if (!href) return null;

@@ -116,6 +116,12 @@ describe('ShowInfoPage', () => {
 
 		const errorMsg = await screen.findByText('Failed to load show details.');
 		expect(errorMsg).toBeInTheDocument();
+		expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Show details');
+		expect(screen.queryByText('Loading...')).toBeNull();
+		expect(screen.getByRole('link', { name: 'Show related media' })).toHaveAttribute(
+			'href',
+			'/show/tt9999999/related'
+		);
 	});
 
 	it('should render show details on successful fetch', async () => {

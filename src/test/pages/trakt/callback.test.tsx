@@ -43,7 +43,7 @@ describe('TraktCallbackPage', () => {
 		routerMock.query = query;
 		render(<TraktCallbackPage />);
 		expect(screen.getByRole('alert')).toHaveTextContent(/Trakt/i);
-		expect(screen.getByRole('link', { name: /dashboard/i })).toHaveAttribute('href', '/');
+		expect(screen.getByRole('link', { name: /Go Home/i })).toHaveAttribute('href', '/');
 		expect(fetch).not.toHaveBeenCalled();
 	});
 

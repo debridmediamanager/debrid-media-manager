@@ -103,14 +103,14 @@ describe('Simkl OAuth callback', () => {
 
 		renderAt({ ...approval, state: 'someone-elses-state' });
 
-		expect(await screen.findByRole('button', { name: /Go Home/i })).toBeInTheDocument();
+		expect(await screen.findByRole('link', { name: /Go Home/i })).toHaveAttribute('href', '/');
 		expect(exchangeSimklCode).not.toHaveBeenCalled();
 	});
 
 	it('refuses a code when no sign-in was started in this tab', async () => {
 		renderAt(approval);
 
-		expect(await screen.findByRole('button', { name: /Go Home/i })).toBeInTheDocument();
+		expect(await screen.findByRole('link', { name: /Go Home/i })).toHaveAttribute('href', '/');
 		expect(exchangeSimklCode).not.toHaveBeenCalled();
 	});
 
@@ -138,7 +138,7 @@ describe('Simkl OAuth callback', () => {
 	it('offers recovery instead of waiting forever when no code is returned', async () => {
 		park();
 		renderAt({});
-		expect(await screen.findByRole('button', { name: /Go Home/i })).toBeInTheDocument();
+		expect(await screen.findByRole('link', { name: /Go Home/i })).toHaveAttribute('href', '/');
 		expect(sessionStorage.getItem(SIMKL_VERIFIER_KEY)).toBeNull();
 		expect(exchangeSimklCode).not.toHaveBeenCalled();
 	});
@@ -163,7 +163,10 @@ describe('Simkl OAuth callback', () => {
 			expect(exchangeSimklCode).not.toHaveBeenCalled();
 			expect(sessionStorage.getItem(SIMKL_VERIFIER_KEY)).toBeNull();
 			expect(localStorage.getItem('simkl:accessToken')).toBeNull();
-			expect(await screen.findByRole('button', { name: /Go Home/i })).toBeInTheDocument();
+			expect(await screen.findByRole('link', { name: /Go Home/i })).toHaveAttribute(
+				'href',
+				'/'
+			);
 		}
 	);
 
@@ -173,13 +176,13 @@ describe('Simkl OAuth callback', () => {
 		expect(sessionStorage.getItem(SIMKL_VERIFIER_KEY)).toBeNull();
 		expect(screen.queryByText('access_denied')).not.toBeInTheDocument();
 		expect(exchangeSimklCode).not.toHaveBeenCalled();
-		expect(await screen.findByRole('button', { name: /Go Home/i })).toBeInTheDocument();
+		expect(await screen.findByRole('link', { name: /Go Home/i })).toHaveAttribute('href', '/');
 	});
 
 	it('rejects an error callback whose state does not match the parked handshake', async () => {
 		park();
 		renderAt({ ...denial, state: 'someone-elses-state' });
-		expect(await screen.findByRole('button', { name: /Go Home/i })).toBeInTheDocument();
+		expect(await screen.findByRole('link', { name: /Go Home/i })).toHaveAttribute('href', '/');
 		expect(screen.queryByText('access_denied')).not.toBeInTheDocument();
 		expect(exchangeSimklCode).not.toHaveBeenCalled();
 	});

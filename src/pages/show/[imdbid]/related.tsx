@@ -1,3 +1,4 @@
+import { HomeLink, PageHeader } from '@/components/PageHeader';
 import Poster from '@/components/poster';
 import { useCachedList } from '@/hooks/useCachedList';
 import axios from 'axios';
@@ -61,33 +62,36 @@ export default function RelatedShowsPage() {
 		void router.push(destination);
 	};
 
-	const backLinkClasses =
-		'inline-flex items-center rounded border-2 border-indigo-500 bg-indigo-900/30 px-3 py-1 text-sm text-indigo-100 transition-colors hover:bg-indigo-800/50';
-
 	return (
-		<div className="min-h-screen bg-gray-900 text-gray-100">
+		<div className="dmm-page">
 			<Head>
 				<title>Related Shows • {imdbIdParam}</title>
 			</Head>
-			<main className="mx-auto max-w-6xl px-4 py-8">
-				<div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-					<h1 className="text-2xl font-bold">Related Shows</h1>
-					{imdbIdParam ? (
-						<Link
-							href={buildDestination(imdbIdParam, 'show')}
-							className={backLinkClasses}
-						>
-							Back to Show
-						</Link>
-					) : (
-						<span
-							aria-disabled="true"
-							className={`${backLinkClasses} pointer-events-none opacity-60`}
-						>
-							Back to Show
-						</span>
-					)}
-				</div>
+			<main className="mx-auto max-w-6xl">
+				<PageHeader
+					title="Related Shows"
+					className="mb-3"
+					navigation={
+						<>
+							{imdbIdParam ? (
+								<Link
+									href={buildDestination(imdbIdParam, 'show')}
+									className="dmm-nav-link"
+								>
+									Back to Show
+								</Link>
+							) : (
+								<span
+									aria-disabled="true"
+									className="dmm-nav-link pointer-events-none opacity-60"
+								>
+									Back to Show
+								</span>
+							)}
+							<HomeLink compact />
+						</>
+					}
+				/>
 
 				{statusMessage && (
 					<div className="mb-4 rounded border border-yellow-500 bg-yellow-900/30 px-4 py-2 text-sm text-yellow-100">

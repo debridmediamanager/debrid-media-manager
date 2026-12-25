@@ -60,6 +60,27 @@ describe('Torbox login page', () => {
 		fireEvent.click(screen.getByRole('button', { name: /save api key/i }));
 	};
 
+	it('keeps the provider picker outside the credential form', () => {
+		render(<TorboxLoginPage />);
+		const field = screen.getByLabelText(/api key/i);
+		fireEvent.change(field, { target: { value: 'editing' } });
+		const back = screen.getByRole('link', { name: 'All logins' });
+		expect(back).toHaveAttribute('href', '/start');
+		expect(back.closest('form')).toBeNull();
+		expect(field).toHaveValue('editing');
+		expect(getUserDataMock).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		['/stremio-torbox/manage', 'Cast', '/stremio-torbox/manage'],
+		['/settings', 'Settings', '/settings'],
+		['/start', 'All logins', '/start'],
+	])('returns to the page that opened sign-in from %s', (redirect, label, href) => {
+		useRouterMock.mockReturnValue({ query: { redirect }, replace: replaceMock });
+		render(<TorboxLoginPage />);
+		expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', href);
+	});
+
 	it('validates and stores the API key before redirecting', async () => {
 		getUserDataMock.mockResolvedValue({ success: true });
 

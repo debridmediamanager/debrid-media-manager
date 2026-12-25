@@ -1,4 +1,5 @@
 import FollowListButton from '@/components/FollowListButton';
+import { HomeLink, PageHeader } from '@/components/PageHeader';
 import Poster from '@/components/poster';
 import { useTraktAccessToken } from '@/hooks/auth';
 import useLocalStorage from '@/hooks/localStorage';
@@ -67,7 +68,7 @@ function TraktMyLists() {
 	const arrayOfResults = data?.items ?? {};
 
 	return (
-		<div className="mx-2 my-1 min-h-screen bg-gray-900">
+		<div className="dmm-page">
 			<Head>
 				<title>
 					Debrid Media Manager - Trakt - {traktUserSlug} - {listName}
@@ -75,27 +76,30 @@ function TraktMyLists() {
 			</Head>
 			<Toaster position={toasterPosition()} />
 
-			<div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-				<h1 className="min-w-0 text-xl font-bold [overflow-wrap:anywhere] text-white">
-					Trakt - {traktUserSlug} - {listName}
-				</h1>
-				<div className="flex shrink-0 items-center gap-2">
-					{data?.url && <FollowListButton url={data.url} />}
-					<Link
-						href="/"
-						className="shrink-0 rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-1 text-sm whitespace-nowrap text-cyan-100 transition-colors hover:bg-cyan-800/50"
-					>
-						Go Home
-					</Link>
-				</div>
-			</div>
+			<PageHeader
+				className="mb-3"
+				title={
+					<>
+						Trakt - {traktUserSlug} - {listName}
+					</>
+				}
+				actions={data?.url && <FollowListButton url={data.url} />}
+				navigation={
+					<>
+						<Link href="/trakt/mylists" className="dmm-nav-link">
+							All lists
+						</Link>
+						<HomeLink compact />
+					</>
+				}
+			/>
 
-			<div className="flex w-full max-w-7xl flex-col items-center gap-6">
+			<div className="flex w-full flex-col items-center gap-6">
 				{Object.keys(arrayOfResults)
 					.sort()
 					.map((listName: string) => (
 						<div key={listName} className="w-full">
-							<div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
+							<div className="dmm-poster-grid">
 								{arrayOfResults[listName].map((item: TraktMediaItem) => {
 									const imdbid =
 										item.movie?.ids?.imdb ||

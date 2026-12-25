@@ -1,5 +1,6 @@
 import { DeviceSetup } from '@/components/DeviceSetup';
 import { Logo } from '@/components/Logo';
+import { PageHeader } from '@/components/PageHeader';
 import { useSponsor } from '@/hooks/useSponsor';
 import { sponsorUrl } from '@/utils/gatekeeper';
 import {
@@ -24,7 +25,7 @@ import {
 	type SetupSponsorBenefit,
 	type SetupSponsorship,
 } from '@/utils/setupQuestionnaire';
-import { ArrowLeft, Check, Heart, RotateCcw } from 'lucide-react';
+import { Check, Heart, RotateCcw } from 'lucide-react';
 import type { NextPage } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -835,22 +836,19 @@ const ChooseYourSetupPage: NextPage & { disableLibraryProvider?: boolean } = () 
 	}
 
 	return (
-		<div className="min-h-screen bg-gray-900 px-4 py-6 text-gray-100 sm:py-10">
+		<div className="dmm-page">
 			<Head>
 				<title>Debrid Media Manager - Choose your setup</title>
 			</Head>
-			<div className="mx-auto flex w-full max-w-3xl flex-col gap-5 pb-10">
-				<Link
-					href="/"
-					className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-gray-100"
+			<div className="mx-auto flex w-full max-w-3xl flex-col gap-4 pb-10">
+				<PageHeader
+					title={
+						<span className="flex items-center gap-2">
+							<Logo className="h-6 w-6 shrink-0" />
+							Choose your setup
+						</span>
+					}
 				>
-					<ArrowLeft className="h-4 w-4" aria-hidden="true" />
-					<Logo className="h-6 w-6" />
-					<span>Back to dashboard</span>
-				</Link>
-
-				<header>
-					<h1 className="text-3xl font-bold text-white">Choose your setup</h1>
 					<p className="mt-2 max-w-2xl text-sm leading-6 text-gray-300">
 						Pick a screen to see what plays there, what needs to stay on and which
 						accounts you need. You can compare options before signing in.
@@ -873,7 +871,7 @@ const ChooseYourSetupPage: NextPage & { disableLibraryProvider?: boolean } = () 
 							</Link>
 						)}
 					</div>
-				</header>
+				</PageHeader>
 
 				{!recommendation && currentStep === 0 && <DeviceSetup />}
 				{recommendation ? (

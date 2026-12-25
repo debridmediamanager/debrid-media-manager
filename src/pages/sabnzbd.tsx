@@ -1,4 +1,4 @@
-import { BackToDashboard, SupportLine } from '@/components/IndexerSetup';
+import { SetupHeader, SupportLine } from '@/components/IndexerSetup';
 import {
 	isUncMountRoot,
 	magicMountRoot,
@@ -238,19 +238,15 @@ export default function SabnzbdSetupPage() {
 			: DEFAULT_CATEGORIES;
 
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center">
 			<Head>
 				<title>Debrid Media Manager - Radarr / Sonarr setup</title>
 				<meta name="robots" content="noindex, nofollow" />
 			</Head>
 			<Toaster position={toasterPosition()} />
 
-			<div className="flex w-full max-w-3xl flex-col gap-5 pb-16">
-				<BackToDashboard />
-				<header>
-					<h1 className="text-2xl font-bold text-gray-100">
-						Use DMM as a download client in Radarr / Sonarr
-					</h1>
+			<div className="flex w-full max-w-3xl flex-col gap-4 pb-16">
+				<SetupHeader title="Use DMM as a download client in Radarr / Sonarr">
 					<p className="mt-2 text-sm text-gray-400">
 						DMM can pretend to be a SABnzbd server. Radarr and Sonarr grab a release
 						from your Usenet indexer as usual, DMM pulls it off Usenet, rebuilds it as a
@@ -258,7 +254,7 @@ export default function SabnzbdSetupPage() {
 						finished release appears in your zurg/rclone mount, and *arr imports it from
 						there.
 					</p>
-				</header>
+				</SetupHeader>
 
 				<Card title="1. Your Real-Debrid API token">
 					<p className="mb-3 text-gray-300">

@@ -5,7 +5,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/components/BookCounts', () => ({ default: () => null }));
 vi.mock('@/components/IndexerSetup', () => ({
-	BackToDashboard: () => null,
 	SponsorStrip: () => null,
 }));
 vi.mock('@/hooks/auth', () => ({
@@ -68,6 +67,7 @@ describe('OpenAlex on Books', () => {
 		fireEvent.click(await screen.findByRole('button', { name: /Find open PDF via OpenAlex/ }));
 		fireEvent.click(await screen.findByRole('button', { name: /Try again/ }));
 		await screen.findByText(/no open PDF/);
-		expect(screen.queryByRole('link')).toBeNull();
+		// The navigation link is the only link left when the lookup fails.
+		expect(screen.getByRole('link')).toHaveAttribute('href', '/');
 	});
 });

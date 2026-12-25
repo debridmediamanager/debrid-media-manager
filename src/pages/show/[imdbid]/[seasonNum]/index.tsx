@@ -3,6 +3,7 @@ import CheckAvailabilityButtons from '@/components/CheckAvailabilityButtons';
 import EpisodeChips, { type EpisodeChipItem } from '@/components/EpisodeChips';
 import { showEpisodeSummary } from '@/components/EpisodeSummaryToast';
 import MediaHeader from '@/components/MediaHeader';
+import { PageHeader } from '@/components/PageHeader';
 import ResultsTabs, { NoTorrentsYet } from '@/components/ResultsTabs';
 import SearchControls from '@/components/SearchControls';
 import SearchSourceProgress from '@/components/SearchSourceProgress';
@@ -1887,12 +1888,18 @@ const TvSearch: FunctionComponent = () => {
 	}
 
 	if (isLoading) {
-		return <div className="mx-2 my-1 min-h-screen bg-gray-900 text-white">Loading...</div>;
+		return (
+			<div className="dmm-page">
+				<PageHeader title="Show" className="mb-3" />
+				<p role="status">Loading...</p>
+			</div>
+		);
 	}
 
 	if (!showInfo) {
 		return (
-			<div className="mx-2 my-1 min-h-screen bg-gray-900 text-white">
+			<div className="dmm-page">
+				<PageHeader title="Show" className="mb-3" />
 				No show information available
 			</div>
 		);

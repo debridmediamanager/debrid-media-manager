@@ -1,9 +1,9 @@
 import {
 	ApiKeyField,
-	BackToDashboard,
 	Card,
 	Field,
 	GetKeySteps,
+	SetupHeader,
 	SponsorStrip,
 	SupportLine,
 } from '@/components/IndexerSetup';
@@ -359,24 +359,20 @@ export default function NewznabSetupPage() {
 	const indexerUrl = `${origin}/api/newznab`;
 
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center">
 			<Head>
 				<title>Debrid Media Manager - Usenet indexer setup</title>
 				<meta name="robots" content="noindex, nofollow" />
 			</Head>
 			<Toaster position={toasterPosition()} />
 
-			<div className="flex w-full max-w-3xl flex-col gap-5 pb-16">
-				<BackToDashboard />
-				<header>
-					<h1 className="flex items-center gap-2 text-2xl font-bold text-gray-100">
-						Use DMM as a Usenet indexer
-					</h1>
+			<div className="flex w-full max-w-3xl flex-col gap-4 pb-16">
+				<SetupHeader title="Use DMM as a Usenet indexer">
 					<p className="mt-2 text-sm text-gray-400">
 						DMM answers as a Newznab indexer, so Prowlarr, Sonarr and Radarr can search
 						it like any other and grab what they find.
 					</p>
-				</header>
+				</SetupHeader>
 
 				{isSponsor ? null : <SponsorStrip sponsorRef="newznab" />}
 				<SetupGuide

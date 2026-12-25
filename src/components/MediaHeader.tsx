@@ -1,3 +1,4 @@
+import { HomeLink } from '@/components/PageHeader';
 import Poster from '@/components/poster';
 import RelatedMedia from '@/components/RelatedMedia';
 import TrailerModal from '@/components/TrailerModal';
@@ -133,12 +134,7 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 				    Go Home beside the title leave room for the first results. */}
 				<div className="relative col-start-2 row-start-1 flex min-w-0 flex-col gap-2">
 					<div className="flex justify-end pt-2 pr-2 sm:p-2 min-[30rem]:short:absolute min-[30rem]:short:top-0 min-[30rem]:short:right-0">
-						<Link
-							href="/"
-							className="h-fit w-fit rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-0.5 text-xs text-cyan-100 transition-colors hover:bg-cyan-800/50 sm:py-1 sm:text-sm"
-						>
-							Go Home
-						</Link>
+						<HomeLink />
 					</div>
 
 					<div className="flex min-w-0 flex-wrap items-center gap-2 min-[30rem]:short:pt-2 min-[30rem]:short:pr-24">

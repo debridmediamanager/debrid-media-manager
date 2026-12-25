@@ -1,6 +1,7 @@
 import { Logo } from '@/components/Logo';
+import { PageHeader } from '@/components/PageHeader';
 import { sponsorUrl } from '@/utils/gatekeeper';
-import { ArrowLeft, Check, Copy, ExternalLink, Eye, EyeOff, Handshake } from 'lucide-react';
+import { Check, Copy, ExternalLink, Eye, EyeOff, Handshake } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
@@ -204,16 +205,18 @@ export function SponsorStrip({ sponsorRef }: { sponsorRef: string }) {
 	);
 }
 
-export function BackToDashboard() {
+export function SetupHeader({ title, children }: { title: string; children: ReactNode }) {
 	return (
-		<Link
-			href="/"
-			className="-my-1 inline-flex w-full items-center gap-2 py-1 text-sm text-gray-400 transition-colors hover:text-gray-200"
+		<PageHeader
+			title={
+				<span className="flex items-center gap-2">
+					<Logo className="h-6 w-6 shrink-0" />
+					{title}
+				</span>
+			}
 		>
-			<ArrowLeft className="h-4 w-4" />
-			<Logo className="h-6 w-6" />
-			<span>Back to dashboard</span>
-		</Link>
+			{children}
+		</PageHeader>
 	);
 }
 

@@ -3,9 +3,8 @@ import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
- * Every DMM Cast page shows a "<provider> Required" card to a member who is
- * signed in with some *other* provider, and that card's link is the only way
- * out of it.
+ * Every DMM Cast page shows a "<provider> Required" card to a member signed in
+ * with some other provider. They can return home or connect the missing provider.
  *
  * Two ways it has gone wrong, both reported from production: the link pointed
  * at a path with no page behind it (`/alldebrid`, `/premiumize` - both 404),
@@ -112,6 +111,7 @@ describe('DMM Cast pages: the "<provider> Required" card', () => {
 			if (!Page) throw new Error(`no page component exported from ${path}`);
 
 			render(<Page />);
+			expect(screen.getByRole('link', { name: 'Go Home' })).toHaveAttribute('href', '/');
 			expect(screen.getByText(new RegExp(`${provider} Required`, 'i'))).toBeInTheDocument();
 
 			const href =

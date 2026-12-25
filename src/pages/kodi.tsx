@@ -1,5 +1,6 @@
 import { EasynewsAccountPanel } from '@/components/EasynewsAccountPanel';
-import { BackToDashboard, Card, Field, SupportLine } from '@/components/IndexerSetup';
+import { Card, Field, SupportLine } from '@/components/IndexerSetup';
+import { PageHeader } from '@/components/PageHeader';
 import { useAllDebridCastToken } from '@/hooks/allDebridCastToken';
 import { useCastToken } from '@/hooks/castToken';
 import { useDebridLinkCastToken } from '@/hooks/debridLinkCastToken';
@@ -295,20 +296,22 @@ function KodiPage() {
 	useEffect(() => setOrigin(window.location.origin), []);
 
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center">
 			<Head>
 				<title>Debrid Media Manager - Kodi</title>
 				<meta name="robots" content="noindex, nofollow" />
 			</Head>
 			<Toaster position={toasterPosition()} />
 
-			<div className="flex w-full max-w-3xl flex-col gap-5 pb-16">
-				<BackToDashboard />
-				<header>
-					<h1 className="flex items-center gap-2 text-2xl font-bold text-gray-100">
-						<Tv className="h-6 w-6 text-gray-400" />
-						Watch in Kodi
-					</h1>
+			<div className="flex w-full max-w-3xl flex-col gap-4 pb-16">
+				<PageHeader
+					title={
+						<span className="flex items-center gap-2">
+							<Tv className="h-5 w-5 shrink-0 text-gray-400" />
+							Watch in Kodi
+						</span>
+					}
+				>
 					<p className="mt-2 text-sm text-gray-400">
 						Browse and search films and shows in Kodi, and play the cached releases DMM
 						knows of and what members have cast, through your own debrid account, and
@@ -318,7 +321,7 @@ function KodiPage() {
 						Link Trakt or Simkl from the addon&apos;s Account menu to see what
 						you&apos;ve already watched; scrobbling works through their own Kodi addons.
 					</p>
-				</header>
+				</PageHeader>
 
 				<LinkCard />
 

@@ -136,7 +136,7 @@ export function MainActions({
 				<div className="grid w-full grid-cols-3 gap-3">
 					<Link
 						href="/library"
-						className="haptic flex items-center justify-center gap-2 rounded border-2 border-cyan-500 bg-cyan-900/30 px-1 py-3 whitespace-nowrap text-cyan-100 transition-colors hover:bg-cyan-800/50 sm:p-3"
+						className="haptic flex items-center justify-center gap-2 rounded-md border border-cyan-500 bg-cyan-900/30 px-1 py-2 whitespace-nowrap text-cyan-100 transition-colors hover:bg-cyan-800/50 sm:px-3"
 					>
 						<BookOpen className="mr-1 hidden h-4 w-4 text-cyan-400 sm:inline-block" />
 						Library
@@ -146,14 +146,14 @@ export function MainActions({
 							isLocalDev ? '/hashlists' : 'https://hashlists.debridmediamanager.com'
 						}
 						target={isLocalDev ? undefined : '_blank'}
-						className="haptic flex items-center justify-center gap-2 rounded border-2 border-indigo-500 bg-indigo-900/30 px-1 py-3 whitespace-nowrap text-indigo-100 transition-colors hover:bg-indigo-800/50 sm:p-3"
+						className="haptic flex items-center justify-center gap-2 rounded-md border border-indigo-500 bg-indigo-900/30 px-1 py-2 whitespace-nowrap text-indigo-100 transition-colors hover:bg-indigo-800/50 sm:px-3"
 					>
 						<Rocket className="mr-1 hidden h-4 w-4 text-indigo-400 sm:inline-block" />
 						Hash lists
 					</Link>
 					<Link
 						href="/albums"
-						className="haptic flex items-center justify-center gap-2 rounded border-2 border-green-500 bg-green-900/30 px-1 py-3 whitespace-nowrap text-green-100 transition-colors hover:bg-green-800/50 sm:p-3"
+						className="haptic flex items-center justify-center gap-2 rounded-md border border-green-500 bg-green-900/30 px-1 py-2 whitespace-nowrap text-green-100 transition-colors hover:bg-green-800/50 sm:px-3"
 					>
 						<Music2 className="mr-1 hidden h-4 w-4 text-green-400 sm:inline-block" />
 						Music
@@ -170,7 +170,7 @@ export function MainActions({
 						<Link
 							key={button.href}
 							href={button.href}
-							className={`haptic flex items-center justify-center gap-2 rounded border-2 ${button.borderColor} ${button.bgColor} px-1 py-3 whitespace-nowrap ${button.textColor} transition-colors ${button.hoverColor} sm:p-3`}
+							className={`haptic flex items-center justify-center gap-2 rounded-md border ${button.borderColor} ${button.bgColor} px-1 py-2 whitespace-nowrap ${button.textColor} transition-colors ${button.hoverColor} sm:px-3`}
 						>
 							<Sparkles
 								className={`mr-1 hidden h-4 w-4 sm:inline-block ${button.iconColor}`}
@@ -180,7 +180,7 @@ export function MainActions({
 					))}
 					<Link
 						href="/kodi"
-						className="haptic flex items-center justify-center gap-2 rounded border-2 border-blue-500 bg-blue-900/30 px-1 py-3 whitespace-nowrap text-blue-100 transition-colors hover:bg-blue-800/50 sm:p-3"
+						className="haptic flex items-center justify-center gap-2 rounded-md border border-blue-500 bg-blue-900/30 px-1 py-2 whitespace-nowrap text-blue-100 transition-colors hover:bg-blue-800/50 sm:px-3"
 					>
 						<Tv className="mr-1 hidden h-4 w-4 text-blue-400 sm:inline-block" />
 						Watch in Kodi
@@ -199,7 +199,7 @@ export function MainActions({
 							href={button.href}
 							aria-label={button.label}
 							title={button.label}
-							className={`haptic flex min-w-0 flex-1 items-center justify-center rounded border-2 py-2 text-sm font-semibold transition-colors ${button.chipClass}`}
+							className={`haptic flex min-w-0 flex-1 items-center justify-center rounded-md border py-2 text-sm font-semibold transition-colors ${button.chipClass}`}
 						>
 							{button.code}
 						</Link>
@@ -210,7 +210,7 @@ export function MainActions({
 			{castButtons.length > 1 && (
 				<Link
 					href="/kodi"
-					className="haptic flex items-center justify-center gap-2 rounded border-2 border-blue-500 bg-blue-900/30 p-2 text-sm text-blue-100 transition-colors hover:bg-blue-800/50"
+					className="haptic flex items-center justify-center gap-2 rounded-md border border-blue-500 bg-blue-900/30 p-2 text-sm text-blue-100 transition-colors hover:bg-blue-800/50"
 				>
 					<Tv className="h-4 w-4 text-blue-400" />
 					Watch in Kodi
@@ -233,7 +233,7 @@ export function MainActions({
 					{rdUser && (
 						<Link
 							href="/transfers"
-							className="haptic flex items-center justify-center rounded border-2 border-indigo-500 bg-indigo-900/30 px-1 py-3 text-center text-sm whitespace-nowrap text-indigo-100 transition-colors hover:bg-indigo-800/50 sm:p-3"
+							className="haptic flex items-center justify-center rounded-md border border-indigo-500 bg-indigo-900/30 px-1 py-2 text-center text-sm whitespace-nowrap text-indigo-100 transition-colors hover:bg-indigo-800/50 sm:px-3"
 						>
 							<Send className="mr-2 hidden h-4 w-4 text-indigo-400 sm:inline-block" />
 							Transfers
@@ -242,7 +242,7 @@ export function MainActions({
 					{(rdUser || tbUser) && (
 						<Link
 							href="/requests"
-							className="haptic flex items-center justify-center rounded border-2 border-cyan-500 bg-cyan-900/30 px-1 py-3 text-center text-sm whitespace-nowrap text-cyan-100 transition-colors hover:bg-cyan-800/50 sm:p-3"
+							className="haptic flex items-center justify-center rounded-md border border-cyan-500 bg-cyan-900/30 px-1 py-2 text-center text-sm whitespace-nowrap text-cyan-100 transition-colors hover:bg-cyan-800/50 sm:px-3"
 						>
 							<HandHeart className="mr-2 hidden h-4 w-4 text-cyan-400 sm:inline-block" />
 							Requests

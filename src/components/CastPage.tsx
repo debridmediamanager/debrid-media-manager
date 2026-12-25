@@ -1,4 +1,6 @@
+import { CastLoginCard } from '@/components/CastLoginRequired';
 import { CastSettingsPanel } from '@/components/CastSettingsPanel';
+import { HomeLink, PageHeader } from '@/components/PageHeader';
 import { AlertTriangle, Cast, ClipboardList, EyeOff, Globe, Wand2 } from 'lucide-react';
 import Head from 'next/head';
 import Image from 'next/image';
@@ -38,8 +40,8 @@ function CastLoading({ config }: { config: CastPageConfig }) {
 	}, []);
 
 	return (
-		<div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 p-4 text-center text-white">
-			<h1 role="status" className="text-xl">
+		<main className="dmm-page flex flex-col items-center justify-center text-center">
+			<h1 role="status" className="text-xl font-bold text-white">
 				{delayed
 					? `DMM Cast for ${config.name} isn’t ready yet.`
 					: 'Debrid Media Manager is loading...'}
@@ -53,12 +55,10 @@ function CastLoading({ config }: { config: CastPageConfig }) {
 					>
 						Try again
 					</button>
-					<Link href="/" className="underline">
-						Back to dashboard
-					</Link>
+					<HomeLink />
 				</div>
 			)}
-		</div>
+		</main>
 	);
 }
 
@@ -77,24 +77,17 @@ export function CastPage({
 
 	if (!hasCredentials) {
 		return (
-			<div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 p-4">
-				<Head>
-					<title>{title}</title>
-				</Head>
-				<div className={`max-w-md rounded-lg border-2 p-6 text-center ${theme.alertBox}`}>
-					<AlertTriangle className={`mx-auto mb-4 h-12 w-12 ${theme.alert}`} />
-					<h1 className={`mb-3 text-2xl font-bold ${theme.alert}`}>{name} Required</h1>
-					<p className="mb-4 text-gray-300">
-						You must be logged in with {name} to use the Stremio Cast feature.
-					</p>
-					<Link
-						href={`${config.loginPath}?redirect=${encodeURIComponent(config.castPath)}`}
-						className={`haptic-sm inline-block rounded border-2 px-6 py-2 font-medium transition-colors ${theme.button} ${theme.buttonText}`}
-					>
-						Login with {name}
-					</Link>
-				</div>
-			</div>
+			<CastLoginCard
+				name={name}
+				title={title}
+				href={`${config.loginPath}?redirect=${encodeURIComponent(config.castPath)}`}
+				style={{
+					card: theme.alertBox,
+					accent: theme.alert,
+					button: `${theme.button} ${theme.buttonText}`,
+				}}
+				description={`You must be logged in with ${name} to use the Stremio Cast feature.`}
+			/>
 		);
 	}
 
@@ -107,23 +100,33 @@ export function CastPage({
 	const ready = dmmCastToken !== 'default';
 
 	return (
-		<div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 p-4">
+		<main className="dmm-page mx-auto flex max-w-lg flex-col items-center">
 			<Head>
 				<title>{title}</title>
 			</Head>
 
-			<Image width={72} height={72} src={config.logo} alt="logo" className="mb-2" />
-			<h1 className={`mb-1 text-center text-2xl font-bold ${theme.heading}`}>
-				DMM Cast for {name}
-			</h1>
-			<div className="flex flex-col items-center text-white">
-				<strong>Cast from any device to Stremio</strong>
+			<PageHeader
+				title={
+					<span className="flex items-center gap-2">
+						<Image
+							width={32}
+							height={32}
+							src={config.logo}
+							alt=""
+							className="shrink-0"
+						/>
+						<span className={theme.heading}>DMM Cast for {name}</span>
+					</span>
+				}
+			/>
+			<div className="mt-3 flex w-full flex-col items-center text-white">
+				<strong className="text-center text-sm">Cast from any device to Stremio</strong>
 
 				{ready && (
 					<div className="mt-3 mb-3 h-max w-full max-w-md text-center leading-8">
 						<Link
 							href={`${stremioManifest}/manifest.json`}
-							className={`text-md haptic-sm m-1 rounded border-2 px-4 py-2 font-medium text-gray-100 transition-colors ${theme.button}`}
+							className={`haptic-sm m-1 inline-flex items-center rounded border px-3 py-1 text-sm font-medium text-gray-100 transition-colors ${theme.button}`}
 						>
 							<Wand2 className={`mr-1 inline-block h-4 w-4 ${theme.icon}`} />
 							Install
@@ -132,7 +135,7 @@ export function CastPage({
 							href={`https://web.stremio.com/#/addons?addon=${encodeURIComponent(
 								`${manifest}/manifest.json`
 							)}`}
-							className={`text-md haptic-sm m-1 rounded border-2 px-4 py-2 font-medium text-gray-100 transition-colors ${theme.button}`}
+							className={`haptic-sm m-1 inline-flex items-center rounded border px-3 py-1 text-sm font-medium text-gray-100 transition-colors ${theme.button}`}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
@@ -189,25 +192,17 @@ export function CastPage({
 				{config.notice}
 			</div>
 
-			<div className="mt-6 flex gap-4">
-				{ready && (
-					<Link
-						href={`${config.castPath}/manage`}
-						className={`haptic-sm rounded border-2 px-4 py-2 text-sm font-medium transition-colors ${theme.button} ${theme.buttonText}`}
-					>
-						<span className="inline-flex items-center">
-							<ClipboardList className="mr-1 h-4 w-4" />
-							Manage Casted Links
-						</span>
-					</Link>
-				)}
+			{ready && (
 				<Link
-					href="/"
-					className="haptic-sm rounded border-2 border-cyan-500 bg-cyan-900/30 px-4 py-2 text-sm font-medium text-cyan-100 transition-colors hover:bg-cyan-800/50"
+					href={`${config.castPath}/manage`}
+					className={`haptic-sm mt-4 rounded border-2 px-4 py-2 text-sm font-medium transition-colors ${theme.button} ${theme.buttonText}`}
 				>
-					Go Home
+					<span className="inline-flex items-center">
+						<ClipboardList className="mr-1 h-4 w-4" />
+						Manage Casted Links
+					</span>
 				</Link>
-			</div>
-		</div>
+			)}
+		</main>
 	);
 }

@@ -1,9 +1,9 @@
 import {
 	ApiKeyField,
-	BackToDashboard,
 	Card,
 	Field,
 	GetKeySteps,
+	SetupHeader,
 	SponsorStrip,
 	SupportLine,
 } from '@/components/IndexerSetup';
@@ -373,24 +373,20 @@ export default function TorznabSetupPage() {
 	const indexerUrl = `${origin}/api/torznab`;
 
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center">
 			<Head>
 				<title>Debrid Media Manager - Torrent indexer setup</title>
 				<meta name="robots" content="noindex, nofollow" />
 			</Head>
 			<Toaster position={toasterPosition()} />
 
-			<div className="flex w-full max-w-3xl flex-col gap-5 pb-16">
-				<BackToDashboard />
-				<header>
-					<h1 className="flex items-center gap-2 text-2xl font-bold text-gray-100">
-						Use DMM as a torrent indexer
-					</h1>
+			<div className="flex w-full max-w-3xl flex-col gap-4 pb-16">
+				<SetupHeader title="Use DMM as a torrent indexer">
 					<p className="mt-2 text-sm text-gray-400">
 						DMM answers as a Torznab indexer, so Prowlarr, Sonarr and Radarr can search
 						its torrent library like any other tracker.
 					</p>
-				</header>
+				</SetupHeader>
 
 				{isSponsor ? null : <SponsorStrip sponsorRef="torznab" />}
 				<SetupGuide

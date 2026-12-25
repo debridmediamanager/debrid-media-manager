@@ -34,7 +34,7 @@ export default function Document() {
 				<meta name="twitter:image:alt" content={SOCIAL_CARD.alt} />
 				<meta name="author" content="yowmamasita" />
 				<meta name="apple-mobile-web-app-title" content="DMM" />
-				<meta name="theme-color" content="#1f1f1f" />
+				<meta name="theme-color" content="#111827" />
 				<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 				<meta name="apple-mobile-web-app-capable" content="yes" />
 				<meta name="mobile-web-app-capable" content="yes" />

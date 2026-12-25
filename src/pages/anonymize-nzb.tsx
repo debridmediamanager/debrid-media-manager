@@ -1,4 +1,4 @@
-import { BackToDashboard, Card } from '@/components/IndexerSetup';
+import { Card, SetupHeader } from '@/components/IndexerSetup';
 import { saveBlob } from '@/utils/nzbDownload';
 import { safeNzbName } from '@/utils/nzbName';
 import { sanitizeNzb, type SanitizedNzb } from '@/utils/nzbSanitize';
@@ -223,22 +223,20 @@ export default function AnonymizeNzbPage() {
 	};
 
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center">
 			<Head>
 				<title>Debrid Media Manager - Anonymize an NZB</title>
 				<meta name="robots" content="noindex, nofollow" />
 			</Head>
 
-			<div className="flex w-full max-w-3xl flex-col gap-5 pb-16">
-				<BackToDashboard />
-				<header>
-					<h1 className="text-2xl font-bold text-gray-100">Anonymize an NZB</h1>
+			<div className="flex w-full max-w-3xl flex-col gap-4 pb-16">
+				<SetupHeader title="Anonymize an NZB">
 					<p className="mt-2 text-sm text-gray-400">
 						Indexers stamp the NZBs they hand out with a tag that traces back to your
 						account. Drop one here to get a copy you can share publicly: the same
 						download, with nothing on it that says who grabbed it.
 					</p>
-				</header>
+				</SetupHeader>
 
 				<Card title="Your NZBs">
 					<label

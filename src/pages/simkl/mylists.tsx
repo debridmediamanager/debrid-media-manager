@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/PageHeader';
 import { SimklAuthNotice } from '@/components/SimklAuthNotice';
 import { SimklPremiumNotice } from '@/components/SimklPremiumNotice';
 import { SimklSourceLink } from '@/components/SimklSourceLink';
@@ -9,6 +10,20 @@ import { List } from 'lucide-react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { Toaster } from 'react-hot-toast';
+
+function ListsHeader() {
+	return (
+		<PageHeader
+			className="mb-3"
+			title={
+				<>
+					Simkl - <List className="mr-1 inline-block h-5 w-5 text-green-400" /> custom
+					lists
+				</>
+			}
+		/>
+	);
+}
 
 /**
  * The user's Simkl custom lists, one card each.
@@ -22,8 +37,9 @@ function SimklMyLists() {
 	const { cacheKey, user, loading, error, hasAuth } = useSimklAuth();
 	if (loading || !hasAuth || !cacheKey || !user) {
 		return (
-			<div className="mx-2 my-1 min-h-screen bg-gray-900">
+			<div className="dmm-page">
 				<Toaster position="bottom-right" />
+				<ListsHeader />
 				<SimklAuthNotice loading={loading} error={error} />
 			</div>
 		);
@@ -48,24 +64,13 @@ function SimklMyListsContent({ cacheKey, userId }: { cacheKey: string; userId: n
 	const unauthorized = error instanceof SimklError && error.isUnauthorized;
 
 	return (
-		<div className="mx-2 my-1 min-h-screen bg-gray-900">
+		<div className="dmm-page">
 			<Head>
 				<title>Debrid Media Manager - Simkl - custom lists</title>
 			</Head>
 			<Toaster position="bottom-right" />
 
-			<div className="mb-4 flex items-center justify-between">
-				<h1 className="text-xl font-bold text-white">
-					Simkl - <List className="mr-1 inline-block h-5 w-5 text-green-400" /> custom
-					lists
-				</h1>
-				<Link
-					href="/"
-					className="shrink-0 rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-1 text-sm whitespace-nowrap text-cyan-100 transition-colors hover:bg-cyan-800/50"
-				>
-					Go Home
-				</Link>
-			</div>
+			<ListsHeader />
 			<div className="mb-3">
 				<SimklSourceLink />
 			</div>
@@ -87,7 +92,9 @@ function SimklMyListsContent({ cacheKey, userId }: { cacheKey: string; userId: n
 							href={`/simkl/list/${list.id}`}
 							className="haptic rounded border-2 border-indigo-500 bg-indigo-900/30 p-3 text-indigo-100 transition-colors hover:bg-indigo-800/50"
 						>
-							<span className="block font-medium">{list.name}</span>
+							<span className="block font-medium [overflow-wrap:anywhere]">
+								{list.name}
+							</span>
 							<span className="mt-1 block text-xs text-indigo-200/70">
 								{list.counts?.items ?? 0} items
 								{list.media_type ? ` · ${list.media_type}` : ''}

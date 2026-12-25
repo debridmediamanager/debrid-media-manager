@@ -1,3 +1,4 @@
+import { Logo } from '@/components/Logo';
 import AlbumDetailView from '@/components/music/AlbumDetailView';
 import AlbumGrid, { AlbumTypeFilter } from '@/components/music/AlbumGrid';
 import ArtistView from '@/components/music/ArtistView';
@@ -24,6 +25,7 @@ import TopBar, { SearchBox } from '@/components/music/TopBar';
 import { QueuedTrack } from '@/components/music/types';
 import { MusicUserProvider, useMusicUser } from '@/components/music/user/MusicUserProvider';
 import { albumItems, trackRef, trackTitle } from '@/components/music/utils';
+import { HomeLink } from '@/components/PageHeader';
 import { useRealDebrid, useRealDebridAccessToken } from '@/hooks/auth';
 import useLocalStorage from '@/hooks/localStorage';
 import { MusicAlbum, MusicLibraryResponse, MusicTrack } from '@/pages/api/music/library';
@@ -128,9 +130,7 @@ const musicNeedsRealDebrid = (
 		>
 			Connect Real-Debrid
 		</Link>
-		<Link href="/" className="text-sm text-gray-400 underline hover:text-gray-200">
-			Back to home
-		</Link>
+		<HomeLink />
 	</div>
 );
 
@@ -836,7 +836,7 @@ function MusicLibrary({
 				{phone && (
 					<nav
 						aria-label="Music"
-						className="grid shrink-0 grid-cols-3 bg-black pb-[env(safe-area-inset-bottom)]"
+						className="grid shrink-0 grid-cols-[1fr_1fr_1fr_auto] items-center bg-gray-900 pb-[env(safe-area-inset-bottom)]"
 					>
 						{(
 							[
@@ -868,6 +868,15 @@ function MusicLibrary({
 								{label}
 							</button>
 						))}
+						<Link
+							href="/"
+							title="DMM home"
+							aria-label="DMM home"
+							className="mr-2 flex flex-col items-center gap-1 px-2 text-[11px] font-medium text-cyan-200 short:flex-row"
+						>
+							<Logo className="h-6 w-6 short:h-5 short:w-5" />
+							DMM
+						</Link>
 					</nav>
 				)}
 			</div>

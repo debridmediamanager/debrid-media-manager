@@ -1,8 +1,7 @@
 import { Card } from '@/components/IndexerSetup';
 import { Logo } from '@/components/Logo';
-import { ArrowLeft } from 'lucide-react';
+import { PageHeader } from '@/components/PageHeader';
 import Head from 'next/head';
-import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 
 // The public half of notice-and-takedown. What is filed here waits for review.
@@ -78,25 +77,20 @@ export default function CopyrightPage() {
 	};
 
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center">
 			<Head>
 				<title>Debrid Media Manager - Copyright notice</title>
 				<meta name="robots" content="noindex, nofollow" />
 			</Head>
-			<Logo />
-
-			<div className="mt-6 flex w-full max-w-3xl flex-col gap-5 pb-16">
-				<Link
-					href="/"
-					className="-my-1 inline-flex w-full items-center gap-2 py-1 text-sm text-gray-400 transition-colors hover:text-gray-200"
+			<div className="flex w-full max-w-3xl flex-col gap-4 pb-16">
+				<PageHeader
+					title={
+						<span className="flex items-center gap-2">
+							<Logo className="h-6 w-6 shrink-0" />
+							Report copyright infringement
+						</span>
+					}
 				>
-					<ArrowLeft className="h-4 w-4" />
-					<span>Back to dashboard</span>
-				</Link>
-				<header>
-					<h1 className="text-2xl font-bold text-gray-100">
-						Report copyright infringement
-					</h1>
 					<p className="mt-2 text-sm text-gray-400">
 						Debrid Media Manager stores no files. It lists torrent hashes and Usenet
 						release names. If one of them points to your work without your permission
@@ -104,7 +98,7 @@ export default function CopyrightPage() {
 						is removed from search results and share pages. Our upload services refuse
 						it as well.
 					</p>
-				</header>
+				</PageHeader>
 
 				{receipt ? (
 					<Card title="Notice received">

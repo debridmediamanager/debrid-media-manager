@@ -351,7 +351,7 @@ function IndexPage() {
 	);
 
 	return (
-		<div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center justify-center">
 			<Head>
 				<title>{HOME_TITLE}</title>
 				<meta name="robots" content="noindex, nofollow" />
@@ -359,8 +359,8 @@ function IndexPage() {
 			<Toaster position={toasterPosition()} />
 			{servicesSettled || profileWaitElapsed ? (
 				<>
-					<div className="mb-3 flex items-center justify-center gap-2">
-						<Logo className="h-11 w-11 shrink-0" />
+					<div className="mb-3 flex w-full max-w-md items-center gap-2 border-b border-gray-700 pb-2">
+						<Logo className="h-9 w-9 shrink-0" />
 						<h1 className="text-xl font-bold text-white">Debrid Media Manager</h1>
 					</div>
 
@@ -372,7 +372,7 @@ function IndexPage() {
 						<SearchBar />
 					</div>
 
-					<div className="flex w-full max-w-md flex-col items-center gap-6">
+					<div className="flex w-full max-w-md flex-col items-center gap-4">
 						{isGuest && (
 							<div className="w-full rounded border-2 border-amber-500/40 bg-amber-900/20 px-4 py-3 text-sm text-amber-100">
 								<p className="font-medium">You are browsing as a guest</p>
@@ -513,7 +513,7 @@ function IndexPage() {
 								Clear browser data
 							</button>
 						</div>
-						<div className="-mt-4 flex justify-center gap-4 text-xs text-gray-400">
+						<div className="-mt-2 flex justify-center gap-4 text-xs text-gray-400">
 							<Link href="/copyright" className="-my-1 py-1 underline">
 								Report copyright infringement
 							</Link>

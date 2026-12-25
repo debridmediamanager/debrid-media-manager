@@ -163,9 +163,7 @@ describe('Torznab setup page, for a sponsor', () => {
 		asSponsor();
 		render(<TorznabSetupPage />);
 
-		expect(screen.getByRole('link', { name: 'Back to dashboard' }).getAttribute('href')).toBe(
-			'/'
-		);
+		expect(screen.getByRole('link', { name: 'Go Home' }).getAttribute('href')).toBe('/');
 	});
 
 	it('copies the URL on demand', async () => {

@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/PageHeader';
 import { AlertTriangle } from 'lucide-react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -43,7 +44,7 @@ const STYLES = {
 	},
 } as const;
 
-// Easynews has no login page: its login is entered in Settings' Easynews panel.
+// Easynews returns to Cast through the account panel in Settings.
 const LOGIN_PATHS: Partial<Record<keyof typeof STYLES, string>> = { easynews: '/settings' };
 
 export type CastProvider = keyof typeof STYLES;
@@ -59,25 +60,51 @@ export function CastLoginRequired({
 	returnPath: string;
 	title: string;
 }) {
-	const style = STYLES[provider];
 	return (
-		<div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 p-4">
+		<CastLoginCard
+			name={name}
+			title={title}
+			href={`${LOGIN_PATHS[provider] ?? `/${provider}/login`}?redirect=${encodeURIComponent(returnPath)}`}
+			style={STYLES[provider]}
+			description={`You must be logged in with ${name} to manage your casted links.`}
+		/>
+	);
+}
+
+export function CastLoginCard({
+	name,
+	title,
+	href,
+	style,
+	description,
+}: {
+	name: string;
+	title: string;
+	href: string;
+	style: { card: string; accent: string; button: string };
+	description: string;
+}) {
+	return (
+		<main className="dmm-page flex flex-col items-center justify-center">
 			<Head>
 				<title>{title}</title>
 			</Head>
-			<div className={`max-w-md rounded-lg border-2 p-6 text-center ${style.card}`}>
-				<AlertTriangle className={`mx-auto mb-4 h-12 w-12 ${style.accent}`} />
-				<h1 className={`mb-3 text-2xl font-bold ${style.accent}`}>{name} Required</h1>
-				<p className="mb-4 text-gray-300">
-					You must be logged in with {name} to manage your casted links.
+			<div className={`w-full max-w-md rounded-lg border p-3 sm:p-4 ${style.card}`}>
+				<PageHeader title={`${name} Required`} />
+				<p className="my-3 flex items-start gap-2 text-sm text-gray-200">
+					<AlertTriangle
+						className={`h-5 w-5 shrink-0 ${style.accent}`}
+						aria-hidden="true"
+					/>
+					{description}
 				</p>
 				<Link
-					href={`${LOGIN_PATHS[provider] ?? `/${provider}/login`}?redirect=${encodeURIComponent(returnPath)}`}
-					className={`haptic-sm inline-block rounded border-2 px-6 py-2 font-medium transition-colors ${style.button}`}
+					href={href}
+					className={`haptic-sm block rounded border px-3 py-2 text-center text-sm font-medium transition-colors ${style.button}`}
 				>
 					Login with {name}
 				</Link>
 			</div>
-		</div>
+		</main>
 	);
 }

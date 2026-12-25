@@ -1,4 +1,4 @@
-import { Logo } from '@/components/Logo';
+import { PageHeader } from '@/components/PageHeader';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -78,16 +78,18 @@ export function AdminLayout({
 	const showForm = gated && (!token || refused || !accepted || changingToken);
 
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center">
 			<Head>
 				<title>{`Debrid Media Manager - Admin - ${title}`}</title>
 				<meta name="robots" content="noindex, nofollow" />
 			</Head>
-			<Logo />
-			<div className="mt-6 flex w-full max-w-4xl flex-col gap-4 pb-16">
-				<nav className="flex flex-wrap gap-2 border-b border-gray-700 pb-3 text-sm">
+
+			<div className="flex w-full max-w-4xl flex-col gap-4 pb-16">
+				<PageHeader title={title} />
+				<nav aria-label="Admin" className="flex flex-wrap gap-2 text-sm">
 					<Link
 						href="/admin"
+						aria-current={pathname === '/admin' ? 'page' : undefined}
 						className="mr-2 self-center font-semibold text-gray-400 hover:text-gray-200"
 					>
 						Admin
@@ -96,17 +98,18 @@ export function AdminLayout({
 						<Link
 							key={page.href}
 							href={page.href}
-							className={`rounded px-3 py-1 ${
+							aria-current={pathname === page.href ? 'page' : undefined}
+							className={`rounded-md border px-2 py-1 text-xs ${
 								pathname === page.href
-									? 'bg-gray-200 text-gray-900'
-									: 'border border-gray-600 text-gray-300 hover:bg-gray-800'
+									? 'border-cyan-500 bg-cyan-900/60 text-cyan-100'
+									: 'border-gray-600 text-gray-300 hover:bg-gray-800'
 							}`}
 						>
 							{page.label}
 						</Link>
 					))}
 				</nav>
-				<h1 className="text-2xl font-bold text-gray-100">{title}</h1>
+
 				{showForm ? (
 					<form
 						className="flex gap-2"

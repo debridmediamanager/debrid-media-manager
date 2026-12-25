@@ -1,3 +1,4 @@
+import { accountAction, loginAction, loginField, LoginLayout } from '@/components/LoginLayout';
 import { SavedAccountsPicker } from '@/components/SavedAccountsPicker';
 import useLocalStorage from '@/hooks/localStorage';
 import { getCredentials, getCurrentUser, getDeviceCode, getToken } from '@/services/realDebrid';
@@ -111,14 +112,11 @@ export default function RealDebridLoginPage() {
 	};
 
 	return (
-		<div className="flex min-h-screen flex-col items-center px-4 pt-[12vh] pb-8">
+		<>
 			<Head>
 				<title>Debrid Media Manager - Real-Debrid Login</title>
 			</Head>
-			<div className="sibling-space-y-4 w-full max-w-md p-4">
-				<h1 className="text-center text-2xl font-bold">Connect Real-Debrid</h1>
-				{error && <p className="text-center text-red-500">{error}</p>}
-
+			<LoginLayout title="Connect Real-Debrid" error={error}>
 				{device ? (
 					<div className="sibling-space-y-3 rounded-md border-2 border-[#aa0000] bg-[#aa0000]/20 p-4 text-center">
 						<p className="text-sm">Enter this code on Real-Debrid to finish:</p>
@@ -133,10 +131,7 @@ export default function RealDebridLoginPage() {
 						<form method="post" action={device.verification_url} target="_blank">
 							<input type="hidden" name="usercode" value={device.user_code} />
 							<input type="hidden" name="action" value="Continue" />
-							<button
-								type="submit"
-								className="inline-block rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-							>
+							<button type="submit" className={loginAction}>
 								Open {device.verification_url.replace(/^https?:\/\//, '')}
 							</button>
 						</form>
@@ -159,7 +154,7 @@ export default function RealDebridLoginPage() {
 							type="button"
 							onClick={startDeviceLogin}
 							disabled={checking}
-							className="w-full rounded border-2 border-[#aa0000] bg-[#aa0000]/30 px-4 py-2 text-red-100 transition-colors hover:bg-[#aa0000]/50 disabled:opacity-50"
+							className="w-full rounded border-2 border-[#aa0000] bg-[#aa0000]/30 px-4 py-2 text-sm font-medium text-red-100 transition-colors hover:bg-[#aa0000]/50 disabled:opacity-50"
 						>
 							{checking ? 'Starting...' : 'Sign in with Real-Debrid'}
 						</button>
@@ -185,17 +180,13 @@ export default function RealDebridLoginPage() {
 									id="apiKey"
 									value={inputApiKey}
 									onChange={(e) => setInputApiKey(e.target.value)}
-									className="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-hidden"
+									className={loginField}
 									placeholder="Enter your Real-Debrid API key"
 									required
 								/>
 							</div>
 							<div className="sibling-space-y-2 flex flex-col">
-								<button
-									type="submit"
-									disabled={checking}
-									className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
-								>
+								<button type="submit" disabled={checking} className={loginAction}>
 									{checking ? 'Checking...' : 'Save API Key'}
 								</button>
 								<button
@@ -203,7 +194,7 @@ export default function RealDebridLoginPage() {
 									onClick={() =>
 										window.open('https://real-debrid.com/apitoken', '_blank')
 									}
-									className="rounded bg-green-700 px-4 py-2 text-white hover:bg-green-800"
+									className={accountAction}
 								>
 									Get API Key from Real-Debrid
 								</button>
@@ -211,7 +202,7 @@ export default function RealDebridLoginPage() {
 						</form>
 					</>
 				)}
-			</div>
-		</div>
+			</LoginLayout>
+		</>
 	);
 }

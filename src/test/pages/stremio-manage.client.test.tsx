@@ -34,6 +34,7 @@ vi.mock('@/utils/withAuth', () => ({
 
 vi.mock('lucide-react', () => ({
 	__esModule: true,
+	Home: () => <svg data-testid="home-icon" />,
 	AlertTriangle: () => <svg data-testid="alert-icon" />,
 	Eye: () => <svg data-testid="eye-icon" />,
 	Trash2: () => <svg data-testid="trash-icon" />,
@@ -133,6 +134,7 @@ describe('Stremio manage page poster integration', () => {
 	});
 
 	afterEach(() => {
+		rdTokenState.value = ['rd-token', false];
 		vi.unstubAllGlobals();
 		window.localStorage.clear();
 	});
@@ -153,6 +155,7 @@ describe('Stremio manage page poster integration', () => {
 		rdTokenState.value = [null, true];
 		render(<ManagePage />);
 
+		expect(screen.getByRole('link', { name: 'Go Home' })).toHaveAttribute('href', '/');
 		expect(screen.getByText('Debrid Media Manager is loading...')).toBeInTheDocument();
 		expect(screen.queryByText('Real-Debrid Required')).not.toBeInTheDocument();
 		rdTokenState.value = ['rd-token', false];
@@ -161,6 +164,7 @@ describe('Stremio manage page poster integration', () => {
 	it('uses poster component with metadata-derived titles for each group', async () => {
 		render(<ManagePage />);
 
+		expect(screen.getByRole('link', { name: 'Go Home' })).toHaveAttribute('href', '/');
 		await waitFor(() => {
 			expect(saveCastProfileMock).toHaveBeenCalledWith(
 				{

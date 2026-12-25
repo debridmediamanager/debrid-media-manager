@@ -2,6 +2,7 @@ import AnimeEntryLinks from '@/components/AnimeEntryLinks';
 import CheckAvailabilityButtons from '@/components/CheckAvailabilityButtons';
 import MediaHeader from '@/components/MediaHeader';
 import MovieSearchResults from '@/components/MovieSearchResults';
+import { PageHeader } from '@/components/PageHeader';
 import ResultsTabs, { NoTorrentsYet } from '@/components/ResultsTabs';
 import SearchControls from '@/components/SearchControls';
 import SearchSourceProgress from '@/components/SearchSourceProgress';
@@ -1077,7 +1078,12 @@ const MovieSearch: FunctionComponent = () => {
 	};
 
 	if (!movieInfo.title) {
-		return <div>Loading...</div>;
+		return (
+			<div className="dmm-page">
+				<PageHeader title="Movie" className="mb-3" />
+				<p role="status">Loading...</p>
+			</div>
+		);
 	}
 
 	return (

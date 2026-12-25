@@ -1,4 +1,5 @@
 import AnimeEntryLinks from '@/components/AnimeEntryLinks';
+import { HomeLink, PageHeader } from '@/components/PageHeader';
 import Poster from '@/components/poster';
 import { useAnimeEntries } from '@/hooks/useAnimeEntries';
 import { useCachedList } from '@/hooks/useCachedList';
@@ -52,18 +53,34 @@ export const Genre: FunctionComponent = () => {
 	}, [data, genreSlug]);
 	const animeEntries = useAnimeEntries(animeImdbIds);
 
-	if (!genreSlug || (loading && !data)) {
-		return <div className="mx-2 my-1 text-white">Loading...</div>;
+	const heading = (
+		<PageHeader
+			title={<>Browse {genre}</>}
+			className="mb-3"
+			navigation={
+				<>
+					<Link href="/browse" className="dmm-nav-link">
+						Back to Browse
+					</Link>
+					<HomeLink compact />
+				</>
+			}
+		/>
+	);
+	if (!genreSlug || error || !data) {
+		return (
+			<div className="dmm-page">
+				{heading}
+				{!genreSlug || (loading && !data) ? (
+					<p role="status">Loading...</p>
+				) : error ? (
+					<p role="alert">Error: Failed to load data</p>
+				) : (
+					<p>No data available</p>
+				)}
+			</div>
+		);
 	}
-
-	if (error) {
-		return <div className="mx-2 my-1 text-white">Error: Failed to load data</div>;
-	}
-
-	if (!data) {
-		return <div className="mx-2 my-1 text-white">No data available</div>;
-	}
-
 	const formatMediaKey = (item: TraktMediaItem): string => {
 		if (item.movie) {
 			return `movie:${item.movie.ids?.imdb}:${item.movie.title}`;
@@ -82,26 +99,18 @@ export const Genre: FunctionComponent = () => {
 	];
 
 	return (
-		<div className="mx-2 my-1 max-w-full">
+		<div className="dmm-page">
 			<Head>
 				<title>Debrid Media Manager - Browse {genre}</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
-			<div className="mb-2 flex items-center justify-between">
-				<h1 className="text-xl font-bold">Browse {genre}</h1>
-				<Link
-					href="/browse"
-					className="rounded bg-cyan-800 px-2 py-1 text-sm text-white hover:bg-cyan-700"
-				>
-					Back to Browse
-				</Link>
-			</div>
+			{heading}
 			{sections.map(
 				(section) =>
 					section.data.length > 0 && (
 						<div key={section.title}>
 							<h2 className="mt-3 mb-1 text-base font-bold">{section.title}</h2>
-							<div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
+							<div className="dmm-poster-grid">
 								{section.data.map((item) => {
 									const key = formatMediaKey(item);
 									if (!key) return null;

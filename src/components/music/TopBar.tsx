@@ -1,3 +1,4 @@
+import { HomeLink } from '@/components/PageHeader';
 import { ChevronLeft, ChevronRight, Keyboard, Library, X } from 'lucide-react';
 
 interface TopBarProps {
@@ -97,6 +98,7 @@ export default function TopBar({
 					<Keyboard className="h-3.5 w-3.5" />
 					<span>?</span>
 				</button>
+				<HomeLink compact />
 			</div>
 		</div>
 	);

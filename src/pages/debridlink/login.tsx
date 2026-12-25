@@ -1,3 +1,4 @@
+import { accountAction, loginAction, loginField, LoginLayout } from '@/components/LoginLayout';
 import { SavedAccountsPicker } from '@/components/SavedAccountsPicker';
 import useLocalStorage from '@/hooks/localStorage';
 import { getDebridLinkAccountInfo, isDebridLinkPremium } from '@/services/debridLink';
@@ -127,14 +128,11 @@ export default function DebridLinkLoginPage() {
 	};
 
 	return (
-		<div className="flex min-h-screen flex-col items-center px-4 pt-[12vh] pb-8">
+		<>
 			<Head>
 				<title>Debrid Media Manager - Debrid-Link Login</title>
 			</Head>
-			<div className="sibling-space-y-4 w-full max-w-md p-4">
-				<h1 className="text-center text-2xl font-bold">Connect Debrid-Link</h1>
-				{error && <p className="text-center text-red-500">{error}</p>}
-
+			<LoginLayout title="Connect Debrid-Link" error={error}>
 				{device ? (
 					<div className="sibling-space-y-3 rounded-md border-2 border-[#38bdf8] bg-[#38bdf8]/20 p-4 text-center">
 						<p className="text-sm">Enter this code on Debrid-Link to finish:</p>
@@ -148,7 +146,7 @@ export default function DebridLinkLoginPage() {
 							href={deviceVerificationUri(device)}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="inline-block rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+							className={loginAction}
 						>
 							Open {deviceVerificationUri(device).replace(/^https?:\/\//, '')}
 						</a>
@@ -174,7 +172,7 @@ export default function DebridLinkLoginPage() {
 							type="button"
 							onClick={startDeviceLogin}
 							disabled={checking}
-							className="w-full rounded border-2 border-[#38bdf8] bg-[#38bdf8]/30 px-4 py-2 text-sky-100 transition-colors hover:bg-[#38bdf8]/50 disabled:opacity-50"
+							className="w-full rounded border-2 border-[#38bdf8] bg-[#38bdf8]/30 px-4 py-2 text-sm font-medium text-sky-100 transition-colors hover:bg-[#38bdf8]/50 disabled:opacity-50"
 						>
 							{checking ? 'Starting...' : 'Sign in with Debrid-Link'}
 						</button>
@@ -195,17 +193,13 @@ export default function DebridLinkLoginPage() {
 									id="apiKey"
 									value={inputApiKey}
 									onChange={(e) => setInputApiKey(e.target.value)}
-									className="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-hidden"
+									className={loginField}
 									placeholder="Enter your Debrid-Link API token"
 									required
 								/>
 							</div>
 							<div className="sibling-space-y-2 flex flex-col">
-								<button
-									type="submit"
-									disabled={checking}
-									className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
-								>
+								<button type="submit" disabled={checking} className={loginAction}>
 									{checking ? 'Checking...' : 'Save API Token'}
 								</button>
 								<button
@@ -216,7 +210,7 @@ export default function DebridLinkLoginPage() {
 											'_blank'
 										)
 									}
-									className="rounded bg-green-700 px-4 py-2 text-white hover:bg-green-800"
+									className={accountAction}
 								>
 									Get API Token from Debrid-Link
 								</button>
@@ -229,7 +223,7 @@ export default function DebridLinkLoginPage() {
 						</p>
 					</>
 				)}
-			</div>
-		</div>
+			</LoginLayout>
+		</>
 	);
 }

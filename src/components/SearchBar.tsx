@@ -183,19 +183,17 @@ export function SearchBar({
 	return (
 		<div className={`relative ${className}`}>
 			<form onSubmit={handleSearch}>
-				<div className="flex items-center border-b-2 border-gray-500 py-2">
+				<div className="flex items-stretch gap-2">
 					<input
-						className="mr-3 w-full appearance-none border-none bg-transparent px-2 py-1 text-lg leading-tight text-white focus:outline-hidden"
+						aria-label="Search titles"
+						className="dmm-search-field"
 						type="text"
 						placeholder={placeholder}
 						value={typedQuery}
 						onChange={(e) => setTypedQuery(e.target.value)}
 						onFocus={() => setShowSuggestions(true)}
 					/>
-					<button
-						type="submit"
-						className="haptic-sm shrink-0 rounded-lg border-2 border-gray-500 bg-gray-800/30 px-4 py-2 text-sm font-medium text-gray-100 transition-all hover:bg-gray-700/50"
-					>
+					<button type="submit" className="dmm-search-action">
 						Search
 					</button>
 				</div>

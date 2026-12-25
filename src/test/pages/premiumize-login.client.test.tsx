@@ -204,7 +204,7 @@ describe('PremiumizeLoginPage', () => {
 			await waitFor(() =>
 				expect(screen.getByTestId('pm-user-code')).toHaveTextContent('uwu3-67m4')
 			);
-			expect(screen.getByRole('link')).toHaveAttribute(
+			expect(screen.getByRole('link', { name: /^Open /i })).toHaveAttribute(
 				'href',
 				'https://www.premiumize.me/device'
 			);
@@ -349,14 +349,14 @@ describe('PremiumizeLoginPage', () => {
 			expect(screen.queryByText('Continue as')).not.toBeInTheDocument();
 		});
 
-		it('looks exactly as before when nothing is saved', () => {
+		it('shows sign-in immediately after the page header when nothing is saved', () => {
 			// render() flushes the mount effect that reads the saved list
 			render(<PremiumizeLoginPage />);
 			expect(screen.queryByText('Continue as')).not.toBeInTheDocument();
 			expect(
 				screen.getByRole('button', { name: /Sign in with Premiumize/ })
 					.previousElementSibling
-			).toBe(screen.getByRole('heading', { name: 'Connect Premiumize' }));
+			).toBe(screen.getByRole('heading', { name: 'Connect Premiumize' }).closest('header'));
 		});
 	});
 });

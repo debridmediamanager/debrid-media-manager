@@ -2,7 +2,7 @@ describe('Trakt callback', () => {
 	it('explains a missing code and offers a route back', () => {
 		cy.visit('/trakt/callback');
 		cy.get('[role="alert"]').should('contain', 'Trakt did not return a valid sign-in code');
-		cy.contains('a', 'Back to dashboard').should('have.attr', 'href', '/');
+		cy.contains('a', 'Go Home').should('have.attr', 'href', '/');
 	});
 
 	it('handles cancellation without trying to exchange a code', () => {

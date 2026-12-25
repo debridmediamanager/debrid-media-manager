@@ -1,4 +1,5 @@
-import { BackToDashboard, Card, SupportLine } from '@/components/IndexerSetup';
+import { Card, SupportLine } from '@/components/IndexerSetup';
+import { PageHeader } from '@/components/PageHeader';
 import { PAIRING_SIGN_IN_KEYS, withoutPutio } from '@/utils/browserStateKeys';
 import { collectState } from '@/utils/browserStateSync';
 import { withAuth } from '@/utils/withAuth';
@@ -204,24 +205,26 @@ function LinkCard() {
 
 function TvPage() {
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center">
 			<Head>
 				<title>Debrid Media Manager - DMM Mobile on your TV</title>
 				<meta name="robots" content="noindex, nofollow" />
 			</Head>
 
-			<div className="flex w-full max-w-3xl flex-col gap-5 pb-16">
-				<BackToDashboard />
-				<header>
-					<h1 className="flex items-center gap-2 text-2xl font-bold text-gray-100">
-						<Tv className="h-6 w-6 text-gray-400" />
-						DMM Mobile on your TV
-					</h1>
+			<div className="flex w-full max-w-3xl flex-col gap-4 pb-16">
+				<PageHeader
+					title={
+						<span className="flex items-center gap-2">
+							<Tv className="h-5 w-5 shrink-0 text-gray-400" />
+							DMM Mobile on your TV
+						</span>
+					}
+				>
 					<p className="mt-2 text-sm text-gray-400">
 						Sign the TV in with the debrid services you already use here, without typing
 						a key with the remote.
 					</p>
-				</header>
+				</PageHeader>
 
 				<LinkCard />
 				<SupportLine forum="dmm-support" />

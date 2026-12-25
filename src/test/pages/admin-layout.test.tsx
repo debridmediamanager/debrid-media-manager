@@ -54,9 +54,9 @@ describe('AdminLayout', () => {
 			method: 'POST',
 			headers: { Authorization: 'Bearer old-token' },
 		});
-		expect(screen.getByRole('link', { name: 'Newznab indexers' }).className).toContain(
-			'bg-gray-200'
-		);
+		expect(
+			screen.getByRole('link', { name: 'Newznab indexers' }).getAttribute('aria-current')
+		).toBe('page');
 	});
 
 	it('reopens the token form when a call is refused, and saves a new token', async () => {

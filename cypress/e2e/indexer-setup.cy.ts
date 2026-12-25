@@ -87,7 +87,7 @@ for (const { name, path, indexerUrl } of [
 
 		it('offers a way back to the dashboard', () => {
 			visitAsSponsor(path, API_KEY);
-			cy.contains('a', 'Back to dashboard').should('have.attr', 'href', '/');
+			cy.contains('a', 'Go Home').should('have.attr', 'href', '/');
 		});
 
 		// The guide used to be replaced wholesale by the pitch, which withheld

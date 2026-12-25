@@ -60,6 +60,16 @@ describe('MovieInfoPage', () => {
 		} as any);
 	});
 
+	it('waits for the movie ID before offering related and parent links', async () => {
+		vi.mocked(useRouter).mockReturnValue({ query: {}, isReady: false } as ReturnType<
+			typeof useRouter
+		>);
+		const Page = (await import('@/pages/movie/[imdbid]/info')).default;
+		render(<Page />);
+		expect(screen.queryByTitle('Show related media')).toBeNull();
+		expect(screen.queryByRole('link', { name: 'Back to movie' })).toBeNull();
+	});
+
 	it('should show loading state initially', async () => {
 		const axios = (await import('axios')).default;
 		vi.mocked(axios.get).mockReturnValue(new Promise(() => {}));
@@ -106,6 +116,12 @@ describe('MovieInfoPage', () => {
 
 		const errorMsg = await screen.findByText('Failed to load movie details.');
 		expect(errorMsg).toBeInTheDocument();
+		expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Movie details');
+		expect(screen.queryByText('Loading...')).toBeNull();
+		expect(screen.getByRole('link', { name: 'Show related media' })).toHaveAttribute(
+			'href',
+			'/movie/tt1234567/related'
+		);
 	});
 
 	it('should render movie details on successful fetch', async () => {

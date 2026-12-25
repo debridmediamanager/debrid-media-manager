@@ -1,3 +1,4 @@
+import { accountAction, loginAction, loginField, LoginLayout } from '@/components/LoginLayout';
 import { SavedAccountsPicker } from '@/components/SavedAccountsPicker';
 import useLocalStorage from '@/hooks/localStorage';
 import { getUserData } from '@/services/torbox';
@@ -54,13 +55,11 @@ export default function TorboxLoginPage() {
 	};
 
 	return (
-		<div className="flex min-h-screen flex-col items-center px-4 pt-[12vh] pb-8">
+		<>
 			<Head>
 				<title>Debrid Media Manager - Torbox Login</title>
 			</Head>
-			<div className="sibling-space-y-4 w-full max-w-md p-4">
-				<h1 className="text-center text-2xl font-bold">Connect Torbox</h1>
-				{error && <p className="text-center text-red-500">{error}</p>}
+			<LoginLayout title="Connect Torbox" error={error}>
 				<SavedAccountsPicker
 					prefix="tb:"
 					current={null}
@@ -78,28 +77,21 @@ export default function TorboxLoginPage() {
 							id="apiKey"
 							value={inputApiKey}
 							onChange={(e) => setInputApiKey(e.target.value)}
-							className="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-hidden"
+							className={loginField}
 							placeholder="Enter your Torbox API key"
 							required
 						/>
 					</div>
 					<div className="sibling-space-y-2 flex flex-col">
-						<button
-							type="submit"
-							className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-						>
+						<button type="submit" className={loginAction}>
 							Save API Key
 						</button>
-						<button
-							type="button"
-							onClick={handleGetApiKey}
-							className="rounded bg-green-700 px-4 py-2 text-white hover:bg-green-800"
-						>
+						<button type="button" onClick={handleGetApiKey} className={accountAction}>
 							Get API Key from Torbox
 						</button>
 					</div>
 				</form>
-			</div>
-		</div>
+			</LoginLayout>
+		</>
 	);
 }

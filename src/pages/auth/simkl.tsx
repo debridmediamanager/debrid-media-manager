@@ -1,10 +1,10 @@
+import { LoginCallback } from '@/components/LoginCallback';
 import { exchangeSimklCode } from '@/services/simkl';
 import {
 	notifySimklSessionChange,
 	simklRedirectUri,
 	takeSimklLoginContext,
 } from '@/utils/simklLogin';
-import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 
@@ -73,26 +73,5 @@ export default function SimklCallbackPage() {
 			.catch((e) => setErrorMessage(String(e instanceof Error ? e.message : e)));
 	}, [router, router.isReady, router.query]);
 
-	return (
-		<div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 p-4 text-center text-gray-100">
-			<Head>
-				<title>Debrid Media Manager - Connecting Simkl</title>
-			</Head>
-			{errorMessage ? (
-				<>
-					<p className="text-red-300">Simkl sign-in failed</p>
-					<p className="mt-2 max-w-md text-sm text-red-200/80">{errorMessage}</p>
-					<button
-						type="button"
-						onClick={() => router.push('/')}
-						className="haptic-sm mt-4 rounded border-2 border-cyan-500 bg-cyan-900/30 px-3 py-1 text-sm text-cyan-100 transition-colors hover:bg-cyan-800/50"
-					>
-						Go Home
-					</button>
-				</>
-			) : (
-				<p className="text-sm text-gray-300">Connecting your Simkl account&hellip;</p>
-			)}
-		</div>
-	);
+	return <LoginCallback service="Simkl" error={errorMessage} />;
 }

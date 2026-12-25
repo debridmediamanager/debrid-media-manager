@@ -1,4 +1,5 @@
 import { FulfillerPanel, Leaderboard } from '@/components/FulfillerPanel';
+import { PageHeader } from '@/components/PageHeader';
 import { useRealDebridAccessToken, useTorBoxAccessToken } from '@/hooks/auth';
 import { failureNote, type PublicRequest } from '@/utils/contentRequest';
 import {
@@ -16,7 +17,6 @@ import {
 	CheckCircle2,
 	HandHeart,
 	Heart,
-	Home,
 	Loader2,
 	RefreshCw,
 	Send,
@@ -499,38 +499,35 @@ export default function RequestsPage() {
 		});
 
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center">
 			<Head>
 				<title>Debrid Media Manager - Requests</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
 
 			<div className="w-full max-w-3xl">
-				<div className="mb-4 flex items-center justify-between">
-					<h1 className="flex items-center text-xl font-bold text-white">
-						<HandHeart className="mr-2 h-5 w-5 text-cyan-400" />
-						Requests
-					</h1>
-					<div className="flex items-center gap-2">
+				<PageHeader
+					className="mb-4"
+					title={
+						<span className="flex items-center">
+							<HandHeart className="mr-2 h-5 w-5 text-cyan-400" />
+							Requests
+						</span>
+					}
+					actions={
 						<button
 							onClick={handleRefresh}
 							disabled={isRefreshing || !loaded}
-							className={`haptic-sm rounded border-2 border-indigo-500 bg-indigo-900/30 p-2 text-indigo-100 transition-colors hover:bg-indigo-800/50 ${isRefreshing || !loaded ? 'cursor-not-allowed opacity-50' : ''}`}
+							className={`haptic-sm rounded-md border border-indigo-500 bg-indigo-900/30 p-[5px] text-indigo-100 transition-colors hover:bg-indigo-800/50 ${isRefreshing || !loaded ? 'cursor-not-allowed opacity-50' : ''}`}
 							title="Refresh"
+							aria-label="Refresh"
 						>
 							<RefreshCw
 								className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`}
 							/>
 						</button>
-						<Link
-							href="/"
-							className="haptic-sm rounded border-2 border-cyan-500 bg-cyan-900/30 p-2 text-cyan-100 transition-colors hover:bg-cyan-800/50"
-							title="Go Home"
-						>
-							<Home className="h-4 w-4" />
-						</Link>
-					</div>
-				</div>
+					}
+				/>
 
 				<p className="mb-4 text-xs text-gray-400">
 					Releases people want in their{' '}

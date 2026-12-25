@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/PageHeader';
 import Poster from '@/components/poster';
 import { useTraktAccessToken } from '@/hooks/auth';
 import useLocalStorage from '@/hooks/localStorage';
@@ -73,26 +74,23 @@ function ListPicker({ token, slug: traktUserSlug }: { token: string | null; slug
 		lists.find((list) => list.name === selectedList);
 
 	return (
-		<div className="mx-2 my-1 min-h-screen bg-gray-900">
+		<div className="dmm-page">
 			<Head>
 				<title>Debrid Media Manager - Trakt - {traktUserSlug}&apos;s lists</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
 
-			<div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-				<h1 className="min-w-0 text-xl font-bold [overflow-wrap:anywhere] text-white">
-					Trakt - <List className="mr-1 inline-block h-5 w-5 text-green-400" />{' '}
-					{traktUserSlug}&apos;s lists
-				</h1>
-				<Link
-					href="/"
-					className="shrink-0 rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-1 text-sm whitespace-nowrap text-cyan-100 transition-colors hover:bg-cyan-800/50"
-				>
-					Go Home
-				</Link>
-			</div>
+			<PageHeader
+				className="mb-3"
+				title={
+					<>
+						Trakt - <List className="mr-1 inline-block h-5 w-5 text-green-400" />{' '}
+						{traktUserSlug}&apos;s lists
+					</>
+				}
+			/>
 
-			<div className="mb-6">
+			<div className="mb-3 max-w-3xl">
 				<select
 					aria-label="Trakt list"
 					value={selected?.label ?? ''}
@@ -108,7 +106,7 @@ function ListPicker({ token, slug: traktUserSlug }: { token: string | null; slug
 							scroll: false,
 						});
 					}}
-					className="w-full rounded bg-gray-800 p-2 text-white"
+					className="w-full rounded border border-gray-600 bg-gray-800 px-2 py-1 text-sm"
 				>
 					<option value="">Select a list</option>
 					{lists.map((list) => (
@@ -119,7 +117,7 @@ function ListPicker({ token, slug: traktUserSlug }: { token: string | null; slug
 				</select>
 			</div>
 
-			<div className="flex w-full max-w-7xl flex-col items-center gap-6">
+			<div className="flex w-full flex-col items-center gap-6">
 				{loading && <p role="status">Loading lists…</p>}
 				{error && <ListError message="Could not load your Trakt lists." retry={refetch} />}
 				{selected && token && traktUserSlug && (
@@ -168,9 +166,11 @@ function ListContents({ list, token, viewer }: { list: ListRef; token: string; v
 		return <ListError message="Could not load this list." retry={refetch} />;
 	return (
 		<div className="w-full">
-			<h2 className="mb-4 text-xl font-bold text-white">{list.name}</h2>
+			<h2 className="mb-2 text-lg font-semibold [overflow-wrap:anywhere] text-white">
+				{list.name}
+			</h2>
 			{selectedItems.length === 0 && <p>This list is empty.</p>}
-			<div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
+			<div className="dmm-poster-grid">
 				{selectedItems.map((item: TraktMediaItem) => {
 					const imdbid =
 						item.movie?.ids?.imdb || item.show?.ids?.imdb || (item as any).ids?.imdb;

@@ -562,6 +562,10 @@ describe('music page', () => {
 		it('has a tab bar and no side panes', async () => {
 			render(<AlbumsPage />);
 			const tabs = await screen.findByRole('navigation', { name: 'Music' });
+			expect(within(tabs).getByRole('link', { name: 'DMM home' })).toHaveAttribute(
+				'href',
+				'/'
+			);
 			expect(within(tabs).getByRole('button', { name: 'Home' })).toHaveAttribute(
 				'aria-current',
 				'page'

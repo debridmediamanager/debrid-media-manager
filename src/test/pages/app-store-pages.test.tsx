@@ -21,6 +21,7 @@ describe('the pages the app stores link to', () => {
 		render(<PrivacyPage />);
 
 		expect(screen.getByRole('heading', { level: 1, name: 'Privacy policy' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'Go Home' })).toHaveAttribute('href', '/');
 		expect(
 			screen
 				.getAllByRole('link', { name: 'support@debridmediamanager.com' })[0]
@@ -60,7 +61,7 @@ describe('the pages the app stores link to', () => {
 		expect(screen.getByRole('link', { name: 'Privacy policy' }).getAttribute('href')).toBe(
 			'/privacy'
 		);
-		expect(screen.queryByRole('link', { name: /Back to dashboard/ })).toBeNull();
+		expect(container.querySelector('a[href="/"]')).toBeNull();
 		for (const absent of [
 			/android/i,
 			/google play/i,

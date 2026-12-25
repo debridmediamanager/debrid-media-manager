@@ -1,3 +1,4 @@
+import { HomeLink, PageHeader } from '@/components/PageHeader';
 import TrailerModal from '@/components/TrailerModal';
 import { formatGenreForUrl, mapTmdbGenreToTrakt } from '@/utils/genreMapping';
 import { showAirDatesTitle, showMetaParts } from '@/utils/infoMeta';
@@ -83,7 +84,7 @@ export default function ShowInfoPage() {
 	}, [fetchDetails, router.isReady]);
 
 	return (
-		<div className="min-h-screen bg-gray-900 text-gray-100">
+		<div className="dmm-page">
 			<Head>
 				<title>{showDetails?.title || 'Show Info'}</title>
 			</Head>
@@ -105,40 +106,50 @@ export default function ShowInfoPage() {
 				/>
 			)}
 
-			<main className="mx-auto max-w-6xl px-4 py-4">
-				<div className="mb-4 flex min-w-0 flex-wrap items-center gap-2">
-					<h1 className="min-w-0 text-3xl font-bold break-words">
-						{showDetails?.title || 'Loading...'}
-					</h1>
-					{trailerUrl && (
-						<button
-							onClick={() => setShowTrailerModal(true)}
-							className="rounded border border-red-500 bg-red-900/30 p-1 text-red-100 transition-colors hover:bg-red-800/50"
-							title="Watch trailer"
-						>
-							<Play size={18} />
-						</button>
-					)}
-					{imdbId && (
+			<main className="mx-auto max-w-6xl">
+				<PageHeader
+					title={showDetails?.title || (isLoading ? 'Loading...' : 'Show details')}
+					className="mb-3"
+					actions={
 						<>
-							<button
-								onClick={() => router.push(`/show/${imdbId}/related`)}
-								className="rounded border border-purple-500 bg-purple-900/30 p-1 text-purple-100 transition-colors hover:bg-purple-800/50"
-								title="Show related media"
-							>
-								<Popcorn size={18} />
-							</button>
-							<Link
-								href={`/show/${imdbId}/1`}
-								className="rounded border border-indigo-500 bg-indigo-900/30 p-1 text-indigo-100 transition-colors hover:bg-indigo-800/50"
-								title="Back to show"
-								aria-label="Back to show"
-							>
-								<ArrowLeft size={18} />
-							</Link>
+							{trailerUrl && (
+								<button
+									onClick={() => setShowTrailerModal(true)}
+									className="rounded border border-red-500 bg-red-900/30 p-1 text-red-100 transition-colors hover:bg-red-800/50"
+									title="Watch trailer"
+									aria-label="Watch trailer"
+								>
+									<Play size={18} />
+								</button>
+							)}
+							{imdbId && (
+								<Link
+									href={`/show/${imdbId}/related`}
+									className="rounded border border-purple-500 bg-purple-900/30 p-1 text-purple-100 transition-colors hover:bg-purple-800/50"
+									title="Show related media"
+									aria-label="Show related media"
+								>
+									<Popcorn size={18} />
+								</Link>
+							)}
 						</>
-					)}
-				</div>
+					}
+					navigation={
+						<>
+							{imdbId && (
+								<Link
+									href={`/show/${imdbId}/1`}
+									className="dmm-nav-link w-7 px-0"
+									title="Back to show"
+									aria-label="Back to show"
+								>
+									<ArrowLeft size={18} />
+								</Link>
+							)}
+							<HomeLink compact />
+						</>
+					}
+				/>
 
 				{statusMessage && (
 					<div className="mb-4 rounded border border-yellow-500 bg-yellow-900/30 px-4 py-2 text-sm text-yellow-100">

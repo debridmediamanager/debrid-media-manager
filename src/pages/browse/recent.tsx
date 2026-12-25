@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/PageHeader';
 import Poster from '@/components/poster';
 import { useCachedList } from '@/hooks/useCachedList';
 import { toasterPosition } from '@/utils/toastOptions';
@@ -23,20 +24,12 @@ function RecentlyUpdated() {
 	const searchResults = data ?? [];
 
 	return (
-		<div className="mx-2 my-1 max-w-full">
+		<div className="dmm-page">
 			<Head>
 				<title>Debrid Media Manager - Recently Updated</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
-			<div className="mb-2 flex items-center justify-between">
-				<h1 className="text-xl font-bold">Recently Updated</h1>
-				<Link
-					href="/"
-					className="rounded bg-cyan-800 px-2 py-1 text-sm text-white hover:bg-cyan-700"
-				>
-					Go Home
-				</Link>
-			</div>
+			<PageHeader className="mb-3" title="Recently Updated" />
 			{loading && searchResults.length === 0 && (
 				<div className="mt-4 flex items-center justify-center">
 					<div className="h-10 w-10 animate-spin rounded-full border-t-2 border-b-2 border-blue-500"></div>
@@ -49,7 +42,7 @@ function RecentlyUpdated() {
 				</div>
 			)}
 			{searchResults.length > 0 && (
-				<div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
+				<div className="dmm-poster-grid">
 					{searchResults.map((key: string, idx: number) => {
 						const match = key.match(/^(movie|tv):(.+)/);
 						if (match) {

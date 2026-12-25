@@ -1,4 +1,5 @@
 import { CastLoginRequired } from '@/components/CastLoginRequired';
+import { HomeLink } from '@/components/PageHeader';
 import Poster from '@/components/poster';
 import { getStremioDetailUrl } from '@/utils/stremioLinks';
 import { toasterPosition } from '@/utils/toastOptions';
@@ -408,10 +409,11 @@ export function CastManagePage({
 	if (!rdKey) {
 		if (rdKeyLoading) {
 			return (
-				<div className="flex min-h-screen flex-col items-center justify-center bg-gray-900">
+				<div className="dmm-page flex flex-col items-center justify-center gap-3">
 					<h1 className="text-center text-xl text-white">
 						Debrid Media Manager is loading...
 					</h1>
+					<HomeLink />
 				</div>
 			);
 		}
@@ -426,7 +428,7 @@ export function CastManagePage({
 	}
 
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center">
 			<Head>
 				<title>{titleText}</title>
 			</Head>
@@ -443,7 +445,12 @@ export function CastManagePage({
 				</div>
 			)}
 
-			<h1 className="mb-4 text-xl font-bold text-white">Casted links</h1>
+			<header className="mb-4 grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center border-b border-gray-700 pb-2">
+				<h1 className="col-start-2 text-xl font-bold text-white">Casted links</h1>
+				<div className="justify-self-end">
+					<HomeLink compact />
+				</div>
+			</header>
 
 			{loading ? (
 				<p className="text-white">Loading...</p>
@@ -580,10 +587,7 @@ export function CastManagePage({
 				</div>
 			)}
 
-			<Link
-				href={config.castPath}
-				className="haptic-sm mt-6 rounded border-2 border-cyan-500 bg-cyan-900/30 px-4 py-2 text-sm font-medium text-cyan-100 transition-colors hover:bg-cyan-800/50"
-			>
+			<Link href={config.castPath} className="dmm-nav-link mt-4">
 				Back to Stremio{config.label ? ` ${config.label}` : ''}
 			</Link>
 		</div>

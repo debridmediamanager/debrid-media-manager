@@ -1,3 +1,4 @@
+import { accountAction, loginAction, loginField, LoginLayout } from '@/components/LoginLayout';
 import { useSponsor } from '@/hooks/useSponsor';
 import { sponsorUrl } from '@/utils/gatekeeper';
 import { enableGuestMode } from '@/utils/guestMode';
@@ -34,18 +35,16 @@ export default function SponsorLoginPage() {
 	};
 
 	return (
-		<div className="flex min-h-screen flex-col items-center px-4 pt-[12vh] pb-8">
+		<>
 			<Head>
 				<title>Debrid Media Manager - DMM key login</title>
 			</Head>
-			<div className="sibling-space-y-4 w-full max-w-md p-4">
-				<h1 className="text-center text-2xl font-bold">Log in with your DMM key</h1>
+			<LoginLayout title="Log in with your DMM key" error={error}>
 				<p className="text-center text-sm text-gray-400">
 					For sponsors without a debrid account. Everything a sponsorship opens works from
 					this key alone; your library, casting and transfers need a debrid account, which
 					you can connect at any time.
 				</p>
-				{error && <p className="text-center text-red-500">{error}</p>}
 				<form onSubmit={handleSubmit} className="sibling-space-y-4">
 					<div>
 						<label htmlFor="apiKey" className="block text-sm font-medium">
@@ -58,7 +57,7 @@ export default function SponsorLoginPage() {
 							onChange={(e) => setApiKey(e.target.value)}
 							autoComplete="off"
 							spellCheck={false}
-							className="mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 font-mono text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-hidden"
+							className={`${loginField} font-mono`}
 							placeholder="64-character DMM API key"
 							required
 						/>
@@ -67,7 +66,7 @@ export default function SponsorLoginPage() {
 						<button
 							type="submit"
 							disabled={busy || !apiKey.trim()}
-							className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
+							className={loginAction}
 						>
 							{busy ? 'Checking...' : 'Save API Key'}
 						</button>
@@ -75,13 +74,13 @@ export default function SponsorLoginPage() {
 							href={sponsorUrl('sponsor-login')}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="rounded bg-green-700 px-4 py-2 text-center text-white hover:bg-green-800"
+							className={accountAction}
 						>
 							Get a key by sponsoring on gatekeeper
 						</a>
 					</div>
 				</form>
-			</div>
-		</div>
+			</LoginLayout>
+		</>
 	);
 }

@@ -1,6 +1,7 @@
 import BookCounts from '@/components/BookCounts';
-import { BackToDashboard, SponsorStrip } from '@/components/IndexerSetup';
+import { SponsorStrip } from '@/components/IndexerSetup';
 import OpenAlexPdf from '@/components/OpenAlexPdf';
+import { PageHeader } from '@/components/PageHeader';
 import {
 	useAllDebridApiKey,
 	usePremiumizeCredential,
@@ -387,15 +388,18 @@ export default function BooksPage() {
 		typeof window !== 'undefined' && getLocalStorageBoolean('settings:tbCacheOnly', false);
 
 	return (
-		<div className="mx-auto flex min-h-screen max-w-4xl flex-col gap-4 bg-gray-900 px-4 py-6 text-gray-100">
+		<div className="dmm-page mx-auto flex w-full max-w-4xl flex-col gap-4">
 			<Head>
 				<title>Debrid Media Manager - Books</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
-			<BackToDashboard />
-			<h1 className="flex items-center gap-2 text-xl font-bold">
-				<BookOpen className="h-5 w-5 text-rose-400" /> Books
-			</h1>
+			<PageHeader
+				title={
+					<span className="flex items-center gap-2">
+						<BookOpen className="h-5 w-5 shrink-0 text-rose-400" /> Books
+					</span>
+				}
+			/>
 			<div className="flex gap-1.5" role="group" aria-label="What to search">
 				{(
 					[

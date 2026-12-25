@@ -1,4 +1,5 @@
 import FollowListButton from '@/components/FollowListButton';
+import { PageHeader } from '@/components/PageHeader';
 import Poster from '@/components/poster';
 import { useTraktAccessToken } from '@/hooks/auth';
 import useLocalStorage from '@/hooks/localStorage';
@@ -27,33 +28,30 @@ function TraktWatchlist() {
 	const watchlistItems = data ?? [];
 
 	return (
-		<div className="mx-2 my-1 min-h-screen bg-gray-900">
+		<div className="dmm-page">
 			<Head>
 				<title>Debrid Media Manager - Trakt - {traktUserSlug}&apos;s Watchlist</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
 
-			<div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-				<h1 className="min-w-0 text-xl font-bold [overflow-wrap:anywhere] text-white">
-					Trakt - <Eye className="mr-1 inline-block h-5 w-5 text-purple-400" />{' '}
-					{traktUserSlug}&apos;s Watchlist
-				</h1>
-				<div className="flex shrink-0 items-center gap-2">
-					{traktUserSlug && (
+			<PageHeader
+				className="mb-3"
+				title={
+					<>
+						Trakt - <Eye className="mr-1 inline-block h-5 w-5 text-purple-400" />{' '}
+						{traktUserSlug}&apos;s Watchlist
+					</>
+				}
+				actions={
+					traktUserSlug && (
 						<FollowListButton
 							url={`https://trakt.tv/users/${traktUserSlug}/watchlist`}
 						/>
-					)}
-					<Link
-						href="/"
-						className="shrink-0 rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-1 text-sm whitespace-nowrap text-cyan-100 transition-colors hover:bg-cyan-800/50"
-					>
-						Go Home
-					</Link>
-				</div>
-			</div>
+					)
+				}
+			/>
 
-			<div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
+			<div className="dmm-poster-grid">
 				{watchlistItems.map((item: TraktWatchlistItem) => {
 					const imdbid = item.movie?.ids?.imdb || item.show?.ids?.imdb;
 					if (!imdbid) {

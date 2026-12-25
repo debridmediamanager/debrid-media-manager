@@ -224,7 +224,7 @@ describe('DebridLinkLoginPage', () => {
 			await waitFor(() =>
 				expect(screen.getByTestId('dl-user-code')).toHaveTextContent('ABCD-1234')
 			);
-			expect(screen.getByRole('link')).toHaveAttribute(
+			expect(screen.getByRole('link', { name: /^Open /i })).toHaveAttribute(
 				'href',
 				'https://debrid-link.fr/webapp/device'
 			);

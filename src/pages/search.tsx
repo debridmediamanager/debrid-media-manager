@@ -1,4 +1,5 @@
 import { animeTypeLabel } from '@/components/AnimeEntryLinks';
+import { PageHeader } from '@/components/PageHeader';
 import Poster from '@/components/poster';
 import { useCachedList } from '@/hooks/useCachedList';
 import type { AnimeSearchResult } from '@/services/database/anime';
@@ -89,39 +90,28 @@ function Search() {
 	);
 
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page">
 			<Head>
 				<title>{`Debrid Media Manager - Search: ${query}`}</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
-			{/* Header with Go Home button */}
-			<div className="mb-4 flex w-full max-w-3xl items-center justify-between">
-				<h1 className="text-xl font-bold text-white">Search</h1>
-				<Link
-					href="/"
-					className="rounded border-2 border-cyan-500 bg-cyan-900/30 px-2 py-1 text-sm text-cyan-100 transition-colors hover:bg-cyan-800/50"
-				>
-					Go Home
-				</Link>
-			</div>
+			<PageHeader className="mb-3" title="Search" />
 			{/* Main content */}
 			<div className="w-full">
 				{/* Search form - keep reasonable width for usability */}
-				<div className="mx-auto max-w-3xl">
+				<div className="max-w-3xl">
 					<form onSubmit={handleSubmit}>
-						<div className="mb-4 flex items-center border-b-2 border-gray-500 py-2">
+						<div className="mb-3 flex items-stretch gap-2">
 							<input
-								className="mr-3 w-full appearance-none border-none bg-transparent px-2 py-1 leading-tight text-white focus:outline-hidden"
+								className="dmm-search-field"
 								type="text"
 								id="query"
+								aria-label="Search titles"
 								placeholder="e.g. breaking bad show, tt1234567, etc."
 								value={typedQuery}
 								onChange={(e) => setTypedQuery(e.target.value)}
 							/>
-							<button
-								className="haptic-sm shrink-0 rounded border-2 border-gray-500 bg-gray-800/30 px-4 py-2 text-sm font-medium text-gray-100 transition-colors hover:bg-gray-700/50"
-								type="submit"
-							>
+							<button className="haptic-sm dmm-search-action" type="submit">
 								Search
 							</button>
 						</div>
@@ -138,7 +128,7 @@ function Search() {
 				)}
 				{/* Display error message */}
 				{errorMessage && (
-					<div className="relative mx-auto mt-4 max-w-3xl rounded border border-red-400 bg-red-900 px-4 py-3">
+					<div className="relative mt-4 max-w-3xl rounded border border-red-400 bg-red-900 px-4 py-3">
 						<strong className="font-bold">Error:</strong>
 						<span className="block sm:inline"> {errorMessage}</span>
 					</div>
@@ -159,7 +149,7 @@ function Search() {
 								>
 									<Poster imdbId={result.imdbid} title={result.title} />
 									<h3
-										className="line-clamp-2 text-center text-sm font-bold text-slate-300"
+										className="line-clamp-2 text-center text-sm font-bold [overflow-wrap:anywhere] text-slate-300"
 										title={result.title}
 									>
 										{result.title}
@@ -172,7 +162,7 @@ function Search() {
 				)}
 				{animeResults.length > 0 && (
 					<div data-testid="anime-search-results">
-						<h2 className="mx-auto my-4 max-w-3xl text-xl font-bold">
+						<h2 className="my-4 text-lg font-semibold [overflow-wrap:anywhere]">
 							Anime entries for <span className="text-yellow-500">{query}</span>
 						</h2>
 						<div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
@@ -197,7 +187,7 @@ function Search() {
 											}}
 										/>
 										<h3
-											className="line-clamp-2 text-center text-sm font-bold text-slate-300"
+											className="line-clamp-2 text-center text-sm font-bold [overflow-wrap:anywhere] text-slate-300"
 											title={result.title}
 										>
 											{result.title}
@@ -217,7 +207,7 @@ function Search() {
 					searchResults.length === 0 &&
 					animeResults.length === 0 &&
 					query && (
-						<h2 className="mx-auto my-4 max-w-3xl text-xl font-bold">
+						<h2 className="my-4 text-lg font-semibold [overflow-wrap:anywhere]">
 							No results found for &quot;{query}&quot;
 						</h2>
 					)}

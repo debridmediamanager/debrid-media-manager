@@ -1,4 +1,5 @@
 import { followList, followSummary } from '@/components/FollowListButton';
+import { PageHeader } from '@/components/PageHeader';
 import Poster from '@/components/poster';
 import WantedHistoryDialog from '@/components/WantedHistoryDialog';
 import { sponsorHeaders, useSponsor } from '@/hooks/useSponsor';
@@ -15,7 +16,6 @@ import {
 	BookmarkCheck,
 	Film,
 	History,
-	Home,
 	ListPlus,
 	Loader2,
 	RefreshCw,
@@ -313,37 +313,34 @@ export default function WantedPage() {
 		) : null;
 
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center">
 			<Head>
 				<title>Debrid Media Manager - Wanted</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
 
 			<div className="w-full max-w-6xl">
-				<div className="mb-4 flex items-center justify-between">
-					<h1 className="flex items-center text-xl font-bold text-white">
-						<BookmarkCheck className="mr-2 h-5 w-5 text-rose-400" />
-						Wanted
-					</h1>
-					<div className="flex items-center gap-2">
-						{isSponsor && (
+				<PageHeader
+					className="mb-4"
+					title={
+						<span className="flex items-center">
+							<BookmarkCheck className="mr-2 h-5 w-5 text-rose-400" />
+							Wanted
+						</span>
+					}
+					actions={
+						isSponsor && (
 							<button
 								onClick={load}
-								className="haptic-sm rounded border-2 border-indigo-500 bg-indigo-900/30 p-2 text-indigo-100 transition-colors hover:bg-indigo-800/50"
+								className="haptic-sm rounded-md border border-indigo-500 bg-indigo-900/30 p-[5px] text-indigo-100 transition-colors hover:bg-indigo-800/50"
 								title="Refresh"
+								aria-label="Refresh"
 							>
 								<RefreshCw className="h-4 w-4" />
 							</button>
-						)}
-						<Link
-							href="/"
-							className="haptic-sm rounded border-2 border-cyan-500 bg-cyan-900/30 p-2 text-cyan-100 transition-colors hover:bg-cyan-800/50"
-							title="Go Home"
-						>
-							<Home className="h-4 w-4" />
-						</Link>
-					</div>
-				</div>
+						)
+					}
+				/>
 
 				<p className="mb-4 text-xs text-gray-400">
 					Add films and shows here with the <b className="text-rose-300">Want</b> button

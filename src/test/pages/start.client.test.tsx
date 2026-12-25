@@ -357,28 +357,21 @@ describe('StartPage', () => {
 
 		const svg = document.querySelector('svg');
 		expect(svg).toBeInTheDocument();
-		expect(svg).toHaveAttribute('width', '88');
-		expect(svg).toHaveAttribute('height', '88');
+		expect(svg).toHaveClass('h-11', 'w-11');
 		expect(svg).toHaveAttribute('viewBox', '0 0 200 200');
 	});
 
-	it('should have correct CSS classes and styling', () => {
+	it('uses the same login and secondary action styles for every provider', () => {
 		render(<StartPage />);
 
-		const pageContainer = document.querySelector<HTMLDivElement>(
-			'.flex.min-h-screen.flex-col.items-center.justify-center'
-		);
-		expect(pageContainer).toBeInTheDocument();
-
-		const loginButton = screen.getByText('Login with Real Debrid');
-		expect(loginButton).toHaveClass(
-			'rounded',
-			'bg-blue-600',
-			'px-2',
-			'py-2',
-			'text-white',
-			'hover:bg-blue-700'
-		);
+		const page = screen.getByRole('main');
+		expect(page).toHaveClass('dmm-page');
+		for (const login of within(page).getAllByText(/^Login with /)) {
+			expect(login).toHaveClass('border-cyan-500', 'text-cyan-100');
+		}
+		for (const create of within(page).getAllByText('Create account')) {
+			expect(create).toHaveClass('border-emerald-500/60', 'text-emerald-100');
+		}
 	});
 
 	it('should handle multiple login tokens correctly', () => {

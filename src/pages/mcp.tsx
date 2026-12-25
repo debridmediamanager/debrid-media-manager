@@ -1,10 +1,10 @@
 import {
 	ApiKeyField,
-	BackToDashboard,
 	Card,
 	CopyButton,
 	Field,
 	maskApiKey,
+	SetupHeader,
 	SponsorStrip,
 	SupportLine,
 } from '@/components/IndexerSetup';
@@ -175,7 +175,7 @@ export default function McpPage() {
 	const url = `${origin}/mcp`;
 
 	return (
-		<div className="flex min-h-screen flex-col items-center bg-gray-900 p-4">
+		<div className="dmm-page flex flex-col items-center">
 			<Head>
 				<title>Debrid Media Manager - MCP server for AI assistants</title>
 				<meta
@@ -185,17 +185,13 @@ export default function McpPage() {
 			</Head>
 			<Toaster position={toasterPosition()} />
 
-			<div className="flex w-full max-w-3xl flex-col gap-5 pb-16">
-				<BackToDashboard />
-
-				<header className="rounded border-2 border-cyan-500/40 bg-gradient-to-br from-cyan-900/30 via-gray-900 to-purple-900/30 px-5 py-6">
-					<div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-500/40 px-2 py-0.5 text-xs text-cyan-300">
+			<div className="flex w-full max-w-3xl flex-col gap-4 pb-16">
+				<SetupHeader title="Run your debrid library by asking">
+					<div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-500/40 px-2 py-0.5 text-xs text-cyan-300">
 						<Bot className="h-3.5 w-3.5" />
 						MCP server
 					</div>
-					<h1 className="text-3xl font-bold text-gray-100">
-						Run your debrid library by asking
-					</h1>
+
 					<p className="mt-2 text-sm text-gray-300">
 						Connect Claude Code, or any assistant that speaks the Model Context
 						Protocol, to DMM. It can search DMM&apos;s releases, check what is already
@@ -213,7 +209,7 @@ export default function McpPage() {
 							</span>
 						))}
 					</div>
-				</header>
+				</SetupHeader>
 
 				{isSponsor ? null : <SponsorStrip sponsorRef="mcp" />}
 

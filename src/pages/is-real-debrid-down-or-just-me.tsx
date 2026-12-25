@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/PageHeader';
 import { useConnectivity } from '@/hooks/useConnectivity';
 import type { RealDebridObservabilityStats } from '@/lib/observability/getRealDebridObservabilityStats';
 import type { LucideIcon } from 'lucide-react';
@@ -120,7 +121,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 					<title>{pageTitle}</title>
 					<meta name="description" content={defaultDescription} />
 				</Head>
-				<main className="min-h-screen bg-slate-950 px-4 py-8 text-slate-100">
+				<main className="dmm-page">
 					<div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-center gap-4 py-32">
 						<Loader2 className="h-8 w-8 animate-spin text-slate-400" />
 						<p className="text-slate-400">Checking Real-Debrid status...</p>
@@ -218,7 +219,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 				<meta name="description" content={defaultDescription} />
 			</Head>
 
-			<main className="min-h-screen bg-slate-950 text-slate-100">
+			<main className="dmm-page">
 				{/* Connectivity Banner */}
 				{!isOnline && (
 					<div className="bg-amber-500/10 px-4 py-2 text-center text-sm font-medium text-amber-500">
@@ -229,26 +230,28 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 					</div>
 				)}
 
-				<div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8">
+				<div className="mx-auto flex w-full max-w-5xl flex-col gap-4">
 					{/* Header / Hero */}
-					<header className="flex flex-col items-center gap-3 text-center">
-						<h1 className="flex items-center justify-center gap-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-							<span className="relative flex h-3 w-3 shrink-0">
-								<span
-									className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${PING_CLASS[state]}`}
-								></span>
-								<span
-									className={`relative inline-flex h-3 w-3 rounded-full ${DOT_CLASS[state]}`}
-								></span>
+					<PageHeader
+						title={
+							<span className="flex items-center gap-2">
+								<span className="relative flex h-3 w-3 shrink-0">
+									<span
+										className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${PING_CLASS[state]}`}
+									></span>
+									<span
+										className={`relative inline-flex h-3 w-3 rounded-full ${DOT_CLASS[state]}`}
+									></span>
+								</span>
+								<span data-testid="status-answer">{currentStatus.label}</span>
 							</span>
-							<span data-testid="status-answer">{currentStatus.label}</span>
-						</h1>
-
-						<p className="max-w-2xl text-sm text-slate-400 sm:text-lg">
+						}
+					>
+						<p className="mt-2 text-sm text-gray-400">
 							Live monitoring of Real-Debrid stream server availability.
 						</p>
 
-						<div className="flex items-center gap-4 text-xs font-medium text-slate-400">
+						<div className="flex flex-wrap items-center gap-x-4 text-xs font-medium text-gray-400">
 							<div className="flex items-center gap-1.5">
 								<Clock className="h-3.5 w-3.5" />
 								<span data-testid="status-freshness">
@@ -264,13 +267,13 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 								<span>Refresh</span>
 							</button>
 						</div>
-					</header>
+					</PageHeader>
 
 					{/* Stream Health & Info */}
-					<div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+					<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
 						<div
 							data-testid="working-stream-card"
-							className="rounded-xl border border-white/10 bg-white/5 p-6"
+							className="rounded-lg border border-gray-700 bg-gray-800/50 p-4"
 						>
 							<h3 className="flex items-center gap-2 text-sm font-medium text-slate-300">
 								<Wifi className="h-4 w-4" />
@@ -357,7 +360,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 
 						<div
 							data-testid="rd-api-card"
-							className="rounded-xl border border-white/10 bg-white/5 p-6"
+							className="rounded-lg border border-gray-700 bg-gray-800/50 p-4"
 						>
 							<h3 className="flex items-center gap-2 text-sm font-medium text-slate-300">
 								<Activity className="h-4 w-4" />
@@ -439,7 +442,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 
 						<div
 							data-testid="torrentio-card"
-							className="rounded-xl border border-white/10 bg-white/5 p-6"
+							className="rounded-lg border border-gray-700 bg-gray-800/50 p-4"
 						>
 							<h3 className="flex items-center gap-2 text-sm font-medium text-slate-300">
 								<Globe className="h-4 w-4" />
@@ -531,7 +534,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 						</div>
 					</div>
 
-					<div className="rounded-xl border border-white/10 bg-white/5 p-6">
+					<div className="rounded-lg border border-gray-700 bg-gray-800/50 p-4">
 						<h3 className="flex items-center gap-2 text-lg font-medium text-white">
 							<span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
 							Is it just you?
@@ -547,7 +550,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 					{/* Charts */}
 					<HistoryCharts />
 
-					<div className="rounded-xl border border-white/10 bg-white/5 p-6">
+					<div className="rounded-lg border border-gray-700 bg-gray-800/50 p-4">
 						<h3 className="text-lg font-medium text-white">About this data</h3>
 						<p className="mt-2 text-sm text-slate-400">
 							This status page is powered by{' '}

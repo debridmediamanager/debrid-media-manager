@@ -7,8 +7,8 @@ describe('offline fallback page', () => {
 	it('renders messaging and navigation link', () => {
 		render(<OfflinePage />);
 		expect(screen.getByRole('heading', { name: /offline/i })).toBeInTheDocument();
-		const startLink = screen.getByRole('link', { name: /start page/i });
-		expect(startLink).toBeInTheDocument();
-		expect(startLink).toHaveAttribute('href', '/');
+		const homeLink = screen.getByRole('link', { name: /Go Home/i });
+		expect(homeLink).toBeInTheDocument();
+		expect(homeLink).toHaveAttribute('href', '/');
 	});
 });

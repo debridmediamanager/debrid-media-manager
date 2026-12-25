@@ -142,6 +142,7 @@ describe('Library Page', () => {
 				).to.be.closeTo(0.5 * rem, 0.5);
 			});
 		cy.contains('h1', 'Connect AllDebrid')
+			.closest('header')
 			.parent()
 			.then(($column) => {
 				const children = $column[0].children;

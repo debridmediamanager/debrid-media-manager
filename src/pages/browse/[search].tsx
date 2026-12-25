@@ -1,4 +1,5 @@
 import AnimeEntryLinks from '@/components/AnimeEntryLinks';
+import { PageHeader } from '@/components/PageHeader';
 import Poster from '@/components/poster';
 import { useAnimeEntries } from '@/hooks/useAnimeEntries';
 import { useCachedList } from '@/hooks/useCachedList';
@@ -158,32 +159,18 @@ export const Browse: FunctionComponent = () => {
 	);
 	const animeEntries = useAnimeEntries(animeImdbIds);
 
-	if (loading && search && !data) {
-		return <div className="mx-2 my-1 text-white">Loading...</div>;
-	}
-
-	if (error) {
-		return <div className="mx-2 my-1 text-white">Error: Failed to load data</div>;
-	}
-
 	return (
-		<div className="mx-2 my-1 max-w-full">
+		<div className="dmm-page">
 			<Head>
 				<title>Debrid Media Manager - Browse</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
-			<div className="mb-2 flex items-center justify-between">
-				<h1 className="text-xl font-bold">
-					{searchKey ? `Browse: ${searchKey}` : 'Browse'}
-				</h1>
-				<Link
-					href="/"
-					className="rounded bg-cyan-800 px-2 py-1 text-sm text-white hover:bg-cyan-700"
-				>
-					Go Home
-				</Link>
-			</div>
-			{!search ? (
+			<PageHeader className="mb-3" title={searchKey ? `Browse: ${searchKey}` : 'Browse'} />
+			{loading && search && !data ? (
+				<p role="status">Loading...</p>
+			) : error ? (
+				<p role="alert">Error: Failed to load data</p>
+			) : !search ? (
 				<div className="flex w-full flex-col items-center">
 					<div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
 						{genres.map((genre) => (
@@ -205,7 +192,7 @@ export const Browse: FunctionComponent = () => {
 							return (
 								<div key={listName}>
 									<h2 className="mt-3 mb-1 text-base font-bold">{listName}</h2>
-									<div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
+									<div className="dmm-poster-grid">
 										{data[listName].map((key: string) => {
 											const item = parseBrowseKey(key);
 											if (!item) return null;

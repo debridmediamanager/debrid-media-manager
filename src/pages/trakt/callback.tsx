@@ -1,5 +1,5 @@
+import { LoginCallback } from '@/components/LoginCallback';
 import useLocalStorage from '@/hooks/localStorage';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 
@@ -58,20 +58,5 @@ export default function TraktCallbackPage() {
 			.catch(() => setErrorMessage('Could not complete Trakt sign-in. Please try again.'));
 	}, [isReady, code, error, push, setAccessToken, setRefreshToken]);
 
-	return (
-		<main className="mx-auto max-w-lg p-6 text-center">
-			{errorMessage ? (
-				<>
-					<p role="alert" className="mb-4">
-						{errorMessage}
-					</p>
-					<Link href="/" className="underline">
-						Back to dashboard
-					</Link>
-				</>
-			) : (
-				<p role="status">Signing in to Trakt…</p>
-			)}
-		</main>
-	);
+	return <LoginCallback service="Trakt" error={errorMessage} />;
 }
