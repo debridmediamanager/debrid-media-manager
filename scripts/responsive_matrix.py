@@ -646,6 +646,20 @@ MEASURE = r"""(() => {
       bottom: Math.max(...ranges.map(rect => rect.bottom)),
     };
   };
+  // Only the part on show can collide: lines scrolled out of a code box sit at
+  // the coordinates of whatever is below the box.
+  const shownBox = el => {
+    const r = collisionBox(el);
+    let box = {left: r.left, top: r.top, right: r.right, bottom: r.bottom};
+    for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+      const cs = getComputedStyle(node);
+      if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
+      const c = node.getBoundingClientRect();
+      box = {left: Math.max(box.left, c.left), top: Math.max(box.top, c.top),
+        right: Math.min(box.right, c.right), bottom: Math.min(box.bottom, c.bottom)};
+    }
+    return box;
+  };
   const overlapElements = [];
   const positionedCollisions = [];
   // A floating control (fixed, like the library pill) overlaps whatever is
@@ -664,7 +678,7 @@ MEASURE = r"""(() => {
     if (a === b || a.contains(b) || b.contains(a)) continue;
     // Toasts dismiss themselves; what they briefly cover is not a layout defect.
     if (ephemeral(a) || ephemeral(b)) continue;
-    const ar = collisionBox(a), br = collisionBox(b);
+    const ar = shownBox(a), br = shownBox(b);
     const x = Math.max(0, Math.min(ar.right, br.right) - Math.max(ar.left, br.left));
     const y = Math.max(0, Math.min(ar.bottom, br.bottom) - Math.max(ar.top, br.top));
     if (x * y <= 2) continue;
