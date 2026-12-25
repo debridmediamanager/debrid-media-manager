@@ -284,7 +284,8 @@ describe('CalendarPage west of UTC', () => {
 		render(<CalendarPage />);
 
 		await screen.findAllByText('Afternoon');
-		expect(Element.prototype.scrollTo).toHaveBeenCalledTimes(1);
+		// the scroll runs in an effect, after the text is in the page
+		await waitFor(() => expect(Element.prototype.scrollTo).toHaveBeenCalledTimes(1));
 	});
 });
 
