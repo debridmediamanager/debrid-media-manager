@@ -1,5 +1,6 @@
 import { SearchResult } from '@/services/mediasearch';
 import { UserTorrent } from '@/torrent/userTorrent';
+import { matchesResolution } from '@/utils/resolutionTokens';
 import { searchTerm, searchTextOf } from '@/utils/searchTerms';
 import { trackVerdict, type SubtitleLanguageMap } from '@/utils/subtitleCoverage';
 
@@ -98,6 +99,11 @@ export function quickSearch(
 								? count > wanted
 								: count === wanted;
 					return matches !== isExclusion;
+				}
+
+				// Handle resolution queries (res:2160p, res:1080p, res:4k)
+				if (q.startsWith('res:')) {
+					return matchesResolution(t, q.substring(4)) !== isExclusion;
 				}
 
 				// Handle debrid availability queries

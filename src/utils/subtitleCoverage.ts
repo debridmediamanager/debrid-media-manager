@@ -142,6 +142,16 @@ export function subtitleCoverage(
 	return map;
 }
 
+/** The coverage of these results alone, e.g. those an episode filter leaves. */
+export const coverageOf = (results: SearchResult[], coverage: SubtitleLanguageMap) =>
+	new Map(
+		results.flatMap((r) => {
+			const hash = r.hash.toLowerCase();
+			const own = coverage.get(hash);
+			return own ? [[hash, own] as const] : [];
+		})
+	);
+
 /** Results asked about when only the audio flags want them: one request's worth. */
 const FLAGGED_RESULTS = 100;
 

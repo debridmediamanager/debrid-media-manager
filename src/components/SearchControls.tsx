@@ -1,7 +1,10 @@
 import AvailabilityTokens from '@/components/AvailabilityTokens';
+import ResolutionTokens from '@/components/ResolutionTokens';
 import SearchTokens from '@/components/SearchTokens';
+import TrackLanguageSelect from '@/components/TrackLanguageSelect';
 import { episodeChipClasses, withVideosQuery } from '@/utils/episodeUtils';
 import { canReportWith } from '@/utils/reporterId';
+import type { SubtitleLanguageMap } from '@/utils/subtitleCoverage';
 import { RotateCcw, Search } from 'lucide-react';
 import React from 'react';
 
@@ -29,6 +32,11 @@ interface SearchControlsProps {
 	extraTokens?: Array<{ label: string; query: string }>;
 	// How many results a query would show; filter chips show the count they filter to
 	countFor?: (query: string) => number;
+	// The probed tracks, on pages whose results can be filtered with audio: and subs:
+	audioLanguages?: SubtitleLanguageMap;
+	subtitleLanguages?: SubtitleLanguageMap;
+	onLanguagesOpen?: () => void;
+	checkingLanguages?: boolean;
 }
 
 const SearchControls: React.FC<SearchControlsProps> = ({
@@ -54,6 +62,10 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 	getQueryForScale,
 	extraTokens,
 	countFor,
+	audioLanguages,
+	subtitleLanguages,
+	onLanguagesOpen,
+	checkingLanguages,
 }) => {
 	return (
 		<>
@@ -137,6 +149,31 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 						isShow={isShow}
 						onTokenClick={(token) => onQueryChange(query ? `${query} ${token}` : token)}
 					/>
+					<ResolutionTokens
+						query={query}
+						onQueryChange={onQueryChange}
+						countFor={countFor}
+					/>
+					{audioLanguages && (
+						<TrackLanguageSelect
+							kind="audio"
+							languages={audioLanguages}
+							onOpen={onLanguagesOpen}
+							checking={checkingLanguages}
+							query={query}
+							onQueryChange={onQueryChange}
+						/>
+					)}
+					{subtitleLanguages && (
+						<TrackLanguageSelect
+							kind="subs"
+							languages={subtitleLanguages}
+							onOpen={onLanguagesOpen}
+							checking={checkingLanguages}
+							query={query}
+							onQueryChange={onQueryChange}
+						/>
+					)}
 					{colorScales &&
 						getQueryForScale &&
 						colorScales.map((scale) => {

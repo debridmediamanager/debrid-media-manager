@@ -169,6 +169,93 @@ describe('SearchControls', () => {
 
 		const row = container.querySelectorAll('div.overflow-x-auto > *');
 		const labels = Array.from(row).map((el) => el.textContent);
-		expect(labels).toEqual(['Token', 'Single', 'Quality releases', 'RD ✓TB ✓Any ✓']);
+		expect(labels).toEqual([
+			'Token',
+			'2160p1080p720p',
+			'Single',
+			'Quality releases',
+			'RD ✓TB ✓Any ✓',
+		]);
+	});
+
+	it('filters by resolution with a button, and hides the ones that find nothing', () => {
+		const countFor = (q: string) => (q.includes('res:720p') ? 0 : 4);
+		const { rerender } = render(
+			<SearchControls {...defaultProps} query="remux" countFor={countFor} />
+		);
+		expect(screen.queryByRole('button', { name: /^720p/ })).toBeNull();
+		fireEvent.click(screen.getByRole('button', { name: /^2160p/ }));
+		expect(onQueryChange).toHaveBeenLastCalledWith('remux res:2160p');
+
+		rerender(<SearchControls {...defaultProps} query="res:2160p" countFor={() => 0} />);
+		const active = screen.getByRole('button', { name: /^2160p/ });
+		expect(active).toHaveAttribute('aria-pressed', 'true');
+		fireEvent.click(active);
+		expect(onQueryChange).toHaveBeenLastCalledWith('');
+	});
+
+	describe('languages', () => {
+		const coverage = (...codes: string[]) =>
+			new Map([
+				[
+					'hash',
+					{
+						unit: 'video' as const,
+						total: 1,
+						unknown: 0,
+						counts: Object.fromEntries(codes.map((code) => [code, 1])),
+					},
+				],
+			]);
+		const audio = () => screen.getByRole('combobox', { name: /audio language/i });
+
+		it('filters by the audio and subtitle languages found, and clears them again', () => {
+			const tracks = {
+				audioLanguages: coverage('eng', 'ger'),
+				subtitleLanguages: coverage('spa'),
+			};
+			const { rerender } = render(
+				<SearchControls {...defaultProps} query="remux" {...tracks} />
+			);
+			expect([...audio().querySelectorAll('option')].map((o) => o.textContent)).toEqual([
+				'Audio',
+				'English',
+				'German',
+			]);
+			fireEvent.change(audio(), { target: { value: 'de' } });
+			expect(onQueryChange).toHaveBeenLastCalledWith('remux audio:de');
+			fireEvent.change(screen.getByRole('combobox', { name: /subtitles/i }), {
+				target: { value: 'es' },
+			});
+			expect(onQueryChange).toHaveBeenLastCalledWith('remux subs:es');
+
+			rerender(<SearchControls {...defaultProps} query="remux audio:de" {...tracks} />);
+			expect(audio()).toHaveDisplayValue('Audio: German');
+			fireEvent.change(audio(), { target: { value: '' } });
+			expect(onQueryChange).toHaveBeenLastCalledWith('remux');
+		});
+
+		it('keeps a chosen language that no probe has shown yet', () => {
+			render(
+				<SearchControls {...defaultProps} query="audio:fr" audioLanguages={new Map()} />
+			);
+			expect(audio()).toHaveDisplayValue('Audio: fr');
+		});
+
+		it('offers none where tracks are not probed', () => {
+			render(<SearchControls {...defaultProps} />);
+			expect(screen.queryByRole('combobox')).toBeNull();
+		});
+
+		it('looks at every result once opened, also when no language is known yet', () => {
+			const onLanguagesOpen = vi.fn();
+			const none = { ...defaultProps, audioLanguages: new Map(), onLanguagesOpen };
+			const { rerender } = render(<SearchControls {...none} />);
+			expect(audio()).toHaveTextContent('None known yet');
+			fireEvent.pointerDown(audio());
+			expect(onLanguagesOpen).toHaveBeenCalled();
+			rerender(<SearchControls {...none} checkingLanguages />);
+			expect(audio()).toHaveTextContent('Checking more results…');
+		});
 	});
 });

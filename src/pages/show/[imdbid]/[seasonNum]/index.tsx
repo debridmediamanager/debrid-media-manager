@@ -88,11 +88,13 @@ import {
 import { getStremioDetailUrl } from '@/utils/stremioLinks';
 import {
 	audioProbes,
+	coverageOf,
 	probeHashes,
 	subtitleCoverage,
 	subtitleStats,
+	type SubtitleLanguageMap,
 } from '@/utils/subtitleCoverage';
-import { hasTrackToken, withoutTrackTokens } from '@/utils/subtitleLanguages';
+import { hasTrackToken, withoutTrackTokens, type TrackKind } from '@/utils/subtitleLanguages';
 import {
 	castToastOptions,
 	searchToastOptions,
@@ -101,6 +103,7 @@ import {
 } from '@/utils/toastOptions';
 import { generateTokenAndHash } from '@/utils/token';
 import { handleCastTvShowTorBox } from '@/utils/torboxCastApiClient';
+import { withLanguage } from '@/utils/trackLanguageOptions';
 import { getMultipleTrackerStats } from '@/utils/trackerStats';
 import {
 	TvEpisodeFilter,
@@ -311,6 +314,7 @@ const TvSearch: FunctionComponent = () => {
 	const { libraryItems } = useLibraryCache();
 
 	const [onlyShowCached, setOnlyShowCached] = useState<boolean>(false);
+	const [languagesAsked, setLanguagesAsked] = useState(false);
 	const [currentPage, setCurrentPage] = useState(0);
 	const [hasMoreResults, setHasMoreResults] = useState(true);
 	const [sourceStates, setSourceStates] = useState<SearchSourceStates>({});
@@ -811,6 +815,7 @@ const TvSearch: FunctionComponent = () => {
 		searchRun.current++;
 		searchedFor.current = null;
 		setSearchResults([]);
+		setLanguagesAsked(false);
 		setSourceStates({});
 	}, [imdbid]);
 
@@ -1305,11 +1310,12 @@ const TvSearch: FunctionComponent = () => {
 	);
 
 	// Track languages are asked for once the results have rendered: of every result
-	// when the user shows subtitle flags or filters with subs: or audio:, and else
+	// when the user shows subtitle flags, opens a language list or filters with subs: or audio:, and else
 	// of the first cached ones, for their audio flags.
 	const filteringBySubs = hasTrackToken(query, 'subs');
 	const filteringByAudio = hasTrackToken(query, 'audio');
-	const wantAllTracks = showSubtitleFlags || filteringBySubs || filteringByAudio;
+	const wantAllTracks =
+		showSubtitleFlags || filteringBySubs || filteringByAudio || languagesAsked;
 	const resultHashes = useMemo(
 		() => probeHashes(searchResults, wantAllTracks),
 		[searchResults, wantAllTracks]
@@ -1350,21 +1356,26 @@ const TvSearch: FunctionComponent = () => {
 		[searchResults, subtitleFiles, showInfo?.original_language, trackScope]
 	);
 
+	// What the episode filter leaves. A pack whose tracks for the episode are known
+	// stands in for it when filtering by them.
+	const episodeResults = useCallback(
+		(tracks?: SubtitleLanguageMap) =>
+			episodeFilter === null || !episodeReader
+				? searchResults
+				: searchResults.filter(
+						(r) =>
+							matchesTvEpisodeFilter(episodeReader(r.title), episodeFilter) ||
+							(typeof episodeFilter === 'number' &&
+								!!tracks?.has(r.hash.toLowerCase()) &&
+								episodeReader(r.title).kind === 'pack')
+					),
+		[searchResults, episodeFilter, episodeReader]
+	);
 	const resultsFor = useCallback(
 		(q: string) => {
-			let results = searchResults;
-			if (episodeFilter !== null && episodeReader) {
-				results = results.filter(
-					(r) =>
-						matchesTvEpisodeFilter(episodeReader(r.title), episodeFilter) ||
-						((filteringBySubs || filteringByAudio) &&
-							typeof episodeFilter === 'number' &&
-							episodeReader(r.title).kind === 'pack' &&
-							(filteringBySubs ? subtitleLanguages : audioLanguages).has(
-								r.hash.toLowerCase()
-							))
-				);
-			}
+			let results = episodeResults(
+				filteringBySubs ? subtitleLanguages : filteringByAudio ? audioLanguages : undefined
+			);
 			results = quickSearch(
 				q,
 				results,
@@ -1377,9 +1388,7 @@ const TvSearch: FunctionComponent = () => {
 			return results;
 		},
 		[
-			searchResults,
-			episodeFilter,
-			episodeReader,
+			episodeResults,
 			hideRdBlockedTorrents,
 			shownBySettings,
 			subtitleLanguages,
@@ -1390,6 +1399,33 @@ const TvSearch: FunctionComponent = () => {
 			includeUnknown,
 		]
 	);
+	// Only languages of rows the rest of the query leaves, so none of them finds nothing.
+	const offeredLanguages = useMemo(() => {
+		const offered = (kind: TrackKind, tracks: SubtitleLanguageMap) => {
+			const rows = quickSearch(
+				withLanguage(query, kind, ''),
+				episodeResults(tracks),
+				subtitleLanguages,
+				includePartial,
+				audioLanguages,
+				includeUnknown
+			);
+			return coverageOf(hideRdBlockedTorrents ? rows.filter(shownBySettings) : rows, tracks);
+		};
+		return {
+			audio: offered('audio', audioLanguages),
+			subs: offered('subs', subtitleLanguages),
+		};
+	}, [
+		query,
+		episodeResults,
+		hideRdBlockedTorrents,
+		shownBySettings,
+		subtitleLanguages,
+		includePartial,
+		audioLanguages,
+		includeUnknown,
+	]);
 	const countFor = useCallback((q: string) => resultsFor(q).length, [resultsFor]);
 
 	const filteredResults = useMemo(() => {
@@ -2375,6 +2411,14 @@ const TvSearch: FunctionComponent = () => {
 								getQueryForEpisodeCount(threshold, expectedEpisodeCount)
 							}
 							countFor={countFor}
+							audioLanguages={
+								searchResults.length ? offeredLanguages.audio : undefined
+							}
+							subtitleLanguages={
+								searchResults.length ? offeredLanguages.subs : undefined
+							}
+							onLanguagesOpen={() => setLanguagesAsked(true)}
+							checkingLanguages={checkingSubtitles}
 						/>
 					)}
 

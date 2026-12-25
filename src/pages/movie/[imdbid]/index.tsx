@@ -67,11 +67,13 @@ import {
 import { getStremioDetailUrl } from '@/utils/stremioLinks';
 import {
 	audioProbes,
+	coverageOf,
 	probeHashes,
 	subtitleCoverage,
 	subtitleStats,
+	type SubtitleLanguageMap,
 } from '@/utils/subtitleCoverage';
-import { hasTrackToken, withoutTrackTokens } from '@/utils/subtitleLanguages';
+import { hasTrackToken, withoutTrackTokens, type TrackKind } from '@/utils/subtitleLanguages';
 import {
 	castToastOptions,
 	searchToastOptions,
@@ -81,6 +83,7 @@ import {
 import { generateTokenAndHash } from '@/utils/token';
 import { handleCastMovieTorBox } from '@/utils/torboxCastApiClient';
 import { getMultipleTrackerStats } from '@/utils/trackerStats';
+import { withLanguage } from '@/utils/trackLanguageOptions';
 import {
 	WATCH_SERVICE_LABEL,
 	getBiggestVideoFile,
@@ -194,6 +197,7 @@ const MovieSearch: FunctionComponent = () => {
 	const [descLimit, setDescLimit] = useState(100);
 	const [isWatching, setIsWatching] = useState(false);
 	const [onlyShowCached, setOnlyShowCached] = useState<boolean>(false);
+	const [languagesAsked, setLanguagesAsked] = useState(false);
 	const [currentPage, setCurrentPage] = useState(0);
 	const [hasMoreResults, setHasMoreResults] = useState(true);
 	const [sourceStates, setSourceStates] = useState<SearchSourceStates>({});
@@ -460,6 +464,7 @@ const MovieSearch: FunctionComponent = () => {
 		searchRun.current++;
 		searchedFor.current = null;
 		setSearchResults([]);
+		setLanguagesAsked(false);
 		setSourceStates({});
 		setQuery(defaultTorrentsFilter);
 		setCurrentPage(0);
@@ -702,11 +707,12 @@ const MovieSearch: FunctionComponent = () => {
 	);
 
 	// Track languages are asked for once the results have rendered: of every result
-	// when the user shows subtitle flags or filters with subs: or audio:, and else
+	// when the user shows subtitle flags, opens a language list or filters with subs: or audio:, and else
 	// of the first cached ones, for their audio flags.
 	const filteringBySubs = hasTrackToken(query, 'subs');
 	const filteringByAudio = hasTrackToken(query, 'audio');
-	const wantAllTracks = showSubtitleFlags || filteringBySubs || filteringByAudio;
+	const wantAllTracks =
+		showSubtitleFlags || filteringBySubs || filteringByAudio || languagesAsked;
 	const resultHashes = useMemo(
 		() => probeHashes(searchResults, wantAllTracks),
 		[searchResults, wantAllTracks]
@@ -759,6 +765,32 @@ const MovieSearch: FunctionComponent = () => {
 			includeUnknown,
 		]
 	);
+	// Only languages of rows the rest of the query leaves, so none of them finds nothing.
+	const offeredLanguages = useMemo(() => {
+		const offered = (kind: TrackKind, tracks: SubtitleLanguageMap) => {
+			const rows = quickSearch(
+				withLanguage(query, kind, ''),
+				searchResults,
+				subtitleLanguages,
+				includePartial,
+				audioLanguages,
+				includeUnknown
+			);
+			return coverageOf(rows.filter(shownBySettings), tracks);
+		};
+		return {
+			audio: offered('audio', audioLanguages),
+			subs: offered('subs', subtitleLanguages),
+		};
+	}, [
+		query,
+		searchResults,
+		shownBySettings,
+		subtitleLanguages,
+		includePartial,
+		audioLanguages,
+		includeUnknown,
+	]);
 	const countFor = useCallback((q: string) => resultsFor(q).length, [resultsFor]);
 
 	const filteredResults = useMemo(() => {
@@ -1139,6 +1171,14 @@ const MovieSearch: FunctionComponent = () => {
 							colorScales={getColorScale()}
 							getQueryForScale={getQueryForMovieCount}
 							countFor={countFor}
+							audioLanguages={
+								searchResults.length ? offeredLanguages.audio : undefined
+							}
+							subtitleLanguages={
+								searchResults.length ? offeredLanguages.subs : undefined
+							}
+							onLanguagesOpen={() => setLanguagesAsked(true)}
+							checkingLanguages={checkingSubtitles}
 							extraTokens={
 								isMovieDigitallyReleased(movieInfo)
 									? [

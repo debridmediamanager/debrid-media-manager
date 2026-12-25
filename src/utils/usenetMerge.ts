@@ -1,5 +1,6 @@
 import type { EasynewsResult } from '@/services/easynews';
 import type { UsenetResult } from '@/services/nzb2rd';
+import { matchesResolution } from '@/utils/resolutionTokens';
 
 // The Usenet tab lists the shared indexers' postings and the visitor's own Easynews
 // search in one table. Most of a title's Easynews files are the very posts an indexer
@@ -133,13 +134,16 @@ export function filterReleases<T extends { title: string }>(query: string, rows:
 		const exclude = term.startsWith('-');
 		const q = exclude ? term.slice(1) : term;
 		let matches: (title: string) => boolean;
+		if (/^res:/i.test(q)) {
+			return (row: T) => matchesResolution(row, q.slice(4)) !== exclude;
+		}
 		try {
 			const re = new RegExp(q, 'i');
 			matches = (title) => re.test(title);
 		} catch {
 			matches = (title) => title.toLowerCase().includes(q.toLowerCase());
 		}
-		return (title: string) => matches(title) !== exclude;
+		return (row: T) => matches(row.title) !== exclude;
 	});
-	return rows.filter((row) => tests.every((test) => test(row.title)));
+	return rows.filter((row) => tests.every((test) => test(row)));
 }

@@ -1,5 +1,6 @@
 import { useEasynewsResults } from '@/components/EasynewsResults';
 import { formatSize, sortResults } from '@/components/ReleaseSection';
+import ResolutionTokens from '@/components/ResolutionTokens';
 import SearchTokens from '@/components/SearchTokens';
 import { useUsenetResults } from '@/components/UsenetResults';
 import type { UsenetResult } from '@/services/nzb2rd';
@@ -29,8 +30,6 @@ type UsenetReleasesProps = {
 };
 
 const QUALITY_TOKENS = [
-	{ label: '2160p', query: '2160p|4k|uhd' },
-	{ label: '1080p', query: '1080p' },
 	{ label: 'Remux', query: 'remux' },
 	{ label: 'WEB-DL', query: 'web.?dl' },
 ];
@@ -152,6 +151,11 @@ const UsenetReleases = ({
 					year={seasonNum !== undefined ? String(seasonNum) : (year ?? '')}
 					isShow={kind === 'show'}
 					onTokenClick={addToQuery}
+				/>
+				<ResolutionTokens
+					query={query}
+					onQueryChange={setQuery}
+					countFor={rows.length ? (q) => filterReleases(q, rows).length : undefined}
 				/>
 				{QUALITY_TOKENS.map((token) => (
 					<button
