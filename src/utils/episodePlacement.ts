@@ -1094,6 +1094,63 @@ async function romanTitled(
 	return hit.length === 0 && at && named(at.name) ? false : null;
 }
 
+const DAY = 86_400_000;
+const datedIndexes = new WeakMap<PlacementShow, Promise<AnimeIndex>>();
+/**
+ * The index with a show's entries starting where TMDB's own air dates start them. The dataset keeps the
+ * offsets of a numbering TMDB has since changed: it starts Re:Zero's 2nd Season at S1E27, and TMDB lists
+ * its first, "Each One's Promise" (2020-07-08, TVDB's S2E1), at S1E26, so the whole season sat one on
+ * (fun, 2026-12-25). Only by up to three, onto the one episode TMDB airs the day TVDB airs the entry's
+ * first, and only where a break of a month and a half leads up to it: a premiere TMDB dates by a
+ * stream a week early has its second episode on TVDB's first day, and no break before that.
+ */
+function onAirDates(show: PlacementShow, index: AnimeIndex): Promise<AnimeIndex> {
+	const known = datedIndexes.get(show);
+	if (known) return known;
+	const dated = (async () => {
+		const entries = index.byShow.get(show.tmdbId) ?? [];
+		if (!show.tvdbListed || !entries.some((t) => t.season > 0 && t.offset > 0)) return index;
+		const tvdb = (await show.tvdbListed()) ?? [];
+		const moved = new Map<number, AnimeTarget>();
+		for (const target of entries) {
+			if (target.season <= 0 || target.offset <= 0 || (target.tvdbSeason ?? 0) <= 0) continue;
+			const first = tvdb.find(
+				(row) => row.season === target.tvdbSeason && row.episode === target.tvdbOffset + 1
+			);
+			if (!first?.airDate) continue;
+			const day = Date.parse(first.airDate);
+			const listed = (await show.episodes(target.season)) ?? [];
+			const same = listed.filter(
+				(row) => row.airDate && Math.abs(Date.parse(row.airDate) - day) <= DAY
+			);
+			const shift = same.length === 1 ? same[0].episode - target.offset - 1 : 0;
+			if (shift === 0 || Math.abs(shift) > 3) continue;
+			const before = listed.find((row) => row.episode === same[0].episode - 1);
+			if (!before?.airDate || day - Date.parse(before.airDate) < 45 * DAY) continue;
+			// and the second episodes on one day too: a first TMDB dates by a preview months ahead leaves
+			// its second alone on the day TVDB airs both
+			const next = tvdb.find(
+				(row) => row.season === target.tvdbSeason && row.episode === target.tvdbOffset + 2
+			);
+			const after = listed.find((row) => row.episode === same[0].episode + 1);
+			if (!next?.airDate || !after?.airDate) continue;
+			if (Math.abs(Date.parse(next.airDate) - Date.parse(after.airDate)) > DAY) continue;
+			moved.set(target.anidb, { ...target, offset: target.offset + shift });
+		}
+		if (moved.size === 0) return index;
+		return {
+			...index,
+			targets: new Map([...index.targets, ...moved]),
+			byShow: new Map(index.byShow).set(
+				show.tmdbId,
+				entries.map((target) => moved.get(target.anidb) ?? target)
+			),
+		};
+	})();
+	datedIndexes.set(show, dated);
+	return dated;
+}
+
 /**
  * Whether TMDB airs an entry's episode at the numbers the dataset gives it more than a year from the
  * day TVDB aired the entry's episode: the dataset's season is then another series' at TMDB.
@@ -1456,7 +1513,7 @@ async function placeByRules(
 		return { season: at[0], episode: at[1], episodeEnd: end, how: own ? 'tmdb' : how };
 	};
 	const file = path.split('/').pop() ?? path;
-	const mapped = anime?.byShow.has(show.tmdbId) ? anime : null;
+	const mapped = anime?.byShow.has(show.tmdbId) ? await onAirDates(show, anime) : null;
 
 	// a spin-off of the show TMDB keeps among its specials by name and number: `The QI Quickies - s05e01
 	// - Engineering` is QI's S0E47 "QI Quickies - E01 Engineering", not S5E1 "Engineering"

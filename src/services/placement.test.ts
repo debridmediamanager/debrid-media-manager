@@ -348,19 +348,67 @@ describe("anime counted through its seasons under the show's Japanese title (fun
 		} = await place([request], Infinity, from);
 		expect(placed.files.map((f) => [f.season, f.episode])).toEqual([[season, episode]]);
 	});
-	it("keeps a cour's episode past its season off the next season's premiere", async () => {
-		const request = animeCounted.requests.find((r) => r.name.includes('Re Zero'));
-		const {
-			releases: [placed],
-		} = await place([request as PlaceRequest], Infinity, from);
-		expect(placed.files.map((f) => [f.season, f.episode])).toEqual([[null, null]]);
-		const numbered = {
-			...request,
-			name: 'Re.Zero.2.E25.1080p',
-			files: [{ path: '[OZR] Re.Zero.2.E25.mkv', folder: null }],
-		};
-		const [file] = (await place([numbered as PlaceRequest], Infinity, from)).releases[0].files;
-		expect([file.season, file.episode]).not.toEqual([1, 51]);
+	it('keeps the start of a season whose first episode TMDB dates by a preview', async () => {
+		// Re:Zero's 2nd Season at the dataset's own S1E27, that episode previewed months ahead and TVDB
+		// airing the first two together
+		const request = animeCounted.requests.find((r) => r.name.includes('Re Zero'))!;
+		const [{ path }] = request.files;
+		const season = data.season['65942/1'];
+		const episodes = season.episodes.map((e: any) =>
+			e.episode_number === 27
+				? { ...e, air_date: '2020-03-01' }
+				: e.episode_number === 28
+					? { ...e, air_date: '2020-07-08' }
+					: e
+		);
+		const [id] = Object.keys(data.tvdbEpisodes).filter((key) => key.startsWith('305089'));
+		const tvdb = data.tvdbEpisodes[id].data.episodes.map((e: any) =>
+			e.seasonNumber === 2 && e.number === 2 ? { ...e, aired: '2020-07-08' } : e
+		);
+		const preview = {
+			...from,
+			season: async (show: number, n: number) =>
+				show === 65942 && n === 1
+					? {
+							...season,
+							episodes: episodes.filter((e: any) => e.episode_number !== 26),
+						}
+					: from.season(show, n),
+			tvdbEpisodes: async () => tvdb,
+		} as PlacementSources;
+		const files = [{ path: path.replace('S02E25', 'S02E01'), folder: null }];
+		const { releases } = await place(
+			[{ ...request, files } as PlaceRequest],
+			Infinity,
+			preview
+		);
+		expect(releases[0].files.map((f) => [f.season, f.episode])).toEqual([[1, 27]]);
+	});
+	it("starts a season where TMDB's air dates do, not where the dataset kept it", async () => {
+		// the dataset starts Re:Zero's 2nd Season at TMDB's S1E27, TMDB at S1E26: every episode sat one on,
+		// and the last on the next season's premiere
+		const request = animeCounted.requests.find((r) => r.name.includes('Re Zero'))!;
+		const [{ path }] = request.files;
+		const files = ['S02E01', 'S02E13', 'S02E14', 'S02E25'].map((code) => ({
+			path: path.replace('S02E25', code),
+			folder: null,
+		}));
+		const at = async (over: object) =>
+			(
+				await place([{ ...request, ...over } as PlaceRequest], Infinity, from)
+			).releases[0].files.map((f) => [f.season, f.episode]);
+		expect(await at({ files })).toEqual([
+			[1, 26],
+			[1, 38],
+			[1, 39],
+			[1, 50],
+		]);
+		expect(
+			await at({
+				name: 'Re.Zero.2.E25.1080p',
+				files: [{ path: '[OZR] Re.Zero.2.E25.mkv', folder: null }],
+			})
+		).toEqual([[1, 50]]);
 	});
 });
 
