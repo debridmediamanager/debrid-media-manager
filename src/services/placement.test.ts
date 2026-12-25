@@ -114,6 +114,7 @@ import sBeforeNxm from '@/test/fixtures/placement/s-before-nxm.json';
 import saga from '@/test/fixtures/placement/saga-titles.json';
 import seasonHashFolders from '@/test/fixtures/placement/season-hash-folders.json';
 import seasonHyphen from '@/test/fixtures/placement/season-hyphen-episode.json';
+import seasonTwice from '@/test/fixtures/placement/season-listed-twice.json';
 import seasonNamedAsShow from '@/test/fixtures/placement/season-named-as-show.json';
 import seasonNamedInRelease from '@/test/fixtures/placement/season-named-in-release.json';
 import seasonNumberFolders from '@/test/fixtures/placement/season-number-folders.json';
@@ -409,6 +410,60 @@ describe("anime counted through its seasons under the show's Japanese title (fun
 				files: [{ path: '[OZR] Re.Zero.2.E25.mkv', folder: null }],
 			})
 		).toEqual([[1, 50]]);
+	});
+});
+
+describe('a season TMDB lists twice', () => {
+	const data = seasonTwice.answers as any;
+	const index = buildAnimeIndex(
+		buildFranchiseIndex(data.anime.fribb as FribbAnimeEntry[]),
+		data.anime.titles
+	);
+	const from = { ...recordedSources(data), anime: async () => index };
+	const [request] = seasonTwice.requests as PlaceRequest[];
+	const at = async (sources: PlacementSources) =>
+		(await place([request], Infinity, sources)).releases[0].files.map((f) => [
+			f.season,
+			f.episode,
+			f.tmdbEpisodeId,
+		]);
+	it("places its episodes on the listing at TVDB's numbers, which Plex keeps", async () => {
+		expect(await at(from)).toEqual([
+			[1, 1, 897778],
+			[1, 51, 897827],
+			[2, 1, 897844],
+			[2, 9, expect.any(Number)],
+			// TVDB's S2E45 is paired with TMDB's S2E45 itself, not with S1E96
+			[2, 45, expect.any(Number)],
+			[2, 48, 1033786],
+		]);
+	});
+	it.each([
+		[
+			'airs on other days',
+			(e: any) => (e.episode_number === 5 ? { air_date: '2015-01-01' } : {}),
+		],
+		['has other titles', (e: any) => ({ name: `Another Story ${e.episode_number}` })],
+	])('keeps the one listing where the other season %s', async (_, change) => {
+		const other = {
+			...from,
+			season: async (show: number, n: number) => {
+				const season = await from.season(show, n);
+				if (n !== 2) return season;
+				return {
+					...season,
+					episodes: season.episodes.map((e: any) => ({ ...e, ...change(e) })),
+				};
+			},
+		};
+		expect((await at(other)).map(([s, e]) => [s, e])).toEqual([
+			[1, 1],
+			[1, 51],
+			[1, 52],
+			[1, 60],
+			[1, 96],
+			[1, 99],
+		]);
 	});
 });
 

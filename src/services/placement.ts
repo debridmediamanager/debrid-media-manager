@@ -4513,13 +4513,70 @@ async function episodeIdsLook(
 					tvdbSeason: tvdb.season,
 					tvdbEpisode: tvdb.episode,
 				});
+			const twin =
+				tvdb && tvdb.season !== file.season && !file.episodeEnd
+					? await twinEpisode(tmdbId, file, tvdb, sources)
+					: null;
+			if (twin) return { ...file, ...twin, ...ids };
 			// IMDb's only where TVDB's is not known: one of them is enough to find Plex's row
 			const imdb = tvdb === undefined ? (await known?.imdb())?.get(at) : undefined;
 			if (imdb !== undefined) ids.imdbEpisodeId = imdb;
 			return Object.keys(ids).length ? { ...file, ...ids } : file;
 		})
 	);
+	// an episode whose TVDB pairing went to the other listing of its season (`twinEpisode`), at the
+	// offset its release's others moved by
+	const moved = files.findIndex(
+		(file, i) => file.how === placed.files[i].how && file.season !== placed.files[i].season
+	);
+	if (moved >= 0) {
+		const [was, now] = [placed.files[moved], files[moved]];
+		const tmdbId = was.tmdbId ?? placed.tmdbId;
+		for (const [i, file] of files.entries()) {
+			if (!tmdbId || file.tvdbEpisodeId || file.season !== was.season) continue;
+			if (!file.episode || file.episodeEnd || (file.tmdbId ?? placed.tmdbId) !== tmdbId)
+				continue;
+			const at = { season: now.season!, episode: file.episode - was.episode! + now.episode! };
+			const twin = await twinEpisode(tmdbId, file, at, sources);
+			if (!twin) continue;
+			files[i] = { ...file, ...twin };
+		}
+	}
 	return { ...placed, files };
+}
+
+/**
+ * TMDB's other listing of an episode, at TVDB's numbers. TMDB can list a whole season twice while it
+ * is renumbered: Space Brothers' S2E1-E48 (2013-04-06 on) again as S1E52-E99, under new ids. Plex
+ * keeps the season, its rows on the old ids, so files placed on the new ones matched no row (fun,
+ * 2026-12-25). Only where every episode of that season TMDB dates, nine in ten at least, airs on the
+ * day of one of the placed season's, most under the same titles, and this one's day, if it has one,
+ * is the file's own.
+ */
+async function twinEpisode(
+	tmdbId: number,
+	file: PlacedFile,
+	tvdb: { season: number; episode: number },
+	sources: PlacementSources
+): Promise<Pick<PlacedFile, 'season' | 'episode' | 'tmdbEpisodeId'> | null> {
+	if (tvdb.season <= 0 || !file.season) return null;
+	const [placedIn, other] = await Promise.all(
+		[file.season, tvdb.season].map((season) => sources.season(tmdbId, season).catch(() => null))
+	);
+	const days = new Set((placedIn?.episodes ?? []).map((e: any) => e.air_date).filter(Boolean));
+	const rows: any[] = other?.episodes ?? [];
+	const dated = rows.filter((e) => e.air_date);
+	if (dated.length < 2 || dated.length < rows.length * 0.9) return null;
+	if (!dated.every((e) => days.has(e.air_date))) return null;
+	// another run of the show can air on the same days: most titles are the same too ("Deneil-ized!")
+	const titled = new Set((placedIn?.episodes ?? []).map((e: any) => letters(e.name ?? '')));
+	if (rows.filter((e) => titled.has(letters(e.name ?? ''))).length < rows.length * 0.75)
+		return null;
+	const own = placedIn.episodes.find((e: any) => e.episode_number === file.episode);
+	const twin = rows.find((e) => e.episode_number === tvdb.episode);
+	if (!own || !twin || own.id === twin.id) return null;
+	if (twin.air_date && twin.air_date !== own.air_date) return null;
+	return { season: tvdb.season, episode: tvdb.episode, tmdbEpisodeId: twin.id };
 }
 
 interface EpisodeIds {

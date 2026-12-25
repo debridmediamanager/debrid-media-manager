@@ -1,0 +1,4486 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt2267446": null
+		},
+		"find": {
+			"tt2267446": {
+				"tv_results": [
+					{
+						"id": 45209,
+						"name": "Space Brothers",
+						"adult": false,
+						"overview": "When they were young, the brothers Mutta and Hibito promised each other they would become astronauts. Now, in 2025, Hibito has followed his dream to become the first Japanese on the moon, but Mutta has just been fired from his job. His brother reminds him of their childhood promise, and Mutta decides once again to aim for space.",
+						"softcore": false,
+						"genre_ids": [16, 18, 10765],
+						"media_type": "tv",
+						"popularity": 35.8078,
+						"vote_count": 24,
+						"poster_path": "/bie7Iaz3C1Pdd5FDwvqZNfbhCJE.jpg",
+						"vote_average": 8.1,
+						"backdrop_path": "/kJnGld23pRv53stRRpgNworwEHF.jpg",
+						"original_name": "宇宙兄弟",
+						"first_air_date": "2012-03-31",
+						"origin_country": ["JP"],
+						"original_language": "ja"
+					}
+				],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"45209": {
+				"id": 45209,
+				"name": "Space Brothers",
+				"original_name": "宇宙兄弟",
+				"first_air_date": "2012-03-31",
+				"original_language": "ja",
+				"origin_country": ["JP"],
+				"genres": [
+					{
+						"id": 16,
+						"name": "Animation"
+					},
+					{
+						"id": 18,
+						"name": "Drama"
+					},
+					{
+						"id": 10765,
+						"name": "Sci-Fi & Fantasy"
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"id": 4613,
+							"name": "training"
+						},
+						{
+							"id": 9882,
+							"name": "space"
+						},
+						{
+							"id": 9914,
+							"name": "slice of life"
+						},
+						{
+							"id": 13141,
+							"name": "based on manga"
+						},
+						{
+							"id": 14626,
+							"name": "astronaut"
+						},
+						{
+							"id": 155170,
+							"name": "inspiring story"
+						},
+						{
+							"id": 182250,
+							"name": "personal growth"
+						},
+						{
+							"id": 210024,
+							"name": "anime"
+						},
+						{
+							"id": 229223,
+							"name": "following one's dream"
+						},
+						{
+							"id": 262325,
+							"name": "brothers"
+						},
+						{
+							"id": 284328,
+							"name": "astronaut training"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt2267446",
+					"tvdb_id": 256705,
+					"tvrage_id": 31044,
+					"twitter_id": "animeuchukyodai",
+					"facebook_id": null,
+					"freebase_id": null,
+					"wikidata_id": "Q15896199",
+					"freebase_mid": "/m/0lpd_tm",
+					"instagram_id": null
+				},
+				"networks": [
+					{
+						"id": 57,
+						"name": "Nippon TV",
+						"logo_path": "/uxaXSoT8K0S2NE5PWsBpHUl3GGU.png",
+						"origin_country": "JP"
+					},
+					{
+						"id": 569,
+						"name": "YTV",
+						"logo_path": "/cIMyE9cw1W4kMFGxmC17HKTnVz9.png",
+						"origin_country": "JP"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "romaji",
+							"title": "Uchû kyôdai",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "romaji",
+							"title": "Uchuu Kyoudai",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "Uchū Kyōdai",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "우주 형제",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "우주형제",
+							"iso_3166_1": "KR"
+						}
+					]
+				},
+				"seasons": [
+					{
+						"id": 53815,
+						"name": "Specials",
+						"air_date": "2012-03-23",
+						"overview": "",
+						"poster_path": "/7doyOY2gUIKerAZpGOhJ2bG5DQp.jpg",
+						"vote_average": 0,
+						"episode_count": 3,
+						"season_number": 0
+					},
+					{
+						"id": 53816,
+						"name": "Season 1",
+						"air_date": "2012-03-31",
+						"overview": "",
+						"poster_path": "/bie7Iaz3C1Pdd5FDwvqZNfbhCJE.jpg",
+						"vote_average": 0,
+						"episode_count": 99,
+						"season_number": 1
+					},
+					{
+						"id": 53817,
+						"name": "Season 2",
+						"air_date": "2013-04-06",
+						"overview": "",
+						"poster_path": "/jwXnQjEqB96EI83kiWAKv7QIgXR.jpg",
+						"vote_average": 0,
+						"episode_count": 48,
+						"season_number": 2
+					}
+				],
+				"status": "Ended",
+				"last_episode_to_air": {
+					"id": 8292108,
+					"name": "Life Changes, Promises Don't",
+					"runtime": 25,
+					"show_id": 45209,
+					"air_date": "2014-03-22",
+					"overview": "Hibito's disappearance is distracting Mutta during training and he makes a critical mistake. What will Hibito do next, and will Mutta be able to get his act together before the actual launch?",
+					"still_path": "/n2J0KL9OaD7dG4Hn6T9UopY9yJi.jpg",
+					"vote_count": 0,
+					"episode_type": "finale",
+					"vote_average": 0,
+					"season_number": 1,
+					"episode_number": 99,
+					"production_code": null
+				},
+				"next_episode_to_air": null,
+				"number_of_seasons": 2
+			}
+		},
+		"season": {
+			"45209/1": {
+				"episodes": [
+					{
+						"id": 897778,
+						"episode_number": 1,
+						"season_number": 1,
+						"name": "Little Brother Hibito and Big Brother Mutta",
+						"air_date": "2012-03-31",
+						"runtime": 25
+					},
+					{
+						"id": 897777,
+						"episode_number": 2,
+						"season_number": 1,
+						"name": "My Shining Star",
+						"air_date": "2012-04-07",
+						"runtime": 25
+					},
+					{
+						"id": 897779,
+						"episode_number": 3,
+						"season_number": 1,
+						"name": "The Man with the Advantage and the Running Female Doctor",
+						"air_date": "2012-04-14",
+						"runtime": 25
+					},
+					{
+						"id": 897780,
+						"episode_number": 4,
+						"season_number": 1,
+						"name": "Next to Hibito",
+						"air_date": "2012-04-21",
+						"runtime": 25
+					},
+					{
+						"id": 897781,
+						"episode_number": 5,
+						"season_number": 1,
+						"name": "Days of Missing",
+						"air_date": "2012-04-28",
+						"runtime": 25
+					},
+					{
+						"id": 897782,
+						"episode_number": 6,
+						"season_number": 1,
+						"name": "Et Cetera in My Head",
+						"air_date": "2012-05-05",
+						"runtime": 25
+					},
+					{
+						"id": 897783,
+						"episode_number": 7,
+						"season_number": 1,
+						"name": "Dear Hibito",
+						"air_date": "2012-05-12",
+						"runtime": 25
+					},
+					{
+						"id": 897784,
+						"episode_number": 8,
+						"season_number": 1,
+						"name": "Smoky Heaven",
+						"air_date": "2012-05-19",
+						"runtime": 25
+					},
+					{
+						"id": 897786,
+						"episode_number": 9,
+						"season_number": 1,
+						"name": "Individual Resolve",
+						"air_date": "2012-05-26",
+						"runtime": 25
+					},
+					{
+						"id": 897785,
+						"episode_number": 10,
+						"season_number": 1,
+						"name": "Running Bus",
+						"air_date": "2012-06-02",
+						"runtime": 25
+					},
+					{
+						"id": 897787,
+						"episode_number": 11,
+						"season_number": 1,
+						"name": "Trapped Rivals",
+						"air_date": "2012-06-09",
+						"runtime": 25
+					},
+					{
+						"id": 897788,
+						"episode_number": 12,
+						"season_number": 1,
+						"name": "My Name Is Itou Serika",
+						"air_date": "2012-06-16",
+						"runtime": 25
+					},
+					{
+						"id": 897789,
+						"episode_number": 13,
+						"season_number": 1,
+						"name": "3-D Ant",
+						"air_date": "2012-06-23",
+						"runtime": 25
+					},
+					{
+						"id": 897790,
+						"episode_number": 14,
+						"season_number": 1,
+						"name": "Broken Glasses and the Sole of the Foot",
+						"air_date": "2012-06-30",
+						"runtime": 25
+					},
+					{
+						"id": 897791,
+						"episode_number": 15,
+						"season_number": 1,
+						"name": "Let's Talk About Space",
+						"air_date": "2012-07-07",
+						"runtime": 25
+					},
+					{
+						"id": 897792,
+						"episode_number": 16,
+						"season_number": 1,
+						"name": "Alarm, but No Clock",
+						"air_date": "2012-07-14",
+						"runtime": 25
+					},
+					{
+						"id": 897793,
+						"episode_number": 17,
+						"season_number": 1,
+						"name": "The Culprit Is in the Room",
+						"air_date": "2012-07-21",
+						"runtime": 25
+					},
+					{
+						"id": 897795,
+						"episode_number": 18,
+						"season_number": 1,
+						"name": "Roo-ra! Kenji!",
+						"air_date": "2012-07-28",
+						"runtime": 25
+					},
+					{
+						"id": 897794,
+						"episode_number": 19,
+						"season_number": 1,
+						"name": "The Day Before Goodbye",
+						"air_date": "2012-08-04",
+						"runtime": 25
+					},
+					{
+						"id": 897796,
+						"episode_number": 20,
+						"season_number": 1,
+						"name": "The Worst Possible Punishment",
+						"air_date": "2012-08-11",
+						"runtime": 25
+					},
+					{
+						"id": 897797,
+						"episode_number": 21,
+						"season_number": 1,
+						"name": "A Long-Awaited Glimpse of the Sky",
+						"air_date": "2012-08-18",
+						"runtime": 25
+					},
+					{
+						"id": 897798,
+						"episode_number": 22,
+						"season_number": 1,
+						"name": "Working on the Dream",
+						"air_date": "2012-09-01",
+						"runtime": 25
+					},
+					{
+						"id": 897799,
+						"episode_number": 23,
+						"season_number": 1,
+						"name": "Father, Son, and Mutta Claus",
+						"air_date": "2012-09-08",
+						"runtime": 25
+					},
+					{
+						"id": 897801,
+						"episode_number": 24,
+						"season_number": 1,
+						"name": "The Worst Possible Interviewer",
+						"air_date": "2012-09-15",
+						"runtime": 25
+					},
+					{
+						"id": 897800,
+						"episode_number": 25,
+						"season_number": 1,
+						"name": "Sonic Little Brother Training Big Brother",
+						"air_date": "2012-09-22",
+						"runtime": 25
+					},
+					{
+						"id": 897802,
+						"episode_number": 26,
+						"season_number": 1,
+						"name": "Painful Interview",
+						"air_date": "2012-09-29",
+						"runtime": 25
+					},
+					{
+						"id": 897805,
+						"episode_number": 27,
+						"season_number": 1,
+						"name": "One Question",
+						"air_date": "2012-10-06",
+						"runtime": 25
+					},
+					{
+						"id": 897803,
+						"episode_number": 28,
+						"season_number": 1,
+						"name": "Miracle of Doha",
+						"air_date": "2012-10-13",
+						"runtime": 25
+					},
+					{
+						"id": 897804,
+						"episode_number": 29,
+						"season_number": 1,
+						"name": "Night Before Launch",
+						"air_date": "2012-10-20",
+						"runtime": 25
+					},
+					{
+						"id": 897808,
+						"episode_number": 30,
+						"season_number": 1,
+						"name": "Dog, Old Man, and Alexander",
+						"air_date": "2012-10-27",
+						"runtime": 25
+					},
+					{
+						"id": 897807,
+						"episode_number": 31,
+						"season_number": 1,
+						"name": "Rocket Road",
+						"air_date": "2012-11-03",
+						"runtime": 25
+					},
+					{
+						"id": 897806,
+						"episode_number": 32,
+						"season_number": 1,
+						"name": "A Private Place",
+						"air_date": "2012-11-10",
+						"runtime": 25
+					},
+					{
+						"id": 897811,
+						"episode_number": 33,
+						"season_number": 1,
+						"name": "Moon Rabbit",
+						"air_date": "2012-11-17",
+						"runtime": 25
+					},
+					{
+						"id": 897812,
+						"episode_number": 34,
+						"season_number": 1,
+						"name": "Pug and Hug on a Moonlit Night",
+						"air_date": "2012-11-24",
+						"runtime": 25
+					},
+					{
+						"id": 897810,
+						"episode_number": 35,
+						"season_number": 1,
+						"name": "From the Little Corner of a Big Facility",
+						"air_date": "2012-12-01",
+						"runtime": 25
+					},
+					{
+						"id": 897809,
+						"episode_number": 36,
+						"season_number": 1,
+						"name": "Dancing Astronaut",
+						"air_date": "2012-12-08",
+						"runtime": 25
+					},
+					{
+						"id": 897813,
+						"episode_number": 37,
+						"season_number": 1,
+						"name": "Two Men in the Park",
+						"air_date": "2012-12-15",
+						"runtime": 25
+					},
+					{
+						"id": 897814,
+						"episode_number": 38,
+						"season_number": 1,
+						"name": "Eleventh E-mail",
+						"air_date": "2012-12-22",
+						"runtime": 25
+					},
+					{
+						"id": 897815,
+						"episode_number": 39,
+						"season_number": 1,
+						"name": "Lunar Illusions",
+						"air_date": "2013-01-05",
+						"runtime": 25
+					},
+					{
+						"id": 897817,
+						"episode_number": 40,
+						"season_number": 1,
+						"name": "Heaven and Hell",
+						"air_date": "2013-01-12",
+						"runtime": 25
+					},
+					{
+						"id": 897818,
+						"episode_number": 41,
+						"season_number": 1,
+						"name": "Eighty Minutes to Live",
+						"air_date": "2013-01-19",
+						"runtime": 25
+					},
+					{
+						"id": 897816,
+						"episode_number": 42,
+						"season_number": 1,
+						"name": "Hibito's Choice",
+						"air_date": "2013-01-26",
+						"runtime": 25
+					},
+					{
+						"id": 897819,
+						"episode_number": 43,
+						"season_number": 1,
+						"name": "Brian",
+						"air_date": "2013-02-02",
+						"runtime": 25
+					},
+					{
+						"id": 897824,
+						"episode_number": 44,
+						"season_number": 1,
+						"name": "Three Astronauts",
+						"air_date": "2013-02-09",
+						"runtime": 25
+					},
+					{
+						"id": 897823,
+						"episode_number": 45,
+						"season_number": 1,
+						"name": "Five Blue Rangers",
+						"air_date": "2013-02-16",
+						"runtime": 25
+					},
+					{
+						"id": 897821,
+						"episode_number": 46,
+						"season_number": 1,
+						"name": "Number One Restless Guy",
+						"air_date": "2013-02-23",
+						"runtime": 25
+					},
+					{
+						"id": 897820,
+						"episode_number": 47,
+						"season_number": 1,
+						"name": "The First Promise",
+						"air_date": "2013-03-02",
+						"runtime": 25
+					},
+					{
+						"id": 897825,
+						"episode_number": 48,
+						"season_number": 1,
+						"name": "Always Have a Pedometer in Your Heart",
+						"air_date": "2013-03-09",
+						"runtime": 25
+					},
+					{
+						"id": 897822,
+						"episode_number": 49,
+						"season_number": 1,
+						"name": "Nitta the Leader",
+						"air_date": "2013-03-16",
+						"runtime": 25
+					},
+					{
+						"id": 897826,
+						"episode_number": 50,
+						"season_number": 1,
+						"name": "Nitta and Mutta",
+						"air_date": "2013-03-23",
+						"runtime": 25
+					},
+					{
+						"id": 897827,
+						"episode_number": 51,
+						"season_number": 1,
+						"name": "Living Stone",
+						"air_date": "2013-03-30",
+						"runtime": 25
+					},
+					{
+						"id": 8292029,
+						"episode_number": 52,
+						"season_number": 1,
+						"name": "A Big Brother Should Always...",
+						"air_date": "2013-04-06",
+						"runtime": 25
+					},
+					{
+						"id": 8292031,
+						"episode_number": 53,
+						"season_number": 1,
+						"name": "Stand on the Moon Together Alive",
+						"air_date": "2013-04-13",
+						"runtime": 25
+					},
+					{
+						"id": 8292032,
+						"episode_number": 54,
+						"season_number": 1,
+						"name": "Do I Have Good Luck?",
+						"air_date": "2013-04-20",
+						"runtime": 25
+					},
+					{
+						"id": 8292033,
+						"episode_number": 55,
+						"season_number": 1,
+						"name": "Distant Goal",
+						"air_date": "2013-04-27",
+						"runtime": 25
+					},
+					{
+						"id": 8292035,
+						"episode_number": 56,
+						"season_number": 1,
+						"name": "Promise to Drink",
+						"air_date": "2013-05-04",
+						"runtime": 25
+					},
+					{
+						"id": 8292036,
+						"episode_number": 57,
+						"season_number": 1,
+						"name": "An Engineer's Switch",
+						"air_date": "2013-05-11",
+						"runtime": 25
+					},
+					{
+						"id": 8292037,
+						"episode_number": 58,
+						"season_number": 1,
+						"name": "Earnest Failure",
+						"air_date": "2013-05-18",
+						"runtime": 25
+					},
+					{
+						"id": 8292038,
+						"episode_number": 59,
+						"season_number": 1,
+						"name": "Promise Sign",
+						"air_date": "2013-05-25",
+						"runtime": 25
+					},
+					{
+						"id": 8292039,
+						"episode_number": 60,
+						"season_number": 1,
+						"name": "Sea Diver and Space Diver",
+						"air_date": "2013-06-01",
+						"runtime": 25
+					},
+					{
+						"id": 8292040,
+						"episode_number": 61,
+						"season_number": 1,
+						"name": "Those Who Wait for Hibito",
+						"air_date": "2013-06-08",
+						"runtime": 25
+					},
+					{
+						"id": 8292042,
+						"episode_number": 62,
+						"season_number": 1,
+						"name": "Those Who Dream Far",
+						"air_date": "2013-06-15",
+						"runtime": 25
+					},
+					{
+						"id": 8292043,
+						"episode_number": 63,
+						"season_number": 1,
+						"name": "Young Excitement",
+						"air_date": "2013-06-22",
+						"runtime": 25
+					},
+					{
+						"id": 8292044,
+						"episode_number": 64,
+						"season_number": 1,
+						"name": "Piece of Cake",
+						"air_date": "2013-06-29",
+						"runtime": 25
+					},
+					{
+						"id": 8292045,
+						"episode_number": 65,
+						"season_number": 1,
+						"name": "Wheelchair Pilot",
+						"air_date": "2013-07-13",
+						"runtime": 25
+					},
+					{
+						"id": 8292047,
+						"episode_number": 66,
+						"season_number": 1,
+						"name": "Two Notebooks",
+						"air_date": "2013-07-20",
+						"runtime": 25
+					},
+					{
+						"id": 8292053,
+						"episode_number": 67,
+						"season_number": 1,
+						"name": "Deneil-ized",
+						"air_date": "2013-07-27",
+						"runtime": 25
+					},
+					{
+						"id": 8292054,
+						"episode_number": 68,
+						"season_number": 1,
+						"name": "Two Keyboards",
+						"air_date": "2013-08-03",
+						"runtime": 25
+					},
+					{
+						"id": 8292056,
+						"episode_number": 69,
+						"season_number": 1,
+						"name": "Next to Hibito",
+						"air_date": "2013-08-10",
+						"runtime": 25
+					},
+					{
+						"id": 8292058,
+						"episode_number": 70,
+						"season_number": 1,
+						"name": "Determination to Give Up",
+						"air_date": "2013-08-17",
+						"runtime": 25
+					},
+					{
+						"id": 8292061,
+						"episode_number": 71,
+						"season_number": 1,
+						"name": "Rehearsal",
+						"air_date": "2013-08-31",
+						"runtime": 25
+					},
+					{
+						"id": 8292062,
+						"episode_number": 72,
+						"season_number": 1,
+						"name": "Hibito's Disorder",
+						"air_date": "2013-09-07",
+						"runtime": 25
+					},
+					{
+						"id": 8292063,
+						"episode_number": 73,
+						"season_number": 1,
+						"name": "A Road on the Roadless Moon",
+						"air_date": "2013-09-14",
+						"runtime": 25
+					},
+					{
+						"id": 8292065,
+						"episode_number": 74,
+						"season_number": 1,
+						"name": "Magic Trick",
+						"air_date": "2013-09-21",
+						"runtime": 25
+					},
+					{
+						"id": 8292067,
+						"episode_number": 75,
+						"season_number": 1,
+						"name": "My Hands",
+						"air_date": "2013-09-28",
+						"runtime": 25
+					},
+					{
+						"id": 8292068,
+						"episode_number": 76,
+						"season_number": 1,
+						"name": "Olga",
+						"air_date": "2013-10-05",
+						"runtime": 25
+					},
+					{
+						"id": 8292070,
+						"episode_number": 77,
+						"season_number": 1,
+						"name": "An Astronaut's Daughter",
+						"air_date": "2013-10-12",
+						"runtime": 25
+					},
+					{
+						"id": 8292072,
+						"episode_number": 78,
+						"season_number": 1,
+						"name": "Out of Time",
+						"air_date": "2013-10-19",
+						"runtime": 25
+					},
+					{
+						"id": 8292073,
+						"episode_number": 79,
+						"season_number": 1,
+						"name": "Olga, Hibito, and Gagarin",
+						"air_date": "2013-10-26",
+						"runtime": 25
+					},
+					{
+						"id": 8292075,
+						"episode_number": 80,
+						"season_number": 1,
+						"name": "Secret",
+						"air_date": "2013-11-02",
+						"runtime": 25
+					},
+					{
+						"id": 8292076,
+						"episode_number": 81,
+						"season_number": 1,
+						"name": "Worst Enemy",
+						"air_date": "2013-11-09",
+						"runtime": 25
+					},
+					{
+						"id": 8292078,
+						"episode_number": 82,
+						"season_number": 1,
+						"name": "Space Family",
+						"air_date": "2013-11-16",
+						"runtime": 25
+					},
+					{
+						"id": 8292080,
+						"episode_number": 83,
+						"season_number": 1,
+						"name": "Kenji and I",
+						"air_date": "2013-11-23",
+						"runtime": 25
+					},
+					{
+						"id": 8292081,
+						"episode_number": 84,
+						"season_number": 1,
+						"name": "Supandaman",
+						"air_date": "2013-11-30",
+						"runtime": 25
+					},
+					{
+						"id": 8292084,
+						"episode_number": 85,
+						"season_number": 1,
+						"name": "On the Moon's Surface",
+						"air_date": "2013-12-07",
+						"runtime": 25
+					},
+					{
+						"id": 8292085,
+						"episode_number": 86,
+						"season_number": 1,
+						"name": "For Tomorrow",
+						"air_date": "2013-12-14",
+						"runtime": 25
+					},
+					{
+						"id": 8292088,
+						"episode_number": 87,
+						"season_number": 1,
+						"name": "To the Place Where I Belong.",
+						"air_date": "2013-12-21",
+						"runtime": 25
+					},
+					{
+						"id": 8292090,
+						"episode_number": 88,
+						"season_number": 1,
+						"name": "Pretty Dog",
+						"air_date": "2014-01-04",
+						"runtime": 25
+					},
+					{
+						"id": 8292091,
+						"episode_number": 89,
+						"season_number": 1,
+						"name": "Last Words",
+						"air_date": "2014-01-11",
+						"runtime": 25
+					},
+					{
+						"id": 8292093,
+						"episode_number": 90,
+						"season_number": 1,
+						"name": "A Small Note and a Big Lucky Charm",
+						"air_date": "2014-01-18",
+						"runtime": 25
+					},
+					{
+						"id": 8292094,
+						"episode_number": 91,
+						"season_number": 1,
+						"name": "How to Help Hibito",
+						"air_date": "2014-01-25",
+						"runtime": 25
+					},
+					{
+						"id": 8292096,
+						"episode_number": 92,
+						"season_number": 1,
+						"name": "Lonely People",
+						"air_date": "2014-02-01",
+						"runtime": 25
+					},
+					{
+						"id": 8292099,
+						"episode_number": 93,
+						"season_number": 1,
+						"name": "In the Corner of My Heart",
+						"air_date": "2014-02-08",
+						"runtime": 25
+					},
+					{
+						"id": 8292100,
+						"episode_number": 94,
+						"season_number": 1,
+						"name": "Exciting Teamwork",
+						"air_date": "2014-02-15",
+						"runtime": 25
+					},
+					{
+						"id": 8292102,
+						"episode_number": 95,
+						"season_number": 1,
+						"name": "Our Future",
+						"air_date": "2014-02-22",
+						"runtime": 25
+					},
+					{
+						"id": 8292103,
+						"episode_number": 96,
+						"season_number": 1,
+						"name": "Astronaut and Father",
+						"air_date": "2014-03-01",
+						"runtime": 25
+					},
+					{
+						"id": 8292105,
+						"episode_number": 97,
+						"season_number": 1,
+						"name": "Won't Go Away",
+						"air_date": "2014-03-08",
+						"runtime": 25
+					},
+					{
+						"id": 8292106,
+						"episode_number": 98,
+						"season_number": 1,
+						"name": "The Ultimate Astronaut",
+						"air_date": "2014-03-15",
+						"runtime": 25
+					},
+					{
+						"id": 8292108,
+						"episode_number": 99,
+						"season_number": 1,
+						"name": "Life Changes, Promises Don't",
+						"air_date": "2014-03-22",
+						"runtime": 25
+					}
+				]
+			},
+			"45209/0": {
+				"episodes": [
+					{
+						"id": 897776,
+						"episode_number": 1,
+						"season_number": 0,
+						"name": "Apo's Dream",
+						"air_date": "2012-03-23",
+						"runtime": 24
+					},
+					{
+						"id": 1033787,
+						"episode_number": 2,
+						"season_number": 0,
+						"name": "Planetarium Special: A Flash of Light",
+						"air_date": "2013-02-22",
+						"runtime": 29
+					},
+					{
+						"id": 1033788,
+						"episode_number": 3,
+						"season_number": 0,
+						"name": "Space Brothers: Number Zero",
+						"air_date": "2014-08-09",
+						"runtime": 24
+					}
+				]
+			},
+			"45209/2": {
+				"episodes": [
+					{
+						"id": 897844,
+						"episode_number": 1,
+						"season_number": 2,
+						"name": "A Big Brother Should Always...",
+						"air_date": "2013-04-06",
+						"runtime": 24
+					},
+					{
+						"id": 897833,
+						"episode_number": 2,
+						"season_number": 2,
+						"name": "Stand on the Moon Together Alive",
+						"air_date": "2013-04-13",
+						"runtime": 24
+					},
+					{
+						"id": 897829,
+						"episode_number": 3,
+						"season_number": 2,
+						"name": "Do I Have Good Luck?",
+						"air_date": "2013-04-20",
+						"runtime": 24
+					},
+					{
+						"id": 897831,
+						"episode_number": 4,
+						"season_number": 2,
+						"name": "Distant Goal",
+						"air_date": "2013-04-27",
+						"runtime": 24
+					},
+					{
+						"id": 897832,
+						"episode_number": 5,
+						"season_number": 2,
+						"name": "Promise to Drink",
+						"air_date": "2013-05-04",
+						"runtime": 24
+					},
+					{
+						"id": 897828,
+						"episode_number": 6,
+						"season_number": 2,
+						"name": "An Engineer's Switch",
+						"air_date": "2013-05-11",
+						"runtime": 24
+					},
+					{
+						"id": 897830,
+						"episode_number": 7,
+						"season_number": 2,
+						"name": "Earnest Failure",
+						"air_date": "2013-05-18",
+						"runtime": 24
+					},
+					{
+						"id": 897834,
+						"episode_number": 8,
+						"season_number": 2,
+						"name": "Promise Sign",
+						"air_date": "2013-05-25",
+						"runtime": 24
+					},
+					{
+						"id": 897837,
+						"episode_number": 9,
+						"season_number": 2,
+						"name": "Sea Diver and Space Diver",
+						"air_date": "2013-06-01",
+						"runtime": 24
+					},
+					{
+						"id": 897836,
+						"episode_number": 10,
+						"season_number": 2,
+						"name": "Those Who Wait for Hibito",
+						"air_date": "2013-06-08",
+						"runtime": 24
+					},
+					{
+						"id": 897835,
+						"episode_number": 11,
+						"season_number": 2,
+						"name": "Those Who Dream Far",
+						"air_date": "2013-06-15",
+						"runtime": 24
+					},
+					{
+						"id": 897838,
+						"episode_number": 12,
+						"season_number": 2,
+						"name": "Young Excitement",
+						"air_date": "2013-06-22",
+						"runtime": 24
+					},
+					{
+						"id": 897847,
+						"episode_number": 13,
+						"season_number": 2,
+						"name": "Piece of Cake",
+						"air_date": "2013-06-29",
+						"runtime": 24
+					},
+					{
+						"id": 897839,
+						"episode_number": 14,
+						"season_number": 2,
+						"name": "Wheelchair Pilot",
+						"air_date": "2013-07-13",
+						"runtime": 24
+					},
+					{
+						"id": 897840,
+						"episode_number": 15,
+						"season_number": 2,
+						"name": "Two Notebooks",
+						"air_date": "2013-07-20",
+						"runtime": 24
+					},
+					{
+						"id": 897841,
+						"episode_number": 16,
+						"season_number": 2,
+						"name": "Deneil-ized!",
+						"air_date": "2013-07-27",
+						"runtime": 24
+					},
+					{
+						"id": 897848,
+						"episode_number": 17,
+						"season_number": 2,
+						"name": "Two Keyboards",
+						"air_date": "2013-08-03",
+						"runtime": 24
+					},
+					{
+						"id": 978721,
+						"episode_number": 18,
+						"season_number": 2,
+						"name": "Next to Hibito",
+						"air_date": "2013-08-10",
+						"runtime": 24
+					},
+					{
+						"id": 897850,
+						"episode_number": 19,
+						"season_number": 2,
+						"name": "Determination to Give Up",
+						"air_date": "2013-08-17",
+						"runtime": 24
+					},
+					{
+						"id": 897849,
+						"episode_number": 20,
+						"season_number": 2,
+						"name": "Rehearsal",
+						"air_date": "2013-08-31",
+						"runtime": 24
+					},
+					{
+						"id": 897846,
+						"episode_number": 21,
+						"season_number": 2,
+						"name": "Hibito's Disorder",
+						"air_date": "2013-09-07",
+						"runtime": 24
+					},
+					{
+						"id": 897845,
+						"episode_number": 22,
+						"season_number": 2,
+						"name": "A Road on the Roadless Moon",
+						"air_date": "2013-09-14",
+						"runtime": 24
+					},
+					{
+						"id": 897842,
+						"episode_number": 23,
+						"season_number": 2,
+						"name": "Magic Trick",
+						"air_date": "2013-09-21",
+						"runtime": 24
+					},
+					{
+						"id": 897843,
+						"episode_number": 24,
+						"season_number": 2,
+						"name": "My Hands",
+						"air_date": "2013-09-28",
+						"runtime": 24
+					},
+					{
+						"id": 897858,
+						"episode_number": 25,
+						"season_number": 2,
+						"name": "Olga",
+						"air_date": "2013-10-05",
+						"runtime": 24
+					},
+					{
+						"id": 978722,
+						"episode_number": 26,
+						"season_number": 2,
+						"name": "An Astronaut's Daughter",
+						"air_date": "2013-10-12",
+						"runtime": 24
+					},
+					{
+						"id": 978723,
+						"episode_number": 27,
+						"season_number": 2,
+						"name": "Out of Time",
+						"air_date": "2013-10-19",
+						"runtime": 24
+					},
+					{
+						"id": 978724,
+						"episode_number": 28,
+						"season_number": 2,
+						"name": "Olga, Hibito and Gagarin",
+						"air_date": "2013-10-26",
+						"runtime": 24
+					},
+					{
+						"id": 897853,
+						"episode_number": 29,
+						"season_number": 2,
+						"name": "Secret",
+						"air_date": "2013-11-02",
+						"runtime": 24
+					},
+					{
+						"id": 897852,
+						"episode_number": 30,
+						"season_number": 2,
+						"name": "Worst Enemy",
+						"air_date": "2013-11-09",
+						"runtime": 24
+					},
+					{
+						"id": 978725,
+						"episode_number": 31,
+						"season_number": 2,
+						"name": "Space Family",
+						"air_date": "2013-11-16",
+						"runtime": 24
+					},
+					{
+						"id": 978726,
+						"episode_number": 32,
+						"season_number": 2,
+						"name": "Kenji and I",
+						"air_date": "2013-11-23",
+						"runtime": 24
+					},
+					{
+						"id": 978727,
+						"episode_number": 33,
+						"season_number": 2,
+						"name": "Supandaman",
+						"air_date": "2013-11-30",
+						"runtime": 24
+					},
+					{
+						"id": 978728,
+						"episode_number": 34,
+						"season_number": 2,
+						"name": "On the Moon's Surface",
+						"air_date": "2013-12-07",
+						"runtime": 24
+					},
+					{
+						"id": 897851,
+						"episode_number": 35,
+						"season_number": 2,
+						"name": "For Tomorrow",
+						"air_date": "2013-12-14",
+						"runtime": 24
+					},
+					{
+						"id": 897854,
+						"episode_number": 36,
+						"season_number": 2,
+						"name": "To the Place Where I Belong",
+						"air_date": "2013-12-21",
+						"runtime": 24
+					},
+					{
+						"id": 897855,
+						"episode_number": 37,
+						"season_number": 2,
+						"name": "Pretty Dog",
+						"air_date": "2014-01-04",
+						"runtime": 24
+					},
+					{
+						"id": 897857,
+						"episode_number": 38,
+						"season_number": 2,
+						"name": "Last Words",
+						"air_date": "2014-01-11",
+						"runtime": 24
+					},
+					{
+						"id": 897856,
+						"episode_number": 39,
+						"season_number": 2,
+						"name": "A Small Note and a Big Lucky Charm",
+						"air_date": "2014-01-18",
+						"runtime": 24
+					},
+					{
+						"id": 978729,
+						"episode_number": 40,
+						"season_number": 2,
+						"name": "How to Help Hibito",
+						"air_date": "2014-01-25",
+						"runtime": 24
+					},
+					{
+						"id": 978730,
+						"episode_number": 41,
+						"season_number": 2,
+						"name": "Lonely People",
+						"air_date": "2014-02-01",
+						"runtime": 24
+					},
+					{
+						"id": 978731,
+						"episode_number": 42,
+						"season_number": 2,
+						"name": "In the Corner of My Heart",
+						"air_date": "2014-02-08",
+						"runtime": 24
+					},
+					{
+						"id": 978732,
+						"episode_number": 43,
+						"season_number": 2,
+						"name": "Exciting Teamwork",
+						"air_date": "2014-02-15",
+						"runtime": 24
+					},
+					{
+						"id": 978733,
+						"episode_number": 44,
+						"season_number": 2,
+						"name": "Our History",
+						"air_date": "2014-02-22",
+						"runtime": 24
+					},
+					{
+						"id": 978734,
+						"episode_number": 45,
+						"season_number": 2,
+						"name": "Astronaut and Father",
+						"air_date": "2014-03-01",
+						"runtime": 24
+					},
+					{
+						"id": 1033784,
+						"episode_number": 46,
+						"season_number": 2,
+						"name": "Won't Go Away",
+						"air_date": "2014-03-08",
+						"runtime": 24
+					},
+					{
+						"id": 1033785,
+						"episode_number": 47,
+						"season_number": 2,
+						"name": "The Ultimate Astronaut",
+						"air_date": "2014-03-15",
+						"runtime": 24
+					},
+					{
+						"id": 1033786,
+						"episode_number": 48,
+						"season_number": 2,
+						"name": "Life Changes, Promises Don't",
+						"air_date": null,
+						"runtime": 24
+					}
+				]
+			}
+		},
+		"seasonTranslations": {
+			"45209/1": {
+				"id": 53816,
+				"translations": [
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "English",
+						"iso_639_1": "en",
+						"iso_3166_1": "US",
+						"english_name": "English"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Português",
+						"iso_639_1": "pt",
+						"iso_3166_1": "BR",
+						"english_name": "Portuguese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "українська",
+						"iso_639_1": "uk",
+						"iso_3166_1": "UA",
+						"english_name": "Ukrainian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"iso_3166_1": "CN",
+						"english_name": "Chinese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "français",
+						"iso_639_1": "fr",
+						"iso_3166_1": "FR",
+						"english_name": "French"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Español",
+						"iso_639_1": "es",
+						"iso_3166_1": "ES",
+						"english_name": "Spanish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "한국어",
+						"iso_639_1": "ko",
+						"iso_3166_1": "KR",
+						"english_name": "Korean"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "русский",
+						"iso_639_1": "ru",
+						"iso_3166_1": "RU",
+						"english_name": "Russian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"iso_3166_1": "TW",
+						"english_name": "Chinese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Italiano",
+						"iso_639_1": "it",
+						"iso_3166_1": "IT",
+						"english_name": "Italian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "polski",
+						"iso_639_1": "pl",
+						"iso_3166_1": "PL",
+						"english_name": "Polish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "日本語",
+						"iso_639_1": "ja",
+						"iso_3166_1": "JP",
+						"english_name": "Japanese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Deutsch",
+						"iso_639_1": "de",
+						"iso_3166_1": "DE",
+						"english_name": "German"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Español",
+						"iso_639_1": "es",
+						"iso_3166_1": "MX",
+						"english_name": "Spanish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "ไทย",
+						"iso_639_1": "th",
+						"iso_3166_1": "TH",
+						"english_name": "Thai"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Nederlands",
+						"iso_639_1": "nl",
+						"iso_3166_1": "NL",
+						"english_name": "Dutch; Flemish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"iso_3166_1": "HK",
+						"english_name": "Chinese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "العربية",
+						"iso_639_1": "ar",
+						"iso_3166_1": "SA",
+						"english_name": "Arabic"
+					},
+					{
+						"data": {
+							"name": "Mùa 1",
+							"overview": "Khi còn trẻ, hai anh em Mutta và Hibito đã hứa với nhau rằng họ sẽ trở thành phi hành gia. Giờ đây, vào năm 2025, Hibito đã theo đuổi ước mơ trở thành người Nhật đầu tiên đặt chân lên mặt trăng nhưng Mutta vừa bị sa thải. Anh trai khiến anh nhớ lại lời hứa thời thơ ấu của họ, và Mutta một lần nữa quyết định hướng tới không gian."
+						},
+						"name": "Tiếng Việt",
+						"iso_639_1": "vi",
+						"iso_3166_1": "VN",
+						"english_name": "Vietnamese"
+					}
+				]
+			},
+			"45209/2": {
+				"id": 53817,
+				"translations": [
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "English",
+						"iso_639_1": "en",
+						"iso_3166_1": "US",
+						"english_name": "English"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Português",
+						"iso_639_1": "pt",
+						"iso_3166_1": "BR",
+						"english_name": "Portuguese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "українська",
+						"iso_639_1": "uk",
+						"iso_3166_1": "UA",
+						"english_name": "Ukrainian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"iso_3166_1": "CN",
+						"english_name": "Chinese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "français",
+						"iso_639_1": "fr",
+						"iso_3166_1": "FR",
+						"english_name": "French"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Español",
+						"iso_639_1": "es",
+						"iso_3166_1": "ES",
+						"english_name": "Spanish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "한국어",
+						"iso_639_1": "ko",
+						"iso_3166_1": "KR",
+						"english_name": "Korean"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "русский",
+						"iso_639_1": "ru",
+						"iso_3166_1": "RU",
+						"english_name": "Russian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"iso_3166_1": "TW",
+						"english_name": "Chinese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Italiano",
+						"iso_639_1": "it",
+						"iso_3166_1": "IT",
+						"english_name": "Italian"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "polski",
+						"iso_639_1": "pl",
+						"iso_3166_1": "PL",
+						"english_name": "Polish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "日本語",
+						"iso_639_1": "ja",
+						"iso_3166_1": "JP",
+						"english_name": "Japanese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Deutsch",
+						"iso_639_1": "de",
+						"iso_3166_1": "DE",
+						"english_name": "German"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Español",
+						"iso_639_1": "es",
+						"iso_3166_1": "MX",
+						"english_name": "Spanish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "ไทย",
+						"iso_639_1": "th",
+						"iso_3166_1": "TH",
+						"english_name": "Thai"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "Nederlands",
+						"iso_639_1": "nl",
+						"iso_3166_1": "NL",
+						"english_name": "Dutch; Flemish"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "汉语",
+						"iso_639_1": "zh",
+						"iso_3166_1": "HK",
+						"english_name": "Chinese"
+					},
+					{
+						"data": {
+							"name": "",
+							"overview": ""
+						},
+						"name": "العربية",
+						"iso_639_1": "ar",
+						"iso_3166_1": "SA",
+						"english_name": "Arabic"
+					},
+					{
+						"data": {
+							"name": "Mùa 2",
+							"overview": ""
+						},
+						"name": "Tiếng Việt",
+						"iso_639_1": "vi",
+						"iso_3166_1": "VN",
+						"english_name": "Vietnamese"
+					}
+				]
+			}
+		},
+		"episodeGroups": {},
+		"episodeGroup": {},
+		"seasonEpisodes": {
+			"tt2267446/1": {
+				"1": "tt5146804",
+				"2": "tt5146840",
+				"3": "tt5146844",
+				"4": "tt5146846",
+				"5": "tt5146848",
+				"6": "tt5153112",
+				"7": "tt5153128",
+				"8": "tt5874282",
+				"9": "tt5874288",
+				"10": "tt5874356",
+				"11": "tt5874358",
+				"12": "tt5874362",
+				"13": "tt5874364",
+				"14": "tt5874366",
+				"15": "tt5874368",
+				"16": "tt5874370",
+				"17": "tt5874372",
+				"18": "tt5874378",
+				"19": "tt5874380",
+				"20": "tt5874382",
+				"21": "tt5877162",
+				"22": "tt5877164",
+				"23": "tt5877184",
+				"24": "tt5877194",
+				"25": "tt5877200",
+				"26": "tt5877206",
+				"27": "tt5877208",
+				"28": "tt5877210",
+				"29": "tt5877214",
+				"30": "tt5877218",
+				"31": "tt5879900",
+				"32": "tt5879904",
+				"33": "tt5879910",
+				"34": "tt5879914",
+				"35": "tt5879922",
+				"36": "tt5879924",
+				"37": "tt5879930",
+				"38": "tt5879934",
+				"39": "tt5879942",
+				"40": "tt5879940",
+				"41": "tt5879950",
+				"42": "tt5879958",
+				"43": "tt5879976",
+				"44": "tt5879980",
+				"45": "tt5879982",
+				"46": "tt5879984",
+				"47": "tt5879990",
+				"48": "tt5879994",
+				"49": "tt5879996",
+				"50": "tt5880000",
+				"51": "tt5880004",
+				"52": "tt5889220",
+				"53": "tt5889224",
+				"54": "tt5889226",
+				"55": "tt5889228",
+				"56": "tt5889230",
+				"57": "tt5889232",
+				"58": "tt5889234",
+				"59": "tt5889236",
+				"60": "tt5889238",
+				"61": "tt5889240",
+				"62": "tt5889242",
+				"63": "tt5889244",
+				"64": "tt5889246",
+				"65": "tt5889248",
+				"66": "tt5889250",
+				"67": "tt5889252",
+				"68": "tt5889256",
+				"69": "tt5889258",
+				"70": "tt5889260",
+				"71": "tt5889262",
+				"72": "tt7158836",
+				"73": "tt7158842",
+				"74": "tt7160228",
+				"75": "tt7158844",
+				"76": "tt10295672",
+				"77": "tt10303470",
+				"78": "tt10303474",
+				"79": "tt10303478",
+				"80": "tt10303480",
+				"81": "tt10303486",
+				"82": "tt10303490",
+				"83": "tt10303494",
+				"84": "tt10303500",
+				"85": "tt10303506",
+				"86": "tt10303518",
+				"87": "tt10303522",
+				"88": "tt10303524",
+				"89": "tt10303532",
+				"90": "tt10303534",
+				"91": "tt10303538",
+				"92": "tt10303540",
+				"93": "tt10303542",
+				"94": "tt10303548",
+				"95": "tt10303552",
+				"96": "tt10303556",
+				"97": "tt10303564",
+				"98": "tt10303572",
+				"99": "tt10303584"
+			}
+		},
+		"identifier": {},
+		"searchTv": {},
+		"imdbSeries": {
+			"tt2267446": {
+				"titleType": "tvSeries",
+				"title": "Space Brothers",
+				"episodes": [
+					{
+						"season": 1,
+						"episode": 1,
+						"name": "Little Brother Hibito and Big Brother Mutta"
+					},
+					{
+						"season": 1,
+						"episode": 2,
+						"name": "My Shining Star"
+					},
+					{
+						"season": 1,
+						"episode": 3,
+						"name": "The Man with the Advantage and the Running Female Doctor"
+					},
+					{
+						"season": 1,
+						"episode": 4,
+						"name": "Next to Hibito"
+					},
+					{
+						"season": 1,
+						"episode": 5,
+						"name": "Days of Missing"
+					},
+					{
+						"season": 1,
+						"episode": 6,
+						"name": "Et Cetera in My Head"
+					},
+					{
+						"season": 1,
+						"episode": 7,
+						"name": "Dear Hibito"
+					},
+					{
+						"season": 1,
+						"episode": 8,
+						"name": "Smoky Heaven"
+					},
+					{
+						"season": 1,
+						"episode": 9,
+						"name": "Individual Resolve"
+					},
+					{
+						"season": 1,
+						"episode": 10,
+						"name": "Running Bus"
+					},
+					{
+						"season": 1,
+						"episode": 11,
+						"name": "Trapped Rivals"
+					},
+					{
+						"season": 1,
+						"episode": 12,
+						"name": "My Name Is Itou Serika"
+					},
+					{
+						"season": 1,
+						"episode": 13,
+						"name": "3-D Ant"
+					},
+					{
+						"season": 1,
+						"episode": 14,
+						"name": "Broken Glasses and the Sole of the Foot"
+					},
+					{
+						"season": 1,
+						"episode": 15,
+						"name": "Let's Talk About Space"
+					},
+					{
+						"season": 1,
+						"episode": 16,
+						"name": "Alarm, But No Clock"
+					},
+					{
+						"season": 1,
+						"episode": 17,
+						"name": "The Culprit Is in the Room"
+					},
+					{
+						"season": 1,
+						"episode": 18,
+						"name": "Roo-ra! Kenji!"
+					},
+					{
+						"season": 1,
+						"episode": 19,
+						"name": "The Day Before Goodbye"
+					},
+					{
+						"season": 1,
+						"episode": 20,
+						"name": "The Worst Possible Punishment"
+					},
+					{
+						"season": 1,
+						"episode": 21,
+						"name": "A Long-Awaited Glimpse of the Sky"
+					},
+					{
+						"season": 1,
+						"episode": 22,
+						"name": "Working on the Dream"
+					},
+					{
+						"season": 1,
+						"episode": 23,
+						"name": "Father, Son, and Mutta Claus"
+					},
+					{
+						"season": 1,
+						"episode": 24,
+						"name": "The Worst Possible Interviewer"
+					},
+					{
+						"season": 1,
+						"episode": 25,
+						"name": "Sonic Little Brother Training Big Brother"
+					},
+					{
+						"season": 1,
+						"episode": 26,
+						"name": "Painful Interview"
+					},
+					{
+						"season": 1,
+						"episode": 27,
+						"name": "One Question"
+					},
+					{
+						"season": 1,
+						"episode": 28,
+						"name": "Miracle of Doha"
+					},
+					{
+						"season": 1,
+						"episode": 29,
+						"name": "Night Before Launch"
+					},
+					{
+						"season": 1,
+						"episode": 30,
+						"name": "Dog, Old Man, and Alexander"
+					},
+					{
+						"season": 1,
+						"episode": 31,
+						"name": "Rocket Road"
+					},
+					{
+						"season": 1,
+						"episode": 32,
+						"name": "A Private Place"
+					},
+					{
+						"season": 1,
+						"episode": 33,
+						"name": "Moon Rabbit"
+					},
+					{
+						"season": 1,
+						"episode": 34,
+						"name": "Pug and Hug on a Moonlit Night"
+					},
+					{
+						"season": 1,
+						"episode": 35,
+						"name": "From the Little Corner of a Big Facility"
+					},
+					{
+						"season": 1,
+						"episode": 36,
+						"name": "Dancing Astronaut"
+					},
+					{
+						"season": 1,
+						"episode": 37,
+						"name": "Two Men in the Park"
+					},
+					{
+						"season": 1,
+						"episode": 38,
+						"name": "Eleventh E-mail"
+					},
+					{
+						"season": 1,
+						"episode": 39,
+						"name": "Lunar Illusions"
+					},
+					{
+						"season": 1,
+						"episode": 40,
+						"name": "Heaven and Hell"
+					},
+					{
+						"season": 1,
+						"episode": 41,
+						"name": "Eighty Minutes to Live"
+					},
+					{
+						"season": 1,
+						"episode": 42,
+						"name": "Hibito's Choice"
+					},
+					{
+						"season": 1,
+						"episode": 43,
+						"name": "Brian"
+					},
+					{
+						"season": 1,
+						"episode": 44,
+						"name": "Three Astronauts"
+					},
+					{
+						"season": 1,
+						"episode": 45,
+						"name": "Five Blue Rangers"
+					},
+					{
+						"season": 1,
+						"episode": 46,
+						"name": "Number One Restless Guy"
+					},
+					{
+						"season": 1,
+						"episode": 47,
+						"name": "The First Promise"
+					},
+					{
+						"season": 1,
+						"episode": 48,
+						"name": "Always Have a Pedometer in Your Heart"
+					},
+					{
+						"season": 1,
+						"episode": 49,
+						"name": "Nitta the Leader"
+					},
+					{
+						"season": 1,
+						"episode": 50,
+						"name": "Nitta and Mutta"
+					},
+					{
+						"season": 1,
+						"episode": 51,
+						"name": "Living Stone"
+					},
+					{
+						"season": 1,
+						"episode": 52,
+						"name": "A Big Brother Should Always..."
+					},
+					{
+						"season": 1,
+						"episode": 53,
+						"name": "Stand on the Moon Together Alive"
+					},
+					{
+						"season": 1,
+						"episode": 54,
+						"name": "Do I Have Good Luck?"
+					},
+					{
+						"season": 1,
+						"episode": 55,
+						"name": "Distant Goal"
+					},
+					{
+						"season": 1,
+						"episode": 56,
+						"name": "Promise to Drink"
+					},
+					{
+						"season": 1,
+						"episode": 57,
+						"name": "An Engineer's Switch"
+					},
+					{
+						"season": 1,
+						"episode": 58,
+						"name": "Earnest Failure"
+					},
+					{
+						"season": 1,
+						"episode": 59,
+						"name": "Promise Sign"
+					},
+					{
+						"season": 1,
+						"episode": 60,
+						"name": "Sea Diver and Space Diver"
+					},
+					{
+						"season": 1,
+						"episode": 61,
+						"name": "Those Who Wait for Hibito"
+					},
+					{
+						"season": 1,
+						"episode": 62,
+						"name": "Those Who Dream Far"
+					},
+					{
+						"season": 1,
+						"episode": 63,
+						"name": "Young Excitement"
+					},
+					{
+						"season": 1,
+						"episode": 64,
+						"name": "Piece of Cake"
+					},
+					{
+						"season": 1,
+						"episode": 65,
+						"name": "Wheelchair Pilot"
+					},
+					{
+						"season": 1,
+						"episode": 66,
+						"name": "Two Notebooks"
+					},
+					{
+						"season": 1,
+						"episode": 67,
+						"name": "Deneil-ized"
+					},
+					{
+						"season": 1,
+						"episode": 68,
+						"name": "Two Keyboards"
+					},
+					{
+						"season": 1,
+						"episode": 69,
+						"name": "Next to Hibito"
+					},
+					{
+						"season": 1,
+						"episode": 70,
+						"name": "Determination to Give Up"
+					},
+					{
+						"season": 1,
+						"episode": 71,
+						"name": "Rehearsal"
+					},
+					{
+						"season": 1,
+						"episode": 72,
+						"name": "Hibito's Disorder"
+					},
+					{
+						"season": 1,
+						"episode": 73,
+						"name": "A Road on the Roadless Moon"
+					},
+					{
+						"season": 1,
+						"episode": 74,
+						"name": "Magic Trick"
+					},
+					{
+						"season": 1,
+						"episode": 75,
+						"name": "My Hands"
+					},
+					{
+						"season": 1,
+						"episode": 76,
+						"name": "Olga"
+					},
+					{
+						"season": 1,
+						"episode": 77,
+						"name": "An Astronaut's Daughter"
+					},
+					{
+						"season": 1,
+						"episode": 78,
+						"name": "Out of Time"
+					},
+					{
+						"season": 1,
+						"episode": 79,
+						"name": "Olga, Hibito, and Gagarin"
+					},
+					{
+						"season": 1,
+						"episode": 80,
+						"name": "Secret"
+					},
+					{
+						"season": 1,
+						"episode": 81,
+						"name": "Worst Enemy"
+					},
+					{
+						"season": 1,
+						"episode": 82,
+						"name": "Space Family"
+					},
+					{
+						"season": 1,
+						"episode": 83,
+						"name": "Kenji and I"
+					},
+					{
+						"season": 1,
+						"episode": 84,
+						"name": "Supandaman"
+					},
+					{
+						"season": 1,
+						"episode": 85,
+						"name": "On the Moon"
+					},
+					{
+						"season": 1,
+						"episode": 86,
+						"name": "For Tomorrow"
+					},
+					{
+						"season": 1,
+						"episode": 87,
+						"name": "To the Place Where I Belong"
+					},
+					{
+						"season": 1,
+						"episode": 88,
+						"name": "Pretty Dog"
+					},
+					{
+						"season": 1,
+						"episode": 89,
+						"name": "Last Words"
+					},
+					{
+						"season": 1,
+						"episode": 90,
+						"name": "A Small Note and a Big Lucky Charm"
+					},
+					{
+						"season": 1,
+						"episode": 91,
+						"name": "How to Help Hibito"
+					},
+					{
+						"season": 1,
+						"episode": 92,
+						"name": "Lonely People"
+					},
+					{
+						"season": 1,
+						"episode": 93,
+						"name": "In the Corner of My Heart"
+					},
+					{
+						"season": 1,
+						"episode": 94,
+						"name": "Exciting Teamwork"
+					},
+					{
+						"season": 1,
+						"episode": 95,
+						"name": "Our Future"
+					},
+					{
+						"season": 1,
+						"episode": 96,
+						"name": "Astronaut and Father"
+					},
+					{
+						"season": 1,
+						"episode": 97,
+						"name": "Won't Go Away"
+					},
+					{
+						"season": 1,
+						"episode": 98,
+						"name": "The Ultimate Astronaut"
+					},
+					{
+						"season": 1,
+						"episode": 99,
+						"name": "Life Changes, Promises Don't"
+					}
+				]
+			}
+		},
+		"episodeIds": {},
+		"tvdbEpisodes": {
+			"256705": {
+				"data": {
+					"episodes": [
+						{
+							"id": 4330493,
+							"name": null,
+							"aired": "2012-03-23",
+							"runtime": 16,
+							"number": 1,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 4745819,
+							"name": "宇宙兄弟 一点のひかり",
+							"aired": "2013-02-22",
+							"runtime": 39,
+							"number": 2,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 4745822,
+							"name": "宇宙兄弟#0",
+							"aired": "2014-08-09",
+							"runtime": 90,
+							"number": 3,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 5311521,
+							"name": null,
+							"aired": null,
+							"runtime": 129,
+							"number": 4,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 4278327,
+							"name": "弟ヒビトと兄ムッタ",
+							"aired": "2012-04-01",
+							"runtime": 25,
+							"number": 1,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297175,
+							"name": "俺の金ピカ",
+							"aired": "2012-04-08",
+							"runtime": 25,
+							"number": 2,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297176,
+							"name": "有利な男と走る女医",
+							"aired": "2012-04-15",
+							"runtime": 25,
+							"number": 3,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297177,
+							"name": "日々人の隣",
+							"aired": "2012-04-22",
+							"runtime": 25,
+							"number": 4,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297179,
+							"name": "足りない日々",
+							"aired": "2012-04-29",
+							"runtime": 25,
+							"number": 5,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297180,
+							"name": "頭にまつわるエトセトラ",
+							"aired": "2012-05-06",
+							"runtime": 25,
+							"number": 6,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297181,
+							"name": "拝啓日々人",
+							"aired": "2012-05-13",
+							"runtime": 25,
+							"number": 7,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297182,
+							"name": "白煙天国",
+							"aired": "2012-05-20",
+							"runtime": 25,
+							"number": 8,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297183,
+							"name": "それぞれの覚悟",
+							"aired": "2012-05-27",
+							"runtime": 25,
+							"number": 9,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297184,
+							"name": "バスバス走る",
+							"aired": "2012-06-03",
+							"runtime": 25,
+							"number": 10,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297185,
+							"name": "閉じ込められたライバル達",
+							"aired": "2012-06-10",
+							"runtime": 25,
+							"number": 11,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297186,
+							"name": "私の名前は伊東せりかです",
+							"aired": "2012-06-17",
+							"runtime": 25,
+							"number": 12,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341554,
+							"name": "3次元アリ",
+							"aired": "2012-06-24",
+							"runtime": 25,
+							"number": 13,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341555,
+							"name": "壊れたメガネと足の裏",
+							"aired": "2012-07-01",
+							"runtime": 25,
+							"number": 14,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341556,
+							"name": "宇宙の話をしよう",
+							"aired": "2012-07-08",
+							"runtime": 25,
+							"number": 15,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341557,
+							"name": "アラームアリ時計ナシ",
+							"aired": "2012-07-15",
+							"runtime": 25,
+							"number": 16,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341558,
+							"name": "犯人はこの中にいる",
+							"aired": "2012-07-22",
+							"runtime": 25,
+							"number": 17,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341559,
+							"name": "かぺ!けんじ!",
+							"aired": "2012-07-29",
+							"runtime": 25,
+							"number": 18,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341560,
+							"name": "さらばの前の日",
+							"aired": "2012-08-05",
+							"runtime": 25,
+							"number": 19,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341561,
+							"name": "一番酷い仕打ち",
+							"aired": "2012-08-12",
+							"runtime": 25,
+							"number": 20,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341562,
+							"name": "久しぶりの空",
+							"aired": "2012-08-19",
+							"runtime": 25,
+							"number": 21,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341563,
+							"name": "夢の途中",
+							"aired": "2012-09-02",
+							"runtime": 25,
+							"number": 22,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341564,
+							"name": "親父と息子とムッタクロース",
+							"aired": "2012-09-09",
+							"runtime": 25,
+							"number": 23,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341565,
+							"name": "最悪の審査員",
+							"aired": "2012-09-16",
+							"runtime": 25,
+							"number": 24,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4363156,
+							"name": "マッハの弟 筋トレ兄",
+							"aired": "2012-09-23",
+							"runtime": 25,
+							"number": 25,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4363157,
+							"name": "痛みを伴う面接",
+							"aired": "2012-09-30",
+							"runtime": 25,
+							"number": 26,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408689,
+							"name": "一つの質問",
+							"aired": "2012-10-07",
+							"runtime": 25,
+							"number": 27,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408746,
+							"name": "ドーハのきせき",
+							"aired": "2012-10-14",
+							"runtime": 25,
+							"number": 28,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408747,
+							"name": "打ち上げ前夜",
+							"aired": "2012-10-21",
+							"runtime": 25,
+							"number": 29,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408748,
+							"name": "犬とじじいとアレクサンダー",
+							"aired": "2012-10-28",
+							"runtime": 25,
+							"number": 30,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408749,
+							"name": "ロケットロード",
+							"aired": "2012-11-04",
+							"runtime": 25,
+							"number": 31,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408750,
+							"name": "入ってはいけない場所",
+							"aired": "2012-11-11",
+							"runtime": 25,
+							"number": 32,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408751,
+							"name": "月のウサギ",
+							"aired": "2012-11-18",
+							"runtime": 25,
+							"number": 33,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408752,
+							"name": "月夜の晩にパグとハグ",
+							"aired": "2012-11-25",
+							"runtime": 25,
+							"number": 34,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408753,
+							"name": "だだっ広い施設のほんの一角から",
+							"aired": "2012-12-02",
+							"runtime": 25,
+							"number": 35,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408754,
+							"name": "踊る宇宙飛行士",
+							"aired": "2012-12-09",
+							"runtime": 25,
+							"number": 36,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408755,
+							"name": "公園におっさん2人",
+							"aired": "2012-12-16",
+							"runtime": 25,
+							"number": 37,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408756,
+							"name": "11件目のメール",
+							"aired": "2012-12-23",
+							"runtime": 25,
+							"number": 38,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4420761,
+							"name": "月の錯覚",
+							"aired": "2013-01-06",
+							"runtime": 25,
+							"number": 39,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463829,
+							"name": "天国で地獄",
+							"aired": "2013-01-13",
+							"runtime": 25,
+							"number": 40,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463830,
+							"name": "あと80分の命",
+							"aired": "2013-01-20",
+							"runtime": 25,
+							"number": 41,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463831,
+							"name": "日々人の選択",
+							"aired": "2013-01-27",
+							"runtime": 25,
+							"number": 42,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463832,
+							"name": "ブライアン",
+							"aired": "2013-02-03",
+							"runtime": 25,
+							"number": 43,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463833,
+							"name": "3人の宇宙飛行士",
+							"aired": "2013-02-10",
+							"runtime": 25,
+							"number": 44,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463834,
+							"name": "5人の青レンジャー",
+							"aired": "2013-02-17",
+							"runtime": 25,
+							"number": 45,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463836,
+							"name": "せっかちやろうナンバーワン",
+							"aired": "2013-02-24",
+							"runtime": 25,
+							"number": 46,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463837,
+							"name": "最初の約束",
+							"aired": "2013-03-03",
+							"runtime": 25,
+							"number": 47,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463838,
+							"name": "心にいつも万歩計を",
+							"aired": "2013-03-10",
+							"runtime": 25,
+							"number": 48,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463839,
+							"name": "リーダー新田",
+							"aired": "2013-03-17",
+							"runtime": 25,
+							"number": 49,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463841,
+							"name": "ニッタとムッタ",
+							"aired": "2013-03-24",
+							"runtime": 25,
+							"number": 50,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4519479,
+							"name": "生きた石コロ",
+							"aired": "2013-03-31",
+							"runtime": 25,
+							"number": 51,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4527473,
+							"name": "兄とは常に",
+							"aired": "2013-04-06",
+							"runtime": 25,
+							"number": 1,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527474,
+							"name": "生きて二人で月に立とう",
+							"aired": "2013-04-13",
+							"runtime": 25,
+							"number": 2,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527475,
+							"name": "俺には運がある?",
+							"aired": "2013-04-20",
+							"runtime": 25,
+							"number": 3,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527476,
+							"name": "遠すぎるゴール",
+							"aired": "2013-04-27",
+							"runtime": 25,
+							"number": 4,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527477,
+							"name": "酒の約束",
+							"aired": "2013-05-04",
+							"runtime": 25,
+							"number": 5,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527478,
+							"name": "技術者のスイッチ",
+							"aired": "2013-05-11",
+							"runtime": 25,
+							"number": 6,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527479,
+							"name": "本気の失敗",
+							"aired": "2013-05-18",
+							"runtime": 25,
+							"number": 7,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527480,
+							"name": "誓いのサイン",
+							"aired": "2013-05-25",
+							"runtime": 25,
+							"number": 8,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527481,
+							"name": "海人と宇宙人",
+							"aired": "2013-06-01",
+							"runtime": 25,
+							"number": 9,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527482,
+							"name": "日々人を待つ人々",
+							"aired": "2013-06-08",
+							"runtime": 25,
+							"number": 10,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527483,
+							"name": "遥か遠くを望む人",
+							"aired": "2013-06-15",
+							"runtime": 25,
+							"number": 11,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527484,
+							"name": "若き日のドキドキ",
+							"aired": "2013-06-22",
+							"runtime": 25,
+							"number": 12,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561480,
+							"name": "一切れのケーキ",
+							"aired": "2013-06-29",
+							"runtime": 25,
+							"number": 13,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561481,
+							"name": "車イスのパイロット",
+							"aired": "2013-07-13",
+							"runtime": 25,
+							"number": 14,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561482,
+							"name": "二つのノート",
+							"aired": "2013-07-20",
+							"runtime": 25,
+							"number": 15,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561483,
+							"name": "デニール化",
+							"aired": "2013-07-27",
+							"runtime": 25,
+							"number": 16,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561484,
+							"name": "二つの鍵盤",
+							"aired": "2013-08-03",
+							"runtime": 25,
+							"number": 17,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561485,
+							"name": "日々人に並ぶ",
+							"aired": "2013-08-10",
+							"runtime": 25,
+							"number": 18,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561486,
+							"name": "諦めのような覚悟",
+							"aired": "2013-08-17",
+							"runtime": 25,
+							"number": 19,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561487,
+							"name": "リハーサル",
+							"aired": "2013-08-31",
+							"runtime": 25,
+							"number": 20,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561488,
+							"name": "日々人の障害",
+							"aired": "2013-09-07",
+							"runtime": 25,
+							"number": 21,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561489,
+							"name": "道なき月に道を",
+							"aired": "2013-09-14",
+							"runtime": 25,
+							"number": 22,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561490,
+							"name": "魔法の裏技",
+							"aired": "2013-09-21",
+							"runtime": 25,
+							"number": 23,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561491,
+							"name": "わたしの両手",
+							"aired": "2013-09-28",
+							"runtime": 25,
+							"number": 24,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659607,
+							"name": "オリガ",
+							"aired": "2013-10-05",
+							"runtime": 25,
+							"number": 25,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659608,
+							"name": "宇宙飛行士の娘",
+							"aired": "2013-10-12",
+							"runtime": 25,
+							"number": 26,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659609,
+							"name": "時間切れ",
+							"aired": "2013-10-19",
+							"runtime": 25,
+							"number": 27,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659610,
+							"name": "オリガとヒビトとガガーリン",
+							"aired": "2013-10-26",
+							"runtime": 25,
+							"number": 28,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659611,
+							"name": "秘密",
+							"aired": "2013-11-02",
+							"runtime": 25,
+							"number": 29,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659612,
+							"name": "一番の敵",
+							"aired": "2013-11-09",
+							"runtime": 25,
+							"number": 30,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659613,
+							"name": "宇宙家族",
+							"aired": "2013-11-16",
+							"runtime": 25,
+							"number": 31,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659614,
+							"name": "俺とケンジ",
+							"aired": "2013-11-23",
+							"runtime": 25,
+							"number": 32,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659615,
+							"name": "スーパンダマン",
+							"aired": "2013-11-30",
+							"runtime": 25,
+							"number": 33,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659616,
+							"name": "月面にいた",
+							"aired": "2013-12-07",
+							"runtime": 25,
+							"number": 34,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659617,
+							"name": "明日のために",
+							"aired": "2013-12-14",
+							"runtime": 25,
+							"number": 35,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659618,
+							"name": "自分の場所へ",
+							"aired": "2013-12-21",
+							"runtime": 25,
+							"number": 36,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659619,
+							"name": "プリティ・ドッグ",
+							"aired": "2014-01-04",
+							"runtime": 25,
+							"number": 37,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659620,
+							"name": "最後の言葉",
+							"aired": "2014-01-11",
+							"runtime": 25,
+							"number": 38,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659621,
+							"name": "小っちゃいメモとでっかいお守り",
+							"aired": "2014-01-18",
+							"runtime": 25,
+							"number": 39,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745827,
+							"name": "ヒビトの救い方",
+							"aired": "2014-01-25",
+							"runtime": 25,
+							"number": 40,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745829,
+							"name": "孤独な彼ら",
+							"aired": "2014-02-01",
+							"runtime": 25,
+							"number": 41,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745830,
+							"name": "心の片隅に",
+							"aired": "2014-02-08",
+							"runtime": 25,
+							"number": 42,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745831,
+							"name": "ワクワクチームワーク",
+							"aired": "2014-02-15",
+							"runtime": 25,
+							"number": 43,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745833,
+							"name": "俺らの将来",
+							"aired": "2014-02-22",
+							"runtime": 25,
+							"number": 44,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745834,
+							"name": "宇宙飛行士であり父であり",
+							"aired": "2014-03-01",
+							"runtime": 25,
+							"number": 45,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745835,
+							"name": "消えないんだ",
+							"aired": "2014-03-08",
+							"runtime": 25,
+							"number": 46,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745836,
+							"name": "最強の宇宙飛行士",
+							"aired": "2014-03-15",
+							"runtime": 25,
+							"number": 47,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745837,
+							"name": "人生可変、約束不変",
+							"aired": "2014-03-22",
+							"runtime": 25,
+							"number": 48,
+							"seasonNumber": 2,
+							"isMovie": 0
+						}
+					]
+				}
+			},
+			"256705/eng": {
+				"data": {
+					"episodes": [
+						{
+							"id": 4330493,
+							"name": "Apo's Dream",
+							"aired": "2012-03-23",
+							"runtime": 16,
+							"number": 1,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 4745819,
+							"name": "Planetarium Special: A Flash of Light",
+							"aired": "2013-02-22",
+							"runtime": 39,
+							"number": 2,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 4745822,
+							"name": "Space Brothers: Number Zero",
+							"aired": "2014-08-09",
+							"runtime": 90,
+							"number": 3,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 5311521,
+							"name": "Live action",
+							"aired": null,
+							"runtime": 129,
+							"number": 4,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 4278327,
+							"name": "Little Brother Hibito and Big Brother Mutta",
+							"aired": "2012-04-01",
+							"runtime": 25,
+							"number": 1,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297175,
+							"name": "My Shining Star",
+							"aired": "2012-04-08",
+							"runtime": 25,
+							"number": 2,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297176,
+							"name": "The Man With the Advantage and the Running Female Doctor",
+							"aired": "2012-04-15",
+							"runtime": 25,
+							"number": 3,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297177,
+							"name": "Next to Hibito",
+							"aired": "2012-04-22",
+							"runtime": 25,
+							"number": 4,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297179,
+							"name": "Days of Missing",
+							"aired": "2012-04-29",
+							"runtime": 25,
+							"number": 5,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297180,
+							"name": "Et Cetera in My Head",
+							"aired": "2012-05-06",
+							"runtime": 25,
+							"number": 6,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297181,
+							"name": "Dear Hibito",
+							"aired": "2012-05-13",
+							"runtime": 25,
+							"number": 7,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297182,
+							"name": "Smoky Heaven",
+							"aired": "2012-05-20",
+							"runtime": 25,
+							"number": 8,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297183,
+							"name": "Individual Resolve",
+							"aired": "2012-05-27",
+							"runtime": 25,
+							"number": 9,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297184,
+							"name": "Running Bus",
+							"aired": "2012-06-03",
+							"runtime": 25,
+							"number": 10,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297185,
+							"name": "Trapped Rivals",
+							"aired": "2012-06-10",
+							"runtime": 25,
+							"number": 11,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4297186,
+							"name": "My Name Is Itou Serika",
+							"aired": "2012-06-17",
+							"runtime": 25,
+							"number": 12,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341554,
+							"name": "3-D Ant",
+							"aired": "2012-06-24",
+							"runtime": 25,
+							"number": 13,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341555,
+							"name": "Broken Glasses and the Sole of the Foot",
+							"aired": "2012-07-01",
+							"runtime": 25,
+							"number": 14,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341556,
+							"name": "Let's Talk About Space",
+							"aired": "2012-07-08",
+							"runtime": 25,
+							"number": 15,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341557,
+							"name": "Alarm, But No Clock",
+							"aired": "2012-07-15",
+							"runtime": 25,
+							"number": 16,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341558,
+							"name": "The Culprit is in the Room",
+							"aired": "2012-07-22",
+							"runtime": 25,
+							"number": 17,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341559,
+							"name": "Ka-pe! Kenji!",
+							"aired": "2012-07-29",
+							"runtime": 25,
+							"number": 18,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341560,
+							"name": "The Day Before Goodbye",
+							"aired": "2012-08-05",
+							"runtime": 25,
+							"number": 19,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341561,
+							"name": "The Worst Possible Punishment",
+							"aired": "2012-08-12",
+							"runtime": 25,
+							"number": 20,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341562,
+							"name": "A Long-Awaited Glimpse of the Sky",
+							"aired": "2012-08-19",
+							"runtime": 25,
+							"number": 21,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341563,
+							"name": "Working on the Dream",
+							"aired": "2012-09-02",
+							"runtime": 25,
+							"number": 22,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341564,
+							"name": "Father, Son, and Mutta Claus",
+							"aired": "2012-09-09",
+							"runtime": 25,
+							"number": 23,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4341565,
+							"name": "The Worst Possible Interviewer",
+							"aired": "2012-09-16",
+							"runtime": 25,
+							"number": 24,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4363156,
+							"name": "Sonic Little Brother Training Big Brother",
+							"aired": "2012-09-23",
+							"runtime": 25,
+							"number": 25,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4363157,
+							"name": "Painful Interview",
+							"aired": "2012-09-30",
+							"runtime": 25,
+							"number": 26,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408689,
+							"name": "One Question",
+							"aired": "2012-10-07",
+							"runtime": 25,
+							"number": 27,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408746,
+							"name": "Miracle of Doha",
+							"aired": "2012-10-14",
+							"runtime": 25,
+							"number": 28,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408747,
+							"name": "Night Before Launch",
+							"aired": "2012-10-21",
+							"runtime": 25,
+							"number": 29,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408748,
+							"name": "Dog, Old Man, and Alexander",
+							"aired": "2012-10-28",
+							"runtime": 25,
+							"number": 30,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408749,
+							"name": "Rocket Road",
+							"aired": "2012-11-04",
+							"runtime": 25,
+							"number": 31,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408750,
+							"name": "A Private Place",
+							"aired": "2012-11-11",
+							"runtime": 25,
+							"number": 32,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408751,
+							"name": "Moon Rabbit",
+							"aired": "2012-11-18",
+							"runtime": 25,
+							"number": 33,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408752,
+							"name": "Pug and Hug on a Moonlit Night",
+							"aired": "2012-11-25",
+							"runtime": 25,
+							"number": 34,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408753,
+							"name": "From the Little Corner of a Big Facility",
+							"aired": "2012-12-02",
+							"runtime": 25,
+							"number": 35,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408754,
+							"name": "Dancing Astronaut",
+							"aired": "2012-12-09",
+							"runtime": 25,
+							"number": 36,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408755,
+							"name": "Two Men in the Park",
+							"aired": "2012-12-16",
+							"runtime": 25,
+							"number": 37,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4408756,
+							"name": "Eleventh E-mail",
+							"aired": "2012-12-23",
+							"runtime": 25,
+							"number": 38,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4420761,
+							"name": "Lunar Illusions",
+							"aired": "2013-01-06",
+							"runtime": 25,
+							"number": 39,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463829,
+							"name": "Heaven and Hell",
+							"aired": "2013-01-13",
+							"runtime": 25,
+							"number": 40,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463830,
+							"name": "Eighty Minutes to Live",
+							"aired": "2013-01-20",
+							"runtime": 25,
+							"number": 41,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463831,
+							"name": "Hibito's Choice",
+							"aired": "2013-01-27",
+							"runtime": 25,
+							"number": 42,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463832,
+							"name": "Brian",
+							"aired": "2013-02-03",
+							"runtime": 25,
+							"number": 43,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463833,
+							"name": "Three Astronauts",
+							"aired": "2013-02-10",
+							"runtime": 25,
+							"number": 44,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463834,
+							"name": "Five Blue Rangers",
+							"aired": "2013-02-17",
+							"runtime": 25,
+							"number": 45,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463836,
+							"name": "Number One Restless Guy",
+							"aired": "2013-02-24",
+							"runtime": 25,
+							"number": 46,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463837,
+							"name": "The First Promise",
+							"aired": "2013-03-03",
+							"runtime": 25,
+							"number": 47,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463838,
+							"name": "Always Have a Pedometer in Your Heart",
+							"aired": "2013-03-10",
+							"runtime": 25,
+							"number": 48,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463839,
+							"name": "Nitta the Leader",
+							"aired": "2013-03-17",
+							"runtime": 25,
+							"number": 49,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4463841,
+							"name": "Nitta and Mutta",
+							"aired": "2013-03-24",
+							"runtime": 25,
+							"number": 50,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4519479,
+							"name": "Living Stone",
+							"aired": "2013-03-31",
+							"runtime": 25,
+							"number": 51,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 4527473,
+							"name": "A Big Brother is Always...",
+							"aired": "2013-04-06",
+							"runtime": 25,
+							"number": 1,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527474,
+							"name": "Stand on the Moon Together Alive",
+							"aired": "2013-04-13",
+							"runtime": 25,
+							"number": 2,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527475,
+							"name": "Do I Have Good Luck?",
+							"aired": "2013-04-20",
+							"runtime": 25,
+							"number": 3,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527476,
+							"name": "Distant Goal",
+							"aired": "2013-04-27",
+							"runtime": 25,
+							"number": 4,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527477,
+							"name": "A Promise Over a Drink",
+							"aired": "2013-05-04",
+							"runtime": 25,
+							"number": 5,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527478,
+							"name": "An Engineer's Switch",
+							"aired": "2013-05-11",
+							"runtime": 25,
+							"number": 6,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527479,
+							"name": "Earnest Failure",
+							"aired": "2013-05-18",
+							"runtime": 25,
+							"number": 7,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527480,
+							"name": "Promise Sign",
+							"aired": "2013-05-25",
+							"runtime": 25,
+							"number": 8,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527481,
+							"name": "Sea Diver and Space Diver",
+							"aired": "2013-06-01",
+							"runtime": 25,
+							"number": 9,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527482,
+							"name": "Those Who Wait for Hibito",
+							"aired": "2013-06-08",
+							"runtime": 25,
+							"number": 10,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527483,
+							"name": "Those Who Dream Far",
+							"aired": "2013-06-15",
+							"runtime": 25,
+							"number": 11,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4527484,
+							"name": "Young Excitement",
+							"aired": "2013-06-22",
+							"runtime": 25,
+							"number": 12,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561480,
+							"name": "Piece of Cake",
+							"aired": "2013-06-29",
+							"runtime": 25,
+							"number": 13,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561481,
+							"name": "Wheelchair Pilot",
+							"aired": "2013-07-13",
+							"runtime": 25,
+							"number": 14,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561482,
+							"name": "Two Notebooks",
+							"aired": "2013-07-20",
+							"runtime": 25,
+							"number": 15,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561483,
+							"name": "Deneil-ized!",
+							"aired": "2013-07-27",
+							"runtime": 25,
+							"number": 16,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561484,
+							"name": "Two Keyboards",
+							"aired": "2013-08-03",
+							"runtime": 25,
+							"number": 17,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561485,
+							"name": "Next to Hibito",
+							"aired": "2013-08-10",
+							"runtime": 25,
+							"number": 18,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561486,
+							"name": "Determination to Give Up",
+							"aired": "2013-08-17",
+							"runtime": 25,
+							"number": 19,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561487,
+							"name": "Rehearsal",
+							"aired": "2013-08-31",
+							"runtime": 25,
+							"number": 20,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561488,
+							"name": "Hibito's Disorder",
+							"aired": "2013-09-07",
+							"runtime": 25,
+							"number": 21,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561489,
+							"name": "A Road on the Roadless Moon",
+							"aired": "2013-09-14",
+							"runtime": 25,
+							"number": 22,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561490,
+							"name": "Magic Trick",
+							"aired": "2013-09-21",
+							"runtime": 25,
+							"number": 23,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4561491,
+							"name": "My Hands",
+							"aired": "2013-09-28",
+							"runtime": 25,
+							"number": 24,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659607,
+							"name": "Olga",
+							"aired": "2013-10-05",
+							"runtime": 25,
+							"number": 25,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659608,
+							"name": "An Cosmonaut's Daughter",
+							"aired": "2013-10-12",
+							"runtime": 25,
+							"number": 26,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659609,
+							"name": "Out of Time",
+							"aired": "2013-10-19",
+							"runtime": 25,
+							"number": 27,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659610,
+							"name": "Olga, Hibito and Gagarin",
+							"aired": "2013-10-26",
+							"runtime": 25,
+							"number": 28,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659611,
+							"name": "Secret",
+							"aired": "2013-11-02",
+							"runtime": 25,
+							"number": 29,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659612,
+							"name": "Worst Enemy",
+							"aired": "2013-11-09",
+							"runtime": 25,
+							"number": 30,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659613,
+							"name": "Space Family",
+							"aired": "2013-11-16",
+							"runtime": 25,
+							"number": 31,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659614,
+							"name": "Kenji and I",
+							"aired": "2013-11-23",
+							"runtime": 25,
+							"number": 32,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659615,
+							"name": "Supandaman",
+							"aired": "2013-11-30",
+							"runtime": 25,
+							"number": 33,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659616,
+							"name": "On the Moon",
+							"aired": "2013-12-07",
+							"runtime": 25,
+							"number": 34,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659617,
+							"name": "For Tomorrow",
+							"aired": "2013-12-14",
+							"runtime": 25,
+							"number": 35,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659618,
+							"name": "To the Place Where I Belong",
+							"aired": "2013-12-21",
+							"runtime": 25,
+							"number": 36,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659619,
+							"name": "Pretty Dog",
+							"aired": "2014-01-04",
+							"runtime": 25,
+							"number": 37,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659620,
+							"name": "Last Words",
+							"aired": "2014-01-11",
+							"runtime": 25,
+							"number": 38,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4659621,
+							"name": "A Small Note and a Big Lucky Charm",
+							"aired": "2014-01-18",
+							"runtime": 25,
+							"number": 39,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745827,
+							"name": "How to Help Hibito",
+							"aired": "2014-01-25",
+							"runtime": 25,
+							"number": 40,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745829,
+							"name": "Lonely People",
+							"aired": "2014-02-01",
+							"runtime": 25,
+							"number": 41,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745830,
+							"name": "In the Corner of My Heart",
+							"aired": "2014-02-08",
+							"runtime": 25,
+							"number": 42,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745831,
+							"name": "Exciting Teamwork",
+							"aired": "2014-02-15",
+							"runtime": 25,
+							"number": 43,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745833,
+							"name": "Our Future",
+							"aired": "2014-02-22",
+							"runtime": 25,
+							"number": 44,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745834,
+							"name": "Astronaut and Father",
+							"aired": "2014-03-01",
+							"runtime": 25,
+							"number": 45,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745835,
+							"name": "Won't Go Away",
+							"aired": "2014-03-08",
+							"runtime": 25,
+							"number": 46,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745836,
+							"name": "The Ultimate Astronaut",
+							"aired": "2014-03-15",
+							"runtime": 25,
+							"number": 47,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4745837,
+							"name": "Life Changes, Promises Don't",
+							"aired": "2014-03-22",
+							"runtime": 25,
+							"number": 48,
+							"seasonNumber": 2,
+							"isMovie": 0
+						}
+					]
+				}
+			}
+		},
+		"tvdbSeriesOf": {},
+		"findTvdbSeries": {},
+		"namesakeSeries": {},
+		"anime": {
+			"fribb": [
+				{
+					"type": "TV",
+					"anidb_id": 8865,
+					"anilist_id": 12431,
+					"animecountdown_id": 41511,
+					"animenewsnetwork_id": 13890,
+					"anime-planet_id": "space-brothers",
+					"anisearch_id": 7483,
+					"imdb_id": ["tt2267446"],
+					"kitsu_id": 6729,
+					"livechart_id": 318,
+					"mal_id": 12431,
+					"simkl_id": 41511,
+					"themoviedb_id": {
+						"tv": 45209
+					},
+					"tvdb_id": 256705
+				},
+				{
+					"type": "OVA",
+					"anidb_id": 9032,
+					"anilist_id": 20561,
+					"animecountdown_id": 40200,
+					"anime-planet_id": "space-brothers-apos-dream",
+					"anisearch_id": 7649,
+					"imdb_id": ["tt2267446"],
+					"kitsu_id": 6975,
+					"livechart_id": 6427,
+					"mal_id": 13479,
+					"simkl_id": 40200,
+					"themoviedb_id": {
+						"tv": 45209
+					},
+					"tvdb_id": 256705,
+					"season": {
+						"tvdb": 0,
+						"tmdb": 0
+					}
+				},
+				{
+					"type": "MOVIE",
+					"anidb_id": 9754,
+					"anilist_id": 17573,
+					"animecountdown_id": 39006,
+					"anime-planet_id": "planetarium-space-brothers-one-point-of-light",
+					"anisearch_id": 8534,
+					"imdb_id": ["tt2267446"],
+					"kitsu_id": 7999,
+					"livechart_id": 1059,
+					"mal_id": 17573,
+					"simkl_id": 39006,
+					"themoviedb_id": {
+						"tv": 45209
+					},
+					"tvdb_id": 256705,
+					"season": {
+						"tvdb": 0,
+						"tmdb": 0
+					}
+				},
+				{
+					"type": "MOVIE",
+					"anidb_id": 10320,
+					"anilist_id": 20559,
+					"animecountdown_id": 45756,
+					"animenewsnetwork_id": 16209,
+					"anime-planet_id": "space-brothers-number-zero",
+					"anisearch_id": 9294,
+					"imdb_id": ["tt3407024"],
+					"kitsu_id": 8358,
+					"livechart_id": 360,
+					"mal_id": 22583,
+					"simkl_id": 45756,
+					"themoviedb_id": {
+						"tv": 45209
+					},
+					"tvdb_id": 256705,
+					"season": {
+						"tvdb": 0,
+						"tmdb": 0
+					}
+				}
+			],
+			"titles": [
+				{
+					"anidbId": 8865,
+					"names": [
+						"uchuu kyoudai",
+						"space brothers",
+						"宇宙兄弟",
+						"우주형제",
+						"إخوة الفضاء",
+						"اخوة الفضاء",
+						"космически братя",
+						"space bros",
+						"сансрын ах дүүс",
+						"космические братья",
+						"uchu kyodai",
+						"uchuu kyodai",
+						"uchuu kyoudai space brothers",
+						"uchū kyōdai"
+					]
+				},
+				{
+					"anidbId": 9032,
+					"names": [
+						"宇宙兄弟",
+						"uchuu kyoudai apo s dream",
+						"宇宙兄弟 apo s dream",
+						"space brothers apo s dream",
+						"uchu kyodai apo s dream",
+						"uchuu kyoudai oad",
+						"uchū kyōdai apo s dream"
+					]
+				},
+				{
+					"anidbId": 9754,
+					"names": [
+						"space brothers",
+						"uchuu kyoudai itten no hikari",
+						"宇宙兄弟 一点のひかり",
+						"space brothers one point of light",
+						"プラネタリウム 宇宙兄弟 一点のひかり",
+						"planetarium uchuu kyoudai itten no hikari",
+						"planetarium uchuu kyoudai",
+						"planetarium uchū kyōdai itten no hikari",
+						"planetarium space brothers one point of light"
+					]
+				},
+				{
+					"anidbId": 10320,
+					"names": [
+						"宇宙兄弟",
+						"uchuu kyoudai number zero",
+						"宇宙兄弟 0 ナンバー ゼロ",
+						"宇宙兄弟 0",
+						"space brothers 0",
+						"space bros movie",
+						"space brothers movie",
+						"space brothers number zero",
+						"uchuu kyoudai 0",
+						"uchuu kyoudai movie",
+						"uchuu kyoudai nanba zero",
+						"uchū kyōdai 0",
+						"uchū kyōdai number zero",
+						"宇宙兄弟 0 ディレクターズカット版"
+					]
+				}
+			]
+		}
+	},
+	"requests": [
+		{
+			"name": "Uchuu Kyoudai (Space Brothers) (2012) [BD 1080p x264 10bit - FLAC 2.0]",
+			"hash": "01c18421965016bd5fc392b4af3bc4ddaa756c63",
+			"imdbId": "tt2267446",
+			"files": [
+				{
+					"path": "[Dekinai] Uchuu Kyoudai - 01 [B354BD16].mkv",
+					"folder": null
+				},
+				{
+					"path": "[Dekinai] Uchuu Kyoudai - 51 [C4519FA9].mkv",
+					"folder": null
+				},
+				{
+					"path": "[Dekinai] Uchuu Kyoudai - 52 [BCAC0226].mkv",
+					"folder": null
+				},
+				{
+					"path": "[Dekinai] Uchuu Kyoudai - 60 [A271727C].mkv",
+					"folder": null
+				},
+				{
+					"path": "[Dekinai] Uchuu Kyoudai - 96 [1EC2F03F].mkv",
+					"folder": null
+				},
+				{
+					"path": "[Dekinai] Uchuu Kyoudai - 99 [83E5CCA1].mkv",
+					"folder": null
+				}
+			],
+			"parts": true,
+			"shows": true
+		}
+	]
+}
