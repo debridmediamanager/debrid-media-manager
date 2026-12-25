@@ -270,4 +270,19 @@ describe('MediaHeader', () => {
 		expect(title).toHaveClass('min-w-0');
 		expect(title.parentElement).toHaveClass('flex-wrap');
 	});
+
+	// Held sideways a phone is about 300px high under the browser's bars. The
+	// 300px poster and a line for Go Home filled it, with no result in sight.
+	it('leaves room for results on a phone held sideways', () => {
+		render(<MediaHeader {...createProps({ poster: 'https://example.com/p.jpg' })} />);
+
+		expect(screen.getByAltText('Movie poster').parentElement).toHaveClass(
+			'sm:w-[200px]',
+			'sm:short:w-[100px]'
+		);
+		const goHome = screen.getByRole('link', { name: 'Go Home' }).parentElement;
+		expect(goHome).toHaveClass('sm:short:absolute');
+		// the title keeps clear of the link that now sits beside it
+		expect(screen.getByRole('heading').parentElement).toHaveClass('sm:short:pr-24');
+	});
 });
