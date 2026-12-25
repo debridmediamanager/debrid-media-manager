@@ -28,6 +28,7 @@ import { repository as db } from '@/services/repository';
 import { spotResults, withSpots } from '@/services/spotnet/search';
 import { withoutBlockedReleases } from '@/services/takedown/blocklist';
 import { recordCopies } from '@/services/usenetCopies';
+import { resolutionTier } from '@/utils/resolutionTokens';
 import type { NextApiRequest } from 'next';
 import { rememberCopies } from './grabRecovery';
 import { withoutIgnoredIds } from './ignoredIds';
@@ -357,6 +358,67 @@ function spotService(): UsenetSpotService {
 	return spotServiceInstance;
 }
 
+/** What the upstreams answer one search, from the cache while it stands; empty when none can. */
+async function upstreamResults(
+	t: string,
+	params: Record<string, string>,
+	targeted: boolean
+): Promise<CachedUsenetResult[]> {
+	const key = searchCacheKey(t, params);
+	const cached = await db.getCachedNewznabApiSearch(key, targeted ? undefined : RSS_TTL_MS);
+	if (cached?.isFresh && (await outdatedByPost(key, cached))) cached.isFresh = false;
+	// A set that still stands is first completed with the upstreams it lacks.
+	if (cached?.isFresh || (cached && targeted && (await noNewPostSince(key, cached.updatedAt)))) {
+		return completed(t, params, key, cached);
+	}
+
+	const plan = await upstreamPlan(t as SearchType, params, await loadUpstreamIndexers());
+	const configured = [...plan.keys()];
+	const indexers = await pacedIndexers(configured);
+	const { ok, lists, answered } = await askUpstreams(t, plan, indexers);
+
+	// Nothing answered — including the case where every indexer was over its
+	// pacing budget. Whatever is cached, however old, beats an empty feed.
+	if (!ok) return cached?.results ?? [];
+
+	const merged = everyPosting(lists);
+	await recordCopies(merged);
+	// An *arr's RSS sync is a look at what is new: the ids in it are the same
+	// news the sweep collects, at no extra cost upstream.
+	if (!targeted) await db.recordNewznabFreshPosts(postsById(merged));
+	// Written even when empty: an hour of "nothing found" (ten minutes for an
+	// episode, see NEWZNAB_API_EPISODE_EMPTY_TTL_MS) is the whole point of
+	// the empty TTL, and it is what caps upstream calls for a query nobody can
+	// satisfy. `set` swallows its own failures. What it lacks is recorded, so
+	// a later read can ask just those upstreams (see completed).
+	await db.setCachedNewznabApiSearch(key, merged, unanswered(configured, indexers, answered));
+	return merged;
+}
+
+/**
+ * HD films that indexers filed under UHD, for a search that asks for HD alone and so is never
+ * sent them: 8 of 603 cached film searches held one no indexer also listed under HD, and none
+ * of 661 TV searches did (2026-12-25). Asked as a UHD search of its own, which other clients
+ * share: with 2045 added to the HD search, UHD took about 12 places of each full upstream page.
+ */
+async function hdMoviesFiledUhd(
+	t: string,
+	params: Record<string, string>
+): Promise<CachedUsenetResult[]> {
+	const asked = params.cat?.split(',') ?? [];
+	if (!asked.includes('2040') || asked.includes('2045') || asked.includes('2000')) return [];
+	try {
+		const uhd = await upstreamResults(t, { ...params, cat: '2045' }, true);
+		return refiled(
+			uhd.filter((r) => resolutionTier(r.title) === 'hd'),
+			undefined
+		);
+	} catch (error) {
+		console.error('Newznab: reading HD films filed under UHD failed:', error);
+		return [];
+	}
+}
+
 /**
  * Runs one client search across every upstream indexer.
  *
@@ -371,65 +433,35 @@ function spotService(): UsenetSpotService {
 export async function runSearch(t: string, query: NewznabQuery): Promise<SearchPage> {
 	const { params, limit, offset } = normalizeSearchQuery(query);
 	const apiKey = firstValue(query.apikey);
-	const key = searchCacheKey(t, params);
 
 	// A query naming no title or id is an *arr RSS sync — "what's new" — whose
 	// results are always freshly posted, so the age-scaled tiers would hold it
 	// for 12h and every sponsor would see new releases half a day late. Cap it.
 	const targeted =
 		params.q !== undefined || params.imdbid !== undefined || params.tvdbid !== undefined;
-	const cached = await db.getCachedNewznabApiSearch(key, targeted ? undefined : RSS_TTL_MS);
-	if (cached?.isFresh && (await outdatedByPost(key, cached))) cached.isFresh = false;
-	// A set that still stands is first completed with the upstreams it lacks.
-	if (cached?.isFresh) cached.results = await completed(t, params, key, cached);
-	// Filtered on the way out rather than before caching, so an approval or a
-	// reversal applies to entries already cached.
 	const byShowId =
 		t === 'tvsearch' && (params.imdbid !== undefined || params.tvdbid !== undefined);
+	const upstream = await upstreamResults(t, params, targeted);
+	// After the search itself, never beside it: an upstream's last allowed request is for that.
+	const misfiled = targeted ? await hdMoviesFiledUhd(t, params) : [];
 	// DMM's own spots, read from its table on every search rather than cached with the
 	// upstream set: a local read, and a withdrawn spot must leave at once.
 	const spots = await spotResults(t, params, spotService()).catch((error) => {
 		console.error('Newznab: reading spots failed:', error);
 		return [];
 	});
-	const page = async (upstream: CachedUsenetResult[]) => {
-		const results = withSpots(refiled(upstream, params.cat), spots, targeted);
-		return toPage(
-			await withoutBlockedReleases(byShowId ? withoutIgnoredIds(results) : results),
-			apiKey,
-			{ limit, offset, targeted }
-		);
-	};
-	if (cached?.isFresh) return page(cached.results);
-	if (cached && targeted && (await noNewPostSince(key, cached.updatedAt))) {
-		return page(await completed(t, params, key, cached));
-	}
-
-	const plan = await upstreamPlan(t as SearchType, params, await loadUpstreamIndexers());
-	const configured = [...plan.keys()];
-	const indexers = await pacedIndexers(configured);
-	const { ok, lists, answered } = await askUpstreams(t, plan, indexers);
-
-	if (!ok) {
-		// Nothing answered — including the case where every indexer was over its
-		// pacing budget. Whatever is cached, however old, beats an empty feed.
-		if (cached) return page(cached.results);
-		if (spots.length > 0) return page([]);
-		return { items: [], offset, total: 0 };
-	}
-
-	const merged = everyPosting(lists);
-	await recordCopies(merged);
-	// An *arr's RSS sync is a look at what is new: the ids in it are the same
-	// news the sweep collects, at no extra cost upstream.
-	if (!targeted) await db.recordNewznabFreshPosts(postsById(merged));
-	// Written even when empty: an hour of "nothing found" (ten minutes for an
-	// episode, see NEWZNAB_API_EPISODE_EMPTY_TTL_MS) is the whole point of
-	// the empty TTL, and it is what caps upstream calls for a query nobody can
-	// satisfy. `set` swallows its own failures. What it lacks is recorded, so
-	// a later read can ask just those upstreams (see completed).
-	await db.setCachedNewznabApiSearch(key, merged, unanswered(configured, indexers, answered));
-	return page(merged);
+	// Filtered on the way out rather than before caching, so an approval or a
+	// reversal applies to entries already cached.
+	const results = withSpots(
+		everyPosting([refiled(upstream, params.cat), misfiled]),
+		spots,
+		targeted
+	);
+	return toPage(
+		await withoutBlockedReleases(byShowId ? withoutIgnoredIds(results) : results),
+		apiKey,
+		{ limit, offset, targeted }
+	);
 }
 
 /**

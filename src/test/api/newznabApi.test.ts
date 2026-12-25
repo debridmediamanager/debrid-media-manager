@@ -2637,3 +2637,139 @@ describe('GET /api/newznab/api Spotnet spots', () => {
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
 });
+
+// Rows one indexer answered for Rocketman on 2026-12-15: it files a 1080p release under UHD
+// and a 2160p one under HD. An indexer sends only what it files under the category asked for,
+// so a client asking for HD alone never got the first.
+describe('GET /api/newznab/api HD films an indexer files under UHD', () => {
+	const ROCKETMAN: [title: string, categories: string[], size: number][] = [
+		[
+			'Rocketman.2019.UHD.BluRay.2160p.TrueHD.Atmos.7.1.DV.HEVC.REMUX-FraMeSToR',
+			['2000', '2045'],
+			69673260000,
+		],
+		[
+			'Rocketman.2019.1080p.UHD.BluRay.DDP7.1.HDR.x265-TDD-AsRequested',
+			['2000', '2045'],
+			16400390000,
+		],
+		[
+			'Rocketman.2019.2160p.BDRip.AAC.7.1.HDR10.x265.10bit-MarkII',
+			['2000', '2045'],
+			3277565000,
+		],
+		[
+			'Rocketman.2019.REPACK.2160p.ATVP.PMTP.WEB-DL.DDPA.5.1.H.265-PiRaTeS',
+			['2000', '2040'],
+			20390404000,
+		],
+	];
+	const MISFILED = 'Rocketman.2019.1080p.UHD.BluRay.DDP7.1.HDR.x265-TDD-AsRequested';
+	const askedCats = () =>
+		fetchedUrls()
+			.filter((u) => u.startsWith(FIRST_HOST))
+			.map((u) => new URL(u).searchParams.get('cat'))
+			.sort();
+
+	beforeEach(() => {
+		fetchMock.mockImplementation(async (input: unknown) => {
+			const url = String(input);
+			if (!url.startsWith(FIRST_HOST)) return jsonResponse({ item: [] });
+			const asked = new URL(url).searchParams.get('cat')?.split(',') ?? [];
+			return jsonResponse({
+				item: ROCKETMAN.filter(
+					([, cats]) =>
+						cats.some((c) => asked.includes(c)) ||
+						(asked.includes('2045') && cats.join() === '2000')
+				).map(([title, cats, size]) => ({
+					title,
+					guid: `https://first-upstream.invalid/details/${title}`,
+					pubDate: 'Tue, 15 Dec 2026 21:57:37 +0000',
+					'newznab:attr': [
+						{ _name: 'size', _value: String(size) },
+						...cats.map((c) => ({ _name: 'category', _value: c })),
+					],
+					enclosure: { _length: String(size) },
+				})),
+			});
+		});
+	});
+
+	it.each(['2040', '2030,2040', '2040,5040'])('lists them for cat=%s, as HD', async (cat) => {
+		const res = await run({ t: 'movie', imdbid: 'tt2066051', cat, apikey: SPONSOR_KEY });
+		expect(itemTitles(res)).toEqual([MISFILED]);
+		expect(body(res)).toContain('<newznab:attr name="category" value="2040"/>');
+		expect(body(res)).not.toContain('value="2045"');
+	});
+
+	it('asks for them on their own, once, and shares the answer with a UHD search', async () => {
+		const query = { t: 'movie', imdbid: 'tt2066051', apikey: SPONSOR_KEY };
+		await run({ ...query, cat: '2040' });
+		expect(askedCats()).toEqual(['2040', '2045']);
+		await run({ ...query, cat: '2040' });
+		await run({ ...query, cat: '2045' });
+		// Never `2040,2045`: UHD rows would take the places of HD ones on a full page.
+		expect(askedCats()).toEqual(['2040', '2045']);
+	});
+
+	it('still answers with the HD releases when the UHD search fails', async () => {
+		vi.spyOn(console, 'error').mockImplementation(() => {});
+		const read = mockRepo.getCachedNewznabApiSearch;
+		mockRepo.getCachedNewznabApiSearch = vi.fn(async (key: string, ttl?: number) => {
+			if (key.includes('cat=2045')) throw new Error('database gone');
+			return read(key, ttl);
+		});
+		ROCKETMAN.push(['Rocketman.2019.1080p.UHD.BluRay.DD+7.1.HDR.x265-MGs', ['2040'], 1.5e10]);
+		const res = await run({
+			t: 'movie',
+			imdbid: 'tt2066051',
+			cat: '2040',
+			apikey: SPONSOR_KEY,
+		});
+		ROCKETMAN.pop();
+		expect(itemTitles(res)).toEqual(['Rocketman.2019.1080p.UHD.BluRay.DD+7.1.HDR.x265-MGs']);
+		expect(mockRepo.getCachedNewznabApiSearch).toHaveBeenCalledWith(
+			expect.stringContaining('cat=2045'),
+			undefined
+		);
+	});
+
+	it("leaves an upstream's last allowed request to the HD search", async () => {
+		setIndexers([{ ...INDEXERS[0], pacing: { rateLimit: 1, windowSeconds: 3600 } }]);
+		const read = mockRepo.getCachedNewznabApiSearch;
+		mockRepo.getCachedNewznabApiSearch = vi.fn(async (key: string, ttl?: number) => {
+			if (key.includes('cat=2040')) await new Promise((r) => setTimeout(r, 30));
+			return read(key, ttl);
+		});
+		await run({ t: 'movie', imdbid: 'tt2066051', cat: '2040', apikey: SPONSOR_KEY });
+		expect(askedCats()).toEqual(['2040']);
+	});
+
+	it('goes by the resolution in the title, not by the labels beside it', async () => {
+		const extra: typeof ROCKETMAN = [
+			['Rocketman.2019.720p.BluRay.x264-SPARKS', ['2000'], 7e9],
+			['Rocketman.2019.1440p.WEB-DL.x265-GRP', ['2045'], 9e9],
+			['Rocketman.2019.BluRay.x265-GRP', ['2045'], 9e9],
+		];
+		ROCKETMAN.push(...extra);
+		const res = await run({
+			t: 'movie',
+			imdbid: 'tt2066051',
+			cat: '2040',
+			apikey: SPONSOR_KEY,
+		});
+		ROCKETMAN.splice(-extra.length);
+		// 1440p is HD in both feeds, which have no category between HD and UHD.
+		expect(itemTitles(res).sort()).toEqual([MISFILED, extra[0][0], extra[1][0]].sort());
+	});
+
+	it.each([
+		['a client that takes UHD too', { t: 'movie', imdbid: 'tt2066051', cat: '2040,2045' }],
+		['one asking for every film', { t: 'movie', imdbid: 'tt2066051', cat: '2000' }],
+		['an RSS sync', { t: 'movie', cat: '2040' }],
+		['shows, where no HD release was missing', { t: 'tvsearch', tvdbid: '81189', cat: '5040' }],
+	])('makes no extra search for %s', async (_who, query) => {
+		await run({ ...query, apikey: SPONSOR_KEY } as Record<string, string>);
+		expect(askedCats()).toEqual([query.cat]);
+	});
+});
