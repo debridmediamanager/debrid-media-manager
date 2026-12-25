@@ -265,7 +265,7 @@ describe('torrent info modal buttons', () => {
 		expect(html).toContain('name="query" value="ExampleOriginal.mkv"');
 		expect(html).toContain('Search again');
 		expect(html).toMatch(
-			/Original filename<\/td>\s*<td><span class="mr-2">ExampleOriginal\.mkv<\/span>\s*<form/
+			/Original filename<\/td>\s*<td[^>]*><span class="mr-2">ExampleOriginal\.mkv<\/span>\s*<form/
 		);
 	});
 
@@ -291,7 +291,7 @@ describe('torrent info modal buttons', () => {
 
 		const html = mocks.modalFireMock.mock.calls[0][0].html as string;
 		expect(html).not.toContain('Search again');
-		const matches = html.match(/Original filename<\/td>\s*<td>(.*?)<\/td>/);
+		const matches = html.match(/Original filename<\/td>\s*<td[^>]*>(.*?)<\/td>/);
 		expect(matches?.[1]).not.toContain('<form');
 	});
 

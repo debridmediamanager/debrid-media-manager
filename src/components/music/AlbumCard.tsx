@@ -152,12 +152,14 @@ export default function AlbumCard({
 				)}
 
 				{/* Track count on the cover, so the meta under it stays one line */}
-				<span className="absolute top-2 right-2 z-10 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-semibold text-gray-100">
+				<span
+					className={`absolute top-2 right-2 z-10 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-semibold text-gray-100 ${isNowPlaying ? 'max-sm:hidden' : ''}`}
+				>
 					{album.trackCount} {album.trackCount === 1 ? 'track' : 'tracks'}
 				</span>
 
-				{/* Play button overlay */}
-				<div className="absolute right-2 bottom-2 z-10 translate-y-3 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+				{/* Play button overlay; a touch screen has no hover to reveal it with */}
+				<div className="absolute right-2 bottom-2 z-10 translate-y-3 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 pointer-coarse:translate-y-0 pointer-coarse:opacity-100">
 					<button
 						type="button"
 						onClick={(e) => {

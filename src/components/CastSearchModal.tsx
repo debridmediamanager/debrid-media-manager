@@ -93,11 +93,11 @@ export function CastSearchModal({
 
 	return (
 		<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-			<div className="relative w-full max-w-2xl rounded-lg bg-gray-900 p-6 shadow-xl">
+			<div className="relative max-h-full w-full max-w-2xl overflow-y-auto rounded-lg bg-gray-900 p-4 shadow-xl sm:p-6">
 				{/* Close button */}
 				<button
 					onClick={onClose}
-					className="absolute top-4 right-4 text-gray-400 transition-colors hover:text-white"
+					className="absolute top-3 right-3 p-1 text-gray-400 transition-colors hover:text-white"
 					aria-label="Close"
 				>
 					<X className="h-6 w-6" />
@@ -109,7 +109,9 @@ export function CastSearchModal({
 				{/* Torrent Info */}
 				<div className="mb-6 rounded-md bg-gray-800 p-4">
 					<p className="mb-1 text-sm text-gray-400">Torrent:</p>
-					<p className="mb-2 font-medium text-white">{torrentInfo.filename}</p>
+					<p className="mb-2 font-medium [overflow-wrap:anywhere] text-white">
+						{torrentInfo.filename}
+					</p>
 					<p className="text-xs text-gray-500">
 						{torrentInfo.files.length} file{torrentInfo.files.length !== 1 ? 's' : ''} •
 						Hash: {torrentInfo.hash.substring(0, 8)}...

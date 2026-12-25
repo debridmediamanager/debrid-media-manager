@@ -2,8 +2,9 @@
 @import './palette.css';
 @source "../";
 
-/* Keep small form fields readable without triggering iOS focus zoom. */
-@media (width < 40rem) {
+/* Keep small form fields readable without triggering iOS focus zoom, which is about the
+   touch screen rather than its width: a phone on its side is wider than 40rem. */
+@media (width < 40rem), (pointer: coarse) {
 	:where(
 		input:not(
 			[type='checkbox'],
@@ -17,8 +18,39 @@
 		textarea,
 		select
 	) {
-		min-width: 0;
 		font-size: max(1rem, 16px);
+	}
+}
+
+/* Lets a field shrink with its row; layered, so a min-w-* class still wins. */
+@layer base {
+	@media (width < 40rem), (pointer: coarse) {
+		:where(
+			input:not(
+				[type='checkbox'],
+				[type='radio'],
+				[type='range'],
+				[type='file'],
+				[type='hidden'],
+				[type='submit'],
+				[type='button']
+			),
+			textarea,
+			select
+		) {
+			min-width: 0;
+		}
+	}
+}
+
+/* A phone on its side: too little height to give any of it away. */
+@custom-variant short (@media (height < 30rem));
+@custom-variant tall (@media (height >= 30rem));
+
+/* 24px is the least a finger can be asked to hit. */
+@media (pointer: coarse) {
+	:where(summary) {
+		min-height: 1.5rem;
 	}
 }
 

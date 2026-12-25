@@ -860,11 +860,11 @@ function MusicLibrary({
 								type="button"
 								onClick={() => navigate(to)}
 								aria-current={active ? 'page' : undefined}
-								className={`flex flex-col items-center gap-1 py-2 text-[11px] font-medium ${
+								className={`flex flex-col items-center gap-1 py-2 text-[11px] font-medium short:flex-row short:justify-center short:gap-2 short:py-1.5 ${
 									active ? 'text-white' : 'text-gray-400'
 								}`}
 							>
-								<Icon className="h-6 w-6" />
+								<Icon className="h-6 w-6 short:h-5 short:w-5" />
 								{label}
 							</button>
 						))}

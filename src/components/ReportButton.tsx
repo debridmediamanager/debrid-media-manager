@@ -53,12 +53,12 @@ export default function ReportButton({ hash, imdbId, userId, isShow }: ReportBut
 			    (`content-visibility` in globals.css), a full-screen dialog included. */}
 			{showDialog &&
 				createPortal(
-					<div className="fixed inset-0 z-50 flex items-center justify-center">
+					<div className="fixed inset-0 z-50 flex items-center justify-center p-4">
 						<div
 							className="fixed inset-0 bg-black opacity-50"
 							onClick={() => setShowDialog(false)}
 						></div>
-						<div className="relative z-50 w-80 rounded-lg bg-gray-800 p-4 shadow-xl">
+						<div className="relative z-50 max-h-full w-80 max-w-full overflow-y-auto rounded-lg bg-gray-800 p-4 shadow-xl">
 							<h3 className="mb-4 text-lg font-bold text-gray-100">Report Content</h3>
 							<div className="sibling-space-y-2">
 								<button

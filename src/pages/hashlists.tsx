@@ -96,7 +96,7 @@ export default function HashlistsPage() {
 	const currentFile = files[currentIndex];
 
 	return (
-		<div className="flex h-screen flex-col items-center justify-center bg-gray-900">
+		<div className="flex min-h-dvh flex-col items-center justify-center bg-gray-900">
 			<Head>
 				<title>Debrid Media Manager - Hash Lists</title>
 			</Head>

@@ -105,18 +105,20 @@ export default function ImdbPickerModal({
 
 	return (
 		<div
-			className="fixed inset-0 z-[60] flex items-start justify-center bg-black/70 p-4 pt-[10vh]"
+			className="fixed inset-0 z-[60] flex items-start justify-center bg-black/70 p-4 pt-[10vh] short:pt-4"
 			onClick={onClose}
 		>
 			<div
-				className="w-full max-w-lg overflow-hidden rounded-xl border border-gray-700 bg-gray-900 shadow-2xl"
+				className="max-h-full w-full max-w-lg overflow-x-hidden overflow-y-auto rounded-xl border border-gray-700 bg-gray-900 shadow-2xl"
 				onClick={(e) => e.stopPropagation()}
 			>
 				<div className="flex items-start justify-between gap-2 border-b border-gray-700 p-3">
 					<div className="min-w-0">
 						<h2 className="text-sm font-bold text-white">Pick the title (IMDB)</h2>
 						{subtitle && (
-							<p className="mt-0.5 truncate text-xs text-gray-400">{subtitle}</p>
+							<p className="mt-0.5 line-clamp-2 text-xs [overflow-wrap:anywhere] text-gray-400">
+								{subtitle}
+							</p>
 						)}
 					</div>
 					<button
@@ -173,7 +175,7 @@ export default function ImdbPickerModal({
 										<Poster imdbId={media.ids.imdb} title={media.title} />
 									</div>
 									<div className="min-w-0 flex-1">
-										<div className="truncate text-sm font-medium text-white group-hover:text-blue-400">
+										<div className="line-clamp-2 text-sm font-medium text-white group-hover:text-blue-400">
 											{media.title}{' '}
 											{media.year && (
 												<span className="text-gray-400">

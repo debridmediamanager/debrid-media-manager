@@ -162,9 +162,9 @@ export const showInfoForRD = async (
 	let html = `<h1 class="text-lg font-bold mt-3 mb-2 text-gray-100">${escapeHtml(info.filename)}</h1>
     ${libraryActions}
     <hr class="border-gray-600"/>
-    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 max-sm:max-h-[max(15rem,50dvh)] overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
-            <table class="table-auto">
+            <table class="table-auto w-full max-sm:block max-sm:[&>tbody]:block">
                 <tbody>
                     ${renderTorrentInfo(info, true, rdKey, app, imdbId, mediaType)}
                 </tbody>
@@ -184,25 +184,25 @@ export const showInfoForRD = async (
 							class="px-2 bg-gradient-to-r from-gray-600 to-gray-500 hover:from-gray-500 hover:to-gray-400 text-white font-medium rounded-sm shadow-lg transition-all duration-200 ease-in-out transform hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
 							title="Toggle selection"
 						>
-							<span class="inline-flex items-center">${icons.unselectAll}<span class="hidden sm:inline ml-1">Unselect All</span></span>
+							<span class="inline-flex items-center">${icons.unselectAll}<span class="ml-1">Unselect All</span></span>
 						</button>
                         <button id="btn-only-videos"
                             class="px-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-medium rounded-sm shadow-lg transition-all duration-200 ease-in-out transform hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
                             title="Only Videos"
                         >
-                            <span class="inline-flex items-center">${icons.selectVideos}<span class="hidden sm:inline ml-1">Only Videos</span></span>
+                            <span class="inline-flex items-center">${icons.selectVideos}<span class="ml-1">Only Videos</span></span>
                         </button>
 						<button id="btn-reset-selection"
                             class="px-2 bg-gradient-to-r from-yellow-600 to-yellow-500 hover:from-yellow-500 hover:to-yellow-400 text-white font-medium rounded-sm shadow-lg transition-all duration-200 ease-in-out transform hover:scale-[1.02] active:scale-[0.98]"
                             title="Reset Selection"
                         >
-                            <span class="inline-flex items-center">${icons.reset}<span class="hidden sm:inline ml-1">Reset</span></span>
+                            <span class="inline-flex items-center">${icons.reset}<span class="ml-1">Reset</span></span>
                         </button>
 						<button id="btn-save-selection"
                             class="px-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold rounded-sm shadow-lg transition-all duration-200 ease-in-out transform hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
                             title="Save File Selection"
                         >
-                            <span class="inline-flex items-center">${icons.saveSelection}<span class="hidden sm:inline ml-1">Save</span></span>
+                            <span class="inline-flex items-center">${icons.saveSelection}<span class="ml-1">Save</span></span>
                         </button>
                     </div>
                 </div>
@@ -311,7 +311,7 @@ export const showInfoForRD = async (
 				if (toggleBtn) {
 					const isUnselect = checked === total && total > 0;
 					toggleBtn.title = isUnselect ? 'Unselect All' : 'Select All';
-					toggleBtn.innerHTML = `<span class="inline-flex items-center">${isUnselect ? icons.unselectAll : icons.selectAll}<span class="hidden sm:inline ml-1">${isUnselect ? 'Unselect All' : 'Select All'}</span></span>`;
+					toggleBtn.innerHTML = `<span class="inline-flex items-center">${isUnselect ? icons.unselectAll : icons.selectAll}<span class="ml-1">${isUnselect ? 'Unselect All' : 'Select All'}</span></span>`;
 				}
 				const resetBtn = document.getElementById(
 					'btn-reset-selection'
@@ -755,9 +755,9 @@ export const showInfoForAD = async (
     <div class="text-sm text-gray-200">
         ${renderInfoTable(allInfoRows)}
     </div>
-    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 max-sm:max-h-[max(15rem,50dvh)] overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
-            <table class="table-auto">
+            <table class="table-auto w-full max-sm:block max-sm:[&>tbody]:block">
                 <tbody>
                     ${renderTorrentInfo(info, false, adKey, app, imdbId)}
                 </tbody>
@@ -1056,9 +1056,9 @@ export const showInfoForTB = async (
     <div class="text-sm text-gray-200">
         ${renderInfoTable(infoRows)}
     </div>
-    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 max-sm:max-h-[max(15rem,50dvh)] overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
-            <table class="table-auto">
+            <table class="table-auto w-full max-sm:block max-sm:[&>tbody]:block">
                 <tbody>
                     ${renderTorrentInfoTB(files, {
 						tbKey,
@@ -1271,9 +1271,9 @@ export const showInfoForPM = async (
     <div class="text-sm text-gray-200">
         ${renderInfoTable(infoRows)}
     </div>
-    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 max-sm:max-h-[max(15rem,50dvh)] overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
-            <table class="table-auto">
+            <table class="table-auto w-full max-sm:block max-sm:[&>tbody]:block">
                 <tbody>
                     ${renderTorrentInfoPM(files, { canWatch: Boolean(app) && hasInfoHash })}
                 </tbody>
@@ -1527,9 +1527,9 @@ export const showInfoForOC = async (
     <div class="text-sm text-gray-200">
         ${renderInfoTable(infoRows)}
     </div>
-    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 max-sm:max-h-[max(15rem,50dvh)] overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
-            <table class="table-auto">
+            <table class="table-auto w-full max-sm:block max-sm:[&>tbody]:block">
                 <tbody>
                     ${renderTorrentInfoOC(
 						files.map((file) => ({
@@ -1733,9 +1733,9 @@ export const showInfoForDL = async (
     <div class="text-sm text-gray-200">
         ${renderInfoTable(infoRows)}
     </div>
-    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 max-sm:max-h-[max(15rem,50dvh)] overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
-            <table class="table-auto">
+            <table class="table-auto w-full max-sm:block max-sm:[&>tbody]:block">
                 <tbody>
                     ${renderTorrentInfoDL(
 						files.map((file) => ({
@@ -1941,9 +1941,9 @@ export const showInfoForPT = async (
     <div class="text-sm text-gray-200">
         ${renderInfoTable(infoRows)}
     </div>
-    <div class="text-sm max-h-60 overflow-y-auto mb-2 text-left p-1 bg-gray-900">
+    <div class="text-sm max-h-60 max-sm:max-h-[max(15rem,50dvh)] overflow-y-auto mb-2 text-left p-1 bg-gray-900">
         <div class="overflow-x-auto" style="max-width: 100%;">
-            <table class="table-auto">
+            <table class="table-auto w-full max-sm:block max-sm:[&>tbody]:block">
                 <tbody>
                     ${renderTorrentInfoPM(rows, { canWatch: false })}
                 </tbody>

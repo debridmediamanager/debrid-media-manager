@@ -35,7 +35,7 @@ interface MediaHeaderProps {
 }
 
 const HEADER_SHADE =
-	'linear-gradient(to bottom, hsl(0, 0%, 12%,0.5) 0%, hsl(0, 0%, 12%,0) 50%, hsl(0, 0%, 12%,0.5) 100%)';
+	'linear-gradient(to bottom, hsl(0, 0%, 12%, var(--shade-edge, 0.5)) 0%, hsl(0, 0%, 12%, var(--shade-mid, 0)) 50%, hsl(0, 0%, 12%, var(--shade-edge, 0.5)) 100%)';
 
 /**
  * The header's own backdrop, drawn here so it cannot fail to load. It is the
@@ -108,7 +108,8 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 				/>
 			)}
 			<div
-				className="grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] items-start gap-2"
+				// Up to tablets the text and buttons cover most of the backdrop, so all of it is shaded.
+				className="grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] items-start gap-2 max-lg:[--shade-edge:0.75] max-lg:[--shade-mid:0.65]"
 				style={backdropStyle}
 			>
 				<div className="relative col-start-1 row-start-1 aspect-[2/3] w-[25vw] shrink-0 self-start shadow-lg sm:row-span-3 sm:w-[200px]">
@@ -191,15 +192,16 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 								onClick={onDescToggle}
 							>
 								{/* Only a description the limit cuts is marked as cut. An anime entry
-						    with no metadata has none, and its header read a lone '..'. */}
-								{descLimit > 0 && description.length > descLimit
+						    with no metadata has none, and its header read a lone '..'. One opened
+						    with the button was asked for by name, so it is whole. */}
+								{!showSynopsis && descLimit > 0 && description.length > descLimit
 									? description.substring(0, descLimit) + '..'
 									: description}{' '}
 							</span>
 							{imdbScore > 0 && isAnime && (
 								<div className="inline text-yellow-100">
 									{ratingHref ? (
-										<Link href={ratingHref} target="_blank">
+										<Link href={ratingHref} target="_blank" className="py-1">
 											Rating: {imdbScore}
 										</Link>
 									) : (
@@ -212,6 +214,7 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 									<Link
 										href={`https://www.imdb.com/title/${imdbId}/`}
 										target="_blank"
+										className="py-1"
 									>
 										IMDB Score: {imdbScore < 10 ? imdbScore : imdbScore / 10}
 									</Link>
@@ -223,7 +226,7 @@ const MediaHeader: React.FC<MediaHeaderProps> = ({
 				</div>
 
 				{additionalInfo && (
-					<div className="col-span-2 flex flex-col gap-2 sm:col-span-1 sm:col-start-2">
+					<div className="col-span-2 flex min-w-0 flex-col gap-2 max-sm:px-2 sm:col-span-1 sm:col-start-2">
 						{additionalInfo}
 					</div>
 				)}

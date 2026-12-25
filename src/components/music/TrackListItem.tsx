@@ -124,7 +124,7 @@ export default function TrackListItem({
 							e.stopPropagation();
 							onPlayNext(track, album);
 						}}
-						className={`${wideOnly} items-center justify-center rounded-full p-1.5 text-gray-500 opacity-0 transition-all duration-200 group-hover:opacity-100 hover:bg-white/10 hover:text-white`}
+						className={`${wideOnly} items-center justify-center rounded-full p-1.5 text-gray-500 opacity-0 transition-all duration-200 group-hover:opacity-100 hover:bg-white/10 hover:text-white pointer-coarse:opacity-100`}
 						title="Play next"
 					>
 						<ListEnd className="h-4 w-4" />

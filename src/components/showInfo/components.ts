@@ -117,15 +117,13 @@ export const renderFileRow = (file: FileRowProps, showCheckbox: boolean = false)
 		: '';
 
 	return `
-        <tr class="${file.isPlayable || file.isSelected ? 'bg-gray-800 font-bold' : 'font-normal'} hover:bg-gray-700 rounded">
+        <tr class="${file.isPlayable || file.isSelected ? 'bg-gray-800 font-bold' : 'font-normal'} hover:bg-gray-700 rounded max-sm:flex max-sm:flex-wrap max-sm:py-1">
             ${checkboxColumn}
-            <td class="text-right whitespace-nowrap pr-2">
-                ${file.actions.join('')}
-            </td>
-            <td class="whitespace-nowrap">
+            <td class="text-right whitespace-nowrap pr-2 max-sm:empty:hidden max-sm:order-last max-sm:basis-full max-sm:pt-1 max-sm:pl-6 max-sm:text-left">${file.actions.join('')}</td>
+            <td class="w-full [overflow-wrap:anywhere] max-sm:w-auto max-sm:min-w-0 max-sm:grow max-sm:basis-[calc(100%-2rem)]">
         ${showCheckbox ? `<label for="${checkboxId}" class="cursor-pointer">` : ''}
                 <span class="text-blue-300">${escapeAttr(file.path)}</span>
-                <span class="text-gray-300 ml-2">${size.toFixed(2)} ${unit}</span>
+                <span class="text-gray-300 ml-2 whitespace-nowrap">${size.toFixed(2)} ${unit}</span>
         ${showCheckbox ? '</label>' : ''}
             </td>
         </tr>
@@ -140,7 +138,7 @@ export const renderInfoTable = (rows: InfoTableRow[]): string => `
 					(row) => `
                     <tr>
                         <td class="font-semibold pr-4 truncate">${row.label}</td>
-                        <td>${row.value.toString()}</td>
+                        <td class="[overflow-wrap:anywhere]">${row.value.toString()}</td>
                     </tr>
                 `
 				)
