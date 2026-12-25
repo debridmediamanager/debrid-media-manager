@@ -2,6 +2,7 @@ import { postEasynews } from '@/components/EasynewsResults';
 import useLocalStorage from '@/hooks/localStorage';
 import type { EasynewsCredentials } from '@/services/easynews';
 import { enableGuestMode, hasDebridAccount } from '@/utils/guestMode';
+import { providerColors } from '@/utils/providerColors';
 import { getSafeRedirectPath } from '@/utils/router';
 import { Cast } from 'lucide-react';
 import Link from 'next/link';
@@ -70,9 +71,9 @@ export const EasynewsAccountPanel = () => {
 					</label>
 					<Link
 						href="/stremio-easynews"
-						className="haptic mt-2 inline-flex items-center gap-1 rounded border border-blue-500 bg-blue-900/30 px-2 py-1 text-xs text-blue-100 hover:bg-blue-800/50"
+						className={`haptic mt-2 inline-flex items-center gap-1 rounded border px-2 py-1 text-xs ${providerColors.en.button}`}
 					>
-						<Cast className="h-3 w-3 text-blue-400" />
+						<Cast className="h-3 w-3" />
 						DMM Cast for Easynews
 					</Link>
 				</>
@@ -105,7 +106,7 @@ export const EasynewsAccountPanel = () => {
 					<button
 						type="submit"
 						disabled={!username.trim() || !password || checking}
-						className="haptic rounded border border-gray-500 px-2 py-1.5 text-gray-100 hover:bg-gray-700/50 disabled:opacity-60"
+						className={`haptic rounded border px-2 py-1.5 ${providerColors.en.button} disabled:opacity-60`}
 					>
 						{checking ? 'Checking…' : 'Sign in'}
 					</button>

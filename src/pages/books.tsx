@@ -18,6 +18,7 @@ import type { BookProvider } from '@/services/books/providers';
 import { accountRefusal } from '@/services/books/refusal';
 import { handleAddAsMagnetInPm, handleAddAsMagnetInTb } from '@/utils/addMagnet';
 import { getLocalStorageBoolean } from '@/utils/browserStorage';
+import { providerColors } from '@/utils/providerColors';
 import { toasterPosition } from '@/utils/toastOptions';
 import { md5 } from '@noble/hashes/legacy';
 import { bytesToHex } from '@noble/hashes/utils';
@@ -40,12 +41,6 @@ const PROVIDER_LABEL: Record<BookProvider, string> = {
 	pm: 'Premiumize',
 	ad: 'AllDebrid',
 	rd: 'Real-Debrid',
-};
-const PROVIDER_STYLE: Record<BookProvider, string> = {
-	tb: 'border-emerald-500 bg-emerald-900/30 text-emerald-100 hover:bg-emerald-800/50',
-	pm: 'border-amber-500 bg-amber-900/30 text-amber-100 hover:bg-amber-800/50',
-	rd: 'border-violet-500 bg-violet-900/30 text-violet-100 hover:bg-violet-800/50',
-	ad: 'border-sky-500 bg-sky-900/30 text-sky-100 hover:bg-sky-800/50',
 };
 const COLLECTION_LABEL: Record<string, string> = {
 	libgen: 'LibGen',
@@ -523,7 +518,7 @@ export default function BooksPage() {
 												: `Log in to ${PROVIDER_LABEL[p]} first`
 										}
 										onClick={() => download(sources, source)}
-										className={`inline-flex min-h-6 items-center gap-1 rounded border px-2 py-0.5 text-xs disabled:opacity-40 ${PROVIDER_STYLE[p]}`}
+										className={`inline-flex min-h-6 items-center gap-1 rounded border px-2 py-0.5 text-xs disabled:opacity-40 ${providerColors[p].button}`}
 									>
 										{busy === id ? (
 											<Loader2 className="h-3 w-3 animate-spin" />
@@ -582,7 +577,7 @@ export default function BooksPage() {
 											onClick={() => addAudioBook(book, p)}
 											className={`inline-flex min-h-6 items-center gap-1 rounded border px-2 py-0.5 text-xs disabled:opacity-40 ${
 												cached
-													? PROVIDER_STYLE[p]
+													? providerColors[p].button
 													: 'border-gray-600 text-gray-300 hover:bg-gray-700'
 											}`}
 										>

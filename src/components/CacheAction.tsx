@@ -1,4 +1,5 @@
 import type { CacheCheck, SearchResult } from '@/services/mediasearch';
+import { providerColors } from '@/utils/providerColors';
 import { addButtonTitle, btnIcon, btnLabel } from '@/utils/results';
 import { CACHE_ANSWER_TTL_MS, TorBoxNotCachedError } from '@/utils/torboxCache';
 import { Loader2, Search } from 'lucide-react';
@@ -61,7 +62,7 @@ export function ProviderAdd({
 		? 'border-green-500 bg-green-900/30 text-green-100 hover:bg-green-800'
 		: row.noVideos || archive
 			? 'border-gray-500 bg-gray-700 text-gray-100 hover:bg-gray-600'
-			: 'border-blue-500 bg-blue-900/30 text-blue-100 hover:bg-blue-800';
+			: providerColors[service].button;
 	const code = codes[service];
 	const title =
 		code === 'PT'
@@ -104,7 +105,7 @@ export function ProviderCheck({
 	return (
 		<button
 			type="button"
-			className="haptic-sm inline-flex items-center rounded border-2 border-yellow-500 bg-yellow-900/30 px-1 text-xs text-yellow-100 hover:bg-yellow-800/50"
+			className={`haptic-sm inline-flex items-center rounded border-2 px-1 text-xs ${service === 'RD' ? providerColors.rd.button : providerColors.ad.button}`}
 			disabled={checking}
 			title="Temporary add · may fetch"
 			aria-label={checking ? undefined : `Check ${service} · Temporary add · may fetch`}
@@ -183,7 +184,7 @@ export function TorBoxActions({
 		? 'border-green-500 bg-green-900/30 text-green-100 hover:bg-green-800'
 		: cacheOnly
 			? 'border-teal-500 bg-teal-900/30 text-teal-100 hover:bg-teal-800/50'
-			: 'border-blue-500 bg-blue-900/30 text-blue-100 hover:bg-blue-800';
+			: providerColors.tb.button;
 	const title = instant
 		? `${addButtonTitle('TB', true)} If it is no longer cached, nothing is added.`
 		: addButtonTitle('TB', false, { cacheOnly });

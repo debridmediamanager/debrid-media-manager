@@ -44,6 +44,11 @@ it('shows what each service holds until something is searched', async () => {
 		'240,350 Real-Debrid',
 		'204,509 AllDebrid',
 	]);
+	const [tb, shared, rd, ad] = box.getAllByRole('listitem');
+	expect(tb).toHaveClass('border-[#4f46e5]');
+	expect(rd).toHaveClass('border-[#b5d496]');
+	expect(ad).toHaveClass('border-[#fbc730]');
+	expect(shared).toHaveClass('border-gray-600');
 	fireEvent.change(screen.getByTestId('books-query'), { target: { value: 'Example' } });
 	expect(screen.getByTestId('books-counts')).toBeInTheDocument();
 	fireEvent.click(screen.getByRole('button', { name: 'Search' }));

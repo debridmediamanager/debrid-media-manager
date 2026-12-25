@@ -9,6 +9,13 @@ describe('AvailabilityTokens', () => {
 		onQueryChange.mockReset();
 	});
 
+	it('matches the Library sky badge for Debrid-Link', () => {
+		render(
+			<AvailabilityTokens query="is:dl" onQueryChange={onQueryChange} debridLinkKey="dl" />
+		);
+		expect(screen.getByText('DL ✓').className).toContain('bg-[#38bdf8]');
+	});
+
 	it('renders nothing when no debrid service is configured', () => {
 		const { container } = render(
 			<AvailabilityTokens query="" onQueryChange={onQueryChange} rdKey={null} />

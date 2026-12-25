@@ -1,31 +1,21 @@
-import { CastLoginCard } from '@/components/CastLoginRequired';
+import { CastLoginRequired } from '@/components/CastLoginRequired';
 import { CastSettingsPanel } from '@/components/CastSettingsPanel';
 import { HomeLink, PageHeader } from '@/components/PageHeader';
+import type { CastProvider } from '@/utils/castAddonResponses';
+import { providerColors } from '@/utils/providerColors';
 import { AlertTriangle, Cast, ClipboardList, EyeOff, Globe, Wand2 } from 'lucide-react';
 import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ComponentProps, ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 
-// Tailwind classes stay complete literals in each provider's config so the
-// build can see them.
 export interface CastPageConfig {
 	name: string;
-	service: ComponentProps<typeof CastSettingsPanel>['service'];
-	accentColor: ComponentProps<typeof CastSettingsPanel>['accentColor'];
+	service: CastProvider;
 	apiPrefix: string;
 	castPath: string;
-	loginPath: string;
 	logo: string;
 	hasCredentials: () => boolean;
-	theme: {
-		heading: string;
-		icon: string;
-		button: string;
-		buttonText: string;
-		alert: string;
-		alertBox: string;
-	};
 	notice?: ReactNode;
 }
 
@@ -50,7 +40,7 @@ function CastLoading({ config }: { config: CastPageConfig }) {
 				<div className="mt-4 flex flex-wrap items-center justify-center gap-4">
 					<button
 						type="button"
-						className={`rounded border-2 px-4 py-2 ${config.theme.button} ${config.theme.buttonText}`}
+						className={`rounded border-2 px-4 py-2 ${providerColors[config.service].button}`}
 						onClick={() => window.location.reload()}
 					>
 						Try again
@@ -69,7 +59,8 @@ export function CastPage({
 	config: CastPageConfig;
 	dmmCastToken: string | null | undefined;
 }) {
-	const { name, theme } = config;
+	const { name, service } = config;
+	const colors = providerColors[service];
 	const [hasCredentials] = useState(() =>
 		typeof window !== 'undefined' ? config.hasCredentials() : false
 	);
@@ -77,15 +68,11 @@ export function CastPage({
 
 	if (!hasCredentials) {
 		return (
-			<CastLoginCard
+			<CastLoginRequired
 				name={name}
 				title={title}
-				href={`${config.loginPath}?redirect=${encodeURIComponent(config.castPath)}`}
-				style={{
-					card: theme.alertBox,
-					accent: theme.alert,
-					button: `${theme.button} ${theme.buttonText}`,
-				}}
+				service={service}
+				returnPath={config.castPath}
 				description={`You must be logged in with ${name} to use the Stremio Cast feature.`}
 			/>
 		);
@@ -115,7 +102,7 @@ export function CastPage({
 							alt=""
 							className="shrink-0"
 						/>
-						<span className={theme.heading}>DMM Cast for {name}</span>
+						<span className={colors.accent}>DMM Cast for {name}</span>
 					</span>
 				}
 			/>
@@ -126,24 +113,24 @@ export function CastPage({
 					<div className="mt-3 mb-3 h-max w-full max-w-md text-center leading-8">
 						<Link
 							href={`${stremioManifest}/manifest.json`}
-							className={`haptic-sm m-1 inline-flex items-center rounded border px-3 py-1 text-sm font-medium text-gray-100 transition-colors ${theme.button}`}
+							className={`haptic-sm m-1 inline-flex items-center rounded border px-3 py-1 text-sm font-medium transition-colors ${colors.button}`}
 						>
-							<Wand2 className={`mr-1 inline-block h-4 w-4 ${theme.icon}`} />
+							<Wand2 className="mr-1 inline-block h-4 w-4" />
 							Install
 						</Link>
 						<Link
 							href={`https://web.stremio.com/#/addons?addon=${encodeURIComponent(
 								`${manifest}/manifest.json`
 							)}`}
-							className={`haptic-sm m-1 inline-flex items-center rounded border px-3 py-1 text-sm font-medium text-gray-100 transition-colors ${theme.button}`}
+							className={`haptic-sm m-1 inline-flex items-center rounded border px-3 py-1 text-sm font-medium transition-colors ${colors.button}`}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							<Globe className="mr-1 inline-block h-4 w-4 text-blue-400" />
+							<Globe className="mr-1 inline-block h-4 w-4" />
 							Install (web)
 						</Link>
-						<div className={`mt-2 text-sm leading-5 ${theme.alert}`}>
-							<AlertTriangle className={`mr-1 inline-block h-4 w-4 ${theme.alert}`} />
+						<div className="mt-2 text-sm leading-5 text-amber-300">
+							<AlertTriangle className="mr-1 inline-block h-4 w-4" />
 							Private to your account: never share it. In Stremio, paste it under
 							Addons → Add addon.
 						</div>
@@ -162,20 +149,20 @@ export function CastPage({
 							</span>
 							<Link
 								href={`${stremioManifest}/no-catalog/manifest.json`}
-								className="haptic-sm m-0.5 rounded border border-gray-600 bg-gray-800/50 px-2 py-1 text-sm font-medium text-gray-300 transition-colors hover:bg-gray-700/50"
+								className={`haptic-sm m-0.5 rounded border px-2 py-1 text-sm font-medium transition-colors ${colors.button}`}
 							>
-								<Wand2 className="mr-1 inline-block h-3 w-3 text-gray-400" />
+								<Wand2 className="mr-1 inline-block h-3 w-3" />
 								Install
 							</Link>
 							<Link
 								href={`https://web.stremio.com/#/addons?addon=${encodeURIComponent(
 									`${manifest}/no-catalog/manifest.json`
 								)}`}
-								className="haptic-sm m-0.5 rounded border border-gray-600 bg-gray-800/50 px-2 py-1 text-sm font-medium text-gray-300 transition-colors hover:bg-gray-700/50"
+								className={`haptic-sm m-0.5 rounded border px-2 py-1 text-sm font-medium transition-colors ${colors.button}`}
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								<Globe className="mr-1 inline-block h-3 w-3 text-gray-400" />
+								<Globe className="mr-1 inline-block h-3 w-3" />
 								Install (web)
 							</Link>
 						</div>
@@ -184,18 +171,18 @@ export function CastPage({
 
 				<p className="max-w-md text-center text-sm text-gray-300">
 					Open a movie or show in DMM and press{' '}
-					<Cast className={`inline-block h-3 w-3 ${theme.icon}`} /> Cast: Stremio opens on
-					it with your stream listed.
+					<Cast className={`inline-block h-3 w-3 ${colors.accent}`} /> Cast: Stremio opens
+					on it with your stream listed.
 				</p>
 
-				<CastSettingsPanel service={config.service} accentColor={config.accentColor} />
+				<CastSettingsPanel service={service} />
 				{config.notice}
 			</div>
 
 			{ready && (
 				<Link
 					href={`${config.castPath}/manage`}
-					className={`haptic-sm mt-4 rounded border-2 px-4 py-2 text-sm font-medium transition-colors ${theme.button} ${theme.buttonText}`}
+					className={`haptic-sm mt-4 rounded border-2 px-4 py-2 text-sm font-medium transition-colors ${colors.button}`}
 				>
 					<span className="inline-flex items-center">
 						<ClipboardList className="mr-1 h-4 w-4" />

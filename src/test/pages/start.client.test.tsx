@@ -112,6 +112,26 @@ describe('StartPage', () => {
 		expect(screen.getByText('Login with put.io')).toBeInTheDocument();
 	});
 
+	it.each([
+		['Real Debrid', 'b5d496'],
+		['AllDebrid', 'fbc730'],
+		['Torbox', '4f46e5'],
+		['Premiumize', 'aa0000'],
+		['Offcloud', 'f97316'],
+		['Debrid-Link', '38bdf8'],
+		['put.io', 'd946ef'],
+		['Easynews', '2563eb'],
+	])('uses the %s badge color for sign-in and the matching signup', (name, color) => {
+		render(<StartPage />);
+		const login = screen.getByText('Login with ' + name);
+		expect(login.className).toContain('[#' + color + ']');
+		if (name !== 'Easynews') {
+			const signup = within(login.parentElement!).getByText('Create account');
+			expect(signup.className).toContain('[#' + color + ']');
+			expect(signup.className).not.toEqual(login.className);
+		}
+	});
+
 	it('should render account creation links', () => {
 		render(<StartPage />);
 
@@ -361,16 +381,16 @@ describe('StartPage', () => {
 		expect(svg).toHaveAttribute('viewBox', '0 0 200 200');
 	});
 
-	it('uses the same login and secondary action styles for every provider', () => {
+	it('keeps the same size and clear action hierarchy across provider colors', () => {
 		render(<StartPage />);
 
 		const page = screen.getByRole('main');
 		expect(page).toHaveClass('dmm-page');
 		for (const login of within(page).getAllByText(/^Login with /)) {
-			expect(login).toHaveClass('border-cyan-500', 'text-cyan-100');
+			expect(login).toHaveClass('rounded', 'border', 'px-2', 'py-2', 'text-sm');
 		}
 		for (const create of within(page).getAllByText('Create account')) {
-			expect(create).toHaveClass('border-emerald-500/60', 'text-emerald-100');
+			expect(create).toHaveClass('rounded', 'border-current/30', 'px-2', 'py-2', 'text-sm');
 		}
 	});
 

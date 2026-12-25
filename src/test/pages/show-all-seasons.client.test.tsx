@@ -340,6 +340,10 @@ describe('All Seasons buttons', () => {
 		);
 		expect(picker.getAllByRole('button').map((b) => b.textContent)).toEqual(['RD', 'TB']);
 		expect(picker.getByRole('button', { name: 'RD' })).toHaveAttribute('aria-pressed', 'true');
+		expect(picker.getByRole('button', { name: 'TB' })).toHaveClass(
+			'bg-gray-900/80',
+			'border-[#4f46e5]'
+		);
 		expect(
 			actions.getByRole('button', { name: /Instant RD \(All Seasons\)/i })
 		).toHaveTextContent('Instant (All Seasons)');

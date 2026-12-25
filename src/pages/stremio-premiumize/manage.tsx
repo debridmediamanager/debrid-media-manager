@@ -7,15 +7,10 @@ import dynamic from 'next/dynamic';
 const config: CastManageConfig = {
 	name: 'Premiumize',
 	label: 'Premiumize',
-	loginProvider: 'premiumize',
+	service: 'pm',
 	apiPrefix: 'stremio-pm',
 	castPath: '/stremio-premiumize',
 	logTag: 'PremiumizeStremioManage',
-	theme: {
-		checkbox: 'text-red-600 focus:ring-red-500',
-		castButton: 'bg-red-700 hover:bg-red-800',
-		episode: 'text-red-300',
-	},
 };
 
 export function PremiumizeManagePage() {

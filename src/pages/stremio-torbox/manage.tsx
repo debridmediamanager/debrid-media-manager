@@ -7,16 +7,11 @@ import dynamic from 'next/dynamic';
 const config: CastManageConfig = {
 	name: 'TorBox',
 	label: 'TorBox',
-	loginProvider: 'torbox',
+	service: 'tb',
 	apiPrefix: 'stremio-tb',
 	castPath: '/stremio-torbox',
 	logTag: 'TorBoxStremioManage',
 	bearerLinks: true,
-	theme: {
-		checkbox: 'text-purple-600 focus:ring-purple-500',
-		castButton: 'bg-purple-600 hover:bg-purple-700',
-		episode: 'text-purple-300',
-	},
 };
 
 export function TorBoxManagePage() {

@@ -111,6 +111,9 @@ it('groups identical bytes across result pages without losing either provider pa
 	fireEvent.click(await screen.findByRole('button', { name: 'More' }));
 	await waitFor(() => expect(screen.queryByRole('button', { name: 'More' })).toBeNull());
 	expect(screen.getAllByRole('listitem')).toHaveLength(1);
+	for (const button of screen.getAllByRole('button', { name: /TorBox/ })) {
+		expect(button).toHaveClass('border-[#4f46e5]');
+	}
 	expect(screen.getByTestId('books-results').querySelectorAll('button')).toHaveLength(2);
 });
 

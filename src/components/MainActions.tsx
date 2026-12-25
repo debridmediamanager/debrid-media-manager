@@ -1,5 +1,6 @@
 import { RealDebridUser } from '@/hooks/auth';
 import { TorBoxUser } from '@/services/types';
+import { providerColors } from '@/utils/providerColors';
 import { BookOpen, HandHeart, Music2, Rocket, Send, Sparkles, Tv } from 'lucide-react';
 import Link from 'next/link';
 
@@ -31,94 +32,14 @@ export function MainActions({
 	isGuest = false,
 }: MainActionsProps) {
 	const castButtons = [
-		rdUser && {
-			href: '/stremio',
-			label: 'Cast for RD',
-			code: 'RD',
-			chipClass: 'border-[#b5d496] bg-[#b5d496]/10 text-[#b5d496] hover:bg-[#b5d496]/25',
-			borderColor: 'border-green-500',
-			bgColor: 'bg-green-900/30',
-			hoverColor: 'hover:bg-green-800/50',
-			textColor: 'text-green-100',
-			iconColor: 'text-green-400',
-		},
-		tbUser && {
-			href: '/stremio-torbox',
-			label: 'Cast for TB',
-			code: 'TB',
-			chipClass: 'border-[#4f46e5] bg-[#4f46e5]/20 text-[#a5b4fc] hover:bg-[#4f46e5]/40',
-			borderColor: 'border-purple-500',
-			bgColor: 'bg-purple-900/30',
-			hoverColor: 'hover:bg-purple-800/50',
-			textColor: 'text-purple-100',
-			iconColor: 'text-purple-400',
-		},
-		adUser && {
-			href: '/stremio-alldebrid',
-			label: 'Cast for AD',
-			code: 'AD',
-			chipClass: 'border-[#fbc730] bg-[#fbc730]/10 text-[#fbc730] hover:bg-[#fbc730]/25',
-			borderColor: 'border-yellow-500',
-			bgColor: 'bg-yellow-900/30',
-			hoverColor: 'hover:bg-yellow-800/50',
-			textColor: 'text-yellow-100',
-			iconColor: 'text-yellow-400',
-		},
-		pmUser && {
-			href: '/stremio-premiumize',
-			label: 'Cast for PM',
-			code: 'PM',
-			chipClass: 'border-[#aa0000] bg-[#aa0000]/20 text-[#f2a0a0] hover:bg-[#aa0000]/40',
-			borderColor: 'border-red-500',
-			bgColor: 'bg-red-900/30',
-			hoverColor: 'hover:bg-red-800/50',
-			textColor: 'text-red-100',
-			iconColor: 'text-red-400',
-		},
-		ocUser && {
-			href: '/stremio-offcloud',
-			label: 'Cast for OC',
-			code: 'OC',
-			chipClass: 'border-[#f97316] bg-[#f97316]/10 text-[#f97316] hover:bg-[#f97316]/25',
-			borderColor: 'border-orange-500',
-			bgColor: 'bg-orange-900/30',
-			hoverColor: 'hover:bg-orange-800/50',
-			textColor: 'text-orange-100',
-			iconColor: 'text-orange-400',
-		},
-		dlUser && {
-			href: '/stremio-debridlink',
-			label: 'Cast for DL',
-			code: 'DL',
-			chipClass: 'border-[#38bdf8] bg-[#38bdf8]/10 text-[#38bdf8] hover:bg-[#38bdf8]/25',
-			borderColor: 'border-sky-500',
-			bgColor: 'bg-sky-900/30',
-			hoverColor: 'hover:bg-sky-800/50',
-			textColor: 'text-sky-100',
-			iconColor: 'text-sky-400',
-		},
-		enUser && {
-			href: '/stremio-easynews',
-			label: 'Cast for EN',
-			code: 'EN',
-			chipClass: 'border-[#2563eb] bg-[#2563eb]/20 text-[#93c5fd] hover:bg-[#2563eb]/40',
-			borderColor: 'border-blue-500',
-			bgColor: 'bg-blue-900/30',
-			hoverColor: 'hover:bg-blue-800/50',
-			textColor: 'text-blue-100',
-			iconColor: 'text-blue-400',
-		},
-	].filter(Boolean) as {
-		href: string;
-		label: string;
-		code: string;
-		chipClass: string;
-		borderColor: string;
-		bgColor: string;
-		hoverColor: string;
-		textColor: string;
-		iconColor: string;
-	}[];
+		{ enabled: rdUser, href: '/stremio', code: 'RD', colors: providerColors.rd },
+		{ enabled: tbUser, href: '/stremio-torbox', code: 'TB', colors: providerColors.tb },
+		{ enabled: adUser, href: '/stremio-alldebrid', code: 'AD', colors: providerColors.ad },
+		{ enabled: pmUser, href: '/stremio-premiumize', code: 'PM', colors: providerColors.pm },
+		{ enabled: ocUser, href: '/stremio-offcloud', code: 'OC', colors: providerColors.oc },
+		{ enabled: dlUser, href: '/stremio-debridlink', code: 'DL', colors: providerColors.dl },
+		{ enabled: enUser, href: '/stremio-easynews', code: 'EN', colors: providerColors.en },
+	].filter(({ enabled }) => enabled);
 
 	// Every action here needs a provider account, so a guest gets none of them:
 	// `withAuth` sends a guest straight back from the library, the albums page
@@ -170,12 +91,12 @@ export function MainActions({
 						<Link
 							key={button.href}
 							href={button.href}
-							className={`haptic flex items-center justify-center gap-2 rounded-md border ${button.borderColor} ${button.bgColor} px-1 py-2 whitespace-nowrap ${button.textColor} transition-colors ${button.hoverColor} sm:px-3`}
+							className={`haptic flex items-center justify-center gap-2 rounded-md border px-1 py-2 whitespace-nowrap transition-colors ${button.colors.button} sm:px-3`}
 						>
 							<Sparkles
-								className={`mr-1 hidden h-4 w-4 sm:inline-block ${button.iconColor}`}
+								className={`mr-1 hidden h-4 w-4 sm:inline-block ${button.colors.accent}`}
 							/>
-							{button.label}
+							{`Cast for ${button.code}`}
 						</Link>
 					))}
 					<Link
@@ -197,9 +118,9 @@ export function MainActions({
 						<Link
 							key={button.href}
 							href={button.href}
-							aria-label={button.label}
-							title={button.label}
-							className={`haptic flex min-w-0 flex-1 items-center justify-center rounded-md border py-2 text-sm font-semibold transition-colors ${button.chipClass}`}
+							aria-label={`Cast for ${button.code}`}
+							title={`Cast for ${button.code}`}
+							className={`haptic flex min-w-0 flex-1 items-center justify-center rounded-md border py-2 text-sm font-semibold transition-colors ${button.colors.button}`}
 						>
 							{button.code}
 						</Link>

@@ -2,6 +2,7 @@ import { Card, SupportLine } from '@/components/IndexerSetup';
 import { PageHeader } from '@/components/PageHeader';
 import { PAIRING_SIGN_IN_KEYS, withoutPutio } from '@/utils/browserStateKeys';
 import { collectState } from '@/utils/browserStateSync';
+import { providerColors } from '@/utils/providerColors';
 import { withAuth } from '@/utils/withAuth';
 import { CheckCircle2, Tv } from 'lucide-react';
 import dynamic from 'next/dynamic';
@@ -25,12 +26,12 @@ const formatCode = (raw: string) => {
 
 // Text colour on each service's identity colour, as in the UI conventions.
 const SERVICES = [
-	{ key: 'rd', name: 'Real-Debrid', chip: 'bg-[#b5d496] text-black', login: '/realdebrid/login' },
-	{ key: 'tb', name: 'TorBox', chip: 'bg-[#4f46e5] text-white', login: '/torbox/login' },
-	{ key: 'ad', name: 'AllDebrid', chip: 'bg-[#fbc730] text-black', login: '/alldebrid/login' },
-	{ key: 'pm', name: 'Premiumize', chip: 'bg-[#aa0000] text-white', login: '/premiumize/login' },
-	{ key: 'oc', name: 'Offcloud', chip: 'bg-[#f97316] text-black', login: '/offcloud/login' },
-	{ key: 'dl', name: 'Debrid-Link', chip: 'bg-[#38bdf8] text-black', login: '/debridlink/login' },
+	{ key: 'rd', name: 'Real-Debrid', chip: providerColors.rd.badge, login: '/realdebrid/login' },
+	{ key: 'tb', name: 'TorBox', chip: providerColors.tb.badge, login: '/torbox/login' },
+	{ key: 'ad', name: 'AllDebrid', chip: providerColors.ad.badge, login: '/alldebrid/login' },
+	{ key: 'pm', name: 'Premiumize', chip: providerColors.pm.badge, login: '/premiumize/login' },
+	{ key: 'oc', name: 'Offcloud', chip: providerColors.oc.badge, login: '/offcloud/login' },
+	{ key: 'dl', name: 'Debrid-Link', chip: providerColors.dl.badge, login: '/debridlink/login' },
 ] as const;
 
 /** Signed in to any debrid service when `service` is omitted, to that one otherwise. */

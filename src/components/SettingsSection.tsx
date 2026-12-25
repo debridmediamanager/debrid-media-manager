@@ -1,4 +1,5 @@
 import { sponsorHeaders, useSponsor } from '@/hooks/useSponsor';
+import { providerColors } from '@/utils/providerColors';
 import { otherStreamsLimitChoices, otherStreamsLimitLabel } from '@/utils/sponsorLimits';
 import { AlertTriangle, Check, Link2 } from 'lucide-react';
 import { Fragment, useState } from 'react';
@@ -583,7 +584,7 @@ export const SettingsSection = () => {
 									href="https://real-debrid.com/speedtest"
 									target="_blank"
 									rel="noopener"
-									className="text-blue-400 hover:underline"
+									className={`${providerColors.rd.accent} hover:underline`}
 								>
 									Real-Debrid
 								</a>
@@ -592,7 +593,7 @@ export const SettingsSection = () => {
 									href="https://alldebrid.com/speedtest"
 									target="_blank"
 									rel="noopener"
-									className="text-blue-400 hover:underline"
+									className={`${providerColors.ad.accent} hover:underline`}
 								>
 									AllDebrid
 								</a>
@@ -601,9 +602,9 @@ export const SettingsSection = () => {
 									href="https://speedtest.torbox.app/"
 									target="_blank"
 									rel="noopener"
-									className="text-blue-400 hover:underline"
+									className={`${providerColors.tb.accent} hover:underline`}
 								>
-									Torbox
+									TorBox
 								</a>
 							</div>
 

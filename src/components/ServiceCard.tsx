@@ -14,6 +14,7 @@ import { SimklUser } from '@/services/simkl';
 import { TraktUser } from '@/services/trakt';
 import { TorBoxUser } from '@/services/types';
 import { escapeHtml } from '@/utils/escapeHtml';
+import { providerColors } from '@/utils/providerColors';
 import { parkCurrentAccount, type AccountIdentity } from '@/utils/savedAccounts';
 import { TORBOX_PLAN_NAMES } from '@/utils/torboxPlan';
 import { Check, X } from 'lucide-react';
@@ -408,7 +409,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 		return rdUser ? (
 			<button
 				onClick={() => showUserInfo('rd')}
-				className="haptic flex items-center justify-center gap-2 rounded border-2 border-green-500 bg-green-900/30 p-1 text-green-100 transition-colors hover:bg-green-800/50"
+				className={`haptic flex items-center justify-center gap-2 rounded border-2 p-1 transition-colors ${providerColors[service].button}`}
 			>
 				<span className="font-medium">Real-Debrid</span>
 				<span>{rdUser.username}</span>
@@ -422,7 +423,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 			<button
 				type="button"
 				onClick={onTraktLogin}
-				className="haptic w-full rounded border-2 border-green-500 bg-green-900/30 py-1 text-center text-green-100 transition-colors hover:bg-green-800/50"
+				className={`haptic w-full rounded border-2 py-1 text-center transition-colors ${providerColors[service].button}`}
 			>
 				Real-Debrid Login
 			</button>
@@ -434,7 +435,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 		return adUser ? (
 			<button
 				onClick={() => showUserInfo('ad')}
-				className="haptic flex items-center justify-center gap-2 rounded border-2 border-yellow-500 bg-yellow-900/30 p-1 text-yellow-100 transition-colors hover:bg-yellow-800/50"
+				className={`haptic flex items-center justify-center gap-2 rounded border-2 p-1 transition-colors ${providerColors[service].button}`}
 			>
 				<span className="font-medium">AllDebrid</span>
 				<span>{adUser.username}</span>
@@ -448,7 +449,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 			<button
 				type="button"
 				onClick={onTraktLogin}
-				className="haptic w-full rounded border-2 border-yellow-500 bg-yellow-900/30 py-1 text-center text-yellow-100 transition-colors hover:bg-yellow-800/50"
+				className={`haptic w-full rounded border-2 py-1 text-center transition-colors ${providerColors[service].button}`}
 			>
 				AllDebrid Login
 			</button>
@@ -463,7 +464,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 		return tbUser ? (
 			<button
 				onClick={() => showUserInfo('tb')}
-				className="haptic flex items-center justify-center gap-2 rounded border-2 border-purple-500 bg-purple-900/30 p-1 text-purple-100 transition-colors hover:bg-purple-800/50"
+				className={`haptic flex items-center justify-center gap-2 rounded border-2 p-1 transition-colors ${providerColors[service].button}`}
 			>
 				<span className="font-medium">Torbox</span>
 				<span>{tbUser.email.split('@')[0]}</span>
@@ -477,7 +478,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 			<button
 				type="button"
 				onClick={onTraktLogin}
-				className="haptic w-full rounded border-2 border-purple-500 bg-purple-900/30 py-1 text-center text-purple-100 transition-colors hover:bg-purple-800/50"
+				className={`haptic w-full rounded border-2 py-1 text-center transition-colors ${providerColors[service].button}`}
 			>
 				Torbox Login
 			</button>
@@ -491,7 +492,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 		return pmUser ? (
 			<button
 				onClick={() => showUserInfo('pm')}
-				className="haptic flex items-center justify-center gap-2 rounded border-2 border-[#aa0000] bg-[#aa0000]/30 p-1 text-red-100 transition-colors hover:bg-[#aa0000]/50"
+				className={`haptic flex items-center justify-center gap-2 rounded border-2 p-1 transition-colors ${providerColors[service].button}`}
 			>
 				<span className="font-medium">Premiumize</span>
 				<span>{pmUser.customer_id}</span>
@@ -505,7 +506,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 			<button
 				type="button"
 				onClick={onTraktLogin}
-				className="haptic w-full rounded border-2 border-[#aa0000] bg-[#aa0000]/30 py-1 text-center text-red-100 transition-colors hover:bg-[#aa0000]/50"
+				className={`haptic w-full rounded border-2 py-1 text-center transition-colors ${providerColors[service].button}`}
 			>
 				Premiumize Login
 			</button>
@@ -520,7 +521,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 		return ocUser ? (
 			<button
 				onClick={() => showUserInfo('oc')}
-				className="haptic flex items-center justify-center gap-2 rounded border-2 border-[#f97316] bg-[#f97316]/30 p-1 text-orange-100 transition-colors hover:bg-[#f97316]/50"
+				className={`haptic flex items-center justify-center gap-2 rounded border-2 p-1 transition-colors ${providerColors[service].button}`}
 			>
 				<span className="font-medium">Offcloud</span>
 				<span>{ocUser.email?.split('@')[0]}</span>
@@ -534,7 +535,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 			<button
 				type="button"
 				onClick={onTraktLogin}
-				className="haptic w-full rounded border-2 border-[#f97316] bg-[#f97316]/30 py-1 text-center text-orange-100 transition-colors hover:bg-[#f97316]/50"
+				className={`haptic w-full rounded border-2 py-1 text-center transition-colors ${providerColors[service].button}`}
 			>
 				Offcloud Login
 			</button>
@@ -549,7 +550,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 		return dlUser ? (
 			<button
 				onClick={() => showUserInfo('dl')}
-				className="haptic flex items-center justify-center gap-2 rounded border-2 border-[#38bdf8] bg-[#38bdf8]/30 p-1 text-sky-100 transition-colors hover:bg-[#38bdf8]/50"
+				className={`haptic flex items-center justify-center gap-2 rounded border-2 p-1 transition-colors ${providerColors[service].button}`}
 			>
 				<span className="font-medium">Debrid-Link</span>
 				<span>{dlUser.username}</span>
@@ -563,7 +564,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 			<button
 				type="button"
 				onClick={onTraktLogin}
-				className="haptic w-full rounded border-2 border-[#38bdf8] bg-[#38bdf8]/30 py-1 text-center text-sky-100 transition-colors hover:bg-[#38bdf8]/50"
+				className={`haptic w-full rounded border-2 py-1 text-center transition-colors ${providerColors[service].button}`}
 			>
 				Debrid-Link Login
 			</button>
@@ -577,7 +578,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 		return ptUser ? (
 			<button
 				onClick={() => showUserInfo('pt')}
-				className="haptic flex items-center justify-center gap-2 rounded border-2 border-[#d946ef] bg-[#d946ef]/30 p-1 text-fuchsia-100 transition-colors hover:bg-[#d946ef]/50"
+				className={`haptic flex items-center justify-center gap-2 rounded border-2 p-1 transition-colors ${providerColors[service].button}`}
 			>
 				<span className="font-medium">put.io</span>
 				<span>{ptUser.username}</span>
@@ -591,7 +592,7 @@ function ServiceCardBody({ service, user, onTraktLogin, onLogout, error }: Servi
 			<button
 				type="button"
 				onClick={onTraktLogin}
-				className="haptic w-full rounded border-2 border-[#d946ef] bg-[#d946ef]/30 py-1 text-center text-fuchsia-100 transition-colors hover:bg-[#d946ef]/50"
+				className={`haptic w-full rounded border-2 py-1 text-center transition-colors ${providerColors[service].button}`}
 			>
 				put.io Login
 			</button>

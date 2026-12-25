@@ -735,7 +735,9 @@ describe('TvSearchResults', () => {
 			});
 
 			expect(screen.queryByRole('button', { name: /Check DL/i })).toBeNull();
-			expect(screen.getByRole('button', { name: /Instant DL/i })).toBeTruthy();
+			expect(screen.getByRole('button', { name: /Instant DL/i })).toHaveClass(
+				'border-green-500'
+			);
 		});
 
 		it('offers RM instead of add once the row is in the Debrid-Link library', async () => {
@@ -756,7 +758,7 @@ describe('TvSearchResults', () => {
 			});
 
 			const button = screen.getByRole('button', { name: /Add to DL/i });
-			expect(button.className).toContain('border-blue-500');
+			expect(button.className).toContain('border-[#38bdf8]');
 			expect(button.className).not.toContain('${');
 		});
 

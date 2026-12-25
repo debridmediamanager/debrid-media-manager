@@ -89,11 +89,11 @@ export default function StartPage() {
 				    DMM API key alone, so a sponsor with no debrid account (NZB-only zurg)
 				    gets in here. "Create account" means sponsoring, on gatekeeper. */}
 				<div className="my-1 grid w-full grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-2">
-					<Link href="/sponsor/login" className={loginAction}>
+					<Link href="/sponsor/login" className={loginAction('dmm')}>
 						Login with DMM key
 					</Link>
 					<a
-						className={accountAction}
+						className={accountAction('dmm')}
 						href={sponsorUrl('start')}
 						target="_blank"
 						rel="noopener noreferrer"
@@ -104,11 +104,11 @@ export default function StartPage() {
 					</a>
 				</div>
 				<div className="my-1 grid w-full grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-2">
-					<button className={loginAction} onClick={loginWithRealDebrid}>
+					<button className={loginAction('rd')} onClick={loginWithRealDebrid}>
 						Login with Real Debrid
 					</button>
 					<a
-						className={accountAction}
+						className={accountAction('rd')}
 						href={realDebridReferralUrl()}
 						target="_blank"
 						rel="noopener noreferrer"
@@ -120,11 +120,11 @@ export default function StartPage() {
 				</div>
 
 				<div className="my-1 grid w-full grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-2">
-					<button className={loginAction} onClick={loginWithAllDebrid}>
+					<button className={loginAction('ad')} onClick={loginWithAllDebrid}>
 						Login with AllDebrid
 					</button>
 					<a
-						className={accountAction}
+						className={accountAction('ad')}
 						href={ALLDEBRID_REFERRAL_URL}
 						target="_blank"
 						rel="noopener noreferrer"
@@ -136,11 +136,11 @@ export default function StartPage() {
 				</div>
 
 				<div className="my-1 grid w-full grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-2">
-					<button className={loginAction} onClick={loginWithTorbox}>
+					<button className={loginAction('tb')} onClick={loginWithTorbox}>
 						Login with Torbox
 					</button>
 					<a
-						className={accountAction}
+						className={accountAction('tb')}
 						href={TORBOX_REFERRAL_URL}
 						target="_blank"
 						rel="noopener noreferrer"
@@ -152,11 +152,11 @@ export default function StartPage() {
 				</div>
 
 				<div className="my-1 grid w-full grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-2">
-					<button className={loginAction} onClick={loginWithPremiumize}>
+					<button className={loginAction('pm')} onClick={loginWithPremiumize}>
 						Login with Premiumize
 					</button>
 					<a
-						className={accountAction}
+						className={accountAction('pm')}
 						href="https://www.premiumize.me/"
 						target="_blank"
 						rel="noopener noreferrer"
@@ -168,11 +168,11 @@ export default function StartPage() {
 				</div>
 
 				<div className="my-1 grid w-full grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-2">
-					<button className={loginAction} onClick={loginWithOffcloud}>
+					<button className={loginAction('oc')} onClick={loginWithOffcloud}>
 						Login with Offcloud
 					</button>
 					<a
-						className={accountAction}
+						className={accountAction('oc')}
 						href="https://offcloud.com"
 						target="_blank"
 						rel="noopener noreferrer"
@@ -184,11 +184,11 @@ export default function StartPage() {
 				</div>
 
 				<div className="my-1 grid w-full grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-2">
-					<button className={loginAction} onClick={loginWithDebridLink}>
+					<button className={loginAction('dl')} onClick={loginWithDebridLink}>
 						Login with Debrid-Link
 					</button>
 					<a
-						className={accountAction}
+						className={accountAction('dl')}
 						href={DEBRID_LINK_REFERRAL_URL}
 						target="_blank"
 						rel="noopener noreferrer"
@@ -200,11 +200,11 @@ export default function StartPage() {
 				</div>
 
 				<div className="my-1 grid w-full grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-2">
-					<button className={loginAction} onClick={loginWithPutio}>
+					<button className={loginAction('pt')} onClick={loginWithPutio}>
 						Login with put.io
 					</button>
 					<a
-						className={accountAction}
+						className={accountAction('pt')}
 						href="https://put.io/"
 						target="_blank"
 						rel="noopener noreferrer"
@@ -219,7 +219,7 @@ export default function StartPage() {
 				    and cast with it, no library or transfers. */}
 				<div className="mt-3 flex w-full flex-col items-center gap-2 border-t border-gray-700 pt-3">
 					<p className="text-center text-sm">Only have Easynews?</p>
-					<Link href="/easynews/login" className={loginAction}>
+					<Link href="/easynews/login" className={loginAction('en')}>
 						Login with Easynews
 					</Link>
 					<p className="text-center text-xs text-gray-400">

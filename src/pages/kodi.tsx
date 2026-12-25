@@ -10,6 +10,7 @@ import { usePremiumizeCastToken } from '@/hooks/premiumizeCastToken';
 import { useTorBoxCastToken } from '@/hooks/torboxCastToken';
 import { useSponsor } from '@/hooks/useSponsor';
 import { PAIRING_SIGN_IN_KEYS } from '@/utils/browserStateKeys';
+import { providerColors } from '@/utils/providerColors';
 import { toasterPosition } from '@/utils/toastOptions';
 import { withAuth } from '@/utils/withAuth';
 import { CheckCircle2, Tv } from 'lucide-react';
@@ -39,14 +40,14 @@ const formatCode = (raw: string) => {
 };
 
 const SERVICES = [
-	{ key: 'rd', name: 'Real-Debrid', chip: 'bg-[#b5d496] text-black', login: '/realdebrid/login' },
-	{ key: 'tb', name: 'TorBox', chip: 'bg-[#4f46e5] text-white', login: '/torbox/login' },
-	{ key: 'ad', name: 'AllDebrid', chip: 'bg-[#fbc730] text-black', login: '/alldebrid/login' },
-	{ key: 'pm', name: 'Premiumize', chip: 'bg-[#aa0000] text-white', login: '/premiumize/login' },
-	{ key: 'oc', name: 'Offcloud', chip: 'bg-[#f97316] text-black', login: '/offcloud/login' },
-	{ key: 'dl', name: 'Debrid-Link', chip: 'bg-[#38bdf8] text-black', login: '/debridlink/login' },
+	{ key: 'rd', name: 'Real-Debrid', chip: providerColors.rd.badge, login: '/realdebrid/login' },
+	{ key: 'tb', name: 'TorBox', chip: providerColors.tb.badge, login: '/torbox/login' },
+	{ key: 'ad', name: 'AllDebrid', chip: providerColors.ad.badge, login: '/alldebrid/login' },
+	{ key: 'pm', name: 'Premiumize', chip: providerColors.pm.badge, login: '/premiumize/login' },
+	{ key: 'oc', name: 'Offcloud', chip: providerColors.oc.badge, login: '/offcloud/login' },
+	{ key: 'dl', name: 'Debrid-Link', chip: providerColors.dl.badge, login: '/debridlink/login' },
 	// No login page: its sign-in opens on this page (ServiceChips), then enrols in DMM Cast like the rest.
-	{ key: 'en', name: 'Easynews', chip: 'bg-[#2563eb] text-white', login: null },
+	{ key: 'en', name: 'Easynews', chip: providerColors.en.badge, login: null },
 ] as const;
 
 /** The Easynews login Settings keeps. Not a sign-in to withAuth, which wants a debrid service. */

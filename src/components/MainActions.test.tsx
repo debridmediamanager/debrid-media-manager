@@ -272,6 +272,7 @@ describe('MainActions', () => {
 		);
 
 		expect(screen.getByRole('link', { name: /cast for rd/i }).textContent).toBe('Cast for RD');
+		expect(screen.getByRole('link', { name: /cast for rd/i }).className).toContain('[#b5d496]');
 	});
 
 	it('puts both status pages on one text line', () => {

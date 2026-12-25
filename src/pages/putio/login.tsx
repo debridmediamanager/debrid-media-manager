@@ -11,6 +11,7 @@ import {
 	putioLinkUrl,
 	requestPutioDeviceCode,
 } from '@/services/putio';
+import { providerColors } from '@/utils/providerColors';
 import { getSafeRedirectPath } from '@/utils/router';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -125,7 +126,9 @@ export default function PutioLoginPage() {
 			</Head>
 			<LoginLayout title="Connect put.io" error={error}>
 				{code ? (
-					<div className="sibling-space-y-3 rounded-md border-2 border-[#d946ef] bg-[#d946ef]/20 p-4 text-center">
+					<div
+						className={`sibling-space-y-3 rounded-md border-2 p-4 text-center ${providerColors.pt.panel}`}
+					>
 						<p className="text-sm">Enter this code on put.io to finish:</p>
 						<p
 							className="font-mono text-3xl font-bold tracking-widest select-all"
@@ -137,7 +140,7 @@ export default function PutioLoginPage() {
 							href={putioLinkUrl(code)}
 							target="_blank"
 							rel="noopener noreferrer"
-							className={loginAction}
+							className={loginAction('pt')}
 						>
 							Open app.put.io/link
 						</a>
@@ -160,7 +163,7 @@ export default function PutioLoginPage() {
 							type="button"
 							onClick={startDeviceLogin}
 							disabled={checking}
-							className="w-full rounded border-2 border-[#d946ef] bg-[#d946ef]/30 px-4 py-2 text-sm font-medium text-fuchsia-100 transition-colors hover:bg-[#d946ef]/50 disabled:opacity-50"
+							className={`w-full ${loginAction('pt')}`}
 						>
 							{checking ? 'Starting...' : 'Sign in with put.io'}
 						</button>
@@ -187,14 +190,18 @@ export default function PutioLoginPage() {
 								/>
 							</div>
 							<div className="sibling-space-y-2 flex flex-col">
-								<button type="submit" disabled={checking} className={loginAction}>
+								<button
+									type="submit"
+									disabled={checking}
+									className={loginAction('pt')}
+								>
 									{checking ? 'Checking...' : 'Save OAuth Token'}
 								</button>
 								<a
 									href="https://help.put.io/en/articles/5972538-how-to-get-an-oauth-token-from-put-io"
 									target="_blank"
 									rel="noopener noreferrer"
-									className={accountAction}
+									className={accountAction('pt')}
 								>
 									How to get a put.io OAuth token
 								</a>

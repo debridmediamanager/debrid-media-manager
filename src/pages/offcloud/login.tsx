@@ -78,13 +78,13 @@ export default function OffcloudLoginPage() {
 						/>
 					</div>
 					<div className="sibling-space-y-2 flex flex-col">
-						<button type="submit" disabled={checking} className={loginAction}>
+						<button type="submit" disabled={checking} className={loginAction('oc')}>
 							{checking ? 'Checking...' : 'Save API Key'}
 						</button>
 						<button
 							type="button"
 							onClick={() => window.open('https://offcloud.com/#/account', '_blank')}
-							className={accountAction}
+							className={accountAction('oc')}
 						>
 							Get API Key from Offcloud
 						</button>

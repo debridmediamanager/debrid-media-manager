@@ -66,7 +66,7 @@ export default function SponsorLoginPage() {
 						<button
 							type="submit"
 							disabled={busy || !apiKey.trim()}
-							className={loginAction}
+							className={loginAction('dmm')}
 						>
 							{busy ? 'Checking...' : 'Save API Key'}
 						</button>
@@ -74,7 +74,7 @@ export default function SponsorLoginPage() {
 							href={sponsorUrl('sponsor-login')}
 							target="_blank"
 							rel="noopener noreferrer"
-							className={accountAction}
+							className={accountAction('dmm')}
 						>
 							Get a key by sponsoring on gatekeeper
 						</a>

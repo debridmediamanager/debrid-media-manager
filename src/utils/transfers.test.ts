@@ -88,6 +88,12 @@ describe('originOf', () => {
 		expect(originOf('nzb2rd', 'torbox')).toBe('usenet');
 	});
 
+	it('matches the TorBox and AllDebrid source chips to their library badges', () => {
+		expect(ORIGIN_STYLES.torbox).toContain('[#4f46e5]');
+		expect(ORIGIN_STYLES.alldebrid).toContain('[#fbc730]');
+		expect(ORIGIN_STYLES.cache).toContain('slate');
+	});
+
 	it('gives every origin a label and a chip style', () => {
 		for (const origin of Object.keys(ORIGIN_LABELS) as TransferOrigin[]) {
 			expect(ORIGIN_LABELS[origin]).toBeTruthy();

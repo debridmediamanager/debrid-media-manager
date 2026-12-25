@@ -1,4 +1,5 @@
 import { PageHeader } from '@/components/PageHeader';
+import { providerColors, type ProviderColor } from '@/utils/providerColors';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -6,10 +7,13 @@ import type { ReactNode } from 'react';
 
 export const loginField =
 	'mt-1 block w-full rounded border border-gray-600 bg-gray-800 px-3 py-2 text-sm text-gray-100 placeholder-gray-400 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 focus:outline-hidden';
-export const loginAction =
-	'inline-flex items-center justify-center rounded border border-cyan-500 bg-cyan-900/40 px-2 py-2 text-center text-sm font-medium text-cyan-100 transition-colors hover:bg-cyan-800/60 disabled:opacity-50';
-export const accountAction =
-	'inline-flex items-center justify-center rounded border border-emerald-500/60 bg-emerald-900/20 px-2 py-2 text-center text-sm font-medium text-emerald-100 transition-colors hover:bg-emerald-800/50';
+const loginButton =
+	'inline-flex items-center justify-center rounded border px-2 py-2 text-center text-sm font-medium transition-colors disabled:opacity-50';
+
+export const loginAction = (provider: ProviderColor) =>
+	`${loginButton} ${providerColors[provider].button}`;
+export const accountAction = (provider: ProviderColor) =>
+	`${loginButton} ${providerColors[provider].secondary}`;
 
 export function LoginLayout({
 	title,

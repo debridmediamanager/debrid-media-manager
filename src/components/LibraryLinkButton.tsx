@@ -7,7 +7,7 @@ type ButtonVariant =
 interface LibraryLinkButtonProps {
 	href: string;
 	deactivateHref?: string;
-	variant: ButtonVariant;
+	variant: ButtonVariant | { button: string; active: string };
 	children: ReactNode;
 	size?: 'xs' | 'sm';
 	active?: boolean;
@@ -48,7 +48,12 @@ export default function LibraryLinkButton({
 	onClick,
 }: LibraryLinkButtonProps) {
 	const sizeClasses = size === 'xs' ? 'text-xs py-0.5' : 'text-xs py-0';
-	const styles = active ? activeVariantStyles[variant] : variantStyles[variant];
+	const styles =
+		typeof variant === 'string'
+			? (active ? activeVariantStyles : variantStyles)[variant]
+			: active
+				? variant.active
+				: variant.button;
 
 	return (
 		<Link

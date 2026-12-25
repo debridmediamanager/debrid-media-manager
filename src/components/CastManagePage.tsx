@@ -1,13 +1,15 @@
 import { CastLoginRequired } from '@/components/CastLoginRequired';
 import { HomeLink } from '@/components/PageHeader';
 import Poster from '@/components/poster';
+import type { CastProvider } from '@/utils/castAddonResponses';
+import { providerColors } from '@/utils/providerColors';
 import { getStremioDetailUrl } from '@/utils/stremioLinks';
 import { toasterPosition } from '@/utils/toastOptions';
 import { Eye, Trash2 } from 'lucide-react';
 import Head from 'next/head';
 import Link from 'next/link';
 import ptt from 'parse-torrent-title';
-import { ComponentProps, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Toaster, toast } from 'react-hot-toast';
 
@@ -33,13 +35,11 @@ interface MediaMetadata {
 	type: 'movie' | 'show';
 }
 
-// Tailwind classes stay complete literals in each provider's config so the
-// build can see them.
 export interface CastManageConfig {
 	name: string;
 	// Shown in the heading and back link; Real-Debrid's pages leave it out.
 	label: string;
-	loginProvider: ComponentProps<typeof CastLoginRequired>['provider'];
+	service: CastProvider;
 	apiPrefix: string;
 	castPath: string;
 	logTag: string;
@@ -52,11 +52,6 @@ export interface CastManageConfig {
 	bearerLinks?: boolean;
 	// Easynews casts are files picked on a title's Usenet tab, not torrents.
 	usenetTab?: boolean;
-	theme: {
-		checkbox: string;
-		castButton: string;
-		episode: string;
-	};
 }
 
 export function CastManagePage({
@@ -68,7 +63,7 @@ export function CastManagePage({
 	apiKey: string | null | undefined;
 	apiKeyLoading?: boolean;
 }) {
-	const { theme } = config;
+	const colors = providerColors[config.service];
 	const castOtherLabel = config.usenetTab ? 'Cast other files' : 'Cast other torrents';
 	const titleText = `DMM Cast${config.label ? ` ${config.label}` : ''} - Manage Casted Links`;
 	const [groupedLinks, setGroupedLinks] = useState<GroupedLinks>({});
@@ -419,7 +414,8 @@ export function CastManagePage({
 		}
 		return (
 			<CastLoginRequired
-				provider={config.loginProvider}
+				service={config.service}
+				description={`You must be logged in with ${config.name} to manage your casted links.`}
 				name={config.name}
 				returnPath={`${config.castPath}/manage`}
 				title={`DMM Cast for ${config.name} - Manage`}
@@ -493,7 +489,7 @@ export function CastManagePage({
 													: `/movie/${imdbId}/usenet`
 												: `/x/${imdbId}`
 										}
-										className={`haptic-sm shrink-0 rounded px-3 py-1 text-center text-sm text-white max-sm:max-w-[45%] max-sm:px-1.5 ${theme.castButton}`}
+										className={`haptic-sm shrink-0 rounded px-3 py-1 text-center text-sm hover:brightness-110 max-sm:max-w-[45%] max-sm:px-1.5 ${colors.badge}`}
 										title={`${castOtherLabel} for ${displayTitle}`}
 										aria-label={`${castOtherLabel} for ${displayTitle}`}
 									>
@@ -512,7 +508,7 @@ export function CastManagePage({
 												}
 											}}
 											onChange={() => toggleGroupSelection(imdbId)}
-											className={`h-4 w-4 rounded border-gray-300 bg-gray-700 ${theme.checkbox}`}
+											className={`h-4 w-4 rounded border-gray-300 bg-gray-700 accent-current ${colors.accent}`}
 										/>
 										<span className="text-sm font-medium text-white">
 											Select All
@@ -536,13 +532,13 @@ export function CastManagePage({
 															onChange={() =>
 																toggleLinkSelection(link.url)
 															}
-															className={`block h-4 w-4 rounded border-gray-300 bg-gray-600 ${theme.checkbox}`}
+															className={`block h-4 w-4 rounded border-gray-300 bg-gray-600 accent-current ${colors.accent}`}
 														/>
 													</label>
 													<div className="flex min-w-0 flex-1 flex-col">
 														{episodeLabel && (
 															<span
-																className={`text-sm font-medium ${theme.episode}`}
+																className={`text-sm font-medium ${colors.accent}`}
 															>
 																{episodeLabel} ·{' '}
 																{formatSize(link.size)}

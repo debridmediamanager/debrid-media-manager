@@ -270,9 +270,19 @@ it('distinguishes a failed TorBox lookup from a definitive zero', async () => {
 	expect(mode.check).toHaveBeenCalled();
 	expect(mode.notice).toMatch(/fail|unconfirmed|unknown/i);
 });
+it('distinguishes a provider download from a cached hit without relying on color', async () => {
+	mode.check.mockResolvedValue(tb.miss);
+	fireEvent.click(await open());
+	const button = await screen.findByRole('button', { name: 'TB' });
+	expect(button.querySelector('.lucide-download')).toBeTruthy();
+	expect(button).toHaveClass('border-[#4f46e5]');
+});
 it('counts the green TorBox entry on the initial single provider search', async () => {
 	await open();
-	expect(await screen.findByRole('button', { name: 'TB' })).toHaveClass('border-green-500');
+	const button = await screen.findByRole('button', { name: 'TB' });
+	expect(button).toHaveClass('border-green-500');
+	expect(button.querySelector('.lucide-zap')).toBeTruthy();
+	expect(button).toHaveAccessibleDescription('Cached');
 	expect(mode.notice).toBe('Found 1 torrents in TB.');
 });
 vi.mock('@/services/premiumize', async (orig) => ({

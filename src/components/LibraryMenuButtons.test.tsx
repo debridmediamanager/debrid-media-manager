@@ -31,6 +31,47 @@ function findLinkByText(text: string) {
 }
 
 describe('LibraryMenuButtons', () => {
+	it('shows distinct provider colors and preserves other filters when a service is toggled', () => {
+		const props = {
+			...defaultProps,
+			hasRd: true,
+			hasAd: true,
+			hasTb: true,
+			hasPm: true,
+			hasOc: true,
+			hasDl: true,
+			hasPt: true,
+			activeMediaType: 'tv',
+			activeStatus: 'uniquetitle',
+		};
+		const { rerender } = render(<LibraryMenuButtons {...props} />);
+		const base = '/library?page=1&mediaType=tv&status=uniquetitle';
+		const colors = {
+			rd: '#b5d496',
+			ad: '#fbc730',
+			tb: '#4f46e5',
+			pm: '#aa0000',
+			oc: '#f97316',
+			dl: '#38bdf8',
+			pt: '#d946ef',
+		};
+		for (const [code, color] of Object.entries(colors)) {
+			const link = screen.getByRole('link', { name: code.toUpperCase() });
+			expect(link).toHaveClass(`border-[${color}]`);
+			expect(link).toHaveAttribute('href', `${base}&service=${code}`);
+		}
+		rerender(<LibraryMenuButtons {...props} activeService="ad" />);
+		const active = screen.getByRole('link', { name: 'AD' });
+		expect(active).toHaveClass('bg-[#fbc730]', 'text-black');
+		expect(active).toHaveAttribute('href', base);
+		expect(screen.getByRole('link', { name: 'TB' })).toHaveAttribute(
+			'href',
+			base + '&service=tb'
+		);
+		rerender(<LibraryMenuButtons {...defaultProps} hasRd />);
+		expect(screen.queryByRole('link', { name: 'RD' })).toBeNull();
+	});
+
 	it('renders page numbers', () => {
 		render(<LibraryMenuButtons {...defaultProps} />);
 		expect(screen.getByText('1/5')).toBeInTheDocument();

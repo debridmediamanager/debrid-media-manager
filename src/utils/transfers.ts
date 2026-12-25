@@ -1,3 +1,4 @@
+import { providerColors } from '@/utils/providerColors';
 import { isTerminalDebridUploaderStatus, TrackedDebridUploaderJob } from './debridUploader';
 import { getTrackedNzb2rdJobs, isTerminalNzb2rdStatus } from './nzb2rd';
 import type { ProgressFields, QueuePlace, TransferSource } from './transferPhase';
@@ -30,8 +31,8 @@ export const ORIGIN_LABELS: Record<TransferOrigin, string> = {
 };
 
 export const ORIGIN_STYLES: Record<TransferOrigin, string> = {
-	torbox: 'border-indigo-500 bg-indigo-900/30 text-indigo-100',
-	alldebrid: 'border-sky-500 bg-sky-900/30 text-sky-100',
+	torbox: `${providerColors.tb.panel} ${providerColors.tb.accent}`,
+	alldebrid: `${providerColors.ad.panel} ${providerColors.ad.accent}`,
 	qbit: 'border-teal-500 bg-teal-900/30 text-teal-100',
 	cache: 'border-slate-500 bg-slate-900/30 text-slate-100',
 	usenet: 'border-amber-500 bg-amber-900/30 text-amber-100',

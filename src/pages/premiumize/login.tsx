@@ -7,6 +7,7 @@ import {
 	requestPremiumizeDeviceCode,
 	type PremiumizeDeviceCode,
 } from '@/services/premiumizeOAuth';
+import { providerColors } from '@/utils/providerColors';
 import { getSafeRedirectPath } from '@/utils/router';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -121,7 +122,9 @@ export default function PremiumizeLoginPage() {
 			</Head>
 			<LoginLayout title="Connect Premiumize" error={error}>
 				{device ? (
-					<div className="sibling-space-y-3 rounded-md border-2 border-[#aa0000] bg-[#aa0000]/20 p-4 text-center">
+					<div
+						className={`sibling-space-y-3 rounded-md border-2 p-4 text-center ${providerColors.pm.panel}`}
+					>
 						<p className="text-sm">Enter this code on Premiumize to finish:</p>
 						<p
 							className="font-mono text-3xl font-bold tracking-widest select-all"
@@ -133,7 +136,7 @@ export default function PremiumizeLoginPage() {
 							href={device.verification_uri}
 							target="_blank"
 							rel="noopener noreferrer"
-							className={loginAction}
+							className={loginAction('pm')}
 						>
 							Open {device.verification_uri.replace(/^https?:\/\//, '')}
 						</a>
@@ -159,7 +162,7 @@ export default function PremiumizeLoginPage() {
 							type="button"
 							onClick={startDeviceLogin}
 							disabled={checking}
-							className="w-full rounded border-2 border-[#aa0000] bg-[#aa0000]/30 px-4 py-2 text-sm font-medium text-red-100 transition-colors hover:bg-[#aa0000]/50 disabled:opacity-50"
+							className={`w-full ${loginAction('pm')}`}
 						>
 							{checking ? 'Starting...' : 'Sign in with Premiumize'}
 						</button>
@@ -186,7 +189,11 @@ export default function PremiumizeLoginPage() {
 								/>
 							</div>
 							<div className="sibling-space-y-2 flex flex-col">
-								<button type="submit" disabled={checking} className={loginAction}>
+								<button
+									type="submit"
+									disabled={checking}
+									className={loginAction('pm')}
+								>
 									{checking ? 'Checking...' : 'Save API Key'}
 								</button>
 								<button
@@ -194,7 +201,7 @@ export default function PremiumizeLoginPage() {
 									onClick={() =>
 										window.open('https://www.premiumize.me/account', '_blank')
 									}
-									className={accountAction}
+									className={accountAction('pm')}
 								>
 									Get API Key from Premiumize
 								</button>

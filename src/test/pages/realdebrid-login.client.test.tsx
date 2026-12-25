@@ -135,7 +135,9 @@ describe('RealDebridLoginPage', () => {
 			getCredentials.mockRejectedValue(new Error('authorization pending'));
 
 			render(<RealDebridLoginPage />);
-			fireEvent.click(screen.getByRole('button', { name: 'Sign in with Real-Debrid' }));
+			const signIn = screen.getByRole('button', { name: 'Sign in with Real-Debrid' });
+			expect(signIn).toHaveClass('border-[#b5d496]');
+			fireEvent.click(signIn);
 
 			await waitFor(() =>
 				expect(screen.getByTestId('rd-user-code')).toHaveTextContent('ABCD1234')

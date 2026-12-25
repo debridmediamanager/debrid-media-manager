@@ -7,15 +7,10 @@ import dynamic from 'next/dynamic';
 const config: CastManageConfig = {
 	name: 'Offcloud',
 	label: 'Offcloud',
-	loginProvider: 'offcloud',
+	service: 'oc',
 	apiPrefix: 'stremio-oc',
 	castPath: '/stremio-offcloud',
 	logTag: 'OffcloudStremioManage',
-	theme: {
-		checkbox: 'text-orange-600 focus:ring-orange-500',
-		castButton: 'bg-orange-700 hover:bg-orange-800',
-		episode: 'text-orange-300',
-	},
 };
 
 export function OffcloudManagePage() {

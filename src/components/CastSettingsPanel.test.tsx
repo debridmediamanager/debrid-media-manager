@@ -1,3 +1,4 @@
+import { providerColors } from '@/utils/providerColors';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -63,12 +64,12 @@ describe('CastSettingsPanel', () => {
 	});
 
 	it('renders the settings panel with title and icon', () => {
-		render(<CastSettingsPanel service="rd" accentColor="green" />);
+		render(<CastSettingsPanel service="rd" />);
 		expect(screen.getByText('Cast Settings')).toBeInTheDocument();
 	});
 
 	it('renders all form controls', () => {
-		render(<CastSettingsPanel service="rd" accentColor="green" />);
+		render(<CastSettingsPanel service="rd" />);
 		expect(screen.getByText('Max movie size')).toBeInTheDocument();
 		expect(screen.getByText('Max episode size')).toBeInTheDocument();
 		expect(screen.getByText('Other streams limit')).toBeInTheDocument();
@@ -76,7 +77,7 @@ describe('CastSettingsPanel', () => {
 	});
 
 	it('names Easynews files, not torrents, on the Easynews Cast page', () => {
-		render(<CastSettingsPanel service="en" accentColor="blue" />);
+		render(<CastSettingsPanel service="en" />);
 		expect(screen.getByText('Hide "Cast a file from Easynews" option')).toBeInTheDocument();
 		expect(
 			screen.getByText("Limits streams from your Easynews search and other users' casts")
@@ -85,7 +86,7 @@ describe('CastSettingsPanel', () => {
 	});
 
 	it('updates movie size and saves to localStorage', () => {
-		render(<CastSettingsPanel service="rd" accentColor="green" />);
+		render(<CastSettingsPanel service="rd" />);
 		const selects = screen.getAllByRole('combobox');
 		const movieSelect = selects[0];
 		fireEvent.change(movieSelect, { target: { value: '15' } });
@@ -93,7 +94,7 @@ describe('CastSettingsPanel', () => {
 	});
 
 	it('updates episode size and saves to localStorage', () => {
-		render(<CastSettingsPanel service="rd" accentColor="green" />);
+		render(<CastSettingsPanel service="rd" />);
 		const selects = screen.getAllByRole('combobox');
 		const episodeSelect = selects[1];
 		fireEvent.change(episodeSelect, { target: { value: '3' } });
@@ -101,7 +102,7 @@ describe('CastSettingsPanel', () => {
 	});
 
 	it('updates other streams limit and saves to localStorage', () => {
-		render(<CastSettingsPanel service="rd" accentColor="green" />);
+		render(<CastSettingsPanel service="rd" />);
 		const selects = screen.getAllByRole('combobox');
 		const streamsSelect = selects[2];
 		fireEvent.change(streamsSelect, { target: { value: '2' } });
@@ -109,7 +110,7 @@ describe('CastSettingsPanel', () => {
 	});
 
 	it('updates hide cast option and saves to localStorage', () => {
-		render(<CastSettingsPanel service="rd" accentColor="green" />);
+		render(<CastSettingsPanel service="rd" />);
 		const checkbox = screen.getByRole('checkbox', { name: /Hide .*Cast a file/ });
 		fireEvent.click(checkbox);
 		expect(mockLocalStorage['settings:hideCastOption']).toBe('true');
@@ -117,7 +118,7 @@ describe('CastSettingsPanel', () => {
 
 	it('saves Hide 4K for suggestions separately from hiding the cast action', async () => {
 		mockLocalStorage['tb:apiKey'] = '"tb-key"';
-		render(<CastSettingsPanel service="tb" accentColor="purple" />);
+		render(<CastSettingsPanel service="tb" />);
 		const toggle = screen.getByRole('checkbox', { name: 'Hide 4K suggestions' });
 		expect(toggle).not.toBeChecked();
 		for (const on of [true, false]) {
@@ -142,7 +143,7 @@ describe('CastSettingsPanel', () => {
 		mockLocalStorage['rd:clientSecret'] = '"test-client-secret"';
 		mockLocalStorage['rd:refreshToken'] = '"test-refresh-token"';
 
-		render(<CastSettingsPanel service="rd" accentColor="green" />);
+		render(<CastSettingsPanel service="rd" />);
 		const selects = screen.getAllByRole('combobox');
 		fireEvent.change(selects[0], { target: { value: '30' } });
 
@@ -175,7 +176,7 @@ describe('CastSettingsPanel', () => {
 		mockLocalStorage['rd:clientId'] = '"test-client-id"';
 		mockLocalStorage['rd:clientSecret'] = '"test-client-secret"';
 
-		render(<CastSettingsPanel service="rd" accentColor="green" />);
+		render(<CastSettingsPanel service="rd" />);
 		const selects = screen.getAllByRole('combobox');
 		fireEvent.change(selects[0], { target: { value: '30' } });
 
@@ -201,7 +202,7 @@ describe('CastSettingsPanel', () => {
 			`${Buffer.from(JSON.stringify(claims)).toString('base64url')}.sig`
 		);
 
-		render(<CastSettingsPanel service="rd" accentColor="green" />);
+		render(<CastSettingsPanel service="rd" />);
 		const limitSelect = screen.getAllByRole('combobox')[2];
 		expect(within(limitSelect).getByRole('option', { name: '10 streams' })).toBeInTheDocument();
 	});
@@ -210,7 +211,7 @@ describe('CastSettingsPanel', () => {
 	// non-sponsor saw a dropdown that stopped at 5 and nothing to say it went
 	// further. It is shown and disabled now: same ceiling, visible perk.
 	it('shows a non-sponsor the sponsor range, locked', () => {
-		render(<CastSettingsPanel service="rd" accentColor="green" />);
+		render(<CastSettingsPanel service="rd" />);
 		const limitSelect = screen.getAllByRole('combobox')[2];
 		expect(within(limitSelect).queryByRole('option', { name: '10 streams' })).toBeNull();
 		const locked = within(limitSelect).getByRole('option', {
@@ -224,7 +225,7 @@ describe('CastSettingsPanel', () => {
 	});
 
 	it('points a non-sponsor at gatekeeper for the raised ceiling', () => {
-		render(<CastSettingsPanel service="rd" accentColor="green" />);
+		render(<CastSettingsPanel service="rd" />);
 		expect(screen.getByRole('link', { name: 'gatekeeper' })).toHaveAttribute(
 			'href',
 			'https://gatekeeper.debridmediamanager.com/?ref=dmm/cast-rd'
@@ -234,7 +235,7 @@ describe('CastSettingsPanel', () => {
 	it('calls updateTorBoxSizeLimits for tb service', async () => {
 		mockLocalStorage['tb:apiKey'] = '"tb-key"';
 
-		render(<CastSettingsPanel service="tb" accentColor="purple" />);
+		render(<CastSettingsPanel service="tb" />);
 		const selects = screen.getAllByRole('combobox');
 		fireEvent.change(selects[0], { target: { value: '5' } });
 
@@ -254,7 +255,7 @@ describe('CastSettingsPanel', () => {
 		mockLocalStorage['ad:apiKey'] = '"ad-key"';
 		mockLocalStorage['ad:castToken'] = '"cast-token"';
 
-		render(<CastSettingsPanel service="ad" accentColor="yellow" />);
+		render(<CastSettingsPanel service="ad" />);
 		const selects = screen.getAllByRole('combobox');
 		fireEvent.change(selects[0], { target: { value: '3' } });
 
@@ -274,7 +275,7 @@ describe('CastSettingsPanel', () => {
 		mockLocalStorage['en:account'] = JSON.stringify({ username: 'alice', password: 'pw' });
 		vi.mocked(updateEasynewsCastSettings).mockResolvedValue(true);
 
-		render(<CastSettingsPanel service="en" accentColor="blue" />);
+		render(<CastSettingsPanel service="en" />);
 		fireEvent.change(screen.getAllByRole('combobox')[0], { target: { value: '5' } });
 		await waitFor(() =>
 			expect(updateEasynewsCastSettings).toHaveBeenCalledWith('en-user', {
@@ -299,19 +300,20 @@ describe('CastSettingsPanel', () => {
 		);
 	});
 
-	it('applies correct color classes for each accent color', () => {
-		const { rerender } = render(<CastSettingsPanel service="rd" accentColor="green" />);
-		expect(screen.getByText('Cast Settings').className).toContain('green');
-
-		rerender(<CastSettingsPanel service="ad" accentColor="yellow" />);
-		expect(screen.getByText('Cast Settings').className).toContain('yellow');
-
-		rerender(<CastSettingsPanel service="tb" accentColor="purple" />);
-		expect(screen.getByText('Cast Settings').className).toContain('purple');
-	});
+	it.each(['rd', 'ad', 'tb', 'pm', 'oc', 'dl', 'en'] as const)(
+		'uses the shared %s palette for its settings and controls',
+		(service) => {
+			const { container } = render(<CastSettingsPanel service={service} />);
+			expect(container.firstElementChild).toHaveClass(providerColors[service].panel);
+			expect(screen.getByText('Cast Settings')).toHaveClass(providerColors[service].accent);
+			for (const checkbox of screen.getAllByRole('checkbox')) {
+				expect(checkbox).toHaveClass('accent-current', providerColors[service].accent);
+			}
+		}
+	);
 
 	it('does not call server update when no credentials are present for rd', async () => {
-		render(<CastSettingsPanel service="rd" accentColor="green" />);
+		render(<CastSettingsPanel service="rd" />);
 		const selects = screen.getAllByRole('combobox');
 		fireEvent.change(selects[0], { target: { value: '15' } });
 
@@ -320,7 +322,7 @@ describe('CastSettingsPanel', () => {
 	});
 
 	it('does not call server update when no api key for tb', async () => {
-		render(<CastSettingsPanel service="tb" accentColor="purple" />);
+		render(<CastSettingsPanel service="tb" />);
 		const selects = screen.getAllByRole('combobox');
 		fireEvent.change(selects[0], { target: { value: '15' } });
 
@@ -329,7 +331,7 @@ describe('CastSettingsPanel', () => {
 	});
 
 	it('does not call server update when no api key for ad', async () => {
-		render(<CastSettingsPanel service="ad" accentColor="yellow" />);
+		render(<CastSettingsPanel service="ad" />);
 		const selects = screen.getAllByRole('combobox');
 		fireEvent.change(selects[0], { target: { value: '15' } });
 

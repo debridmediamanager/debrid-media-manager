@@ -1,3 +1,4 @@
+import { providerColors } from '@/utils/providerColors';
 import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -100,7 +101,7 @@ describe('StremioTorBoxPage', () => {
 		expect(useTorBoxCastToken).toHaveBeenCalledWith({ enroll: true });
 	});
 
-	it('should render install buttons with token', async () => {
+	it('uses the same TorBox controls for both install variants and management', async () => {
 		const { useTorBoxCastToken } = await import('@/hooks/torboxCastToken');
 		vi.mocked(useTorBoxCastToken).mockReturnValue('test-cast-token');
 
@@ -112,8 +113,13 @@ describe('StremioTorBoxPage', () => {
 		const { StremioTorBoxPage } = await import('@/pages/stremio-torbox/index');
 		render(<StremioTorBoxPage />);
 
-		const installLinks = screen.getAllByText('Install');
-		expect(installLinks.length).toBeGreaterThanOrEqual(1);
+		const installs = screen.getAllByRole('link', { name: /^Install( \(web\))?$/ });
+		expect(installs).toHaveLength(4);
+		const manage = screen.getByRole('link', { name: 'Manage Casted Links' });
+		for (const link of [...installs, manage]) {
+			expect(link).toHaveClass(providerColors.tb.button);
+		}
+		expect(screen.getByText('DMM Cast for TorBox')).toHaveClass(providerColors.tb.accent);
 	});
 
 	it('should render manage casted links button', async () => {

@@ -78,6 +78,11 @@ it('searches audiobooks, marks the uncached one and adds either to TorBox as a m
 			.getByRole('button', { name: /TorBox/ })
 			.getAttribute('title')
 	).toMatch(/^Cached on TorBox/);
+	expect(within(messiah).getByRole('button', { name: /TorBox/ })).toHaveClass('border-[#4f46e5]');
+	expect(within(messiah).getByRole('button', { name: /Premiumize/ })).toHaveClass(
+		'border-[#aa0000]'
+	);
+	expect(within(dune).getByRole('button', { name: /TorBox/ })).toHaveClass('border-gray-600');
 	// Premiumize is not logged in, so its button waits for that.
 	expect(within(messiah).getByRole('button', { name: /Premiumize/ })).toHaveProperty(
 		'disabled',

@@ -7,10 +7,8 @@ import dynamic from 'next/dynamic';
 const config: CastPageConfig = {
 	name: 'Real-Debrid',
 	service: 'rd',
-	accentColor: 'green',
 	apiPrefix: 'stremio',
 	castPath: '/stremio',
-	loginPath: '/realdebrid/login',
 	logo: CAST_LOGOS.rd,
 	hasCredentials: () =>
 		// The access token alone, matching every other provider's cast page
@@ -19,14 +17,6 @@ const config: CastPageConfig = {
 		// and the login they were sent to returned them home, so the page
 		// asked for the key again, forever.
 		!!localStorage.getItem('rd:accessToken'),
-	theme: {
-		heading: 'text-green-400',
-		icon: 'text-green-400',
-		button: 'border-green-500 bg-green-800/30 hover:bg-green-700/50',
-		buttonText: 'text-green-100',
-		alert: 'text-red-400',
-		alertBox: 'border-red-500 bg-red-900/20',
-	},
 };
 
 export function StremioPage() {

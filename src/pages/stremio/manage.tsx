@@ -7,16 +7,11 @@ import dynamic from 'next/dynamic';
 const config: CastManageConfig = {
 	name: 'Real-Debrid',
 	label: '',
-	loginProvider: 'realdebrid',
+	service: 'rd',
 	apiPrefix: 'stremio',
 	castPath: '/stremio',
 	logTag: 'StremioManage',
 	legacyRdApi: true,
-	theme: {
-		checkbox: 'text-green-600 focus:ring-green-500',
-		castButton: 'bg-green-700 hover:bg-green-800',
-		episode: 'text-green-300',
-	},
 };
 
 export function ManagePage() {

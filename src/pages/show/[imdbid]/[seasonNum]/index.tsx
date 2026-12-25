@@ -62,6 +62,7 @@ import { mergeSearchResults } from '@/utils/mergeSearchResults';
 import { handleCastTvShowOffcloud } from '@/utils/offcloudCastApiClient';
 import { withOriginalAudio } from '@/utils/originalAudio';
 import { handleCastTvShowPremiumize } from '@/utils/premiumizeCastApiClient';
+import { providerColors } from '@/utils/providerColors';
 import { quickSearch } from '@/utils/quickSearch';
 import { RD_ADD_PAUSE_GIVE_UP_MS, RdPauseStreak, addThroughRdPause } from '@/utils/rdAddPause';
 import { foundTorrentsMessage, isRdBlockedFilename } from '@/utils/rdFilenameFilter';
@@ -169,8 +170,8 @@ const INSTANT_SERVICES: {
 		available: 'rdAvailable',
 		button: 'border-green-500 bg-green-900/30 text-green-100 hover:bg-green-800/50',
 		icon: 'text-yellow-500',
-		picked: 'border-[#b5d496] bg-[#b5d496] text-black',
-		unpicked: 'border-[#b5d496] bg-gray-900/80 text-[#b5d496] hover:bg-[#b5d496]/20',
+		picked: providerColors.rd.active,
+		unpicked: providerColors.rd.overArtwork,
 	},
 	{
 		service: 'ad',
@@ -179,8 +180,8 @@ const INSTANT_SERVICES: {
 		available: 'adAvailable',
 		button: 'border-orange-500 bg-orange-900/30 text-orange-100 hover:bg-orange-800/50',
 		icon: 'text-orange-400',
-		picked: 'border-[#fbc730] bg-[#fbc730] text-black',
-		unpicked: 'border-[#fbc730] bg-gray-900/80 text-[#fbc730] hover:bg-[#fbc730]/20',
+		picked: providerColors.ad.active,
+		unpicked: providerColors.ad.overArtwork,
 	},
 	{
 		service: 'tb',
@@ -189,8 +190,8 @@ const INSTANT_SERVICES: {
 		available: 'tbAvailable',
 		button: 'border-indigo-500 bg-indigo-900/30 text-indigo-100 hover:bg-indigo-800/50',
 		icon: 'text-indigo-300',
-		picked: 'border-[#4f46e5] bg-[#4f46e5] text-white',
-		unpicked: 'border-[#4f46e5] bg-gray-900/80 text-indigo-200 hover:bg-[#4f46e5]/30',
+		picked: providerColors.tb.active,
+		unpicked: providerColors.tb.overArtwork,
 	},
 	{
 		service: 'pm',
@@ -199,8 +200,8 @@ const INSTANT_SERVICES: {
 		available: 'pmAvailable',
 		button: 'border-rose-500 bg-rose-900/30 text-rose-100 hover:bg-rose-800/50',
 		icon: 'text-rose-300',
-		picked: 'border-[#aa0000] bg-[#aa0000] text-white',
-		unpicked: 'border-[#aa0000] bg-gray-900/80 text-red-200 hover:bg-[#aa0000]/30',
+		picked: providerColors.pm.active,
+		unpicked: providerColors.pm.overArtwork,
 	},
 	{
 		service: 'oc',
@@ -209,8 +210,8 @@ const INSTANT_SERVICES: {
 		available: 'ocAvailable',
 		button: 'border-teal-500 bg-teal-900/30 text-teal-100 hover:bg-teal-800/50',
 		icon: 'text-teal-300',
-		picked: 'border-[#f97316] bg-[#f97316] text-black',
-		unpicked: 'border-[#f97316] bg-gray-900/80 text-[#f97316] hover:bg-[#f97316]/20',
+		picked: providerColors.oc.active,
+		unpicked: providerColors.oc.overArtwork,
 	},
 	{
 		service: 'dl',
@@ -219,8 +220,8 @@ const INSTANT_SERVICES: {
 		available: 'dlAvailable',
 		button: 'border-sky-500 bg-sky-900/30 text-sky-100 hover:bg-sky-800/50',
 		icon: 'text-sky-300',
-		picked: 'border-[#38bdf8] bg-[#38bdf8] text-black',
-		unpicked: 'border-[#38bdf8] bg-gray-900/80 text-[#38bdf8] hover:bg-[#38bdf8]/20',
+		picked: providerColors.dl.active,
+		unpicked: providerColors.dl.overArtwork,
 	},
 ];
 

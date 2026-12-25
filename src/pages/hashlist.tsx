@@ -63,7 +63,9 @@ import {
 import { getMediaId } from '@/utils/mediaId';
 import { getTypeByName } from '@/utils/mediaType';
 import { clearedToAdd } from '@/utils/programGuard';
+import { providerColors } from '@/utils/providerColors';
 import { removeProviderRows } from '@/utils/removeProviderRows';
+import { btnIcon } from '@/utils/results';
 import getReleaseTags from '@/utils/score';
 import { searchTerm, searchTextOf } from '@/utils/searchTerms';
 import { fansubShaped, namedSeasons, SPANISH_CHAPTER } from '@/utils/seasonNaming';
@@ -1211,7 +1213,7 @@ function HashlistPage() {
 				{mounted && rdKey && (
 					<>
 						<button
-							className={`mr-2 mb-2 rounded border-2 border-blue-500 bg-blue-900/30 px-2 py-1 text-blue-100 transition-colors hover:bg-blue-800/50 ${
+							className={`mr-2 mb-2 rounded border-2 px-2 py-1 transition-colors ${providerColors.rd.button} ${
 								rdBulkCandidates.length === 0 || !rdKey
 									? 'cursor-not-allowed opacity-60'
 									: ''
@@ -1226,7 +1228,7 @@ function HashlistPage() {
 				{mounted && adKey && (
 					<>
 						<button
-							className={`mr-2 mb-2 rounded border-2 border-blue-500 bg-blue-900/30 px-2 py-1 text-blue-100 transition-colors hover:bg-blue-800/50 ${
+							className={`mr-2 mb-2 rounded border-2 px-2 py-1 transition-colors ${providerColors.ad.button} ${
 								filteredList.length === 0 || !adKey
 									? 'cursor-not-allowed opacity-60'
 									: ''
@@ -1241,7 +1243,7 @@ function HashlistPage() {
 				{mounted && tbKey && (
 					<>
 						<button
-							className={`mr-2 mb-2 rounded border-2 border-purple-500 bg-purple-900/30 px-2 py-1 text-purple-100 transition-colors hover:bg-purple-800/50 ${
+							className={`mr-2 mb-2 rounded border-2 px-2 py-1 transition-colors ${providerColors.tb.button} ${
 								filteredList.length === 0 || !tbKey
 									? 'cursor-not-allowed opacity-60'
 									: ''
@@ -1256,7 +1258,7 @@ function HashlistPage() {
 
 				{mounted && pmKey && (
 					<button
-						className={`mr-2 mb-2 rounded border-2 border-[#aa0000] bg-[#aa0000]/30 px-2 py-1 text-red-100 transition-colors hover:bg-[#aa0000]/50 ${
+						className={`mr-2 mb-2 rounded border-2 px-2 py-1 transition-colors ${providerColors.pm.button} ${
 							filteredList.length === 0 ? 'cursor-not-allowed opacity-60' : ''
 						}`}
 						onClick={() => downloadMissing('Premiumize', addPm)}
@@ -1268,7 +1270,7 @@ function HashlistPage() {
 
 				{mounted && ocKey && (
 					<button
-						className={`mr-2 mb-2 rounded border-2 border-[#f97316] bg-[#f97316]/30 px-2 py-1 text-orange-100 transition-colors hover:bg-[#f97316]/50 ${
+						className={`mr-2 mb-2 rounded border-2 px-2 py-1 transition-colors ${providerColors.oc.button} ${
 							filteredList.length === 0 ? 'cursor-not-allowed opacity-60' : ''
 						}`}
 						onClick={() => downloadMissing('Offcloud', addOc)}
@@ -1280,7 +1282,7 @@ function HashlistPage() {
 
 				{mounted && dlKey && (
 					<button
-						className={`mr-2 mb-2 rounded border-2 border-[#38bdf8] bg-[#38bdf8]/30 px-2 py-1 text-sky-100 transition-colors hover:bg-[#38bdf8]/50 ${
+						className={`mr-2 mb-2 rounded border-2 px-2 py-1 transition-colors ${providerColors.dl.button} ${
 							filteredList.length === 0 ? 'cursor-not-allowed opacity-60' : ''
 						}`}
 						onClick={downloadNonDupeTorrentsInDl}
@@ -1292,7 +1294,7 @@ function HashlistPage() {
 
 				{mounted && ptKey && (
 					<button
-						className={`mr-2 mb-2 rounded border-2 border-[#d946ef] bg-[#d946ef]/30 px-2 py-1 text-fuchsia-100 transition-colors hover:bg-[#d946ef]/50 ${
+						className={`mr-2 mb-2 rounded border-2 px-2 py-1 transition-colors ${providerColors.pt.button} ${
 							filteredList.length === 0 ? 'cursor-not-allowed opacity-60' : ''
 						}`}
 						onClick={downloadNonDupeTorrentsInPt}
@@ -1452,7 +1454,7 @@ function HashlistPage() {
 											!t.rdAvailable &&
 											notInLibrary('rd', t.hash) && (
 												<button
-													className="rounded border-2 border-blue-500 bg-blue-900/30 px-2 py-1 text-blue-100 transition-colors hover:bg-blue-800/50"
+													className={`rounded border-2 px-2 py-1 transition-colors ${providerColors.rd.button}`}
 													onClick={() => addRd(t.hash, t.filename)}
 												>
 													<Download className="mr-1 inline h-3 w-3" />
@@ -1465,9 +1467,10 @@ function HashlistPage() {
 											notInLibrary('rd', t.hash) && (
 												<button
 													className="rounded border-2 border-green-500 bg-green-900/30 px-2 py-1 text-green-100 transition-colors hover:bg-green-800/50"
+													title="Cached"
 													onClick={() => addRd(t.hash, t.filename)}
 												>
-													<Download className="mr-1 inline h-3 w-3" />
+													{btnIcon(true)}
 													RD
 												</button>
 											)}
@@ -1486,7 +1489,7 @@ function HashlistPage() {
 											!t.adAvailable &&
 											notInLibrary('ad', t.hash) && (
 												<button
-													className="ml-2 rounded border-2 border-blue-500 bg-blue-900/30 px-2 py-1 text-blue-100 transition-colors hover:bg-blue-800/50"
+													className={`ml-2 rounded border-2 px-2 py-1 transition-colors ${providerColors.ad.button}`}
 													onClick={() => addAd(t.hash)}
 												>
 													<Download className="mr-1 inline h-3 w-3" />
@@ -1499,9 +1502,10 @@ function HashlistPage() {
 											notInLibrary('ad', t.hash) && (
 												<button
 													className="ml-2 rounded border-2 border-green-500 bg-green-900/30 px-2 py-1 text-green-100 transition-colors hover:bg-green-800/50"
+													title="Cached"
 													onClick={() => addAd(t.hash)}
 												>
-													<Download className="mr-1 inline h-3 w-3" />
+													{btnIcon(true)}
 													AD
 												</button>
 											)}
@@ -1520,7 +1524,7 @@ function HashlistPage() {
 											!t.tbAvailable &&
 											notInLibrary('tb', t.hash) && (
 												<button
-													className="ml-2 rounded border-2 border-purple-500 bg-purple-900/30 px-2 py-1 text-purple-100 transition-colors hover:bg-purple-800/50"
+													className={`ml-2 rounded border-2 px-2 py-1 transition-colors ${providerColors.tb.button}`}
 													onClick={() => addTb(t.hash)}
 												>
 													<Download className="mr-1 inline h-3 w-3" />
@@ -1533,9 +1537,10 @@ function HashlistPage() {
 											notInLibrary('tb', t.hash) && (
 												<button
 													className="ml-2 rounded border-2 border-green-500 bg-green-900/30 px-2 py-1 text-green-100 transition-colors hover:bg-green-800/50"
+													title="Cached"
 													onClick={() => addTb(t.hash)}
 												>
-													<Download className="mr-1 inline h-3 w-3" />
+													{btnIcon(true)}
 													TB
 												</button>
 											)}
@@ -1553,11 +1558,12 @@ function HashlistPage() {
 												className={`ml-2 rounded border-2 px-2 py-1 transition-colors ${
 													t.pmAvailable
 														? 'border-green-500 bg-green-900/30 text-green-100 hover:bg-green-800/50'
-														: 'border-[#aa0000] bg-[#aa0000]/30 text-red-100 hover:bg-[#aa0000]/50'
+														: providerColors.pm.button
 												}`}
+												title={t.pmAvailable ? 'Cached' : undefined}
 												onClick={() => addPm(t.hash)}
 											>
-												<Download className="mr-1 inline h-3 w-3" />
+												{btnIcon(t.pmAvailable)}
 												PM
 											</button>
 										)}
@@ -1575,11 +1581,12 @@ function HashlistPage() {
 												className={`ml-2 rounded border-2 px-2 py-1 transition-colors ${
 													t.ocAvailable
 														? 'border-green-500 bg-green-900/30 text-green-100 hover:bg-green-800/50'
-														: 'border-[#f97316] bg-[#f97316]/30 text-orange-100 hover:bg-[#f97316]/50'
+														: providerColors.oc.button
 												}`}
+												title={t.ocAvailable ? 'Cached' : undefined}
 												onClick={() => addOc(t.hash)}
 											>
-												<Download className="mr-1 inline h-3 w-3" />
+												{btnIcon(t.ocAvailable)}
 												OC
 											</button>
 										)}
@@ -1597,11 +1604,12 @@ function HashlistPage() {
 												className={`ml-2 rounded border-2 px-2 py-1 transition-colors ${
 													t.dlAvailable
 														? 'border-green-500 bg-green-900/30 text-green-100 hover:bg-green-800/50'
-														: 'border-[#38bdf8] bg-[#38bdf8]/30 text-sky-100 hover:bg-[#38bdf8]/50'
+														: providerColors.dl.button
 												}`}
+												title={t.dlAvailable ? 'Cached' : undefined}
 												onClick={() => addDl(t.hash)}
 											>
-												<Download className="mr-1 inline h-3 w-3" />
+												{btnIcon(t.dlAvailable)}
 												DL
 											</button>
 										)}
@@ -1619,7 +1627,7 @@ function HashlistPage() {
 											)}
 										{mounted && ptKey && ptProgress === undefined && (
 											<button
-												className="ml-2 rounded border-2 border-[#d946ef] bg-[#d946ef]/30 px-2 py-1 text-fuchsia-100 transition-colors hover:bg-[#d946ef]/50"
+												className={`ml-2 rounded border-2 px-2 py-1 transition-colors ${providerColors.pt.button}`}
 												onClick={() => addPt(t.hash)}
 											>
 												<Download className="mr-1 inline h-3 w-3" />

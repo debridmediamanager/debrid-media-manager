@@ -6,6 +6,7 @@ import { getLocalStorageBoolean } from '@/utils/browserStorage';
 import { oneFilePerEpisode, showEpisodeOf } from '@/utils/castLibraryPlan';
 import { downloadMagnetFile } from '@/utils/downloadMagnet';
 import { getEpisodeCountClass, getEpisodeCountLabel } from '@/utils/episodeUtils';
+import { providerColors } from '@/utils/providerColors';
 import { reporterIdFor } from '@/utils/reporterId';
 import { borderColor, episodeSize, fileSize, isAvailable, totalFileSize } from '@/utils/results';
 import type { SubtitleLanguageMap } from '@/utils/subtitleCoverage';
@@ -1061,7 +1062,7 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 												)}
 												{debridLinkKey && !r.dlAvailable && (
 													<button
-														className="haptic-sm inline rounded border-2 border-yellow-500 bg-yellow-900/30 px-1 text-xs text-yellow-100 transition-colors hover:bg-yellow-800/50"
+														className={`haptic-sm inline rounded border-2 px-1 text-xs transition-colors ${providerColors.dl.button}`}
 														onClick={() =>
 															checkServiceAvailability(r, ['DL'])
 														}

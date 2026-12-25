@@ -1,3 +1,4 @@
+import { providerColors } from '@/utils/providerColors';
 import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
@@ -82,7 +83,10 @@ describe('TorBoxManagePage', () => {
 		const { TorBoxManagePage } = await import('@/pages/stremio-torbox/manage');
 		render(<TorBoxManagePage />);
 
-		expect(screen.getByText('TorBox Required')).toBeInTheDocument();
+		expect(screen.getByText('TorBox Required')).toHaveClass(providerColors.tb.accent);
+		expect(screen.getByRole('link', { name: 'Login with TorBox' })).toHaveClass(
+			providerColors.tb.button
+		);
 		expect(screen.getByText('Login with TorBox').closest('a')).toHaveAttribute(
 			'href',
 			'/torbox/login?redirect=%2Fstremio-torbox%2Fmanage'
@@ -189,7 +193,13 @@ describe('TorBoxManagePage', () => {
 		const selectAll = await screen.findByText('Select All');
 		expect(selectAll).toBeInTheDocument();
 		expect(screen.getByText('show.mkv')).toBeInTheDocument();
-		expect(screen.getByText('S01E01 · 4.00 GB')).toBeInTheDocument();
+		expect(screen.getByText('S01E01 · 4.00 GB')).toHaveClass(providerColors.tb.accent);
+		expect(screen.getByRole('link', { name: /Cast other torrents for/ })).toHaveClass(
+			providerColors.tb.badge
+		);
+		expect(screen.getByRole('button', { name: 'Delete casted link show.mkv' })).toHaveClass(
+			'bg-red-600'
+		);
 		expect(screen.getByText('S01E02 · 0.88 GB')).toBeInTheDocument();
 	});
 });

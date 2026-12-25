@@ -7,15 +7,10 @@ import dynamic from 'next/dynamic';
 const config: CastManageConfig = {
 	name: 'AllDebrid',
 	label: 'AllDebrid',
-	loginProvider: 'alldebrid',
+	service: 'ad',
 	apiPrefix: 'stremio-ad',
 	castPath: '/stremio-alldebrid',
 	logTag: 'AllDebridStremioManage',
-	theme: {
-		checkbox: 'text-yellow-600 focus:ring-yellow-500',
-		castButton: 'bg-yellow-700 hover:bg-yellow-800',
-		episode: 'text-yellow-300',
-	},
 };
 
 export function AllDebridManagePage() {

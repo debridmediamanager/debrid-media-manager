@@ -2,6 +2,7 @@ import { accountAction, loginAction, loginField, LoginLayout } from '@/component
 import { SavedAccountsPicker } from '@/components/SavedAccountsPicker';
 import useLocalStorage from '@/hooks/localStorage';
 import { checkPinOnce, getAllDebridUser, getPin } from '@/services/allDebrid';
+import { providerColors } from '@/utils/providerColors';
 import { ALLDEBRID_APIKEYS_URL } from '@/utils/referrals';
 import { getSafeRedirectPath } from '@/utils/router';
 import Head from 'next/head';
@@ -117,7 +118,9 @@ export default function AllDebridLoginPage() {
 			</Head>
 			<LoginLayout title="Connect AllDebrid" error={error}>
 				{pin ? (
-					<div className="sibling-space-y-3 rounded-md border-2 border-[#aa0000] bg-[#aa0000]/20 p-4 text-center">
+					<div
+						className={`sibling-space-y-3 rounded-md border-2 p-4 text-center ${providerColors.ad.panel}`}
+					>
 						<p className="text-sm">Enter this PIN on AllDebrid to finish:</p>
 						<p
 							className="font-mono text-3xl font-bold tracking-widest select-all"
@@ -129,7 +132,7 @@ export default function AllDebridLoginPage() {
 							href={pin.user_url}
 							target="_blank"
 							rel="noopener noreferrer"
-							className={loginAction}
+							className={loginAction('ad')}
 						>
 							Open {pin.user_url.replace(/^https?:\/\//, '').split('/')[0]}
 						</a>
@@ -150,7 +153,7 @@ export default function AllDebridLoginPage() {
 							type="button"
 							onClick={startPinLogin}
 							disabled={checking}
-							className="w-full rounded border-2 border-[#aa0000] bg-[#aa0000]/30 px-4 py-2 text-sm font-medium text-red-100 transition-colors hover:bg-[#aa0000]/50 disabled:opacity-50"
+							className={`w-full ${loginAction('ad')}`}
 						>
 							{checking ? 'Starting...' : 'Sign in with AllDebrid'}
 						</button>
@@ -181,13 +184,17 @@ export default function AllDebridLoginPage() {
 								/>
 							</div>
 							<div className="sibling-space-y-2 flex flex-col">
-								<button type="submit" disabled={checking} className={loginAction}>
+								<button
+									type="submit"
+									disabled={checking}
+									className={loginAction('ad')}
+								>
 									{checking ? 'Checking...' : 'Save API Key'}
 								</button>
 								<button
 									type="button"
 									onClick={() => window.open(ALLDEBRID_APIKEYS_URL, '_blank')}
-									className={accountAction}
+									className={accountAction('ad')}
 								>
 									Get API Key from AllDebrid
 								</button>

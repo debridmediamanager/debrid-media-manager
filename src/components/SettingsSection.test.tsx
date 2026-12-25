@@ -1,3 +1,4 @@
+import { providerColors } from '@/utils/providerColors';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -39,6 +40,19 @@ describe('SettingsSection', () => {
 			);
 		}
 		originalRegister = undefined;
+	});
+
+	it('identifies each provider on the speed test links', () => {
+		render(<SettingsSection />);
+		const tb = screen.getByRole('link', { name: 'TorBox' });
+		expect(tb).toHaveAttribute('href', 'https://speedtest.torbox.app/');
+		expect(tb).toHaveClass(providerColors.tb.accent);
+		expect(screen.getByRole('link', { name: 'Real-Debrid' })).toHaveClass(
+			providerColors.rd.accent
+		);
+		expect(screen.getByRole('link', { name: 'AllDebrid' })).toHaveClass(
+			providerColors.ad.accent
+		);
 	});
 
 	// A guest has no debrid account, so settings that only act through one are

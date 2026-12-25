@@ -1,5 +1,6 @@
 import { SearchResult } from '@/services/mediasearch';
 import { isCyrillicLed } from '@/utils/cyrillicLed';
+import { providerColors } from '@/utils/providerColors';
 import { namedEpisodes } from '@/utils/seasonNaming';
 import { isVideo } from '@/utils/selectable';
 import { Download, Zap } from 'lucide-react';
@@ -32,22 +33,19 @@ export const torrentBytes = (result: Parameters<typeof totalFileSize>[0]) =>
 export const btnColor = (avail: boolean, noVideos: boolean) =>
 	avail ? 'green' : noVideos ? 'gray' : 'blue';
 
-export const torrentPrefix = (id: string) =>
-	id.startsWith('rd:') ? (
-		<span className="bg-[#b5d496] text-xs text-black">RD</span>
-	) : id.startsWith('tb:') ? (
-		<span className="bg-[#4f46e5] text-xs text-white">TB</span>
-	) : id.startsWith('pm:') ? (
-		<span className="bg-[#aa0000] text-xs text-white">PM</span>
-	) : id.startsWith('pt:') ? (
-		<span className="bg-[#d946ef] text-xs text-black">PT</span>
-	) : id.startsWith('oc:') ? (
-		<span className="bg-[#f97316] text-xs text-black">OC</span>
-	) : id.startsWith('dl:') ? (
-		<span className="bg-[#38bdf8] text-xs text-black">DL</span>
-	) : (
-		<span className="bg-[#fbc730] text-[8px] text-black">AD</span>
+export const torrentPrefix = (id: string) => {
+	// Legacy IDs without a known prefix belong to AllDebrid.
+	const service =
+		(['rd', 'tb', 'pm', 'pt', 'oc', 'dl'] as const).find((key) => id.startsWith(`${key}:`)) ??
+		'ad';
+	return (
+		<span
+			className={`${providerColors[service].badge} ${service === 'ad' ? 'text-[8px]' : 'text-xs'}`}
+		>
+			{service.toUpperCase()}
+		</span>
 	);
+};
 
 export const btnIcon = (avail: boolean) =>
 	avail ? (

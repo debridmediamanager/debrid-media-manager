@@ -4,6 +4,7 @@ import type { DebridService } from '@/hooks/useAvailabilityCheck';
 import { SearchResult } from '@/services/mediasearch';
 import { getLocalStorageBoolean } from '@/utils/browserStorage';
 import { downloadMagnetFile } from '@/utils/downloadMagnet';
+import { providerColors } from '@/utils/providerColors';
 import { reporterIdFor } from '@/utils/reporterId';
 import { borderColor, fileSize, isAvailable, totalFileSize } from '@/utils/results';
 import type { SubtitleLanguageMap } from '@/utils/subtitleCoverage';
@@ -1092,7 +1093,7 @@ const MovieSearchResults = ({
 										)}
 										{debridLinkKey && !r.dlAvailable && (
 											<button
-												className="haptic-sm inline rounded border-2 border-yellow-500 bg-yellow-900/30 px-1 text-xs text-yellow-100 transition-colors hover:bg-yellow-800/50"
+												className={`haptic-sm inline rounded border-2 px-1 text-xs transition-colors ${providerColors.dl.button}`}
 												onClick={() => checkServiceAvailability(r, ['DL'])}
 												disabled={isCheckingDl}
 												title="Asks Debrid-Link by adding the bare hash, which only works when it already has the release. A hit is removed again straight away."

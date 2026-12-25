@@ -3,6 +3,7 @@ import { SavedAccountsPicker } from '@/components/SavedAccountsPicker';
 import useLocalStorage from '@/hooks/localStorage';
 import { getCredentials, getCurrentUser, getDeviceCode, getToken } from '@/services/realDebrid';
 import type { DeviceCodeResponse } from '@/services/types';
+import { providerColors } from '@/utils/providerColors';
 import { getSafeRedirectPath } from '@/utils/router';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -118,7 +119,9 @@ export default function RealDebridLoginPage() {
 			</Head>
 			<LoginLayout title="Connect Real-Debrid" error={error}>
 				{device ? (
-					<div className="sibling-space-y-3 rounded-md border-2 border-[#aa0000] bg-[#aa0000]/20 p-4 text-center">
+					<div
+						className={`sibling-space-y-3 rounded-md border-2 p-4 text-center ${providerColors.rd.panel}`}
+					>
 						<p className="text-sm">Enter this code on Real-Debrid to finish:</p>
 						<p
 							className="font-mono text-3xl font-bold tracking-widest select-all"
@@ -131,7 +134,7 @@ export default function RealDebridLoginPage() {
 						<form method="post" action={device.verification_url} target="_blank">
 							<input type="hidden" name="usercode" value={device.user_code} />
 							<input type="hidden" name="action" value="Continue" />
-							<button type="submit" className={loginAction}>
+							<button type="submit" className={loginAction('rd')}>
 								Open {device.verification_url.replace(/^https?:\/\//, '')}
 							</button>
 						</form>
@@ -154,7 +157,7 @@ export default function RealDebridLoginPage() {
 							type="button"
 							onClick={startDeviceLogin}
 							disabled={checking}
-							className="w-full rounded border-2 border-[#aa0000] bg-[#aa0000]/30 px-4 py-2 text-sm font-medium text-red-100 transition-colors hover:bg-[#aa0000]/50 disabled:opacity-50"
+							className={`w-full ${loginAction('rd')}`}
 						>
 							{checking ? 'Starting...' : 'Sign in with Real-Debrid'}
 						</button>
@@ -186,7 +189,11 @@ export default function RealDebridLoginPage() {
 								/>
 							</div>
 							<div className="sibling-space-y-2 flex flex-col">
-								<button type="submit" disabled={checking} className={loginAction}>
+								<button
+									type="submit"
+									disabled={checking}
+									className={loginAction('rd')}
+								>
 									{checking ? 'Checking...' : 'Save API Key'}
 								</button>
 								<button
@@ -194,7 +201,7 @@ export default function RealDebridLoginPage() {
 									onClick={() =>
 										window.open('https://real-debrid.com/apitoken', '_blank')
 									}
-									className={accountAction}
+									className={accountAction('rd')}
 								>
 									Get API Key from Real-Debrid
 								</button>

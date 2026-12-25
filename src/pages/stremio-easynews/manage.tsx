@@ -9,16 +9,11 @@ import dynamic from 'next/dynamic';
 const config: CastManageConfig = {
 	name: 'Easynews',
 	label: 'Easynews',
-	loginProvider: 'easynews',
+	service: 'en',
 	apiPrefix: 'stremio-en',
 	castPath: '/stremio-easynews',
 	logTag: 'EasynewsStremioManage',
 	usenetTab: true,
-	theme: {
-		checkbox: 'text-blue-600 focus:ring-blue-500',
-		castButton: 'bg-blue-700 hover:bg-blue-800',
-		episode: 'text-blue-300',
-	},
 };
 
 export function EasynewsManagePage() {

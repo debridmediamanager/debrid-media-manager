@@ -7,15 +7,10 @@ import dynamic from 'next/dynamic';
 const config: CastManageConfig = {
 	name: 'Debrid-Link',
 	label: 'Debrid-Link',
-	loginProvider: 'debridlink',
+	service: 'dl',
 	apiPrefix: 'stremio-dl',
 	castPath: '/stremio-debridlink',
 	logTag: 'DebridLinkStremioManage',
-	theme: {
-		checkbox: 'text-sky-600 focus:ring-sky-500',
-		castButton: 'bg-sky-700 hover:bg-sky-800',
-		episode: 'text-sky-300',
-	},
 };
 
 export function DebridLinkManagePage() {

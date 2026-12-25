@@ -1,3 +1,4 @@
+import { providerColors } from '@/utils/providerColors';
 import {
 	ChevronLeft,
 	ChevronRight,
@@ -66,8 +67,17 @@ export default function LibraryMenuButtons({
 }: LibraryMenuButtonsProps) {
 	const hasActiveFilter =
 		!!activeMediaType || !!activeStatus || !!activeService || !!searchQuery || !!hasUrlFilter;
-	const multipleServices =
-		[hasRd, hasAd, hasTb, hasPm, hasOc, hasDl, hasPt].filter(Boolean).length > 1;
+	const services = (
+		[
+			['rd', hasRd],
+			['ad', hasAd],
+			['tb', hasTb],
+			['pm', hasPm],
+			['oc', hasOc],
+			['dl', hasDl],
+			['pt', hasPt],
+		] as const
+	).filter(([, connected]) => connected);
 
 	const buildHref = (params: Record<string, string | undefined>) => {
 		const base: Record<string, string> = { page: '1' };
@@ -130,76 +140,18 @@ export default function LibraryMenuButtons({
 				<FolderOpen className="mr-1 inline-block h-4 w-4 text-orange-400" />
 				Others
 			</LibraryLinkButton>
-			{multipleServices && hasRd && (
-				<LibraryLinkButton
-					href={buildHref({ service: 'rd' })}
-					deactivateHref={buildHref({ service: undefined })}
-					variant="green"
-					active={activeService === 'rd'}
-				>
-					RD
-				</LibraryLinkButton>
-			)}
-			{multipleServices && hasAd && (
-				<LibraryLinkButton
-					href={buildHref({ service: 'ad' })}
-					deactivateHref={buildHref({ service: undefined })}
-					variant="green"
-					active={activeService === 'ad'}
-				>
-					AD
-				</LibraryLinkButton>
-			)}
-			{multipleServices && hasTb && (
-				<LibraryLinkButton
-					href={buildHref({ service: 'tb' })}
-					deactivateHref={buildHref({ service: undefined })}
-					variant="green"
-					active={activeService === 'tb'}
-				>
-					TB
-				</LibraryLinkButton>
-			)}
-			{multipleServices && hasPm && (
-				<LibraryLinkButton
-					href={buildHref({ service: 'pm' })}
-					deactivateHref={buildHref({ service: undefined })}
-					variant="green"
-					active={activeService === 'pm'}
-				>
-					PM
-				</LibraryLinkButton>
-			)}
-			{multipleServices && hasOc && (
-				<LibraryLinkButton
-					href={buildHref({ service: 'oc' })}
-					deactivateHref={buildHref({ service: undefined })}
-					variant="green"
-					active={activeService === 'oc'}
-				>
-					OC
-				</LibraryLinkButton>
-			)}
-			{multipleServices && hasDl && (
-				<LibraryLinkButton
-					href={buildHref({ service: 'dl' })}
-					deactivateHref={buildHref({ service: undefined })}
-					variant="green"
-					active={activeService === 'dl'}
-				>
-					DL
-				</LibraryLinkButton>
-			)}
-			{multipleServices && hasPt && (
-				<LibraryLinkButton
-					href={buildHref({ service: 'pt' })}
-					deactivateHref={buildHref({ service: undefined })}
-					variant="green"
-					active={activeService === 'pt'}
-				>
-					PT
-				</LibraryLinkButton>
-			)}
+			{services.length > 1 &&
+				services.map(([service]) => (
+					<LibraryLinkButton
+						key={service}
+						href={buildHref({ service })}
+						deactivateHref={buildHref({ service: undefined })}
+						variant={providerColors[service]}
+						active={activeService === service}
+					>
+						{service.toUpperCase()}
+					</LibraryLinkButton>
+				))}
 			{sameHashSize > 0 && (
 				<LibraryLinkButton
 					href={buildHref({ status: 'samehash' })}

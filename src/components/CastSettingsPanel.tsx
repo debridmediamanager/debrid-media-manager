@@ -1,5 +1,7 @@
 import { sponsorHeaders, useSponsor } from '@/hooks/useSponsor';
+import type { CastProvider } from '@/utils/castAddonResponses';
 import { sponsorUrl } from '@/utils/gatekeeper';
+import { providerColors } from '@/utils/providerColors';
 import {
 	SPONSOR_MAX_OTHER_STREAMS_LIMIT,
 	otherStreamsLimitChoices,
@@ -34,12 +36,7 @@ import {
 import { defaultEpisodeSize, defaultMovieSize, defaultOtherStreamsLimit } from '../utils/settings';
 import { updateTorBoxSizeLimits } from '../utils/torboxCastApiClient';
 
-interface CastSettingsPanelProps {
-	service: 'rd' | 'ad' | 'tb' | 'pm' | 'oc' | 'dl' | 'en';
-	accentColor: 'green' | 'yellow' | 'purple' | 'red' | 'orange' | 'sky' | 'blue';
-}
-
-export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelProps) => {
+export const CastSettingsPanel = ({ service }: { service: CastProvider }) => {
 	// Easynews Cast lists files from the member's own Easynews search, not torrents, and
 	// its cast row is titled so in Stremio (stremio-en stream route).
 	const streamSources =
@@ -63,45 +60,7 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 		getLocalStorageBoolean('settings:hideCastOption', false)
 	);
 
-	const colorClasses = {
-		green: {
-			border: 'border-green-500/30',
-			title: 'text-green-200',
-			icon: 'text-green-400',
-		},
-		yellow: {
-			border: 'border-yellow-500/30',
-			title: 'text-yellow-200',
-			icon: 'text-yellow-400',
-		},
-		purple: {
-			border: 'border-purple-500/30',
-			title: 'text-purple-200',
-			icon: 'text-purple-400',
-		},
-		red: {
-			border: 'border-red-500/30',
-			title: 'text-red-200',
-			icon: 'text-red-400',
-		},
-		orange: {
-			border: 'border-orange-500/30',
-			title: 'text-orange-200',
-			icon: 'text-orange-400',
-		},
-		sky: {
-			border: 'border-sky-500/30',
-			title: 'text-sky-200',
-			icon: 'text-sky-400',
-		},
-		blue: {
-			border: 'border-blue-500/30',
-			title: 'text-blue-200',
-			icon: 'text-blue-400',
-		},
-	};
-
-	const colors = colorClasses[accentColor];
+	const colors = providerColors[service];
 
 	const updateCastSizeLimits = async (
 		movieSize?: string,
@@ -320,12 +279,10 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 	};
 
 	return (
-		<div
-			className={`mt-4 w-full max-w-md rounded-lg border ${colors.border} bg-gray-800/50 p-4`}
-		>
+		<div className={`mt-4 w-full max-w-md rounded-lg border ${colors.panel} p-4`}>
 			<div className="mb-3 flex items-center gap-2">
-				<Settings className={`h-5 w-5 ${colors.icon}`} />
-				<h2 className={`text-lg font-semibold ${colors.title}`}>Cast Settings</h2>
+				<Settings className={`h-5 w-5 ${colors.accent}`} />
+				<h2 className={`text-lg font-semibold ${colors.accent}`}>Cast Settings</h2>
 			</div>
 
 			<div className="flex flex-col gap-4 text-sm text-gray-200">
@@ -407,7 +364,7 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 				<label className="flex items-center gap-2 font-semibold">
 					<input
 						type="checkbox"
-						className="h-5 w-5 rounded border-gray-600 bg-gray-800"
+						className={`h-5 w-5 rounded border-gray-600 bg-gray-800 accent-current ${colors.accent}`}
 						checked={hide4k}
 						onChange={(event) => {
 							const checked = event.target.checked;
@@ -431,7 +388,7 @@ export const CastSettingsPanel = ({ service, accentColor }: CastSettingsPanelPro
 				<div className="flex items-center gap-2">
 					<input
 						type="checkbox"
-						className="h-5 w-5 rounded border-gray-600 bg-gray-800"
+						className={`h-5 w-5 rounded border-gray-600 bg-gray-800 accent-current ${colors.accent}`}
 						id="hide-cast-option"
 						checked={hideCastOption}
 						onChange={handleHideCastOptionChange}

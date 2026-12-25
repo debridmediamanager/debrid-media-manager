@@ -83,10 +83,14 @@ export default function TorboxLoginPage() {
 						/>
 					</div>
 					<div className="sibling-space-y-2 flex flex-col">
-						<button type="submit" className={loginAction}>
+						<button type="submit" className={loginAction('tb')}>
 							Save API Key
 						</button>
-						<button type="button" onClick={handleGetApiKey} className={accountAction}>
+						<button
+							type="button"
+							onClick={handleGetApiKey}
+							className={accountAction('tb')}
+						>
 							Get API Key from Torbox
 						</button>
 					</div>

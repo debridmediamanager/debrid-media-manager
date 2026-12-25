@@ -7,22 +7,12 @@ import dynamic from 'next/dynamic';
 const config: CastPageConfig = {
 	name: 'Offcloud',
 	service: 'oc',
-	accentColor: 'orange',
 	apiPrefix: 'stremio-oc',
 	castPath: '/stremio-offcloud',
-	loginPath: '/offcloud/login',
 	logo: CAST_LOGOS.oc,
 	hasCredentials: () =>
 		// Offcloud has one credential and no OAuth: the account-page API key.
 		!!localStorage.getItem('oc:apiKey'),
-	theme: {
-		heading: 'text-orange-400',
-		icon: 'text-orange-400',
-		button: 'border-orange-500 bg-orange-800/30 hover:bg-orange-700/50',
-		buttonText: 'text-orange-100',
-		alert: 'text-orange-400',
-		alertBox: 'border-orange-500 bg-orange-900/20',
-	},
 };
 
 export function StremioOffcloudPage() {
