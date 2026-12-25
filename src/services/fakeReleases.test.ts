@@ -43,6 +43,15 @@ function fakeDb(pages: Record<string, unknown[]>, cursor: ReturnType<typeof page
 	};
 }
 const asDb = (db: ReturnType<typeof fakeDb>) => db as unknown as FakeReleaseService;
+const memoryStore = () => {
+	const held = new Map<string, string>();
+	return {
+		get: vi.fn(async (keys: string[]) => keys.map((key) => held.get(key) ?? null)),
+		set: vi.fn(async (entries: [string, string, number][]) => {
+			for (const [key, value] of entries) held.set(key, value);
+		}),
+	};
+};
 const locks = { acquireLock: vi.fn(async () => true), releaseLock: vi.fn(async () => {}) };
 
 const asked: string[][] = [];
@@ -98,7 +107,7 @@ describe('sweepFakeReleases', () => {
 	it('blocks the recorded fakes, and only those', async () => {
 		torBox();
 		const db = fakeDb({ 'movie:tt1': rows(Object.keys(files)) });
-		const result = await sweepFakeReleases(asDb(db), locks, now);
+		const result = await sweepFakeReleases(asDb(db), locks, now, memoryStore());
 		expect(result).toMatchObject({ status: 'done', blocked: fakes.length });
 		expect(db.block.mock.calls.flatMap(([h]) => h).sort()).toEqual([...fakes].sort());
 		expect(db.setCursor).toHaveBeenCalledWith(page('movie:tt1', 60));
@@ -108,14 +117,19 @@ describe('sweepFakeReleases', () => {
 	it('does not ask about what is blocked already', async () => {
 		torBox();
 		setBlocklistForTests(fakes);
-		await sweepFakeReleases(asDb(fakeDb({ 'movie:tt1': rows(fakes) })), locks, now);
+		await sweepFakeReleases(
+			asDb(fakeDb({ 'movie:tt1': rows(fakes) })),
+			locks,
+			now,
+			memoryStore()
+		);
 		expect(asked).toEqual([]);
 	});
 
 	it('reads the same pages again after TorBox fails', async () => {
 		torBox(500);
 		const db = fakeDb({ 'movie:tt1': rows(fakes) });
-		expect(await sweepFakeReleases(asDb(db), locks, now)).toMatchObject({
+		expect(await sweepFakeReleases(asDb(db), locks, now, memoryStore())).toMatchObject({
 			complete: false,
 			checked: 0,
 		});
@@ -136,12 +150,37 @@ describe('sweepFakeReleases', () => {
 		answer.mockImplementation(async (url) =>
 			url.includes('c'.repeat(40)) ? new Response('', { status: 429 }) : reply(url)
 		);
-		expect(await sweepFakeReleases(asDb(db), locks, now)).toMatchObject({
+		expect(await sweepFakeReleases(asDb(db), locks, now, memoryStore())).toMatchObject({
 			pages: 1,
 			blocked: fakes.length,
 			complete: false,
 		});
 		expect(db.setCursor.mock.calls).toEqual([[page('movie:tt1', 60)]]);
+	});
+
+	it('asks only about the new rows of a page that changes again, until it is due', async () => {
+		torBox();
+		const memory = memoryStore();
+		const real = Object.keys(listings.real);
+		await sweepFakeReleases(asDb(fakeDb({ 'movie:tt1': rows(real) })), locks, now, memory);
+		asked.length = 0;
+		const again = () => fakeDb({ 'movie:tt1': rows([...real, fakes[0]]) });
+		const result = await sweepFakeReleases(asDb(again()), locks, now, memory);
+		expect(asked).toEqual([[fakes[0]]]);
+		expect(result).toMatchObject({ checked: 1, blocked: 1, lagMinutes: 0 });
+		asked.length = 0;
+		const later = new Date(now.getTime() + 13 * 3600_000);
+		await sweepFakeReleases(asDb(again()), locks, later, memory);
+		expect(asked.flat()).toHaveLength(real.length + 1);
+	});
+
+	it('remembers nothing TorBox did not answer for', async () => {
+		torBox(500);
+		const memory = memoryStore();
+		const db = fakeDb({ 'movie:tt1': rows(fakes) });
+		const result = await sweepFakeReleases(asDb(db), locks, now, memory);
+		expect(memory.set).not.toHaveBeenCalled();
+		expect(result).toMatchObject({ complete: false, lagMinutes: 60 });
 	});
 
 	it('stops at the tick budget and carries on from there', async () => {
@@ -153,7 +192,7 @@ describe('sweepFakeReleases', () => {
 			'movie:tt2': many(5000),
 			'movie:tt3': many(9000),
 		});
-		await sweepFakeReleases(asDb(db), locks, now);
+		await sweepFakeReleases(asDb(db), locks, now, memoryStore());
 		expect(asked.every((batch) => batch.length <= 100)).toBe(true);
 		expect(db.setCursor).toHaveBeenLastCalledWith(page('movie:tt2', 59));
 	});
@@ -161,7 +200,7 @@ describe('sweepFakeReleases', () => {
 	it('jumps ahead when it has fallen behind', async () => {
 		torBox();
 		const db = fakeDb({}, page('movie:tt9', 3 * 24 * 60));
-		await sweepFakeReleases(asDb(db), locks, now);
+		await sweepFakeReleases(asDb(db), locks, now, memoryStore());
 		const [after] = db.getChangedPages.mock.calls[0] as unknown as [{ at: Date }];
 		expect(after.at.getTime()).toBe(now.getTime() - MAX_LAG_MS);
 		expect(db.setCursor).not.toHaveBeenCalled();

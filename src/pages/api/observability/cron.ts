@@ -146,14 +146,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 			console.error('[Cron] Moving written-back trash failed:', e);
 		}
 
-		// Malware named as a new release is on the page until its files are read.
-		let fakeReleases: FakeSweepResult | undefined;
-		try {
-			fakeReleases = await sweepFakeReleases();
-		} catch (e) {
-			console.error('[Cron] Fake release sweep failed:', e);
-		}
-
 		// Requests are only settled once their transfer has ended, and nothing
 		// else is watching them: a fulfiller moves on the moment they click.
 		let contentRequests: RequestReconcileResult | undefined;
@@ -252,6 +244,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 			rexDirectSwept = await sweepIdleRexDirectRecords();
 		} catch (e) {
 			console.error('[Cron] Sweeping idle rex-direct records failed:', e);
+		}
+
+		// Malware named as a new release is on the page until its files are read.
+		// Last: a tick can wait on TorBox for half a minute.
+		let fakeReleases: FakeSweepResult | undefined;
+		try {
+			fakeReleases = await sweepFakeReleases();
+		} catch (e) {
+			console.error('[Cron] Fake release sweep failed:', e);
 		}
 
 		return res.status(200).json({

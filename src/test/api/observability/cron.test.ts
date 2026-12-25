@@ -75,7 +75,14 @@ describe('API /api/observability/cron', () => {
 			await handler(createMockRequest({ method: 'POST', query: { secret: 's' } }), res);
 			return res._getData() as any;
 		};
-		const swept = { status: 'done', pages: 1, checked: 2, blocked: 1 };
+		const swept = {
+			status: 'done',
+			pages: 1,
+			checked: 2,
+			blocked: 1,
+			complete: true,
+			lagMinutes: 0,
+		};
 		fakeSweepMocks.sweepFakeReleases.mockResolvedValueOnce(swept);
 		expect((await run()).fakeReleases).toEqual(swept);
 		fakeSweepMocks.sweepFakeReleases.mockRejectedValueOnce(new Error('TorBox answered 500'));

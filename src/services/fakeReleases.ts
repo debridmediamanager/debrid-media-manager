@@ -7,6 +7,7 @@ import type { PageChange } from '@/services/database/scrapedVerdict';
 import { ScrapedVerdictService } from '@/services/database/scrapedVerdict';
 import { getSiteSetting } from '@/services/siteSettings';
 import { getBlocklist, invalidateBlocklist } from '@/services/takedown/blocklist';
+import { RedisWithMemory } from '@/services/torznab/redisWithMemory';
 import { findProgram, type ListedFile } from '@/utils/programFiles';
 import { FakeReleaseService } from './database/fakeRelease';
 import { inspectRelease } from './inspectRelease';
@@ -23,10 +24,17 @@ const BATCH = 100;
 /** Hashes gathered before they are asked about, so a refusal costs little. */
 const STEP = 500;
 const TIMEOUT_MS = 20_000;
+/** No request starts later than this into a tick, well inside the lock's life. */
+const TICK_MS = 3 * 60 * 1000;
 /** As in the written-back trash sweep: a writer stamps a page before it commits it. */
 const SETTLE_MS = 2 * 60 * 1000;
 /** How far back the sweep reaches when it starts, or falls behind: what is new matters most. */
-export const MAX_LAG_MS = 6 * 60 * 60 * 1000;
+export const MAX_LAG_MS = 60 * 60 * 1000;
+/**
+ * How long a page's checked rows are passed over when it changes again. TorBox may
+ * come to hold a release it did not have, so they are asked about again after this.
+ */
+const REMEMBER_SECONDS = 12 * 60 * 60;
 const LOCK = 'fakes:sweep';
 const LOCK_STALE_MS = 15 * 60 * 1000;
 /** MB, as pages store sizes. Decoys included, the largest fake measured was 3 GB. */
@@ -75,15 +83,50 @@ async function torBoxListings(key: string, hashes: string[]): Promise<Map<string
 	);
 }
 
+/** Enough of a hash to tell a page's rows apart; a page's memory is about a kilobyte. */
+const short = (hash: string) => hash.slice(0, 8);
+const pageKeyOf = (key: string) => `fakes:page:${key}`;
+interface CheckedRows {
+	until: number;
+	rows: string;
+}
+
+let store: RedisWithMemory | null = null;
+const sharedMemory = () => (store ??= new RedisWithMemory(process.env.REDIS_URL, 1000));
+
+/** What was asked about on this page, and until when that counts. */
+async function checkedRows(
+	memory: Pick<RedisWithMemory, 'get'>,
+	key: string,
+	now: Date
+): Promise<CheckedRows> {
+	const [raw] = await memory.get([pageKeyOf(key)]);
+	const fresh = { until: now.getTime() + REMEMBER_SECONDS * 1000, rows: '' };
+	try {
+		const held = JSON.parse(raw ?? 'null') as CheckedRows | null;
+		return held && held.until > now.getTime() ? held : fresh;
+	} catch {
+		return fresh;
+	}
+}
+
 export type FakeSweepResult =
 	| { status: 'skipped'; reason: string }
-	| { status: 'done'; pages: number; checked: number; blocked: number; complete: boolean };
+	| {
+			status: 'done';
+			pages: number;
+			checked: number;
+			blocked: number;
+			complete: boolean;
+			lagMinutes: number;
+	  };
 
 /** One tick: checks what the pages changed since the last one hold, and blocks the fakes. */
 export async function sweepFakeReleases(
 	db: FakeReleaseService = new FakeReleaseService(),
 	locks: Pick<ScrapedVerdictService, 'acquireLock' | 'releaseLock'> = new ScrapedVerdictService(),
-	now: Date = new Date()
+	now: Date = new Date(),
+	memory: Pick<RedisWithMemory, 'get' | 'set'> = sharedMemory()
 ): Promise<FakeSweepResult> {
 	const key = await getSiteSetting('inspectTorBoxKey');
 	if (!key) return { status: 'skipped', reason: 'no TorBox key' };
@@ -100,10 +143,15 @@ export async function sweepFakeReleases(
 			PAGES_PER_TICK
 		);
 
+		if (stored && stored.at < oldest)
+			console.warn(`[fakes] fell behind, skipping changes since ${stored.at.toISOString()}`);
+		const started = Date.now();
 		const { hashes: known } = await getBlocklist();
 		const seen = new Set(known);
 		const total = { pages: 0, checked: 0, blocked: 0 };
 		let waiting: string[] = [];
+		let remember: Parameters<RedisWithMemory['set']>[0] = [];
+		let reached = after.at;
 		let read = 0;
 		// Asks about what is waiting, then moves the cursor past the pages it came
 		// from. False when TorBox did not answer: those pages are read again.
@@ -115,6 +163,7 @@ export async function sweepFakeReleases(
 					batches.push(waiting.slice(at, at + BATCH));
 				fakes = [];
 				for (const batch of batches) {
+					if (Date.now() - started > TICK_MS) throw new Error('out of time');
 					for (const [hash, files] of await torBoxListings(key, batch))
 						if (findProgram(files)?.fake) fakes.push(hash);
 				}
@@ -126,16 +175,34 @@ export async function sweepFakeReleases(
 			total.checked += waiting.length;
 			total.pages = read;
 			waiting = [];
+			await memory.set(remember);
+			remember = [];
 			await db.setCursor(last);
+			reached = last.at;
 			return true;
 		};
 
 		let complete = true;
 		for (const [i, page] of pages.entries()) {
-			for (const hash of suspects(page.key, await db.getPageRows(page.key), now)) {
+			const held = await checkedRows(memory, page.key, now);
+			const asked = new Set(held.rows.split(' '));
+			const fresh = suspects(page.key, await db.getPageRows(page.key), now).filter(
+				(hash) => !asked.has(short(hash))
+			);
+			for (const hash of fresh) {
 				if (seen.has(hash)) continue;
 				seen.add(hash);
 				waiting.push(hash);
+			}
+			if (fresh.length > 0) {
+				remember.push([
+					pageKeyOf(page.key),
+					JSON.stringify({
+						until: held.until,
+						rows: [held.rows, ...fresh.map(short)].join(' ').trim(),
+					}),
+					Math.ceil((held.until - now.getTime()) / 1000),
+				]);
 			}
 			read++;
 			const full = total.checked + waiting.length >= HASHES_PER_TICK;
@@ -150,7 +217,10 @@ export async function sweepFakeReleases(
 				`[fakes] blocked ${total.blocked} of ${total.checked} on ${total.pages} changed pages`
 			);
 		}
-		return { status: 'done', ...total, complete };
+		// Caught up when every changed page was read, else as far back as the cursor.
+		const caughtUp = complete && read === pages.length && pages.length < PAGES_PER_TICK;
+		const lagMinutes = caughtUp ? 0 : Math.round((now.getTime() - reached.getTime()) / 60_000);
+		return { status: 'done', ...total, complete, lagMinutes };
 	} finally {
 		await locks.releaseLock(LOCK).catch(() => {});
 	}
