@@ -178,7 +178,7 @@ vi.mock('@/utils/browserStorage', () => ({
 	getLocalStorageItemOrDefault: (key: string, defaultValue: any) =>
 		key === 'settings:movieYearFilter'
 			? '1'
-			: key === 'settings:defaultResultsTab'
+			: key === 'settings:defaultResultsTab' || key === 'settings:bestMatch'
 				? (localStorage.getItem(key) ?? defaultValue)
 				: defaultValue,
 	hideRdBlockedTorrentsDefault: (fallback: boolean) => fallback,
@@ -208,7 +208,8 @@ vi.mock('@/utils/results', async (importOriginal) => ({
 }));
 
 vi.mock('@/utils/quickSearch', () => ({
-	quickSearch: (_query: string, results: any[]) => results,
+	quickSearch: (query: string, results: any[]) =>
+		query === 'x265' ? results.filter((r) => r.title.includes(query)) : results,
 }));
 
 vi.mock('@/utils/selectable', () => ({
@@ -799,6 +800,28 @@ describe('Movie search page across client-side navigation', () => {
 			]);
 		});
 
+		// GitHub #202. The German x265 encode ties the first cached release on size, so
+		// biggest first listed it second and Instant RD took the other one.
+		it('lists the best match first in each group, and Instant RD takes it', async () => {
+			localStorage.setItem('settings:bestMatch', 'x265');
+			const actual =
+				await vi.importActual<typeof import('@/utils/results')>('@/utils/results');
+			sortByBiggestMock.mockImplementation(actual.sortByBiggest);
+			try {
+				render(<MovieSearchPage />);
+				const instant = await screen.findByRole('button', { name: /Instant RD/i });
+				expect(
+					searchResultsProps.current.filteredResults
+						.slice(0, 5)
+						.map((r: { hash: string }) => r.hash.slice(0, 8))
+				).toEqual(['fb1d2b7a', '453bb1ca', '75197031', '7688ea77', '3e00e70c']);
+				fireEvent.click(instant);
+				expect(torrentManagement.addRd).toHaveBeenCalledWith(GERMAN_X265);
+			} finally {
+				localStorage.removeItem('settings:bestMatch');
+			}
+		});
+
 		it('lists the Russian-dub release and leaves it out of Instant RD and Cast (RD)', async () => {
 			render(<MovieSearchPage />);
 
@@ -1026,50 +1049,57 @@ describe('Movie search page across client-side navigation', () => {
 
 	describe('while availability checks are in flight', () => {
 		afterEach(() => {
+			localStorage.removeItem('settings:bestMatch');
 			sortByBiggestMock.mockImplementation((results: any[]) => results);
 		});
 
-		it('keeps the rows still, then sorts them once when every check is in', async () => {
-			const actual =
-				await vi.importActual<typeof import('@/utils/results')>('@/utils/results');
-			sortByBiggestMock.mockImplementation(actual.sortByBiggest);
-			const row = (hash: string, fileSize: number) => ({
-				title: `First Movie 2019 1080p ${hash}`,
-				fileSize,
-				hash: hash.repeat(40),
-			});
-			torrentResults.push(row('a', 3000), row('b', 2000), row('c', 1000));
+		it.each(['', 'x265'])(
+			'keeps the rows still, then sorts them once when every check is in (best match "%s")',
+			async (preference) => {
+				localStorage.setItem('settings:bestMatch', preference);
+				const actual =
+					await vi.importActual<typeof import('@/utils/results')>('@/utils/results');
+				sortByBiggestMock.mockImplementation(actual.sortByBiggest);
+				const row = (hash: string, fileSize: number) => ({
+					title: `First Movie 2019 1080p ${hash}`,
+					fileSize,
+					hash: hash.repeat(40),
+				});
+				torrentResults.push(row('a', 3000), row('b', 2000), row('c', 1000));
 
-			// The smallest release turns out cached on the first batch, and the
-			// check stays open, as the later batches do on a real page
-			let finishCheck!: (count: number) => void;
-			vi.mocked(checkDatabaseAvailabilityRd).mockImplementationOnce(
-				(_t, _h, _id, _hashes, setResults, sortFn) => {
-					setResults((prev) =>
-						sortFn(
-							prev.map((r) =>
-								r.hash === 'c'.repeat(40) ? { ...r, rdAvailable: true } : r
+				// The smallest release turns out cached on the first batch, and the
+				// check stays open, as the later batches do on a real page
+				let finishCheck!: (count: number) => void;
+				vi.mocked(checkDatabaseAvailabilityRd).mockImplementationOnce(
+					(_t, _h, _id, _hashes, setResults, sortFn) => {
+						setResults((prev) =>
+							sortFn(
+								prev.map((r) =>
+									r.hash === 'c'.repeat(40) ? { ...r, rdAvailable: true } : r
+								)
 							)
-						)
+						);
+						return new Promise((resolve) => (finishCheck = resolve));
+					}
+				);
+				const order = () =>
+					searchResultsProps.current.filteredResults.map(
+						(r: { hash: string }) => r.hash[0]
 					);
-					return new Promise((resolve) => (finishCheck = resolve));
-				}
-			);
-			const order = () =>
-				searchResultsProps.current.filteredResults.map((r: { hash: string }) => r.hash[0]);
 
-			render(<MovieSearchPage />);
-			await waitFor(() =>
-				expect(
-					searchResultsProps.current?.filteredResults.find(
-						(r: { rdAvailable: boolean }) => r.rdAvailable
-					)
-				).toBeDefined()
-			);
-			expect(order()).toEqual(['a', 'b', 'c']);
+				render(<MovieSearchPage />);
+				await waitFor(() =>
+					expect(
+						searchResultsProps.current?.filteredResults.find(
+							(r: { rdAvailable: boolean }) => r.rdAvailable
+						)
+					).toBeDefined()
+				);
+				expect(order()).toEqual(['a', 'b', 'c']);
 
-			finishCheck(1);
-			await waitFor(() => expect(order()).toEqual(['c', 'a', 'b']));
-		});
+				finishCheck(1);
+				await waitFor(() => expect(order()).toEqual(['c', 'a', 'b']));
+			}
+		);
 	});
 });

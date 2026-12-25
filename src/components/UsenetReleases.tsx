@@ -1,10 +1,13 @@
+import BestMatchToggle from '@/components/BestMatchToggle';
 import { useEasynewsResults } from '@/components/EasynewsResults';
 import { formatSize, sortResults } from '@/components/ReleaseSection';
 import ReleaseSelects from '@/components/ReleaseSelects';
 import ResolutionTokens from '@/components/ResolutionTokens';
 import SearchTokens from '@/components/SearchTokens';
 import { useUsenetResults } from '@/components/UsenetResults';
+import { useBestMatch } from '@/hooks/useBestMatch';
 import type { UsenetResult } from '@/services/nzb2rd';
+import { bestMatchScores, byBestMatch } from '@/utils/bestMatch';
 import type { TvEpisodeMatch } from '@/utils/tvEpisodes';
 import { filterReleases, mergeReleases, type UsenetRelease } from '@/utils/usenetMerge';
 import { Info, Loader2, Newspaper, RotateCcw, Search } from 'lucide-react';
@@ -80,7 +83,15 @@ const UsenetReleases = ({
 		[usenet.rows, easynews.rows]
 	);
 	const rowsFor = useCallback((q: string) => filterReleases(q, rows), [rows]);
-	const shown = useMemo(() => sortResults(rowsFor(query), 'size', 'desc'), [query, rowsFor]);
+	const { preference, on: bestFirst, setOn: setBestFirst } = useBestMatch();
+	const scores = useMemo(
+		() => (bestFirst ? bestMatchScores(preference, rows, filterReleases) : new Map()),
+		[bestFirst, preference, rows]
+	);
+	const shown = useMemo(
+		() => byBestMatch(sortResults(rowsFor(query), 'size', 'desc'), scores),
+		[query, rowsFor, scores]
+	);
 	// Every post found, before the season page's episode chip narrows them.
 	const found = useMemo(
 		() => mergeReleases(usenet.results ?? [], easynews.results ?? []).length,
@@ -127,6 +138,13 @@ const UsenetReleases = ({
 					    its old results would make the total wrong: count what is shown. */}
 					{isLoading ? shown.length : `${shown.length}/${found}`}
 				</span>
+				{preference && (
+					<BestMatchToggle
+						preference={preference}
+						on={bestFirst}
+						onToggle={() => setBestFirst(!bestFirst)}
+					/>
+				)}
 				{isLoading && <Loader2 className="h-4 w-4 animate-spin text-gray-400" />}
 				{usenet.help && (
 					<button

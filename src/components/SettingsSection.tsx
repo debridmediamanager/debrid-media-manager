@@ -1,3 +1,4 @@
+import BestMatchPreference from '@/components/BestMatchPreference';
 import { sponsorHeaders, useSponsor } from '@/hooks/useSponsor';
 import { providerColors } from '@/utils/providerColors';
 import { otherStreamsLimitChoices, otherStreamsLimitLabel } from '@/utils/sponsorLimits';
@@ -720,6 +721,8 @@ export const SettingsSection = () => {
 									onChange={handleTorrentsFilterChange}
 								/>
 							</div>
+
+							<BestMatchPreference />
 
 							<div className="flex items-center gap-2">
 								<input

@@ -16,6 +16,7 @@ import {
 	useTorBoxAccessToken,
 } from '@/hooks/auth';
 import { useAvailabilityCheck } from '@/hooks/useAvailabilityCheck';
+import { useBestMatchSort } from '@/hooks/useBestMatch';
 import { useTorrentManagement } from '@/hooks/useTorrentManagement';
 import type { AnimeFranchise } from '@/services/anime/animeEntries';
 import { SearchResult, hasSubstantialTitle } from '@/services/mediasearch';
@@ -208,10 +209,12 @@ const AnimePage: FunctionComponent = () => {
 	const animeEpisodes = info?.episodeCount ?? 0;
 	const animeEpisodesRef = useRef(animeEpisodes);
 	animeEpisodesRef.current = animeEpisodes;
-	const sortPacks = useCallback(
+	const packsBySize = useCallback(
 		(results: SearchResult[]) => sortByMedian(results, animeEpisodesRef.current),
 		[]
 	);
+	const bestMatch = useBestMatchSort(packsBySize, setSearchResults);
+	const sortPacks = bestMatch.sort;
 
 	const {
 		isAnyChecking,
@@ -751,6 +754,7 @@ const AnimePage: FunctionComponent = () => {
 				}
 				countFor={countFor}
 				rowsFor={resultsFor}
+				bestMatch={bestMatch.toggle}
 			/>
 			{searchState === 'loaded' && searchResults.length === 0 && !errorMessage && (
 				<div

@@ -4,6 +4,7 @@ import {
 	animeFixture as fixture,
 	hasAnimeFixture as hasFixture,
 } from '@/test/utils/animeFixtures';
+import { torrentGroup } from '@/utils/bestMatch';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -129,7 +130,11 @@ vi.mock('@/utils/browserStorage', () => ({
 	__esModule: true,
 	getLocalStorageBoolean: () => false,
 	getLocalStorageItemOrDefault: (_key: string, defaultValue: any) =>
-		_key === 'settings:defaultTorrentsFilter' ? '' : defaultValue,
+		_key === 'settings:defaultTorrentsFilter'
+			? ''
+			: _key === 'settings:bestMatch'
+				? (localStorage.getItem(_key) ?? defaultValue)
+				: defaultValue,
 	hideRdBlockedTorrentsDefault: (fallback: boolean) => fallback,
 }));
 vi.mock('@/utils/token', () => ({
@@ -230,6 +235,25 @@ describe('/anime/[anidbid]', () => {
 			if (url.startsWith('/api/torrents/anime')) return callRoute(torrentsRoute, url);
 			throw new Error(`unexpected request ${url}`);
 		});
+	});
+
+	// GitHub #202
+	it('lists the best match first', async () => {
+		localStorage.setItem('settings:bestMatch', '720p');
+		try {
+			await openEntry('17617');
+			await waitFor(() =>
+				expect(resultsProps.at(-1)?.filteredResults.length).toBeGreaterThan(10)
+			);
+		} finally {
+			localStorage.removeItem('settings:bestMatch');
+		}
+		const rows: any[] = resultsProps.at(-1)!.filteredResults;
+		const fits = (r: any) => /720p/i.test(r.title);
+		expect(rows.some(fits) && rows.some((r) => !fits(r))).toBe(true);
+		// Within each group the list keeps (cached, then not), every fit comes first.
+		const ranks = rows.map((r) => torrentGroup(r) * 2 + (fits(r) ? 0 : 1));
+		expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
 	});
 
 	it('includes a DL-only result in the anime cached counter', async () => {

@@ -20,6 +20,7 @@ import {
 } from '@/hooks/auth';
 import { useAnimeEntries } from '@/hooks/useAnimeEntries';
 import { useAvailabilityCheck } from '@/hooks/useAvailabilityCheck';
+import { useBestMatchSort, useBestMatchTracks } from '@/hooks/useBestMatch';
 import { useExternalSources } from '@/hooks/useExternalSources';
 import { useMassReport } from '@/hooks/useMassReport';
 import { useSubtitleLanguages } from '@/hooks/useSubtitleLanguages';
@@ -314,6 +315,8 @@ const MovieSearch: FunctionComponent = () => {
 		torboxKey
 	);
 
+	const bestMatch = useBestMatchSort(sortByBiggest, setSearchResults);
+	const sortRows = bestMatch.sort;
 	const {
 		isAnyChecking,
 		isHashServiceChecking,
@@ -334,7 +337,7 @@ const MovieSearch: FunctionComponent = () => {
 		addAd,
 		deleteRd,
 		deleteAd,
-		sortByBiggest
+		sortRows
 	);
 
 	const reporterKeys = {
@@ -515,6 +518,7 @@ const MovieSearch: FunctionComponent = () => {
 		let allSourcesCompleted = false;
 
 		let toastShown = false;
+		const releaseRows = bestMatch.hold(run);
 
 		// Helper to check if everything is done and show toast only once
 		const checkAndShowFinalToast = () => {
@@ -522,7 +526,8 @@ const MovieSearch: FunctionComponent = () => {
 			if (!allSourcesCompleted || pendingAvailabilityChecks > 0) return;
 
 			toastShown = true;
-			setSearchResults((prev) => sortByBiggest([...prev]));
+			releaseRows();
+			setSearchResults((prev) => sortRows([...prev]));
 			setSearchCompleted(true);
 		};
 
@@ -568,7 +573,7 @@ const MovieSearch: FunctionComponent = () => {
 
 					// Rows already on screen keep their place while the search runs;
 					// the whole list is sorted once, when every check is in (#370)
-					const sorted = [...rows, ...sortByBiggest(newUniqueResults)];
+					const sorted = [...rows, ...sortRows(newUniqueResults)];
 
 					hashesToCheck = newUniqueResults
 						.filter(
@@ -713,7 +718,11 @@ const MovieSearch: FunctionComponent = () => {
 	const filteringBySubs = hasTrackToken(query, 'subs');
 	const filteringByAudio = hasTrackToken(query, 'audio');
 	const wantAllTracks =
-		showSubtitleFlags || filteringBySubs || filteringByAudio || languagesAsked;
+		showSubtitleFlags ||
+		filteringBySubs ||
+		filteringByAudio ||
+		languagesAsked ||
+		bestMatch.needsTracks;
 	const resultHashes = useMemo(
 		() => probeHashes(searchResults, wantAllTracks),
 		[searchResults, wantAllTracks]
@@ -746,6 +755,20 @@ const MovieSearch: FunctionComponent = () => {
 			),
 		[searchResults, subtitleFiles, movieInfo?.original_language]
 	);
+
+	const keepForBestMatch = useCallback(
+		(term: string, rows: SearchResult[]) =>
+			quickSearch(
+				term,
+				rows,
+				subtitleLanguages,
+				includePartial,
+				audioLanguages,
+				includeUnknown
+			),
+		[subtitleLanguages, includePartial, audioLanguages, includeUnknown]
+	);
+	useBestMatchTracks(bestMatch, setSearchResults, keepForBestMatch);
 
 	const resultsFor = useCallback(
 		(q: string) =>
@@ -1178,6 +1201,7 @@ const MovieSearch: FunctionComponent = () => {
 							getQueryForScale={getQueryForMovieCount}
 							countFor={countFor}
 							rowsFor={resultsFor}
+							bestMatch={bestMatch.toggle}
 							audioLanguages={
 								searchResults.length ? offeredLanguages.audio : undefined
 							}

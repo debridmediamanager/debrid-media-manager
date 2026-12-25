@@ -1,8 +1,10 @@
 import AvailabilityTokens from '@/components/AvailabilityTokens';
+import BestMatchToggle from '@/components/BestMatchToggle';
 import ReleaseSelects from '@/components/ReleaseSelects';
 import ResolutionTokens from '@/components/ResolutionTokens';
 import SearchTokens from '@/components/SearchTokens';
 import TrackLanguageSelect from '@/components/TrackLanguageSelect';
+import type { BestMatchToggleState } from '@/hooks/useBestMatch';
 import type { SearchResult } from '@/services/mediasearch';
 import { episodeChipClasses, withVideosQuery } from '@/utils/episodeUtils';
 import { canReportWith } from '@/utils/reporterId';
@@ -37,6 +39,8 @@ interface SearchControlsProps {
 	countFor?: (query: string) => number;
 	// The rows a query would show, to offer sizes, qualities and codecs with their counts
 	rowsFor?: (query: string) => SearchResult[];
+	// Given once a best match is saved in Settings
+	bestMatch?: BestMatchToggleState;
 	// The probed tracks, on pages whose results can be filtered with audio: and subs:
 	audioLanguages?: SubtitleLanguageMap;
 	subtitleLanguages?: SubtitleLanguageMap;
@@ -68,6 +72,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 	extraTokens,
 	countFor,
 	rowsFor,
+	bestMatch,
 	audioLanguages,
 	subtitleLanguages,
 	onLanguagesOpen,
@@ -102,6 +107,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 				>
 					{filteredCount}/{totalCount}
 				</span>
+				{bestMatch && <BestMatchToggle {...bestMatch} />}
 				{progress && <div className="ml-auto">{progress}</div>}
 				{query &&
 					totalCount > 0 &&

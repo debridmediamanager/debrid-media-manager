@@ -25,6 +25,7 @@ import {
 import useLocalStorage from '@/hooks/localStorage';
 import { useAnimeEntries } from '@/hooks/useAnimeEntries';
 import { useAvailabilityCheck } from '@/hooks/useAvailabilityCheck';
+import { useBestMatchSort, useBestMatchTracks } from '@/hooks/useBestMatch';
 import { useExternalSources } from '@/hooks/useExternalSources';
 import { useMassReport } from '@/hooks/useMassReport';
 import {
@@ -361,10 +362,12 @@ const TvSearch: FunctionComponent = () => {
 			packEpisodes(result, episodeCountsRef.current.counts, episodeCountsRef.current.season),
 		[]
 	);
-	const sortPacks = useCallback(
+	const packsBySize = useCallback(
 		(results: SearchResult[]) => sortByMedian(results, seasonEpisodes),
 		[seasonEpisodes]
 	);
+	const bestMatch = useBestMatchSort(packsBySize, setSearchResults);
+	const sortPacks = bestMatch.sort;
 	useEffect(
 		() => () => {
 			episodeSummaryGeneration.current++;
@@ -982,6 +985,7 @@ const TvSearch: FunctionComponent = () => {
 		let allSourcesCompleted = false;
 
 		let toastShown = false;
+		const releaseRows = bestMatch.hold(run);
 
 		// Helper to check if everything is done and show toast only once
 		const checkAndShowFinalToast = () => {
@@ -989,6 +993,7 @@ const TvSearch: FunctionComponent = () => {
 			if (!allSourcesCompleted || pendingAvailabilityChecks > 0) return;
 
 			toastShown = true;
+			releaseRows();
 			setSearchResults((prev) => sortPacks([...prev]));
 			setSearchCompleted(true);
 		};
@@ -1317,7 +1322,11 @@ const TvSearch: FunctionComponent = () => {
 	const filteringBySubs = hasTrackToken(query, 'subs');
 	const filteringByAudio = hasTrackToken(query, 'audio');
 	const wantAllTracks =
-		showSubtitleFlags || filteringBySubs || filteringByAudio || languagesAsked;
+		showSubtitleFlags ||
+		filteringBySubs ||
+		filteringByAudio ||
+		languagesAsked ||
+		bestMatch.needsTracks;
 	const resultHashes = useMemo(
 		() => probeHashes(searchResults, wantAllTracks),
 		[searchResults, wantAllTracks]
@@ -1373,6 +1382,20 @@ const TvSearch: FunctionComponent = () => {
 					),
 		[searchResults, episodeFilter, episodeReader]
 	);
+	const keepForBestMatch = useCallback(
+		(term: string, rows: SearchResult[]) =>
+			quickSearch(
+				term,
+				rows,
+				subtitleLanguages,
+				includePartial,
+				audioLanguages,
+				includeUnknown
+			),
+		[subtitleLanguages, includePartial, audioLanguages, includeUnknown]
+	);
+	useBestMatchTracks(bestMatch, setSearchResults, keepForBestMatch);
+
 	const resultsFor = useCallback(
 		(q: string) => {
 			let results = episodeResults(
@@ -2420,6 +2443,7 @@ const TvSearch: FunctionComponent = () => {
 							}
 							countFor={countFor}
 							rowsFor={resultsFor}
+							bestMatch={bestMatch.toggle}
 							audioLanguages={
 								searchResults.length ? offeredLanguages.audio : undefined
 							}

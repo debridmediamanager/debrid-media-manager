@@ -256,4 +256,44 @@ describe('UsenetReleases', () => {
 			expect(counter()).not.toHaveTextContent('/');
 		});
 	});
+
+	it('lists the best match first, and biggest first once switched off', async () => {
+		localStorage.setItem('settings:bestMatch', 'res:1080p quality:bluray size:7-15');
+		mockApis();
+		render(
+			<UsenetReleases
+				imdbId="tt15398776"
+				kind="movie"
+				title="Oppenheimer"
+				year="2023"
+				rdKey="rd"
+			/>
+		);
+		await waitFor(() => expect(cards().length).toBeGreaterThan(50));
+		const all = counter().textContent;
+		expect(cards()[0]).toHaveTextContent(/1080p/i);
+		expect(cards()[0]).toHaveTextContent(/blu-?ray/i);
+
+		const toggle = screen.getByRole('button', { name: 'Best match first' });
+		expect(toggle).toHaveAttribute('aria-pressed', 'true');
+		await userEvent.click(toggle);
+		expect(toggle).toHaveAttribute('aria-pressed', 'false');
+		expect(cards()[0]).toHaveTextContent(/2160p/);
+		expect(counter().textContent).toBe(all);
+	});
+
+	it('offers no best match until one is saved', async () => {
+		mockApis();
+		render(
+			<UsenetReleases
+				imdbId="tt15398776"
+				kind="movie"
+				title="Oppenheimer"
+				year="2023"
+				rdKey="rd"
+			/>
+		);
+		await waitFor(() => expect(cards().length).toBeGreaterThan(50));
+		expect(screen.queryByRole('button', { name: 'Best match first' })).toBeNull();
+	});
 });

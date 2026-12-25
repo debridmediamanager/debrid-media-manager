@@ -9,6 +9,7 @@ import {
 	usenetFixture,
 	type SeasonFixtureId,
 } from '@/test/utils/seasonFixtures';
+import { torrentGroup } from '@/utils/bestMatch';
 import { quickSearch } from '@/utils/quickSearch';
 import { isRdBlockedFilename } from '@/utils/rdFilenameFilter';
 import {
@@ -47,7 +48,7 @@ const {
 	resultsProps: [] as { filteredResults: SearchResult[] }[],
 	fetchMock: vi.fn(),
 	parsedNames: [] as string[],
-	settings: { hideRdBlocked: false, resultsTab: 'torrents', isSponsor: true },
+	settings: { bestMatch: '', hideRdBlocked: false, resultsTab: 'torrents', isSponsor: true },
 }));
 
 // Counts how often a name is read, to show the chips parse each title once.
@@ -155,7 +156,9 @@ vi.mock('@/utils/browserStorage', () => ({
 			? ''
 			: key === 'settings:defaultResultsTab'
 				? settings.resultsTab
-				: fallback,
+				: key === 'settings:bestMatch'
+					? settings.bestMatch
+					: fallback,
 	// What a Real-Debrid-only account gets by default, switched per test.
 	hideRdBlockedTorrentsDefault: () => settings.hideRdBlocked,
 }));
@@ -361,6 +364,22 @@ describe('episode chips on /show/[imdbid]/[seasonNum]', { timeout: 30000 }, () =
 			expect(hashes.filter((hash, i) => hashes.indexOf(hash) !== i)).toEqual([]);
 		}
 	);
+
+	// GitHub #202
+	it('lists the best match first, the packs too', async () => {
+		settings.bestMatch = '720p';
+		try {
+			await openSeason('tt0108778-s10');
+		} finally {
+			settings.bestMatch = '';
+		}
+		const rows = resultsProps.at(-1)!.filteredResults;
+		const fits = (r: SearchResult) => /720p/i.test(r.title);
+		expect(rows.some(fits) && rows.some((r) => !fits(r))).toBe(true);
+		// Within each group the list keeps (cached, then not), every fit comes first.
+		const ranks = rows.map((r) => torrentGroup(r) * 2 + (fits(r) ? 0 : 1));
+		expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+	});
 
 	it('filters to an episode through the URL, composes with the text filter, and walks back and forward', async () => {
 		const id = 'tt0108778-s10';
