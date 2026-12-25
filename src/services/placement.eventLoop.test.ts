@@ -15,28 +15,37 @@ const sources = new Proxy(known, {
 	get: (target, key: string) => target[key] ?? (async () => null),
 }) as unknown as PlacementSources;
 
+/**
+ * Milliseconds of CPU this thread has used. On a wall clock the test failed on a busy
+ * machine, 2026-12-25: a gap of 245 ms was mostly other processes having their turn.
+ */
+const cpuNow = () => {
+	const { user, system } = process.threadCpuUsage?.() ?? process.cpuUsage();
+	return (user + system) / 1000;
+};
+
 describe('placement and the event loop', () => {
 	// On 2026-11-11 a placement held a dmm_web replica for 12.4 s without a break: its awaits were
 	// on cached answers, which run as microtasks, so no request or health probe got in.
 	it('lets other work run while it places a batch of packs', async () => {
 		const batch = Array.from({ length: 5 }, () => tmnt.request as PlaceRequest);
-		let last = performance.now();
+		let last = cpuNow();
 		let longest = 0;
 		const ticker = setInterval(() => {
-			const now = performance.now();
+			const now = cpuNow();
 			longest = Math.max(longest, now - last);
 			last = now;
 		}, 1);
-		const started = performance.now();
+		const started = cpuNow();
 		const { releases } = await placeReleases(
 			batch,
 			async (list) => list.map(() => null),
 			sources,
 			Infinity
 		);
-		const took = performance.now() - started;
+		const took = cpuNow() - started;
 		clearInterval(ticker);
-		longest = Math.max(longest, performance.now() - last);
+		longest = Math.max(longest, cpuNow() - last);
 
 		expect(releases).toHaveLength(5);
 		expect(took).toBeGreaterThan(200); // enough work that holding the loop throughout would show
