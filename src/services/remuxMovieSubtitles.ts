@@ -7,7 +7,9 @@ import { randomUUID } from 'node:crypto';
 type Listing = { hash: string; files: { path: string; bytes: number; marker?: true }[] };
 type Index = Record<string, SubtitleFile | null>;
 
-const PREFIX = 'subtitle:remux:v2:';
+const PREFIX = 'subtitle:remux:v1:';
+/** v2: answers carry audio. The pause and the slot stay shared with replicas on the old build. */
+const ANSWERS = 'subtitle:remux:v2:';
 const instanceId = randomUUID();
 const store = new RedisWithMemory(process.env.REDIS_URL, 350);
 const pending = new Map<string, Promise<Index | undefined>>();
@@ -87,7 +89,7 @@ function cooldown(value: unknown) {
 }
 
 async function lookup(imdbId: string) {
-	const key = PREFIX + imdbId;
+	const key = ANSWERS + imdbId;
 	const [cached, paused] = await store.get([key, PREFIX + 'paused']);
 	if (cached) return JSON.parse(cached) as Index;
 	// One cold request per five seconds across the fleet. If Redis is

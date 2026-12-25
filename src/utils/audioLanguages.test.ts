@@ -32,7 +32,28 @@ describe('audio languages of search results', () => {
 		expect(search('-audio:ru')).toEqual(
 			Object.keys(snapshots.releases).filter((h) => !holding('rus').includes(h))
 		);
-		expect(subtitleStats('audio:en', results, audio, 'audio').unknown).toBe(1);
+		expect(subtitleStats('audio:en', results, new Map(), audio).unknown).toBe(1);
+	});
+
+	it('counts subs: and audio: together, exactly as the search answers', () => {
+		const cover = (counts: Record<string, number>, unknown = 0) => ({
+			unit: 'episode' as const,
+			total: 10,
+			unknown,
+			counts,
+		});
+		const rows = ['a', 'b', 'c'].map((hash) => ({ hash, title: hash, files: [] })) as any[];
+		const subs = new Map([['b', cover({ spa: 10 })]]);
+		// a: some English, French not known; b and c: nobody scanned the audio
+		const sound = new Map([['a', cover({ eng: 5 }, 5)]]);
+		for (const query of ['audio:en audio:fr', 'audio:en subs:es', 'audio:en', '-audio:en']) {
+			const { partial, unknown } = subtitleStats(query, rows, subs, sound);
+			const shown = (p: boolean, u: boolean) =>
+				quickSearch(query, rows, subs, p, sound, u).length;
+			expect(shown(true, false) - shown(false, false)).toBe(partial);
+			expect(shown(false, true) - shown(false, false)).toBe(unknown);
+		}
+		expect(subtitleStats('audio:en subs:es', rows, subs, sound).unknown).toBeGreaterThan(0);
 	});
 
 	it('does not count commentary or audio description', () => {

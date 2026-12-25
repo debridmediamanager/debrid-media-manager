@@ -191,16 +191,30 @@ export function subtitleVerdict(
 	return unknown ? 'unknown' : partial ? 'partial' : 'match';
 }
 
+/** One verdict for all of a query's `subs:` and `audio:` terms: a release fails when any of them does. */
+export function trackVerdict(
+	query: string,
+	hash: string,
+	subtitles?: SubtitleLanguageMap,
+	audio?: SubtitleLanguageMap
+) {
+	const verdicts = [
+		subtitleVerdict(query, subtitles?.get(hash.toLowerCase()), 'subs'),
+		subtitleVerdict(query, audio?.get(hash.toLowerCase()), 'audio'),
+	];
+	return (['no', 'unknown', 'partial'] as const).find((v) => verdicts.includes(v)) ?? 'match';
+}
+
 export function subtitleStats(
 	query: string,
 	results: SearchResult[],
-	map: SubtitleLanguageMap,
-	kind: TrackKind = 'subs'
+	subtitles: SubtitleLanguageMap,
+	audio?: SubtitleLanguageMap
 ) {
 	let partial = 0,
 		unknown = 0;
 	for (const result of results) {
-		const status = subtitleVerdict(query, map.get(result.hash.toLowerCase()), kind);
+		const status = trackVerdict(query, result.hash, subtitles, audio);
 		if (status === 'partial') partial++;
 		if (status === 'unknown') unknown++;
 	}

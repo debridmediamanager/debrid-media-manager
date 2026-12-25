@@ -757,28 +757,17 @@ const MovieSearch: FunctionComponent = () => {
 		return resultsFor(query);
 	}, [query, searchResults, resultsFor]);
 
-	const subtitleCounts = useMemo(
+	const trackCounts = useMemo(
 		() =>
-			filteringBySubs
+			filteringBySubs || filteringByAudio
 				? subtitleStats(
 						query,
-						resultsFor(withoutTrackTokens(query, 'subs')),
-						subtitleLanguages
+						resultsFor(withoutTrackTokens(query)),
+						subtitleLanguages,
+						audioLanguages
 					)
 				: { unknown: 0, partial: 0 },
-		[filteringBySubs, query, resultsFor, subtitleLanguages]
-	);
-	const audioCounts = useMemo(
-		() =>
-			filteringByAudio
-				? subtitleStats(
-						query,
-						resultsFor(withoutTrackTokens(query, 'audio')),
-						audioLanguages,
-						'audio'
-					)
-				: { unknown: 0, partial: 0 },
-		[filteringByAudio, query, resultsFor, audioLanguages]
+		[filteringBySubs, filteringByAudio, query, resultsFor, subtitleLanguages, audioLanguages]
 	);
 
 	const totalUncachedCount = useMemo(() => {
@@ -1151,29 +1140,20 @@ const MovieSearch: FunctionComponent = () => {
 							}
 						/>
 					)}
-					{!noTorrents && filteringBySubs && searchResults.length > 0 && (
-						<SubtitleFilterSummary
-							matches={filteredResults.length}
-							{...subtitleCounts}
-							includePartial={includePartial}
-							onIncludePartial={setIncludePartial}
-							includeUnknown={includeUnknown}
-							onIncludeUnknown={setIncludeUnknown}
-							checking={checkingSubtitles}
-						/>
-					)}
-					{!noTorrents && filteringByAudio && searchResults.length > 0 && (
-						<SubtitleFilterSummary
-							kind="audio"
-							matches={filteredResults.length}
-							{...audioCounts}
-							includePartial={includePartial}
-							onIncludePartial={setIncludePartial}
-							includeUnknown={includeUnknown}
-							onIncludeUnknown={setIncludeUnknown}
-							checking={checkingSubtitles}
-						/>
-					)}
+					{!noTorrents &&
+						(filteringBySubs || filteringByAudio) &&
+						searchResults.length > 0 && (
+							<SubtitleFilterSummary
+								kind={filteringBySubs ? 'subs' : 'audio'}
+								matches={filteredResults.length}
+								{...trackCounts}
+								includePartial={includePartial}
+								onIncludePartial={setIncludePartial}
+								includeUnknown={includeUnknown}
+								onIncludeUnknown={setIncludeUnknown}
+								checking={checkingSubtitles}
+							/>
+						)}
 
 					{searchResults.length > 0 && (
 						<>

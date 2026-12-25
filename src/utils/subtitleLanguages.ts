@@ -361,10 +361,10 @@ export function hasTrackToken(query: string, kind: TrackKind): boolean {
 	return query.split(/\s+/).some((term) => TRACK_TOKEN[kind].test(term));
 }
 
-/** The query without its `subs:` or `audio:` terms, to count what the other terms leave. */
-export function withoutTrackTokens(query: string, kind: TrackKind): string {
+/** The query without its `subs:` and `audio:` terms, to count what the other terms leave. */
+export function withoutTrackTokens(query: string): string {
 	return query
 		.split(/\s+/)
-		.filter((term) => term && !TRACK_TOKEN[kind].test(term))
+		.filter((term) => term && !TRACK_TOKEN.subs.test(term) && !TRACK_TOKEN.audio.test(term))
 		.join(' ');
 }

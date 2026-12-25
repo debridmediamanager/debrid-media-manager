@@ -117,6 +117,6 @@ describe('subs: tokens', () => {
 		expect(hasTrackToken('2160p subs:el', 'subs')).toBe(true);
 		expect(hasTrackToken('-subs:en', 'subs')).toBe(true);
 		expect(hasTrackToken('subtitles', 'subs')).toBe(false);
-		expect(withoutTrackTokens('2160p  subs:el -subs:en remux', 'subs')).toBe('2160p remux');
+		expect(withoutTrackTokens('2160p  subs:el -subs:en audio:en remux')).toBe('2160p remux');
 	});
 });
