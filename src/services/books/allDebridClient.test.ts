@@ -1,6 +1,8 @@
+import refusals from '@/test/fixtures/castAddonFailures/provider-failures-2026-10-04.json';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ad from './__fixtures__/ad-tar.json';
 import { prepareAllDebridBook } from './allDebridClient';
+import { accountRefusal } from './refusal';
 
 // 2026-12-23: upload, status row, file tree and unlock from one live TAR.
 // Account-specific fields omitted. IDs, links and hash replaced.
@@ -82,6 +84,17 @@ describe('AllDebrid books', () => {
 			'magnet/delete',
 		]);
 		expect(rows).toEqual([]);
+	});
+	it('keeps the code of a refused key, so the page can say it was the login', async () => {
+		const { body } = refusals.responses['ad-magnet-status-bad-key'];
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => Response.json(body))
+		);
+		const error = await run().catch((e) => e);
+		expect(accountRefusal(error, 'AllDebrid')).toBe(
+			'AllDebrid refused your login. Log in again.'
+		);
 	});
 	it('uses an existing collection and preserves it', async () => {
 		rows = [ad.status];

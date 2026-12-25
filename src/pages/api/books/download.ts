@@ -7,6 +7,7 @@ import {
 	NotCachedError,
 	PROVIDER_NAMES,
 } from '@/services/books/providers';
+import { accountRefusal } from '@/services/books/refusal';
 import { resolveBook, streamSpan } from '@/services/books/resolve';
 import { RATE_LIMIT_CONFIGS } from '@/services/rateLimit/configs';
 import { checkRateLimitFor } from '@/services/rateLimit/withRateLimit';
@@ -93,10 +94,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 				.status(502)
 				.json({ error: `${name} lists this torrent differently: ${error.message}` });
 		}
-		const status = (error as { response?: { status?: number } })?.response?.status;
-		if (status === 401 || status === 403) {
-			return res.status(401).json({ error: `${name} refused your login. Log in again.` });
-		}
+		const refusal = accountRefusal(error, name);
+		// Marked, because an ended sponsorship is a 401 too and no other service helps there.
+		if (refusal) return res.status(401).json({ error: refusal, accountRefused: true });
 		console.error('[books] resolve failed', { id, provider, error: (error as Error)?.message });
 		return res.status(502).json({ error: `Could not reach ${name}. Try again.` });
 	}

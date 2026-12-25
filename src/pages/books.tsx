@@ -14,6 +14,7 @@ import type { BookResult } from '@/services/books/catalog';
 import { parseDoi } from '@/services/books/doi';
 import { downloadLocalBook, ExtensionRequired } from '@/services/books/localDownload';
 import type { BookProvider } from '@/services/books/providers';
+import { accountRefusal } from '@/services/books/refusal';
 import { handleAddAsMagnetInPm, handleAddAsMagnetInTb } from '@/utils/addMagnet';
 import { getLocalStorageBoolean } from '@/utils/browserStorage';
 import { toasterPosition } from '@/utils/toastOptions';
@@ -106,6 +107,31 @@ const filenameOf = (disposition: string | null) => {
 	return disposition?.match(/filename="([^"]+)"/)?.[1] ?? 'book';
 };
 
+/** One place a book can be had: a copy of the file on one service. */
+type BookSource = { copy: BookResult; provider: BookProvider; number: number };
+
+const sourceId = ({ copy, provider }: BookSource) => `${copy.id}:${provider}`;
+const sourceName = ({ provider, number }: BookSource) =>
+	PROVIDER_LABEL[provider] + (number > 1 ? ` ${number}` : '');
+
+// The services that need the extension, and put a collection in the library for a moment, come last.
+const FALLBACK_ORDER: BookProvider[] = ['tb', 'pm', 'ad', 'rd'];
+
+/** The chosen source, then the book's other copies on that service, then the other services. */
+function sourceOrder(sources: BookSource[], chosen: BookSource): BookSource[] {
+	const rank = (s: BookSource) =>
+		s === chosen
+			? -2
+			: s.provider === chosen.provider
+				? -1
+				: FALLBACK_ORDER.indexOf(s.provider);
+	return [...sources].sort((a, b) => rank(a) - rank(b));
+}
+
+/** DMM itself refused, so another source would be refused too. */
+class NoSourceHelps extends Error {}
+class AccountRefused extends Error {}
+
 // Group after pagination, so a second source on the next page joins the
 // existing card. Keep its own row ID in case the first torrent has expired.
 function groupCopies(results: BookResult[]) {
@@ -118,7 +144,7 @@ function groupCopies(results: BookResult[]) {
 	}
 	return [...groups.values()].map((copies) => {
 		const counts = new Map<BookProvider, number>();
-		const sources = copies.flatMap((copy) =>
+		const sources: BookSource[] = copies.flatMap((copy) =>
 			copy.providers.map((provider) => {
 				const number = (counts.get(provider) ?? 0) + 1;
 				counts.set(provider, number);
@@ -201,69 +227,120 @@ export default function BooksPage() {
 		if (q) runSearch(q, 0);
 	}
 
-	async function download(book: BookResult, provider: BookProvider) {
-		const key = keys[provider];
-		if (!key) return;
-		const id = `${book.id}:${provider}`;
-		setBusy(id);
-		try {
-			const local = provider === 'ad' || provider === 'rd';
-			setNeedsExtension(false);
-			const ask = (stream: boolean) =>
-				fetch('/api/books/download', {
-					method: 'POST',
-					headers: {
-						...sponsorHeaders(),
-						...(local ? {} : { Authorization: `Bearer ${key}` }),
-						'Content-Type': 'application/json',
-					},
-					body: JSON.stringify({ id: book.id, md5: book.md5, provider, stream }),
-				});
-			const res = await ask(false);
+	/** The book's bytes from one source, checked and saved, or an error saying why not. */
+	async function downloadFrom({ copy: book, provider }: BookSource) {
+		const key = keys[provider]!;
+		const local = provider === 'ad' || provider === 'rd';
+		const ask = async (stream: boolean) => {
+			const res = await fetch('/api/books/download', {
+				method: 'POST',
+				headers: {
+					...sponsorHeaders(),
+					...(local ? {} : { Authorization: `Bearer ${key}` }),
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify({ id: book.id, md5: book.md5, provider, stream }),
+			}).catch((error) => {
+				// DMM is out of reach. A stream it had begun breaks when the service fails it.
+				throw stream ? error : new NoSourceHelps((error as Error).message);
+			});
+			if (res.ok) return res;
 			const body = await res.json().catch(() => ({}));
-			if (!res.ok) throw new Error(body.error || `Download failed (${res.status})`);
-			if (local) {
-				if (
-					body.kind !== 'local' ||
-					body.book?.md5 !== book.md5 ||
-					body.book?.size !== book.size
-				)
-					throw new Error('Reload Books and search again.');
-				const file = await downloadLocalBook(provider, key, body.book, body.ip, () =>
-					toast.error(
-						'Check your ' +
-							PROVIDER_LABEL[provider] +
-							' library. The temporary collection may still be there.'
-					)
-				);
-				await saveBook(file.blob, file.filename, book);
-				return;
-			}
-			let blob: Blob;
-			let filename = body.filename;
-			try {
-				blob = await fetchRanges(body.ranges);
-			} catch {
-				// The service's CDN would not answer this browser directly: let DMM read it.
-				const streamed = await ask(true);
-				if (!streamed.ok) {
-					const err = await streamed.json().catch(() => ({}));
-					throw new Error(err.error || `Download failed (${streamed.status})`);
-				}
-				blob = await streamed.blob();
-				filename = filenameOf(streamed.headers.get('content-disposition'));
-			}
-			// Integrity failures must not retry the same file through a second path.
-			await saveBook(blob, filename, book);
-		} catch (error) {
-			if (error instanceof ExtensionRequired) {
-				setNeedsExtension(true);
+			const message = body.error || `Download failed (${res.status})`;
+			if (body.accountRefused) throw new AccountRefused(message);
+			// Gone from the service, or the service or the proxy failed. The rest is DMM's
+			// own no: the sponsorship, the pace, or a search older than the catalog.
+			if (res.status === 410 || res.status === 502 || res.status === 504)
+				throw new Error(message);
+			throw new NoSourceHelps(message);
+		};
+		const body = await (await ask(false)).json();
+		if (local) {
+			if (
+				body.kind !== 'local' ||
+				body.book?.md5 !== book.md5 ||
+				body.book?.size !== book.size
+			)
+				throw new NoSourceHelps('Reload Books and search again.');
+			const file = await downloadLocalBook(provider, key, body.book, body.ip, () =>
 				toast.error(
-					'Install or update the DMM extension and allow access to ' +
+					'Check your ' +
 						PROVIDER_LABEL[provider] +
-						'.'
-				);
-			} else toast.error((error as Error).message);
+						' library. The temporary collection may still be there.'
+				)
+			).catch((error) => {
+				const refusal = accountRefusal(error, PROVIDER_LABEL[provider]);
+				throw refusal ? new AccountRefused(refusal) : error;
+			});
+			await saveBook(file.blob, file.filename, book);
+			return;
+		}
+		let blob: Blob;
+		let filename = body.filename;
+		try {
+			blob = await fetchRanges(body.ranges);
+		} catch {
+			// The service's CDN would not answer this browser directly: let DMM read it.
+			const streamed = await ask(true);
+			blob = await streamed.blob();
+			filename = filenameOf(streamed.headers.get('content-disposition'));
+		}
+		// Integrity failures must not retry the same file through a second path.
+		await saveBook(blob, filename, book);
+	}
+
+	/** Downloads from the chosen source, then from the book's others while they fail. */
+	async function download(sources: BookSource[], chosen: BookSource) {
+		setNeedsExtension(false);
+		let left = sourceOrder(sources, chosen).filter((s) => keys[s.provider]);
+		// One toast, updated in place: a phone has no room for one per source.
+		const id = 'book-source';
+		const failures: string[] = [];
+		const refusals: string[] = [];
+		let message = '';
+		try {
+			while (left.length > 0) {
+				const [source] = left;
+				left = left.slice(1);
+				setBusy(sourceId(source));
+				try {
+					await downloadFrom(source);
+					setNeedsExtension(false);
+					// The book came from elsewhere, but the reader should still fix the login.
+					refusals.forEach((refusal) => toast.error(refusal));
+					return;
+				} catch (error) {
+					message = (error as Error).message;
+					if (error instanceof NoSourceHelps)
+						return void (failures.length
+							? toast.error(message, { id })
+							: toast.error(message));
+					if (error instanceof ExtensionRequired) {
+						setNeedsExtension(true);
+						message = `Install or update the DMM extension and allow access to ${PROVIDER_LABEL[source.provider]}.`;
+					}
+					// Every copy on a service that refused the account or lacks the extension fails alike.
+					if (error instanceof AccountRefused || error instanceof ExtensionRequired)
+						left = left.filter((s) => s.provider !== source.provider);
+					if (error instanceof AccountRefused) refusals.push(message);
+					failures.push(
+						message.includes(PROVIDER_LABEL[source.provider])
+							? message
+							: `${sourceName(source)}: ${message}`
+					);
+					if (left.length > 0)
+						toast(`${sourceName(source)} failed, trying ${sourceName(left[0])}`, {
+							id,
+						});
+				}
+			}
+			if (failures.length === 1) toast.error(message);
+			else
+				toast.error(['No source worked.', ...new Set(failures)].join('\n'), {
+					id,
+					duration: 10_000,
+					style: { whiteSpace: 'pre-line' },
+				});
 		} finally {
 			setBusy(null);
 		}
@@ -428,8 +505,9 @@ export default function BooksPage() {
 								.join(' · ')}
 						</div>
 						<div className="mt-1.5 flex flex-wrap gap-1.5">
-							{sources.map(({ copy, provider: p, number }) => {
-								const id = `${copy.id}:${p}`;
+							{sources.map((source) => {
+								const p = source.provider;
+								const id = sourceId(source);
 								return (
 									<button
 										key={id}
@@ -440,7 +518,7 @@ export default function BooksPage() {
 												? `Download from your ${PROVIDER_LABEL[p]}`
 												: `Log in to ${PROVIDER_LABEL[p]} first`
 										}
-										onClick={() => download(copy, p)}
+										onClick={() => download(sources, source)}
 										className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs disabled:opacity-40 ${PROVIDER_STYLE[p]}`}
 									>
 										{busy === id ? (
@@ -448,8 +526,7 @@ export default function BooksPage() {
 										) : (
 											<Download className="h-3 w-3" />
 										)}
-										{PROVIDER_LABEL[p]}
-										{number > 1 ? ` ${number}` : ''}
+										{sourceName(source)}
 									</button>
 								);
 							})}

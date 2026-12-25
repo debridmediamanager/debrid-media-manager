@@ -21,6 +21,7 @@ const noCleanup = async () => {};
 // same v4.1 forms without replay, redirects or logging provider messages/URLs.
 async function post<T>(key: string, route: string, form: Record<string, string>): Promise<T> {
 	await waitForAdRateLimit();
+	let code: unknown;
 	try {
 		const response = await fetch('https://api.alldebrid.com/v4.1/' + route, {
 			method: 'POST',
@@ -33,11 +34,13 @@ async function post<T>(key: string, route: string, form: Record<string, string>)
 		if (response.ok) {
 			const result = await response.json();
 			if (result?.status === 'success' && result.data) return result.data;
+			// A refused key is a 200 too; the code alone tells it from an outage.
+			code = result?.error?.code;
 		}
 	} catch {
 		// Network and parse errors can include the request or provider response.
 	}
-	throw new Error(unavailable);
+	throw Object.assign(new Error(unavailable), { code });
 }
 
 async function library(key: string) {

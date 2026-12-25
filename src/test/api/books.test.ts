@@ -4,7 +4,9 @@ import { BlocklistUnavailableError, searchAudioBooks } from '@/services/books/au
 import { getBook, searchBooks } from '@/services/books/catalog';
 import { NotCachedError } from '@/services/books/providers';
 import { resolveBook, streamSpan } from '@/services/books/resolve';
+import { PremiumizeError } from '@/services/premiumize';
 import { checkRateLimitFor } from '@/services/rateLimit/withRateLimit';
+import planRestricted from '@/test/fixtures/torbox/createtorrent-plan-restricted-2026-09-23.json';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
 import { activeSponsor } from '@/test/utils/sponsor';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -182,6 +184,28 @@ describe('POST /api/books/download', () => {
 			expect(resolveBook).not.toHaveBeenCalled();
 		}
 	);
+	it.each([
+		// Premiumize answers a bad key inside a 200, so its client's error carries only the code.
+		[
+			'pm',
+			new PremiumizeError('Not logged in', 'authentication_failed'),
+			'Premiumize refused your login. Log in again.',
+		],
+		[
+			'tb',
+			Object.assign(new Error('Request failed with status code 403'), {
+				response: { status: planRestricted.status, data: planRestricted.body },
+			}),
+			'TorBox does not allow this on your account. Check your plan there.',
+		],
+	] as const)('marks an account %s refused', async (provider, failure, error) => {
+		vi.mocked(getBook).mockResolvedValue({ ...BOOK, providers: [provider] });
+		vi.mocked(resolveBook).mockRejectedValue(failure);
+		const { res } = await download({ id: 7, md5: BOOK.md5, provider }, sponsor());
+		expect(res._getStatusCode()).toBe(401);
+		expect(res._getData()).toEqual({ error, accountRefused: true });
+	});
+
 	it('says so when the service no longer has it cached', async () => {
 		vi.mocked(getBook).mockResolvedValue(BOOK);
 		vi.mocked(resolveBook).mockRejectedValue(new NotCachedError('gone'));
