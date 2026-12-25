@@ -136,6 +136,7 @@ import joinedByAndSpelled from '@/test/fixtures/placement/segments-joined-by-and
 import joinedByAnd from '@/test/fixtures/placement/segments-joined-by-and.json';
 import joinedByCommas from '@/test/fixtures/placement/segments-joined-by-commas.json';
 import sequelNumeral from '@/test/fixtures/placement/sequel-numeral-in-pack.json';
+import sequelsAndParts from '@/test/fixtures/placement/sequels-parts-and-untitled-seasons.json';
 import serialPack from '@/test/fixtures/placement/serial-in-show-pack.json';
 import sharedTitlePack from '@/test/fixtures/placement/shared-title-pack.json';
 import shortFilmsSent from '@/test/fixtures/placement/short-films-sent-for-features.json';
@@ -353,6 +354,64 @@ describe("anime counted through its seasons under the show's Japanese title (fun
 			releases: [placed],
 		} = await place([request as PlaceRequest], Infinity, from);
 		expect(placed.files.map((f) => [f.season, f.episode])).toEqual([[null, null]]);
+		const numbered = {
+			...request,
+			name: 'Re.Zero.2.E25.1080p',
+			files: [{ path: '[OZR] Re.Zero.2.E25.mkv', folder: null }],
+		};
+		const [file] = (await place([numbered as PlaceRequest], Infinity, from)).releases[0].files;
+		expect([file.season, file.episode]).not.toEqual([1, 51]);
+	});
+});
+
+describe('files the 2026-12-24 rules left wrong on fun', () => {
+	const data = sequelsAndParts.answers as any;
+	const index = buildAnimeIndex(
+		buildFranchiseIndex(data.anime.fribb as FribbAnimeEntry[]),
+		data.anime.titles
+	);
+	const from = { ...recordedSources(data), anime: async () => index };
+	it.each([
+		// an episode TMDB titles by name in a season of roman numerals, in two files
+		['Samurai.Jack', 'S04E04', 4, 6, undefined],
+		['Samurai.Jack', 'S04E06', 4, 5, 1],
+		['Samurai.Jack', 'S04E07', 4, 5, 2],
+		// TVDB's season 5 is TMDB's 10, and TMDB titles its own season 5 "Episode 1" on
+		['Happy Tree', 'S05E01', 5, 1, undefined],
+		['Happy Tree', 'S05E03', 5, 3, undefined],
+		['Happy Tree', 'S05E05', 5, 5, undefined],
+		// IMDb's list of the series has lost 35 of its 50 episodes
+		['Digimon.Adventure.02.E45', 'e45', 2, 45, undefined],
+		['Digimon.Adventure.02.E03', 'e03', 2, 3, undefined],
+		// a cour's name with the whole series' number
+		['ToonsHub', 'S01E19', 2, 19, undefined],
+	])('places %s %s on S%iE%i', async (name, part, season, episode, half) => {
+		const request = sequelsAndParts.requests.find((r) => r.name.includes(name));
+		const {
+			releases: [placed],
+		} = await place([request as PlaceRequest], Infinity, from);
+		const file = placed.files.find((f) => f.path.includes(part));
+		expect([file?.season, file?.episode, file?.part]).toEqual([season, episode, half]);
+	});
+	// names of these shows a review of the rules above found them to misplace
+	it('keeps both halves in one file on their one episode', async () => {
+		const request = {
+			...sequelsAndParts.requests.find((r) => r.name.includes('Samurai.Jack')),
+			files: [{ path: 'Samurai.Jack.S04E06-E07.XLV.Scotsman.Saves.Jack.mkv', folder: null }],
+		};
+		const [file] = (await place([request as PlaceRequest], Infinity, from)).releases[0].files;
+		expect([file.season, file.episode, file.episodeEnd]).toEqual([4, 5, null]);
+	});
+	it("keeps TVDB's season for a file titled by it", async () => {
+		const whole = sequelsAndParts.requests.find((r) => r.name.includes('Happy Tree'))!;
+		const path = 'Happy Tree Friends - S05E01 - Still Alive Ep 1 - An Inconvenient Tooth.mp4';
+		const request = {
+			...whole,
+			files: whole.files.map((f) => (f.path.includes('S05E01') ? { ...f, path } : f)),
+		};
+		const { files } = (await place([request as PlaceRequest], Infinity, from)).releases[0];
+		const file = files.find((f) => f.path === path);
+		expect([file?.season, file?.episode]).toEqual([10, 3]);
 	});
 });
 
@@ -2623,6 +2682,24 @@ describe("a series TMDB cannot use, numbered on IMDb's own list (zurg on fun, 20
 		const digimon = await placedHere('Digimon.Adventure.02.E03');
 		expect(digimon).toMatchObject({ imdbId: 'tt0243694', tmdbId: null });
 		expect(at(digimon, 'e03.1080p.mkv')).toEqual([1, 3, 'imdb']);
+	});
+
+	it("counts through IMDb's list up to its first gap only", async () => {
+		const series = imdbSeries.answers.imdbSeries.tt0243694;
+		const gapped = {
+			...from,
+			imdbSeries: async () => ({
+				...series,
+				episodes: series.episodes.filter((row) => row.episode !== 4),
+			}),
+		} as PlacementSources;
+		const at = async (name: string) => {
+			const c = imdbSeries.cases.find((c) => c.request.name.startsWith(name))!;
+			const { releases } = await place([c.request as PlaceRequest], Infinity, gapped);
+			return [releases[0].files[0].season, releases[0].files[0].episode];
+		};
+		expect(await at('Digimon.Adventure.02.E03')).toEqual([1, 3]);
+		expect(await at('Digimon.Adventure.02.E45')).not.toEqual([1, 46]);
 	});
 
 	it('keeps a show TMDB lists that the titles name as well', async () => {

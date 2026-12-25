@@ -1073,8 +1073,8 @@ async function romanTitled(
 	show: PlacementShow,
 	numbers: FileNumbers,
 	file: string
-): Promise<[number, number] | false | null> {
-	const own = titleOf(file, numbers)?.whole.split(' ')[0];
+): Promise<[number, number, number?] | false | null> {
+	const [own, ...rest] = titleOf(file, numbers)?.whole.split(' ') ?? [];
 	if (!own || !ROMAN_TITLE.test(own) || numbers.season === null) return null;
 	const listed = (await show.episodes(numbers.season)) ?? [];
 	const named = (name: string) => {
@@ -1084,6 +1084,12 @@ async function romanTitled(
 	if (listed.filter((row) => named(row.name)).length * 2 <= listed.length) return null;
 	const hit = listed.filter((row) => named(row.name) === own);
 	if (hit.length === 1) return [numbers.season, hit[0].episode];
+	// or the episode TMDB titles by the rest of it, and which part: `S04E06.XLV.Scotsman.Saves.Jack.Part.1`
+	// is the first half of S4E5 "Scotsman Saves Jack" (fun, 2026-12-24)
+	const [, title, part] = /^(.+?)(?: part (\d))?$/.exec(rest.join(' ')) ?? [];
+	const whole = title ? listed.filter((row) => words(row.name).join(' ') === title) : [];
+	if (hit.length === 0 && whole.length === 1)
+		return [numbers.season, whole[0].episode, part ? Number(part) : undefined];
 	const at = listed.find((row) => row.episode === numbers.episode);
 	return hit.length === 0 && at && named(at.name) ? false : null;
 }
@@ -1104,8 +1110,11 @@ async function airsElsewhere(
 		(row) => row.episode === tmdbEpisode
 	);
 	// TVDB's episode of the entry: at its own numbers where the file names that season, else counted
-	// from the entry's offset (`Owarimonogatari S2 - 01` names the 2nd Season, TVDB's S5E1)
-	const at = season === target.tvdbSeason ? episode : target.tvdbOffset + episode;
+	// from the entry's offset (`Owarimonogatari S2 - 01` names the 2nd Season, TVDB's S5E1), as TMDB's
+	// is: ToonsHub's `Bleach_ Thousand-Year Blood War - The Separation - S01E19` counts the series, its
+	// S2E19 being TVDB's S17E19 and not thirteen on
+	const at =
+		season === target.tvdbSeason ? episode : tmdbEpisode - target.offset + target.tvdbOffset;
 	const tvdb = ((await show.tvdbListed?.()) ?? []).find(
 		(row) => row.season === target.tvdbSeason && row.episode === at
 	);
@@ -1275,14 +1284,15 @@ function courNumbers(
  * Whether the index gives a title to entries of two or more of the show's seasons, which makes it the
  * show's own name whatever TMDB calls it: "Boku no Hero Academia" names My Hero Academia's seasons,
  * so SubsPlease's `Boku no Hero Academia - 139` counts through them to S7E1 (fun, 2026-12-24).
- * "Bakemonogatari" names Monogatari's first season alone.
+ * "Bakemonogatari" names Monogatari's first season alone, and "Pokémon the Series: Black & White" its
+ * 14th and 15th, whose numbers are their own.
  */
 function namesSeasons(index: AnimeIndex, show: number, title: string): boolean {
 	const seasons = (index.titles.get(normalizeTitle(title)) ?? []).flatMap((id) => {
 		const target = index.targets.get(id);
 		return target?.tmdb === show && target.season > 0 ? [target.season] : [];
 	});
-	return new Set(seasons).size > 1;
+	return seasons.includes(1) && new Set(seasons).size > 1;
 }
 
 /** Whether the release names the show and then a subtitle: `BLEACH.Thousand-Year.Blood.War` under Bleach is another series of it. */
@@ -1538,8 +1548,17 @@ async function placeByRules(
 			Boolean((await show.aligned?.(season, numbers.episode))?.part);
 		if (roman === false && !parted) return null;
 		if (roman) {
-			const found = await placed(roman, 'tmdb');
-			if (found) return { ...found, titled: true };
+			// a later part only for a caller that reads `part`
+			if ((roman[2] ?? 1) > 1 && !show.parts) return null;
+			const found = await placed([roman[0], roman[1]], 'tmdb');
+			if (found)
+				return {
+					...found,
+					titled: true,
+					// (both halves in one file are that one episode)
+					...(roman[1] !== episode ? { episodeEnd: null } : {}),
+					...(roman[2] && show.parts ? { part: roman[2] } : {}),
+				};
 		}
 	}
 
@@ -1592,6 +1611,22 @@ async function placeByRules(
 	// the show's. A release that names one is that entry's (`Monogatari (season1-4+SP+Movie)` is
 	// Bakemonogatari's), and its `Monogatari Series - 05` no episode of it.
 	const [ownRelease, ownFile] = [ungrouped(release, show), ungrouped(file, show)];
+	// or a scene name numbering an entry whose title ends in a number: the German `Digimon.Adventure.02.
+	// E45.Das.Tor.zur.Finsternis` is Digimon Adventure 02's 45th, TMDB's S2E45, not the show's own 45th.
+	// A count, so that IMDb's own list of the series still outranks it where it is whole (IMDb listed 15
+	// of the 50 on 2026-12-25, renumbered to season 2)
+	const sequel =
+		mapped && season === null
+			? /^(.+?[\s._]\d{1,2})[\s._]+E0*(\d{1,3})(?!\d)/i.exec(ownRelease)
+			: null;
+	const entry = sequel && Number(sequel[2]) === episode && findTitle(mapped!, sequel[1]);
+	if (entry && entry.tmdb === show.tmdbId && entry.season > 0) {
+		const at = animeNumbers(entry, null, episode);
+		const found =
+			!(await airsElsewhere(show, entry, at, season, episode)) &&
+			(await placed(at, 'absolute'));
+		if (found) return found;
+	}
 	// or names an entry of the show other than its pack's: `Monogatari (season1-4+SP+Movie)`'s
 	// `Hanamonogatari - 01_[720x400p]`
 	const packEntry = mapped && lookup(mapped, ownRelease);
@@ -1805,8 +1840,37 @@ async function placeByRules(
 			return null;
 		// or onto a later part of TMDB's episode at its own numbers: Samurai Jack's `S01E02.II.The.Samurai.
 		// Called.Jack` is part 2 of TMDB's S1E1 "The Trilogy"
+		// nor to another season for a file titled as neither TVDB nor TMDB titles that episode, where TMDB
+		// lists its numbers untitled: Happy Tree Friends' `S05E01 - The Wrong Side of the Tracks` is TMDB's
+		// S5E1 "Episode 1", not TVDB's S5E1 "Still Alive: An Inconvenient Tooth", TMDB's S10E3
+		const otherwise =
+			aligned &&
+			byTitle &&
+			aligned.season !== season &&
+			/^Episode \d+$/.test(
+				((await show.episodes(season)) ?? []).find((row) => row.episode === episode)
+					?.name ?? ''
+			)
+				? titleOf(file, numbers)
+				: null;
+		const theirNames = otherwise
+			? [
+					((await show.episodes(aligned!.season)) ?? []).find(
+						(row) => row.episode === aligned!.episode
+					)?.name,
+					((await show.tvdbListed?.()) ?? []).find(
+						(row) => row.season === season && row.episode === episode
+					)?.name,
+				].filter((name): name is string => Boolean(name))
+			: [];
+		const told = otherwise?.whole.split(' ').filter((word) => word.length > 3) ?? [];
+		const elsewhere =
+			theirNames.length === 2 &&
+			told.length > 0 &&
+			!theirNames.some((name) => words(name).some((word) => told.includes(word)));
 		if (
 			aligned &&
+			!elsewhere &&
 			(aligned.season !== season ||
 				aligned.episode !== episode ||
 				aligned.episodeEnd !== null ||

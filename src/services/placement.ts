@@ -3761,6 +3761,15 @@ async function placeOnImdb(
 			.map(([season, list]) => ({ season, episodes: list.length, airDate: null }))
 			.sort((a, b) => a.season - b.season),
 	};
+	const seasons = placement.seasons.filter((row) => row.season > 0);
+	// whether IMDb lists every episode up to one a count reached
+	const whole = (season: number, episode: number) => {
+		const list = bySeason.get(season) ?? [];
+		return (
+			list[0]?.episode <= 1 &&
+			list.findIndex((row) => row.episode === episode) === episode - list[0].episode
+		);
+	};
 	const placed = await placeFiles(
 		release,
 		placement,
@@ -3768,8 +3777,10 @@ async function placeOnImdb(
 		null,
 		(files) => ({ kind: 'tv', imdbId: title.imdbId, tmdbId: null, files }),
 		// a count only through a series of one season: Digimon Adventure 02's 50
+		// (and only where IMDb lists every episode before it: of 15 of them left on 2026-12-25, E4, E8, E11…, the third is E11)
 		(found) =>
-			found.how === 'absolute' && placement.seasons.filter((row) => row.season > 0).length > 1
+			found.how === 'absolute' &&
+			(seasons.length > 1 || !whole(found.season!, found.episode!))
 				? null
 				: 'imdb',
 		// a file with a title only by it: TFS's `Episode 11 - TeamFourStar (TFS)` is IMDb's S2E1
