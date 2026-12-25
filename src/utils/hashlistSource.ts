@@ -1,3 +1,4 @@
+import { SITE_NAME, SOCIAL_CARD } from '@/utils/siteMeta';
 import lzString from 'lz-string';
 
 /**
@@ -88,6 +89,27 @@ const ATTRIBUTE_ESCAPES: Record<string, string> = {
 const escapeAttribute = (value: string) =>
 	value.replace(/[&"'<>]/g, (character) => ATTRIBUTE_ESCAPES[character]);
 
+const HASHLIST_TITLE = 'Debrid Media Manager Hash List';
+const HASHLIST_DESCRIPTION =
+	'A shared library. Open it in Debrid Media Manager and add what you want to your own debrid account.';
+
+/**
+ * What Discord, Reddit and X show for a shared list. It says nothing about the
+ * list itself: no titles and no counts. Search engines stay out (robots.txt there).
+ */
+const HASHLIST_PREVIEW = [
+	`<meta name="description" content="${HASHLIST_DESCRIPTION}">`,
+	`<meta property="og:type" content="website">`,
+	`<meta property="og:site_name" content="${SITE_NAME}">`,
+	`<meta property="og:title" content="${HASHLIST_TITLE}">`,
+	`<meta property="og:description" content="${HASHLIST_DESCRIPTION}">`,
+	`<meta property="og:image" content="${SOCIAL_CARD.url}">`,
+	`<meta property="og:image:width" content="${SOCIAL_CARD.width}">`,
+	`<meta property="og:image:height" content="${SOCIAL_CARD.height}">`,
+	`<meta property="og:image:alt" content="${SOCIAL_CARD.alt}">`,
+	`<meta name="twitter:card" content="summary_large_image">`,
+].join('\n');
+
 /**
  * The page hashlists.debridmediamanager.com serves for a list. The URL is
  * escaped whatever it holds; the app only ever writes its own `#id=` link,
@@ -97,7 +119,8 @@ export const hashlistPageHtml = (iframeSrc: string) => `<!doctype html>
 <html>
 <head>
 <meta charset=UTF-8>
-<title>Debrid Media Manager Hash List</title>
+<title>${HASHLIST_TITLE}</title>
+${HASHLIST_PREVIEW}
 <style>iframe{border:none;position:absolute;top:0;left:0;width:100%;height:100%}</style>
 </head>
 <body>

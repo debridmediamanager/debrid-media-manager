@@ -1,0 +1,28 @@
+# Debrid Media Manager
+
+> Debrid Media Manager (DMM) is a free and open source web app to search, add and manage releases on Real-Debrid, AllDebrid, TorBox, Premiumize, Debrid-Link, Offcloud and put.io. It shows what is already cached and plays it in Stremio, Kodi, Jellyfin, Plex and other players.
+
+DMM runs in the browser at https://debridmediamanager.com/ and needs an account with one of those services. Nothing is stored on your own disk. Sponsors also get Torznab and Newznab feeds for Sonarr, Radarr and Prowlarr.
+
+## Start here
+
+- [Debrid Media Manager](https://debridmediamanager.com/): The app.
+- [What is DMM and how do I use it?](https://notes.debridmediamanager.com/dmm/index.md): Sign in, search, add a release and play it.
+- [Which setup should I use?](https://notes.debridmediamanager.com/guides/choose-your-setup.md): Pick a route from the players and accounts you have.
+
+## Guides
+
+- [Use DMM in Stremio](https://notes.debridmediamanager.com/dmm/stremio.md): The DMM Cast addon.
+- [Indexer for Sonarr and Radarr](https://notes.debridmediamanager.com/dmm/sonarr-radarr-indexer.md): The Torznab and Newznab feeds, with zurg as the download client.
+- [Cached results in Prowlarr](https://notes.debridmediamanager.com/dmm/prowlarr.md): Add DMM as a Generic Torznab indexer.
+- [TorBox in DMM](https://notes.debridmediamanager.com/dmm/torbox.md): Sign in, plans, library and errors.
+- [Hash lists](https://notes.debridmediamanager.com/dmm/hashlists.md): Share a library or add someone else's to yours.
+- [DMM Mobile for Android](https://notes.debridmediamanager.com/dmm/android.md): Phones, tablets, Android TV and Fire TV.
+- [All guides](https://notes.debridmediamanager.com/llms.txt): Every guide for DMM, zurg and rex as Markdown.
+
+## Related
+
+- [Source code](https://github.com/debridmediamanager/debrid-media-manager): On GitHub.
+- [zurg](https://zurg.debridmediamanager.com/): Every debrid account and Usenet in one folder that Plex, Jellyfin, Emby and Infuse read.
+- [rex](https://rex.debridmediamanager.com/): A media server for every Plex app that owns no files.
+- [Sponsor](https://gatekeeper.debridmediamanager.com/): What sponsors get and how to link accounts.

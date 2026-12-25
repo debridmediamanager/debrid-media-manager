@@ -5,7 +5,7 @@ export const SITE_NAME = 'Debrid Media Manager';
 export const HOME_TITLE = 'Debrid Media Manager · Curate an infinite media library';
 export const SITE_TAGLINE = 'Build your movie and TV show library with truly unlimited storage.';
 export const SITE_DESCRIPTION =
-	"Build your movie and TV show library on Real-Debrid, AllDebrid, TorBox, Premiumize, Debrid-Link or Offcloud. Search, see what's cached and stream it in Kodi, Stremio, Jellyfin or Plex. Free and open source.";
+	"Build your movie and TV library on Real-Debrid, AllDebrid, TorBox, Premiumize and more. See what's cached and stream it in Stremio, Kodi, Jellyfin or Plex. Free.";
 export const SOCIAL_CARD = {
 	url: 'https://debridmediamanager.com/social-card.png',
 	width: 1200,
@@ -13,7 +13,8 @@ export const SOCIAL_CARD = {
 	alt: 'Debrid Media Manager. Curate an infinite media library.',
 };
 
-// Gives Google the site name and logo it shows beside the result (instead of the bare domain).
+// Gives Google the site name and logo it shows beside the result (instead of the bare domain),
+// and tells AI crawlers what DMM is, what it costs and which profiles are its own.
 export const HOME_STRUCTURED_DATA = [
 	{
 		'@context': 'https://schema.org',
@@ -32,6 +33,23 @@ export const HOME_STRUCTURED_DATA = [
 			'https://github.com/debridmediamanager/debrid-media-manager',
 			'https://www.reddit.com/r/debridmediamanager/',
 			'https://discord.com/invite/7u4YjMThXP',
+			'https://www.youtube.com/@DebridMediaManager',
+			'https://www.patreon.com/debridmediamanager',
 		],
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'WebApplication',
+		name: SITE_NAME,
+		alternateName: 'DMM',
+		url: SITE_URL,
+		description: SITE_DESCRIPTION,
+		image: SOCIAL_CARD.url,
+		applicationCategory: 'MultimediaApplication',
+		operatingSystem: 'Any',
+		browserRequirements: 'Requires JavaScript',
+		isAccessibleForFree: true,
+		offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+		softwareHelp: 'https://notes.debridmediamanager.com/dmm/',
 	},
 ];

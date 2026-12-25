@@ -80,6 +80,25 @@ describe('hashlistSource', () => {
 		);
 	});
 
+	// Shared lists are posted on Discord and Reddit, where the link used to show a bare title.
+	it('gives a shared list a link preview that says nothing about its contents', () => {
+		const html = (src: string) =>
+			new DOMParser().parseFromString(hashlistPageHtml(src), 'text/html');
+		const page = html(`https://debridmediamanager.com/hashlist#id=${ID}`);
+		const tag = (name: string) =>
+			page.head
+				.querySelector(`meta[property="${name}"], meta[name="${name}"]`)
+				?.getAttribute('content');
+		expect(tag('og:title')).toBe('Debrid Media Manager Hash List');
+		expect(tag('og:image')).toBe('https://debridmediamanager.com/social-card.png');
+		expect(tag('og:image:alt')).toBeTruthy();
+		expect(tag('twitter:card')).toBe('summary_large_image');
+		expect(tag('description')).toBe(tag('og:description'));
+		expect(html('https://debridmediamanager.com/hashlist#other').head.innerHTML).toBe(
+			page.head.innerHTML
+		);
+	});
+
 	// GitHub Pages publishes a new file a minute or two after its commit.
 	it('says so when the stored list is not published yet', async () => {
 		vi.stubGlobal(

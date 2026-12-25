@@ -191,7 +191,9 @@ describe('/api/hashlists', () => {
 			expect(html).toContain(
 				'<iframe src="https://debridmediamanager.com/hashlist#id=test-uuid-123"></iframe>'
 			);
-			expect(html.length).toBeLessThan(1000);
+			// The list itself is not in the page: what is left is the iframe and the preview tags.
+			expect(html).not.toContain(FRAGMENT);
+			expect(html.length).toBeLessThan(1500);
 		});
 
 		it('refuses data that is not an lz-string hash list', async () => {

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error: Next ships its path-to-regexp build without types
 import { pathToRegexp } from 'next/dist/compiled/path-to-regexp';
 import loadConfig from '../../../next.config.js';
+import { HOME_STRUCTURED_DATA, SITE_DESCRIPTION, SITE_URL } from '../../utils/siteMeta';
 
 /**
  * Only the home page goes into search engines (Ben, 2026-11-11). Every other path sends
@@ -50,11 +51,33 @@ describe('only the home page is indexed', () => {
 
 	it('shares a 1200x630 card and names the site for link previews', () => {
 		const doc = readFileSync(join(pagesDir, '_document.tsx'), 'utf8');
-		for (const tag of ['og:image', 'og:site_name', 'twitter:card', 'twitter:image'])
+		for (const tag of [
+			'og:image',
+			'og:image:alt',
+			'og:site_name',
+			'og:locale',
+			'twitter:card',
+			'twitter:image',
+			'twitter:image:alt',
+		])
 			expect(doc).toContain(`"${tag}"`);
 		expect(doc).toContain('sizes="192x192"');
 		const png = readFileSync(join(publicDir, 'social-card.png'));
 		expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+	});
+
+	it('describes the home page in a length search results show whole', () => {
+		expect(SITE_DESCRIPTION.length).toBeGreaterThan(70);
+		expect(SITE_DESCRIPTION.length).toBeLessThanOrEqual(165);
+		const app = HOME_STRUCTURED_DATA.find((x) => x['@type'] === 'WebApplication');
+		expect(app).toMatchObject({ url: SITE_URL, isAccessibleForFree: true });
+	});
+
+	it('tells AI crawlers what DMM is in llms.txt without pointing them at any subpage', () => {
+		const llms = readFileSync(join(publicDir, 'llms.txt'), 'utf8');
+		expect(llms).toMatch(/^# Debrid Media Manager\n\n> /);
+		const own = llms.match(/https:\/\/debridmediamanager\.com[^)\s]*/g);
+		expect(new Set(own)).toEqual(new Set([SITE_URL]));
 	});
 
 	it('has no site-wide robots meta that would also cover /', () => {

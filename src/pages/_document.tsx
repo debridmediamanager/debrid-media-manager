@@ -18,10 +18,6 @@ export default function Document() {
 					dangerouslySetInnerHTML={{ __html: BOOT_GUARD_SCRIPT }}
 				/>
 				<meta name="description" content={SITE_DESCRIPTION} />
-				<meta
-					name="keywords"
-					content="media manager, digital media, streaming, movies, tv shows, anime"
-				/>
 				<meta property="og:site_name" content={SITE_NAME} />
 				<meta property="og:title" content={SITE_NAME} />
 				<meta property="og:description" content={SITE_TAGLINE} />
@@ -30,10 +26,12 @@ export default function Document() {
 				<meta property="og:image:height" content={String(SOCIAL_CARD.height)} />
 				<meta property="og:image:alt" content={SOCIAL_CARD.alt} />
 				<meta property="og:type" content="website" />
+				<meta property="og:locale" content="en_US" />
 				<meta name="twitter:card" content="summary_large_image" />
 				<meta name="twitter:title" content={SITE_NAME} />
 				<meta name="twitter:description" content={SITE_TAGLINE} />
 				<meta name="twitter:image" content={SOCIAL_CARD.url} />
+				<meta name="twitter:image:alt" content={SOCIAL_CARD.alt} />
 				<meta name="author" content="yowmamasita" />
 				<meta name="apple-mobile-web-app-title" content="DMM" />
 				<meta name="theme-color" content="#1f1f1f" />
