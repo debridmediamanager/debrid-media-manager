@@ -1,0 +1,1309 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt1158671": null
+		},
+		"find": {
+			"tt1158671": {
+				"tv_results": [
+					{
+						"id": 26707,
+						"name": "Spice and Wolf",
+						"adult": false,
+						"overview": "Lawrence, a traveling merchant searching for profit, finds a naked girl with the ears and tail of a wolf asleep in his cart. Her name is Holo – a harvest goddess with an untamed beast lurking inside who longs to return to her beloved northern home. Armed with his street smarts and her animal instincts, a simple peddler and a forgotten deity begin a journey through the wild countryside. Along their path, the riches of happiness shall be reaped, even as the bankruptcy which dwells in the human heart is exposed.",
+						"softcore": false,
+						"genre_ids": [16, 18, 10765],
+						"media_type": "tv",
+						"popularity": 19.0586,
+						"vote_count": 165,
+						"poster_path": "/qy5enaLa2Iy8zJAnXC1UNA1Ssjc.jpg",
+						"vote_average": 7.503,
+						"backdrop_path": "/ce2s97LwKSsB7MYBHK53OCUbDWo.jpg",
+						"original_name": "狼と香辛料",
+						"first_air_date": "2008-01-08",
+						"origin_country": ["JP"],
+						"original_language": "ja"
+					}
+				],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"26707": {
+				"id": 26707,
+				"name": "Spice and Wolf",
+				"original_name": "狼と香辛料",
+				"first_air_date": "2008-01-08",
+				"original_language": "ja",
+				"origin_country": ["JP"],
+				"genres": [
+					{
+						"id": 16,
+						"name": "Animation"
+					},
+					{
+						"id": 18,
+						"name": "Drama"
+					},
+					{
+						"id": 10765,
+						"name": "Sci-Fi & Fantasy"
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"id": 3640,
+							"name": "work"
+						},
+						{
+							"id": 9649,
+							"name": "god"
+						},
+						{
+							"id": 9840,
+							"name": "romance"
+						},
+						{
+							"id": 9935,
+							"name": "travel"
+						},
+						{
+							"id": 165843,
+							"name": "merchant"
+						},
+						{
+							"id": 195668,
+							"name": "seinen"
+						},
+						{
+							"id": 205770,
+							"name": "fox spirit"
+						},
+						{
+							"id": 210024,
+							"name": "anime"
+						},
+						{
+							"id": 319900,
+							"name": "based on light novel"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt1158671",
+					"tvdb_id": 81178,
+					"tvrage_id": 18268,
+					"twitter_id": "Spicy_Wolf_Prj",
+					"facebook_id": null,
+					"freebase_id": "/en/spice_and_wolf",
+					"wikidata_id": "Q89304509",
+					"freebase_mid": "/m/07cgjxk",
+					"instagram_id": null
+				},
+				"networks": [
+					{
+						"id": 614,
+						"name": "TOKYO MX",
+						"logo_path": "/hSdroyVthq3CynxTIIY7lnS8w1.png",
+						"origin_country": "JP"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "狼与香辛料",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "Romaji",
+							"title": "Ookami to Koushinryou",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "Romaji",
+							"title": "Ôkami to Kôshinryô",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "Romaji",
+							"title": "Ōkami to Kōshinryō",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "Волчица и пряности",
+							"iso_3166_1": "RU"
+						},
+						{
+							"type": "",
+							"title": "Spice and Wolf",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "",
+							"title": "Spice and Wolf II",
+							"iso_3166_1": "US"
+						}
+					]
+				},
+				"seasons": [
+					{
+						"id": 37298,
+						"name": "Specials",
+						"air_date": "2008-05-30",
+						"overview": "",
+						"poster_path": "/mfdBu9xBmUFJfaRNulcUyBxDdNz.jpg",
+						"vote_average": 0,
+						"episode_count": 4,
+						"season_number": 0
+					},
+					{
+						"id": 37296,
+						"name": "Season 1",
+						"air_date": "2008-01-08",
+						"overview": "",
+						"poster_path": "/ktxlSievXxwm53Z1hXqXfqqkOUa.jpg",
+						"vote_average": 8.3,
+						"episode_count": 12,
+						"season_number": 1
+					},
+					{
+						"id": 37297,
+						"name": "Season 2",
+						"air_date": "2009-07-09",
+						"overview": "",
+						"poster_path": "/ek6AxKervNjfacomcFea2fFyWdz.jpg",
+						"vote_average": 8.4,
+						"episode_count": 12,
+						"season_number": 2
+					}
+				],
+				"status": "Ended",
+				"last_episode_to_air": {
+					"id": 674643,
+					"name": "Wolf and Endless Tears",
+					"runtime": 24,
+					"show_id": 26707,
+					"air_date": "2009-09-24",
+					"overview": "Even in light of the chaos caused by the coup, Eve and Lawrence decide to continue with their plan. While Eve goes to reserve a ship, Lawrence leaves Holo with the traders and receives the gold according to the deal. However, when he meets with Eve in the inn, Lawrence decides to pull out. Eve threatens to murder him, since he discovered Eve had a cunning plan involving the Church to earn a huge amount of money. Eve knocks him out, but leaves him a deed to an inn, which he then uses to buy back Holo. In the face of Holo's apparent fury, Lawrence declares his decision to forgo his dream and keep traveling with Holo.",
+					"still_path": "/jZort1Rucn4z422asy8VAx4XhKU.jpg",
+					"vote_count": 5,
+					"episode_type": "finale",
+					"vote_average": 9,
+					"season_number": 2,
+					"episode_number": 12,
+					"production_code": ""
+				},
+				"next_episode_to_air": null,
+				"number_of_seasons": 2
+			}
+		},
+		"season": {
+			"26707/0": {
+				"episodes": [
+					{
+						"id": 674650,
+						"episode_number": 1,
+						"season_number": 0,
+						"name": "Wolf and Tail of Happiness",
+						"air_date": "2008-05-30",
+						"runtime": 24
+					},
+					{
+						"id": 674653,
+						"episode_number": 2,
+						"season_number": 0,
+						"name": "Wolf and the Amber Melancholy",
+						"air_date": "2009-04-30",
+						"runtime": 24
+					},
+					{
+						"id": 674651,
+						"episode_number": 3,
+						"season_number": 0,
+						"name": "Studying with Holo",
+						"air_date": "2009-10-07",
+						"runtime": 3
+					},
+					{
+						"id": 674652,
+						"episode_number": 4,
+						"season_number": 0,
+						"name": "Stretching with Holo, Yoitz Style",
+						"air_date": "2009-11-04",
+						"runtime": 3
+					}
+				]
+			},
+			"26707/1": {
+				"episodes": [
+					{
+						"id": 674626,
+						"episode_number": 1,
+						"season_number": 1,
+						"name": "Wolf and Best Clothes",
+						"air_date": "2008-01-08",
+						"runtime": 24
+					},
+					{
+						"id": 674627,
+						"episode_number": 2,
+						"season_number": 1,
+						"name": "Wolf and Distant Past",
+						"air_date": "2008-01-15",
+						"runtime": 24
+					},
+					{
+						"id": 674628,
+						"episode_number": 3,
+						"season_number": 1,
+						"name": "Wolf and Business Talent",
+						"air_date": "2008-01-22",
+						"runtime": 24
+					},
+					{
+						"id": 674629,
+						"episode_number": 4,
+						"season_number": 1,
+						"name": "Wolf and Her Helpless Partner",
+						"air_date": "2008-01-29",
+						"runtime": 24
+					},
+					{
+						"id": 674630,
+						"episode_number": 5,
+						"season_number": 1,
+						"name": "Wolf and Lovers' Quarrel",
+						"air_date": "2008-02-05",
+						"runtime": 24
+					},
+					{
+						"id": 674631,
+						"episode_number": 6,
+						"season_number": 1,
+						"name": "Wolf and Silent Farewell",
+						"air_date": "2008-02-12",
+						"runtime": 24
+					},
+					{
+						"id": 674633,
+						"episode_number": 7,
+						"season_number": 1,
+						"name": "Wolf and Virtuous Scales",
+						"air_date": "2008-02-19",
+						"runtime": 24
+					},
+					{
+						"id": 674634,
+						"episode_number": 8,
+						"season_number": 1,
+						"name": "Wolf and the Shepherd's Lamb",
+						"air_date": "2008-02-26",
+						"runtime": 24
+					},
+					{
+						"id": 674635,
+						"episode_number": 9,
+						"season_number": 1,
+						"name": "Wolf and the Swirling Plot",
+						"air_date": "2008-03-04",
+						"runtime": 24
+					},
+					{
+						"id": 674636,
+						"episode_number": 10,
+						"season_number": 1,
+						"name": "Wolf and the Biggest Secret Scheme",
+						"air_date": "2008-03-11",
+						"runtime": 24
+					},
+					{
+						"id": 674637,
+						"episode_number": 11,
+						"season_number": 1,
+						"name": "Wolf and a Group of Youngsters",
+						"air_date": "2008-03-18",
+						"runtime": 24
+					},
+					{
+						"id": 1218935,
+						"episode_number": 12,
+						"season_number": 1,
+						"name": "Wolf and a New Beginning",
+						"air_date": "2008-03-25",
+						"runtime": 24
+					}
+				]
+			},
+			"26707/2": {
+				"episodes": [
+					{
+						"id": 674646,
+						"episode_number": 1,
+						"season_number": 2,
+						"name": "Wolf and the Inadvertent Rift",
+						"air_date": "2009-07-09",
+						"runtime": 24
+					},
+					{
+						"id": 674648,
+						"episode_number": 2,
+						"season_number": 2,
+						"name": "Wolf and the Calm Before the Storm",
+						"air_date": "2009-07-16",
+						"runtime": 24
+					},
+					{
+						"id": 674640,
+						"episode_number": 3,
+						"season_number": 2,
+						"name": "Wolf and the Gap that Cannot be Filled",
+						"air_date": "2009-07-23",
+						"runtime": 24
+					},
+					{
+						"id": 674641,
+						"episode_number": 4,
+						"season_number": 2,
+						"name": "Wolf and the End of the Shallow Thinking",
+						"air_date": "2009-07-30",
+						"runtime": 24
+					},
+					{
+						"id": 674638,
+						"episode_number": 5,
+						"season_number": 2,
+						"name": "Wolf, Hope and Despair",
+						"air_date": "2009-08-06",
+						"runtime": 24
+					},
+					{
+						"id": 674644,
+						"episode_number": 6,
+						"season_number": 2,
+						"name": "Wolf and Trustworthy God",
+						"air_date": "2009-08-13",
+						"runtime": 24
+					},
+					{
+						"id": 674645,
+						"episode_number": 7,
+						"season_number": 2,
+						"name": "Wolf and Playful Days",
+						"air_date": "2009-08-20",
+						"runtime": 24
+					},
+					{
+						"id": 674647,
+						"episode_number": 8,
+						"season_number": 2,
+						"name": "Wolf and a Fascinating Traveler",
+						"air_date": "2009-08-27",
+						"runtime": 24
+					},
+					{
+						"id": 674649,
+						"episode_number": 9,
+						"season_number": 2,
+						"name": "Wolf and Reckless Negotiation",
+						"air_date": "2009-09-03",
+						"runtime": 24
+					},
+					{
+						"id": 674639,
+						"episode_number": 10,
+						"season_number": 2,
+						"name": "Wolf and Lonely Smile",
+						"air_date": "2009-09-10",
+						"runtime": 24
+					},
+					{
+						"id": 674642,
+						"episode_number": 11,
+						"season_number": 2,
+						"name": "Wolf and the Decision to Part",
+						"air_date": "2009-09-17",
+						"runtime": 24
+					},
+					{
+						"id": 674643,
+						"episode_number": 12,
+						"season_number": 2,
+						"name": "Wolf and Endless Tears",
+						"air_date": "2009-09-24",
+						"runtime": 24
+					}
+				]
+			}
+		},
+		"seasonTranslations": {},
+		"episodeGroups": {},
+		"episodeGroup": {},
+		"seasonEpisodes": {},
+		"identifier": {},
+		"searchTv": {
+			"spice and wolf": {
+				"page": 1,
+				"results": [
+					{
+						"id": 26707,
+						"name": "Spice and Wolf",
+						"adult": false,
+						"overview": "Lawrence, a traveling merchant searching for profit, finds a naked girl with the ears and tail of a wolf asleep in his cart. Her name is Holo – a harvest goddess with an untamed beast lurking inside who longs to return to her beloved northern home. Armed with his street smarts and her animal instincts, a simple peddler and a forgotten deity begin a journey through the wild countryside. Along their path, the riches of happiness shall be reaped, even as the bankruptcy which dwells in the human heart is exposed.",
+						"softcore": false,
+						"genre_ids": [16, 18, 10765],
+						"popularity": 14.4035,
+						"vote_count": 167,
+						"poster_path": "/qy5enaLa2Iy8zJAnXC1UNA1Ssjc.jpg",
+						"vote_average": 7.503,
+						"backdrop_path": "/ce2s97LwKSsB7MYBHK53OCUbDWo.jpg",
+						"original_name": "狼と香辛料",
+						"first_air_date": "2008-01-08",
+						"origin_country": ["JP"],
+						"original_language": "ja"
+					},
+					{
+						"id": 229676,
+						"name": "Spice and Wolf: MERCHANT MEETS THE WISE WOLF",
+						"adult": false,
+						"overview": "Lawrence is a traveling merchant selling various goods from a horse-drawn cart. One day, he arrives at a village and meets a beautiful girl with the ears and tail of an animal! Her name is Holo the Wisewolf and she brings bountiful harvests. She wishes to return to her homeland, and Lawrence offers to take her. Now, the once-lonely merchant and the once-lonely wisewolf begin their journey north.",
+						"softcore": false,
+						"genre_ids": [16, 10765, 18, 10759],
+						"popularity": 14.7607,
+						"vote_count": 66,
+						"poster_path": "/fxzL2EWdiv19eZAoC8s7zuGCJG1.jpg",
+						"vote_average": 8,
+						"backdrop_path": "/q5OktELm35WgMtnEX9lJI7kGbc1.jpg",
+						"original_name": "狼と香辛料 MERCHANT MEETS THE WISE WOLF",
+						"first_air_date": "2024-04-02",
+						"origin_country": ["JP"],
+						"original_language": "ja"
+					}
+				],
+				"total_pages": 1,
+				"total_results": 2
+			}
+		},
+		"imdbSeries": {},
+		"episodeIds": {
+			"26707/0/2": {
+				"imdb_id": "tt1476249",
+				"tvdb_id": 4098101,
+				"tvrage_id": null,
+				"freebase_id": null,
+				"wikidata_id": null,
+				"freebase_mid": "/m/0j_dj2l"
+			}
+		},
+		"tvdbEpisodes": {
+			"81178": {
+				"data": {
+					"episodes": [
+						{
+							"id": 606021,
+							"name": "狼と幸福の尻尾",
+							"aired": "2008-05-30",
+							"runtime": 25,
+							"number": 1,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 1422461,
+							"name": "わっちと”おべんきょう”",
+							"aired": "2009-10-07",
+							"runtime": 3,
+							"number": 2,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 1422471,
+							"name": "わっちと”すとれっち”ヨイツ流",
+							"aired": "2009-11-04",
+							"runtime": 3,
+							"number": 3,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 4098101,
+							"name": "狼と琥珀色の憂鬱",
+							"aired": "2009-04-30",
+							"runtime": 25,
+							"number": 4,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 8112014,
+							"name": "黒狼の揺り籠（前編）",
+							"aired": "2009-12-02",
+							"runtime": 49,
+							"number": 5,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 8112016,
+							"name": "黒狼の揺り籠（後編）",
+							"aired": "2010-01-06",
+							"runtime": 29,
+							"number": 6,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 348910,
+							"name": "狼と一張羅",
+							"aired": "2008-01-08",
+							"runtime": 25,
+							"number": 1,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 348911,
+							"name": "狼と遠い過去",
+							"aired": "2008-01-15",
+							"runtime": 25,
+							"number": 2,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 348912,
+							"name": "狼と商才",
+							"aired": "2008-01-22",
+							"runtime": 25,
+							"number": 3,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 348913,
+							"name": "狼と無力な相棒",
+							"aired": "2008-01-29",
+							"runtime": 25,
+							"number": 4,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 348914,
+							"name": "狼と痴話喧嘩",
+							"aired": "2008-02-05",
+							"runtime": 25,
+							"number": 5,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359318,
+							"name": "狼と無言の別れ",
+							"aired": "2008-02-12",
+							"runtime": 25,
+							"number": 6,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359319,
+							"name": "狼と正しき天秤",
+							"aired": "2008-02-19",
+							"runtime": 25,
+							"number": 7,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359320,
+							"name": "狼と羊飼いの子羊",
+							"aired": "2008-02-26",
+							"runtime": 25,
+							"number": 8,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359321,
+							"name": "狼と渦巻く陰謀",
+							"aired": "2008-03-04",
+							"runtime": 25,
+							"number": 9,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359322,
+							"name": "狼と最大の秘策",
+							"aired": "2008-03-11",
+							"runtime": 25,
+							"number": 10,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359323,
+							"name": "狼と若僧の群れ",
+							"aired": "2008-03-18",
+							"runtime": 25,
+							"number": 11,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359324,
+							"name": "狼と新たな旅立ち",
+							"aired": "2008-03-25",
+							"runtime": 25,
+							"number": 12,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 879521,
+							"name": "狼とふとした亀裂",
+							"aired": "2009-07-09",
+							"runtime": 25,
+							"number": 1,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 903851,
+							"name": "狼と嵐の前の静寂",
+							"aired": "2009-07-16",
+							"runtime": 25,
+							"number": 2,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 917431,
+							"name": "狼と埋まらない溝",
+							"aired": "2009-07-23",
+							"runtime": 25,
+							"number": 3,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 952371,
+							"name": "狼と浅知恵の末路",
+							"aired": "2009-07-30",
+							"runtime": 25,
+							"number": 4,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 969951,
+							"name": "狼と希望と絶望",
+							"aired": "2009-08-06",
+							"runtime": 25,
+							"number": 5,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 972051,
+							"name": "狼と信ずべき神",
+							"aired": "2009-08-13",
+							"runtime": 25,
+							"number": 6,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 972061,
+							"name": "狼と戯れの日々",
+							"aired": "2009-08-20",
+							"runtime": 25,
+							"number": 7,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 972071,
+							"name": "狼と蠱惑的な旅人",
+							"aired": "2009-08-27",
+							"runtime": 25,
+							"number": 8,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 1066121,
+							"name": "狼と無謀な商談",
+							"aired": "2009-09-03",
+							"runtime": 25,
+							"number": 9,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 1086061,
+							"name": "狼と孤独な微笑み",
+							"aired": "2009-09-10",
+							"runtime": 25,
+							"number": 10,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 1086071,
+							"name": "狼と別れの決意",
+							"aired": "2009-09-17",
+							"runtime": 25,
+							"number": 11,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4213099,
+							"name": "狼ととめどなき涙",
+							"aired": "2009-09-24",
+							"runtime": 25,
+							"number": 12,
+							"seasonNumber": 2,
+							"isMovie": 0
+						}
+					]
+				}
+			},
+			"81178/eng": {
+				"data": {
+					"episodes": [
+						{
+							"id": 606021,
+							"name": "Wolf and a Tail of Happiness",
+							"aired": "2008-05-30",
+							"runtime": 25,
+							"number": 1,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 1422461,
+							"name": "\"Studying\" with Holo",
+							"aired": "2009-10-07",
+							"runtime": 3,
+							"number": 2,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 1422471,
+							"name": "\"Stretching\" with Holo, Yoitz Style",
+							"aired": "2009-11-04",
+							"runtime": 3,
+							"number": 3,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 4098101,
+							"name": "Wolf and the Amber Melancholy",
+							"aired": "2009-04-30",
+							"runtime": 25,
+							"number": 4,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 8112014,
+							"name": "Black Wolf Cradle (Part 1)",
+							"aired": "2009-12-02",
+							"runtime": 49,
+							"number": 5,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 8112016,
+							"name": "Black Wolf Cradle (Part 2)",
+							"aired": "2010-01-06",
+							"runtime": 29,
+							"number": 6,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 348910,
+							"name": "Wolf and Best Clothes",
+							"aired": "2008-01-08",
+							"runtime": 25,
+							"number": 1,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 348911,
+							"name": "Wolf and Distant Past",
+							"aired": "2008-01-15",
+							"runtime": 25,
+							"number": 2,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 348912,
+							"name": "Wolf and Business Talent",
+							"aired": "2008-01-22",
+							"runtime": 25,
+							"number": 3,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 348913,
+							"name": "Wolf and Her Helpless Partner",
+							"aired": "2008-01-29",
+							"runtime": 25,
+							"number": 4,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 348914,
+							"name": "Wolf and Lovers' Quarrel",
+							"aired": "2008-02-05",
+							"runtime": 25,
+							"number": 5,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359318,
+							"name": "Wolf and Silent Farewell",
+							"aired": "2008-02-12",
+							"runtime": 25,
+							"number": 6,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359319,
+							"name": "Wolf and Virtuous Scales",
+							"aired": "2008-02-19",
+							"runtime": 25,
+							"number": 7,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359320,
+							"name": "Wolf and the Shepherd's Lamb",
+							"aired": "2008-02-26",
+							"runtime": 25,
+							"number": 8,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359321,
+							"name": "Wolf and the Swirling Plot",
+							"aired": "2008-03-04",
+							"runtime": 25,
+							"number": 9,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359322,
+							"name": "Wolf and the Biggest Secret Scheme",
+							"aired": "2008-03-11",
+							"runtime": 25,
+							"number": 10,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359323,
+							"name": "Wolf and a Group of Youngsters",
+							"aired": "2008-03-18",
+							"runtime": 25,
+							"number": 11,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 359324,
+							"name": "Wolf and a New Beginning",
+							"aired": "2008-03-25",
+							"runtime": 25,
+							"number": 12,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 879521,
+							"name": "Wolf and the Inadvertent Rift",
+							"aired": "2009-07-09",
+							"runtime": 25,
+							"number": 1,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 903851,
+							"name": "Wolf and the Calm Before the Storm",
+							"aired": "2009-07-16",
+							"runtime": 25,
+							"number": 2,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 917431,
+							"name": "Wolf and the Gap That Cannot Be Filled",
+							"aired": "2009-07-23",
+							"runtime": 25,
+							"number": 3,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 952371,
+							"name": "Wolf and the End of the Shallow Thinking",
+							"aired": "2009-07-30",
+							"runtime": 25,
+							"number": 4,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 969951,
+							"name": "Wolf, Hope and Despair",
+							"aired": "2009-08-06",
+							"runtime": 25,
+							"number": 5,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 972051,
+							"name": "Wolf and Trustworthy God",
+							"aired": "2009-08-13",
+							"runtime": 25,
+							"number": 6,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 972061,
+							"name": "Wolf and Playful Days",
+							"aired": "2009-08-20",
+							"runtime": 25,
+							"number": 7,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 972071,
+							"name": "Wolf and a Fascinating Traveler",
+							"aired": "2009-08-27",
+							"runtime": 25,
+							"number": 8,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 1066121,
+							"name": "Wolf and Reckless Negotiation",
+							"aired": "2009-09-03",
+							"runtime": 25,
+							"number": 9,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 1086061,
+							"name": "Wolf and Lonely Smile",
+							"aired": "2009-09-10",
+							"runtime": 25,
+							"number": 10,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 1086071,
+							"name": "Wolf and the Decision to Part",
+							"aired": "2009-09-17",
+							"runtime": 25,
+							"number": 11,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 4213099,
+							"name": "Wolf and Endless Tears",
+							"aired": "2009-09-24",
+							"runtime": 25,
+							"number": 12,
+							"seasonNumber": 2,
+							"isMovie": 0
+						}
+					]
+				}
+			}
+		},
+		"tvdbSeriesOf": {},
+		"findTvdbSeries": {},
+		"namesakeSeries": {},
+		"anime": {
+			"fribb": [
+				{
+					"type": "TV",
+					"anidb_id": 5406,
+					"anilist_id": 2966,
+					"animecountdown_id": 41309,
+					"animenewsnetwork_id": 8537,
+					"anime-planet_id": "spice-and-wolf",
+					"anisearch_id": 4488,
+					"imdb_id": ["tt1158671"],
+					"kitsu_id": 2684,
+					"livechart_id": 3481,
+					"mal_id": 2966,
+					"simkl_id": 41309,
+					"themoviedb_id": {
+						"tv": 26707
+					},
+					"tvdb_id": 81178,
+					"season": {
+						"tvdb": 1,
+						"tmdb": 1
+					}
+				},
+				{
+					"type": "TV",
+					"anidb_id": 6169,
+					"anilist_id": 5341,
+					"animecountdown_id": 39615,
+					"animenewsnetwork_id": 10269,
+					"anime-planet_id": "spice-and-wolf-ii",
+					"anisearch_id": 5095,
+					"imdb_id": ["tt1158671"],
+					"kitsu_id": 4063,
+					"livechart_id": 3488,
+					"mal_id": 5341,
+					"simkl_id": 39615,
+					"themoviedb_id": {
+						"tv": 26707
+					},
+					"tvdb_id": 81178,
+					"season": {
+						"tvdb": 2,
+						"tmdb": 2
+					}
+				},
+				{
+					"type": "OVA",
+					"anidb_id": 6465,
+					"anilist_id": 6007,
+					"animecountdown_id": 39437,
+					"animenewsnetwork_id": 15631,
+					"anime-planet_id": "spice-and-wolf-ii-ova",
+					"anisearch_id": 5382,
+					"imdb_id": ["tt1158671"],
+					"kitsu_id": 4382,
+					"livechart_id": 3487,
+					"mal_id": 6007,
+					"simkl_id": 39437,
+					"themoviedb_id": {
+						"tv": 26707
+					},
+					"tvdb_id": 81178,
+					"season": {
+						"tvdb": 0,
+						"tmdb": 0
+					}
+				}
+			],
+			"titles": [
+				{
+					"anidbId": 5406,
+					"names": [
+						"ookami to koushinryou",
+						"spice and wolf",
+						"狼と香辛料",
+						"늑대와 향신료",
+						"волчица и пряности",
+						"狼與辛香料",
+						"s w",
+						"saw",
+						"spicewolf",
+						"sw",
+						"otk",
+						"spice wolf",
+						"spicy wolf",
+						"wolf and spice",
+						"תבלין וזאב",
+						"vilkė ir prieskoniai",
+						"wilk i przyprawa",
+						"aktar ve kurt",
+						"kurt ve baharat",
+						"вовчиця і спеції",
+						"вовчиця та спеції",
+						"狼与香辛料",
+						"merchant meets spicy wolf",
+						"ookami to koshinryou",
+						"sobre lobos e mercadores",
+						"ōkami to kōshinryō",
+						"สาวหมาป าก บนายเคร องเทศ"
+					]
+				},
+				{
+					"anidbId": 6169,
+					"names": [
+						"ookami to koushinryou ii",
+						"spice and wolf ii",
+						"狼と香辛料ii",
+						"늑대와 향신료 2",
+						"s w2",
+						"s wii",
+						"saw2",
+						"sawii",
+						"spicewolf s2",
+						"spicewolf2",
+						"sw2",
+						"otk2",
+						"spice and wolf 2",
+						"spicy wolf ii",
+						"волчица и пряности ii",
+						"aktar ve kurt ii",
+						"ookami to koushinryou 2",
+						"狼与香辛料ii",
+						"狼與辛香料ii",
+						"okami to koshinryo ii",
+						"ookami to koushinryou 2nd season",
+						"saw 2",
+						"sobre lobos e mercadores parte ii",
+						"spice wolf staffel 2",
+						"spice and wolf 2nd season",
+						"spice and wolf season 2",
+						"spice and wolf temporada 2",
+						"wilk i przyprawa ii",
+						"ōkami to kōshinryō ii",
+						"волчица и пряности 2",
+						"สาวหมาป าก บนายเคร องเทศ ภาค 2",
+						"狼と香辛料 ii",
+						"狼と香辛料ⅱ",
+						"狼与香辛料 第二季",
+						"狼與辛香料ⅱ"
+					]
+				},
+				{
+					"anidbId": 6465,
+					"names": [
+						"ookami to koushinryou ii ookami to kohakuiro no yuuutsu",
+						"spice and wolf wolf and amber melancholy",
+						"狼と香辛料ii 狼と琥珀色の憂鬱",
+						"s w ova",
+						"saw ova",
+						"spicewolf ova",
+						"spice and wolf ii ova",
+						"spice and wolf ova",
+						"the wolf and the amber melancholy",
+						"spice and wolf ii oav il lupo e la malinconia ambra",
+						"狼と香辛料ii ova",
+						"vilkė ir gintarinė melancholija",
+						"волчица и пряности 2 волчица и янтарная меланхолия",
+						"aktar ve kurt 2 ova",
+						"вовчиця та спеції ii ova",
+						"ookami to kohaku iro no yuuutsu",
+						"ookami to koushinryou 2 ova chapter 0",
+						"ookami to koushinryou 2 ova episode 0",
+						"ookami to koushinryou ii ova chapter 0",
+						"ookami to koushinryou ova",
+						"spice wolf ii ova",
+						"spice and wolf 2 ova chapter 0",
+						"spice and wolf 2 ova episode 0",
+						"spice and wolf la louve et la mélancolie ambrée",
+						"spice and wolf ii episode 0",
+						"spice and wolf ii oav",
+						"spice and wolf ii ova chapter 0",
+						"spice and wolf ii ova episode 0",
+						"spice and wolf ii the wolf and the amber melancholy",
+						"spice and wolf ii wolf and the amber melancholy",
+						"spice and wolf der wolf und die bernsteinfarbene melancholie",
+						"spice and wolf la loba y la melancolía del ámbar",
+						"wilk i przyprawa ii wilk i bursztynowa melancholia",
+						"ōkami to kohaku iro no yūutsu",
+						"狼と琥珀色の憂鬱",
+						"狼与香辛料ii 狼与琥珀色的忧郁"
+					]
+				}
+			]
+		}
+	},
+	"requests": [
+		{
+			"name": "Spice.and.Wolf.S02.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR",
+			"hash": "10d2008e309466cdb566fda93aefc3fcdda2a3f4",
+			"imdbId": "tt1158671",
+			"files": [
+				{
+					"path": "Spice.and.Wolf.S00E04.Wolf.and.the.Amber.Melancholy.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.[592B256F].mkv",
+					"folder": null
+				},
+				{
+					"path": "Spice.and.Wolf.S02E01.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.[7A6E927B].mkv",
+					"folder": null
+				},
+				{
+					"path": "Spice.and.Wolf.S02E02.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.[FC6A9DA7].mkv",
+					"folder": null
+				},
+				{
+					"path": "Spice.and.Wolf.S02E03.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.[7DEC131B].mkv",
+					"folder": null
+				},
+				{
+					"path": "Spice.and.Wolf.S02E04.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.[98FBD587].mkv",
+					"folder": null
+				},
+				{
+					"path": "Spice.and.Wolf.S02E05.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.[CF2D4680].mkv",
+					"folder": null
+				},
+				{
+					"path": "Spice.and.Wolf.S02E06.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.[1C38E24E].mkv",
+					"folder": null
+				},
+				{
+					"path": "Spice.and.Wolf.S02E07.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.[CFF82703].mkv",
+					"folder": null
+				},
+				{
+					"path": "Spice.and.Wolf.S02E08.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.[BC5C168E].mkv",
+					"folder": null
+				},
+				{
+					"path": "Spice.and.Wolf.S02E09.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.[B9B1ED7C].mkv",
+					"folder": null
+				},
+				{
+					"path": "Spice.and.Wolf.S02E10.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.[FA44F594].mkv",
+					"folder": null
+				},
+				{
+					"path": "Spice.and.Wolf.S02E11.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.[14F95A23].mkv",
+					"folder": null
+				},
+				{
+					"path": "Spice.and.Wolf.S02E12.v2.1080p-Hi10p.BluRay.FLAC5.1.x264-CTR.[3DB41170].mkv",
+					"folder": null
+				}
+			],
+			"parts": true,
+			"shows": true
+		}
+	]
+}

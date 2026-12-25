@@ -455,12 +455,19 @@ async function placeBatch(
 			out[at] = waits
 				? skipped(release)
 				: await placeRelease(release, titles[at] ?? null, sources, anime);
+			if (!waits) out[at] = await postedAsLook(release, out[at], sources, anime);
 			if (!waits) out[at] = await seriesLook(release, out[at], sources, anime);
 			if (!waits) out[at] = await secondLook(release, out[at], sources, anime);
 			if (!waits) out[at] = await filmByTitle(release, out[at], sources);
 			if (!waits) out[at] = await filmOfEpisodeId(release, out[at], sources);
+			const before = out[at];
 			if (!waits) out[at] = await siblingLook(release, out[at], sources, anime);
-			if (!waits) out[at] = await namesakeLook(release, out[at], sources, anime);
+			// a show three in four of its files' titles name is not given up for one that holds more of
+			// its numbers
+			const byTitles =
+				out[at] !== before &&
+				(titledFiles.get(out[at]) ?? 0) >= Math.max(release.files.length * 0.75, 4);
+			if (!waits && !byTitles) out[at] = await namesakeLook(release, out[at], sources, anime);
 			if (!waits) out[at] = await tvdbNameLook(release, out[at], sources, anime);
 			if (!waits) out[at] = await filmLook(release, out[at], sources);
 			if (!waits) out[at] = await tvdbLook(out[at], sources);
@@ -1202,6 +1209,63 @@ async function otherShowLook(
 	return { ...placed, files };
 }
 
+/** A season and episode written out as such in a name (`S03E11`), never counted or guessed. */
+const writtenNumbers = (name: string): string | null => {
+	const hit = /(?<![a-z\d])s(\d{1,2})[\s._-]?e(\d{1,3})(?!\d)/i.exec(name);
+	return hit && `${Number(hit[1])}|${Number(hit[2])}`;
+};
+
+/**
+ * A post of one video named as another show's episode than the post is, placed as the video's own
+ * name says: Usenet's `Fringe.S03E11.BluRay…-BHDStudio` holds `Spartacus.House.of.Ashur.S01E01.DOMINUS…`,
+ * which read as Fringe's show with the file's numbers was Fringe's pilot. Taken only where the
+ * post and its video each write a season and episode and the two differ, the video's show is by its
+ * whole name one other show TMDB lists (of the year it gives, when it gives one), and TMDB's search
+ * for that name does not know it as a title of the post's show (`Ikoku Nikki` is Journal with
+ * Witch), and that show lists the episode.
+ */
+async function postedAsLook(
+	release: PlaceRequest,
+	placed: PlacedRelease,
+	sources: PlacementSources,
+	anime: AnimeIndex | null
+): Promise<PlacedRelease> {
+	const own = placed.tmdbId;
+	if (placed.skipped || placed.kind !== 'tv' || own === null || release.files.length !== 1)
+		return placed;
+	const stem = release.files[0].path.split('/').pop() ?? '';
+	const [posted, written] = [writtenNumbers(release.name), writtenNumbers(stem)];
+	if (!posted || !written || posted === written) return placed;
+	const { title, year } = parseName(stem);
+	const show = letters(title);
+	if (show.length < 4 || show === letters(parseName(release.name).title)) return placed;
+	const shown = await sources.show(own);
+	const alike = [shown?.name, shown?.original_name]
+		.map((name) => letters(name))
+		.some((name) => name && (name.includes(show) || show.includes(name)));
+	if (!shown || alike) return placed;
+	const rows = ((await sources.searchTv(title))?.results ?? []) as any[];
+	if (rows.some((row) => row?.id === own)) return placed;
+	const named = rows.filter(
+		(row) =>
+			Number.isInteger(row?.id) &&
+			[row.name, row.original_name].some((name) => letters(name) === show) &&
+			(!year || String(row.first_air_date ?? '').startsWith(String(year)))
+	);
+	if (named.length !== 1) return placed;
+	const external = (await sources.show(named[0].id))?.external_ids?.imdb_id;
+	const imdbId = typeof external === 'string' && /^tt\d{7,}$/.test(external) ? external : null;
+	const there = await placeOnShow(
+		{ ...release, name: stem, imdbId },
+		{ kind: 'tv', imdbId, tmdbId: named[0].id },
+		false,
+		sources,
+		anime
+	);
+	// that show's lists not read just now: asked again, never answered as the post's
+	return there.skipped || there.files[0]?.season != null ? there : placed;
+}
+
 /**
  * A file its release's show left unplaced whose title is TMDB's but for its spelling
  * (`spelledAlike`), in its own season or the one before or after: The Backyardigans' `S04E04
@@ -1324,10 +1388,15 @@ async function siblingLook(
 ): Promise<PlacedRelease> {
 	if (placed.skipped || placed.kind !== 'tv') return placed;
 	const single = release.files.length === 1;
-	const titled = release.files.filter((file) => {
+	const titles = release.files.flatMap((file) => {
 		const numbers = fileNumbers(release.name, file.folder, file.path, single);
-		return numbers && titleOf(file.path.split('/').pop() ?? file.path, numbers);
-	}).length;
+		return (numbers && titleOf(file.path.split('/').pop() ?? file.path, numbers)) || [];
+	});
+	const titled = titles.length;
+	// a title that only counts (`Elle (2026) Season 1 Episode 2- Episode 2`) names no show
+	const telling = titles.filter(
+		({ whole }) => !/\b(?:episode|ep|part|chapter) \d+\b|^tb[ac]\b/.test(whole)
+	).length;
 	const had = titledFiles.get(placed) ?? 0;
 	// a release on IMDb's own list still looks for a show TMDB lists that its titles name as
 	// well: Plex's agent knows Power Rangers Dino Charge only as Power Rangers' season 22, not by
@@ -1357,7 +1426,16 @@ async function siblingLook(
 				.map((row: any) => row?.id)
 		)
 	);
-	const shows = [...new Set([...ranked, ...searched.flat()])].filter(
+	// where not one title is the show's own, any other TMDB finds for it, if three in four of at least
+	// four titles are that one's: `Voltron.Defender.of.the.Universe.S02E01.In.Search.of.New.Worlds` is
+	// Vehicle Force Voltron's (95477), whose name the release's does not hold
+	const found = new Set<number>();
+	if (had === 0 && telling >= Math.max(titled * 0.75, 4) && placed.tmdbId !== null)
+		for (const query of new Set(queries.map((query) => query.toLowerCase())))
+			for (const row of ((await sources.searchTv(query))?.results ?? []).slice(0, 5))
+				if (typeof row?.id === 'number') found.add(row.id);
+	const named = new Set<unknown>([...ranked, ...searched.flat()]);
+	const shows = [...new Set([...named, ...found])].filter(
 		(id): id is number => typeof id === 'number' && id !== placed.tmdbId
 	);
 	let best = placed;
@@ -1375,6 +1453,7 @@ async function siblingLook(
 			anime
 		);
 		const count = titledFiles.get(there) ?? 0;
+		if (!named.has(tmdbId) && count < Math.max(titled * 0.75, 4)) continue;
 		if (!there.skipped && (count > most || (onImdb && best === placed && count >= most)))
 			[best, most] = [there, count];
 	}

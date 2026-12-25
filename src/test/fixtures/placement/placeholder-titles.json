@@ -1,0 +1,2204 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt32020831": null
+		},
+		"find": {
+			"tt32020831": {
+				"tv_results": [
+					{
+						"id": 254420,
+						"name": "Elle",
+						"adult": false,
+						"overview": "Before Elle Woods was a fish-out-of-water at Harvard, we meet her in 1995 in the tumultuous waters of high school where she encounters tricky friendships, forbidden romance, and questionable fashion choices. In this unexpected chapter of her adolescence, we learn about the experiences that shaped Elle into the iconic young woman we've come to know and love.",
+						"softcore": false,
+						"genre_ids": [35, 18],
+						"media_type": "tv",
+						"popularity": 11.5555,
+						"vote_count": 105,
+						"poster_path": "/dpH7Lyrs7z7MlTGgfeibryGnWAv.jpg",
+						"vote_average": 7.733,
+						"backdrop_path": "/truh4rtTUdRVYGeT0n17dxvdv41.jpg",
+						"original_name": "Elle",
+						"first_air_date": "2026-07-01",
+						"origin_country": ["CA", "US"],
+						"original_language": "en"
+					}
+				],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"114726": {
+				"id": 114726,
+				"name": "Elle a dit oui",
+				"original_name": "Elle a dit oui",
+				"first_air_date": "2021-04-08",
+				"original_language": "fr",
+				"origin_country": ["CA"],
+				"genres": [
+					{
+						"id": 10764,
+						"name": "Reality"
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"id": 6562,
+							"name": "celebrity"
+						},
+						{
+							"id": 13027,
+							"name": "wedding"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": null,
+					"tvdb_id": null,
+					"tvrage_id": null,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": null,
+					"wikidata_id": null,
+					"freebase_mid": null,
+					"instagram_id": null
+				},
+				"networks": [
+					{
+						"id": 4357,
+						"name": "ELLE Fictions",
+						"logo_path": "/neXnUQOY868MEZRQGbFEh30mci2.png",
+						"origin_country": "CA"
+					}
+				],
+				"alternative_titles": {
+					"results": []
+				},
+				"seasons": [
+					{
+						"id": 172361,
+						"name": "Season 1",
+						"air_date": "2021-04-08",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 10,
+						"season_number": 1
+					},
+					{
+						"id": 236646,
+						"name": "Season 2",
+						"air_date": "2022-04-13",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 10,
+						"season_number": 2
+					}
+				],
+				"status": "Returning Series",
+				"last_episode_to_air": {
+					"id": 3762214,
+					"name": "Episode 10",
+					"runtime": null,
+					"show_id": 114726,
+					"air_date": "2022-06-15",
+					"overview": "",
+					"still_path": null,
+					"vote_count": 0,
+					"episode_type": "finale",
+					"vote_average": 0,
+					"season_number": 2,
+					"episode_number": 10,
+					"production_code": ""
+				},
+				"next_episode_to_air": null,
+				"number_of_seasons": 2
+			},
+			"121649": {
+				"id": 121649,
+				"name": "Elle Maloush Kbeer",
+				"original_name": "اللي مالوش كبير",
+				"first_air_date": "2021-04-12",
+				"original_language": "ar",
+				"origin_country": ["EG"],
+				"genres": [
+					{
+						"id": 18,
+						"name": "Drama"
+					}
+				],
+				"keywords": {
+					"results": []
+				},
+				"external_ids": {
+					"imdb_id": "tt28419733",
+					"tvdb_id": null,
+					"tvrage_id": null,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": null,
+					"wikidata_id": null,
+					"freebase_mid": null,
+					"instagram_id": null
+				},
+				"networks": [
+					{
+						"id": 1939,
+						"name": "DMC Drama",
+						"logo_path": "/lQjiAmn9ymCWYCheDACCuGQB0Ci.png",
+						"origin_country": "EG"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "Who Has No Elder",
+							"iso_3166_1": "US"
+						}
+					]
+				},
+				"seasons": [
+					{
+						"id": 187596,
+						"name": "Season 1",
+						"air_date": "2021-04-12",
+						"overview": "",
+						"poster_path": "/w0DqxDRO4GLWpskonkukn5fbGxy.jpg",
+						"vote_average": 0,
+						"episode_count": 30,
+						"season_number": 1
+					}
+				],
+				"status": "Ended",
+				"last_episode_to_air": {
+					"id": 2848424,
+					"name": "Episode 30",
+					"runtime": null,
+					"show_id": 121649,
+					"air_date": "2021-05-11",
+					"overview": "After Qadryia tells El Khedewy that Rifaat is the mastermind behind killing Malik with the help of Hamza and Abu Khater, he kills them all, then decides to travel with Ghazal, but the police catch him and kill him. Ghazal begins her life again after having Abed's wealth.",
+					"still_path": null,
+					"vote_count": 0,
+					"episode_type": "finale",
+					"vote_average": 0,
+					"season_number": 1,
+					"episode_number": 30,
+					"production_code": ""
+				},
+				"next_episode_to_air": null,
+				"number_of_seasons": 1
+			},
+			"254420": {
+				"id": 254420,
+				"name": "Elle",
+				"original_name": "Elle",
+				"first_air_date": "2026-07-01",
+				"original_language": "en",
+				"origin_country": ["CA", "US"],
+				"genres": [
+					{
+						"id": 35,
+						"name": "Comedy"
+					},
+					{
+						"id": 18,
+						"name": "Drama"
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"id": 6270,
+							"name": "high school"
+						},
+						{
+							"id": 9675,
+							"name": "prequel"
+						},
+						{
+							"id": 165317,
+							"name": "based on movie"
+						},
+						{
+							"id": 188237,
+							"name": "teenage romance"
+						},
+						{
+							"id": 210608,
+							"name": "1990s"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt32020831",
+					"tvdb_id": 450048,
+					"tvrage_id": null,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": null,
+					"wikidata_id": "Q133696105",
+					"freebase_mid": null,
+					"instagram_id": "elleonprime"
+				},
+				"networks": [
+					{
+						"id": 1024,
+						"name": "Prime Video",
+						"logo_path": "/w7HfLNm9CWwRmAMU58udl2L7We7.png",
+						"origin_country": ""
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "poster title",
+							"title": "De l'univers d' Una rossa molt legal: ELLE",
+							"iso_3166_1": "AD"
+						},
+						{
+							"type": "poster title",
+							"title": "Do Universo de Legalmente Loira: ELLE",
+							"iso_3166_1": "BR"
+						},
+						{
+							"type": "poster title",
+							"title": "Ze světa PRAVÉ blondýnky:  ELLE",
+							"iso_3166_1": "CZ"
+						},
+						{
+							"type": "poster title",
+							"title": "Aus der Welt von Natürlich blond: ELLE",
+							"iso_3166_1": "DE"
+						},
+						{
+							"type": "poster title",
+							"title": "Fra Blondinens Hævn-universet: ELLE",
+							"iso_3166_1": "DK"
+						},
+						{
+							"type": "",
+							"title": "מהעולם של \"לא רק בלונדינית\": אל",
+							"iso_3166_1": "IL"
+						},
+						{
+							"type": "",
+							"title": "Dal mondo de La Rivincita delle Bionde: Elle",
+							"iso_3166_1": "IT"
+						},
+						{
+							"type": "poster title",
+							"title": "Do Mundo de Legalmente Loira: ELLE",
+							"iso_3166_1": "PT"
+						},
+						{
+							"type": "poster title",
+							"title": "من عالم “شقراء هاڤن إيل",
+							"iso_3166_1": "SA"
+						},
+						{
+							"type": "poster title",
+							"title": "From The World of  Legally Blonde: ELLE",
+							"iso_3166_1": "US"
+						}
+					]
+				},
+				"seasons": [
+					{
+						"id": 393740,
+						"name": "Season 1",
+						"air_date": "2026-07-01",
+						"overview": "",
+						"poster_path": "/dpH7Lyrs7z7MlTGgfeibryGnWAv.jpg",
+						"vote_average": 8.2,
+						"episode_count": 8,
+						"season_number": 1
+					},
+					{
+						"id": 496447,
+						"name": "Season 2",
+						"air_date": null,
+						"overview": "",
+						"poster_path": "/gBHWDqxBFEp3zYJJSl4u0PIIM4Y.jpg",
+						"vote_average": 0,
+						"episode_count": 0,
+						"season_number": 2
+					}
+				],
+				"status": "Returning Series",
+				"last_episode_to_air": {
+					"id": 7291328,
+					"name": "What, Like It's Hard",
+					"runtime": 56,
+					"show_id": 254420,
+					"air_date": "2026-07-01",
+					"overview": "After Elle's reputation is damaged at school, she escapes to the comfort of Bel-Air. She enrolls in her dream internship and meets a personal hero but she realizes she has unfinished business in Seattle and must make a choice between two worlds she cares deeply about.",
+					"still_path": "/5FA5AEeQpVi7X0q7ExVuKbEQsCa.jpg",
+					"vote_count": 9,
+					"episode_type": "finale",
+					"vote_average": 8.4,
+					"season_number": 1,
+					"episode_number": 8,
+					"production_code": ""
+				},
+				"next_episode_to_air": null,
+				"number_of_seasons": 2
+			},
+			"310324": {
+				"id": 310324,
+				"name": "Elle Style Awards Turkiye",
+				"original_name": "Elle Style Awards Turkiye",
+				"first_air_date": "2010-12-03",
+				"original_language": "tr",
+				"origin_country": ["TR"],
+				"genres": [],
+				"keywords": {
+					"results": []
+				},
+				"external_ids": {
+					"imdb_id": null,
+					"tvdb_id": null,
+					"tvrage_id": null,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": null,
+					"wikidata_id": null,
+					"freebase_mid": null,
+					"instagram_id": null
+				},
+				"networks": [
+					{
+						"id": 247,
+						"name": "YouTube",
+						"logo_path": "/i9YpTodhXMOAYo0TZrP0UrHeunc.png",
+						"origin_country": ""
+					},
+					{
+						"id": 1747,
+						"name": "BluTV",
+						"logo_path": "/SpogF10E1WMv7hHOj4L62aq3ZL.png",
+						"origin_country": "TR"
+					},
+					{
+						"id": 7986,
+						"name": "CNN Türk",
+						"logo_path": "/2AxhwjBzgIKsmqlYT3HRSwJEIB2.png",
+						"origin_country": "TR"
+					},
+					{
+						"id": 8836,
+						"name": "Decentraland",
+						"logo_path": null,
+						"origin_country": ""
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "Elle Style Awards Turkiye",
+							"iso_3166_1": "GB"
+						},
+						{
+							"type": "",
+							"title": "Elle Style Awards Turkey",
+							"iso_3166_1": "GB"
+						},
+						{
+							"type": "",
+							"title": "Elle Style Awards",
+							"iso_3166_1": "TR"
+						},
+						{
+							"type": "",
+							"title": "Elle Stil Ödülleri Türkiye",
+							"iso_3166_1": "TR"
+						}
+					]
+				},
+				"seasons": [
+					{
+						"id": 493421,
+						"name": "Season 1",
+						"air_date": "2010-12-03",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 1
+					},
+					{
+						"id": 493423,
+						"name": "Season 2",
+						"air_date": "2011-12-02",
+						"overview": "",
+						"poster_path": "/apKozV0rqc6Q7kW5SLmthsqqME8.jpg",
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 2
+					},
+					{
+						"id": 493424,
+						"name": "Season 3",
+						"air_date": "2012-12-07",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 3
+					},
+					{
+						"id": 493425,
+						"name": "Season 4",
+						"air_date": "2013-12-06",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 4
+					},
+					{
+						"id": 493426,
+						"name": "Season 5",
+						"air_date": "2014-12-06",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 5
+					},
+					{
+						"id": 493427,
+						"name": "Season 6",
+						"air_date": "2015-12-06",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 6
+					},
+					{
+						"id": 493428,
+						"name": "Season 7",
+						"air_date": "2019-12-03",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 7
+					},
+					{
+						"id": 493429,
+						"name": "Season 8",
+						"air_date": "2022-05-30",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 8
+					},
+					{
+						"id": 493430,
+						"name": "Season 9",
+						"air_date": "2023-06-13",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 9
+					},
+					{
+						"id": 493431,
+						"name": "Season 10",
+						"air_date": "2024-06-03",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 10
+					}
+				],
+				"status": "Returning Series",
+				"last_episode_to_air": {
+					"id": 6825679,
+					"name": "Episode 1",
+					"runtime": null,
+					"show_id": 310324,
+					"air_date": "2024-06-03",
+					"overview": "",
+					"still_path": null,
+					"vote_count": 0,
+					"episode_type": "standard",
+					"vote_average": 0,
+					"season_number": 10,
+					"episode_number": 1,
+					"production_code": ""
+				},
+				"next_episode_to_air": null,
+				"number_of_seasons": 10
+			},
+			"310383": {
+				"id": 310383,
+				"name": "Elle Style Awards",
+				"original_name": "Elle Style Awards",
+				"first_air_date": "1997-09-15",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [],
+				"keywords": {
+					"results": []
+				},
+				"external_ids": {
+					"imdb_id": null,
+					"tvdb_id": null,
+					"tvrage_id": null,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": null,
+					"wikidata_id": null,
+					"freebase_mid": null,
+					"instagram_id": null
+				},
+				"networks": [
+					{
+						"id": 26,
+						"name": "Channel 4",
+						"logo_path": "/7Ai64ZDaVbGDtm7f0QSZAKohjk4.png",
+						"origin_country": "GB"
+					},
+					{
+						"id": 115,
+						"name": "Sky Living",
+						"logo_path": "/k7EOxG3Ul7JWaRq2MzxWM04Gxc6.png",
+						"origin_country": "GB"
+					},
+					{
+						"id": 214,
+						"name": "Sky One",
+						"logo_path": "/zmQgfjL8dTYq4AZWjxmxagyhLef.png",
+						"origin_country": "GB"
+					},
+					{
+						"id": 7419,
+						"name": "E!",
+						"logo_path": "/r9bnaSl5KeMKrDsPrHgIV1CaTJU.png",
+						"origin_country": "GB"
+					},
+					{
+						"id": 8837,
+						"name": "Fashion TV",
+						"logo_path": "/wPoIpR7a4IffwS6BMF36VZe0tYY.png",
+						"origin_country": "GB"
+					}
+				],
+				"alternative_titles": {
+					"results": []
+				},
+				"seasons": [
+					{
+						"id": 493597,
+						"name": "Season 1",
+						"air_date": "1997-09-15",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 1
+					},
+					{
+						"id": 493598,
+						"name": "Season 2",
+						"air_date": "1998-09-14",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 2
+					},
+					{
+						"id": 493599,
+						"name": "Season 3",
+						"air_date": "1999-09-13",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 3
+					},
+					{
+						"id": 493600,
+						"name": "Season 4",
+						"air_date": "2000-07-09",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 4
+					},
+					{
+						"id": 493601,
+						"name": "Season 5",
+						"air_date": "2001-09-10",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 5
+					},
+					{
+						"id": 493605,
+						"name": "Season 6",
+						"air_date": "2002-02-10",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 6
+					},
+					{
+						"id": 493606,
+						"name": "Season 7",
+						"air_date": "2003-02-17",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 7
+					},
+					{
+						"id": 493607,
+						"name": "Season 8",
+						"air_date": "2004-02-16",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 8
+					},
+					{
+						"id": 493608,
+						"name": "Season 9",
+						"air_date": "2005-02-15",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 9
+					},
+					{
+						"id": 493609,
+						"name": "Season 10",
+						"air_date": "2006-02-15",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 10
+					},
+					{
+						"id": 493610,
+						"name": "Season 11",
+						"air_date": "2007-02-13",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 11
+					},
+					{
+						"id": 493611,
+						"name": "Season 12",
+						"air_date": "2008-02-12",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 12
+					},
+					{
+						"id": 493612,
+						"name": "Season 13",
+						"air_date": "2009-02-09",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 13
+					},
+					{
+						"id": 493613,
+						"name": "Season 14",
+						"air_date": "2010-02-22",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 14
+					},
+					{
+						"id": 493614,
+						"name": "Season 15",
+						"air_date": "2011-02-14",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 15
+					},
+					{
+						"id": 493615,
+						"name": "Season 16",
+						"air_date": "2012-02-13",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 16
+					},
+					{
+						"id": 493616,
+						"name": "Season 17",
+						"air_date": "2013-02-11",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 17
+					},
+					{
+						"id": 493617,
+						"name": "Season 18",
+						"air_date": "2014-02-18",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 18
+					},
+					{
+						"id": 493618,
+						"name": "Season 19",
+						"air_date": "2015-02-24",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 19
+					},
+					{
+						"id": 493619,
+						"name": "Season 20",
+						"air_date": "2016-02-23",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 20
+					},
+					{
+						"id": 493621,
+						"name": "Season 21",
+						"air_date": "2017-02-13",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 21
+					},
+					{
+						"id": 493622,
+						"name": "Season 22",
+						"air_date": "2023-09-05",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 22
+					},
+					{
+						"id": 493623,
+						"name": "Season 23",
+						"air_date": "2024-10-23",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 23
+					},
+					{
+						"id": 493624,
+						"name": "Season 24",
+						"air_date": "2025-09-09",
+						"overview": "",
+						"poster_path": null,
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 24
+					}
+				],
+				"status": "Returning Series",
+				"last_episode_to_air": {
+					"id": 6828136,
+					"name": "Episode 1",
+					"runtime": null,
+					"show_id": 310383,
+					"air_date": "2025-09-09",
+					"overview": "",
+					"still_path": null,
+					"vote_count": 0,
+					"episode_type": "standard",
+					"vote_average": 0,
+					"season_number": 24,
+					"episode_number": 1,
+					"production_code": ""
+				},
+				"next_episode_to_air": null,
+				"number_of_seasons": 24
+			}
+		},
+		"season": {
+			"254420/1": {
+				"episodes": [
+					{
+						"id": 5996093,
+						"episode_number": 1,
+						"season_number": 1,
+						"name": "Pilot",
+						"air_date": "2026-07-01",
+						"runtime": 50
+					},
+					{
+						"id": 5996097,
+						"episode_number": 2,
+						"season_number": 1,
+						"name": "No Silly, I Go Here",
+						"air_date": "2026-07-01",
+						"runtime": 44
+					},
+					{
+						"id": 7291332,
+						"episode_number": 3,
+						"season_number": 1,
+						"name": "You're Not the Girl I Thought You Were",
+						"air_date": "2026-07-01",
+						"runtime": 51
+					},
+					{
+						"id": 7291333,
+						"episode_number": 4,
+						"season_number": 1,
+						"name": "I'm Not Afraid of a Challenge",
+						"air_date": "2026-07-01",
+						"runtime": 48
+					},
+					{
+						"id": 7291334,
+						"episode_number": 5,
+						"season_number": 1,
+						"name": "Trust Me, I Can Handle Anything",
+						"air_date": "2026-07-01",
+						"runtime": 47
+					},
+					{
+						"id": 7291335,
+						"episode_number": 6,
+						"season_number": 1,
+						"name": "Whoever Said Orange Is the New Pink Was Seriously Disturbed",
+						"air_date": "2026-07-01",
+						"runtime": 49
+					},
+					{
+						"id": 7291336,
+						"episode_number": 7,
+						"season_number": 1,
+						"name": "You Picked the Wrong Girl",
+						"air_date": "2026-07-01",
+						"runtime": 48
+					},
+					{
+						"id": 7291328,
+						"episode_number": 8,
+						"season_number": 1,
+						"name": "What, Like It's Hard",
+						"air_date": "2026-07-01",
+						"runtime": 56
+					}
+				]
+			},
+			"254420/2": {
+				"episodes": []
+			},
+			"310383/1": {
+				"episodes": [
+					{
+						"id": 6828023,
+						"episode_number": 1,
+						"season_number": 1,
+						"name": "Episode 1",
+						"air_date": "1997-09-15",
+						"runtime": null
+					}
+				]
+			},
+			"310383/2": {
+				"episodes": [
+					{
+						"id": 6828033,
+						"episode_number": 1,
+						"season_number": 2,
+						"name": "Episode 1",
+						"air_date": "1998-09-14",
+						"runtime": null
+					}
+				]
+			},
+			"310383/3": {
+				"episodes": [
+					{
+						"id": 6828069,
+						"episode_number": 1,
+						"season_number": 3,
+						"name": "Episode 1",
+						"air_date": "1999-09-13",
+						"runtime": null
+					}
+				]
+			},
+			"310383/4": {
+				"episodes": [
+					{
+						"id": 6828084,
+						"episode_number": 1,
+						"season_number": 4,
+						"name": "Episode 1",
+						"air_date": "2000-07-09",
+						"runtime": null
+					}
+				]
+			},
+			"310383/5": {
+				"episodes": [
+					{
+						"id": 6828097,
+						"episode_number": 1,
+						"season_number": 5,
+						"name": "Episode 1",
+						"air_date": "2001-09-10",
+						"runtime": null
+					}
+				]
+			},
+			"310383/6": {
+				"episodes": [
+					{
+						"id": 6828099,
+						"episode_number": 1,
+						"season_number": 6,
+						"name": "Episode 1",
+						"air_date": "2002-02-10",
+						"runtime": null
+					}
+				]
+			},
+			"310383/7": {
+				"episodes": [
+					{
+						"id": 6828106,
+						"episode_number": 1,
+						"season_number": 7,
+						"name": "Episode 1",
+						"air_date": "2003-02-17",
+						"runtime": null
+					}
+				]
+			},
+			"310383/8": {
+				"episodes": [
+					{
+						"id": 6828109,
+						"episode_number": 1,
+						"season_number": 8,
+						"name": "Episode 1",
+						"air_date": "2004-02-16",
+						"runtime": null
+					}
+				]
+			},
+			"310383/9": {
+				"episodes": [
+					{
+						"id": 6828113,
+						"episode_number": 1,
+						"season_number": 9,
+						"name": "Episode 1",
+						"air_date": "2005-02-15",
+						"runtime": null
+					}
+				]
+			},
+			"310383/10": {
+				"episodes": [
+					{
+						"id": 6828114,
+						"episode_number": 1,
+						"season_number": 10,
+						"name": "Episode 1",
+						"air_date": "2006-02-15",
+						"runtime": null
+					}
+				]
+			},
+			"310383/11": {
+				"episodes": [
+					{
+						"id": 6828117,
+						"episode_number": 1,
+						"season_number": 11,
+						"name": "Episode 1",
+						"air_date": "2007-02-13",
+						"runtime": null
+					}
+				]
+			},
+			"310383/12": {
+				"episodes": [
+					{
+						"id": 6828118,
+						"episode_number": 1,
+						"season_number": 12,
+						"name": "Episode 1",
+						"air_date": "2008-02-12",
+						"runtime": null
+					}
+				]
+			},
+			"310383/13": {
+				"episodes": [
+					{
+						"id": 6828120,
+						"episode_number": 1,
+						"season_number": 13,
+						"name": "Episode 1",
+						"air_date": "2009-02-09",
+						"runtime": null
+					}
+				]
+			},
+			"310383/14": {
+				"episodes": [
+					{
+						"id": 6828123,
+						"episode_number": 1,
+						"season_number": 14,
+						"name": "Episode 1",
+						"air_date": "2010-02-22",
+						"runtime": null
+					}
+				]
+			},
+			"310383/15": {
+				"episodes": [
+					{
+						"id": 6828125,
+						"episode_number": 1,
+						"season_number": 15,
+						"name": "Episode 1",
+						"air_date": "2011-02-14",
+						"runtime": null
+					}
+				]
+			},
+			"310383/16": {
+				"episodes": [
+					{
+						"id": 6828126,
+						"episode_number": 1,
+						"season_number": 16,
+						"name": "Episode 1",
+						"air_date": "2012-02-13",
+						"runtime": null
+					}
+				]
+			},
+			"310383/17": {
+				"episodes": [
+					{
+						"id": 6828128,
+						"episode_number": 1,
+						"season_number": 17,
+						"name": "Episode 1",
+						"air_date": "2013-02-11",
+						"runtime": null
+					}
+				]
+			},
+			"310383/18": {
+				"episodes": [
+					{
+						"id": 6828129,
+						"episode_number": 1,
+						"season_number": 18,
+						"name": "Episode 1",
+						"air_date": "2014-02-18",
+						"runtime": null
+					}
+				]
+			},
+			"310383/19": {
+				"episodes": [
+					{
+						"id": 6828131,
+						"episode_number": 1,
+						"season_number": 19,
+						"name": "Episode 1",
+						"air_date": "2015-02-24",
+						"runtime": null
+					}
+				]
+			},
+			"310383/20": {
+				"episodes": [
+					{
+						"id": 6828132,
+						"episode_number": 1,
+						"season_number": 20,
+						"name": "Episode 1",
+						"air_date": "2016-02-23",
+						"runtime": null
+					}
+				]
+			},
+			"310383/21": {
+				"episodes": [
+					{
+						"id": 6828133,
+						"episode_number": 1,
+						"season_number": 21,
+						"name": "Episode 1",
+						"air_date": "2017-02-13",
+						"runtime": null
+					}
+				]
+			},
+			"310383/22": {
+				"episodes": [
+					{
+						"id": 6828134,
+						"episode_number": 1,
+						"season_number": 22,
+						"name": "Episode 1",
+						"air_date": "2023-09-05",
+						"runtime": null
+					}
+				]
+			},
+			"310383/23": {
+				"episodes": [
+					{
+						"id": 6828135,
+						"episode_number": 1,
+						"season_number": 23,
+						"name": "Episode 1",
+						"air_date": "2024-10-23",
+						"runtime": null
+					}
+				]
+			},
+			"310383/24": {
+				"episodes": [
+					{
+						"id": 6828136,
+						"episode_number": 1,
+						"season_number": 24,
+						"name": "Episode 1",
+						"air_date": "2025-09-09",
+						"runtime": null
+					}
+				]
+			},
+			"121649/1": {
+				"episodes": [
+					{
+						"id": 2820496,
+						"episode_number": 1,
+						"season_number": 1,
+						"name": "Episode 1",
+						"air_date": "2021-04-12",
+						"runtime": null
+					},
+					{
+						"id": 2848396,
+						"episode_number": 2,
+						"season_number": 1,
+						"name": "Episode 2",
+						"air_date": "2021-04-13",
+						"runtime": null
+					},
+					{
+						"id": 2848397,
+						"episode_number": 3,
+						"season_number": 1,
+						"name": "Episode 3",
+						"air_date": "2021-04-14",
+						"runtime": null
+					},
+					{
+						"id": 2848398,
+						"episode_number": 4,
+						"season_number": 1,
+						"name": "Episode 4",
+						"air_date": "2021-04-15",
+						"runtime": null
+					},
+					{
+						"id": 2848399,
+						"episode_number": 5,
+						"season_number": 1,
+						"name": "Episode 5",
+						"air_date": "2021-04-16",
+						"runtime": null
+					},
+					{
+						"id": 2848400,
+						"episode_number": 6,
+						"season_number": 1,
+						"name": "Episode 6",
+						"air_date": "2021-04-17",
+						"runtime": null
+					},
+					{
+						"id": 2848401,
+						"episode_number": 7,
+						"season_number": 1,
+						"name": "Episode 7",
+						"air_date": "2021-04-18",
+						"runtime": null
+					},
+					{
+						"id": 2848402,
+						"episode_number": 8,
+						"season_number": 1,
+						"name": "Episode 8",
+						"air_date": "2021-04-19",
+						"runtime": null
+					},
+					{
+						"id": 2848403,
+						"episode_number": 9,
+						"season_number": 1,
+						"name": "Episode 9",
+						"air_date": "2021-04-20",
+						"runtime": null
+					},
+					{
+						"id": 2848404,
+						"episode_number": 10,
+						"season_number": 1,
+						"name": "Episode 10",
+						"air_date": "2021-04-21",
+						"runtime": null
+					},
+					{
+						"id": 2848405,
+						"episode_number": 11,
+						"season_number": 1,
+						"name": "Episode 11",
+						"air_date": "2021-04-22",
+						"runtime": null
+					},
+					{
+						"id": 2848406,
+						"episode_number": 12,
+						"season_number": 1,
+						"name": "Episode 12",
+						"air_date": "2021-04-23",
+						"runtime": null
+					},
+					{
+						"id": 2848407,
+						"episode_number": 13,
+						"season_number": 1,
+						"name": "Episode 13",
+						"air_date": "2021-04-24",
+						"runtime": null
+					},
+					{
+						"id": 2848408,
+						"episode_number": 14,
+						"season_number": 1,
+						"name": "Episode 14",
+						"air_date": "2021-04-25",
+						"runtime": null
+					},
+					{
+						"id": 2848409,
+						"episode_number": 15,
+						"season_number": 1,
+						"name": "Episode 15",
+						"air_date": "2021-04-26",
+						"runtime": null
+					},
+					{
+						"id": 2848410,
+						"episode_number": 16,
+						"season_number": 1,
+						"name": "Episode 16",
+						"air_date": "2021-04-27",
+						"runtime": null
+					},
+					{
+						"id": 2848411,
+						"episode_number": 17,
+						"season_number": 1,
+						"name": "Episode 17",
+						"air_date": "2021-04-28",
+						"runtime": null
+					},
+					{
+						"id": 2848412,
+						"episode_number": 18,
+						"season_number": 1,
+						"name": "Episode 18",
+						"air_date": "2021-04-29",
+						"runtime": null
+					},
+					{
+						"id": 2848413,
+						"episode_number": 19,
+						"season_number": 1,
+						"name": "Episode 19",
+						"air_date": "2021-04-30",
+						"runtime": null
+					},
+					{
+						"id": 2848414,
+						"episode_number": 20,
+						"season_number": 1,
+						"name": "Episode 20",
+						"air_date": "2021-05-01",
+						"runtime": null
+					},
+					{
+						"id": 2848415,
+						"episode_number": 21,
+						"season_number": 1,
+						"name": "Episode 21",
+						"air_date": "2021-05-02",
+						"runtime": null
+					},
+					{
+						"id": 2848416,
+						"episode_number": 22,
+						"season_number": 1,
+						"name": "Episode 22",
+						"air_date": "2021-05-03",
+						"runtime": null
+					},
+					{
+						"id": 2848417,
+						"episode_number": 23,
+						"season_number": 1,
+						"name": "Episode 23",
+						"air_date": "2021-05-04",
+						"runtime": null
+					},
+					{
+						"id": 2848418,
+						"episode_number": 24,
+						"season_number": 1,
+						"name": "Episode 24",
+						"air_date": "2021-05-05",
+						"runtime": null
+					},
+					{
+						"id": 2848419,
+						"episode_number": 25,
+						"season_number": 1,
+						"name": "Episode 25",
+						"air_date": "2021-05-06",
+						"runtime": null
+					},
+					{
+						"id": 2848420,
+						"episode_number": 26,
+						"season_number": 1,
+						"name": "Episode 26",
+						"air_date": "2021-05-07",
+						"runtime": null
+					},
+					{
+						"id": 2848421,
+						"episode_number": 27,
+						"season_number": 1,
+						"name": "Episode 27",
+						"air_date": "2021-05-08",
+						"runtime": null
+					},
+					{
+						"id": 2848422,
+						"episode_number": 28,
+						"season_number": 1,
+						"name": "Episode 28",
+						"air_date": "2021-05-09",
+						"runtime": null
+					},
+					{
+						"id": 2848423,
+						"episode_number": 29,
+						"season_number": 1,
+						"name": "Episode 29",
+						"air_date": "2021-05-10",
+						"runtime": null
+					},
+					{
+						"id": 2848424,
+						"episode_number": 30,
+						"season_number": 1,
+						"name": "Episode 30",
+						"air_date": "2021-05-11",
+						"runtime": null
+					}
+				]
+			},
+			"114726/1": {
+				"episodes": [
+					{
+						"id": 2791777,
+						"episode_number": 1,
+						"season_number": 1,
+						"name": "Episode 1",
+						"air_date": "2021-04-08",
+						"runtime": 30
+					},
+					{
+						"id": 2833993,
+						"episode_number": 2,
+						"season_number": 1,
+						"name": "Episode 2",
+						"air_date": "2021-04-15",
+						"runtime": 30
+					},
+					{
+						"id": 2865391,
+						"episode_number": 3,
+						"season_number": 1,
+						"name": "Episode 3",
+						"air_date": "2021-04-22",
+						"runtime": 30
+					},
+					{
+						"id": 2865426,
+						"episode_number": 4,
+						"season_number": 1,
+						"name": "Episode 4",
+						"air_date": "2021-04-29",
+						"runtime": 30
+					},
+					{
+						"id": 2898336,
+						"episode_number": 5,
+						"season_number": 1,
+						"name": "Episode 5",
+						"air_date": "2021-05-06",
+						"runtime": 30
+					},
+					{
+						"id": 2898371,
+						"episode_number": 6,
+						"season_number": 1,
+						"name": "Episode 6",
+						"air_date": "2021-05-13",
+						"runtime": 30
+					},
+					{
+						"id": 2942689,
+						"episode_number": 7,
+						"season_number": 1,
+						"name": "Episode 7",
+						"air_date": "2021-05-20",
+						"runtime": 30
+					},
+					{
+						"id": 2942691,
+						"episode_number": 8,
+						"season_number": 1,
+						"name": "Episode 8",
+						"air_date": "2021-05-27",
+						"runtime": 30
+					},
+					{
+						"id": 2971932,
+						"episode_number": 9,
+						"season_number": 1,
+						"name": "Episode 9",
+						"air_date": "2021-06-03",
+						"runtime": 30
+					},
+					{
+						"id": 2971933,
+						"episode_number": 10,
+						"season_number": 1,
+						"name": "Episode 10",
+						"air_date": "2021-06-10",
+						"runtime": 30
+					}
+				]
+			},
+			"310324/1": {
+				"episodes": [
+					{
+						"id": 6825666,
+						"episode_number": 1,
+						"season_number": 1,
+						"name": "Episode 1",
+						"air_date": "2010-12-03",
+						"runtime": null
+					}
+				]
+			},
+			"310324/2": {
+				"episodes": [
+					{
+						"id": 6825670,
+						"episode_number": 1,
+						"season_number": 2,
+						"name": "Episode 1",
+						"air_date": "2011-12-02",
+						"runtime": null
+					}
+				]
+			},
+			"310324/3": {
+				"episodes": [
+					{
+						"id": 6825671,
+						"episode_number": 1,
+						"season_number": 3,
+						"name": "Episode 1",
+						"air_date": "2012-12-07",
+						"runtime": null
+					}
+				]
+			},
+			"310324/4": {
+				"episodes": [
+					{
+						"id": 6825672,
+						"episode_number": 1,
+						"season_number": 4,
+						"name": "Episode 1",
+						"air_date": "2013-12-06",
+						"runtime": null
+					}
+				]
+			},
+			"310324/5": {
+				"episodes": [
+					{
+						"id": 6825673,
+						"episode_number": 1,
+						"season_number": 5,
+						"name": "Episode 1",
+						"air_date": "2014-12-06",
+						"runtime": null
+					}
+				]
+			},
+			"310324/6": {
+				"episodes": [
+					{
+						"id": 6825674,
+						"episode_number": 1,
+						"season_number": 6,
+						"name": "Episode 1",
+						"air_date": "2015-12-06",
+						"runtime": null
+					}
+				]
+			},
+			"310324/7": {
+				"episodes": [
+					{
+						"id": 6825675,
+						"episode_number": 1,
+						"season_number": 7,
+						"name": "Episode 1",
+						"air_date": "2019-12-03",
+						"runtime": null
+					}
+				]
+			},
+			"310324/8": {
+				"episodes": [
+					{
+						"id": 6825677,
+						"episode_number": 1,
+						"season_number": 8,
+						"name": "Episode 1",
+						"air_date": "2022-05-30",
+						"runtime": null
+					}
+				]
+			},
+			"310324/9": {
+				"episodes": [
+					{
+						"id": 6825678,
+						"episode_number": 1,
+						"season_number": 9,
+						"name": "Episode 1",
+						"air_date": "2023-06-13",
+						"runtime": null
+					}
+				]
+			},
+			"310324/10": {
+				"episodes": [
+					{
+						"id": 6825679,
+						"episode_number": 1,
+						"season_number": 10,
+						"name": "Episode 1",
+						"air_date": "2024-06-03",
+						"runtime": null
+					}
+				]
+			}
+		},
+		"seasonTranslations": {},
+		"episodeGroups": {
+			"310324": {
+				"id": 310324,
+				"results": []
+			},
+			"310383": {
+				"id": 310383,
+				"results": []
+			}
+		},
+		"episodeGroup": {},
+		"seasonEpisodes": {},
+		"identifier": {},
+		"searchTv": {
+			"elle": {
+				"page": 1,
+				"results": [
+					{
+						"id": 254420,
+						"name": "Elle",
+						"adult": false,
+						"overview": "Before Elle Woods was a fish-out-of-water at Harvard, we meet her in 1995 in the tumultuous waters of high school where she encounters tricky friendships, forbidden romance, and questionable fashion choices. In this unexpected chapter of her adolescence, we learn about the experiences that shaped Elle into the iconic young woman we've come to know and love.",
+						"softcore": false,
+						"genre_ids": [35, 18],
+						"popularity": 12.078,
+						"vote_count": 106,
+						"poster_path": "/dpH7Lyrs7z7MlTGgfeibryGnWAv.jpg",
+						"vote_average": 7.736,
+						"backdrop_path": "/truh4rtTUdRVYGeT0n17dxvdv41.jpg",
+						"original_name": "Elle",
+						"first_air_date": "2026-07-01",
+						"origin_country": ["CA", "US"],
+						"original_language": "en"
+					},
+					{
+						"id": 310383,
+						"name": "Elle Style Awards",
+						"adult": false,
+						"overview": "The Elle Style Awards is a prestigious annual event hosted by ELLE magazine that celebrates excellence in fashion, entertainment, and culture. Often referred to as \"the Oscars of the fashion world,\" the ceremony honors the most stylish and influential figures, including designers, actors, musicians, and models.",
+						"softcore": false,
+						"genre_ids": [],
+						"popularity": 3.7427,
+						"vote_count": 0,
+						"poster_path": "/hX3PItqDpdj1MYwv0YzawvY8EbF.jpg",
+						"vote_average": 0,
+						"backdrop_path": null,
+						"original_name": "Elle Style Awards",
+						"first_air_date": "1997-09-15",
+						"origin_country": ["US"],
+						"original_language": "en"
+					},
+					{
+						"id": 121649,
+						"name": "Elle Maloush Kbeer",
+						"adult": false,
+						"overview": "As Ghazal's father forces her to marry a wealthy businessman despite the big age difference between them, the circumstances force her to toughen up in order to deal with those around her, as she gets to know the young man Seif El Khedewy and falls for him.",
+						"softcore": false,
+						"genre_ids": [18],
+						"popularity": 8.0218,
+						"vote_count": 1,
+						"poster_path": "/ccZwpp4PdsA45ctUMLuprc1Stbc.jpg",
+						"vote_average": 10,
+						"backdrop_path": "/xxJIwmsKATW32ctrKcO7txTvIiK.jpg",
+						"original_name": "اللي مالوش كبير",
+						"first_air_date": "2021-04-12",
+						"origin_country": ["EG"],
+						"original_language": "ar"
+					},
+					{
+						"id": 114726,
+						"name": "Elle a dit oui",
+						"adult": false,
+						"overview": "",
+						"softcore": false,
+						"genre_ids": [10764],
+						"popularity": 1.7957,
+						"vote_count": 0,
+						"poster_path": "/w5jf5Mh7yxHjioZntQ5gpg4UywA.jpg",
+						"vote_average": 0,
+						"backdrop_path": "/ibqt0tO3fyTiPJy0QlePFJbwX9i.jpg",
+						"original_name": "Elle a dit oui",
+						"first_air_date": "2021-04-08",
+						"origin_country": ["CA"],
+						"original_language": "fr"
+					},
+					{
+						"id": 310324,
+						"name": "Elle Style Awards Turkiye",
+						"adult": false,
+						"overview": "",
+						"softcore": false,
+						"genre_ids": [],
+						"popularity": 2.2544,
+						"vote_count": 0,
+						"poster_path": "/hX3PItqDpdj1MYwv0YzawvY8EbF.jpg",
+						"vote_average": 0,
+						"backdrop_path": null,
+						"original_name": "Elle Style Awards Turkiye",
+						"first_air_date": "2010-12-03",
+						"origin_country": ["TR"],
+						"original_language": "tr"
+					},
+					{
+						"id": 221778,
+						"name": "(S)He",
+						"adult": false,
+						"overview": "(S)HE is the story of a transgender child named Juju, a girl born into a boy’s body. With the onset of puberty, JuJu’s discomfort explodes. Our film follows a child’s struggle to get her parents and friends to accept her true gender, as she transitions from boy to girl. But in this tiny rural town, where everyone knows everyone else, it’s an impossible challenge. Juju will have to move in with her mother while her parents break up. Juju becomes Emma, and sings in a rock band at her new high school. With everyone seeing her as a girl, she’ starts to blossom. But as her popularity grows, social networking sit’s rekindle the nightmare she thought she’d left behind...",
+						"softcore": false,
+						"genre_ids": [18],
+						"popularity": 1.1911,
+						"vote_count": 0,
+						"poster_path": "/nD2GpealOKYPY3pQj87cattN7at.jpg",
+						"vote_average": 0,
+						"backdrop_path": "/uyghypNgMp6HmAuYGBsPxAX8rIG.jpg",
+						"original_name": "Il est elle",
+						"first_air_date": "2020-11-19",
+						"origin_country": ["BE"],
+						"original_language": "fr"
+					},
+					{
+						"id": 87753,
+						"name": "Un avion sans elle",
+						"adult": false,
+						"overview": "",
+						"softcore": false,
+						"genre_ids": [18, 9648],
+						"popularity": 1.5122,
+						"vote_count": 8,
+						"poster_path": "/9r81orKCBCxsVdRuPEkgQdUQBJQ.jpg",
+						"vote_average": 5.9,
+						"backdrop_path": "/3zUhEC4Kfeh6y83WQvKc5XtIc0x.jpg",
+						"original_name": "Un avion sans elle",
+						"first_air_date": "2019-03-26",
+						"origin_country": ["FR"],
+						"original_language": "fr"
+					},
+					{
+						"id": 220355,
+						"name": "Elle parle d'Elle",
+						"adult": false,
+						"overview": "",
+						"softcore": false,
+						"genre_ids": [99],
+						"popularity": 1.137,
+						"vote_count": 0,
+						"poster_path": "/81t5LwCgqMfnsetfJkjnHCnTJAJ.jpg",
+						"vote_average": 0,
+						"backdrop_path": "/6KiyKidRS8OLxEutN8CUeMvyDd9.jpg",
+						"original_name": "Elle parle d'Elle",
+						"first_air_date": "2021-12-13",
+						"origin_country": ["FR"],
+						"original_language": "fr"
+					},
+					{
+						"id": 282470,
+						"name": "The Elle Duncan Show",
+						"adult": false,
+						"overview": "Elle Duncan and Gary Striewski dig through all things interesting and weird in the world of sports every Monday and Thursday, reacting to the biggest storylines and dissecting viral content around the biggest teams and players.",
+						"softcore": false,
+						"genre_ids": [10767],
+						"popularity": 0.9494,
+						"vote_count": 0,
+						"poster_path": "/2JdgrjUFotcj551sPTIQ3gHaFsM.jpg",
+						"vote_average": 0,
+						"backdrop_path": "/4M3nvGXmoQ8VSKmlWvaQPMWJLXU.jpg",
+						"original_name": "The Elle Duncan Show",
+						"first_air_date": "2023-09-13",
+						"origin_country": ["US"],
+						"original_language": "en"
+					},
+					{
+						"id": 320050,
+						"name": "Plus fort qu'elle",
+						"adult": false,
+						"overview": "",
+						"softcore": false,
+						"genre_ids": [18, 9648],
+						"popularity": 1.1347,
+						"vote_count": 0,
+						"poster_path": "/hHKos6Kcs9ZQ33yJePT7jU51Ymh.jpg",
+						"vote_average": 0,
+						"backdrop_path": "/oYkRZr2kYNM253WA5eMNhRrQ9x5.jpg",
+						"original_name": "Plus fort qu'elle",
+						"first_air_date": "2026-11-05",
+						"origin_country": ["FR"],
+						"original_language": "fr"
+					},
+					{
+						"id": 344526,
+						"name": "Elle(s)",
+						"adult": false,
+						"overview": "Adapted from the graphic novel by Kid Toussaint and Aveline Stokart, the eight-episode coming-of-age series follows 15-year-old Elle as she navigates the challenges of adolescence until her subconscious begins to take control. Aimed at 9–12-year-olds, Elle(s) marks GO-N’s first project specifically targeting this audience.",
+						"softcore": false,
+						"genre_ids": [],
+						"popularity": 0.1828,
+						"vote_count": 0,
+						"poster_path": null,
+						"vote_average": 0,
+						"backdrop_path": null,
+						"original_name": "Elle(s)",
+						"first_air_date": "",
+						"origin_country": ["US"],
+						"original_language": "en"
+					},
+					{
+						"id": 214397,
+						"name": "Elle's Kitchen",
+						"adult": false,
+						"overview": "Adriana, a young, inspired, and ambitious French-Senegalese chef, dreams of Michelin stars. Until the day she finds herself unwittingly partnered with Jeff and Angèle Rubens, a brother and sister who run an illegal gambling den. Having taken over the restaurant, they recognize the potential of the place and Adriana's talent, and create a poker game in the back room that quickly becomes legendary. The restaurant then becomes the center of their business and their burgeoning empire. Witness to, and then unwitting accomplice in, the criminal activities of her new partners, Adriana fights by any means necessary to regain control of her life and her restaurant, Ballast.",
+						"softcore": false,
+						"genre_ids": [18],
+						"popularity": 2.2576,
+						"vote_count": 10,
+						"poster_path": "/73dhIN2DsgAygDkIjG58lS5B6N0.jpg",
+						"vote_average": 6.4,
+						"backdrop_path": "/7wmnrQb106cKp9yZ4819V9KkHdM.jpg",
+						"original_name": "Cuisine interne",
+						"first_air_date": "2022-11-13",
+						"origin_country": ["FR"],
+						"original_language": "fr"
+					},
+					{
+						"id": 7365,
+						"name": "Legally Blonde – The Musical: The Search for Elle Woods",
+						"adult": false,
+						"overview": "Legally Blonde — The Musical: The Search for Elle Woods is an MTV program created in order to cast an actress to replace Laura Bell Bundy in the role of Elle Woods in the Broadway production of Legally Blonde – The Musical. The show debuted on June 2, 2008.\n\nThe winner of the show, Bailey Hanks, in addition to being cast in the role, was given the opportunity to record her own single of the musical's first-act closer, \"So Much Better\". The show concluded on July 21, 2008. Autumn Hurlbert was the runner up. She served as Hanks' understudy and performed in the ensemble of the show. Bundy's last performance in the musical was on July 20, 2008. Hanks began performances on July 23, 2008 and remained with the show until it closed on October 19, 2008.\n\nTwo other show finalists — Rhiannon Hansen and Lauren Zakrin, performed in the Legally Blonde National tour. Hansen played Margot in the musical and Zakrin performed in the ensemble as well serving as understudy to Becky Gulsvig as Elle Woods.\n\nThe show began with 15 contestants. All except the winner were eliminated over nine episodes, in which they performed songs and faced other challenges. A three-judge panel made the elimination decisions. Most episodes involved a small prize for the winner of the challenge.",
+						"softcore": false,
+						"genre_ids": [10764],
+						"popularity": 1.367,
+						"vote_count": 1,
+						"poster_path": "/kdcosNg1JFVCMo8BkU2C6xUU1RM.jpg",
+						"vote_average": 10,
+						"backdrop_path": "/m47J2n2DXzaLouZAOSGL1Dl4au1.jpg",
+						"original_name": "Legally Blonde – The Musical: The Search for Elle Woods",
+						"first_air_date": "2008-06-02",
+						"origin_country": ["US"],
+						"original_language": "en"
+					},
+					{
+						"id": 37089,
+						"name": "Elle & Tito: The Married Life",
+						"adult": false,
+						"overview": "",
+						"softcore": false,
+						"genre_ids": [],
+						"popularity": 0.0487,
+						"vote_count": 0,
+						"poster_path": null,
+						"vote_average": 0,
+						"backdrop_path": null,
+						"original_name": "Elle & Tito: The Married Life",
+						"first_air_date": "2010-03-29",
+						"origin_country": ["US"],
+						"original_language": "en"
+					},
+					{
+						"id": 47935,
+						"name": "La France Telle Qu'Elle Est",
+						"adult": false,
+						"overview": "",
+						"softcore": false,
+						"genre_ids": [],
+						"popularity": 0.0464,
+						"vote_count": 0,
+						"poster_path": null,
+						"vote_average": 0,
+						"backdrop_path": null,
+						"original_name": "La France Telle Qu'Elle Est",
+						"first_air_date": "",
+						"origin_country": ["GB"],
+						"original_language": "en"
+					},
+					{
+						"id": 153845,
+						"name": "Gaspard Proust - Elle est pas belle la vie ?",
+						"adult": false,
+						"overview": "",
+						"softcore": false,
+						"genre_ids": [],
+						"popularity": 0.3719,
+						"vote_count": 0,
+						"poster_path": "/rOXwNkNeRk9n7Isi6ZsmcgUCo4L.jpg",
+						"vote_average": 0,
+						"backdrop_path": null,
+						"original_name": "Gaspard Proust - Elle est pas belle la vie ?",
+						"first_air_date": "2012-09-08",
+						"origin_country": ["FR"],
+						"original_language": "fr"
+					},
+					{
+						"id": 118499,
+						"name": "Georges Brassens - Elle est à toi cette chanson 1954 à 1979",
+						"adult": false,
+						"overview": "",
+						"softcore": false,
+						"genre_ids": [99],
+						"popularity": 0.5996,
+						"vote_count": 1,
+						"poster_path": "/zb6GktRViZ00v3RH1JFacZUjMkF.jpg",
+						"vote_average": 9,
+						"backdrop_path": "/4ShAHDUnV4rJCeeDRjqUGyYWNw9.jpg",
+						"original_name": "Georges Brassens - Elle est à toi cette chanson 1954 à 1979",
+						"first_air_date": "1954-02-01",
+						"origin_country": ["FR"],
+						"original_language": "fr"
+					},
+					{
+						"id": 258660,
+						"name": "L'Atlantide a-t-elle vraiment existé ?",
+						"adult": false,
+						"overview": "",
+						"softcore": false,
+						"genre_ids": [99, 9648],
+						"popularity": 0.0753,
+						"vote_count": 0,
+						"poster_path": "/fPC1pxHCWNfEUVe0KHc4sVSKxhC.jpg",
+						"vote_average": 0,
+						"backdrop_path": "/nMzxbQ9ecAhqZsK68S4vI61EM9g.jpg",
+						"original_name": "L'Atlantide a-t-elle vraiment existé ?",
+						"first_air_date": "2024-07-10",
+						"origin_country": ["FR"],
+						"original_language": "fr"
+					},
+					{
+						"id": 484,
+						"name": "Murder, She Wrote",
+						"adult": false,
+						"overview": "An unassuming mystery writer turned sleuth uses her professional insight to help solve real-life homicide cases.",
+						"softcore": false,
+						"genre_ids": [9648, 80, 18],
+						"popularity": 42.7051,
+						"vote_count": 496,
+						"poster_path": "/3UxBFG4fiuZ0P9n2sCrjXh64Avy.jpg",
+						"vote_average": 7.508,
+						"backdrop_path": "/eciikZDLyEBQanGh3zpGNuYHtQ3.jpg",
+						"original_name": "Murder, She Wrote",
+						"first_air_date": "1984-09-30",
+						"origin_country": ["US"],
+						"original_language": "en"
+					},
+					{
+						"id": 562,
+						"name": "The Ellen DeGeneres Show",
+						"adult": false,
+						"overview": "The Ellen DeGeneres Show, often shortened to just Ellen, is an American television talk show hosted by comedian/actress Ellen DeGeneres.",
+						"softcore": false,
+						"genre_ids": [35, 10767],
+						"popularity": 48.8048,
+						"vote_count": 187,
+						"poster_path": "/PhUYIGUUk1RzWq2Aw3TqH65McE.jpg",
+						"vote_average": 5.511,
+						"backdrop_path": "/3jMCaxKK4r5A5gu196dCCrk5d6X.jpg",
+						"original_name": "The Ellen DeGeneres Show",
+						"first_air_date": "2003-09-08",
+						"origin_country": ["US"],
+						"original_language": "en"
+					}
+				],
+				"total_pages": 9,
+				"total_results": 171
+			},
+			"Elle Maloush Kbeer": {
+				"page": 1,
+				"results": [
+					{
+						"id": 121649,
+						"name": "Elle Maloush Kbeer",
+						"adult": false,
+						"overview": "As Ghazal's father forces her to marry a wealthy businessman despite the big age difference between them, the circumstances force her to toughen up in order to deal with those around her, as she gets to know the young man Seif El Khedewy and falls for him.",
+						"softcore": false,
+						"genre_ids": [18],
+						"popularity": 8.0218,
+						"vote_count": 1,
+						"poster_path": "/ccZwpp4PdsA45ctUMLuprc1Stbc.jpg",
+						"vote_average": 10,
+						"backdrop_path": "/xxJIwmsKATW32ctrKcO7txTvIiK.jpg",
+						"original_name": "اللي مالوش كبير",
+						"first_air_date": "2021-04-12",
+						"origin_country": ["EG"],
+						"original_language": "ar"
+					}
+				],
+				"total_pages": 1,
+				"total_results": 1
+			}
+		},
+		"imdbSeries": {
+			"tt28419733": {
+				"titleType": "tvSeries",
+				"title": "Without a Guardian",
+				"episodes": []
+			}
+		},
+		"episodeIds": {},
+		"tvdbEpisodes": {
+			"450048": {
+				"data": {
+					"episodes": [
+						{
+							"id": 10957267,
+							"name": "Pilot",
+							"aired": "2026-07-01",
+							"runtime": 49,
+							"number": 1,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 11629345,
+							"name": "No Silly, I Go Here",
+							"aired": "2026-07-01",
+							"runtime": 43,
+							"number": 2,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 11629346,
+							"name": "You're Not The Girl I Thought You Were",
+							"aired": "2026-07-01",
+							"runtime": 51,
+							"number": 3,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 11629347,
+							"name": "I'm Not Afraid Of A Challenge",
+							"aired": "2026-07-01",
+							"runtime": 48,
+							"number": 4,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 11629348,
+							"name": "Trust Me, I Can Handle Anything",
+							"aired": "2026-07-01",
+							"runtime": 46,
+							"number": 5,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 11629349,
+							"name": "Whoever Said Orange Is The New Pink Was Seriously Disturbed",
+							"aired": "2026-07-01",
+							"runtime": 49,
+							"number": 6,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 11629350,
+							"name": "You Picked The Wrong Girl",
+							"aired": "2026-07-01",
+							"runtime": 47,
+							"number": 7,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 11629352,
+							"name": "What, Like It's Hard",
+							"aired": "2026-07-01",
+							"runtime": 56,
+							"number": 8,
+							"seasonNumber": 1,
+							"isMovie": 0
+						}
+					]
+				}
+			}
+		},
+		"tvdbSeriesOf": {
+			"tt28419733": {
+				"data": []
+			}
+		},
+		"findTvdbSeries": {},
+		"namesakeSeries": {},
+		"anime": {
+			"fribb": [],
+			"titles": []
+		}
+	},
+	"requests": [
+		{
+			"name": "Elle (2026) S01 720p - PW",
+			"hash": "d359602690975f33b7c088e6a88afdc9a709f4d3",
+			"imdbId": "tt32020831",
+			"files": [
+				{
+					"path": "Elle (2026) Season 1 Episode 1- TBA - PrimeWire.mp4",
+					"folder": null
+				},
+				{
+					"path": "Elle (2026) Season 1 Episode 2- Episode 2 - PrimeWire.mp4",
+					"folder": null
+				},
+				{
+					"path": "Elle (2026) Season 1 Episode 3- Episode 3 - PrimeWire.mp4",
+					"folder": null
+				},
+				{
+					"path": "Elle (2026) Season 1 Episode 4- Episode 4 - PrimeWire.mp4",
+					"folder": null
+				},
+				{
+					"path": "Elle (2026) Season 1 Episode 5- Episode 5 - PrimeWire.mp4",
+					"folder": null
+				},
+				{
+					"path": "Elle (2026) Season 1 Episode 6- Episode 6 - PrimeWire.mp4",
+					"folder": null
+				},
+				{
+					"path": "Elle (2026) Season 1 Episode 7- Episode 7 - PrimeWire.mp4",
+					"folder": null
+				},
+				{
+					"path": "Elle (2026) Season 1 Episode 8- Episode 8 - PrimeWire.mp4",
+					"folder": null
+				}
+			],
+			"parts": true,
+			"shows": true
+		}
+	]
+}

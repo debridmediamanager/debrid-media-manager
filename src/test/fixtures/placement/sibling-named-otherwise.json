@@ -1,0 +1,3907 @@
+{
+	"answers": {
+		"episodeShow": {
+			"tt0086824": null
+		},
+		"find": {
+			"tt0086824": {
+				"tv_results": [
+					{
+						"id": 1013,
+						"name": "Voltron: Defender of the Universe",
+						"adult": false,
+						"overview": "Five lion robots and their pilots defend the planet Arus and the galaxy from evil King Zarkon.",
+						"softcore": false,
+						"genre_ids": [16, 10765, 10762],
+						"media_type": "tv",
+						"popularity": 12.3026,
+						"vote_count": 73,
+						"poster_path": "/4OrMFtFaxH3rGT2bSx3xvSO7VAl.jpg",
+						"vote_average": 7.8,
+						"backdrop_path": "/o9YihUmYXCafY1XgT9FJltW1DXZ.jpg",
+						"original_name": "Voltron: Defender of the Universe",
+						"first_air_date": "1984-09-10",
+						"origin_country": ["US", "JP"],
+						"original_language": "en"
+					}
+				],
+				"movie_results": [],
+				"person_results": [],
+				"tv_season_results": [],
+				"tv_episode_results": []
+			}
+		},
+		"show": {
+			"1013": {
+				"id": 1013,
+				"name": "Voltron: Defender of the Universe",
+				"original_name": "Voltron: Defender of the Universe",
+				"first_air_date": "1984-09-10",
+				"original_language": "en",
+				"origin_country": ["US", "JP"],
+				"genres": [
+					{
+						"id": 16,
+						"name": "Animation"
+					},
+					{
+						"id": 10765,
+						"name": "Sci-Fi & Fantasy"
+					},
+					{
+						"id": 10762,
+						"name": "Kids"
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"id": 10891,
+							"name": "giant robot"
+						},
+						{
+							"id": 11272,
+							"name": "piloted robot"
+						},
+						{
+							"id": 14544,
+							"name": "robot"
+						},
+						{
+							"id": 194008,
+							"name": "edited from tv series"
+						},
+						{
+							"id": 211713,
+							"name": "super robot"
+						},
+						{
+							"id": 222243,
+							"name": "based on anime"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt0086824",
+					"tvdb_id": 78646,
+					"tvrage_id": 6521,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": "/en/voltron",
+					"wikidata_id": "Q60768356",
+					"freebase_mid": "/m/019tb5",
+					"instagram_id": null
+				},
+				"networks": [
+					{
+						"id": 184,
+						"name": "Syndication",
+						"logo_path": null,
+						"origin_country": "US"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "Voltron: Difensore dell'universo",
+							"iso_3166_1": "IT"
+						},
+						{
+							"type": "",
+							"title": "Voltron",
+							"iso_3166_1": "US"
+						}
+					]
+				},
+				"seasons": [
+					{
+						"id": 2898,
+						"name": "Specials",
+						"air_date": "2006-09-26",
+						"overview": "",
+						"poster_path": "/t88G7FRYPrhRM8FDZgY2rreOukA.jpg",
+						"vote_average": 0,
+						"episode_count": 1,
+						"season_number": 0
+					},
+					{
+						"id": 2895,
+						"name": "Lion Force: Part 1",
+						"air_date": "1984-09-10",
+						"overview": "",
+						"poster_path": "/gQhSOPyMposz2odL240f9oUo5Lt.jpg",
+						"vote_average": 6.7,
+						"episode_count": 52,
+						"season_number": 1
+					},
+					{
+						"id": 2896,
+						"name": "Lion Force: Part 2",
+						"air_date": "1985-10-21",
+						"overview": "",
+						"poster_path": "/mDWKs1IRIHauaj4Hu1L5SHH33L9.jpg",
+						"vote_average": 0,
+						"episode_count": 20,
+						"season_number": 2
+					}
+				],
+				"status": "Ended",
+				"last_episode_to_air": {
+					"id": 54040,
+					"name": "Breakin' Up Is Hard to Doom",
+					"runtime": 22,
+					"show_id": 1013,
+					"air_date": "1985-11-18",
+					"overview": "Voltron continues the attack on Planet Doom with Merla's help. This time, Lotor is by her side, ready to take on his father and lead Voltron though Haggar's traps.",
+					"still_path": null,
+					"vote_count": 0,
+					"episode_type": "finale",
+					"vote_average": 0,
+					"season_number": 2,
+					"episode_number": 20,
+					"production_code": ""
+				},
+				"next_episode_to_air": null,
+				"number_of_seasons": 2
+			},
+			"13784": {
+				"id": 13784,
+				"name": "Beast King GoLion",
+				"original_name": "百獣王ゴライオン",
+				"first_air_date": "1981-03-04",
+				"original_language": "ja",
+				"origin_country": ["JP"],
+				"genres": [
+					{
+						"id": 16,
+						"name": "Animation"
+					},
+					{
+						"id": 10759,
+						"name": "Action & Adventure"
+					},
+					{
+						"id": 10765,
+						"name": "Sci-Fi & Fantasy"
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"id": 10046,
+							"name": "mecha"
+						},
+						{
+							"id": 10158,
+							"name": "alien planet"
+						},
+						{
+							"id": 11272,
+							"name": "piloted robot"
+						},
+						{
+							"id": 14909,
+							"name": "alien invasion"
+						},
+						{
+							"id": 208731,
+							"name": "world war iii"
+						},
+						{
+							"id": 210024,
+							"name": "anime"
+						},
+						{
+							"id": 211713,
+							"name": "super robot"
+						},
+						{
+							"id": 251351,
+							"name": "robotic animal"
+						},
+						{
+							"id": 303848,
+							"name": "alien robot"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": "tt0137287",
+					"tvdb_id": 147921,
+					"tvrage_id": null,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": "/en/golion",
+					"wikidata_id": "Q707001",
+					"freebase_mid": "/m/0d_xhs",
+					"instagram_id": null
+				},
+				"networks": [
+					{
+						"id": 98,
+						"name": "TV Tokyo",
+						"logo_path": "/jnuO8pZNEBLEq5YaOP1f5OkmG91.png",
+						"origin_country": "JP"
+					},
+					{
+						"id": 6633,
+						"name": "Tokyo Channel 12",
+						"logo_path": "/4PjLiv0vGFmvjss6uYnEwBf89zE.png",
+						"origin_country": "JP"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "百兽王",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "",
+							"title": "百兽王GoLion",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "",
+							"title": "战神金刚",
+							"iso_3166_1": "CN"
+						},
+						{
+							"type": "romaji",
+							"title": "Hyakujuu Ou Golion",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "romaji",
+							"title": "Hyakujū Ō Golion",
+							"iso_3166_1": "JP"
+						},
+						{
+							"type": "",
+							"title": "미래용사 볼트론",
+							"iso_3166_1": "KR"
+						},
+						{
+							"type": "",
+							"title": "Go Lion",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "",
+							"title": "Lion Force Voltron",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "Literal translation",
+							"title": "Hundred-Beast King Five Lion",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "",
+							"title": "Voltron: Defender of the Universe",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "",
+							"title": "King of Beasts Golion",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "",
+							"title": "Lion Voltron",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "",
+							"title": "Voltron III",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "",
+							"title": "GoLion",
+							"iso_3166_1": "US"
+						}
+					]
+				},
+				"seasons": [
+					{
+						"id": 24904,
+						"name": "Season 1",
+						"air_date": "1981-03-04",
+						"overview": "",
+						"poster_path": "/ahmRkFqFb7ZbFg9SbEFoTeogW7Y.jpg",
+						"vote_average": 0,
+						"episode_count": 52,
+						"season_number": 1
+					}
+				],
+				"status": "Ended",
+				"last_episode_to_air": {
+					"id": 505843,
+					"name": "Burn Galra Castle",
+					"runtime": 22,
+					"show_id": 13784,
+					"air_date": "1982-02-24",
+					"overview": "With assistance from Princess Amue and Ryou Shirogane on the ground, the final assault is underway. Raible transforms Castle Gradam into a flying fortress to join the fight as Sincline’s officers beg to surrender but are ruthlessly destroyed by an enraged Sincline. As the Castle Galra begins to fall, Shirogane seeks personal revenge on Sincline for the death of his brother as the two fall from the top of the crumbling castle! With the universe free once again, GoLion is assembled as a shrine but the team skips the ceremony for some well earned relaxation and reflection…",
+					"still_path": null,
+					"vote_count": 0,
+					"episode_type": "finale",
+					"vote_average": 0,
+					"season_number": 1,
+					"episode_number": 52,
+					"production_code": ""
+				},
+				"next_episode_to_air": null,
+				"number_of_seasons": 1
+			},
+			"95477": {
+				"id": 95477,
+				"name": "Vehicle Force Voltron",
+				"original_name": "Vehicle Force Voltron",
+				"first_air_date": "1984-09-14",
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 16,
+						"name": "Animation"
+					},
+					{
+						"id": 10765,
+						"name": "Sci-Fi & Fantasy"
+					}
+				],
+				"keywords": {
+					"results": [
+						{
+							"id": 10891,
+							"name": "giant robot"
+						},
+						{
+							"id": 11272,
+							"name": "piloted robot"
+						},
+						{
+							"id": 194008,
+							"name": "edited from tv series"
+						}
+					]
+				},
+				"external_ids": {
+					"imdb_id": null,
+					"tvdb_id": 83414,
+					"tvrage_id": null,
+					"twitter_id": null,
+					"facebook_id": null,
+					"freebase_id": null,
+					"wikidata_id": null,
+					"freebase_mid": null,
+					"instagram_id": null
+				},
+				"networks": [
+					{
+						"id": 184,
+						"name": "Syndication",
+						"logo_path": null,
+						"origin_country": "US"
+					}
+				],
+				"alternative_titles": {
+					"results": [
+						{
+							"type": "",
+							"title": "Voltron: Defender of the Universe Season 2",
+							"iso_3166_1": "US"
+						},
+						{
+							"type": "",
+							"title": "Voltron: Defender of the Universe",
+							"iso_3166_1": "US"
+						}
+					]
+				},
+				"seasons": [
+					{
+						"id": 135863,
+						"name": "Specials",
+						"air_date": "1986-09-10",
+						"overview": "",
+						"poster_path": "/2EiDvXZuSBO5YSzQD0ss6TDUXPT.jpg",
+						"vote_average": 0,
+						"episode_count": 2,
+						"season_number": 0
+					},
+					{
+						"id": 135854,
+						"name": "Season 1",
+						"air_date": "1984-09-14",
+						"overview": "",
+						"poster_path": "/EoLocd16LGHtBOcaeVzkKEGDmL.jpg",
+						"vote_average": 6.8,
+						"episode_count": 52,
+						"season_number": 1
+					}
+				],
+				"status": "Ended",
+				"last_episode_to_air": {
+					"id": 1984306,
+					"name": "In the Enemy Camp",
+					"runtime": 25,
+					"show_id": 95477,
+					"air_date": "1985-03-05",
+					"overview": "Commander Hawkins finally convinces the Drule Empire to engage in peace talks. Bravely going to Captain Mongo's ship alone, he convinces the Drule leader of his good intentions. Before they can finalize a plan for joint exploration of space, Brak decides to use the peace talks as a distraction to launch an attack on the Voltron Force.",
+					"still_path": "/2c1FxTJ9rjjrpBfApjpYBkU8lFn.jpg",
+					"vote_count": 1,
+					"episode_type": "standard",
+					"vote_average": 6,
+					"season_number": 1,
+					"episode_number": 15,
+					"production_code": ""
+				},
+				"next_episode_to_air": null,
+				"number_of_seasons": 1
+			}
+		},
+		"season": {
+			"1013/0": {
+				"episodes": [
+					{
+						"id": 53942,
+						"episode_number": 1,
+						"season_number": 0,
+						"name": "The Voltron Trilogy - Original TV Pilot",
+						"air_date": "2006-09-26",
+						"runtime": 22
+					}
+				]
+			},
+			"1013/1": {
+				"episodes": [
+					{
+						"id": 53978,
+						"episode_number": 1,
+						"season_number": 1,
+						"name": "Space Explorers Captured",
+						"air_date": "1984-09-10",
+						"runtime": 22
+					},
+					{
+						"id": 53979,
+						"episode_number": 2,
+						"season_number": 1,
+						"name": "Escape to Another Planet",
+						"air_date": "1984-09-11",
+						"runtime": 22
+					},
+					{
+						"id": 53980,
+						"episode_number": 3,
+						"season_number": 1,
+						"name": "A Ghost and Four Keys",
+						"air_date": "1984-09-12",
+						"runtime": 22
+					},
+					{
+						"id": 53981,
+						"episode_number": 4,
+						"season_number": 1,
+						"name": "The Missing Key",
+						"air_date": "1984-09-13",
+						"runtime": 22
+					},
+					{
+						"id": 53982,
+						"episode_number": 5,
+						"season_number": 1,
+						"name": "Princess Joins Up",
+						"air_date": "1984-09-14",
+						"runtime": 22
+					},
+					{
+						"id": 53983,
+						"episode_number": 6,
+						"season_number": 1,
+						"name": "The Right Arm of Voltron",
+						"air_date": "1984-09-17",
+						"runtime": 22
+					},
+					{
+						"id": 53969,
+						"episode_number": 7,
+						"season_number": 1,
+						"name": "The Lion Has New Claws",
+						"air_date": "1984-09-18",
+						"runtime": 22
+					},
+					{
+						"id": 53984,
+						"episode_number": 8,
+						"season_number": 1,
+						"name": "The Stolen Lion",
+						"air_date": "1984-09-26",
+						"runtime": 22
+					},
+					{
+						"id": 53964,
+						"episode_number": 9,
+						"season_number": 1,
+						"name": "A Pretty Spy",
+						"air_date": "1984-09-27",
+						"runtime": 22
+					},
+					{
+						"id": 53961,
+						"episode_number": 10,
+						"season_number": 1,
+						"name": "Secret of the White Lion",
+						"air_date": "1984-09-28",
+						"runtime": 22
+					},
+					{
+						"id": 53963,
+						"episode_number": 11,
+						"season_number": 1,
+						"name": "Surrender",
+						"air_date": "1984-10-01",
+						"runtime": 22
+					},
+					{
+						"id": 54020,
+						"episode_number": 12,
+						"season_number": 1,
+						"name": "Bad Birthday Party",
+						"air_date": "1984-10-08",
+						"runtime": 22
+					},
+					{
+						"id": 53985,
+						"episode_number": 13,
+						"season_number": 1,
+						"name": "The Witch Gets a Facelift",
+						"air_date": "1984-10-12",
+						"runtime": 22
+					},
+					{
+						"id": 53986,
+						"episode_number": 14,
+						"season_number": 1,
+						"name": "Yurak Gets His Pink Slip",
+						"air_date": "1984-10-02",
+						"runtime": 22
+					},
+					{
+						"id": 53987,
+						"episode_number": 15,
+						"season_number": 1,
+						"name": "Give Me Your Princess",
+						"air_date": "1984-10-03",
+						"runtime": 22
+					},
+					{
+						"id": 53988,
+						"episode_number": 16,
+						"season_number": 1,
+						"name": "Bridge on the River Chozzerai",
+						"air_date": "1984-10-04",
+						"runtime": 22
+					},
+					{
+						"id": 54007,
+						"episode_number": 17,
+						"season_number": 1,
+						"name": "My Brother Is a Robeast",
+						"air_date": "1984-11-19",
+						"runtime": 22
+					},
+					{
+						"id": 53962,
+						"episode_number": 18,
+						"season_number": 1,
+						"name": "Zarkon Is Dying",
+						"air_date": "1984-10-05",
+						"runtime": 22
+					},
+					{
+						"id": 53994,
+						"episode_number": 19,
+						"season_number": 1,
+						"name": "The Buried Castle",
+						"air_date": "1984-10-16",
+						"runtime": 22
+					},
+					{
+						"id": 53990,
+						"episode_number": 20,
+						"season_number": 1,
+						"name": "Pidge's Home Planet",
+						"air_date": "1984-10-25",
+						"runtime": 22
+					},
+					{
+						"id": 54008,
+						"episode_number": 21,
+						"season_number": 1,
+						"name": "It'll Be a Cold Day",
+						"air_date": "1984-11-21",
+						"runtime": 22
+					},
+					{
+						"id": 53991,
+						"episode_number": 22,
+						"season_number": 1,
+						"name": "The Deadly Flowers",
+						"air_date": "1984-10-09",
+						"runtime": 22
+					},
+					{
+						"id": 1105638,
+						"episode_number": 23,
+						"season_number": 1,
+						"name": "It Takes Real Lions",
+						"air_date": "1984-01-01",
+						"runtime": 22
+					},
+					{
+						"id": 53992,
+						"episode_number": 24,
+						"season_number": 1,
+						"name": "Raid of the Alien Mice",
+						"air_date": "1984-10-11",
+						"runtime": 22
+					},
+					{
+						"id": 1105639,
+						"episode_number": 25,
+						"season_number": 1,
+						"name": "Short Run of the Centipede Express",
+						"air_date": "1984-01-01",
+						"runtime": 22
+					},
+					{
+						"id": 53993,
+						"episode_number": 26,
+						"season_number": 1,
+						"name": "The Invisible Robeast",
+						"air_date": "1984-10-26",
+						"runtime": 22
+					},
+					{
+						"id": 1105640,
+						"episode_number": 27,
+						"season_number": 1,
+						"name": "The Green Medusa",
+						"air_date": "1984-01-01",
+						"runtime": 22
+					},
+					{
+						"id": 53995,
+						"episode_number": 28,
+						"season_number": 1,
+						"name": "Treasure of Planet Tyrus",
+						"air_date": "1984-10-30",
+						"runtime": 22
+					},
+					{
+						"id": 53996,
+						"episode_number": 29,
+						"season_number": 1,
+						"name": "Magnetic Attraction",
+						"air_date": "1984-11-06",
+						"runtime": 22
+					},
+					{
+						"id": 54009,
+						"episode_number": 30,
+						"season_number": 1,
+						"name": "The Sleeping Princess",
+						"air_date": "1984-10-18",
+						"runtime": 22
+					},
+					{
+						"id": 53998,
+						"episode_number": 31,
+						"season_number": 1,
+						"name": "The Sincerest Form of Flattery",
+						"air_date": "1984-10-31",
+						"runtime": 22
+					},
+					{
+						"id": 54017,
+						"episode_number": 32,
+						"season_number": 1,
+						"name": "A Transplant for Blue Lion",
+						"air_date": "1984-11-15",
+						"runtime": 22
+					},
+					{
+						"id": 54010,
+						"episode_number": 33,
+						"season_number": 1,
+						"name": "Attack of the Fierce Frogs",
+						"air_date": "1984-11-08",
+						"runtime": 22
+					},
+					{
+						"id": 53997,
+						"episode_number": 34,
+						"season_number": 1,
+						"name": "Lotor Traps Pidge",
+						"air_date": "1984-10-25",
+						"runtime": 22
+					},
+					{
+						"id": 54001,
+						"episode_number": 35,
+						"season_number": 1,
+						"name": "Doom Boycotts the Space Olympics",
+						"air_date": "1984-10-29",
+						"runtime": 22
+					},
+					{
+						"id": 54000,
+						"episode_number": 36,
+						"season_number": 1,
+						"name": "Lotor's Clone",
+						"air_date": "1984-11-07",
+						"runtime": 22
+					},
+					{
+						"id": 54005,
+						"episode_number": 37,
+						"season_number": 1,
+						"name": "Lotor's New Hit Man",
+						"air_date": "1984-11-14",
+						"runtime": 22
+					},
+					{
+						"id": 54006,
+						"episode_number": 38,
+						"season_number": 1,
+						"name": "Raid of the Red Berets",
+						"air_date": "1984-11-16",
+						"runtime": 22
+					},
+					{
+						"id": 1105641,
+						"episode_number": 39,
+						"season_number": 1,
+						"name": "The Captive Comet",
+						"air_date": "1984-10-22",
+						"runtime": 22
+					},
+					{
+						"id": 53999,
+						"episode_number": 40,
+						"season_number": 1,
+						"name": "The Little Prince",
+						"air_date": "1984-10-23",
+						"runtime": 22
+					},
+					{
+						"id": 54011,
+						"episode_number": 41,
+						"season_number": 1,
+						"name": "There'll Be a Royal Wedding",
+						"air_date": "1984-10-24",
+						"runtime": 22
+					},
+					{
+						"id": 54002,
+						"episode_number": 42,
+						"season_number": 1,
+						"name": "The Sand People",
+						"air_date": "1984-11-05",
+						"runtime": 22
+					},
+					{
+						"id": 54012,
+						"episode_number": 43,
+						"season_number": 1,
+						"name": "Voltron Frees the Slaves",
+						"air_date": "1984-11-12",
+						"runtime": 22
+					},
+					{
+						"id": 54013,
+						"episode_number": 44,
+						"season_number": 1,
+						"name": "Voltron vs. Voltron",
+						"air_date": "1984-11-09",
+						"runtime": 22
+					},
+					{
+						"id": 54019,
+						"episode_number": 45,
+						"season_number": 1,
+						"name": "One Princess to Another",
+						"air_date": "1984-11-20",
+						"runtime": 22
+					},
+					{
+						"id": 54014,
+						"episode_number": 46,
+						"season_number": 1,
+						"name": "The Mighty Space Mouse",
+						"air_date": "1984-11-13",
+						"runtime": 22
+					},
+					{
+						"id": 53968,
+						"episode_number": 47,
+						"season_number": 1,
+						"name": "Summit Meeting",
+						"air_date": "1984-11-22",
+						"runtime": 22
+					},
+					{
+						"id": 54003,
+						"episode_number": 48,
+						"season_number": 1,
+						"name": "Return of Coran's Son",
+						"air_date": "1984-11-01",
+						"runtime": 22
+					},
+					{
+						"id": 54015,
+						"episode_number": 49,
+						"season_number": 1,
+						"name": "Coran's Son Runs Amuck",
+						"air_date": "1984-11-02",
+						"runtime": 22
+					},
+					{
+						"id": 54004,
+						"episode_number": 50,
+						"season_number": 1,
+						"name": "Zarkon Becomes a Robeast",
+						"air_date": "1984-11-23",
+						"runtime": 22
+					},
+					{
+						"id": 54018,
+						"episode_number": 51,
+						"season_number": 1,
+						"name": "Lotor, the King",
+						"air_date": "1984-11-26",
+						"runtime": 22
+					},
+					{
+						"id": 54016,
+						"episode_number": 52,
+						"season_number": 1,
+						"name": "Final Victory",
+						"air_date": "1984-11-27",
+						"runtime": 22
+					}
+				]
+			},
+			"1013/2": {
+				"episodes": [
+					{
+						"id": 54021,
+						"episode_number": 1,
+						"season_number": 2,
+						"name": "Dinner and a Show",
+						"air_date": "1985-10-21",
+						"runtime": 22
+					},
+					{
+						"id": 54022,
+						"episode_number": 2,
+						"season_number": 2,
+						"name": "Envoy from Galaxy Garrison",
+						"air_date": "1985-10-22",
+						"runtime": 22
+					},
+					{
+						"id": 54023,
+						"episode_number": 3,
+						"season_number": 2,
+						"name": "Mousemania",
+						"air_date": "1985-10-23",
+						"runtime": 22
+					},
+					{
+						"id": 54024,
+						"episode_number": 4,
+						"season_number": 2,
+						"name": "The Shell Game",
+						"air_date": "1985-10-24",
+						"runtime": 22
+					},
+					{
+						"id": 54025,
+						"episode_number": 5,
+						"season_number": 2,
+						"name": "The Traitor",
+						"air_date": "1985-10-25",
+						"runtime": 22
+					},
+					{
+						"id": 54026,
+						"episode_number": 6,
+						"season_number": 2,
+						"name": "Voltron Meets Jungle Woman",
+						"air_date": "1985-10-28",
+						"runtime": 22
+					},
+					{
+						"id": 54027,
+						"episode_number": 7,
+						"season_number": 2,
+						"name": "Little Buddies",
+						"air_date": "1985-10-29",
+						"runtime": 22
+					},
+					{
+						"id": 54028,
+						"episode_number": 8,
+						"season_number": 2,
+						"name": "Who Was That Masked Man?",
+						"air_date": "1985-10-30",
+						"runtime": 22
+					},
+					{
+						"id": 54029,
+						"episode_number": 9,
+						"season_number": 2,
+						"name": "Take a Robot to Lunch",
+						"air_date": "1985-11-01",
+						"runtime": 22
+					},
+					{
+						"id": 54030,
+						"episode_number": 10,
+						"season_number": 2,
+						"name": "War and Peace ... and Doom!",
+						"air_date": "1985-11-04",
+						"runtime": 22
+					},
+					{
+						"id": 54031,
+						"episode_number": 11,
+						"season_number": 2,
+						"name": "Who's Flyin' Blue Lion?",
+						"air_date": "1985-11-05",
+						"runtime": 22
+					},
+					{
+						"id": 54032,
+						"episode_number": 12,
+						"season_number": 2,
+						"name": "Enter Merla: Queen of Darkness",
+						"air_date": "1985-11-06",
+						"runtime": 22
+					},
+					{
+						"id": 54033,
+						"episode_number": 13,
+						"season_number": 2,
+						"name": "A Ghost of a Chance",
+						"air_date": "1985-11-07",
+						"runtime": 22
+					},
+					{
+						"id": 54034,
+						"episode_number": 14,
+						"season_number": 2,
+						"name": "To Soothe the Savage Robeast",
+						"air_date": "1985-11-08",
+						"runtime": 22
+					},
+					{
+						"id": 54035,
+						"episode_number": 15,
+						"season_number": 2,
+						"name": "Doom Girls on the Prowl!",
+						"air_date": "1985-11-11",
+						"runtime": 22
+					},
+					{
+						"id": 54036,
+						"episode_number": 16,
+						"season_number": 2,
+						"name": "With Friends Like You",
+						"air_date": "1985-11-12",
+						"runtime": 22
+					},
+					{
+						"id": 54037,
+						"episode_number": 17,
+						"season_number": 2,
+						"name": "Lotor, My Hero?",
+						"air_date": "1985-11-13",
+						"runtime": 22
+					},
+					{
+						"id": 54038,
+						"episode_number": 18,
+						"season_number": 2,
+						"name": "No Muse Is Good Muse",
+						"air_date": "1985-11-14",
+						"runtime": 22
+					},
+					{
+						"id": 54039,
+						"episode_number": 19,
+						"season_number": 2,
+						"name": "The Alliance Strikes Back!",
+						"air_date": "1985-11-15",
+						"runtime": 22
+					},
+					{
+						"id": 54040,
+						"episode_number": 20,
+						"season_number": 2,
+						"name": "Breakin' Up Is Hard to Doom",
+						"air_date": "1985-11-18",
+						"runtime": 22
+					}
+				]
+			},
+			"13784/1": {
+				"episodes": [
+					{
+						"id": 505854,
+						"episode_number": 1,
+						"season_number": 1,
+						"name": "Escape from Slave Castle",
+						"air_date": "1981-03-04",
+						"runtime": 22
+					},
+					{
+						"id": 505855,
+						"episode_number": 2,
+						"season_number": 1,
+						"name": "The Ruined Phantom Planet",
+						"air_date": "1981-03-11",
+						"runtime": 22
+					},
+					{
+						"id": 505857,
+						"episode_number": 3,
+						"season_number": 1,
+						"name": "A Ghost and the Five Keys",
+						"air_date": "1981-03-18",
+						"runtime": 22
+					},
+					{
+						"id": 505859,
+						"episode_number": 4,
+						"season_number": 1,
+						"name": "Resurrection of the Legendary Giant",
+						"air_date": "1981-03-25",
+						"runtime": 22
+					},
+					{
+						"id": 505861,
+						"episode_number": 5,
+						"season_number": 1,
+						"name": "Fortress for the New Struggle",
+						"air_date": "1981-04-01",
+						"runtime": 22
+					},
+					{
+						"id": 505863,
+						"episode_number": 6,
+						"season_number": 1,
+						"name": "Death of Shirogane the Hero",
+						"air_date": "1981-04-08",
+						"runtime": 22
+					},
+					{
+						"id": 505865,
+						"episode_number": 7,
+						"season_number": 1,
+						"name": "The Beautiful Princess' Battle",
+						"air_date": "1981-04-15",
+						"runtime": 22
+					},
+					{
+						"id": 505867,
+						"episode_number": 8,
+						"season_number": 1,
+						"name": "Stolen Blue Lion",
+						"air_date": "1981-04-22",
+						"runtime": 22
+					},
+					{
+						"id": 505869,
+						"episode_number": 9,
+						"season_number": 1,
+						"name": "Girl of the Land of Evil",
+						"air_date": "1981-04-29",
+						"runtime": 22
+					},
+					{
+						"id": 505878,
+						"episode_number": 10,
+						"season_number": 1,
+						"name": "Secret of the White Lion",
+						"air_date": "1981-05-06",
+						"runtime": 22
+					},
+					{
+						"id": 505881,
+						"episode_number": 11,
+						"season_number": 1,
+						"name": "The Red Rain of Hell",
+						"air_date": "1981-05-13",
+						"runtime": 22
+					},
+					{
+						"id": 505882,
+						"episode_number": 12,
+						"season_number": 1,
+						"name": "Evildoing of the Emperor",
+						"air_date": "1981-05-20",
+						"runtime": 22
+					},
+					{
+						"id": 505884,
+						"episode_number": 13,
+						"season_number": 1,
+						"name": "Introducing Beautiful Honerva",
+						"air_date": "1981-05-27",
+						"runtime": 22
+					},
+					{
+						"id": 505886,
+						"episode_number": 14,
+						"season_number": 1,
+						"name": "The Crown Prince of Hell",
+						"air_date": "1981-06-03",
+						"runtime": 22
+					},
+					{
+						"id": 505888,
+						"episode_number": 15,
+						"season_number": 1,
+						"name": "Overcome the Phantom Shirogane",
+						"air_date": "1981-06-10",
+						"runtime": 22
+					},
+					{
+						"id": 505889,
+						"episode_number": 16,
+						"season_number": 1,
+						"name": "The Legendary Bridge of Love",
+						"air_date": "1981-06-17",
+						"runtime": 22
+					},
+					{
+						"id": 505890,
+						"episode_number": 17,
+						"season_number": 1,
+						"name": "Challenge from Space",
+						"air_date": "1981-06-24",
+						"runtime": 22
+					},
+					{
+						"id": 505891,
+						"episode_number": 18,
+						"season_number": 1,
+						"name": "Footsteps in the Forest of Fear",
+						"air_date": "1981-07-01",
+						"runtime": 22
+					},
+					{
+						"id": 505892,
+						"episode_number": 19,
+						"season_number": 1,
+						"name": "The Mystery of Ghost Castle",
+						"air_date": "1981-06-10",
+						"runtime": 22
+					},
+					{
+						"id": 505844,
+						"episode_number": 20,
+						"season_number": 1,
+						"name": "Goodbye, Earth",
+						"air_date": "1981-06-17",
+						"runtime": 22
+					},
+					{
+						"id": 505845,
+						"episode_number": 21,
+						"season_number": 1,
+						"name": "Altea's Sister Planet",
+						"air_date": "1981-06-24",
+						"runtime": 22
+					},
+					{
+						"id": 505846,
+						"episode_number": 22,
+						"season_number": 1,
+						"name": "Phantom Space Flowers",
+						"air_date": "1981-07-01",
+						"runtime": 22
+					},
+					{
+						"id": 505847,
+						"episode_number": 23,
+						"season_number": 1,
+						"name": "Friday the 13th",
+						"air_date": "1981-07-08",
+						"runtime": 22
+					},
+					{
+						"id": 505848,
+						"episode_number": 24,
+						"season_number": 1,
+						"name": "Look for the Little Shadows",
+						"air_date": "1981-07-15",
+						"runtime": 22
+					},
+					{
+						"id": 505849,
+						"episode_number": 25,
+						"season_number": 1,
+						"name": "Destroy the Giant Cannon!",
+						"air_date": "1981-07-22",
+						"runtime": 22
+					},
+					{
+						"id": 505850,
+						"episode_number": 26,
+						"season_number": 1,
+						"name": "Defeat the Invisible Enemy",
+						"air_date": "1981-07-29",
+						"runtime": 22
+					},
+					{
+						"id": 505851,
+						"episode_number": 27,
+						"season_number": 1,
+						"name": "Giant Beastman's Lullaby",
+						"air_date": "1981-08-05",
+						"runtime": 22
+					},
+					{
+						"id": 505852,
+						"episode_number": 28,
+						"season_number": 1,
+						"name": "The Demon's Birthday",
+						"air_date": "1981-08-05",
+						"runtime": 22
+					},
+					{
+						"id": 505853,
+						"episode_number": 29,
+						"season_number": 1,
+						"name": "Comes a Fiery Sky",
+						"air_date": "1981-08-12",
+						"runtime": 22
+					},
+					{
+						"id": 505856,
+						"episode_number": 30,
+						"season_number": 1,
+						"name": "The Prince Imperial's Dark Love",
+						"air_date": "1981-08-19",
+						"runtime": 22
+					},
+					{
+						"id": 505858,
+						"episode_number": 31,
+						"season_number": 1,
+						"name": "The Dreaded Mecha Beastman",
+						"air_date": "1981-08-26",
+						"runtime": 22
+					},
+					{
+						"id": 505860,
+						"episode_number": 32,
+						"season_number": 1,
+						"name": "Behold! The Hundred-Ton Punch",
+						"air_date": "1981-09-02",
+						"runtime": 22
+					},
+					{
+						"id": 505862,
+						"episode_number": 33,
+						"season_number": 1,
+						"name": "Terror of the Space Frogs",
+						"air_date": "1981-09-09",
+						"runtime": 22
+					},
+					{
+						"id": 505864,
+						"episode_number": 34,
+						"season_number": 1,
+						"name": "Underground Operation",
+						"air_date": "1981-09-16",
+						"runtime": 22
+					},
+					{
+						"id": 505866,
+						"episode_number": 35,
+						"season_number": 1,
+						"name": "Protect the Soccer Field",
+						"air_date": "1981-09-23",
+						"runtime": 22
+					},
+					{
+						"id": 505868,
+						"episode_number": 36,
+						"season_number": 1,
+						"name": "Mortal Combat of Light and Shadow",
+						"air_date": "1981-09-30",
+						"runtime": 22
+					},
+					{
+						"id": 505870,
+						"episode_number": 37,
+						"season_number": 1,
+						"name": "Space Speed Demon",
+						"air_date": "1981-10-07",
+						"runtime": 22
+					},
+					{
+						"id": 505871,
+						"episode_number": 38,
+						"season_number": 1,
+						"name": "GoLion Hunting",
+						"air_date": "1981-10-14",
+						"runtime": 22
+					},
+					{
+						"id": 505872,
+						"episode_number": 39,
+						"season_number": 1,
+						"name": "The Hypergravity Planetoid Trap",
+						"air_date": "1981-10-21",
+						"runtime": 22
+					},
+					{
+						"id": 505873,
+						"episode_number": 40,
+						"season_number": 1,
+						"name": "No Tomorrow for Altea",
+						"air_date": "1981-10-28",
+						"runtime": 22
+					},
+					{
+						"id": 505874,
+						"episode_number": 41,
+						"season_number": 1,
+						"name": "Brave Shirogane's Brother",
+						"air_date": "1981-11-04",
+						"runtime": 22
+					},
+					{
+						"id": 505875,
+						"episode_number": 42,
+						"season_number": 1,
+						"name": "The Sand Planet of Death",
+						"air_date": "1981-11-11",
+						"runtime": 22
+					},
+					{
+						"id": 505876,
+						"episode_number": 43,
+						"season_number": 1,
+						"name": "Angry Youth Suicide Corp",
+						"air_date": "1981-11-18",
+						"runtime": 22
+					},
+					{
+						"id": 505877,
+						"episode_number": 44,
+						"season_number": 1,
+						"name": "The Planet Jarre Oath",
+						"air_date": "1981-11-25",
+						"runtime": 22
+					},
+					{
+						"id": 505879,
+						"episode_number": 45,
+						"season_number": 1,
+						"name": "The Great Army of Darkness",
+						"air_date": "1981-12-02",
+						"runtime": 22
+					},
+					{
+						"id": 505880,
+						"episode_number": 46,
+						"season_number": 1,
+						"name": "Fight Back, Space Mice",
+						"air_date": "1981-12-09",
+						"runtime": 22
+					},
+					{
+						"id": 505883,
+						"episode_number": 47,
+						"season_number": 1,
+						"name": "The Seven Free Planets",
+						"air_date": "1981-12-16",
+						"runtime": 22
+					},
+					{
+						"id": 505885,
+						"episode_number": 48,
+						"season_number": 1,
+						"name": "Reunion with the Phantom",
+						"air_date": "1981-12-23",
+						"runtime": 22
+					},
+					{
+						"id": 505887,
+						"episode_number": 49,
+						"season_number": 1,
+						"name": "The Last of Hys",
+						"air_date": "1981-12-30",
+						"runtime": 22
+					},
+					{
+						"id": 505841,
+						"episode_number": 50,
+						"season_number": 1,
+						"name": "The Great Storming of Galra",
+						"air_date": "1982-01-13",
+						"runtime": 22
+					},
+					{
+						"id": 505842,
+						"episode_number": 51,
+						"season_number": 1,
+						"name": "GoLion's Desperate Battle",
+						"air_date": "1982-01-20",
+						"runtime": 22
+					},
+					{
+						"id": 505843,
+						"episode_number": 52,
+						"season_number": 1,
+						"name": "Burn Galra Castle",
+						"air_date": "1982-02-24",
+						"runtime": 22
+					}
+				]
+			},
+			"13784/2": null,
+			"95477/0": {
+				"episodes": [
+					{
+						"id": 1984561,
+						"episode_number": 1,
+						"season_number": 0,
+						"name": "Fleet of Doom",
+						"air_date": "1986-09-10",
+						"runtime": 45
+					},
+					{
+						"id": 3701630,
+						"episode_number": 2,
+						"season_number": 0,
+						"name": "Vehicle Voltron Pilot",
+						"air_date": null,
+						"runtime": 23
+					}
+				]
+			},
+			"95477/1": {
+				"episodes": [
+					{
+						"id": 1984292,
+						"episode_number": 1,
+						"season_number": 1,
+						"name": "In Search of New Worlds",
+						"air_date": "1984-09-14",
+						"runtime": 25
+					},
+					{
+						"id": 1984293,
+						"episode_number": 2,
+						"season_number": 1,
+						"name": "First Day On A New World",
+						"air_date": "1984-10-27",
+						"runtime": 25
+					},
+					{
+						"id": 1984294,
+						"episode_number": 3,
+						"season_number": 1,
+						"name": "Building a New World",
+						"air_date": "1984-11-03",
+						"runtime": 25
+					},
+					{
+						"id": 1984295,
+						"episode_number": 4,
+						"season_number": 1,
+						"name": "Goodbye, New World",
+						"air_date": "1984-11-10",
+						"runtime": 25
+					},
+					{
+						"id": 1984296,
+						"episode_number": 5,
+						"season_number": 1,
+						"name": "Try This World For Size",
+						"air_date": "1984-11-17",
+						"runtime": 25
+					},
+					{
+						"id": 1984297,
+						"episode_number": 6,
+						"season_number": 1,
+						"name": "A Storm of Meteors",
+						"air_date": "1984-09-20",
+						"runtime": 25
+					},
+					{
+						"id": 1984298,
+						"episode_number": 7,
+						"season_number": 1,
+						"name": "Help Not Wanted",
+						"air_date": "1984-09-29",
+						"runtime": 25
+					},
+					{
+						"id": 1984299,
+						"episode_number": 8,
+						"season_number": 1,
+						"name": "Ghost Fleet From Another Planet",
+						"air_date": "1984-10-07",
+						"runtime": 25
+					},
+					{
+						"id": 1984300,
+						"episode_number": 9,
+						"season_number": 1,
+						"name": "A Very Short Vacation",
+						"air_date": "1985-01-14",
+						"runtime": 25
+					},
+					{
+						"id": 1984301,
+						"episode_number": 10,
+						"season_number": 1,
+						"name": "Planet of the Bats",
+						"air_date": "1984-09-21",
+						"runtime": 25
+					},
+					{
+						"id": 1984302,
+						"episode_number": 11,
+						"season_number": 1,
+						"name": "A Temporary Truce",
+						"air_date": "1984-12-14",
+						"runtime": 25
+					},
+					{
+						"id": 1984303,
+						"episode_number": 12,
+						"season_number": 1,
+						"name": "Wolo's Lost World",
+						"air_date": "1984-12-17",
+						"runtime": 25
+					},
+					{
+						"id": 1984304,
+						"episode_number": 13,
+						"season_number": 1,
+						"name": "Planet Stop For Repairs",
+						"air_date": "1984-12-24",
+						"runtime": 25
+					},
+					{
+						"id": 1984305,
+						"episode_number": 14,
+						"season_number": 1,
+						"name": "A Curious Comet",
+						"air_date": "1984-12-25",
+						"runtime": 25
+					},
+					{
+						"id": 1984306,
+						"episode_number": 15,
+						"season_number": 1,
+						"name": "In the Enemy Camp",
+						"air_date": "1985-03-05",
+						"runtime": 25
+					},
+					{
+						"id": 1984311,
+						"episode_number": 16,
+						"season_number": 1,
+						"name": "Who's On First",
+						"air_date": "1984-12-18",
+						"runtime": 25
+					},
+					{
+						"id": 1984319,
+						"episode_number": 17,
+						"season_number": 1,
+						"name": "No, Who's On Second",
+						"air_date": "1985-01-15",
+						"runtime": 25
+					},
+					{
+						"id": 1984329,
+						"episode_number": 18,
+						"season_number": 1,
+						"name": "What's On First",
+						"air_date": "1985-01-16",
+						"runtime": 25
+					},
+					{
+						"id": 1984337,
+						"episode_number": 19,
+						"season_number": 1,
+						"name": "Great Stone Space Faces",
+						"air_date": "1985-01-17",
+						"runtime": 25
+					},
+					{
+						"id": 1984342,
+						"episode_number": 20,
+						"season_number": 1,
+						"name": "Defend The New World",
+						"air_date": "1984-12-19",
+						"runtime": 25
+					},
+					{
+						"id": 1984348,
+						"episode_number": 21,
+						"season_number": 1,
+						"name": "Meanwhile Back At Galaxy Garrison",
+						"air_date": "1984-12-28",
+						"runtime": 25
+					},
+					{
+						"id": 1984354,
+						"episode_number": 22,
+						"season_number": 1,
+						"name": "Nerok Scores Big",
+						"air_date": "1985-01-18",
+						"runtime": 25
+					},
+					{
+						"id": 1984361,
+						"episode_number": 23,
+						"season_number": 1,
+						"name": "Hazar on the Carpet",
+						"air_date": "1984-12-20",
+						"runtime": 25
+					},
+					{
+						"id": 1984366,
+						"episode_number": 24,
+						"season_number": 1,
+						"name": "Hazar Is Demoted",
+						"air_date": "1984-12-26",
+						"runtime": 25
+					},
+					{
+						"id": 1984367,
+						"episode_number": 25,
+						"season_number": 1,
+						"name": "Just Like Earth",
+						"air_date": "1985-01-07",
+						"runtime": 25
+					},
+					{
+						"id": 1984368,
+						"episode_number": 26,
+						"season_number": 1,
+						"name": "The Planet Trap",
+						"air_date": "1984-12-31",
+						"runtime": 25
+					},
+					{
+						"id": 1984369,
+						"episode_number": 27,
+						"season_number": 1,
+						"name": "Save the Space Station",
+						"air_date": "1985-02-01",
+						"runtime": 25
+					},
+					{
+						"id": 1984370,
+						"episode_number": 28,
+						"season_number": 1,
+						"name": "Planet of the Amazons",
+						"air_date": "1985-01-02",
+						"runtime": 25
+					},
+					{
+						"id": 1984371,
+						"episode_number": 29,
+						"season_number": 1,
+						"name": "Revolt of the Slaves",
+						"air_date": "1985-01-11",
+						"runtime": 25
+					},
+					{
+						"id": 1984372,
+						"episode_number": 30,
+						"season_number": 1,
+						"name": "Raid On Galaxy Garrison",
+						"air_date": "1985-01-21",
+						"runtime": 25
+					},
+					{
+						"id": 1984373,
+						"episode_number": 31,
+						"season_number": 1,
+						"name": "Smashing the Meteor Barrier",
+						"air_date": "1985-01-01",
+						"runtime": 25
+					},
+					{
+						"id": 1984374,
+						"episode_number": 32,
+						"season_number": 1,
+						"name": "A Man-Made Sun",
+						"air_date": "1985-01-03",
+						"runtime": 25
+					},
+					{
+						"id": 1984375,
+						"episode_number": 33,
+						"season_number": 1,
+						"name": "Captain Newley Returns",
+						"air_date": "1984-12-27",
+						"runtime": 25
+					},
+					{
+						"id": 1984376,
+						"episode_number": 34,
+						"season_number": 1,
+						"name": "Hazar Bucks the Empire",
+						"air_date": "1985-01-24",
+						"runtime": 25
+					},
+					{
+						"id": 1984377,
+						"episode_number": 35,
+						"season_number": 1,
+						"name": "Letters From Home",
+						"air_date": "1984-12-21",
+						"runtime": 25
+					},
+					{
+						"id": 1984378,
+						"episode_number": 36,
+						"season_number": 1,
+						"name": "Peace - A Fish Story!",
+						"air_date": "1985-01-25",
+						"runtime": 25
+					},
+					{
+						"id": 1984379,
+						"episode_number": 37,
+						"season_number": 1,
+						"name": "The Red Moon People",
+						"air_date": "1985-01-08",
+						"runtime": 25
+					},
+					{
+						"id": 1984380,
+						"episode_number": 38,
+						"season_number": 1,
+						"name": "This World's For The Birds",
+						"air_date": "1985-01-09",
+						"runtime": 25
+					},
+					{
+						"id": 1984381,
+						"episode_number": 39,
+						"season_number": 1,
+						"name": "That's the Old Ball Game",
+						"air_date": "1985-02-04",
+						"runtime": 25
+					},
+					{
+						"id": 1984382,
+						"episode_number": 40,
+						"season_number": 1,
+						"name": "Red Moon Rises Again",
+						"air_date": "1985-01-31",
+						"runtime": 25
+					},
+					{
+						"id": 1984384,
+						"episode_number": 41,
+						"season_number": 1,
+						"name": "Another Solar System",
+						"air_date": "1985-01-29",
+						"runtime": 25
+					},
+					{
+						"id": 1984386,
+						"episode_number": 42,
+						"season_number": 1,
+						"name": "Whose World Is It",
+						"air_date": "1985-01-30",
+						"runtime": 25
+					},
+					{
+						"id": 1984387,
+						"episode_number": 43,
+						"season_number": 1,
+						"name": "It's Anybody's World",
+						"air_date": "1985-02-05",
+						"runtime": 25
+					},
+					{
+						"id": 1984389,
+						"episode_number": 44,
+						"season_number": 1,
+						"name": "Frozen Assets",
+						"air_date": "1985-02-06",
+						"runtime": 25
+					},
+					{
+						"id": 1984391,
+						"episode_number": 45,
+						"season_number": 1,
+						"name": "Coconuts",
+						"air_date": "1985-02-07",
+						"runtime": 25
+					},
+					{
+						"id": 1984393,
+						"episode_number": 46,
+						"season_number": 1,
+						"name": "It Could Be A Long War",
+						"air_date": "1985-02-08",
+						"runtime": 25
+					},
+					{
+						"id": 1984395,
+						"episode_number": 47,
+						"season_number": 1,
+						"name": "Color Me Invisible",
+						"air_date": "1985-02-11",
+						"runtime": 25
+					},
+					{
+						"id": 1984396,
+						"episode_number": 48,
+						"season_number": 1,
+						"name": "Time Running Out",
+						"air_date": "1985-02-12",
+						"runtime": 25
+					},
+					{
+						"id": 1984398,
+						"episode_number": 49,
+						"season_number": 1,
+						"name": "Zero Hour Approaches",
+						"air_date": "1985-02-13",
+						"runtime": 25
+					},
+					{
+						"id": 1984399,
+						"episode_number": 50,
+						"season_number": 1,
+						"name": "The Drules' World Cracks Up",
+						"air_date": "1985-02-14",
+						"runtime": 25
+					},
+					{
+						"id": 1984401,
+						"episode_number": 51,
+						"season_number": 1,
+						"name": "The Drules Surrender",
+						"air_date": "1985-02-15",
+						"runtime": 25
+					},
+					{
+						"id": 1984403,
+						"episode_number": 52,
+						"season_number": 1,
+						"name": "The End of Hazar's World",
+						"air_date": "1985-02-18",
+						"runtime": 25
+					}
+				]
+			},
+			"95477/2": null
+		},
+		"seasonTranslations": {},
+		"episodeGroups": {
+			"13784": {
+				"id": 13784,
+				"results": []
+			},
+			"95477": {
+				"id": 95477,
+				"results": []
+			}
+		},
+		"episodeGroup": {},
+		"seasonEpisodes": {
+			"tt0137287/2": {}
+		},
+		"identifier": {},
+		"searchTv": {
+			"voltron defender of the universe": {
+				"page": 1,
+				"results": [
+					{
+						"id": 1013,
+						"name": "Voltron: Defender of the Universe",
+						"adult": false,
+						"overview": "Five lion robots and their pilots defend the planet Arus and the galaxy from evil King Zarkon.",
+						"softcore": false,
+						"genre_ids": [16, 10765, 10762],
+						"popularity": 9.566,
+						"vote_count": 73,
+						"poster_path": "/4OrMFtFaxH3rGT2bSx3xvSO7VAl.jpg",
+						"vote_average": 7.8,
+						"backdrop_path": "/o9YihUmYXCafY1XgT9FJltW1DXZ.jpg",
+						"original_name": "Voltron: Defender of the Universe",
+						"first_air_date": "1984-09-10",
+						"origin_country": ["US", "JP"],
+						"original_language": "en"
+					},
+					{
+						"id": 13784,
+						"name": "Beast King GoLion",
+						"adult": false,
+						"overview": "Long ago, a powerful sentient robot known as GoLion, abused his great powers by attacking and killing creatures known as Deathblack Beastmen, boasting that no one could defeat him. For his arrogance, The Goddess of the Universe punished GoLion by separating him into 5 different lion robots.  In the year 1999, a group of 5 young men returned to Earth after a space voyage, only to find it ravaged by nuclear war. After encountering the alien race known as the Galra, the 5 youths end up on the planet Altea and learn that the 5 lion robots that GoLion was split into are in hibernation in various parts of Altea. Somehow, they must reunite the lions and form GoLion, the only hope for the human race.",
+						"softcore": false,
+						"genre_ids": [16, 10759, 10765],
+						"popularity": 19.836,
+						"vote_count": 18,
+						"poster_path": "/q2SY3q7ECRGxbAKLyrD0IvVAPIv.jpg",
+						"vote_average": 7.611,
+						"backdrop_path": "/w6rZqSq9OYCt2um8aX4MHCbQkBM.jpg",
+						"original_name": "百獣王ゴライオン",
+						"first_air_date": "1981-03-04",
+						"origin_country": ["JP"],
+						"original_language": "ja"
+					},
+					{
+						"id": 95477,
+						"name": "Vehicle Force Voltron",
+						"adult": false,
+						"overview": "The Galaxy Alliance's home planets have become overcrowded, and a fleet of explorers has been sent to search for new planets to colonize. Along the way, they attract the attention of the evil Drule Empire, long engaged in an ongoing war against the Alliance, and the Drules proceed to interfere in the mission of the explorers and the colonists. Since the Voltron of Planet Arus was too far away to help the explorers, a totally new Voltron is constructed to battle the Drule threat.",
+						"softcore": false,
+						"genre_ids": [16, 10765],
+						"popularity": 1.0403,
+						"vote_count": 38,
+						"poster_path": "/EoLocd16LGHtBOcaeVzkKEGDmL.jpg",
+						"vote_average": 7.8,
+						"backdrop_path": "/gNapH4ei7aNJim3n4DDMHm1u1LA.jpg",
+						"original_name": "Vehicle Force Voltron",
+						"first_air_date": "1984-09-14",
+						"origin_country": ["US"],
+						"original_language": "en"
+					}
+				],
+				"total_pages": 1,
+				"total_results": 3
+			},
+			"voltron: defender of the universe": {
+				"page": 1,
+				"results": [
+					{
+						"id": 1013,
+						"name": "Voltron: Defender of the Universe",
+						"adult": false,
+						"overview": "Five lion robots and their pilots defend the planet Arus and the galaxy from evil King Zarkon.",
+						"softcore": false,
+						"genre_ids": [16, 10765, 10762],
+						"popularity": 9.566,
+						"vote_count": 73,
+						"poster_path": "/4OrMFtFaxH3rGT2bSx3xvSO7VAl.jpg",
+						"vote_average": 7.8,
+						"backdrop_path": "/o9YihUmYXCafY1XgT9FJltW1DXZ.jpg",
+						"original_name": "Voltron: Defender of the Universe",
+						"first_air_date": "1984-09-10",
+						"origin_country": ["US", "JP"],
+						"original_language": "en"
+					},
+					{
+						"id": 13784,
+						"name": "Beast King GoLion",
+						"adult": false,
+						"overview": "Long ago, a powerful sentient robot known as GoLion, abused his great powers by attacking and killing creatures known as Deathblack Beastmen, boasting that no one could defeat him. For his arrogance, The Goddess of the Universe punished GoLion by separating him into 5 different lion robots.  In the year 1999, a group of 5 young men returned to Earth after a space voyage, only to find it ravaged by nuclear war. After encountering the alien race known as the Galra, the 5 youths end up on the planet Altea and learn that the 5 lion robots that GoLion was split into are in hibernation in various parts of Altea. Somehow, they must reunite the lions and form GoLion, the only hope for the human race.",
+						"softcore": false,
+						"genre_ids": [16, 10759, 10765],
+						"popularity": 19.836,
+						"vote_count": 18,
+						"poster_path": "/q2SY3q7ECRGxbAKLyrD0IvVAPIv.jpg",
+						"vote_average": 7.611,
+						"backdrop_path": "/w6rZqSq9OYCt2um8aX4MHCbQkBM.jpg",
+						"original_name": "百獣王ゴライオン",
+						"first_air_date": "1981-03-04",
+						"origin_country": ["JP"],
+						"original_language": "ja"
+					},
+					{
+						"id": 95477,
+						"name": "Vehicle Force Voltron",
+						"adult": false,
+						"overview": "The Galaxy Alliance's home planets have become overcrowded, and a fleet of explorers has been sent to search for new planets to colonize. Along the way, they attract the attention of the evil Drule Empire, long engaged in an ongoing war against the Alliance, and the Drules proceed to interfere in the mission of the explorers and the colonists. Since the Voltron of Planet Arus was too far away to help the explorers, a totally new Voltron is constructed to battle the Drule threat.",
+						"softcore": false,
+						"genre_ids": [16, 10765],
+						"popularity": 1.0403,
+						"vote_count": 38,
+						"poster_path": "/EoLocd16LGHtBOcaeVzkKEGDmL.jpg",
+						"vote_average": 7.8,
+						"backdrop_path": "/gNapH4ei7aNJim3n4DDMHm1u1LA.jpg",
+						"original_name": "Vehicle Force Voltron",
+						"first_air_date": "1984-09-14",
+						"origin_country": ["US"],
+						"original_language": "en"
+					}
+				],
+				"total_pages": 1,
+				"total_results": 3
+			},
+			"Voltron Defender of the Universe": {
+				"page": 1,
+				"results": [
+					{
+						"id": 1013,
+						"name": "Voltron: Defender of the Universe",
+						"adult": false,
+						"overview": "Five lion robots and their pilots defend the planet Arus and the galaxy from evil King Zarkon.",
+						"softcore": false,
+						"genre_ids": [16, 10765, 10762],
+						"popularity": 9.566,
+						"vote_count": 73,
+						"poster_path": "/4OrMFtFaxH3rGT2bSx3xvSO7VAl.jpg",
+						"vote_average": 7.8,
+						"backdrop_path": "/o9YihUmYXCafY1XgT9FJltW1DXZ.jpg",
+						"original_name": "Voltron: Defender of the Universe",
+						"first_air_date": "1984-09-10",
+						"origin_country": ["US", "JP"],
+						"original_language": "en"
+					},
+					{
+						"id": 13784,
+						"name": "Beast King GoLion",
+						"adult": false,
+						"overview": "Long ago, a powerful sentient robot known as GoLion, abused his great powers by attacking and killing creatures known as Deathblack Beastmen, boasting that no one could defeat him. For his arrogance, The Goddess of the Universe punished GoLion by separating him into 5 different lion robots.  In the year 1999, a group of 5 young men returned to Earth after a space voyage, only to find it ravaged by nuclear war. After encountering the alien race known as the Galra, the 5 youths end up on the planet Altea and learn that the 5 lion robots that GoLion was split into are in hibernation in various parts of Altea. Somehow, they must reunite the lions and form GoLion, the only hope for the human race.",
+						"softcore": false,
+						"genre_ids": [16, 10759, 10765],
+						"popularity": 19.836,
+						"vote_count": 18,
+						"poster_path": "/q2SY3q7ECRGxbAKLyrD0IvVAPIv.jpg",
+						"vote_average": 7.611,
+						"backdrop_path": "/w6rZqSq9OYCt2um8aX4MHCbQkBM.jpg",
+						"original_name": "百獣王ゴライオン",
+						"first_air_date": "1981-03-04",
+						"origin_country": ["JP"],
+						"original_language": "ja"
+					},
+					{
+						"id": 95477,
+						"name": "Vehicle Force Voltron",
+						"adult": false,
+						"overview": "The Galaxy Alliance's home planets have become overcrowded, and a fleet of explorers has been sent to search for new planets to colonize. Along the way, they attract the attention of the evil Drule Empire, long engaged in an ongoing war against the Alliance, and the Drules proceed to interfere in the mission of the explorers and the colonists. Since the Voltron of Planet Arus was too far away to help the explorers, a totally new Voltron is constructed to battle the Drule threat.",
+						"softcore": false,
+						"genre_ids": [16, 10765],
+						"popularity": 1.0403,
+						"vote_count": 38,
+						"poster_path": "/EoLocd16LGHtBOcaeVzkKEGDmL.jpg",
+						"vote_average": 7.8,
+						"backdrop_path": "/gNapH4ei7aNJim3n4DDMHm1u1LA.jpg",
+						"original_name": "Vehicle Force Voltron",
+						"first_air_date": "1984-09-14",
+						"origin_country": ["US"],
+						"original_language": "en"
+					}
+				],
+				"total_pages": 1,
+				"total_results": 3
+			}
+		},
+		"imdbSeries": {},
+		"episodeIds": {},
+		"tvdbEpisodes": {
+			"78646": {
+				"data": {
+					"episodes": [
+						{
+							"id": 440600,
+							"name": "Fleet of Doom",
+							"aired": "1986-09-26",
+							"runtime": 45,
+							"number": 1,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 429857,
+							"name": "The Voltron Trilogy - Original TV Pilot",
+							"aired": null,
+							"runtime": 30,
+							"number": 2,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 596681,
+							"name": "The Lost Episode",
+							"aired": null,
+							"runtime": 30,
+							"number": 3,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 290800,
+							"name": "Space Explorers Captured",
+							"aired": "1984-09-10",
+							"runtime": 30,
+							"number": 1,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290801,
+							"name": "Escape to Another Planet",
+							"aired": "1984-09-11",
+							"runtime": 30,
+							"number": 2,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290802,
+							"name": "A Ghost and Four Keys",
+							"aired": "1984-09-12",
+							"runtime": 30,
+							"number": 3,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290803,
+							"name": "The Missing Key",
+							"aired": "1984-09-13",
+							"runtime": 30,
+							"number": 4,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290804,
+							"name": "Princess Joins Up",
+							"aired": "1984-09-14",
+							"runtime": 30,
+							"number": 5,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290805,
+							"name": "The Right Arm of Voltron",
+							"aired": "1984-09-17",
+							"runtime": 30,
+							"number": 6,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290806,
+							"name": "The Lion Has New Claws",
+							"aired": "1984-09-18",
+							"runtime": 30,
+							"number": 7,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290810,
+							"name": "The Stolen Lion",
+							"aired": "1984-09-26",
+							"runtime": 30,
+							"number": 8,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290811,
+							"name": "A Pretty Spy",
+							"aired": "1984-09-27",
+							"runtime": 30,
+							"number": 9,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290812,
+							"name": "Secret of the White Lion",
+							"aired": "1984-09-28",
+							"runtime": 30,
+							"number": 10,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290814,
+							"name": "Surrender",
+							"aired": "1984-10-01",
+							"runtime": 30,
+							"number": 11,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290820,
+							"name": "Bad Birthday Party",
+							"aired": "1984-10-08",
+							"runtime": 30,
+							"number": 12,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290824,
+							"name": "The Witch Gets a Facelift",
+							"aired": "1984-10-12",
+							"runtime": 30,
+							"number": 13,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290815,
+							"name": "Yurak Gets His Pink Slip",
+							"aired": "1984-10-02",
+							"runtime": 30,
+							"number": 14,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290816,
+							"name": "Give Me Your Princess",
+							"aired": "1984-10-03",
+							"runtime": 30,
+							"number": 15,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290817,
+							"name": "Bridge Over the River Chozzerai",
+							"aired": "1984-10-04",
+							"runtime": 30,
+							"number": 16,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290854,
+							"name": "My Brother is a Robeast",
+							"aired": "1984-11-19",
+							"runtime": 30,
+							"number": 17,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290818,
+							"name": "Zarkon is Dying",
+							"aired": "1984-10-05",
+							"runtime": 30,
+							"number": 18,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290826,
+							"name": "The Buried Castle",
+							"aired": "1984-10-16",
+							"runtime": 30,
+							"number": 19,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290833,
+							"name": "Pidge's Home Planet",
+							"aired": "1984-10-25",
+							"runtime": 30,
+							"number": 20,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290856,
+							"name": "It'll Be a Cold Day",
+							"aired": "1984-11-21",
+							"runtime": 30,
+							"number": 21,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290821,
+							"name": "The Deadly Flowers",
+							"aired": "1984-10-09",
+							"runtime": 30,
+							"number": 22,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290827,
+							"name": "It Takes Real Lions",
+							"aired": "1984-10-17",
+							"runtime": 30,
+							"number": 23,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290822,
+							"name": "Raid of the Alien Mice",
+							"aired": "1984-10-10",
+							"runtime": 30,
+							"number": 24,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290823,
+							"name": "Short Run of the Centipede Express",
+							"aired": "1984-10-11",
+							"runtime": 30,
+							"number": 25,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290834,
+							"name": "The Invisible Robeast",
+							"aired": "1984-10-26",
+							"runtime": 30,
+							"number": 26,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290825,
+							"name": "The Green Medusa",
+							"aired": "1984-10-15",
+							"runtime": 30,
+							"number": 27,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290837,
+							"name": "Treasure of Planet Tyrus",
+							"aired": "1984-10-30",
+							"runtime": 30,
+							"number": 28,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290843,
+							"name": "Magnetic Attraction",
+							"aired": "1984-11-06",
+							"runtime": 30,
+							"number": 29,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290828,
+							"name": "The Sleeping Princess",
+							"aired": "1984-10-18",
+							"runtime": 30,
+							"number": 30,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290838,
+							"name": "The Sincerest Form of Flattery",
+							"aired": "1984-10-31",
+							"runtime": 30,
+							"number": 31,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290851,
+							"name": "A Transplant for the Blue Lion",
+							"aired": "1984-11-15",
+							"runtime": 30,
+							"number": 32,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290845,
+							"name": "Attack of the Fierce Frogs",
+							"aired": "1984-11-08",
+							"runtime": 30,
+							"number": 33,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290829,
+							"name": "Lotor Traps Pidge",
+							"aired": "1984-10-19",
+							"runtime": 30,
+							"number": 34,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290836,
+							"name": "Doom Boycotts the Space Olympics",
+							"aired": "1984-10-29",
+							"runtime": 30,
+							"number": 35,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290844,
+							"name": "Lotor's Clone",
+							"aired": "1984-11-07",
+							"runtime": 30,
+							"number": 36,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290850,
+							"name": "Lotor's New Hit Man",
+							"aired": "1984-11-14",
+							"runtime": 30,
+							"number": 37,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290852,
+							"name": "Raid of the Red Berets",
+							"aired": "1984-11-16",
+							"runtime": 30,
+							"number": 38,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290830,
+							"name": "The Captive Comet",
+							"aired": "1984-10-22",
+							"runtime": 30,
+							"number": 39,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290831,
+							"name": "The Little Prince",
+							"aired": "1984-10-23",
+							"runtime": 30,
+							"number": 40,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290832,
+							"name": "There'll Be a Royal Wedding",
+							"aired": "1984-10-24",
+							"runtime": 30,
+							"number": 41,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290842,
+							"name": "The Sand People",
+							"aired": "1984-11-05",
+							"runtime": 30,
+							"number": 42,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290848,
+							"name": "Voltron Frees the Slaves",
+							"aired": "1984-11-12",
+							"runtime": 30,
+							"number": 43,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290846,
+							"name": "Voltron vs. Voltron",
+							"aired": "1984-11-09",
+							"runtime": 30,
+							"number": 44,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290855,
+							"name": "One Princess to Another",
+							"aired": "1984-11-20",
+							"runtime": 30,
+							"number": 45,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290849,
+							"name": "The Mighty Space Mouse",
+							"aired": "1984-11-13",
+							"runtime": 30,
+							"number": 46,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290857,
+							"name": "Summit Meeting",
+							"aired": "1984-11-22",
+							"runtime": 30,
+							"number": 47,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290839,
+							"name": "Return of Coran's Son",
+							"aired": "1984-11-01",
+							"runtime": 30,
+							"number": 48,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290840,
+							"name": "Coran's Son Runs Amuck",
+							"aired": "1984-11-02",
+							"runtime": 30,
+							"number": 49,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290858,
+							"name": "Zarkon Becomes a Robeast",
+							"aired": "1984-11-23",
+							"runtime": 30,
+							"number": 50,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290859,
+							"name": "Lotor, the King",
+							"aired": "1984-11-26",
+							"runtime": 30,
+							"number": 51,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 393933,
+							"name": "Final Victory",
+							"aired": "1984-11-27",
+							"runtime": 30,
+							"number": 52,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 290904,
+							"name": "Dinner and a Show",
+							"aired": "1985-10-21",
+							"runtime": 30,
+							"number": 1,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290905,
+							"name": "Envoy from Galaxy Garrison",
+							"aired": "1985-10-22",
+							"runtime": 30,
+							"number": 2,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290906,
+							"name": "Mousemania",
+							"aired": "1985-10-23",
+							"runtime": 30,
+							"number": 3,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290907,
+							"name": "The Shell Game",
+							"aired": "1985-10-24",
+							"runtime": 30,
+							"number": 4,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290908,
+							"name": "The Traitor",
+							"aired": "1985-10-25",
+							"runtime": 30,
+							"number": 5,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290909,
+							"name": "Voltron Meets Jungle Woman",
+							"aired": "1985-10-28",
+							"runtime": 30,
+							"number": 6,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290910,
+							"name": "Little Buddies",
+							"aired": "1985-10-29",
+							"runtime": 30,
+							"number": 7,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290911,
+							"name": "Who Was That Masked Man?",
+							"aired": "1985-10-30",
+							"runtime": 30,
+							"number": 8,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290912,
+							"name": "Take a Robot to Lunch",
+							"aired": "1985-11-01",
+							"runtime": 30,
+							"number": 9,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290913,
+							"name": "War and Peace...and Doom!",
+							"aired": "1985-11-04",
+							"runtime": 30,
+							"number": 10,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290914,
+							"name": "Who's Flyin' Blue Lion?",
+							"aired": "1985-11-05",
+							"runtime": 30,
+							"number": 11,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290915,
+							"name": "Enter Merla: Queen of Darkness",
+							"aired": "1985-11-06",
+							"runtime": 30,
+							"number": 12,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290916,
+							"name": "A Ghost of a Chance",
+							"aired": "1985-11-07",
+							"runtime": 30,
+							"number": 13,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290917,
+							"name": "To Soothe the Savage Robeast",
+							"aired": "1985-11-08",
+							"runtime": 30,
+							"number": 14,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290918,
+							"name": "Doom Girls on the Prowl!",
+							"aired": "1985-11-11",
+							"runtime": 30,
+							"number": 15,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290919,
+							"name": "With Friends Like You",
+							"aired": "1985-11-12",
+							"runtime": 30,
+							"number": 16,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290920,
+							"name": "Lotor, My Hero?",
+							"aired": "1985-11-13",
+							"runtime": 30,
+							"number": 17,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290921,
+							"name": "No Muse is Good Muse",
+							"aired": "1985-11-14",
+							"runtime": 30,
+							"number": 18,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290922,
+							"name": "The Alliance Strikes Back!",
+							"aired": "1985-11-15",
+							"runtime": 30,
+							"number": 19,
+							"seasonNumber": 2,
+							"isMovie": 0
+						},
+						{
+							"id": 290923,
+							"name": "Breakin' Up is Hard to Doom",
+							"aired": "1985-11-18",
+							"runtime": 30,
+							"number": 20,
+							"seasonNumber": 2,
+							"isMovie": 0
+						}
+					]
+				}
+			},
+			"83414": {
+				"data": {
+					"episodes": [
+						{
+							"id": 397636,
+							"name": null,
+							"aired": "1986-09-10",
+							"runtime": 45,
+							"number": 1,
+							"seasonNumber": 0,
+							"isMovie": 0
+						},
+						{
+							"id": 397280,
+							"name": null,
+							"aired": "1984-09-14",
+							"runtime": 25,
+							"number": 1,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397281,
+							"name": null,
+							"aired": "1984-10-27",
+							"runtime": 25,
+							"number": 2,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397282,
+							"name": null,
+							"aired": "1984-11-03",
+							"runtime": 25,
+							"number": 3,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397283,
+							"name": null,
+							"aired": "1984-11-10",
+							"runtime": 25,
+							"number": 4,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397284,
+							"name": null,
+							"aired": "1984-11-17",
+							"runtime": 25,
+							"number": 5,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397285,
+							"name": null,
+							"aired": "1984-09-20",
+							"runtime": 25,
+							"number": 6,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397286,
+							"name": null,
+							"aired": "1984-09-29",
+							"runtime": 25,
+							"number": 7,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397287,
+							"name": null,
+							"aired": "1984-10-07",
+							"runtime": 25,
+							"number": 8,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397288,
+							"name": null,
+							"aired": "1985-01-14",
+							"runtime": 25,
+							"number": 9,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397289,
+							"name": null,
+							"aired": "1984-09-21",
+							"runtime": 25,
+							"number": 10,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397290,
+							"name": null,
+							"aired": "1984-12-14",
+							"runtime": 25,
+							"number": 11,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397291,
+							"name": null,
+							"aired": "1984-12-17",
+							"runtime": 25,
+							"number": 12,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397292,
+							"name": null,
+							"aired": "1984-12-24",
+							"runtime": 25,
+							"number": 13,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397293,
+							"name": null,
+							"aired": "1984-12-25",
+							"runtime": 25,
+							"number": 14,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397294,
+							"name": null,
+							"aired": "1985-03-05",
+							"runtime": 25,
+							"number": 15,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397295,
+							"name": null,
+							"aired": "1984-12-18",
+							"runtime": 25,
+							"number": 16,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397296,
+							"name": null,
+							"aired": "1985-01-15",
+							"runtime": 25,
+							"number": 17,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397297,
+							"name": null,
+							"aired": "1985-01-16",
+							"runtime": 25,
+							"number": 18,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397298,
+							"name": null,
+							"aired": "1985-01-17",
+							"runtime": 25,
+							"number": 19,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397299,
+							"name": null,
+							"aired": "1984-12-19",
+							"runtime": 25,
+							"number": 20,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397300,
+							"name": null,
+							"aired": "1984-12-28",
+							"runtime": 25,
+							"number": 21,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397301,
+							"name": null,
+							"aired": "1985-01-18",
+							"runtime": 25,
+							"number": 22,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397302,
+							"name": null,
+							"aired": "1984-12-20",
+							"runtime": 25,
+							"number": 23,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397303,
+							"name": null,
+							"aired": "1984-12-26",
+							"runtime": 25,
+							"number": 24,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397304,
+							"name": null,
+							"aired": "1985-01-07",
+							"runtime": 25,
+							"number": 25,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397305,
+							"name": null,
+							"aired": "1984-12-31",
+							"runtime": 25,
+							"number": 26,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397306,
+							"name": null,
+							"aired": "1985-02-01",
+							"runtime": 25,
+							"number": 27,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397307,
+							"name": null,
+							"aired": "1985-01-02",
+							"runtime": 25,
+							"number": 28,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397308,
+							"name": null,
+							"aired": "1985-01-11",
+							"runtime": 25,
+							"number": 29,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397309,
+							"name": null,
+							"aired": "1985-01-21",
+							"runtime": 25,
+							"number": 30,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397310,
+							"name": null,
+							"aired": "1985-01-01",
+							"runtime": 25,
+							"number": 31,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397314,
+							"name": null,
+							"aired": "1985-01-03",
+							"runtime": 25,
+							"number": 32,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397315,
+							"name": null,
+							"aired": "1984-12-27",
+							"runtime": 25,
+							"number": 33,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397316,
+							"name": null,
+							"aired": "1985-01-24",
+							"runtime": 25,
+							"number": 34,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397317,
+							"name": null,
+							"aired": "1984-12-21",
+							"runtime": 25,
+							"number": 35,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397318,
+							"name": null,
+							"aired": "1985-01-25",
+							"runtime": 25,
+							"number": 36,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397319,
+							"name": null,
+							"aired": "1985-01-08",
+							"runtime": 25,
+							"number": 37,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397320,
+							"name": null,
+							"aired": "1985-01-09",
+							"runtime": 25,
+							"number": 38,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397321,
+							"name": null,
+							"aired": "1985-02-04",
+							"runtime": 25,
+							"number": 39,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397322,
+							"name": null,
+							"aired": "1985-01-31",
+							"runtime": 25,
+							"number": 40,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397323,
+							"name": null,
+							"aired": "1985-01-29",
+							"runtime": 25,
+							"number": 41,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397324,
+							"name": null,
+							"aired": "1985-01-30",
+							"runtime": 25,
+							"number": 42,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397325,
+							"name": null,
+							"aired": "1985-02-05",
+							"runtime": 25,
+							"number": 43,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397326,
+							"name": null,
+							"aired": "1985-02-06",
+							"runtime": 25,
+							"number": 44,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397327,
+							"name": null,
+							"aired": "1985-02-07",
+							"runtime": 25,
+							"number": 45,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397328,
+							"name": null,
+							"aired": "1985-02-08",
+							"runtime": 25,
+							"number": 46,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397329,
+							"name": null,
+							"aired": "1985-02-11",
+							"runtime": 25,
+							"number": 47,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397330,
+							"name": null,
+							"aired": "1985-02-12",
+							"runtime": 25,
+							"number": 48,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397331,
+							"name": null,
+							"aired": "1985-02-13",
+							"runtime": 25,
+							"number": 49,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397332,
+							"name": null,
+							"aired": "1985-02-14",
+							"runtime": 25,
+							"number": 50,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397333,
+							"name": null,
+							"aired": "1985-02-15",
+							"runtime": 25,
+							"number": 51,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 397334,
+							"name": null,
+							"aired": "1985-02-18",
+							"runtime": 25,
+							"number": 52,
+							"seasonNumber": 1,
+							"isMovie": 0
+						}
+					]
+				}
+			},
+			"147921": {
+				"data": {
+					"episodes": [
+						{
+							"id": 1854951,
+							"name": "Escape from Slave Castle",
+							"aired": "1981-03-04",
+							"runtime": 25,
+							"number": 1,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1854961,
+							"name": "The Ruined Phantom Planet",
+							"aired": "1981-03-11",
+							"runtime": 25,
+							"number": 2,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1854971,
+							"name": "The Ghost and the Five Keys",
+							"aired": "1981-03-18",
+							"runtime": 25,
+							"number": 3,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1854981,
+							"name": "Resurrection of the Legendary Giant",
+							"aired": "1981-03-25",
+							"runtime": 25,
+							"number": 4,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1854991,
+							"name": "Fortress for the New Struggle",
+							"aired": "1981-04-01",
+							"runtime": 25,
+							"number": 5,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855001,
+							"name": "Death of Shirogane the Hero",
+							"aired": "1981-04-08",
+							"runtime": 25,
+							"number": 6,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855011,
+							"name": "The Beautiful Princess's Battle",
+							"aired": "1981-04-15",
+							"runtime": 25,
+							"number": 7,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855021,
+							"name": "Stolen Blue Lion",
+							"aired": "1981-04-22",
+							"runtime": 25,
+							"number": 8,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855031,
+							"name": "Girl of the Land of Evil",
+							"aired": "1981-04-29",
+							"runtime": 25,
+							"number": 9,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855041,
+							"name": "Secret of the White Lion",
+							"aired": "1981-05-06",
+							"runtime": 25,
+							"number": 10,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855051,
+							"name": "The Red Rain of Hell",
+							"aired": "1981-05-13",
+							"runtime": 25,
+							"number": 11,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855061,
+							"name": "Evildoing of the Emperor",
+							"aired": "1981-05-20",
+							"runtime": 25,
+							"number": 12,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855071,
+							"name": "Introducing Beautiful Honerva",
+							"aired": "1981-05-27",
+							"runtime": 25,
+							"number": 13,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855081,
+							"name": "Crown Prince of Hell",
+							"aired": "1981-06-03",
+							"runtime": 25,
+							"number": 14,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855091,
+							"name": "Overcome the Phantom of Shirogane",
+							"aired": "1981-06-10",
+							"runtime": 25,
+							"number": 15,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855101,
+							"name": "The Legendary Bridge of Love",
+							"aired": "1981-06-17",
+							"runtime": 25,
+							"number": 16,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855111,
+							"name": "Challenge from Space",
+							"aired": "1981-06-24",
+							"runtime": 25,
+							"number": 17,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855121,
+							"name": "Footsteps in the Forest of Fear",
+							"aired": "1981-07-01",
+							"runtime": 25,
+							"number": 18,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855131,
+							"name": "The Mystery of Ghost Castle",
+							"aired": "1981-07-08",
+							"runtime": 25,
+							"number": 19,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855141,
+							"name": "Goodbye, Earth",
+							"aired": "1981-07-15",
+							"runtime": 25,
+							"number": 20,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855151,
+							"name": "Altea's Sister Planet",
+							"aired": "1981-07-22",
+							"runtime": 25,
+							"number": 21,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855161,
+							"name": "Phantom Space Flowers",
+							"aired": "1981-07-29",
+							"runtime": 25,
+							"number": 22,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855171,
+							"name": "Friday the 13th",
+							"aired": "1981-08-05",
+							"runtime": 25,
+							"number": 23,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855181,
+							"name": "Look for the Little Shadows",
+							"aired": "1981-08-12",
+							"runtime": 25,
+							"number": 24,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855191,
+							"name": "Destroy the Giant Cannon",
+							"aired": "1981-08-19",
+							"runtime": 25,
+							"number": 25,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855201,
+							"name": "Defeat the Invisible Enemy",
+							"aired": "1981-08-26",
+							"runtime": 25,
+							"number": 26,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855211,
+							"name": "Giant Beastman's Lullaby",
+							"aired": "1981-09-02",
+							"runtime": 25,
+							"number": 27,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855221,
+							"name": "The Demon's Birthday",
+							"aired": "1981-09-09",
+							"runtime": 25,
+							"number": 28,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855231,
+							"name": "Comes a Fiery Sky",
+							"aired": "1981-09-16",
+							"runtime": 25,
+							"number": 29,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855241,
+							"name": "The Prince Imperial's Dark Love",
+							"aired": "1981-09-23",
+							"runtime": 25,
+							"number": 30,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855251,
+							"name": "The Dreaded Mecha Beastman",
+							"aired": "1981-09-30",
+							"runtime": 25,
+							"number": 31,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855261,
+							"name": "Behold the Hundred-Ton Punch",
+							"aired": "1981-10-07",
+							"runtime": 25,
+							"number": 32,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855271,
+							"name": "Terror of the Space Frogs",
+							"aired": "1981-10-14",
+							"runtime": 25,
+							"number": 33,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855281,
+							"name": "Underground Operation",
+							"aired": "1981-10-21",
+							"runtime": 25,
+							"number": 34,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855291,
+							"name": "Protect the Soccer Field",
+							"aired": "1981-10-28",
+							"runtime": 25,
+							"number": 35,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855301,
+							"name": "Mortal Combat Between Light and Shadow",
+							"aired": "1981-11-04",
+							"runtime": 25,
+							"number": 36,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855311,
+							"name": "Space Speed Demon",
+							"aired": "1981-11-11",
+							"runtime": 25,
+							"number": 37,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855321,
+							"name": "GoLion Hunting",
+							"aired": "1981-11-18",
+							"runtime": 25,
+							"number": 38,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855331,
+							"name": "The Hypergravity Planetoid Trap",
+							"aired": "1981-11-25",
+							"runtime": 25,
+							"number": 39,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855341,
+							"name": "No Tomorrow for Altea",
+							"aired": "1981-12-02",
+							"runtime": 25,
+							"number": 40,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855351,
+							"name": "Brave Shirogane's Brother",
+							"aired": "1981-12-09",
+							"runtime": 25,
+							"number": 41,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855361,
+							"name": "The Sand Planet of Death",
+							"aired": "1981-12-16",
+							"runtime": 25,
+							"number": 42,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855371,
+							"name": "The Angry Youth Suicide Corp",
+							"aired": "1981-12-23",
+							"runtime": 25,
+							"number": 43,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855381,
+							"name": "The Planet Jarre Oath",
+							"aired": "1981-12-30",
+							"runtime": 25,
+							"number": 44,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855391,
+							"name": "The Great Army of Darkness",
+							"aired": "1982-01-06",
+							"runtime": 25,
+							"number": 45,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855401,
+							"name": "Fight Back, Space Mice",
+							"aired": "1982-01-13",
+							"runtime": 25,
+							"number": 46,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855411,
+							"name": "The Seven Free Planets",
+							"aired": "1982-01-20",
+							"runtime": 25,
+							"number": 47,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855421,
+							"name": "Reunion with the Phantom",
+							"aired": "1982-01-27",
+							"runtime": 25,
+							"number": 48,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855431,
+							"name": "The Last of Hys",
+							"aired": "1982-02-03",
+							"runtime": 25,
+							"number": 49,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855441,
+							"name": "The Great Storming of Galra",
+							"aired": "1982-02-10",
+							"runtime": 25,
+							"number": 50,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855451,
+							"name": "GoLion's Desperate Battle",
+							"aired": "1982-02-17",
+							"runtime": 25,
+							"number": 51,
+							"seasonNumber": 1,
+							"isMovie": 0
+						},
+						{
+							"id": 1855461,
+							"name": "Burn, Castle Galra",
+							"aired": "1982-02-24",
+							"runtime": 25,
+							"number": 52,
+							"seasonNumber": 1,
+							"isMovie": 0
+						}
+					]
+				}
+			}
+		},
+		"tvdbSeriesOf": {},
+		"findTvdbSeries": {},
+		"namesakeSeries": {},
+		"anime": {
+			"fribb": [
+				{
+					"type": "TV",
+					"anidb_id": 2041,
+					"anilist_id": 3609,
+					"animecountdown_id": 37723,
+					"animenewsnetwork_id": 1123,
+					"anime-planet_id": "kikou-kantai-dairugger-xv",
+					"anisearch_id": 2920,
+					"kitsu_id": 3139,
+					"livechart_id": 13931,
+					"mal_id": 3609,
+					"simkl_id": 37723,
+					"themoviedb_id": {
+						"tv": 95477
+					},
+					"tvdb_id": 83414,
+					"season": {
+						"tvdb": 1,
+						"tmdb": 1
+					}
+				}
+			],
+			"titles": [
+				{
+					"anidbId": 2041,
+					"names": [
+						"voltron",
+						"kikou kantai dairugger xv",
+						"voltron 2",
+						"armored fleet dairugger xv",
+						"機甲艦隊ダイラガーxv",
+						"armored squadron dairugger xv",
+						"vehicle force voltron",
+						"vehicle voltron",
+						"armored armada dairugger xv",
+						"armored fleet armada dairugger xv",
+						"dairugger 15",
+						"dairugger xv",
+						"kikō kantai dairugger xv",
+						"machine platoon dairugger",
+						"vehicle team voltron",
+						"voltron i",
+						"voltron of the near universe",
+						"voltron verteidiger des universums staffel 2",
+						"機甲艦隊ダイラガーｘｖ"
+					]
+				}
+			]
+		}
+	},
+	"requests": [
+		{
+			"name": "Voltron.Defender.of.the.Universe.S02.DVDRip.H264-NGP",
+			"hash": "07d6e599c147ae2c1c738ae0a7e4b1b439b392a7",
+			"imdbId": "tt0086824",
+			"files": [
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E01.In.Search.of.New.Worlds.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E02.First.Day.on.a.New.World.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E03.Building.a.New.World.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E04.Goodbye.New.World.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E05.Try.This.World.For.Size.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E06.A.Storm.of.Meteors.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E07.Help.Not.Wanted.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E08.Ghost.Fleet.From.Another.Planet.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E09.A.Very.Short.Vacation.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E10.Planet.of.the.Bats.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E11.A.Temporary.Truce.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E12.Wolos.Lost.World.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E13.Planet.Stop.for.Repairs.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E14.A.Curious.Comet.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E15.In.the.Enemy.Camp.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E16.Whos.on.First.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E17.No.Whos.on.Second.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E18.Whats.on.First.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E19.Great.Stone.Space.Faces.DVDRip.H264-NGP.mkv",
+					"folder": null
+				},
+				{
+					"path": "voltron.defender.of.the.universe.s02.dvdrip.h264-ngp/Voltron.Defender.of.the.Universe.S02E20.Defend.the.New.Planet.DVDRip.H264-NGP.mkv",
+					"folder": null
+				}
+			],
+			"parts": true,
+			"shows": true
+		}
+	]
+}

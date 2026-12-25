@@ -94,6 +94,8 @@ import partTitlesSpoken from '@/test/fixtures/placement/part-titles-spoken.json'
 import partsByNumber from '@/test/fixtures/placement/parts-by-number.json';
 import partsInOwnSeason from '@/test/fixtures/placement/parts-in-own-season.json';
 import partsNamedTogether from '@/test/fixtures/placement/parts-named-together.json';
+import placeholders from '@/test/fixtures/placement/placeholder-titles.json';
+import postedAs from '@/test/fixtures/placement/post-holding-another-show.json';
 import qiNumberedSpecials from '@/test/fixtures/placement/qi-numbered-specials.json';
 import releaseTags from '@/test/fixtures/placement/release-tags.json';
 import cases from '@/test/fixtures/placement/releases.json';
@@ -149,6 +151,7 @@ import showTitledLaterSeason from '@/test/fixtures/placement/show-titled-pack-la
 import showsByTitle from '@/test/fixtures/placement/shows-named-by-title.json';
 import showsOfOneName from '@/test/fixtures/placement/shows-of-one-name.json';
 import byRuntime from '@/test/fixtures/placement/shows-told-apart-by-runtime.json';
+import siblingOtherwise from '@/test/fixtures/placement/sibling-named-otherwise.json';
 import siblingShows from '@/test/fixtures/placement/sibling-shows.json';
 import spanPastTitled from '@/test/fixtures/placement/span-past-titled-episode.json';
 import spanishChapters from '@/test/fixtures/placement/spanish-chapter-numbers.json';
@@ -162,6 +165,7 @@ import tagWordsInTitles from '@/test/fixtures/placement/tag-words-in-titles.json
 import tagsBeforeTitles from '@/test/fixtures/placement/tags-before-titles.json';
 import tbbtFarewell from '@/test/fixtures/placement/tbbt-farewell-past-both-lists.json';
 import titleAfterCountLabel from '@/test/fixtures/placement/title-after-count-label.json';
+import versioned from '@/test/fixtures/placement/title-before-version.json';
 import titleChecks from '@/test/fixtures/placement/title-checks.json';
 import titleEpisodes from '@/test/fixtures/placement/title-episode-numbers.json';
 import titleNamesAnotherPart from '@/test/fixtures/placement/title-names-another-part.json';
@@ -456,6 +460,102 @@ describe('a special numbered in the run of a season', () => {
 		expect(await at(bare, `${bare}.mkv`)).toEqual([8, 8]);
 		const other = 'Would.I.Lie.To.You.S08E08.At.Home.720p.HDTV.x264-C4TV';
 		expect(await at(other, `${other}.mkv`)).toEqual([8, 8]);
+	});
+});
+
+describe('a post whose one video is named as another show', () => {
+	const data = postedAs.answers as any;
+	const index = buildAnimeIndex(
+		buildFranchiseIndex(data.anime.fribb as FribbAnimeEntry[]),
+		data.anime.titles
+	);
+	const from: PlacementSources = { ...recordedSources(data), anime: async () => index };
+	const at = async (request: unknown, sources: PlacementSources = from) => {
+		const { releases } = await place([request as PlaceRequest], Infinity, sources);
+		const [{ tmdbId, files }] = releases;
+		return [tmdbId, files[0].season, files[0].episode];
+	};
+	const post = (part: string) => postedAs.requests.find((r) => r.files[0].path.includes(part))!;
+	it.each([
+		['Ashur.S01E01', 240459, 1, 1],
+		['Ashur.S01E06', 240459, 1, 6],
+		// of TMDB's two shows named so, the one of the year the file gives
+		['The.Guilty', 289723, 1, 1],
+		['New.Girl', 1420, 4, 7],
+		['Alma-chan', 289217, 1, 8],
+		['Noble.Reincarnation', 281161, 1, 1],
+	])('places %s on the show the video names', async (part, show, season, episode) => {
+		expect(await at(post(part))).toEqual([show, season, episode]);
+	});
+	it("asks again when that show's lists cannot be read", async () => {
+		const show = async (id: number) => (id === 240459 ? null : from.show(id));
+		const request = post('Ashur.S01E01') as PlaceRequest;
+		const { releases } = await place([request], Infinity, { ...from, show });
+		expect(releases[0].skipped).toBe(true);
+	});
+	it('keeps the show TMDB knows by the other name', async () => {
+		const search = async (query: string) => {
+			const found = await from.searchTv(query);
+			return { ...found, results: [...found.results, { id: 253476, name: 'Another name' }] };
+		};
+		expect((await at(post('Alma-chan'), { ...from, searchTv: search }))[0]).toBe(253476);
+	});
+	it("keeps the post's show where both write the same episode", async () => {
+		const name = 'Journal.with.Witch.S01E08.1080p.CR.WEB-DL.DDP2.0.H.264-Kitsune';
+		expect((await at({ ...post('Alma-chan'), name }))[0]).toBe(253476);
+	});
+	it("keeps the post's show where two shows bear the video's name", async () => {
+		const request = post('The.Guilty');
+		const files = [{ ...request.files[0], path: request.files[0].path.replace('.2026', '') }];
+		expect((await at({ ...request, files }))[0]).toBe(204266);
+	});
+});
+
+describe("a title before its release's version", () => {
+	it('is read without it', async () => {
+		// TMDB lists "Wolf and the Amber Melancholy" as S0E2, the file as TVDB's S0E4
+		const data = versioned.answers as any;
+		const index = buildAnimeIndex(
+			buildFranchiseIndex(data.anime.fribb as FribbAnimeEntry[]),
+			data.anime.titles
+		);
+		const from = { ...recordedSources(data), anime: async () => index };
+		const { releases } = await place(versioned.requests as PlaceRequest[], Infinity, from);
+		const special = releases[0].files.find((f) => f.path.includes('S00E04'))!;
+		expect([special.season, special.episode, special.tmdbEpisodeId]).toEqual([0, 2, 674653]);
+	});
+});
+
+describe("a pack titled as a show the release's name does not hold", () => {
+	const from = recordedSources(siblingOtherwise.answers as any);
+	const [request] = siblingOtherwise.requests as PlaceRequest[];
+	it('places it on the show its titles name', async () => {
+		const [pack] = (await place([request], Infinity, from)).releases;
+		expect(pack.tmdbId).toBe(95477);
+		const titled = pack.files.filter((f) => f.season === 1);
+		expect(titled.map((f) => f.episode).sort((a, b) => a! - b!)).toEqual(
+			Array.from({ length: 19 }, (_, n) => n + 1)
+		);
+	});
+	it('takes no placeholder title for another show', async () => {
+		// Elle Maloush Kbeer (121649) lists episodes named "Episode 2" on
+		const data = placeholders.answers as any;
+		const [pack] = (
+			await place(placeholders.requests as PlaceRequest[], Infinity, recordedSources(data))
+		).releases;
+		expect(pack.tmdbId).toBe(254420);
+	});
+	it('keeps the show named where too few titles are the other one', async () => {
+		const season = async (show: number, n: number) => {
+			const list = await from.season(show, n);
+			if (show !== 95477 || !list) return list;
+			const episodes = list.episodes.map((e: any) =>
+				e.episode_number % 2 ? { ...e, name: `Another ${e.episode_number}` } : e
+			);
+			return { ...list, episodes };
+		};
+		const [pack] = (await place([request], Infinity, { ...from, season })).releases;
+		expect(pack.tmdbId).toBe(1013);
 	});
 });
 
