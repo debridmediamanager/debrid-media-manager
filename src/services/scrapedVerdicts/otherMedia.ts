@@ -96,6 +96,17 @@ function onlyTheTitle(title: string, titles: string[]): boolean {
 	});
 }
 
+/**
+ * An episode the season parser does not read: `Harrow 1×10`, which some sites give as
+ * `1&#215;10`, and the season and episode run together right after the show's title,
+ * `Doctor Who - 813 - Last Christmas`. Two digits there number a book as often.
+ */
+function numbersEpisode(title: string, titles: string[]): boolean {
+	if (/(?<!\d)\d{1,2}(?:×|&#215;)\d{2}(?!\d)/.test(title)) return true;
+	const at = title.search(/ - \d{3} - /);
+	return at > 0 && titles.some((t) => fold(title.slice(0, at)).endsWith(fold(t)));
+}
+
 /** Words for a video's sound or subtitles: `Sex Education (2019) | Audio Español Latino` is the show. */
 const TRACK =
 	/(?<![a-z])(?:(?:dual|multi)[ ._-]*audio|audio[ ._-]*(?:espa|castell|lat|ingl|hindi|ital|engl|dual)|dub(?:bed|s)?|dublado|legendado|subs?|subbed|subtitles|vostfr)(?![a-z]*book)/i;
@@ -114,6 +125,7 @@ export function isOtherMedia(
 ): boolean {
 	const counted = countsMoreThanSeasons(title, show.seasons);
 	if (!counted && (namedSeasons(title).size > 0 || namedEpisodes(title).size > 0)) return false;
+	if (numbersEpisode(title, show.titles)) return false;
 	switch (media) {
 		case 'FILM':
 			return filmNotShow(title, show);

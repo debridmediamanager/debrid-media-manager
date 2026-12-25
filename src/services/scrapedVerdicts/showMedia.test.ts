@@ -165,6 +165,44 @@ describe("Harry Potter's first season, which shares its title with films, books 
 		}
 	});
 
+	it("keeps a show's own packs the identifier names as the film cut from them", async () => {
+		// the answer and the film's titles as captured from production on 2026-12-25
+		const film = {
+			confident: true,
+			kind: 'movie',
+			probability: 0.7408,
+			matches: [
+				{
+					imdbId: 'tt8100900',
+					title: 'Code Geass: Lelouch of the Rebellion I - Initiation',
+					year: 2017,
+				},
+			],
+		};
+		const names = [
+			'Code Geass-Lelouch of the Rebellion Season1 [Ep 01-17] DvDrip-soagg',
+			// not captured: carries the film's `Episode I` title, which is not the show's
+			'Code Geass Lelouch of the Rebellion Episode I The Day a New Demon Was Born 1080p',
+		];
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => new Response(JSON.stringify({ results: names.map(() => film) })))
+		);
+		const got = await identifiedShowVerdicts(
+			{
+				imdbId: 'tt0994314',
+				titles: ['Code Geass', 'Code Geass: Lelouch of the Rebellion'],
+			},
+			names,
+			async () => [
+				'CODE GEASS: Lelouch of the Rebellion',
+				'CODE GEASS: Lelouch of the Rebellion Episode I',
+				'CODE GEASS: Lelouch of the Rebellion 1 - Initiation',
+			]
+		);
+		expect([...got!.verdicts]).toEqual([]);
+	});
+
 	it('keeps a name the model answered in two ways, whichever is read first', async () => {
 		const title = 'LEGO Harry Potter Collection SKIDROW';
 		const row = fixture.stored.find((v) => v.titleKey === titleKeyOf(title))!;
@@ -277,6 +315,13 @@ describe('isOtherMedia', () => {
 			'The World at War - 07 - On Our Way - U.S.A. (1939 - 1942) (1080p BluRay x265).mkv',
 			show('The World at War', 1973, 1),
 		],
+		[
+			'AUDIO',
+			'Doctor Who - 813 - Last Christmas - iPod Compatible',
+			show('Doctor Who', 2005, 13),
+		],
+		['AUDIO', 'Harrow 1&#215;10', show('Harrow', 2018, 3)],
+		['AUDIO', 'Harrow 1×10', show('Harrow', 2018, 3)],
 	])('keeps %s %s', (media, title, facts) => {
 		expect(isOtherMedia(title, media, facts)).toBe(false);
 	});
@@ -293,6 +338,12 @@ describe('isOtherMedia', () => {
 			show('Terminator', 2024, 1),
 		],
 		['FILM', 'Harry.Potter.8.Movie.Collection.1080p', show('Harry Potter', 2026, 2)],
+		[
+			'BOOK_IMAGES',
+			'The Killing - 01 - The Killing - David Hewson epub',
+			show('The Killing', 2011, 4),
+		],
+		['AUDIO', 'Rifftrax - 038 - Heroes (2006)', show('Heroes', 2006, 4)],
 	])('removes %s %s', (media, title, facts) => {
 		expect(isOtherMedia(title, media, facts)).toBe(true);
 	});
