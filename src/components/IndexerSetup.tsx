@@ -64,7 +64,7 @@ export function Field({
 		>
 			<div className="w-32 shrink-0 text-sm font-semibold text-gray-300">{label}</div>
 			<div className="flex min-w-0 flex-1 items-center gap-1">
-				<code className="min-w-0 flex-1 rounded bg-gray-800 px-2 py-1.5 font-mono text-sm break-all text-cyan-300 sm:truncate">
+				<code className="min-w-0 flex-1 rounded bg-gray-800 px-2 py-1.5 font-mono text-sm break-all text-cyan-300">
 					{value}
 				</code>
 				{extra}

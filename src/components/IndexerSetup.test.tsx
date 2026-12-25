@@ -1,4 +1,5 @@
-import { maskApiKey } from '@/components/IndexerSetup';
+import { Field, maskApiKey } from '@/components/IndexerSetup';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 describe('maskApiKey', () => {
@@ -17,5 +18,15 @@ describe('maskApiKey', () => {
 
 	it('handles an empty value without throwing', () => {
 		expect(maskApiKey('')).toBe('');
+	});
+});
+
+describe('Field', () => {
+	it('shows the whole address at every width', () => {
+		// An ellipsis hid the end of the plugin repository URL from tablets up
+		render(<Field label="Repository URL" value="https://example.com/a/long/manifest.json" />);
+		const classes = screen.getByText(/manifest\.json/).className;
+		expect(classes).toContain('break-all');
+		expect(classes).not.toContain('truncate');
 	});
 });
