@@ -298,11 +298,11 @@ function sideAudio(stream: Record<string, unknown>, tags: Record<string, unknown
 
 /** A track title of codecs and channels only says nothing about the language. */
 const TECHNICAL_WORDS =
-	/\b(?:stereo|surround|mono|he|lc|aac|e?ac3|ddp?a?|dts|es|hd|ma|x|truehd|atmos|flac|opus|mp3|pcm|lpcm|ch|channels?|kbps|kb|khz|hz|audio|track|main|original|sound(?:handler)?)\b/gi;
+	/\b(?:stereo|surround|mono|he|lc|aac|e?ac3|ddp?a?|dts|hd|ma|x|truehd|atmos|flac|opus|pcm|lpcm|ch|channels?|kbps|kb|khz|hz|audio|track|main|original|sound(?:handler)?)\b/gi;
 const isTechnical = (title: string) =>
 	!/\p{L}/u.test(
 		title
-			.replace(/e-?ac-?3|ac-?3/gi, '')
+			.replace(/e-?ac-?3|ac-?3|mp3|dts-?es/gi, '')
 			.replace(/\d+(?:\.\d+)?/g, ' ')
 			.replace(TECHNICAL_WORDS, '')
 	);
@@ -325,7 +325,7 @@ function tracksOf(streams: unknown[], type: 'subtitle' | 'audio'): TrackLanguage
 		const language = tagged ?? named;
 		if (!language || (tagged && named && tagged !== named)) {
 			untagged = true;
-			bare = !tagged && isTechnical(title);
+			bare = /^(?:und|unk)?$/i.test(tag) && isTechnical(title);
 			continue;
 		}
 		languages.add(language);

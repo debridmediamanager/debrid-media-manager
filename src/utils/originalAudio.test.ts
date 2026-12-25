@@ -63,6 +63,35 @@ describe('a lone audio track without a language', () => {
 		expect(unlabelled({}, { language: 'rus' })).toBe(false);
 		expect(unlabelled({ language: 'eng' })).toBe(false);
 	});
+
+	it('is not assumed for an English dub, whichever name says so', () => {
+		const files = subtitleFilesOfRelease(probe({}));
+		const read = (title: string, original: string, name = '', listed: string[] = []) => {
+			const row = {
+				hash: 'a',
+				title,
+				videoCount: 1,
+				files: listed.map((filename) => ({ fileId: 0, filename, filesize: 1 })),
+			} as any;
+			const audio = audioProbes(new Map([['a', files.map((f) => ({ ...f, name }))]]));
+			return withOriginalAudio([row], audio, original).get('a')![0].languages;
+		};
+		expect(read('Spirited.Away.2001.1080p', 'jpn')).toEqual(['jpn']);
+		expect(read('Spirited.Away.2001.ENGLISH.1080p', 'jpn')).toEqual([]);
+		expect(read('Spirited Away 2001 [Eng] 1080p', 'jpn')).toEqual([]);
+		expect(read('Spirited.Away.2001.ENG.SUB.1080p', 'jpn')).toEqual(['jpn']);
+		expect(read('Heat.1995.ENGLISH.1080p', 'eng')).toEqual(['eng']);
+		// a probe without a name still has the release's own listing
+		expect(read('Show.S01', 'jpn', '', ['Show.S01E01.German.mkv'])).toEqual([]);
+	});
+
+	it('keeps to what the tag or the title says, even when it is not a code we know', () => {
+		expect(unlabelled({ language: 'Spanish' })).toBe(false);
+		expect(unlabelled({ language: 'mul' })).toBe(false);
+		expect(unlabelled({ title: 'ES 5.1' })).toBe(false);
+		expect(unlabelled({ title: 'DTS-ES 6.1' })).toBe(true);
+		expect(unlabelled({ title: 'MP3 Stereo' })).toBe(true);
+	});
 });
 
 it('takes the original language from TMDB, then MDBList', () => {
