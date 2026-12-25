@@ -83,7 +83,7 @@ export async function identifiedShowVerdicts(
 	if (!found) return null;
 	const ownTitles = show.titles.map(fold).filter((t) => t.trim().length >= 2);
 	const verdicts = new Map<string, Verdict>();
-	for (const [name, { top, ours }] of found.named) {
+	for (const [name, { answer, top, ours }] of found.named) {
 		if (ours) {
 			verdicts.set(name, 'keep');
 			continue;
@@ -95,7 +95,13 @@ export async function identifiedShowVerdicts(
 			if (!shown.some((t) => other.includes(t))) continue;
 			if (
 				!folded.includes(withoutArticle(top.title)) &&
-				!carriesLonger(folded, shown, [top.title, ...(await otherTitles(top.imdbId))])
+				!(
+					answer.kind === 'tv' &&
+					carriesLonger(folded, ownTitles, [
+						top.title,
+						...(await otherTitles(top.imdbId)),
+					])
+				)
 			)
 				continue;
 		}
@@ -110,16 +116,20 @@ const SLIP_NEEDS = 8;
 /**
  * Whether the name carries one of the other work's titles that is the show's title
  * and more, exactly or, where it adds enough, with one letter off and its spaces
- * anywhere.
+ * anywhere. A title the two works share says nothing: Harry Potter and the
+ * Philosopher's Stone is the show's as well as the first film's.
  */
-function carriesLonger(folded: string, shown: string[], others: string[]): boolean {
+function carriesLonger(folded: string, ownTitles: string[], others: string[]): boolean {
 	const joined = folded.replace(/ /g, '');
+	const shown = ownTitles.filter((t) => folded.includes(t));
+	const ownLetters = ownTitles.map((t) => t.replace(/ /g, ''));
 	return others.some((title) => {
 		const other = withoutArticle(title);
 		const own = shown.filter((t) => other.includes(t) && other.trim() !== t.trim());
 		if (own.length === 0) return false;
-		if (folded.includes(other)) return true;
 		const letters = other.replace(/ /g, '');
+		if (ownLetters.some((t) => holdsWithOneSlip(t, letters))) return false;
+		if (folded.includes(other)) return true;
 		const added = letters.length - Math.max(...own.map((t) => t.replace(/ /g, '').length));
 		return added >= SLIP_NEEDS && holdsWithOneSlip(joined, letters);
 	});

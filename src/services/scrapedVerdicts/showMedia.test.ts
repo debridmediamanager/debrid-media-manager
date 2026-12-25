@@ -2,6 +2,7 @@ import { forgetIdentifications } from '@/services/contentIdentifier';
 import { titleKeyOf, type ScrapedVerdictService } from '@/services/database/scrapedVerdict';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fixture from './__fixtures__/harry-potter-2026-12-25.json';
+import { identifiedShowVerdicts } from './identified';
 import { judgeShowPage } from './job';
 import { classifyFilenames, type ModelAnswer } from './model';
 import { countsMoreThanSeasons, isOtherMedia, type ShowFacts } from './otherMedia';
@@ -133,6 +134,59 @@ describe("Harry Potter's first season, which shares its title with films, books 
 		expect(removed(db).has(title)).toBe(false);
 	});
 
+	it('keeps episodes under a title of the show that a film goes by as well', async () => {
+		// Harry Potter and the Philosopher's Stone is the show's title and the first film's
+		const film = {
+			confident: true,
+			probability: 0.99,
+			matches: [
+				{ imdbId: 'tt0241527', title: "Harry Potter and the Sorcerer's Stone", year: 2001 },
+			],
+		};
+		const names = [
+			"Harry Potter and the Philosopher's Stone S01E01 1080p WEB",
+			'Harry Potter and the Philosopher s Stone S01E01 1080p WEB',
+		];
+		for (const kind of ['movie', 'tv']) {
+			forgetIdentifications();
+			vi.stubGlobal(
+				'fetch',
+				vi.fn(async () => {
+					const results = names.map(() => ({ ...film, kind }));
+					return new Response(JSON.stringify({ results }));
+				})
+			);
+			const got = await identifiedShowVerdicts(
+				{ imdbId: fixture.imdbId, titles: fixture.show.titles },
+				names,
+				async () => ["Harry Potter and the Philosopher's Stone"]
+			);
+			expect([kind, [...got!.verdicts]]).toEqual([kind, []]);
+		}
+	});
+
+	it('keeps a name the model answered in two ways, whichever is read first', async () => {
+		const title = 'LEGO Harry Potter Collection SKIDROW';
+		const row = fixture.stored.find((v) => v.titleKey === titleKeyOf(title))!;
+		const tv = { ...row, hash: 'f'.repeat(40), media: 'TV' };
+		for (const stored of [
+			[tv, ...fixture.stored],
+			[...fixture.stored, tv],
+		]) {
+			const db = fakeDb(stored);
+			await judgeShowPage(fixture.imdbId, fixture.season, db);
+			expect(removed(db).has(title)).toBe(false);
+		}
+	});
+
+	it("reads another work's titles once a pass", async () => {
+		const db = fakeDb(fixture.stored);
+		await judgeShowPage(fixture.imdbId, fixture.season, db);
+		const ids = (db.getWorkTitles as any).mock.calls.map(([id]: [string]) => id);
+		expect(ids.length).toBeGreaterThan(0);
+		expect(ids).toEqual([...new Set(ids)]);
+	});
+
 	it('leaves a show IMDb lists as adult alone', async () => {
 		const db = fakeDb(fixture.stored, { ...fixture.show, adult: true });
 		await judgeShowPage(fixture.imdbId, fixture.season, db);
@@ -188,6 +242,41 @@ describe('isOtherMedia', () => {
 			'[Netflix] Sex Education (2019) | Audio Español Latino',
 			show('Sex Education', 2019, 4),
 		],
+		['AUDIO', 'Onegai_Teacher_OP.ED_BDRemux_1080p_x265', show('Onegai Teacher', 2002, 1)],
+		['GAME_SOFTWARE', '24.2001.1080p.BluRay.x265', show('24', 2001, 9)],
+		[
+			'FILM',
+			'The Beatles Anthology (1995) 1080p BluRay',
+			show('The Beatles Anthology', 1995, 1),
+		],
+		['FILM', 'Erased Complete Series 1-12 1080p', show('Erased', 2016, 1)],
+		['FILM', 'Chernobyl Series 1-4K UHD', show('Chernobyl', 2019, 1)],
+		['FILM', 'Chernobyl.Series.1-10bit.1080p', show('Chernobyl', 2019, 1)],
+		['FILM', 'Chernobyl Series 1 - 5.1 DD 1080p BluRay', show('Chernobyl', 2019, 1)],
+		['FILM', 'Chernobyl Series 1-5.1 DD 1080p BluRay', show('Chernobyl', 2019, 1)],
+		['FILM', 'Chernobyl Series 1 - 5 of 5 1080p', show('Chernobyl', 2019, 1)],
+		[
+			'FILM',
+			'The X-Files Complete Series + 2 Movies 1080p BluRay',
+			show('The X-Files', 1993, 11),
+		],
+		['FILM', 'The X-Files Collection and 2 Movies 1080p', show('The X-Files', 1993, 11)],
+		[
+			'FILM',
+			'The World at War (1973) - 07 - On Our Way - U.S.A. (1939 - 1942) (1080p BluRay x265 Silence).mkv',
+			show('The World at War', 1973, 1),
+		],
+		['GAME_SOFTWARE', 'V.2009.1080p.BluRay.x265', show('V', 2009, 2)],
+		[
+			'FILM',
+			'Chernobyl (2019) Complete Mini-Series 1-5 1080p BluRay',
+			show('Chernobyl', 2019, 1),
+		],
+		[
+			'FILM',
+			'The World at War - 07 - On Our Way - U.S.A. (1939 - 1942) (1080p BluRay x265).mkv',
+			show('The World at War', 1973, 1),
+		],
 	])('keeps %s %s', (media, title, facts) => {
 		expect(isOtherMedia(title, media, facts)).toBe(false);
 	});
@@ -203,6 +292,7 @@ describe('isOtherMedia', () => {
 			'Terminator 1-6(1984-2019) [1080p] [H264] [Lektor] SYRIX',
 			show('Terminator', 2024, 1),
 		],
+		['FILM', 'Harry.Potter.8.Movie.Collection.1080p', show('Harry Potter', 2026, 2)],
 	])('removes %s %s', (media, title, facts) => {
 		expect(isOtherMedia(title, media, facts)).toBe(true);
 	});

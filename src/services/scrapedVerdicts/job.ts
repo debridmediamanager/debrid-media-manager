@@ -295,13 +295,18 @@ export async function judgeShowPage(
 		// filenames the model has answered for, whatever decided the verdict
 		const modelAsked = new Set<string>();
 		// its answers on names it decided; a keep content-identifier gave stands
-		const storedMedia = new Map<string, string>();
+		const storedMedia = new Map<string, string | null>();
 		const namedOurs = new Set<string>();
 		for (const v of stored) {
 			if (byTitle.get(v.titleKey) !== 'trash') byTitle.set(v.titleKey, v.verdict);
 			storedVerdicts.set(`${v.hash.toLowerCase()}:${v.titleKey}`, v.verdict);
 			if (v.media) modelAsked.add(v.titleKey);
-			if (v.media) storedMedia.set(v.titleKey, v.media);
+			if (v.media) {
+				// one name answered in two ways under two hashes settles nothing
+				const before = storedMedia.get(v.titleKey);
+				const agrees = before === undefined || before === v.media;
+				storedMedia.set(v.titleKey, agrees ? v.media : null);
+			}
 			if (v.rule === 'identified' && v.verdict === 'keep') namedOurs.add(v.titleKey);
 		}
 		const titles = [...new Set(pairs.map((p) => p.title))];
@@ -317,11 +322,15 @@ export async function judgeShowPage(
 		const unjudged = titles.filter(
 			(title) => !byTitle.has(titleKeyOf(title)) && !tagged.has(title)
 		);
+		const workTitles = new Map<string, Promise<string[]>>();
+		const titlesOfWork = (id: string) => {
+			const known = workTitles.get(id) ?? db.getWorkTitles(id);
+			workTitles.set(id, known);
+			return known;
+		};
 		// null when content-identifier could not be asked; either way, and while
 		// names wait for a later pass, the page stays due
-		const asked = await identifiedShowVerdicts({ imdbId, ...show }, unjudged, (id) =>
-			db.getWorkTitles(id)
-		);
+		const asked = await identifiedShowVerdicts({ imdbId, ...show }, unjudged, titlesOfWork);
 		const identified = asked?.verdicts ?? new Map<string, Verdict>();
 		let done = asked !== null && asked.deferred.size === 0;
 
