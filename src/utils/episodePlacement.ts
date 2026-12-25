@@ -1110,7 +1110,18 @@ async function airsElsewhere(
 		(row) => row.season === target.tvdbSeason && row.episode === at
 	);
 	if (!tmdb?.airDate || !tvdb?.airDate) return false;
-	return Math.abs(Date.parse(tmdb.airDate) - Date.parse(tvdb.airDate)) > 366 * 86_400_000;
+	const apart = (a: string, b: string) =>
+		Math.abs(Date.parse(a) - Date.parse(b)) > 366 * 86_400_000;
+	if (!apart(tmdb.airDate, tvdb.airDate)) return false;
+	// a premiere TMDB dates by its preview is the season's own where the next episode airs together:
+	// Fate/strange Fake's first is 2024-12-31 at TMDB and 2026-01-03 at TVDB, its second 2026-01-10 at
+	// both (fun, 2026-12-24). Never a later episode: Re:Zero's `S02E25` would be S3's premiere, S1E51
+	if (tmdbEpisode !== 1 || at !== 1 || tmdb.airDate > tvdb.airDate) return true;
+	const second = ((await show.episodes(tmdbSeason)) ?? []).find((row) => row.episode === 2);
+	const next = ((await show.tvdbListed?.()) ?? []).find(
+		(row) => row.season === target.tvdbSeason && row.episode === 2
+	);
+	return !second?.airDate || !next?.airDate || apart(second.airDate, next.airDate);
 }
 
 /**
@@ -1258,6 +1269,20 @@ function courNumbers(
 	const [cour, next] = [cours[season - 1], cours[season]];
 	if (cours.length < 2 || !cour || (next && episode > next.offset - cour.offset)) return null;
 	return [cour.season, cour.offset + episode];
+}
+
+/**
+ * Whether the index gives a title to entries of two or more of the show's seasons, which makes it the
+ * show's own name whatever TMDB calls it: "Boku no Hero Academia" names My Hero Academia's seasons,
+ * so SubsPlease's `Boku no Hero Academia - 139` counts through them to S7E1 (fun, 2026-12-24).
+ * "Bakemonogatari" names Monogatari's first season alone.
+ */
+function namesSeasons(index: AnimeIndex, show: number, title: string): boolean {
+	const seasons = (index.titles.get(normalizeTitle(title)) ?? []).flatMap((id) => {
+		const target = index.targets.get(id);
+		return target?.tmdb === show && target.season > 0 ? [target.season] : [];
+	});
+	return new Set(seasons).size > 1;
 }
 
 /** Whether the release names the show and then a subtitle: `BLEACH.Thousand-Year.Blood.War` under Bleach is another series of it. */
@@ -1885,6 +1910,7 @@ async function placeByRules(
 		fileEntry.target.tmdb === show.tmdbId &&
 		fileEntry.target.season > 0 &&
 		episode > (counts.get(fileEntry.target.season) ?? Infinity) &&
+		!namesSeasons(mapped!, show.tmdbId, parseName(ownFile).title) &&
 		!show.names.some(
 			(name) => normalizeTitle(name) === normalizeTitle(parseName(ownFile).title)
 		);

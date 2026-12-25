@@ -17,6 +17,7 @@ import {
 import onePaceFun from '@/test/fixtures/onepace/fun-releases-2026-11-09.json';
 import absoluteGroupPastSeason from '@/test/fixtures/placement/absolute-group-past-season.json';
 import accented from '@/test/fixtures/placement/accented-titles.json';
+import animeCounted from '@/test/fixtures/placement/anime-counted-through-seasons.json';
 import pastCour from '@/test/fixtures/placement/anime-past-cour.json';
 import animeSpecialPastTmdb from '@/test/fixtures/placement/anime-special-past-tmdb.json';
 import answers from '@/test/fixtures/placement/answers.json';
@@ -321,6 +322,37 @@ describe('a fansub cour counted from its own first episode (SPY x FAMILY Part 2,
 			[1, 25],
 		]);
 		expect(new Set(placed.files.map((f) => f.episode)).size).toBe(13);
+	});
+});
+
+describe("anime counted through its seasons under the show's Japanese title (fun, 2026-12-24)", () => {
+	// the rules bump of 2026-12-24 left 32 SubsPlease episodes of My Hero Academia and six of Slime
+	// unplaced: TMDB names the shows in English, so their Japanese title was read as a side entry's.
+	// Fate/strange Fake's first was read as another series' for TMDB dating it by its preview
+	const data = animeCounted.answers as any;
+	const index = buildAnimeIndex(
+		buildFranchiseIndex(data.anime.fribb as FribbAnimeEntry[]),
+		data.anime.titles
+	);
+	const from = { ...recordedSources(data), anime: async () => index };
+	it.each([
+		['Academia - 139', 7, 1],
+		['Academia - 170', 8, 11],
+		['Datta Ken - 61', 3, 13],
+		['Strange Fake - 01', 1, 1],
+	])('places %s on S%iE%i', async (name, season, episode) => {
+		const request = animeCounted.requests.find((r) => r.name.includes(name)) as PlaceRequest;
+		const {
+			releases: [placed],
+		} = await place([request], Infinity, from);
+		expect(placed.files.map((f) => [f.season, f.episode])).toEqual([[season, episode]]);
+	});
+	it("keeps a cour's episode past its season off the next season's premiere", async () => {
+		const request = animeCounted.requests.find((r) => r.name.includes('Re Zero'));
+		const {
+			releases: [placed],
+		} = await place([request as PlaceRequest], Infinity, from);
+		expect(placed.files.map((f) => [f.season, f.episode])).toEqual([[null, null]]);
 	});
 });
 
