@@ -1,3 +1,4 @@
+import { findProgram } from '@/utils/programFiles';
 import type { Prisma } from '@prisma/client';
 import { isVideo } from '../../utils/selectable';
 import { clipToVarchar } from '../../utils/varchar';
@@ -701,7 +702,8 @@ export class AvailabilityService extends DatabaseClient {
 	}
 
 	/**
-	 * Hashes RD or AllDebrid has cached whose every file is an executable. These
+	 * Hashes RD or AllDebrid has cached whose every file is an executable, or that
+	 * hold one named as the release beside a decoy video (`findProgram`). These
 	 * are fake releases: a video-looking name over a ~1 GB padded .exe. AD counts
 	 * on its own: on 2026-10-18 eight fakes on two film pages were cached only there.
 	 */
@@ -718,7 +720,10 @@ export class AvailabilityService extends DatabaseClient {
 		return new Set(
 			[...rd, ...ad]
 				.filter(
-					(row) => row.files.length > 0 && row.files.every((f) => EXECUTABLE.test(f.path))
+					(row) =>
+						row.files.length > 0 &&
+						(row.files.every((f) => EXECUTABLE.test(f.path)) ||
+							findProgram(row.files)?.fake)
 				)
 				.map((row) => row.hash.toLowerCase())
 		);

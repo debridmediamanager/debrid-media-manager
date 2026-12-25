@@ -1,0 +1,365 @@
+{
+	"_source": "TorBox checkcached list_files, 2026-12-25: fakes are releases users had reported as malware and DMM still listed; real are releases from the same pages. Lists are cut to 40 files.",
+	"fakes": {
+		"09b5ba7bebbbc02963ee492fc8c5572cd30ace2a": [
+			{
+				"path": "Wicker 2026.1080p. HD h264- ETHE/Wicker 2026.1080p. HD h264- ETHE.exe",
+				"bytes": 1691872591
+			}
+		],
+		"1d21eb04b3a7fd41b6cb002e3fb8dd721ffd32c0": [
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/Arabic.ara.srt",
+				"bytes": 121538
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/Chinese (Simplified).chi.srt",
+				"bytes": 90733
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/Chinese (Traditional).chi.srt",
+				"bytes": 90549
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/Croatian.hrv.srt",
+				"bytes": 76566
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/Czech.cze.srt",
+				"bytes": 84513
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/Danish.dan.srt",
+				"bytes": 79420
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Dune.Part.Three.2026.1080p.WEBRip.x264.AAC-[YTS.MX].exe",
+				"bytes": 992648
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/Dutch.dut.srt",
+				"bytes": 78575
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/English (SDH).eng.srt",
+				"bytes": 105550
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/English.eng.srt",
+				"bytes": 95722
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/Filipino.fil.srt",
+				"bytes": 89155
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/Finnish.fin.srt",
+				"bytes": 72880
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/French.fre.srt",
+				"bytes": 83666
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/German.ger.srt",
+				"bytes": 85127
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/Greek.gre.srt",
+				"bytes": 118567
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/libvlc.dll",
+				"bytes": 3463268
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/vcruntime140.dll",
+				"bytes": 124544
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/Subs/Video.mkv",
+				"bytes": 2968283738
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/www.YTS.MX.jpg",
+				"bytes": 53226
+			},
+			{
+				"path": "Dune Part Three (2026) [1080p] [WEBRip] [YTS.MX]/YTSYifyUP... (TOR).txt",
+				"bytes": 583
+			}
+		],
+		"1db83cfd21ec1503be6cc897283afdcdad3c4724": [
+			{
+				"path": "Jumanji.Open.World.2026.1080p.WEB.h264-ETHEL/Jumanji.Open.World.2026.1080p.WEB.h264-ETHEL.exe",
+				"bytes": 890310888
+			},
+			{
+				"path": "Jumanji.Open.World.2026.1080p.WEB.h264-ETHEL/readme/readme.mkv",
+				"bytes": 2055550531
+			}
+		],
+		"3cb7589a52024df08e1dfa1182d5b031863ed23e": [
+			{
+				"path": "The.Institute.2025.S02E07.720p.WEB.h264-CAKES/readme/readme.mkv",
+				"bytes": 165383387
+			},
+			{
+				"path": "The.Institute.2025.S02E07.720p.WEB.h264-CAKES/The.Institute.2025.S02E07.720p.WEB.h264-CAKES.exe",
+				"bytes": 847188556
+			}
+		],
+		"4687eaf5a6518a87fb8759d327141509ceaa98c5": [
+			{
+				"path": "Abbott Elementary S06E05 Courtney 1080p WEB H264-FLUX/Abbott Elementary S06E05 Courtney 1080p WEB H264-FLUX.exe",
+				"bytes": 828531276
+			}
+		],
+		"abe7ebf7d54ebd812f81bc55c61d269259af3981": [
+			{
+				"path": "Mayfair.Witches.S03E02.720p.x264-FENiX/Mayfair.Witches.S03E02.720p.x264-FENiX.exe",
+				"bytes": 1002979551
+			},
+			{
+				"path": "Mayfair.Witches.S03E02.720p.x264-FENiX/readme/readme.mkv",
+				"bytes": 272399946
+			}
+		],
+		"c9c3ad5a7b85a2449bea2668f1db79899ac3bbec": [
+			{
+				"path": "Only.Murders.in.the.Building.S06E06.1080p.WEB.h264-KOGi/Only.Murders.in.the.Building.S06E06.1080p.WEB.h264-KOGi.exe",
+				"bytes": 1002979551
+			},
+			{
+				"path": "Only.Murders.in.the.Building.S06E06.1080p.WEB.h264-KOGi/readme/readme.mkv",
+				"bytes": 230446173
+			}
+		]
+	},
+	"real": {
+		"01dabdfddbb4a220c7b4fdfc9aff37e287495d34": [
+			{
+				"path": "www.UIndex.org    -    The.Hunting.Wives.S02E08.1080p.HEVC.x265-MeGusta/Screens/screen0001.jpg",
+				"bytes": 114622
+			},
+			{
+				"path": "www.UIndex.org    -    The.Hunting.Wives.S02E08.1080p.HEVC.x265-MeGusta/Screens/screen0002.jpg",
+				"bytes": 166327
+			},
+			{
+				"path": "www.UIndex.org    -    The.Hunting.Wives.S02E08.1080p.HEVC.x265-MeGusta/Screens/screen0003.jpg",
+				"bytes": 92842
+			},
+			{
+				"path": "www.UIndex.org    -    The.Hunting.Wives.S02E08.1080p.HEVC.x265-MeGusta/The.Hunting.Wives.S02E08.1080p.HEVC.x265-MeGusta.mkv",
+				"bytes": 577474831
+			},
+			{
+				"path": "www.UIndex.org    -    The.Hunting.Wives.S02E08.1080p.HEVC.x265-MeGusta/The.Hunting.Wives.S02E08.1080p.HEVC.x265-MeGusta.nfo",
+				"bytes": 1058
+			},
+			{
+				"path": "www.UIndex.org    -    The.Hunting.Wives.S02E08.1080p.HEVC.x265-MeGusta/Torrent Downloaded From     UIndex.org      .txt",
+				"bytes": 127
+			}
+		],
+		"70221a3e5b4fc5e7e9f185d0df9f354c3fc768f3": [
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E07.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/CLIPINF/00000.clpi",
+				"bytes": 20968
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E07.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/CLIPINF/00000.clpi",
+				"bytes": 20968
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E03.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/CLIPINF/00000.clpi",
+				"bytes": 21992
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E03.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/CLIPINF/00000.clpi",
+				"bytes": 21992
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E10.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/CLIPINF/00000.clpi",
+				"bytes": 27828
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E10.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/CLIPINF/00000.clpi",
+				"bytes": 27828
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E01.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/CLIPINF/00000.clpi",
+				"bytes": 31560
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E01.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/CLIPINF/00000.clpi",
+				"bytes": 31560
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E06.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/CLIPINF/00000.clpi",
+				"bytes": 23596
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E06.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/CLIPINF/00000.clpi",
+				"bytes": 23596
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E02.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/CLIPINF/00000.clpi",
+				"bytes": 23196
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E02.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/CLIPINF/00000.clpi",
+				"bytes": 23196
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E08.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/CLIPINF/00000.clpi",
+				"bytes": 23384
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E08.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/CLIPINF/00000.clpi",
+				"bytes": 23384
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E09.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/CLIPINF/00000.clpi",
+				"bytes": 22700
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E09.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/CLIPINF/00000.clpi",
+				"bytes": 22700
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E04.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/CLIPINF/00000.clpi",
+				"bytes": 22252
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E04.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/CLIPINF/00000.clpi",
+				"bytes": 22252
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E05.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/CLIPINF/00000.clpi",
+				"bytes": 22188
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E05.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/CLIPINF/00000.clpi",
+				"bytes": 22188
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E07.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/STREAM/00000.m2ts",
+				"bytes": 15853768704
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E03.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/STREAM/00000.m2ts",
+				"bytes": 18314151936
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E10.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/STREAM/00000.m2ts",
+				"bytes": 22133200896
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E01.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/STREAM/00000.m2ts",
+				"bytes": 26334031872
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E06.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/STREAM/00000.m2ts",
+				"bytes": 18071212032
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E02.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/STREAM/00000.m2ts",
+				"bytes": 19332452352
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E08.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/STREAM/00000.m2ts",
+				"bytes": 17929322496
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E09.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/STREAM/00000.m2ts",
+				"bytes": 17589436416
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E04.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/STREAM/00000.m2ts",
+				"bytes": 17129361408
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E05.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/STREAM/00000.m2ts",
+				"bytes": 16879233024
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E07.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/PLAYLIST/00000.mpls",
+				"bytes": 498
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E07.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/PLAYLIST/00000.mpls",
+				"bytes": 498
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E03.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/PLAYLIST/00000.mpls",
+				"bytes": 498
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E03.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/PLAYLIST/00000.mpls",
+				"bytes": 498
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E10.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/PLAYLIST/00000.mpls",
+				"bytes": 554
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E10.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/PLAYLIST/00000.mpls",
+				"bytes": 554
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E01.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/PLAYLIST/00000.mpls",
+				"bytes": 586
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E01.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/PLAYLIST/00000.mpls",
+				"bytes": 586
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E06.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/BACKUP/PLAYLIST/00000.mpls",
+				"bytes": 498
+			},
+			{
+				"path": "Fargo.S01.1080p.BDRemux.5xRus.Eng.HDCLUB/Fargo.S01E06.1080p.BDRemux.5xRus.Eng.HDCLUB/BDMV/PLAYLIST/00000.mpls",
+				"bytes": 498
+			}
+		],
+		"f92a5d03826fe0ef9d83d9f73e1054a885ec0065": [
+			{
+				"path": "Avatar.La.leyenda.de.Aang.S02E09.2006.WEB-DL.1080p-Dual-Lat/Avatar.La.leyenda.de.Aang.S02E09.2006.WEB-DL.1080p-Dual-Lat.mkv",
+				"bytes": 854460448
+			},
+			{
+				"path": "Avatar.La.leyenda.de.Aang.S02E09.2006.WEB-DL.1080p-Dual-Lat/Descargar Películas, Series y Animes...url",
+				"bytes": 50
+			},
+			{
+				"path": "Avatar.La.leyenda.de.Aang.S02E09.2006.WEB-DL.1080p-Dual-Lat/Importante Leeme!.vbs",
+				"bytes": 213
+			}
+		],
+		"98f80e9e1aa26f9815b58a751a3ec1edd7d91c67": [
+			{
+				"path": "The.Brady.Bunch.Movie.1995.1080p.BluRay.x265-RARBG/Subs/6_English.srt",
+				"bytes": 105235
+			},
+			{
+				"path": "The.Brady.Bunch.Movie.1995.1080p.BluRay.x265-RARBG/Subs/7_English.srt",
+				"bytes": 114075
+			},
+			{
+				"path": "The.Brady.Bunch.Movie.1995.1080p.BluRay.x265-RARBG/RARBG.txt",
+				"bytes": 30
+			},
+			{
+				"path": "The.Brady.Bunch.Movie.1995.1080p.BluRay.x265-RARBG/RARBG_DO_NOT_MIRROR.exe",
+				"bytes": 99
+			},
+			{
+				"path": "The.Brady.Bunch.Movie.1995.1080p.BluRay.x265-RARBG/The.Brady.Bunch.Movie.1995.1080p.BluRay.x265-RARBG.mp4",
+				"bytes": 1479892094
+			}
+		]
+	}
+}

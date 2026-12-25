@@ -119,10 +119,17 @@ const CHAIN = [
 	['torbox', 'inspectTorBoxKey', torBox],
 ] as const;
 
-/** null when no provider key is set at all. */
-export async function inspectRelease(hash: string): Promise<Inspection | null> {
+/**
+ * null when no provider key is set at all. `readOnly` leaves out Real-Debrid, whose list
+ * costs an add and a delete, for callers no admin pressed a button for.
+ */
+export async function inspectRelease(
+	hash: string,
+	{ readOnly = false } = {}
+): Promise<Inspection | null> {
 	let anyKey = false;
 	for (const [provider, setting, look] of CHAIN) {
+		if (readOnly && provider === 'realdebrid') continue;
 		const key = await getSiteSetting(setting);
 		if (!key) continue;
 		anyKey = true;

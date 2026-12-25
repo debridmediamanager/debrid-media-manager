@@ -9,6 +9,7 @@ import {
 import { USENET_COPIES_TTL_MS, USENET_DEAD_TTL_MS } from '@/services/database/nzb2rdMap';
 import { WANTED_LOCAL_TTL_MS, WANTED_SHARED_TTL_MS } from '@/services/database/wantedEvents';
 import { reconcileDebridTransfers, type ReconcileResult } from '@/services/debridTransferReconcile';
+import { sweepFakeReleases, type FakeSweepResult } from '@/services/fakeReleases';
 import { sweepFreshPosts } from '@/services/newznab/search';
 import { reconcileNzb2rdMarkers, type MarkerReconcileResult } from '@/services/nzb2rdMarkers';
 import { repository } from '@/services/repository';
@@ -44,6 +45,7 @@ interface CronResponse {
 	transferFilings?: FilingSweepResult;
 	usenetMarkers?: MarkerReconcileResult;
 	writtenBackTrash?: SweepResult;
+	fakeReleases?: FakeSweepResult;
 	contentRequests?: RequestReconcileResult;
 	contentRequestsExpired?: number;
 	freeRequestDeliveries?: { delivered: number; skipped: number };
@@ -142,6 +144,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 			writtenBackTrash = await sweepWrittenBackTrash();
 		} catch (e) {
 			console.error('[Cron] Moving written-back trash failed:', e);
+		}
+
+		// Malware named as a new release is on the page until its files are read.
+		let fakeReleases: FakeSweepResult | undefined;
+		try {
+			fakeReleases = await sweepFakeReleases();
+		} catch (e) {
+			console.error('[Cron] Fake release sweep failed:', e);
 		}
 
 		// Requests are only settled once their transfer has ended, and nothing
@@ -263,6 +273,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 			transferFilings,
 			usenetMarkers,
 			writtenBackTrash,
+			fakeReleases,
 			contentRequests,
 			contentRequestsExpired,
 			freeRequestDeliveries,

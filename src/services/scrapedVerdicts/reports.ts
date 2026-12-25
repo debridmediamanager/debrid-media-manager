@@ -1,4 +1,5 @@
 import { ScrapedVerdictService, titleKeyOf } from '@/services/database/scrapedVerdict';
+import { reviewMalwareReports } from '@/services/fakeReleases';
 import { JEV_DISPUTED, JEV_REPORTER, type ReportType } from '@/services/reporterId';
 import { repository } from '@/services/repository';
 import { identifiedAnswers } from './identified';
@@ -17,9 +18,8 @@ import { decide, decideWithoutModel } from './rules';
  * rules, so the report is checked against one narrow question: adult content
  * for `porn`, none of the series' titles in the filename for `wrong_imdb`.
  * `wrong_season` is not judged: the report does not say which season is right.
- * Nor is `malware`: real releases carry executables too (every RARBG release
- * ships `RARBG_DO_NOT_MIRROR.exe`), and fakes that are only an executable are
- * already off the page (`withoutExecutables`).
+ * Nor is `malware` judged by name: its reports go to `reviewMalwareReports`, which
+ * reads the file list (real releases carry executables too).
  */
 export type { ReportType };
 
@@ -138,7 +138,11 @@ export async function reviewReports(
 
 /** Fire-and-forget from the report routes; a failed review leaves the reports as filed. */
 export function reviewReportsInBackground(imdbId: string, hashes: string[], type: ReportType) {
-	reviewReports(imdbId, hashes, type).catch((error) =>
+	const review =
+		type === 'malware'
+			? reviewMalwareReports(imdbId, hashes)
+			: reviewReports(imdbId, hashes, type);
+	review.catch((error) =>
 		console.warn(
 			`[reports] review of ${imdbId} failed:`,
 			error instanceof Error ? error.message : error

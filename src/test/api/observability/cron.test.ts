@@ -40,6 +40,10 @@ vi.mock('@/services/nzb2rdMarkers', () => markerMocks);
 const trashSweepMocks = vi.hoisted(() => ({ sweepWrittenBackTrash: vi.fn() }));
 vi.mock('@/services/scrapedVerdicts/sweep', () => trashSweepMocks);
 
+// Asks TorBox; `fakeReleases.test.ts` drives the real one from recorded listings.
+const fakeSweepMocks = vi.hoisted(() => ({ sweepFakeReleases: vi.fn() }));
+vi.mock('@/services/fakeReleases', () => fakeSweepMocks);
+
 // Reads Trakt, MDBList, TMDB and Simkl; `wantedLists.test.ts` drives the real one from recorded pages.
 const wantedListMocks = vi.hoisted(() => ({ syncDueWantedLists: vi.fn() }));
 vi.mock('@/services/wantedLists', () => wantedListMocks);
@@ -64,6 +68,20 @@ beforeEach(() => {
 });
 
 describe('API /api/observability/cron', () => {
+	it('sweeps for fake releases, and a failed sweep fails nothing else', async () => {
+		process.env.CRON_SECRET = 's';
+		const run = async () => {
+			const res = createMockResponse();
+			await handler(createMockRequest({ method: 'POST', query: { secret: 's' } }), res);
+			return res._getData() as any;
+		};
+		const swept = { status: 'done', pages: 1, checked: 2, blocked: 1 };
+		fakeSweepMocks.sweepFakeReleases.mockResolvedValueOnce(swept);
+		expect((await run()).fakeReleases).toEqual(swept);
+		fakeSweepMocks.sweepFakeReleases.mockRejectedValueOnce(new Error('TorBox answered 500'));
+		expect(await run()).toMatchObject({ success: true });
+	});
+
 	it('rejects non-POST requests', async () => {
 		const req = createMockRequest({ method: 'GET' });
 		const res = createMockResponse();
