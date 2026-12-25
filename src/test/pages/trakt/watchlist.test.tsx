@@ -39,6 +39,16 @@ beforeEach(() => {
 });
 
 describe('TraktWatchlist page', () => {
+	it('keeps the title readable when Trakt has no saved user', async () => {
+		await localStorageMock.withImplementation(
+			() => [''],
+			async () => {
+				render(<TraktWatchlist />);
+			}
+		);
+		expect(screen.getByRole('heading', { name: 'Trakt - Watchlist' })).toBeInTheDocument();
+	});
+
 	it('renders watchlist items from movies and shows', async () => {
 		traktMocks.getWatchlistMovies.mockResolvedValue([
 			{

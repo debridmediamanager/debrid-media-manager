@@ -32,6 +32,7 @@ function TraktMyLists() {
 type ListRef = { name: string; owner: string; id: number };
 
 function ListPicker({ token, slug: traktUserSlug }: { token: string | null; slug: string | null }) {
+	const sectionTitle = traktUserSlug ? `${traktUserSlug}'s lists` : 'Lists';
 	const router = useRouter();
 	const selectedList = typeof router.query.list === 'string' ? router.query.list : '';
 	const {
@@ -76,7 +77,7 @@ function ListPicker({ token, slug: traktUserSlug }: { token: string | null; slug
 	return (
 		<div className="dmm-page">
 			<Head>
-				<title>Debrid Media Manager - Trakt - {traktUserSlug}&apos;s lists</title>
+				<title>Debrid Media Manager - Trakt - {sectionTitle}</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
 
@@ -85,7 +86,7 @@ function ListPicker({ token, slug: traktUserSlug }: { token: string | null; slug
 				title={
 					<>
 						Trakt - <List className="mr-1 inline-block h-5 w-5 text-green-400" />{' '}
-						{traktUserSlug}&apos;s lists
+						{sectionTitle}
 					</>
 				}
 			/>

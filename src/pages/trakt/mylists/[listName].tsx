@@ -66,23 +66,18 @@ function TraktMyLists() {
 	);
 
 	const arrayOfResults = data?.items ?? {};
+	const pageTitle = ['Trakt', traktUserSlug, listName || 'Lists'].filter(Boolean).join(' - ');
 
 	return (
 		<div className="dmm-page">
 			<Head>
-				<title>
-					Debrid Media Manager - Trakt - {traktUserSlug} - {listName}
-				</title>
+				<title>Debrid Media Manager - {pageTitle}</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
 
 			<PageHeader
 				className="mb-3"
-				title={
-					<>
-						Trakt - {traktUserSlug} - {listName}
-					</>
-				}
+				title={pageTitle}
 				actions={data?.url && <FollowListButton url={data.url} />}
 				navigation={
 					<>

@@ -14,6 +14,7 @@ import { Toaster } from 'react-hot-toast';
 function TraktCollection() {
 	const { token: traktToken } = useTraktAccessToken();
 	const [traktUserSlug] = useLocalStorage<string>('trakt:userSlug');
+	const sectionTitle = traktUserSlug ? `${traktUserSlug}'s Collection` : 'Collection';
 
 	const { data, loading } = useCachedList<TraktCollectionItem[]>(
 		traktToken && traktUserSlug ? `trakt:collection:${traktUserSlug}` : null,
@@ -33,7 +34,7 @@ function TraktCollection() {
 	return (
 		<div className="dmm-page">
 			<Head>
-				<title>Debrid Media Manager - Trakt - {traktUserSlug}&apos;s Collection</title>
+				<title>Debrid Media Manager - Trakt - {sectionTitle}</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
 
@@ -42,7 +43,7 @@ function TraktCollection() {
 				title={
 					<>
 						Trakt - <Archive className="mr-1 inline-block h-5 w-5 text-blue-400" />{' '}
-						{traktUserSlug}&apos;s Collection
+						{sectionTitle}
 					</>
 				}
 			/>

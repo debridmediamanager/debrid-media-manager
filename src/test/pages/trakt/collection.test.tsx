@@ -39,6 +39,16 @@ beforeEach(() => {
 });
 
 describe('TraktCollection page', () => {
+	it('keeps the title readable when Trakt has no saved user', async () => {
+		await localStorageMock.withImplementation(
+			() => [''],
+			async () => {
+				render(<TraktCollection />);
+			}
+		);
+		expect(screen.getByRole('heading', { name: 'Trakt - Collection' })).toBeInTheDocument();
+	});
+
 	it('renders posters for movies and shows in the collection', async () => {
 		traktMocks.getCollectionMovies.mockResolvedValue([
 			{

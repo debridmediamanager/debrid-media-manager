@@ -50,6 +50,16 @@ beforeEach(() => {
 });
 
 describe('TraktMyLists page', () => {
+	it('keeps the title readable when Trakt has no saved user', async () => {
+		await localStorageMock.withImplementation(
+			() => [''],
+			async () => {
+				render(<TraktMyLists />);
+			}
+		);
+		expect(screen.getByRole('heading', { name: 'Trakt - Favorites' })).toBeInTheDocument();
+	});
+
 	it('renders entries from personal lists', async () => {
 		traktMocks.getUsersPersonalLists.mockResolvedValue([
 			{ name: 'Favorites', ids: { trakt: 10 } },

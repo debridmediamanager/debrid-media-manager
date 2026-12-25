@@ -15,6 +15,7 @@ import { Toaster } from 'react-hot-toast';
 function TraktWatchlist() {
 	const { token: traktToken } = useTraktAccessToken();
 	const [traktUserSlug] = useLocalStorage<string>('trakt:userSlug');
+	const sectionTitle = traktUserSlug ? `${traktUserSlug}'s Watchlist` : 'Watchlist';
 
 	const { data, loading } = useCachedList<TraktWatchlistItem[]>(
 		traktToken && traktUserSlug ? `trakt:watchlist:${traktUserSlug}` : null,
@@ -30,7 +31,7 @@ function TraktWatchlist() {
 	return (
 		<div className="dmm-page">
 			<Head>
-				<title>Debrid Media Manager - Trakt - {traktUserSlug}&apos;s Watchlist</title>
+				<title>Debrid Media Manager - Trakt - {sectionTitle}</title>
 			</Head>
 			<Toaster position={toasterPosition()} />
 
@@ -39,7 +40,7 @@ function TraktWatchlist() {
 				title={
 					<>
 						Trakt - <Eye className="mr-1 inline-block h-5 w-5 text-purple-400" />{' '}
-						{traktUserSlug}&apos;s Watchlist
+						{sectionTitle}
 					</>
 				}
 				actions={

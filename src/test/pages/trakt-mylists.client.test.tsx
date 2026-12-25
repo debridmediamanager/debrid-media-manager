@@ -110,6 +110,7 @@ describe('TraktMyLists page', () => {
 
 	it('shows a prompt when the user is not authenticated with Trakt', () => {
 		render(<TraktMyListsPage />);
+		expect(screen.getByRole('heading', { name: 'Trakt - Lists' })).toBeInTheDocument();
 
 		expect(personalListsMock).not.toHaveBeenCalled();
 		expect(screen.getByRole('option', { name: 'Select a list' })).toBeInTheDocument();
