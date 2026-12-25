@@ -750,6 +750,7 @@ const AnimePage: FunctionComponent = () => {
 					getQueryForEpisodeCount(threshold, expectedEpisodeCount)
 				}
 				countFor={countFor}
+				rowsFor={resultsFor}
 			/>
 			{searchState === 'loaded' && searchResults.length === 0 && !errorMessage && (
 				<div

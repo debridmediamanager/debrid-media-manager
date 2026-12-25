@@ -2418,6 +2418,7 @@ const TvSearch: FunctionComponent = () => {
 								getQueryForEpisodeCount(threshold, expectedEpisodeCount)
 							}
 							countFor={countFor}
+							rowsFor={resultsFor}
 							audioLanguages={
 								searchResults.length ? offeredLanguages.audio : undefined
 							}

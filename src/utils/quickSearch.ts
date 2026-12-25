@@ -1,6 +1,7 @@
 import { SearchResult } from '@/services/mediasearch';
 import { UserTorrent } from '@/torrent/userTorrent';
-import { matchesResolution } from '@/utils/resolutionTokens';
+import { matchesReleaseTerm } from '@/utils/releaseTokens';
+import { torrentBytes } from '@/utils/results';
 import { searchTerm, searchTextOf } from '@/utils/searchTerms';
 import { trackVerdict, type SubtitleLanguageMap } from '@/utils/subtitleCoverage';
 
@@ -101,10 +102,9 @@ export function quickSearch(
 					return matches !== isExclusion;
 				}
 
-				// Handle resolution queries (res:2160p, res:1080p, res:4k)
-				if (q.startsWith('res:')) {
-					return matchesResolution(t, q.substring(4)) !== isExclusion;
-				}
+				// res:1080p, size:5-15, quality:remux, codec:x265, hdr:dv
+				const named = matchesReleaseTerm(q, t, torrentBytes, isExclusion);
+				if (named !== null) return named;
 
 				// Handle debrid availability queries
 				// (is:rd, is:ad, is:tb, is:pm, is:oc, is:dl, is:cached, is:uncached)

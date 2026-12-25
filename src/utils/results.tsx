@@ -25,6 +25,10 @@ export const totalFileSize = (
 	return Math.max(result.fileSize || 0, filesTotal / 1024 / 1024, result.biggestFileSize || 0);
 };
 
+/** `totalFileSize` in bytes, for the `size:` filter. */
+export const torrentBytes = (result: Parameters<typeof totalFileSize>[0]) =>
+	totalFileSize(result) * 1024 ** 2;
+
 export const btnColor = (avail: boolean, noVideos: boolean) =>
 	avail ? 'green' : noVideos ? 'gray' : 'blue';
 

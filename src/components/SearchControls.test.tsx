@@ -19,6 +19,8 @@ vi.mock('lucide-react', () => ({
 	Search: () => <span data-testid="search-icon" />,
 }));
 
+import type { SearchResult } from '@/services/mediasearch';
+import { quickSearch } from '@/utils/quickSearch';
 import SearchControls from './SearchControls';
 
 const defaultProps = {
@@ -192,6 +194,56 @@ describe('SearchControls', () => {
 		expect(active).toHaveAttribute('aria-pressed', 'true');
 		fireEvent.click(active);
 		expect(onQueryChange).toHaveBeenLastCalledWith('');
+	});
+
+	describe('size, quality, codec and HDR', () => {
+		const row = (title: string, gb: number) =>
+			({ title, fileSize: gb * 1024, hash: title, files: [] }) as unknown as SearchResult;
+		const rows = [
+			row('Film.2024.2160p.BluRay.REMUX.HEVC.DV', 60),
+			row('Film.2024.1080p.WEB-DL.x264', 6),
+			row('Film.2024.1080p.WEB-DL.x265', 3),
+		];
+		const rowsFor = (q: string) => quickSearch(q, rows);
+		const list = (name: RegExp) => screen.getByRole('combobox', { name });
+		const labels = (name: RegExp) =>
+			[...list(name).querySelectorAll('option')].map((o) => o.textContent);
+
+		it('offers what the rest of the query leaves, with counts, after the languages', () => {
+			render(
+				<SearchControls
+					{...defaultProps}
+					query="codec:x264"
+					rowsFor={rowsFor}
+					audioLanguages={new Map()}
+					subtitleLanguages={new Map()}
+				/>
+			);
+			expect(labels(/size/i)).toEqual(['Size', '5–15 GB (1)']);
+			expect(labels(/codec/i)).toEqual(['Any codec', 'x265 / HEVC (2)', 'x264 / AVC (1)']);
+			expect(screen.queryByRole('combobox', { name: /HDR/ })).toBeNull();
+			expect(
+				screen.getAllByRole('combobox').map((s) => s.querySelector('option')?.textContent)
+			).toEqual(['Audio', 'Subs', 'Size', 'Quality', 'Any codec']);
+		});
+
+		it('sets, replaces and clears a choice, and shows one that finds nothing', () => {
+			const { rerender } = render(
+				<SearchControls {...defaultProps} query="film" rowsFor={rowsFor} />
+			);
+			fireEvent.change(list(/size/i), { target: { value: '>40' } });
+			expect(onQueryChange).toHaveBeenLastCalledWith('film size:>40');
+
+			rerender(<SearchControls {...defaultProps} query="film size:7-9" rowsFor={rowsFor} />);
+			expect(list(/size/i)).toHaveDisplayValue('Size: 7-9');
+			fireEvent.change(list(/size/i), { target: { value: '' } });
+			expect(onQueryChange).toHaveBeenLastCalledWith('film');
+		});
+
+		it('is absent where the page gives no rows', () => {
+			render(<SearchControls {...defaultProps} />);
+			expect(screen.queryByRole('combobox')).toBeNull();
+		});
 	});
 
 	describe('languages', () => {

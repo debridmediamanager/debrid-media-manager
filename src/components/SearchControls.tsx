@@ -1,9 +1,12 @@
 import AvailabilityTokens from '@/components/AvailabilityTokens';
+import ReleaseSelects from '@/components/ReleaseSelects';
 import ResolutionTokens from '@/components/ResolutionTokens';
 import SearchTokens from '@/components/SearchTokens';
 import TrackLanguageSelect from '@/components/TrackLanguageSelect';
+import type { SearchResult } from '@/services/mediasearch';
 import { episodeChipClasses, withVideosQuery } from '@/utils/episodeUtils';
 import { canReportWith } from '@/utils/reporterId';
+import { torrentBytes } from '@/utils/results';
 import type { SubtitleLanguageMap } from '@/utils/subtitleCoverage';
 import { RotateCcw, Search } from 'lucide-react';
 import React from 'react';
@@ -32,6 +35,8 @@ interface SearchControlsProps {
 	extraTokens?: Array<{ label: string; query: string }>;
 	// How many results a query would show; filter chips show the count they filter to
 	countFor?: (query: string) => number;
+	// The rows a query would show, to offer sizes, qualities and codecs with their counts
+	rowsFor?: (query: string) => SearchResult[];
 	// The probed tracks, on pages whose results can be filtered with audio: and subs:
 	audioLanguages?: SubtitleLanguageMap;
 	subtitleLanguages?: SubtitleLanguageMap;
@@ -62,6 +67,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 	getQueryForScale,
 	extraTokens,
 	countFor,
+	rowsFor,
 	audioLanguages,
 	subtitleLanguages,
 	onLanguagesOpen,
@@ -172,6 +178,14 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 							checking={checkingLanguages}
 							query={query}
 							onQueryChange={onQueryChange}
+						/>
+					)}
+					{rowsFor && (
+						<ReleaseSelects
+							query={query}
+							onQueryChange={onQueryChange}
+							rowsFor={rowsFor}
+							bytesOf={torrentBytes}
 						/>
 					)}
 					{colorScales &&

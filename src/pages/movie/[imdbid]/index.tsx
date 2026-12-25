@@ -1177,6 +1177,7 @@ const MovieSearch: FunctionComponent = () => {
 							colorScales={getColorScale()}
 							getQueryForScale={getQueryForMovieCount}
 							countFor={countFor}
+							rowsFor={resultsFor}
 							audioLanguages={
 								searchResults.length ? offeredLanguages.audio : undefined
 							}

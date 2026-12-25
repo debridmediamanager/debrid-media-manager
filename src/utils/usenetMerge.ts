@@ -1,6 +1,6 @@
 import type { EasynewsResult } from '@/services/easynews';
 import type { UsenetResult } from '@/services/nzb2rd';
-import { matchesResolution } from '@/utils/resolutionTokens';
+import { matchesReleaseTerm } from '@/utils/releaseTokens';
 
 // The Usenet tab lists the shared indexers' postings and the visitor's own Easynews
 // search in one table. Most of a title's Easynews files are the very posts an indexer
@@ -124,7 +124,10 @@ export function mergeReleases(
  * The torrent tab's filter box, for release names: every space-separated term must match
  * (as a case-insensitive regex, or literally when it is not one), and a `-term` must not.
  */
-export function filterReleases<T extends { title: string }>(query: string, rows: T[]): T[] {
+export function filterReleases<T extends { title: string; size: number }>(
+	query: string,
+	rows: T[]
+): T[] {
 	const terms = query
 		.trim()
 		.split(/\s+/)
@@ -134,16 +137,14 @@ export function filterReleases<T extends { title: string }>(query: string, rows:
 		const exclude = term.startsWith('-');
 		const q = exclude ? term.slice(1) : term;
 		let matches: (title: string) => boolean;
-		if (/^res:/i.test(q)) {
-			return (row: T) => matchesResolution(row, q.slice(4)) !== exclude;
-		}
 		try {
 			const re = new RegExp(q, 'i');
 			matches = (title) => re.test(title);
 		} catch {
 			matches = (title) => title.toLowerCase().includes(q.toLowerCase());
 		}
-		return (row: T) => matches(row.title) !== exclude;
+		return (row: T) =>
+			matchesReleaseTerm(q, row, (r) => r.size, exclude) ?? matches(row.title) !== exclude;
 	});
 	return rows.filter((row) => tests.every((test) => test(row)));
 }

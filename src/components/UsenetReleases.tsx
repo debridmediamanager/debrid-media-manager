@@ -1,13 +1,14 @@
 import { useEasynewsResults } from '@/components/EasynewsResults';
 import { formatSize, sortResults } from '@/components/ReleaseSection';
+import ReleaseSelects from '@/components/ReleaseSelects';
 import ResolutionTokens from '@/components/ResolutionTokens';
 import SearchTokens from '@/components/SearchTokens';
 import { useUsenetResults } from '@/components/UsenetResults';
 import type { UsenetResult } from '@/services/nzb2rd';
 import type { TvEpisodeMatch } from '@/utils/tvEpisodes';
-import { filterReleases, mergeReleases } from '@/utils/usenetMerge';
+import { filterReleases, mergeReleases, type UsenetRelease } from '@/utils/usenetMerge';
 import { Info, Loader2, Newspaper, RotateCcw, Search } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 type UsenetReleasesProps = {
 	imdbId: string;
@@ -29,10 +30,7 @@ type UsenetReleasesProps = {
 	episodeReader?: ((title: string) => TvEpisodeMatch) | null;
 };
 
-const QUALITY_TOKENS = [
-	{ label: 'Remux', query: 'remux' },
-	{ label: 'WEB-DL', query: 'web.?dl' },
-];
+const bytesOf = (row: UsenetRelease) => row.size;
 
 // The Usenet tab, laid out as the torrent tab is: a filter box over a grid of cards,
 // biggest first. The shared indexers' postings and the visitor's own Easynews search are
@@ -81,10 +79,8 @@ const UsenetReleases = ({
 		() => mergeReleases(usenet.rows, easynews.rows),
 		[usenet.rows, easynews.rows]
 	);
-	const shown = useMemo(
-		() => sortResults(filterReleases(query, rows), 'size', 'desc'),
-		[query, rows]
-	);
+	const rowsFor = useCallback((q: string) => filterReleases(q, rows), [rows]);
+	const shown = useMemo(() => sortResults(rowsFor(query), 'size', 'desc'), [query, rowsFor]);
 	// Every post found, before the season page's episode chip narrows them.
 	const found = useMemo(
 		() => mergeReleases(usenet.results ?? [], easynews.results ?? []).length,
@@ -155,18 +151,14 @@ const UsenetReleases = ({
 				<ResolutionTokens
 					query={query}
 					onQueryChange={setQuery}
-					countFor={rows.length ? (q) => filterReleases(q, rows).length : undefined}
+					countFor={rows.length ? (q) => rowsFor(q).length : undefined}
 				/>
-				{QUALITY_TOKENS.map((token) => (
-					<button
-						type="button"
-						key={token.label}
-						className="cursor-pointer rounded bg-emerald-900 px-2 py-1 text-xs whitespace-nowrap text-emerald-100"
-						onClick={() => addToQuery(token.query)}
-					>
-						{token.label}
-					</button>
-				))}
+				<ReleaseSelects
+					query={query}
+					onQueryChange={setQuery}
+					rowsFor={rowsFor}
+					bytesOf={bytesOf}
+				/>
 			</div>
 
 			<div className="mx-2">
