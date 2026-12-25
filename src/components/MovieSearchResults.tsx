@@ -1,3 +1,4 @@
+import ProgramWarning from '@/components/ProgramWarning';
 import SubtitleFlags from '@/components/SubtitleFlags';
 import type { DebridService } from '@/hooks/useAvailabilityCheck';
 import { SearchResult } from '@/services/mediasearch';
@@ -33,6 +34,7 @@ type MovieSearchResultsProps = {
 	filteredResults: SearchResult[];
 	/** Embedded subtitle languages by lowercase hash; a missing hash is unknown. */
 	subtitleLanguages?: SubtitleLanguageMap;
+	audioLanguages?: SubtitleLanguageMap;
 	onlyShowCached: boolean;
 	movieMaxSize: string;
 	rdKey: string | null;
@@ -139,6 +141,7 @@ const MovieSearchResults = ({
 	deletePt,
 	imdbId,
 	isHashServiceChecking,
+	audioLanguages,
 	subtitleLanguages,
 }: MovieSearchResultsProps) => {
 	const now = useCacheClock();
@@ -619,6 +622,11 @@ const MovieSearchResults = ({
 							<SubtitleFlags
 								coverage={subtitleLanguages?.get(r.hash.toLowerCase())}
 							/>
+							<SubtitleFlags
+								kind="audio"
+								coverage={audioLanguages?.get(r.hash.toLowerCase())}
+							/>
+							<ProgramWarning program={r.program} />
 
 							{r.videoCount > 0 ? (
 								<div className="text-xs text-gray-300">

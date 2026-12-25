@@ -1,6 +1,13 @@
 import type { SearchResult } from '@/services/mediasearch';
+import { isAvailable } from './results';
 import { isVideo } from './selectable';
-import { normalizeLanguage, subtitleQueryCode, type SubtitleFile } from './subtitleLanguages';
+import {
+	hasTrackToken,
+	normalizeLanguage,
+	subtitleQueryCode,
+	type SubtitleFile,
+	type TrackKind,
+} from './subtitleLanguages';
 import type { TvEpisodeFilter, TvEpisodeMatch } from './tvEpisodes';
 
 export interface SubtitleScope {
@@ -132,11 +139,34 @@ export function subtitleCoverage(
 	return map;
 }
 
-export function subtitleVerdict(query: string, coverage?: SubtitleCoverage) {
+/** Results asked about when only the audio flags want them: one request's worth. */
+const FLAGGED_RESULTS = 100;
+
+/** The hashes to ask for probes of: all of them, or the first cached ones. */
+export const probeHashes = (results: SearchResult[], all: boolean) =>
+	(all ? results : results.filter(isAvailable).slice(0, FLAGGED_RESULTS)).map((r) => r.hash);
+
+/** The same probes read for their audio tracks, for `subtitleCoverage`. */
+export function audioProbes(probes: ReadonlyMap<string, SubtitleFile[]>) {
+	const map = new Map<string, SubtitleFile[]>();
+	for (const [hash, files] of probes) {
+		const audio = files.flatMap(({ name, bytes, seconds, source, audio }) =>
+			audio ? [{ name, bytes, seconds, source, ...audio }] : []
+		);
+		if (audio.length) map.set(hash, audio);
+	}
+	return map;
+}
+
+export function subtitleVerdict(
+	query: string,
+	coverage?: SubtitleCoverage,
+	kind: TrackKind = 'subs'
+) {
 	let partial = false,
 		unknown = false;
 	for (const term of query.toLowerCase().split(/\s+/)) {
-		if (!/^-?subs:/.test(term)) continue;
+		if (!hasTrackToken(term, kind)) continue;
 		const tag = term.slice(term.indexOf(':') + 1);
 		const language = normalizeLanguage(tag);
 		if (!language) return 'no';
@@ -161,11 +191,16 @@ export function subtitleVerdict(query: string, coverage?: SubtitleCoverage) {
 	return unknown ? 'unknown' : partial ? 'partial' : 'match';
 }
 
-export function subtitleStats(query: string, results: SearchResult[], map: SubtitleLanguageMap) {
+export function subtitleStats(
+	query: string,
+	results: SearchResult[],
+	map: SubtitleLanguageMap,
+	kind: TrackKind = 'subs'
+) {
 	let partial = 0,
 		unknown = 0;
 	for (const result of results) {
-		const status = subtitleVerdict(query, map.get(result.hash.toLowerCase()));
+		const status = subtitleVerdict(query, map.get(result.hash.toLowerCase()), kind);
 		if (status === 'partial') partial++;
 		if (status === 'unknown') unknown++;
 	}

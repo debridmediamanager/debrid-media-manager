@@ -80,6 +80,7 @@ describe('/api/library/mediainfo from the DMM Mobile app', () => {
 		const videos = (res._getData() as { subtitles: Record<string, object[]> }).subtitles[HASH];
 		expect(videos.length).toBeGreaterThan(0);
 		expect(Object.keys(videos[0]).sort()).toEqual([
+			'audio',
 			'bytes',
 			'languages',
 			'name',

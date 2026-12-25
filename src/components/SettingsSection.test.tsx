@@ -150,12 +150,22 @@ describe('SettingsSection', () => {
 	it('keeps RemuxDB opt-in separate from local subtitle flags', async () => {
 		render(<SettingsSection />);
 		const box = screen.getByLabelText(
-			'Check RemuxDB for missing movie subtitles'
+			'Check RemuxDB for missing movie subtitles and audio'
 		) as HTMLInputElement;
 		expect(box.checked).toBe(false);
 		await userEvent.setup().click(box);
 		expect(localStorage.getItem('settings:remuxMovieSubtitles')).toBe('true');
 		expect(localStorage.getItem('settings:showSubtitleFlags')).toBeNull();
+	});
+
+	it('shows audio languages until they are turned off', async () => {
+		render(<SettingsSection />);
+		const box = screen.getByLabelText(
+			'Show audio languages on cached search results'
+		) as HTMLInputElement;
+		expect(box.checked).toBe(true);
+		await userEvent.setup().click(box);
+		expect(localStorage.getItem('settings:showAudioFlags')).toBe('false');
 	});
 
 	it('leaves the subtitle-flags box unticked when the browser refuses to save it', async () => {

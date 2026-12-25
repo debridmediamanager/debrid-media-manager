@@ -85,8 +85,13 @@ import {
 	defaultShowSeasonFilter,
 } from '@/utils/settings';
 import { getStremioDetailUrl } from '@/utils/stremioLinks';
-import { subtitleCoverage, subtitleStats } from '@/utils/subtitleCoverage';
-import { hasSubsToken, withoutSubsTokens } from '@/utils/subtitleLanguages';
+import {
+	audioProbes,
+	probeHashes,
+	subtitleCoverage,
+	subtitleStats,
+} from '@/utils/subtitleCoverage';
+import { hasTrackToken, withoutTrackTokens } from '@/utils/subtitleLanguages';
 import {
 	castToastOptions,
 	searchToastOptions,
@@ -264,6 +269,7 @@ const TvSearch: FunctionComponent = () => {
 	);
 	const onlyTrustedTorrents = getLocalStorageBoolean('settings:onlyTrustedTorrents', false);
 	const showSubtitleFlags = getLocalStorageBoolean('settings:showSubtitleFlags', false);
+	const showAudioFlags = getLocalStorageBoolean('settings:showAudioFlags', true);
 	const hideRdBlockedTorrents = hideRdBlockedTorrentsDefault(false);
 	const storedTorrentsFilter = useMemo(
 		() => getLocalStorageItemOrDefault('settings:defaultTorrentsFilter', defaultFilterSetting),
@@ -1295,30 +1301,41 @@ const TvSearch: FunctionComponent = () => {
 		[imdbid, seasonNum, router, tabSuffix, torrentsAsked]
 	);
 
-	// Subtitle languages are asked for once the results have rendered, and only
-	// when the user shows the flags or filters with subs: (opt in).
-	const filteringBySubs = hasSubsToken(query);
-	const resultHashes = useMemo(() => searchResults.map((r) => r.hash), [searchResults]);
+	// Track languages are asked for once the results have rendered: of every result
+	// when the user shows subtitle flags or filters with subs: or audio:, and else
+	// of the first cached ones, for their audio flags.
+	const filteringBySubs = hasTrackToken(query, 'subs');
+	const filteringByAudio = hasTrackToken(query, 'audio');
+	const wantAllTracks = showSubtitleFlags || filteringBySubs || filteringByAudio;
+	const resultHashes = useMemo(
+		() => probeHashes(searchResults, wantAllTracks),
+		[searchResults, wantAllTracks]
+	);
 	const { files: subtitleFiles, checking: checkingSubtitles } = useSubtitleLanguages(
 		resultHashes,
-		showSubtitleFlags || filteringBySubs
+		showAudioFlags || wantAllTracks
 	);
 
 	const [includePartial, setIncludePartial] = useState(false);
-	const subtitleLanguages = useMemo(
+	const [includeUnknown, setIncludeUnknown] = useState(false);
+	const trackScope = useMemo(
 		() =>
-			subtitleCoverage(
-				searchResults,
-				subtitleFiles,
-				episodeReader
-					? {
-							read: episodeReader,
-							filter: episodeFilter,
-							seasonSize: showInfo?.season_episode_counts?.[chipSeason] ?? 0,
-						}
-					: null
-			),
-		[searchResults, subtitleFiles, episodeReader, episodeFilter, showInfo, chipSeason]
+			episodeReader
+				? {
+						read: episodeReader,
+						filter: episodeFilter,
+						seasonSize: showInfo?.season_episode_counts?.[chipSeason] ?? 0,
+					}
+				: null,
+		[episodeReader, episodeFilter, showInfo, chipSeason]
+	);
+	const subtitleLanguages = useMemo(
+		() => subtitleCoverage(searchResults, subtitleFiles, trackScope),
+		[searchResults, subtitleFiles, trackScope]
+	);
+	const audioLanguages = useMemo(
+		() => subtitleCoverage(searchResults, audioProbes(subtitleFiles), trackScope),
+		[searchResults, subtitleFiles, trackScope]
 	);
 
 	const resultsFor = useCallback(
@@ -1328,13 +1345,22 @@ const TvSearch: FunctionComponent = () => {
 				results = results.filter(
 					(r) =>
 						matchesTvEpisodeFilter(episodeReader(r.title), episodeFilter) ||
-						(filteringBySubs &&
+						((filteringBySubs || filteringByAudio) &&
 							typeof episodeFilter === 'number' &&
 							episodeReader(r.title).kind === 'pack' &&
-							subtitleLanguages.has(r.hash.toLowerCase()))
+							(filteringBySubs ? subtitleLanguages : audioLanguages).has(
+								r.hash.toLowerCase()
+							))
 				);
 			}
-			results = quickSearch(q, results, subtitleLanguages, includePartial);
+			results = quickSearch(
+				q,
+				results,
+				subtitleLanguages,
+				includePartial,
+				audioLanguages,
+				includeUnknown
+			);
 			if (hideRdBlockedTorrents) results = results.filter(shownBySettings);
 			return results;
 		},
@@ -1347,6 +1373,9 @@ const TvSearch: FunctionComponent = () => {
 			subtitleLanguages,
 			includePartial,
 			filteringBySubs,
+			filteringByAudio,
+			audioLanguages,
+			includeUnknown,
 		]
 	);
 	const countFor = useCallback((q: string) => resultsFor(q).length, [resultsFor]);
@@ -1361,9 +1390,25 @@ const TvSearch: FunctionComponent = () => {
 	const subtitleCounts = useMemo(
 		() =>
 			filteringBySubs
-				? subtitleStats(query, resultsFor(withoutSubsTokens(query)), subtitleLanguages)
+				? subtitleStats(
+						query,
+						resultsFor(withoutTrackTokens(query, 'subs')),
+						subtitleLanguages
+					)
 				: { unknown: 0, partial: 0 },
 		[filteringBySubs, query, resultsFor, subtitleLanguages]
+	);
+	const audioCounts = useMemo(
+		() =>
+			filteringByAudio
+				? subtitleStats(
+						query,
+						resultsFor(withoutTrackTokens(query, 'audio')),
+						audioLanguages,
+						'audio'
+					)
+				: { unknown: 0, partial: 0 },
+		[filteringByAudio, query, resultsFor, audioLanguages]
 	);
 
 	const totalUncachedCount = useMemo(() => {
@@ -2350,6 +2395,20 @@ const TvSearch: FunctionComponent = () => {
 							{...subtitleCounts}
 							includePartial={includePartial}
 							onIncludePartial={setIncludePartial}
+							includeUnknown={includeUnknown}
+							onIncludeUnknown={setIncludeUnknown}
+							checking={checkingSubtitles}
+						/>
+					)}
+					{filteringByAudio && searchResults.length > 0 && (
+						<SubtitleFilterSummary
+							kind="audio"
+							matches={filteredResults.length}
+							{...audioCounts}
+							includePartial={includePartial}
+							onIncludePartial={setIncludePartial}
+							includeUnknown={includeUnknown}
+							onIncludeUnknown={setIncludeUnknown}
 							checking={checkingSubtitles}
 						/>
 					)}
@@ -2358,6 +2417,9 @@ const TvSearch: FunctionComponent = () => {
 						filteredResults={filteredResults}
 						subtitleLanguages={
 							showSubtitleFlags || filteringBySubs ? subtitleLanguages : undefined
+						}
+						audioLanguages={
+							showAudioFlags || filteringByAudio ? audioLanguages : undefined
 						}
 						expectedEpisodeCount={expectedEpisodeCount}
 						seasonEpisodes={seasonEpisodes}

@@ -1,0 +1,211 @@
+{
+	"_source": "dmmdb TorrentSnapshot on dmm, read 2026-12-25: stored ffprobe answers, cut to the stream type, language, title and set dispositions",
+	"releases": {
+		"0029c24b4f22f7c6ca3a95602fa4c5d41e1b3e80": {
+			"title": "Doctor Strange In The Multiverse of Madness (2022) 1080p HDTS x264 - ProLover.mp4",
+			"files": {
+				"Doctor Strange In The Multiverse of Madness (2022) 1080p HDTS x264 - ProLover.mp4": {
+					"path": "/Doctor Strange In The Multiverse of Madness (2022) 1080p HDTS x264 - ProLover.mp4",
+					"bytes": 1700839473,
+					"MediaInfo": {
+						"format": {
+							"duration": "7117.866667"
+						},
+						"streams": [
+							{
+								"codec_type": "video",
+								"codec_name": "h264",
+								"tags": {
+									"language": "eng"
+								},
+								"disposition": {
+									"default": 1
+								}
+							},
+							{
+								"codec_type": "audio",
+								"codec_name": "aac",
+								"tags": {
+									"language": "eng"
+								},
+								"disposition": {
+									"default": 1
+								}
+							}
+						]
+					}
+				}
+			}
+		},
+		"015c154c413cb7fa9926ecfc5951283d0d63039e": {
+			"title": "The.Odyssey.2026.BDRemux.2160p.HDR.mkv",
+			"files": {
+				"The.Odyssey.2026.BDRemux.2160p.HDR.mkv": {
+					"path": "/The.Odyssey.2026.BDRemux.2160p.HDR/The.Odyssey.2026.BDRemux.2160p.HDR.mkv",
+					"bytes": 89946009917,
+					"MediaInfo": {
+						"format": {
+							"duration": "10358.34"
+						},
+						"streams": [
+							{
+								"codec_type": "video",
+								"codec_name": "hevc",
+								"tags": {
+									"language": "eng"
+								},
+								"disposition": {
+									"default": 1
+								}
+							},
+							{
+								"codec_type": "audio",
+								"codec_name": "ac3",
+								"tags": {
+									"title": "MVO (Jaskier)",
+									"language": "rus"
+								},
+								"disposition": {
+									"default": 1
+								}
+							},
+							{
+								"codec_type": "audio",
+								"codec_name": "ac3",
+								"tags": {
+									"title": "MVO (HDRezka Studio)",
+									"language": "rus"
+								},
+								"disposition": {}
+							},
+							{
+								"codec_type": "audio",
+								"codec_name": "ac3",
+								"tags": {
+									"title": "DUB (HDRezka Studio)",
+									"language": "rus"
+								},
+								"disposition": {}
+							},
+							{
+								"codec_type": "audio",
+								"codec_name": "ac3",
+								"tags": {
+									"language": "eng"
+								},
+								"disposition": {}
+							},
+							{
+								"codec_type": "audio",
+								"codec_name": "dts",
+								"tags": {
+									"language": "eng"
+								},
+								"disposition": {
+									"original": 1
+								}
+							},
+							{
+								"codec_type": "subtitle",
+								"codec_name": "subrip",
+								"tags": {
+									"title": "Forced",
+									"language": "rus"
+								},
+								"disposition": {
+									"default": 1
+								}
+							},
+							{
+								"codec_type": "subtitle",
+								"codec_name": "subrip",
+								"tags": {
+									"title": "Full (Cool Story Blog)",
+									"language": "rus"
+								},
+								"disposition": {}
+							},
+							{
+								"codec_type": "subtitle",
+								"codec_name": "subrip",
+								"tags": {
+									"title": "Full (HDRezka Studio)",
+									"language": "rus"
+								},
+								"disposition": {}
+							},
+							{
+								"codec_type": "subtitle",
+								"codec_name": "subrip",
+								"tags": {
+									"title": "Full",
+									"language": "eng"
+								},
+								"disposition": {}
+							},
+							{
+								"codec_type": "subtitle",
+								"codec_name": "subrip",
+								"tags": {
+									"title": "SDH",
+									"language": "eng"
+								},
+								"disposition": {
+									"hearing_impaired": 1
+								}
+							}
+						]
+					}
+				}
+			}
+		},
+		"0c494b73fac5f444c421b56dae43970212f8b0ff": {
+			"title": "Dune.Part.Two.2024.720p_br_[scarfilm.org].mkv",
+			"files": {
+				"Dune.Part.Two.2024.720p_br_[scarfilm.org].mkv": {
+					"path": "/Dune.Part.Two.2024.720p_br_[scarfilm.org].mkv",
+					"bytes": 3244642907,
+					"MediaInfo": {
+						"format": {
+							"duration": "10016.215000"
+						},
+						"streams": [
+							{
+								"codec_type": "video",
+								"codec_name": "h264",
+								"tags": {
+									"language": "eng"
+								},
+								"disposition": {
+									"default": 1
+								}
+							},
+							{
+								"codec_type": "audio",
+								"codec_name": "eac3",
+								"tags": {
+									"title": "Дубляж - BR",
+									"language": "rus"
+								},
+								"disposition": {
+									"default": 1
+								}
+							},
+							{
+								"codec_type": "subtitle",
+								"codec_name": "subrip",
+								"tags": {
+									"title": "русские, форсированные",
+									"language": "rus"
+								},
+								"disposition": {
+									"default": 1
+								}
+							}
+						]
+					}
+				}
+			}
+		}
+	}
+}

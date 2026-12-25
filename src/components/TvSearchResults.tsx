@@ -1,3 +1,4 @@
+import ProgramWarning from '@/components/ProgramWarning';
 import SubtitleFlags from '@/components/SubtitleFlags';
 import type { DebridService } from '@/hooks/useAvailabilityCheck';
 import { FileData, SearchResult } from '@/services/mediasearch';
@@ -35,6 +36,7 @@ type TvSearchResultsProps = {
 	filteredResults: SearchResult[];
 	/** Embedded subtitle languages by lowercase hash; a missing hash is unknown. */
 	subtitleLanguages?: SubtitleLanguageMap;
+	audioLanguages?: SubtitleLanguageMap;
 	expectedEpisodeCount: number;
 	// How many episodes a pack holds, 0 when unknown (see packEpisodes and episodeSize).
 	seasonEpisodes?: number | ((result: SearchResult) => number);
@@ -109,6 +111,7 @@ type TvSearchResultsProps = {
 
 const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 	filteredResults,
+	audioLanguages,
 	subtitleLanguages,
 	expectedEpisodeCount,
 	seasonEpisodes = 0,
@@ -550,6 +553,11 @@ const TvSearchResults: React.FC<TvSearchResultsProps> = ({
 									<SubtitleFlags
 										coverage={subtitleLanguages?.get(r.hash.toLowerCase())}
 									/>
+									<SubtitleFlags
+										kind="audio"
+										coverage={audioLanguages?.get(r.hash.toLowerCase())}
+									/>
+									<ProgramWarning program={r.program} />
 
 									{r.videoCount > 0 ? (
 										<div className="text-xs text-gray-300">

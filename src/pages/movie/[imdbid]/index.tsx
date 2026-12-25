@@ -64,8 +64,13 @@ import {
 	defaultPlayer,
 } from '@/utils/settings';
 import { getStremioDetailUrl } from '@/utils/stremioLinks';
-import { subtitleCoverage, subtitleStats } from '@/utils/subtitleCoverage';
-import { hasSubsToken, withoutSubsTokens } from '@/utils/subtitleLanguages';
+import {
+	audioProbes,
+	probeHashes,
+	subtitleCoverage,
+	subtitleStats,
+} from '@/utils/subtitleCoverage';
+import { hasTrackToken, withoutTrackTokens } from '@/utils/subtitleLanguages';
 import {
 	castToastOptions,
 	searchToastOptions,
@@ -166,6 +171,7 @@ const MovieSearch: FunctionComponent = () => {
 	const movieMaxSize = getLocalStorageItemOrDefault('settings:movieMaxSize', defaultMovieSize);
 	const onlyTrustedTorrents = getLocalStorageBoolean('settings:onlyTrustedTorrents', false);
 	const showSubtitleFlags = getLocalStorageBoolean('settings:showSubtitleFlags', false);
+	const showAudioFlags = getLocalStorageBoolean('settings:showAudioFlags', true);
 	const hideRdBlockedTorrents = hideRdBlockedTorrentsDefault(false);
 	const defaultTorrentsFilter = getLocalStorageItemOrDefault(
 		'settings:defaultTorrentsFilter',
@@ -692,30 +698,55 @@ const MovieSearch: FunctionComponent = () => {
 		[hideRdBlockedTorrents, rdKey, torboxKey, adKey]
 	);
 
-	// Subtitle languages are asked for once the results have rendered, and only
-	// when the user shows the flags or filters with subs: (opt in).
-	const filteringBySubs = hasSubsToken(query);
-	const resultHashes = useMemo(() => searchResults.map((r) => r.hash), [searchResults]);
+	// Track languages are asked for once the results have rendered: of every result
+	// when the user shows subtitle flags or filters with subs: or audio:, and else
+	// of the first cached ones, for their audio flags.
+	const filteringBySubs = hasTrackToken(query, 'subs');
+	const filteringByAudio = hasTrackToken(query, 'audio');
+	const wantAllTracks = showSubtitleFlags || filteringBySubs || filteringByAudio;
+	const resultHashes = useMemo(
+		() => probeHashes(searchResults, wantAllTracks),
+		[searchResults, wantAllTracks]
+	);
 	const { files: subtitleFiles, checking: checkingSubtitles } = useSubtitleLanguages(
 		resultHashes,
-		showSubtitleFlags || filteringBySubs,
-		getLocalStorageBoolean('settings:remuxMovieSubtitles', false) && typeof imdbid === 'string'
+		showAudioFlags || wantAllTracks,
+		wantAllTracks &&
+			getLocalStorageBoolean('settings:remuxMovieSubtitles', false) &&
+			typeof imdbid === 'string'
 			? imdbid
 			: undefined
 	);
 
 	const [includePartial, setIncludePartial] = useState(false);
+	const [includeUnknown, setIncludeUnknown] = useState(false);
 	const subtitleLanguages = useMemo(
 		() => subtitleCoverage(searchResults, subtitleFiles),
+		[searchResults, subtitleFiles]
+	);
+	const audioLanguages = useMemo(
+		() => subtitleCoverage(searchResults, audioProbes(subtitleFiles)),
 		[searchResults, subtitleFiles]
 	);
 
 	const resultsFor = useCallback(
 		(q: string) =>
-			quickSearch(q, searchResults, subtitleLanguages, includePartial).filter(
-				shownBySettings
-			),
-		[searchResults, shownBySettings, subtitleLanguages, includePartial]
+			quickSearch(
+				q,
+				searchResults,
+				subtitleLanguages,
+				includePartial,
+				audioLanguages,
+				includeUnknown
+			).filter(shownBySettings),
+		[
+			searchResults,
+			shownBySettings,
+			subtitleLanguages,
+			includePartial,
+			audioLanguages,
+			includeUnknown,
+		]
 	);
 	const countFor = useCallback((q: string) => resultsFor(q).length, [resultsFor]);
 
@@ -729,9 +760,25 @@ const MovieSearch: FunctionComponent = () => {
 	const subtitleCounts = useMemo(
 		() =>
 			filteringBySubs
-				? subtitleStats(query, resultsFor(withoutSubsTokens(query)), subtitleLanguages)
+				? subtitleStats(
+						query,
+						resultsFor(withoutTrackTokens(query, 'subs')),
+						subtitleLanguages
+					)
 				: { unknown: 0, partial: 0 },
 		[filteringBySubs, query, resultsFor, subtitleLanguages]
+	);
+	const audioCounts = useMemo(
+		() =>
+			filteringByAudio
+				? subtitleStats(
+						query,
+						resultsFor(withoutTrackTokens(query, 'audio')),
+						audioLanguages,
+						'audio'
+					)
+				: { unknown: 0, partial: 0 },
+		[filteringByAudio, query, resultsFor, audioLanguages]
 	);
 
 	const totalUncachedCount = useMemo(() => {
@@ -1110,6 +1157,20 @@ const MovieSearch: FunctionComponent = () => {
 							{...subtitleCounts}
 							includePartial={includePartial}
 							onIncludePartial={setIncludePartial}
+							includeUnknown={includeUnknown}
+							onIncludeUnknown={setIncludeUnknown}
+							checking={checkingSubtitles}
+						/>
+					)}
+					{!noTorrents && filteringByAudio && searchResults.length > 0 && (
+						<SubtitleFilterSummary
+							kind="audio"
+							matches={filteredResults.length}
+							{...audioCounts}
+							includePartial={includePartial}
+							onIncludePartial={setIncludePartial}
+							includeUnknown={includeUnknown}
+							onIncludeUnknown={setIncludeUnknown}
 							checking={checkingSubtitles}
 						/>
 					)}
@@ -1122,6 +1183,9 @@ const MovieSearch: FunctionComponent = () => {
 									showSubtitleFlags || filteringBySubs
 										? subtitleLanguages
 										: undefined
+								}
+								audioLanguages={
+									showAudioFlags || filteringByAudio ? audioLanguages : undefined
 								}
 								onlyShowCached={onlyShowCached}
 								movieMaxSize={movieMaxSize}

@@ -2,10 +2,10 @@ import { languageEmojis } from '@/components/showInfo/languages';
 import { describe, expect, it } from 'vitest';
 import {
 	TWO_LETTER_TO_BIBLIOGRAPHIC,
-	hasSubsToken,
+	hasTrackToken,
 	normalizeLanguage,
 	subtitleFilesOfRelease,
-	withoutSubsTokens,
+	withoutTrackTokens,
 } from './subtitleLanguages';
 
 describe('normalizeLanguage', () => {
@@ -114,9 +114,9 @@ describe('subtitleFilesOfRelease', () => {
 
 describe('subs: tokens', () => {
 	it('finds and strips subs: and -subs: terms', () => {
-		expect(hasSubsToken('2160p subs:el')).toBe(true);
-		expect(hasSubsToken('-subs:en')).toBe(true);
-		expect(hasSubsToken('subtitles')).toBe(false);
-		expect(withoutSubsTokens('2160p  subs:el -subs:en remux')).toBe('2160p remux');
+		expect(hasTrackToken('2160p subs:el', 'subs')).toBe(true);
+		expect(hasTrackToken('-subs:en', 'subs')).toBe(true);
+		expect(hasTrackToken('subtitles', 'subs')).toBe(false);
+		expect(withoutTrackTokens('2160p  subs:el -subs:en remux', 'subs')).toBe('2160p remux');
 	});
 });

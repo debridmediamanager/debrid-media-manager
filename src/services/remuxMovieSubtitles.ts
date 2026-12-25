@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 type Listing = { hash: string; files: { path: string; bytes: number; marker?: true }[] };
 type Index = Record<string, SubtitleFile | null>;
 
-const PREFIX = 'subtitle:remux:v1:';
+const PREFIX = 'subtitle:remux:v2:';
 const instanceId = randomUUID();
 const store = new RedisWithMemory(process.env.REDIS_URL, 350);
 const pending = new Map<string, Promise<Index | undefined>>();
@@ -41,7 +41,11 @@ export function indexMovieVersions(rows: unknown): Index {
 		// A video-only or partial probe cannot establish subtitle absence.
 		if (!tracks.some((t) => record(t) && t.kind === 'audio' && !t.is_external)) continue;
 		const streams = tracks.flatMap((t) => {
-			if (!record(t) || t.is_external || (t.kind !== 'video' && t.kind !== 'subtitle'))
+			if (
+				!record(t) ||
+				t.is_external ||
+				!['video', 'subtitle', 'audio'].includes(String(t.kind))
+			)
 				return [];
 			return [
 				{

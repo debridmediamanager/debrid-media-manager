@@ -192,15 +192,20 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /** Search needs one small record per video, never the download URL or raw probe. */
-export interface SubtitleFile {
-	source?: 'remuxdb';
-	name: string;
-	bytes: number;
-	seconds: number;
+export interface TrackLanguages {
 	languages: string[];
 	untagged: boolean;
 	// A null alongside a known variant means another track is unspecified.
 	variants?: Record<string, (string | null)[]>;
+}
+
+export interface SubtitleFile extends TrackLanguages {
+	source?: 'remuxdb';
+	name: string;
+	bytes: number;
+	seconds: number;
+	/** The audio tracks, commentary aside. Absent from an older replica's answer. */
+	audio?: TrackLanguages;
 }
 
 // Track titles from stored probes. Matroska often exposes only the legacy
@@ -277,6 +282,51 @@ function limitedTrack(stream: Record<string, unknown>, tags: Record<string, unkn
 	);
 }
 
+/** Commentary and narration for the blind: neither is the film's own audio. */
+function sideAudio(stream: Record<string, unknown>, tags: Record<string, unknown>) {
+	const disposition = isRecord(stream.disposition) ? stream.disposition : {};
+	return (
+		disposition.comment === 1 ||
+		disposition.visual_impaired === 1 ||
+		/commentary|audio descri|descriptive/i.test(String(tags.title ?? ''))
+	);
+}
+
+function tracksOf(streams: unknown[], type: 'subtitle' | 'audio'): TrackLanguages {
+	const languages = new Set<string>();
+	const variants = new Map<string, Set<string | null>>();
+	let untagged = false;
+	for (const stream of streams) {
+		if (!isRecord(stream) || stream.codec_type !== type) continue;
+		const tags = isRecord(stream.tags) ? stream.tags : {};
+		if (type === 'audio' ? sideAudio(stream, tags) : limitedTrack(stream, tags)) continue;
+		const tag = typeof tags.language === 'string' ? tags.language.trim() : '';
+		const title = typeof tags.title === 'string' ? tags.title : '';
+		const tagged = normalizeLanguage(tag);
+		const named = languageFromTitle(title);
+		const language = tagged ?? named;
+		if (!language || (tagged && named && tagged !== named)) {
+			untagged = true;
+			continue;
+		}
+		languages.add(language);
+		const seen = variants.get(language) ?? new Set<string | null>();
+		seen.add(trackVariant(language, tag, title));
+		variants.set(language, seen);
+	}
+	// A language with only unspecified tracks needs no extra wire data.
+	const details = Object.fromEntries(
+		[...variants]
+			.filter(([, seen]) => seen.size > 1 || !seen.has(null))
+			.map(([language, seen]) => [language, [...seen]])
+	);
+	return {
+		languages: [...languages].sort(),
+		...(Object.keys(details).length ? { variants: details } : {}),
+		untagged,
+	};
+}
+
 export function subtitleFilesOfRelease(release: unknown): SubtitleFile[] {
 	const videos: SubtitleFile[] = [];
 	const files = isRecord(release) && isRecord(release.files) ? release.files : {};
@@ -291,57 +341,30 @@ export function subtitleFilesOfRelease(release: unknown): SubtitleFile[] {
 				!(isRecord(s.disposition) && s.disposition.attached_pic === 1)
 		);
 		if (!video) continue;
-		const languages = new Set<string>();
-		const variants = new Map<string, Set<string | null>>();
-		let untagged = false;
-		for (const stream of streams) {
-			if (!isRecord(stream) || stream.codec_type !== 'subtitle') continue;
-			const tags = isRecord(stream.tags) ? stream.tags : {};
-			if (limitedTrack(stream, tags)) continue;
-			const tag = typeof tags.language === 'string' ? tags.language.trim() : '';
-			const title = typeof tags.title === 'string' ? tags.title : '';
-			const tagged = normalizeLanguage(tag);
-			const named = languageFromTitle(title);
-			const language = tagged ?? named;
-			if (!language || (tagged && named && tagged !== named)) {
-				untagged = true;
-				continue;
-			}
-			languages.add(language);
-			const variant = trackVariant(language, tag, title);
-			const seen = variants.get(language) ?? new Set<string | null>();
-			seen.add(variant);
-			variants.set(language, seen);
-		}
-		// A language with only unspecified tracks needs no extra wire data.
-		const details = Object.fromEntries(
-			[...variants]
-				.filter(([, seen]) => seen.size > 1 || !seen.has(null))
-				.map(([language, seen]) => [language, [...seen]])
-		);
 		videos.push({
 			name: typeof file.path === 'string' ? (file.path.split(/[\\/]/).pop() ?? '') : '',
 			bytes: typeof file.bytes === 'number' ? file.bytes : 0,
 			seconds: Number(isRecord(format) && format.duration) || Number(video.duration) || 0,
-			languages: [...languages].sort(),
-			...(Object.keys(details).length ? { variants: details } : {}),
-			untagged,
+			...tracksOf(streams, 'subtitle'),
+			audio: tracksOf(streams, 'audio'),
 		});
 	}
 	return videos;
 }
 
-const SUBS_TOKEN = /^-?subs:/i;
+/** `subs:` reads the embedded subtitles, `audio:` the audio tracks. */
+export type TrackKind = 'subs' | 'audio';
+const TRACK_TOKEN = { subs: /^-?subs:/i, audio: /^-?audio:/i };
 
-/** Whether a search query holds a `subs:` term (negated or not). */
-export function hasSubsToken(query: string): boolean {
-	return query.split(/\s+/).some((term) => SUBS_TOKEN.test(term));
+/** Whether a search query holds a `subs:` or `audio:` term (negated or not). */
+export function hasTrackToken(query: string, kind: TrackKind): boolean {
+	return query.split(/\s+/).some((term) => TRACK_TOKEN[kind].test(term));
 }
 
-/** The query without its `subs:` terms, to count what the other terms leave. */
-export function withoutSubsTokens(query: string): string {
+/** The query without its `subs:` or `audio:` terms, to count what the other terms leave. */
+export function withoutTrackTokens(query: string, kind: TrackKind): string {
 	return query
 		.split(/\s+/)
-		.filter((term) => term && !SUBS_TOKEN.test(term))
+		.filter((term) => term && !TRACK_TOKEN[kind].test(term))
 		.join(' ');
 }

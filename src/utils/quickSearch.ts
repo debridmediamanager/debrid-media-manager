@@ -48,8 +48,13 @@ export function quickSearch(
 	query: string,
 	unfiltered: SearchResult[],
 	subtitles?: SubtitleLanguageMap,
-	includePartial = false
+	includePartial = false,
+	audio?: SubtitleLanguageMap,
+	includeUnknown = false
 ) {
+	// Malware posing as the release is no result, whatever was searched for.
+	if (unfiltered.some((t) => t.program?.fake))
+		unfiltered = unfiltered.filter((t) => !t.program?.fake);
 	if (!query) return unfiltered;
 	const words = query.split(/\s+/).map((subquery) => {
 		const isExclusion = subquery.startsWith('-');
@@ -81,9 +86,15 @@ export function quickSearch(
 				return matches !== isExclusion;
 			}
 
-			if (q.startsWith('subs:')) {
-				const verdict = subtitleVerdict(subquery, subtitles?.get(t.hash.toLowerCase()));
-				return verdict === 'match' || (includePartial && verdict === 'partial');
+			if (q.startsWith('subs:') || q.startsWith('audio:')) {
+				const kind = q.startsWith('subs:') ? 'subs' : 'audio';
+				const known = (kind === 'subs' ? subtitles : audio)?.get(t.hash.toLowerCase());
+				const verdict = subtitleVerdict(subquery, known, kind);
+				return (
+					verdict === 'match' ||
+					(includePartial && verdict === 'partial') ||
+					(includeUnknown && verdict === 'unknown')
+				);
 			}
 
 			// Handle debrid availability queries

@@ -275,6 +275,9 @@ export const SettingsSection = () => {
 	const [showSubtitleFlags, setShowSubtitleFlags] = useState(() =>
 		getLocalStorageBoolean('settings:showSubtitleFlags', false)
 	);
+	const [showAudioFlags, setShowAudioFlags] = useState(() =>
+		getLocalStorageBoolean('settings:showAudioFlags', true)
+	);
 	const [remuxMovieSubtitles, setRemuxMovieSubtitles] = useState(() =>
 		getLocalStorageBoolean('settings:remuxMovieSubtitles', false)
 	);
@@ -772,6 +775,25 @@ export const SettingsSection = () => {
 							</div>
 
 							<div className="flex flex-col gap-1">
+								<label className="flex items-center gap-2 font-semibold">
+									<input
+										type="checkbox"
+										className="h-5 w-5 rounded border-gray-600 bg-gray-800"
+										checked={showAudioFlags}
+										onChange={saveSubtitleSetting(
+											'settings:showAudioFlags',
+											setShowAudioFlags
+										)}
+									/>
+									Show audio languages on cached search results
+								</label>
+								<p className="mt-1 text-xs text-gray-400">
+									Filter with <code>audio:en</code> for English audio or{' '}
+									<code>-audio:ru</code> to leave out Russian.
+								</p>
+							</div>
+
+							<div className="flex flex-col gap-1">
 								<div className="flex items-center gap-2">
 									<input
 										id="dmm-show-subtitle-flags"
@@ -807,12 +829,12 @@ export const SettingsSection = () => {
 											setRemuxMovieSubtitles
 										)}
 									/>
-									Check RemuxDB for missing movie subtitles
+									Check RemuxDB for missing movie subtitles and audio
 								</label>
 								<p className="mt-1 text-xs text-gray-400">
-									When you use subtitle flags or filters and DMM lacks a scan, DMM
-									may send the movie’s IMDb ID to RemuxDB. File matching stays on
-									DMM.
+									When you use subtitle flags or filter by subtitles or audio and
+									DMM lacks a scan, DMM may send the movie’s IMDb ID to RemuxDB.
+									File matching stays on DMM.
 								</p>
 							</div>
 

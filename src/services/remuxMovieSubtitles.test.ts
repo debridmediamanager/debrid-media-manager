@@ -21,7 +21,7 @@ describe('RemuxDB movie subtitle fallback', () => {
 		vi.useRealTimers();
 	});
 
-	it('projects only internal video and subtitle tracks using local rules', () => {
+	it('projects only internal video, subtitle and audio tracks using local rules', () => {
 		const tracks = [
 			...version.tracks,
 			{ kind: 'subtitle', language: 'fra', is_external: true },
@@ -43,6 +43,7 @@ describe('RemuxDB movie subtitle fallback', () => {
 			languages: ['eng', 'rus', 'spa'],
 			variants: { spa: ['es-419'] },
 			untagged: true,
+			audio: { languages: ['eng', 'rus'], untagged: false },
 		});
 	});
 	it('rejects unusable sources, size mismatches and invalid streams', () => {

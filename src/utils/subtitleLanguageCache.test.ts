@@ -205,6 +205,7 @@ it('separates RemuxDB by title and opt-in and retries a transient outage', async
 		name: '',
 		languages: ['eng'],
 		untagged: false,
+		audio: { languages: ['rus'], untagged: false },
 	};
 	cacheSubtitleLanguages(new Map([[h, null]]), { storage, now: movie.now });
 	expect(cachedSubtitleLanguages([h], movie).missing).toEqual([h]);
@@ -222,4 +223,14 @@ it('separates RemuxDB by title and opt-in and retries a transient outage', async
 	expect(cachedSubtitleLanguages([h], { ...movie, now: () => 4 * 3600_000 + 1 }).missing).toEqual(
 		[h]
 	);
+});
+
+it('does not keep the answer of a replica that sends no audio languages', async () => {
+	const storage = memoryStorage();
+	const old = { name: '', bytes: 1, seconds: 1, languages: ['eng'], untagged: false };
+	const onBatch = vi.fn();
+	const post = vi.fn(async () => ok({ subtitles: { [hash(1)]: [old] } }));
+	await fetchSubtitleLanguages([hash(1)], onBatch, { post: post as any, storage });
+	expect(onBatch.mock.calls[0][0].get(hash(1))).toEqual([old]);
+	expect(cachedSubtitleLanguages([hash(1)], { storage }).missing).toEqual([hash(1)]);
 });
