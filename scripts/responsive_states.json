@@ -514,7 +514,7 @@
 	"/wanted": {
 		"status": "verified",
 		"observedStates": ["rendered", "unauthenticated"],
-		"expectText": ["Wanted"],
+		"expectText": ["\\A(?![\\s\\S]*Could not load)[\\s\\S]*Wanted"],
 		"expectPath": "/wanted"
 	},
 	"/x/tt0111161": {

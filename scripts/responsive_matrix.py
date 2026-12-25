@@ -647,19 +647,27 @@ MEASURE = r"""(() => {
     };
   };
   // Only the part on show can collide: lines scrolled out of a code box sit at
-  // the coordinates of whatever is below the box.
+  // the coordinates of whatever is below the box. An ancestor clips an element
+  // only from its containing block outwards, so a fixed or absolutely placed
+  // control that escapes the box still counts.
+  const holdsFixed = cs => cs.transform !== 'none' || cs.filter !== 'none' || cs.perspective !== 'none' ||
+    /paint|layout|strict|content/.test(cs.contain);
   const shownBox = el => {
     const r = collisionBox(el);
-    let box = {left: r.left, top: r.top, right: r.right, bottom: r.bottom};
+    const box = {left: r.left, top: r.top, right: r.right, bottom: r.bottom};
+    let position = getComputedStyle(el).position;
     for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
       const cs = getComputedStyle(node);
-      if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
+      if (position === 'fixed' && !holdsFixed(cs)) continue;
+      if (position === 'absolute' && cs.position === 'static' && !holdsFixed(cs)) continue;
+      position = cs.position;
       const c = node.getBoundingClientRect();
-      box = {left: Math.max(box.left, c.left), top: Math.max(box.top, c.top),
-        right: Math.min(box.right, c.right), bottom: Math.min(box.bottom, c.bottom)};
+      if (cs.overflowX !== 'visible') { box.left = Math.max(box.left, c.left); box.right = Math.min(box.right, c.right); }
+      if (cs.overflowY !== 'visible') { box.top = Math.max(box.top, c.top); box.bottom = Math.min(box.bottom, c.bottom); }
     }
     return box;
   };
+  const shownBoxes = new Map(collisionTargets.map(el => [el, shownBox(el)]));
   const overlapElements = [];
   const positionedCollisions = [];
   // A floating control (fixed, like the library pill) overlaps whatever is
@@ -678,7 +686,7 @@ MEASURE = r"""(() => {
     if (a === b || a.contains(b) || b.contains(a)) continue;
     // Toasts dismiss themselves; what they briefly cover is not a layout defect.
     if (ephemeral(a) || ephemeral(b)) continue;
-    const ar = shownBox(a), br = shownBox(b);
+    const ar = shownBoxes.get(a), br = shownBoxes.get(b);
     const x = Math.max(0, Math.min(ar.right, br.right) - Math.max(ar.left, br.left));
     const y = Math.max(0, Math.min(ar.bottom, br.bottom) - Math.max(ar.top, br.top));
     if (x * y <= 2) continue;
