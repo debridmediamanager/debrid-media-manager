@@ -148,10 +148,9 @@
 	},
 	"/easynews/login": {
 		"status": "verified",
-		"observedStates": ["rendered"],
-		"expectText": ["Debrid Media Manager"],
-		"expectPath": "/",
-		"reason": "A signed-in visitor is sent to the dashboard."
+		"observedStates": ["rendered", "unauthenticated"],
+		"expectText": ["Log in with Easynews"],
+		"expectPath": "/easynews/login"
 	},
 	"/emby": {
 		"status": "verified",

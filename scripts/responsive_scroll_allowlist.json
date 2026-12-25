@@ -153,5 +153,21 @@
 		"tag": "PRE",
 		"textIncludes": "claude mcp add",
 		"reason": "A shell command is kept on its own lines; a copy button sits beside it."
+	},
+	{
+		"route": "*",
+		"classContains": "flex items-center overflow-x-auto",
+		"textIncludes": "Specials",
+		"reason": "Season tabs scroll sideways; the titles change with the show."
+	},
+	{
+		"route": "*",
+		"classContains": "[scrollbar-width:thin]",
+		"reason": "Filter chips scroll sideways and show a thin scrollbar."
+	},
+	{
+		"route": "*",
+		"classContains": "snap-x [scrollbar-width:none]",
+		"reason": "Album rows are carousels; a cut card shows there is more."
 	}
 ]
