@@ -7,6 +7,7 @@ import {
 	isIsoDateOnOrBeforeToday,
 } from '@/utils/movieReleaseDates';
 import { getOmdbMetadata, getOmdbPoster, getOmdbRating, omdbField } from '@/utils/omdb';
+import { originalLanguage } from '@/utils/originalAudio';
 import { tmdbImageUrl } from '@/utils/tmdb';
 import { NextApiRequest, NextApiResponse } from 'next';
 
@@ -155,6 +156,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			expectedDigitalReleaseDate,
 			expectedDigitalReleaseSource,
 			digitalReleaseAvailable,
+			original_language: originalLanguage(tmdbData, mdbResponse),
 		});
 	} catch (error) {
 		console.error('Error fetching movie info:', error);

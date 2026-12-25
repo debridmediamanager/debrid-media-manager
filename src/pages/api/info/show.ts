@@ -2,6 +2,7 @@ import { MRating, MShow } from '@/services/mdblist';
 import { fetchShowSources, fetchTmdbMovieForShow } from '@/services/metadata';
 import type { ShowSources } from '@/utils/metadataRecord';
 import { getOmdbParentSeries, getOmdbPoster, getOmdbRating, omdbField } from '@/utils/omdb';
+import { originalLanguage } from '@/utils/originalAudio';
 import {
 	mergeShowViews,
 	viewFromCinemeta,
@@ -177,6 +178,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			origin_country: Array.isArray(tmdbData?.origin_country)
 				? (tmdbData.origin_country as string[])
 				: undefined,
+			original_language: originalLanguage(tmdbData, mdbResponse),
 			next_episode_to_air: merged.next_episode_to_air,
 			last_episode_to_air: merged.last_episode_to_air,
 			// Set when the id is an episode's; the season page moves to the series.

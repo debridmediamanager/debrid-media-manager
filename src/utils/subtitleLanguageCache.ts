@@ -23,7 +23,7 @@ export const MISS_TTL_MS = 12 * 60 * 60 * 1000;
 export const MAX_ENTRIES = 5000;
 // A few large series can fill localStorage long before the hash limit.
 const MAX_CACHE_CHARS = 1_000_000;
-export const STORAGE_KEY = 'dmm:subtitleFiles:v4';
+export const STORAGE_KEY = 'dmm:subtitleFiles:v5';
 
 /** languages (null when the hash has no stored probe) and when the entry expires. */
 type Entry = [SubtitleFile[] | null, number];
@@ -77,6 +77,7 @@ function validTracks(value: any): boolean {
 		!!value &&
 		typeof value === 'object' &&
 		typeof value.untagged === 'boolean' &&
+		(value.unlabelled === undefined || value.unlabelled === true) &&
 		validVariants(value.variants) &&
 		Array.isArray(value.languages) &&
 		value.languages.every(

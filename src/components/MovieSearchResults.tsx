@@ -1,5 +1,5 @@
 import ProgramWarning from '@/components/ProgramWarning';
-import SubtitleFlags from '@/components/SubtitleFlags';
+import SubtitleFlags, { AudioFlags } from '@/components/SubtitleFlags';
 import type { DebridService } from '@/hooks/useAvailabilityCheck';
 import { SearchResult } from '@/services/mediasearch';
 import { getLocalStorageBoolean } from '@/utils/browserStorage';
@@ -617,14 +617,11 @@ const MovieSearchResults = ({
 					>
 						<div className="sibling-space-y-2 p-1">
 							<h2 className="text-sm leading-tight font-bold [overflow-wrap:anywhere]">
+								<AudioFlags coverage={audioLanguages?.get(r.hash.toLowerCase())} />
 								{r.title}
 							</h2>
 							<SubtitleFlags
 								coverage={subtitleLanguages?.get(r.hash.toLowerCase())}
-							/>
-							<SubtitleFlags
-								kind="audio"
-								coverage={audioLanguages?.get(r.hash.toLowerCase())}
 							/>
 							<ProgramWarning program={r.program} />
 

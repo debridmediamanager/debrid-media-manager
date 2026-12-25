@@ -1,13 +1,20 @@
 import ProgramWarning from '@/components/ProgramWarning';
-import SubtitleFlags, { SubtitleFilterSummary } from '@/components/SubtitleFlags';
+import { languageEmojis } from '@/components/showInfo/languages';
+import { AudioFlags, SubtitleFilterSummary } from '@/components/SubtitleFlags';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 
-it('labels audio languages apart from subtitles', () => {
-	const coverage = { unit: 'video' as const, total: 1, unknown: 0, counts: { rus: 1 } };
-	render(<SubtitleFlags kind="audio" coverage={coverage} />);
-	expect(screen.getByTestId('audio-flags')).toHaveTextContent('Audio:');
-	expect(screen.getByLabelText('rus')).toBeInTheDocument();
+it('shows audio languages as flags alone, with the detail in the tooltip', () => {
+	const counts = { eng: 2, fre: 1, 'fr-CA': 1 };
+	const coverage = { unit: 'episode' as const, total: 2, unknown: 1, counts };
+	const { container, rerender } = render(<AudioFlags coverage={coverage} />);
+	const flags = screen.getByTestId('audio-flags');
+	expect(flags.textContent).toBe(`${languageEmojis.eng}\u00a0${languageEmojis.fre}\u2060`);
+	expect(flags.title).toBe(
+		'Audio: eng in 2 of 2 episodes, fr-CA in 1 of 2 episodes, fre in 1 of 2 episodes'
+	);
+	rerender(<AudioFlags coverage={{ ...coverage, counts: {} as typeof counts }} />);
+	expect(container).toBeEmptyDOMElement();
 });
 
 it('says how many results are unknown and offers to include them', () => {

@@ -41,6 +41,7 @@ import { markTransferredHashes } from '@/utils/debridUploader';
 import { mergeSearchResults } from '@/utils/mergeSearchResults';
 import { isMovieDigitallyReleased, upcomingDigitalRelease } from '@/utils/movieReleaseDates';
 import { handleCastMovieOffcloud } from '@/utils/offcloudCastApiClient';
+import { withOriginalAudio } from '@/utils/originalAudio';
 import { handleCastMoviePremiumize } from '@/utils/premiumizeCastApiClient';
 import { quickSearch } from '@/utils/quickSearch';
 import { foundTorrentsMessage, isRdBlockedFilename } from '@/utils/rdFilenameFilter';
@@ -108,6 +109,8 @@ type MovieInfo = {
 	expectedDigitalReleaseDate?: string;
 	expectedDigitalReleaseSource?: 'tmdb' | 'estimated' | null;
 	digitalReleaseAvailable?: boolean;
+	/** The language it was made in, as audio tracks are tagged. */
+	original_language?: string;
 };
 
 const torrentDB = new UserTorrentDB();
@@ -725,8 +728,16 @@ const MovieSearch: FunctionComponent = () => {
 		[searchResults, subtitleFiles]
 	);
 	const audioLanguages = useMemo(
-		() => subtitleCoverage(searchResults, audioProbes(subtitleFiles)),
-		[searchResults, subtitleFiles]
+		() =>
+			subtitleCoverage(
+				searchResults,
+				withOriginalAudio(
+					searchResults,
+					audioProbes(subtitleFiles),
+					movieInfo?.original_language
+				)
+			),
+		[searchResults, subtitleFiles, movieInfo?.original_language]
 	);
 
 	const resultsFor = useCallback(

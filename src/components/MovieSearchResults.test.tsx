@@ -92,6 +92,13 @@ describe('MovieSearchResults', () => {
 		cleanup();
 	});
 
+	it('starts the title with the audio flag, on no line of its own', () => {
+		const eng = { unit: 'video' as const, total: 1, unknown: 0, counts: { eng: 1 } };
+		renderComponent({ audioLanguages: new Map([['hash1', eng]]) });
+		expect(screen.getByRole('heading', { level: 2 }).textContent).toMatch(/^🇬🇧\u2060Sample/u);
+		expect(screen.queryByText(/Audio:/)).toBeNull();
+	});
+
 	// Names, displayed sizes, video counts and RD states from the two reported screenshots.
 	it('keeps provider actions and tools together in the compact release card', () => {
 		// Four connected providers and release names from the December 12 layout report.

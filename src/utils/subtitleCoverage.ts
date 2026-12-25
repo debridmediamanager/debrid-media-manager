@@ -23,6 +23,8 @@ export interface SubtitleCoverage {
 	counts: Record<string, number>;
 	unspecified?: Set<string>;
 	remux?: boolean;
+	/** Some of it is the title's original language, not a tag. */
+	assumed?: boolean;
 }
 
 export type SubtitleLanguageMap = ReadonlyMap<string, SubtitleCoverage>;
@@ -53,6 +55,7 @@ function countTracks(
 		counts,
 		unspecified,
 		remux: files.some((f) => f.source === 'remuxdb'),
+		...(files.some((f) => f.assumed) ? { assumed: true } : {}),
 	};
 }
 

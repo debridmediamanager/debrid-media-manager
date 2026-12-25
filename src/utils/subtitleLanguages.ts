@@ -197,10 +197,14 @@ export interface TrackLanguages {
 	untagged: boolean;
 	// A null alongside a known variant means another track is unspecified.
 	variants?: Record<string, (string | null)[]>;
+	/** The one audio track carries neither a language nor a title that hints at a dub. */
+	unlabelled?: true;
 }
 
 export interface SubtitleFile extends TrackLanguages {
 	source?: 'remuxdb';
+	/** The language was read off the title's original one; see `withOriginalAudio`. */
+	assumed?: boolean;
 	name: string;
 	bytes: number;
 	seconds: number;
@@ -292,14 +296,28 @@ function sideAudio(stream: Record<string, unknown>, tags: Record<string, unknown
 	);
 }
 
+/** A track title of codecs and channels only says nothing about the language. */
+const TECHNICAL_WORDS =
+	/\b(?:stereo|surround|mono|he|lc|aac|e?ac3|ddp?a?|dts|es|hd|ma|x|truehd|atmos|flac|opus|mp3|pcm|lpcm|ch|channels?|kbps|kb|khz|hz|audio|track|main|original|sound(?:handler)?)\b/gi;
+const isTechnical = (title: string) =>
+	!/\p{L}/u.test(
+		title
+			.replace(/e-?ac-?3|ac-?3/gi, '')
+			.replace(/\d+(?:\.\d+)?/g, ' ')
+			.replace(TECHNICAL_WORDS, '')
+	);
+
 function tracksOf(streams: unknown[], type: 'subtitle' | 'audio'): TrackLanguages {
 	const languages = new Set<string>();
 	const variants = new Map<string, Set<string | null>>();
 	let untagged = false;
+	let tracks = 0;
+	let bare = false;
 	for (const stream of streams) {
 		if (!isRecord(stream) || stream.codec_type !== type) continue;
 		const tags = isRecord(stream.tags) ? stream.tags : {};
 		if (type === 'audio' ? sideAudio(stream, tags) : limitedTrack(stream, tags)) continue;
+		tracks++;
 		const tag = typeof tags.language === 'string' ? tags.language.trim() : '';
 		const title = typeof tags.title === 'string' ? tags.title : '';
 		const tagged = normalizeLanguage(tag);
@@ -307,6 +325,7 @@ function tracksOf(streams: unknown[], type: 'subtitle' | 'audio'): TrackLanguage
 		const language = tagged ?? named;
 		if (!language || (tagged && named && tagged !== named)) {
 			untagged = true;
+			bare = !tagged && isTechnical(title);
 			continue;
 		}
 		languages.add(language);
@@ -324,6 +343,7 @@ function tracksOf(streams: unknown[], type: 'subtitle' | 'audio'): TrackLanguage
 		languages: [...languages].sort(),
 		...(Object.keys(details).length ? { variants: details } : {}),
 		untagged,
+		...(type === 'audio' && tracks === 1 && bare ? { unlabelled: true as const } : {}),
 	};
 }
 

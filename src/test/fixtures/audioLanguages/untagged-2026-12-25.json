@@ -1,0 +1,147 @@
+{
+	"_source": "dmmdb ScrapedTrue and TorrentSnapshot on dmm, read 2026-12-25: single films whose one audio track has no language tag. Cut to the stream type, language, title, handler name and set dispositions",
+	"releases": {
+		"1b02040433817b44f4c339189504b4d2eea5ee1e": {
+			"page": "movie:tt45368240",
+			"title": "You Can See Everything (2026) [2160p] [WEBRip] [x265] [10bit] [5.1]",
+			"files": {
+				"You.Can.See.Everything.2026.2160p.4K.WEB.x265.10bit.AAC5.1-[YTS.GG - YTS.BZ].mkv": {
+					"path": "/You.Can.See.Everything.2026.2160p.4K.WEB.x265.10bit.AAC5.1-[YTS.GG - YTS.BZ].mkv",
+					"bytes": 8353800427,
+					"MediaInfo": {
+						"format": {
+							"duration": "10462.635"
+						},
+						"streams": [
+							{
+								"codec_type": "video",
+								"codec_name": "hevc",
+								"tags": {},
+								"disposition": {
+									"default": 1
+								}
+							},
+							{
+								"codec_type": "audio",
+								"codec_name": "aac",
+								"tags": {},
+								"disposition": {
+									"default": 1
+								}
+							},
+							{
+								"codec_type": "subtitle",
+								"codec_name": "subrip",
+								"tags": {
+									"language": "eng"
+								},
+								"disposition": {
+									"default": 1
+								}
+							},
+							{
+								"codec_type": "subtitle",
+								"codec_name": "subrip",
+								"tags": {
+									"title": "SDH",
+									"language": "eng"
+								},
+								"disposition": {
+									"original": 1,
+									"hearing_impaired": 1
+								}
+							},
+							{
+								"codec_type": "subtitle",
+								"codec_name": "subrip",
+								"tags": {
+									"title": "Latin American",
+									"language": "spa"
+								},
+								"disposition": {}
+							}
+						]
+					}
+				}
+			}
+		},
+		"03906b45612afd65189e2ab88a78d5a384c08e2e": {
+			"page": "movie:tt22084616",
+			"title": "SpiderMan.Brand.New.Day.2026.1080p.CAMRip.V5.LAT.OFDUB.1XBET.mp4",
+			"files": {
+				"SpiderMan.Brand.New.Day.2026.1080p.CAMRip.V5.LAT.OFDUB.1XBET.mp4": {
+					"path": "/SpiderMan.Brand.New.Day.2026.1080p.CAMRip.V5.LAT.OFDUB.1XBET.mp4",
+					"bytes": 4575587120,
+					"MediaInfo": {
+						"format": {
+							"duration": "8627.035000"
+						},
+						"streams": [
+							{
+								"codec_type": "video",
+								"codec_name": "h264",
+								"tags": {
+									"language": "und",
+									"handler_name": "Video Media Handler"
+								},
+								"disposition": {
+									"default": 1
+								}
+							},
+							{
+								"codec_type": "audio",
+								"codec_name": "aac",
+								"tags": {
+									"language": "und",
+									"handler_name": "Sound Media Handler"
+								},
+								"disposition": {
+									"default": 1
+								}
+							}
+						]
+					}
+				}
+			}
+		},
+		"24f2fb7414194e4e70ee411d60cad531c5a00cb6": {
+			"page": "movie:tt1630029",
+			"title": "Avatar: The Way of Water (2022) TS 1080p Rus",
+			"files": {
+				"Фильм Аватар Путь Воды 2022.mp4": {
+					"path": "/Фильм Аватар Путь Воды 2022.mp4",
+					"bytes": 11892432081,
+					"MediaInfo": {
+						"format": {
+							"duration": "10848.896"
+						},
+						"streams": [
+							{
+								"codec_type": "video",
+								"codec_name": "h264",
+								"tags": {
+									"language": "und",
+									"handler_name": "VideoHandler"
+								},
+								"disposition": {
+									"default": 1
+								}
+							},
+							{
+								"codec_type": "audio",
+								"codec_name": "aac",
+								"tags": {
+									"language": "und",
+									"handler_name": "SoundHandler"
+								},
+								"disposition": {
+									"default": 1
+								}
+							}
+						]
+					}
+				}
+			}
+		}
+	}
+}

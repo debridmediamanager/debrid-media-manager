@@ -98,6 +98,13 @@ describe('TvSearchResults', () => {
 		cleanup();
 	});
 
+	it('starts the title with the audio flag, on no line of its own', () => {
+		const eng = { unit: 'video' as const, total: 1, unknown: 0, counts: { eng: 1 } };
+		renderTv({ audioLanguages: new Map([['tv-hash', eng]]) });
+		expect(screen.getByRole('heading', { level: 2 }).textContent).toMatch(/^🇬🇧\u2060Sample/u);
+		expect(screen.queryByText(/Audio:/)).toBeNull();
+	});
+
 	// A season page draws again on every key typed in its search box. Reading each
 	// file name again each time froze a page of season packs for over a second a key.
 	it('reads each file name once, however often it draws', () => {

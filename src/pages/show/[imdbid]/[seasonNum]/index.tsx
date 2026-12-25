@@ -59,6 +59,7 @@ import {
 } from '@/utils/episodeUtils';
 import { mergeSearchResults } from '@/utils/mergeSearchResults';
 import { handleCastTvShowOffcloud } from '@/utils/offcloudCastApiClient';
+import { withOriginalAudio } from '@/utils/originalAudio';
 import { handleCastTvShowPremiumize } from '@/utils/premiumizeCastApiClient';
 import { quickSearch } from '@/utils/quickSearch';
 import { RD_ADD_PAUSE_GIVE_UP_MS, RdPauseStreak, addThroughRdPause } from '@/utils/rdAddPause';
@@ -248,6 +249,8 @@ type ShowInfo = {
 	next_episode_to_air?: EpisodeAirInfo;
 	last_episode_to_air?: EpisodeAirInfo;
 	origin_country?: string[];
+	/** The language it was made in, as audio tracks are tagged. */
+	original_language?: string;
 	series_imdbid?: string;
 	/** Set when the id is a film's. */
 	is_movie?: boolean;
@@ -1334,8 +1337,17 @@ const TvSearch: FunctionComponent = () => {
 		[searchResults, subtitleFiles, trackScope]
 	);
 	const audioLanguages = useMemo(
-		() => subtitleCoverage(searchResults, audioProbes(subtitleFiles), trackScope),
-		[searchResults, subtitleFiles, trackScope]
+		() =>
+			subtitleCoverage(
+				searchResults,
+				withOriginalAudio(
+					searchResults,
+					audioProbes(subtitleFiles),
+					showInfo?.original_language
+				),
+				trackScope
+			),
+		[searchResults, subtitleFiles, showInfo?.original_language, trackScope]
 	);
 
 	const resultsFor = useCallback(

@@ -2,26 +2,44 @@ import { languageEmojis } from '@/components/showInfo/languages';
 import type { SubtitleCoverage } from '@/utils/subtitleCoverage';
 import type { TrackKind } from '@/utils/subtitleLanguages';
 
-export default function SubtitleFlags({
-	coverage,
-	kind = 'subs',
-}: {
-	coverage?: SubtitleCoverage;
-	kind?: TrackKind;
-}) {
+/** Keeps a dotted file name, one long word, from dropping to the line below its flags. */
+const NO_BREAK = '\u2060';
+
+/** The audio languages of a release as flags, drawn at the start of its title. */
+export function AudioFlags({ coverage }: { coverage?: SubtitleCoverage }) {
+	if (!coverage) return null;
+	const { counts, total, unit } = coverage;
+	const languages = Object.keys(counts).sort();
+	// A region (`fr-CA`) comes with its language, which carries the flag.
+	const flags = [...new Set(languages.flatMap((code) => languageEmojis[code] ?? []))];
+	if (!flags.length) return null;
+	const list = languages.map((code) =>
+		total > 1 ? `${code} in ${counts[code]} of ${total} ${unit}s` : code
+	);
+	const description =
+		`Audio: ${list.join(', ')}` +
+		(coverage.assumed ? ' (original language, the track has no tag)' : '');
+	return (
+		<span
+			className="mr-1.5 font-normal select-none"
+			role="img"
+			title={description}
+			aria-label={description}
+			data-testid="audio-flags"
+		>
+			{flags.join('\u00a0') + NO_BREAK}
+		</span>
+	);
+}
+
+export default function SubtitleFlags({ coverage }: { coverage?: SubtitleCoverage }) {
 	if (!coverage) return null;
 	const { counts, total, unit, unknown } = coverage;
 	const languages = Object.keys(counts).sort();
 	if (!languages.length && !unknown) return null;
 	return (
-		<div
-			className="flex flex-wrap gap-x-2 text-xs text-gray-300"
-			data-testid={kind === 'subs' ? 'subtitle-flags' : 'audio-flags'}
-		>
-			<span>
-				{kind === 'subs' ? 'Subs' : 'Audio'}
-				{coverage.remux && ' (RemuxDB)'}:
-			</span>
+		<div className="flex flex-wrap gap-x-2 text-xs text-gray-300" data-testid="subtitle-flags">
+			<span>Subs{coverage.remux && ' (RemuxDB)'}:</span>
 			{languages.map((code) => {
 				const description =
 					total > 1 ? `${code} in ${counts[code]} of ${total} ${unit}s` : code;
@@ -33,9 +51,7 @@ export default function SubtitleFlags({
 				);
 			})}
 			{!!unknown && (
-				<span
-					title={`Missing video probes or untagged ${kind === 'subs' ? 'subtitle' : 'audio'} tracks`}
-				>
+				<span title="Missing video probes or untagged subtitle tracks">
 					{unknown} uncertain
 				</span>
 			)}
