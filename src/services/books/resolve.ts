@@ -1,7 +1,9 @@
+import { TorBoxRateLimitError } from '@/services/torbox';
+import { ArchiveError } from './archive';
 import { resolveBookSpan } from './bookSpan';
 import { BookRecord } from './catalog';
-import { locateFile, RangeReader, rangesAcross, Span } from './locate';
-import { listTorrentFiles, ServerBookProvider } from './providers';
+import { BookNotFoundError, locateFile, RangeReader, rangesAcross, Span } from './locate';
+import { listTorrentFiles, NotCachedError, ServerBookProvider } from './providers';
 export { bookFilename } from './bookSpan';
 
 /**
@@ -21,11 +23,55 @@ export const fetchRange: RangeReader = async (url, start, end) => {
 	return new Uint8Array(await res.arrayBuffer());
 };
 
+const RETRY_AFTER_MS = 1000;
+/** No second try after this long: the proxy in front of DMM hangs up at 60 s. */
+const RETRY_WITHIN_MS = 15_000;
+
+/** Whether asking again could help: the service said nothing final about the book, the login or the pace. */
+function mayPass(error: unknown): boolean {
+	if (
+		error instanceof NotCachedError ||
+		error instanceof BookNotFoundError ||
+		error instanceof ArchiveError ||
+		error instanceof TorBoxRateLimitError
+	)
+		return false;
+	const status = (error as { response?: { status?: number } })?.response?.status;
+	return status === undefined || status === 404 || status >= 500;
+}
+
+/**
+ * TorBox is asked a second time when it fails, from the add on. Now and then its add answers
+ * 500 or takes 27 to 30 s, it never lists the torrent it accepted, or its CDN refuses a new
+ * link: 98 downloads in 4 hours (2026-12-24), of torrents that all resolved when replayed.
+ * A repeated add returns the same torrent, or a new one if the first is gone.
+ */
 export async function resolveBook(
 	book: BookRecord,
 	provider: ServerBookProvider,
 	key: string,
 	read: RangeReader = fetchRange
+): Promise<ResolvedBook> {
+	const startedAt = Date.now();
+	try {
+		return await resolveOnce(book, provider, key, read);
+	} catch (error) {
+		if (provider !== 'tb' || !mayPass(error) || Date.now() - startedAt > RETRY_WITHIN_MS)
+			throw error;
+		console.warn('[books] asking TorBox again', {
+			id: book.id,
+			error: (error as Error)?.message,
+		});
+		await new Promise((resolve) => setTimeout(resolve, RETRY_AFTER_MS));
+		return resolveOnce(book, provider, key, read);
+	}
+}
+
+async function resolveOnce(
+	book: BookRecord,
+	provider: ServerBookProvider,
+	key: string,
+	read: RangeReader
 ): Promise<ResolvedBook> {
 	const torrent = await listTorrentFiles(provider, key, book.btih);
 	try {
