@@ -50,9 +50,9 @@ function SuggestionRow({
 			{/* Content */}
 			<div className="relative z-20 flex h-full items-center">
 				<div className="flex w-[calc(100%-42px)] items-center justify-between px-3">
-					<div className="sibling-space-x-2 flex max-w-[70%] items-center">
+					<div className="sibling-space-x-2 flex min-w-0 items-center">
 						<span
-							className="line-clamp-1 text-base font-medium text-white transition-colors group-hover:text-blue-400"
+							className="line-clamp-2 text-base leading-tight font-medium text-white transition-colors group-hover:text-blue-400"
 							title={title}
 						>
 							{title}
@@ -65,7 +65,7 @@ function SuggestionRow({
 					</div>
 					{badge && (
 						<span
-							className={`rounded-full bg-gray-900/80 px-2 py-0.5 text-xs whitespace-nowrap ${badgeClassName}`}
+							className={`ml-2 shrink-0 rounded-full bg-gray-900/80 px-2 py-0.5 text-xs whitespace-nowrap ${badgeClassName}`}
 						>
 							{badge}
 						</span>

@@ -101,7 +101,7 @@ export default function PersonCreditsPage({ tab }: { tab: 'movies' | 'shows' }) 
 				<div className="mt-2 w-full text-center">
 					<div className="flex flex-wrap items-baseline justify-center gap-x-1">
 						<span
-							className="line-clamp-2 min-w-0 text-sm font-semibold break-words text-gray-100"
+							className="line-clamp-3 min-w-0 text-sm font-semibold break-words text-gray-100"
 							title={item.title}
 						>
 							{item.title}

@@ -104,7 +104,9 @@ function NzbResult({
 		>
 			<div className="flex items-start gap-2">
 				<div className="min-w-0 flex-1">
-					<div className="truncate font-mono text-sm text-gray-100">{name}</div>
+					<div className="line-clamp-2 font-mono text-sm [overflow-wrap:anywhere] text-gray-100">
+						{name}
+					</div>
 					{outcome.ok ? (
 						<div className="text-xs text-gray-400">
 							{plural(outcome.result.files, 'file')},{' '}

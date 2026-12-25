@@ -691,13 +691,16 @@ export default function WantedPage() {
 							<ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
 								{visible?.map((item) => (
 									<li key={item.id} className="group relative min-w-0">
-										<input
-											type="checkbox"
-											checked={selected.has(item.imdbId)}
-											onChange={() => toggle(item.imdbId)}
-											aria-label={`Select ${item.title}`}
-											className="absolute top-1.5 left-1.5 z-10 h-4 w-4 cursor-pointer accent-rose-500"
-										/>
+										{/* The label is the target: a tap just beside the box would open the title */}
+										<label className="absolute top-0 left-0 z-10 cursor-pointer p-1.5">
+											<input
+												type="checkbox"
+												checked={selected.has(item.imdbId)}
+												onChange={() => toggle(item.imdbId)}
+												aria-label={`Select ${item.title}`}
+												className="block h-4 w-4 cursor-pointer accent-rose-500"
+											/>
+										</label>
 										<Link
 											href={
 												item.kind === 'movie'
@@ -719,11 +722,11 @@ export default function WantedPage() {
 											<div
 												className={`h-1 rounded-b ${item.fulfilledAt ? 'bg-green-500' : 'bg-rose-500'}`}
 											/>
-											<span className="mt-1 block truncate text-xs text-white group-hover:underline">
+											<span className="mt-1 line-clamp-2 text-xs [overflow-wrap:anywhere] text-white group-hover:underline">
 												{item.title}
 											</span>
 										</Link>
-										<span className="block truncate text-[11px] text-gray-400">
+										<span className="line-clamp-2 text-[11px] text-gray-400">
 											{item.kind === 'show' && <>{seasonsLabel(item)} · </>}
 											<span
 												title={[
@@ -746,7 +749,7 @@ export default function WantedPage() {
 										{/* What zurg holds of the show; the dialog has it season by season. */}
 										{item.progress && (
 											<span
-												className="block truncate text-[11px] text-gray-400"
+												className="line-clamp-2 text-[11px] text-gray-400"
 												title={progressLabel(item.progress)}
 											>
 												{progressLabel(item.progress)}
@@ -754,7 +757,7 @@ export default function WantedPage() {
 										)}
 										<button
 											onClick={() => setHistoryOf(item)}
-											className="haptic-sm absolute top-1 right-9 rounded border-2 border-gray-500 bg-gray-900/80 p-1 text-gray-100 transition-colors hover:bg-gray-700"
+											className="haptic-sm absolute top-1 right-8 rounded border-2 border-gray-500 bg-gray-900/80 p-1 text-gray-100 transition-colors hover:bg-gray-700"
 											title="What zurg did for this title"
 											aria-label={`History of ${item.title}`}
 										>

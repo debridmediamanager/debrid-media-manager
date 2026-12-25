@@ -501,7 +501,7 @@ export default function TransfersPage() {
 								>
 									<div className="flex items-start justify-between gap-2">
 										<div className="min-w-0 flex-1">
-											<h2 className="truncate text-sm font-bold text-white">
+											<h2 className="line-clamp-2 text-sm font-bold [overflow-wrap:anywhere] text-white">
 												{t.title || t.name || t.id}
 											</h2>
 											<div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-gray-400">

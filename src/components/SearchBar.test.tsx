@@ -77,6 +77,28 @@ describe('SearchBar', () => {
 		await waitFor(() => expect(push).toHaveBeenCalledWith('/movie/tt1375666'));
 	});
 
+	// "The Matrix Reloaded" and "The Matrix Revolutions" both read "The Matrix…" on a phone
+	it('gives a suggestion a second line before cutting its title', async () => {
+		const user = userEvent.setup();
+		mockedGet.mockResolvedValue({
+			data: [
+				{
+					type: 'movie',
+					score: 1,
+					movie: {
+						title: 'The Matrix Revolutions',
+						year: 2003,
+						ids: { imdb: 'tt0242653' },
+					},
+				},
+			],
+		});
+		render(<SearchBar />);
+		await typeQuery(user, 'matrix');
+		const title = await screen.findByText('The Matrix Revolutions');
+		expect(title.className).toContain('line-clamp-2');
+	});
+
 	it('falls back to search routing when suggestion lacks an IMDb id', async () => {
 		const user = userEvent.setup();
 		const suggestion: TraktSearchResult = {

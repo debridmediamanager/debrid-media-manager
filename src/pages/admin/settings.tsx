@@ -41,7 +41,7 @@ function SettingForm({
 		>
 			<div className="flex flex-wrap items-baseline justify-between gap-2">
 				<h2 className="text-base font-semibold text-gray-100">{setting.label}</h2>
-				<span className="text-xs text-gray-400">
+				<span className="min-w-0 text-xs [overflow-wrap:anywhere] text-gray-400">
 					{SOURCE_LABEL[setting.source]}
 					{setting.source !== 'saved' ? ` (${setting.env})` : ''}
 				</span>

@@ -314,7 +314,9 @@ describe('/wanted', () => {
 		it('removes the selected titles in one call', async () => {
 			vi.spyOn(window, 'confirm').mockReturnValue(true);
 			render(<WantedPage />);
-			fireEvent.click(await screen.findByRole('checkbox', { name: 'Select The Matrix' }));
+			// Through its label: a tap just beside the 16px box opened the title instead
+			const box = await screen.findByRole('checkbox', { name: 'Select The Matrix' });
+			fireEvent.click(box.closest('label')!);
 			fireEvent.click(screen.getByRole('checkbox', { name: 'Select Star Wars' }));
 			fireEvent.click(screen.getByRole('button', { name: 'Remove 2 selected' }));
 			await waitFor(() => expect(screen.queryByText('Star Wars')).not.toBeInTheDocument());

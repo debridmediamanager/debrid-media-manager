@@ -415,7 +415,7 @@ function AllDebridKeyField({
 				type="password"
 				autoComplete="off"
 				placeholder="AllDebrid API key"
-				className="min-w-0 flex-1 rounded border border-gray-600 bg-gray-900/60 px-2 py-1 text-sm text-gray-100"
+				className="min-w-40 flex-1 rounded border border-gray-600 bg-gray-900/60 px-2 py-1 text-sm text-gray-100"
 			/>
 			<button className="rounded border border-gray-600 px-3 py-1 text-gray-200 hover:bg-gray-800">
 				Save
