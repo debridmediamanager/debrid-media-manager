@@ -45,6 +45,8 @@ interface ModalState {
 	type: 'confirm' | 'choice' | 'input' | 'custom' | 'loading' | null;
 	options: any;
 	resolve: (value: any) => void;
+	/** Tells one opened dialog from the next, so replacing one mounts a new one. */
+	id?: number;
 }
 
 export const ModalProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
@@ -53,6 +55,8 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 		options: {},
 		resolve: () => {},
 	});
+
+	const lastId = useRef(0);
 
 	const close = useCallback(() => {
 		setModalState((prevState) => {
@@ -94,6 +98,7 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 					type,
 					options,
 					resolve,
+					id: ++lastId.current,
 				});
 			});
 		},
@@ -159,7 +164,11 @@ export const ModalProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 				<InputDialog {...modalState.options} onClose={closeModal} />
 			)}
 			{modalState.type === 'custom' && (
-				<CustomHtmlDialog {...modalState.options} onClose={closeModal} />
+				<CustomHtmlDialog
+					key={modalState.id}
+					{...modalState.options}
+					onClose={closeModal}
+				/>
 			)}
 		</ModalContext.Provider>
 	);

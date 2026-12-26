@@ -57,6 +57,11 @@ import {
 	renderTorrentInfoPM,
 	renderTorrentInfoTB,
 } from './render';
+import {
+	reportResultActionsSlot,
+	resultActionsSlot,
+	type ResultActionsOption,
+} from './resultActions';
 import { icons } from './styles';
 import { ApiTorrentFile, MagnetLink } from './types';
 import { buildSearchQueryFromFilename, fetchMediaInfo, getStreamInfo } from './utils';
@@ -79,7 +84,7 @@ const getAdError = (error: unknown): string | null => {
 	return null;
 };
 
-type ShowInfoHandlers = {
+type ShowInfoHandlers = ResultActionsOption & {
 	onDeleteRd?: (rdKey: string, id: string) => Promise<void>;
 	onReinsertRd?: (
 		rdKey: string,
@@ -157,7 +162,7 @@ export const showInfoForRD = async (
         ${info.links.length > 0 ? renderButton('exportLinks', { id: 'btn-export-links' }) : ''}
         ${info.links.length > 0 ? renderButton('generateStrm', { id: 'btn-generate-strm' }) : ''}
     </div>`
-		: '';
+		: resultActionsSlot(handlers);
 
 	let html = `<h1 class="text-lg font-bold mt-3 mb-2 text-gray-100">${escapeHtml(info.filename)}</h1>
     ${libraryActions}
@@ -275,6 +280,7 @@ export const showInfoForRD = async (
 		showCloseButton: true,
 		inputAutoFocus: true,
 		didOpen: () => {
+			reportResultActionsSlot(handlers);
 			const logAction = (event: string, data: Record<string, unknown> = {}) => {
 				console.log('[torrentModal]', event, data);
 			};
@@ -730,7 +736,7 @@ export const showInfoForAD = async (
             ${info.links.length > 0 ? renderButton('exportLinks', { id: 'btn-export-links' }) : ''}
             ${info.links.length > 0 ? renderButton('generateStrm', { id: 'btn-generate-strm' }) : ''}
         </div>`
-		: '';
+		: resultActionsSlot(handlers);
 
 	const allInfoRows = info.fake
 		? [
@@ -780,6 +786,7 @@ export const showInfoForAD = async (
 		showCloseButton: true,
 		inputAutoFocus: true,
 		didOpen: () => {
+			reportResultActionsSlot(handlers);
 			const logAction = (event: string, data: Record<string, unknown> = {}) => {
 				console.log('[torrentModal]', event, data);
 			};
@@ -799,7 +806,7 @@ export const showInfoForAD = async (
 				// only one prepared for a search result gets cleaned up again. A
 				// search result can be in the library too - the upload dedupes onto
 				// it - so the caller's own check has to be honoured here.
-				adInLibrary: !info.fake || Boolean(info.adInLibrary),
+				adInLibrary: () => !info.fake || Boolean(info.adInLibrary?.()),
 			});
 			const magnetBtn = document.getElementById('btn-magnet-copy');
 			logAction('binding magnet button (AD)', {
@@ -985,7 +992,7 @@ export const showInfoForTB = async (
 	// from the user's TorBox list (see searchResultInfo).
 	info: TorBoxTorrentInfo & { fake?: boolean },
 	shouldDownloadMagnets?: boolean,
-	handlers: {
+	handlers: ResultActionsOption & {
 		onDeleteTb?: (tbKey: string, id: string) => Promise<void>;
 		poster?: DialogPoster;
 	} = {},
@@ -1008,7 +1015,7 @@ export const showInfoForTB = async (
 	// A search result has no TorBox id: nothing to delete, cast from the library
 	// or export, and its id of 0 and empty date are placeholders, not facts.
 	const libraryActions = info.fake
-		? ''
+		? resultActionsSlot(handlers)
 		: `
         <div class="mb-3 flex justify-center items-center flex-wrap">
             ${isWebDownload ? '' : renderButton('share', { link: `${await handleShare(torrent)}` })}
@@ -1085,6 +1092,7 @@ export const showInfoForTB = async (
 		showCloseButton: true,
 		inputAutoFocus: true,
 		didOpen: () => {
+			reportResultActionsSlot(handlers);
 			const logAction = (event: string, data: Record<string, unknown> = {}) => {
 				console.log('[torrentModal]', event, data);
 			};

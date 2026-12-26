@@ -437,7 +437,8 @@ describe('watch button binding', () => {
 	it('keeps an AllDebrid library magnet out of the cleanup path', async () => {
 		const bound = await openModal(() => showInfoForAD('windows/vlc', 'ad-key', adInfo));
 
-		expect(bound).toMatchObject({ service: 'ad', adInLibrary: true });
+		expect(bound.service).toBe('ad');
+		expect(bound.adInLibrary()).toBe(true);
 	});
 
 	it('cleans up an AllDebrid magnet prepared for a search result', async () => {
@@ -445,17 +446,23 @@ describe('watch button binding', () => {
 			showInfoForAD('windows/vlc', 'ad-key', { ...adInfo, fake: true })
 		);
 
-		expect(bound).toMatchObject({ service: 'ad', adInLibrary: false });
+		expect(bound.service).toBe('ad');
+		expect(bound.adInLibrary()).toBe(false);
 	});
 
 	// The upload dedupes onto whatever the account already holds, so cleaning up
 	// after a search result would delete the user's own magnet.
 	it('spares a search result the user already has in their AllDebrid library', async () => {
 		const bound = await openModal(() =>
-			showInfoForAD('windows/vlc', 'ad-key', { ...adInfo, fake: true, adInLibrary: true })
+			showInfoForAD('windows/vlc', 'ad-key', {
+				...adInfo,
+				fake: true,
+				adInLibrary: () => true,
+			})
 		);
 
-		expect(bound).toMatchObject({ service: 'ad', adInLibrary: true });
+		expect(bound.service).toBe('ad');
+		expect(bound.adInLibrary()).toBe(true);
 	});
 
 	// A search result has no AllDebrid id to delete or reinsert, and no links to

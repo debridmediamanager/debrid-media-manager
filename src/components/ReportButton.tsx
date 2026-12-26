@@ -1,7 +1,7 @@
 import { generateTokenAndHash } from '@/utils/token';
 import axios from 'axios';
 import { AlertTriangle } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import toast from 'react-hot-toast';
 
@@ -14,6 +14,19 @@ type ReportButtonProps = {
 
 export default function ReportButton({ hash, imdbId, userId, isShow }: ReportButtonProps) {
 	const [showDialog, setShowDialog] = useState(false);
+
+	// Escape closes this dialog alone: Report can be opened from the info dialog
+	// underneath, which closes on the same key.
+	useEffect(() => {
+		if (!showDialog) return;
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key !== 'Escape') return;
+			event.stopImmediatePropagation();
+			setShowDialog(false);
+		};
+		window.addEventListener('keydown', onKeyDown, true);
+		return () => window.removeEventListener('keydown', onKeyDown, true);
+	}, [showDialog]);
 
 	const handleReport = async (type: string) => {
 		try {

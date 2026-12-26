@@ -10,8 +10,11 @@ export type BindWatchButtonsOptions = {
 	hash: string;
 	player: string;
 	keys: WatchKeys;
-	/** AD only: the magnet is the user's own library entry, so leave it alone. */
-	adInLibrary?: boolean;
+	/**
+	 * AD only: the magnet is the user's own library entry, so leave it alone.
+	 * Asked on each click, since the dialog can add or remove the magnet itself.
+	 */
+	adInLibrary?: () => boolean;
 };
 
 const SPINNER = '<span class="inline-block animate-spin">⌛</span>';
@@ -46,7 +49,7 @@ export const bindWatchButtons = (options: BindWatchButtonsOptions): void => {
 					link: button.dataset.watchLink || undefined,
 					fileName: button.dataset.watchFileName || undefined,
 					fileId: button.dataset.watchFileId || undefined,
-					adInLibrary: options.adInLibrary,
+					adInLibrary: options.adInLibrary?.(),
 				});
 			} catch (error) {
 				// openWatch reports its own failures. This only keeps a rejected

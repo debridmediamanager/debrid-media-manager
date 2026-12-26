@@ -103,16 +103,16 @@ describe('showInfoForSearchResult', () => {
 			player: 'windows/vlc',
 			imdbId: 'tt1',
 			mediaType: 'movie',
-			adInLibrary: true,
+			adInLibrary: () => true,
 		});
 
-		expect(mocks.showInfoForAD.mock.calls[0][2].adInLibrary).toBe(true);
+		expect(mocks.showInfoForAD.mock.calls[0][2].adInLibrary()).toBe(true);
 	});
 
 	it('defaults to cleaning up a magnet the user does not have', () => {
 		open({ adAvailable: true }, { adKey: 'ad' });
 
-		expect(mocks.showInfoForAD.mock.calls[0][2].adInLibrary).toBe(false);
+		expect(mocks.showInfoForAD.mock.calls[0][2].adInLibrary).toBeUndefined();
 	});
 
 	it('keeps non-video files out of every modal', () => {

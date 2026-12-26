@@ -71,7 +71,7 @@ describe('bindWatchButtons', () => {
 
 	it('carries the AllDebrid library flag so a saved magnet is not deleted', async () => {
 		const button = row({ 'data-watch': '1' });
-		bind({ service: 'ad', keys: { adKey: 'ad-key' }, adInLibrary: true });
+		bind({ service: 'ad', keys: { adKey: 'ad-key' }, adInLibrary: () => true });
 
 		button.click();
 		await vi.waitFor(() => expect(mocks.openWatch).toHaveBeenCalledTimes(1));

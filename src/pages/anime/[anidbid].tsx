@@ -1,6 +1,7 @@
 import AnimeEntryLinks, { animeTypeLabel } from '@/components/AnimeEntryLinks';
 import CheckAvailabilityButtons from '@/components/CheckAvailabilityButtons';
 import EpisodeChips from '@/components/EpisodeChips';
+import type { ShowInfoHandler } from '@/components/InfoDialogActions';
 import MediaHeader from '@/components/MediaHeader';
 import { PageHeader } from '@/components/PageHeader';
 import SearchControls from '@/components/SearchControls';
@@ -522,7 +523,7 @@ const AnimePage: FunctionComponent = () => {
 		[pagePath, router]
 	);
 
-	const handleShowInfo = (result: SearchResult) => {
+	const handleShowInfo: ShowInfoHandler = (result, dialog) => {
 		showInfoForSearchResult({
 			result,
 			keys: { rdKey, adKey, torboxKey },
@@ -531,7 +532,7 @@ const AnimePage: FunctionComponent = () => {
 			imdbId: '',
 			mediaType: 'tv',
 			shouldDownloadMagnets,
-			adInLibrary: `ad:${result.hash}` in hashAndProgress,
+			...dialog,
 		});
 	};
 
@@ -767,6 +768,7 @@ const AnimePage: FunctionComponent = () => {
 
 			<TvSearchResults
 				filteredResults={filteredResults}
+				searchResults={searchResults}
 				expectedEpisodeCount={expectedEpisodeCount}
 				seasonEpisodes={animeEpisodes}
 				onlyShowCached={false}

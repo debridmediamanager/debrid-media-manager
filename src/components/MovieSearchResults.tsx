@@ -29,10 +29,13 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ProviderAdd, ProviderCheck, TorBoxActions, useCacheClock } from './CacheAction';
+import { InfoDialogActions, useInfoDialogActions, type ShowInfoHandler } from './InfoDialogActions';
 import ReportButton from './ReportButton';
 
 type MovieSearchResultsProps = {
 	filteredResults: SearchResult[];
+	/** Everything found, for an open info dialog whose release the filters now hide. */
+	searchResults?: SearchResult[];
 	/** Embedded subtitle languages by lowercase hash; a missing hash is unknown. */
 	subtitleLanguages?: SubtitleLanguageMap;
 	audioLanguages?: SubtitleLanguageMap;
@@ -60,7 +63,7 @@ type MovieSearchResultsProps = {
 	 * no page can show such a card with one.
 	 */
 	tbHeldElsewhere: ReadonlySet<string>;
-	handleShowInfo: (result: SearchResult) => void;
+	handleShowInfo: ShowInfoHandler;
 	handleCast: (hash: string) => Promise<void>;
 	handleCastTorBox?: (hash: string) => Promise<void>;
 	handleCastAllDebrid?: (hash: string) => Promise<void>;
@@ -103,6 +106,7 @@ type MovieSearchResultsProps = {
 
 const MovieSearchResults = ({
 	filteredResults,
+	searchResults,
 	onlyShowCached,
 	movieMaxSize,
 	rdKey,
@@ -166,6 +170,8 @@ const MovieSearchResults = ({
 	const [castingDlHashes, setCastingDlHashes] = useState<Set<string>>(new Set());
 	const [watchingHashes, setWatchingHashes] = useState<Set<string>>(new Set());
 	const [requestingHashes, setRequestingHashes] = useState<Set<string>>(new Set());
+	// Shared by a release's card and its dialog, which each hold a TorBox button.
+	const [addingTbHashes, setAddingTbHashes] = useState<Set<string>>(new Set());
 	const [downloadMagnets, setDownloadMagnets] = useState(false);
 
 	useEffect(() => {
@@ -181,6 +187,17 @@ const MovieSearchResults = ({
 	const inLibrary = (service: string, hash: string) => `${service}:${hash}` in hashAndProgress;
 	const notInLibrary = (service: string, hash: string) =>
 		!(`${service}:${hash}` in hashAndProgress);
+
+	// A watch deletes the AllDebrid magnet it prepared unless the user holds it. One
+	// still being added counts: the watch would be handed that same magnet.
+	const keepsAdMagnet = (hash: string) => inLibrary('ad', hash) || loadingHashes.has(hash);
+
+	const { showInfo, infoResult, infoSlot } = useInfoDialogActions({
+		filteredResults,
+		searchResults,
+		keepsAdMagnet,
+		open: handleShowInfo,
+	});
 
 	const handleAddRd = async (hash: string) => {
 		if (loadingHashes.has(hash)) return;
@@ -203,6 +220,21 @@ const MovieSearchResults = ({
 			await addAd(hash);
 		} finally {
 			setLoadingHashes((prev) => {
+				const newSet = new Set(prev);
+				newSet.delete(hash);
+				return newSet;
+			});
+		}
+	};
+
+	// A refused add rejects, which is how the button learns to stop offering "Instant".
+	const handleAddTb: typeof addTb = async (hash, opts) => {
+		if (addingTbHashes.has(hash)) return;
+		setAddingTbHashes((prev) => new Set(prev).add(hash));
+		try {
+			await (opts ? addTb(hash, opts) : addTb(hash));
+		} finally {
+			setAddingTbHashes((prev) => {
 				const newSet = new Set(prev);
 				newSet.delete(hash);
 				return newSet;
@@ -503,7 +535,7 @@ const MovieSearchResults = ({
 				keys: { rdKey, adKey, torboxKey, premiumizeKey, offcloudKey, debridLinkKey },
 				fileName: biggest?.filename,
 				fileId: biggest?.fileId,
-				adInLibrary: inLibrary('ad', result.hash),
+				adInLibrary: keepsAdMagnet(result.hash),
 			});
 		} finally {
 			setWatchingHashes((prev) => {
@@ -555,517 +587,393 @@ const MovieSearchResults = ({
 		return 'bg-blue-900/30';
 	};
 
-	return (
-		<div className="result-grid mx-1 my-1 grid gap-2">
-			{filteredResults.map((r: SearchResult) => {
-				const downloaded =
-					isDownloaded('rd', r.hash) ||
-					isDownloaded('ad', r.hash) ||
-					isDownloaded('tb', r.hash) ||
-					isDownloaded('pm', r.hash) ||
-					isDownloaded('oc', r.hash) ||
-					isDownloaded('dl', r.hash) ||
-					isDownloaded('pt', r.hash);
-				const downloading =
-					isDownloading('rd', r.hash) ||
-					isDownloading('ad', r.hash) ||
-					isDownloading('tb', r.hash) ||
-					isDownloading('pm', r.hash) ||
-					isDownloading('oc', r.hash) ||
-					isDownloading('dl', r.hash) ||
-					isDownloading('pt', r.hash);
-				const inYourLibrary = downloaded || downloading;
+	/** A release's buttons, on its card and in the info dialog opened from it. */
+	const actionsFor = (r: SearchResult) => {
+		const isLoading = loadingHashes.has(r.hash);
+		// A completed TB → RD transfer lives under its own hash, so its
+		// library and loading state are that hash's, never this row's.
+		const transferHash = r.tbTransferredHash;
+		const isAddingTransfer = !!transferHash && loadingHashes.has(transferHash);
+		const transferInLibrary = !!transferHash && inLibrary('rd', transferHash);
+		const isSendingToRd = sendingToRdHashes.has(r.hash);
+		const isCasting = castingHashes.has(r.hash);
+		const isCastingTb = castingTbHashes.has(r.hash);
+		const isRequesting = requestingHashes.has(r.hash);
+		const watchService = pickWatchService(r, {
+			rdKey,
+			adKey,
+			torboxKey,
+			premiumizeKey,
+			offcloudKey,
+		});
+		const isWatching = watchingHashes.has(r.hash);
+		const isCastingAd = castingAdHashes.has(r.hash);
+		const isCastingPm = castingPmHashes.has(r.hash);
+		const isCastingOc = castingOcHashes.has(r.hash);
+		const isCastingDl = castingDlHashes.has(r.hash);
+		const canRequest = requestContent && !r.rdAvailable && notInLibrary('rd', r.hash);
+		const isCheckingRd = isHashServiceChecking(r.hash, 'RD');
+		const isCheckingAd = isHashServiceChecking(r.hash, 'AD');
+		const isCheckingDl = isHashServiceChecking(r.hash, 'DL');
 
-				if (onlyShowCached && !isAvailable(r) && !inYourLibrary) return null;
-				if (
-					movieMaxSize !== '0' &&
-					(r.biggestFileSize ?? r.fileSize) > parseInt(movieMaxSize) * 1024 &&
-					!inYourLibrary
-				)
-					return null;
-
-				const isLoading = loadingHashes.has(r.hash);
-				// A completed TB → RD transfer lives under its own hash, so its
-				// library and loading state are that hash's, never this row's.
-				const transferHash = r.tbTransferredHash;
-				const isAddingTransfer = !!transferHash && loadingHashes.has(transferHash);
-				const transferInLibrary = !!transferHash && inLibrary('rd', transferHash);
-				const isSendingToRd = sendingToRdHashes.has(r.hash);
-				const isCasting = castingHashes.has(r.hash);
-				const isCastingTb = castingTbHashes.has(r.hash);
-				const isRequesting = requestingHashes.has(r.hash);
-				const watchService = pickWatchService(r, {
-					rdKey,
-					adKey,
-					torboxKey,
-					premiumizeKey,
-					offcloudKey,
-				});
-				const isWatching = watchingHashes.has(r.hash);
-				const isCastingAd = castingAdHashes.has(r.hash);
-				const isCastingPm = castingPmHashes.has(r.hash);
-				const isCastingOc = castingOcHashes.has(r.hash);
-				const isCastingDl = castingDlHashes.has(r.hash);
-				const canRequest = requestContent && !r.rdAvailable && notInLibrary('rd', r.hash);
-				const isCheckingRd = isHashServiceChecking(r.hash, 'RD');
-				const isCheckingAd = isHashServiceChecking(r.hash, 'AD');
-				const isCheckingDl = isHashServiceChecking(r.hash, 'DL');
-
-				return (
-					<div
-						key={r.hash}
-						className={`border-2 border-gray-700 ${borderColor(downloaded, downloading)} ${getMovieCountClass(r.videoCount, isAvailable(r))} overflow-hidden rounded-lg shadow transition-shadow duration-200 ease-in hover:shadow-lg`}
+		return (
+			<div className="flex flex-wrap items-start gap-1">
+				{rdKey && (
+					<span
+						data-action-group="rd"
+						className="inline-flex max-w-full flex-wrap items-center gap-1"
 					>
-						<div className="sibling-space-y-2 p-1">
-							<h2 className="text-sm leading-tight font-bold [overflow-wrap:anywhere]">
-								<AudioFlags coverage={audioLanguages?.get(r.hash.toLowerCase())} />
-								{r.title}
-							</h2>
-							<SubtitleFlags
-								coverage={subtitleLanguages?.get(r.hash.toLowerCase())}
+						{/* — RD — */}
+						{rdKey && inLibrary('rd', r.hash) && (
+							<button
+								className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
+								onClick={() => handleDeleteRd(r.hash)}
+								disabled={isLoading}
+							>
+								{isLoading ? (
+									<Loader2 className="inline-block h-3 w-3 animate-spin" />
+								) : (
+									<X className="mr-2 inline h-3 w-3" />
+								)}
+								{isLoading
+									? 'Removing...'
+									: `RD (${hashAndProgress[`rd:${r.hash}`] + '%'})`}
+							</button>
+						)}
+						{rdKey && notInLibrary('rd', r.hash) && (
+							<ProviderAdd
+								service="rd"
+								row={r}
+								now={now}
+								disabled={isLoading}
+								onClick={() => handleAddRd(r.hash)}
 							/>
-							<ProgramWarning program={r.program} />
-
-							{r.videoCount > 0 ? (
-								<div className="text-xs text-gray-300">
-									<button
-										type="button"
-										className={`haptic-sm inline-flex min-h-6 items-center rounded px-1.5 align-middle hover:bg-gray-700 ${r.videoCount > 1 ? 'bg-blue-900/30' : 'bg-gray-800/30'}`}
-										onClick={() => handleShowInfo(r)}
-										title={
-											r.videoCount === 1
-												? 'Single: one video file'
-												: `With extras: ${r.videoCount} video files`
-										}
-									>
-										<Folder className="mr-1 h-4 w-4" />
-										{getMovieCountLabel(r.videoCount)}
-									</button>
-									{r.videoCount > 1 ? (
-										<span
-											className="ml-2"
-											title={`Total: ${fileSize(totalFileSize(r))} GB; Biggest: ${fileSize(r.biggestFileSize)} GB`}
-										>
-											{fileSize(r.biggestFileSize)} of{' '}
-											{fileSize(totalFileSize(r))} GB
-											{r.trackerStats &&
-												!isAvailable(r) &&
-												(r.trackerStats.seeders > 0 ? (
-													<span className="text-green-400">
-														{' '}
-														• Has seeders
-													</span>
-												) : (
-													<span className="text-red-400">
-														{' '}
-														• No seeders
-													</span>
-												))}
-										</span>
+						)}
+						{rdKey &&
+							(torboxKey || adKey) &&
+							r.tbTransferred &&
+							!r.rdAvailable &&
+							(transferHash && !transferInLibrary ? (
+								<button
+									className="haptic-sm inline rounded border-2 border-indigo-500 bg-indigo-900/30 px-1 text-xs text-indigo-100 transition-colors hover:bg-indigo-800/50"
+									onClick={() => handleAddRd(transferHash)}
+									disabled={isAddingTransfer}
+									title="Already in Real-Debrid under a transferred torrent. This row's own name is the one RD blocks, so adding it can only fail — this adds the copy that works."
+								>
+									{isAddingTransfer ? (
+										<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
 									) : (
-										<span
-											className="ml-2"
-											title={`Total: ${fileSize(totalFileSize(r))} GB`}
-										>
-											{fileSize(totalFileSize(r))} GB
-											{r.trackerStats &&
-												!isAvailable(r) &&
-												(r.trackerStats.seeders > 0 ? (
-													<span className="text-green-400">
-														{' '}
-														• Has seeders
-													</span>
-												) : (
-													<span className="text-red-400">
-														{' '}
-														• No seeders
-													</span>
-												))}
+										<Zap className="mr-1 inline h-3 w-3 text-yellow-400" />
+									)}
+									{isAddingTransfer ? 'Adding...' : 'Instant RD'}
+								</button>
+							) : (
+								<span
+									className="px-1 text-xs text-indigo-200"
+									title="Already in Real-Debrid via a transfer, and in your library."
+								>
+									<span className="inline-flex items-center">
+										<Send className="mr-1 h-3 w-3" />
+										In RD
+									</span>
+								</span>
+							))}
+						{rdKey && r.rdAvailable && (
+							<button
+								className="haptic-sm inline rounded border-2 border-green-500 bg-green-900/30 px-1 text-xs text-green-100 transition-colors hover:bg-green-800/50"
+								onClick={() => handleCastWithLoading(r.hash)}
+								disabled={isCasting}
+							>
+								{isCasting ? (
+									<>
+										<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
+										Casting...
+									</>
+								) : (
+									<span className="inline-flex items-center">
+										<Cast className="mr-1 h-3 w-3" />
+										Cast (RD)
+									</span>
+								)}
+							</button>
+						)}
+						{rdKey && !r.rdAvailable && (
+							<ProviderCheck
+								service="RD"
+								checking={isCheckingRd}
+								onClick={() => checkServiceAvailability(r, ['RD'])}
+							/>
+						)}
+					</span>
+				)}
+				{adKey && (
+					<span
+						data-action-group="ad"
+						className="inline-flex max-w-full flex-wrap items-center gap-1"
+					>
+						{/* — AD — */}
+						{adKey && inLibrary('ad', r.hash) && (
+							<button
+								className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
+								onClick={() => handleDeleteAd(r.hash)}
+								disabled={isLoading}
+							>
+								{isLoading ? (
+									<Loader2 className="inline-block h-3 w-3 animate-spin" />
+								) : (
+									<X className="mr-2 inline h-3 w-3" />
+								)}
+								{isLoading
+									? 'Removing...'
+									: `AD (${hashAndProgress[`ad:${r.hash}`] + '%'})`}
+							</button>
+						)}
+						{adKey && notInLibrary('ad', r.hash) && (
+							<ProviderAdd
+								service="ad"
+								row={r}
+								now={now}
+								disabled={isLoading}
+								onClick={() => handleAddAd(r.hash)}
+							/>
+						)}
+						{adKey && handleCastAllDebrid && r.adAvailable && (
+							<button
+								className="haptic-sm inline rounded border-2 border-green-500 bg-green-900/30 px-1 text-xs text-green-100 transition-colors hover:bg-green-800/50"
+								onClick={() => handleCastAllDebridWithLoading(r.hash)}
+								disabled={isCastingAd}
+							>
+								{isCastingAd ? (
+									<>
+										<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
+										Casting...
+									</>
+								) : (
+									<span className="inline-flex items-center">
+										<Cast className="mr-1 h-3 w-3" />
+										Cast (AD)
+									</span>
+								)}
+							</button>
+						)}
+						{adKey && !r.adAvailable && (
+							<ProviderCheck
+								service="AD"
+								checking={isCheckingAd}
+								onClick={() => checkServiceAvailability(r, ['AD'])}
+							/>
+						)}
+					</span>
+				)}
+				{torboxKey && (
+					<span
+						data-action-group="tb"
+						className="inline-flex max-w-full flex-wrap items-center gap-1"
+					>
+						{/* — TB — */}
+						{torboxKey &&
+							inLibrary('tb', r.hash) &&
+							tbHeldElsewhere &&
+							!tbHeldElsewhere.has(r.hash) && (
+								<button
+									className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
+									onClick={() => handleDeleteTb(r.hash)}
+									disabled={isLoading}
+								>
+									{isLoading ? (
+										<Loader2 className="inline-block h-3 w-3 animate-spin" />
+									) : (
+										<X className="mr-2 inline h-3 w-3" />
+									)}
+									{isLoading
+										? 'Removing...'
+										: `TB (${hashAndProgress[`tb:${r.hash}`] + '%'})`}
+								</button>
+							)}
+						{torboxKey && inLibrary('tb', r.hash) && tbHeldElsewhere?.has(r.hash) && (
+							<span
+								className="inline cursor-default rounded border-2 border-red-500/60 bg-red-900/20 px-1 text-xs text-red-100"
+								title={TB_HELD_ELSEWHERE_TITLE}
+							>
+								{`TB (${hashAndProgress[`tb:${r.hash}`] + '%'})`}
+							</span>
+						)}
+						{torboxKey && notInLibrary('tb', r.hash) && (
+							<TorBoxActions
+								cacheOnly={tbCacheOnly}
+								key={r.hash}
+								row={r}
+								now={now}
+								disabled={isLoading || addingTbHashes.has(r.hash)}
+								add={handleAddTb}
+							/>
+						)}
+						{rdKey &&
+							torboxKey &&
+							sendTbToRd &&
+							r.tbAvailable &&
+							!r.rdAvailable &&
+							!r.tbTransferred &&
+							notInLibrary('rd', r.hash) && (
+								<button
+									className="haptic-sm inline rounded border-2 border-indigo-500 bg-indigo-900/30 px-1 text-xs text-indigo-100 transition-colors hover:bg-indigo-800/50"
+									onClick={() => handleSendTbToRd(r.hash)}
+									disabled={isSendingToRd}
+									title="Via DMM · may fetch"
+									aria-label={
+										isSendingToRd ? undefined : 'TB → RD · Via DMM · may fetch'
+									}
+								>
+									{isSendingToRd ? (
+										<>
+											<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
+											Sending...
+										</>
+									) : (
+										<span className="inline-flex items-center">
+											<Send className="mr-1 h-3 w-3" />
+											TB → RD
 										</span>
 									)}
-								</div>
-							) : (
-								<div
-									className="text-xs text-gray-300"
-									title={`Total: ${fileSize(totalFileSize(r))} GB`}
-								>
-									{fileSize(totalFileSize(r))} GB
-									{r.trackerStats &&
-										!isAvailable(r) &&
-										(r.trackerStats.seeders > 0 ? (
-											<span className="text-green-400"> • Has seeders</span>
-										) : (
-											<span className="text-red-400"> • No seeders</span>
-										))}
-								</div>
+								</button>
 							)}
-							<div className="flex flex-wrap items-start gap-1">
-								{rdKey && (
-									<span
-										data-action-group="rd"
-										className="inline-flex max-w-full flex-wrap items-center gap-1"
-									>
-										{/* — RD — */}
-										{rdKey && inLibrary('rd', r.hash) && (
-											<button
-												className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
-												onClick={() => handleDeleteRd(r.hash)}
-												disabled={isLoading}
-											>
-												{isLoading ? (
-													<Loader2 className="inline-block h-3 w-3 animate-spin" />
-												) : (
-													<X className="mr-2 inline h-3 w-3" />
-												)}
-												{isLoading
-													? 'Removing...'
-													: `RD (${hashAndProgress[`rd:${r.hash}`] + '%'})`}
-											</button>
-										)}
-										{rdKey && notInLibrary('rd', r.hash) && (
-											<ProviderAdd
-												service="rd"
-												row={r}
-												now={now}
-												disabled={isLoading}
-												onClick={() => handleAddRd(r.hash)}
-											/>
-										)}
-										{rdKey &&
-											(torboxKey || adKey) &&
-											r.tbTransferred &&
-											!r.rdAvailable &&
-											(transferHash && !transferInLibrary ? (
-												<button
-													className="haptic-sm inline rounded border-2 border-indigo-500 bg-indigo-900/30 px-1 text-xs text-indigo-100 transition-colors hover:bg-indigo-800/50"
-													onClick={() => handleAddRd(transferHash)}
-													disabled={isAddingTransfer}
-													title="Already in Real-Debrid under a transferred torrent. This row's own name is the one RD blocks, so adding it can only fail — this adds the copy that works."
-												>
-													{isAddingTransfer ? (
-														<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
-													) : (
-														<Zap className="mr-1 inline h-3 w-3 text-yellow-400" />
-													)}
-													{isAddingTransfer ? 'Adding...' : 'Instant RD'}
-												</button>
-											) : (
-												<span
-													className="px-1 text-xs text-indigo-200"
-													title="Already in Real-Debrid via a transfer, and in your library."
-												>
-													<span className="inline-flex items-center">
-														<Send className="mr-1 h-3 w-3" />
-														In RD
-													</span>
-												</span>
-											))}
-										{rdKey && r.rdAvailable && (
-											<button
-												className="haptic-sm inline rounded border-2 border-green-500 bg-green-900/30 px-1 text-xs text-green-100 transition-colors hover:bg-green-800/50"
-												onClick={() => handleCastWithLoading(r.hash)}
-												disabled={isCasting}
-											>
-												{isCasting ? (
-													<>
-														<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
-														Casting...
-													</>
-												) : (
-													<span className="inline-flex items-center">
-														<Cast className="mr-1 h-3 w-3" />
-														Cast (RD)
-													</span>
-												)}
-											</button>
-										)}
-										{rdKey && !r.rdAvailable && (
-											<ProviderCheck
-												service="RD"
-												checking={isCheckingRd}
-												onClick={() => checkServiceAvailability(r, ['RD'])}
-											/>
-										)}
+						{torboxKey && handleCastTorBox && r.tbAvailable && (
+							<button
+								className="haptic-sm inline rounded border-2 border-green-500 bg-green-900/30 px-1 text-xs text-green-100 transition-colors hover:bg-green-800/50"
+								onClick={() => handleCastTorBoxWithLoading(r.hash)}
+								disabled={isCastingTb}
+							>
+								{isCastingTb ? (
+									<>
+										<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
+										Casting...
+									</>
+								) : (
+									<span className="inline-flex items-center">
+										<Cast className="mr-1 h-3 w-3" />
+										Cast (TB)
 									</span>
 								)}
-								{adKey && (
-									<span
-										data-action-group="ad"
-										className="inline-flex max-w-full flex-wrap items-center gap-1"
-									>
-										{/* — AD — */}
-										{adKey && inLibrary('ad', r.hash) && (
-											<button
-												className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
-												onClick={() => handleDeleteAd(r.hash)}
-												disabled={isLoading}
-											>
-												{isLoading ? (
-													<Loader2 className="inline-block h-3 w-3 animate-spin" />
-												) : (
-													<X className="mr-2 inline h-3 w-3" />
-												)}
-												{isLoading
-													? 'Removing...'
-													: `AD (${hashAndProgress[`ad:${r.hash}`] + '%'})`}
-											</button>
-										)}
-										{adKey && notInLibrary('ad', r.hash) && (
-											<ProviderAdd
-												service="ad"
-												row={r}
-												now={now}
-												disabled={isLoading}
-												onClick={() => handleAddAd(r.hash)}
-											/>
-										)}
-										{adKey && handleCastAllDebrid && r.adAvailable && (
-											<button
-												className="haptic-sm inline rounded border-2 border-green-500 bg-green-900/30 px-1 text-xs text-green-100 transition-colors hover:bg-green-800/50"
-												onClick={() =>
-													handleCastAllDebridWithLoading(r.hash)
-												}
-												disabled={isCastingAd}
-											>
-												{isCastingAd ? (
-													<>
-														<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
-														Casting...
-													</>
-												) : (
-													<span className="inline-flex items-center">
-														<Cast className="mr-1 h-3 w-3" />
-														Cast (AD)
-													</span>
-												)}
-											</button>
-										)}
-										{adKey && !r.adAvailable && (
-											<ProviderCheck
-												service="AD"
-												checking={isCheckingAd}
-												onClick={() => checkServiceAvailability(r, ['AD'])}
-											/>
-										)}
+							</button>
+						)}
+					</span>
+				)}
+				{premiumizeKey && (
+					<span
+						data-action-group="pm"
+						className="inline-flex max-w-full flex-wrap items-center gap-1"
+					>
+						{/* — PM — */}
+						{premiumizeKey && inLibrary('pm', r.hash) && (
+							<button
+								className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
+								onClick={() => handleDeletePm(r.hash)}
+								disabled={isLoading}
+							>
+								{isLoading ? (
+									<Loader2 className="inline-block h-3 w-3 animate-spin" />
+								) : (
+									<X className="mr-2 inline h-3 w-3" />
+								)}
+								{isLoading
+									? 'Removing...'
+									: `PM (${hashAndProgress[`pm:${r.hash}`] + '%'})`}
+							</button>
+						)}
+						{premiumizeKey && notInLibrary('pm', r.hash) && (
+							<ProviderAdd
+								service="pm"
+								row={r}
+								now={now}
+								disabled={isLoading}
+								onClick={() => handleAddPm(r.hash)}
+							/>
+						)}
+						{premiumizeKey && handleCastPremiumize && r.pmAvailable && (
+							<button
+								className="haptic-sm inline rounded border-2 border-green-500 bg-green-900/30 px-1 text-xs text-green-100 transition-colors hover:bg-green-800/50"
+								onClick={() => handleCastPremiumizeWithLoading(r.hash)}
+								disabled={isCastingPm}
+							>
+								{isCastingPm ? (
+									<>
+										<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
+										Casting...
+									</>
+								) : (
+									<span className="inline-flex items-center">
+										<Cast className="mr-1 h-3 w-3" />
+										Cast (PM)
 									</span>
 								)}
-								{torboxKey && (
-									<span
-										data-action-group="tb"
-										className="inline-flex max-w-full flex-wrap items-center gap-1"
-									>
-										{/* — TB — */}
-										{torboxKey &&
-											inLibrary('tb', r.hash) &&
-											tbHeldElsewhere &&
-											!tbHeldElsewhere.has(r.hash) && (
-												<button
-													className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
-													onClick={() => handleDeleteTb(r.hash)}
-													disabled={isLoading}
-												>
-													{isLoading ? (
-														<Loader2 className="inline-block h-3 w-3 animate-spin" />
-													) : (
-														<X className="mr-2 inline h-3 w-3" />
-													)}
-													{isLoading
-														? 'Removing...'
-														: `TB (${hashAndProgress[`tb:${r.hash}`] + '%'})`}
-												</button>
-											)}
-										{torboxKey &&
-											inLibrary('tb', r.hash) &&
-											tbHeldElsewhere?.has(r.hash) && (
-												<span
-													className="inline cursor-default rounded border-2 border-red-500/60 bg-red-900/20 px-1 text-xs text-red-100"
-													title={TB_HELD_ELSEWHERE_TITLE}
-												>
-													{`TB (${hashAndProgress[`tb:${r.hash}`] + '%'})`}
-												</span>
-											)}
-										{torboxKey && notInLibrary('tb', r.hash) && (
-											<TorBoxActions
-												cacheOnly={tbCacheOnly}
-												key={r.hash}
-												row={r}
-												now={now}
-												disabled={isLoading}
-												add={addTb}
-											/>
-										)}
-										{rdKey &&
-											torboxKey &&
-											sendTbToRd &&
-											r.tbAvailable &&
-											!r.rdAvailable &&
-											!r.tbTransferred &&
-											notInLibrary('rd', r.hash) && (
-												<button
-													className="haptic-sm inline rounded border-2 border-indigo-500 bg-indigo-900/30 px-1 text-xs text-indigo-100 transition-colors hover:bg-indigo-800/50"
-													onClick={() => handleSendTbToRd(r.hash)}
-													disabled={isSendingToRd}
-													title="Via DMM · may fetch"
-													aria-label={
-														isSendingToRd
-															? undefined
-															: 'TB → RD · Via DMM · may fetch'
-													}
-												>
-													{isSendingToRd ? (
-														<>
-															<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
-															Sending...
-														</>
-													) : (
-														<span className="inline-flex items-center">
-															<Send className="mr-1 h-3 w-3" />
-															TB → RD
-														</span>
-													)}
-												</button>
-											)}
-										{torboxKey && handleCastTorBox && r.tbAvailable && (
-											<button
-												className="haptic-sm inline rounded border-2 border-green-500 bg-green-900/30 px-1 text-xs text-green-100 transition-colors hover:bg-green-800/50"
-												onClick={() => handleCastTorBoxWithLoading(r.hash)}
-												disabled={isCastingTb}
-											>
-												{isCastingTb ? (
-													<>
-														<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
-														Casting...
-													</>
-												) : (
-													<span className="inline-flex items-center">
-														<Cast className="mr-1 h-3 w-3" />
-														Cast (TB)
-													</span>
-												)}
-											</button>
-										)}
-									</span>
-								)}
-								{premiumizeKey && (
-									<span
-										data-action-group="pm"
-										className="inline-flex max-w-full flex-wrap items-center gap-1"
-									>
-										{/* — PM — */}
-										{premiumizeKey && inLibrary('pm', r.hash) && (
-											<button
-												className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
-												onClick={() => handleDeletePm(r.hash)}
-												disabled={isLoading}
-											>
-												{isLoading ? (
-													<Loader2 className="inline-block h-3 w-3 animate-spin" />
-												) : (
-													<X className="mr-2 inline h-3 w-3" />
-												)}
-												{isLoading
-													? 'Removing...'
-													: `PM (${hashAndProgress[`pm:${r.hash}`] + '%'})`}
-											</button>
-										)}
-										{premiumizeKey && notInLibrary('pm', r.hash) && (
-											<ProviderAdd
-												service="pm"
-												row={r}
-												now={now}
-												disabled={isLoading}
-												onClick={() => handleAddPm(r.hash)}
-											/>
-										)}
-										{premiumizeKey && handleCastPremiumize && r.pmAvailable && (
-											<button
-												className="haptic-sm inline rounded border-2 border-green-500 bg-green-900/30 px-1 text-xs text-green-100 transition-colors hover:bg-green-800/50"
-												onClick={() =>
-													handleCastPremiumizeWithLoading(r.hash)
-												}
-												disabled={isCastingPm}
-											>
-												{isCastingPm ? (
-													<>
-														<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
-														Casting...
-													</>
-												) : (
-													<span className="inline-flex items-center">
-														<Cast className="mr-1 h-3 w-3" />
-														Cast (PM)
-													</span>
-												)}
-											</button>
-										)}
-									</span>
-								)}
-								{offcloudKey && (
-									<span
-										data-action-group="oc"
-										className="inline-flex max-w-full flex-wrap items-center gap-1"
-									>
-										{/* — OC —
+							</button>
+						)}
+					</span>
+				)}
+				{offcloudKey && (
+					<span
+						data-action-group="oc"
+						className="inline-flex max-w-full flex-wrap items-center gap-1"
+					>
+						{/* — OC —
 								    No "Check OC" button on purpose: the page-load
 								    sweep already probed every row with the same
 								    `/cache` call, so a per-row repeat finds nothing
 								    new. Premiumize had one and it was removed in
 								    d3d6dd49 for exactly that reason. */}
-										{offcloudKey && inLibrary('oc', r.hash) && (
-											<button
-												className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
-												onClick={() => handleDeleteOc(r.hash)}
-												disabled={isLoading}
-											>
-												{isLoading ? (
-													<Loader2 className="inline-block h-3 w-3 animate-spin" />
-												) : (
-													<X className="mr-2 inline h-3 w-3" />
-												)}
-												{isLoading
-													? 'Removing...'
-													: `OC (${hashAndProgress[`oc:${r.hash}`] + '%'})`}
-											</button>
-										)}
-										{offcloudKey && notInLibrary('oc', r.hash) && (
-											<ProviderAdd
-												service="oc"
-												row={r}
-												now={now}
-												disabled={isLoading}
-												onClick={() => handleAddOc(r.hash)}
-											/>
-										)}
+						{offcloudKey && inLibrary('oc', r.hash) && (
+							<button
+								className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
+								onClick={() => handleDeleteOc(r.hash)}
+								disabled={isLoading}
+							>
+								{isLoading ? (
+									<Loader2 className="inline-block h-3 w-3 animate-spin" />
+								) : (
+									<X className="mr-2 inline h-3 w-3" />
+								)}
+								{isLoading
+									? 'Removing...'
+									: `OC (${hashAndProgress[`oc:${r.hash}`] + '%'})`}
+							</button>
+						)}
+						{offcloudKey && notInLibrary('oc', r.hash) && (
+							<ProviderAdd
+								service="oc"
+								row={r}
+								now={now}
+								disabled={isLoading}
+								onClick={() => handleAddOc(r.hash)}
+							/>
+						)}
 
-										{offcloudKey && handleCastOffcloud && r.ocAvailable && (
-											<button
-												className="haptic-sm inline rounded border-2 border-green-500 bg-green-900/30 px-1 text-xs text-green-100 transition-colors hover:bg-green-800/50"
-												onClick={() =>
-													handleCastOffcloudWithLoading(r.hash)
-												}
-												disabled={isCastingOc}
-											>
-												{isCastingOc ? (
-													<>
-														<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
-														Casting...
-													</>
-												) : (
-													<span className="inline-flex items-center">
-														<Cast className="mr-1 h-3 w-3" />
-														Cast (OC)
-													</span>
-												)}
-											</button>
-										)}
+						{offcloudKey && handleCastOffcloud && r.ocAvailable && (
+							<button
+								className="haptic-sm inline rounded border-2 border-green-500 bg-green-900/30 px-1 text-xs text-green-100 transition-colors hover:bg-green-800/50"
+								onClick={() => handleCastOffcloudWithLoading(r.hash)}
+								disabled={isCastingOc}
+							>
+								{isCastingOc ? (
+									<>
+										<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
+										Casting...
+									</>
+								) : (
+									<span className="inline-flex items-center">
+										<Cast className="mr-1 h-3 w-3" />
+										Cast (OC)
 									</span>
 								)}
-								{debridLinkKey && (
-									<span
-										data-action-group="dl"
-										className="inline-flex max-w-full flex-wrap items-center gap-1"
-									>
-										{/* — DL —
+							</button>
+						)}
+					</span>
+				)}
+				{debridLinkKey && (
+					<span
+						data-action-group="dl"
+						className="inline-flex max-w-full flex-wrap items-center gap-1"
+					>
+						{/* — DL —
 								    Debrid-Link retired `/seedbox/cached`, but
 								    `/seedbox/add` takes a bare info hash and only
 								    accepts one it already holds, so the availability
@@ -1075,196 +983,319 @@ const MovieSearchResults = ({
 								    as every other service's flag. The add button
 								    below still sends the full magnet, because there
 								    the intent is "download this". */}
-										{debridLinkKey && inLibrary('dl', r.hash) && (
-											<button
-												className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
-												onClick={() => handleDeleteDl(r.hash)}
-												disabled={isLoading}
-											>
-												{isLoading ? (
-													<Loader2 className="inline-block h-3 w-3 animate-spin" />
-												) : (
-													<X className="mr-2 inline h-3 w-3" />
-												)}
-												{isLoading
-													? 'Removing...'
-													: `DL (${hashAndProgress[`dl:${r.hash}`] + '%'})`}
-											</button>
-										)}
-										{debridLinkKey && !r.dlAvailable && (
-											<button
-												className={`haptic-sm inline rounded border-2 px-1 text-xs transition-colors ${providerColors.dl.button}`}
-												onClick={() => checkServiceAvailability(r, ['DL'])}
-												disabled={isCheckingDl}
-												title="Asks Debrid-Link by adding the bare hash, which only works when it already has the release. A hit is removed again straight away."
-											>
-												{isCheckingDl ? (
-													<span className="inline-flex items-center">
-														<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
-														Checking DL...
-													</span>
-												) : (
-													<span className="inline-flex items-center">
-														<SearchIcon className="mr-1 h-3 w-3" />
-														Check DL
-													</span>
-												)}
-											</button>
-										)}
-										{debridLinkKey && notInLibrary('dl', r.hash) && (
-											<ProviderAdd
-												service="dl"
-												row={r}
-												now={now}
-												disabled={isLoading}
-												onClick={() => handleAddDl(r.hash)}
-											/>
-										)}
-										{/* Gated on `dlAvailable` now that a sweep can set
+						{debridLinkKey && inLibrary('dl', r.hash) && (
+							<button
+								className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
+								onClick={() => handleDeleteDl(r.hash)}
+								disabled={isLoading}
+							>
+								{isLoading ? (
+									<Loader2 className="inline-block h-3 w-3 animate-spin" />
+								) : (
+									<X className="mr-2 inline h-3 w-3" />
+								)}
+								{isLoading
+									? 'Removing...'
+									: `DL (${hashAndProgress[`dl:${r.hash}`] + '%'})`}
+							</button>
+						)}
+						{debridLinkKey && !r.dlAvailable && (
+							<button
+								className={`haptic-sm inline rounded border-2 px-1 text-xs transition-colors ${providerColors.dl.button}`}
+								onClick={() => checkServiceAvailability(r, ['DL'])}
+								disabled={isCheckingDl}
+								title="Asks Debrid-Link by adding the bare hash, which only works when it already has the release. A hit is removed again straight away."
+							>
+								{isCheckingDl ? (
+									<span className="inline-flex items-center">
+										<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
+										Checking DL...
+									</span>
+								) : (
+									<span className="inline-flex items-center">
+										<SearchIcon className="mr-1 h-3 w-3" />
+										Check DL
+									</span>
+								)}
+							</button>
+						)}
+						{debridLinkKey && notInLibrary('dl', r.hash) && (
+							<ProviderAdd
+								service="dl"
+								row={r}
+								now={now}
+								disabled={isLoading}
+								onClick={() => handleAddDl(r.hash)}
+							/>
+						)}
+						{/* Gated on `dlAvailable` now that a sweep can set
 								    it, matching Cast (OC). The cast adds the full
 								    magnet with the caster's own credential, so an
 								    uncached one would download for real — which is
 								    exactly what the gate avoids offering. */}
-										{debridLinkKey && handleCastDebridLink && r.dlAvailable && (
-											<button
-												className="haptic-sm inline rounded border-2 border-green-500 bg-green-900/30 px-1 text-xs text-green-100 transition-colors hover:bg-green-800/50"
-												onClick={() =>
-													handleCastDebridLinkWithLoading(r.hash)
-												}
-												disabled={isCastingDl}
-												title="Debrid-Link holds this — casting is instant"
-											>
-												{isCastingDl ? (
-													<>
-														<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
-														Casting...
-													</>
-												) : (
-													<span className="inline-flex items-center">
-														<Cast className="mr-1 h-3 w-3" />
-														Cast (DL)
-													</span>
-												)}
-											</button>
-										)}
-
-										{debridLinkKey && inLibrary('dl', r.hash) && player && (
-											<button
-												className="haptic-sm inline rounded border-2 border-teal-500 bg-teal-900/30 px-1 text-xs text-teal-100 transition-colors hover:bg-teal-800/50"
-												title="Watch via Debrid-Link"
-												onClick={() => handleWatchDl(r)}
-												disabled={isWatching}
-											>
-												<span className="inline-flex items-center">
-													{isWatching ? (
-														<Loader2 className="mr-1 h-3 w-3 animate-spin" />
-													) : (
-														<EyeIcon className="mr-1 h-3 w-3" />
-													)}
-													Watch (DL)
-												</span>
-											</button>
-										)}
+						{debridLinkKey && handleCastDebridLink && r.dlAvailable && (
+							<button
+								className="haptic-sm inline rounded border-2 border-green-500 bg-green-900/30 px-1 text-xs text-green-100 transition-colors hover:bg-green-800/50"
+								onClick={() => handleCastDebridLinkWithLoading(r.hash)}
+								disabled={isCastingDl}
+								title="Debrid-Link holds this — casting is instant"
+							>
+								{isCastingDl ? (
+									<>
+										<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
+										Casting...
+									</>
+								) : (
+									<span className="inline-flex items-center">
+										<Cast className="mr-1 h-3 w-3" />
+										Cast (DL)
 									</span>
 								)}
+							</button>
+						)}
 
-								{putioKey && (
-									<span
-										data-action-group="pt"
-										className="inline-flex max-w-full flex-wrap items-center gap-1"
-									>
-										{/* — PT —
+						{debridLinkKey && inLibrary('dl', r.hash) && player && (
+							<button
+								className="haptic-sm inline rounded border-2 border-teal-500 bg-teal-900/30 px-1 text-xs text-teal-100 transition-colors hover:bg-teal-800/50"
+								title="Watch via Debrid-Link"
+								onClick={() => handleWatchDl(r)}
+								disabled={isWatching}
+							>
+								<span className="inline-flex items-center">
+									{isWatching ? (
+										<Loader2 className="mr-1 h-3 w-3 animate-spin" />
+									) : (
+										<EyeIcon className="mr-1 h-3 w-3" />
+									)}
+									Watch (DL)
+								</span>
+							</button>
+						)}
+					</span>
+				)}
+
+				{putioKey && (
+					<span
+						data-action-group="pt"
+						className="inline-flex max-w-full flex-wrap items-center gap-1"
+					>
+						{/* — PT —
 	    put.io has no cache check, so there is no instant badge, cast or
 	    watch here: an add always downloads and uses put.io storage. */}
-										{inLibrary('pt', r.hash) && (
-											<button
-												className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
-												onClick={() => handleDeletePt(r.hash)}
-												disabled={isLoading}
+						{inLibrary('pt', r.hash) && (
+							<button
+								className="haptic-sm inline rounded border-2 border-red-500 bg-red-900/30 px-1 text-xs text-red-100 transition-colors hover:bg-red-800/50"
+								onClick={() => handleDeletePt(r.hash)}
+								disabled={isLoading}
+							>
+								{isLoading ? (
+									<Loader2 className="inline-block h-3 w-3 animate-spin" />
+								) : (
+									<X className="mr-2 inline h-3 w-3" />
+								)}
+								{isLoading
+									? 'Removing...'
+									: `PT (${hashAndProgress[`pt:${r.hash}`] + '%'})`}
+							</button>
+						)}
+						{notInLibrary('pt', r.hash) && (
+							<ProviderAdd
+								service="pt"
+								row={r}
+								now={now}
+								disabled={isLoading}
+								onClick={() => handleAddPt(r.hash)}
+							/>
+						)}
+					</span>
+				)}
+
+				{watchService && player && (
+					<button
+						className="haptic-sm inline rounded border-2 border-teal-500 bg-teal-900/30 px-1 text-xs text-teal-100 transition-colors hover:bg-teal-800/50"
+						title={`Watch via ${WATCH_SERVICE_LABEL[watchService]}`}
+						onClick={() => handleWatch(r)}
+						disabled={isWatching}
+					>
+						<span className="inline-flex items-center">
+							{isWatching ? (
+								<Loader2 className="mr-1 h-3 w-3 animate-spin" />
+							) : (
+								<EyeIcon className="mr-1 h-3 w-3" />
+							)}
+							Watch
+						</span>
+					</button>
+				)}
+
+				{/* — Generic — */}
+				<button
+					className="haptic-sm inline rounded border-2 border-pink-500 bg-pink-900/30 px-1 text-xs text-pink-100 transition-colors hover:bg-pink-800/50"
+					onClick={() => handleMagnetAction(r.hash)}
+				>
+					<span className="inline-flex items-center">
+						<Link2 className="mr-1 h-3 w-3" />
+						{downloadMagnets ? 'Download' : 'Copy'}
+					</span>
+				</button>
+				{canRequest && (
+					<button
+						className="haptic-sm inline rounded border-2 border-cyan-500 bg-cyan-900/30 px-1 text-xs text-cyan-100 transition-colors hover:bg-cyan-800/50"
+						onClick={() => handleRequest(r)}
+						disabled={isRequesting}
+						title="Ask someone with a TorBox account to send this to your Real-Debrid"
+					>
+						{isRequesting ? (
+							<>
+								<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
+								Requesting...
+							</>
+						) : (
+							<span className="inline-flex items-center">
+								<HandHeart className="mr-1 h-3 w-3" />
+								Request
+							</span>
+						)}
+					</button>
+				)}
+				{reporter && <ReportButton hash={r.hash} imdbId={imdbId!} userId={reporter} />}
+			</div>
+		);
+	};
+
+	return (
+		<>
+			<div className="result-grid mx-1 my-1 grid gap-2">
+				{filteredResults.map((r: SearchResult) => {
+					const downloaded =
+						isDownloaded('rd', r.hash) ||
+						isDownloaded('ad', r.hash) ||
+						isDownloaded('tb', r.hash) ||
+						isDownloaded('pm', r.hash) ||
+						isDownloaded('oc', r.hash) ||
+						isDownloaded('dl', r.hash) ||
+						isDownloaded('pt', r.hash);
+					const downloading =
+						isDownloading('rd', r.hash) ||
+						isDownloading('ad', r.hash) ||
+						isDownloading('tb', r.hash) ||
+						isDownloading('pm', r.hash) ||
+						isDownloading('oc', r.hash) ||
+						isDownloading('dl', r.hash) ||
+						isDownloading('pt', r.hash);
+					const inYourLibrary = downloaded || downloading;
+
+					if (onlyShowCached && !isAvailable(r) && !inYourLibrary) return null;
+					if (
+						movieMaxSize !== '0' &&
+						(r.biggestFileSize ?? r.fileSize) > parseInt(movieMaxSize) * 1024 &&
+						!inYourLibrary
+					)
+						return null;
+
+					return (
+						<div
+							key={r.hash}
+							className={`border-2 border-gray-700 ${borderColor(downloaded, downloading)} ${getMovieCountClass(r.videoCount, isAvailable(r))} overflow-hidden rounded-lg shadow transition-shadow duration-200 ease-in hover:shadow-lg`}
+						>
+							<div className="sibling-space-y-2 p-1">
+								<h2 className="text-sm leading-tight font-bold [overflow-wrap:anywhere]">
+									<AudioFlags
+										coverage={audioLanguages?.get(r.hash.toLowerCase())}
+									/>
+									{r.title}
+								</h2>
+								<SubtitleFlags
+									coverage={subtitleLanguages?.get(r.hash.toLowerCase())}
+								/>
+								<ProgramWarning program={r.program} />
+
+								{r.videoCount > 0 ? (
+									<div className="text-xs text-gray-300">
+										<button
+											type="button"
+											className={`haptic-sm inline-flex min-h-6 items-center rounded px-1.5 align-middle hover:bg-gray-700 ${r.videoCount > 1 ? 'bg-blue-900/30' : 'bg-gray-800/30'}`}
+											onClick={() => showInfo(r)}
+											title={
+												r.videoCount === 1
+													? 'Single: one video file'
+													: `With extras: ${r.videoCount} video files`
+											}
+										>
+											<Folder className="mr-1 h-4 w-4" />
+											{getMovieCountLabel(r.videoCount)}
+										</button>
+										{r.videoCount > 1 ? (
+											<span
+												className="ml-2"
+												title={`Total: ${fileSize(totalFileSize(r))} GB; Biggest: ${fileSize(r.biggestFileSize)} GB`}
 											>
-												{isLoading ? (
-													<Loader2 className="inline-block h-3 w-3 animate-spin" />
-												) : (
-													<X className="mr-2 inline h-3 w-3" />
-												)}
-												{isLoading
-													? 'Removing...'
-													: `PT (${hashAndProgress[`pt:${r.hash}`] + '%'})`}
-											</button>
-										)}
-										{notInLibrary('pt', r.hash) && (
-											<ProviderAdd
-												service="pt"
-												row={r}
-												now={now}
-												disabled={isLoading}
-												onClick={() => handleAddPt(r.hash)}
-											/>
-										)}
-									</span>
-								)}
-
-								{watchService && player && (
-									<button
-										className="haptic-sm inline rounded border-2 border-teal-500 bg-teal-900/30 px-1 text-xs text-teal-100 transition-colors hover:bg-teal-800/50"
-										title={`Watch via ${WATCH_SERVICE_LABEL[watchService]}`}
-										onClick={() => handleWatch(r)}
-										disabled={isWatching}
-									>
-										<span className="inline-flex items-center">
-											{isWatching ? (
-												<Loader2 className="mr-1 h-3 w-3 animate-spin" />
-											) : (
-												<EyeIcon className="mr-1 h-3 w-3" />
-											)}
-											Watch
-										</span>
-									</button>
-								)}
-
-								{/* — Generic — */}
-								<button
-									className="haptic-sm inline rounded border-2 border-pink-500 bg-pink-900/30 px-1 text-xs text-pink-100 transition-colors hover:bg-pink-800/50"
-									onClick={() => handleMagnetAction(r.hash)}
-								>
-									<span className="inline-flex items-center">
-										<Link2 className="mr-1 h-3 w-3" />
-										{downloadMagnets ? 'Download' : 'Copy'}
-									</span>
-								</button>
-								{canRequest && (
-									<button
-										className="haptic-sm inline rounded border-2 border-cyan-500 bg-cyan-900/30 px-1 text-xs text-cyan-100 transition-colors hover:bg-cyan-800/50"
-										onClick={() => handleRequest(r)}
-										disabled={isRequesting}
-										title="Ask someone with a TorBox account to send this to your Real-Debrid"
-									>
-										{isRequesting ? (
-											<>
-												<Loader2 className="mr-1 inline-block h-3 w-3 animate-spin" />
-												Requesting...
-											</>
+												{fileSize(r.biggestFileSize)} of{' '}
+												{fileSize(totalFileSize(r))} GB
+												{r.trackerStats &&
+													!isAvailable(r) &&
+													(r.trackerStats.seeders > 0 ? (
+														<span className="text-green-400">
+															{' '}
+															• Has seeders
+														</span>
+													) : (
+														<span className="text-red-400">
+															{' '}
+															• No seeders
+														</span>
+													))}
+											</span>
 										) : (
-											<span className="inline-flex items-center">
-												<HandHeart className="mr-1 h-3 w-3" />
-												Request
+											<span
+												className="ml-2"
+												title={`Total: ${fileSize(totalFileSize(r))} GB`}
+											>
+												{fileSize(totalFileSize(r))} GB
+												{r.trackerStats &&
+													!isAvailable(r) &&
+													(r.trackerStats.seeders > 0 ? (
+														<span className="text-green-400">
+															{' '}
+															• Has seeders
+														</span>
+													) : (
+														<span className="text-red-400">
+															{' '}
+															• No seeders
+														</span>
+													))}
 											</span>
 										)}
-									</button>
+									</div>
+								) : (
+									<div
+										className="text-xs text-gray-300"
+										title={`Total: ${fileSize(totalFileSize(r))} GB`}
+									>
+										{fileSize(totalFileSize(r))} GB
+										{r.trackerStats &&
+											!isAvailable(r) &&
+											(r.trackerStats.seeders > 0 ? (
+												<span className="text-green-400">
+													{' '}
+													• Has seeders
+												</span>
+											) : (
+												<span className="text-red-400"> • No seeders</span>
+											))}
+									</div>
 								)}
-								{reporter && (
-									<ReportButton
-										hash={r.hash}
-										imdbId={imdbId!}
-										userId={reporter}
-									/>
-								)}
+								{actionsFor(r)}
 							</div>
 						</div>
-					</div>
-				);
-			})}
-		</div>
+					);
+				})}
+			</div>
+			<InfoDialogActions slot={infoSlot}>
+				{infoResult && actionsFor(infoResult)}
+			</InfoDialogActions>
+		</>
 	);
 };
 

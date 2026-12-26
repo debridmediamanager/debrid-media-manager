@@ -2,6 +2,7 @@ import AnimeEntryLinks from '@/components/AnimeEntryLinks';
 import CheckAvailabilityButtons from '@/components/CheckAvailabilityButtons';
 import EpisodeChips, { type EpisodeChipItem } from '@/components/EpisodeChips';
 import { showEpisodeSummary } from '@/components/EpisodeSummaryToast';
+import type { ShowInfoHandler } from '@/components/InfoDialogActions';
 import MediaHeader from '@/components/MediaHeader';
 import { PageHeader } from '@/components/PageHeader';
 import ResultsTabs, { NoTorrentsYet } from '@/components/ResultsTabs';
@@ -1572,7 +1573,7 @@ const TvSearch: FunctionComponent = () => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [searchState]); // Depend on searchState only
 
-	const handleShowInfo = (result: SearchResult) => {
+	const handleShowInfo: ShowInfoHandler = (result, dialog) => {
 		showInfoForSearchResult({
 			result,
 			keys: { rdKey, adKey, torboxKey },
@@ -1580,7 +1581,7 @@ const TvSearch: FunctionComponent = () => {
 			imdbId: imdbid as string,
 			mediaType: 'tv',
 			shouldDownloadMagnets,
-			adInLibrary: `ad:${result.hash}` in hashAndProgress,
+			...dialog,
 		});
 	};
 
@@ -2482,6 +2483,7 @@ const TvSearch: FunctionComponent = () => {
 
 					<TvSearchResults
 						filteredResults={filteredResults}
+						searchResults={searchResults}
 						subtitleLanguages={
 							showSubtitleFlags || filteringBySubs ? subtitleLanguages : undefined
 						}

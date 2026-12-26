@@ -67,7 +67,7 @@ const buildRdInfo = (result: SearchResult): TorrentInfoResponse =>
  * `magnet/upload`, which AllDebrid refuses from a datacenter IP; the Watch rows
  * do that upload in the browser when they are clicked.
  */
-const buildAdInfo = (result: SearchResult, adInLibrary: boolean) => ({
+const buildAdInfo = (result: SearchResult, adInLibrary?: () => boolean) => ({
 	id: '',
 	hash: result.hash,
 	filename: result.title,
@@ -127,11 +127,14 @@ export const showInfoForSearchResult = (opts: {
 	imdbId: string;
 	mediaType: 'movie' | 'tv';
 	shouldDownloadMagnets?: boolean;
-	/** Whether this hash is already a magnet in the user's AllDebrid library. */
-	adInLibrary?: boolean;
+	/** Whether this hash is a magnet in the user's AllDebrid library right now. */
+	adInLibrary?: () => boolean;
+	/** Receives the element the result's own action buttons are drawn into. */
+	onActionsSlot?: (slot: HTMLElement) => void;
 }): void => {
 	const { result, keys, player, imdbId, mediaType, shouldDownloadMagnets } = opts;
 	const service = pickInfoService(result, keys);
+	const handlers = { onActionsSlot: opts.onActionsSlot };
 
 	if (service === 'rd' && keys.rdKey) {
 		void showInfoForRD(
@@ -140,7 +143,8 @@ export const showInfoForSearchResult = (opts: {
 			buildRdInfo(result),
 			imdbId,
 			mediaType,
-			shouldDownloadMagnets
+			shouldDownloadMagnets,
+			handlers
 		);
 		return;
 	}
@@ -148,9 +152,10 @@ export const showInfoForSearchResult = (opts: {
 		void showInfoForAD(
 			player,
 			keys.adKey,
-			buildAdInfo(result, Boolean(opts.adInLibrary)),
+			buildAdInfo(result, opts.adInLibrary),
 			imdbId,
-			shouldDownloadMagnets
+			shouldDownloadMagnets,
+			handlers
 		);
 		return;
 	}
@@ -159,7 +164,8 @@ export const showInfoForSearchResult = (opts: {
 			player,
 			keys.torboxKey,
 			buildTbInfo(result) as any,
-			shouldDownloadMagnets
+			shouldDownloadMagnets,
+			handlers
 		);
 	}
 };

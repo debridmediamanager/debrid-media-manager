@@ -1,5 +1,6 @@
 import AnimeEntryLinks from '@/components/AnimeEntryLinks';
 import CheckAvailabilityButtons from '@/components/CheckAvailabilityButtons';
+import type { ShowInfoHandler } from '@/components/InfoDialogActions';
 import MediaHeader from '@/components/MediaHeader';
 import MovieSearchResults from '@/components/MovieSearchResults';
 import { PageHeader } from '@/components/PageHeader';
@@ -896,7 +897,7 @@ const MovieSearch: FunctionComponent = () => {
 		debridLinkKey,
 	]);
 
-	const handleShowInfo = (result: SearchResult) => {
+	const handleShowInfo: ShowInfoHandler = (result, dialog) => {
 		showInfoForSearchResult({
 			result,
 			keys: { rdKey, adKey, torboxKey },
@@ -904,7 +905,7 @@ const MovieSearch: FunctionComponent = () => {
 			imdbId: imdbid as string,
 			mediaType: 'movie',
 			shouldDownloadMagnets,
-			adInLibrary: `ad:${result.hash}` in hashAndProgress,
+			...dialog,
 		});
 	};
 
@@ -1241,6 +1242,7 @@ const MovieSearch: FunctionComponent = () => {
 						<>
 							<MovieSearchResults
 								filteredResults={filteredResults}
+								searchResults={searchResults}
 								subtitleLanguages={
 									showSubtitleFlags || filteringBySubs
 										? subtitleLanguages
