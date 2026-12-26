@@ -1,11 +1,14 @@
 import type { WantedListRow } from '@/services/database/wantedLists';
 import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
+import { SimklError } from '@/services/simkl';
 import { sessionId as simklSessionId } from '@/services/simklProxy';
+import { adoptSimklTokens, dropSimklSession } from '@/services/simklSession';
 import {
 	LIST_URL_HELP,
 	ListUnreadable,
 	parseListUrl,
+	SimklSignInNeeded,
 	syncWantedList,
 	type ListSyncResult,
 } from '@/services/wantedLists';
@@ -40,11 +43,20 @@ const toResponse = (row: WantedListRow): WantedListResponse => ({
 	error: row.error,
 });
 
+/** The newest Simkl sign-in this sponsor's other lists are read with, for a Simkl list not followed yet. */
+async function siblingSimklSession(shortId: string, url: string): Promise<string | null> {
+	const lists = await db.listWantedLists(shortId);
+	if (lists.some((list) => list.url === url)) return null;
+	return lists.filter((list) => list.simklSession && !list.error).at(-1)?.simklSession ?? null;
+}
+
 /**
  * The Trakt, MDBList, TMDB and Simkl lists the signed-in sponsor follows: GET lists them,
  * POST `{url}` follows one and reads it at once, or reads again one already
  * followed, DELETE `?id=` unfollows (the titles it added stay wanted). A Simkl list
- * is read through the sponsor's DMM Simkl sign-in, taken from its cookie here.
+ * is read through the sponsor's DMM Simkl sign-in, taken from its cookie here. DMM Mobile
+ * has no such cookie: it sends the tokens of a Simkl link approved for DMM as `simkl`, and
+ * a refusal with `simklSignIn` tells it that one is needed. Later lists use the same sign-in.
  */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
 	const payload = await requireSponsor(req, res);
@@ -62,13 +74,27 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		}
 
 		if (req.method === 'POST') {
-			const { url } = (req.body ?? {}) as Record<string, unknown>;
+			const { url, simkl } = (req.body ?? {}) as Record<string, unknown>;
 			const parsed = typeof url === 'string' && url.length <= 512 ? parseListUrl(url) : null;
 			if (!parsed) return res.status(400).json({ error: LIST_URL_HELP });
 			// Without a sign-in here, a Simkl list already followed is read with the one it keeps,
 			// and a new one is refused by the read below and not kept.
-			const simklSession =
-				parsed.source === 'simkl' ? (simklSessionId(req.headers) ?? null) : null;
+			let simklSession: string | null = null;
+			let adopted: string | null = null;
+			if (parsed.source === 'simkl') {
+				simklSession = simklSessionId(req.headers) ?? null;
+				if (!simklSession && simkl !== undefined) {
+					try {
+						simklSession = adopted = await adoptSimklTokens(simkl);
+					} catch (error) {
+						if (!(error instanceof SimklError)) throw error;
+						return res
+							.status(error.status === 503 ? 503 : 400)
+							.json({ error: 'Simkl did not accept that sign-in. Try again.' });
+					}
+				}
+				simklSession ??= await siblingSimklSession(payload.shortId, parsed.url);
+			}
 			const { row, created } = await db.followWantedList(
 				payload.shortId,
 				parsed.url,
@@ -81,8 +107,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			} catch (error) {
 				// A list that cannot be read is not followed; one already followed keeps its error.
 				if (created) await db.unfollowWantedList(payload.shortId, row.id);
+				// Sent for a list that is not kept, so nothing would ever use or end it.
+				if (created && adopted) await dropSimklSession(adopted);
 				if (error instanceof ListUnreadable) {
-					return res.status(created ? 400 : 502).json({ error: error.message });
+					return res.status(created ? 400 : 502).json({
+						error: error.message,
+						...(error instanceof SimklSignInNeeded ? { simklSignIn: true } : {}),
+					});
 				}
 				throw error;
 			}

@@ -6,7 +6,13 @@ import userTokenRequired401 from '../test/fixtures/simkl/user-token-required-401
 import type { SimklProxyRequest } from './simklProxy';
 import { handleSimklRequest } from './simklProxy';
 import type { SimklSessionStore, SimklStoredSession } from './simklSession';
-import { createSimklSessionId, makeSimklSession, SIMKL_SESSION_COOKIE } from './simklSession';
+import {
+	adoptSimklTokens,
+	createSimklSessionId,
+	dropSimklSession,
+	makeSimklSession,
+	SIMKL_SESSION_COOKIE,
+} from './simklSession';
 
 const origin = 'https://debridmediamanager.com';
 const sessionUser = {
@@ -221,5 +227,33 @@ describe('Simkl cookie API security boundaries', () => {
 		expect(result.body).toMatchObject({ error: 'upstream_error', status: 502 });
 		expect(JSON.stringify(result.body)).not.toContain(opaqueProviderCode);
 		expect(JSON.stringify(result.body)).not.toContain(token200.refresh_token);
+	});
+});
+
+describe('a Simkl link an app hands over', () => {
+	it('is kept once Simkl says whose it is, and its grant is ended with it', async () => {
+		const store = memoryStore();
+		const fetcher = responses({ body: userSettings200 }, { body: {} });
+		const id = await adoptSimklTokens(token200, store);
+		const kept = await store.read(id);
+		expect(kept?.user.account.id).toBe(userSettings200.account.id);
+		expect(kept?.tokens.refresh_token).toBe(token200.refresh_token);
+		await dropSimklSession(id, store);
+		expect(await store.read(id)).toBeNull();
+		expect(String(fetcher.mock.calls[1][0])).toContain('/oauth2/revoke');
+	});
+	it('is refused when Simkl does not know it, or it could not be renewed', async () => {
+		const store = memoryStore();
+		const create = vi.spyOn(store, 'create');
+		responses({ body: userTokenRequired401, status: 401 });
+		await expect(adoptSimklTokens(token200, store)).rejects.toMatchObject({
+			isUnauthorized: true,
+		});
+		const fetcher = responses();
+		const { refresh_token: _, ...once } = token200;
+		for (const raw of [once, null, 'x', { ...token200, access_token: '' }])
+			await expect(adoptSimklTokens(raw, store)).rejects.toMatchObject({ status: 400 });
+		expect(fetcher).not.toHaveBeenCalled();
+		expect(create).not.toHaveBeenCalled();
 	});
 });

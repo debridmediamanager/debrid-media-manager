@@ -4,7 +4,7 @@ import Redis from 'ioredis';
 import type { SimklUser } from './simkl';
 import { SimklError } from './simkl';
 import type { SimklTokens } from './simklProvider';
-import { refreshSimklToken } from './simklProvider';
+import { getSimklUser, refreshSimklToken, revokeSimklToken } from './simklProvider';
 import {
 	simklCacheKeySchema,
 	simklTimestampSchema,
@@ -253,4 +253,37 @@ export async function withSimklSession<T>(
 			throw retryError;
 		}
 	}
+}
+
+/**
+ * A session from the tokens of a Simkl link made elsewhere and handed over for DMM alone
+ * (DMM Mobile's device-code link). Simkl is asked whose they are first, and a grant that
+ * cannot be renewed is refused: it would stop within the week.
+ */
+export async function adoptSimklTokens(
+	raw: unknown,
+	sessionStore: SimklSessionStore = getSimklSessionStore()
+): Promise<string> {
+	let tokens: SimklTokens;
+	try {
+		tokens = simklTokensSchema.parse(raw, { mode: 'strip' });
+		if (!tokens.refresh_token) throw new Error();
+	} catch {
+		throw new SimklError('invalid_request', 'Invalid Simkl sign-in', 400);
+	}
+	const user = simklUserSchema.parse(await getSimklUser(tokens.access_token), { mode: 'strip' });
+	const id = createSimklSessionId();
+	await sessionStore.create(id, makeSimklSession(tokens, user));
+	return id;
+}
+/** Ends a session and its Simkl grant. Best effort: both run out on their own. */
+export async function dropSimklSession(
+	id: string,
+	sessionStore: SimklSessionStore = getSimklSessionStore()
+): Promise<void> {
+	const session = await sessionStore.remove(id).catch(() => null);
+	if (session)
+		await revokeSimklToken(session.tokens.refresh_token || session.tokens.access_token).catch(
+			() => {}
+		);
 }

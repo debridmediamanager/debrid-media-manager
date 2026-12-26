@@ -135,6 +135,9 @@ export interface ListRead {
 /** The list cannot be read, for a reason the sponsor can act on; the message is shown to them. */
 export class ListUnreadable extends Error {}
 
+/** A Simkl list with no working DMM Simkl sign-in to read it with. */
+export class SimklSignInNeeded extends ListUnreadable {}
+
 function traktHeaders() {
 	return {
 		'Content-Type': 'application/json',
@@ -309,7 +312,7 @@ async function readSimkl(
 	parsed: ParsedListUrl & { source: 'simkl' },
 	simklSession: string | null | undefined
 ): Promise<ListRead> {
-	if (!simklSession) throw new ListUnreadable(SIMKL_SIGN_IN_FIRST);
+	if (!simklSession) throw new SimklSignInNeeded(SIMKL_SIGN_IN_FIRST);
 	let list;
 	try {
 		list = await withSimklSession(simklSession, getSimklSessionStore(), (session) =>
@@ -323,7 +326,7 @@ async function readSimkl(
 			);
 		}
 		if (error.isUnauthorized || error.code === 'signed_out') {
-			throw new ListUnreadable(
+			throw new SimklSignInNeeded(
 				'Your Simkl sign-in on DMM has ended. Sign in to Simkl on DMM again, then follow the list again'
 			);
 		}

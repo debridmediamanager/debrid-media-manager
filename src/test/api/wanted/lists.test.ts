@@ -1,7 +1,14 @@
 import handler from '@/pages/api/wanted/lists';
 import { checkRateLimitFor } from '@/services/rateLimit/withRateLimit';
 import { repository } from '@/services/repository';
-import { ListUnreadable, SIMKL_SIGN_IN_FIRST, syncWantedList } from '@/services/wantedLists';
+import { SimklError } from '@/services/simkl';
+import { adoptSimklTokens, dropSimklSession } from '@/services/simklSession';
+import {
+	ListUnreadable,
+	SIMKL_SIGN_IN_FIRST,
+	SimklSignInNeeded,
+	syncWantedList,
+} from '@/services/wantedLists';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
 import { activeSponsor } from '@/test/utils/sponsor';
 import { SPONSOR_HEADER } from '@/utils/requireSponsor';
@@ -16,6 +23,12 @@ vi.mock('@/services/rateLimit/withRateLimit', async (importOriginal) => ({
 vi.mock('@/services/wantedLists', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/services/wantedLists')>()),
 	syncWantedList: vi.fn(),
+}));
+
+vi.mock('@/services/simklSession', async (importOriginal) => ({
+	...(await importOriginal<typeof import('@/services/simklSession')>()),
+	adoptSimklTokens: vi.fn(),
+	dropSimklSession: vi.fn(),
 }));
 
 const mockRepository = vi.mocked(repository);
@@ -103,7 +116,7 @@ describe('/api/wanted/lists', () => {
 
 	it('does not keep a new Simkl list followed without a Simkl sign-in', async () => {
 		// The real read refuses a Simkl list with no sign-in; see wantedLists.test.ts.
-		vi.mocked(syncWantedList).mockRejectedValue(new ListUnreadable(SIMKL_SIGN_IN_FIRST));
+		vi.mocked(syncWantedList).mockRejectedValue(new SimklSignInNeeded(SIMKL_SIGN_IN_FIRST));
 		const res = createMockResponse();
 		await handler(call('POST', { body: { url: SIMKL_LIST } }), res);
 		expect(mockRepository.followWantedList).toHaveBeenCalledWith(
@@ -114,7 +127,77 @@ describe('/api/wanted/lists', () => {
 		);
 		expect(mockRepository.unfollowWantedList).toHaveBeenCalledWith('ZP1M', 'list-1');
 		expect(res.status).toHaveBeenCalledWith(400);
-		expect(res.json).toHaveBeenCalledWith({ error: SIMKL_SIGN_IN_FIRST });
+		expect(res.json).toHaveBeenCalledWith({
+			error: SIMKL_SIGN_IN_FIRST,
+			simklSignIn: true,
+		});
+	});
+
+	const TOKENS = {
+		access_token: 'AT',
+		refresh_token: 'RT',
+		token_type: 'Bearer',
+		expires_in: 604800,
+	};
+	const read = { name: 'My list', count: 1, added: 1, alreadyWanted: 0, overCap: 0, noImdbId: 0 };
+	const followedWith = () => vi.mocked(mockRepository.followWantedList).mock.calls[0]?.[3];
+
+	it('follows a Simkl list with the Simkl link an app sends, and never answers with it', async () => {
+		vi.mocked(adoptSimklTokens).mockResolvedValue(SESSION);
+		vi.mocked(syncWantedList).mockResolvedValue(read);
+		const res = createMockResponse();
+		await handler(call('POST', { body: { url: SIMKL_LIST, simkl: TOKENS } }), res);
+		expect(adoptSimklTokens).toHaveBeenCalledWith(TOKENS);
+		expect(followedWith()).toBe(SESSION);
+		expect(dropSimklSession).not.toHaveBeenCalled();
+		expect(res.status).toHaveBeenCalledWith(200);
+		const said = JSON.stringify(vi.mocked(res.json).mock.calls);
+		expect(said).not.toContain(SESSION);
+		expect(said).not.toContain('RT');
+	});
+
+	it('ends the link an app sent for a list that is not kept', async () => {
+		vi.mocked(adoptSimklTokens).mockResolvedValue(SESSION);
+		vi.mocked(syncWantedList).mockRejectedValue(
+			new ListUnreadable('That Simkl list is private')
+		);
+		const res = createMockResponse();
+		await handler(call('POST', { body: { url: SIMKL_LIST, simkl: TOKENS } }), res);
+		expect(dropSimklSession).toHaveBeenCalledWith(SESSION);
+		expect(res.json).toHaveBeenCalledWith({ error: 'That Simkl list is private' });
+	});
+
+	it('follows nothing with a link Simkl does not accept', async () => {
+		vi.mocked(adoptSimklTokens).mockRejectedValue(
+			new SimklError('user_token_required', 'no', 401)
+		);
+		const res = createMockResponse();
+		await handler(call('POST', { body: { url: SIMKL_LIST, simkl: TOKENS } }), res);
+		expect(res.status).toHaveBeenCalledWith(400);
+		expect(mockRepository.followWantedList).not.toHaveBeenCalled();
+	});
+
+	it('takes no Simkl link for a list of another site', async () => {
+		vi.mocked(syncWantedList).mockResolvedValue(read);
+		await handler(
+			call('POST', { body: { url: stored.url, simkl: TOKENS } }),
+			createMockResponse()
+		);
+		expect(adoptSimklTokens).not.toHaveBeenCalled();
+	});
+
+	it('reads another Simkl list with the sign-in of one already followed, but not a failed one', async () => {
+		vi.mocked(syncWantedList).mockResolvedValue(read);
+		const other = { ...stored, url: 'https://simkl.com/8199460/list/1', simklSession: SESSION };
+		mockRepository.listWantedLists = vi.fn().mockResolvedValue([other]);
+		await handler(call('POST', { body: { url: SIMKL_LIST } }), createMockResponse());
+		expect(followedWith()).toBe(SESSION);
+		vi.mocked(mockRepository.followWantedList).mockClear();
+		mockRepository.listWantedLists = vi
+			.fn()
+			.mockResolvedValue([{ ...other, error: 'Your Simkl sign-in on DMM has ended.' }]);
+		await handler(call('POST', { body: { url: SIMKL_LIST } }), createMockResponse());
+		expect(followedWith()).toBeNull();
 	});
 
 	it('follows a pasted list page, reads it at once and answers with what that did', async () => {
