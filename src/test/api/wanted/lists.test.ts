@@ -2,10 +2,11 @@ import handler from '@/pages/api/wanted/lists';
 import { checkRateLimitFor } from '@/services/rateLimit/withRateLimit';
 import { repository } from '@/services/repository';
 import { SimklError } from '@/services/simkl';
-import { adoptSimklTokens, dropSimklSession } from '@/services/simklSession';
+import { adoptSimklTokens, endListSession } from '@/services/simklSession';
 import {
 	ListUnreadable,
 	SIMKL_SIGN_IN_FIRST,
+	SimklAccountRefused,
 	SimklSignInNeeded,
 	syncWantedList,
 } from '@/services/wantedLists';
@@ -28,7 +29,7 @@ vi.mock('@/services/wantedLists', async (importOriginal) => ({
 vi.mock('@/services/simklSession', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/services/simklSession')>()),
 	adoptSimklTokens: vi.fn(),
-	dropSimklSession: vi.fn(),
+	endListSession: vi.fn(),
 }));
 
 const mockRepository = vi.mocked(repository);
@@ -149,7 +150,7 @@ describe('/api/wanted/lists', () => {
 		await handler(call('POST', { body: { url: SIMKL_LIST, simkl: TOKENS } }), res);
 		expect(adoptSimklTokens).toHaveBeenCalledWith(TOKENS);
 		expect(followedWith()).toBe(SESSION);
-		expect(dropSimklSession).not.toHaveBeenCalled();
+		expect(endListSession).not.toHaveBeenCalled();
 		expect(res.status).toHaveBeenCalledWith(200);
 		const said = JSON.stringify(vi.mocked(res.json).mock.calls);
 		expect(said).not.toContain(SESSION);
@@ -163,7 +164,7 @@ describe('/api/wanted/lists', () => {
 		);
 		const res = createMockResponse();
 		await handler(call('POST', { body: { url: SIMKL_LIST, simkl: TOKENS } }), res);
-		expect(dropSimklSession).toHaveBeenCalledWith(SESSION);
+		expect(endListSession).toHaveBeenCalledWith(SESSION);
 		expect(res.json).toHaveBeenCalledWith({ error: 'That Simkl list is private' });
 	});
 
@@ -198,6 +199,76 @@ describe('/api/wanted/lists', () => {
 			.mockResolvedValue([{ ...other, error: 'Your Simkl sign-in on DMM has ended.' }]);
 		await handler(call('POST', { body: { url: SIMKL_LIST } }), createMockResponse());
 		expect(followedWith()).toBeNull();
+	});
+
+	describe('the sign-in made for followed lists', () => {
+		const simklRow = (id: string, over = {}) => ({
+			...stored,
+			id,
+			url: `https://simkl.com/8199460/list/${id}`,
+			simklSession: SESSION,
+			...over,
+		});
+		const now = (...rows: ReturnType<typeof simklRow>[]) =>
+			vi.mocked(mockRepository.listWantedLists).mockResolvedValueOnce(rows as never);
+
+		it('outlives a failed follow while another list is read with it', async () => {
+			vi.mocked(adoptSimklTokens).mockResolvedValue(SESSION);
+			vi.mocked(syncWantedList).mockRejectedValue(new ListUnreadable('Simkl is down'));
+			now();
+			now(simklRow('9'));
+			const body = { url: SIMKL_LIST, simkl: TOKENS };
+			await handler(call('POST', { body }), createMockResponse());
+			expect(mockRepository.unfollowWantedList).toHaveBeenCalled();
+			expect(endListSession).not.toHaveBeenCalled();
+		});
+
+		it('ends with the last list read with it, not before', async () => {
+			now(simklRow('1'), simklRow('2'));
+			now(simklRow('2'));
+			await handler(call('DELETE', { query: { id: '1' } }), createMockResponse());
+			expect(endListSession).not.toHaveBeenCalled();
+			now(simklRow('2'));
+			now();
+			await handler(call('DELETE', { query: { id: '2' } }), createMockResponse());
+			expect(endListSession).toHaveBeenCalledWith(SESSION);
+		});
+
+		it('ends when the list could not be stored, or moves to a newer one', async () => {
+			vi.mocked(adoptSimklTokens).mockResolvedValue(SESSION);
+			now();
+			now();
+			mockRepository.followWantedList = vi.fn().mockRejectedValue(new Error('database'));
+			const res = createMockResponse();
+			const body = { url: SIMKL_LIST, simkl: TOKENS };
+			await handler(call('POST', { body }), res);
+			expect(res.status).toHaveBeenCalledWith(500);
+			expect(endListSession).toHaveBeenLastCalledWith(SESSION);
+
+			const old = 'o'.repeat(43);
+			vi.mocked(syncWantedList).mockResolvedValue(read);
+			mockRepository.followWantedList = vi
+				.fn()
+				.mockResolvedValue({ row: simklRow('216324'), created: false });
+			now(simklRow('216324', { simklSession: old }));
+			now(simklRow('216324'));
+			await handler(call('POST', { body }), createMockResponse());
+			expect(endListSession).toHaveBeenLastCalledWith(old);
+		});
+
+		it('asks for another account when the one of another list may not read this', async () => {
+			vi.mocked(syncWantedList).mockRejectedValue(new SimklAccountRefused('private'));
+			now(simklRow('1'));
+			const res = createMockResponse();
+			await handler(call('POST', { body: { url: SIMKL_LIST } }), res);
+			expect(res.json).toHaveBeenCalledWith({ error: 'private', simklSignIn: true });
+			// Its own account was refused: asking again would go round in circles.
+			vi.mocked(adoptSimklTokens).mockResolvedValue(SESSION);
+			now(simklRow('1'));
+			const again = createMockResponse();
+			await handler(call('POST', { body: { url: SIMKL_LIST, simkl: TOKENS } }), again);
+			expect(again.json).toHaveBeenCalledWith({ error: 'private' });
+		});
 	});
 
 	it('follows a pasted list page, reads it at once and answers with what that did', async () => {

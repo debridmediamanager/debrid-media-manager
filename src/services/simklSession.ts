@@ -22,6 +22,8 @@ export interface SimklStoredSession {
 	refreshExpiresAt: number;
 	cacheKey: string;
 	user: SimklUser;
+	/** Made for followed lists alone (`adoptSimklTokens`): no browser holds it, so it ends with the last of them. */
+	forLists?: true;
 }
 
 // Redis is a persistence/network boundary, not a trusted TypeScript object.
@@ -32,6 +34,7 @@ const storedSessionSchema = v.object({
 	refreshExpiresAt: simklTimestampSchema,
 	cacheKey: simklCacheKeySchema,
 	user: simklUserSchema,
+	forLists: v.literal(true).optional(),
 });
 export interface SimklSessionStore {
 	read(id: string): Promise<SimklStoredSession | null>;
@@ -273,17 +276,20 @@ export async function adoptSimklTokens(
 	}
 	const user = simklUserSchema.parse(await getSimklUser(tokens.access_token), { mode: 'strip' });
 	const id = createSimklSessionId();
-	await sessionStore.create(id, makeSimklSession(tokens, user));
+	await sessionStore.create(id, { ...makeSimklSession(tokens, user), forLists: true });
 	return id;
 }
-/** Ends a session and its Simkl grant. Best effort: both run out on their own. */
-export async function dropSimklSession(
+/** Ends a session made for followed lists, and its Simkl grant; a browser's own is left alone. Best effort: both run out on their own. */
+export async function endListSession(
 	id: string,
 	sessionStore: SimklSessionStore = getSimklSessionStore()
 ): Promise<void> {
-	const session = await sessionStore.remove(id).catch(() => null);
-	if (session)
-		await revokeSimklToken(session.tokens.refresh_token || session.tokens.access_token).catch(
-			() => {}
-		);
+	try {
+		if (!(await sessionStore.read(id))?.forLists) return;
+		const session = await sessionStore.remove(id);
+		if (session)
+			await revokeSimklToken(session.tokens.refresh_token || session.tokens.access_token);
+	} catch {
+		// It expires by itself.
+	}
 }

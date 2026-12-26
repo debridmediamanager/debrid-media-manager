@@ -3,11 +3,12 @@ import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/with
 import { repository as db } from '@/services/repository';
 import { SimklError } from '@/services/simkl';
 import { sessionId as simklSessionId } from '@/services/simklProxy';
-import { adoptSimklTokens, dropSimklSession } from '@/services/simklSession';
+import { adoptSimklTokens, endListSession } from '@/services/simklSession';
 import {
 	LIST_URL_HELP,
 	ListUnreadable,
 	parseListUrl,
+	SimklAccountRefused,
 	SimklSignInNeeded,
 	syncWantedList,
 	type ListSyncResult,
@@ -43,11 +44,18 @@ const toResponse = (row: WantedListRow): WantedListResponse => ({
 	error: row.error,
 });
 
-/** The newest Simkl sign-in this sponsor's other lists are read with, for a Simkl list not followed yet. */
-async function siblingSimklSession(shortId: string, url: string): Promise<string | null> {
-	const lists = await db.listWantedLists(shortId);
-	if (lists.some((list) => list.url === url)) return null;
+/** The newest Simkl sign-in the sponsor's lists are read with. */
+function siblingSimklSession(lists: WantedListRow[]): string | null {
 	return lists.filter((list) => list.simklSession && !list.error).at(-1)?.simklSession ?? null;
+}
+
+/** Ends a sign-in made for followed lists once none of the sponsor's is read with it any more. */
+async function releaseSimklSession(shortId: string, session: string | null | undefined) {
+	if (!session) return;
+	const lists = await db.listWantedLists(shortId).catch(() => null);
+	if (lists && !lists.some((list) => list.simklSession === session)) {
+		await endListSession(session);
+	}
 }
 
 /**
@@ -81,7 +89,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			// and a new one is refused by the read below and not kept.
 			let simklSession: string | null = null;
 			let adopted: string | null = null;
+			let borrowed = false;
+			let before: string | null = null;
 			if (parsed.source === 'simkl') {
+				const lists = await db.listWantedLists(payload.shortId);
 				simklSession = simklSessionId(req.headers) ?? null;
 				if (!simklSession && simkl !== undefined) {
 					try {
@@ -93,26 +104,44 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 							.json({ error: 'Simkl did not accept that sign-in. Try again.' });
 					}
 				}
-				simklSession ??= await siblingSimklSession(payload.shortId, parsed.url);
+				const followed = lists.find((list) => list.url === parsed.url);
+				before = followed?.simklSession ?? null;
+				if (!simklSession && !followed) {
+					simklSession = siblingSimklSession(lists);
+					borrowed = simklSession !== null;
+				}
 			}
-			const { row, created } = await db.followWantedList(
-				payload.shortId,
-				parsed.url,
-				parsed.label,
-				simklSession
-			);
+			let followed: Awaited<ReturnType<typeof db.followWantedList>>;
+			try {
+				followed = await db.followWantedList(
+					payload.shortId,
+					parsed.url,
+					parsed.label,
+					simklSession
+				);
+			} catch (error) {
+				await releaseSimklSession(payload.shortId, adopted);
+				throw error;
+			}
+			const { row, created } = followed;
+			if (before !== simklSession && simklSession) {
+				await releaseSimklSession(payload.shortId, before);
+			}
 			let result: ListSyncResult;
 			try {
 				result = await syncWantedList(row);
 			} catch (error) {
 				// A list that cannot be read is not followed; one already followed keeps its error.
 				if (created) await db.unfollowWantedList(payload.shortId, row.id);
-				// Sent for a list that is not kept, so nothing would ever use or end it.
-				if (created && adopted) await dropSimklSession(adopted);
+				if (created) await releaseSimklSession(payload.shortId, adopted);
 				if (error instanceof ListUnreadable) {
 					return res.status(created ? 400 : 502).json({
 						error: error.message,
-						...(error instanceof SimklSignInNeeded ? { simklSignIn: true } : {}),
+						// Read with the sign-in of another list: an account of its own may do.
+						...(error instanceof SimklSignInNeeded ||
+						(borrowed && error instanceof SimklAccountRefused)
+							? { simklSignIn: true }
+							: {}),
 					});
 				}
 				throw error;
@@ -125,7 +154,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		if (req.method === 'DELETE') {
 			const id = typeof req.query.id === 'string' ? req.query.id : '';
 			if (!id) return res.status(400).json({ error: 'Expected ?id=' });
+			const session = (await db.listWantedLists(payload.shortId)).find(
+				(list) => list.id === id
+			)?.simklSession;
 			await db.unfollowWantedList(payload.shortId, id);
+			await releaseSimklSession(payload.shortId, session);
 			return res.status(200).json({ ok: true });
 		}
 

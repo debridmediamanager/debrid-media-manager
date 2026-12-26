@@ -9,7 +9,7 @@ import type { SimklSessionStore, SimklStoredSession } from './simklSession';
 import {
 	adoptSimklTokens,
 	createSimklSessionId,
-	dropSimklSession,
+	endListSession,
 	makeSimklSession,
 	SIMKL_SESSION_COOKIE,
 } from './simklSession';
@@ -238,9 +238,18 @@ describe('a Simkl link an app hands over', () => {
 		const kept = await store.read(id);
 		expect(kept?.user.account.id).toBe(userSettings200.account.id);
 		expect(kept?.tokens.refresh_token).toBe(token200.refresh_token);
-		await dropSimklSession(id, store);
+		await endListSession(id, store);
 		expect(await store.read(id)).toBeNull();
 		expect(String(fetcher.mock.calls[1][0])).toContain('/oauth2/revoke');
+	});
+	it("leaves a browser's own sign-in alone", async () => {
+		const store = memoryStore();
+		const fetcher = responses();
+		const id = createSimklSessionId();
+		await store.create(id, makeSimklSession(token200, sessionUser));
+		await endListSession(id, store);
+		expect(await store.read(id)).not.toBeNull();
+		expect(fetcher).not.toHaveBeenCalled();
 	});
 	it('is refused when Simkl does not know it, or it could not be renewed', async () => {
 		const store = memoryStore();

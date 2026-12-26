@@ -135,6 +135,9 @@ export interface ListRead {
 /** The list cannot be read, for a reason the sponsor can act on; the message is shown to them. */
 export class ListUnreadable extends Error {}
 
+/** A Simkl list this Simkl account cannot read; another one might. */
+export class SimklAccountRefused extends ListUnreadable {}
+
 /** A Simkl list with no working DMM Simkl sign-in to read it with. */
 export class SimklSignInNeeded extends ListUnreadable {}
 
@@ -321,7 +324,7 @@ async function readSimkl(
 	} catch (error) {
 		if (!(error instanceof SimklError)) throw new ListUnreadable('Simkl could not be read');
 		if (error.isPremiumOnly) {
-			throw new ListUnreadable(
+			throw new SimklAccountRefused(
 				'Simkl gives list items only to PRO and VIP members, so this list cannot be read with your Simkl account'
 			);
 		}
@@ -330,7 +333,8 @@ async function readSimkl(
 				'Your Simkl sign-in on DMM has ended. Sign in to Simkl on DMM again, then follow the list again'
 			);
 		}
-		if (error.code === 'private_list') throw new ListUnreadable('That Simkl list is private');
+		if (error.code === 'private_list')
+			throw new SimklAccountRefused('That Simkl list is private');
 		if (error.status === 404) throw new ListUnreadable('Simkl has no such list');
 		throw new ListUnreadable(`Simkl could not be read (${error.status})`);
 	}
