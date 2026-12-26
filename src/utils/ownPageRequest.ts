@@ -33,7 +33,8 @@ export function validateOwnPageRequest(req: NextApiRequest, res: NextApiResponse
  * A native app rather than a browser: it sends neither `Sec-Fetch-Site` nor `Origin`,
  * while a browser sends at least one on any write, and every write a page can make to
  * another site carries `Origin`. Anyone can send neither, so only together with a provider
- * login the route verifies: browser-state, and the library identification and stored probes
+ * login the route verifies: browser-state, /api/challenge (whose token then stands for that
+ * login, see utils/appToken), and the library identification and stored probes
  * the DMM Mobile app names and describes its user's own library with (Ben's call,
  * 2026-11-12). Never on its own.
  */

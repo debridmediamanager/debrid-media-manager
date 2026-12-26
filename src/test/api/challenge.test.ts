@@ -49,10 +49,10 @@ describe('GET /api/challenge', () => {
 		expect(res.setHeader).toHaveBeenCalledWith('Cache-Control', 'no-store, private');
 	});
 
-	it('rejects non-GET methods', async () => {
+	it("rejects methods other than GET and the app's POST", async () => {
 		const res = createMockResponse();
 
-		await handler(createMockRequest({ method: 'POST' }), res);
+		await handler(createMockRequest({ method: 'PUT' }), res);
 
 		expect(res.status).toHaveBeenCalledWith(405);
 	});

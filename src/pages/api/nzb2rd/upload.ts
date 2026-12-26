@@ -3,8 +3,8 @@ import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRa
 import { repository as db } from '@/services/repository';
 import { MAX_NZB_BYTES } from '@/services/sabnzbdProxy';
 import { BLOCKED_MESSAGE, isNzbBlocked } from '@/services/takedown/blocklist';
+import { validatePageOrAppRequest } from '@/utils/appToken';
 import { safeNzbName } from '@/utils/nzbName';
-import { validateOwnPageRequest } from '@/utils/ownPageRequest';
 import { sponsorIdOfRequest } from '@/utils/requireSponsor';
 import { safeReturnPath } from '@/utils/transferContext';
 import type { NextApiRequest, NextApiResponse } from 'next';
@@ -23,7 +23,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	if (req.method !== 'POST') {
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
-	if (!validateOwnPageRequest(req, res)) return;
+	if (!validatePageOrAppRequest(req, res)) return;
 
 	const { nzbText, name, rdKey, oauth, imdbId, returnPath } = req.body ?? {};
 	if (typeof nzbText !== 'string' || !nzbText.trim()) {

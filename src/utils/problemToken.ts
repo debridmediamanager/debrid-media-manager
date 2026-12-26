@@ -26,10 +26,14 @@ function sign(token: string, secret: string): string {
  * The nonce is hex rather than base64url so the `<nonce>-<unixSeconds>` shape
  * stays unambiguously splittable on `-`; base64url's alphabet contains one.
  */
-export function mintProblemToken(secret: string, now: number = Date.now()): [string, string] {
+export function mintProblemToken(
+	secret: string,
+	now: number = Date.now(),
+	prefix = ''
+): [string, string] {
 	const timestamp = Math.floor(now / 1000);
 	const nonce = crypto.randomBytes(16).toString('hex');
-	const token = `${nonce}-${timestamp}`;
+	const token = `${prefix}${nonce}-${timestamp}`;
 	return [token, sign(token, secret)];
 }
 

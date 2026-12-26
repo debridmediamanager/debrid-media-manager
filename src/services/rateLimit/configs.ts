@@ -14,6 +14,10 @@
 // with default, so an /api/challenge call drained the budget /api/proxy/stream
 // was about to spend.
 export const RATE_LIMIT_CONFIGS = {
+	// Search tokens minted for the DMM Mobile app, per provider account whatever its address
+	// (/api/challenge). A token lasts 30 minutes and the app reuses it for 25, so a phone, a
+	// tablet and a TV on one account stay far below this; a login shared by scrapers does not.
+	appToken: { name: 'appToken', rateLimit: 12, windowSeconds: 3600 },
 	// The DMM Cast stream lists, per viewer *and requested item* (see
 	// extractIdentifier). Keyed on the viewer alone it refused Stremio's
 	// next-episode prefetch whenever play was pressed within five seconds of

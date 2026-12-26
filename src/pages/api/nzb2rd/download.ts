@@ -4,6 +4,7 @@ import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRa
 import { BLOCKED_MESSAGE, isNzbBlocked } from '@/services/takedown/blocklist';
 import { asTokens, orderCopies } from '@/services/usenetCopies';
 import { openReleaseId } from '@/services/usenetReleaseIds';
+import { validatePageOrAppRequest } from '@/utils/appToken';
 import { getClientIpFromRequest } from '@/utils/clientIp';
 import { nzbAttachment, safeNzbName } from '@/utils/nzbName';
 import {
@@ -12,7 +13,6 @@ import {
 	sanitizeNzbAsync,
 	withAlternatesMeta,
 } from '@/utils/nzbSanitize';
-import { validateOwnPageRequest } from '@/utils/ownPageRequest';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 /**
@@ -42,7 +42,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
 	// Each grab spends a download from DMM's indexer accounts. Tools use Newznab.
-	if (!isNzb2rdHost(req) && !validateOwnPageRequest(req, res)) return;
+	if (!isNzb2rdHost(req) && !validatePageOrAppRequest(req, res)) return;
 
 	const { id, title } = req.query;
 

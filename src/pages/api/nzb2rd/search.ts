@@ -6,7 +6,7 @@ import { withoutBlockedReleases } from '@/services/takedown/blocklist';
 import { resolveTvdbId } from '@/services/tvdbLookup';
 import { recordCopies } from '@/services/usenetCopies';
 import { sealResults } from '@/services/usenetReleaseIds';
-import { validateOwnPageRequest } from '@/utils/ownPageRequest';
+import { validatePageOrAppRequest } from '@/utils/appToken';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 /** What the browser gets: nothing under a copyright notice, and no indexer's own ids. */
@@ -42,7 +42,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
 	// The Usenet tab's own search. Tools use Newznab, which needs a sponsorship.
-	if (!validateOwnPageRequest(req, res)) return;
+	if (!validatePageOrAppRequest(req, res)) return;
 
 	const { imdbId, seasonNum, title } = req.query;
 	if (!isValidImdbId(imdbId)) {
