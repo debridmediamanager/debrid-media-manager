@@ -1,8 +1,8 @@
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { getTorrentInfo } from '@/services/realDebrid';
 import { repository as db } from '@/services/repository';
+import { validatePageOrAppRequest } from '@/utils/appToken';
 import { isRdBlockedName } from '@/utils/deInfringe';
-import { validateOwnPageRequest } from '@/utils/ownPageRequest';
 import { validateProblemToken } from '@/utils/problemToken';
 import { NextApiRequest, NextApiResponse } from 'next';
 
@@ -24,7 +24,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	if (req.method !== 'POST') {
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
-	if (!validateOwnPageRequest(req, res)) return;
+	if (!validatePageOrAppRequest(req, res)) return;
 
 	try {
 		const { dmmProblemKey, solution, hash, reason, rdKey, torrentId } = req.body ?? {};

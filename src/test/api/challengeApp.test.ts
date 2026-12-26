@@ -1,3 +1,8 @@
+import availability from '@/pages/api/availability';
+import availabilityAd from '@/pages/api/availability/ad';
+import availabilityDl from '@/pages/api/availability/dl';
+import availabilityDlRemove from '@/pages/api/availability/dl/remove';
+import availabilityRemove from '@/pages/api/availability/remove';
 import challenge from '@/pages/api/challenge';
 import download from '@/pages/api/nzb2rd/download';
 import search from '@/pages/api/nzb2rd/search';
@@ -39,7 +44,15 @@ const ROUTES: [string, NextApiHandler, string, object][] = [
 	['nzb2rd/download', download, 'GET', { query: { id: 'ds:abc123' } }],
 	['nzb2rd/upload', upload, 'POST', { body: {} }],
 	['torrents/mediainfo', mediainfo, 'GET', { query: { hash: 'x' } }],
+	['availability', availability, 'POST', { body: {} }],
+	['availability/remove', availabilityRemove, 'POST', { body: {} }],
+	['availability/ad', availabilityAd, 'POST', { body: {} }],
+	['availability/dl', availabilityDl, 'POST', { body: {} }],
+	['availability/dl/remove', availabilityDlRemove, 'POST', { body: {} }],
 ];
+/** The availability routes want the token in the body as well: with a good one there, only the gate can answer 403. */
+const withToken = (rest: object, token: string, hash: string) =>
+	'body' in rest ? { body: { dmmProblemKey: token, solution: hash } } : rest;
 
 describe('POST /api/challenge for the DMM Mobile app', () => {
 	const originalEnv = process.env;
@@ -89,7 +102,8 @@ describe('POST /api/challenge for the DMM Mobile app', () => {
 		const { token, hash } = (await mint())._getData() as { token: string; hash: string };
 		const held = { 'x-dmm-app-token': token, 'x-dmm-app-hash': hash };
 		expect(
-			(await call(handler, method, { ...app(), ...held }, rest)).status
+			(await call(handler, method, { ...app(), ...held }, withToken(rest, token, hash)))
+				.status
 		).not.toHaveBeenCalledWith(403);
 	});
 
@@ -107,7 +121,12 @@ describe('POST /api/challenge for the DMM Mobile app', () => {
 			{ 'x-dmm-app-token': token, 'x-dmm-app-hash': hash, 'sec-fetch-site': 'cross-site' },
 		];
 		for (const headers of refused) {
-			const res = await call(handler, method, { ...app(), ...headers }, rest);
+			const res = await call(
+				handler,
+				method,
+				{ ...app(), ...headers },
+				withToken(rest, token, hash)
+			);
 			expect(res.status).toHaveBeenCalledWith(403);
 		}
 	});

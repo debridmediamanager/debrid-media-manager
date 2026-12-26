@@ -2,7 +2,7 @@ import { biggestFileNames, REFUSAL_MESSAGES } from '@/services/database/releaseT
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { getTorrentInfo } from '@/services/realDebrid';
 import { repository as db } from '@/services/repository';
-import { validateOwnPageRequest } from '@/utils/ownPageRequest';
+import { validatePageOrAppRequest } from '@/utils/appToken';
 import { validateProblemToken } from '@/utils/problemToken';
 import { mostlyVideo } from '@/utils/selectable';
 import { NextApiRequest, NextApiResponse } from 'next';
@@ -18,7 +18,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	if (req.method !== 'POST') {
 		return res.status(405).json({ error: 'Method not allowed' });
 	}
-	if (!validateOwnPageRequest(req, res)) return;
+	if (!validatePageOrAppRequest(req, res)) return;
 
 	try {
 		const { dmmProblemKey, solution, rdKey, torrentId, imdbId } = req.body ?? {};
