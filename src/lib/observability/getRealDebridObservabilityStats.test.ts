@@ -67,6 +67,30 @@ beforeEach(() => {
 });
 
 describe('getRealDebridObservabilityStatsFromDb', () => {
+	// Rows stored before the key was left out of them still hold it, and anyone can read this answer.
+	it('hides the key in Torrentio checks stored with it', async () => {
+		mockGetRecentTorrentioChecks.mockResolvedValue([
+			{
+				ok: false,
+				latencyMs: 1,
+				error: 'failed https://torrentio.strem.fun/resolve/realdebrid/SECRETKEY/a',
+				urls: [
+					{
+						url: 'https://torrentio.strem.fun/resolve/realdebrid/SECRETKEY/a/null/0/F.mkv',
+					},
+				],
+				checkedAt: new Date(),
+			},
+		] as any);
+
+		const result = await getRealDebridObservabilityStatsFromDb();
+
+		expect(JSON.stringify(result)).not.toContain('SECRETKEY');
+		expect(result.torrentio?.recentChecks[0].urls[0].url).toBe(
+			'https://torrentio.strem.fun/resolve/realdebrid/***/a/null/0/F.mkv'
+		);
+	});
+
 	it('returns complete stats structure', async () => {
 		const result = await getRealDebridObservabilityStatsFromDb();
 

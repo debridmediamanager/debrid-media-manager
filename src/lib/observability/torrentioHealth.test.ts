@@ -26,6 +26,7 @@ vi.mock('socks-proxy-agent', () => ({
 	SocksProxyAgent: vi.fn(),
 }));
 
+import { repository } from '@/services/repository';
 import axios from 'axios';
 import {
 	__testing,
@@ -324,5 +325,30 @@ describe('runTorrentioHealthCheckNow key', () => {
 		const resolved = mockAxiosHead.mock.calls.map(([url]) => String(url));
 		expect(resolved.some((url) => url.includes('/realdebrid/torrentio-only-key/'))).toBe(true);
 		expect(resolved.some((url) => url.includes('dmm-01-key'))).toBe(false);
+	});
+
+	// The checks are served to anyone by /api/observability/real-debrid, which gave this key away.
+	it('stores what it checked without the key', async () => {
+		process.env.TORRENTIO_HEALTH_RD_KEY = 'torrentio-only-key';
+		vi.mocked(axios.get).mockImplementation(async (url: string) =>
+			url.includes('ipify')
+				? ({ data: { ip: '185.220.100.243' } } as any)
+				: ({
+						status: 200,
+						data: {
+							streams: [{ infoHash: 'a'.repeat(40), fileIdx: 0, title: 'Film' }],
+						},
+					} as any)
+		);
+		mockAxiosHead.mockRejectedValue(
+			new Error('failed https://torrentio.strem.fun/resolve/realdebrid/torrentio-only-key/a')
+		);
+		vi.mocked(repository.recordTorrentioCheckResult).mockClear();
+
+		await runTorrentioHealthCheckNow();
+
+		const [stored] = vi.mocked(repository.recordTorrentioCheckResult).mock.calls[0];
+		expect(stored.urls.some((u) => u.url.includes('/resolve/realdebrid/***/'))).toBe(true);
+		expect(JSON.stringify(stored)).not.toContain('torrentio-only-key');
 	});
 });

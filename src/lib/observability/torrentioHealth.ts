@@ -8,6 +8,7 @@
 import { repository } from '@/services/repository';
 import axios from 'axios';
 import { SocksProxyAgent } from 'socks-proxy-agent';
+import { redactCheck } from './redactResolveKey';
 
 const REQUEST_TIMEOUT_MS = 10000;
 const TOR_MAX_RETRIES = 3;
@@ -453,7 +454,7 @@ async function executeCheck(): Promise<void> {
 
 	checkInProgress = true;
 	try {
-		const result = await runTorrentioCheck(rdKey);
+		const result = redactCheck(await runTorrentioCheck(rdKey));
 
 		// Record individual check result
 		await repository.recordTorrentioCheckResult({

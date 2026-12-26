@@ -1,5 +1,6 @@
 import { RdOverallStats } from '@/services/database/rdOperational';
 import { repository } from '@/services/repository';
+import { redactCheck } from './redactResolveKey';
 
 import {
 	getStreamMetricsFromDb,
@@ -107,7 +108,7 @@ export async function getRealDebridObservabilityStatsFromDb(): Promise<RealDebri
 		rdApi: rdStats,
 		torrentio: {
 			inProgress: isTorrentioHealthCheckInProgress(),
-			recentChecks: torrentioChecks.map((check) => ({
+			recentChecks: torrentioChecks.map(redactCheck).map((check) => ({
 				ok: check.ok,
 				latencyMs: check.latencyMs,
 				error: check.error,
