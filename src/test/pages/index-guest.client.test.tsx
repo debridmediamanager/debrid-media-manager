@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -303,5 +303,73 @@ describe('IndexPage in guest mode', () => {
 		render(<IndexPage />);
 
 		expect(screen.getByText('Debrid services').closest('details')?.open).toBe(true);
+	});
+
+	// Folded, the section used to give no hint of which services were signed in.
+	it('names the signed-in services on the folded header', () => {
+		currentUserMock.mockReturnValue({
+			...signedOutFixture,
+			rdUser: { username: 'demo' },
+			hasRDAuth: true,
+			ptUser: { username: 'demo' },
+			hasPTAuth: true,
+		});
+
+		render(<IndexPage />);
+
+		const summary = screen.getByText('Debrid services').closest('summary')!;
+		expect(summary).toHaveTextContent(
+			/^Debrid services Real-Debrid signed in put\.io signed in$/
+		);
+		expect(screen.getByText('Debrid services').closest('details')?.open).toBe(false);
+	});
+
+	it('marks a service that failed to load apart from the signed-in ones', () => {
+		currentUserMock.mockReturnValue({
+			...signedOutFixture,
+			rdUser: { username: 'demo' },
+			hasRDAuth: true,
+			tbError: new Error('429'),
+			hasTBAuth: true,
+		});
+
+		render(<IndexPage />);
+
+		expect(screen.getByTestId('connected-rd')).toHaveTextContent(/^Real-Debrid signed in$/);
+		expect(screen.getByTestId('connected-tb')).toHaveTextContent(/^TorBox failed$/);
+	});
+
+	// The page stops waiting for a slow provider after five seconds; its sign-in
+	// must not look missing until the profile arrives.
+	it('names a service whose profile is still loading once the page stops waiting', () => {
+		vi.useFakeTimers();
+		try {
+			currentUserMock.mockReturnValue({
+				...signedOutFixture,
+				rdUser: { username: 'demo' },
+				hasRDAuth: true,
+				hasTBAuth: true,
+			});
+
+			render(<IndexPage />);
+			act(() => {
+				vi.advanceTimersByTime(5000);
+			});
+
+			expect(screen.getByTestId('connected-tb')).toHaveTextContent(/^TorBox loading$/);
+			expect(screen.getByText('Debrid services').closest('details')?.open).toBe(false);
+		} finally {
+			vi.useRealTimers();
+		}
+	});
+
+	it('shows no service on the header for a guest', () => {
+		localStorage.setItem(GUEST_MODE_KEY, 'true');
+		localStorage.setItem('dmm:sponsorToken', '"token"');
+
+		render(<IndexPage />);
+
+		const summary = screen.getByText('Connect a debrid service').closest('summary');
+		expect(summary).toHaveTextContent(/^Connect a debrid service$/);
 	});
 });

@@ -19,6 +19,7 @@ import { getTerms } from '@/utils/browseTerms';
 import { useGuestMode } from '@/utils/guestMode';
 import { handleLogout } from '@/utils/logout';
 import { checkPremiumStatus } from '@/utils/premiumCheck';
+import { providerColors } from '@/utils/providerColors';
 import { beginSimklLogin } from '@/utils/simklLogin';
 import { HOME_STRUCTURED_DATA, HOME_TITLE, SITE_URL } from '@/utils/siteMeta';
 import { genericToastOptions, toasterPosition } from '@/utils/toastOptions';
@@ -27,7 +28,7 @@ import { FileCode, Settings } from 'lucide-react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Toaster, toast } from 'react-hot-toast';
 import StartPage from './start';
 
@@ -286,15 +287,21 @@ function IndexPage() {
 	const actionButtonClasses =
 		'haptic-sm w-full rounded border-2 border-gray-500 bg-gray-800/30 px-4 py-2 text-sm font-medium text-gray-100 transition-colors hover:bg-gray-700/50';
 
-	const debridServiceFailed = !!(
-		rdError ||
-		adError ||
-		tbError ||
-		pmError ||
-		ocError ||
-		dlError ||
-		ptError
+	// Every service with a sign-in, whether its profile loaded, failed or is still due
+	// (the page stops waiting after PROFILE_WAIT_MS).
+	const debridServices = [
+		{ id: 'rd', name: 'Real-Debrid', hasAuth: hasRDAuth, user: rdUser, error: rdError },
+		{ id: 'ad', name: 'AllDebrid', hasAuth: hasADAuth, user: adUser, error: adError },
+		{ id: 'tb', name: 'TorBox', hasAuth: hasTBAuth, user: tbUser, error: tbError },
+		{ id: 'pm', name: 'Premiumize', hasAuth: hasPMAuth, user: pmUser, error: pmError },
+		{ id: 'oc', name: 'Offcloud', hasAuth: hasOCAuth, user: ocUser, error: ocError },
+		{ id: 'dl', name: 'Debrid-Link', hasAuth: hasDLAuth, user: dlUser, error: dlError },
+		{ id: 'pt', name: 'put.io', hasAuth: hasPTAuth, user: ptUser, error: ptError },
+	] as const;
+	const connectedServices = debridServices.filter(
+		({ hasAuth, user, error }) => hasAuth || user || error
 	);
+	const debridServiceFailed = connectedServices.some(({ error }) => error);
 
 	const debridServiceCards = (
 		<>
@@ -463,6 +470,29 @@ function IndexPage() {
 							>
 								<summary className="haptic-sm cursor-pointer px-4 py-2 text-sm font-medium text-gray-100 transition-colors hover:bg-gray-700/50">
 									{isGuest ? 'Connect a debrid service' : 'Debrid services'}
+									{/* Inline, not flex: a flex summary loses its disclosure arrow. */}
+									{connectedServices.map(({ id, name, user, error }) => (
+										<Fragment key={id}>
+											{' '}
+											<span
+												data-testid={`connected-${id}`}
+												className={`ml-1 inline-block rounded border px-1.5 text-xs whitespace-nowrap ${
+													error
+														? 'border-red-500 bg-red-900/30 text-red-100'
+														: `${providerColors[id].panel} ${providerColors[id].accent}`
+												}`}
+											>
+												{name}
+												{error ? (
+													' failed'
+												) : user ? (
+													<span className="sr-only"> signed in</span>
+												) : (
+													' loading'
+												)}
+											</span>
+										</Fragment>
+									))}
 								</summary>
 								<div className="grid grid-cols-1 gap-3 p-3 pt-0">
 									{debridServiceCards}
