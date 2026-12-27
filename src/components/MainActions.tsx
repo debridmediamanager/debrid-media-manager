@@ -32,13 +32,28 @@ export function MainActions({
 	isGuest = false,
 }: MainActionsProps) {
 	const castButtons = [
-		{ enabled: rdUser, href: '/stremio', code: 'RD', colors: providerColors.rd },
-		{ enabled: tbUser, href: '/stremio-torbox', code: 'TB', colors: providerColors.tb },
-		{ enabled: adUser, href: '/stremio-alldebrid', code: 'AD', colors: providerColors.ad },
-		{ enabled: pmUser, href: '/stremio-premiumize', code: 'PM', colors: providerColors.pm },
-		{ enabled: ocUser, href: '/stremio-offcloud', code: 'OC', colors: providerColors.oc },
-		{ enabled: dlUser, href: '/stremio-debridlink', code: 'DL', colors: providerColors.dl },
-		{ enabled: enUser, href: '/stremio-easynews', code: 'EN', colors: providerColors.en },
+		{ enabled: rdUser, href: '/stremio', name: 'Real-Debrid', colors: providerColors.rd },
+		{ enabled: tbUser, href: '/stremio-torbox', name: 'TorBox', colors: providerColors.tb },
+		{
+			enabled: adUser,
+			href: '/stremio-alldebrid',
+			name: 'AllDebrid',
+			colors: providerColors.ad,
+		},
+		{
+			enabled: pmUser,
+			href: '/stremio-premiumize',
+			name: 'Premiumize',
+			colors: providerColors.pm,
+		},
+		{ enabled: ocUser, href: '/stremio-offcloud', name: 'Offcloud', colors: providerColors.oc },
+		{
+			enabled: dlUser,
+			href: '/stremio-debridlink',
+			name: 'Debrid-Link',
+			colors: providerColors.dl,
+		},
+		{ enabled: enUser, href: '/stremio-easynews', name: 'Easynews', colors: providerColors.en },
 	].filter(({ enabled }) => enabled);
 
 	// Every action here needs a provider account, so a guest gets none of them:
@@ -82,26 +97,27 @@ export function MainActions({
 				</div>
 			)}
 
-			{/* Second row: Cast. One provider keeps its full button; two or more
-			    share one row of provider chips, which used to take up to two
-			    rows of six "Cast for XX" buttons. */}
+			{/* Second row: Cast. One provider keeps its full button, which
+			    takes the width its name needs on a phone; two or more
+			    share a block of chips with the provider names, which wrap to
+			    more lines when they do not all fit. */}
 			{castButtons.length === 1 && (
-				<div className="grid w-full grid-cols-2 gap-3">
+				<div className="grid w-full grid-cols-[auto_1fr] gap-3 sm:grid-cols-2">
 					{castButtons.map((button) => (
 						<Link
 							key={button.href}
 							href={button.href}
-							className={`haptic flex items-center justify-center gap-2 rounded-md border px-1 py-2 whitespace-nowrap transition-colors ${button.colors.button} sm:px-3`}
+							className={`haptic flex items-center justify-center gap-2 rounded-md border px-2 py-2 text-sm whitespace-nowrap transition-colors ${button.colors.button} sm:px-3 sm:text-base`}
 						>
 							<Sparkles
 								className={`mr-1 hidden h-4 w-4 sm:inline-block ${button.colors.accent}`}
 							/>
-							{`Cast for ${button.code}`}
+							{`Cast for ${button.name}`}
 						</Link>
 					))}
 					<Link
 						href="/kodi"
-						className="haptic flex items-center justify-center gap-2 rounded-md border border-blue-500 bg-blue-900/30 px-1 py-2 whitespace-nowrap text-blue-100 transition-colors hover:bg-blue-800/50 sm:px-3"
+						className="haptic flex items-center justify-center gap-2 rounded-md border border-blue-500 bg-blue-900/30 px-2 py-2 text-sm whitespace-nowrap text-blue-100 transition-colors hover:bg-blue-800/50 sm:px-3 sm:text-base"
 					>
 						<Tv className="mr-1 hidden h-4 w-4 text-blue-400 sm:inline-block" />
 						Watch in Kodi
@@ -114,17 +130,19 @@ export function MainActions({
 						<Sparkles className="h-4 w-4 text-gray-400" aria-hidden="true" />
 						Cast
 					</span>
-					{castButtons.map((button) => (
-						<Link
-							key={button.href}
-							href={button.href}
-							aria-label={`Cast for ${button.code}`}
-							title={`Cast for ${button.code}`}
-							className={`haptic flex min-w-0 flex-1 items-center justify-center rounded-md border py-2 text-sm font-semibold transition-colors ${button.colors.button}`}
-						>
-							{button.code}
-						</Link>
-					))}
+					<div className="flex min-w-0 flex-1 flex-wrap gap-2">
+						{castButtons.map((button) => (
+							<Link
+								key={button.href}
+								href={button.href}
+								aria-label={`Cast for ${button.name}`}
+								title={`Cast for ${button.name}`}
+								className={`haptic flex flex-1 items-center justify-center rounded-md border px-2 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${button.colors.button}`}
+							>
+								{button.name}
+							</Link>
+						))}
+					</div>
 				</div>
 			)}
 

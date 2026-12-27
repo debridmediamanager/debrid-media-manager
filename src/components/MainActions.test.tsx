@@ -118,7 +118,7 @@ describe('MainActions', () => {
 			/>
 		);
 
-		const castLink = screen.getByRole('link', { name: /cast for rd/i });
+		const castLink = screen.getByRole('link', { name: /cast for real-debrid/i });
 		expect(castLink.getAttribute('href')).toBe('/stremio');
 	});
 
@@ -135,7 +135,7 @@ describe('MainActions', () => {
 			/>
 		);
 
-		const castLink = screen.getByRole('link', { name: /cast for tb/i });
+		const castLink = screen.getByRole('link', { name: /cast for torbox/i });
 		expect(castLink.getAttribute('href')).toBe('/stremio-torbox');
 	});
 
@@ -152,7 +152,7 @@ describe('MainActions', () => {
 			/>
 		);
 
-		const castLink = screen.getByRole('link', { name: /cast for ad/i });
+		const castLink = screen.getByRole('link', { name: /cast for alldebrid/i });
 		expect(castLink.getAttribute('href')).toBe('/stremio-alldebrid');
 	});
 
@@ -169,7 +169,7 @@ describe('MainActions', () => {
 			/>
 		);
 
-		const castLink = screen.getByRole('link', { name: /cast for pm/i });
+		const castLink = screen.getByRole('link', { name: /cast for premiumize/i });
 		expect(castLink.getAttribute('href')).toBe('/stremio-premiumize');
 	});
 
@@ -187,7 +187,7 @@ describe('MainActions', () => {
 			/>
 		);
 
-		const castLink = screen.getByRole('link', { name: /cast for en/i });
+		const castLink = screen.getByRole('link', { name: /cast for easynews/i });
 		expect(castLink.getAttribute('href')).toBe('/stremio-easynews');
 	});
 
@@ -205,7 +205,7 @@ describe('MainActions', () => {
 				isLoading={false}
 			/>
 		);
-		expect(screen.getByRole('link', { name: /cast for en/i })).toHaveAttribute(
+		expect(screen.getByRole('link', { name: /cast for easynews/i })).toHaveAttribute(
 			'href',
 			'/stremio-easynews'
 		);
@@ -225,17 +225,30 @@ describe('MainActions', () => {
 			/>
 		);
 
-		const castLink = screen.getByRole('link', { name: /cast for oc/i });
+		const castLink = screen.getByRole('link', { name: /cast for offcloud/i });
 		expect(castLink.getAttribute('href')).toBe('/stremio-offcloud');
 	});
 
-	// Up to six "Cast for XX" buttons took two rows. Two or more providers now
-	// share one row of chips named by provider code, each still announced and
-	// titled with its full "Cast for XX" label.
+	// Two or more providers share a block of chips showing the full provider name,
+	// each announced and titled "Cast for <name>". Codes like RD and EN were unclear.
 	it.each([
-		[{ pmUser: false, ocUser: false, dlUser: false }, ['RD', 'TB', 'AD']],
-		[{ pmUser: true, ocUser: true, dlUser: true }, ['RD', 'TB', 'AD', 'PM', 'OC', 'DL']],
-	])('lays every cast provider out on one chip row for %o', (flags, codes) => {
+		[
+			{ pmUser: false, ocUser: false, dlUser: false, enUser: false },
+			['Real-Debrid', 'TorBox', 'AllDebrid'],
+		],
+		[
+			{ pmUser: true, ocUser: true, dlUser: true, enUser: true },
+			[
+				'Real-Debrid',
+				'TorBox',
+				'AllDebrid',
+				'Premiumize',
+				'Offcloud',
+				'Debrid-Link',
+				'Easynews',
+			],
+		],
+	])('lays every cast provider out as named chips for %o', (flags, names) => {
 		const { container } = render(
 			<MainActions
 				rdUser={baseRdUser}
@@ -244,18 +257,21 @@ describe('MainActions', () => {
 				pmUser={flags.pmUser}
 				ocUser={flags.ocUser}
 				dlUser={flags.dlUser}
+				enUser={flags.enUser}
 				isLoading={false}
 			/>
 		);
 
 		const row = container.querySelector('a[href="/stremio"]')!.parentElement!;
 		const chips = Array.from(row.querySelectorAll('a'));
-		expect(chips.map((a) => a.textContent)).toEqual(codes);
+		expect(chips.map((a) => a.textContent)).toEqual(names);
 		for (const chip of chips) {
 			expect(chip.getAttribute('aria-label')).toBe(`Cast for ${chip.textContent}`);
 			expect(chip.getAttribute('title')).toBe(`Cast for ${chip.textContent}`);
 		}
-		expect(row.textContent).toMatch(/^Cast/);
+		expect(row.parentElement?.textContent).toMatch(/^Cast/);
+		// Seven names cannot fit one phone-width line, so they must wrap.
+		expect(row.className).toContain('flex-wrap');
 	});
 
 	it('keeps the full Cast button for a single provider', () => {
@@ -271,8 +287,12 @@ describe('MainActions', () => {
 			/>
 		);
 
-		expect(screen.getByRole('link', { name: /cast for rd/i }).textContent).toBe('Cast for RD');
-		expect(screen.getByRole('link', { name: /cast for rd/i }).className).toContain('[#b5d496]');
+		expect(screen.getByRole('link', { name: /cast for real-debrid/i }).textContent).toBe(
+			'Cast for Real-Debrid'
+		);
+		expect(screen.getByRole('link', { name: /cast for real-debrid/i }).className).toContain(
+			'[#b5d496]'
+		);
 	});
 
 	it('puts both status pages on one text line', () => {
@@ -309,8 +329,8 @@ describe('MainActions', () => {
 			/>
 		);
 
-		const rdLink = screen.getByRole('link', { name: /cast for rd/i });
-		const tbLink = screen.getByRole('link', { name: /cast for tb/i });
+		const rdLink = screen.getByRole('link', { name: /cast for real-debrid/i });
+		const tbLink = screen.getByRole('link', { name: /cast for torbox/i });
 		expect(rdLink.getAttribute('href')).toBe('/stremio');
 		expect(tbLink.getAttribute('href')).toBe('/stremio-torbox');
 	});
@@ -328,9 +348,9 @@ describe('MainActions', () => {
 			/>
 		);
 
-		const rdLink = screen.getByRole('link', { name: /cast for rd/i });
-		const tbLink = screen.getByRole('link', { name: /cast for tb/i });
-		const adLink = screen.getByRole('link', { name: /cast for ad/i });
+		const rdLink = screen.getByRole('link', { name: /cast for real-debrid/i });
+		const tbLink = screen.getByRole('link', { name: /cast for torbox/i });
+		const adLink = screen.getByRole('link', { name: /cast for alldebrid/i });
 		expect(rdLink.getAttribute('href')).toBe('/stremio');
 		expect(tbLink.getAttribute('href')).toBe('/stremio-torbox');
 		expect(adLink.getAttribute('href')).toBe('/stremio-alldebrid');
@@ -463,7 +483,7 @@ describe('MainActions', () => {
 		);
 
 		expect(screen.queryByRole('link', { name: /requests/i })).toBeNull();
-		expect(screen.getByRole('link', { name: /cast for oc/i })).not.toBeNull();
+		expect(screen.getByRole('link', { name: /cast for offcloud/i })).not.toBeNull();
 	});
 
 	it('shows DL cast action when only DL user is authenticated', () => {
@@ -479,7 +499,7 @@ describe('MainActions', () => {
 			/>
 		);
 
-		const castLink = screen.getByRole('link', { name: /cast for dl/i });
+		const castLink = screen.getByRole('link', { name: /cast for debrid-link/i });
 		expect(castLink.getAttribute('href')).toBe('/stremio-debridlink');
 	});
 
@@ -499,7 +519,7 @@ describe('MainActions', () => {
 		);
 
 		expect(screen.queryByRole('link', { name: /requests/i })).toBeNull();
-		expect(screen.getByRole('link', { name: /cast for dl/i })).not.toBeNull();
+		expect(screen.getByRole('link', { name: /cast for debrid-link/i })).not.toBeNull();
 	});
 
 	// Their own requests are listed there, and it is the only place that says
@@ -551,10 +571,12 @@ describe('MainActions', () => {
 			/>
 		);
 
-		const cast = screen.getByRole('link', { name: /cast for rd/i });
+		const cast = screen.getByRole('link', { name: /cast for real-debrid/i });
 		const kodi = screen.getByRole('link', { name: /watch in kodi/i });
 		expect(cast.parentElement).toBe(kodi.parentElement);
-		expect(kodi.parentElement?.className).toContain('grid-cols-2');
+		expect(kodi.parentElement?.className).toContain('sm:grid-cols-2');
+		// "Cast for Real-Debrid" is wider than half a 320px phone.
+		expect(kodi.parentElement?.className).toContain('grid-cols-[auto_1fr]');
 		expect(kodi.className).not.toContain('gray');
 	});
 });
