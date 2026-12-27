@@ -1,9 +1,11 @@
 import { repository } from '@/services/repository';
+import { withRexDirectLock } from '@/services/rexDirectLock';
 import { removeRexDirectRecords } from '@/utils/rexDirectDns';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BATCH, IDLE_MS, sweepIdleRexDirectRecords } from './rexDirectDnsSweep';
 
 vi.mock('@/services/repository');
+vi.mock('@/services/rexDirectLock');
 vi.mock('@/utils/rexDirectDns', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/utils/rexDirectDns')>()),
 	removeRexDirectRecords: vi.fn(),
@@ -37,15 +39,24 @@ beforeEach(() => {
 	vi.stubEnv('REXDIRECT_BASE', BASE);
 	db.rexDirectIdleWithRecords.mockResolvedValue(GONE);
 	db.rexDirectForgetRecords.mockResolvedValue(undefined);
+	db.rexDirectMarkRecordsRemoving.mockResolvedValue(undefined);
+	db.rexDirectOwner.mockImplementation(async (id) => {
+		const row = GONE.find((r) => r.machineIdentifier === id)!;
+		return { ...row, plexAccountId: '1', lastIp: '203.0.113.7', lastLanIp: null };
+	});
+	vi.mocked(withRexDirectLock).mockImplementation(async (_id, _wait, work) => ({
+		status: 'done',
+		value: await work(),
+	}));
 	vi.mocked(removeRexDirectRecords).mockResolvedValue(undefined);
 });
 afterEach(() => vi.unstubAllEnvs());
 
 describe('sweepIdleRexDirectRecords', () => {
-	it('asks only for names silent for 30 days that still hold records, a batch at a time', async () => {
+	it('asks only for names silent for a week that still hold records, a batch at a time', async () => {
 		await sweepIdleRexDirectRecords(NOW);
 		expect(db.rexDirectIdleWithRecords).toHaveBeenCalledWith(new Date(NOW - IDLE_MS), BATCH);
-		expect(IDLE_MS).toBe(30 * 24 * 3600_000);
+		expect(IDLE_MS).toBe(7 * 24 * 3600_000);
 	});
 
 	it('removes the public A, the LAN A and the AAAA of each, then forgets the IPs keeping the last call', async () => {
@@ -79,6 +90,39 @@ describe('sweepIdleRexDirectRecords', () => {
 			GONE[1].machineIdentifier,
 			GONE[1].updatedAt
 		);
+	});
+
+	it.each(['busy', 'unavailable'] as const)(
+		'leaves a name alone when its lock is %s',
+		async (status) => {
+			vi.mocked(withRexDirectLock).mockResolvedValue({ status });
+			expect(await sweepIdleRexDirectRecords(NOW)).toEqual({ removed: 0, failed: 0 });
+			expect(removeRexDirectRecords).not.toHaveBeenCalled();
+			expect(db.rexDirectForgetRecords).not.toHaveBeenCalled();
+		}
+	);
+
+	it('leaves a name alone whose server called after the list was read', async () => {
+		db.rexDirectOwner.mockResolvedValueOnce({
+			...GONE[0],
+			plexAccountId: '1',
+			lastIp: '203.0.113.7',
+			lastLanIp: null,
+			updatedAt: new Date(NOW),
+		});
+		expect(await sweepIdleRexDirectRecords(NOW)).toEqual({ removed: 1, failed: 0 });
+		expect(removeRexDirectRecords).not.toHaveBeenCalledWith(`h-gone-1.${BASE}`, 'A');
+	});
+
+	it('does not sweep again a name another replica swept since the list was read', async () => {
+		db.rexDirectOwner.mockResolvedValueOnce({
+			...GONE[0],
+			plexAccountId: '1',
+			lastIp: null,
+			lastLanIp: null,
+		});
+		expect(await sweepIdleRexDirectRecords(NOW)).toEqual({ removed: 1, failed: 0 });
+		expect(removeRexDirectRecords).not.toHaveBeenCalledWith(`h-gone-1.${BASE}`, 'A');
 	});
 
 	it('does nothing where rex-direct is not configured', async () => {

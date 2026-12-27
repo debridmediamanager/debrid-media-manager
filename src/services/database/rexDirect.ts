@@ -75,11 +75,18 @@ export class RexDirectService extends DatabaseClient {
 		hash: string;
 		plexAccountId: string | null;
 		lastIp: string | null;
+		lastLanIp: string | null;
 		updatedAt: Date;
 	} | null> {
 		return this.prisma.rexDirectName.findUnique({
 			where: { machineIdentifier },
-			select: { hash: true, plexAccountId: true, lastIp: true, updatedAt: true },
+			select: {
+				hash: true,
+				plexAccountId: true,
+				lastIp: true,
+				lastLanIp: true,
+				updatedAt: true,
+			},
 		});
 	}
 
@@ -152,6 +159,19 @@ export class RexDirectService extends DatabaseClient {
 			select: { machineIdentifier: true, hash: true, updatedAt: true },
 			orderBy: { updatedAt: 'asc' },
 			take: limit,
+		});
+	}
+
+	/**
+	 * Before the sweep removes a name's records: store an IP no server can have, so that
+	 * if only some of them go, the name is still swept again (it is not null) and a server
+	 * that calls first has all its records written again (it is not that server's IP).
+	 * `updatedAt` stays the server's last call.
+	 */
+	public async markRecordsRemoving(machineIdentifier: string, lastSeen: Date): Promise<void> {
+		await this.prisma.rexDirectName.update({
+			where: { machineIdentifier },
+			data: { lastIp: '', lastLanIp: '', updatedAt: lastSeen },
 		});
 	}
 

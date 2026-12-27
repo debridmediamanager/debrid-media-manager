@@ -249,6 +249,7 @@ describe('rex-direct register, a name claimed on another Plex account', () => {
 			hash: 'h0',
 			plexAccountId: '100000001',
 			lastIp,
+			lastLanIp: null,
 			updatedAt: new Date(Date.now() - silentFor),
 		});
 
@@ -300,6 +301,7 @@ describe('rex-direct register, a name claimed on another Plex account', () => {
 			hash: 'h1',
 			plexAccountId: '316687974',
 			lastIp: '198.51.100.20',
+			lastLanIp: null,
 			updatedAt: new Date(),
 		});
 		const res = await call({ 'x-plex-token': 'tok' });

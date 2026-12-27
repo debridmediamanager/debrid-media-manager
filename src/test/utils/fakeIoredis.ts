@@ -55,6 +55,13 @@ export class FakeIoredis {
 		fakeRedis.values.set(key, { value, expiresAt: Date.now() + seconds * 1000 });
 		return 'OK';
 	}
+	/** The one script our locks run: delete the key while it still holds this value. */
+	async eval(_script: string, _keys: 1, key: string, value: string) {
+		this.check();
+		if (this.read(key) !== value) return 0;
+		fakeRedis.values.delete(key);
+		return 1;
+	}
 	pipeline() {
 		const queued: Array<[string, string, 'EX', number]> = [];
 		const pipeline = {

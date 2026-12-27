@@ -1,4 +1,5 @@
 import { repository as db } from '@/services/repository';
+import { withRexDirectLock } from '@/services/rexDirectLock';
 import { getClientIpFromRequest } from '@/utils/clientIp';
 import { plexServerOwner } from '@/utils/plexServerOwner';
 import { issueRexDirectCert, rexDirectCertCoversLan } from '@/utils/rexDirectAcme';
@@ -51,6 +52,7 @@ import { NextApiRequest, NextApiResponse } from 'next';
 const MAX_NAMES_PER_ACCOUNT = 10;
 const RENEW_BEFORE_MS = 30 * 24 * 3600_000;
 const RETRY_AFTER_S = 60;
+const LOCK_WAIT_MS = 3000;
 /** How long a name's Plex account must have been silent before another account elsewhere may take it. */
 export const OWNER_SILENT_MS = 7 * 24 * 3600_000;
 
@@ -90,76 +92,32 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		return res.status(400).json({ error: 'Could not determine a source IP' });
 	}
 
-	// plex.tv vouches only that this account lists a server with this id, and ids are
-	// public (`/identity`, GDM); whether a second account can list someone else's was
-	// never tested, because faking server identities once had plex.tv reset a whole
-	// account. So a name stays with its Plex account unless the server moved there
-	// itself: a call from the address the name points at (as on 2026-12-12, when a
-	// server was re-claimed on a new account from the same home IP), or after a week in
-	// which the old account never called. A takeover from elsewhere gets a new hash and
-	// no certificate, so it never learns the old name or receives its key.
-	const current = await db.rexDirectOwner(machineIdentifier);
-	if (current?.plexAccountId && current.plexAccountId !== plexAccountId) {
-		const sameAddress = current.lastIp === ip;
-		const silent = current.updatedAt.getTime() < Date.now() - OWNER_SILENT_MS;
-		if (!sameAddress && !silent) {
-			return res
-				.status(409)
-				.json({ error: "This server's rex-direct name belongs to another Plex account" });
-		}
-		if (!sameAddress) {
-			const oldHostname = rexDirectHostname(current.hash);
-			await removeRexDirectRecords(oldHostname, 'A');
-			await removeRexDirectRecords(rexDirectLanHostname(current.hash), 'A');
-			await removeRexDirectRecords(oldHostname, 'AAAA');
-			await db.rexDirectRenameForNewOwner(machineIdentifier, current.hash);
-		}
-	}
-
-	// A free Plex account can claim any number of servers, so cap the names one
-	// account holds: each is a record under our domain with a valid certificate.
-	if (
-		!(await db.rexDirectExists(machineIdentifier)) &&
-		(await db.rexDirectCountByPlexAccount(plexAccountId)) >= MAX_NAMES_PER_ACCOUNT
-	) {
+	// The idle sweep deletes these same records, so one of the two at a time. rex gives a
+	// request 10 s; a name still held after 3 is answered 503 and rex asks again. A replica
+	// that cannot reach Redis goes ahead unless the row says a sweep is under way: without
+	// Redis at all none runs.
+	const point = () =>
+		pointName({
+			machineIdentifier,
+			plexAccountId,
+			ip,
+			lanIp,
+			publicIpv6: req.body?.publicIpv6,
+			port: req.body?.port,
+		});
+	const locked = await withRexDirectLock(machineIdentifier, LOCK_WAIT_MS, point);
+	const beingSwept =
+		locked.status === 'unavailable' &&
+		(await db.rexDirectOwner(machineIdentifier))?.lastIp === '';
+	if (locked.status === 'busy' || beingSwept) {
+		res.setHeader('Retry-After', String(RETRY_AFTER_S));
 		return res
-			.status(429)
-			.json({ error: `At most ${MAX_NAMES_PER_ACCOUNT} servers per Plex account` });
+			.status(503)
+			.json({ error: "This server's name is being updated, try again shortly" });
 	}
-
-	const { hash } = await db.rexDirectGetOrAssignHash(machineIdentifier, { plexAccountId });
-	const hostname = rexDirectHostname(hash);
-
-	// Only write DNS when the IP actually changed; an unchanged heartbeat (every
-	// few minutes per server) must not hammer the Cloudflare API.
-	const last = await db.rexDirectLastIp(machineIdentifier);
-	if (last !== ip) {
-		await upsertRexDirectRecord(hostname, ip);
-		await db.rexDirectRecordIp(machineIdentifier, ip);
-	}
-	if (lanIp && (await db.rexDirectLastLanIp(machineIdentifier)) !== lanIp) {
-		await upsertRexDirectRecord(rexDirectLanHostname(hash), lanIp);
-		await db.rexDirectRecordLanIp(machineIdentifier, lanIp);
-	}
-
-	// An AAAA only where the server answers as itself.
-	let ipv6: string | null = null;
-	if (typeof req.body?.publicIpv6 === 'string') {
-		const candidate = req.body.publicIpv6.trim();
-		const port = Number(req.body?.port);
-		const reaches =
-			isGlobalIpv6(candidate) &&
-			Number.isInteger(port) &&
-			port > 0 &&
-			port < 65536 &&
-			(await answersAsMachine(candidate, port, machineIdentifier));
-		if (reaches) {
-			ipv6 = candidate;
-			await upsertRexDirectRecord(hostname, candidate, 'AAAA');
-		} else {
-			await removeRexDirectRecords(hostname, 'AAAA');
-		}
-	}
+	const named = locked.status === 'done' ? locked.value : await point();
+	if ('refused' in named) return res.status(named.refused).json({ error: named.error });
+	const { hash, hostname, ipv6 } = named;
 
 	const cert = await db.rexDirectServerCert(machineIdentifier);
 	const now = Date.now();
@@ -188,6 +146,96 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		certificate: cert.certificate,
 		privateKey: cert.privateKey,
 	});
+}
+
+interface NameClaim {
+	machineIdentifier: string;
+	plexAccountId: string;
+	ip: string;
+	lanIp: string;
+	/** As the caller sent them, unchecked. */
+	publicIpv6: unknown;
+	port: unknown;
+}
+
+/** Settle who holds the server's name and point its records at the server. */
+async function pointName(
+	claim: NameClaim
+): Promise<
+	{ hash: string; hostname: string; ipv6: string | null } | { refused: number; error: string }
+> {
+	const { machineIdentifier, plexAccountId, ip, lanIp } = claim;
+
+	// plex.tv vouches only that this account lists a server with this id, and ids are
+	// public (`/identity`, GDM); whether a second account can list someone else's was
+	// never tested, because faking server identities once had plex.tv reset a whole
+	// account. So a name stays with its Plex account unless the server moved there
+	// itself: a call from the address the name points at (as on 2026-12-12, when a
+	// server was re-claimed on a new account from the same home IP), or after a week in
+	// which the old account never called. A takeover from elsewhere gets a new hash and
+	// no certificate, so it never learns the old name or receives its key.
+	const current = await db.rexDirectOwner(machineIdentifier);
+	if (current?.plexAccountId && current.plexAccountId !== plexAccountId) {
+		const sameAddress = current.lastIp === ip;
+		const silent = current.updatedAt.getTime() < Date.now() - OWNER_SILENT_MS;
+		if (!sameAddress && !silent) {
+			return {
+				refused: 409,
+				error: "This server's rex-direct name belongs to another Plex account",
+			};
+		}
+		if (!sameAddress) {
+			const oldHostname = rexDirectHostname(current.hash);
+			await removeRexDirectRecords(oldHostname, 'A');
+			await removeRexDirectRecords(rexDirectLanHostname(current.hash), 'A');
+			await removeRexDirectRecords(oldHostname, 'AAAA');
+			await db.rexDirectRenameForNewOwner(machineIdentifier, current.hash);
+		}
+	}
+
+	// A free Plex account can claim any number of servers, so cap the names one
+	// account holds: each is a record under our domain with a valid certificate.
+	if (
+		!(await db.rexDirectExists(machineIdentifier)) &&
+		(await db.rexDirectCountByPlexAccount(plexAccountId)) >= MAX_NAMES_PER_ACCOUNT
+	) {
+		return { refused: 429, error: `At most ${MAX_NAMES_PER_ACCOUNT} servers per Plex account` };
+	}
+
+	const { hash } = await db.rexDirectGetOrAssignHash(machineIdentifier, { plexAccountId });
+	const hostname = rexDirectHostname(hash);
+
+	// Only write DNS when the IP actually changed; an unchanged heartbeat (every
+	// few minutes per server) must not hammer the Cloudflare API.
+	const last = await db.rexDirectLastIp(machineIdentifier);
+	if (last !== ip) {
+		await upsertRexDirectRecord(hostname, ip);
+		await db.rexDirectRecordIp(machineIdentifier, ip);
+	}
+	if (lanIp && (await db.rexDirectLastLanIp(machineIdentifier)) !== lanIp) {
+		await upsertRexDirectRecord(rexDirectLanHostname(hash), lanIp);
+		await db.rexDirectRecordLanIp(machineIdentifier, lanIp);
+	}
+
+	// An AAAA only where the server answers as itself.
+	let ipv6: string | null = null;
+	if (typeof claim.publicIpv6 === 'string') {
+		const candidate = claim.publicIpv6.trim();
+		const port = Number(claim.port);
+		const reaches =
+			isGlobalIpv6(candidate) &&
+			Number.isInteger(port) &&
+			port > 0 &&
+			port < 65536 &&
+			(await answersAsMachine(candidate, port, machineIdentifier));
+		if (reaches) {
+			ipv6 = candidate;
+			await upsertRexDirectRecord(hostname, candidate, 'AAAA');
+		} else {
+			await removeRexDirectRecords(hostname, 'AAAA');
+		}
+	}
+	return { hash, hostname, ipv6 };
 }
 
 /** Start an order unless one is running; it outlives the request (a long-running Next server). */

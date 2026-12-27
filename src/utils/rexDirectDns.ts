@@ -19,6 +19,8 @@ import { isIPv4, isIPv6 } from 'node:net';
  * hide the record we just created.
  */
 const CF = 'https://api.cloudflare.com/client/v4';
+/** A hung call must not outlast the lock its caller holds (`services/rexDirectLock`). */
+const CF_TIMEOUT_MS = 10_000;
 
 function config() {
 	const token = process.env.REXDIRECT_CF_TOKEN;
@@ -65,6 +67,7 @@ export function isGlobalIpv6(ip: string): boolean {
 
 async function cf(path: string, init: RequestInit, token: string): Promise<any> {
 	const res = await fetch(`${CF}${path}`, {
+		signal: AbortSignal.timeout(CF_TIMEOUT_MS),
 		...init,
 		headers: {
 			Authorization: `Bearer ${token}`,
@@ -73,7 +76,9 @@ async function cf(path: string, init: RequestInit, token: string): Promise<any> 
 		},
 	});
 	const body = await res.json().catch(() => ({}));
-	if (!res.ok || body?.success === false) {
+	// An answer that could not be read is a failure too: taken for an empty list, it had
+	// the sweep forget a name whose record was still there.
+	if (!res.ok || body?.success !== true) {
 		const detail = Array.isArray(body?.errors) ? JSON.stringify(body.errors) : res.status;
 		throw new Error(`rex-direct: Cloudflare ${path} failed: ${detail}`);
 	}
@@ -113,7 +118,7 @@ export async function upsertRexDirectRecord(
 
 /**
  * Drop `name`'s records of `type`: an AAAA whose address no longer reaches the server,
- * or every record of a name nobody has asked about in a month (`rexDirectDnsSweep`).
+ * or every record of a name whose server stopped calling (`rexDirectDnsSweep`).
  */
 export async function removeRexDirectRecords(name: string, type: 'A' | 'AAAA'): Promise<void> {
 	const { token, zone } = config();

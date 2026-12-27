@@ -1958,6 +1958,10 @@ export class Repository {
 		return this.rexDirectService.idleWithRecords(before, limit);
 	}
 
+	public rexDirectMarkRecordsRemoving(machineIdentifier: string, lastSeen: Date) {
+		return this.rexDirectService.markRecordsRemoving(machineIdentifier, lastSeen);
+	}
+
 	public rexDirectForgetRecords(machineIdentifier: string, lastSeen: Date) {
 		return this.rexDirectService.forgetRecords(machineIdentifier, lastSeen);
 	}

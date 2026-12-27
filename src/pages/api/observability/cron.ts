@@ -238,7 +238,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 		}
 
 		// rex-direct names hold DNS records in a zone with a fixed quota; a server gone
-		// for a month gives its records back so new servers can still get a name.
+		// for a week gives its records back so new servers can still get a name.
 		let rexDirectSwept: RexDirectSweepResult | undefined;
 		try {
 			rexDirectSwept = await sweepIdleRexDirectRecords();

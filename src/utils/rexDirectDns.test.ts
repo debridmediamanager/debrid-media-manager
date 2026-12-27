@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	isGlobalIpv6,
 	isRfc1918Ipv4,
+	removeRexDirectRecords,
 	rexDirectHostname,
 	rexDirectLanHostname,
 	upsertRexDirectRecord,
@@ -132,6 +133,19 @@ describe('rexDirectDns', () => {
 		);
 		await upsertRexDirectRecord('hh.rex-direct.debridmediamanager.com', '3.3.3.3');
 		expect(methods).toEqual(['GET']); // no PUT/POST
+	});
+
+	it('fails on an answer it cannot read rather than taking it for no records', async () => {
+		const body = new ReadableStream({
+			start: (stream) => stream.error(new DOMException('timed out', 'TimeoutError')),
+		});
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => new Response(body, { status: 200 }))
+		);
+		await expect(
+			removeRexDirectRecords('hh.rex-direct.debridmediamanager.com', 'A')
+		).rejects.toThrow('failed');
 	});
 
 	it('throws when Cloudflare reports failure', async () => {
