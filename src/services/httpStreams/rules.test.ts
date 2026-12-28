@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import LISTINGS from './__fixtures__/listings-2026-12-28.json';
-import { openableUrl, ownItems, toStreams, type ScrapedItem, type ScrapedLink } from './rules';
+import {
+	isListedEverywhere,
+	openableUrl,
+	ownItems,
+	toStreams,
+	type ScrapedItem,
+	type ScrapedLink,
+} from './rules';
 
 const real = (imdbId: keyof typeof LISTINGS.titles) => {
 	const { items, ...facts } = LISTINGS.titles[imdbId];
@@ -240,5 +247,37 @@ describe('toStreams', () => {
 		);
 		expect(streams.map((s) => s.id)).toEqual([10]);
 		expect(streams[0].label).toBeUndefined();
+	});
+});
+
+// Titles as listed on 2026-12-28 under one address each
+describe('isListedEverywhere', () => {
+	const ad = ['Banaras (2026) Hindi', 'Backstage Boys', 'Criminal Justice', 'Dark', 'Çığlık 7'];
+	const url = 'https://ads.example/4/b3f2334d';
+
+	it('knows an ad by the unrelated titles that list it', () => {
+		expect(isListedEverywhere(url, ad, ['tt5753856', 70523])).toBe(true);
+		expect(isListedEverywhere(url, ad.slice(1), [])).toBe(false);
+	});
+
+	it("keeps one show's episodes and one film under many names", () => {
+		const episodes = Array.from({ length: 40 }, (_, i) => `Running Man Episode ${700 + i}`);
+		expect(isListedEverywhere(url, episodes, [])).toBe(false);
+		const film = [
+			'Joker',
+			'Watch Joker',
+			'4K Joker',
+			'Nonton Joker',
+			'The Joker (2019)',
+			'Ver Joker',
+		];
+		expect(isListedEverywhere(url, film, [])).toBe(false);
+	});
+
+	it("keeps a player with the title's own id, though its series lists it too", () => {
+		const own = 'https://player.example/movie/1003596';
+		expect(isListedEverywhere(own, ad, ['tt21357150', 1003596])).toBe(false);
+		expect(isListedEverywhere(own, ad, ['tt9114286', 505642])).toBe(true);
+		expect(isListedEverywhere(own, ad, ['tt0000001', 100])).toBe(true);
 	});
 });

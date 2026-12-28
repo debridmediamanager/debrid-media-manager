@@ -1,4 +1,5 @@
 import {
+	isListedEverywhere,
 	ownItems,
 	toStreams,
 	type ScrapedItem,
@@ -24,6 +25,8 @@ export type HttpStreamQuery = {
 /** Listings read for one title, and links answered for one page. */
 export const ITEM_LIMIT = 5000;
 export const LINK_LIMIT = 3000;
+/** Repeated addresses looked at for one page. Films had 18 at most. */
+const REPEATED_LIMIT = 300;
 
 type ItemRow = Omit<ScrapedItem, 'id'> & { id: bigint };
 type LinkRow = Omit<ScrapedLink, 'id' | 'itemId' | 'size'> & {
@@ -83,7 +86,7 @@ export class HttpStreamService extends DatabaseClient {
 			ORDER BY COALESCE(l.season, i.season) IS NULL,
 				FIELD(l.kind, 'stream', 'embed', 'file', 'folder', 'page'), l.id DESC
 			LIMIT ${LINK_LIMIT}`);
-		return toStreams(
+		const streams = toStreams(
 			items,
 			links.map((link) => ({
 				...link,
@@ -94,6 +97,64 @@ export class HttpStreamService extends DatabaseClient {
 			isBlocked,
 			isAddressBlocked
 		);
+		const listedUnder = await this.otherTitles(
+			streams.map((stream) => stream.id),
+			imdbId,
+			season !== undefined,
+			tmdbId
+		);
+		return streams.filter(
+			({ id, url }) => !isListedEverywhere(url, listedUnder.get(id) ?? [], [imdbId, tmdbId])
+		);
+	}
+
+	/**
+	 * The other titles that list the same address, for each link at least five listings have. Read
+	 * from both ends of the list, since one show's episodes often sit together in it. Best
+	 * effort: without it a few ads stay in.
+	 */
+	private async otherTitles(
+		ids: number[],
+		imdbId: string,
+		isShow: boolean,
+		tmdbId?: number
+	): Promise<Map<number, string[]>> {
+		const titles = new Map<number, string[]>();
+		if (ids.length === 0) return titles;
+		try {
+			// A relative address is another page on every site, so only its own site counts
+			const rows = await this.prisma.$queryRaw<{ id: bigint; title: string }[]>(Prisma.sql`
+				SELECT c.id, i.title
+				FROM (
+					SELECT l.id, l.linkHash, IF(l.url LIKE '/%', own.siteId, NULL) AS siteId
+					FROM ScrapeLink l JOIN ScrapeItem own ON own.id = l.itemId
+					WHERE l.id IN (${Prisma.join(ids)}) AND (
+						SELECT r.itemId FROM ScrapeLink r WHERE r.linkHash = l.linkHash
+						LIMIT 1 OFFSET 4
+					) IS NOT NULL
+					LIMIT ${REPEATED_LIMIT}
+				) c
+				JOIN LATERAL (
+					(SELECT r.itemId FROM ScrapeLink r WHERE r.linkHash = c.linkHash
+						AND r.goneAt IS NULL ORDER BY r.itemId LIMIT 20)
+					UNION
+					(SELECT r.itemId FROM ScrapeLink r WHERE r.linkHash = c.linkHash
+						AND r.goneAt IS NULL ORDER BY r.itemId DESC LIMIT 20)
+				) listed
+				JOIN ScrapeItem i ON i.id = listed.itemId
+					AND (c.siteId IS NULL OR i.siteId = c.siteId)
+					AND NOT (i.imdbId <=> ${imdbId})
+					AND NOT (i.imdbId IS NULL AND i.tmdbId <=> ${tmdbId ?? 0}
+						AND i.kind IN (${Prisma.join(kindsOf(isShow))}))`);
+			for (const { id, title } of rows) {
+				const known = titles.get(Number(id));
+				if (known) known.push(title);
+				else titles.set(Number(id), [title]);
+			}
+		} catch (error) {
+			console.warn('Repeated HTTP stream links not checked:', error);
+		}
+		return titles;
 	}
 
 	private async items(imdbId: string, isShow: boolean, tmdbId?: number): Promise<ScrapedItem[]> {

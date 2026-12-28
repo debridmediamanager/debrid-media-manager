@@ -31,7 +31,9 @@ const TABLES = [
 	`CREATE TABLE ScrapeLink (id BIGINT UNSIGNED PRIMARY KEY, itemId BIGINT UNSIGNED NOT NULL,
 		kind VARCHAR(16) NOT NULL, url TEXT NOT NULL, label VARCHAR(512) NULL,
 		quality VARCHAR(32) NULL, language VARCHAR(64) NULL, size BIGINT UNSIGNED NULL,
-		season INT NULL, episode INT NULL, episodeEnd INT NULL, goneAt DATETIME(3) NULL)`,
+		season INT NULL, episode INT NULL, episodeEnd INT NULL, goneAt DATETIME(3) NULL,
+		linkHash BINARY(20) AS (UNHEX(SHA1(CONCAT_WS('\\0', url, season, episode)))) STORED,
+		INDEX (linkHash, itemId))`,
 ];
 const IMDB = [
 	`CREATE TABLE imdb_title_basics (tconst VARCHAR(12) PRIMARY KEY, title_type VARCHAR(20),
@@ -125,5 +127,35 @@ describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integratio
 		expect(await without('https://site.example/a-show/')).toEqual([20]);
 		expect(await without('https://old.example/')).toEqual([]);
 		expect(await without('https://host.example/11')).toEqual([20, 12]);
+	});
+
+	it('leaves out an address five unrelated titles list, counting a relative one per site', async () => {
+		const titles = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo'];
+		for (const [i, title] of titles.entries()) {
+			const id = 100 + i;
+			// The ad on site 1, and a page of site 2 that only shares its path with ours
+			await db.$executeRawUnsafe(`INSERT INTO ScrapeItem (id, siteId, kind, title) VALUES
+				(${id}, 1, 'movie', '${title} (2020)'), (${id + 100}, 2, 'movie', '${title} (2020)')`);
+			await db.$executeRawUnsafe(`INSERT INTO ScrapeLink (id, itemId, kind, url) VALUES
+				(${id}, ${id}, 'page', 'https://ads.example/go'),
+				(${id + 100}, ${id + 100}, 'page', '/watch/7'),
+				(${id + 200}, ${id}, 'page', 'https://player.example/tv/7')`);
+		}
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeLink (id, itemId, kind, url) VALUES
+			(400, 1, 'page', 'https://ads.example/go'), (401, 1, 'page', '/watch/7'),
+			(402, 1, 'page', 'https://player.example/tv/7')`);
+		const ids = async () =>
+			(await service.find({ imdbId: 'tt0000001', season: 1, tmdbId: 7 })).map((s) => s.id);
+		expect(await ids()).toEqual([10, 402, 401, 12]);
+
+		// Four left: one listing carries this show's id after all, or one no longer has the link
+		await db.$executeRawUnsafe(`UPDATE ScrapeItem SET tmdbId = 7 WHERE id = 100`);
+		// As a film's number, 7 is another title
+		expect(await ids()).toEqual([10, 402, 401, 12]);
+		await db.$executeRawUnsafe(`UPDATE ScrapeItem SET kind = 'show' WHERE id = 100`);
+		expect(await ids()).toEqual([10, 402, 401, 400, 12]);
+		await db.$executeRawUnsafe(`UPDATE ScrapeItem SET tmdbId = NULL WHERE id = 100`);
+		await db.$executeRawUnsafe(`UPDATE ScrapeLink SET goneAt = NOW() WHERE id = 100`);
+		expect(await ids()).toEqual([10, 402, 401, 400, 12]);
 	});
 });

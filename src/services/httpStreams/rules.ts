@@ -262,3 +262,38 @@ export function toStreams(
 	}
 	return streams;
 }
+
+/** Unrelated titles an address has to be listed under before it is an ad's. */
+const AD_TITLES = 5;
+
+/** Words sites put before a title, in the languages they do it in. */
+const LEAD_IN = new Set(
+	'the and watch download full free online streaming season episode serie series film movie anime nonton ver assistir regarder les der die das los las'.split(
+		' '
+	)
+);
+
+/** A title's first word of its own: one show's 80 episodes share it, unrelated titles do not. */
+const firstWordOf = (title: string) =>
+	title
+		.normalize('NFKD')
+		.replace(/\p{M}/gu, '')
+		.toLowerCase()
+		.split(/[^\p{L}\p{N}]+/u)
+		.find((word) => word.length >= 3 && !/\d/.test(word) && !LEAD_IN.has(word));
+
+/**
+ * Whether an address is an ad, a guide or a share button, judged by the titles it is listed
+ * under. On 36 titles checked on 2026-12-28 those sat under 11 or more, and a title's own
+ * links under 3 at most, except a player listed beside other films of its series: an address
+ * with the title's own id in it is always the title's.
+ */
+export function isListedEverywhere(
+	url: string,
+	titles: string[],
+	ownIds: (string | number | undefined)[]
+): boolean {
+	const parts = decoded(url).split(/[^\w]+|_/);
+	if (ownIds.some((id) => id !== undefined && parts.includes(String(id)))) return false;
+	return new Set(titles.map(firstWordOf).filter(Boolean)).size >= AD_TITLES;
+}
