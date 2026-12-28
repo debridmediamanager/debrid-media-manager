@@ -1,0 +1,210 @@
+import { describe, expect, it } from 'vitest';
+import LISTINGS from './__fixtures__/listings-2026-12-28.json';
+import { openableUrl, ownItems, toStreams, type ScrapedItem, type ScrapedLink } from './rules';
+
+const real = (imdbId: keyof typeof LISTINGS.titles) => {
+	const { items, ...facts } = LISTINGS.titles[imdbId];
+	return {
+		facts,
+		items: items.map((item) => ({ ...item, siteUrl: 'https://site.example' })) as ScrapedItem[],
+	};
+};
+const titlesOf = (items: ScrapedItem[]) => items.map((item) => item.title);
+
+describe('ownItems on real listings', () => {
+	it('drops the other titles a site files under Shawshank, and keeps its local name', () => {
+		const { items, facts } = real('tt0111161');
+		const kept = titlesOf(ownItems(items, facts));
+
+		expect(titlesOf(items).filter((t) => t.startsWith('Shetland'))).toHaveLength(6);
+		expect(kept.filter((t) => t.startsWith('Shetland'))).toEqual([]);
+		expect(kept).toContain('Cadena perpetua');
+		expect(kept).toHaveLength(items.length - 6);
+	});
+
+	it("drops a film's listings dated years off", () => {
+		const { items, facts } = real('tt0468569');
+		const kept = titlesOf(ownItems(items, facts));
+
+		expect(titlesOf(items).some((t) => t.includes('(2026)'))).toBe(true);
+		expect(kept.some((t) => t.includes('(2026)'))).toBe(false);
+		expect(kept).toContain('The Dark Knight 2008 1080p BluRay x265-RARBG');
+	});
+
+	it.each(['tt0903747', 'tt13706018'] as const)('keeps every listing of the show %s', (id) => {
+		const { items, facts } = real(id);
+		expect(ownItems(items, facts)).toEqual(items);
+	});
+
+	it('drops an episode filed under a film even from a site with few listings', () => {
+		const { items, facts } = real('tt0111161');
+		const episode = { ...items[0], kind: 'episode', title: 'Shetland: 8x1', year: null };
+		expect(ownItems([episode], facts)).toEqual([]);
+		// A film a site calls a show is kept by its name
+		const named = { ...items[0], kind: 'show', title: 'The Shawshank Redemption' };
+		expect(ownItems([named], facts)).toEqual([named]);
+	});
+
+	it("drops a film filed under a show, and keeps the show's own season called a film", () => {
+		const { items, facts } = real('tt0903747');
+		const film = { ...items[0], kind: 'movie', year: 2017, title: 'The 13th Friday' };
+		const season = { ...film, id: 0, title: 'breaking bad season 5 complete' };
+		// One word in common is not the name
+		const other = { ...film, id: 1, title: 'Breaking Dawn' };
+		expect(ownItems([film, season, other], facts)).toEqual([season]);
+	});
+
+	it('keeps a few names of a title IMDb does not know, and none of a crowd', () => {
+		const named = (names: string[]) =>
+			names.map((title, id) => ({ ...real('tt0111161').items[0], id, siteId: 1, title }));
+		expect(ownItems(named(['One', 'Two']), null)).toHaveLength(2);
+		expect(ownItems(named(['One', 'Two', 'Three', 'Four']), null)).toEqual([]);
+	});
+});
+
+describe('openableUrl', () => {
+	const at = (url: string) => openableUrl(url, 'https://site.example/films/');
+
+	it.each([
+		['/watch/film.mp4', 'https://site.example/watch/film.mp4'],
+		['//player.example/e/1', 'https://player.example/e/1'],
+		['https://host.example/?0s99uz4zv1jjej40', 'https://host.example/?0s99uz4zv1jjej40'],
+		[
+			'https://host.example/?0s99uz4zv1jjej40/Film.1977.rar',
+			'https://host.example/?0s99uz4zv1jjej40/Film.1977.rar',
+		],
+		['https://host.example/Film.1920x1080.mp4', 'https://host.example/Film.1920x1080.mp4'],
+		[
+			'https://player.example/?video_id=278&tmdb=1',
+			'https://player.example/?video_id=278&tmdb=1',
+		],
+		[
+			'https://host.example/file/ab12/Show.S23E01.mkv/tag/site',
+			'https://host.example/file/ab12/Show.S23E01.mkv/tag/site',
+		],
+	])('opens %s', (raw, url) => expect(at(raw)).toBe(url));
+
+	it.each([
+		'javascript:alert(1)',
+		'data:text/html,x',
+		'magnet:?xt=urn:btih:abc',
+		'https://user:pass@host.example/x',
+		'https://localhost/x',
+		'https://vid10.0',
+		'/',
+		'/?vr_set=1&vidon=2',
+		'https://social.example/share.php?url=',
+		'https://social.example/oauth/authorize?client_id=',
+		'https://site.example/how-to-download-movies',
+		'https://site.example/wp-content/uploads/How-to-Download-Guide.mp4',
+		'https://site.example/category/720p-movies/',
+		'https://ads.example/4/b3f2334dd3dc52a4724b1c23e3fa42a2',
+		'https://ads.example/afu.php?zoneid=3420859',
+		'https://host.example/free86184.html',
+		'https://img.site.example/promo.mp4',
+		'/300%D1%85600-ad.mp4',
+		'/v1/banner337%D1%85280.mp4',
+		'/static/videos/unavailable.mp4',
+		`https://short.example/full?api=1&url=${Buffer.from('https://front.example/').toString('base64')}`,
+	])('refuses %s', (raw) => expect(at(raw)).toBeNull());
+});
+
+describe('toStreams', () => {
+	const item: ScrapedItem = {
+		id: 1,
+		siteId: 1,
+		siteUrl: 'https://site.example',
+		kind: 'episode',
+		title: 'A Showchevron_right',
+		year: null,
+		season: 2,
+		episode: 1,
+		episodeEnd: 3,
+	};
+	const link: ScrapedLink = {
+		id: 10,
+		itemId: 1,
+		kind: 'embed',
+		url: 'https://player.example/e/1',
+		label: null,
+		quality: '1080p',
+		language: null,
+		size: 0,
+		season: null,
+		episode: null,
+		episodeEnd: null,
+	};
+
+	it('takes the episode from the link, else from the listing', () => {
+		const [own, listed] = toStreams(
+			[item],
+			[
+				{ ...link, episode: 5 },
+				{ ...link, id: 11 },
+			]
+		);
+		expect(own).toMatchObject({ title: 'A Show', season: 2, episode: 5, episodeEnd: null });
+		expect(listed).toMatchObject({ season: 2, episode: 1, episodeEnd: 3 });
+		expect(listed.size).toBeUndefined();
+	});
+
+	it("keeps the listing's episode off a link to another season", () => {
+		const [other] = toStreams([item], [{ ...link, season: 1 }]);
+		expect(other).toMatchObject({ season: 1, episode: null, episodeEnd: null });
+	});
+
+	it('leaves out a blocked release wherever its name stands', () => {
+		const name = 'A.Film.2020.1080p.WEB-GRP';
+		const blocked = (text: string) => text === name;
+		const at = (id: number, url: string, label: string | null = null) => ({
+			...link,
+			id,
+			url: `https://host.example${url}`,
+			label,
+		});
+		const streams = toStreams(
+			[item],
+			[
+				at(1, `/?0s99uz4zv1jj/${name}.rar`),
+				at(2, `/file/ab12/${name}.mkv/tag/site`),
+				at(3, `/f/${encodeURIComponent(name)}.html`),
+				// One address under two labels: the second is the blocked one
+				at(4, '/f/4', 'Download'),
+				at(5, '/f/4', name),
+				at(6, '/f/6', 'Download'),
+				at(7, `/f/${name}.part01.rar.html`),
+				at(8, '/f/8', `${name}.mkv [1-LINK]`),
+				at(9, '/f/%FF'),
+				at(12, `/go?next=/watch?x=1&url=${btoa(`https://host.example/f/${name}.mkv`)}`),
+				at(11, `/full?url=${btoa(`https://host.example/f/${name}.mkv`)}`),
+			],
+			blocked
+		);
+		expect(streams.map((s) => s.id)).toEqual([6, 9]);
+		expect(toStreams([{ ...item, title: name }], [at(10, '/f/10')], blocked)).toEqual([]);
+	});
+
+	it('keeps an address for one episode and for a run that starts with it', () => {
+		const streams = toStreams(
+			[item],
+			[
+				{ ...link, episode: 1 },
+				{ ...link, id: 11, episode: 1, episodeEnd: 3 },
+			]
+		);
+		expect(streams.map((s) => s.episodeEnd)).toEqual([null, 3]);
+	});
+
+	it('lists an address once per episode, and leaves out torrents and labels that are addresses', () => {
+		const streams = toStreams(
+			[item],
+			[
+				{ ...link, label: 'https://player.example/e/1' },
+				{ ...link, id: 11 },
+				{ ...link, id: 12, kind: 'torrent', url: 'https://site.example/a.torrent' },
+			]
+		);
+		expect(streams.map((s) => s.id)).toEqual([10]);
+		expect(streams[0].label).toBeUndefined();
+	});
+});

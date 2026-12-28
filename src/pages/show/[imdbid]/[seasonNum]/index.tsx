@@ -2,6 +2,7 @@ import AnimeEntryLinks from '@/components/AnimeEntryLinks';
 import CheckAvailabilityButtons from '@/components/CheckAvailabilityButtons';
 import EpisodeChips, { type EpisodeChipItem } from '@/components/EpisodeChips';
 import { showEpisodeSummary } from '@/components/EpisodeSummaryToast';
+import HttpStreams from '@/components/HttpStreams';
 import type { ShowInfoHandler } from '@/components/InfoDialogActions';
 import MediaHeader from '@/components/MediaHeader';
 import { PageHeader } from '@/components/PageHeader';
@@ -69,7 +70,7 @@ import { quickSearch } from '@/utils/quickSearch';
 import { RD_ADD_PAUSE_GIVE_UP_MS, RdPauseStreak, addThroughRdPause } from '@/utils/rdAddPause';
 import { foundTorrentsMessage, isRdBlockedFilename } from '@/utils/rdFilenameFilter';
 import { isAvailable, packEpisodes, sortByMedian } from '@/utils/results';
-import { opensOnUsenet, usenetRouteFor } from '@/utils/resultsTab';
+import { opensOnUsenet, resultsTabOf, usenetRouteFor } from '@/utils/resultsTab';
 import { cachedResultsMessage, checkSearchBatch } from '@/utils/searchAvailability';
 import { searchStateFromStatusHeader } from '@/utils/searchNotice';
 import { showInfoForSearchResult } from '@/utils/searchResultInfo';
@@ -335,18 +336,20 @@ const TvSearch: FunctionComponent = () => {
 	);
 
 	const router = useRouter();
-	// `/show/tt…/N/usenet` renders this page on its Usenet tab; its season and episode
+	// `/show/tt…/N/usenet` and `/http` render this page on their own tab; its season and episode
 	// links stay on that tab.
-	const usenetTab = !!router.pathname?.endsWith('/usenet');
+	const resultsTab = resultsTabOf(router.pathname);
+	const usenetTab = resultsTab === 'usenet';
+	const torrentsTab = resultsTab === 'torrents';
 	// A viewer whose results open on Usenet lands on that tab instead.
 	useEffect(() => {
-		if (router.isReady && !usenetTab && opensOnUsenet(router.query)) {
+		if (router.isReady && torrentsTab && opensOnUsenet(router.query)) {
 			router.replace(usenetRouteFor(router.pathname, router.query));
 		}
-	}, [router, usenetTab]);
-	const tabSuffix = usenetTab ? '/usenet' : '';
+	}, [router, torrentsTab]);
+	const tabSuffix = torrentsTab ? '' : `/${resultsTab}`;
 	// Torrents asked for over a Usenet default stay asked for across seasons and chips.
-	const torrentsAsked = !usenetTab && router.query.tab === 'torrents';
+	const torrentsAsked = torrentsTab && router.query.tab === 'torrents';
 	const seasonLinkSuffix = torrentsAsked ? '?tab=torrents' : tabSuffix;
 	const { imdbid, seasonNum } = router.query;
 	// How many episodes a cached pack holds, 0 while the show info is unknown: it
@@ -831,7 +834,7 @@ const TvSearch: FunctionComponent = () => {
 			!imdbid ||
 			!seasonNum ||
 			infoImdbId !== imdbid ||
-			usenetTab ||
+			!torrentsTab ||
 			opensOnUsenet(router.query)
 		)
 			return;
@@ -871,7 +874,7 @@ const TvSearch: FunctionComponent = () => {
 
 		initializeData();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [imdbid, seasonNum, infoImdbId, storedTorrentsFilter, usenetTab]);
+	}, [imdbid, seasonNum, infoImdbId, storedTorrentsFilter, torrentsTab]);
 
 	// A chip not read yet reads DMM's first page for that chip into the list, so
 	// it shows its episode's largest releases, not the few the season's first
@@ -884,7 +887,7 @@ const TvSearch: FunctionComponent = () => {
 		// Paging by episode is a sponsor perk; for everyone else a chip filters
 		// the rows already loaded, as it always did.
 		if (!isSponsor) return;
-		if (!imdbid || !seasonNum || usenetTab || searchState !== 'loaded') return;
+		if (!imdbid || !seasonNum || !torrentsTab || searchState !== 'loaded') return;
 		const parsedSeason = parseInt(seasonNum as string, 10);
 		if (isNaN(parsedSeason)) return;
 		const read = dmmReadsRef.current.get(dmmReadKey(episodeFilter, readsAsAnime));
@@ -897,7 +900,7 @@ const TvSearch: FunctionComponent = () => {
 		setHasMoreResults(true);
 		fetchData(imdbid as string, parsedSeason, 0, { append: true });
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [episodeFilter, readsAsAnime, isSponsor, searchState, imdbid, seasonNum, usenetTab]);
+	}, [episodeFilter, readsAsAnime, isSponsor, searchState, imdbid, seasonNum, torrentsTab]);
 
 	// Apply season prefilter when the season loads. Keyed on show + season so it
 	// reapplies when switching to another show at the same season number.
@@ -2377,10 +2380,10 @@ const TvSearch: FunctionComponent = () => {
 
 			<ResultsTabs
 				basePath={`/show/${imdbId}/${seasonId}`}
-				active={usenetTab ? 'usenet' : 'torrents'}
+				active={resultsTab}
 				query={episodeFilter !== null ? { episode: String(episodeFilter) } : undefined}
 				extra={
-					!usenetTab ? (
+					torrentsTab ? (
 						<SearchSourceProgress
 							sources={sourceStates}
 							searching={searchState === 'loading'}
@@ -2405,7 +2408,16 @@ const TvSearch: FunctionComponent = () => {
 					/>
 				</>
 			)}
-			{!usenetTab && (
+			{resultsTab === 'http' && (
+				<HttpStreams
+					imdbId={imdbId}
+					seasonNum={selectedSeason}
+					episodeCount={showInfo.season_episode_counts?.[selectedSeason] ?? 0}
+					episode={episodeFilter}
+					onEpisode={setEpisodeFilter}
+				/>
+			)}
+			{torrentsTab && (
 				<>
 					{searchState === 'processing' && (
 						<div className="relative mt-4 rounded border border-blue-400 bg-blue-700 px-4 py-3 text-blue-100">

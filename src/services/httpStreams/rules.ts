@@ -1,0 +1,244 @@
+import { namesTitle, wrongYear, type TitleFacts } from '@/services/database/releaseTitleCheck';
+import { yearsIn } from '@/services/scrapedVerdicts/rules';
+import { decoded, type HttpStream, type HttpStreamKind } from '@/utils/httpStreams';
+import { isMovieTitleType } from '@/utils/imdbTitleTypes';
+
+/** One listing found on a site, as the scraper stored it. */
+export type ScrapedItem = {
+	id: number;
+	siteId: number;
+	/** Relative link addresses start from here. */
+	siteUrl: string;
+	/** What the site files it as: `movie`, `show`, `season`, `episode` or `other`. */
+	kind: string;
+	title: string;
+	year: number | null;
+	season: number | null;
+	episode: number | null;
+	episodeEnd: number | null;
+};
+
+/** One link of a listing. What the link says about its episode wins over the listing. */
+export type ScrapedLink = {
+	id: number;
+	itemId: number;
+	kind: string;
+	url: string;
+	label: string | null;
+	quality: string | null;
+	language: string | null;
+	size: number | null;
+	season: number | null;
+	episode: number | null;
+	episodeEnd: number | null;
+};
+
+const KINDS: readonly HttpStreamKind[] = ['stream', 'embed', 'file', 'folder', 'page'];
+
+/** Distinct titles one site may file under one id before each has to name the title. */
+const TITLES_PER_SITE = 3;
+
+const words = (text: string) =>
+	text
+		.normalize('NFKD')
+		.replace(/\p{M}/gu, '')
+		.toLowerCase()
+		.split(/[^\p{L}\p{N}]+/u)
+		.filter((word) => word.length >= 4 && !/^\d+$/.test(word) && !COMMON.has(word));
+
+/** Words that sit in titles of anything, so sharing one says nothing. */
+const COMMON = new Set([
+	'season',
+	'episode',
+	'series',
+	'movie',
+	'film',
+	'part',
+	'with',
+	'from',
+	'that',
+	'this',
+	'show',
+	'complete',
+]);
+
+/**
+ * The listings that are this title's. A listing carries the id its page showed, and some
+ * sites show one id on every page: one put Shawshank's on 1,014 other films. So a film's
+ * listing dated two or more years off is dropped, and where a site files more than
+ * `TITLES_PER_SITE` names under the id, each has to share a word with a name IMDb knows.
+ * Below that a name IMDb has no alias for is kept, as local titles often are, unless the site
+ * files a film as an episode or a show as a film: those have to name the title as well.
+ */
+export function ownItems(items: ScrapedItem[], facts: TitleFacts | null): ScrapedItem[] {
+	const titles = new Map<number, Set<string>>();
+	for (const item of items) {
+		titles.set(item.siteId, (titles.get(item.siteId) ?? new Set()).add(item.title));
+	}
+	const known = new Set((facts?.titles ?? []).flatMap(words));
+	return items.filter((item) => {
+		if (facts) {
+			const dated = yearsIn(item.title).length > 0 || !item.year;
+			if (wrongYear(facts, [dated ? item.title : `${item.title} ${item.year}`])) return false;
+		}
+		// Without IMDb's names there is nothing to tell this title's listings by
+		if (!facts) return titles.get(item.siteId)!.size <= TITLES_PER_SITE;
+		const named = namesTitle(facts, [item.title]);
+		const isFilm = isMovieTitleType(facts.titleType);
+		const contradicts = isFilm
+			? ['show', 'season', 'episode'].includes(item.kind)
+			: item.kind === 'movie';
+		if (contradicts) return named;
+		if (named || words(item.title).some((w) => known.has(w))) return true;
+		return titles.get(item.siteId)!.size <= TITLES_PER_SITE;
+	});
+}
+
+/** Addresses that are a site's furniture: guides, categories, sign-ins, share buttons, ads. */
+const FURNITURE = [
+	/how[-_]?to[-_]?(?:download|watch|open)|download[-_]guide/i,
+	/^\/(?:category|tag|genre|author|slider)\//i,
+	/\/sharer?(?:\.php)?\/?$/i,
+	/\/oauth|\/authorize\b/i,
+	/\/afu?\.php\b/i,
+	/\/4\/[0-9a-f]{32}\/?$/i,
+	// A file host's sign-up offer, with the uploader's number
+	/^\/free\d+\.html$/i,
+	/\/(?:zip\.html|unavailable\.\w+|add_to_home\.\w+|empty\d*\.\w+)$/i,
+	// A banner named by its size: 300x600-ad.mp4 (with a Latin or Cyrillic x)
+	/(?<!\d)(?:300(?:x|х|%D1%85)(?:250|600)|33[67](?:x|х|%D1%85)280|728(?:x|х|%D1%85)90|970(?:x|х|%D1%85)(?:90|250)|160(?:x|х|%D1%85)600|320(?:x|х|%D1%85)(?:50|100)|468(?:x|х|%D1%85)60)(?!\d)[^/]*\.(?:mp4|webm|gif)$/i,
+];
+
+/** A shortener's target, when it carries it in base64: `?api=…&url=aHR0cHM6…`. */
+function wrappedUrl(params: URLSearchParams): URL | null {
+	const value = params.get('url');
+	if (!value?.startsWith('aHR0c')) return null;
+	try {
+		return new URL(Buffer.from(value, 'base64').toString('utf8'));
+	} catch {
+		return null;
+	}
+}
+
+/** A host for pictures: a video on it is an ad's. */
+const IMAGE_HOST = /^(?:img|images?|static)\d*\./i;
+
+/** `/?video_id=1399` is a video on a front page; `/?vr_set=1&vidon=2` is just the front page. */
+const isFrontPage = (url: URL) =>
+	url.pathname === '/' &&
+	![...url.searchParams].some(
+		([name, value]) =>
+			value.length >= 4 || (value !== '' && /(?:^|_)(?:id|imdb|tmdb)$/i.test(name))
+	);
+
+/** The address a viewer may open, or null when it is no link to a video. */
+export function openableUrl(raw: string, siteUrl: string): string | null {
+	let url: URL;
+	try {
+		url = new URL(raw.trim(), siteUrl);
+	} catch {
+		return null;
+	}
+	if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+	if (url.username || url.password || !url.hostname.includes('.')) return null;
+	// A file host may name its file by the bare query
+	const bareQuery = /^\?[\w-]{8,}(?:[&/]|$)/.test(url.search);
+	if (isFrontPage(url) && !bareQuery) return null;
+	const target = wrappedUrl(url.searchParams);
+	if (target && isFrontPage(target)) return null;
+	if (IMAGE_HOST.test(url.hostname) || FURNITURE.some((ad) => ad.test(url.pathname))) return null;
+	return url.href;
+}
+
+/** A label worth showing: not the address again, not empty decoration. */
+function labelOf(label: string | null): string | undefined {
+	const text = label?.replace(/\s+/g, ' ').trim();
+	if (!text || /https?:\/\//i.test(text) || !/[\p{L}\p{N}]/u.test(text)) return undefined;
+	return text.slice(0, 80);
+}
+
+/** The listing's title without the name of an icon a site draws as text. */
+const titleOf = (title: string) =>
+	title
+		.replace(/chevron_(?:left|right)/g, '')
+		.replace(/\s+/g, ' ')
+		.trim();
+
+/** What sites and file hosts put after a release's name: `.part01.rar`, `.mkv`, ` [1-LINK]`. */
+const NAME_TAIL =
+	/(?:(?:\.part\d+)?\.(?:mkv|mp4|avi|m4v|ts|wmv|rar|zip|7z)(?:\.html?)?|\.html?|\.php|\s*\[[^\]]*\])$/i;
+
+/**
+ * Every name a copyright notice could give a link: its listing's, its label, and each piece of
+ * its address, since file hosts put the file's name anywhere (`/?token/Film.rar`,
+ * `/Film.mkv/tag/site`).
+ */
+export function namesOf(item: ScrapedItem, link: ScrapedLink): string[] {
+	const inner = URL.canParse(link.url, item.siteUrl)
+		? wrappedUrl(new URL(link.url, item.siteUrl).searchParams)
+		: null;
+	const pieces = `${link.url}/${inner?.href ?? ''}`
+		.split(/[/?&=#]/)
+		.map(decoded)
+		.filter((piece) => piece.length >= 6);
+	const names = new Set<string>();
+	for (const written of [item.title, link.label ?? '', ...pieces]) {
+		// "Film.mkv [1-LINK]" ends in two of them, so each step down is a name too
+		let name = written.trim();
+		while (name && !names.has(name)) {
+			names.add(name);
+			name = name.replace(NAME_TAIL, '');
+		}
+	}
+	return [...names];
+}
+
+/**
+ * Links with their listing's title and episode, each address once per episode. An address any
+ * of whose names is blocked is left out under all of them.
+ */
+export function toStreams(
+	items: ScrapedItem[],
+	links: ScrapedLink[],
+	isBlocked: (name: string) => boolean = () => false
+): HttpStream[] {
+	const byId = new Map(items.map((item) => [item.id, item]));
+	const blocked = new Set<string | null>();
+	for (const link of links) {
+		const item = byId.get(link.itemId);
+		if (item && namesOf(item, link).some(isBlocked)) {
+			blocked.add(openableUrl(link.url, item.siteUrl));
+		}
+	}
+	const seen = new Set<string>();
+	const streams: HttpStream[] = [];
+	for (const link of links) {
+		const item = byId.get(link.itemId);
+		const kind = KINDS.find((k) => k === link.kind);
+		if (!item || !kind) continue;
+		const url = openableUrl(link.url, item.siteUrl);
+		if (!url || blocked.has(url)) continue;
+		const season = link.season ?? item.season;
+		// A listing for S05E14 can also link season 2, which has no episode 14 for it
+		const sameSeason = link.season === null || link.season === item.season;
+		const { episode, episodeEnd } =
+			link.episode !== null ? link : sameSeason ? item : { episode: null, episodeEnd: null };
+		const key = `${url}|${season}|${episode}|${episodeEnd}`;
+		if (seen.has(key)) continue;
+		seen.add(key);
+		streams.push({
+			id: link.id,
+			title: titleOf(item.title),
+			kind,
+			url,
+			label: labelOf(link.label),
+			quality: link.quality ?? undefined,
+			language: link.language ?? undefined,
+			size: link.size || undefined,
+			season,
+			episode,
+			episodeEnd,
+		});
+	}
+	return streams;
+}

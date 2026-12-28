@@ -1,12 +1,13 @@
 import { hasDebridAccount } from '@/utils/guestMode';
-import { Magnet, Newspaper } from 'lucide-react';
+import type { ResultsTab } from '@/utils/resultsTab';
+import { Globe, Magnet, Newspaper } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 interface ResultsTabsProps {
-	/** The torrent page, `/movie/tt…` or `/show/tt…/N`. Usenet's is it plus `/usenet`. */
+	/** The torrent page, `/movie/tt…` or `/show/tt…/N`. The others are it plus `/usenet` or `/http`. */
 	basePath: string;
-	active: 'torrents' | 'usenet';
+	active: ResultsTab;
 	/** Carried to the other tab, e.g. the season page's `episode` chip. */
 	query?: Record<string, string>;
 	/** Drawn at the bar's right end, e.g. the search progress. */
@@ -34,7 +35,7 @@ export function NoTorrentsYet({ basePath }: { basePath: string }) {
 }
 
 /**
- * Torrents | Usenet above a title's results. Each is its own route so a Usenet
+ * Torrents | Usenet | HTTP Streams above a title's results. Each is its own route so a Usenet
  * search is linkable and the indexers are only asked when someone opens it: the
  * Usenet indexer bills a daily API-call quota.
  */
@@ -46,7 +47,7 @@ export default function ResultsTabs({ basePath, active, query, extra }: ResultsT
 		return params ? `${path}?${params}` : path;
 	};
 	return (
-		<nav className="mt-3 flex gap-1 border-b-2 border-gray-700" aria-label="Results">
+		<nav className="mt-3 flex flex-wrap gap-1 border-b-2 border-gray-700" aria-label="Results">
 			{/* No debrid account, nothing to do with a torrent: the page opens on Usenet. */}
 			{hasDebridAccount() && (
 				<Link
@@ -65,6 +66,17 @@ export default function ResultsTabs({ basePath, active, query, extra }: ResultsT
 			>
 				<Newspaper className="mr-1 h-4 w-4" />
 				Usenet
+			</Link>
+			<Link
+				href={href(`${basePath}/http`)}
+				aria-label="HTTP Streams"
+				aria-current={active === 'http' ? 'page' : undefined}
+				className={`${TAB} ${active === 'http' ? 'border-gray-600 bg-gray-800 text-white' : 'border-transparent text-gray-400 hover:text-gray-200'}`}
+			>
+				<Globe className="mr-1 h-4 w-4" />
+				<span>
+					HTTP<span className="max-sm:hidden"> Streams</span>
+				</span>
 			</Link>
 			{extra && <div className="ml-auto flex items-center self-center pr-2">{extra}</div>}
 		</nav>

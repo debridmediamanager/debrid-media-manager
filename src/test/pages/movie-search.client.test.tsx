@@ -67,6 +67,11 @@ vi.mock('@/components/UsenetReleases', () => ({
 	default: ({ imdbId }: { imdbId: string }) => <div data-testid="usenet-results">{imdbId}</div>,
 }));
 
+vi.mock('@/components/HttpStreams', () => ({
+	__esModule: true,
+	default: ({ imdbId }: { imdbId: string }) => <div data-testid="http-streams">{imdbId}</div>,
+}));
+
 vi.mock('@/components/MediaHeader', () => ({
 	__esModule: true,
 	default: ({
@@ -428,6 +433,32 @@ describe('Movie search page across client-side navigation', () => {
 			routerPath.current = '/movie/[imdbid]';
 		}
 	});
+
+	// So is the HTTP Streams tab. Results set to open on Usenet, or a browser with no debrid
+	// account, must not send its visitor to the Usenet tab.
+	it.each(['torrents', 'usenet'])(
+		'shows the web links on /http without searching torrents, results on %s',
+		async (tab) => {
+			routerPath.current = '/movie/[imdbid]/http';
+			localStorage.setItem('settings:defaultResultsTab', tab);
+			try {
+				render(<MovieSearchPage />);
+
+				expect(await screen.findByTestId('http-streams')).toHaveTextContent('tt1111111');
+				expect(screen.getByRole('link', { name: 'HTTP Streams' })).toHaveAttribute(
+					'aria-current',
+					'page'
+				);
+				expect(screen.queryByTestId('usenet-results')).not.toBeInTheDocument();
+				expect(screen.queryByTestId('query-value')).not.toBeInTheDocument();
+				expect(torrentUrls).toHaveLength(0);
+				expect(routerReplace).not.toHaveBeenCalled();
+			} finally {
+				routerPath.current = '/movie/[imdbid]';
+				localStorage.removeItem('settings:defaultResultsTab');
+			}
+		}
+	);
 
 	// The Settings page's "Show results on: Usenet tab".
 	describe('with results set to open on Usenet', () => {

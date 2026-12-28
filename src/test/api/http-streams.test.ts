@@ -1,0 +1,103 @@
+import handler from '@/pages/api/http-streams';
+import { HttpStreamService } from '@/services/database/httpStreams';
+import { resetBlocklistForTests, setBlocklistForTests } from '@/services/takedown/blocklist';
+import { createMockRequest, createMockResponse } from '@/test/utils/api';
+import { normalizeReleaseName } from '@/utils/takedownParse';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const { searchTmdbByImdb } = vi.hoisted(() => ({ searchTmdbByImdb: vi.fn() }));
+vi.mock('@/services/repository');
+vi.mock('@/services/metadataCache', () => ({ getMetadataCache: () => ({ searchTmdbByImdb }) }));
+
+const stream = {
+	id: 1,
+	title: 'A Film 2020 1080p WEB-GRP',
+	kind: 'file' as const,
+	url: 'https://host.example/f/1',
+	season: null,
+	episode: null,
+	episodeEnd: null,
+};
+const find = vi.spyOn(HttpStreamService.prototype, 'find');
+
+const get = async (query: Record<string, string>, over = {}) => {
+	const res = createMockResponse();
+	await handler(
+		createMockRequest({
+			method: 'GET',
+			query,
+			headers: { 'sec-fetch-site': 'same-origin' },
+			...over,
+		} as any),
+		res as any
+	);
+	return res;
+};
+
+describe('GET /api/http-streams', () => {
+	beforeEach(() => {
+		delete process.env.REDIS_URL;
+		setBlocklistForTests([]);
+		find.mockReset().mockResolvedValue([stream]);
+		searchTmdbByImdb.mockReset().mockResolvedValue({
+			movie_results: [{ id: 11 }],
+			tv_results: [{ id: 22 }],
+		});
+	});
+	afterEach(resetBlocklistForTests);
+
+	it('reads a film by its film id and a season by its show id', async () => {
+		const res = await get({ imdbId: 'tt1234567' });
+		expect(res._getData()).toEqual({ streams: [stream] });
+		expect(find).toHaveBeenLastCalledWith({
+			imdbId: 'tt1234567',
+			season: undefined,
+			tmdbId: 11,
+			isBlocked: expect.any(Function),
+		});
+
+		await get({ imdbId: 'tt1234567', seasonNum: '0' });
+		expect(find).toHaveBeenLastCalledWith({
+			imdbId: 'tt1234567',
+			season: 0,
+			tmdbId: 22,
+			isBlocked: expect.any(Function),
+		});
+	});
+
+	it('goes on without TMDB', async () => {
+		searchTmdbByImdb.mockRejectedValue(new Error('down'));
+		const res = await get({ imdbId: 'tt1234567' });
+		expect(res.status).toHaveBeenCalledWith(200);
+		expect(find.mock.calls[0][0].tmdbId).toBeUndefined();
+	});
+
+	it('has the read leave out what a copyright notice names, and shares no cached answer', async () => {
+		const name = 'A.Film.2020.1080p.WEB-GRP';
+		setBlocklistForTests([], [normalizeReleaseName(name)]);
+		const res = await get({ imdbId: 'tt1234567' });
+		const { isBlocked } = find.mock.calls[0][0];
+		expect(isBlocked!(name.replaceAll('.', ' '))).toBe(true);
+		expect(isBlocked!('A Film')).toBe(false);
+		expect(res.setHeader).toHaveBeenCalledWith('Cache-Control', 'private, no-store');
+	});
+
+	it.each([
+		[{ imdbId: 'x' }, {}, 400],
+		[{ imdbId: 'tt1234567', seasonNum: '-1' }, {}, 400],
+		[{ imdbId: 'tt1234567' }, { method: 'POST' }, 405],
+		[{ imdbId: 'tt1234567' }, { headers: { 'x-forwarded-proto': 'https' } }, 403],
+	])('refuses %j %j with %i', async (query, over, status) => {
+		const res = await get(query as any, over);
+		expect(res.status).toHaveBeenCalledWith(status);
+		expect(find).not.toHaveBeenCalled();
+	});
+
+	it('answers 500 without details when the read fails', async () => {
+		vi.spyOn(console, 'error').mockImplementation(() => {});
+		find.mockRejectedValue(new Error('mysql://secret'));
+		const res = await get({ imdbId: 'tt1234567' });
+		expect(res.status).toHaveBeenCalledWith(500);
+		expect(JSON.stringify(res._getData())).not.toContain('secret');
+	});
+});

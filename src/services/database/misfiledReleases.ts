@@ -210,7 +210,10 @@ type RecordReader = Pick<
 >;
 
 /** IMDb's type, year and every name of a title; null when IMDb has no record of it. */
-async function titleFacts(prisma: RecordReader, imdbId: string): Promise<TitleFacts | null> {
+export async function titleFacts(
+	prisma: Pick<PrismaClient, 'imdbTitleBasics' | 'imdbTitleAkas'>,
+	imdbId: string
+): Promise<TitleFacts | null> {
 	const [basics, akas] = await Promise.all([
 		prisma.imdbTitleBasics.findUnique({
 			where: { tconst: imdbId },

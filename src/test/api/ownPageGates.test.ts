@@ -1,4 +1,5 @@
 import challenge from '@/pages/api/challenge';
+import httpStreams from '@/pages/api/http-streams';
 import download from '@/pages/api/nzb2rd/download';
 import search from '@/pages/api/nzb2rd/search';
 import { fetchNzb } from '@/services/nzb2rd';
@@ -13,6 +14,15 @@ vi.mock('@/services/nzb2rd', async (importOriginal) => ({
 	searchUsenet: vi.fn().mockResolvedValue([]),
 }));
 
+vi.mock('@/services/metadataCache', () => ({
+	getMetadataCache: () => ({ searchTmdbByImdb: vi.fn().mockResolvedValue(null) }),
+}));
+vi.mock('@/services/database/httpStreams', () => ({
+	HttpStreamService: class {
+		find = vi.fn().mockResolvedValue([]);
+	},
+}));
+
 // What production saw on 2026-11-11: scripts minting challenge tokens to search
 // torrents (Cenluma-Media-Intake, 22,777 in 2.5 days) and an "AIOStreams newznab
 // bridge" reselling the Usenet tab's search and grabs. Behind the proxy every
@@ -24,6 +34,7 @@ const ROUTES: [string, NextApiHandler, Record<string, string>][] = [
 	['/api/challenge', challenge, {}],
 	['/api/nzb2rd/search', search, { imdbId: 'tt0111161' }],
 	['/api/nzb2rd/download', download, { id: 'ds:abc123' }],
+	['/api/http-streams', httpStreams, { imdbId: 'tt0111161' }],
 ];
 
 const call = async (handler: NextApiHandler, query: Record<string, string>, headers: object) => {

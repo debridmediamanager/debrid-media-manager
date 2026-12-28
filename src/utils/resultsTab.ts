@@ -5,6 +5,15 @@ import type { ParsedUrlQuery } from 'querystring';
 
 export const RESULTS_TAB_SETTING = 'settings:defaultResultsTab';
 
+export type ResultsTab = 'torrents' | 'usenet' | 'http';
+
+/** The tab a title page's route shows: `/usenet` and `/http` are the torrent page's own plus a suffix. */
+export function resultsTabOf(pathname: string | undefined): ResultsTab {
+	if (pathname?.endsWith('/usenet')) return 'usenet';
+	if (pathname?.endsWith('/http')) return 'http';
+	return 'torrents';
+}
+
 /**
  * Whether a title's torrent page should open its Usenet tab instead: the viewer
  * chose Usenet as the tab results open on, and did not just ask for torrents

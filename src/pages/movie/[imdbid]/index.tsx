@@ -1,5 +1,6 @@
 import AnimeEntryLinks from '@/components/AnimeEntryLinks';
 import CheckAvailabilityButtons from '@/components/CheckAvailabilityButtons';
+import HttpStreams from '@/components/HttpStreams';
 import type { ShowInfoHandler } from '@/components/InfoDialogActions';
 import MediaHeader from '@/components/MediaHeader';
 import MovieSearchResults from '@/components/MovieSearchResults';
@@ -49,7 +50,7 @@ import { handleCastMoviePremiumize } from '@/utils/premiumizeCastApiClient';
 import { quickSearch } from '@/utils/quickSearch';
 import { foundTorrentsMessage, isRdBlockedFilename } from '@/utils/rdFilenameFilter';
 import { isAvailable, sortByBiggest } from '@/utils/results';
-import { opensOnUsenet, usenetRouteFor } from '@/utils/resultsTab';
+import { opensOnUsenet, resultsTabOf, usenetRouteFor } from '@/utils/resultsTab';
 import { cachedResultsMessage, checkSearchBatch } from '@/utils/searchAvailability';
 import { searchStateFromStatusHeader } from '@/utils/searchNotice';
 import { showInfoForSearchResult } from '@/utils/searchResultInfo';
@@ -151,14 +152,16 @@ const getQueryForMovieCount = (videoCount: number) => {
 
 const MovieSearch: FunctionComponent = () => {
 	const router = useRouter();
-	// `/movie/tt…/usenet` renders this page on its Usenet tab.
-	const usenetTab = !!router.pathname?.endsWith('/usenet');
+	// `/movie/tt…/usenet` and `/http` render this page on their own tab.
+	const resultsTab = resultsTabOf(router.pathname);
+	const usenetTab = resultsTab === 'usenet';
+	const torrentsTab = resultsTab === 'torrents';
 	// A viewer whose results open on Usenet lands on that tab instead.
 	useEffect(() => {
-		if (router.isReady && !usenetTab && opensOnUsenet(router.query)) {
+		if (router.isReady && torrentsTab && opensOnUsenet(router.query)) {
 			router.replace(usenetRouteFor(router.pathname, router.query));
 		}
-	}, [router, usenetTab]);
+	}, [router, torrentsTab]);
 	const { imdbid } = router.query;
 	const isMounted = useRef(true);
 	/** Counts first-page searches: an answer to an earlier one belongs to another title. */
@@ -391,7 +394,7 @@ const MovieSearch: FunctionComponent = () => {
 	// Initialize data - waits for this movie's own info so the search can use its title.
 	// The Usenet tab searches on its own and never shows the torrents.
 	useEffect(() => {
-		if (!imdbid || infoImdbId !== imdbid || usenetTab || opensOnUsenet(router.query)) return;
+		if (!imdbid || infoImdbId !== imdbid || !torrentsTab || opensOnUsenet(router.query)) return;
 		// Back from the Usenet tab, which keeps the page mounted
 		if (searchedFor.current === imdbid) return;
 		searchedFor.current = imdbid as string;
@@ -403,7 +406,7 @@ const MovieSearch: FunctionComponent = () => {
 
 		initializeData();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [imdbid, infoImdbId, usenetTab]);
+	}, [imdbid, infoImdbId, torrentsTab]);
 
 	useEffect(() => {
 		return () => {
@@ -1140,9 +1143,9 @@ const MovieSearch: FunctionComponent = () => {
 
 			<ResultsTabs
 				basePath={`/movie/${imdbid}`}
-				active={usenetTab ? 'usenet' : 'torrents'}
+				active={resultsTab}
 				extra={
-					!usenetTab ? (
+					torrentsTab ? (
 						<SearchSourceProgress
 							sources={sourceStates}
 							searching={searchState === 'loading'}
@@ -1162,7 +1165,8 @@ const MovieSearch: FunctionComponent = () => {
 					/>
 				</>
 			)}
-			{!usenetTab && (
+			{resultsTab === 'http' && <HttpStreams imdbId={imdbid as string} />}
+			{torrentsTab && (
 				<>
 					{searchState === 'processing' && (
 						<div className="relative mt-4 rounded border border-blue-400 bg-blue-700 px-4 py-3 text-blue-100">

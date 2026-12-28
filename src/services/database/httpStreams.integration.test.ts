@@ -1,0 +1,109 @@
+// @vitest-environment node
+/**
+ * The HTTP Streams tab's reads against a real MySQL: no mocked Prisma can check that the ids
+ * and sizes arrive as numbers, that a season reads its own links and the unstated ones, or
+ * what a database without the scraper's tables answers.
+ *
+ * Needs Docker. Skipped without it, like the other integration tests.
+ */
+import { PrismaClient } from '@prisma/client';
+import { GenericContainer, StartedTestContainer, Wait } from 'testcontainers';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { HttpStreamService } from './httpStreams';
+
+let dockerAvailable = false;
+try {
+	const { getContainerRuntimeClient } = await import('testcontainers');
+	await getContainerRuntimeClient();
+	dockerAvailable = true;
+} catch {
+	dockerAvailable = false;
+}
+
+// The columns DMM reads, typed as the scraper creates them.
+const TABLES = [
+	`CREATE TABLE ScrapeSite (id INT UNSIGNED PRIMARY KEY, url VARCHAR(512) NOT NULL)`,
+	`CREATE TABLE ScrapeItem (id BIGINT UNSIGNED PRIMARY KEY, siteId INT UNSIGNED NOT NULL,
+		kind VARCHAR(16) NOT NULL, title VARCHAR(1000) NOT NULL, year SMALLINT NULL,
+		season INT NULL, episode INT NULL, episodeEnd INT NULL, imdbId VARCHAR(16) NULL,
+		tmdbId INT UNSIGNED NULL) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
+	`CREATE TABLE ScrapeLink (id BIGINT UNSIGNED PRIMARY KEY, itemId BIGINT UNSIGNED NOT NULL,
+		kind VARCHAR(16) NOT NULL, url TEXT NOT NULL, label VARCHAR(512) NULL,
+		quality VARCHAR(32) NULL, language VARCHAR(64) NULL, size BIGINT UNSIGNED NULL,
+		season INT NULL, episode INT NULL, episodeEnd INT NULL, goneAt DATETIME(3) NULL)`,
+];
+const IMDB = [
+	`CREATE TABLE imdb_title_basics (tconst VARCHAR(12) PRIMARY KEY, title_type VARCHAR(20),
+		primary_title VARCHAR(500), original_title VARCHAR(500), start_year SMALLINT UNSIGNED)`,
+	`CREATE TABLE imdb_title_akas (id INT UNSIGNED PRIMARY KEY, title_id VARCHAR(12), title TEXT)`,
+];
+
+describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integration)', () => {
+	let container: StartedTestContainer;
+	let db: PrismaClient;
+	let service: HttpStreamService;
+
+	beforeAll(async () => {
+		container = await new GenericContainer('mysql:8.0.36')
+			.withEnvironment({ MYSQL_ROOT_PASSWORD: 'test', MYSQL_DATABASE: 'dmm_test' })
+			.withExposedPorts(3306)
+			.withTmpFs({ '/var/lib/mysql': 'rw' })
+			// The init run logs "ready for connections" on port 0 first.
+			.withWaitStrategy(Wait.forLogMessage(/ready for connections.*port: 3306 /))
+			.withStartupTimeout(180_000)
+			.start();
+		const url = `mysql://root:test@${container.getHost()}:${container.getMappedPort(3306)}/dmm_test`;
+		db = new PrismaClient({ datasourceUrl: url });
+		for (const sql of IMDB) await db.$executeRawUnsafe(sql);
+		process.env.DATABASE_URL = url;
+		service = new (await import('./httpStreams')).HttpStreamService();
+	}, 240_000);
+
+	afterAll(async () => {
+		await service?.disconnect();
+		await db?.$disconnect();
+		await container?.stop();
+	});
+
+	it('answers nothing where the scraper has no tables, then reads them once they exist', async () => {
+		expect(await service.find({ imdbId: 'tt0000001', season: 1, tmdbId: 7 })).toEqual([]);
+
+		for (const sql of TABLES) await db.$executeRawUnsafe(sql);
+		await db.$executeRawUnsafe(
+			`INSERT INTO imdb_title_basics VALUES ('tt0000001', 'tvSeries', 'A Show', 'A Show', 2010)`
+		);
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeSite VALUES (1, 'https://site.example')`);
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeItem VALUES
+			(1, 1, 'show', 'A Show', 2010, NULL, NULL, NULL, 'tt0000001', NULL),
+			(2, 1, 'season', 'A Show Season 2', NULL, 2, NULL, NULL, NULL, 7),
+			(3, 1, 'movie', 'Film Seven', NULL, NULL, NULL, NULL, NULL, 7),
+			(4, 1, 'show', 'Another Show', NULL, 1, NULL, NULL, 'tt0000002', 7)`);
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeLink VALUES
+			(10, 1, 'embed', '/e/10', NULL, NULL, NULL, NULL, 1, 1, NULL, NULL),
+			(11, 1, 'file', 'https://host.example/11', NULL, '1080p', NULL, 6442450944, 2, 1, 2, NULL),
+			(12, 1, 'page', 'https://host.example/12', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			(13, 1, 'embed', 'https://host.example/13', NULL, NULL, NULL, NULL, 1, 1, NULL, NOW()),
+			(14, 1, 'torrent', 'https://host.example/14', NULL, NULL, NULL, NULL, 1, 1, NULL, NULL),
+			(20, 2, 'embed', 'https://host.example/20', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			(30, 3, 'embed', 'https://host.example/30', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			(40, 4, 'embed', 'https://host.example/40', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL)`);
+	});
+
+	it("reads a season's links and the ones that name no season", async () => {
+		const ids = async (season: number, tmdbId?: number) =>
+			(await service.find({ imdbId: 'tt0000001', season, tmdbId })).map((s) => s.id);
+
+		expect(await ids(1, 7)).toEqual([10, 12]);
+		// TMDB's id adds the listing without an IMDb id, not film 7 nor the other show
+		expect(await ids(2, 7)).toEqual([20, 11, 12]);
+		expect(await ids(2)).toEqual([11, 12]);
+	});
+
+	it('answers plain numbers and absolute addresses', async () => {
+		const streams = await service.find({ imdbId: 'tt0000001', season: 2 });
+		expect(streams[0]).toMatchObject({ id: 11, size: 6442450944, episode: 1, episodeEnd: 2 });
+		expect(() => JSON.stringify(streams)).not.toThrow();
+		const [first] = await service.find({ imdbId: 'tt0000001', season: 1 });
+		expect(first.url).toBe('https://site.example/e/10');
+	});
+});
