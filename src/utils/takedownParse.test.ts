@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { base32ToHex, normalizeReleaseName, parseNoticeLocations } from './takedownParse';
+import {
+	base32ToHex,
+	normalizeAddress,
+	normalizeReleaseName,
+	parseNoticeAddresses,
+	parseNoticeLocations,
+} from './takedownParse';
 
 // Big Buck Bunny's infohash. The base32 form is Python's
 // base64.b32encode of the same 20 bytes, not our own converter's output.
@@ -48,6 +54,47 @@ describe('parseNoticeLocations', () => {
 	it('dedupes', () => {
 		const { hashes } = parseNoticeLocations(`${BBB_HEX} ${BBB_HEX.toUpperCase()}`, '');
 		expect(hashes).toEqual([BBB_HEX]);
+	});
+});
+
+describe('parseNoticeAddresses', () => {
+	it('tells a link from a whole site, and spells each one way', () => {
+		expect(
+			parseNoticeAddresses(
+				'1) http://www.Host.example/e/AbC/ and (https://host.example/e/AbC),\n' +
+					'<https://site.example/>. https://a.example/x,https://b.example/?id=7;\n' +
+					'"https://c.example/Film_(2020)"'
+			)
+		).toEqual({
+			links: ['host.example/e/AbC', 'a.example/x', 'b.example?id=7', 'c.example/Film_(2020)'],
+			sites: ['site.example'],
+		});
+	});
+
+	// Read as the front page, one file would take the whole host down
+	it('keeps the id some hosts put behind the # of their front page', () => {
+		expect(parseNoticeAddresses('https://files.example/#!abc!key')).toEqual({
+			links: ['files.example/#!abc!key'],
+			sites: [],
+		});
+		expect(parseNoticeAddresses('https://files.example/%2F').sites).toEqual([]);
+		expect(normalizeAddress('https://host.example/caf%C3%A9')).toBe('host.example/café');
+		const escaped = ['a%2fb', 'a%2Fb', 'a%252Fb', 'a/b'].map((path) =>
+			normalizeAddress(`https://host.example/${path}`)
+		);
+		expect(escaped[0]).toBe(escaped[1]);
+		expect(new Set(escaped).size).toBe(3);
+		expect(normalizeAddress('https://host.example/f/1#t=9')).toBe('host.example/f/1');
+	});
+
+	it('leaves out trackers inside a magnet, our own pages and bare names', () => {
+		expect(
+			parseNoticeAddresses(
+				`magnet:?xt=urn:btih:${BBB_HEX}&tr=http://tracker.example/announce\n` +
+					'https://hashlists.debridmediamanager.com/x.html https://debridmediamanager.com/\n' +
+					'Big.Buck.Bunny.2008.mkv site.example ftp://site.example/ https://localhost/'
+			)
+		).toEqual({ links: [], sites: [] });
 	});
 });
 

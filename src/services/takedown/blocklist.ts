@@ -1,11 +1,14 @@
 import { TakedownService } from '@/services/database/takedown';
-import { normalizeReleaseName } from '@/utils/takedownParse';
+import { normalizeAddress, normalizeReleaseName } from '@/utils/takedownParse';
 import { createHash } from 'crypto';
 
 export type Blocklist = {
 	version: string;
 	hashes: ReadonlySet<string>;
 	releases: ReadonlySet<string>;
+	/** Web addresses, for the HTTP Streams tab only: the uploaders never see one. */
+	links: ReadonlySet<string>;
+	sites: ReadonlySet<string>;
 };
 
 /**
@@ -17,7 +20,13 @@ const TTL_MS = 60_000;
 
 const RETRY_MS = 5_000;
 
-const EMPTY: Blocklist = { version: 'empty', hashes: new Set(), releases: new Set() };
+const EMPTY: Blocklist = {
+	version: 'empty',
+	hashes: new Set(),
+	releases: new Set(),
+	links: new Set(),
+	sites: new Set(),
+};
 
 let service: TakedownService | null = null;
 let current: Blocklist | null = null;
@@ -36,11 +45,13 @@ const versionOf = (hashes: string[], releases: string[]): string =>
 const load = async (): Promise<Blocklist> => {
 	try {
 		service ??= new TakedownService();
-		const { hashes, releases } = await service.getBlocked();
+		const { hashes, releases, links, sites } = await service.getBlocked();
 		current = {
 			version: versionOf(hashes, releases),
 			hashes: new Set(hashes),
 			releases: new Set(releases),
+			links: new Set(links),
+			sites: new Set(sites),
 		};
 		loadedAt = Date.now();
 	} catch (error) {
@@ -75,11 +86,17 @@ export const invalidateBlocklist = () => {
 };
 
 /** Test seams. */
-export const setBlocklistForTests = (hashes: string[], releases: string[] = []) => {
+export const setBlocklistForTests = (
+	hashes: string[],
+	releases: string[] = [],
+	{ links = [], sites = [] }: { links?: string[]; sites?: string[] } = {}
+) => {
 	current = {
 		version: versionOf(hashes, releases),
 		hashes: new Set(hashes),
 		releases: new Set(releases),
+		links: new Set(links),
+		sites: new Set(sites),
 	};
 	// Pinned: fake timers must not age it out into a database read.
 	loadedAt = Number.POSITIVE_INFINITY;
@@ -97,6 +114,15 @@ export const isHashBlockedIn = (list: Blocklist, hash: string | null | undefined
 
 export const isReleaseBlockedIn = (list: Blocklist, name: string | null | undefined): boolean =>
 	!!name && list.releases.has(normalizeReleaseName(name));
+
+/** Whether a notice names this address, or its site or a site above it. */
+export const isAddressBlockedIn = (list: Blocklist, url: string): boolean => {
+	const address = normalizeAddress(url);
+	if (!address) return false;
+	if (list.links.has(address)) return true;
+	const labels = address.split(/[/?]/)[0].split('.');
+	return labels.some((_, i) => list.sites.has(labels.slice(i).join('.')));
+};
 
 export const isHashBlocked = async (hash: string | null | undefined) =>
 	isHashBlockedIn(await getBlocklist(), hash);

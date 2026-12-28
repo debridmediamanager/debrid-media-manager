@@ -10,7 +10,14 @@ import { FormEvent, useState } from 'react';
 const inputClass =
 	'w-full rounded border border-gray-600 bg-gray-900/60 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:border-cyan-500 focus:outline-hidden';
 
-type Receipt = { id: string; hashes: number; releases: number; hashlists: number };
+type Receipt = {
+	id: string;
+	hashes: number;
+	releases: number;
+	hashlists: number;
+	links: number;
+	sites: number;
+};
 
 function Field({
 	label,
@@ -92,11 +99,11 @@ export default function CopyrightPage() {
 					}
 				>
 					<p className="mt-2 text-sm text-gray-400">
-						Debrid Media Manager stores no files. It lists torrent hashes and Usenet
-						release names. If one of them points to your work without your permission
-						you can ask us to remove it here. We review every notice. Approved content
-						is removed from search results and share pages. Our upload services refuse
-						it as well.
+						Debrid Media Manager stores no files. It lists torrent hashes, Usenet
+						release names and links to other sites. If one of them points to your work
+						without your permission you can ask us to remove it here. We review every
+						notice. Approved content is removed from search results and share pages. Our
+						upload services refuse it as well.
 					</p>
 				</PageHeader>
 
@@ -109,7 +116,8 @@ export default function CopyrightPage() {
 						</p>
 						<p className="mt-2 text-gray-400">
 							We read {receipt.hashes} hashes and {receipt.releases} release names and{' '}
-							{receipt.hashlists} share pages from your notice. We will review it and
+							{receipt.hashlists} share pages and {receipt.links} web links and{' '}
+							{receipt.sites} whole sites from your notice. We will review it and
 							reply to the email address you gave.
 						</p>
 					</Card>
@@ -167,7 +175,7 @@ export default function CopyrightPage() {
 								</Field>
 								<Field
 									label="Torrent hashes and links"
-									hint="Paste infohashes or magnet links or Debrid Media Manager share page URLs. One per line or in any layout. We read every one we find."
+									hint="Paste infohashes or magnet links or Debrid Media Manager share page URLs or the addresses of web links. One per line or in any layout. We read every one we find. The address of a front page such as https://site.example/ stands for the whole site."
 								>
 									<textarea
 										className={`${inputClass} font-mono`}

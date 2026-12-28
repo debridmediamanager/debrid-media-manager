@@ -9,6 +9,10 @@ export type ScrapedItem = {
 	siteId: number;
 	/** Relative link addresses start from here. */
 	siteUrl: string;
+	/** Every domain the site has had. */
+	siteDomains?: string[];
+	/** The listing's own page: relative to the site, or absolute. */
+	path?: string | null;
 	/** What the site files it as: `movie`, `show`, `season`, `episode` or `other`. */
 	kind: string;
 	title: string;
@@ -193,14 +197,29 @@ export function namesOf(item: ScrapedItem, link: ScrapedLink): string[] {
 	return [...names];
 }
 
+/** Every address a copyright notice could give a link: its own, its listing's page and site. */
+function addressesOf(item: ScrapedItem, link: ScrapedLink): string[] {
+	const sites = [item.siteUrl, ...(item.siteDomains ?? []).map((host) => `https://${host}`)];
+	const found = sites.flatMap((site) =>
+		// The site itself is its front page, though some start from a category
+		['/', item.path, link.url].flatMap((address) =>
+			address && URL.canParse(address, site) ? [new URL(address, site)] : []
+		)
+	);
+	const inner = found.map((url) => wrappedUrl(url.searchParams)).filter((url) => url !== null);
+	return [...new Set([...found, ...inner].map((url) => url.href))];
+}
+
 /**
  * Links with their listing's title and episode, each address once per episode. An address any
- * of whose names is blocked is left out under all of them.
+ * of whose names is blocked is left out under all of them. A blocked site or page takes only
+ * its own links along: another site may list the same address.
  */
 export function toStreams(
 	items: ScrapedItem[],
 	links: ScrapedLink[],
-	isBlocked: (name: string) => boolean = () => false
+	isBlocked: (name: string) => boolean = () => false,
+	isAddressBlocked?: (url: string) => boolean
 ): HttpStream[] {
 	const byId = new Map(items.map((item) => [item.id, item]));
 	const blocked = new Set<string | null>();
@@ -218,6 +237,7 @@ export function toStreams(
 		if (!item || !kind) continue;
 		const url = openableUrl(link.url, item.siteUrl);
 		if (!url || blocked.has(url)) continue;
+		if (isAddressBlocked && addressesOf(item, link).some(isAddressBlocked)) continue;
 		const season = link.season ?? item.season;
 		// A listing for S05E14 can also link season 2, which has no episode 14 for it
 		const sameSeason = link.season === null || link.season === item.season;

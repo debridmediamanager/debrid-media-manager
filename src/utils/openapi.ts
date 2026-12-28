@@ -234,7 +234,7 @@ export const openApiDocument = {
 							locations: {
 								type: 'string',
 								description:
-									'Info hashes, magnet links or hash list URLs, any layout',
+									'Info hashes, magnet links, web addresses or hash list URLs, any layout. The address of a front page stands for the whole site',
 							},
 							releaseNames: {
 								type: 'string',

@@ -22,6 +22,8 @@ const notice = {
 	hashes: ['a'.repeat(40)],
 	releases: [],
 	hashlistIds: [],
+	links: [] as string[],
+	sites: [] as string[],
 	submitterIp: null,
 	reviewNote: null,
 	reviewedAt: null,
@@ -44,6 +46,18 @@ describe('/admin/copyright', () => {
 		expect(screen.queryByPlaceholderText('Admin token')).toBeNull();
 		fireEvent.click(screen.getByRole('button', { name: 'Change token' }));
 		expect(screen.getByPlaceholderText('Admin token')).toBeInTheDocument();
+	});
+
+	it('says before the approval that a whole site would go', async () => {
+		const named = { ...notice, links: ['host.example/e/1'], sites: ['site.example'] };
+		global.fetch = vi.fn(async () => new Response(JSON.stringify({ notices: [named] }))) as any;
+		render(<CopyrightAdminPage />);
+		expect(
+			await screen.findByText('Approving hides every HTTP stream on: site.example')
+		).toBeInTheDocument();
+		expect(
+			screen.getByText('What was parsed (1 hash · 1 web link · 1 whole site)')
+		).toBeInTheDocument();
 	});
 
 	it('keeps the token form while the token is refused', async () => {

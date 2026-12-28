@@ -4,6 +4,7 @@ import {
 	getBlocklist,
 	hasLoadedBlocklist,
 	invalidateBlocklist,
+	isAddressBlockedIn,
 	isNzbBlocked,
 	resetBlocklistForTests,
 	setBlocklistForTests,
@@ -30,27 +31,27 @@ describe('getBlocklist', () => {
 	});
 
 	it('reads the tables once per minute', async () => {
-		getBlocked.mockResolvedValue({ hashes: [A], releases: [] });
+		getBlocked.mockResolvedValue({ hashes: [A], releases: [], links: [], sites: [] });
 		expect((await getBlocklist()).hashes.has(A)).toBe(true);
 		await getBlocklist();
 		expect(getBlocked).toHaveBeenCalledTimes(1);
 
 		vi.advanceTimersByTime(61_000);
-		getBlocked.mockResolvedValue({ hashes: [A, B], releases: [] });
+		getBlocked.mockResolvedValue({ hashes: [A, B], releases: [], links: [], sites: [] });
 		expect((await getBlocklist()).hashes.has(B)).toBe(true);
 		expect(getBlocked).toHaveBeenCalledTimes(2);
 	});
 
 	it('rereads at once after an approval on this replica', async () => {
-		getBlocked.mockResolvedValue({ hashes: [], releases: [] });
+		getBlocked.mockResolvedValue({ hashes: [], releases: [], links: [], sites: [] });
 		await getBlocklist();
-		getBlocked.mockResolvedValue({ hashes: [A], releases: [] });
+		getBlocked.mockResolvedValue({ hashes: [A], releases: [], links: [], sites: [] });
 		invalidateBlocklist();
 		expect((await getBlocklist()).hashes.has(A)).toBe(true);
 	});
 
 	it('keeps the last good list through a database error', async () => {
-		getBlocked.mockResolvedValue({ hashes: [A], releases: [] });
+		getBlocked.mockResolvedValue({ hashes: [A], releases: [], links: [], sites: [] });
 		const first = await getBlocklist();
 		vi.advanceTimersByTime(61_000);
 		getBlocked.mockRejectedValue(new Error('db down'));
@@ -65,13 +66,13 @@ describe('getBlocklist', () => {
 	});
 
 	it('changes the version when the contents change, not otherwise', async () => {
-		getBlocked.mockResolvedValue({ hashes: [A, B], releases: [] });
+		getBlocked.mockResolvedValue({ hashes: [A, B], releases: [], links: [], sites: [] });
 		const one = (await getBlocklist()).version;
 		invalidateBlocklist();
-		getBlocked.mockResolvedValue({ hashes: [B, A], releases: [] });
+		getBlocked.mockResolvedValue({ hashes: [B, A], releases: [], links: [], sites: [] });
 		expect((await getBlocklist()).version).toBe(one);
 		invalidateBlocklist();
-		getBlocked.mockResolvedValue({ hashes: [A], releases: [] });
+		getBlocked.mockResolvedValue({ hashes: [A], releases: [], links: [], sites: [] });
 		expect((await getBlocklist()).version).not.toBe(one);
 	});
 });
@@ -99,5 +100,25 @@ describe('filters', () => {
 		expect(await isNzbBlocked(nzb)).toBe(true);
 		expect(await isNzbBlocked('<nzb></nzb>')).toBe(false);
 		expect(await isNzbBlocked('<nzb></nzb>', 'Big Buck Bunny 2008 1080p.nzb')).toBe(true);
+	});
+});
+
+describe('isAddressBlockedIn', () => {
+	afterEach(resetBlocklistForTests);
+
+	it('matches an address in any spelling, and everything on a named site', async () => {
+		setBlocklistForTests([], [], {
+			links: ['host.example/e/AbC'],
+			sites: ['site.example'],
+		});
+		const list = await getBlocklist();
+		const blocked = (url: string) => isAddressBlockedIn(list, url);
+		expect(blocked('http://www.host.example/e/AbC/')).toBe(true);
+		expect(blocked('https://cdn.site.example/v/1?x=2')).toBe(true);
+		expect(blocked('https://site.example')).toBe(true);
+		// Another file, another case, and a site that only ends alike
+		expect(blocked('https://host.example/e/abc')).toBe(false);
+		expect(blocked('https://mysite.example/v/1')).toBe(false);
+		expect(blocked('not an address')).toBe(false);
 	});
 });

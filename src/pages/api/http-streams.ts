@@ -2,7 +2,11 @@ import { HttpStreamService } from '@/services/database/httpStreams';
 import { getMetadataCache } from '@/services/metadataCache';
 import { isValidImdbId } from '@/services/nzb2rd';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
-import { getBlocklist, isReleaseBlockedIn } from '@/services/takedown/blocklist';
+import {
+	getBlocklist,
+	isAddressBlockedIn,
+	isReleaseBlockedIn,
+} from '@/services/takedown/blocklist';
 import { validateOwnPageRequest } from '@/utils/ownPageRequest';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
@@ -47,6 +51,10 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 			season,
 			tmdbId,
 			isBlocked: (name) => isReleaseBlockedIn(blocklist, name),
+			isAddressBlocked:
+				blocklist.links.size + blocklist.sites.size > 0
+					? (url) => isAddressBlockedIn(blocklist, url)
+					: undefined,
 		});
 		// A shared cache would go on serving a link after a copyright notice took it down
 		res.setHeader('Cache-Control', 'private, no-store');

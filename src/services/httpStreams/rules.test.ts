@@ -184,6 +184,40 @@ describe('toStreams', () => {
 		expect(toStreams([{ ...item, title: name }], [at(10, '/f/10')], blocked)).toEqual([]);
 	});
 
+	it('leaves out a blocked address, and only the own links of a blocked page or site', () => {
+		const other = {
+			...item,
+			id: 2,
+			siteId: 2,
+			siteUrl: 'https://two.example/category/shows/',
+			siteDomains: ['old.example'],
+			path: '/a-show/',
+		};
+		const links = [
+			link,
+			{ ...link, id: 11, url: 'https://player.example/e/2' },
+			{ ...link, id: 20, itemId: 2 },
+			{ ...link, id: 21, itemId: 2, url: '/go/3' },
+		];
+		const left = (blocked: string) =>
+			toStreams([item, other], links, undefined, (url) => url === blocked).map((s) => s.id);
+		expect(left('https://none.example/')).toEqual([10, 11, 21]);
+		// One category is not the site
+		expect(left('https://two.example/category/shows/')).toEqual([10, 11, 21]);
+		expect(left('https://player.example/e/1')).toEqual([11, 21]);
+		// The site's page, its address today and one it had before
+		for (const named of [
+			'https://two.example/a-show/',
+			'https://two.example/',
+			'https://old.example/',
+			'https://old.example/a-show/',
+		]) {
+			expect(left(named)).toEqual([10, 11]);
+		}
+		// The same address stays where another site lists it
+		expect(left('https://site.example/')).toEqual([20, 21]);
+	});
+
 	it('keeps an address for one episode and for a run that starts with it', () => {
 		const streams = toStreams(
 			[item],

@@ -15,6 +15,8 @@ type Notice = {
 	hashes: string[];
 	releases: string[];
 	hashlistIds: string[];
+	links: string[];
+	sites: string[];
 	submitterIp: string | null;
 	reviewNote: string | null;
 	reviewedAt: string | null;
@@ -26,11 +28,15 @@ const STATUSES = ['pending', 'approved', 'rejected'] as const;
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** "1 hash · 2 share pages": the non-zero counts of what a notice names. */
-function parsedCounts(notice: Pick<Notice, 'hashes' | 'releases' | 'hashlistIds'>) {
+function parsedCounts(
+	notice: Pick<Notice, 'hashes' | 'releases' | 'hashlistIds' | 'links' | 'sites'>
+) {
 	return [
 		notice.hashes.length && plural(notice.hashes.length, 'hash', 'hashes'),
 		notice.releases.length && plural(notice.releases.length, 'release', 'releases'),
 		notice.hashlistIds.length && plural(notice.hashlistIds.length, 'share page', 'share pages'),
+		notice.links.length && plural(notice.links.length, 'web link', 'web links'),
+		notice.sites.length && plural(notice.sites.length, 'whole site', 'whole sites'),
 	]
 		.filter(Boolean)
 		.join(' · ');
@@ -76,9 +82,19 @@ function NoticeCard({
 					What was parsed{parsedCounts(notice) ? ` (${parsedCounts(notice)})` : ''}
 				</summary>
 				<pre className="mt-2 max-h-64 overflow-auto rounded bg-gray-900/70 p-2 font-mono text-xs break-all whitespace-pre-wrap text-gray-300">
-					{[...notice.hashes, ...notice.releases, ...notice.hashlistIds].join('\n')}
+					{[
+						...notice.hashes,
+						...notice.releases,
+						...notice.hashlistIds,
+						...notice.links,
+					].join('\n')}
 				</pre>
 			</details>
+			{notice.sites.length > 0 ? (
+				<p className="mt-2 text-yellow-300">
+					Approving hides every HTTP stream on: {notice.sites.join(', ')}
+				</p>
+			) : null}
 			<details className="mt-1">
 				<summary className="cursor-pointer text-xs text-cyan-300">As submitted</summary>
 				<pre className="mt-2 max-h-64 overflow-auto rounded bg-gray-900/70 p-2 font-mono text-xs break-all whitespace-pre-wrap text-gray-300">

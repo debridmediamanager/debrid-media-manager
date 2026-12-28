@@ -53,6 +53,16 @@ describe('POST /api/takedown', () => {
 		expect((await getBlocklist()).hashes.size).toBe(0);
 	});
 
+	it('files a notice that names only web addresses, and says what it read', async () => {
+		const locations = 'https://host.example/e/1\nhttps://site.example/';
+		const res = await call(submitHandler, { method: 'POST', body: validNotice({ locations }) });
+		expect(res._getStatusCode()).toBe(201);
+		expect(res._getData()).toMatchObject({ hashes: 0, links: 1, sites: 1 });
+		// The table has no column for them: they are read back from the text
+		expect(create.mock.calls[0][0]).toMatchObject({ locations });
+		expect(create.mock.calls[0][0]).not.toHaveProperty('links');
+	});
+
 	it('refuses a notice without both statements', async () => {
 		const res = await call(submitHandler, {
 			method: 'POST',
@@ -82,7 +92,7 @@ describe('POST /api/takedown', () => {
 
 describe('GET /api/takedown/blocklist', () => {
 	it('serves the contract the uploaders poll, with an ETag', async () => {
-		setBlocklistForTests([HASH], ['big.buck.bunny.2008']);
+		setBlocklistForTests([HASH], ['big.buck.bunny.2008'], { sites: ['site.example'] });
 		const res = await call(blocklistHandler, { method: 'GET' });
 		expect(res._getStatusCode()).toBe(200);
 		const body = res._getData() as any;

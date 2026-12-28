@@ -1,3 +1,4 @@
+import { parseNoticeAddresses, type ParsedAddresses } from '@/utils/takedownParse';
 import { DatabaseClient } from './client';
 
 export type TakedownStatus = 'pending' | 'approved' | 'rejected';
@@ -22,13 +23,14 @@ export type NewTakedownNotice = {
 	submitterIp: string | null;
 };
 
-export type TakedownNoticeRow = NewTakedownNotice & {
-	id: string;
-	status: TakedownStatus;
-	reviewNote: string | null;
-	reviewedAt: Date | null;
-	createdAt: Date;
-};
+export type TakedownNoticeRow = NewTakedownNotice &
+	ParsedAddresses & {
+		id: string;
+		status: TakedownStatus;
+		reviewNote: string | null;
+		reviewedAt: Date | null;
+		createdAt: Date;
+	};
 
 const asStrings = (value: unknown): string[] =>
 	Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [];
@@ -38,6 +40,8 @@ const toRow = (row: any): TakedownNoticeRow => ({
 	hashes: asStrings(row.hashes),
 	releases: asStrings(row.releases),
 	hashlistIds: asStrings(row.hashlistIds),
+	// Read from what was submitted, so approving or reversing the notice is all it takes
+	...parseNoticeAddresses(row.locations ?? ''),
 });
 
 export class TakedownService extends DatabaseClient {
@@ -135,12 +139,17 @@ export class TakedownService extends DatabaseClient {
 		});
 	}
 
-	public async getBlocked(): Promise<{ hashes: string[]; releases: string[] }> {
-		const [hashes, releases] = await Promise.all([
+	public async getBlocked(): Promise<{ hashes: string[]; releases: string[] } & ParsedAddresses> {
+		const [hashes, releases, notices] = await Promise.all([
 			this.prisma.blockedHash.findMany({ select: { hash: true } }),
 			this.prisma.blockedRelease.findMany({ select: { name: true } }),
+			this.prisma.takedownNotice.findMany({
+				where: { status: 'approved', locations: { contains: '://' } },
+				select: { locations: true },
+			}),
 		]);
 		return {
+			...parseNoticeAddresses(notices.map((n) => n.locations).join('\n')),
 			hashes: hashes.map((h) => h.hash.toLowerCase()),
 			releases: releases.map((r) => r.name),
 		};

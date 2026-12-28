@@ -33,7 +33,10 @@ const prismaMock = vi.hoisted(() => {
 			findUnique: vi.fn(async ({ where }: any) => db.notices.get(where.id) ?? null),
 			findMany: vi.fn(async ({ where }: any) =>
 				[...db.notices.values()].filter(
-					(n) => n.status === where.status && n.id !== where.id.not
+					(n) =>
+						n.status === where.status &&
+						n.id !== where.id?.not &&
+						(n.locations ?? '').includes(where.locations?.contains ?? '')
 				)
 			),
 			update: vi.fn(async ({ where, data }: any) => {
@@ -80,9 +83,12 @@ describe('TakedownService', () => {
 
 	it('blocks nothing until a notice is approved', async () => {
 		notice('n1', [A], ['big.buck.bunny']);
-		expect(await service.getBlocked()).toEqual({ hashes: [], releases: [] });
+		expect(await service.getBlocked()).toMatchObject({ hashes: [], releases: [] });
 		await service.approveNotice('n1', null);
-		expect(await service.getBlocked()).toEqual({ hashes: [A], releases: ['big.buck.bunny'] });
+		expect(await service.getBlocked()).toMatchObject({
+			hashes: [A],
+			releases: ['big.buck.bunny'],
+		});
 		expect(db.notices.get('n1').status).toBe('approved');
 	});
 
@@ -109,6 +115,25 @@ describe('TakedownService', () => {
 
 		expect(db.hashes.get(A)).toBe('n2');
 		expect(db.hashes.has(B)).toBe(false);
+	});
+
+	it('blocks the web addresses of approved notices only, until each is reversed', async () => {
+		notice('n1', []);
+		notice('n2', []);
+		db.notices.get('n1').locations = 'https://host.example/e/1 https://site.example/';
+		db.notices.get('n2').locations = 'https://host.example/e/1';
+		expect(await service.getBlocked()).toMatchObject({ links: [], sites: [] });
+		await service.approveNotice('n1', null);
+		await service.approveNotice('n2', null);
+		expect(await service.getBlocked()).toMatchObject({
+			links: ['host.example/e/1'],
+			sites: ['site.example'],
+		});
+		await service.rejectNotice('n1', null);
+		expect(await service.getBlocked()).toMatchObject({
+			links: ['host.example/e/1'],
+			sites: [],
+		});
 	});
 
 	it('approving twice is harmless', async () => {

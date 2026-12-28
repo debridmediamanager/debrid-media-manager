@@ -22,9 +22,10 @@ try {
 
 // The columns DMM reads, typed as the scraper creates them.
 const TABLES = [
-	`CREATE TABLE ScrapeSite (id INT UNSIGNED PRIMARY KEY, url VARCHAR(512) NOT NULL)`,
+	`CREATE TABLE ScrapeSite (id INT UNSIGNED PRIMARY KEY, url VARCHAR(512) NOT NULL,
+		domains JSON NOT NULL)`,
 	`CREATE TABLE ScrapeItem (id BIGINT UNSIGNED PRIMARY KEY, siteId INT UNSIGNED NOT NULL,
-		kind VARCHAR(16) NOT NULL, title VARCHAR(1000) NOT NULL, year SMALLINT NULL,
+		kind VARCHAR(16) NOT NULL, title VARCHAR(1000) NOT NULL, path TEXT NULL, year SMALLINT NULL,
 		season INT NULL, episode INT NULL, episodeEnd INT NULL, imdbId VARCHAR(16) NULL,
 		tmdbId INT UNSIGNED NULL) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
 	`CREATE TABLE ScrapeLink (id BIGINT UNSIGNED PRIMARY KEY, itemId BIGINT UNSIGNED NOT NULL,
@@ -72,13 +73,16 @@ describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integratio
 		await db.$executeRawUnsafe(
 			`INSERT INTO imdb_title_basics VALUES ('tt0000001', 'tvSeries', 'A Show', 'A Show', 2010)`
 		);
-		await db.$executeRawUnsafe(`INSERT INTO ScrapeSite VALUES (1, 'https://site.example')`);
-		await db.$executeRawUnsafe(`INSERT INTO ScrapeItem VALUES
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeSite VALUES
+			(1, 'https://site.example', '["old.example"]'), (2, 'https://two.example', '[]')`);
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeItem (id, siteId, kind, title,
+			year, season, episode, episodeEnd, imdbId, tmdbId) VALUES
 			(1, 1, 'show', 'A Show', 2010, NULL, NULL, NULL, 'tt0000001', NULL),
 			(2, 1, 'season', 'A Show Season 2', NULL, 2, NULL, NULL, NULL, 7),
 			(3, 1, 'movie', 'Film Seven', NULL, NULL, NULL, NULL, NULL, 7),
 			(4, 1, 'show', 'Another Show', NULL, 1, NULL, NULL, 'tt0000002', 7)`);
-		await db.$executeRawUnsafe(`INSERT INTO ScrapeLink VALUES
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeLink (id, itemId, kind, url, label,
+			quality, language, size, season, episode, episodeEnd, goneAt) VALUES
 			(10, 1, 'embed', '/e/10', NULL, NULL, NULL, NULL, 1, 1, NULL, NULL),
 			(11, 1, 'file', 'https://host.example/11', NULL, '1080p', NULL, 6442450944, 2, 1, 2, NULL),
 			(12, 1, 'page', 'https://host.example/12', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
@@ -105,5 +109,21 @@ describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integratio
 		expect(() => JSON.stringify(streams)).not.toThrow();
 		const [first] = await service.find({ imdbId: 'tt0000001', season: 1 });
 		expect(first.url).toBe('https://site.example/e/10');
+	});
+
+	it('leaves out what a notice names by its page or an old domain of its site', async () => {
+		await db.$executeRawUnsafe(`UPDATE ScrapeItem SET path = '/a-show/' WHERE id = 1`);
+		const without = async (named: string) =>
+			(
+				await service.find({
+					imdbId: 'tt0000001',
+					season: 2,
+					tmdbId: 7,
+					isAddressBlocked: (url) => url === named,
+				})
+			).map((s) => s.id);
+		expect(await without('https://site.example/a-show/')).toEqual([20]);
+		expect(await without('https://old.example/')).toEqual([]);
+		expect(await without('https://host.example/11')).toEqual([20, 12]);
 	});
 });

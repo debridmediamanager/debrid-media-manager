@@ -64,3 +64,60 @@ export const parseNoticeLocations = (locations: string, releaseNames: string): P
 		hashlistIds: [...hashlistIds],
 	};
 };
+
+const OWN_HOST = /(?:^|\.)debridmediamanager\.com$/;
+
+const hostOf = (url: URL) => url.hostname.toLowerCase().replace(/^www\.|\.$/g, '');
+
+/** Decoded except for what would change the address: an escaped slash or % stays escaped. */
+const readable = (text: string) => {
+	try {
+		return decodeURI(text.replace(/%25/g, '%2525')).replace(/%[\da-f]{2}/gi, (escaped) =>
+			escaped.toUpperCase()
+		);
+	} catch {
+		return text;
+	}
+};
+
+/** A web address in the one form two spellings of it share: no scheme, `www.` or last slash. */
+export const normalizeAddress = (raw: string): string | null => {
+	let url: URL;
+	try {
+		url = new URL(raw);
+	} catch {
+		return null;
+	}
+	if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+	const path = readable(url.pathname.replace(/\/+$/, '') + url.search);
+	// Some file hosts keep the file's id behind the # of their front page
+	return hostOf(url) + (path || (url.hash.length > 1 ? `/${url.hash}` : ''));
+};
+
+export type ParsedAddresses = {
+	/** Normalized addresses of single links or pages. */
+	links: string[];
+	/** Hosts named by their front page: everything on them and below them. */
+	sites: string[];
+};
+
+/** The web addresses a notice names. DMM's own are its share pages, which are read above. */
+export const parseNoticeAddresses = (text: string): ParsedAddresses => {
+	const links = new Set<string>();
+	const sites = new Set<string>();
+	// Only where an address starts: a magnet's trackers are inside one
+	const found = text
+		.replace(/[,;|](?=https?:\/\/)/gi, '\n')
+		.matchAll(/(?<![^\s"'<>([{*])https?:\/\/[^\s"'<>]+/gi);
+	for (const [match] of found) {
+		let raw = match.replace(/[.,;:!?*]+$/, '');
+		// The bracket that closes the sentence's, not one of the address
+		while (/[)\]}]$/.test(raw) && !/[([{]/.test(raw)) raw = raw.slice(0, -1);
+		const address = normalizeAddress(raw);
+		if (!address) continue;
+		const [host] = address.split(/[/?]/);
+		if (!host.includes('.') || OWN_HOST.test(host)) continue;
+		(address === host ? sites : links).add(address);
+	}
+	return { links: [...links], sites: [...sites] };
+};

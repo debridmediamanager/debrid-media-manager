@@ -17,6 +17,8 @@ export type HttpStreamQuery = {
 	tmdbId?: number;
 	/** Whether a copyright notice names this release. */
 	isBlocked?: (name: string) => boolean;
+	/** Whether one names this address or its site. */
+	isAddressBlocked?: (url: string) => boolean;
 };
 
 /** Listings read for one title, and links answered for one page. */
@@ -29,6 +31,9 @@ type LinkRow = Omit<ScrapedLink, 'id' | 'itemId' | 'size'> & {
 	itemId: bigint;
 	size: bigint | null;
 };
+
+/** TMDB numbers films and shows apart, so its id counts only with the kind. */
+const kindsOf = (isShow: boolean) => (isShow ? ['show', 'season', 'episode'] : ['movie']);
 
 /** MySQL 1146: the tables belong to a separate scraper, which a self-hosted DMM does not have. */
 const isMissingTable = (error: unknown) =>
@@ -52,6 +57,7 @@ export class HttpStreamService extends DatabaseClient {
 		season,
 		tmdbId,
 		isBlocked,
+		isAddressBlocked,
 	}: HttpStreamQuery): Promise<HttpStream[]> {
 		const [listed, facts] = await Promise.all([
 			this.items(imdbId, season !== undefined, tmdbId),
@@ -85,15 +91,15 @@ export class HttpStreamService extends DatabaseClient {
 				itemId: Number(link.itemId),
 				size: link.size === null ? null : Number(link.size),
 			})),
-			isBlocked
+			isBlocked,
+			isAddressBlocked
 		);
 	}
 
 	private async items(imdbId: string, isShow: boolean, tmdbId?: number): Promise<ScrapedItem[]> {
-		const columns = Prisma.sql`i.id, i.siteId, s.url AS siteUrl, i.kind, i.title, i.year, i.season,
+		const columns = Prisma.sql`i.id, i.siteId, s.url AS siteUrl,
+			s.domains AS siteDomains, i.path, i.kind, i.title, i.year, i.season,
 			i.episode, i.episodeEnd`;
-		// TMDB numbers films and shows apart, so its id counts only with the kind
-		const kinds = isShow ? ['show', 'season', 'episode'] : ['movie'];
 		const [byImdb, byTmdb] = await Promise.all([
 			this.prisma.$queryRaw<ItemRow[]>(Prisma.sql`
 				SELECT ${columns} FROM ScrapeItem i JOIN ScrapeSite s ON s.id = i.siteId
@@ -102,7 +108,7 @@ export class HttpStreamService extends DatabaseClient {
 				? []
 				: this.prisma.$queryRaw<ItemRow[]>(Prisma.sql`
 				SELECT ${columns} FROM ScrapeItem i JOIN ScrapeSite s ON s.id = i.siteId
-				WHERE i.tmdbId = ${tmdbId} AND i.kind IN (${Prisma.join(kinds)})
+				WHERE i.tmdbId = ${tmdbId} AND i.kind IN (${Prisma.join(kindsOf(isShow))})
 					AND i.imdbId IS NULL
 				ORDER BY i.id DESC LIMIT ${ITEM_LIMIT}`),
 		]);

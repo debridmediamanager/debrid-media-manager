@@ -82,6 +82,15 @@ describe('GET /api/http-streams', () => {
 		expect(res.setHeader).toHaveBeenCalledWith('Cache-Control', 'private, no-store');
 	});
 
+	it('has the read leave out the addresses and sites a notice names', async () => {
+		setBlocklistForTests([], [], { links: ['host.example/f/1'], sites: ['site.example'] });
+		await get({ imdbId: 'tt1234567' });
+		const { isAddressBlocked } = find.mock.calls[0][0];
+		expect(isAddressBlocked!(stream.url)).toBe(true);
+		expect(isAddressBlocked!('https://www.site.example/x')).toBe(true);
+		expect(isAddressBlocked!('https://host.example/f/2')).toBe(false);
+	});
+
 	it.each([
 		[{ imdbId: 'x' }, {}, 400],
 		[{ imdbId: 'tt1234567', seasonNum: '-1' }, {}, 400],

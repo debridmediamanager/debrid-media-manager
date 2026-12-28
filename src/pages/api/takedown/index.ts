@@ -1,7 +1,11 @@
 import { TakedownService } from '@/services/database/takedown';
 import { getClientIp } from '@/services/rateLimit/middlewareRateLimiter';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
-import { MAX_NOTICE_ITEMS, parseNoticeLocations } from '@/utils/takedownParse';
+import {
+	MAX_NOTICE_ITEMS,
+	parseNoticeAddresses,
+	parseNoticeLocations,
+} from '@/utils/takedownParse';
 import { NextApiHandler } from 'next';
 
 const header = (value: string | string[] | undefined): string | null =>
@@ -50,10 +54,13 @@ const handler: NextApiHandler = async (req, res) => {
 	}
 
 	const parsed = parseNoticeLocations(locations, releaseNames);
-	const count = parsed.hashes.length + parsed.releases.length + parsed.hashlistIds.length;
+	// Kept in the text alone: the list of blocked addresses is read from the approved notices
+	const submitted = [locations, releaseNames].filter(Boolean).join('\n\n');
+	const { links, sites } = parseNoticeAddresses(submitted);
+	const count = [parsed.hashes, parsed.releases, parsed.hashlistIds, links, sites].flat().length;
 	if (count === 0) {
 		return res.status(400).json({
-			error: 'No infohash, magnet link, hash list URL or release name could be read from the notice.',
+			error: 'No infohash, magnet link, web address, hash list URL or release name could be read from the notice.',
 		});
 	}
 	if (count > MAX_NOTICE_ITEMS) {
@@ -70,7 +77,7 @@ const handler: NextApiHandler = async (req, res) => {
 			representing,
 			work,
 			reason,
-			locations: [locations, releaseNames].filter(Boolean).join('\n\n'),
+			locations: submitted,
 			...parsed,
 			submitterIp: getClientIp(
 				header(req.headers['cf-connecting-ip']),
@@ -83,6 +90,8 @@ const handler: NextApiHandler = async (req, res) => {
 			hashes: parsed.hashes.length,
 			releases: parsed.releases.length,
 			hashlists: parsed.hashlistIds.length,
+			links: links.length,
+			sites: sites.length,
 		});
 	} catch (error) {
 		console.error(
