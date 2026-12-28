@@ -7,6 +7,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { searchTmdbByImdb } = vi.hoisted(() => ({ searchTmdbByImdb: vi.fn() }));
 vi.mock('@/services/repository');
+const { openable } = vi.hoisted(() => ({ openable: vi.fn() }));
+vi.mock('@/services/httpStreams/resolver', () => ({ openable }));
 vi.mock('@/services/metadataCache', () => ({ getMetadataCache: () => ({ searchTmdbByImdb }) }));
 
 const stream = {
@@ -39,6 +41,7 @@ describe('GET /api/http-streams', () => {
 		delete process.env.REDIS_URL;
 		setBlocklistForTests([]);
 		find.mockReset().mockResolvedValue([stream]);
+		openable.mockReset().mockResolvedValue(null);
 		searchTmdbByImdb.mockReset().mockResolvedValue({
 			movie_results: [{ id: 11 }],
 			tv_results: [{ id: 22 }],
@@ -63,6 +66,18 @@ describe('GET /api/http-streams', () => {
 			tmdbId: 22,
 			isBlocked: expect.any(Function),
 		});
+	});
+
+	it('marks what the resolver opens, and says whether the players can be asked', async () => {
+		const other = { ...stream, id: 2, url: 'https://other.example/f/2' };
+		find.mockResolvedValue([stream, other]);
+		openable.mockResolvedValue((url: string) => url === stream.url);
+		expect((await get({ imdbId: 'tt1234567' }))._getData()).toEqual({
+			streams: [{ ...stream, opens: true }, other],
+			live: true,
+		});
+		searchTmdbByImdb.mockResolvedValue({ movie_results: [] });
+		expect((await get({ imdbId: 'tt1234567' }))._getData()).not.toHaveProperty('live');
 	});
 
 	it('goes on without TMDB', async () => {

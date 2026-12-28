@@ -1,5 +1,6 @@
 import { HttpStreamService } from '@/services/database/httpStreams';
-import { getMetadataCache } from '@/services/metadataCache';
+import { openable } from '@/services/httpStreams/resolver';
+import { tmdbIdOf } from '@/services/httpStreams/tmdbId';
 import { isValidImdbId } from '@/services/nzb2rd';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import {
@@ -11,18 +12,6 @@ import { validateOwnPageRequest } from '@/utils/ownPageRequest';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 let service: HttpStreamService | null = null;
-
-/** Best effort: without it only the listings carrying the IMDb id are found. */
-async function tmdbIdOf(imdbId: string, isShow: boolean): Promise<number | undefined> {
-	try {
-		const found = await getMetadataCache().searchTmdbByImdb(imdbId);
-		const id = (isShow ? found?.tv_results : found?.movie_results)?.[0]?.id;
-		return Number.isInteger(id) ? id : undefined;
-	} catch (error) {
-		console.warn('TMDB id lookup failed for HTTP streams:', { imdbId, error });
-		return undefined;
-	}
-}
 
 // GET /api/http-streams?imdbId=tt…[&seasonNum=N]: the HTTP Streams tab's links.
 async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -42,8 +31,10 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 
 	try {
 		service ??= new HttpStreamService();
-		const [tmdbId, blocklist] = await Promise.all([
+		const [tmdbId, opens, blocklist] = await Promise.all([
+			// Best effort: without it only the listings carrying the IMDb id are found
 			tmdbIdOf(imdbId, season !== undefined),
+			openable(),
 			getBlocklist(),
 		]);
 		const streams = await service.find({
@@ -58,7 +49,13 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 		});
 		// A shared cache would go on serving a link after a copyright notice took it down
 		res.setHeader('Cache-Control', 'private, no-store');
-		return res.status(200).json({ streams });
+		return res.status(200).json({
+			streams: opens
+				? streams.map((stream) => (opens(stream.url) ? { ...stream, opens: true } : stream))
+				: streams,
+			// Whether /live is worth asking
+			...(opens && tmdbId !== undefined && { live: true }),
+		});
 	} catch (error) {
 		console.error('HTTP streams lookup failed:', error);
 		return res.status(500).json({ error: 'Could not load HTTP streams' });

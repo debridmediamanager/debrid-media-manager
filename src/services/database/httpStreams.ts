@@ -60,6 +60,11 @@ export class HttpStreamService extends DatabaseClient {
 		}
 	}
 
+	/** The name IMDb gives a title, or null when it has no record of it. */
+	public async titleOf(imdbId: string): Promise<string | null> {
+		return (await titleFacts(this.prisma, imdbId))?.titles[0] ?? null;
+	}
+
 	private async read({
 		imdbId,
 		season,

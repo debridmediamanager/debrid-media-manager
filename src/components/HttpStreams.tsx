@@ -76,7 +76,8 @@ function episodeLabel({ season, episode, episodeEnd }: HttpStreamCard): string {
 const watch = (stream: HttpStream, keys: UnlockKeys) => {
 	const via = watchVia(stream, keys);
 	const player = getLocalStorageItemOrDefault('settings:player', defaultPlayer);
-	const label = !via || via === 'direct' ? 'HTTP stream' : WATCH_SERVICE_LABEL[via];
+	const label =
+		!via || via === 'direct' || via === 'open' ? 'HTTP stream' : WATCH_SERVICE_LABEL[via];
 	return openWatchWith(player, label, async () => {
 		const response = await fetch('/api/http-streams/watch', {
 			method: 'POST',
@@ -84,7 +85,10 @@ const watch = (stream: HttpStream, keys: UnlockKeys) => {
 			body: JSON.stringify({
 				url: stream.url,
 				player,
-				...(via && via !== 'direct' && { service: via, token: keys[via] }),
+				...(via === 'open' && { service: via }),
+				...(via &&
+					via !== 'direct' &&
+					via !== 'open' && { service: via, token: keys[via] }),
 			}),
 		});
 		const answer = await response.json().catch(() => null);
@@ -231,7 +235,14 @@ function StreamCard({ card, isShow, keys }: StreamCardProps) {
 	);
 }
 
-type Answer = { key: string; streams: HttpStream[] | null; failed?: boolean };
+type Answer = {
+	key: string;
+	streams: HttpStream[] | null;
+	failed?: boolean;
+	/** Whether the players can be asked for this title. */
+	live?: boolean;
+};
+type LiveAnswer = { key: string; streams: HttpStream[] };
 
 // The HTTP Streams tab: videos, file hosts and link pages that other sites list for a title.
 // Watch opens the viewer's player, on the video itself or on what their debrid service makes of
@@ -265,8 +276,8 @@ const HttpStreams = ({
 		fetch(`/api/http-streams?${params}`, { signal: controller.signal })
 			.then(async (response) => {
 				if (!response.ok) throw new Error(`HTTP ${response.status}`);
-				const { streams } = await response.json();
-				setAnswer({ key, streams });
+				const { streams, live } = await response.json();
+				setAnswer({ key, streams, live });
 			})
 			.catch((error) => {
 				if (controller.signal.aborted) return;
@@ -278,7 +289,39 @@ const HttpStreams = ({
 
 	// Another season's answer never shows while this one's is on its way
 	const current = answer?.key === key ? answer : null;
-	const all = useMemo(() => current?.streams ?? [], [current]);
+
+	// What plays right now, asked per episode: a season's worth would be dozens of lookups
+	const [liveAnswer, setLiveAnswer] = useState<LiveAnswer | null>(null);
+	const canAskLive = current?.live === true;
+	const liveEpisode = typeof episode === 'number' ? episode : null;
+	const liveKey =
+		canAskLive && (!isShow || liveEpisode !== null) ? `${key}:${liveEpisode}` : null;
+	useEffect(() => {
+		// An address kept from an earlier visit to this episode may have run out
+		setLiveAnswer(null);
+		if (liveKey === null) return;
+		const controller = new AbortController();
+		const params = new URLSearchParams({ imdbId });
+		if (seasonNum !== undefined) {
+			params.set('seasonNum', String(seasonNum));
+			params.set('episode', String(liveEpisode));
+		}
+		fetch(`/api/http-streams/live?${params}`, { signal: controller.signal })
+			.then(async (response) => (response.ok ? (await response.json()).streams : []))
+			// The saved links are still there without them
+			.catch(() => [])
+			.then((streams) => {
+				if (!controller.signal.aborted) setLiveAnswer({ key: liveKey, streams });
+			});
+		return () => controller.abort();
+	}, [liveKey, imdbId, seasonNum, liveEpisode]);
+	const live = liveAnswer?.key === liveKey ? liveAnswer : null;
+	const isAskingLive = liveKey !== null && !live;
+
+	const all = useMemo(
+		() => [...(live?.streams ?? []), ...(current?.streams ?? [])],
+		[current, live]
+	);
 	const ofEpisode = useMemo(
 		() => all.filter((stream) => !isShow || matchesEpisode(stream, episode)),
 		[all, isShow, episode]
@@ -295,7 +338,7 @@ const HttpStreams = ({
 	);
 
 	const chips = useMemo(() => {
-		if (!isShow || all.length === 0) return [];
+		if (!isShow || (all.length === 0 && !canAskLive)) return [];
 		const numbered = new Set<number>();
 		for (let n = 1; n <= episodeCount; n++) numbered.add(n);
 		if (episodeCount === 0) {
@@ -307,7 +350,9 @@ const HttpStreams = ({
 		if (typeof episode === 'number') numbered.add(episode);
 		const chip = (filter: TvEpisodeFilter, label: string, title?: string) => {
 			const count = all.filter((stream) => matchesEpisode(stream, filter)).length;
-			return { filter, label, count, empty: count === 0, title };
+			// Any episode may have live streams, which are only known once it is picked
+			const empty = count === 0 && !(canAskLive && typeof filter === 'number');
+			return { filter, label, count, empty, title };
 		};
 		const items: EpisodeChipItem<TvEpisodeFilter>[] = [
 			{ filter: null, label: 'All' },
@@ -317,7 +362,10 @@ const HttpStreams = ({
 		const other = chip('other', 'Not stated', 'The site does not say which season this is');
 		if (!other.empty || episode === 'other') items.push(other);
 		return items;
-	}, [isShow, all, episodeCount, episode]);
+	}, [isShow, all, episodeCount, episode, canAskLive]);
+
+	const canPickLive =
+		canAskLive && liveKey === null && chips.some(({ filter }) => typeof filter === 'number');
 
 	if (!imdbId) return null;
 
@@ -366,7 +414,9 @@ const HttpStreams = ({
 				>
 					{shown.length}/{all.length}
 				</span>
-				{!current && <Loader2 className="h-4 w-4 animate-spin text-gray-400" />}
+				{(!current || isAskingLive) && (
+					<Loader2 className="h-4 w-4 animate-spin text-gray-400" />
+				)}
 			</div>
 			{all.length > 0 && (
 				<div className="mx-2 mt-1 flex flex-wrap items-center gap-1.5 py-1">
@@ -392,6 +442,10 @@ const HttpStreams = ({
 						);
 					})}
 					<span className="text-xs text-gray-400">
+						{canAskLive &&
+							isShow &&
+							liveKey === null &&
+							'Pick an episode for live streams. '}
 						{locked > 0 && `Sign in to AllDebrid to watch ${locked} more. `}
 						Download and Link pages open other sites, not run by DMM. Dead links are
 						hidden once found.
@@ -414,13 +468,21 @@ const HttpStreams = ({
 					</p>
 				)}
 				{current?.streams && all.length === 0 && (
-					<p className="px-2 py-3 text-sm text-gray-400">No HTTP streams found.</p>
+					<p className="px-2 py-3 text-sm text-gray-400">
+						{isAskingLive
+							? 'Looking for live streams...'
+							: canPickLive
+								? 'No saved links. Pick an episode to look for live streams.'
+								: 'No HTTP streams found.'}
+					</p>
 				)}
 				{all.length > 0 && shown.length === 0 && (
 					<p className="px-2 py-3 text-sm text-gray-400">
-						{ofEpisode.length === 0
-							? 'No links for the episode picked above.'
-							: 'Nothing matches the filter.'}
+						{isAskingLive
+							? 'Looking for live streams...'
+							: ofEpisode.length === 0
+								? 'No links for the episode picked above.'
+								: 'Nothing matches the filter.'}
 					</p>
 				)}
 			</div>

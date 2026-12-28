@@ -22,6 +22,10 @@ export type HttpStream = {
 	season: number | null;
 	episode: number | null;
 	episodeEnd: number | null;
+	/** DMM can turn this page into the video. */
+	opens?: boolean;
+	/** Who plays it, when the address does not say. */
+	source?: string;
 };
 
 export type HttpStreamGroup = 'watch' | 'download' | 'pages';
@@ -86,9 +90,13 @@ export function unlockServicesOf({ url, kind, label }: HttpStream): UnlockServic
 	return (['ad', 'pm'] as const).filter((service) => UNLOCKS[service].includes(host));
 }
 
+/** `open`: DMM finds the video behind the page. */
+export type WatchVia = 'direct' | 'open' | UnlockService;
+
 /** How a link plays in the viewer's player: as it is, through a service, or not at all. */
-export function watchVia(stream: HttpStream, keys: UnlockKeys): 'direct' | UnlockService | null {
+export function watchVia(stream: HttpStream, keys: UnlockKeys): WatchVia | null {
 	if (groupOf(stream) === 'watch') return 'direct';
+	if (stream.opens && !isArchive(stream.label ?? '')) return 'open';
 	return unlockServicesOf(stream).find((service) => keys[service]) ?? null;
 }
 
@@ -98,7 +106,8 @@ export const inGroup = (stream: HttpStream, group: HttpStreamGroup, keys: Unlock
 
 const KIND_ORDER: HttpStreamKind[] = ['stream', 'embed', 'file', 'folder', 'page'];
 
-export const hostOf = (stream: HttpStream) => new URL(stream.url).hostname.replace(/^www\./, '');
+export const hostOf = (stream: HttpStream) =>
+	stream.source ?? new URL(stream.url).hostname.replace(/^www\./, '');
 
 /** Percent-decoded, or as written when it is no valid UTF-8 (`%FF`). */
 export const decoded = (text: string) => {

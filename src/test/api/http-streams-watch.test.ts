@@ -1,5 +1,6 @@
 import handler from '@/pages/api/http-streams/watch';
 import { unlockLink } from '@/services/allDebrid';
+import { CannotOpen } from '@/services/httpStreams/resolver';
 import { directDownloadPremiumize } from '@/services/premiumize';
 import { resetBlocklistForTests, setBlocklistForTests } from '@/services/takedown/blocklist';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
@@ -7,6 +8,11 @@ import { AD_CONFIRM_SIGN_IN_ERROR } from '@/utils/intent';
 import { normalizeReleaseName } from '@/utils/takedownParse';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+const resolver = vi.hoisted(() => ({ openable: vi.fn(), openFile: vi.fn() }));
+vi.mock('@/services/httpStreams/resolver', async (original) => ({
+	...(await original<typeof import('@/services/httpStreams/resolver')>()),
+	...resolver,
+}));
 vi.mock('@/services/repository');
 vi.mock('@/services/allDebrid', async (original) => ({
 	...(await original<typeof import('@/services/allDebrid')>()),
@@ -19,6 +25,7 @@ vi.mock('@/services/premiumize', async (original) => ({
 
 const FILM = 'https://rapidgator.net/file/7b3f/A.Film.2026.1080p.WEB-GRP.mkv';
 const NAMELESS = 'https://1fichier.com/?871itc9df20jo9xj940d';
+const PAGE = 'https://files.example/file/ab12';
 const ad = vi.mocked(unlockLink);
 const pm = vi.mocked(directDownloadPremiumize);
 
@@ -44,6 +51,8 @@ describe('POST /api/http-streams/watch', () => {
 		setBlocklistForTests([]);
 		ad.mockReset();
 		pm.mockReset();
+		resolver.openable.mockReset().mockResolvedValue((url: string) => url === PAGE);
+		resolver.openFile.mockReset();
 	});
 	afterEach(resetBlocklistForTests);
 
@@ -73,6 +82,36 @@ describe('POST /api/http-streams/watch', () => {
 			200,
 			{ intent: 'potplayer://https://c.example/mp4' },
 		]);
+	});
+
+	it("opens a file host's page through the resolver, with no account", async () => {
+		const page = { url: PAGE, service: 'open' };
+		const link = 'https://cdn.example/bucket/ab12?X-Sig=1&name=A.Film.mkv';
+		resolver.openFile.mockResolvedValue({ link, name: 'A.Film.2026.1080p.WEB-GRP.mkv' });
+		expect(await post(page)).toEqual([200, { intent: `potplayer://${link}` }]);
+		expect(resolver.openFile).toHaveBeenCalledWith(PAGE);
+
+		// The page did not name the file; the takedown list does
+		setBlocklistForTests([], [normalizeReleaseName('A.Film.2026.1080p.WEB-GRP')]);
+		expect((await post(page))[0]).toBe(410);
+		setBlocklistForTests([], [], { links: [], sites: ['cdn.example'] });
+		expect((await post(page))[0]).toBe(410);
+		resolver.openFile.mockResolvedValue({
+			link: `${link}&f=Other.Film.2025-GRP.mkv`,
+			name: '',
+		});
+		setBlocklistForTests([], [normalizeReleaseName('Other.Film.2025-GRP')]);
+		expect((await post(page))[0]).toBe(410);
+		setBlocklistForTests([]);
+
+		resolver.openFile.mockRejectedValue(new CannotOpen('This file is no longer there.'));
+		expect(await post(page)).toEqual([422, { error: 'This file is no longer there.' }]);
+	});
+
+	it('asks the resolver only about pages it opens, and not for a browser', async () => {
+		expect((await post({ url: 'https://evil.example/', service: 'open' }))[0]).toBe(400);
+		expect((await post({ url: PAGE, service: 'open', player: 'web/rd' }))[0]).toBe(422);
+		expect(resolver.openFile).not.toHaveBeenCalled();
 	});
 
 	it('says why a file does not play', async () => {

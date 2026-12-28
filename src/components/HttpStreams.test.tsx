@@ -115,6 +115,25 @@ describe('HttpStreams', () => {
 		});
 		afterEach(() => vi.restoreAllMocks());
 
+		it('has DMM open a page the resolver knows, and keeps the link to the page', async () => {
+			const page = stream(1, { url: 'https://files.example/file/a', opens: true });
+			serve([page, stream(2, { ...page, id: 2, label: 'Season 1.zip' })]);
+			render(<HttpStreams imdbId="tt1234567" />);
+			const button = await screen.findByRole('button', { name: 'files.example' });
+			expect(screen.getByRole('button', { name: 'Watch (1)' })).toBeEnabled();
+			expect(
+				screen.getByRole('link', { name: "Open the file's page: files.example" })
+			).toHaveAttribute('href', page.url);
+			answer(true, { intent: 'potplayer://https://cdn.example/a' });
+			fireEvent.click(button);
+			await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+			expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
+				url: page.url,
+				player: 'windows/potplayer',
+				service: 'open',
+			});
+		});
+
 		it("plays a file in the chosen player through the viewer's AllDebrid", async () => {
 			auth.ad = 'ad-key';
 			serve([film, stream(2)]);
@@ -201,6 +220,96 @@ describe('HttpStreams', () => {
 		serve([]);
 		fireEvent.click(again);
 		expect(await screen.findByText('No HTTP streams found.')).toBeInTheDocument();
+	});
+
+	describe('live streams', () => {
+		const live = (id: number, over: Partial<HttpStream> = {}) =>
+			stream(id, {
+				kind: 'stream',
+				url: `https://cdn.example/${-id}.mp4`,
+				source: 'Player One',
+				...over,
+			});
+		const route = (saved: HttpStream[], found: () => Promise<object>) =>
+			fetchMock.mockImplementation(async (url: string) =>
+				url.includes('/live')
+					? found()
+					: { ok: true, json: async () => ({ streams: saved, live: true }) }
+			);
+		const asked = () => fetchMock.mock.calls.map(([url]) => url).filter((u) => /live/.test(u));
+
+		it('joins a film without holding up its saved links', async () => {
+			let found = (_: object) => {};
+			route(
+				[stream(1, { season: null, episode: null })],
+				() => new Promise((r) => (found = r))
+			);
+			render(<HttpStreams imdbId="tt1234567" />);
+			await screen.findByRole('link', { name: 'player.example' });
+			expect(asked()).toEqual(['/api/http-streams/live?imdbId=tt1234567']);
+			const streams = [live(-1, { season: null, episode: null, quality: '1080p' })];
+			found({ ok: true, json: async () => ({ streams }) });
+			expect(
+				await screen.findByRole('button', { name: 'Player One · 1080p' })
+			).toBeInTheDocument();
+			expect(count()).toBe('2/2');
+		});
+
+		it("asks for a show only once an episode is picked, and never shows another's", async () => {
+			route([], async () => ({ ok: true, json: async () => ({ streams: [live(-1)] }) }));
+			const props = {
+				imdbId: 'tt1234567',
+				seasonNum: 1,
+				episodeCount: 2,
+				onEpisode: vi.fn(),
+			};
+			const { rerender } = render(<HttpStreams {...props} />);
+			await screen.findByText('No saved links. Pick an episode to look for live streams.');
+			expect(asked()).toEqual([]);
+			// Nothing is saved for either, so only a live lookup can tell
+			const nav = within(screen.getByTestId('http-episode-nav'));
+			expect(nav.getByRole('button', { name: /^02/ })).toBeEnabled();
+
+			rerender(<HttpStreams {...props} episode={1} />);
+			await screen.findByRole('button', { name: 'Player One' });
+			expect(asked()).toEqual([
+				'/api/http-streams/live?imdbId=tt1234567&seasonNum=1&episode=1',
+			]);
+			route([], () => new Promise(() => {}));
+			rerender(<HttpStreams {...props} episode={2} />);
+			expect(screen.queryByRole('button', { name: 'Player One' })).not.toBeInTheDocument();
+			expect(screen.getByText('Looking for live streams...')).toBeInTheDocument();
+		});
+
+		it('asks again on coming back to an episode, showing nothing old meanwhile', async () => {
+			route([], async () => ({ ok: true, json: async () => ({ streams: [live(-1)] }) }));
+			const props = {
+				imdbId: 'tt1234567',
+				seasonNum: 1,
+				episodeCount: 2,
+				onEpisode: vi.fn(),
+			};
+			const { rerender } = render(<HttpStreams {...props} episode={1} />);
+			await screen.findByRole('button', { name: 'Player One' });
+			rerender(<HttpStreams {...props} episode={null} />);
+			route([], () => new Promise(() => {}));
+			rerender(<HttpStreams {...props} episode={1} />);
+			expect(screen.queryByRole('button', { name: 'Player One' })).not.toBeInTheDocument();
+			expect(screen.getByText('Looking for live streams...')).toBeInTheDocument();
+		});
+
+		it('does not send the viewer to pick an episode when there is none to pick', async () => {
+			route([], async () => ({ ok: true, json: async () => ({ streams: [] }) }));
+			render(<HttpStreams imdbId="tt1234567" seasonNum={1} onEpisode={vi.fn()} />);
+			expect(await screen.findByText('No HTTP streams found.')).toBeInTheDocument();
+			expect(screen.queryByText(/Pick an episode/)).not.toBeInTheDocument();
+		});
+
+		it('is quiet when the players do not answer', async () => {
+			route([], async () => ({ ok: false }));
+			render(<HttpStreams imdbId="tt1234567" />);
+			expect(await screen.findByText('No HTTP streams found.')).toBeInTheDocument();
+		});
 	});
 
 	it("never shows one season's links on another", async () => {

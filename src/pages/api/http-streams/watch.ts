@@ -1,4 +1,5 @@
 import { unlockLink } from '@/services/allDebrid';
+import { CannotOpen, openable, openFile } from '@/services/httpStreams/resolver';
 import { namesOf } from '@/services/httpStreams/rules';
 import { directDownloadPremiumize } from '@/services/premiumize';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
@@ -66,7 +67,7 @@ async function unlock(service: UnlockService, token: string, url: string): Promi
 }
 
 // POST /api/http-streams/watch {url, player[, service, token]}: the HTTP Streams tab's Watch.
-// The address goes to the player or to the debrid service, never fetched from here.
+// The address goes to the player, the debrid service or the resolver, never fetched from here.
 async function handler(req: NextApiRequest, res: NextApiResponse) {
 	if (req.method !== 'POST') {
 		return res.status(405).json({ error: 'Method not allowed' });
@@ -84,10 +85,14 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	const file = { id: 0, title: '', kind: 'file' as const, url };
 	const unlockable = unlockServicesOf({ ...file, season: null, episode: null, episodeEnd: null });
 	const via = unlockable.find((known) => known === service);
+	const opens = service === 'open';
 	const plays =
 		service === undefined
 			? isVideoUrl(url)
-			: via !== undefined && typeof token === 'string' && token !== '';
+			: opens
+				? // Without a resolver, `openFile` says so
+					((await openable())?.(url) ?? true)
+				: via !== undefined && typeof token === 'string' && token !== '';
 	if (!plays) {
 		return res.status(400).json({ error: 'This link cannot be played in a video player' });
 	}
@@ -95,26 +100,32 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 	const [os, app] = player.split('/');
 	// The default player is Real-Debrid's web page. A browser plays an mp4 itself; the rest
 	// would start a download.
-	if (os === 'web' && (via || !/\.(?:mp4|m4v|webm)$/i.test(new URL(url).pathname))) {
+	if (os === 'web' && (via || opens || !/\.(?:mp4|m4v|webm)$/i.test(new URL(url).pathname))) {
 		return res.status(422).json({ error: NEEDS_APP });
 	}
 
 	try {
 		// A page left open may still show a link a copyright notice took down since
 		const blocklist = await getBlocklist();
-		const isBlocked = (name: string) =>
-			isAddressBlockedIn(blocklist, url) ||
-			namesOf({ title: name, siteUrl: url }, { url, label: null }).some((written) =>
-				isReleaseBlockedIn(blocklist, written)
+		const isBlocked = (address: string, name = '') =>
+			isAddressBlockedIn(blocklist, address) ||
+			namesOf({ title: name, siteUrl: address }, { url: address, label: null }).some(
+				(written) => isReleaseBlockedIn(blocklist, written)
 			);
 		const removed = { error: 'This link was removed after a copyright notice' };
-		if (isBlocked('')) return res.status(410).json(removed);
-		const video = via ? await unlock(via, token, url) : { link: url, name: '' };
-		// Some hosts name their file only now
-		if (isBlocked(video.name)) return res.status(410).json(removed);
+		if (isBlocked(url)) return res.status(410).json(removed);
+		const video = opens
+			? await openFile(url)
+			: via
+				? await unlock(via, token, url)
+				: { link: url, name: '' };
+		// Some hosts name their file, and where it is, only now
+		if (isBlocked(video.link, video.name)) return res.status(410).json(removed);
 		return res.status(200).json({ intent: buildPlayerIntent(os, app, video.link, video.link) });
 	} catch (error) {
-		if (error instanceof NotPlayable) return res.status(422).json({ error: error.message });
+		if (error instanceof NotPlayable || error instanceof CannotOpen) {
+			return res.status(422).json({ error: error.message });
+		}
 		console.error('HTTP stream watch failed:', error);
 		return res.status(500).json({ error: 'Could not open this link' });
 	}
