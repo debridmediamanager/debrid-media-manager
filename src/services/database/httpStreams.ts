@@ -46,7 +46,10 @@ const isMissingTable = (error: unknown) =>
 	error.code === 'P2010' &&
 	String(error.meta?.code) === '1146';
 
-/** Web links scraped from streaming and download sites. Read only: a scraper writes them. */
+/**
+ * Web links scraped from streaming and download sites. Read only: a scraper writes them, and
+ * sets `deadAt` on a link while its file or its site is gone.
+ */
 export class HttpStreamService extends DatabaseClient {
 	public async find(query: HttpStreamQuery): Promise<HttpStream[]> {
 		try {
@@ -83,6 +86,7 @@ export class HttpStreamService extends DatabaseClient {
 			JOIN ScrapeItem i ON i.id = l.itemId
 			WHERE l.itemId IN (${Prisma.join(items.map((item) => item.id))})
 				AND l.goneAt IS NULL
+				AND l.deadAt IS NULL
 				AND l.kind <> 'torrent'
 				AND (l.kind NOT IN ('stream', 'embed') OR l.url REGEXP ${VIDEO_ADDRESS})
 				${ofSeason}

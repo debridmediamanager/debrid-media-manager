@@ -32,6 +32,7 @@ const TABLES = [
 		kind VARCHAR(16) NOT NULL, url TEXT NOT NULL, label VARCHAR(512) NULL,
 		quality VARCHAR(32) NULL, language VARCHAR(64) NULL, size BIGINT UNSIGNED NULL,
 		season INT NULL, episode INT NULL, episodeEnd INT NULL, goneAt DATETIME(3) NULL,
+		deadAt DATETIME(3) NULL,
 		linkHash BINARY(20) AS (UNHEX(SHA1(CONCAT_WS('\\0', url, season, episode)))) STORED,
 		INDEX (linkHash, itemId))`,
 ];
@@ -112,6 +113,15 @@ describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integratio
 		expect(() => JSON.stringify(streams)).not.toThrow();
 		const [first] = await service.find({ imdbId: 'tt0000001', season: 1 });
 		expect(first.url).toBe('https://site.example/v10.mp4');
+	});
+
+	it('leaves out a link whose file is gone, until it is back', async () => {
+		const ids = async () =>
+			(await service.find({ imdbId: 'tt0000001', season: 2 })).map((s) => s.id);
+		await db.$executeRawUnsafe(`UPDATE ScrapeLink SET deadAt = NOW() WHERE id = 11`);
+		expect(await ids()).toEqual([12]);
+		await db.$executeRawUnsafe(`UPDATE ScrapeLink SET deadAt = NULL WHERE id = 11`);
+		expect(await ids()).toEqual([11, 12]);
 	});
 
 	it('leaves out what a notice names by its page or an old domain of its site', async () => {
