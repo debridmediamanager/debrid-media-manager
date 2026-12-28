@@ -393,7 +393,8 @@ const HttpStreams = ({
 					})}
 					<span className="text-xs text-gray-400">
 						{locked > 0 && `Sign in to AllDebrid to watch ${locked} more. `}
-						Download and Link pages open other sites. DMM does not check them.
+						Download and Link pages open other sites, not run by DMM. Dead links are
+						hidden once found.
 					</span>
 				</div>
 			)}
