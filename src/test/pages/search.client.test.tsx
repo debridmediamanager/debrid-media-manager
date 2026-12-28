@@ -378,6 +378,60 @@ describe('SearchPage', () => {
 		expect(screen.queryByText(/No results found/)).not.toBeInTheDocument();
 	});
 
+	// Every word of a title search is required, so production answered [] for each of these
+	// and the show for its bare title (2026-12-28).
+	const searchFor = (query: string, titles: Record<string, SearchResult[]>) => {
+		vi.mocked(useRouter).mockReturnValue({
+			push: mockPush,
+			query: { query },
+			pathname: '/search',
+			asPath: `/search?query=${encodeURIComponent(query)}`,
+		} as any);
+		const asked: string[] = [];
+		global.fetch = vi.fn<typeof fetch>(async (input) => {
+			const url = new URL(String(input), 'http://localhost');
+			if (url.pathname !== '/api/search/title') return createJsonResponse({ results: [] });
+			const keyword = url.searchParams.get('keyword')!;
+			asked.push(keyword);
+			return createJsonResponse({ results: titles[keyword] ?? [] });
+		});
+		render(<SearchPage />);
+		return asked;
+	};
+
+	it.each([
+		['How To With John Wilson S02E06 [HashMiner]', 'How To With John Wilson'],
+		['How To With John Wilson s2e6', 'How To With John Wilson'],
+		['How To With John Wilson S02', 'How To With John Wilson'],
+		['How To With John Wilson 2x06', 'How To With John Wilson'],
+		['How To With John Wilson Season 2', 'How To With John Wilson'],
+	])('finds the show of "%s"', async (query, title) => {
+		const asked = searchFor(query, {
+			[title]: [
+				{
+					imdbid: 'tt10801534',
+					title: 'How to with John Wilson',
+					year: 2020,
+					type: 'series',
+				},
+			],
+		});
+		expect(
+			await screen.findByRole('heading', { name: 'How to with John Wilson' })
+		).toBeInTheDocument();
+		expect(asked).toEqual([query, title]);
+	});
+
+	it('keeps a film whose own title reads like a season', async () => {
+		const asked = searchFor('Open Season 2', {
+			'Open Season 2': [
+				{ imdbid: 'tt1107365', title: 'Open Season 2', year: 2008, type: 'movie' },
+			],
+		});
+		expect(await screen.findByRole('heading', { name: 'Open Season 2' })).toBeInTheDocument();
+		expect(asked).toEqual(['Open Season 2']);
+	});
+
 	it('should handle empty search results', async () => {
 		mockQuery = { query: 'no results' };
 

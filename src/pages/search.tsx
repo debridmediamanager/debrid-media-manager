@@ -5,6 +5,7 @@ import { useCachedList } from '@/hooks/useCachedList';
 import type { AnimeSearchResult } from '@/services/database/anime';
 import { animePagePath } from '@/utils/anidbId';
 import { getLocalStorageBoolean } from '@/utils/browserStorage';
+import { showTitleOfQuery } from '@/utils/search';
 import { toasterPosition } from '@/utils/toastOptions';
 import { withAuth } from '@/utils/withAuth';
 import getConfig from 'next/config';
@@ -31,8 +32,8 @@ function Search() {
 	const { data, loading, error, reset } = useCachedList<SearchResult[]>(
 		query ? `search:${query}` : null,
 		async () => {
-			try {
-				let path = `api/search/title?keyword=${encodeURIComponent(query)}`;
+			const titlesOf = async (keyword: string): Promise<SearchResult[]> => {
+				let path = `api/search/title?keyword=${encodeURIComponent(keyword)}`;
 				if (config.externalSearchApiHostname) {
 					path = encodeURIComponent(path);
 				}
@@ -43,6 +44,12 @@ function Search() {
 				// a refusal (429 past 90 searches a minute) is no empty result
 				if (!res.ok) throw new Error(`Search answered ${res.status}`);
 				return body.results ?? [];
+			};
+			try {
+				const results = await titlesOf(query);
+				if (results.length > 0) return results;
+				const show = showTitleOfQuery(query);
+				return show ? await titlesOf(show) : results;
 			} catch (err) {
 				console.error('[Search] fetchData failed', { query, error: err });
 				throw err;
