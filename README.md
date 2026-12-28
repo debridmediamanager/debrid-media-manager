@@ -67,7 +67,7 @@ Share your whole collection or selected items. Browse other public lists in
 
 ### Sponsor features
 
-DMM is free and stays free. Sponsorship through [gatekeeper](https://gatekeeper.debridmediamanager.com/?ref=dmm/readme) pays for
+DMM and rex are free and stay free. Sponsorship through [gatekeeper](https://gatekeeper.debridmediamanager.com/?ref=dmm/readme) pays for
 hosting and unlocks:
 
 - A wanted list for zurg, Seerr and Kodi, and one-click Easynews handoff.
