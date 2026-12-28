@@ -25,6 +25,7 @@ import { getOffcloudStatusText } from '@/utils/offcloudStatus';
 import { getPremiumizeStatusText } from '@/utils/premiumizeStatus';
 import { getPutioStatusText } from '@/utils/putioRow';
 import { getRealDebridStatusText } from '@/utils/realDebridStatus';
+import { buildSearchQueryFromFilename } from '@/utils/releaseSearchQuery';
 import { torrentPrefix } from '@/utils/results';
 import { shortenNumber } from '@/utils/speed';
 import { getTorBoxStatusText } from '@/utils/torBoxStatus';
@@ -576,13 +577,7 @@ function TorrentRow({
 									{/* glued to the title so the icon never wraps onto a line alone */}
 									{'\u00a0'}
 									<Link
-										href={`/search?query=${encodeURIComponent(
-											(
-												torrent.info.title +
-												' ' +
-												(torrent.info.year || '')
-											).trim() || torrent.title
-										)}`}
+										href={`/search?query=${encodeURIComponent(buildSearchQueryFromFilename(torrent.filename, torrent.mediaType) || torrent.title)}`}
 										target="_blank"
 										aria-label="Search again"
 										title="Search again"

@@ -319,6 +319,32 @@ describe('torrent info modal buttons', () => {
 		expect(options.html).toContain('name="query" value="The Grifters 1990"');
 	});
 
+	it('searches an episode opened from the library by its show title', async () => {
+		const name = 'How.To.With.John.Wilson.S02E06.1080p.10bit.DDP.5.1.x265.[HashMiner]';
+		const rdInfo = {
+			id: 'OKMFO56VLNQJC',
+			hash: 'hash-1',
+			filename: `${name}.mkv`,
+			bytes: 916193280,
+			original_filename: name,
+			original_bytes: 916193280,
+			progress: 100,
+			speed: 0,
+			seeders: 0,
+			status: 'downloaded',
+			fake: false,
+			links: ['https://rd/link'],
+			files: [{ id: 'file1', selected: 1, path: `/${name}.mkv`, bytes: 916193280 }],
+			added: new Date().toISOString(),
+		};
+
+		// '' and 'movie' are what the library passes for every row
+		await showInfoForRD('app', 'rd-key', rdInfo as any, '', 'movie', false);
+
+		const html = mocks.modalFireMock.mock.calls[0][0].html as string;
+		expect(html).toContain('name="query" value="How To With John Wilson"');
+	});
+
 	it('includes cast all button for library torrents', async () => {
 		const rdInfo = {
 			id: 1,

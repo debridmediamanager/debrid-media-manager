@@ -1013,6 +1013,7 @@ describe('LibraryTorrentRow Reinsert Functionality', () => {
 							{...defaultProps}
 							torrent={{
 								...mockTorrent,
+								filename: 'Spider-Man.Brand.New.Day.2026.1080p.WEB-DL.mkv',
 								title: 'Spider-Man Brand New Day (2026)',
 								info: {
 									title: 'Spider-Man Brand New Day',
@@ -1050,6 +1051,33 @@ describe('LibraryTorrentRow Reinsert Functionality', () => {
 			expect(screen.getByRole('link', { name: 'Search again' })).toHaveAttribute(
 				'href',
 				'/search?query=Spider-Man%20Brand%20New%20Day%202026'
+			);
+		});
+
+		// the parser takes the trailing group for the film's year
+		it('searches without the release group', () => {
+			render(
+				<table>
+					<tbody>
+						<LibraryTorrentRow
+							{...defaultProps}
+							torrent={{
+								...mockTorrent,
+								mediaType: 'movie',
+								filename: 'Some.Film.1080p.x265.[HashMiner]',
+								title: 'Some Film ([HashMiner])',
+								info: {
+									title: 'Some Film',
+									year: '[HashMiner]',
+								} as unknown as UserTorrent['info'],
+							}}
+						/>
+					</tbody>
+				</table>
+			);
+			expect(screen.getByRole('link', { name: 'Search again' })).toHaveAttribute(
+				'href',
+				'/search?query=Some%20Film'
 			);
 		});
 

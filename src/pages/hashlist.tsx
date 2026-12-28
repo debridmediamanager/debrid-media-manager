@@ -64,6 +64,7 @@ import { getMediaId } from '@/utils/mediaId';
 import { getTypeByName } from '@/utils/mediaType';
 import { clearedToAdd } from '@/utils/programGuard';
 import { providerColors } from '@/utils/providerColors';
+import { buildSearchQueryFromFilename } from '@/utils/releaseSearchQuery';
 import { removeProviderRows } from '@/utils/removeProviderRows';
 import { btnIcon } from '@/utils/results';
 import getReleaseTags from '@/utils/score';
@@ -1403,13 +1404,7 @@ function HashlistPage() {
 												{/* glued to the title so the icon never wraps onto a line alone */}
 												{'\u00a0'}
 												<Link
-													href={`/search?query=${encodeURIComponent(
-														(
-															t.info.title +
-															' ' +
-															(t.info.year || '')
-														).trim() || t.title
-													)}`}
+													href={`/search?query=${encodeURIComponent(buildSearchQueryFromFilename(t.filename, t.mediaType) || t.title)}`}
 													target="_blank"
 													aria-label="Search again"
 													title="Search again"

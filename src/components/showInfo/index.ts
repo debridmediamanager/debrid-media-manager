@@ -39,6 +39,7 @@ import { getPremiumizeStatusText } from '@/utils/premiumizeStatus';
 import { getPutioStatusText, getPutioUserTorrentStatus, parsePutioRowId } from '@/utils/putioRow';
 import { retryRdAddThroughPause } from '@/utils/rdAddPause';
 import { getRdExportLinks } from '@/utils/rdExportLinks';
+import { buildSearchQueryFromFilename } from '@/utils/releaseSearchQuery';
 import { magnetToastOptions } from '@/utils/toastOptions';
 import { toWebDownloadRowId } from '@/utils/torboxWebDownload';
 import { AxiosError } from 'axios';
@@ -64,7 +65,7 @@ import {
 } from './resultActions';
 import { icons } from './styles';
 import { ApiTorrentFile, MagnetLink } from './types';
-import { buildSearchQueryFromFilename, fetchMediaInfo, getStreamInfo } from './utils';
+import { fetchMediaInfo, getStreamInfo } from './utils';
 import { bindWatchButtons } from './watchButtons';
 
 // RD: { error: "infringing_file", error_code: 35 }
