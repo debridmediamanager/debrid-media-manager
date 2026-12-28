@@ -1,8 +1,9 @@
 import type { TvEpisodeFilter } from '@/utils/tvEpisodes';
 
 /**
- * What a link opens: `stream` a video file, `embed` a web player, `file` and `folder` a file
- * host's page, `page` a page that lists further links.
+ * What a link opens: `stream` and `embed` the video itself, `file` and `folder` a file host's
+ * page, `page` a page that lists further links. Web players are left out: a player app cannot
+ * open their pages, and the video inside mostly answers one address or needs a header.
  */
 export type HttpStreamKind = 'stream' | 'embed' | 'file' | 'folder' | 'page';
 
@@ -26,7 +27,7 @@ export type HttpStream = {
 export type HttpStreamGroup = 'watch' | 'download' | 'pages';
 
 export const HTTP_STREAM_GROUPS: { key: HttpStreamGroup; label: string; title: string }[] = [
-	{ key: 'watch', label: 'Watch', title: 'Opens a web player or the video itself' },
+	{ key: 'watch', label: 'Watch', title: 'Plays in the video player set in Settings' },
 	{ key: 'download', label: 'Download', title: 'Opens the file on a file host' },
 	{ key: 'pages', label: 'Link pages', title: 'Opens a page that lists the links' },
 ];
@@ -40,6 +41,60 @@ const GROUP_OF: Record<HttpStreamKind, HttpStreamGroup> = {
 };
 
 export const groupOf = (stream: HttpStream): HttpStreamGroup => GROUP_OF[stream.kind];
+
+/** The debrid services that turn a file host's page into the video. */
+export type UnlockService = 'ad' | 'pm';
+export type UnlockKeys = Partial<Record<UnlockService, string | null>>;
+
+/**
+ * File hosts whose links each service unlocked on 2026-12-28. The services' own lists are
+ * longer, and most of what they add was dead, refused or no file at all. Real-Debrid refuses
+ * files named like a release, so it is not here.
+ */
+const UNLOCKS: Record<UnlockService, readonly string[]> = {
+	ad: ['rapidgator.net', 'rg.to', '1fichier.com'],
+	pm: ['1fichier.com'],
+};
+
+/**
+ * Whether an address is the video itself, so a player can open it as it is. Android's intents
+ * are built for https only, and `/e/x/Film.mp4` is a web player's page,
+ * as a file host's page can end in .mkv.
+ */
+export function isVideoUrl(address: string): boolean {
+	if (!URL.canParse(address)) return false;
+	const { protocol, pathname, hostname } = new URL(address);
+	return (
+		protocol === 'https:' &&
+		/\.(?:mp4|mkv|m4v|webm|m3u8)$/i.test(pathname) &&
+		!/^\/[ev]\//.test(pathname) &&
+		!UNLOCKS.ad.includes(hostname.replace(/^www\./, ''))
+	);
+}
+
+const ARCHIVE = /\.(?:rar|r\d\d|zip|7z|iso)(?![a-z0-9])/i;
+const VIDEO_FILE = /\.(?:mkv|mp4|avi|m4v|webm)(?![a-z0-9])/i;
+
+/** `Film.part2.rar`, or a bare "part 2"; `Film.Part2.mkv` is a film. */
+const isArchive = (name: string) =>
+	ARCHIVE.test(name) || (/part ?\d+/i.test(name) && !VIDEO_FILE.test(name));
+
+/** The services that can play a file host's link, whether or not the viewer has them. */
+export function unlockServicesOf({ url, kind, label }: HttpStream): UnlockService[] {
+	if (kind !== 'file' || isArchive(`${url} ${label ?? ''}`)) return [];
+	const host = new URL(url).hostname.replace(/^www\./, '');
+	return (['ad', 'pm'] as const).filter((service) => UNLOCKS[service].includes(host));
+}
+
+/** How a link plays in the viewer's player: as it is, through a service, or not at all. */
+export function watchVia(stream: HttpStream, keys: UnlockKeys): 'direct' | UnlockService | null {
+	if (groupOf(stream) === 'watch') return 'direct';
+	return unlockServicesOf(stream).find((service) => keys[service]) ?? null;
+}
+
+/** A file that plays is under Watch and Download both. */
+export const inGroup = (stream: HttpStream, group: HttpStreamGroup, keys: UnlockKeys) =>
+	groupOf(stream) === group || (group === 'watch' && watchVia(stream, keys) !== null);
 
 const KIND_ORDER: HttpStreamKind[] = ['stream', 'embed', 'file', 'folder', 'page'];
 
@@ -72,7 +127,8 @@ export type HttpStreamCard = {
 	streams: HttpStream[];
 };
 
-const byUsefulness = (a: HttpStream, b: HttpStream) =>
+const byUsefulness = (keys: UnlockKeys) => (a: HttpStream, b: HttpStream) =>
+	Number(watchVia(b, keys) !== null) - Number(watchVia(a, keys) !== null) ||
 	KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) ||
 	hostOf(a).localeCompare(hostOf(b)) ||
 	(partOf(a) ?? 0) - (partOf(b) ?? 0) ||
@@ -142,7 +198,7 @@ export function toButtons(streams: HttpStream[]): HttpStreamButton[] {
 const orLast = (value: number | null) => value ?? Number.MAX_SAFE_INTEGER;
 
 /** One card per title and episode: in episode order, then what plays first, then most links. */
-export function toCards(streams: HttpStream[]): HttpStreamCard[] {
+export function toCards(streams: HttpStream[], keys: UnlockKeys = {}): HttpStreamCard[] {
 	const cards = new Map<string, HttpStreamCard>();
 	for (const stream of streams) {
 		const { title, season, episode, episodeEnd } = stream;
@@ -152,11 +208,13 @@ export function toCards(streams: HttpStream[]): HttpStreamCard[] {
 		else cards.set(key, { key, title, season, episode, episodeEnd, streams: [stream] });
 	}
 	const list = [...cards.values()];
-	for (const card of list) card.streams.sort(byUsefulness);
+	const plays = (card: HttpStreamCard) => Number(watchVia(card.streams[0], keys) !== null);
+	for (const card of list) card.streams.sort(byUsefulness(keys));
 	return list.sort(
 		(a, b) =>
 			orLast(a.season) - orLast(b.season) ||
 			orLast(a.episode) - orLast(b.episode) ||
+			plays(b) - plays(a) ||
 			KIND_ORDER.indexOf(a.streams[0].kind) - KIND_ORDER.indexOf(b.streams[0].kind) ||
 			b.streams.length - a.streams.length ||
 			a.title.localeCompare(b.title)

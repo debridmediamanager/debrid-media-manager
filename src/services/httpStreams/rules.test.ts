@@ -131,7 +131,7 @@ describe('toStreams', () => {
 	const link: ScrapedLink = {
 		id: 10,
 		itemId: 1,
-		kind: 'embed',
+		kind: 'file',
 		url: 'https://player.example/e/1',
 		label: null,
 		quality: '1080p',
@@ -153,6 +153,21 @@ describe('toStreams', () => {
 		expect(own).toMatchObject({ title: 'A Show', season: 2, episode: 5, episodeEnd: null });
 		expect(listed).toMatchObject({ season: 2, episode: 1, episodeEnd: 3 });
 		expect(listed.size).toBeUndefined();
+	});
+
+	it('leaves out web players, which no video player can open', () => {
+		const at = (id: number, kind: string, url: string) => ({ ...link, id, kind, url });
+		const streams = toStreams(
+			[item],
+			[
+				at(1, 'embed', 'https://player.example/e/1'),
+				at(2, 'embed', 'https://media.example/download/x/Film.mp4'),
+				at(3, 'stream', 'http://media.example/Film.mp4'),
+				at(4, 'file', 'https://host.example/f/4'),
+				at(5, 'page', 'https://links.example/5'),
+			]
+		);
+		expect(streams.map((s) => s.id)).toEqual([2, 4, 5]);
 	});
 
 	it("keeps the listing's episode off a link to another season", () => {

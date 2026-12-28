@@ -2,10 +2,14 @@ import { describe, expect, it } from 'vitest';
 import {
 	filterStreams,
 	hostOf,
+	inGroup,
+	isVideoUrl,
 	matchesEpisode,
 	partOf,
 	toButtons,
 	toCards,
+	unlockServicesOf,
+	watchVia,
 	type HttpStream,
 } from './httpStreams';
 
@@ -33,6 +37,69 @@ describe('matchesEpisode', () => {
 		['other', [false, false, true]],
 	] as const)('chip %s', (chip, expected) => {
 		expect([run, season, unstated].map((s) => matchesEpisode(s, chip))).toEqual(expected);
+	});
+});
+
+describe('isVideoUrl', () => {
+	it.each([
+		['https://media.example/download/a/Film%20(1947).mp4', true],
+		['https://media.example/c8/index.m3u8?t=1', true],
+		['https://player.example/embed/tt1234567', false],
+		['https://player.example/e/abc/Film.2020.mp4', false],
+		['https://player.example/embed?file=Film.mp4', false],
+		['https://www.rapidgator.net/file/7b3f/A.Film.mkv', false],
+		// Android's intents are built for https only
+		['http://media.example/Film.mkv', false],
+		['not an address', false],
+	])('%s: %s', (url, expected) => expect(isVideoUrl(url)).toBe(expected));
+});
+
+describe('watchVia', () => {
+	const file = (url: string, over: Partial<HttpStream> = {}) =>
+		stream({ kind: 'file', url, ...over });
+	const film = file('https://rapidgator.net/file/7b3f/A.Film.2026.1080p.WEB.x264.mkv');
+	const nameless = file('https://1fichier.com/?871itc9df20jo9xj940d');
+
+	it('plays a file with the first service that has the host and a key', () => {
+		expect(watchVia(film, { ad: 'k', pm: 'k' })).toBe('ad');
+		expect(watchVia(film, { pm: 'k' })).toBeNull();
+		expect(watchVia(nameless, { ad: null, pm: 'k' })).toBe('pm');
+		expect(watchVia(nameless, {})).toBeNull();
+		expect(unlockServicesOf(nameless)).toEqual(['ad', 'pm']);
+	});
+
+	it('takes a film called part two for a film', () => {
+		const url = 'https://rapidgator.net/file/7b3f/A.Film.Part2.2026.mkv';
+		expect(watchVia(file(url), { ad: 'k' })).toBe('ad');
+	});
+
+	it('plays a video address without any key', () => {
+		expect(watchVia(stream(), {})).toBe('direct');
+	});
+
+	it('never offers an archive, another host or a link page', () => {
+		const keys = { ad: 'k', pm: 'k' };
+		for (const one of [
+			file('https://rapidgator.net/file/7b3f/A.Film.2026.part2.rar'),
+			file('https://rapidgator.net/file/7b3f/A.Film.2026.rar.html'),
+			file('https://1fichier.com/?871itc9df20jo9xj940d', { label: 'A.Film.zip' }),
+			file('https://1fichier.com/?871itc9df20jo9xj940d', { label: 'Part 2' }),
+			file('https://notrapidgator.net/file/7b3f/A.Film.mkv'),
+			file('https://host.example/A.Film.mkv'),
+			stream({ kind: 'page', url: film.url }),
+		]) {
+			expect(watchVia(one, keys)).toBeNull();
+		}
+	});
+
+	it('keeps a playable file under Download too, and first on its card', () => {
+		const keys = { ad: 'k' };
+		expect(inGroup(film, 'watch', keys)).toBe(true);
+		expect(inGroup(film, 'download', keys)).toBe(true);
+		expect(inGroup(film, 'watch', {})).toBe(false);
+		const other = file('https://a-host.example/A.Film.mkv', { id: 2 });
+		expect(toCards([other, film], keys)[0].streams).toEqual([film, other]);
+		expect(toCards([film, other])[0].streams).toEqual([other, film]);
 	});
 });
 

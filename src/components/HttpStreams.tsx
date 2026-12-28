@@ -1,19 +1,27 @@
 import EpisodeChips, { type EpisodeChipItem } from '@/components/EpisodeChips';
 import { BUTTON_COLORS, CARD_BUTTON } from '@/components/usenetButtons';
+import { useAllDebridApiKey, usePremiumizeCredential } from '@/hooks/auth';
+import { getLocalStorageItemOrDefault } from '@/utils/browserStorage';
 import {
 	filterStreams,
 	groupOf,
 	HTTP_STREAM_GROUPS,
+	inGroup,
 	matchesEpisode,
 	partOf,
 	toButtons,
 	toCards,
+	unlockServicesOf,
+	watchVia,
 	type HttpStream,
 	type HttpStreamButton,
 	type HttpStreamCard,
 	type HttpStreamGroup,
+	type UnlockKeys,
 } from '@/utils/httpStreams';
+import { defaultPlayer } from '@/utils/settings';
 import type { TvEpisodeFilter } from '@/utils/tvEpisodes';
+import { openWatchWith, WATCH_SERVICE_LABEL } from '@/utils/watchService';
 import {
 	ChevronDown,
 	ChevronUp,
@@ -64,16 +72,72 @@ function episodeLabel({ season, episode, episodeEnd }: HttpStreamCard): string {
 	return at ? `S${two(season)}${at}` : `Season ${season}`;
 }
 
-function StreamLink({ stream, text }: { stream: HttpStream; text: string }) {
+/** Opens the player set in Settings on the link's video. */
+const watch = (stream: HttpStream, keys: UnlockKeys) => {
+	const via = watchVia(stream, keys);
+	const player = getLocalStorageItemOrDefault('settings:player', defaultPlayer);
+	const label = !via || via === 'direct' ? 'HTTP stream' : WATCH_SERVICE_LABEL[via];
+	return openWatchWith(player, label, async () => {
+		const response = await fetch('/api/http-streams/watch', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				url: stream.url,
+				player,
+				...(via && via !== 'direct' && { service: via, token: keys[via] }),
+			}),
+		});
+		const answer = await response.json().catch(() => null);
+		if (!response.ok || !answer?.intent) {
+			throw new Error(answer?.error || `Watch request failed (${response.status})`);
+		}
+		return answer.intent;
+	});
+};
+
+type StreamLinkProps = { stream: HttpStream; text: string; keys: UnlockKeys };
+
+function StreamLink({ stream, text, keys }: StreamLinkProps) {
+	const via = watchVia(stream, keys);
 	const group = groupOf(stream);
 	const Icon = ICONS[group];
+	const title = [stream.label, stream.url].filter(Boolean).join('\n');
+	if (via) {
+		const button = (
+			<button
+				type="button"
+				onClick={() => watch(stream, keys)}
+				className={`${CARD_BUTTON} min-h-6 max-w-full min-w-0 ${COLORS.watch}`}
+				title={title}
+			>
+				<Play className="mr-1 h-3 w-3 shrink-0" />
+				<span className="truncate">{text}</span>
+			</button>
+		);
+		if (via === 'direct') return button;
+		return (
+			<span className="inline-flex max-w-full items-center gap-0.5">
+				{button}
+				<a
+					href={stream.url}
+					target="_blank"
+					rel="noopener noreferrer nofollow"
+					className={`${CARD_BUTTON} min-h-6 shrink-0 ${COLORS.download}`}
+					title={`Open the file's page\n${stream.url}`}
+					aria-label={`Open the file's page: ${text}`}
+				>
+					<Download className="h-3 w-3" />
+				</a>
+			</span>
+		);
+	}
 	return (
 		<a
 			href={stream.url}
 			target="_blank"
 			rel="noopener noreferrer nofollow"
 			className={`${CARD_BUTTON} min-h-6 max-w-full ${COLORS[group]}`}
-			title={[stream.label, stream.url].filter(Boolean).join('\n')}
+			title={title}
 		>
 			<Icon className="mr-1 h-3 w-3 shrink-0" />
 			<span className="truncate">{text}</span>
@@ -82,7 +146,7 @@ function StreamLink({ stream, text }: { stream: HttpStream; text: string }) {
 }
 
 /** A split file: one button that opens the list of its parts. */
-function PartsButton({ button }: { button: HttpStreamButton }) {
+function PartsButton({ button, keys }: { button: HttpStreamButton; keys: UnlockKeys }) {
 	const [open, setOpen] = useState(false);
 	const Chevron = open ? ChevronUp : ChevronDown;
 	return (
@@ -98,13 +162,20 @@ function PartsButton({ button }: { button: HttpStreamButton }) {
 			</button>
 			{open &&
 				button.streams.map((stream) => (
-					<StreamLink key={stream.id} stream={stream} text={`part ${partOf(stream)}`} />
+					<StreamLink
+						key={stream.id}
+						stream={stream}
+						text={`part ${partOf(stream)}`}
+						keys={keys}
+					/>
 				))}
 		</>
 	);
 }
 
-function StreamCard({ card, isShow }: { card: HttpStreamCard; isShow: boolean }) {
+type StreamCardProps = { card: HttpStreamCard; isShow: boolean; keys: UnlockKeys };
+
+function StreamCard({ card, isShow, keys }: StreamCardProps) {
 	// A show listed without episodes can hold thousands of links in one card
 	const [limit, setLimit] = useState(LINKS);
 	const buttons = useMemo(() => toButtons(card.streams), [card.streams]);
@@ -130,12 +201,17 @@ function StreamCard({ card, isShow }: { card: HttpStreamCard; isShow: boolean })
 						.slice(0, limit)
 						.map((button) =>
 							button.streams.length > 1 ? (
-								<PartsButton key={button.streams[0].id} button={button} />
+								<PartsButton
+									key={button.streams[0].id}
+									button={button}
+									keys={keys}
+								/>
 							) : (
 								<StreamLink
 									key={button.streams[0].id}
 									stream={button.streams[0]}
 									text={button.text}
+									keys={keys}
 								/>
 							)
 						)}
@@ -157,8 +233,9 @@ function StreamCard({ card, isShow }: { card: HttpStreamCard; isShow: boolean })
 
 type Answer = { key: string; streams: HttpStream[] | null; failed?: boolean };
 
-// The HTTP Streams tab: links to web players, file hosts and link pages that other sites list
-// for a title. DMM only links out: nothing is embedded, fetched or checked here.
+// The HTTP Streams tab: videos, file hosts and link pages that other sites list for a title.
+// Watch opens the viewer's player, on the video itself or on what their debrid service makes of
+// the file host's link; the rest links out. DMM neither carries nor checks any of it.
 const HttpStreams = ({
 	imdbId,
 	seasonNum,
@@ -167,6 +244,9 @@ const HttpStreams = ({
 	onEpisode,
 }: HttpStreamsProps) => {
 	const isShow = seasonNum !== undefined;
+	const ad = useAllDebridApiKey();
+	const pm = usePremiumizeCredential();
+	const keys = useMemo<UnlockKeys>(() => ({ ad, pm }), [ad, pm]);
 	const [answer, setAnswer] = useState<Answer | null>(null);
 	const [attempt, setAttempt] = useState(0);
 	const [query, setQuery] = useState('');
@@ -205,10 +285,14 @@ const HttpStreams = ({
 	);
 	const matching = useMemo(() => filterStreams(query, ofEpisode), [query, ofEpisode]);
 	const shown = useMemo(
-		() => (group ? matching.filter((stream) => groupOf(stream) === group) : matching),
-		[matching, group]
+		() => (group ? matching.filter((stream) => inGroup(stream, group, keys)) : matching),
+		[matching, group, keys]
 	);
-	const cards = useMemo(() => toCards(shown), [shown]);
+	const cards = useMemo(() => toCards(shown, keys), [shown, keys]);
+	const locked = useMemo(
+		() => matching.filter((s) => !watchVia(s, keys) && unlockServicesOf(s).length > 0).length,
+		[matching, keys]
+	);
 
 	const chips = useMemo(() => {
 		if (!isShow || all.length === 0) return [];
@@ -287,7 +371,7 @@ const HttpStreams = ({
 			{all.length > 0 && (
 				<div className="mx-2 mt-1 flex flex-wrap items-center gap-1.5 py-1">
 					{HTTP_STREAM_GROUPS.map(({ key: name, label, title }) => {
-						const count = matching.filter((s) => groupOf(s) === name).length;
+						const count = matching.filter((s) => inGroup(s, name, keys)).length;
 						const Icon = ICONS[name];
 						return (
 							<button
@@ -308,7 +392,8 @@ const HttpStreams = ({
 						);
 					})}
 					<span className="text-xs text-gray-400">
-						Links open other sites. DMM does not check them.
+						{locked > 0 && `Sign in to AllDebrid to watch ${locked} more. `}
+						Download and Link pages open other sites. DMM does not check them.
 					</span>
 				</div>
 			)}
@@ -342,7 +427,7 @@ const HttpStreams = ({
 			{cards.length > 0 && (
 				<div className="result-grid mx-1 my-1 grid gap-2">
 					{cards.slice(0, limit).map((card) => (
-						<StreamCard key={card.key} card={card} isShow={isShow} />
+						<StreamCard key={card.key} card={card} isShow={isShow} keys={keys} />
 					))}
 				</div>
 			)}

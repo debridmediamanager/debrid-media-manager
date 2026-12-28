@@ -85,14 +85,15 @@ describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integratio
 			(4, 1, 'show', 'Another Show', NULL, 1, NULL, NULL, 'tt0000002', 7)`);
 		await db.$executeRawUnsafe(`INSERT INTO ScrapeLink (id, itemId, kind, url, label,
 			quality, language, size, season, episode, episodeEnd, goneAt) VALUES
-			(10, 1, 'embed', '/e/10', NULL, NULL, NULL, NULL, 1, 1, NULL, NULL),
+			(10, 1, 'embed', '/v10.mp4', NULL, NULL, NULL, NULL, 1, 1, NULL, NULL),
 			(11, 1, 'file', 'https://host.example/11', NULL, '1080p', NULL, 6442450944, 2, 1, 2, NULL),
 			(12, 1, 'page', 'https://host.example/12', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-			(13, 1, 'embed', 'https://host.example/13', NULL, NULL, NULL, NULL, 1, 1, NULL, NOW()),
+			(13, 1, 'embed', 'https://host.example/13.mp4', NULL, NULL, NULL, NULL, 1, 1, NULL, NOW()),
 			(14, 1, 'torrent', 'https://host.example/14', NULL, NULL, NULL, NULL, 1, 1, NULL, NULL),
-			(20, 2, 'embed', 'https://host.example/20', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-			(30, 3, 'embed', 'https://host.example/30', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-			(40, 4, 'embed', 'https://host.example/40', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL)`);
+			(15, 1, 'embed', 'https://player.example/e/15', NULL, NULL, NULL, NULL, 1, 1, NULL, NULL),
+			(20, 2, 'embed', 'https://host.example/20.mp4', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			(30, 3, 'embed', 'https://host.example/30.mp4', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			(40, 4, 'embed', 'https://host.example/40.mp4', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL)`);
 	});
 
 	it("reads a season's links and the ones that name no season", async () => {
@@ -110,7 +111,7 @@ describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integratio
 		expect(streams[0]).toMatchObject({ id: 11, size: 6442450944, episode: 1, episodeEnd: 2 });
 		expect(() => JSON.stringify(streams)).not.toThrow();
 		const [first] = await service.find({ imdbId: 'tt0000001', season: 1 });
-		expect(first.url).toBe('https://site.example/e/10');
+		expect(first.url).toBe('https://site.example/v10.mp4');
 	});
 
 	it('leaves out what a notice names by its page or an old domain of its site', async () => {

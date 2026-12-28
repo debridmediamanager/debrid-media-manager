@@ -3,10 +3,16 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HttpStreams from './HttpStreams';
 
+const auth = vi.hoisted(() => ({ ad: null as string | null, pm: null as string | null }));
+vi.mock('@/hooks/auth', () => ({
+	useAllDebridApiKey: () => auth.ad,
+	usePremiumizeCredential: () => auth.pm,
+}));
+
 const stream = (id: number, over: Partial<HttpStream> = {}): HttpStream => ({
 	id,
 	title: 'A Show',
-	kind: 'embed',
+	kind: 'page',
 	url: `https://player.example/e/${id}`,
 	season: 1,
 	episode: 1,
@@ -20,6 +26,8 @@ const count = () => screen.getByLabelText('Matching / all links').textContent;
 
 describe('HttpStreams', () => {
 	beforeEach(() => {
+		localStorage.clear();
+		auth.ad = auth.pm = null;
 		fetchMock.mockReset();
 		vi.stubGlobal('fetch', fetchMock);
 	});
@@ -86,6 +94,85 @@ describe('HttpStreams', () => {
 		expect(screen.getAllByRole('link')).toHaveLength(70);
 		fireEvent.click(screen.getByRole('button', { name: 'Show fewer' }));
 		expect(screen.getAllByRole('link')).toHaveLength(8);
+	});
+
+	describe('Watch', () => {
+		const film = stream(1, {
+			kind: 'file',
+			url: 'https://rapidgator.net/file/7b3f/A.Film.2026.1080p.mkv',
+		});
+		const tab = { closed: false, location: { href: '' }, document };
+		const answer = (ok: boolean, body: object) =>
+			fetchMock.mockResolvedValueOnce({ ok, status: ok ? 200 : 422, json: async () => body });
+		beforeEach(() => {
+			tab.location.href = '';
+			vi.spyOn(window, 'open').mockReturnValue({
+				...tab,
+				location: tab.location,
+				document: document.implementation.createHTMLDocument(),
+			} as unknown as Window);
+			localStorage.setItem('settings:player', 'windows/potplayer');
+		});
+		afterEach(() => vi.restoreAllMocks());
+
+		it("plays a file in the chosen player through the viewer's AllDebrid", async () => {
+			auth.ad = 'ad-key';
+			serve([film, stream(2)]);
+			render(<HttpStreams imdbId="tt1234567" />);
+			const button = await screen.findByRole('button', { name: 'rapidgator.net' });
+			expect(screen.getByRole('button', { name: 'Watch (1)' })).toBeEnabled();
+			expect(
+				screen.getByRole('link', { name: "Open the file's page: rapidgator.net" })
+			).toHaveAttribute('href', film.url);
+
+			answer(true, { intent: 'potplayer://https://cdn.example/A.Film.mkv' });
+			fireEvent.click(button);
+			await waitFor(() =>
+				expect(tab.location.href).toBe('potplayer://https://cdn.example/A.Film.mkv')
+			);
+			const [url, init] = fetchMock.mock.calls[1];
+			expect(url).toBe('/api/http-streams/watch');
+			expect(JSON.parse(init.body)).toEqual({
+				url: film.url,
+				player: 'windows/potplayer',
+				service: 'ad',
+				token: 'ad-key',
+			});
+		});
+
+		it('sends a video address without any key', async () => {
+			serve([stream(1, { kind: 'embed', url: 'https://media.example/Film.mp4' })]);
+			render(<HttpStreams imdbId="tt1234567" />);
+			answer(true, { intent: 'potplayer://https://media.example/Film.mp4' });
+			fireEvent.click(await screen.findByRole('button', { name: 'media.example' }));
+			await waitFor(() => expect(tab.location.href).toMatch(/^potplayer:/));
+			expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
+				url: 'https://media.example/Film.mp4',
+				player: 'windows/potplayer',
+			});
+		});
+
+		it('stays out of the player when the link does not play', async () => {
+			auth.ad = 'ad-key';
+			serve([film]);
+			render(<HttpStreams imdbId="tt1234567" />);
+			answer(false, { error: 'A.Film.rar is not a video file' });
+			fireEvent.click(await screen.findByRole('button', { name: 'rapidgator.net' }));
+			await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+			await new Promise((done) => setTimeout(done, 20));
+			expect(tab.location.href).toBe('');
+		});
+
+		it('links to the file and says what would play it when there is no key', async () => {
+			serve([film]);
+			render(<HttpStreams imdbId="tt1234567" />);
+			expect(await screen.findByRole('link', { name: 'rapidgator.net' })).toHaveAttribute(
+				'href',
+				film.url
+			);
+			expect(screen.getByRole('button', { name: 'Watch (0)' })).toBeDisabled();
+			expect(screen.getByText(/Sign in to AllDebrid to watch 1 more/)).toBeInTheDocument();
+		});
 	});
 
 	it('opens the parts of a split file from one button', async () => {

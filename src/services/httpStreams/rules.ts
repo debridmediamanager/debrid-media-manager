@@ -1,6 +1,6 @@
 import { namesTitle, wrongYear, type TitleFacts } from '@/services/database/releaseTitleCheck';
 import { yearsIn } from '@/services/scrapedVerdicts/rules';
-import { decoded, type HttpStream, type HttpStreamKind } from '@/utils/httpStreams';
+import { decoded, isVideoUrl, type HttpStream, type HttpStreamKind } from '@/utils/httpStreams';
 import { isMovieTitleType } from '@/utils/imdbTitleTypes';
 
 /** One listing found on a site, as the scraper stored it. */
@@ -177,7 +177,10 @@ const NAME_TAIL =
  * its address, since file hosts put the file's name anywhere (`/?token/Film.rar`,
  * `/Film.mkv/tag/site`).
  */
-export function namesOf(item: ScrapedItem, link: ScrapedLink): string[] {
+export function namesOf(
+	item: Pick<ScrapedItem, 'title' | 'siteUrl'>,
+	link: Pick<ScrapedLink, 'url' | 'label'>
+): string[] {
 	const inner = URL.canParse(link.url, item.siteUrl)
 		? wrappedUrl(new URL(link.url, item.siteUrl).searchParams)
 		: null;
@@ -237,6 +240,8 @@ export function toStreams(
 		if (!item || !kind) continue;
 		const url = openableUrl(link.url, item.siteUrl);
 		if (!url || blocked.has(url)) continue;
+		// A web player's page: nothing a video player can open
+		if ((kind === 'stream' || kind === 'embed') && !isVideoUrl(url)) continue;
 		if (isAddressBlocked && addressesOf(item, link).some(isAddressBlocked)) continue;
 		const season = link.season ?? item.season;
 		// A listing for S05E14 can also link season 2, which has no episode 14 for it

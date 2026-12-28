@@ -25,6 +25,8 @@ export type HttpStreamQuery = {
 /** Listings read for one title, and links answered for one page. */
 export const ITEM_LIMIT = 5000;
 export const LINK_LIMIT = 3000;
+/** Web players are left out before the limit counts them; `isVideoUrl` has the last word. */
+const VIDEO_ADDRESS = '[.](mp4|mkv|m4v|webm|m3u8)([?#]|$)';
 /** Repeated addresses looked at for one page. Films had 18 at most. */
 const REPEATED_LIMIT = 300;
 
@@ -82,6 +84,7 @@ export class HttpStreamService extends DatabaseClient {
 			WHERE l.itemId IN (${Prisma.join(items.map((item) => item.id))})
 				AND l.goneAt IS NULL
 				AND l.kind <> 'torrent'
+				AND (l.kind NOT IN ('stream', 'embed') OR l.url REGEXP ${VIDEO_ADDRESS})
 				${ofSeason}
 			ORDER BY COALESCE(l.season, i.season) IS NULL,
 				FIELD(l.kind, 'stream', 'embed', 'file', 'folder', 'page'), l.id DESC
