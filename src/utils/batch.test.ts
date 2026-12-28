@@ -102,13 +102,20 @@ describe('batch utilities', () => {
 		});
 
 		it('handles delay between functions', async () => {
-			const start = Date.now();
-			const functions: AsyncFunction<number>[] = [async () => 1, async () => 2];
+			// On the real clock a 50 ms timer can read as 49
+			vi.useFakeTimers();
+			try {
+				const second = vi.fn(async () => 2);
+				const done = runConcurrentFunctions([async () => 1, second], 1, 50);
 
-			await runConcurrentFunctions(functions, 1, 50);
-			const duration = Date.now() - start;
-
-			expect(duration).toBeGreaterThanOrEqual(50);
+				await vi.advanceTimersByTimeAsync(49);
+				expect(second).not.toHaveBeenCalled();
+				await vi.advanceTimersByTimeAsync(1);
+				expect(second).toHaveBeenCalledOnce();
+				expect(await done).toEqual([[1, 2], []]);
+			} finally {
+				vi.useRealTimers();
+			}
 		});
 
 		it('handles function-based delay', async () => {

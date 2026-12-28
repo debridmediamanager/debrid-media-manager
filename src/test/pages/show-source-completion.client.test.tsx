@@ -546,11 +546,9 @@ describe('Show page source completion', () => {
 
 		render(<ShowSeasonPage />);
 
-		const indicator = await screen.findByTestId('search-source-progress');
-		expect(indicator).toHaveTextContent('DMM');
-		expect(indicator).toHaveTextContent('Torrentio');
-		expect(screen.getByTestId('search-source-DMM')).toBeInTheDocument();
-		expect(screen.getByTestId('search-source-torrentio')).toBeInTheDocument();
+		// The indicator is up before the sources are known, saying only "Searching..."
+		expect(await screen.findByTestId('search-source-DMM')).toHaveTextContent('DMM');
+		expect(await screen.findByTestId('search-source-torrentio')).toHaveTextContent('Torrentio');
 
 		// the external source finishes first and reports what it contributed
 		await waitFor(() =>
@@ -559,8 +557,11 @@ describe('Show page source completion', () => {
 				'Torrentio: 1 unique result'
 			)
 		);
-		// DMM is still outstanding, so the indicator is still up
-		expect(screen.getByTestId('search-source-progress')).toHaveTextContent('Searching 1/2');
+		// DMM is still outstanding, so the indicator is still up. Torrentio's result can show
+		// a moment before it counts as finished.
+		await waitFor(() =>
+			expect(screen.getByTestId('search-source-progress')).toHaveTextContent('Searching 1/2')
+		);
 
 		releaseDmm({ status: 200, headers: {}, data: { results: [] } });
 
