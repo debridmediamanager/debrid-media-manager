@@ -42,6 +42,7 @@ import { handleCopyOrDownloadMagnet } from '@/utils/copyMagnet';
 import { isCyrillicLed } from '@/utils/cyrillicLed';
 import { handleCastMovieDebridLink } from '@/utils/debridLinkCastApiClient';
 import { markTransferredHashes } from '@/utils/debridUploader';
+import { byNewest } from '@/utils/firstSeen';
 import { mergeSearchResults } from '@/utils/mergeSearchResults';
 import { isMovieDigitallyReleased, upcomingDigitalRelease } from '@/utils/movieReleaseDates';
 import { handleCastMovieOffcloud } from '@/utils/offcloudCastApiClient';
@@ -206,6 +207,10 @@ const MovieSearch: FunctionComponent = () => {
 	const [languagesAsked, setLanguagesAsked] = useState(false);
 	const [currentPage, setCurrentPage] = useState(0);
 	const [hasMoreResults, setHasMoreResults] = useState(true);
+	const [newestFirst, setNewestFirst] = useState(false);
+	const [hasDates, setHasDates] = useState(false);
+	// The title whose newest releases have been asked for
+	const newestAskedFor = useRef<string | null>(null);
 	const [sourceStates, setSourceStates] = useState<SearchSourceStates>({});
 	const [searchCompleted, setSearchCompleted] = useState(false);
 
@@ -477,16 +482,30 @@ const MovieSearch: FunctionComponent = () => {
 		setQuery(defaultTorrentsFilter);
 		setCurrentPage(0);
 		setHasMoreResults(true);
+		setHasDates(false);
+		newestAskedFor.current = null;
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [imdbid]);
 
-	async function fetchData(imdbId: string, page: number = 0) {
+	// The pages run biggest first, so the newest releases may not be among those loaded.
+	// Asked for once the search is over, as they join its rows.
+	useEffect(() => {
+		if (!newestFirst || !hasDates || searchState !== 'loaded') return;
+		if (newestAskedFor.current === imdbid) return;
+		newestAskedFor.current = imdbid as string;
+		fetchData(imdbid as string, 0, true);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [newestFirst, hasDates, searchState, imdbid]);
+
+	/** `newest` adds the newest releases to the rows on screen, and leaves the paging alone. */
+	async function fetchData(imdbId: string, page: number = 0, newest = false) {
+		const isNewSearch = page === 0 && !newest;
 		// The search token is minted by the server now, so obtaining it can fail
 		// where the old client-side computation could not. This is the first await in
 		// the function and `initializeData` does not catch, so an unguarded rejection
 		// escapes as an unhandled promise and leaves the page blank — no results, no
 		// spinner, no message. Surface it the way a failed search is surfaced instead.
-		if (page === 0) searchRun.current++;
+		if (isNewSearch) searchRun.current++;
 		const run = searchRun.current;
 		const isCurrent = () => isMounted.current && searchRun.current === run;
 		let tokenWithTimestamp: string;
@@ -498,13 +517,16 @@ const MovieSearch: FunctionComponent = () => {
 				'Could not obtain a search token:',
 				error instanceof Error ? error.message : 'Unknown error'
 			);
+			// The rows already on screen are still good, only not joined by the newest
+			if (newest) return;
 			setErrorMessage('There was an error searching for the query. Please try again later.');
 			setSearchState('loaded');
 			setHasMoreResults(false);
 			return;
 		}
 		if (!isCurrent()) return;
-		if (page === 0) {
+		if (isNewSearch) {
+			newestAskedFor.current = null;
 			setSearchResults([]);
 		}
 		setErrorMessage('');
@@ -513,7 +535,7 @@ const MovieSearch: FunctionComponent = () => {
 		hasLoadedTrackerStats.current = false;
 
 		// External addons only run on the first page; "Show More Results" is DMM only
-		const enabledSources = page === 0 ? getEnabledSources() : [];
+		const enabledSources = isNewSearch ? getEnabledSources() : [];
 		setSourceStates(initSourceStates(enabledSources));
 
 		let completedSources = 0;
@@ -632,7 +654,7 @@ const MovieSearch: FunctionComponent = () => {
 		try {
 			// Start DMM fetch
 			const dmmPromise = (async () => {
-				let path = `api/torrents/movie?imdbId=${imdbId}&dmmProblemKey=${tokenWithTimestamp}&solution=${tokenHash}&onlyTrusted=${onlyTrustedTorrents}&maxSize=${movieMaxSize}&page=${page}`;
+				let path = `api/torrents/movie?imdbId=${imdbId}&dmmProblemKey=${tokenWithTimestamp}&solution=${tokenHash}&onlyTrusted=${onlyTrustedTorrents}&maxSize=${movieMaxSize}&page=${page}${newest ? '&sort=newest' : ''}`;
 				if (config.externalSearchApiHostname) {
 					path = encodeURIComponent(path);
 				}
@@ -645,6 +667,7 @@ const MovieSearch: FunctionComponent = () => {
 					return [];
 				}
 
+				if (isCurrent() && response.data.dated) setHasDates(true);
 				return response.data.results || [];
 			})();
 
@@ -664,7 +687,7 @@ const MovieSearch: FunctionComponent = () => {
 			// Process DMM results
 			const dmmResults = await dmmPromise;
 			if (!isCurrent()) return;
-			setHasMoreResults(dmmResults.length > 0);
+			if (!newest) setHasMoreResults(dmmResults.length > 0);
 
 			const formattedDmmResults = dmmResults.map((r) => ({
 				...r,
@@ -684,6 +707,11 @@ const MovieSearch: FunctionComponent = () => {
 				error instanceof Error ? error.message : 'Unknown error'
 			);
 			if (!isCurrent()) return;
+			// A failed `newest` read leaves the rows it would have joined as they are
+			if (newest) {
+				markSourceComplete(DMM_SOURCE, 'error');
+				return;
+			}
 			if ((error as any).response?.status === 403) {
 				setErrorMessage(
 					'Please check the time in your device. If it is correct, please try again.'
@@ -825,8 +853,9 @@ const MovieSearch: FunctionComponent = () => {
 		if (searchResults.length === 0) {
 			return [];
 		}
-		return resultsFor(query);
-	}, [query, searchResults, resultsFor]);
+		const rows = resultsFor(query);
+		return newestFirst ? byNewest(rows) : rows;
+	}, [query, searchResults, resultsFor, newestFirst]);
 
 	const trackCounts = useMemo(
 		() =>
@@ -1206,7 +1235,26 @@ const MovieSearch: FunctionComponent = () => {
 							getQueryForScale={getQueryForMovieCount}
 							countFor={countFor}
 							rowsFor={resultsFor}
-							bestMatch={bestMatch.toggle}
+							bestMatch={
+								bestMatch.toggle && {
+									...bestMatch.toggle,
+									on: bestMatch.toggle.on && !newestFirst,
+									onToggle: () => {
+										setNewestFirst(false);
+										// Newest first hid the best match order: show it again
+										if (!newestFirst || !bestMatch.toggle?.on)
+											bestMatch.toggle?.onToggle();
+									},
+								}
+							}
+							newest={
+								hasDates
+									? {
+											on: newestFirst,
+											onToggle: () => setNewestFirst(!newestFirst),
+										}
+									: undefined
+							}
 							audioLanguages={
 								searchResults.length ? offeredLanguages.audio : undefined
 							}

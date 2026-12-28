@@ -55,6 +55,52 @@ describe('Movie Detail Page', () => {
 		// imdb_score is 93 (0-100 scale), MediaHeader divides by 10 when >= 10
 		cy.contains('9.3').should('be.visible');
 	});
+	for (const [name, width, height] of [
+		['desktop', 1280, 800],
+		['phone', 360, 640],
+	] as const) {
+		it(`puts the newest releases first on a ${name}`, () => {
+			cy.viewport(width, height);
+			const ago = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+			const row = (n: number, title: string, fileSize: number, firstSeen?: string) => ({
+				hash: String(n).repeat(40),
+				title: `The Shawshank Redemption 1994 ${title}`,
+				fileSize,
+				...(firstSeen ? { firstSeen } : {}),
+			});
+			cy.intercept('GET', '**/api/torrents/movie**', (request) => {
+				const newest = request.url.includes('sort=newest');
+				request.reply({
+					results: newest
+						? [row(3, '1080p small', 1500, ago(2))]
+						: [row(1, '2160p undated', 60000), row(2, '1080p bigger', 9000, ago(10))],
+					dated: 2,
+				});
+			}).as('torrents');
+			cy.visit('/movie/tt0111161', {
+				onBeforeLoad(win) {
+					authSetup.onBeforeLoad(win);
+					for (const source of ['Torrentio', 'MediaFusion', 'Peerflix'])
+						for (const tor of ['', 'Tor'])
+							win.localStorage.setItem(`settings:enable${source}${tor}`, 'false');
+				},
+			});
+			cy.get('.result-grid h2').should('have.length', 2);
+			cy.contains('10d ago')
+				.should('have.attr', 'title')
+				.and('match', /^First seen by DMM/);
+			cy.screenshot(`newest-off-${name}`, { capture: 'viewport' });
+
+			cy.get('button[aria-label="Newest first"]').click();
+			cy.get('.result-grid h2').should('have.length', 3);
+			cy.get('.result-grid h2').eq(0).should('contain', 'small');
+			cy.get('.result-grid h2').eq(1).should('contain', 'bigger');
+			cy.get('.result-grid h2').eq(2).should('contain', 'undated');
+			cy.document().its('documentElement.scrollWidth').should('be.lte', width);
+			cy.screenshot(`newest-on-${name}`, { capture: 'viewport' });
+		});
+	}
+
 	it('keeps search RD deletion clickable beneath a slots-full notification', () => {
 		cy.viewport(1440, 800);
 		// Preserve the real response; exercise the same 36-row subset as the

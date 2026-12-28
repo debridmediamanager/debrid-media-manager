@@ -68,16 +68,24 @@ export type ScrapedTrueReadOptions = {
 	showCyrillicLed?: boolean;
 	/** Page a season by episode, as the season page asks (see `seasonPaging`). */
 	season?: SeasonPaging;
+	/** Only these releases (lowercase), all of them rather than a page. */
+	hashes?: string[];
 };
 
-export type ScrapedReadOptions = Pick<ScrapedTrueReadOptions, 'season'>;
+export type ScrapedReadOptions = Pick<ScrapedTrueReadOptions, 'season' | 'hashes'>;
 
 /**
  * The paging clause of a library read. A season read by episode pages in
  * `seasonPage` instead, over every row the SQL keeps.
  */
-const pageClause = (offset: number, season: SeasonPaging | undefined) =>
-	season ? Prisma.empty : Prisma.sql`LIMIT 50 OFFSET ${offset}`;
+const pageClause = (
+	offset: number,
+	season: SeasonPaging | undefined,
+	hashes: string[] | undefined
+) => (season || hashes ? Prisma.empty : Prisma.sql`LIMIT 50 OFFSET ${offset}`);
+
+const hashesClause = (hashes: string[] | undefined) =>
+	hashes ? Prisma.sql`AND LOWER(jt.hash) IN (${Prisma.join(hashes)})` : Prisma.empty;
 
 const pagedBy = <T>(value: T | undefined, season: SeasonPaging | undefined, page: number) =>
 	season ? (seasonPage((value ?? []) as any[], season, page) as T) : value;
@@ -329,8 +337,10 @@ export class ScrapedService extends DatabaseClient {
 		key: string,
 		maxSizeGB?: number,
 		page: number = 0,
-		{ showCyrillicLed = false, season }: ScrapedTrueReadOptions = {}
+		{ showCyrillicLed = false, season, hashes }: ScrapedTrueReadOptions = {}
 	): Promise<T | undefined> {
+		// `IN ()` is no SQL
+		if (hashes?.length === 0) return undefined;
 		// Input Validation
 		if (!key || typeof key !== 'string') {
 			throw new Error('Invalid key provided.');
@@ -369,8 +379,9 @@ export class ScrapedService extends DatabaseClient {
           s.key = ${key}
         ${maxSizeMB ? Prisma.sql`AND ${plausibleFileSize()} <= ${maxSizeMB}` : Prisma.empty}
         ${showCyrillicLed ? Prisma.empty : cyrillicLedDropped()}
+        ${hashesClause(hashes)}
         ORDER BY ${plausibleFileSize()} DESC
-        ${pageClause(offset, season)}
+        ${pageClause(offset, season, hashes)}
       ) AS jt`;
 
 		try {
@@ -389,8 +400,9 @@ export class ScrapedService extends DatabaseClient {
 		key: string,
 		maxSizeGB?: number,
 		page: number = 0,
-		{ season }: ScrapedReadOptions = {}
+		{ season, hashes }: ScrapedReadOptions = {}
 	): Promise<T | undefined> {
+		if (hashes?.length === 0) return undefined;
 		// Input Validation
 		if (!key || typeof key !== 'string') {
 			throw new Error('Invalid key provided.');
@@ -432,8 +444,9 @@ export class ScrapedService extends DatabaseClient {
           s.key = ${key}
         ${maxSizeMB ? Prisma.sql`AND ${plausibleFileSize()} <= ${maxSizeMB}` : Prisma.empty}
         ${cyrillicLedDropped()}
+        ${hashesClause(hashes)}
         ORDER BY ${plausibleFileSize()} DESC
-        ${pageClause(offset, season)}
+        ${pageClause(offset, season, hashes)}
       ) AS jt`;
 
 		try {

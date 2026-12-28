@@ -7,6 +7,7 @@ import {
 	type VerdictUpdate,
 } from '@/services/database/scrapedVerdict';
 import { getSiteSetting } from '@/services/siteSettings';
+import { releaseDates } from '@/utils/firstSeen';
 import { namedEpisodes, namedSeasons } from '@/utils/seasonNaming';
 import { identifiedAnswers, identifiedShowVerdicts } from './identified';
 import { classifyFilenames, modelKey, type ModelAnswer } from './model';
@@ -627,5 +628,21 @@ export async function withoutTrashedResults<T extends { hash?: string; title?: s
 			error instanceof Error ? error.message : error
 		);
 		return results;
+	}
+}
+
+/** `releaseDates` for a title. Serving never fails on this: on any error nothing has a date. */
+export async function firstSeenDates(
+	imdbId: string,
+	db: ScrapedVerdictService = verdicts()
+): Promise<Map<string, Date>> {
+	try {
+		return releaseDates(await db.getFirstSeen(imdbId));
+	} catch (error) {
+		console.warn(
+			'[verdicts] first seen lookup failed:',
+			error instanceof Error ? error.message : error
+		);
+		return new Map();
 	}
 }

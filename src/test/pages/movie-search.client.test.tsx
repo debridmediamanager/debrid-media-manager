@@ -104,7 +104,21 @@ vi.mock('@/components/MovieSearchResults', () => ({
 
 vi.mock('@/components/SearchControls', () => ({
 	__esModule: true,
-	default: ({ query }: { query: string }) => <div data-testid="query-value">{query}</div>,
+	default: ({ query, newest, bestMatch }: any) => (
+		<div>
+			<div data-testid="query-value">{query}</div>
+			{newest && (
+				<button aria-pressed={newest.on} onClick={newest.onToggle}>
+					Newest
+				</button>
+			)}
+			{bestMatch && (
+				<button aria-pressed={bestMatch.on} onClick={bestMatch.onToggle}>
+					Best match
+				</button>
+			)}
+		</div>
+	),
 }));
 
 vi.mock('@/components/showInfo', () => ({
@@ -1076,6 +1090,88 @@ describe('Movie search page across client-side navigation', () => {
 		} finally {
 			delete addonResults.peerflix;
 		}
+	});
+
+	describe('newest first', () => {
+		const row = (name: string, fileSize: number, firstSeen?: string) => ({
+			title: `First Movie 2019 ${name}`,
+			fileSize,
+			hash: name.padEnd(40, '0'),
+			...(firstSeen ? { firstSeen } : {}),
+		});
+		const shown = () =>
+			searchResultsProps.current.filteredResults.map((r: any) => r.title.split(' ').pop());
+		const page = [row('big', 9000), row('mid', 5000, '2026-12-20T00:00:00.000Z')];
+		// Small, so on a later page of the biggest-first read
+		const small = row('cam', 900, '2026-12-27T00:00:00.000Z');
+		const answer = (newest: () => Promise<any>, dated?: number) => {
+			const others = axiosGetMock.getMockImplementation()!;
+			axiosGetMock.mockImplementation((url: string) => {
+				if (!url.includes('/api/torrents/movie')) return others(url);
+				torrentUrls.push(url);
+				if (url.includes('sort=newest')) return newest();
+				return Promise.resolve({
+					status: 200,
+					headers: {},
+					data: { results: page, ...(dated ? { dated } : {}) },
+				});
+			});
+		};
+		const newestAnswer = () =>
+			Promise.resolve({ status: 200, headers: {}, data: { results: [small], dated: 2 } });
+
+		it('asks for the newest once and puts them first, then goes back', async () => {
+			answer(newestAnswer, 2);
+			render(<MovieSearchPage />);
+			const toggle = await screen.findByRole('button', { name: 'Newest' });
+			expect(torrentUrls.some((url) => url.includes('sort=newest'))).toBe(false);
+
+			fireEvent.click(toggle);
+			await waitFor(() => expect(shown()).toEqual(['cam', 'mid', 'big']));
+
+			fireEvent.click(toggle);
+			await waitFor(() => expect(shown()).not.toEqual(['cam', 'mid', 'big']));
+			fireEvent.click(toggle);
+			await waitFor(() => expect(shown()).toEqual(['cam', 'mid', 'big']));
+			expect(torrentUrls.filter((url) => url.includes('sort=newest'))).toHaveLength(1);
+			expect(screen.getByText('Show More Results')).toBeInTheDocument();
+		});
+
+		it('keeps the results when the newest cannot be read', async () => {
+			vi.spyOn(console, 'error').mockImplementation(() => {});
+			answer(() => Promise.reject(new Error('down')), 1);
+			render(<MovieSearchPage />);
+			fireEvent.click(await screen.findByRole('button', { name: 'Newest' }));
+			await waitFor(() => expect(torrentUrls.at(-1)).toContain('sort=newest'));
+			await waitFor(() => expect(screen.getByText('Show More Results')).toBeInTheDocument());
+			expect(shown()).toEqual(['mid', 'big']);
+			expect(screen.queryByText(/error searching/)).toBeNull();
+		});
+
+		it('is not offered where no release has a date', async () => {
+			answer(newestAnswer);
+			render(<MovieSearchPage />);
+			await screen.findByText('Show More Results');
+			expect(screen.queryByRole('button', { name: 'Newest' })).toBeNull();
+		});
+
+		it('gives way to the best match when that is chosen', async () => {
+			localStorage.setItem('settings:bestMatch', 'res:1080p');
+			try {
+				answer(newestAnswer, 2);
+				render(<MovieSearchPage />);
+				const newest = await screen.findByRole('button', { name: 'Newest' });
+				const best = screen.getByRole('button', { name: 'Best match' });
+				expect(best).toHaveAttribute('aria-pressed', 'true');
+				fireEvent.click(newest);
+				expect(best).toHaveAttribute('aria-pressed', 'false');
+				fireEvent.click(best);
+				expect(best).toHaveAttribute('aria-pressed', 'true');
+				expect(newest).toHaveAttribute('aria-pressed', 'false');
+			} finally {
+				localStorage.removeItem('settings:bestMatch');
+			}
+		});
 	});
 
 	describe('while availability checks are in flight', () => {

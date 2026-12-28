@@ -18,6 +18,7 @@ const {
 	mockRefreshDebridio,
 	mockWithoutTrashed,
 	mockCleanInBackground,
+	mockFirstSeen,
 } = vi.hoisted(() => ({
 	mockValidateProblemToken: vi.fn(),
 	mockGetScrapedTrueResults: vi.fn(),
@@ -32,6 +33,7 @@ const {
 	mockRefreshDebridio: vi.fn().mockResolvedValue(undefined),
 	mockWithoutTrashed: vi.fn(async (_imdbId: string, items: any[]) => items),
 	mockCleanInBackground: vi.fn().mockResolvedValue(undefined),
+	mockFirstSeen: vi.fn(async () => new Map<string, Date>()),
 }));
 
 vi.mock('@/utils/problemToken', () => ({
@@ -65,6 +67,7 @@ vi.mock('@/utils/debridioBackfill', () => ({
 vi.mock('@/services/scrapedVerdicts/job', () => ({
 	withoutTrashedResults: mockWithoutTrashed,
 	cleanMovieResultsInBackground: mockCleanInBackground,
+	firstSeenDates: mockFirstSeen,
 }));
 
 describe('/api/torrents/movie', () => {
@@ -312,6 +315,66 @@ describe('/api/torrents/movie', () => {
 			imdbId: 'tt1234567',
 			key: 'movie:tt1234567',
 			kind: 'movie',
+		});
+	});
+
+	describe('first-seen dates', () => {
+		const day = (d: number) => new Date(Date.UTC(2026, 11, d));
+
+		it('dates the results that have one and counts those of the whole title', async () => {
+			mockGetReportedHashes.mockResolvedValue([]);
+			mockFirstSeen.mockResolvedValueOnce(
+				new Map([
+					['hash-1', day(20)],
+					['on-another-page', day(27)],
+				])
+			);
+			const res = createMockResponse();
+
+			await handler(createMockRequest({ query: baseQuery }), res);
+
+			expect(res.json).toHaveBeenCalledWith({
+				results: [
+					{ title: 'Trusted', hash: 'hash-1', firstSeen: day(20).toISOString() },
+					{ title: 'Community', hash: 'hash-2' },
+				],
+				dated: 2,
+			});
+		});
+
+		it('reads the newest by hash, whatever page they are on, newest first', async () => {
+			mockGetReportedHashes.mockResolvedValue([]);
+			mockFirstSeen.mockResolvedValueOnce(
+				new Map([
+					['hash-1', day(20)],
+					['hash-2', day(27)],
+				])
+			);
+			const res = createMockResponse();
+
+			await handler(createMockRequest({ query: { ...baseQuery, sort: 'newest' } }), res);
+
+			const hashes = ['hash-2', 'hash-1'];
+			expect(mockGetScrapedTrueResults.mock.calls[0][3]).toEqual({
+				showCyrillicLed: true,
+				hashes,
+			});
+			expect(mockGetScrapedResults.mock.calls[0][3]).toEqual({ hashes });
+			const { results } = (res.json as any).mock.calls[0][0];
+			expect(results.map((r: any) => r.hash)).toEqual(hashes);
+		});
+
+		it('queues no scrape when a title has no dated release', async () => {
+			mockGetReportedHashes.mockResolvedValue([]);
+			mockGetScrapedTrueResults.mockResolvedValue(undefined);
+			mockGetScrapedResults.mockResolvedValue(undefined);
+			const res = createMockResponse();
+
+			await handler(createMockRequest({ query: { ...baseQuery, sort: 'newest' } }), res);
+
+			expect(res.status).toHaveBeenCalledWith(200);
+			expect(res.json).toHaveBeenCalledWith({ results: [] });
+			expect(mockBackfillDebridio).not.toHaveBeenCalled();
 		});
 	});
 

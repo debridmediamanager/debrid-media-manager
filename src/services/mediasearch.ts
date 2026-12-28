@@ -4,6 +4,8 @@ import { ParsedFilename } from '@ctrl/video-filename-parser';
 
 export type SearchApiResponse = {
 	results?: SearchResult[];
+	/** How many of the title's releases have a `firstSeen`, on this page or not. */
+	dated?: number;
 	errorMessage?: string;
 };
 
@@ -53,6 +55,8 @@ export type SearchResult = {
 	biggestFileSize: number;
 	videoCount: number;
 	imdbId?: string;
+	// When DMM first saw it (ISO), where that says something about its age (releaseDates)
+	firstSeen?: string;
 	// Who names and sizes this row and what they said, before any check (mergeSearchResults)
 	origin?: { source: string; sizeSource: string; row: SearchResult };
 	// a completed TB → RD transfer already exists for this hash (its content is

@@ -6,6 +6,7 @@ import { IDENTIFY_PER_PASS } from './identified';
 import {
 	cleanMovieResultsInBackground,
 	ENGINE,
+	firstSeenDates,
 	judgeMoviePage,
 	withoutTrashedResults,
 } from './job';
@@ -384,5 +385,13 @@ describe('withoutTrashedResults', () => {
 		const db = fakeDb({ getHashVerdicts: vi.fn().mockRejectedValue(new Error('db down')) });
 		const results = [{ hash: 'h1', title: MOVIE }];
 		await expect(withoutTrashedResults('tt5177120', results, db)).resolves.toBe(results);
+	});
+});
+
+describe('firstSeenDates', () => {
+	it('gives no dates when the lookup fails', async () => {
+		vi.spyOn(console, 'warn').mockImplementation(() => {});
+		const db = fakeDb({ getFirstSeen: vi.fn().mockRejectedValue(new Error('db down')) });
+		await expect(firstSeenDates('tt5177120', db)).resolves.toEqual(new Map());
 	});
 });

@@ -1,3 +1,4 @@
+import FirstSeen from '@/components/FirstSeen';
 import ProgramWarning from '@/components/ProgramWarning';
 import SubtitleFlags, { AudioFlags } from '@/components/SubtitleFlags';
 import type { DebridService } from '@/hooks/useAvailabilityCheck';
@@ -1232,6 +1233,7 @@ const MovieSearchResults = ({
 											>
 												{fileSize(r.biggestFileSize)} of{' '}
 												{fileSize(totalFileSize(r))} GB
+												<FirstSeen at={r.firstSeen} />
 												{r.trackerStats &&
 													!isAvailable(r) &&
 													(r.trackerStats.seeders > 0 ? (
@@ -1252,6 +1254,7 @@ const MovieSearchResults = ({
 												title={`Total: ${fileSize(totalFileSize(r))} GB`}
 											>
 												{fileSize(totalFileSize(r))} GB
+												<FirstSeen at={r.firstSeen} />
 												{r.trackerStats &&
 													!isAvailable(r) &&
 													(r.trackerStats.seeders > 0 ? (
@@ -1274,6 +1277,7 @@ const MovieSearchResults = ({
 										title={`Total: ${fileSize(totalFileSize(r))} GB`}
 									>
 										{fileSize(totalFileSize(r))} GB
+										<FirstSeen at={r.firstSeen} />
 										{r.trackerStats &&
 											!isAvailable(r) &&
 											(r.trackerStats.seeders > 0 ? (

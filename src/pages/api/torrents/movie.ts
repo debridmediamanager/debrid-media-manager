@@ -1,8 +1,13 @@
-import { flattenAndRemoveDuplicates, sortByFileSize } from '@/services/mediasearch';
+import {
+	flattenAndRemoveDuplicates,
+	sortByFileSize,
+	type ScrapeSearchResult,
+} from '@/services/mediasearch';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
 import {
 	cleanMovieResultsInBackground,
+	firstSeenDates,
 	withoutTrashedResults,
 } from '@/services/scrapedVerdicts/job';
 import { enrichFromAioStreamsInBackground } from '@/utils/aioStreamsEnrich';
@@ -12,12 +17,18 @@ import {
 	backfillFromDebridioNow,
 	refreshDebridioAvailabilityInBackground,
 } from '@/utils/debridioBackfill';
+import { byNewest } from '@/utils/firstSeen';
 import { validateProblemToken } from '@/utils/problemToken';
 import { NextApiHandler } from 'next';
 
+/** How many of the newest releases `sort=newest` answers with. */
+const NEWEST_RESULTS = 100;
+/** How many it reads to find them, as size and trust settings drop some. */
+const NEWEST_READ = 500;
+
 // returns scraped results or marks the imdb id as requested
 const handler: NextApiHandler = async (req, res) => {
-	const { imdbId, dmmProblemKey, solution, onlyTrusted, maxSize, page } = req.query;
+	const { imdbId, dmmProblemKey, solution, onlyTrusted, maxSize, page, sort } = req.query;
 
 	if (
 		!dmmProblemKey ||
@@ -48,6 +59,26 @@ const handler: NextApiHandler = async (req, res) => {
 	try {
 		const maxSizeInGB = maxSize ? parseInt(maxSize.toString()) : 0;
 		const pageNum = page ? parseInt(page.toString()) : 0;
+		const dates = await firstSeenDates(imdbId.trim());
+		// Pages run biggest first, so the newest copies of a film in cinemas, small
+		// as they are, can be pages away: they are asked for by hash instead.
+		const isNewest = sort === 'newest';
+		const hashes = isNewest
+			? [...dates]
+					.sort(([, a], [, b]) => b.getTime() - a.getTime())
+					.slice(0, NEWEST_READ)
+					.map(([hash]) => hash)
+			: undefined;
+		const withDates = (rows: ScrapeSearchResult[]) => {
+			const dated = rows.map((row): ScrapeSearchResult & { firstSeen?: string } => {
+				const at = dates.get(row.hash.toLowerCase());
+				return at ? { ...row, firstSeen: at.toISOString() } : row;
+			});
+			return {
+				results: isNewest ? byNewest(dated).slice(0, NEWEST_RESULTS) : dated,
+				...(dates.size > 0 ? { dated: dates.size } : {}),
+			};
+		};
 		const promises = [
 			// A trusted release under its Russian title is this title's own, so the
 			// page shows it. The untrusted read below keeps dropping them.
@@ -55,7 +86,7 @@ const handler: NextApiHandler = async (req, res) => {
 				`movie:${imdbId.toString().trim()}`,
 				maxSizeInGB,
 				pageNum,
-				{ showCyrillicLed: true }
+				{ showCyrillicLed: true, hashes }
 			),
 		];
 		if (onlyTrusted !== 'true') {
@@ -63,7 +94,8 @@ const handler: NextApiHandler = async (req, res) => {
 				db.getScrapedResults<any[]>(
 					`movie:${imdbId.toString().trim()}`,
 					maxSizeInGB,
-					pageNum
+					pageNum,
+					...(hashes ? [{ hashes }] : [])
 				)
 			);
 		}
@@ -74,7 +106,8 @@ const handler: NextApiHandler = async (req, res) => {
 		// An empty page only means "never scraped" when nothing narrowed the query.
 		// Later pages run out by design, and maxSize/onlyTrusted can filter a
 		// well-scraped title down to nothing - neither should queue a scrape.
-		const isUnfilteredFirstPage = pageNum === 0 && maxSizeInGB === 0 && onlyTrusted !== 'true';
+		const isUnfilteredFirstPage =
+			!isNewest && pageNum === 0 && maxSizeInGB === 0 && onlyTrusted !== 'true';
 
 		const trimmedImdbId = imdbId.toString().trim();
 		const debridioTarget = {
@@ -130,7 +163,7 @@ const handler: NextApiHandler = async (req, res) => {
 			void refreshDebridioAvailabilityInBackground(debridioTarget);
 			// Judges whatever is new on this page so the next visit is clean.
 			void cleanMovieResultsInBackground(trimmedImdbId);
-			res.status(200).json({ results: processedResults });
+			res.status(200).json(withDates(processedResults));
 		} catch (error: any) {
 			console.error(
 				'Error filtering reported hashes:',
@@ -139,7 +172,7 @@ const handler: NextApiHandler = async (req, res) => {
 			// If filtering fails, continue with unfiltered results
 			let processedResults = flattenAndRemoveDuplicates(searchResults);
 			processedResults = sortByFileSize(processedResults);
-			res.status(200).json({ results: processedResults });
+			res.status(200).json(withDates(processedResults));
 		}
 	} catch (error: any) {
 		console.error(

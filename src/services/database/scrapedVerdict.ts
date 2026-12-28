@@ -625,6 +625,18 @@ export class ScrapedVerdictService extends DatabaseClient {
 		return rows.map((r) => ({ ...r, hash: r.hash.toLowerCase() }));
 	}
 
+	/** When each release kept under this title was first judged for it. */
+	public async getFirstSeen(imdbId: string): Promise<{ hash: string; firstSeen: Date }[]> {
+		const rows = await this.prisma.scrapedVerdict.groupBy({
+			by: ['hash'],
+			where: { imdbId, verdict: 'keep' },
+			_min: { createdAt: true },
+		});
+		return rows.flatMap(({ hash, _min }) =>
+			_min.createdAt ? [{ hash, firstSeen: _min.createdAt }] : []
+		);
+	}
+
 	/** `hash:titleKey` for each of these results that already has a trash verdict. */
 	public async getTrashedPairKeys(imdbId: string, hashes: string[]): Promise<Set<string>> {
 		if (hashes.length === 0) return new Set();

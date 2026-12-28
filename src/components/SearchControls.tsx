@@ -1,5 +1,6 @@
 import AvailabilityTokens from '@/components/AvailabilityTokens';
 import BestMatchToggle from '@/components/BestMatchToggle';
+import NewestToggle, { type NewestToggleState } from '@/components/NewestToggle';
 import ReleaseSelects from '@/components/ReleaseSelects';
 import ResolutionTokens from '@/components/ResolutionTokens';
 import SearchTokens from '@/components/SearchTokens';
@@ -41,6 +42,8 @@ interface SearchControlsProps {
 	rowsFor?: (query: string) => SearchResult[];
 	// Given once a best match is saved in Settings
 	bestMatch?: BestMatchToggleState;
+	// Given where some results have a first-seen date
+	newest?: NewestToggleState;
 	// The probed tracks, on pages whose results can be filtered with audio: and subs:
 	audioLanguages?: SubtitleLanguageMap;
 	subtitleLanguages?: SubtitleLanguageMap;
@@ -73,6 +76,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 	countFor,
 	rowsFor,
 	bestMatch,
+	newest,
 	audioLanguages,
 	subtitleLanguages,
 	onLanguagesOpen,
@@ -108,6 +112,7 @@ const SearchControls: React.FC<SearchControlsProps> = ({
 					{filteredCount}/{totalCount}
 				</span>
 				{bestMatch && <BestMatchToggle {...bestMatch} />}
+				{newest && <NewestToggle {...newest} />}
 				{progress && <div className="ml-auto">{progress}</div>}
 				{query &&
 					totalCount > 0 &&

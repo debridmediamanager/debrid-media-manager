@@ -146,6 +146,25 @@ describe('ScrapedService', () => {
 		expect(query.values).toContain(MAX_SIZE_MB);
 	});
 
+	it.each(['getScrapedTrueResults', 'getScrapedResults'] as const)(
+		'%s reads given hashes without paging, and nothing for none',
+		async (method) => {
+			prismaMock.$queryRaw.mockResolvedValue([{ value: [] }]);
+
+			await service[method]('movie:tt1', 0, 0, { hashes: ['a', 'b'] });
+
+			const query = (prismaMock.$queryRaw as Mock).mock.calls[0][0] as Prisma.Sql;
+			expect(query.sql).toContain('AND LOWER(jt.hash) IN (?,?)');
+			expect(query.sql).not.toContain('LIMIT');
+			expect(query.values).toEqual(expect.arrayContaining(['a', 'b']));
+
+			await expect(
+				service[method]('movie:tt1', 0, 0, { hashes: [] })
+			).resolves.toBeUndefined();
+			expect(prismaMock.$queryRaw).toHaveBeenCalledTimes(1);
+		}
+	);
+
 	it('validates inputs in query helpers', async () => {
 		await expect(service.getScrapedTrueResults('', 1)).rejects.toThrow('Invalid key');
 		await expect(service.getScrapedResults('key', -1)).rejects.toThrow(
