@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
 	filterStreams,
 	hostOf,
-	inGroup,
 	isVideoUrl,
 	matchesEpisode,
 	partOf,
 	toButtons,
 	toCards,
+	toTiles,
 	unlockServicesOf,
 	watchVia,
 	type HttpStream,
@@ -73,11 +73,18 @@ describe('watchVia', () => {
 		expect(watchVia(file(url), { ad: 'k' })).toBe('ad');
 	});
 
+	it('has the resolver find the stream of a web player page', () => {
+		expect(watchVia(stream({ kind: 'stream', opens: true }), {})).toBe('open');
+		const second = { opens: true, label: 'Part 2' };
+		expect(watchVia(stream({ kind: 'stream', ...second }), {})).toBe('open');
+		expect(watchVia(stream({ kind: 'file', ...second }), {})).toBeNull();
+	});
+
 	it('plays a video address without any key', () => {
 		expect(watchVia(stream(), {})).toBe('direct');
 	});
 
-	it('never offers an archive, another host or a link page', () => {
+	it('never offers an archive or another host', () => {
 		const keys = { ad: 'k', pm: 'k' };
 		for (const one of [
 			file('https://rapidgator.net/file/7b3f/A.Film.2026.part2.rar'),
@@ -86,17 +93,13 @@ describe('watchVia', () => {
 			file('https://1fichier.com/?871itc9df20jo9xj940d', { label: 'Part 2' }),
 			file('https://notrapidgator.net/file/7b3f/A.Film.mkv'),
 			file('https://host.example/A.Film.mkv'),
-			stream({ kind: 'page', url: film.url }),
 		]) {
 			expect(watchVia(one, keys)).toBeNull();
 		}
 	});
 
-	it('keeps a playable file under Download too, and first on its card', () => {
+	it('puts a playable file first on its card', () => {
 		const keys = { ad: 'k' };
-		expect(inGroup(film, 'watch', keys)).toBe(true);
-		expect(inGroup(film, 'download', keys)).toBe(true);
-		expect(inGroup(film, 'watch', {})).toBe(false);
 		const other = file('https://a-host.example/A.Film.mkv', { id: 2 });
 		expect(toCards([other, film], keys)[0].streams).toEqual([film, other]);
 		expect(toCards([film, other])[0].streams).toEqual([other, film]);
@@ -126,6 +129,21 @@ describe('toCards', () => {
 			[1, 2],
 			[1, null],
 			[null, 1],
+		]);
+	});
+});
+
+describe('toTiles', () => {
+	it('names the player once, or the site and its release, by episode then picture', () => {
+		const tiles = toTiles([
+			stream({ id: 1, episode: 2, quality: '720p', label: 'A.Show.S01E02' }),
+			stream({ id: 2, episode: 2, quality: '4k', source: 'Player', language: 'German' }),
+			stream({ id: 3, episode: 1, size: 1024 ** 3 }),
+		]);
+		expect(tiles.map((t) => [t.stream.id, t.name, t.facts])).toEqual([
+			[3, 'player.example', ['1.00 GB', 'A Show']],
+			[2, 'Player', ['German']],
+			[1, 'player.example', ['A.Show.S01E02']],
 		]);
 	});
 });

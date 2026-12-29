@@ -336,7 +336,7 @@ const TvSearch: FunctionComponent = () => {
 	);
 
 	const router = useRouter();
-	// `/show/tt…/N/usenet` and `/http` render this page on their own tab; its season and episode
+	// `/show/tt…/N/usenet`, `/http` and `/lockers` render this page on their own tab; its season and episode
 	// links stay on that tab.
 	const resultsTab = resultsTabOf(router.pathname);
 	const usenetTab = resultsTab === 'usenet';
@@ -2408,8 +2408,10 @@ const TvSearch: FunctionComponent = () => {
 					/>
 				</>
 			)}
-			{resultsTab === 'http' && (
+			{(resultsTab === 'http' || resultsTab === 'lockers') && (
 				<HttpStreams
+					key={resultsTab}
+					lockers={resultsTab === 'lockers'}
 					imdbId={imdbId}
 					seasonNum={selectedSeason}
 					episodeCount={showInfo.season_episode_counts?.[selectedSeason] ?? 0}

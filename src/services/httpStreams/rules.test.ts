@@ -155,7 +155,7 @@ describe('toStreams', () => {
 		expect(listed.size).toBeUndefined();
 	});
 
-	it('leaves out web players, which no video player can open', () => {
+	it('leaves out web players, which no video player can open, and pages of links', () => {
 		const at = (id: number, kind: string, url: string) => ({ ...link, id, kind, url });
 		const streams = toStreams(
 			[item],
@@ -167,7 +167,7 @@ describe('toStreams', () => {
 				at(5, 'page', 'https://links.example/5'),
 			]
 		);
-		expect(streams.map((s) => s.id)).toEqual([2, 4, 5]);
+		expect(streams.map((s) => s.id)).toEqual([2, 4]);
 	});
 
 	it("keeps the listing's episode off a link to another season", () => {

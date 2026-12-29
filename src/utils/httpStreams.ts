@@ -1,11 +1,10 @@
 import type { TvEpisodeFilter } from '@/utils/tvEpisodes';
 
 /**
- * What a link opens: `stream` and `embed` the video itself, `file` and `folder` a file host's
- * page, `page` a page that lists further links. Web players are left out: a player app cannot
- * open their pages, and the video inside mostly answers one address or needs a header.
+ * What a link opens: `stream` and `embed` a video, `file` and `folder` a file host's page. Pages
+ * that only list further links are left out: the scraper reads those and saves what they list.
  */
-export type HttpStreamKind = 'stream' | 'embed' | 'file' | 'folder' | 'page';
+export type HttpStreamKind = 'stream' | 'embed' | 'file' | 'folder';
 
 /** One web link for a title, as `/api/http-streams` answers it. */
 export type HttpStream = {
@@ -28,23 +27,8 @@ export type HttpStream = {
 	source?: string;
 };
 
-export type HttpStreamGroup = 'watch' | 'download' | 'pages';
-
-export const HTTP_STREAM_GROUPS: { key: HttpStreamGroup; label: string; title: string }[] = [
-	{ key: 'watch', label: 'Watch', title: 'Plays in the video player set in Settings' },
-	{ key: 'download', label: 'Download', title: 'Opens the file on a file host' },
-	{ key: 'pages', label: 'Link pages', title: 'Opens a page that lists the links' },
-];
-
-const GROUP_OF: Record<HttpStreamKind, HttpStreamGroup> = {
-	stream: 'watch',
-	embed: 'watch',
-	file: 'download',
-	folder: 'download',
-	page: 'pages',
-};
-
-export const groupOf = (stream: HttpStream): HttpStreamGroup => GROUP_OF[stream.kind];
+/** A stream is on the HTTP Streams tab, a file host's page on the File Lockers one. */
+export const isStream = ({ kind }: HttpStream) => kind === 'stream' || kind === 'embed';
 
 /** The debrid services that turn a file host's page into the video. */
 export type UnlockService = 'ad' | 'pm';
@@ -95,16 +79,13 @@ export type WatchVia = 'direct' | 'open' | UnlockService;
 
 /** How a link plays in the viewer's player: as it is, through a service, or not at all. */
 export function watchVia(stream: HttpStream, keys: UnlockKeys): WatchVia | null {
-	if (groupOf(stream) === 'watch') return 'direct';
-	if (stream.opens && !isArchive(stream.label ?? '')) return 'open';
+	// "Part 2" of a player's page is still a video
+	if (stream.opens && (isStream(stream) || !isArchive(stream.label ?? ''))) return 'open';
+	if (isStream(stream)) return 'direct';
 	return unlockServicesOf(stream).find((service) => keys[service]) ?? null;
 }
 
-/** A file that plays is under Watch and Download both. */
-export const inGroup = (stream: HttpStream, group: HttpStreamGroup, keys: UnlockKeys) =>
-	groupOf(stream) === group || (group === 'watch' && watchVia(stream, keys) !== null);
-
-const KIND_ORDER: HttpStreamKind[] = ['stream', 'embed', 'file', 'folder', 'page'];
+const KIND_ORDER: HttpStreamKind[] = ['stream', 'embed', 'file', 'folder'];
 
 export const hostOf = (stream: HttpStream) =>
 	stream.source ?? new URL(stream.url).hostname.replace(/^www\./, '');
@@ -200,6 +181,48 @@ export function toButtons(streams: HttpStream[]): HttpStreamButton[] {
 	return apart(labelled, ({ text }) => {
 		counts.set(text, (counts.get(text) ?? 0) + 1);
 		return `#${counts.get(text)}`;
+	});
+}
+
+/** One stream as its own tile. `facts` is what is left to tell two of them apart. */
+export type HttpStreamTile = { stream: HttpStream; name: string; facts: string[] };
+
+const linesOf = (stream: HttpStream) => {
+	const words = stream.quality?.toLowerCase();
+	if (words === '4k' || words === 'uhd') return 2160;
+	return words === 'fhd' ? 1080 : Number.parseInt(words ?? '', 10) || 0;
+};
+
+/** Streams as tiles: in episode order, the best picture first, and like ones numbered. */
+export function toTiles(streams: HttpStream[]): HttpStreamTile[] {
+	const sorted = [...streams].sort(
+		(a, b) =>
+			orLast(a.season) - orLast(b.season) ||
+			orLast(a.episode) - orLast(b.episode) ||
+			linesOf(b) - linesOf(a) ||
+			hostOf(a).localeCompare(hostOf(b)) ||
+			a.id - b.id
+	);
+	const tiles = sorted.map((stream) => ({
+		stream,
+		name: hostOf(stream),
+		facts: [
+			stream.language,
+			stream.size && `${(stream.size / 1024 ** 3).toFixed(2)} GB`,
+			// A player's stream is the title itself; a saved one says which release it is
+			stream.source ? undefined : (stream.label ?? stream.title),
+		].filter((fact): fact is string => Boolean(fact)),
+	}));
+	const keyOf = ({ stream: s, name, facts }: HttpStreamTile) =>
+		[s.season, s.episode, s.episodeEnd, name, s.quality, ...facts].join('|');
+	const uses = new Map<string, number>();
+	for (const tile of tiles) uses.set(keyOf(tile), (uses.get(keyOf(tile)) ?? 0) + 1);
+	const seen = new Map<string, number>();
+	return tiles.map((tile) => {
+		const key = keyOf(tile);
+		if (uses.get(key) === 1) return tile;
+		seen.set(key, (seen.get(key) ?? 0) + 1);
+		return { ...tile, facts: [...tile.facts, `#${seen.get(key)}`] };
 	});
 }
 

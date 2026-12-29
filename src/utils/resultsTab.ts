@@ -5,12 +5,13 @@ import type { ParsedUrlQuery } from 'querystring';
 
 export const RESULTS_TAB_SETTING = 'settings:defaultResultsTab';
 
-export type ResultsTab = 'torrents' | 'usenet' | 'http';
+export type ResultsTab = 'torrents' | 'usenet' | 'http' | 'lockers';
 
-/** The tab a title page's route shows: `/usenet` and `/http` are the torrent page's own plus a suffix. */
+/** The tab a title page's route shows: the torrent page's own plus `/usenet`, `/http` or `/lockers`. */
 export function resultsTabOf(pathname: string | undefined): ResultsTab {
 	if (pathname?.endsWith('/usenet')) return 'usenet';
 	if (pathname?.endsWith('/http')) return 'http';
+	if (pathname?.endsWith('/lockers')) return 'lockers';
 	return 'torrents';
 }
 

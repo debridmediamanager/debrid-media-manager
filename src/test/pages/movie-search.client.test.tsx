@@ -69,7 +69,11 @@ vi.mock('@/components/UsenetReleases', () => ({
 
 vi.mock('@/components/HttpStreams', () => ({
 	__esModule: true,
-	default: ({ imdbId }: { imdbId: string }) => <div data-testid="http-streams">{imdbId}</div>,
+	default: ({ imdbId, lockers }: { imdbId: string; lockers?: boolean }) => (
+		<div data-testid="http-streams">
+			{imdbId} {lockers ? 'lockers' : 'streams'}
+		</div>
+	),
 }));
 
 vi.mock('@/components/MediaHeader', () => ({
@@ -448,21 +452,24 @@ describe('Movie search page across client-side navigation', () => {
 		}
 	});
 
-	// So is the HTTP Streams tab. Results set to open on Usenet, or a browser with no debrid
+	// So are the HTTP Streams and File Lockers tabs. Results set to open on Usenet, or a browser with no debrid
 	// account, must not send its visitor to the Usenet tab.
-	it.each(['torrents', 'usenet'])(
-		'shows the web links on /http without searching torrents, results on %s',
-		async (tab) => {
-			routerPath.current = '/movie/[imdbid]/http';
+	it.each([
+		['http', 'HTTP Streams', 'streams', 'torrents'],
+		['http', 'HTTP Streams', 'streams', 'usenet'],
+		['lockers', 'File Lockers', 'lockers', 'usenet'],
+	])(
+		'shows the web links on /%s without searching torrents (%s, %s, results on %s)',
+		async (route, name, shown, tab) => {
+			routerPath.current = `/movie/[imdbid]/${route}`;
 			localStorage.setItem('settings:defaultResultsTab', tab);
 			try {
 				render(<MovieSearchPage />);
 
-				expect(await screen.findByTestId('http-streams')).toHaveTextContent('tt1111111');
-				expect(screen.getByRole('link', { name: 'HTTP Streams' })).toHaveAttribute(
-					'aria-current',
-					'page'
+				expect(await screen.findByTestId('http-streams')).toHaveTextContent(
+					`tt1111111 ${shown}`
 				);
+				expect(screen.getByRole('link', { name })).toHaveAttribute('aria-current', 'page');
 				expect(screen.queryByTestId('usenet-results')).not.toBeInTheDocument();
 				expect(screen.queryByTestId('query-value')).not.toBeInTheDocument();
 				expect(torrentUrls).toHaveLength(0);

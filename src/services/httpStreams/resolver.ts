@@ -18,6 +18,8 @@ async function ask(path: string, ms: number): Promise<Response | null> {
 
 type Openable = (url: string) => boolean;
 let known: Openable | null = null;
+/** Kept while the resolver is down, so a link does not change tabs meanwhile. */
+let players: string[] = [];
 let until = 0;
 let reading: Promise<void> | null = null;
 
@@ -32,9 +34,9 @@ async function readHosts(): Promise<Openable | null> {
 	const response = await ask('hosts', 2000);
 	if (!response) return null;
 	if (!response.ok) throw new Error(`HTTP ${response.status}`);
-	const patterns = ((await response.json()) as { hosts: string[] }).hosts.map(
-		(h) => new RegExp(h)
-	);
+	const answer = (await response.json()) as { hosts: string[]; players?: string[] };
+	const patterns = answer.hosts.map((h) => new RegExp(h));
+	players = answer.players ?? [];
 	return (url) => {
 		if (!URL.canParse(url)) return false;
 		const { protocol, hostname, pathname } = new URL(url);
@@ -62,8 +64,12 @@ export async function openable(): Promise<Openable | null> {
 	return known;
 }
 
+/** The hosts, as patterns, whose pages are web players it finds the stream of. Ask `openable` first. */
+export const playerHosts = (): readonly string[] => players;
+
 export function forgetHostsForTests() {
 	known = null;
+	players = [];
 	until = 0;
 	reading = null;
 }

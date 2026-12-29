@@ -16,6 +16,10 @@ export type HttpStreamQuery = {
 	season?: number;
 	/** Finds the listings that carry no IMDb id. */
 	tmdbId?: number;
+	/** The file hosts' pages instead of the streams. */
+	lockers?: boolean;
+	/** Hosts, as patterns, whose saved pages are streams the resolver finds. */
+	playerHosts?: readonly string[];
 	/** Whether a copyright notice names this release. */
 	isBlocked?: (name: string) => boolean;
 	/** Whether one names this address or its site. */
@@ -35,6 +39,7 @@ type LinkRow = Omit<ScrapedLink, 'id' | 'itemId' | 'size'> & {
 	id: bigint;
 	itemId: bigint;
 	size: bigint | null;
+	onTab: bigint | number;
 };
 
 /** TMDB numbers films and shows apart, so its id counts only with the kind. */
@@ -69,6 +74,8 @@ export class HttpStreamService extends DatabaseClient {
 		imdbId,
 		season,
 		tmdbId,
+		lockers = false,
+		playerHosts = [],
 		isBlocked,
 		isAddressBlocked,
 	}: HttpStreamQuery): Promise<HttpStream[]> {
@@ -83,21 +90,37 @@ export class HttpStreamService extends DatabaseClient {
 			season === undefined
 				? Prisma.empty
 				: Prisma.sql`AND COALESCE(l.season, i.season, ${season}) = ${season}`;
+		const onPlayer =
+			playerHosts.length > 0
+				? Prisma.sql`COALESCE(l.host, '') REGEXP ${playerHosts.join('|')}`
+				: Prisma.sql`FALSE`;
+		const ofTab = lockers
+			? Prisma.sql`l.kind IN ('file', 'folder') AND NOT (${onPlayer})`
+			: Prisma.sql`(l.kind IN ('stream', 'embed') AND l.url REGEXP ${VIDEO_ADDRESS})
+				OR (l.kind = 'file' AND ${onPlayer})`;
+		// The other tab's links are read too: a notice may name an address only there, and a stream
+		// is not a file as well. They come last, so the limit cuts them first.
 		// Links that name the season come first, so the limit never cuts them for ones that don't
 		const links = await this.prisma.$queryRaw<LinkRow[]>(Prisma.sql`
 			SELECT l.id, l.itemId, l.kind, l.url, l.label, l.quality, l.language, l.size,
-				l.season, l.episode, l.episodeEnd
+				l.season, l.episode, l.episodeEnd,
+				l.extra->>'$.from' AS foundOn,
+				COALESCE((${ofTab}), FALSE) AS onTab
 			FROM ScrapeLink l
 			JOIN ScrapeItem i ON i.id = l.itemId
 			WHERE l.itemId IN (${Prisma.join(items.map((item) => item.id))})
 				AND l.goneAt IS NULL
 				AND l.deadAt IS NULL
-				AND l.kind <> 'torrent'
-				AND (l.kind NOT IN ('stream', 'embed') OR l.url REGEXP ${VIDEO_ADDRESS})
+				AND (l.kind IN ('file', 'folder', 'page')
+					OR (l.kind IN ('stream', 'embed') AND l.url REGEXP ${VIDEO_ADDRESS}))
 				${ofSeason}
-			ORDER BY COALESCE(l.season, i.season) IS NULL,
-				FIELD(l.kind, 'stream', 'embed', 'file', 'folder', 'page'), l.id DESC
+			ORDER BY onTab DESC, COALESCE(l.season, i.season) IS NULL,
+				FIELD(l.kind, 'stream', 'embed', 'file', 'folder'), l.id DESC
 			LIMIT ${LINK_LIMIT}`);
+		const onTab = new Set(links.filter((l) => Number(l.onTab)).map((l) => Number(l.id)));
+		const asStream = new Set(
+			links.filter((l) => l.kind === 'stream' || l.kind === 'embed').map((l) => l.url)
+		);
 		const streams = toStreams(
 			items,
 			links.map((link) => ({
@@ -108,7 +131,7 @@ export class HttpStreamService extends DatabaseClient {
 			})),
 			isBlocked,
 			isAddressBlocked
-		);
+		).filter(({ id, url }) => onTab.has(id) && !(lockers && asStream.has(url)));
 		const listedUnder = await this.otherTitles(
 			streams.map((stream) => stream.id),
 			imdbId,

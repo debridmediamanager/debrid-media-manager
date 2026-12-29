@@ -12,8 +12,8 @@ vi.mock('@/hooks/auth', () => ({
 const stream = (id: number, over: Partial<HttpStream> = {}): HttpStream => ({
 	id,
 	title: 'A Show',
-	kind: 'page',
-	url: `https://player.example/e/${id}`,
+	kind: 'file',
+	url: `https://host.example/f/${id}`,
 	season: 1,
 	episode: 1,
 	episodeEnd: null,
@@ -35,26 +35,32 @@ describe('HttpStreams', () => {
 
 	it('links out in a new tab without telling the site where from', async () => {
 		serve([stream(1, { season: null, episode: null, quality: '1080p' })]);
-		render(<HttpStreams imdbId="tt1234567" />);
+		render(<HttpStreams lockers imdbId="tt1234567" />);
 
-		const link = await screen.findByRole('link', { name: 'player.example · 1080p' });
-		expect(link).toHaveAttribute('href', 'https://player.example/e/1');
+		const link = await screen.findByRole('link', { name: 'host.example · 1080p' });
+		expect(link).toHaveAttribute('href', 'https://host.example/f/1');
 		expect(link).toHaveAttribute('target', '_blank');
 		expect(link).toHaveAttribute('rel', 'noopener noreferrer nofollow');
-		expect(fetchMock.mock.calls[0][0]).toBe('/api/http-streams?imdbId=tt1234567');
+		expect(fetchMock.mock.calls[0][0]).toBe('/api/http-streams?imdbId=tt1234567&lockers=1');
 		// A film has no season to be missing
 		expect(screen.queryByText(/Season not stated/)).not.toBeInTheDocument();
 	});
 
-	it('counts the chips, filters by the one picked and by kind', async () => {
+	it('counts the chips, filters by the one picked and by what plays', async () => {
 		serve([
 			stream(1),
-			stream(2, { episode: 2, kind: 'file' }),
+			stream(2, { episode: 2, opens: true }),
 			stream(3, { episode: null }),
 			stream(4, { season: null, episode: null }),
 		]);
 		const onEpisode = vi.fn();
-		const props = { imdbId: 'tt1234567', seasonNum: 1, episodeCount: 3, onEpisode };
+		const props = {
+			imdbId: 'tt1234567',
+			seasonNum: 1,
+			episodeCount: 3,
+			onEpisode,
+			lockers: true,
+		};
 		const { rerender } = render(<HttpStreams {...props} />);
 
 		const nav = await screen.findByTestId('http-episode-nav');
@@ -69,7 +75,7 @@ describe('HttpStreams', () => {
 		expect(count()).toBe('1/4');
 
 		rerender(<HttpStreams {...props} episode={null} />);
-		fireEvent.click(screen.getByRole('button', { name: 'Download (1)' }));
+		fireEvent.click(screen.getByRole('button', { name: 'Watch (1)' }));
 		expect(count()).toBe('1/4');
 		fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
 		expect(count()).toBe('4/4');
@@ -86,7 +92,7 @@ describe('HttpStreams', () => {
 
 	it('opens a long card in steps', async () => {
 		serve(Array.from({ length: 70 }, (_, i) => stream(i + 1)));
-		render(<HttpStreams imdbId="tt1234567" seasonNum={1} />);
+		render(<HttpStreams lockers imdbId="tt1234567" seasonNum={1} />);
 
 		fireEvent.click(await screen.findByRole('button', { name: '62 more' }));
 		expect(screen.getAllByRole('link')).toHaveLength(56);
@@ -118,7 +124,7 @@ describe('HttpStreams', () => {
 		it('has DMM open a page the resolver knows, and keeps the link to the page', async () => {
 			const page = stream(1, { url: 'https://files.example/file/a', opens: true });
 			serve([page, stream(2, { ...page, id: 2, label: 'Season 1.zip' })]);
-			render(<HttpStreams imdbId="tt1234567" />);
+			render(<HttpStreams lockers imdbId="tt1234567" />);
 			const button = await screen.findByRole('button', { name: 'files.example' });
 			expect(screen.getByRole('button', { name: 'Watch (1)' })).toBeEnabled();
 			expect(
@@ -137,7 +143,7 @@ describe('HttpStreams', () => {
 		it("plays a file in the chosen player through the viewer's AllDebrid", async () => {
 			auth.ad = 'ad-key';
 			serve([film, stream(2)]);
-			render(<HttpStreams imdbId="tt1234567" />);
+			render(<HttpStreams lockers imdbId="tt1234567" />);
 			const button = await screen.findByRole('button', { name: 'rapidgator.net' });
 			expect(screen.getByRole('button', { name: 'Watch (1)' })).toBeEnabled();
 			expect(
@@ -163,7 +169,7 @@ describe('HttpStreams', () => {
 			serve([stream(1, { kind: 'embed', url: 'https://media.example/Film.mp4' })]);
 			render(<HttpStreams imdbId="tt1234567" />);
 			answer(true, { intent: 'potplayer://https://media.example/Film.mp4' });
-			fireEvent.click(await screen.findByRole('button', { name: 'media.example' }));
+			fireEvent.click(await screen.findByRole('button', { name: 'media.example · A Show' }));
 			await waitFor(() => expect(tab.location.href).toMatch(/^potplayer:/));
 			expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
 				url: 'https://media.example/Film.mp4',
@@ -174,7 +180,7 @@ describe('HttpStreams', () => {
 		it('stays out of the player when the link does not play', async () => {
 			auth.ad = 'ad-key';
 			serve([film]);
-			render(<HttpStreams imdbId="tt1234567" />);
+			render(<HttpStreams lockers imdbId="tt1234567" />);
 			answer(false, { error: 'A.Film.rar is not a video file' });
 			fireEvent.click(await screen.findByRole('button', { name: 'rapidgator.net' }));
 			await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
@@ -184,7 +190,7 @@ describe('HttpStreams', () => {
 
 		it('links to the file and says what would play it when there is no key', async () => {
 			serve([film]);
-			render(<HttpStreams imdbId="tt1234567" />);
+			render(<HttpStreams lockers imdbId="tt1234567" />);
 			expect(await screen.findByRole('link', { name: 'rapidgator.net' })).toHaveAttribute(
 				'href',
 				film.url
@@ -200,7 +206,7 @@ describe('HttpStreams', () => {
 				stream(n, { kind: 'file', url: `https://host.example/${n}/A.part0${n}.rar` })
 			)
 		);
-		render(<HttpStreams imdbId="tt1234567" seasonNum={1} />);
+		render(<HttpStreams lockers imdbId="tt1234567" seasonNum={1} />);
 
 		const parts = await screen.findByRole('button', { name: 'host.example · 2 parts' });
 		expect(screen.queryAllByRole('link')).toHaveLength(0);
@@ -222,6 +228,56 @@ describe('HttpStreams', () => {
 		expect(await screen.findByText('No HTTP streams found.')).toBeInTheDocument();
 	});
 
+	describe('stream tiles', () => {
+		const film = { season: null, episode: null };
+		const tiles = () =>
+			screen.getAllByTestId('http-stream-tile').map((t) => t.getAttribute('aria-label'));
+
+		it('shows each stream as a tile, the best picture first', async () => {
+			serve([
+				stream(-3, { ...film, kind: 'stream', source: 'Vee', quality: '480p' }),
+				stream(-2, { ...film, kind: 'stream', source: 'Vee', quality: '480p' }),
+				stream(-1, {
+					...film,
+					kind: 'stream',
+					source: 'Tee',
+					quality: '2160p',
+					language: 'English',
+				}),
+			]);
+			render(<HttpStreams imdbId="tt1234567" />);
+			await screen.findAllByTestId('http-stream-tile');
+			expect(tiles()).toEqual([
+				'Tee · 2160p · English',
+				'Vee · 480p · #1',
+				'Vee · 480p · #2',
+			]);
+			expect(screen.queryByTestId('http-stream-card')).not.toBeInTheDocument();
+			// Everything here plays, so there is nothing to narrow to
+			expect(screen.queryByRole('button', { name: /^Watch/ })).not.toBeInTheDocument();
+		});
+
+		it('names the episode only while several are shown', async () => {
+			serve([
+				stream(1, { kind: 'stream', episode: 2, label: 'Two' }),
+				stream(2, { kind: 'stream', episode: 1, label: 'One' }),
+			]);
+			const props = { imdbId: 'tt1234567', seasonNum: 1, onEpisode: vi.fn() };
+			const { rerender } = render(<HttpStreams {...props} />);
+			await screen.findAllByTestId('http-stream-tile');
+			expect(tiles()).toEqual(['S01E01 · host.example · One', 'S01E02 · host.example · Two']);
+			rerender(<HttpStreams {...props} episode={2} />);
+			expect(tiles()).toEqual(['host.example · Two']);
+		});
+	});
+
+	it('never asks the players on the File Lockers tab', async () => {
+		fetchMock.mockResolvedValue({ ok: true, json: async () => ({ streams: [] }) });
+		render(<HttpStreams lockers imdbId="tt1234567" />);
+		expect(await screen.findByText('No file locker links found.')).toBeInTheDocument();
+		expect(fetchMock).toHaveBeenCalledTimes(1);
+	});
+
 	describe('live streams', () => {
 		const live = (id: number, over: Partial<HttpStream> = {}) =>
 			stream(id, {
@@ -241,11 +297,18 @@ describe('HttpStreams', () => {
 		it('joins a film without holding up its saved links', async () => {
 			let found = (_: object) => {};
 			route(
-				[stream(1, { season: null, episode: null })],
+				[
+					stream(1, {
+						kind: 'stream',
+						url: 'https://cdn.example/Film.mp4',
+						season: null,
+						episode: null,
+					}),
+				],
 				() => new Promise((r) => (found = r))
 			);
 			render(<HttpStreams imdbId="tt1234567" />);
-			await screen.findByRole('link', { name: 'player.example' });
+			await screen.findByRole('button', { name: 'cdn.example · A Show' });
 			expect(asked()).toEqual(['/api/http-streams/live?imdbId=tt1234567']);
 			const streams = [live(-1, { season: null, episode: null, quality: '1080p' })];
 			found({ ok: true, json: async () => ({ streams }) });
@@ -314,10 +377,10 @@ describe('HttpStreams', () => {
 
 	it("never shows one season's links on another", async () => {
 		serve([stream(1, { title: 'First season' })]);
-		const { rerender } = render(<HttpStreams imdbId="tt1234567" seasonNum={1} />);
+		const { rerender } = render(<HttpStreams lockers imdbId="tt1234567" seasonNum={1} />);
 		await screen.findByText('First season');
 		fetchMock.mockReturnValue(new Promise(() => {}));
-		rerender(<HttpStreams imdbId="tt1234567" seasonNum={2} />);
+		rerender(<HttpStreams lockers imdbId="tt1234567" seasonNum={2} />);
 		await waitFor(() => expect(screen.queryByText('First season')).not.toBeInTheDocument());
 		expect(screen.getByText('Loading links...')).toBeInTheDocument();
 	});

@@ -32,10 +32,12 @@ const TABLES = [
 		kind VARCHAR(16) NOT NULL, url TEXT NOT NULL, label VARCHAR(512) NULL,
 		quality VARCHAR(32) NULL, language VARCHAR(64) NULL, size BIGINT UNSIGNED NULL,
 		season INT NULL, episode INT NULL, episodeEnd INT NULL, goneAt DATETIME(3) NULL,
-		deadAt DATETIME(3) NULL,
+		deadAt DATETIME(3) NULL, extra JSON NULL,
+		host VARCHAR(255) AS (IF(url LIKE 'http%', SUBSTRING_INDEX(SUBSTRING_INDEX(url, '/', 3), '/', -1), NULL)) STORED,
 		linkHash BINARY(20) AS (UNHEX(SHA1(CONCAT_WS('\\0', url, season, episode)))) STORED,
 		INDEX (linkHash, itemId))`,
 ];
+const PLAYERS = ['^player\\.example$'];
 const IMDB = [
 	`CREATE TABLE imdb_title_basics (tconst VARCHAR(12) PRIMARY KEY, title_type VARCHAR(20),
 		primary_title VARCHAR(500), original_title VARCHAR(500), start_year SMALLINT UNSIGNED)`,
@@ -88,27 +90,63 @@ describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integratio
 			quality, language, size, season, episode, episodeEnd, goneAt) VALUES
 			(10, 1, 'embed', '/v10.mp4', NULL, NULL, NULL, NULL, 1, 1, NULL, NULL),
 			(11, 1, 'file', 'https://host.example/11', NULL, '1080p', NULL, 6442450944, 2, 1, 2, NULL),
-			(12, 1, 'page', 'https://host.example/12', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			(12, 1, 'folder', 'https://host.example/12', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 			(13, 1, 'embed', 'https://host.example/13.mp4', NULL, NULL, NULL, NULL, 1, 1, NULL, NOW()),
 			(14, 1, 'torrent', 'https://host.example/14', NULL, NULL, NULL, NULL, 1, 1, NULL, NULL),
 			(15, 1, 'embed', 'https://player.example/e/15', NULL, NULL, NULL, NULL, 1, 1, NULL, NULL),
 			(20, 2, 'embed', 'https://host.example/20.mp4', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			(21, 2, 'file', 'https://player.example/watch?v=21', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+			(22, 2, 'page', 'https://links.example/22', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 			(30, 3, 'embed', 'https://host.example/30.mp4', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 			(40, 4, 'embed', 'https://host.example/40.mp4', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL)`);
 	});
 
-	it("reads a season's links and the ones that name no season", async () => {
-		const ids = async (season: number, tmdbId?: number) =>
-			(await service.find({ imdbId: 'tt0000001', season, tmdbId })).map((s) => s.id);
+	it("reads a season's links and the ones that name no season, each on its own tab", async () => {
+		const ids = async (season: number, lockers: boolean, tmdbId?: number, players = PLAYERS) =>
+			(
+				await service.find({
+					imdbId: 'tt0000001',
+					season,
+					tmdbId,
+					lockers,
+					playerHosts: players,
+				})
+			).map((s) => s.id);
 
-		expect(await ids(1, 7)).toEqual([10, 12]);
-		// TMDB's id adds the listing without an IMDb id, not film 7 nor the other show
-		expect(await ids(2, 7)).toEqual([20, 11, 12]);
-		expect(await ids(2)).toEqual([11, 12]);
+		expect(await ids(1, false, 7)).toEqual([10]);
+		expect(await ids(1, true, 7)).toEqual([12]);
+		// TMDB's id adds the listing without an IMDb id, not film 7 nor the other show. A page
+		// that only lists links is on neither tab, a web player's page never a locker.
+		expect(await ids(2, false, 7)).toEqual([20, 21]);
+		expect(await ids(2, true, 7)).toEqual([11, 12]);
+		expect(await ids(2, true)).toEqual([11, 12]);
+		// Without a resolver to say which hosts are players
+		expect(await ids(2, false, 7, [])).toEqual([20]);
+		expect(await ids(2, true, 7, [])).toEqual([21, 11, 12]);
+	});
+
+	it('counts an address once over both tabs, and hides it on both when one name is blocked', async () => {
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeItem (id, siteId, kind, title, year, imdbId)
+			VALUES (50, 1, 'movie', 'Fifth', 2001, 'tt0000050'), (51, 2, 'movie', 'Fifth', 2001, 'tt0000050')`);
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeLink (id, itemId, kind, url, label, extra) VALUES
+			(500, 50, 'stream', 'https://cdn.example/fifth.mp4', NULL, NULL),
+			(501, 51, 'file', 'https://cdn.example/fifth.mp4', NULL, NULL),
+			(502, 50, 'page', 'https://host.example/f/2', 'Fifth.2001.1080p-GRP', NULL),
+			(503, 51, 'file', 'https://host.example/f/2', 'Download', NULL),
+			(504, 51, 'file', 'https://host.example/f/3', NULL, '{"from": "https://links.example/p/9"}')`);
+		const ids = async (options: Partial<Parameters<typeof service.find>[0]>) =>
+			(await service.find({ imdbId: 'tt0000050', ...options })).map((s) => s.id);
+
+		expect(await ids({})).toEqual([500]);
+		expect(await ids({ lockers: true })).toEqual([504, 503]);
+		const isBlocked = (name: string) => name === 'Fifth.2001.1080p-GRP';
+		expect(await ids({ lockers: true, isBlocked })).toEqual([504]);
+		const isAddressBlocked = (url: string) => url === 'https://links.example/p/9';
+		expect(await ids({ lockers: true, isAddressBlocked })).toEqual([503]);
 	});
 
 	it('answers plain numbers and absolute addresses', async () => {
-		const streams = await service.find({ imdbId: 'tt0000001', season: 2 });
+		const streams = await service.find({ imdbId: 'tt0000001', season: 2, lockers: true });
 		expect(streams[0]).toMatchObject({ id: 11, size: 6442450944, episode: 1, episodeEnd: 2 });
 		expect(() => JSON.stringify(streams)).not.toThrow();
 		const [first] = await service.find({ imdbId: 'tt0000001', season: 1 });
@@ -117,7 +155,9 @@ describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integratio
 
 	it('leaves out a link whose file is gone, until it is back', async () => {
 		const ids = async () =>
-			(await service.find({ imdbId: 'tt0000001', season: 2 })).map((s) => s.id);
+			(await service.find({ imdbId: 'tt0000001', season: 2, lockers: true })).map(
+				(s) => s.id
+			);
 		await db.$executeRawUnsafe(`UPDATE ScrapeLink SET deadAt = NOW() WHERE id = 11`);
 		expect(await ids()).toEqual([12]);
 		await db.$executeRawUnsafe(`UPDATE ScrapeLink SET deadAt = NULL WHERE id = 11`);
@@ -132,12 +172,13 @@ describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integratio
 					imdbId: 'tt0000001',
 					season: 2,
 					tmdbId: 7,
+					lockers: true,
 					isAddressBlocked: (url) => url === named,
 				})
 			).map((s) => s.id);
-		expect(await without('https://site.example/a-show/')).toEqual([20]);
+		expect(await without('https://site.example/a-show/')).toEqual([21]);
 		expect(await without('https://old.example/')).toEqual([]);
-		expect(await without('https://host.example/11')).toEqual([20, 12]);
+		expect(await without('https://host.example/11')).toEqual([21, 12]);
 	});
 
 	it('leaves out an address five unrelated titles list, counting a relative one per site', async () => {
@@ -148,25 +189,27 @@ describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integratio
 			await db.$executeRawUnsafe(`INSERT INTO ScrapeItem (id, siteId, kind, title) VALUES
 				(${id}, 1, 'movie', '${title} (2020)'), (${id + 100}, 2, 'movie', '${title} (2020)')`);
 			await db.$executeRawUnsafe(`INSERT INTO ScrapeLink (id, itemId, kind, url) VALUES
-				(${id}, ${id}, 'page', 'https://ads.example/go'),
-				(${id + 100}, ${id + 100}, 'page', '/watch/7'),
-				(${id + 200}, ${id}, 'page', 'https://player.example/tv/7')`);
+				(${id}, ${id}, 'file', 'https://ads.example/go'),
+				(${id + 100}, ${id + 100}, 'file', '/watch/7'),
+				(${id + 200}, ${id}, 'file', 'https://player.example/tv/7')`);
 		}
 		await db.$executeRawUnsafe(`INSERT INTO ScrapeLink (id, itemId, kind, url) VALUES
-			(400, 1, 'page', 'https://ads.example/go'), (401, 1, 'page', '/watch/7'),
-			(402, 1, 'page', 'https://player.example/tv/7')`);
+			(400, 1, 'file', 'https://ads.example/go'), (401, 1, 'file', '/watch/7'),
+			(402, 1, 'file', 'https://player.example/tv/7')`);
 		const ids = async () =>
-			(await service.find({ imdbId: 'tt0000001', season: 1, tmdbId: 7 })).map((s) => s.id);
-		expect(await ids()).toEqual([10, 402, 401, 12]);
+			(await service.find({ imdbId: 'tt0000001', season: 1, tmdbId: 7, lockers: true })).map(
+				(s) => s.id
+			);
+		expect(await ids()).toEqual([402, 401, 12]);
 
 		// Four left: one listing carries this show's id after all, or one no longer has the link
 		await db.$executeRawUnsafe(`UPDATE ScrapeItem SET tmdbId = 7 WHERE id = 100`);
 		// As a film's number, 7 is another title
-		expect(await ids()).toEqual([10, 402, 401, 12]);
+		expect(await ids()).toEqual([402, 401, 12]);
 		await db.$executeRawUnsafe(`UPDATE ScrapeItem SET kind = 'show' WHERE id = 100`);
-		expect(await ids()).toEqual([10, 402, 401, 400, 12]);
+		expect(await ids()).toEqual([402, 401, 400, 12]);
 		await db.$executeRawUnsafe(`UPDATE ScrapeItem SET tmdbId = NULL WHERE id = 100`);
 		await db.$executeRawUnsafe(`UPDATE ScrapeLink SET goneAt = NOW() WHERE id = 100`);
-		expect(await ids()).toEqual([10, 402, 401, 400, 12]);
+		expect(await ids()).toEqual([402, 401, 400, 12]);
 	});
 });

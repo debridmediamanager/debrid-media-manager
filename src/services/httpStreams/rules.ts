@@ -35,9 +35,11 @@ export type ScrapedLink = {
 	season: number | null;
 	episode: number | null;
 	episodeEnd: number | null;
+	/** The page of links it was read from, when it was not on the listing itself. */
+	foundOn?: string | null;
 };
 
-const KINDS: readonly HttpStreamKind[] = ['stream', 'embed', 'file', 'folder', 'page'];
+const KINDS: readonly HttpStreamKind[] = ['stream', 'embed', 'file', 'folder'];
 
 /** Distinct titles one site may file under one id before each has to name the title. */
 const TITLES_PER_SITE = 3;
@@ -179,12 +181,12 @@ const NAME_TAIL =
  */
 export function namesOf(
 	item: Pick<ScrapedItem, 'title' | 'siteUrl'>,
-	link: Pick<ScrapedLink, 'url' | 'label'>
+	link: Pick<ScrapedLink, 'url' | 'label' | 'foundOn'>
 ): string[] {
 	const inner = URL.canParse(link.url, item.siteUrl)
 		? wrappedUrl(new URL(link.url, item.siteUrl).searchParams)
 		: null;
-	const pieces = `${link.url}/${inner?.href ?? ''}`
+	const pieces = `${link.url}/${inner?.href ?? ''}/${link.foundOn ?? ''}`
 		.split(/[/?&=#]/)
 		.map(decoded)
 		.filter((piece) => piece.length >= 6);
@@ -205,7 +207,7 @@ function addressesOf(item: ScrapedItem, link: ScrapedLink): string[] {
 	const sites = [item.siteUrl, ...(item.siteDomains ?? []).map((host) => `https://${host}`)];
 	const found = sites.flatMap((site) =>
 		// The site itself is its front page, though some start from a category
-		['/', item.path, link.url].flatMap((address) =>
+		['/', item.path, link.url, link.foundOn].flatMap((address) =>
 			address && URL.canParse(address, site) ? [new URL(address, site)] : []
 		)
 	);

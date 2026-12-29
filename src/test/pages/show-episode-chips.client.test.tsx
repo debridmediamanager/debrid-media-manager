@@ -689,14 +689,17 @@ describe('episode chips on /show/[imdbid]/[seasonNum]', { timeout: 30000 }, () =
 	});
 
 	// The HTTP Streams tab: its chips count the links, and season links and chips stay on it.
-	it('filters the web links on the HTTP Streams tab, without searching torrents', async () => {
+	it.each([
+		['http', 'stream', 'http-stream-tile'],
+		['lockers', 'file', 'http-stream-card'],
+	])('filters the web links on /%s, without searching torrents', async (tab, kind, shown) => {
 		settings.resultsTab = 'usenet';
 		serve('tt0108778-s10');
 		const others = fetchMock.getMockImplementation();
 		const link = (id: number, episode: number | null) => ({
 			id,
 			title: 'Friends',
-			kind: 'embed',
+			kind,
 			url: `https://player.example/e/${id}`,
 			season: 10,
 			episode,
@@ -707,26 +710,26 @@ describe('episode chips on /show/[imdbid]/[seasonNum]', { timeout: 30000 }, () =
 				? { ok: true, json: async () => ({ streams: [link(1, 17), link(2, null)] }) }
 				: (others as any)?.(url, ...rest)
 		);
-		routerState.pathname = '/show/[imdbid]/[seasonNum]/http';
+		routerState.pathname = `/show/[imdbid]/[seasonNum]/${tab}`;
 		const view = render(<ShowSeasonPage />);
 
-		expect(await screen.findAllByTestId('http-stream-card')).toHaveLength(2);
+		expect(await screen.findAllByTestId(shown)).toHaveLength(2);
 		expect(torrentsCalls()).toBe(0);
 		expect(replaceMock).not.toHaveBeenCalled();
-		expect(document.querySelector('a[href="/show/tt0108778/9/http"]')).not.toBeNull();
+		expect(document.querySelector(`a[href="/show/tt0108778/9/${tab}"]`)).not.toBeNull();
 
 		const nav = within(screen.getByTestId('http-episode-nav'));
 		fireEvent.click(nav.getByRole('button', { name: /^17/ }));
 		expect(pushMock).toHaveBeenLastCalledWith(
 			{
-				pathname: '/show/[imdbid]/[seasonNum]/http',
+				pathname: `/show/[imdbid]/[seasonNum]/${tab}`,
 				query: { imdbid: 'tt0108778', seasonNum: '10', episode: '17' },
 			},
 			undefined,
 			{ shallow: true, scroll: false }
 		);
 		navigate(view, { imdbid: 'tt0108778', seasonNum: '10', episode: '17' });
-		expect(screen.getAllByTestId('http-stream-card')).toHaveLength(1);
+		expect(screen.getAllByTestId(shown)).toHaveLength(1);
 	});
 
 	// Results set to open on Usenet: a bare season page goes there, and torrents

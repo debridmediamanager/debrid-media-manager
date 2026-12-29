@@ -1,5 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CannotOpen, findPlays, forgetHostsForTests, openable, openFile } from './resolver';
+import {
+	CannotOpen,
+	findPlays,
+	forgetHostsForTests,
+	openable,
+	openFile,
+	playerHosts,
+} from './resolver';
 
 const fetchMock = vi.fn();
 const answer = (body: object, status = 200) =>
@@ -37,6 +44,15 @@ describe('HTTP stream resolver', () => {
 		await openable();
 		expect(fetchMock).toHaveBeenCalledTimes(1);
 		expect(fetchMock.mock.calls[0][0]).toBe('http://resolver.example/key/live/hosts');
+	});
+
+	it('keeps the player hosts while the resolver is down', async () => {
+		answer({ hosts: [], players: ['^player\\.example$'] });
+		await openable();
+		fetchMock.mockRejectedValueOnce(new Error('ECONNREFUSED'));
+		await expect(openFile('https://files.example/a')).rejects.toBeInstanceOf(CannotOpen);
+		expect(await openable()).toBeNull();
+		expect(playerHosts()).toEqual(['^player\\.example$']);
 	});
 
 	it('opens nothing without a resolver, or while it is down, and asks again later', async () => {

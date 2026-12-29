@@ -17,6 +17,10 @@ describe('results tabs without a debrid account', () => {
 		expect(screen.queryByText('Torrents')).not.toBeInTheDocument();
 		expect(screen.getByText('Usenet')).toBeInTheDocument();
 		expect(screen.getByRole('link', { name: 'HTTP Streams' })).toBeInTheDocument();
+		expect(screen.getByRole('link', { name: 'File Lockers' })).toHaveAttribute(
+			'href',
+			'/movie/tt0111161/lockers'
+		);
 	});
 
 	it('keeps the Torrents tab for a debrid account', () => {
@@ -30,6 +34,7 @@ describe('results tabs without a debrid account', () => {
 
 it('reads the tab from the route', () => {
 	expect(resultsTabOf('/movie/[imdbid]/http')).toBe('http');
+	expect(resultsTabOf('/movie/[imdbid]/lockers')).toBe('lockers');
 	expect(resultsTabOf('/show/[imdbid]/[seasonNum]/usenet')).toBe('usenet');
 	expect(resultsTabOf('/movie/[imdbid]')).toBe('torrents');
 	expect(resultsTabOf(undefined)).toBe('torrents');

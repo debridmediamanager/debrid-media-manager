@@ -4,38 +4,29 @@ import { useAllDebridApiKey, usePremiumizeCredential } from '@/hooks/auth';
 import { getLocalStorageItemOrDefault } from '@/utils/browserStorage';
 import {
 	filterStreams,
-	groupOf,
-	HTTP_STREAM_GROUPS,
-	inGroup,
 	matchesEpisode,
 	partOf,
 	toButtons,
 	toCards,
+	toTiles,
 	unlockServicesOf,
 	watchVia,
 	type HttpStream,
 	type HttpStreamButton,
 	type HttpStreamCard,
-	type HttpStreamGroup,
+	type HttpStreamTile,
 	type UnlockKeys,
 } from '@/utils/httpStreams';
 import { defaultPlayer } from '@/utils/settings';
 import type { TvEpisodeFilter } from '@/utils/tvEpisodes';
 import { openWatchWith, WATCH_SERVICE_LABEL } from '@/utils/watchService';
-import {
-	ChevronDown,
-	ChevronUp,
-	Download,
-	ExternalLink,
-	Loader2,
-	Play,
-	RotateCcw,
-	Search,
-} from 'lucide-react';
+import { ChevronDown, ChevronUp, Download, Loader2, Play, RotateCcw, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 
 type HttpStreamsProps = {
 	imdbId: string;
+	/** The File Lockers tab instead of the HTTP Streams one. */
+	lockers?: boolean;
 	/** Present for a show season, absent for a movie. */
 	seasonNum?: number;
 	/** Episodes the season has, so one without links still gets its chip. */
@@ -50,20 +41,11 @@ const CARDS = 60;
 const LINKS = 8;
 const MORE_LINKS = 48;
 
-const ICONS: Record<HttpStreamGroup, typeof Play> = {
-	watch: Play,
-	download: Download,
-	pages: ExternalLink,
-};
-const COLORS: Record<HttpStreamGroup, string> = {
-	watch: BUTTON_COLORS.watch,
-	download: BUTTON_COLORS.file,
-	pages: BUTTON_COLORS.zurg,
-};
-
 const two = (n: number) => String(n).padStart(2, '0');
 
-function episodeLabel({ season, episode, episodeEnd }: HttpStreamCard): string {
+type Place = Pick<HttpStream, 'season' | 'episode' | 'episodeEnd'>;
+
+function episodeLabel({ season, episode, episodeEnd }: Place): string {
 	const at =
 		episode === null
 			? ''
@@ -99,34 +81,56 @@ const watch = (stream: HttpStream, keys: UnlockKeys) => {
 	});
 };
 
+type StreamTileProps = { tile: HttpStreamTile; place?: string; keys: UnlockKeys };
+
+/** One stream: the whole tile is its Watch button. */
+function StreamTile({ tile: { stream, name, facts }, place, keys }: StreamTileProps) {
+	const detail = facts.join(' · ');
+	return (
+		<button
+			type="button"
+			data-testid="http-stream-tile"
+			onClick={() => watch(stream, keys)}
+			className={`haptic-sm flex min-w-0 flex-col justify-center rounded border-2 px-2 py-1 text-left transition-colors ${BUTTON_COLORS.watch}`}
+			title={[stream.label, stream.url].filter(Boolean).join('\n')}
+			aria-label={[place, name, stream.quality, detail].filter(Boolean).join(' · ')}
+		>
+			<span className="flex w-full items-center gap-1 text-sm">
+				<Play className="h-3 w-3 shrink-0" />
+				<span className="truncate font-bold">{name}</span>
+				<span className="ml-auto shrink-0 text-xs tabular-nums">{stream.quality}</span>
+			</span>
+			{(place || detail) && (
+				<span className="w-full truncate text-xs text-teal-100/70">
+					{[place, detail].filter(Boolean).join(' · ')}
+				</span>
+			)}
+		</button>
+	);
+}
+
 type StreamLinkProps = { stream: HttpStream; text: string; keys: UnlockKeys };
 
 function StreamLink({ stream, text, keys }: StreamLinkProps) {
 	const via = watchVia(stream, keys);
-	const group = groupOf(stream);
-	const Icon = ICONS[group];
 	const title = [stream.label, stream.url].filter(Boolean).join('\n');
 	if (via) {
-		const button = (
-			<button
-				type="button"
-				onClick={() => watch(stream, keys)}
-				className={`${CARD_BUTTON} min-h-6 max-w-full min-w-0 ${COLORS.watch}`}
-				title={title}
-			>
-				<Play className="mr-1 h-3 w-3 shrink-0" />
-				<span className="truncate">{text}</span>
-			</button>
-		);
-		if (via === 'direct') return button;
 		return (
 			<span className="inline-flex max-w-full items-center gap-0.5">
-				{button}
+				<button
+					type="button"
+					onClick={() => watch(stream, keys)}
+					className={`${CARD_BUTTON} min-h-6 max-w-full min-w-0 ${BUTTON_COLORS.watch}`}
+					title={title}
+				>
+					<Play className="mr-1 h-3 w-3 shrink-0" />
+					<span className="truncate">{text}</span>
+				</button>
 				<a
 					href={stream.url}
 					target="_blank"
 					rel="noopener noreferrer nofollow"
-					className={`${CARD_BUTTON} min-h-6 shrink-0 ${COLORS.download}`}
+					className={`${CARD_BUTTON} min-h-6 shrink-0 ${BUTTON_COLORS.file}`}
 					title={`Open the file's page\n${stream.url}`}
 					aria-label={`Open the file's page: ${text}`}
 				>
@@ -140,10 +144,10 @@ function StreamLink({ stream, text, keys }: StreamLinkProps) {
 			href={stream.url}
 			target="_blank"
 			rel="noopener noreferrer nofollow"
-			className={`${CARD_BUTTON} min-h-6 max-w-full ${COLORS[group]}`}
+			className={`${CARD_BUTTON} min-h-6 max-w-full ${BUTTON_COLORS.file}`}
 			title={title}
 		>
-			<Icon className="mr-1 h-3 w-3 shrink-0" />
+			<Download className="mr-1 h-3 w-3 shrink-0" />
 			<span className="truncate">{text}</span>
 		</a>
 	);
@@ -159,7 +163,7 @@ function PartsButton({ button, keys }: { button: HttpStreamButton; keys: UnlockK
 				type="button"
 				aria-expanded={open}
 				onClick={() => setOpen(!open)}
-				className={`${CARD_BUTTON} min-h-6 max-w-full ${COLORS[groupOf(button.streams[0])]}`}
+				className={`${CARD_BUTTON} min-h-6 max-w-full ${BUTTON_COLORS.file}`}
 			>
 				<Chevron className="mr-1 h-3 w-3 shrink-0" />
 				<span className="truncate">{button.text}</span>
@@ -244,11 +248,13 @@ type Answer = {
 };
 type LiveAnswer = { key: string; streams: HttpStream[] };
 
-// The HTTP Streams tab: videos, file hosts and link pages that other sites list for a title.
-// Watch opens the viewer's player, on the video itself or on what their debrid service makes of
-// the file host's link; the rest links out. DMM neither carries nor checks any of it.
+// Two tabs of a title: HTTP Streams, a tile for each video that plays as it is, and File Lockers,
+// a card for each listing with its file hosts' links. Watch opens the viewer's player, on the
+// video itself or on what the resolver or a debrid service makes of a file host's link. DMM
+// neither carries nor checks any of it.
 const HttpStreams = ({
 	imdbId,
+	lockers = false,
 	seasonNum,
 	episodeCount = 0,
 	episode = null,
@@ -261,7 +267,7 @@ const HttpStreams = ({
 	const [answer, setAnswer] = useState<Answer | null>(null);
 	const [attempt, setAttempt] = useState(0);
 	const [query, setQuery] = useState('');
-	const [group, setGroup] = useState<HttpStreamGroup | null>(null);
+	const [onlyWatch, setOnlyWatch] = useState(false);
 	const [limit, setLimit] = useState(CARDS);
 
 	const key = `${imdbId}:${seasonNum ?? ''}`;
@@ -271,6 +277,7 @@ const HttpStreams = ({
 		const controller = new AbortController();
 		const params = new URLSearchParams({ imdbId });
 		if (seasonNum !== undefined) params.set('seasonNum', String(seasonNum));
+		if (lockers) params.set('lockers', '1');
 		setAnswer(null);
 		setLimit(CARDS);
 		fetch(`/api/http-streams?${params}`, { signal: controller.signal })
@@ -285,7 +292,7 @@ const HttpStreams = ({
 				setAnswer({ key, streams: null, failed: true });
 			});
 		return () => controller.abort();
-	}, [imdbId, seasonNum, key, attempt]);
+	}, [imdbId, seasonNum, lockers, key, attempt]);
 
 	// Another season's answer never shows while this one's is on its way
 	const current = answer?.key === key ? answer : null;
@@ -328,10 +335,15 @@ const HttpStreams = ({
 	);
 	const matching = useMemo(() => filterStreams(query, ofEpisode), [query, ofEpisode]);
 	const shown = useMemo(
-		() => (group ? matching.filter((stream) => inGroup(stream, group, keys)) : matching),
-		[matching, group, keys]
+		() => (onlyWatch ? matching.filter((stream) => watchVia(stream, keys)) : matching),
+		[matching, onlyWatch, keys]
 	);
-	const cards = useMemo(() => toCards(shown, keys), [shown, keys]);
+	const cards = useMemo(() => (lockers ? toCards(shown, keys) : []), [lockers, shown, keys]);
+	const tiles = useMemo(() => (lockers ? [] : toTiles(shown)), [lockers, shown]);
+	const playable = useMemo(
+		() => matching.filter((s) => watchVia(s, keys)).length,
+		[matching, keys]
+	);
 	const locked = useMemo(
 		() => matching.filter((s) => !watchVia(s, keys) && unlockServicesOf(s).length > 0).length,
 		[matching, keys]
@@ -399,7 +411,7 @@ const HttpStreams = ({
 					className="haptic-sm inline-flex min-h-6 cursor-pointer items-center rounded bg-yellow-900 px-2.5 py-0.5 text-xs font-medium text-yellow-300 hover:bg-yellow-800"
 					onClick={() => {
 						setQuery('');
-						setGroup(null);
+						setOnlyWatch(false);
 					}}
 					title="Reset filters"
 					aria-label="Reset filters"
@@ -420,35 +432,32 @@ const HttpStreams = ({
 			</div>
 			{all.length > 0 && (
 				<div className="mx-2 mt-1 flex flex-wrap items-center gap-1.5 py-1">
-					{HTTP_STREAM_GROUPS.map(({ key: name, label, title }) => {
-						const count = matching.filter((s) => inGroup(s, name, keys)).length;
-						const Icon = ICONS[name];
-						return (
-							<button
-								key={name}
-								type="button"
-								title={title}
-								aria-pressed={group === name}
-								disabled={count === 0 && group !== name}
-								onClick={() => {
-									setGroup(group === name ? null : name);
-									setLimit(CARDS);
-								}}
-								className={`${CARD_BUTTON} min-h-6 ${COLORS[name]} ${group === name ? 'ring-2 ring-white/70' : ''}`}
-							>
-								<Icon className="mr-1 h-3 w-3" />
-								{label} ({count})
-							</button>
-						);
-					})}
+					{lockers && (
+						<button
+							type="button"
+							title="Plays in the video player set in Settings"
+							aria-pressed={onlyWatch}
+							disabled={playable === 0 && !onlyWatch}
+							onClick={() => {
+								setOnlyWatch(!onlyWatch);
+								setLimit(CARDS);
+							}}
+							className={`${CARD_BUTTON} min-h-6 ${BUTTON_COLORS.watch} ${onlyWatch ? 'ring-2 ring-white/70' : ''}`}
+						>
+							<Play className="mr-1 h-3 w-3" />
+							Watch ({playable})
+						</button>
+					)}
 					<span className="text-xs text-gray-400">
 						{canAskLive &&
 							isShow &&
 							liveKey === null &&
 							'Pick an episode for live streams. '}
 						{locked > 0 && `Sign in to AllDebrid to watch ${locked} more. `}
-						Download and Link pages open other sites, not run by DMM. Dead links are
-						hidden once found.
+						{lockers
+							? 'Links open file hosts, not run by DMM.'
+							: 'Streams come from other sites, not run by DMM.'}{' '}
+						Dead links are hidden once found.
 					</span>
 				</div>
 			)}
@@ -457,7 +466,7 @@ const HttpStreams = ({
 				{!current && <p className="px-2 py-3 text-sm text-gray-400">Loading links...</p>}
 				{current?.failed && (
 					<p className="px-2 py-3 text-sm text-red-300">
-						Could not load HTTP streams.{' '}
+						Could not load {lockers ? 'file lockers' : 'HTTP streams'}.{' '}
 						<button
 							type="button"
 							className="text-cyan-300 underline"
@@ -473,7 +482,9 @@ const HttpStreams = ({
 							? 'Looking for live streams...'
 							: canPickLive
 								? 'No saved links. Pick an episode to look for live streams.'
-								: 'No HTTP streams found.'}
+								: lockers
+									? 'No file locker links found.'
+									: 'No HTTP streams found.'}
 					</p>
 				)}
 				{all.length > 0 && shown.length === 0 && (
@@ -494,7 +505,24 @@ const HttpStreams = ({
 					))}
 				</div>
 			)}
-			{cards.length > limit && (
+			{tiles.length > 0 && (
+				<div className="mx-1 my-1 grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-1.5">
+					{tiles.slice(0, limit).map((tile) => (
+						<StreamTile
+							key={tile.stream.id}
+							tile={tile}
+							// Said once by the chip when one episode is picked
+							place={
+								isShow && typeof episode !== 'number'
+									? episodeLabel(tile.stream)
+									: undefined
+							}
+							keys={keys}
+						/>
+					))}
+				</div>
+			)}
+			{Math.max(cards.length, tiles.length) > limit && (
 				<button
 					type="button"
 					className="haptic my-4 w-full rounded border-2 border-gray-500 bg-gray-800/30 px-4 py-2 font-medium text-gray-100 shadow-md transition-colors duration-200 hover:bg-gray-700/50 hover:shadow-lg"

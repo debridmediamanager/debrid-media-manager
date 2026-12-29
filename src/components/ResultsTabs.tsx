@@ -1,11 +1,11 @@
 import { hasDebridAccount } from '@/utils/guestMode';
 import type { ResultsTab } from '@/utils/resultsTab';
-import { Globe, Magnet, Newspaper } from 'lucide-react';
+import { Globe, HardDriveDownload, Magnet, Newspaper } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 interface ResultsTabsProps {
-	/** The torrent page, `/movie/tt…` or `/show/tt…/N`. The others are it plus `/usenet` or `/http`. */
+	/** The torrent page, `/movie/tt…` or `/show/tt…/N`. The others are it plus their own suffix. */
 	basePath: string;
 	active: ResultsTab;
 	/** Carried to the other tab, e.g. the season page's `episode` chip. */
@@ -35,7 +35,7 @@ export function NoTorrentsYet({ basePath }: { basePath: string }) {
 }
 
 /**
- * Torrents | Usenet | HTTP Streams above a title's results. Each is its own route so a Usenet
+ * Torrents | Usenet | HTTP Streams | File Lockers above a title's results. Each is its own route so a Usenet
  * search is linkable and the indexers are only asked when someone opens it: the
  * Usenet indexer bills a daily API-call quota.
  */
@@ -76,6 +76,17 @@ export default function ResultsTabs({ basePath, active, query, extra }: ResultsT
 				<Globe className="mr-1 h-4 w-4" />
 				<span>
 					HTTP<span className="max-sm:hidden"> Streams</span>
+				</span>
+			</Link>
+			<Link
+				href={href(`${basePath}/lockers`)}
+				aria-label="File Lockers"
+				aria-current={active === 'lockers' ? 'page' : undefined}
+				className={`${TAB} ${active === 'lockers' ? 'border-gray-600 bg-gray-800 text-white' : 'border-transparent text-gray-400 hover:text-gray-200'}`}
+			>
+				<HardDriveDownload className="mr-1 h-4 w-4" />
+				<span>
+					<span className="max-sm:hidden">File </span>Lockers
 				</span>
 			</Link>
 			{extra && <div className="ml-auto flex items-center self-center pr-2">{extra}</div>}

@@ -153,7 +153,7 @@ const getQueryForMovieCount = (videoCount: number) => {
 
 const MovieSearch: FunctionComponent = () => {
 	const router = useRouter();
-	// `/movie/tt…/usenet` and `/http` render this page on their own tab.
+	// `/movie/tt…/usenet`, `/http` and `/lockers` render this page on their own tab.
 	const resultsTab = resultsTabOf(router.pathname);
 	const usenetTab = resultsTab === 'usenet';
 	const torrentsTab = resultsTab === 'torrents';
@@ -1194,7 +1194,13 @@ const MovieSearch: FunctionComponent = () => {
 					/>
 				</>
 			)}
-			{resultsTab === 'http' && <HttpStreams imdbId={imdbid as string} />}
+			{(resultsTab === 'http' || resultsTab === 'lockers') && (
+				<HttpStreams
+					key={resultsTab}
+					imdbId={imdbid as string}
+					lockers={resultsTab === 'lockers'}
+				/>
+			)}
 			{torrentsTab && (
 				<>
 					{searchState === 'processing' && (
