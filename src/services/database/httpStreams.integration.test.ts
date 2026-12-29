@@ -164,6 +164,22 @@ describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integratio
 		]);
 	});
 
+	it('shows a file on the season its name gives, whatever listing it is on', async () => {
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeItem (id, siteId, kind, title, imdbId, season)
+			VALUES (61, 1, 'season', 'A Show Season 1', 'tt0000061', 1)`);
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeLink (id, itemId, kind, url) VALUES
+			(610, 61, 'file', 'https://host.example/f/A.Show.S02E03.mkv'),
+			(611, 61, 'file', 'https://host.example/f/A%20Show%20S01E04.mkv')`);
+		const read = async (season: number) =>
+			(await service.find({ imdbId: 'tt0000061', season, lockers: true })).map((s) => [
+				s.id,
+				s.season,
+				s.episode,
+			]);
+		expect(await read(1)).toEqual([[611, 1, 4]]);
+		expect(await read(2)).toEqual([[610, 2, 3]]);
+	});
+
 	it('answers plain numbers and absolute addresses', async () => {
 		const streams = await service.find({ imdbId: 'tt0000001', season: 2, lockers: true });
 		expect(streams[0]).toMatchObject({ id: 11, size: 6442450944, episode: 1, episodeEnd: 2 });

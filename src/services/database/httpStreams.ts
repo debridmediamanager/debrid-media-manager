@@ -95,7 +95,8 @@ export class HttpStreamService extends DatabaseClient {
 		const ofSeason =
 			season === undefined
 				? Prisma.empty
-				: Prisma.sql`AND COALESCE(l.season, i.season, ${season}) = ${season}`;
+				: Prisma.sql`AND (COALESCE(l.season, i.season, ${season}) = ${season}
+					OR (l.season IS NULL AND l.episode IS NULL AND l.url REGEXP ${`[^a-z]S0?${season}[ ._-]?E[0-9]`}))`;
 		const onPlayer =
 			playerHosts.length > 0
 				? Prisma.sql`COALESCE(l.host, '') REGEXP ${playerHosts.join('|')}`
@@ -106,6 +107,7 @@ export class HttpStreamService extends DatabaseClient {
 				OR (l.kind = 'file' AND ${onPlayer})`;
 		// The other tab's links are read too: a notice may name an address only there, and a stream
 		// is not a file as well. They come last, so the limit cuts them first.
+		// A file on another season's listing can name this one: S02E03 under season 1
 		// Links that name the season come first, so the limit never cuts them for ones that don't
 		const links = await this.prisma.$queryRaw<LinkRow[]>(Prisma.sql`
 			SELECT l.id, l.itemId, l.kind, l.url, l.label, l.quality, l.language, l.size,

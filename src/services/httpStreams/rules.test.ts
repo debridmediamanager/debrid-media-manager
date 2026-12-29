@@ -345,6 +345,19 @@ describe('the episode in a file name', () => {
 		expect(read(HOST + name)).toEqual(expected);
 	});
 
+	it('reads a name that stands after the question mark', () => {
+		expect(read('https://host.example/?0s99uz4zv1jjej40/Show.S01E09.rar')).toEqual([
+			1,
+			9,
+			null,
+		]);
+	});
+
+	it('reads the episode of a link that only has its season', () => {
+		expect(read(`${HOST}Squid.Game.S01E09.mp4`, { season: 1 })).toEqual([1, 9, null]);
+		expect(read(`${HOST}Squid.Game.S01E09.mp4`, { season: 2 })).toEqual([2, null, null]);
+	});
+
 	it('keeps what the listing says where the name says nothing or the link has its own', () => {
 		expect(read(`${HOST}Squid.Game.2021.mp4`)).toEqual([1, 1, null]);
 		expect(read(`${HOST}Squid.Game.S01E09.mp4`, { season: 1, episode: 4 })).toEqual([
@@ -365,6 +378,10 @@ describe('seasonInTitle', () => {
 		['Squid Game Season 1-3 Multi Audio Hindi-English-Korean 480p', null],
 		['Breaking Bad (Season 1 – 5) Dual Audio', null],
 		['Show S01 S02 Pack', null],
+		['Survivors 2008 Seasons 1 and 2 Complete HDTV x264 [i_c]', null],
+		['Adventure Time - Season 2 - 1080p WEB-DL', 2],
+		['A Show Season 3, 2019', 3],
+		['A Show Season 1-3. Dual Audio', null],
 		['peaky blinders season 1 6 hindi org 480p 720p 1080p bluray', null],
 		['Severance Season 1 Complete WEB-DL 480p & 720p', 1],
 		['A Show Season 1 480p', 1],

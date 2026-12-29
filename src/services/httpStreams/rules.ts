@@ -215,10 +215,14 @@ function addressesOf(item: ScrapedItem, link: ScrapedLink): string[] {
 	return [...new Set([...found, ...inner].map((url) => url.href))];
 }
 
-const SEASON_RANGE = /\b(?:S|seasons?\s*)\d{1,2}\s*(?:-|–|to|&|,|\+)\s*(?:S|seasons?\s*)?\d/i;
-
-/** "season 1 6 hindi", a range that lost its dash; not "Season 1 480p" or "Season 1 5.1". */
-const SEASONS_SPACED = /\bseasons?\s*\d{1,2}\s+\d{1,2}(?![\d.]|\s*[a-z]?b\b)\b/i;
+/** A season's number after another: "Season 2 - 1080p", "Season 1 5.1" and "Season 2 4 GB" name one. */
+const LAST = String.raw`\d{1,2}(?!\d|\.\d|\s*(?:[pk]|[kmg]b|bit)\b)`;
+const SEASON_RANGE = new RegExp(
+	String.raw`\b(?:S|seasons?\s*)\d{1,2}\s*(?:-|–|to|and|&|,|\+)\s*(?:S|seasons?\s*)?${LAST}`,
+	'i'
+);
+/** "season 1 6 hindi", a range that lost its dash. */
+const SEASONS_SPACED = new RegExp(String.raw`\bseasons?\s*\d{1,2}\s+${LAST}`, 'i');
 
 /** The one season a listing's title names: "Squid Game 2025 S03 Complete", never "Season 1-3". */
 export function seasonInTitle(title: string): number | null {
@@ -233,7 +237,8 @@ const EPISODE_NAMED = /(?:^|[^a-z0-9])S(\d{1,2})[ ._-]?E(\d{1,3})(?!\d)(?:-?E(\d
 
 /** The episode a file's name gives, for a link its listing says nothing about. */
 function episodeInAddress(url: string) {
-	const found = EPISODE_NAMED.exec(decoded(new URL(url).pathname));
+	const { pathname, search } = new URL(url);
+	const found = EPISODE_NAMED.exec(decoded(pathname + search));
 	if (!found) return null;
 	const [season, episode, last] = found.slice(1).map((n) => (n ? Number(n) : null));
 	return { season, episode, episodeEnd: last && last > episode! ? last : null };
@@ -270,10 +275,9 @@ export function toStreams(
 		if ((kind === 'stream' || kind === 'embed') && !isVideoUrl(url)) continue;
 		if (isAddressBlocked && addressesOf(item, link).some(isAddressBlocked)) continue;
 		// A listing for "Episode 1-9" is filed under the first, and its files name their own
-		const named =
-			item.kind !== 'movie' && link.season === null && link.episode === null
-				? episodeInAddress(url)
-				: null;
+		const inName =
+			item.kind !== 'movie' && link.episode === null ? episodeInAddress(url) : null;
+		const named = link.season === null || link.season === inName?.season ? inName : null;
 		const season = named?.season ?? link.season ?? item.season;
 		// A listing for S05E14 can also link season 2, which has no episode 14 for it
 		const sameSeason = link.season === null || link.season === item.season;
