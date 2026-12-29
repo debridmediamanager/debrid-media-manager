@@ -23,6 +23,8 @@ export type HttpStream = {
 	episodeEnd: number | null;
 	/** DMM can turn this page into the video. */
 	opens?: boolean;
+	/** Found not to play while the page was open. It keeps its place, without its Watch button. */
+	dead?: boolean;
 	/** Who plays it, when the address does not say. */
 	source?: string;
 };
@@ -80,10 +82,18 @@ export type WatchVia = 'direct' | 'open' | UnlockService;
 /** How a link plays in the viewer's player: as it is, through a service, or not at all. */
 export function watchVia(stream: HttpStream, keys: UnlockKeys): WatchVia | null {
 	// "Part 2" of a player's page is still a video
+	if (stream.dead) return null;
 	if (stream.opens && (isStream(stream) || !isArchive(stream.label ?? ''))) return 'open';
 	if (isStream(stream)) return 'direct';
 	return unlockServicesOf(stream).find((service) => keys[service]) ?? null;
 }
+
+/** A link found dead does not move: the others would jump from under the pointer. */
+const ranksAsPlaying = (stream: HttpStream, keys: UnlockKeys) =>
+	Number(watchVia({ ...stream, dead: false }, keys) !== null);
+
+/** Links one page may ask about at a time. */
+export const MAX_CHECKED = 60;
 
 const KIND_ORDER: HttpStreamKind[] = ['stream', 'embed', 'file', 'folder'];
 
@@ -118,7 +128,7 @@ export type HttpStreamCard = {
 };
 
 const byUsefulness = (keys: UnlockKeys) => (a: HttpStream, b: HttpStream) =>
-	Number(watchVia(b, keys) !== null) - Number(watchVia(a, keys) !== null) ||
+	ranksAsPlaying(b, keys) - ranksAsPlaying(a, keys) ||
 	KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) ||
 	hostOf(a).localeCompare(hostOf(b)) ||
 	(partOf(a) ?? 0) - (partOf(b) ?? 0) ||
@@ -240,7 +250,7 @@ export function toCards(streams: HttpStream[], keys: UnlockKeys = {}): HttpStrea
 		else cards.set(key, { key, title, season, episode, episodeEnd, streams: [stream] });
 	}
 	const list = [...cards.values()];
-	const plays = (card: HttpStreamCard) => Number(watchVia(card.streams[0], keys) !== null);
+	const plays = (card: HttpStreamCard) => ranksAsPlaying(card.streams[0], keys);
 	for (const card of list) card.streams.sort(byUsefulness(keys));
 	return list.sort(
 		(a, b) =>

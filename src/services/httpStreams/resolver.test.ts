@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	CannotOpen,
+	checkFiles,
 	findPlays,
 	forgetHostsForTests,
 	openable,
@@ -44,6 +45,25 @@ describe('HTTP stream resolver', () => {
 		await openable();
 		expect(fetchMock).toHaveBeenCalledTimes(1);
 		expect(fetchMock.mock.calls[0][0]).toBe('http://resolver.example/key/live/hosts');
+	});
+
+	it('names the files known not to play, and none when it does not answer', async () => {
+		const urls = ['https://files.example/file/ab1'];
+		answer({ dead: urls, waiting: 2 });
+		expect(await checkFiles(urls, true)).toEqual({ dead: urls, waiting: 2 });
+		const [url, init] = fetchMock.mock.calls[0];
+		expect(url).toBe('http://resolver.example/key/live/files');
+		expect(init).toMatchObject({
+			method: 'POST',
+			body: JSON.stringify({ urls, look: true }),
+		});
+
+		answer({}, 404);
+		expect(await checkFiles(urls, false)).toEqual({ dead: [], waiting: 0 });
+		fetchMock.mockRejectedValueOnce(new Error('ECONNREFUSED'));
+		expect(await checkFiles(urls, false)).toEqual({ dead: [], waiting: 0 });
+		expect(await checkFiles([], true)).toEqual({ dead: [], waiting: 0 });
+		expect(fetchMock).toHaveBeenCalledTimes(3);
 	});
 
 	it('keeps the player hosts while the resolver is down', async () => {

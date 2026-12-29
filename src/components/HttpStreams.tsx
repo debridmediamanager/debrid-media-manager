@@ -4,7 +4,9 @@ import { useAllDebridApiKey, usePremiumizeCredential } from '@/hooks/auth';
 import { getLocalStorageItemOrDefault } from '@/utils/browserStorage';
 import {
 	filterStreams,
+	isStream,
 	matchesEpisode,
+	MAX_CHECKED,
 	partOf,
 	toButtons,
 	toCards,
@@ -40,6 +42,11 @@ type HttpStreamsProps = {
 const CARDS = 60;
 const LINKS = 8;
 const MORE_LINKS = 48;
+
+/** Between two questions about the files on screen; a file host is asked every few seconds. */
+const CHECK_MS = 5000;
+/** A page left open stops asking after about five minutes. */
+const CHECKS = 60;
 
 const two = (n: number) => String(n).padStart(2, '0');
 
@@ -181,11 +188,16 @@ function PartsButton({ button, keys }: { button: HttpStreamButton; keys: UnlockK
 	);
 }
 
-type StreamCardProps = { card: HttpStreamCard; isShow: boolean; keys: UnlockKeys };
+type StreamCardProps = {
+	card: HttpStreamCard;
+	isShow: boolean;
+	keys: UnlockKeys;
+	/** Links shown: a show listed without episodes can hold thousands in one card. */
+	limit: number;
+	setLimit: (limit: number) => void;
+};
 
-function StreamCard({ card, isShow, keys }: StreamCardProps) {
-	// A show listed without episodes can hold thousands of links in one card
-	const [limit, setLimit] = useState(LINKS);
+function StreamCard({ card, isShow, keys, limit, setLimit }: StreamCardProps) {
 	const buttons = useMemo(() => toButtons(card.streams), [card.streams]);
 	const left = buttons.length - limit;
 	return (
@@ -237,6 +249,60 @@ function StreamCard({ card, isShow, keys }: StreamCardProps) {
 			</div>
 		</div>
 	);
+}
+
+/**
+ * The links among `urls` found not to play. The resolver looks at those it does not know while
+ * the page is open, so they come in one after the other.
+ */
+function useDeadFiles(urls: string[]) {
+	const [dead, setDead] = useState<ReadonlySet<string>>(new Set());
+	const [isChecking, setIsChecking] = useState(false);
+	const asked = JSON.stringify(urls);
+	useEffect(() => {
+		const list: string[] = JSON.parse(asked);
+		if (list.length === 0) return;
+		const controller = new AbortController();
+		const { signal } = controller;
+		const check = async () => {
+			let from = 0;
+			for (let i = 0; i < CHECKS && !signal.aborted; i++) {
+				if (!document.hidden) {
+					const response = await fetch('/api/http-streams/check', {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify({ urls: list.slice(from, from + MAX_CHECKED) }),
+						signal,
+					});
+					if (!response.ok) return;
+					const answer: { dead?: string[]; waiting?: number } = await response.json();
+					if (signal.aborted) return;
+					const found = answer.dead ?? [];
+					setDead((known) =>
+						found.every((url) => known.has(url)) ? known : new Set([...known, ...found])
+					);
+					if (!answer.waiting) {
+						from += MAX_CHECKED;
+						if (from >= list.length) return;
+						continue;
+					}
+					setIsChecking(true);
+				}
+				await new Promise((done) => setTimeout(done, CHECK_MS));
+			}
+		};
+		check()
+			// Watch stays on them, and says so itself when a file does not play
+			.catch(() => {})
+			.finally(() => {
+				if (!signal.aborted) setIsChecking(false);
+			});
+		return () => {
+			controller.abort();
+			setIsChecking(false);
+		};
+	}, [asked]);
+	return { dead, isChecking };
 }
 
 type Answer = {
@@ -325,9 +391,18 @@ const HttpStreams = ({
 	const live = liveAnswer?.key === liveKey ? liveAnswer : null;
 	const isAskingLive = liveKey !== null && !live;
 
+	const [cardLimits, setCardLimits] = useState<Record<string, number>>({});
+	const [onScreen, setOnScreen] = useState<string[]>([]);
+	const { dead, isChecking } = useDeadFiles(onScreen);
+
 	const all = useMemo(
-		() => [...(live?.streams ?? []), ...(current?.streams ?? [])],
-		[current, live]
+		() =>
+			[...(live?.streams ?? []), ...(current?.streams ?? [])].flatMap((stream) => {
+				if (!dead.has(stream.url)) return [stream];
+				// A stream that does not play is nothing; a file host's page may still say why
+				return isStream(stream) ? [] : [{ ...stream, dead: true }];
+			}),
+		[current, live, dead]
 	);
 	const ofEpisode = useMemo(
 		() => all.filter((stream) => !isShow || matchesEpisode(stream, episode)),
@@ -340,6 +415,21 @@ const HttpStreams = ({
 	);
 	const cards = useMemo(() => (lockers ? toCards(shown, keys) : []), [lockers, shown, keys]);
 	const tiles = useMemo(() => (lockers ? [] : toTiles(shown)), [lockers, shown]);
+	useEffect(() => {
+		const drawn = lockers
+			? cards.slice(0, limit).flatMap((card) =>
+					toButtons(card.streams)
+						.slice(0, cardLimits[card.key] ?? LINKS)
+						.flatMap((button) => button.streams)
+				)
+			: tiles.slice(0, limit).map((tile) => tile.stream);
+		const urls = new Set(drawn.filter((s) => s.opens && !s.dead).map((s) => s.url));
+		setOnScreen((before) => {
+			const next = [...urls];
+			// Fewer than before means some were judged; that is no new question
+			return next.length > 0 && next.every((url) => before.includes(url)) ? before : next;
+		});
+	}, [lockers, cards, tiles, limit, cardLimits]);
 	const playable = useMemo(
 		() => matching.filter((s) => watchVia(s, keys)).length,
 		[matching, keys]
@@ -458,6 +548,7 @@ const HttpStreams = ({
 							? 'Links open file hosts, not run by DMM.'
 							: 'Streams come from other sites, not run by DMM.'}{' '}
 						Dead links are hidden once found.
+						{isChecking && ' Checking which files still play...'}
 					</span>
 				</div>
 			)}
@@ -501,7 +592,16 @@ const HttpStreams = ({
 			{cards.length > 0 && (
 				<div className="result-grid mx-1 my-1 grid gap-2">
 					{cards.slice(0, limit).map((card) => (
-						<StreamCard key={card.key} card={card} isShow={isShow} keys={keys} />
+						<StreamCard
+							key={card.key}
+							card={card}
+							isShow={isShow}
+							keys={keys}
+							limit={cardLimits[card.key] ?? LINKS}
+							setLimit={(links) =>
+								setCardLimits((limits) => ({ ...limits, [card.key]: links }))
+							}
+						/>
 					))}
 				</div>
 			)}

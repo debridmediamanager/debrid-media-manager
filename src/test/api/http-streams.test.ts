@@ -7,11 +7,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { searchTmdbByImdb } = vi.hoisted(() => ({ searchTmdbByImdb: vi.fn() }));
 vi.mock('@/services/repository');
-const { openable, playerHosts } = vi.hoisted(() => ({
+const { checkFiles, openable, playerHosts } = vi.hoisted(() => ({
+	checkFiles: vi.fn(),
 	openable: vi.fn(),
 	playerHosts: vi.fn(),
 }));
-vi.mock('@/services/httpStreams/resolver', () => ({ openable, playerHosts }));
+vi.mock('@/services/httpStreams/resolver', () => ({ checkFiles, openable, playerHosts }));
 vi.mock('@/services/metadataCache', () => ({ getMetadataCache: () => ({ searchTmdbByImdb }) }));
 
 const stream = {
@@ -44,6 +45,7 @@ describe('GET /api/http-streams', () => {
 		delete process.env.REDIS_URL;
 		setBlocklistForTests([]);
 		find.mockReset().mockResolvedValue([stream]);
+		checkFiles.mockReset().mockResolvedValue({ dead: [], waiting: 0 });
 		openable.mockReset().mockResolvedValue(null);
 		playerHosts.mockReset().mockReturnValue(['^player\\.example$']);
 		searchTmdbByImdb.mockReset().mockResolvedValue({
@@ -52,6 +54,19 @@ describe('GET /api/http-streams', () => {
 		});
 	});
 	afterEach(resetBlocklistForTests);
+
+	it('offers no Watch on a file known not to play, and drops such a stream', async () => {
+		const dead = { ...stream, id: 2, url: 'https://host.example/f/2' };
+		find.mockResolvedValue([stream, dead]);
+		openable.mockResolvedValue(() => true);
+		checkFiles.mockResolvedValue({ dead: [dead.url], waiting: 0 });
+
+		const lockers = await get({ imdbId: 'tt1234567', lockers: '1' });
+		expect(lockers._getData()).toEqual({ streams: [{ ...stream, opens: true }, dead] });
+		expect(checkFiles).toHaveBeenCalledWith([stream.url, dead.url], false);
+		const streams = await get({ imdbId: 'tt1234567' });
+		expect((streams._getData() as any).streams.map((s: any) => s.id)).toEqual([1]);
+	});
 
 	it('reads a film by its film id and a season by its show id', async () => {
 		const res = await get({ imdbId: 'tt1234567', lockers: '1' });

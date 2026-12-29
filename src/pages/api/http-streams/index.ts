@@ -1,5 +1,5 @@
 import { HttpStreamService } from '@/services/database/httpStreams';
-import { openable, playerHosts } from '@/services/httpStreams/resolver';
+import { checkFiles, openable, playerHosts } from '@/services/httpStreams/resolver';
 import { tmdbIdOf } from '@/services/httpStreams/tmdbId';
 import { isValidImdbId } from '@/services/nzb2rd';
 import { RATE_LIMIT_CONFIGS, withIpRateLimit } from '@/services/rateLimit/withRateLimit';
@@ -52,17 +52,18 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 					? (url) => isAddressBlockedIn(blocklist, url)
 					: undefined,
 		});
+		const files = opens ? streams.map((s) => s.url).filter(opens) : [];
+		const dead = new Set((await checkFiles(files, false)).dead);
+		const plays = (url: string) => Boolean(opens?.(url)) && !dead.has(url);
 		// A shared cache would go on serving a link after a copyright notice took it down
 		res.setHeader('Cache-Control', 'private, no-store');
 		return res.status(200).json({
 			streams: lockers
-				? streams.map((s) => (opens?.(s.url) ? { ...s, opens: true } : s))
+				? streams.map((s) => (plays(s.url) ? { ...s, opens: true } : s))
 				: streams.flatMap((s) => {
 						if (s.kind !== 'file') return [s];
 						// A player's page is a stream only while the resolver can find it
-						return opens?.(s.url)
-							? [{ ...s, kind: 'stream' as const, opens: true }]
-							: [];
+						return plays(s.url) ? [{ ...s, kind: 'stream' as const, opens: true }] : [];
 					}),
 			// Whether /live is worth asking
 			...(!lockers && opens && tmdbId !== undefined && { live: true }),

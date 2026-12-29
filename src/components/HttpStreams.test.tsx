@@ -200,6 +200,96 @@ describe('HttpStreams', () => {
 		});
 	});
 
+	describe('files that may not play', () => {
+		/** Answers the list, then one check after the other; the last answer stays. */
+		const respond = (streams: HttpStream[], ...checks: object[]) =>
+			fetchMock.mockImplementation(async (url: string) => {
+				if (!url.endsWith('/check')) return { ok: true, json: async () => ({ streams }) };
+				const answer = checks.length > 1 ? checks.shift() : checks[0];
+				return { ok: true, json: async () => answer };
+			});
+		const checks = () => fetchMock.mock.calls.filter(([url]) => url.endsWith('/check'));
+		const names = () => screen.getAllByRole('link').map((a) => a.getAttribute('href'));
+
+		it('lose their Watch button once found, and keep their place', async () => {
+			vi.useFakeTimers({ shouldAdvanceTime: true });
+			const [a, b] = [1, 2].map((id) => stream(id, { opens: true, quality: '720p' }));
+			respond([a, b, stream(3)], { dead: [], waiting: 2 }, { dead: [a.url], waiting: 0 });
+			render(<HttpStreams lockers imdbId="tt1234567" seasonNum={1} />);
+
+			expect(await screen.findByRole('button', { name: 'Watch (2)' })).toBeEnabled();
+			expect(await screen.findByText(/Checking which files still play/)).toBeInTheDocument();
+			const before = names();
+			await vi.advanceTimersByTimeAsync(5000);
+			expect(await screen.findByRole('button', { name: 'Watch (1)' })).toBeEnabled();
+			expect(names()).toEqual(before);
+			expect(screen.queryByText(/Checking which files/)).not.toBeInTheDocument();
+
+			await vi.advanceTimersByTimeAsync(20_000);
+			expect(checks()).toHaveLength(2);
+			expect(JSON.parse(checks()[0][1].body)).toEqual({ urls: [a.url, b.url] });
+			vi.useRealTimers();
+		});
+
+		it('are gone altogether from the HTTP Streams tab', async () => {
+			const [a, b] = [1, 2].map((id) => stream(id, { kind: 'stream', opens: true }));
+			respond([a, b], { dead: [a.url], waiting: 0 });
+			render(<HttpStreams imdbId="tt1234567" seasonNum={1} />);
+			await waitFor(() => expect(screen.getAllByTestId('http-stream-tile')).toHaveLength(1));
+		});
+
+		it('are asked about only while on screen, and keep Watch when nobody answers', async () => {
+			const many = Array.from({ length: 70 }, (_, i) =>
+				stream(i + 1, { title: `Show ${i}`, opens: true })
+			);
+			fetchMock.mockImplementation(async (url: string) =>
+				url.endsWith('/check')
+					? { ok: false }
+					: { ok: true, json: async () => ({ streams: many }) }
+			);
+			render(<HttpStreams lockers imdbId="tt1234567" seasonNum={1} />);
+			await waitFor(() => expect(checks()).toHaveLength(1));
+			expect(JSON.parse(checks()[0][1].body).urls).toHaveLength(60);
+			expect(screen.getByRole('button', { name: 'Watch (70)' })).toBeEnabled();
+		});
+
+		it('are asked about in turns when there are many, those a card opens up too', async () => {
+			const urls = () => checks().map(([, init]) => JSON.parse(init.body).urls.length);
+			const card = Array.from({ length: 70 }, (_, i) => stream(i + 1, { opens: true }));
+			respond(card, { dead: [], waiting: 0 });
+			render(<HttpStreams lockers imdbId="tt1234567" seasonNum={1} />);
+			await waitFor(() => expect(urls()).toEqual([8]));
+			fireEvent.click(screen.getByRole('button', { name: '62 more' }));
+			await waitFor(() => expect(urls()).toEqual([8, 56]));
+			fireEvent.click(screen.getByRole('button', { name: '14 more' }));
+			await waitFor(() => expect(urls()).toEqual([8, 56, 60, 10]));
+		});
+
+		it('are left alone while their tile is not shown', async () => {
+			const tiles = Array.from({ length: 61 }, (_, i) =>
+				stream(i + 1, {
+					kind: 'stream',
+					url: `https://v.example/${i}.mp4`,
+					opens: i === 60,
+				})
+			);
+			respond(tiles, { dead: [], waiting: 0 });
+			render(<HttpStreams imdbId="tt1234567" seasonNum={1} />);
+			expect(await screen.findAllByTestId('http-stream-tile')).toHaveLength(60);
+			const more = screen.getByRole('button', { name: 'Show More Results' });
+			expect(checks()).toHaveLength(0);
+			fireEvent.click(more);
+			await waitFor(() => expect(checks()).toHaveLength(1));
+		});
+
+		it('are not asked about when no link depends on the resolver', async () => {
+			respond([stream(1)], { dead: [], waiting: 0 });
+			render(<HttpStreams lockers imdbId="tt1234567" seasonNum={1} />);
+			await screen.findByTestId('http-stream-card');
+			expect(checks()).toHaveLength(0);
+		});
+	});
+
 	it('opens the parts of a split file from one button', async () => {
 		serve(
 			[1, 2].map((n) =>

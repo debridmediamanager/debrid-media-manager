@@ -10,10 +10,13 @@ const DOWN_MS = 30_000;
 /** What the resolver says about a link, in words for the viewer. */
 export class CannotOpen extends Error {}
 
-async function ask(path: string, ms: number): Promise<Response | null> {
+async function ask(path: string, ms: number, body?: object): Promise<Response | null> {
 	const base = process.env.HTTP_STREAM_RESOLVER_URL?.replace(/\/+$/, '');
 	if (!base) return null;
-	return fetch(`${base}/live/${path}`, { signal: AbortSignal.timeout(ms) });
+	return fetch(`${base}/live/${path}`, {
+		signal: AbortSignal.timeout(ms),
+		...(body && { method: 'POST', body: JSON.stringify(body) }),
+	});
 }
 
 type Openable = (url: string) => boolean;
@@ -83,6 +86,23 @@ export async function findPlays(tmdbId: number, episode?: [number, number]): Pro
 	if (!response) return [];
 	if (!response.ok) throw new Error(`HTTP ${response.status}`);
 	return ((await response.json()) as { streams: Play[] }).streams;
+}
+
+type Checked = { dead: string[]; waiting: number };
+
+/**
+ * Which of these files are known not to play. With `look` the others are looked at meanwhile,
+ * and `waiting` says how many. Without an answer none is, so Watch stays on them.
+ */
+export async function checkFiles(urls: string[], look: boolean): Promise<Checked> {
+	const none = { dead: [], waiting: 0 };
+	if (urls.length === 0) return none;
+	try {
+		const response = await ask('files', 1500, { urls, look });
+		return response?.ok ? ((await response.json()) as Checked) : none;
+	} catch {
+		return none;
+	}
 }
 
 /** The video behind a file host's page. */
