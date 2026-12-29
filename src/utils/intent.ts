@@ -102,11 +102,13 @@ export const buildPlayerIntent = (
 	if (os === 'ios3' || os === 'mac5') {
 		return `${player}://x-callback-url/play?url=${encodeURIComponent(downloadUrl)}`;
 	}
+	// Encoded, or IINA takes a signed link's second parameter for one of its own and opens the
+	// link without it, which the host refuses.
 	if (os === 'mac2') {
-		return `${player}://weblink?url=${downloadUrl}`;
+		return `${player}://weblink?url=${encodeURIComponent(downloadUrl)}`;
 	}
 	if (os === 'mac3') {
-		return `${player}://weblink?url=${downloadUrl}&new_window=1`;
+		return `${player}://weblink?url=${encodeURIComponent(downloadUrl)}&new_window=1`;
 	}
 	if (os === 'windows') {
 		return `${player}://${downloadUrl}`;

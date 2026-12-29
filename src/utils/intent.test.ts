@@ -123,11 +123,21 @@ describe('buildPlayerIntent', () => {
 		['mac', 'infuse://cdn.example.com/movie.mkv'],
 		['ios2', `infuse://x-callback-url/open?url=${encodeURIComponent(url)}`],
 		['mac4', `infuse://x-callback-url/open?url=${encodeURIComponent(url)}`],
-		['mac2', `infuse://weblink?url=${url}`],
-		['mac3', `infuse://weblink?url=${url}&new_window=1`],
+		['mac2', `infuse://weblink?url=${encodeURIComponent(url)}`],
+		['mac3', `infuse://weblink?url=${encodeURIComponent(url)}&new_window=1`],
 		['windows', `infuse://${url}`],
 	])('maps %s to its scheme', (os, expected) => {
 		expect(buildPlayerIntent(os, 'infuse', url, 'fallback')).toBe(expected);
+	});
+
+	it.each(['mac2', 'mac3'])('hands a signed link over whole on %s', (os) => {
+		// The shape of a live stream's address: refused with 403 when `t` is missing (2026-12-29)
+		const stream =
+			'https://cdn.example.com/resource/327b304bec25.mp4?sign=fcfeea1bd430&t=1798524994';
+		const { searchParams } = new URL(buildPlayerIntent(os, 'iina', stream, 'fallback'));
+
+		expect(searchParams.get('url')).toBe(stream);
+		expect(searchParams.has('t')).toBe(false);
 	});
 
 	it.each(['ios2', 'mac4'])('hands VidHub the complete stream URL on %s', (os) => {
@@ -405,7 +415,9 @@ describe('getInstantIntent', () => {
 			'Episode.mkv',
 			{ releaseIfAdded: true }
 		);
-		expect(result.intent).toBe('omniplayer://weblink?url=https://tb/stream.mkv');
+		expect(result.intent).toBe(
+			`omniplayer://weblink?url=${encodeURIComponent('https://tb/stream.mkv')}`
+		);
 	});
 
 	// The name may have come from a different service's file listing, in which
