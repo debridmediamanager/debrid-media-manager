@@ -215,6 +215,17 @@ function addressesOf(item: ScrapedItem, link: ScrapedLink): string[] {
 	return [...new Set([...found, ...inner].map((url) => url.href))];
 }
 
+/** `Show.S01E09.mp4`, `Show.S01E01-E03.mkv`. */
+const EPISODE_NAMED = /(?:^|[^a-z0-9])S(\d{1,2})[ ._-]?E(\d{1,3})(?!\d)(?:-?E(\d{1,3})(?!\d))?/i;
+
+/** The episode a file's name gives, for a link its listing says nothing about. */
+function episodeInAddress(url: string) {
+	const found = EPISODE_NAMED.exec(decoded(new URL(url).pathname));
+	if (!found) return null;
+	const [season, episode, last] = found.slice(1).map((n) => (n ? Number(n) : null));
+	return { season, episode, episodeEnd: last && last > episode! ? last : null };
+}
+
 /**
  * Links with their listing's title and episode, each address once per episode. An address any
  * of whose names is blocked is left out under all of them. A blocked site or page takes only
@@ -245,11 +256,21 @@ export function toStreams(
 		// A web player's page: nothing a video player can open
 		if ((kind === 'stream' || kind === 'embed') && !isVideoUrl(url)) continue;
 		if (isAddressBlocked && addressesOf(item, link).some(isAddressBlocked)) continue;
-		const season = link.season ?? item.season;
+		// A listing for "Episode 1-9" is filed under the first, and its files name their own
+		const named =
+			item.kind !== 'movie' && link.season === null && link.episode === null
+				? episodeInAddress(url)
+				: null;
+		const season = named?.season ?? link.season ?? item.season;
 		// A listing for S05E14 can also link season 2, which has no episode 14 for it
 		const sameSeason = link.season === null || link.season === item.season;
 		const { episode, episodeEnd } =
-			link.episode !== null ? link : sameSeason ? item : { episode: null, episodeEnd: null };
+			named ??
+			(link.episode !== null
+				? link
+				: sameSeason
+					? item
+					: { episode: null, episodeEnd: null });
 		const key = `${url}|${season}|${episode}|${episodeEnd}`;
 		if (seen.has(key)) continue;
 		seen.add(key);

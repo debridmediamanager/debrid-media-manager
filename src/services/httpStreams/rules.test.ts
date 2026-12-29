@@ -296,3 +296,62 @@ describe('isListedEverywhere', () => {
 		expect(isListedEverywhere(own, ad, ['tt0000001', 100])).toBe(true);
 	});
 });
+
+describe('the episode in a file name', () => {
+	const listing = {
+		id: 1,
+		siteId: 1,
+		siteUrl: 'https://site.example/',
+		siteDomains: [],
+		path: '/squid-game-season-1-episode-1-9-download/',
+		kind: 'episode',
+		title: 'Squid Game Season 1 Episode 1-9 Download',
+		year: null,
+		season: 1,
+		episode: 1,
+		episodeEnd: null,
+	};
+	const file = (url: string, over = {}) => ({
+		id: 1,
+		itemId: 1,
+		kind: 'file',
+		url,
+		label: 'Download Episode',
+		quality: null,
+		language: null,
+		size: null,
+		season: null,
+		episode: null,
+		episodeEnd: null,
+		...over,
+	});
+	const read = (url: string, over = {}, item = {}) => {
+		const [{ season, episode, episodeEnd }] = toStreams(
+			[{ ...listing, ...item }],
+			[file(url, over)]
+		);
+		return [season, episode, episodeEnd];
+	};
+	const HOST = 'https://downloadwella.com/hnr1sf5gre9d/';
+
+	it.each([
+		['Squid.Game.S01E09.(NKIRI.COM).mp4', [1, 9, null]],
+		['Squid.Game.S02E03-1080p.mkv', [2, 3, null]],
+		['Squid.Game.S01E01-10bit.mkv', [1, 1, null]],
+		['Squid.Game.S01E01-E03.mkv', [1, 1, 3]],
+		['Squid%20Game%20S01%20E04.mkv', [1, 4, null]],
+	])('reads %s', (name, expected) => {
+		expect(read(HOST + name)).toEqual(expected);
+	});
+
+	it('keeps what the listing says where the name says nothing or the link has its own', () => {
+		expect(read(`${HOST}Squid.Game.2021.mp4`)).toEqual([1, 1, null]);
+		expect(read(`${HOST}Squid.Game.S01E09.mp4`, { season: 1, episode: 4 })).toEqual([
+			1,
+			4,
+			null,
+		]);
+		const film = { kind: 'movie', season: null, episode: null };
+		expect(read(`${HOST}Film.S01E09.mp4`, {}, film)).toEqual([null, null, null]);
+	});
+});

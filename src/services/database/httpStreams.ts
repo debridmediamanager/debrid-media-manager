@@ -131,7 +131,13 @@ export class HttpStreamService extends DatabaseClient {
 			})),
 			isBlocked,
 			isAddressBlocked
-		).filter(({ id, url }) => onTab.has(id) && !(lockers && asStream.has(url)));
+		).filter(
+			(stream) =>
+				onTab.has(stream.id) &&
+				!(lockers && asStream.has(stream.url)) &&
+				// A file can name another season than the listing it is on
+				(season === undefined || (stream.season ?? season) === season)
+		);
 		const listedUnder = await this.otherTitles(
 			streams.map((stream) => stream.id),
 			imdbId,
