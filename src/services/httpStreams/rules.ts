@@ -215,6 +215,19 @@ function addressesOf(item: ScrapedItem, link: ScrapedLink): string[] {
 	return [...new Set([...found, ...inner].map((url) => url.href))];
 }
 
+const SEASON_RANGE = /\b(?:S|seasons?\s*)\d{1,2}\s*(?:-|–|to|&|,|\+)\s*(?:S|seasons?\s*)?\d/i;
+
+/** "season 1 6 hindi", a range that lost its dash; not "Season 1 480p" or "Season 1 5.1". */
+const SEASONS_SPACED = /\bseasons?\s*\d{1,2}\s+\d{1,2}(?![\d.]|\s*[a-z]?b\b)\b/i;
+
+/** The one season a listing's title names: "Squid Game 2025 S03 Complete", never "Season 1-3". */
+export function seasonInTitle(title: string): number | null {
+	if (SEASON_RANGE.test(title) || SEASONS_SPACED.test(title)) return null;
+	const named = [...title.matchAll(/\b(?:S|seasons?\s*)(\d{1,2})(?=E\d|\b)/gi)];
+	const seasons = new Set(named.map((match) => Number(match[1])));
+	return seasons.size === 1 ? [...seasons][0] : null;
+}
+
 /** `Show.S01E09.mp4`, `Show.S01E01-E03.mkv`. */
 const EPISODE_NAMED = /(?:^|[^a-z0-9])S(\d{1,2})[ ._-]?E(\d{1,3})(?!\d)(?:-?E(\d{1,3})(?!\d))?/i;
 

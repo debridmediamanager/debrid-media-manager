@@ -145,6 +145,25 @@ describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integratio
 		expect(await ids({ lockers: true, isAddressBlocked })).toEqual([503]);
 	});
 
+	it('keeps a listing that only names its season in the title off the other seasons', async () => {
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeItem (id, siteId, kind, title, imdbId)
+			VALUES (60, 1, 'movie', 'A Show 2012 S02 Complete Dual Audio', 'tt0000060')`);
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeLink (id, itemId, kind, url) VALUES
+			(600, 60, 'file', 'https://host.example/f/a'),
+			(601, 60, 'file', 'https://host.example/f/A.Show.S02E03.mkv')`);
+		const read = async (season: number) =>
+			(await service.find({ imdbId: 'tt0000060', season, lockers: true })).map((s) => [
+				s.id,
+				s.season,
+				s.episode,
+			]);
+		expect(await read(1)).toEqual([]);
+		expect(await read(2)).toEqual([
+			[601, 2, 3],
+			[600, 2, null],
+		]);
+	});
+
 	it('answers plain numbers and absolute addresses', async () => {
 		const streams = await service.find({ imdbId: 'tt0000001', season: 2, lockers: true });
 		expect(streams[0]).toMatchObject({ id: 11, size: 6442450944, episode: 1, episodeEnd: 2 });

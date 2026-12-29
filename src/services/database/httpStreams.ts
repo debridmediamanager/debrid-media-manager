@@ -1,6 +1,7 @@
 import {
 	isListedEverywhere,
 	ownItems,
+	seasonInTitle,
 	toStreams,
 	type ScrapedItem,
 	type ScrapedLink,
@@ -83,7 +84,12 @@ export class HttpStreamService extends DatabaseClient {
 			this.items(imdbId, season !== undefined, tmdbId),
 			titleFacts(this.prisma, imdbId),
 		]);
-		const items = ownItems(listed, facts);
+		const items = ownItems(listed, facts).map((item) =>
+			// Some sites file a show as a film, with its season only in the title
+			season === undefined || item.season !== null
+				? item
+				: { ...item, kind: 'season', season: seasonInTitle(item.title) }
+		);
 		if (items.length === 0) return [];
 
 		const ofSeason =

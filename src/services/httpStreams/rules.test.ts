@@ -4,6 +4,7 @@ import {
 	isListedEverywhere,
 	openableUrl,
 	ownItems,
+	seasonInTitle,
 	toStreams,
 	type ScrapedItem,
 	type ScrapedLink,
@@ -353,5 +354,24 @@ describe('the episode in a file name', () => {
 		]);
 		const film = { kind: 'movie', season: null, episode: null };
 		expect(read(`${HOST}Film.S01E09.mp4`, {}, film)).toEqual([null, null, null]);
+	});
+});
+
+describe('seasonInTitle', () => {
+	it.each([
+		['Squid Game 2025 S03 Complete Dual Audio Hindi ORG 1080p 720p 480p WEB-DL', 3],
+		['Squid Game (2025) Hindi Season 3 Complete', 3],
+		['Squid Game S03E05720p NF WEB-DL DD 5 1 Atmos H 264-playWEB [1-LINK]', 3],
+		['Squid Game Season 1-3 Multi Audio Hindi-English-Korean 480p', null],
+		['Breaking Bad (Season 1 – 5) Dual Audio', null],
+		['Show S01 S02 Pack', null],
+		['peaky blinders season 1 6 hindi org 480p 720p 1080p bluray', null],
+		['Severance Season 1 Complete WEB-DL 480p & 720p', 1],
+		['A Show Season 1 480p', 1],
+		['A Show Season 1 10bit 5.1', 1],
+		['A Show Season 2 4 GB', 2],
+		['Squid Game', null],
+	])('%s', (title, expected) => {
+		expect(seasonInTitle(title)).toBe(expected);
 	});
 });
