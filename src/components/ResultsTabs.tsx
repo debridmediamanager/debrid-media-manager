@@ -14,8 +14,9 @@ interface ResultsTabsProps {
 	extra?: ReactNode;
 }
 
+// Four tabs fit one row of a 320px phone
 const TAB =
-	'haptic-sm flex items-center rounded-t border-2 border-b-0 px-3 py-1 text-sm transition-colors';
+	'haptic-sm flex items-center rounded-t border-2 border-b-0 px-3 py-1 text-sm transition-colors max-sm:px-1.5';
 
 /** The Torrents tab of a title nothing has been scraped for yet. */
 export function NoTorrentsYet({ basePath }: { basePath: string }) {
@@ -47,7 +48,10 @@ export default function ResultsTabs({ basePath, active, query, extra }: ResultsT
 		return params ? `${path}?${params}` : path;
 	};
 	return (
-		<nav className="mt-3 flex flex-wrap gap-1 border-b-2 border-gray-700" aria-label="Results">
+		<nav
+			className="mt-3 flex flex-wrap gap-1 border-b-2 border-gray-700 max-sm:gap-0"
+			aria-label="Results"
+		>
 			{/* No debrid account, nothing to do with a torrent: the page opens on Usenet. */}
 			{hasDebridAccount() && (
 				<Link
