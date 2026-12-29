@@ -192,7 +192,7 @@ export class HttpStreamService extends DatabaseClient {
 				) listed
 				JOIN ScrapeItem i ON i.id = listed.itemId
 					AND (c.siteId IS NULL OR i.siteId = c.siteId)
-					AND NOT (i.imdbId <=> ${imdbId})
+					AND NOT (COALESCE(i.correctedId, i.imdbId) <=> ${imdbId})
 					AND NOT (i.imdbId IS NULL AND i.tmdbId <=> ${tmdbId ?? 0}
 						AND i.kind IN (${Prisma.join(kindsOf(isShow))}))`);
 			for (const { id, title } of rows) {
@@ -210,10 +210,15 @@ export class HttpStreamService extends DatabaseClient {
 		const columns = Prisma.sql`i.id, i.siteId, s.url AS siteUrl,
 			s.domains AS siteDomains, i.path, i.kind, i.title, i.year, i.season,
 			i.episode, i.episodeEnd`;
-		const [byImdb, byTmdb] = await Promise.all([
+		const [byImdb, byCorrection, byTmdb] = await Promise.all([
 			this.prisma.$queryRaw<ItemRow[]>(Prisma.sql`
 				SELECT ${columns} FROM ScrapeItem i JOIN ScrapeSite s ON s.id = i.siteId
-				WHERE i.imdbId = ${imdbId} ORDER BY i.id DESC LIMIT ${ITEM_LIMIT}`),
+				WHERE i.imdbId = ${imdbId} AND i.correctedId IS NULL
+				ORDER BY i.id DESC LIMIT ${ITEM_LIMIT}`),
+			// Listings whose site shows another title's id: the scraper found that they are this one
+			this.prisma.$queryRaw<ItemRow[]>(Prisma.sql`
+				SELECT ${columns} FROM ScrapeItem i JOIN ScrapeSite s ON s.id = i.siteId
+				WHERE i.correctedId = ${imdbId} ORDER BY i.id DESC LIMIT ${ITEM_LIMIT}`),
 			tmdbId === undefined
 				? []
 				: this.prisma.$queryRaw<ItemRow[]>(Prisma.sql`
@@ -222,6 +227,9 @@ export class HttpStreamService extends DatabaseClient {
 					AND i.imdbId IS NULL
 				ORDER BY i.id DESC LIMIT ${ITEM_LIMIT}`),
 		]);
-		return [...byImdb, ...byTmdb].map((item) => ({ ...item, id: Number(item.id) }));
+		return [...byImdb, ...byCorrection, ...byTmdb].map((item) => ({
+			...item,
+			id: Number(item.id),
+		}));
 	}
 }

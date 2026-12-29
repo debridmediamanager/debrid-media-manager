@@ -27,7 +27,7 @@ const TABLES = [
 	`CREATE TABLE ScrapeItem (id BIGINT UNSIGNED PRIMARY KEY, siteId INT UNSIGNED NOT NULL,
 		kind VARCHAR(16) NOT NULL, title VARCHAR(1000) NOT NULL, path TEXT NULL, year SMALLINT NULL,
 		season INT NULL, episode INT NULL, episodeEnd INT NULL, imdbId VARCHAR(16) NULL,
-		tmdbId INT UNSIGNED NULL) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
+		tmdbId INT UNSIGNED NULL, correctedId VARCHAR(16) NULL) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
 	`CREATE TABLE ScrapeLink (id BIGINT UNSIGNED PRIMARY KEY, itemId BIGINT UNSIGNED NOT NULL,
 		kind VARCHAR(16) NOT NULL, url TEXT NOT NULL, label VARCHAR(512) NULL,
 		quality VARCHAR(32) NULL, language VARCHAR(64) NULL, size BIGINT UNSIGNED NULL,
@@ -178,6 +178,18 @@ describe.skipIf(!dockerAvailable)('HTTP streams against MySQL 8.0.36 (Integratio
 			]);
 		expect(await read(1)).toEqual([[611, 1, 4]]);
 		expect(await read(2)).toEqual([[610, 2, 3]]);
+	});
+
+	it('shows a listing whose site has the wrong id on the title it is, and only there', async () => {
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeItem
+			(id, siteId, kind, title, imdbId, correctedId, season, episode) VALUES
+			(62, 1, 'episode', 'A Hot Spring Show (2024) Season 1', 'tt0000062', 'tt0000063', 1, 2)`);
+		await db.$executeRawUnsafe(`INSERT INTO ScrapeLink (id, itemId, kind, url) VALUES
+			(620, 62, 'file', 'https://host.example/f/spring')`);
+		const read = async (imdbId: string) =>
+			(await service.find({ imdbId, season: 1, lockers: true })).map((s) => s.id);
+		expect(await read('tt0000062')).toEqual([]);
+		expect(await read('tt0000063')).toEqual([620]);
 	});
 
 	it('answers plain numbers and absolute addresses', async () => {
