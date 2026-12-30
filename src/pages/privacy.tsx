@@ -19,7 +19,10 @@ export default function PrivacyPage() {
 				<ul>
 					<li>No accounts of our own, no ads, no analytics or tracking tools.</li>
 					<li>We never sell or share your data for advertising.</li>
-					<li>Your debrid logins stay on your device, except as described below.</li>
+					<li>
+						Your debrid logins are kept on your device and, so your other devices get
+						them too, on our server.
+					</li>
 				</ul>
 			</section>
 			<section>
@@ -28,22 +31,28 @@ export default function PrivacyPage() {
 					You sign in to debrid services such as Real-Debrid, AllDebrid, TorBox,
 					Premiumize, Offcloud or Debrid-Link. The app keeps those logins in your
 					device&rsquo;s secure storage (the iOS Keychain or Android&rsquo;s encrypted
-					storage) and sends each one only to the service it belongs to, which is also
-					where your library and files come from.
+					storage) and uses each one with the service it belongs to, which is also where
+					your library and files come from. It also sends them to our server, for what the
+					next two sections describe.
 				</p>
 			</section>
 			<section>
 				<h2>Remembered across devices</h2>
 				<p>
-					The app saves your logins and its settings on our server, so signing in to one
-					service on another device, or on debridmediamanager.com, brings the others back.
-					We check each login with its service before saving, store the copy behind it,
-					and hand it back only to someone who signs in with one of those logins.
+					The app saves your debrid logins (API keys and sign-in tokens), your Trakt login
+					and its settings on our server, so signing in to one service on another device,
+					or on debridmediamanager.com, brings the others back. We check the logins with
+					their services, keep a copy behind each one that is accepted, and hand it back
+					only to someone who signs in with one of those logins. If you enter your own DMM
+					server in Accounts, the app sends all of this there instead.
 				</p>
 				<p>
-					A service you disconnect in the app is removed from the saved copy. To delete
-					the copy completely, open Settings on the website, sign in, and untick
-					&ldquo;Remember my logins and settings across devices&rdquo;, or email us.
+					When you disconnect a service in the app, its login is removed from the copies
+					behind the services you still have connected. The copy behind the disconnected
+					service&rsquo;s own account stays until you delete it. To delete your copies,
+					open Settings on the website while signed in to those services and untick
+					&ldquo;Remember my logins and settings across devices&rdquo;, or email us. The
+					app saves a new copy when you use it again.
 				</p>
 			</section>
 			<section>
@@ -52,16 +61,19 @@ export default function PrivacyPage() {
 					To show which film or show each file is, and its picture, sound and subtitles,
 					the app sends the names and hashes of the releases in your library to our
 					server, with a login to show the request is yours. We keep what a release is by
-					its hash and name, not by who asked. Posters load straight from their image
-					servers, which see your IP address.
+					its hash and name, not by who asked. For descriptions, episode names and air
+					dates it asks our server and Trakt about the titles it shows. Posters and logos
+					load straight from their image servers. Each of these sees your IP address.
 				</p>
 			</section>
 			<section>
 				<h2>Trakt and Simkl</h2>
 				<p>
-					Only if you connect them in Settings, the app sends them what you play and mark
-					as watched, and reads your history and lists. Signing in to Trakt goes through
-					our server; the watch history does not.
+					If you connect Trakt or Simkl in Settings, the app sends it what you play and
+					mark as watched, including what you marked before, and reads your history and
+					lists. A Trakt login you made on debridmediamanager.com is used without asking
+					again; you can disconnect it in Settings. Signing in to Trakt goes through our
+					server. Your watch history goes straight to Trakt or Simkl, not to us.
 				</p>
 			</section>
 			<section>
@@ -88,12 +100,13 @@ export default function PrivacyPage() {
 					<li>The saved copy described above, until you delete it.</li>
 					<li>
 						Your IP address, for up to a day, to limit how often an address can make
-						requests, and in server logs that we delete after a short time.
+						requests and to check that a TV and the phone signing it in are on the same
+						network, and in server logs that we delete after a short time.
 					</li>
 				</ul>
 				<p>
 					Playing a file streams it from your debrid service, or hands it to the player
-					app you chose; we do not see what you watch.
+					app you chose. We keep no record of what you play.
 				</p>
 			</section>
 			<section>

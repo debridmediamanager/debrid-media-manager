@@ -46,6 +46,17 @@ describe('the pages the app stores link to', () => {
 		expect(screen.getByText(/names and hashes of the releases in your library/)).toBeTruthy();
 	});
 
+	// The app's push() (dmm-mobile src/session.ts) rewrites only the rows of logins still connected, and none after the
+	// last one: the policy used to say a disconnected service was removed from the saved copy.
+	it('does not promise that disconnecting a service deletes its saved copy', async () => {
+		const { default: PrivacyPage } = await import('@/pages/privacy');
+		render(<PrivacyPage />);
+
+		expect(screen.queryByText(/disconnect in the app is removed from the saved/)).toBeNull();
+		expect(screen.getByText(/own account stays until you delete it/)).toBeTruthy();
+		expect(screen.queryByText(/sends each one only to the service/)).toBeNull();
+	});
+
 	it('shows support signed out, with the demo button everyone sees and no key to know', async () => {
 		const { default: SupportPage } = await import('@/pages/support');
 		render(<SupportPage />);
