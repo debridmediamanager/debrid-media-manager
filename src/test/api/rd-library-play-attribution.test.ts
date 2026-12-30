@@ -10,6 +10,9 @@ const mocks = vi.hoisted(() => ({
 	hash: vi.fn(),
 	redeem: vi.fn(),
 	touch: vi.fn(),
+	profile: vi.fn(),
+	token: vi.fn(),
+	forgetToken: vi.fn(),
 }));
 const HASH = 'a'.repeat(40);
 const BLOCKED = 'b'.repeat(40);
@@ -18,14 +21,14 @@ const LINK = `https://real-debrid.com/d/${KEY}`;
 
 vi.mock('@/services/repository', () => ({
 	repository: {
-		getCastProfile: vi.fn().mockResolvedValue({ apiKey: 'fixture-key' }),
+		getCastProfile: mocks.profile,
 		getHashByLink: mocks.hash,
 		touchAvailabilityByLinkPrefix: mocks.touch,
 	},
 }));
 vi.mock('@/utils/castRdToken', () => ({
-	castAccessToken: vi.fn().mockResolvedValue('fixture-key'),
-	forgetCastAccessToken: vi.fn(),
+	castAccessToken: mocks.token,
+	forgetCastAccessToken: mocks.forgetToken,
 }));
 vi.mock('@/services/realDebrid', () => ({
 	getTorrentInfo: mocks.info,
@@ -74,6 +77,10 @@ const requestPlay = async (query: Record<string, string | string[]> = {}) => {
 
 beforeEach(() => {
 	vi.clearAllMocks();
+	for (const mock of Object.values(mocks)) mock.mockReset();
+	mocks.profile.mockResolvedValue({ apiKey: 'fixture-key' });
+	mocks.token.mockResolvedValue('fixture-key');
+	mocks.forgetToken.mockReturnValue(false);
 	mocks.hash.mockResolvedValue(null);
 	mocks.info.mockResolvedValue(torrent());
 	mocks.redeem.mockResolvedValue({ download: 'https://delivery.test/self-authored' });
@@ -193,5 +200,138 @@ it('keeps the playback deadline when RD never answers the library verification',
 	const res = await pending;
 	expect(res.status).toHaveBeenCalledWith(503);
 	expect(mocks.info).toHaveBeenCalledTimes(1);
+	expect(mocks.redeem).not.toHaveBeenCalled();
+});
+
+const useOAuth = () => {
+	const credentials = {
+		clientId: 'fixture-client',
+		clientSecret: 'fixture-secret',
+		refreshToken: 'fixture-refresh',
+	};
+	mocks.profile.mockResolvedValue(credentials);
+	mocks.token.mockResolvedValueOnce('stale-token').mockResolvedValue('fresh-token');
+	mocks.forgetToken.mockReturnValue(true);
+	return credentials;
+};
+
+it('recovers a stale OAuth token during verification and uses the fresh token to redeem', async () => {
+	const credentials = useOAuth();
+	mocks.info.mockRejectedValueOnce(rdError(401, 'bad_token', 8));
+	const res = await requestPlay({ torrentId: 'fixtureTorrent' });
+	expect(res.redirect).toHaveBeenCalledWith('https://delivery.test/self-authored');
+	expect(mocks.info).toHaveBeenNthCalledWith(1, 'stale-token', 'fixtureTorrent', true);
+	expect(mocks.info).toHaveBeenNthCalledWith(2, 'fresh-token', 'fixtureTorrent', true);
+	expect(mocks.redeem).toHaveBeenCalledWith('fresh-token', LINK, '127.0.0.1', true);
+	expect(mocks.forgetToken).toHaveBeenCalledExactlyOnceWith(credentials);
+	expect(mocks.token).toHaveBeenCalledTimes(2);
+});
+
+it('keeps a second OAuth 401 during verification final', async () => {
+	useOAuth();
+	mocks.info.mockRejectedValue(rdError(401, 'bad_token', 8));
+	const res = await requestPlay({ torrentId: 'fixtureTorrent' });
+	expect(res.redirect).toHaveBeenCalledWith(
+		307,
+		'https://origin.test/noprecache/cast-play/sign-in-again-rd.mp4'
+	);
+	expect(mocks.info).toHaveBeenCalledTimes(2);
+	expect(mocks.token).toHaveBeenCalledTimes(2);
+	expect(mocks.forgetToken).toHaveBeenCalledTimes(1);
+	expect(mocks.redeem).not.toHaveBeenCalled();
+});
+
+it('does not renew a pasted API key after a verification 401', async () => {
+	mocks.info.mockRejectedValue(rdError(401, 'bad_token', 8));
+	const res = await requestPlay({ torrentId: 'fixtureTorrent' });
+	expect(res.redirect).toHaveBeenCalledWith(
+		307,
+		'https://origin.test/noprecache/cast-play/sign-in-again-rd.mp4'
+	);
+	expect(mocks.info).toHaveBeenCalledTimes(1);
+	expect(mocks.token).toHaveBeenCalledTimes(1);
+	expect(mocks.redeem).not.toHaveBeenCalled();
+});
+
+it('still recovers an OAuth token rejected only at unrestrict after verification succeeds', async () => {
+	useOAuth();
+	mocks.redeem.mockRejectedValueOnce(rdError(401, 'bad_token', 8));
+	const res = await requestPlay({ torrentId: 'fixtureTorrent' });
+	expect(res.redirect).toHaveBeenCalledWith('https://delivery.test/self-authored');
+	expect(mocks.info).toHaveBeenCalledExactlyOnceWith('stale-token', 'fixtureTorrent', true);
+	expect(mocks.redeem).toHaveBeenNthCalledWith(1, 'stale-token', LINK, '127.0.0.1', true);
+	expect(mocks.redeem).toHaveBeenNthCalledWith(2, 'fresh-token', LINK, '127.0.0.1', true);
+	expect(mocks.token).toHaveBeenCalledTimes(2);
+});
+
+it('does not renew again if unrestrict rejects the token refreshed during verification', async () => {
+	useOAuth();
+	mocks.info.mockRejectedValueOnce(rdError(401, 'bad_token', 8));
+	mocks.redeem.mockRejectedValue(rdError(401, 'bad_token', 8));
+	const res = await requestPlay({ torrentId: 'fixtureTorrent' });
+	expect(res.redirect).toHaveBeenCalledWith(
+		307,
+		'https://origin.test/noprecache/cast-play/sign-in-again-rd.mp4'
+	);
+	expect(mocks.info).toHaveBeenCalledTimes(2);
+	expect(mocks.redeem).toHaveBeenCalledExactlyOnceWith('fresh-token', LINK, '127.0.0.1', true);
+	expect(mocks.token).toHaveBeenCalledTimes(2);
+	expect(mocks.forgetToken).toHaveBeenCalledTimes(1);
+});
+
+it('still enforces hash takedowns after renewing an OAuth token', async () => {
+	useOAuth();
+	mocks.info
+		.mockRejectedValueOnce(rdError(401, 'bad_token', 8))
+		.mockResolvedValue({ ...torrent(), hash: BLOCKED });
+	const res = await requestPlay({ torrentId: 'fixtureTorrent' });
+	expect(res.status).toHaveBeenCalledWith(451);
+	expect(mocks.info).toHaveBeenCalledTimes(2);
+	expect(mocks.redeem).not.toHaveBeenCalled();
+});
+
+it('retains a temporary error classification when OAuth renewal fails on the network', async () => {
+	useOAuth();
+	mocks.token.mockRejectedValue(new Error('network failure'));
+	mocks.info.mockRejectedValueOnce(rdError(401, 'bad_token', 8));
+	const res = await requestPlay({ torrentId: 'fixtureTorrent' });
+	expect(res.status).toHaveBeenCalledWith(503);
+	expect(mocks.token).toHaveBeenCalledTimes(2);
+	expect(mocks.info).toHaveBeenCalledTimes(1);
+	expect(mocks.redeem).not.toHaveBeenCalled();
+});
+
+it('keeps OAuth renewal within the existing playback deadline', async () => {
+	vi.useFakeTimers();
+	useOAuth();
+	mocks.token.mockImplementationOnce(() => new Promise(() => {}));
+	mocks.info.mockRejectedValueOnce(rdError(401, 'bad_token', 8));
+	const pending = requestPlay({ torrentId: 'fixtureTorrent' });
+	await vi.advanceTimersByTimeAsync(26_000);
+	const res = await pending;
+	expect(res.status).toHaveBeenCalledWith(503);
+	expect(mocks.token).toHaveBeenCalledTimes(2);
+	expect(mocks.info).toHaveBeenCalledTimes(1);
+	expect(mocks.redeem).not.toHaveBeenCalled();
+});
+
+it('does not start OAuth renewal after a verification 401 arrives past the deadline', async () => {
+	vi.useFakeTimers();
+	useOAuth();
+	let rejectInfo!: (error: unknown) => void;
+	mocks.info.mockImplementationOnce(
+		() =>
+			new Promise((_, reject) => {
+				rejectInfo = reject;
+			})
+	);
+	const pending = requestPlay({ torrentId: 'fixtureTorrent' });
+	await vi.advanceTimersByTimeAsync(26_000);
+	const res = await pending;
+	expect(res.status).toHaveBeenCalledWith(503);
+	rejectInfo(rdError(401, 'bad_token', 8));
+	await vi.advanceTimersByTimeAsync(0);
+	expect(mocks.token).toHaveBeenCalledTimes(1);
+	expect(mocks.forgetToken).not.toHaveBeenCalled();
 	expect(mocks.redeem).not.toHaveBeenCalled();
 });

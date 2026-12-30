@@ -116,6 +116,34 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			return { failure: 'not-connected', detail: 'profile holds no credential' };
 		}
 
+		// Either provider call can be the first to discover a stale cached OAuth
+		// token. Renew once for the whole play and keep using the fresh token.
+		let activeToken = accessToken;
+		let renewed = false;
+		const withTokenRecovery = async <T>(
+			operation: (token: string) => Promise<T>
+		): Promise<T> => {
+			try {
+				return await operation(activeToken);
+			} catch (error) {
+				if (
+					!unauthorized(error) ||
+					renewed ||
+					Date.now() - started >= CAST_PLAY_DEADLINE_MS ||
+					!forgetCastAccessToken(credentials)
+				)
+					throw error;
+				renewed = true;
+				const freshToken = await withinPlayDeadline(castAccessToken(credentials), started);
+				if (!freshToken) throw error;
+				if (Date.now() - started >= CAST_PLAY_DEADLINE_MS) {
+					throw new Error('Playback deadline exceeded during token renewal');
+				}
+				activeToken = freshToken;
+				return operation(activeToken);
+			}
+		};
+
 		// Library links need not exist in shared availability. Establish their
 		// hash from RD using the viewer's own credentials, checking that the
 		// requested key actually belongs to that torrent. A client-supplied hash
@@ -125,7 +153,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			let hash: string | null;
 			try {
 				if (torrentId !== undefined) {
-					const info = await getTorrentInfo(accessToken, torrentId, true);
+					const info = await withTokenRecovery((token) =>
+						getTorrentInfo(token, torrentId, true)
+					);
 					hash =
 						/^[a-f0-9]{40}$/i.test(info.hash) &&
 						info.links.some(
@@ -146,18 +176,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		}
 
 		try {
-			let unrestrict;
-			try {
-				unrestrict = await unrestrictLink(accessToken, rdLink, ipAddress, true);
-			} catch (error) {
-				// A 401 here with a credential that mints fine means the access token
-				// cached for it went bad before its expiry. One fresh token settles
-				// which: a working one plays, a refused one is the member's sign-in.
-				if (!unauthorized(error) || !forgetCastAccessToken(credentials)) throw error;
-				const freshToken = await castAccessToken(credentials);
-				if (!freshToken) throw error;
-				unrestrict = await unrestrictLink(freshToken, rdLink, ipAddress, true);
-			}
+			const unrestrict = await withTokenRecovery((token) =>
+				unrestrictLink(token, rdLink, ipAddress, true)
+			);
 			if (typeof unrestrict?.download !== 'string' || !unrestrict.download) {
 				return { failure: 'unavailable', detail: 'unrestrict returned no link' };
 			}
