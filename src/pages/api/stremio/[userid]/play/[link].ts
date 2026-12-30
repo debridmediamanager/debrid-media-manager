@@ -1,4 +1,4 @@
-import { unrestrictLink } from '@/services/realDebrid';
+import { getTorrentInfo, unrestrictLink } from '@/services/realDebrid';
 import { repository as db } from '@/services/repository';
 import { BLOCKED_MESSAGE, getBlocklist, isHashBlockedIn } from '@/services/takedown/blocklist';
 import {
@@ -13,7 +13,7 @@ import {
 import { sendPlayFailure } from '@/utils/castAddonResponses';
 import { castAccessToken, forgetCastAccessToken, RdCastCredentials } from '@/utils/castRdToken';
 import { getClientIpFromRequest } from '@/utils/clientIp';
-import { isRdLinkId, RD_DOWNLOAD_LINK_PREFIX } from '@/utils/rdCastLink';
+import { isRdLinkId, RD_DOWNLOAD_LINK_PREFIX, rdCastPlayId } from '@/utils/rdCastLink';
 import { isDeadRdLink, rdErrorOf } from '@/utils/rdLinkRot';
 import { NextApiRequest, NextApiResponse } from 'next';
 
@@ -40,7 +40,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 	res.setHeader('access-control-allow-origin', '*');
 	res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
-	const { userid, link } = req.query;
+	const { userid, link, torrentId } = req.query;
 	// Not every id that arrives here is a Real-Debrid one: stream lists served
 	// before Debridio markers were left out carried a slice of an infohash. RD
 	// can only refuse those, and the cleanup below deletes every row whose link
@@ -49,6 +49,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		res.status(400).json({
 			status: 'error',
 			errorMessage: 'Invalid "userid" or "link" query parameter',
+		});
+		return;
+	}
+	if (
+		torrentId !== undefined &&
+		(typeof torrentId !== 'string' || !/^[A-Za-z0-9]+$/.test(torrentId))
+	) {
+		res.status(400).json({
+			status: 'error',
+			errorMessage: 'Invalid "torrentId" query parameter',
 		});
 		return;
 	}
@@ -106,16 +116,31 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 			return { failure: 'not-connected', detail: 'profile holds no credential' };
 		}
 
-		// A stale stream must not bypass a takedown through missing, conflicting,
-		// or unreadable attribution. With no active hash blocks, ordinary playback
-		// does not need this lookup.
+		// Library links need not exist in shared availability. Establish their
+		// hash from RD using the viewer's own credentials, checking that the
+		// requested key actually belongs to that torrent. A client-supplied hash
+		// is never attribution. Other streams still require an unambiguous DB row.
 		const blocklist = await getBlocklist();
 		if (blocklist.hashes.size > 0) {
 			let hash: string | null;
 			try {
-				hash = await db.getHashByLink(rdLink);
+				if (torrentId !== undefined) {
+					const info = await getTorrentInfo(accessToken, torrentId, true);
+					hash =
+						/^[a-f0-9]{40}$/i.test(info.hash) &&
+						info.links.some(
+							(candidate) => rdCastPlayId(candidate) === link.substring(0, 13)
+						)
+							? info.hash
+							: null;
+				} else {
+					hash = await db.getHashByLink(rdLink);
+				}
 			} catch (error) {
-				return { failure: 'unavailable', detail: describeRdError(error) };
+				return {
+					failure: torrentId !== undefined ? classifyRdPlayError(error) : 'unavailable',
+					detail: describeRdError(error),
+				};
 			}
 			if (!hash || isHashBlockedIn(blocklist, hash)) return { blocked: true };
 		}
