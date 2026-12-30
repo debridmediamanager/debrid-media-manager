@@ -65,15 +65,22 @@ export default function PrivacyPage() {
 					dates it asks our server and Trakt about the titles it shows. Posters and logos
 					load straight from their image servers. Each of these sees your IP address.
 				</p>
+				<p>
+					If you share a hash list, its link holds the names, hashes and sizes of the
+					items you chose and, as its title, what you had typed in the library search.
+					Whoever has the link can read them.
+				</p>
 			</section>
 			<section>
 				<h2>Trakt and Simkl</h2>
 				<p>
-					If you connect Trakt or Simkl in Settings, the app sends it what you play and
-					mark as watched, including what you marked before, and reads your history and
-					lists. A Trakt login you made on debridmediamanager.com is used without asking
-					again; you can disconnect it in Settings. Signing in to Trakt goes through our
-					server. Your watch history goes straight to Trakt or Simkl, not to us.
+					If you connect Trakt or Simkl in Settings, the app sends it what you play, how
+					far you got and what you mark as watched, including what you marked before;
+					removes there what you unmark or take off Continue Watching; and reads your
+					history and the lists you made or liked. A Trakt login you made on
+					debridmediamanager.com is used without asking again; you can disconnect it in
+					Settings. Signing in to Trakt goes through our server. Your watch history goes
+					straight to Trakt or Simkl, not to us.
 				</p>
 			</section>
 			<section>
