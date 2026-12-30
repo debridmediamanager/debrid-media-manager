@@ -30,13 +30,29 @@ describe('the pages the app stores link to', () => {
 		expect(authed).not.toHaveBeenCalled();
 	});
 
-	it('shows support signed out, with the demo button reviewers use and the key as a fallback', async () => {
+	// Until 2026-12-31 the policy, which App Review reads beside the app, described Search and signed-in title pages as
+	// part of every app, while the Apple builds have neither and the review notes said so.
+	it('says Search and signed-in title pages are on Android only, and what the library sends', async () => {
+		const { default: PrivacyPage } = await import('@/pages/privacy');
+		render(<PrivacyPage />);
+
+		expect(screen.queryByRole('heading', { name: 'Search and opening pages' })).toBeNull();
+		const search = screen.getByRole('heading', { name: 'Search, on Android only' });
+		expect(search.parentElement?.textContent).toMatch(
+			/iPhone, iPad and Apple TV only searches your own library/
+		);
+		expect(screen.getAllByText(/one-time code/)).toHaveLength(1);
+		expect(search.parentElement?.textContent).toContain('one-time code');
+		expect(screen.getByText(/names and hashes of the releases in your library/)).toBeTruthy();
+	});
+
+	it('shows support signed out, with the demo button everyone sees and no key to know', async () => {
 		const { default: SupportPage } = await import('@/pages/support');
 		render(<SupportPage />);
 
 		expect(screen.getByRole('heading', { level: 1, name: 'Help and support' })).toBeTruthy();
 		expect(screen.getByText(/Try the demo library/)).toBeTruthy();
-		expect(screen.getByText('dmmdemo')).toBeTruthy();
+		expect(document.body.textContent).not.toContain('dmmdemo');
 		expect(authed).not.toHaveBeenCalled();
 	});
 

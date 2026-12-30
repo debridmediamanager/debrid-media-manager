@@ -10,7 +10,7 @@ export default function PrivacyPage() {
 			intro={
 				<p>
 					For DMM Mobile, the Debrid Media Manager app for phones, tablets and TVs. Last
-					updated 9 November 2026.
+					updated 31 December 2026.
 				</p>
 			}
 		>
@@ -47,17 +47,39 @@ export default function PrivacyPage() {
 				</p>
 			</section>
 			<section>
-				<h2>Search and opening pages</h2>
+				<h2>Titles in your library</h2>
 				<p>
-					What you type in Search goes to our server, which looks it up with Trakt and an
-					anime catalogue. Posters load straight from their image servers, which see your
-					IP address. When you open a result, the app hands your logins to our server
-					behind a one-time code, so the page opens signed in. We delete them as soon as
-					the page takes them, or after two minutes.
+					To show which film or show each file is, and its picture, sound and subtitles,
+					the app sends the names and hashes of the releases in your library to our
+					server, with a login to show the request is yours. We keep what a release is by
+					its hash and name, not by who asked. Posters load straight from their image
+					servers, which see your IP address.
 				</p>
+			</section>
+			<section>
+				<h2>Trakt and Simkl</h2>
 				<p>
-					Signing in a TV from your phone works the same way: the logins wait on our
-					server for at most ten minutes and are handed to that TV once.
+					Only if you connect them in Settings, the app sends them what you play and mark
+					as watched, and reads your history and lists. Signing in to Trakt goes through
+					our server; the watch history does not.
+				</p>
+			</section>
+			<section>
+				<h2>Signing in a TV from your phone</h2>
+				<p>
+					The logins wait on our server for at most ten minutes and are handed to that TV
+					once.
+				</p>
+			</section>
+			<section>
+				<h2>Search, on Android only</h2>
+				<p>
+					The app for iPhone, iPad and Apple TV only searches your own library, on the
+					device, and does not open title pages on debridmediamanager.com. On Android,
+					what you type in the Search tab goes to our server, which looks it up with Trakt
+					and an anime catalogue. When you open a result there, the app hands your logins
+					to our server behind a one-time code, so the page opens signed in. We delete
+					them as soon as the page takes them, or after two minutes.
 				</p>
 			</section>
 			<section>

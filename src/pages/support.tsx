@@ -33,8 +33,7 @@ export default function SupportPage() {
 					</li>
 					<li>
 						To look around without an account, choose &ldquo;Try the demo library&rdquo;
-						on the sign-in screen, or enter <code>dmmdemo</code> as the API key of any
-						service. It opens a sample library of open movies.
+						on the sign-in screen. It opens a sample library of open movies.
 					</li>
 				</ul>
 			</section>
