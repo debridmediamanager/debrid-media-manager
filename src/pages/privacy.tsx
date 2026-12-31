@@ -47,12 +47,14 @@ export default function PrivacyPage() {
 					server in Accounts, the app sends all of this there instead.
 				</p>
 				<p>
-					When you disconnect a service in the app, its login is removed from the copies
-					behind the services you still have connected. The copy behind the disconnected
-					service&rsquo;s own account stays until you delete it. To delete your copies,
-					open Settings on the website while signed in to those services and untick
-					&ldquo;Remember my logins and settings across devices&rdquo;, or email us. The
-					app saves a new copy when you use it again.
+					When you disconnect a service in the app, the next sync removes its login from
+					the copies behind the services you still have connected; if the app is offline
+					or closed before that, the login can stay there. The copy behind the
+					disconnected service&rsquo;s own account stays until you delete it. To delete
+					your copies, open Settings on the website while signed in to those services and
+					untick &ldquo;Remember my logins and settings across devices&rdquo;, or email
+					us, also when that box is already off. The app saves a new copy when you sign in
+					or change a setting.
 				</p>
 			</section>
 			<section>
@@ -67,17 +69,18 @@ export default function PrivacyPage() {
 				</p>
 				<p>
 					If you share a hash list, its link holds the names, hashes and sizes of the
-					items you chose and, as its title, what you had typed in the library search.
+					items in it, and its title may be what you had typed in the library search.
 					Whoever has the link can read them.
 				</p>
 			</section>
 			<section>
 				<h2>Trakt and Simkl</h2>
 				<p>
-					If you connect Trakt or Simkl in Settings, the app sends it what you play, how
-					far you got and what you mark as watched, including what you marked before;
-					removes there what you unmark or take off Continue Watching; and reads your
-					history and the lists you made or liked. A Trakt login you made on
+					If you connect Trakt or Simkl in Settings, the app sends it, where you gave it
+					permission to, which films and episodes you play in the built-in player, how far
+					you got and what you mark as watched, including what you marked before; removes
+					there what you unmark or take off Continue Watching; and reads your history and
+					your lists, on Trakt also the ones you liked. A Trakt login you made on
 					debridmediamanager.com is used without asking again; you can disconnect it in
 					Settings. Signing in to Trakt goes through our server. Your watch history goes
 					straight to Trakt or Simkl, not to us.
@@ -113,7 +116,9 @@ export default function PrivacyPage() {
 				</ul>
 				<p>
 					Playing a file streams it from your debrid service, or hands it to the player
-					app you chose. We keep no record of what you play.
+					app you chose. The demo films come from the Internet Archive and their subtitles
+					from the Blender Foundation, which see your IP address. We keep no record of
+					what you play.
 				</p>
 			</section>
 			<section>

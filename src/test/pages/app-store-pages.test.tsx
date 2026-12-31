@@ -72,7 +72,10 @@ describe('the pages the app stores link to', () => {
 		const text = (render(<PrivacyPage />).container.textContent ?? '').replace(/\s+/g, ' ');
 		expect(text).toMatch(/how far you got and what you mark as watched/);
 		expect(text).toMatch(/removes there what you unmark/);
-		expect(text).toMatch(/as its title, what you had typed in the library search/);
+		expect(text).toMatch(/its title may be what you had typed in the library search/);
+		expect(text).toMatch(/where you gave it permission to, which films and episodes you play/);
+		expect(text).toMatch(/offline or closed before that, the login can stay there/);
+		expect(text).toMatch(/demo films come from the Internet Archive/);
 	});
 
 	// The App Store listing's Marketing URL. App Review rejected 1.3.0 four times under 5.6 ("features ... hidden
