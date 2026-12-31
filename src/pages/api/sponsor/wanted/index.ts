@@ -10,7 +10,7 @@ import { grabUrl } from '@/services/newznab/search';
 import { checkRateLimitFor, RATE_LIMIT_CONFIGS } from '@/services/rateLimit/withRateLimit';
 import { repository as db } from '@/services/repository';
 import { resolveWantedReused, type WantedForZurg } from '@/services/wanted';
-import { wantedHints, type WantedHints } from '@/services/wantedHints';
+import { fitKnown, wantedHints, type WantedHints } from '@/services/wantedHints';
 import { touchWantedPolled } from '@/services/wantedPolled';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
@@ -102,7 +102,8 @@ const postsId = (imdbId: string) => `imdb:${Number(imdbId.replace(/^tt/i, ''))}`
  * every band holds a copy zurg wants no better than, and carries `bands` instead of
  * `upgrade`. A film with `pins` is done once acknowledged, bands or not. With
  * `?hints=1` a title carries `known` and `condemned`: what other sponsors' zurgs took
- * and what they found bad (services/wantedHints). `?takes=nzb,torrent` says what the
+ * and what they found bad (services/wantedHints), fewer `known` where the list would
+ * outgrow what zurg reads (`fitKnown`). `?takes=nzb,torrent` says what the
  * fetcher can take, which the Easynews rows read before offering Send to zurg. See
  * docs/sponsor-api.md.
  */
@@ -182,7 +183,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		}
 		await touchWantedPolled(sponsor.shortId, takes);
 		res.setHeader('Cache-Control', 'private, no-store');
-		return res.status(200).json({ items });
+		return res.status(200).json({ items: hints.size ? fitKnown(items) : items });
 	} catch (error) {
 		console.error('[sponsor/wanted] list failed', error);
 		return res.status(500).json({ error: 'Could not read the wanted list' });

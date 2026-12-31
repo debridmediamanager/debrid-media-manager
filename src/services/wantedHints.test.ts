@@ -3,7 +3,7 @@ import type { WantedItemRow } from '@/services/database/wantedItems';
 import { _resetTokenSecretForTest, decryptReleaseId } from '@/services/newznab/opaqueId';
 import { repository } from '@/services/repository';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { _resetWantedHintsForTest, wantedHints } from './wantedHints';
+import { _resetWantedHintsForTest, fitKnown, wantedHints } from './wantedHints';
 
 vi.mock('@/services/repository');
 const mockRepository = vi.mocked(repository);
@@ -240,5 +240,52 @@ describe('wantedHints', () => {
 
 	it('answers nothing for a title nobody reported on', async () => {
 		expect((await hintsFor([])).size).toBe(0);
+	});
+});
+
+describe('fitKnown', () => {
+	const size = (items: unknown) => Buffer.byteLength(JSON.stringify({ items }));
+	const known = (name: string, season?: number) => ({
+		release: `Ä.${name}`,
+		torrent: true,
+		hash: HASH,
+		size: 1,
+		resolution: '1080p',
+		...(season && { season }),
+		taken: 1,
+	});
+	const items = [
+		{ id: 'a', titles: ['Amélie'], known: [known('a1'), known('a2'), known('a3')] },
+		{ id: 'b', known: [known('s1-1', 1), known('s1-2', 1), known('s2-1', 2)] },
+		{ id: 'c', condemned: [{ release: 'bad', hash: HASH }] },
+	];
+	const names = (list: { known?: { release: string }[] }[]) =>
+		list.map((i) => i.known?.map((k) => k.release.slice(2)));
+
+	it('leaves a list that fits as it is', () => {
+		expect(fitKnown(items, size(items))).toBe(items);
+	});
+
+	it("keeps each title's and season's most taken before anyone's second", () => {
+		const best = [
+			{ ...items[0], known: [items[0].known![0]] },
+			{ ...items[1], known: [items[1].known![0], items[1].known![2]] },
+			items[2],
+		];
+		const cut = fitKnown(items, size(best) + 5);
+		expect(names(cut)).toEqual([['a1'], ['s1-1', 's2-1'], undefined]);
+		expect(size(cut)).toBeLessThanOrEqual(size(best) + 5);
+	});
+
+	it('never exceeds the limit while hints can give way, at any limit', () => {
+		const bare = items.map(({ known: _, ...rest }) => rest);
+		for (let max = size(bare); max <= size(items); max++) {
+			expect(size(fitKnown(items, max))).toBeLessThanOrEqual(max);
+		}
+	});
+
+	it('drops only hints, even where the rest alone is over the limit', () => {
+		const bare = items.map(({ known: _, ...rest }) => rest);
+		expect(fitKnown(items, 10)).toEqual(bare);
 	});
 });

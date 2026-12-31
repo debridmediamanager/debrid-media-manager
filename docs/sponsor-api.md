@@ -480,6 +480,10 @@ and `episode` are absent where the fetcher named none. A known release is one mo
 candidate: put it through your own quality, language and size rules and check what you
 got, as with any other.
 
+On a very long list `known` is cut to keep the answer under 7.5 MiB of JSON before
+compression, the least taken releases of each title and season first. Nothing else is
+left out, so a list that is larger than that without `known` is sent at its full size.
+
 `condemned` lists releases at least two sponsors turned down for what is in them (wrong
 content, no video, only a sample, missing articles, a password, an unreadable NZB, a
 provider that gave up on it), with nobody confirming them since: at most 20. A torrent

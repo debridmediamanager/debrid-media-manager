@@ -51,6 +51,12 @@ const CHUNK = 1000;
  */
 const REUSED_FOR_MS = 10 * 60_000;
 
+/**
+ * The most a wanted list is let grow to with hints, in bytes of JSON before compression.
+ * Every zurg up to 2026-12-31 refuses an answer over 8 MiB whole, and then fetches nothing.
+ */
+export const MAX_LIST_BYTES = 7.5 * 1024 * 1024;
+
 const HASH = /^[0-9a-f]{40}$/;
 
 interface Release extends WantedHintRow {
@@ -198,4 +204,43 @@ export async function wantedHints(
 		}
 	}
 	return out;
+}
+
+const bytes = (value: unknown) => Buffer.byteLength(JSON.stringify(value));
+
+/**
+ * A wanted list's items with as many `known` releases as fit in `max` bytes of JSON.
+ * Each title's (and season's) most taken goes in first, then every second one, and so on,
+ * so a list too big for all of them loses the least useful. Everything else always goes
+ * out: a hint is advice, and a list its reader refuses for its size is worth nothing.
+ */
+export function fitKnown<T extends { known?: WantedKnown[] }>(
+	items: T[],
+	max = MAX_LIST_BYTES
+): T[] {
+	if (bytes({ items }) <= max) return items;
+	const bare = items.map(({ known: _known, ...rest }) => rest);
+	let room = max - bytes({ items: bare });
+	const ranks: { item: number; hint: number; size: number }[][] = [];
+	items.forEach(({ known }, item) => {
+		const seen = new Map<number | undefined, number>();
+		known?.forEach((k, hint) => {
+			const rank = seen.get(k.season) ?? 0;
+			seen.set(k.season, rank + 1);
+			// The comma after it; a title's first hint also brings `"known":[],`.
+			const size = bytes(k) + 1 + (hint === 0 ? 11 : 0);
+			(ranks[rank] ??= []).push({ item, hint, size });
+		});
+	});
+	const kept = new Map<number, Set<number>>();
+	for (const { item, hint, size } of ranks.flat()) {
+		if (size > room) break;
+		room -= size;
+		kept.set(item, (kept.get(item) ?? new Set()).add(hint));
+	}
+	return items.map((item, i) => {
+		const { known, ...rest } = item;
+		const fits = kept.get(i);
+		return (fits ? { ...rest, known: known!.filter((_, h) => fits.has(h)) } : rest) as T;
+	});
 }

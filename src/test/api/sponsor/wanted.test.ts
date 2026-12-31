@@ -6,13 +6,17 @@ import { repository } from '@/services/repository';
 import { resolveWantedReused } from '@/services/wanted';
 import { wantedHints } from '@/services/wantedHints';
 import { touchWantedPolled } from '@/services/wantedPolled';
+import recorded from '@/test/fixtures/wanted-hinted-2026-12-31.json';
 import { createMockRequest, createMockResponse } from '@/test/utils/api';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/services/repository');
 vi.mock('@/services/wantedPolled', () => ({ touchWantedPolled: vi.fn() }));
 vi.mock('@/services/wanted', () => ({ resolveWantedReused: vi.fn() }));
-vi.mock('@/services/wantedHints', () => ({ wantedHints: vi.fn() }));
+vi.mock('@/services/wantedHints', async (importOriginal) => ({
+	...(await importOriginal<typeof import('@/services/wantedHints')>()),
+	wantedHints: vi.fn(),
+}));
 vi.mock('@/services/rateLimit/withRateLimit', async (importOriginal) => ({
 	...(await importOriginal<typeof import('@/services/rateLimit/withRateLimit')>()),
 	checkRateLimitFor: vi.fn(),
@@ -98,6 +102,47 @@ describe('/api/sponsor/wanted', () => {
 				id: ID,
 				known: KNOWN,
 			});
+		});
+
+		// Six titles as production answered them on 2026-12-31, repeated to a long list's
+		// length. zurg refuses an answer over 8 MiB whole, which stopped three sponsors'
+		// acquisition (a list of 10,000 titles came to 8,521,880 bytes).
+		it('keeps a long list with hints under the 8 MiB zurg reads', async () => {
+			const titles = Array.from({ length: 2400 }, (_, n) => ({
+				...recorded.items[n % recorded.items.length],
+				id: `item-${n}`,
+			}));
+			const byId = new Map(titles.map((t) => [t.id, t as any]));
+			mockRepository.listWanted = vi
+				.fn()
+				.mockResolvedValue(
+					titles.map((t) =>
+						row({ id: t.id, kind: t.kind, imdbId: t.imdb, title: t.title })
+					)
+				);
+			vi.mocked(resolveWantedReused).mockImplementation(async (r) => {
+				const { known: _known, condemned: _condemned, ...rest } = byId.get(r.id);
+				return rest;
+			});
+			vi.mocked(wantedHints).mockResolvedValue(
+				new Map(
+					titles.map((t: any) => [
+						t.id,
+						{ known: t.known, ...(t.condemned && { condemned: t.condemned }) },
+					])
+				)
+			);
+			expect(Buffer.byteLength(JSON.stringify({ items: titles }))).toBeGreaterThan(8 << 20);
+
+			const res = createMockResponse();
+			await listHandler(hinted({ hints: '1' }), res);
+			const body = vi.mocked(res.json).mock.calls[0][0];
+			const sent = Buffer.byteLength(JSON.stringify(body));
+			expect(sent).toBeLessThanOrEqual(8 << 20);
+			expect(sent).toBeGreaterThan(7 << 20);
+			const without = ({ known: _known, ...rest }: any) => rest;
+			expect(body.items.map(without)).toEqual(titles.map(without));
+			expect(body.items.every((i: any) => i.known.length)).toBe(true);
 		});
 
 		it('still answers the list when the hints cannot be read', async () => {
