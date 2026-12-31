@@ -9,7 +9,7 @@ export const easynewsCastManifest = (withCatalogs: boolean) => ({
 	id: withCatalogs
 		? 'com.debridmediamanager.cast.easynews'
 		: 'com.debridmediamanager.cast.easynews.nocatalog',
-	name: withCatalogs ? 'DMM Cast for Easynews' : 'DMM Cast for Easynews (no catalog)',
+	name: 'DMM Cast for Easynews',
 	description:
 		'Cast your preferred Debrid Media Manager streams to your Stremio device using Easynews; supports TV shows and Movies!',
 	logo: CAST_LOGOS.en,

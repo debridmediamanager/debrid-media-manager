@@ -7,7 +7,7 @@ export const premiumizeCastManifest = (withCatalogs: boolean) => ({
 	id: withCatalogs
 		? 'com.debridmediamanager.cast.premiumize'
 		: 'com.debridmediamanager.cast.premiumize.nocatalog',
-	name: withCatalogs ? 'DMM Cast for Premiumize' : 'DMM Cast for Premiumize (no catalog)',
+	name: 'DMM Cast for Premiumize',
 	description:
 		'Cast your preferred Debrid Media Manager streams to your Stremio device using Premiumize; supports Anime, TV shows and Movies!',
 	logo: CAST_LOGOS.pm,

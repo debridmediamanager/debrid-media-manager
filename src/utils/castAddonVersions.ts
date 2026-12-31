@@ -19,12 +19,12 @@ export const CAST_ADDON_VERSIONS = {
 	torbox: '0.0.3',
 	/** AllDebrid. 0.0.3: streams anime by `kitsu`, `mal` and `anidb` id. */
 	alldebrid: '0.0.3',
-	/** Premiumize. 0.0.3: streams anime by `kitsu`, `mal` and `anidb` id. */
-	premiumize: '0.0.3',
-	/** Offcloud. 0.0.2: streams anime by `kitsu`, `mal` and `anidb` id. */
-	offcloud: '0.0.2',
-	/** Debrid-Link. 0.0.2: streams anime by `kitsu`, `mal` and `anidb` id. */
-	debridlink: '0.0.2',
-	/** Easynews. 0.0.1: first release. */
-	easynews: '0.0.1',
+	/** Premiumize. 0.0.4: one name with and without catalogs. */
+	premiumize: '0.0.4',
+	/** Offcloud. 0.0.3: one name with and without catalogs. */
+	offcloud: '0.0.3',
+	/** Debrid-Link. 0.0.3: one name with and without catalogs. */
+	debridlink: '0.0.3',
+	/** Easynews. 0.0.2: one name with and without catalogs. */
+	easynews: '0.0.2',
 } as const;

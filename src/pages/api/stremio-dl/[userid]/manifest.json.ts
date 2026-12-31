@@ -7,7 +7,7 @@ export const debridLinkCastManifest = (withCatalogs: boolean) => ({
 	id: withCatalogs
 		? 'com.debridmediamanager.cast.debridlink'
 		: 'com.debridmediamanager.cast.debridlink.nocatalog',
-	name: withCatalogs ? 'DMM Cast for Debrid-Link' : 'DMM Cast for Debrid-Link (no catalog)',
+	name: 'DMM Cast for Debrid-Link',
 	description:
 		'Cast your preferred Debrid Media Manager streams to your Stremio device using Debrid-Link; supports Anime, TV shows and Movies!',
 	logo: CAST_LOGOS.dl,

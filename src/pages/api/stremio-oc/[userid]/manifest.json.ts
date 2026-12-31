@@ -7,7 +7,7 @@ export const offcloudCastManifest = (withCatalogs: boolean) => ({
 	id: withCatalogs
 		? 'com.debridmediamanager.cast.offcloud'
 		: 'com.debridmediamanager.cast.offcloud.nocatalog',
-	name: withCatalogs ? 'DMM Cast for Offcloud' : 'DMM Cast for Offcloud (no catalog)',
+	name: 'DMM Cast for Offcloud',
 	description:
 		'Cast your preferred Debrid Media Manager streams to your Stremio device using Offcloud; supports Anime, TV shows and Movies!',
 	logo: CAST_LOGOS.oc,
