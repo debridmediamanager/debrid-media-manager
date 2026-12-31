@@ -1,0 +1,2487 @@
+{
+	"answers": {
+		"find": {
+			"tt0460091": {
+				"movie_results": [],
+				"person_results": [],
+				"tv_results": [
+					{
+						"genre_ids": [35],
+						"id": 2317,
+						"origin_country": ["US"],
+						"original_language": "en",
+						"original_name": "My Name Is Earl",
+						"first_air_date": "2005-09-20",
+						"name": "My Name Is Earl",
+						"media_type": "tv"
+					}
+				],
+				"tv_episode_results": [],
+				"tv_season_results": []
+			}
+		},
+		"show": {
+			"2317": {
+				"id": 2317,
+				"name": "My Name Is Earl",
+				"original_name": "My Name Is Earl",
+				"first_air_date": "2005-09-20",
+				"number_of_seasons": 4,
+				"original_language": "en",
+				"origin_country": ["US"],
+				"genres": [
+					{
+						"id": 35,
+						"name": "Comedy"
+					}
+				],
+				"external_ids": {
+					"imdb_id": "tt0460091",
+					"freebase_mid": "/m/077xn2",
+					"freebase_id": "/en/my_name_is_earl",
+					"tvdb_id": 75397,
+					"tvrage_id": null,
+					"wikidata_id": "Q34659",
+					"facebook_id": null,
+					"instagram_id": null,
+					"twitter_id": null
+				},
+				"seasons": [
+					{
+						"air_date": null,
+						"episode_count": 63,
+						"id": 7254,
+						"name": "Specials",
+						"season_number": 0,
+						"vote_average": 0
+					},
+					{
+						"air_date": "2005-09-20",
+						"episode_count": 24,
+						"id": 7251,
+						"name": "Season 1",
+						"season_number": 1,
+						"vote_average": 8.1
+					},
+					{
+						"air_date": "2006-09-21",
+						"episode_count": 23,
+						"id": 7252,
+						"name": "Season 2",
+						"season_number": 2,
+						"vote_average": 8.1
+					},
+					{
+						"air_date": "2007-09-27",
+						"episode_count": 18,
+						"id": 7250,
+						"name": "Season 3",
+						"season_number": 3,
+						"vote_average": 7.5
+					},
+					{
+						"air_date": "2008-09-25",
+						"episode_count": 27,
+						"id": 7253,
+						"name": "Season 4",
+						"season_number": 4,
+						"vote_average": 7.5
+					}
+				]
+			}
+		},
+		"season": {
+			"2317/0": {
+				"season_number": 0,
+				"episodes": [
+					{
+						"id": 170434,
+						"name": "Bad Karma (An Earl Misadventure)",
+						"season_number": 0,
+						"episode_number": 1,
+						"air_date": null,
+						"runtime": 13,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170435,
+						"name": "Karma Is A Funny Thing",
+						"season_number": 0,
+						"episode_number": 2,
+						"air_date": null,
+						"runtime": 19,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170436,
+						"name": "Makin' Things Right",
+						"season_number": 0,
+						"episode_number": 3,
+						"air_date": null,
+						"runtime": 37,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170437,
+						"name": "Season 1 Deleted Scenes",
+						"season_number": 0,
+						"episode_number": 4,
+						"air_date": null,
+						"runtime": 9,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170438,
+						"name": "Season 2 Deleted Scenes",
+						"season_number": 0,
+						"episode_number": 5,
+						"air_date": null,
+						"runtime": 9,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170439,
+						"name": "Karma: Take 2 Blooper Reel",
+						"season_number": 0,
+						"episode_number": 6,
+						"air_date": null,
+						"runtime": 9,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170442,
+						"name": "The Stoner Files: From Start To Finish",
+						"season_number": 0,
+						"episode_number": 7,
+						"air_date": null,
+						"runtime": 39,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170441,
+						"name": "The Web Cam - Earl",
+						"season_number": 0,
+						"episode_number": 8,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170440,
+						"name": "Under The Shell: The Mr. Turtle Commentary",
+						"season_number": 0,
+						"episode_number": 9,
+						"air_date": null,
+						"runtime": 19,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170443,
+						"name": "Those Guys From Those Episodes: Creating The Characters",
+						"season_number": 0,
+						"episode_number": 10,
+						"air_date": null,
+						"runtime": 14,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170444,
+						"name": "Season 3 Gag Reel",
+						"season_number": 0,
+						"episode_number": 11,
+						"air_date": null,
+						"runtime": 8,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170445,
+						"name": "Season 3 Deleted Scenes",
+						"season_number": 0,
+						"episode_number": 12,
+						"air_date": null,
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170446,
+						"name": "My Name is Earl as a Telenovela",
+						"season_number": 0,
+						"episode_number": 13,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170447,
+						"name": "Season 4 Delete Scenes",
+						"season_number": 0,
+						"episode_number": 14,
+						"air_date": null,
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170448,
+						"name": "Season 4 Gag Reel",
+						"season_number": 0,
+						"episode_number": 15,
+						"air_date": null,
+						"runtime": 8,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170449,
+						"name": "Earl's Fan Mail",
+						"season_number": 0,
+						"episode_number": 16,
+						"air_date": null,
+						"runtime": 33,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170451,
+						"name": "Deleted Scenes from 'Monkeys in Space'",
+						"season_number": 0,
+						"episode_number": 17,
+						"air_date": null,
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170450,
+						"name": "Deleted Scenes from 'O Karma, Where Art Thou?'",
+						"season_number": 0,
+						"episode_number": 18,
+						"air_date": null,
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170453,
+						"name": "Deleted Scenes from 'Something to Live For'",
+						"season_number": 0,
+						"episode_number": 19,
+						"air_date": null,
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170452,
+						"name": "Deleted Scenes from 'The Professor' (1)",
+						"season_number": 0,
+						"episode_number": 20,
+						"air_date": null,
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170455,
+						"name": "Deleted Scenes from 'The Professor' (2)",
+						"season_number": 0,
+						"episode_number": 21,
+						"air_date": null,
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170454,
+						"name": "Deleted Scenes from 'Stole a Badge'",
+						"season_number": 0,
+						"episode_number": 22,
+						"air_date": null,
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170456,
+						"name": "Deleted Scene from Very Bad Things",
+						"season_number": 0,
+						"episode_number": 23,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170457,
+						"name": "Deleted Scene from Van Hickey",
+						"season_number": 0,
+						"episode_number": 24,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170458,
+						"name": "Deleted Scene from Made a Lady Think I Was God",
+						"season_number": 0,
+						"episode_number": 25,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170459,
+						"name": "Deleted Scene from Mailbox",
+						"season_number": 0,
+						"episode_number": 26,
+						"air_date": null,
+						"runtime": 3,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170460,
+						"name": "Deleted Scene from Born A Gamblin' Man",
+						"season_number": 0,
+						"episode_number": 27,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170461,
+						"name": "Deleted Scene from South of the Border, Part Uno",
+						"season_number": 0,
+						"episode_number": 28,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170462,
+						"name": "Deleted Scene from Kept a Guy Locked In a Truck",
+						"season_number": 0,
+						"episode_number": 29,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170464,
+						"name": "Deleted Scene from B.L.O.W.",
+						"season_number": 0,
+						"episode_number": 30,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170463,
+						"name": "Deleted Scene from The Birthday Party",
+						"season_number": 0,
+						"episode_number": 31,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170465,
+						"name": "Deleted Scene from Two Balls, Two Strikes",
+						"season_number": 0,
+						"episode_number": 32,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170466,
+						"name": "The Web Cam - Randy",
+						"season_number": 0,
+						"episode_number": 33,
+						"air_date": null,
+						"runtime": 3,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170468,
+						"name": "The Web Cam - Joy",
+						"season_number": 0,
+						"episode_number": 34,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170467,
+						"name": "The Web Cam - Darnell",
+						"season_number": 0,
+						"episode_number": 35,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170469,
+						"name": "The Web Cam - Earl & Randy",
+						"season_number": 0,
+						"episode_number": 36,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170470,
+						"name": "The Web Cam - Catalina",
+						"season_number": 0,
+						"episode_number": 37,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170471,
+						"name": "Deleted Scene from Frank's Girl",
+						"season_number": 0,
+						"episode_number": 38,
+						"air_date": null,
+						"runtime": 2,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170472,
+						"name": "Deleted Scene from Our Other Cops is On",
+						"season_number": 0,
+						"episode_number": 39,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170474,
+						"name": "Deleted Scene from I Won't Die With a Little Help From My Friends",
+						"season_number": 0,
+						"episode_number": 40,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170473,
+						"name": "Deleted Scene from Stole a Motorcycle",
+						"season_number": 0,
+						"episode_number": 41,
+						"air_date": null,
+						"runtime": 3,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170475,
+						"name": "Deleted Scene from No Heads and a Duffel Bag",
+						"season_number": 0,
+						"episode_number": 42,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170476,
+						"name": "Deleted Scene from Killerball",
+						"season_number": 0,
+						"episode_number": 43,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170477,
+						"name": "Deleted Scene from Girl Earl",
+						"season_number": 0,
+						"episode_number": 44,
+						"air_date": null,
+						"runtime": 2,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170478,
+						"name": "Deleted Scene from The Magic Hour",
+						"season_number": 0,
+						"episode_number": 45,
+						"air_date": null,
+						"runtime": 2,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170479,
+						"name": "Deleted Scene from Vote For This And I Promise to do Something Crazy at the Primetime Emmys",
+						"season_number": 0,
+						"episode_number": 46,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170481,
+						"name": "Deleted Scene from We've Got Spirit",
+						"season_number": 0,
+						"episode_number": 47,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170480,
+						"name": "Deleted Scene from Quit Your Snitchin'",
+						"season_number": 0,
+						"episode_number": 48,
+						"air_date": null,
+						"runtime": 2,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170482,
+						"name": "Deleted Scene from Little Bad Voodoo Brother",
+						"season_number": 0,
+						"episode_number": 49,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170483,
+						"name": "Deleted Scene from Sold a Guy a Lemon Car",
+						"season_number": 0,
+						"episode_number": 50,
+						"air_date": null,
+						"runtime": 2,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170484,
+						"name": "Deleted Scene from Earl and Joy's Anniversary",
+						"season_number": 0,
+						"episode_number": 51,
+						"air_date": null,
+						"runtime": 3,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170485,
+						"name": "Deleted Scene from Nature's Game Show",
+						"season_number": 0,
+						"episode_number": 52,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170486,
+						"name": "Deleted Scene from Reading is a Funa Mental Case",
+						"season_number": 0,
+						"episode_number": 53,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170488,
+						"name": "Deleted Scene from Darnell Outed (2)",
+						"season_number": 0,
+						"episode_number": 54,
+						"air_date": null,
+						"runtime": 2,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170487,
+						"name": "Deleted Scene from My Name is Alias",
+						"season_number": 0,
+						"episode_number": 55,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170489,
+						"name": "Deleted Scene from Chaz Daltons Space Academy",
+						"season_number": 0,
+						"episode_number": 56,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170490,
+						"name": "Deleted Scene from Gospel",
+						"season_number": 0,
+						"episode_number": 57,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170491,
+						"name": "Deleted Scene from Inside Probe (1)",
+						"season_number": 0,
+						"episode_number": 58,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170493,
+						"name": "Deleted Scene from Inside Probe (2)",
+						"season_number": 0,
+						"episode_number": 59,
+						"air_date": null,
+						"runtime": 2,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170492,
+						"name": "Deleted Scene from Dodge's Dad",
+						"season_number": 0,
+						"episode_number": 60,
+						"air_date": null,
+						"runtime": 1,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170494,
+						"name": "'2 The Max' Movie Trailer",
+						"season_number": 0,
+						"episode_number": 61,
+						"air_date": null,
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170495,
+						"name": "Deleted Scene from 'Pilot'",
+						"season_number": 0,
+						"episode_number": 62,
+						"air_date": null,
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170496,
+						"name": "Deleted Scene from 'Broke Joy's Fancy Figurine'",
+						"season_number": 0,
+						"episode_number": 63,
+						"air_date": null,
+						"runtime": 21,
+						"episode_type": "standard"
+					}
+				]
+			},
+			"2317/1": {
+				"season_number": 1,
+				"episodes": [
+					{
+						"id": 170360,
+						"name": "Pilot",
+						"season_number": 1,
+						"episode_number": 1,
+						"air_date": "2005-09-20",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170361,
+						"name": "Quit Smoking",
+						"season_number": 1,
+						"episode_number": 2,
+						"air_date": "2005-09-27",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170362,
+						"name": "Randy's Touchdown",
+						"season_number": 1,
+						"episode_number": 3,
+						"air_date": "2005-10-04",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170363,
+						"name": "Faked My Own Death",
+						"season_number": 1,
+						"episode_number": 4,
+						"air_date": "2005-10-11",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170364,
+						"name": "Teacher Earl",
+						"season_number": 1,
+						"episode_number": 5,
+						"air_date": "2005-10-18",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170365,
+						"name": "Broke Joy's Fancy Figurine",
+						"season_number": 1,
+						"episode_number": 6,
+						"air_date": "2005-11-01",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170366,
+						"name": "Stole Beer From a Golfer",
+						"season_number": 1,
+						"episode_number": 7,
+						"air_date": "2005-11-08",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170367,
+						"name": "Joy's Wedding",
+						"season_number": 1,
+						"episode_number": 8,
+						"air_date": "2005-11-15",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170368,
+						"name": "Cost Dad the Election",
+						"season_number": 1,
+						"episode_number": 9,
+						"air_date": "2005-11-22",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170369,
+						"name": "White Lie Christmas",
+						"season_number": 1,
+						"episode_number": 10,
+						"air_date": "2005-12-06",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170383,
+						"name": "Barn Burner",
+						"season_number": 1,
+						"episode_number": 11,
+						"air_date": "2006-01-05",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170370,
+						"name": "O Karma, Where Art Thou?",
+						"season_number": 1,
+						"episode_number": 12,
+						"air_date": "2006-01-12",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170371,
+						"name": "Stole P's HD Cart",
+						"season_number": 1,
+						"episode_number": 13,
+						"air_date": "2006-01-19",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170382,
+						"name": "Monkeys in Space",
+						"season_number": 1,
+						"episode_number": 14,
+						"air_date": "2006-01-26",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170372,
+						"name": "Something to Live For",
+						"season_number": 1,
+						"episode_number": 15,
+						"air_date": "2006-02-02",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170373,
+						"name": "The Professor",
+						"season_number": 1,
+						"episode_number": 16,
+						"air_date": "2006-02-09",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170374,
+						"name": "Didn't Pay Taxes",
+						"season_number": 1,
+						"episode_number": 17,
+						"air_date": "2006-03-02",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170375,
+						"name": "Dad's Car",
+						"season_number": 1,
+						"episode_number": 18,
+						"air_date": "2006-03-16",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170376,
+						"name": "Y2K",
+						"season_number": 1,
+						"episode_number": 19,
+						"air_date": "2006-03-23",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170377,
+						"name": "Boogeyman",
+						"season_number": 1,
+						"episode_number": 20,
+						"air_date": "2006-03-30",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170378,
+						"name": "The Bounty Hunter",
+						"season_number": 1,
+						"episode_number": 21,
+						"air_date": "2006-04-06",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170379,
+						"name": "Stole a Badge",
+						"season_number": 1,
+						"episode_number": 22,
+						"air_date": "2006-04-27",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170380,
+						"name": "BB",
+						"season_number": 1,
+						"episode_number": 23,
+						"air_date": "2006-05-04",
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170381,
+						"name": "Number One",
+						"season_number": 1,
+						"episode_number": 24,
+						"air_date": "2006-05-11",
+						"runtime": 22,
+						"episode_type": "finale"
+					}
+				]
+			},
+			"2317/2": {
+				"season_number": 2,
+				"episodes": [
+					{
+						"id": 170384,
+						"name": "Very Bad Things",
+						"season_number": 2,
+						"episode_number": 1,
+						"air_date": "2006-09-21",
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170385,
+						"name": "Jump For Joy",
+						"season_number": 2,
+						"episode_number": 2,
+						"air_date": "2006-09-28",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170386,
+						"name": "Sticks & Stones",
+						"season_number": 2,
+						"episode_number": 3,
+						"air_date": "2006-10-05",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170387,
+						"name": "Larceny of a Kitty Cat",
+						"season_number": 2,
+						"episode_number": 4,
+						"air_date": "2006-10-12",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170388,
+						"name": "Van Hickey",
+						"season_number": 2,
+						"episode_number": 5,
+						"air_date": "2006-10-19",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170389,
+						"name": "Made a Lady Think I Was God",
+						"season_number": 2,
+						"episode_number": 6,
+						"air_date": "2006-11-02",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170390,
+						"name": "Mailbox",
+						"season_number": 2,
+						"episode_number": 7,
+						"air_date": "2006-11-09",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170391,
+						"name": "Robbed a Stoner Blind",
+						"season_number": 2,
+						"episode_number": 8,
+						"air_date": "2006-11-16",
+						"runtime": 25,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170392,
+						"name": "Born a Gamblin' Man",
+						"season_number": 2,
+						"episode_number": 9,
+						"air_date": "2006-11-30",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170393,
+						"name": "South of the Border (1)",
+						"season_number": 2,
+						"episode_number": 10,
+						"air_date": "2006-12-07",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 1131141,
+						"name": "South of the Border (2)",
+						"season_number": 2,
+						"episode_number": 11,
+						"air_date": "2006-12-07",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170395,
+						"name": "Our 'Cops' is On!",
+						"season_number": 2,
+						"episode_number": 12,
+						"air_date": "2007-01-04",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170396,
+						"name": "Buried Treasure",
+						"season_number": 2,
+						"episode_number": 13,
+						"air_date": "2007-01-11",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170397,
+						"name": "Kept a Guy Locked in a Truck",
+						"season_number": 2,
+						"episode_number": 14,
+						"air_date": "2007-01-18",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170398,
+						"name": "Foreign Exchange Student",
+						"season_number": 2,
+						"episode_number": 15,
+						"air_date": "2007-02-01",
+						"runtime": 23,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170399,
+						"name": "Blow",
+						"season_number": 2,
+						"episode_number": 16,
+						"air_date": "2007-02-08",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170400,
+						"name": "The Birthday Party",
+						"season_number": 2,
+						"episode_number": 17,
+						"air_date": "2007-02-15",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170401,
+						"name": "Guess Who's Coming Out of Joy",
+						"season_number": 2,
+						"episode_number": 18,
+						"air_date": "2007-02-22",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170402,
+						"name": "Harassed a Reporter",
+						"season_number": 2,
+						"episode_number": 19,
+						"air_date": "2007-04-12",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170403,
+						"name": "Two Balls, Two Strikes",
+						"season_number": 2,
+						"episode_number": 20,
+						"air_date": "2007-04-19",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170404,
+						"name": "G.E.D.",
+						"season_number": 2,
+						"episode_number": 21,
+						"air_date": "2007-04-26",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170405,
+						"name": "Get a Real Job",
+						"season_number": 2,
+						"episode_number": 22,
+						"air_date": "2007-05-03",
+						"runtime": 25,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170406,
+						"name": "The Trial",
+						"season_number": 2,
+						"episode_number": 23,
+						"air_date": "2007-05-10",
+						"runtime": 30,
+						"episode_type": "finale"
+					}
+				]
+			},
+			"2317/3": {
+				"season_number": 3,
+				"episodes": [
+					{
+						"id": 170339,
+						"name": "My Name Is Inmate #28301-016",
+						"season_number": 3,
+						"episode_number": 1,
+						"air_date": "2007-09-27",
+						"runtime": 42,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170341,
+						"name": "The Gangs of Camden County",
+						"season_number": 3,
+						"episode_number": 2,
+						"air_date": "2007-10-04",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170342,
+						"name": "The Frank Factor",
+						"season_number": 3,
+						"episode_number": 3,
+						"air_date": "2007-10-11",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170343,
+						"name": "Creative Writing",
+						"season_number": 3,
+						"episode_number": 4,
+						"air_date": "2007-10-18",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170338,
+						"name": "Frank's Girl",
+						"season_number": 3,
+						"episode_number": 5,
+						"air_date": "2007-10-25",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170344,
+						"name": "Our Other Cops is On!",
+						"season_number": 3,
+						"episode_number": 6,
+						"air_date": "2007-11-01",
+						"runtime": 39,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170346,
+						"name": "Randy In Charge (...Of Our Days and Our Nights)",
+						"season_number": 3,
+						"episode_number": 7,
+						"air_date": "2007-11-08",
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170347,
+						"name": "Midnight Bun",
+						"season_number": 3,
+						"episode_number": 8,
+						"air_date": "2007-11-15",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170348,
+						"name": "Burn Victim",
+						"season_number": 3,
+						"episode_number": 9,
+						"air_date": "2007-11-29",
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170349,
+						"name": "Early Release",
+						"season_number": 3,
+						"episode_number": 10,
+						"air_date": "2007-12-06",
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170350,
+						"name": "Bad Earl",
+						"season_number": 3,
+						"episode_number": 11,
+						"air_date": "2008-01-10",
+						"runtime": 23,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170351,
+						"name": "I Won't Die With a Little Help From My Friends",
+						"season_number": 3,
+						"episode_number": 12,
+						"air_date": "2008-04-03",
+						"runtime": 41,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170353,
+						"name": "Stole a Motorcycle",
+						"season_number": 3,
+						"episode_number": 13,
+						"air_date": "2008-04-10",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170354,
+						"name": "No Heads and a Duffel Bag",
+						"season_number": 3,
+						"episode_number": 14,
+						"air_date": "2008-04-17",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170355,
+						"name": "Killerball",
+						"season_number": 3,
+						"episode_number": 15,
+						"air_date": "2008-04-24",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170356,
+						"name": "Love Octagon",
+						"season_number": 3,
+						"episode_number": 16,
+						"air_date": "2008-05-01",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170357,
+						"name": "Girl Earl",
+						"season_number": 3,
+						"episode_number": 17,
+						"air_date": "2008-05-08",
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170358,
+						"name": "Camdenites",
+						"season_number": 3,
+						"episode_number": 18,
+						"air_date": "2008-05-15",
+						"runtime": 43,
+						"episode_type": "finale"
+					}
+				]
+			},
+			"2317/4": {
+				"season_number": 4,
+				"episodes": [
+					{
+						"id": 170407,
+						"name": "The Magic Hour",
+						"season_number": 4,
+						"episode_number": 1,
+						"air_date": "2008-09-25",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170408,
+						"name": "Monkeys Take a Bath",
+						"season_number": 4,
+						"episode_number": 2,
+						"air_date": "2008-09-25",
+						"runtime": 23,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170409,
+						"name": "Joy in a Bubble",
+						"season_number": 4,
+						"episode_number": 3,
+						"air_date": "2008-10-02",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170410,
+						"name": "Stole an RV",
+						"season_number": 4,
+						"episode_number": 4,
+						"air_date": "2008-10-02",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170411,
+						"name": "Sweet Johnny",
+						"season_number": 4,
+						"episode_number": 5,
+						"air_date": "2008-10-09",
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170412,
+						"name": "We've Got Spirit",
+						"season_number": 4,
+						"episode_number": 6,
+						"air_date": "2008-10-16",
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170413,
+						"name": "Quit Your Snitchin'",
+						"season_number": 4,
+						"episode_number": 7,
+						"air_date": "2008-10-23",
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170414,
+						"name": "Little Bad Voodoo Brother",
+						"season_number": 4,
+						"episode_number": 8,
+						"air_date": "2008-10-30",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170415,
+						"name": "Sold a Guy a Lemon Car",
+						"season_number": 4,
+						"episode_number": 9,
+						"air_date": "2008-11-06",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170416,
+						"name": "Earl and Joy's Anniversary",
+						"season_number": 4,
+						"episode_number": 10,
+						"air_date": "2008-11-13",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170417,
+						"name": "Nature's Game Show",
+						"season_number": 4,
+						"episode_number": 11,
+						"air_date": "2008-11-20",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170418,
+						"name": "Reading Is a Fundamental Case",
+						"season_number": 4,
+						"episode_number": 12,
+						"air_date": "2008-12-04",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170419,
+						"name": "Orphan Earl",
+						"season_number": 4,
+						"episode_number": 13,
+						"air_date": "2008-12-11",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170420,
+						"name": "Got the Babysitter Pregnant",
+						"season_number": 4,
+						"episode_number": 14,
+						"air_date": "2009-01-08",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170421,
+						"name": "Darnell Outed (1)",
+						"season_number": 4,
+						"episode_number": 15,
+						"air_date": "2009-01-15",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170422,
+						"name": "Darnell Outed (2)",
+						"season_number": 4,
+						"episode_number": 16,
+						"air_date": "2009-01-22",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170423,
+						"name": "Randy's List Item",
+						"season_number": 4,
+						"episode_number": 17,
+						"air_date": "2009-02-05",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170424,
+						"name": "Friends with Benefits",
+						"season_number": 4,
+						"episode_number": 18,
+						"air_date": "2009-02-12",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170425,
+						"name": "My Name Is Alias",
+						"season_number": 4,
+						"episode_number": 19,
+						"air_date": "2009-02-19",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170426,
+						"name": "Chaz Dalton's Space Academy",
+						"season_number": 4,
+						"episode_number": 20,
+						"air_date": "2009-03-05",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170427,
+						"name": "Witch Lady",
+						"season_number": 4,
+						"episode_number": 21,
+						"air_date": "2009-03-19",
+						"runtime": 23,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170428,
+						"name": "Pinky",
+						"season_number": 4,
+						"episode_number": 22,
+						"air_date": "2009-03-26",
+						"runtime": 23,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170429,
+						"name": "Bullies",
+						"season_number": 4,
+						"episode_number": 23,
+						"air_date": "2009-04-16",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170430,
+						"name": "Gospel",
+						"season_number": 4,
+						"episode_number": 24,
+						"air_date": "2009-04-23",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170431,
+						"name": "Inside Probe (1)",
+						"season_number": 4,
+						"episode_number": 25,
+						"air_date": "2009-04-30",
+						"runtime": 22,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170432,
+						"name": "Inside Probe (2)",
+						"season_number": 4,
+						"episode_number": 26,
+						"air_date": "2009-05-07",
+						"runtime": 21,
+						"episode_type": "standard"
+					},
+					{
+						"id": 170433,
+						"name": "Dodge's Dad",
+						"season_number": 4,
+						"episode_number": 27,
+						"air_date": "2009-05-14",
+						"runtime": 22,
+						"episode_type": "finale"
+					}
+				]
+			}
+		},
+		"tvdbEpisodes": {
+			"75397": {
+				"data": {
+					"episodes": [
+						{
+							"id": 407536,
+							"name": "Bad Karma (An Earl Misadventure)",
+							"seasonNumber": 0,
+							"number": 1,
+							"aired": null,
+							"runtime": 13,
+							"finaleType": null
+						},
+						{
+							"id": 432163,
+							"name": "Inside the Stoner Files: Makin' an Episode",
+							"seasonNumber": 0,
+							"number": 31,
+							"aired": null,
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 883421,
+							"name": "The Web Cam - Earl",
+							"seasonNumber": 0,
+							"number": 32,
+							"aired": null,
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 3305681,
+							"name": "The Web Cam - Randy",
+							"seasonNumber": 0,
+							"number": 33,
+							"aired": null,
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 3312131,
+							"name": "The Web Cam - Joy",
+							"seasonNumber": 0,
+							"number": 34,
+							"aired": null,
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 3312141,
+							"name": "The Web Cam - Darnell",
+							"seasonNumber": 0,
+							"number": 35,
+							"aired": null,
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 3312151,
+							"name": "The Web Cam - Earl & Randy",
+							"seasonNumber": 0,
+							"number": 36,
+							"aired": null,
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 3312161,
+							"name": "The Web Cam - Catalina",
+							"seasonNumber": 0,
+							"number": 37,
+							"aired": null,
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 305872,
+							"name": "Pilot",
+							"seasonNumber": 1,
+							"number": 1,
+							"aired": "2005-09-20",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 305873,
+							"name": "Quit Smoking",
+							"seasonNumber": 1,
+							"number": 2,
+							"aired": "2005-09-27",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 299605,
+							"name": "Randy's Touchdown",
+							"seasonNumber": 1,
+							"number": 3,
+							"aired": "2005-10-04",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 299606,
+							"name": "Faked My Own Death",
+							"seasonNumber": 1,
+							"number": 4,
+							"aired": "2005-10-11",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 299607,
+							"name": "Teacher Earl",
+							"seasonNumber": 1,
+							"number": 5,
+							"aired": "2005-10-18",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 305874,
+							"name": "Broke Joy's Fancy Figurine",
+							"seasonNumber": 1,
+							"number": 6,
+							"aired": "2005-11-01",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 299608,
+							"name": "Stole Beer From a Golfer",
+							"seasonNumber": 1,
+							"number": 7,
+							"aired": "2005-11-08",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 299609,
+							"name": "Joy's Wedding",
+							"seasonNumber": 1,
+							"number": 8,
+							"aired": "2005-11-15",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 299610,
+							"name": "Cost Dad the Election",
+							"seasonNumber": 1,
+							"number": 9,
+							"aired": "2005-11-22",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 303118,
+							"name": "White Lie Christmas",
+							"seasonNumber": 1,
+							"number": 10,
+							"aired": "2005-12-06",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 299611,
+							"name": "Barn Burner",
+							"seasonNumber": 1,
+							"number": 11,
+							"aired": "2006-01-05",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 303120,
+							"name": "O Karma, Where Art Thou?",
+							"seasonNumber": 1,
+							"number": 12,
+							"aired": "2006-01-12",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 299612,
+							"name": "Stole P's HD Cart",
+							"seasonNumber": 1,
+							"number": 13,
+							"aired": "2006-01-19",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 305875,
+							"name": "Monkeys in Space",
+							"seasonNumber": 1,
+							"number": 14,
+							"aired": "2006-01-26",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 304792,
+							"name": "Something to Live For",
+							"seasonNumber": 1,
+							"number": 15,
+							"aired": "2006-02-02",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 304793,
+							"name": "The Professor",
+							"seasonNumber": 1,
+							"number": 16,
+							"aired": "2006-02-09",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 305870,
+							"name": "Didn't Pay Taxes",
+							"seasonNumber": 1,
+							"number": 17,
+							"aired": "2006-03-02",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 305871,
+							"name": "Dad's Car",
+							"seasonNumber": 1,
+							"number": 18,
+							"aired": "2006-03-16",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 306429,
+							"name": "Y2K",
+							"seasonNumber": 1,
+							"number": 19,
+							"aired": "2006-03-23",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 306430,
+							"name": "Boogeyman",
+							"seasonNumber": 1,
+							"number": 20,
+							"aired": "2006-03-30",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 306431,
+							"name": "The Bounty Hunter",
+							"seasonNumber": 1,
+							"number": 21,
+							"aired": "2006-04-06",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 306432,
+							"name": "Stole a Badge",
+							"seasonNumber": 1,
+							"number": 22,
+							"aired": "2006-04-27",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 307046,
+							"name": "BB",
+							"seasonNumber": 1,
+							"number": 23,
+							"aired": "2006-05-04",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 307047,
+							"name": "Number One",
+							"seasonNumber": 1,
+							"number": 24,
+							"aired": "2006-05-11",
+							"runtime": 25,
+							"finaleType": "season"
+						},
+						{
+							"id": 307880,
+							"name": "Very Bad Things",
+							"seasonNumber": 2,
+							"number": 1,
+							"aired": "2006-09-21",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 307881,
+							"name": "Jump For Joy",
+							"seasonNumber": 2,
+							"number": 2,
+							"aired": "2006-09-28",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 307882,
+							"name": "Sticks & Stones",
+							"seasonNumber": 2,
+							"number": 3,
+							"aired": "2006-10-05",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 308823,
+							"name": "Larceny of a Kitty Cat",
+							"seasonNumber": 2,
+							"number": 4,
+							"aired": "2006-10-12",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 308913,
+							"name": "Van Hickey",
+							"seasonNumber": 2,
+							"number": 5,
+							"aired": "2006-10-19",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 308914,
+							"name": "Made a Lady Think I Was God",
+							"seasonNumber": 2,
+							"number": 6,
+							"aired": "2006-11-02",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 308915,
+							"name": "Mailbox",
+							"seasonNumber": 2,
+							"number": 7,
+							"aired": "2006-11-09",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 308916,
+							"name": "Robbed a Stoner Blind",
+							"seasonNumber": 2,
+							"number": 8,
+							"aired": "2006-11-16",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 313656,
+							"name": "Born a Gamblin Man",
+							"seasonNumber": 2,
+							"number": 9,
+							"aired": "2006-11-30",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 313657,
+							"name": "South of the Border (1)",
+							"seasonNumber": 2,
+							"number": 10,
+							"aired": "2006-12-07",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 313658,
+							"name": "South of the Border (2)",
+							"seasonNumber": 2,
+							"number": 11,
+							"aired": "2006-12-07",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 316745,
+							"name": "Our 'Cops' is On",
+							"seasonNumber": 2,
+							"number": 12,
+							"aired": "2007-01-04",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 316746,
+							"name": "Buried Treasure",
+							"seasonNumber": 2,
+							"number": 13,
+							"aired": "2007-01-11",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 316747,
+							"name": "Kept a Guy Locked In A Truck",
+							"seasonNumber": 2,
+							"number": 14,
+							"aired": "2007-01-18",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 318336,
+							"name": "Foreign Exchange Student",
+							"seasonNumber": 2,
+							"number": 15,
+							"aired": "2007-02-01",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 319012,
+							"name": "B.L.O.W.",
+							"seasonNumber": 2,
+							"number": 16,
+							"aired": "2007-02-08",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 319361,
+							"name": "The Birthday Party",
+							"seasonNumber": 2,
+							"number": 17,
+							"aired": "2007-02-15",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 319362,
+							"name": "Guess Who's Coming Out of Joy",
+							"seasonNumber": 2,
+							"number": 18,
+							"aired": "2007-02-22",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 323109,
+							"name": "Harassed a Reporter",
+							"seasonNumber": 2,
+							"number": 19,
+							"aired": "2007-04-12",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 328090,
+							"name": "Two Balls, Two Strikes",
+							"seasonNumber": 2,
+							"number": 20,
+							"aired": "2007-04-19",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 328091,
+							"name": "GED",
+							"seasonNumber": 2,
+							"number": 21,
+							"aired": "2007-04-26",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 328092,
+							"name": "Get a Real Job",
+							"seasonNumber": 2,
+							"number": 22,
+							"aired": "2007-05-03",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 328650,
+							"name": "The Trial",
+							"seasonNumber": 2,
+							"number": 23,
+							"aired": "2007-05-10",
+							"runtime": 25,
+							"finaleType": "season"
+						},
+						{
+							"id": 336629,
+							"name": "My Name Is Inmate 28301-016 (1)",
+							"seasonNumber": 3,
+							"number": 1,
+							"aired": "2007-09-27",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 336630,
+							"name": "My Name Is Inmate 28301-016 (2)",
+							"seasonNumber": 3,
+							"number": 2,
+							"aired": "2007-09-27",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 336631,
+							"name": "The Gangs Of Camden County",
+							"seasonNumber": 3,
+							"number": 3,
+							"aired": "2007-10-04",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 336632,
+							"name": "The Frank Factor",
+							"seasonNumber": 3,
+							"number": 4,
+							"aired": "2007-10-11",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 338857,
+							"name": "Creative Writing",
+							"seasonNumber": 3,
+							"number": 5,
+							"aired": "2007-10-18",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 338858,
+							"name": "Frank's Girl",
+							"seasonNumber": 3,
+							"number": 6,
+							"aired": "2007-10-25",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 338859,
+							"name": "Our Other Cops is On! (1)",
+							"seasonNumber": 3,
+							"number": 7,
+							"aired": "2007-11-01",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 338860,
+							"name": "Our Other Cops is On! (2)",
+							"seasonNumber": 3,
+							"number": 8,
+							"aired": "2007-11-01",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 341496,
+							"name": "Randy in Charge (...Of Our Days and Our Nights)",
+							"seasonNumber": 3,
+							"number": 9,
+							"aired": "2007-11-08",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 341498,
+							"name": "Midnight Bun",
+							"seasonNumber": 3,
+							"number": 10,
+							"aired": "2007-11-15",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 341499,
+							"name": "Burn Victim",
+							"seasonNumber": 3,
+							"number": 11,
+							"aired": "2007-11-29",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 344568,
+							"name": "Early Release",
+							"seasonNumber": 3,
+							"number": 12,
+							"aired": "2007-12-06",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 347830,
+							"name": "Bad Earl",
+							"seasonNumber": 3,
+							"number": 13,
+							"aired": "2008-01-10",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 359124,
+							"name": "I Won't Die With a Little Help from My Friends (1)",
+							"seasonNumber": 3,
+							"number": 14,
+							"aired": "2008-04-03",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 359125,
+							"name": "I Won't Die With a Little Help from My Friends (2)",
+							"seasonNumber": 3,
+							"number": 15,
+							"aired": "2008-04-03",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 360874,
+							"name": "Stole a Motorcycle",
+							"seasonNumber": 3,
+							"number": 16,
+							"aired": "2008-04-10",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 361108,
+							"name": "No Heads And A Duffel Bag",
+							"seasonNumber": 3,
+							"number": 17,
+							"aired": "2008-04-17",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 361109,
+							"name": "Killerball",
+							"seasonNumber": 3,
+							"number": 18,
+							"aired": "2008-04-24",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 364337,
+							"name": "Love Octagon",
+							"seasonNumber": 3,
+							"number": 19,
+							"aired": "2008-05-01",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 364338,
+							"name": "Girl Earl",
+							"seasonNumber": 3,
+							"number": 20,
+							"aired": "2008-05-08",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 364339,
+							"name": "Camdenites (1)",
+							"seasonNumber": 3,
+							"number": 21,
+							"aired": "2008-05-15",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 364340,
+							"name": "Camdenites (2)",
+							"seasonNumber": 3,
+							"number": 22,
+							"aired": "2008-05-15",
+							"runtime": 25,
+							"finaleType": "season"
+						},
+						{
+							"id": 389877,
+							"name": "The Magic Hour",
+							"seasonNumber": 4,
+							"number": 1,
+							"aired": "2008-09-25",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 389882,
+							"name": "Monkeys Take a Bath",
+							"seasonNumber": 4,
+							"number": 2,
+							"aired": "2008-09-25",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 389883,
+							"name": "Joy in a Bubble",
+							"seasonNumber": 4,
+							"number": 3,
+							"aired": "2008-10-02",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 389884,
+							"name": "Stole an RV",
+							"seasonNumber": 4,
+							"number": 4,
+							"aired": "2008-10-02",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 395915,
+							"name": "Sweet Johnny",
+							"seasonNumber": 4,
+							"number": 5,
+							"aired": "2008-10-09",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 391026,
+							"name": "We've Got Spirit",
+							"seasonNumber": 4,
+							"number": 6,
+							"aired": "2008-10-16",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 395916,
+							"name": "Quit Your Snitchin'",
+							"seasonNumber": 4,
+							"number": 7,
+							"aired": "2008-10-23",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 395917,
+							"name": "Little Bad Voodoo Brother",
+							"seasonNumber": 4,
+							"number": 8,
+							"aired": "2008-10-30",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 403509,
+							"name": "Sold a Guy a Lemon Car",
+							"seasonNumber": 4,
+							"number": 9,
+							"aired": "2008-11-06",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 403511,
+							"name": "Earl and Joy's Anniversary",
+							"seasonNumber": 4,
+							"number": 10,
+							"aired": "2008-11-13",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 403510,
+							"name": "Nature's Game Show",
+							"seasonNumber": 4,
+							"number": 11,
+							"aired": "2008-11-20",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 406172,
+							"name": "Reading Is A Fundamental Case",
+							"seasonNumber": 4,
+							"number": 12,
+							"aired": "2008-12-04",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 414697,
+							"name": "Orphan Earl",
+							"seasonNumber": 4,
+							"number": 13,
+							"aired": "2008-12-11",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 422179,
+							"name": "Got the Babysitter Pregnant",
+							"seasonNumber": 4,
+							"number": 14,
+							"aired": "2009-01-08",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 424526,
+							"name": "Darnell Outed (1)",
+							"seasonNumber": 4,
+							"number": 15,
+							"aired": "2009-01-15",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 424527,
+							"name": "Darnell Outed (2)",
+							"seasonNumber": 4,
+							"number": 16,
+							"aired": "2009-01-22",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 432464,
+							"name": "Randy's List Item",
+							"seasonNumber": 4,
+							"number": 17,
+							"aired": "2009-02-05",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 432465,
+							"name": "Friends with Benefits",
+							"seasonNumber": 4,
+							"number": 18,
+							"aired": "2009-02-12",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 432466,
+							"name": "My Name is Alias",
+							"seasonNumber": 4,
+							"number": 19,
+							"aired": "2009-02-19",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 442213,
+							"name": "Chaz Dalton's Space Academy",
+							"seasonNumber": 4,
+							"number": 20,
+							"aired": "2009-03-05",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 442214,
+							"name": "Witch Lady",
+							"seasonNumber": 4,
+							"number": 21,
+							"aired": "2009-03-19",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 468951,
+							"name": "Pinky",
+							"seasonNumber": 4,
+							"number": 22,
+							"aired": "2009-03-26",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 468971,
+							"name": "Bullies",
+							"seasonNumber": 4,
+							"number": 23,
+							"aired": "2009-04-16",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 575571,
+							"name": "Gospel",
+							"seasonNumber": 4,
+							"number": 24,
+							"aired": "2009-04-23",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 575581,
+							"name": "Inside Probe (1)",
+							"seasonNumber": 4,
+							"number": 25,
+							"aired": "2009-04-30",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 575591,
+							"name": "Inside Probe (2)",
+							"seasonNumber": 4,
+							"number": 26,
+							"aired": "2009-05-07",
+							"runtime": 25,
+							"finaleType": null
+						},
+						{
+							"id": 575601,
+							"name": "Dodge's Dad",
+							"seasonNumber": 4,
+							"number": 27,
+							"aired": "2009-05-14",
+							"runtime": 25,
+							"finaleType": "series"
+						}
+					]
+				}
+			}
+		},
+		"episodeShow": {},
+		"seasonEpisodes": {},
+		"episodeIds": {}
+	},
+	"request": {
+		"name": "My Name Is Earl (2005) Season 1-4 S01-S04 (1080p Mixed x265 HEVC 10bit AAC 5.1 Silence) [QxR]",
+		"hash": "66e797203096bfa0125ea764473b6aaaf3b09226",
+		"imdbId": "tt0460091",
+		"files": [
+			{
+				"path": "My Name Is Earl (2005) - S03E01 - My Name Is Inmate 28301-016 (1) (1080p AMZN WEB-DL x265 Silence).mkv",
+				"folder": "My Name Is Earl (2005) Season 1-4 S01-S04 (1080p Mixed x265 HEVC 10bit AAC 5.1 Silence)"
+			},
+			{
+				"path": "My Name Is Earl (2005) - S03E02 - My Name Is Inmate 28301-016 (2) (1080p AMZN WEB-DL x265 Silence).mkv",
+				"folder": "My Name Is Earl (2005) Season 1-4 S01-S04 (1080p Mixed x265 HEVC 10bit AAC 5.1 Silence)"
+			},
+			{
+				"path": "My Name Is Earl (2005) - S03E07 - Our Other Cops is On! (1) (1080p AMZN WEB-DL x265 Silence).mkv",
+				"folder": "My Name Is Earl (2005) Season 1-4 S01-S04 (1080p Mixed x265 HEVC 10bit AAC 5.1 Silence)"
+			},
+			{
+				"path": "My Name Is Earl (2005) - S03E08 - Our Other Cops is On! (2) (1080p AMZN WEB-DL x265 Silence).mkv",
+				"folder": "My Name Is Earl (2005) Season 1-4 S01-S04 (1080p Mixed x265 HEVC 10bit AAC 5.1 Silence)"
+			}
+		],
+		"parts": true
+	}
+}

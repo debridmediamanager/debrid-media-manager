@@ -3933,6 +3933,23 @@ const holdsBoth = (whole: number | null, a: number | null, b: number | null) =>
 	Math.abs(whole! - (a! + b!)) <= 0.2 * (a! + b!) &&
 	whole! >= 1.5 * Math.max(a!, b!);
 
+/**
+ * TVDB's "X (1)" and "X (2)" in a row, and TMDB's one episode titled X: its two halves whatever the
+ * runtimes say. TMDB gives My Name Is Earl's S3E6 "Our Other Cops is On!" 39 minutes, one too few for
+ * `holdsBoth` on TVDB's 25 + 25.
+ */
+const titledHalves = (whole: ListedEpisode, first: ListedEpisode, second: ListedEpisode) => {
+	const stem = /^(.*\S)\s*\(1\)$/.exec(first.name)?.[1];
+	return (
+		stem !== undefined &&
+		fold(stem) !== '' &&
+		fold(whole.name) === fold(stem) &&
+		fold(second.name) === fold(`${stem} (2)`) &&
+		second.season === first.season &&
+		second.episode === first.episode + 1
+	);
+};
+
 /** One episode as long as several together: Samurai Jack's 72-minute "The Trilogy" on TMDB is TVDB's 24 + 24 + 24. */
 const holdsAll = (whole: number | null, parts: (number | null)[]) => {
 	if (!whole || parts.some((part) => !part)) return false;
@@ -4134,8 +4151,9 @@ export function alignTvdb(tvdb: ListedEpisode[], tmdb: ListedEpisode[], alternat
 			else if (
 				t.length === 2 &&
 				m.length === 1 &&
-				long(b[m[0]], 1) &&
-				holdsBoth(b[m[0]].runtime, a[t[0]].runtime, a[t[1]].runtime)
+				(titledHalves(b[m[0]], a[t[0]], a[t[1]]) ||
+					(long(b[m[0]], 1) &&
+						holdsBoth(b[m[0]].runtime, a[t[0]].runtime, a[t[1]].runtime)))
 			)
 				found.push([t[0], m[0], { part: 1 }], [t[1], m[0], { part: 2 }]);
 			// three of TVDB's or more on one of TMDB's as long as all of them together, in order, are its

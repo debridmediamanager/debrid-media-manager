@@ -188,6 +188,7 @@ import tvdbSegments from '@/test/fixtures/placement/tvdb-segments.json';
 import tvdbSpecialParts from '@/test/fixtures/placement/tvdb-special-in-parts.json';
 import tvdbSplitBroadcast from '@/test/fixtures/placement/tvdb-split-broadcast.json';
 import yearApart from '@/test/fixtures/placement/tvdb-title-a-year-apart.json';
+import tvdbTitledHalves from '@/test/fixtures/placement/tvdb-titled-halves.json';
 import tvdbTitlesApart from '@/test/fixtures/placement/tvdb-titles-dated-apart.json';
 import tvdbTitlesTmdbLacks from '@/test/fixtures/placement/tvdb-titles-tmdb-lacks.json';
 import tvdbWeekAfterSpecial from '@/test/fixtures/placement/tvdb-week-after-tmdb-special.json';
@@ -1233,6 +1234,23 @@ describe("TVDB's halves of a TMDB episode in a season numbered no further than T
 				(f.part ?? null) !== (untimed.files[n].part ?? null)
 		);
 		expect(moved.map((f) => f.path)).toEqual(['TBBT S12E23.mkv', 'TBBT S12E24.mkv']);
+	});
+});
+
+describe("TVDB's halves titled (1) and (2) of an episode TMDB gives a shorter runtime (My Name Is Earl, 2026-12-31)", () => {
+	// TVDB's S3E7-E8 "Our Other Cops is On! (1)" and "(2)" run 25 minutes each and TMDB gives its S3E6
+	// 39, one too few for halves told by runtime: both files came back as S3E6 with no part
+	it('places each on its part', async () => {
+		const { releases } = await placeWithIds(
+			[tvdbTitledHalves.request as PlaceRequest],
+			recordedSources(tvdbTitledHalves.answers)
+		);
+		expect(releases[0].files.map((f) => [f.season, f.episode, f.part ?? null])).toEqual([
+			[3, 1, 1],
+			[3, 1, 2],
+			[3, 6, 1],
+			[3, 6, 2],
+		]);
 	});
 });
 
