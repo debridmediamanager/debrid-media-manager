@@ -76,6 +76,9 @@ describe('the pages the app stores link to', () => {
 		expect(text).toMatch(/where you gave it permission to, which films and episodes you play/);
 		expect(text).toMatch(/offline or closed before that, the login can stay there/);
 		expect(text).toMatch(/demo films come from the Internet Archive/);
+		expect(text).toMatch(
+			/also holds what you saved on debridmediamanager.com, such as an Easynews login, your DMM API key/
+		);
 	});
 
 	// The App Store listing's Marketing URL. App Review rejected 1.3.0 four times under 5.6 ("features ... hidden

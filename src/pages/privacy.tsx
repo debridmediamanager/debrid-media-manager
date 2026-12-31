@@ -47,6 +47,11 @@ export default function PrivacyPage() {
 					server in Accounts, the app sends all of this there instead.
 				</p>
 				<p>
+					The saved copy also holds what you saved on debridmediamanager.com, such as an
+					Easynews login, your DMM API key, other accounts of a service and site settings.
+					The app gets these with the copy and saves them back with it.
+				</p>
+				<p>
 					When you disconnect a service in the app, the next sync removes its login from
 					the copies behind the services you still have connected; if the app is offline
 					or closed before that, the login can stay there. The copy behind the
