@@ -1,6 +1,7 @@
 import { RdOverallStats } from '@/services/database/rdOperational';
 import { repository } from '@/services/repository';
 import { redactCheck } from './redactResolveKey';
+import { getServerSpeed, type ServerSpeedSummary } from './serverSpeedCheck';
 
 import {
 	getStreamMetricsFromDb,
@@ -62,19 +63,22 @@ export interface RealDebridObservabilityStats {
 	workingStream: CompactWorkingStreamMetrics;
 	rdApi: RdOverallStats | null;
 	torrentio: TorrentioHealthMetrics | null;
+	/** Null until a run has finished, and when the last is over six hours old. */
+	serverSpeed?: ServerSpeedSummary | null;
 }
 
 /**
  * Gets Real-Debrid stream health stats from MySQL database.
  */
 export async function getRealDebridObservabilityStatsFromDb(): Promise<RealDebridObservabilityStats> {
-	const [streamMetrics, streamStatuses, recentChecks, rdStats, torrentioChecks] =
+	const [streamMetrics, streamStatuses, recentChecks, rdStats, torrentioChecks, serverSpeed] =
 		await Promise.all([
 			getStreamMetricsFromDb(),
 			getStreamStatusesFromDb(),
 			repository.getRecentStreamChecks(5),
 			repository.getRdStats(1),
 			repository.getRecentTorrentioChecks(5),
+			getServerSpeed(),
 		]);
 
 	// Extract working servers with latencies, sorted by latency (fastest first)
@@ -106,6 +110,7 @@ export async function getRealDebridObservabilityStatsFromDb(): Promise<RealDebri
 			})),
 		},
 		rdApi: rdStats,
+		serverSpeed,
 		torrentio: {
 			inProgress: isTorrentioHealthCheckInProgress(),
 			recentChecks: torrentioChecks.map(redactCheck).map((check) => ({

@@ -25,6 +25,9 @@ const filingMocks = vi.hoisted(() => ({
 	fileCompletedTransfers: vi.fn(),
 }));
 
+const speedMocks = vi.hoisted(() => ({ startServerSpeedCheck: vi.fn() }));
+
+vi.mock('@/lib/observability/serverSpeedCheck', () => speedMocks);
 vi.mock('@/lib/observability/streamServersHealth', () => healthMocks);
 vi.mock('@/lib/observability/torrentioHealth', () => torrentioMocks);
 vi.mock('@/services/repository', () => repositoryMocks);
@@ -68,6 +71,20 @@ beforeEach(() => {
 });
 
 describe('API /api/observability/cron', () => {
+	it('offers the speed check every tick, but never to a caller without the secret', async () => {
+		process.env.CRON_SECRET = 's';
+		await handler(
+			createMockRequest({ method: 'POST', query: { secret: 'wrong' } }),
+			createMockResponse()
+		);
+		expect(speedMocks.startServerSpeedCheck).not.toHaveBeenCalled();
+		await handler(
+			createMockRequest({ method: 'POST', query: { secret: 's' } }),
+			createMockResponse()
+		);
+		expect(speedMocks.startServerSpeedCheck).toHaveBeenCalledTimes(1);
+	});
+
 	it('sweeps for fake releases, and a failed sweep fails nothing else', async () => {
 		process.env.CRON_SECRET = 's';
 		const run = async () => {

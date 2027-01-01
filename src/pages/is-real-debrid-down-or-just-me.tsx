@@ -1,4 +1,5 @@
 import { PageHeader } from '@/components/PageHeader';
+import { ServerSpeedCard } from '@/components/observability/ServerSpeedCard';
 import { useConnectivity } from '@/hooks/useConnectivity';
 import type { RealDebridObservabilityStats } from '@/lib/observability/getRealDebridObservabilityStats';
 import type { LucideIcon } from 'lucide-react';
@@ -534,6 +535,8 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 						</div>
 					</div>
 
+					{stats.serverSpeed && <ServerSpeedCard speed={stats.serverSpeed} />}
+
 					<div className="rounded-lg border border-gray-700 bg-gray-800/50 p-4">
 						<h3 className="flex items-center gap-2 text-lg font-medium text-white">
 							<span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
@@ -573,7 +576,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 							>
 								Torrentio
 							</a>{' '}
-							availability.
+							availability, and measure download speed once an hour.
 						</p>
 					</div>
 				</div>

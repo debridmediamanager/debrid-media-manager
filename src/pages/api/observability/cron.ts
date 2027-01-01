@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 
+import { startServerSpeedCheck } from '@/lib/observability/serverSpeedCheck';
 import { runHealthCheckNow } from '@/lib/observability/streamServersHealth';
 import { runTorrentioHealthCheckNow } from '@/lib/observability/torrentioHealth';
 import {
@@ -79,6 +80,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 			error: 'Unauthorized',
 		});
 	}
+
+	// Takes minutes, once an hour, so nothing here waits for it.
+	startServerSpeedCheck();
 
 	try {
 		// Run the Real-Debrid and Torrentio health checks in parallel. They touch
