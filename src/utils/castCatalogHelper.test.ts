@@ -172,7 +172,7 @@ describe('castCatalogHelper', () => {
 			id
 				? [
 						{
-							url: `https://origin.example/api/stremio/user-1/play/${id}`,
+							url: `https://origin.example/api/stremio/user-1/play/${id}?torrentId=torrent`,
 							behaviorHints: { bingeGroup: 'dmm:torrent' },
 						},
 					]

@@ -223,8 +223,9 @@ describe('DMM Cast library art, from a recorded Real-Debrid library', () => {
 		}
 	});
 
-	it('gives the opened release the same art and normalizes only playback ids', async () => {
-		const result = await getDMMTorrent(CAST_USER, 'X2ILDQNYFYOHM', 'rd-api-key');
+	it('keeps the opened release art and includes torrent context with normalized playback ids', async () => {
+		const torrentId = 'X2ILDQNYFYOHM';
+		const result = await getDMMTorrent(CAST_USER, torrentId, 'rd-api-key');
 
 		expect(result.status).toBe(200);
 		expect((result as any).data).toEqual({
@@ -235,7 +236,7 @@ describe('DMM Cast library art, from a recorded Real-Debrid library', () => {
 					...video,
 					streams: video.streams.map((stream) => ({
 						...stream,
-						url: stream.url.replace(/(\/play\/[A-Za-z0-9]{13})[A-Za-z0-9]*$/, '$1'),
+						url: `${stream.url.replace(/(\/play\/[A-Za-z0-9]{13})[A-Za-z0-9]*$/, '$1')}?torrentId=${torrentId}`,
 					})),
 				})),
 				imdb_id: 'tt0816692',

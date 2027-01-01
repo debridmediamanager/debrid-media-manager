@@ -116,7 +116,7 @@ export async function getDMMTorrent(userid: string, torrentID: string, token: st
 				title: `${file.path.startsWith('/') ? file.path.substring(1) : file.path} - ${(file.bytes / 1024 / 1024 / 1024).toFixed(2)} GB`,
 				streams: [
 					{
-						url: `${process.env.DMM_ORIGIN}/api/stremio/${userid}/play/${id}`,
+						url: `${process.env.DMM_ORIGIN}/api/stremio/${userid}/play/${id}?torrentId=${encodeURIComponent(torrentID)}`,
 						behaviorHints: {
 							bingeGroup: `dmm:${torrentID}`,
 						},
