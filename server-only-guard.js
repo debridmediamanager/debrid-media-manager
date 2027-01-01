@@ -8,6 +8,10 @@ const SERVER_ONLY = [
 	[/[\\/]node_modules[\\/](?:@prisma|\.prisma)[\\/]/, 'Prisma'],
 	[/[\\/]crypto-browserify[\\/]/, "a polyfill of node's crypto"],
 	[/[\\/]stream-browserify[\\/]/, "a polyfill of node's stream"],
+	[
+		/[\\/]src[\\/]services[\\/]books[\\/]language\.ts$/,
+		"a list of language names Chromium's Intl lacks",
+	],
 	[/[\\/]node_modules[\\/]moment[\\/]/, 'moment (see browser-moment.js)'],
 ];
 

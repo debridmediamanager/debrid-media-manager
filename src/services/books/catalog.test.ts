@@ -32,7 +32,7 @@ describe('searchBooks ranking', () => {
 		vi.resetModules();
 		const queryRaw = vi.fn();
 		vi.doMock('@/utils/prisma', () => ({ prisma: { $queryRaw: queryRaw } }));
-		const book = (id: number, cachedPm: number) => ({
+		const book = (id: number, cachedPm: number, language: string) => ({
 			id,
 			md5: null,
 			btih: 'b'.repeat(40),
@@ -44,19 +44,19 @@ describe('searchBooks ranking', () => {
 			author: 'Frank Herbert',
 			year: '',
 			ext: 'epub',
-			language: '',
+			language,
 			collection: 'zlib',
 			cachedTb: 0,
 			cachedPm,
 			cachedAd: 0,
 		});
 		// The fulltext order put the copy no service holds first.
-		queryRaw.mockResolvedValue([book(1, 0), book(2, 1)]);
+		queryRaw.mockResolvedValue([book(1, 0, 'other'), book(2, 1, 'eng; fre')]);
 		const { searchBooks } = await import('./catalog');
 		const found = (await searchBooks('Dune'))!.results;
-		expect(found.map((b) => [b.id, b.providers])).toEqual([
-			[2, ['pm']],
-			[1, []],
+		expect(found.map((b) => [b.id, b.providers, b.language])).toEqual([
+			[2, ['pm'], 'English, French'],
+			[1, [], ''],
 		]);
 		const sql = queryRaw.mock.calls[0][0] as { strings: string[] };
 		const text = sql.strings.join('?');

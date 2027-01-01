@@ -147,7 +147,11 @@ function groupCopies(results: BookResult[]) {
 				return { copy, provider, number };
 			})
 		);
-		return { book: copies[0], sources };
+		return {
+			book: copies[0],
+			language: copies.find((copy) => copy.language)?.language,
+			sources,
+		};
 	});
 }
 
@@ -486,7 +490,7 @@ export default function BooksPage() {
 				)}
 			{isSponsor && doi && !loading && <OpenAlexPdf key={doi} doi={doi} />}
 			<ul className="flex flex-col gap-2" data-testid="books-results">
-				{groupCopies(results).map(({ book, sources }) => (
+				{groupCopies(results).map(({ book, language, sources }) => (
 					<li
 						key={book.id}
 						className="min-w-0 rounded border border-gray-700 bg-gray-800/60 px-3 py-2 break-words"
@@ -496,6 +500,7 @@ export default function BooksPage() {
 							{[
 								book.author,
 								book.year,
+								language,
 								book.ext.toUpperCase() || 'PDF/EPUB',
 								formatSize(book.size),
 								COLLECTION_LABEL[book.collection] ?? book.collection,

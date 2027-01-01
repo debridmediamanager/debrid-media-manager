@@ -3,6 +3,7 @@ import { getBlocklist, isHashBlocked } from '@/services/takedown/blocklist';
 import { prisma } from '@/utils/prisma';
 import { Prisma } from '@prisma/client';
 import { doiTitles, parseDoi } from './doi';
+import { bookLanguageLabel } from './language';
 import { BookProvider, ENABLED_PROVIDERS } from './providers';
 
 /**
@@ -55,6 +56,7 @@ export type BookResult = {
 	author: string;
 	year: string;
 	ext: string;
+	/** Ready to show, e.g. `English, French`; empty when the catalog does not know. */
 	language: string;
 	size: number;
 	collection: string;
@@ -174,7 +176,7 @@ export async function searchBooks(
 			author: r.author,
 			year: r.year,
 			ext: r.ext,
-			language: r.language,
+			language: bookLanguageLabel(r.language),
 			size: Number(r.size),
 			collection: r.collection,
 			providers: providersOf(r),
