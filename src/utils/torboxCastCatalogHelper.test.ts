@@ -15,6 +15,7 @@ vi.mock('@/services/torbox', () => ({
 
 import { repository as db } from '@/services/repository';
 import { getTorrentList, getUsenetList, getWebDownloadList } from '@/services/torbox';
+import { _resetLibraryCopiesForTest } from '@/services/torboxLibraryCopy';
 import type { TorBoxResponse, TorBoxTorrentInfo, TorBoxWebDownload } from '@/services/types';
 import { getTorBoxDMMLibrary, getTorBoxDMMTorrent, PAGE_SIZE } from './torboxCastCatalogHelper';
 
@@ -23,6 +24,7 @@ const READY = { download_finished: true, download_present: true };
 describe('torboxCastCatalogHelper', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+		_resetLibraryCopiesForTest();
 		process.env.DMM_ORIGIN = 'https://debridmediamanager.com';
 		// Most cases are about torrents; the merged web-download list is opted into.
 		vi.mocked(getWebDownloadList).mockResolvedValue({ success: true, data: [] } as any);
@@ -279,6 +281,7 @@ describe('torboxCastCatalogHelper web downloads', () => {
 
 	beforeEach(() => {
 		vi.clearAllMocks();
+		_resetLibraryCopiesForTest();
 		process.env.DMM_ORIGIN = 'https://debridmediamanager.com';
 		vi.mocked(db.getTorBoxCastProfile).mockResolvedValue({ apiKey: 'key' } as any);
 		vi.mocked(getUsenetList).mockResolvedValue({ success: true, data: [] } as any);
@@ -328,16 +331,17 @@ describe('torboxCastCatalogHelper web downloads', () => {
 		);
 	});
 
-	it('skips the torrent call entirely when web downloads fill the page', async () => {
+	it('fills a page from web downloads alone', async () => {
 		vi.mocked(getWebDownloadList).mockResolvedValue({
 			success: true,
 			data: webDownloads(PAGE_SIZE),
 		} as any);
+		vi.mocked(getTorrentList).mockResolvedValue({ success: true, data: torrents(3) } as any);
 
 		const result = await getTorBoxDMMLibrary('user1', 1);
 		if ('error' in result) throw new Error(result.error);
 
-		expect(getTorrentList).not.toHaveBeenCalled();
+		expect(result.data.metas.every((m) => m.id.startsWith('dmm-tb:w'))).toBe(true);
 		expect(result.data.hasMore).toBe(true);
 	});
 
@@ -383,6 +387,7 @@ describe('torboxCastCatalogHelper web downloads', () => {
 describe('torboxCastCatalogHelper usenet downloads', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+		_resetLibraryCopiesForTest();
 		process.env.DMM_ORIGIN = 'https://debridmediamanager.com';
 		vi.mocked(db.getTorBoxCastProfile).mockResolvedValue({ apiKey: 'key' } as any);
 		vi.mocked(getWebDownloadList).mockResolvedValue({ success: true, data: [] } as any);
@@ -466,6 +471,7 @@ describe('torboxCastCatalogHelper library art', () => {
 
 	beforeEach(() => {
 		vi.clearAllMocks();
+		_resetLibraryCopiesForTest();
 		process.env.DMM_ORIGIN = 'https://debridmediamanager.com';
 		vi.mocked(db.getTorBoxCastProfile).mockResolvedValue({ apiKey: 'key' } as any);
 		vi.mocked(db.identifyLibraryHashes).mockResolvedValue(

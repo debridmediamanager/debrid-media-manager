@@ -1,4 +1,5 @@
 import { getTorrentList, getUsenetList, getWebDownloadList } from '@/services/torbox';
+import { _resetLibraryCopiesForTest } from '@/services/torboxLibraryCopy';
 import type { TorBoxTorrentInfo } from '@/services/types';
 import { UserTorrentStatus } from '@/torrent/userTorrent';
 import { beforeEach, expect, it, vi } from 'vitest';
@@ -26,6 +27,7 @@ const ok = <T>(data: T) => ({ success: true, error: null, detail: '', data });
 
 beforeEach(() => {
 	vi.clearAllMocks();
+	_resetLibraryCopiesForTest();
 	vi.mocked(getTorrentList).mockResolvedValue(ok([expired]));
 	vi.mocked(getWebDownloadList).mockResolvedValue(ok([]));
 	vi.mocked(getUsenetList).mockResolvedValue(ok([]));
