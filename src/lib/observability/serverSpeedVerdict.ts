@@ -10,6 +10,8 @@ export interface SpeedStep {
 	/** Seconds to the first byte, and to the end. */
 	ttfb: number;
 	total: number;
+	/** Seconds of one round trip to the server, from the time to connect. */
+	rtt?: number;
 }
 
 export interface SpeedReading {
@@ -18,6 +20,8 @@ export interface SpeedReading {
 	file: string;
 	/** Mbit/s of the last step reached; null when the server never answered. */
 	mbps: number | null;
+	/** One round trip in milliseconds; set for country servers, judged by their distance. */
+	rttMs?: number;
 	/** Settled by a second measurement; judged from `mbps` alone when unset. */
 	bad?: boolean;
 }
@@ -38,8 +42,8 @@ export interface ServerSpeed {
 const SLOW_SHARE = 0.25;
 /** At or above this a server is never called slow: it plays any film. */
 const NEVER_SLOW_MBPS = 250;
-/** One slow file in ten is chance: four good servers had exactly one on 2027-01-02. */
-const CHANCE_SHARE = 0.1;
+/** With this many files, one slow one is chance: four good servers had one on 2027-01-02. */
+const CHANCE_FROM_FILES = 5;
 /** From this share of the files on, the server itself is slow or down. */
 const MOST_FILES = 0.5;
 
@@ -64,6 +68,32 @@ export function stepsToMbps(steps: SpeedStep[]): number | null {
 	return (last.bytes * 8) / 1e6 / Math.max(seconds, 0.001);
 }
 
+/** Country servers are named after an airport ("nyk1"), the others are numbers. */
+export const isCountryServer = (server: string) => /^[a-z]/.test(server);
+
+/** The shortest round trip seen, so that a busy moment does not read as distance. */
+export function stepsToRttMs(steps: SpeedStep[]): number | undefined {
+	const trips = steps.flatMap((s) => (s.rtt ? [s.rtt * 1000] : []));
+	return trips.length > 0 ? Math.min(...trips) : undefined;
+}
+
+/**
+ * What readings of one file are compared by. One connection carries a fixed amount per round
+ * trip, so a healthy country server gives a speed that falls with distance: 220 Mbit/s from
+ * Tel Aviv and 60 from Sao Paulo, but the same speed times round trip within a few percent.
+ */
+function score(reading: SpeedReading): number | null {
+	return reading.mbps === null ? null : reading.mbps * (reading.rttMs ?? 1);
+}
+
+/** Country servers and numbered ones are compared among themselves. */
+const peers = (reading: SpeedReading) =>
+	`${isCountryServer(reading.server) ? 'country' : 'numbered'} ${reading.file}`;
+
+/** The median a reading is compared with, from `fileMedians`. */
+export const medianFor = (reading: SpeedReading, medians: Map<string, number | null>) =>
+	medians.get(peers(reading)) ?? null;
+
 /**
  * Whether a reading is bad for its file. Compared with the other servers' readings of the
  * same file, never with a fixed speed: one file gave about 100 Mbit/s from all servers,
@@ -73,15 +103,16 @@ export function isTroubled(reading: SpeedReading, fileMedian: number | null): bo
 	// Hardly moving is bad even when it is so for most servers, and the median is 0 too.
 	if (reading.mbps === null || reading.mbps < 1) return true;
 	if (fileMedian === null || reading.mbps >= NEVER_SLOW_MBPS) return false;
-	return reading.mbps < fileMedian * SLOW_SHARE;
+	return (score(reading) ?? 0) < fileMedian * SLOW_SHARE;
 }
 
 export function fileMedians(readings: SpeedReading[]): Map<string, number | null> {
 	const byFile = new Map<string, number[]>();
-	for (const { file, mbps } of readings) {
-		const list = byFile.get(file) ?? [];
-		if (mbps !== null) list.push(mbps);
-		byFile.set(file, list);
+	for (const reading of readings) {
+		const list = byFile.get(peers(reading)) ?? [];
+		const value = score(reading);
+		if (value !== null) list.push(value);
+		byFile.set(peers(reading), list);
 	}
 	return new Map([...byFile].map(([file, list]) => [file, median(list)]));
 }
@@ -125,14 +156,14 @@ export function judgeServers(readings: SpeedReading[]): ServerSpeed[] {
 		[...byServer].map(([server, own]): ServerSpeed => {
 			const failedFiles = own.filter((r) => r.mbps === null).length;
 			const troubled = own.filter(
-				(r) => r.bad ?? isTroubled(r, medians.get(r.file) ?? null)
+				(r) => r.bad ?? isTroubled(r, medianFor(r, medians))
 			).length;
 			const verdict: SpeedVerdict =
 				failedFiles >= own.length * MOST_FILES
 					? 'down'
 					: troubled >= own.length * MOST_FILES
 						? 'slow'
-						: troubled > own.length * CHANCE_SHARE
+						: troubled > (own.length >= CHANCE_FROM_FILES ? 1 : 0)
 							? 'some'
 							: 'fast';
 			const mbps = median(own.flatMap((r) => (r.mbps === null ? [] : [r.mbps])));

@@ -8,7 +8,7 @@ import {
 	getServerSpeed,
 	measureServers,
 	onServer,
-	parseNumberedServers,
+	parseServers,
 	runServerSpeedCheck,
 	STEPS_MB,
 	type DownloadStep,
@@ -58,11 +58,13 @@ const at =
 		return { mb, status: 206, bytes: mb * 1e6, ttfb: 0, total: (mb * 8) / speed };
 	};
 
+const countryUrl = 'https://hkg1-4.download.real-debrid.com/d/ABC/x.mkv';
 const file = { url: 'https://41-4.download.real-debrid.com/d/ABC/x.mkv', size: 5e9 };
 
 describe('servers', () => {
-	it('takes each numbered server with an IPv4 address once, and no location server', () => {
-		expect(parseNumberedServers(LIST)).toEqual(['20', '21']);
+	it('takes every server with an IPv4 address once, every one of a country too', () => {
+		const more = `${LIST}\nakl2-4.download.real-debrid.com|79.127.173.210\nrbx.download.real-debrid.com|91.134.74.167`;
+		expect(parseServers(more).map((s) => s.id)).toEqual(['20', '21', 'akl1', 'akl2', 'rbx']);
 	});
 	it('asks another server for the same link', () => {
 		expect(onServer(file.url, '20')).toBe('https://20-4.download.real-debrid.com/d/ABC/x.mkv');
@@ -201,7 +203,7 @@ describe('runServerSpeedCheck', () => {
 						}))
 					);
 				}
-				return Response.json({ download: file.url, filesize: 5e9 });
+				return Response.json({ download: countryUrl, filesize: 5e9 });
 			})
 		);
 	});
@@ -220,9 +222,10 @@ describe('runServerSpeedCheck', () => {
 		).toBe('done');
 		const speed = await getServerSpeed(store());
 		expect(speed?.files).toBe(10);
-		expect(speed?.servers.map((s) => s.server)).toEqual(['20', '21']);
+		expect(speed?.countryFiles).toBe(5);
+		expect(speed?.servers.map((s) => s.server)).toEqual(['20', '21', 'akl1']);
 		expect(JSON.stringify(speed)).not.toMatch(/Title|real-debrid|mkv/);
-		expect(redis.booked()).toBe(20 * ALL_STEPS);
+		expect(redis.booked()).toBe(25 * ALL_STEPS);
 	});
 
 	it('runs once an hour whichever replica is asked', async () => {

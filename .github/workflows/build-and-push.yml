@@ -86,6 +86,12 @@ jobs:
                       [ "$i" = 120 ] && { echo "dmm_web did not converge in 10 minutes"; exit 1; }
                       sleep 5
                   done
+                  # Nothing else notices when the server checks have no service to run in.
+                  for i in $(seq 48); do
+                      docker service ps dmm_checks -f desired-state=running --format '{{.Image}} {{.CurrentState}}' | grep -q "^$want Running" && break
+                      [ "$i" = 48 ] && { echo "dmm_checks does not run this commit"; exit 1; }
+                      sleep 5
+                  done
                   # Restart Tor only when its image changed: a restart costs a minute of bootstrap.
                   running=$(docker inspect --format '{{.Image}}' "$(docker ps -q -f name=dmm_tor | head -1)" 2>/dev/null || true)
                   [ "$running" = "$(docker image inspect --format '{{.Id}}' dmm-tor:latest)" ] || docker service update --image dmm-tor:latest --force dmm_tor

@@ -13,7 +13,7 @@ describe('ServerSpeedCard', () => {
 	it('groups servers by verdict and says for how many files', () => {
 		const { container, getByText, getByTitle, queryByText } = render(
 			<ServerSpeedCard
-				answering={{ workingServers: [], failedServers: [] }}
+				answering={{ failedServers: [] }}
 				speed={{
 					checkedAt: 0,
 					files: 10,
@@ -37,31 +37,33 @@ describe('ServerSpeedCard', () => {
 
 	const host = (id: string) => `${id}-4.download.real-debrid.com`;
 
-	it('counts locations and names one that does not answer', () => {
+	it('shows main and country servers apart', () => {
 		const { container, getByText } = render(
 			<ServerSpeedCard
-				speed={{ checkedAt: 0, files: 10, servers: [server('20', { verdict: 'down' })] }}
-				answering={{
-					workingServers: [{ server: host('nyk1') }, { server: host('rbx') }],
-					failedServers: [host('akl1'), host('20')],
+				speed={{
+					...{ checkedAt: 0, files: 10, countryFiles: 5 },
+					servers: [
+						server('20', { verdict: 'down' }),
+						server('chi1', { verdict: 'slow', mbps: 2, slowFiles: 4, files: 5 }),
+						server('nyk1', { mbps: 160 }),
+					],
 				}}
+				answering={{ failedServers: [host('20')] }}
 			/>
 		);
-		expect(getByText('Locations not answering (1)')).toBeTruthy();
-		expect(getByText('AKL1')).toBeTruthy();
+		expect(container.textContent).toContain('Main servers0/1fast');
+		expect(container.textContent).toContain('Country servers1/2normal for their distance');
+		expect(getByText('CHI1').textContent).toBe('CHI12 Mbit/s');
 		expect(getByText('Not answering (1)')).toBeTruthy();
-		expect(container.textContent).toContain('2 of 3 locations worldwide answer');
 		expect(container.textContent).not.toContain('600 Mbit/s');
+		expect(container.textContent).not.toContain('Servers not answering');
 	});
 
 	it('still names servers that do not answer when there is no speed result', () => {
 		const { getByText } = render(
-			<ServerSpeedCard
-				speed={null}
-				answering={{ workingServers: [], failedServers: [host('20')] }}
-			/>
+			<ServerSpeedCard speed={null} answering={{ failedServers: [host('20')] }} />
 		);
-		expect(getByText('no recent speed test')).toBeTruthy();
+		expect(getByText('No recent speed test')).toBeTruthy();
 		expect(getByText('Servers not answering (1)')).toBeTruthy();
 		expect(getByText('20')).toBeTruthy();
 	});

@@ -119,6 +119,14 @@ describe('RealDebridStatusPage client refresh', () => {
 		['two slow servers', 2, 53, {}, 'Real-Debrid is Operational', '2 servers are slow.'],
 		['a fifth of them slow', 12, 53, {}, 'Real-Debrid is Partially Degraded', '12 servers'],
 		['every server slow', 29, 29, {}, 'Real-Debrid is Partially Degraded', '29 servers'],
+		[
+			'slow servers it did not ask now',
+			12,
+			29,
+			{ workingServers: [] },
+			'Real-Debrid is Operational',
+			'are answering.$',
+		],
 		['a check that stopped', 0, 53, { stale: true }, 'Waiting for data', 'No recent check'],
 	])('with %s', async (_name, slowCount, total, over, headline, line) => {
 		setMockFetch(
@@ -131,6 +139,10 @@ describe('RealDebridStatusPage client refresh', () => {
 						workingStream: {
 							...buildWorkingStream(),
 							...{ working: total, total, rate: 1 },
+							workingServers: slow(slowCount).servers.map(({ server }) => ({
+								server: `${server}-4.download.real-debrid.com`,
+								latencyMs: 1,
+							})),
 							...over,
 						},
 					}),

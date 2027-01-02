@@ -30,11 +30,27 @@ describe('production web service', () => {
 		expect(webServiceBlock()).toMatch(/restart_policy:\n(?:\s*#.*\n)*\s+condition: any\n/);
 	});
 
-	it.each(['web', 'redis', 'logship'])('restarts %s after any exit, clean or not', (name) => {
-		const restart = serviceBlock(name).match(
-			/restart_policy:\n(?:\s*#.*\n)*\s+condition: (\S+)/
-		);
-		expect(restart?.[1] ?? 'any').toBe('any');
+	it.each(['web', 'redis', 'logship', 'checks'])(
+		'restarts %s after any exit, clean or not',
+		(name) => {
+			const restart = serviceBlock(name).match(
+				/restart_policy:\n(?:\s*#.*\n)*\s+condition: (\S+)/
+			);
+			expect(restart?.[1] ?? 'any').toBe('any');
+		}
+	);
+
+	// A replica that ran them froze, missed its probes and was killed on 2027-01-02.
+	it('runs the Real-Debrid server checks outside web, in a limited service', () => {
+		expect(webServiceBlock()).toContain('- SERVER_CHECKS_URL=http://checks:3000\n');
+		const checks = serviceBlock('checks');
+		expect(checks).not.toContain('SERVER_CHECKS_URL');
+		expect(checks).not.toContain('ports:');
+		const workflow = readFileSync(join(root, '.github/workflows/build-and-push.yml'), 'utf8');
+		expect(workflow).toContain('docker service ps dmm_checks');
+		expect(checks).toMatch(/limits:\n\s+cpus: '4'\n\s+memory: 1G\n/);
+		const image = (block: string) => block.match(/image: (\S+)/)?.[1];
+		expect(image(checks)).toBe(image(webServiceBlock()));
 	});
 
 	it('tolerates a single slow health probe', () => {

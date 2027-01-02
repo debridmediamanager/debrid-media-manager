@@ -42,7 +42,7 @@ lax1-6.download.real-debrid.com|2a02:6ea0:c867::161
 lax2-4.download.real-debrid.com|143.244.49.162
 tyo1-4.download.real-debrid.com|143.244.40.65
 tyo1-6.download.real-debrid.com|2a02:6ea0:d34b::65`;
-// Locations, IPv4 only and the lowest of each: akl1, chi1, lax1, tyo1. Numbered: 20.
+const ALL = ['20', 'akl1', 'chi1', 'chi2', 'chi3', 'lax1', 'lax2', 'tyo1'];
 
 function mockResponse(status: number, headers: MockHeaders = {}, body?: object | string) {
 	const normalized: Record<string, string> = {};
@@ -76,14 +76,18 @@ function mockServerListResponse() {
 	return mockResponse(200, {}, FAKE_SERVERS_TXT);
 }
 
-function createFetchMock(options?: { unrestrictFails?: boolean }) {
+function createFetchMock(options?: {
+	unrestrictFails?: boolean;
+	onCountry?: (ip: string) => boolean;
+}) {
 	return vi.fn().mockImplementation(async (url: string, init?: RequestInit) => {
 		if (url.includes('supabase.co')) return mockServerListResponse();
 		if (options?.unrestrictFails) return mockResponse(503, {});
-		// A link for an address comes back on that server, as Real-Debrid makes it.
-		const ip = new URLSearchParams(init?.body as string).get('ip');
-		const host = ip && FAKE_SERVERS_TXT.split('\n').find((l) => l.endsWith(`|${ip}`));
-		return mockUnrestrictResponse(host ? host.split('.')[0] : '41-4');
+		// As recorded: the address of some country servers gets a link for server 131.
+		const ip = new URLSearchParams(init?.body as string).get('ip') ?? '';
+		return mockUnrestrictResponse(
+			options?.onCountry?.(ip) === false || !ip ? '131-4' : 'hkg1-4'
+		);
 	});
 }
 
@@ -119,29 +123,41 @@ describe('streamServersHealth', () => {
 		};
 	}
 
-	it('takes one IPv4 server per location and every numbered server', async () => {
-		const servers = await __testing.fetchServers();
-		expect(servers.locations.map((s) => s.host.split('-4.')[0])).toEqual([
-			'akl1',
-			'chi1',
-			'lax1',
-			'tyo1',
-		]);
-		expect(servers.numbered).toEqual(['20']);
-	});
+	const hosts = (download: ReturnType<typeof vi.fn<DownloadStep>>) =>
+		download.mock.calls.map(([url]) => new URL(url).hostname.split('-4.')[0]).sort();
 
-	it('reads 1 MB from each on the link that server accepts, and records it everywhere', async () => {
+	it('reads 1 MB from every server in the list, under its own name', async () => {
 		const download = vi.fn<DownloadStep>(async (_url, _offset, mb) => answer(mb));
 		const { ok, repository } = await run(download);
-		expect(ok.sort()).toEqual(['20', 'akl1', 'chi1', 'lax1', 'tyo1']);
-		expect(
-			download.mock.calls.map(([url]) => new URL(url).hostname.split('-4.')[0]).sort()
-		).toEqual(['20', 'akl1', 'chi1', 'lax1', 'tyo1']);
+		expect(ok.sort()).toEqual(ALL);
+		// The link came back on hkg1; asking that would count one server eight times.
+		expect(hosts(download)).toEqual(ALL);
 		expect(download.mock.calls.every(([, , mb]) => mb === 1)).toBe(true);
 		const snapshot = vi.mocked(repository.recordStreamHealthSnapshot).mock.calls[0][0];
-		expect(snapshot).toMatchObject({ totalServers: 5, workingServers: 5, failedServers: [] });
+		expect(snapshot).toMatchObject({ totalServers: 8, workingServers: 8, failedServers: [] });
 		expect(repository.recordServerReliability).toHaveBeenCalled();
 		expect(repository.recordStreamCheckResult).toHaveBeenCalled();
+	});
+
+	it('tries another address when the first gets a link for numbered servers only', async () => {
+		const onCountry = (ip: string) => ip !== '79.127.173.209';
+		globalThis.fetch = createFetchMock({ onCountry }) as unknown as typeof fetch;
+		const download = vi.fn<DownloadStep>(async (_url, _offset, mb) => answer(mb));
+		expect((await run(download)).ok.sort()).toEqual(ALL);
+	});
+
+	it('tries another address when the first is refused every time', async () => {
+		const real = createFetchMock();
+		globalThis.fetch = vi.fn(async (url: string, init?: RequestInit) =>
+			String(init?.body).includes('79.127.173.209') ? mockResponse(403, {}) : real(url, init)
+		) as unknown as typeof fetch;
+		expect((await run(async (_url, _offset, mb) => answer(mb))).ok.sort()).toEqual(ALL);
+	});
+
+	it('says nothing about country servers when no link works there', async () => {
+		globalThis.fetch = createFetchMock({ onCountry: () => false }) as unknown as typeof fetch;
+		const { ok, failed } = await run(async (_url, _offset, mb) => answer(mb));
+		expect([ok, failed]).toEqual([['20'], []]);
 	});
 
 	it('asks a failed server once more, and fails it only when both fail', async () => {
@@ -170,7 +186,7 @@ describe('streamServersHealth', () => {
 		globalThis.fetch = createFetchMock({ unrestrictFails: true }) as unknown as typeof fetch;
 		const download = vi.fn<DownloadStep>();
 		const { failed } = await run(download);
-		expect(failed.map((r) => r.error)).toEqual(Array(5).fill('Unrestrict HTTP 503'));
+		expect(failed.map((r) => r.error)).toEqual(Array(8).fill('Unrestrict HTTP 503'));
 		expect(download).not.toHaveBeenCalled();
 	});
 
@@ -178,8 +194,9 @@ describe('streamServersHealth', () => {
 		const real = createFetchMock();
 		let refused = 0;
 		globalThis.fetch = vi.fn(async (url: string, init?: RequestInit) => {
-			const shared = url.includes('/unrestrict/') && !String(init?.body).includes('ip=');
-			return shared && refused++ === 0 ? mockResponse(503, {}) : real(url, init);
+			return url.includes('/unrestrict/') && refused++ === 0
+				? mockResponse(503, {})
+				: real(url, init);
 		}) as unknown as typeof fetch;
 		const { failed } = await run(async (_url, _offset, mb) => answer(mb));
 		expect(failed).toEqual([]);

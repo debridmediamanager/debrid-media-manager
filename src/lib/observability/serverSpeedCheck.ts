@@ -1,23 +1,28 @@
-// Hourly speed check of Real-Debrid's numbered download servers, the ones that serve most
-// films. streamServersHealth only asks whether servers answer, and one that answers but
-// crawls passes that: on 2027-01-01 servers 20 and 21 gave one film
+// Hourly speed check of every Real-Debrid download server: the numbered ones that serve most
+// films, and the ones in each country. streamServersHealth only asks whether servers answer,
+// and one that answers but crawls passes that: on 2027-01-01 servers 20 and 21 gave one film
 // 0.5 to 16 Mbit/s and the status page showed nothing.
 //
 // Each server sends 1, 2, 4, 8, 16 and 32 MB of each test file, one request after another,
-// with SERVERS_AT_ONCE servers in parallel. A bad result is measured again at the end of the
-// run and only counts when both are bad.
+// with several servers in parallel. A bad result is measured again at the end and only counts
+// when both are bad.
 //
-// Every download runs in a curl process of its own: read through fetch, about 1.7 Gbit/s
-// would pass through the event loop that answers page requests.
+// Every download is a curl process, and starting one stops the whole Node process while its
+// memory is mapped: 1 to 2 s per check in a web replica of 1.5 GB, which failed its health
+// probes and was killed on 2027-01-02. So production runs this in a small service of its own
+// (serverChecks.ts), never in a web replica.
 
 import { spawn } from 'child_process';
 import Redis from 'ioredis';
 
 import {
 	fileMedians,
+	isCountryServer,
 	isTroubled,
 	judgeServers,
+	medianFor,
 	stepsToMbps,
+	stepsToRttMs,
 	type ServerSpeed,
 	type SpeedReading,
 	type SpeedStep,
@@ -34,7 +39,11 @@ const BYTES_PER_LADDER = STEPS_MB.reduce((sum, mb) => sum + mb, 0) * MB;
 const STEP_SECONDS = 6;
 /** Measured 2027-01-02: nothing is refused at 32, but each read gets half the speed. */
 const SERVERS_AT_ONCE = 16;
+/** Distance holds these to about 100 Mbit/s each, so more of them fit. */
+const COUNTRY_SERVERS_AT_ONCE = 32;
 const MAX_FILES = 10;
+/** A country server takes 10 to 30 s per file; more files would not fit the daily traffic. */
+const COUNTRY_FILES = 5;
 /** Room for every step of a first and a second measurement at different places. */
 const MIN_FILE_BYTES = 1_000 * MB;
 /** A run stops starting new files after this, so it never meets the next one. */
@@ -46,8 +55,9 @@ const CLAIM_SECONDS = 57 * 60;
 const RESULT_TTL_SECONDS = 150 * 60;
 /** After a run that could not start, such as during an outage of Real-Debrid's API. */
 const RETRY_SECONDS = 9 * 60;
-/** One account moved 947 GB in a day unthrottled; hourly runs of 29 servers need about 440. */
-export const DAILY_BYTES_CAP = 600_000 * MB;
+/** One account moved 947 GB in a day unthrottled; hourly runs need about 770.
+ * The 5-minute check adds about 22 GB a day that is not counted here. */
+export const DAILY_BYTES_CAP = 900_000 * MB;
 
 const CLAIM_KEY = 'rd-speed:claim';
 const LATEST_KEY = 'rd-speed:latest';
@@ -57,7 +67,9 @@ const bytesKey = (now: number) => `rd-speed:bytes:${new Date(now).toISOString().
 
 export interface ServerSpeedSummary {
 	checkedAt: number;
+	/** Files read from each numbered server, and from each country server. */
 	files: number;
+	countryFiles?: number;
 	servers: ServerSpeed[];
 }
 
@@ -77,14 +89,55 @@ interface TestFile {
 	size: number;
 }
 
-/** The numbered servers with an IPv4 address in servers.txt, as "20". */
-export function parseNumberedServers(text: string): string[] {
-	const ids = new Set<string>();
+export interface DownloadServer {
+	/** "20" or "nyk1", as in `<id>-4.download.real-debrid.com`. */
+	id: string;
+	ip: string;
+}
+
+/** Every server in servers.txt that has an IPv4 address. */
+export function parseServers(text: string): DownloadServer[] {
+	const servers = new Map<string, string>();
 	for (const line of text.split('\n')) {
-		const match = line.trim().match(/^(\d+)(?:-4)?\.download\.real-debrid\.com\|\d+\.\d+\./);
-		if (match) ids.add(match[1]);
+		const match = line
+			.trim()
+			.match(/^([a-z]*\d*)(?:-4)?\.download\.real-debrid\.com\|(\d+\.\d+\.\d+\.\d+)$/);
+		if (match?.[1] && !servers.has(match[1])) servers.set(match[1], match[2]);
 	}
-	return [...ids].sort((a, b) => Number(a) - Number(b));
+	return [...servers]
+		.map(([id, ip]) => ({ id, ip }))
+		.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
+}
+
+const serverOf = (url: string) => new URL(url).hostname.split('-4.')[0].split('.')[0];
+
+/** Whether a download link works on country servers too, and not only on numbered ones. */
+export const worksEverywhere = (url: string) => isCountryServer(serverOf(url));
+
+/**
+ * A download link that works on every server. Real-Debrid makes one for the visitor address in
+ * `ip=`: a link for a country works on all country servers and on the numbered ones, while one
+ * without answers 404 in most countries. Not every server's own address gets a country link
+ * (New York's came back on server 131 on 2027-01-02), so a few are tried.
+ */
+export async function linkForEveryServer<T extends { download: string }>(
+	make: (ip?: string) => Promise<T>,
+	servers: DownloadServer[]
+): Promise<T> {
+	let fallback: T | null = null;
+	let failure: unknown;
+	for (const { ip } of servers.filter((s) => isCountryServer(s.id)).slice(0, 4)) {
+		try {
+			const made = await make(ip);
+			if (worksEverywhere(made.download)) return made;
+			fallback = made;
+		} catch (error) {
+			failure = error;
+		}
+	}
+	if (fallback) return fallback;
+	if (failure) throw failure;
+	return make();
 }
 
 export function onServer(url: string, server: string): string {
@@ -92,6 +145,9 @@ export function onServer(url: string, server: string): string {
 	target.hostname = `${server}-4.download.real-debrid.com`;
 	return target.toString();
 }
+
+const WRITE_OUT =
+	'%{http_code} %{size_download} %{time_starttransfer} %{time_total} %{time_connect} %{time_namelookup}';
 
 /** One ranged download, thrown away as it arrives. The URL goes in on stdin, not in `ps`. */
 export const downloadStep: DownloadStep = (url, offset, mb) =>
@@ -105,7 +161,7 @@ export const downloadStep: DownloadStep = (url, offset, mb) =>
 				// A server that ignores the range would otherwise send the whole film.
 				...['--max-filesize', String(mb * MB)],
 				...['--connect-timeout', '4', '--max-time', String(STEP_SECONDS)],
-				...['-w', '%{http_code} %{size_download} %{time_starttransfer} %{time_total}'],
+				...['-w', WRITE_OUT],
 			],
 			{ stdio: ['pipe', 'pipe', 'ignore'] }
 		);
@@ -117,8 +173,10 @@ export const downloadStep: DownloadStep = (url, offset, mb) =>
 		child.stdout.on('data', (chunk) => (out += chunk));
 		child.stdin.on('error', () => {});
 		child.on('close', () => {
-			const [status, bytes, ttfb, total] = out.trim().split(' ').map(Number);
-			resolve(Number.isFinite(total) ? { mb, status, bytes, ttfb, total } : failed);
+			const [status, bytes, ttfb, total, connect, lookup] = out.trim().split(' ').map(Number);
+			if (!Number.isFinite(total)) return resolve(failed);
+			const rtt = Math.max(0, connect - lookup) || undefined;
+			resolve({ mb, status, bytes, ttfb, total, rtt });
 		});
 		child.stdin.end(`url = "${url}"\nrange = "${offset}-${offset + mb * MB - 1}"\n`);
 	});
@@ -129,7 +187,7 @@ async function runLadder(
 	server: string,
 	part: number,
 	download: DownloadStep
-): Promise<{ mbps: number | null; bytes: number }> {
+): Promise<{ mbps: number | null; rttMs?: number; bytes: number }> {
 	const url = onServer(file.url, server);
 	let offset = Math.floor(file.size * part);
 	const steps: SpeedStep[] = [];
@@ -139,7 +197,11 @@ async function runLadder(
 		offset += mb * MB;
 		if (step.status !== 206 || step.bytes < mb * MB) break;
 	}
-	return { mbps: stepsToMbps(steps), bytes: steps.reduce((sum, s) => sum + s.bytes, 0) };
+	return {
+		mbps: stepsToMbps(steps),
+		...(isCountryServer(server) ? { rttMs: stepsToRttMs(steps) } : {}),
+		bytes: steps.reduce((sum, s) => sum + s.bytes, 0),
+	};
 }
 
 export async function inParallel<T>(items: T[], limit: number, work: (item: T) => Promise<void>) {
@@ -158,6 +220,7 @@ export async function measureServers(
 	files: TestFile[],
 	servers: string[],
 	download: DownloadStep,
+	atOnce: number = SERVERS_AT_ONCE,
 	now: () => number = Date.now
 ): Promise<{ readings: SpeedReading[]; files: number; bytes: number }> {
 	const started = now();
@@ -166,10 +229,13 @@ export async function measureServers(
 	let done = 0;
 	for (const [index, file] of files.entries()) {
 		if (now() - started > RUN_LIMIT_MS) break;
-		await inParallel(servers, SERVERS_AT_ONCE, async (server) => {
+		await inParallel(servers, atOnce, async (server) => {
 			const result = await runLadder(file, server, 0.3, download);
 			bytes += result.bytes;
-			readings.push({ server, file: String(index), mbps: result.mbps });
+			readings.push({
+				...{ server, file: String(index), mbps: result.mbps },
+				...(result.rttMs ? { rttMs: result.rttMs } : {}),
+			});
 		});
 		done++;
 	}
@@ -179,17 +245,17 @@ export async function measureServers(
 	for (const reading of readings) reading.bad = false;
 	const again = new Map<string, SpeedReading[]>();
 	for (const reading of readings) {
-		if (!isTroubled(reading, medians.get(reading.file) ?? null)) continue;
+		if (!isTroubled(reading, medianFor(reading, medians))) continue;
 		again.set(reading.server, [...(again.get(reading.server) ?? []), reading]);
 	}
-	await inParallel([...again], SERVERS_AT_ONCE, async ([server, bad]) => {
+	await inParallel([...again], atOnce, async ([server, bad]) => {
 		for (const reading of bad) {
 			const result = await runLadder(files[Number(reading.file)], server, 0.6, download);
 			bytes += result.bytes;
-			const second = { ...reading, mbps: result.mbps };
+			const second = { ...reading, mbps: result.mbps, rttMs: result.rttMs };
 			// Against the same median as the first time, so one result cannot turn bad later
 			// because another server recovered.
-			reading.bad = isTroubled(second, medians.get(reading.file) ?? null);
+			reading.bad = isTroubled(second, medianFor(reading, medians));
 			if (result.mbps !== null) reading.mbps = Math.max(reading.mbps ?? 0, result.mbps);
 		}
 	});
@@ -208,7 +274,7 @@ async function rdApi<T>(key: string, path: string, body?: URLSearchParams): Prom
 }
 
 /** The largest files of the check's own account, one per torrent. */
-async function pickFiles(key: string): Promise<TestFile[]> {
+async function pickFiles(key: string, servers: DownloadServer[]): Promise<TestFile[]> {
 	const torrents = await rdApi<Array<{ status: string; bytes: number; links: string[] }>>(
 		key,
 		'/torrents?limit=100'
@@ -221,10 +287,14 @@ async function pickFiles(key: string): Promise<TestFile[]> {
 	const files: TestFile[] = [];
 	for (const link of links) {
 		try {
-			const made = await rdApi<{ download: string; filesize: number }>(
-				key,
-				'/unrestrict/link',
-				new URLSearchParams({ link })
+			const made = await linkForEveryServer(
+				(ip) =>
+					rdApi<{ download: string; filesize: number }>(
+						key,
+						'/unrestrict/link',
+						new URLSearchParams({ link, ...(ip ? { ip } : {}) })
+					),
+				servers
 			);
 			if (made.filesize >= MIN_FILE_BYTES) {
 				files.push({ url: made.download, size: made.filesize });
@@ -236,10 +306,10 @@ async function pickFiles(key: string): Promise<TestFile[]> {
 	return files;
 }
 
-async function fetchServers(): Promise<string[]> {
+export async function fetchServers(): Promise<DownloadServer[]> {
 	const response = await fetch(SERVERS_LIST_URL, { signal: AbortSignal.timeout(API_TIMEOUT_MS) });
 	if (!response.ok) throw new Error(`The server list answered HTTP ${response.status}`);
-	return parseNumberedServers(await response.text());
+	return parseServers(await response.text());
 }
 
 let redis: Redis | null = null;
@@ -261,8 +331,8 @@ function defaultRedis(): SpeedRedis | null {
 export type SpeedRunOutcome = 'done' | 'not-configured' | 'off' | 'not-due' | 'cap' | 'no-data';
 
 /**
- * Runs the check when it is due. Any replica may be asked on any tick, so the hour is claimed
- * in Redis first, and a run that dies waits for the next hour instead of starting over.
+ * Runs the check when it is due. The hour is claimed in Redis first, so two processes
+ * never run it together, and a run that dies waits for the next hour instead of starting over.
  */
 export async function runServerSpeedCheck(
 	store: SpeedRedis | null = defaultRedis(),
@@ -273,10 +343,11 @@ export async function runServerSpeedCheck(
 	if (await store.get(OFF_KEY)) return 'off';
 	if (!(await store.set(CLAIM_KEY, '1', 'EX', CLAIM_SECONDS, 'NX'))) return 'not-due';
 
-	let servers: string[];
+	let servers: DownloadServer[];
 	let files: TestFile[];
 	try {
-		[servers, files] = await Promise.all([fetchServers(), pickFiles(key)]);
+		servers = await fetchServers();
+		files = await pickFiles(key, servers);
 	} catch (error) {
 		await store.set(CLAIM_KEY, '1', 'EX', RETRY_SECONDS);
 		throw error;
@@ -288,7 +359,11 @@ export async function runServerSpeedCheck(
 
 	// Booked before the first byte with every measurement repeated, and corrected afterwards:
 	// a run that dies still counts. One that crosses midnight is booked on its first day.
-	const planned = servers.length * files.length * BYTES_PER_LADDER * 2;
+	const numbered = servers.map((s) => s.id).filter((id) => !isCountryServer(id));
+	const country = servers.map((s) => s.id).filter(isCountryServer);
+	const countryFiles = files.filter((f) => worksEverywhere(f.url)).slice(0, COUNTRY_FILES);
+	const ladders = numbered.length * files.length + country.length * countryFiles.length;
+	const planned = ladders * BYTES_PER_LADDER * 2;
 	const dayKey = bytesKey(Date.now());
 	const booked = await store.incrby(dayKey, planned);
 	await store.expire(dayKey, 2 * 24 * 60 * 60);
@@ -299,18 +374,21 @@ export async function runServerSpeedCheck(
 	}
 
 	const started = Date.now();
-	const result = await measureServers(files, servers, download);
+	const near = await measureServers(files, numbered, download);
+	const far = await measureServers(countryFiles, country, download, COUNTRY_SERVERS_AT_ONCE);
+	const bytes = near.bytes + far.bytes;
 	const summary: ServerSpeedSummary = {
 		checkedAt: Date.now(),
-		files: result.files,
-		servers: judgeServers(result.readings),
+		files: near.files,
+		countryFiles: far.files,
+		servers: judgeServers([...near.readings, ...far.readings]),
 	};
 	await store.set(LATEST_KEY, JSON.stringify(summary), 'EX', RESULT_TTL_SECONDS);
-	await store.incrby(dayKey, result.bytes - planned);
+	await store.incrby(dayKey, bytes - planned);
 	const bad = summary.servers.filter((s) => s.verdict !== 'fast');
 	console.log(
-		`[ServerSpeed] ${servers.length} servers, ${result.files} files, ` +
-			`${(result.bytes / 1e9).toFixed(1)} GB in ${Math.round((Date.now() - started) / 1000)} s; ` +
+		`[ServerSpeed] ${summary.servers.length} servers, ${near.files} and ${far.files} files, ` +
+			`${(bytes / 1e9).toFixed(1)} GB in ${Math.round((Date.now() - started) / 1000)} s; ` +
 			`not fast: ${bad.map((s) => `${s.server} ${s.verdict}`).join(', ') || 'none'}`
 	);
 	return 'done';

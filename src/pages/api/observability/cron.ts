@@ -1,7 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 
-import { startServerSpeedCheck } from '@/lib/observability/serverSpeedCheck';
-import { runHealthCheckNow } from '@/lib/observability/streamServersHealth';
+import { runServerChecks } from '@/lib/observability/serverChecks';
 import { runTorrentioHealthCheckNow } from '@/lib/observability/torrentioHealth';
 import {
 	reconcileContentRequests,
@@ -81,16 +80,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 		});
 	}
 
-	// Takes minutes, once an hour, so nothing here waits for it.
-	startServerSpeedCheck();
-
 	try {
 		// Run the Real-Debrid and Torrentio health checks in parallel. They touch
 		// unrelated upstreams, so a slow one never delays the other. TorBox is
 		// absent on purpose: it is measured from real user traffic instead of a
 		// probe of our own (see getTorBoxObservabilityStats).
 		const [streamMetrics] = await Promise.all([
-			runHealthCheckNow(),
+			runServerChecks(),
 			runTorrentioHealthCheckNow(),
 		]);
 

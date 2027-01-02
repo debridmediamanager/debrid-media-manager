@@ -3,10 +3,12 @@ import { describe, expect, it } from 'vitest';
 import {
 	judgeServers,
 	stepsToMbps,
+	stepsToRttMs,
 	withAnswering,
 	type SpeedReading,
 	type SpeedStep,
 } from './serverSpeedVerdict';
+import countries from './testdata/rd-country-servers-2027-01-02.json';
 import recorded from './testdata/rd-slow-servers-2027-01-01.json';
 
 const readings: SpeedReading[] = Object.entries(recorded.files).flatMap(([file, servers]) =>
@@ -43,6 +45,41 @@ describe('the slowdown recorded on 2027-01-01', () => {
 		expect(verdictOf('131')).toBe('some');
 		const first = readings.filter((r) => r.file === 'file-1');
 		expect(verdictOf('131', first)).toBe('down');
+	});
+});
+
+describe('the country servers recorded on 2027-01-02', () => {
+	const far: SpeedReading[] = Object.entries(countries.files).flatMap(([file, servers]) =>
+		Object.entries(servers as Record<string, SpeedStep[]>).map(([server, steps]) => ({
+			...{ server, file, mbps: stepsToMbps(steps), rttMs: stepsToRttMs(steps) },
+		}))
+	);
+	const verdicts = new Map(judgeServers(far).map((s) => [s.server, s.verdict]));
+
+	it('has all 46', () => expect(verdicts.size).toBe(46));
+
+	it('finds the ones that crawled or refused, next to healthy neighbours', () => {
+		const slow = [...verdicts].filter(([, v]) => v === 'slow').map(([server]) => server);
+		expect(slow).toEqual(['chi1', 'chi9', 'sgpo1', 'syd5']);
+		expect(['chi4', 'chi7', 'chi8', 'sgp1'].map((s) => verdicts.get(s))).toEqual(
+			Array(4).fill('fast')
+		);
+	});
+
+	it('does not blame distance', () => {
+		// 60 Mbit/s is under a third of what Tel Aviv gave, and all Sao Paulo can give.
+		for (const id of ['sao1', 'akl1', 'hkg1', 'tyo1', 'scl1', 'tlv1', 'nyk1']) {
+			expect(verdicts.get(id)).toBe('fast');
+		}
+	});
+
+	it('never compares them with numbered servers', () => {
+		const near = ['1', '2', '3'].flatMap((server) =>
+			Object.keys(countries.files).map((file) => ({ server, file, mbps: 900 }))
+		);
+		const all = new Map(judgeServers([...far, ...near]).map((s) => [s.server, s.verdict]));
+		expect([...verdicts].every(([server, v]) => all.get(server) === v)).toBe(true);
+		expect(all.get('1')).toBe('fast');
 	});
 });
 

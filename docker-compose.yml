@@ -27,6 +27,7 @@ services:
       - .env.local
     environment:
       - REDIS_URL=redis://redis:6379
+      - SERVER_CHECKS_URL=http://checks:3000
       # The V8 heap is ~150-300 MB; RSS reached 3.4 GB in 3 h, ~700 MB of it in
       # glibc's 64 MB per-thread malloc arenas (2026-11-10).
       - MALLOC_ARENA_MAX=2
@@ -74,6 +75,38 @@ services:
       resources:
         limits:
           memory: 5G
+
+  # Real-Debrid server checks (src/lib/observability/serverChecks.ts). They start hundreds of
+  # curl processes and read about 1.7 Gbit/s; inside a web replica that froze it until its
+  # health check killed it (2027-01-02). No port: only the cron tick in web calls it.
+  checks:
+    image: dmm-prod:${DMM_IMAGE_TAG:-latest}
+    env_file:
+      - .env
+      - .env.local
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - MALLOC_ARENA_MAX=2
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '2'
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+      update_config:
+        order: start-first
+        failure_action: rollback
+        monitor: 30s
+      resources:
+        limits:
+          cpus: '4'
+          memory: 1G
 
   # Swarm deletes a container's log with its task, five tasks per replica, so
   # a busy deploy day left about four hours of history. This copies every

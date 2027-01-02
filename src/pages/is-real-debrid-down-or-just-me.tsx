@@ -133,8 +133,10 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 
 	// Stream Health Logic - determines overall status
 	const workingStream = stats.workingStream;
+	const answering = new Set(workingStream.workingServers.map((s) => s.server.split('-4.')[0]));
+	// Only those counted as working now: the 5-minute check can cover fewer than the hourly one.
 	const slowServers = (stats.serverSpeed?.servers ?? []).filter(
-		(s) => s.verdict === 'slow'
+		(s) => s.verdict === 'slow' && answering.has(s.server)
 	).length;
 	// A slow server answers but cannot play most films, so it does not count as usable.
 	const usableRate =
