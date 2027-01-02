@@ -1,6 +1,6 @@
 // Hourly speed check of Real-Debrid's numbered download servers, the ones that serve most
-// films. The check in streamServersHealth reads one byte from the location servers, so a
-// server that answers but crawls passes it: on 2027-01-01 servers 20 and 21 gave one film
+// films. streamServersHealth only asks whether servers answer, and one that answers but
+// crawls passes that: on 2027-01-01 servers 20 and 21 gave one film
 // 0.5 to 16 Mbit/s and the status page showed nothing.
 //
 // Each server sends 1, 2, 4, 8, 16 and 32 MB of each test file, one request after another,
@@ -42,7 +42,10 @@ const RUN_LIMIT_MS = 20 * 60_000;
 
 /** Just under the hour: the cron ticks every 5 minutes and the next tick may come early. */
 const CLAIM_SECONDS = 57 * 60;
-const RESULT_TTL_SECONDS = 6 * 60 * 60;
+/** Two runs and a half: an older result is not shown as the current speed. */
+const RESULT_TTL_SECONDS = 150 * 60;
+/** After a run that could not start, such as during an outage of Real-Debrid's API. */
+const RETRY_SECONDS = 9 * 60;
 /** One account moved 947 GB in a day unthrottled; hourly runs of 29 servers need about 440. */
 export const DAILY_BYTES_CAP = 600_000 * MB;
 
@@ -139,7 +142,7 @@ async function runLadder(
 	return { mbps: stepsToMbps(steps), bytes: steps.reduce((sum, s) => sum + s.bytes, 0) };
 }
 
-async function inParallel<T>(items: T[], limit: number, work: (item: T) => Promise<void>) {
+export async function inParallel<T>(items: T[], limit: number, work: (item: T) => Promise<void>) {
 	const queue = [...items];
 	await Promise.all(
 		Array.from({ length: Math.min(limit, queue.length) }, async () => {
@@ -270,8 +273,18 @@ export async function runServerSpeedCheck(
 	if (await store.get(OFF_KEY)) return 'off';
 	if (!(await store.set(CLAIM_KEY, '1', 'EX', CLAIM_SECONDS, 'NX'))) return 'not-due';
 
-	const [servers, files] = await Promise.all([fetchServers(), pickFiles(key)]);
-	if (servers.length === 0 || files.length === 0) return 'no-data';
+	let servers: string[];
+	let files: TestFile[];
+	try {
+		[servers, files] = await Promise.all([fetchServers(), pickFiles(key)]);
+	} catch (error) {
+		await store.set(CLAIM_KEY, '1', 'EX', RETRY_SECONDS);
+		throw error;
+	}
+	if (servers.length === 0 || files.length === 0) {
+		await store.set(CLAIM_KEY, '1', 'EX', RETRY_SECONDS);
+		return 'no-data';
+	}
 
 	// Booked before the first byte with every measurement repeated, and corrected afterwards:
 	// a run that dies still counts. One that crosses midnight is booked on its first day.
@@ -313,14 +326,16 @@ export function startServerSpeedCheck(): void {
 	});
 }
 
-/** The last run, or null when there is none from the past six hours. */
+/** The last run, or null when there is none recent enough. */
 export async function getServerSpeed(
 	store: SpeedRedis | null = defaultRedis()
 ): Promise<ServerSpeedSummary | null> {
 	if (!store) return null;
 	try {
 		const raw = await store.get(LATEST_KEY);
-		return raw ? (JSON.parse(raw) as ServerSpeedSummary) : null;
+		const speed = raw ? (JSON.parse(raw) as ServerSpeedSummary) : null;
+		const recent = speed && Date.now() - speed.checkedAt < RESULT_TTL_SECONDS * 1000;
+		return recent ? speed : null;
 	} catch {
 		return null;
 	}

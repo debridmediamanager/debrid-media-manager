@@ -1,16 +1,29 @@
-// Stream server health check module.
-// Tests Real-Debrid location-based servers by unrestricting a link with each server's IP,
-// then verifying the download URL works with a Range request.
-// Pass percentage = working servers / total servers.
-// All data is stored in MySQL.
-// Health checks are triggered by cron job, not in-memory scheduler.
+// Which Real-Debrid servers answer, asked on every cron tick (5 minutes).
+//
+// It is the first step of the hourly speed check (serverSpeedCheck.ts) on its own: 1 MB from
+// each numbered server and from one server per location. An hourly run alone would show an
+// outage up to an hour late. A server that fails is asked once more before it counts as
+// failed. It says nothing about speed; 1 MB is over before a connection is up to speed.
+//
+// Results go to MySQL and also feed the history charts.
 
 import { repository } from '@/services/repository';
+
+import {
+	downloadStep,
+	inParallel,
+	onServer,
+	parseNumberedServers,
+	type DownloadStep,
+} from './serverSpeedCheck';
 
 const REQUEST_TIMEOUT_MS = 5000;
 const UNRESTRICT_TIMEOUT_MS = 10000;
 const TEST_LINK = 'https://real-debrid.com/d/H757DI7ELP4NC';
 const RD_API_BASE = 'https://api.real-debrid.com/rest/1.0';
+const PROBE_MB = 1;
+/** Nothing is refused at 32 reads at once (2027-01-02). */
+const SERVERS_AT_ONCE = 32;
 const SERVERS_LIST_URL =
 	'https://nzimhzbfnannoxumremm.supabase.co/storage/v1/object/public/public-files/servers.txt';
 
@@ -69,13 +82,20 @@ function pickLowestPerLocation(
 	return Array.from(bestPerLocation.values()).map((entry) => entry.server);
 }
 
+interface ServerList {
+	/** One server per location; each only takes a link made for its own address. */
+	locations: Array<{ id: string; host: string; ip: string }>;
+	/** Numbered servers, as "20"; any of them takes any link. */
+	numbered: string[];
+}
+
 /**
  * Fetches the server list from the remote servers.txt file.
  * Parses lines like "akl1-4.download.real-debrid.com|79.127.173.209"
  * Only includes IPv4 entries (host containing -4).
  * Picks the lowest-numbered instance per location (e.g. chi1 over chi2).
  */
-async function fetchServerList(): Promise<Array<{ id: string; host: string; ip: string }>> {
+async function fetchServerList(): Promise<ServerList> {
 	const controller = new AbortController();
 	const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
@@ -85,7 +105,7 @@ async function fetchServerList(): Promise<Array<{ id: string; host: string; ip: 
 
 		if (!response.ok) {
 			console.error(`[StreamHealth] Failed to fetch server list: HTTP ${response.status}`);
-			return [];
+			return { locations: [], numbered: [] };
 		}
 
 		const text = await response.text();
@@ -104,21 +124,23 @@ async function fetchServerList(): Promise<Array<{ id: string; host: string; ip: 
 			allServers.push({ id: host, host, ip });
 		}
 
-		return pickLowestPerLocation(allServers);
+		return {
+			locations: pickLowestPerLocation(allServers),
+			numbered: parseNumberedServers(text),
+		};
 	} catch (error) {
 		clearTimeout(timeoutId);
 		console.error('[StreamHealth] Failed to fetch server list:', error);
-		return [];
+		return { locations: [], numbered: [] };
 	}
 }
 
 /**
- * Unrestricts the test link routed to a specific server IP.
- * Returns the download URL for that server.
+ * Makes a download link for the test file, for one server when given its IP.
  */
 async function unrestrictForServer(
 	accessToken: string,
-	serverIp: string
+	serverIp?: string
 ): Promise<{ download: string } | { error: string }> {
 	const controller = new AbortController();
 	const timeoutId = setTimeout(() => controller.abort(), UNRESTRICT_TIMEOUT_MS);
@@ -126,7 +148,7 @@ async function unrestrictForServer(
 	try {
 		const params = new URLSearchParams();
 		params.append('link', TEST_LINK);
-		params.append('ip', serverIp);
+		if (serverIp) params.append('ip', serverIp);
 
 		const response = await fetch(`${RD_API_BASE}/unrestrict/link`, {
 			method: 'POST',
@@ -155,124 +177,75 @@ async function unrestrictForServer(
 	}
 }
 
-/**
- * Tests a single server by unrestricting a link routed to its IP,
- * then making a Range request against the download URL.
- */
-async function testServer(
-	server: { id: string; host: string; ip: string },
-	accessToken: string
+/** Whether the server behind `link` sends the first step; asked twice before it is failed. */
+async function probe(
+	id: string,
+	link: { download: string } | { error: string },
+	download: DownloadStep
 ): Promise<WorkingStreamServerStatus> {
-	const checkedAt = Date.now();
-
-	// Step 1: Unrestrict to get a download URL routed to this server
-	const unrestrictResult = await unrestrictForServer(accessToken, server.ip);
-	if ('error' in unrestrictResult) {
-		return {
-			id: server.id,
-			url: TEST_LINK,
-			status: null,
-			contentLength: null,
-			ok: false,
-			checkedAt,
-			error: unrestrictResult.error,
-			latencyMs: null,
-		};
+	const result: WorkingStreamServerStatus = {
+		id,
+		url: TEST_LINK,
+		status: null,
+		contentLength: null,
+		ok: false,
+		checkedAt: Date.now(),
+		error: 'error' in link ? link.error : null,
+		latencyMs: null,
+	};
+	if ('error' in link) return result;
+	for (let attempt = 0; attempt < 2 && !result.ok; attempt++) {
+		const step = await download(link.download, attempt * PROBE_MB * 1_000_000, PROBE_MB);
+		result.status = step.status || null;
+		result.contentLength = step.bytes;
+		result.ok = step.status === 206 && step.bytes > 0;
+		result.error = result.ok ? null : step.status ? `HTTP ${step.status}` : 'No answer';
+		result.latencyMs = result.ok ? step.ttfb * 1000 : null;
 	}
-
-	const downloadUrl = unrestrictResult.download;
-
-	// Step 2: Test the download URL with a Range request
-	const controller = new AbortController();
-	const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-
-	try {
-		const startTime = performance.now();
-		const response = await fetch(downloadUrl, {
-			method: 'GET',
-			headers: { Range: 'bytes=0-0' },
-			signal: controller.signal,
-		});
-		const endTime = performance.now();
-		clearTimeout(timeoutId);
-
-		const status = response.status;
-		const header = response.headers.get('content-length');
-		const contentLength = header ? Number(header) : null;
-		const latencyMs = endTime - startTime;
-
-		if (status === 206) {
-			return {
-				id: server.id,
-				url: downloadUrl,
-				status,
-				contentLength,
-				ok: true,
-				checkedAt,
-				error: null,
-				latencyMs,
-			};
-		}
-
-		return {
-			id: server.id,
-			url: downloadUrl,
-			status,
-			contentLength,
-			ok: false,
-			checkedAt,
-			error: status === 200 ? 'HTTP 200 (Range ignored)' : `HTTP ${status}`,
-			latencyMs: null,
-		};
-	} catch (error) {
-		clearTimeout(timeoutId);
-		const errorMsg =
-			error instanceof Error
-				? error.name === 'AbortError'
-					? 'Timeout'
-					: error.message
-				: 'Unknown error';
-
-		return {
-			id: server.id,
-			url: downloadUrl,
-			status: null,
-			contentLength: null,
-			ok: false,
-			checkedAt,
-			error: errorMsg,
-			latencyMs: null,
-		};
-	}
+	return result;
 }
 
-/**
- * Tests all servers by unrestricting a link to each server's IP and checking the download URL.
- */
-async function inspectServers(): Promise<WorkingStreamServerStatus[]> {
+/** Asks every server for the first step. */
+async function inspectServers(download: DownloadStep): Promise<WorkingStreamServerStatus[]> {
 	const accessToken = process.env.REALDEBRID_KEY;
 	if (!accessToken) {
 		console.error('[StreamHealth] REALDEBRID_KEY not set, skipping health check');
 		return [];
 	}
 
-	const servers = await fetchServerList();
-	if (servers.length === 0) {
+	const { locations, numbered } = await fetchServerList();
+	if (locations.length === 0 && numbered.length === 0) {
 		console.error('[StreamHealth] No servers found, skipping health check');
 		return [];
 	}
 
-	console.log(`[StreamHealth] Testing ${servers.length} servers via unrestrict`);
-
-	const results = await Promise.all(servers.map((server) => testServer(server, accessToken)));
-
+	let shared = numbered.length > 0 ? await unrestrictForServer(accessToken) : null;
+	// All numbered servers hang on this one request, so a single failure is not an outage.
+	if (shared && 'error' in shared) shared = await unrestrictForServer(accessToken);
+	const jobs = [
+		...numbered.map((server) => async () => {
+			const link =
+				shared && 'download' in shared
+					? { download: onServer(shared.download, server) }
+					: (shared as { error: string });
+			return probe(`${server}-4.download.real-debrid.com`, link, download);
+		}),
+		...locations.map(
+			(server) => async () =>
+				probe(server.id, await unrestrictForServer(accessToken, server.ip), download)
+		),
+	];
+	const results: WorkingStreamServerStatus[] = [];
+	await inParallel(jobs, SERVERS_AT_ONCE, async (job) => {
+		results.push(await job());
+	});
 	return results;
 }
 
 /**
  * Executes a health check. Called by cron job.
  */
-async function executeCheck(): Promise<void> {
+async function executeCheck(download: DownloadStep): Promise<void> {
 	if (checkInProgress) {
 		console.log('[StreamHealth] Check already in progress, skipping');
 		return;
@@ -280,7 +253,7 @@ async function executeCheck(): Promise<void> {
 
 	checkInProgress = true;
 	try {
-		const statuses = await inspectServers();
+		const statuses = await inspectServers(download);
 		if (statuses.length === 0) {
 			console.log('[StreamHealth] No statuses to process, skipping DB updates');
 			return;
@@ -390,8 +363,8 @@ export function getStreamStatusesFromDb() {
  * Called by cron job endpoint.
  * Returns the updated metrics after the check completes.
  */
-export async function runHealthCheckNow() {
-	await executeCheck();
+export async function runHealthCheckNow(download: DownloadStep = downloadStep) {
+	await executeCheck(download);
 	return repository.getStreamHealthMetrics();
 }
 
@@ -399,8 +372,8 @@ export const __testing = {
 	reset() {
 		checkInProgress = false;
 	},
-	async runNow() {
-		return runHealthCheckNow();
+	async runNow(download: DownloadStep) {
+		return runHealthCheckNow(download);
 	},
 	async fetchServers() {
 		return fetchServerList();

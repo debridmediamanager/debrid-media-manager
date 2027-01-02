@@ -107,11 +107,13 @@ describe('HistoryAggregationService', () => {
 			});
 			prismaMock.streamHealthHourly.update.mockResolvedValue({});
 
-			await service.recordStreamHealthSnapshot(snapshotData);
+			await service.recordStreamHealthSnapshot({ ...snapshotData, totalServers: 20 });
 
 			expect(prismaMock.streamHealthHourly.update).toHaveBeenCalledWith(
 				expect.objectContaining({
 					data: expect.objectContaining({
+						// With the working count, or a longer server list reads as 39 of 24.
+						totalServers: 20,
 						checksInHour: 3,
 						minLatencyMs: 40,
 						maxLatencyMs: 200,

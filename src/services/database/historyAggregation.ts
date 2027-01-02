@@ -103,6 +103,7 @@ export class HistoryAggregationService extends DatabaseClient {
 				await this.prisma.streamHealthHourly.update({
 					where: { hour },
 					data: {
+						totalServers: data.totalServers,
 						workingServers: Math.round(
 							(existing.workingServers * existing.checksInHour +
 								data.workingServers) /

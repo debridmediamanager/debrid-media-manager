@@ -2,6 +2,7 @@ import { RdOverallStats } from '@/services/database/rdOperational';
 import { repository } from '@/services/repository';
 import { redactCheck } from './redactResolveKey';
 import { getServerSpeed, type ServerSpeedSummary } from './serverSpeedCheck';
+import { withAnswering } from './serverSpeedVerdict';
 
 import {
 	getStreamMetricsFromDb,
@@ -34,7 +35,15 @@ export interface CompactWorkingStreamMetrics {
 	avgLatencyMs: number | null;
 	fastestServer: string | null;
 	recentChecks: RecentCheckResult[];
+	/** The check has stopped running, so its last answer says nothing about now. */
+	stale?: boolean;
 }
+
+/** Four missed ticks of the 5-minute check. */
+const STALE_AFTER_MS = 20 * 60_000;
+
+/** "20-4.download.real-debrid.com" as "20", the name the speed check uses. */
+const shortId = (host: string) => host.replace(/-4\.download\.real-debrid\.com$/, '');
 
 export interface TorrentioUrlCheckResult {
 	url: string;
@@ -63,7 +72,7 @@ export interface RealDebridObservabilityStats {
 	workingStream: CompactWorkingStreamMetrics;
 	rdApi: RdOverallStats | null;
 	torrentio: TorrentioHealthMetrics | null;
-	/** Null until a run has finished, and when the last is over six hours old. */
+	/** Null until a run has finished, and when the last one is too old to show. */
 	serverSpeed?: ServerSpeedSummary | null;
 }
 
@@ -90,8 +99,28 @@ export async function getRealDebridObservabilityStatsFromDb(): Promise<RealDebri
 		}))
 		.sort((a, b) => (a.latencyMs ?? Infinity) - (b.latencyMs ?? Infinity));
 
+	const stale =
+		streamMetrics.lastChecked !== null &&
+		Date.now() - streamMetrics.lastChecked > STALE_AFTER_MS;
+	const current =
+		serverSpeed && !stale
+			? {
+					...serverSpeed,
+					servers: withAnswering(serverSpeed.servers, {
+						// An answer from before the run cannot clear a failure the run found.
+						up: new Set(
+							(streamMetrics.lastChecked ?? 0) > serverSpeed.checkedAt
+								? workingServers.map((s) => shortId(s.server))
+								: []
+						),
+						failed: new Set(streamMetrics.failedServers.map(shortId)),
+					}),
+				}
+			: serverSpeed;
+
 	return {
 		workingStream: {
+			stale,
 			total: streamMetrics.total,
 			working: streamMetrics.working,
 			rate: streamMetrics.rate,
@@ -110,7 +139,7 @@ export async function getRealDebridObservabilityStatsFromDb(): Promise<RealDebri
 			})),
 		},
 		rdApi: rdStats,
-		serverSpeed,
+		serverSpeed: current,
 		torrentio: {
 			inProgress: isTorrentioHealthCheckInProgress(),
 			recentChecks: torrentioChecks.map(redactCheck).map((check) => ({

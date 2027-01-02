@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { judgeServers, stepsToMbps, type SpeedReading, type SpeedStep } from './serverSpeedVerdict';
+import {
+	judgeServers,
+	stepsToMbps,
+	withAnswering,
+	type SpeedReading,
+	type SpeedStep,
+} from './serverSpeedVerdict';
 import recorded from './testdata/rd-slow-servers-2027-01-01.json';
 
 const readings: SpeedReading[] = Object.entries(recorded.files).flatMap(([file, servers]) =>
@@ -53,6 +59,23 @@ describe('judgeServers', () => {
 	it('does not call stalled servers fast when most of them stall', () => {
 		const all = [...of('1', [0]), ...of('2', [0]), ...of('3', [0]), ...of('4', [500])];
 		expect(verdictOf('1', all)).toBe('slow');
+	});
+});
+
+describe('withAnswering', () => {
+	const hourly = judgeServers([
+		{ server: '20', file: '0', mbps: 600 },
+		{ server: '21', file: '0', mbps: null },
+		{ server: '22', file: '0', mbps: 600 },
+	]);
+
+	it('marks a server that stopped since the run, and clears one that came back', () => {
+		const now = withAnswering(hourly, { up: new Set(['21', '22']), failed: new Set(['20']) });
+		expect(now.map((s) => [s.server, s.verdict])).toEqual([
+			['20', 'down'],
+			['21', 'some'],
+			['22', 'fast'],
+		]);
 	});
 });
 

@@ -59,7 +59,7 @@ describe('RealDebridStatusPage client refresh', () => {
 		}
 	});
 
-	it('renders working stream card', async () => {
+	it('renders the download server card', async () => {
 		const mockFetch = vi.fn().mockResolvedValue({
 			ok: true,
 			json: () => Promise.resolve(baseStats),
@@ -69,11 +69,11 @@ describe('RealDebridStatusPage client refresh', () => {
 		const { getByTestId } = render(<RealDebridStatusPage />);
 
 		// Wait for data to load
-		await waitFor(() => expect(getByTestId('working-stream-card')).toBeTruthy());
+		await waitFor(() => expect(getByTestId('server-speed-card')).toBeTruthy());
 
-		const workingStreamCard = getByTestId('working-stream-card');
-		expect(workingStreamCard).toBeTruthy();
-		expect(within(workingStreamCard).getByText('Stream Server Check')).toBeTruthy();
+		const card = getByTestId('server-speed-card');
+		expect(card).toBeTruthy();
+		expect(within(card).getByText('Download Servers')).toBeTruthy();
 		expect(getByTestId('status-answer').textContent).toBe('Waiting for data');
 		expect(getByTestId('status-freshness').textContent?.startsWith('Last updated:')).toBe(true);
 	});
@@ -104,6 +104,41 @@ describe('RealDebridStatusPage client refresh', () => {
 		const { getByRole } = render(<RealDebridStatusPage />);
 
 		await waitFor(() => expect(getByRole('heading', { level: 1 })).toHaveTextContent(headline));
+	});
+
+	const slow = (n: number) => ({
+		checkedAt: Date.now(),
+		files: 10,
+		servers: Array.from({ length: n }, (_, i) => ({
+			...{ server: String(20 + i), verdict: 'slow' as const, mbps: 9 },
+			...{ slowFiles: 8, failedFiles: 0, files: 10 },
+		})),
+	});
+
+	it.each([
+		['two slow servers', 2, 53, {}, 'Real-Debrid is Operational', '2 servers are slow.'],
+		['a fifth of them slow', 12, 53, {}, 'Real-Debrid is Partially Degraded', '12 servers'],
+		['every server slow', 29, 29, {}, 'Real-Debrid is Partially Degraded', '29 servers'],
+		['a check that stopped', 0, 53, { stale: true }, 'Waiting for data', 'No recent check'],
+	])('with %s', async (_name, slowCount, total, over, headline, line) => {
+		setMockFetch(
+			vi.fn().mockResolvedValue({
+				ok: true,
+				json: () =>
+					Promise.resolve({
+						...baseStats,
+						serverSpeed: slow(slowCount),
+						workingStream: {
+							...buildWorkingStream(),
+							...{ working: total, total, rate: 1 },
+							...over,
+						},
+					}),
+			})
+		);
+		const { getByTestId, getByText } = render(<RealDebridStatusPage />);
+		await waitFor(() => expect(getByTestId('status-answer')).toHaveTextContent(headline));
+		expect(getByText(new RegExp(line.replace('.', '\\.')))).toBeTruthy();
 	});
 
 	it('promotes Debrid Media Manager with an external CTA link', async () => {

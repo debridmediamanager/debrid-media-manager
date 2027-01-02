@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { DownloadStep } from './serverSpeedCheck';
 import { __testing } from './streamServersHealth';
 
 // Mock the repository to prevent actual database calls
@@ -41,8 +42,7 @@ lax1-6.download.real-debrid.com|2a02:6ea0:c867::161
 lax2-4.download.real-debrid.com|143.244.49.162
 tyo1-4.download.real-debrid.com|143.244.40.65
 tyo1-6.download.real-debrid.com|2a02:6ea0:d34b::65`;
-// After filtering: skip IPv6 (-6), skip numeric (20-4), pick lowest per location
-// Result: akl1-4, chi1-4, lax1-4, tyo1-4 = 4 servers
+// Locations, IPv4 only and the lowest of each: akl1, chi1, lax1, tyo1. Numbered: 20.
 
 function mockResponse(status: number, headers: MockHeaders = {}, body?: object | string) {
 	const normalized: Record<string, string> = {};
@@ -72,34 +72,23 @@ function mockUnrestrictResponse(location: string) {
 	);
 }
 
-function mockPartialContentResponse(headers: MockHeaders = {}) {
-	return mockResponse(206, { 'content-length': '1', ...headers });
-}
-
 function mockServerListResponse() {
 	return mockResponse(200, {}, FAKE_SERVERS_TXT);
 }
 
-function createFetchMock(options?: { downloadFails?: boolean; unrestrictFails?: boolean }) {
+function createFetchMock(options?: { unrestrictFails?: boolean }) {
 	return vi.fn().mockImplementation(async (url: string, init?: RequestInit) => {
-		// Server list fetch
-		if (url.includes('supabase.co')) {
-			return mockServerListResponse();
-		}
-		// Unrestrict API call
-		if (url.includes('/unrestrict/link')) {
-			if (options?.unrestrictFails) {
-				return mockResponse(403, {});
-			}
-			return mockUnrestrictResponse('test');
-		}
-		// Download Range request
-		if (options?.downloadFails) {
-			throw new Error('Connection refused');
-		}
-		return mockPartialContentResponse();
+		if (url.includes('supabase.co')) return mockServerListResponse();
+		if (options?.unrestrictFails) return mockResponse(503, {});
+		// A link for an address comes back on that server, as Real-Debrid makes it.
+		const ip = new URLSearchParams(init?.body as string).get('ip');
+		const host = ip && FAKE_SERVERS_TXT.split('\n').find((l) => l.endsWith(`|${ip}`));
+		return mockUnrestrictResponse(host ? host.split('.')[0] : '41-4');
 	});
 }
+
+const answer = (mb: number) => ({ mb, status: 206, bytes: mb * 1e6, ttfb: 0.05, total: 0.2 });
+const silence = (mb: number) => ({ mb, status: 0, bytes: 0, ttfb: 0, total: 4 });
 
 describe('streamServersHealth', () => {
 	let originalFetch: typeof fetch;
@@ -108,6 +97,7 @@ describe('streamServersHealth', () => {
 	beforeEach(() => {
 		originalFetch = globalThis.fetch;
 		process.env.REALDEBRID_KEY = 'test-token';
+		globalThis.fetch = createFetchMock() as unknown as typeof fetch;
 		__testing.reset();
 	});
 
@@ -118,93 +108,86 @@ describe('streamServersHealth', () => {
 		__testing.reset();
 	});
 
-	it('fetches and parses server list, filtering to IPv4 location servers and picking lowest per location', async () => {
-		globalThis.fetch = createFetchMock() as unknown as typeof fetch;
+	async function run(download: DownloadStep) {
+		const { repository } = await import('@/services/repository');
+		await __testing.runNow(download);
+		const stored = vi.mocked(repository.upsertStreamHealthResults).mock.calls[0]?.[0] ?? [];
+		return {
+			repository,
+			ok: stored.filter((r) => r.ok).map((r) => r.host.split('-4.')[0]),
+			failed: stored.filter((r) => !r.ok),
+		};
+	}
 
+	it('takes one IPv4 server per location and every numbered server', async () => {
 		const servers = await __testing.fetchServers();
-		const hosts = servers.map((s) => s.host);
-
-		// Should pick lowest instance per location, IPv4 only, no numeric servers
-		expect(servers.length).toBe(4);
-		expect(hosts).toContain('akl1-4.download.real-debrid.com');
-		expect(hosts).toContain('chi1-4.download.real-debrid.com');
-		expect(hosts).toContain('lax1-4.download.real-debrid.com');
-		expect(hosts).toContain('tyo1-4.download.real-debrid.com');
-
-		// Should NOT include numeric servers, IPv6, or higher instances
-		expect(hosts).not.toContain('20-4.download.real-debrid.com');
-		expect(hosts).not.toContain('chi2-4.download.real-debrid.com');
-		expect(hosts).not.toContain('chi3-4.download.real-debrid.com');
-		expect(hosts).not.toContain('lax2-4.download.real-debrid.com');
+		expect(servers.locations.map((s) => s.host.split('-4.')[0])).toEqual([
+			'akl1',
+			'chi1',
+			'lax1',
+			'tyo1',
+		]);
+		expect(servers.numbered).toEqual(['20']);
 	});
 
-	it('persists results to database after a run', async () => {
-		const { repository } = await import('@/services/repository');
-		globalThis.fetch = createFetchMock() as unknown as typeof fetch;
-
-		await __testing.runNow();
-
-		expect(repository.upsertStreamHealthResults).toHaveBeenCalled();
-		expect(repository.recordStreamHealthSnapshot).toHaveBeenCalled();
+	it('reads 1 MB from each on the link that server accepts, and records it everywhere', async () => {
+		const download = vi.fn<DownloadStep>(async (_url, _offset, mb) => answer(mb));
+		const { ok, repository } = await run(download);
+		expect(ok.sort()).toEqual(['20', 'akl1', 'chi1', 'lax1', 'tyo1']);
+		expect(
+			download.mock.calls.map(([url]) => new URL(url).hostname.split('-4.')[0]).sort()
+		).toEqual(['20', 'akl1', 'chi1', 'lax1', 'tyo1']);
+		expect(download.mock.calls.every(([, , mb]) => mb === 1)).toBe(true);
+		const snapshot = vi.mocked(repository.recordStreamHealthSnapshot).mock.calls[0][0];
+		expect(snapshot).toMatchObject({ totalServers: 5, workingServers: 5, failedServers: [] });
 		expect(repository.recordServerReliability).toHaveBeenCalled();
 		expect(repository.recordStreamCheckResult).toHaveBeenCalled();
-	}, 30000);
+	});
 
-	it('calls unrestrict API with server IP and then tests download URL', async () => {
-		const fetchMock = createFetchMock();
-		globalThis.fetch = fetchMock as unknown as typeof fetch;
+	it('asks a failed server once more, and fails it only when both fail', async () => {
+		const asked = new Map<string, number>();
+		const { failed } = await run(async (url, _offset, mb) => {
+			const host = new URL(url).hostname.split('-4.')[0];
+			asked.set(host, (asked.get(host) ?? 0) + 1);
+			if (host === 'akl1') return silence(mb);
+			return host === '20' && asked.get(host) === 1 ? silence(mb) : answer(mb);
+		});
+		expect(failed.map((r) => [r.host.split('-4.')[0], r.error])).toEqual([
+			['akl1', 'No answer'],
+		]);
+		expect(asked.get('20')).toBe(2);
+		expect(asked.get('chi1')).toBe(1);
+	});
 
-		await __testing.runNow();
+	it('counts a server that answers slowly as answering', async () => {
+		const { failed } = await run(async (_url, _offset, mb) => ({
+			...{ mb, status: 206, bytes: 300_000, ttfb: 1, total: 6 },
+		}));
+		expect(failed).toEqual([]);
+	});
 
-		// 1 server list fetch + 4 unrestrict calls + 4 Range request calls = 9 total
-		expect(fetchMock).toHaveBeenCalledTimes(9);
+	it('fails every server when Real-Debrid makes no links', async () => {
+		globalThis.fetch = createFetchMock({ unrestrictFails: true }) as unknown as typeof fetch;
+		const download = vi.fn<DownloadStep>();
+		const { failed } = await run(download);
+		expect(failed.map((r) => r.error)).toEqual(Array(5).fill('Unrestrict HTTP 503'));
+		expect(download).not.toHaveBeenCalled();
+	});
 
-		// Verify unrestrict calls include ip parameter
-		const unrestrictCalls = fetchMock.mock.calls.filter((call) =>
-			(call[0] as string).includes('/unrestrict/link')
-		);
-		expect(unrestrictCalls.length).toBe(4);
-		for (const [, init] of unrestrictCalls) {
-			const body = init?.body as string;
-			expect(body).toContain('ip=');
-		}
-	}, 30000);
+	it('does not call an outage on one failed link request', async () => {
+		const real = createFetchMock();
+		let refused = 0;
+		globalThis.fetch = vi.fn(async (url: string, init?: RequestInit) => {
+			const shared = url.includes('/unrestrict/') && !String(init?.body).includes('ip=');
+			return shared && refused++ === 0 ? mockResponse(503, {}) : real(url, init);
+		}) as unknown as typeof fetch;
+		const { failed } = await run(async (_url, _offset, mb) => answer(mb));
+		expect(failed).toEqual([]);
+	});
 
-	it('handles unrestrict failure gracefully', async () => {
-		const { repository } = await import('@/services/repository');
-		const fetchMock = createFetchMock({ unrestrictFails: true });
-		globalThis.fetch = fetchMock as unknown as typeof fetch;
-
-		await __testing.runNow();
-
-		// Should still record results (all failed)
-		expect(repository.upsertStreamHealthResults).toHaveBeenCalled();
-		// 1 server list + 4 unrestrict calls (no download calls since unrestrict failed)
-		expect(fetchMock).toHaveBeenCalledTimes(5);
-	}, 30000);
-
-	it('handles download failure gracefully', async () => {
-		const { repository } = await import('@/services/repository');
-		const fetchMock = createFetchMock({ downloadFails: true });
-		globalThis.fetch = fetchMock as unknown as typeof fetch;
-
-		await __testing.runNow();
-
-		expect(repository.upsertStreamHealthResults).toHaveBeenCalled();
-		// All servers should be recorded as failed
-		const calls = (repository.recordStreamHealthSnapshot as ReturnType<typeof vi.fn>).mock
-			.calls;
-		expect(calls[0][0].workingServers).toBe(0);
-	}, 30000);
-
-	it('skips health check when REALDEBRID_KEY is not set', async () => {
+	it('does nothing without REALDEBRID_KEY', async () => {
 		delete process.env.REALDEBRID_KEY;
-
-		const fetchMock = vi.fn();
-		globalThis.fetch = fetchMock as unknown as typeof fetch;
-
-		await __testing.runNow();
-
-		expect(fetchMock).not.toHaveBeenCalled();
+		await run(vi.fn<DownloadStep>());
+		expect(globalThis.fetch).not.toHaveBeenCalled();
 	});
 });

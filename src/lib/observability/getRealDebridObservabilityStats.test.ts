@@ -14,12 +14,15 @@ vi.mock('./streamServersHealth', () => ({
 	isHealthCheckInProgress: vi.fn(),
 }));
 
+vi.mock('./serverSpeedCheck', () => ({ getServerSpeed: vi.fn().mockResolvedValue(null) }));
+
 vi.mock('./torrentioHealth', () => ({
 	isTorrentioHealthCheckInProgress: vi.fn(),
 }));
 
 import { repository } from '@/services/repository';
 import { getRealDebridObservabilityStatsFromDb } from './getRealDebridObservabilityStats';
+import { getServerSpeed } from './serverSpeedCheck';
 import {
 	getStreamMetricsFromDb,
 	getStreamStatusesFromDb,
@@ -89,6 +92,63 @@ describe('getRealDebridObservabilityStatsFromDb', () => {
 		expect(result.torrentio?.recentChecks[0].urls[0].url).toBe(
 			'https://torrentio.strem.fun/resolve/realdebrid/***/a/null/0/F.mkv'
 		);
+	});
+
+	it('shows a server that stopped answering as down before the next speed run', async () => {
+		const fast = {
+			verdict: 'fast' as const,
+			mbps: 600,
+			slowFiles: 0,
+			failedFiles: 0,
+			files: 10,
+		};
+		vi.mocked(getServerSpeed).mockResolvedValue({
+			checkedAt: 1,
+			files: 10,
+			servers: ['20', '21'].map((server) => ({ server, ...fast })),
+		});
+		const failedServers = ['21-4.download.real-debrid.com'];
+		mockGetStreamMetrics.mockResolvedValue({ ...defaultMetrics(), failedServers });
+		const verdicts = async () =>
+			(await getRealDebridObservabilityStatsFromDb()).serverSpeed?.servers.map(
+				(s) => `${s.server} ${s.verdict}`
+			);
+		expect(await verdicts()).toEqual(['21 down', '20 fast']);
+
+		// A check that stopped running says nothing about now.
+		const lastChecked = Date.now() - 21 * 60_000;
+		mockGetStreamMetrics.mockResolvedValue({ ...defaultMetrics(), failedServers, lastChecked });
+		expect(await verdicts()).toEqual(['20 fast', '21 fast']);
+		expect((await getRealDebridObservabilityStatsFromDb()).workingStream.stale).toBe(true);
+		vi.mocked(getServerSpeed).mockResolvedValue(null);
+	});
+
+	it('keeps a failure the speed run found after the last answer', async () => {
+		const down = {
+			verdict: 'down' as const,
+			mbps: null,
+			slowFiles: 0,
+			failedFiles: 9,
+			files: 9,
+		};
+		mockGetStreamStatuses.mockResolvedValue([
+			{ host: '20-4.download.real-debrid.com', ok: true, latencyMs: 1 },
+		] as any);
+		const verdict = async (ranAgo: number) => {
+			vi.mocked(getServerSpeed).mockResolvedValue({
+				checkedAt: Date.now() - ranAgo,
+				files: 9,
+				servers: [{ server: '20', ...down }],
+			});
+			mockGetStreamMetrics.mockResolvedValue({
+				...defaultMetrics(),
+				lastChecked: Date.now() - 60_000,
+			});
+			return (await getRealDebridObservabilityStatsFromDb()).serverSpeed?.servers[0].verdict;
+		};
+		expect(await verdict(1000)).toBe('down');
+		expect(await verdict(120_000)).toBe('some');
+		vi.mocked(getServerSpeed).mockResolvedValue(null);
 	});
 
 	it('returns complete stats structure', async () => {

@@ -11,7 +11,6 @@ import {
 	Globe,
 	Loader2,
 	RefreshCw,
-	Wifi,
 	WifiOff,
 } from 'lucide-react';
 import type { NextPage } from 'next';
@@ -52,7 +51,7 @@ function isRealDebridObservabilityPayload(value: unknown): value is RealDebridOb
 	return true;
 }
 
-/** Share of stream servers working at or above which the headline says so. */
+/** Share of servers answering and not slow, at or above which the headline says so. */
 const STREAM_UP_RATE = 0.8;
 /** Below this share the headline calls it down; between the two, degraded. */
 const STREAM_DOWN_RATE = 0.5;
@@ -112,7 +111,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 
 	const pageTitle = 'Is Real-Debrid Down Or Just Me?';
 	const defaultDescription =
-		'Live Real-Debrid availability dashboard covering account, torrent, and unrestrict endpoints.';
+		'Live Real-Debrid status: which download servers answer, how fast each one is, and the API success rate.';
 
 	// Loading State
 	if (loading || !stats) {
@@ -134,10 +133,14 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 
 	// Stream Health Logic - determines overall status
 	const workingStream = stats.workingStream;
-	const workingServers = workingStream?.workingServers ?? [];
-	const failedServers = workingStream?.failedServers ?? [];
-	// Use the actual server rate (working/total) for status determination
-	const streamPct = workingStream.total > 0 ? Math.round(workingStream.rate * 100) : null;
+	const slowServers = (stats.serverSpeed?.servers ?? []).filter(
+		(s) => s.verdict === 'slow'
+	).length;
+	// A slow server answers but cannot play most films, so it does not count as usable.
+	const usableRate =
+		workingStream.total > 0
+			? Math.max(0, workingStream.working - slowServers) / workingStream.total
+			: 0;
 
 	// RD API Health
 	const rdApi = stats.rdApi;
@@ -154,17 +157,15 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 			? Math.round((torrentioPassedCount / torrentioTotalChecks) * 100)
 			: null;
 
-	// Determine status based on stream health (working servers / total servers)
-	// Four bands, as TorBox's page has. The stream card turns amber between them,
-	// and the headline used to say "Operational" over an amber card.
+	// "Down" is only for servers that do not answer; slow ones can at most make it degraded.
 	const state: StatusState =
-		workingStream.total === 0
+		workingStream.total === 0 || workingStream.stale
 			? 'idle'
-			: workingStream.rate >= STREAM_UP_RATE
-				? 'up'
-				: workingStream.rate >= STREAM_DOWN_RATE
+			: workingStream.rate < STREAM_DOWN_RATE
+				? 'down'
+				: usableRate < STREAM_UP_RATE
 					? 'degraded'
-					: 'down';
+					: 'up';
 
 	const statusMeta: Record<
 		StatusState,
@@ -179,7 +180,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 	> = {
 		idle: {
 			label: 'Waiting for data',
-			description: 'Collecting initial samples...',
+			description: 'No recent check of the download servers.',
 			colorClass: 'text-slate-400',
 			bgColorClass: 'bg-slate-500/10',
 			borderColorClass: 'border-slate-500/20',
@@ -187,7 +188,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 		},
 		up: {
 			label: 'Real-Debrid is Operational',
-			description: 'Stream servers responding',
+			description: 'Download servers are answering.',
 			colorClass: 'text-emerald-400',
 			bgColorClass: 'bg-emerald-500/10',
 			borderColorClass: 'border-emerald-500/20',
@@ -195,7 +196,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 		},
 		degraded: {
 			label: 'Real-Debrid is Partially Degraded',
-			description: 'Some stream servers not responding',
+			description: 'Some download servers are slow or not answering.',
 			colorClass: 'text-amber-400',
 			bgColorClass: 'bg-amber-500/10',
 			borderColorClass: 'border-amber-500/20',
@@ -203,7 +204,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 		},
 		down: {
 			label: 'Real-Debrid is Down',
-			description: 'Stream servers not responding',
+			description: 'Most download servers are not answering.',
 			colorClass: 'text-rose-500',
 			bgColorClass: 'bg-rose-500/10',
 			borderColorClass: 'border-rose-500/20',
@@ -249,7 +250,9 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 						}
 					>
 						<p className="mt-2 text-sm text-gray-400">
-							Live monitoring of Real-Debrid stream server availability.
+							{currentStatus.description}
+							{slowServers > 0 &&
+								` ${slowServers} ${slowServers === 1 ? 'server is' : 'servers are'} slow.`}
 						</p>
 
 						<div className="flex flex-wrap items-center gap-x-4 text-xs font-medium text-gray-400">
@@ -270,95 +273,12 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 						</div>
 					</PageHeader>
 
-					{/* Stream Health & Info */}
-					<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-						<div
-							data-testid="working-stream-card"
-							className="rounded-lg border border-gray-700 bg-gray-800/50 p-4"
-						>
-							<h3 className="flex items-center gap-2 text-sm font-medium text-slate-300">
-								<Wifi className="h-4 w-4" />
-								Stream Server Check
-							</h3>
-							<div className="mt-4">
-								<div className="flex items-baseline gap-2">
-									<span
-										className={`text-3xl font-bold ${
-											workingStream.total === 0
-												? 'text-slate-400'
-												: workingStream.rate >= STREAM_UP_RATE
-													? 'text-emerald-400'
-													: workingStream.rate >= STREAM_DOWN_RATE
-														? 'text-amber-400'
-														: 'text-rose-500'
-										}`}
-									>
-										{workingStream.total > 0
-											? `${Math.round(workingStream.rate * 100)}%`
-											: '—'}
-									</span>
-									<span className="text-sm text-slate-400">
-										{workingStream.total > 0
-											? `${workingStream.working}/${workingStream.total} servers`
-											: 'no data yet'}
-									</span>
-								</div>
-								{workingServers.length > 0 && (
-									<div className="mt-3 sibling-space-y-1.5">
-										<div className="text-xs font-medium text-emerald-400">
-											Working servers ({workingServers.length})
-										</div>
-										<div className="flex flex-wrap gap-1">
-											{workingServers.map((s) => (
-												<span
-													key={s.server}
-													className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-xs text-emerald-400"
-													title={
-														s.latencyMs
-															? `${Math.round(s.latencyMs)}ms`
-															: 'OK'
-													}
-												>
-													{s.server
-														.replace('.download.real-debrid.com', '')
-														.toUpperCase()}
-													{s.latencyMs && (
-														<span className="ml-1 text-emerald-300">
-															{Math.round(s.latencyMs)}ms
-														</span>
-													)}
-												</span>
-											))}
-										</div>
-									</div>
-								)}
-								{failedServers.length > 0 && (
-									<div className="mt-3 sibling-space-y-1.5">
-										<div className="text-xs font-medium text-rose-400">
-											Failed servers ({failedServers.length})
-										</div>
-										<div className="flex flex-wrap gap-1">
-											{failedServers.map((server) => (
-												<span
-													key={server}
-													className="rounded bg-rose-500/20 px-1.5 py-0.5 text-xs text-rose-400"
-												>
-													{server
-														.replace('.download.real-debrid.com', '')
-														.toUpperCase()}
-												</span>
-											))}
-										</div>
-									</div>
-								)}
-								{workingStream.total > 0 && (
-									<div className="mt-3 text-xs text-slate-400">
-										Latencies measured from Germany
-									</div>
-								)}
-							</div>
-						</div>
+					<ServerSpeedCard
+						speed={stats.serverSpeed ?? null}
+						answering={workingStream.stale ? null : workingStream}
+					/>
 
+					<div className="grid gap-4 md:grid-cols-2">
 						<div
 							data-testid="rd-api-card"
 							className="rounded-lg border border-gray-700 bg-gray-800/50 p-4"
@@ -535,8 +455,6 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 						</div>
 					</div>
 
-					{stats.serverSpeed && <ServerSpeedCard speed={stats.serverSpeed} />}
-
 					<div className="rounded-lg border border-gray-700 bg-gray-800/50 p-4">
 						<h3 className="flex items-center gap-2 text-lg font-medium text-white">
 							<span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
@@ -566,8 +484,8 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 								Debrid Media Manager
 							</a>
 							, a free, open source dashboard for Real-Debrid, AllDebrid, and TorBox.
-							We run automated health checks every 5 minutes to monitor stream server
-							and{' '}
+							Every 5 minutes we check that Real-Debrid&apos;s download servers
+							answer, and once an hour how fast they are. We also check{' '}
 							<a
 								className="font-semibold text-sky-300 hover:text-white"
 								href="https://torrentio.strem.fun/configure"
@@ -576,7 +494,7 @@ const RealDebridStatusPage: NextPage & { disableLibraryProvider?: boolean } = ()
 							>
 								Torrentio
 							</a>{' '}
-							availability, and measure download speed once an hour.
+							every 5 minutes.
 						</p>
 					</div>
 				</div>

@@ -247,6 +247,48 @@ describe('runServerSpeedCheck', () => {
 		expect(download).not.toHaveBeenCalled();
 	});
 
+	it('tries again on the next ticks, not in an hour, when a run could not start', async () => {
+		const ttl: Array<[string, number]> = [];
+		const set = redis.set.bind(redis);
+		redis.set = async (key, value, ex, seconds, nx) => {
+			ttl.push([key, seconds]);
+			return set(key, value, ex, seconds, nx);
+		};
+		const working = globalThis.fetch;
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => new Response('', { status: 503 }))
+		);
+		await expect(
+			runServerSpeedCheck(
+				store(),
+				at(() => 500)
+			)
+		).rejects.toThrow('503');
+		expect(ttl.at(-1)).toEqual(['rd-speed:claim', 9 * 60]);
+		expect(redis.booked()).toBe(0);
+		redis.data.delete('rd-speed:claim');
+		vi.stubGlobal('fetch', working);
+		expect(
+			await runServerSpeedCheck(
+				store(),
+				at(() => 500)
+			)
+		).toBe('done');
+	});
+
+	it('does not show a result older than two and a half hours, whatever its expiry', async () => {
+		const put = (minutes: number) =>
+			redis.data.set(
+				'rd-speed:latest',
+				JSON.stringify({ checkedAt: Date.now() - minutes * 60_000, files: 1, servers: [] })
+			);
+		put(149);
+		expect(await getServerSpeed(store())).not.toBeNull();
+		put(151);
+		expect(await getServerSpeed(store())).toBeNull();
+	});
+
 	it('shows nothing rather than failing when Redis is down', async () => {
 		redis.get = async () => {
 			throw new Error('down');

@@ -114,7 +114,7 @@ describe('HistoryCharts', () => {
 		render(<HistoryCharts />);
 
 		await waitFor(() => {
-			expect(screen.getByText('Stream Server Health')).toBeInTheDocument();
+			expect(screen.getByText('Download Servers Answering')).toBeInTheDocument();
 		});
 		expect(screen.getByText('API Success Rate')).toBeInTheDocument();
 		expect(screen.getByText('Torrentio Resolver Health')).toBeInTheDocument();
@@ -150,7 +150,7 @@ describe('HistoryCharts', () => {
 		render(<HistoryCharts />);
 
 		await waitFor(() => {
-			expect(screen.getByText('Stream Server Health')).toBeInTheDocument();
+			expect(screen.getByText('Download Servers Answering')).toBeInTheDocument();
 		});
 		expect(screen.queryByText('API Success Rate')).not.toBeInTheDocument();
 		expect(screen.queryByText('Torrentio Resolver Health')).not.toBeInTheDocument();
@@ -161,7 +161,7 @@ describe('HistoryCharts', () => {
 		render(<HistoryCharts />);
 
 		await waitFor(() => {
-			expect(screen.getByText('Stream Server Health')).toBeInTheDocument();
+			expect(screen.getByText('Download Servers Answering')).toBeInTheDocument();
 		});
 
 		fetchMock.mockClear();
@@ -208,7 +208,7 @@ describe('HistoryCharts', () => {
 		await userEvent.click(screen.getByRole('button', { name: /Retry/i }));
 
 		await waitFor(() => {
-			expect(screen.getByText('Stream Server Health')).toBeInTheDocument();
+			expect(screen.getByText('Download Servers Answering')).toBeInTheDocument();
 		});
 	});
 });

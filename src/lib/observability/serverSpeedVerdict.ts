@@ -86,6 +86,32 @@ export function fileMedians(readings: SpeedReading[]): Map<string, number | null
 	return new Map([...byFile].map(([file, list]) => [file, median(list)]));
 }
 
+/**
+ * Corrects an hourly result with which servers answer right now: one that stopped since is
+ * down, and one that came back is no longer.
+ */
+export function withAnswering(
+	servers: ServerSpeed[],
+	answering: { up: Set<string>; failed: Set<string> }
+): ServerSpeed[] {
+	return sortServers(
+		servers.map((s) => {
+			if (answering.failed.has(s.server)) return { ...s, verdict: 'down' };
+			if (s.verdict === 'down' && answering.up.has(s.server))
+				return { ...s, verdict: 'some' };
+			return s;
+		})
+	);
+}
+
+function sortServers(servers: ServerSpeed[]): ServerSpeed[] {
+	return [...servers].sort(
+		(a, b) =>
+			ORDER[a.verdict] - ORDER[b.verdict] ||
+			a.server.localeCompare(b.server, 'en', { numeric: true })
+	);
+}
+
 const ORDER: Record<SpeedVerdict, number> = { down: 0, slow: 1, some: 2, fast: 3 };
 
 /** One verdict per server, worst first. */
@@ -95,8 +121,8 @@ export function judgeServers(readings: SpeedReading[]): ServerSpeed[] {
 	for (const reading of readings) {
 		byServer.set(reading.server, [...(byServer.get(reading.server) ?? []), reading]);
 	}
-	return [...byServer]
-		.map(([server, own]): ServerSpeed => {
+	return sortServers(
+		[...byServer].map(([server, own]): ServerSpeed => {
 			const failedFiles = own.filter((r) => r.mbps === null).length;
 			const troubled = own.filter(
 				(r) => r.bad ?? isTroubled(r, medians.get(r.file) ?? null)
@@ -119,9 +145,5 @@ export function judgeServers(readings: SpeedReading[]): ServerSpeed[] {
 				files: own.length,
 			};
 		})
-		.sort(
-			(a, b) =>
-				ORDER[a.verdict] - ORDER[b.verdict] ||
-				a.server.localeCompare(b.server, 'en', { numeric: true })
-		);
+	);
 }

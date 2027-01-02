@@ -342,7 +342,7 @@ export function HistoryCharts() {
 					{hasStreamData && (
 						<div className="rounded-xl border border-white/10 bg-black/20 p-4">
 							<h3 className="mb-4 text-sm font-medium text-slate-200">
-								Stream Server Health
+								Download Servers Answering
 							</h3>
 							<ResponsiveContainer width="100%" height={200}>
 								<AreaChart data={streamChartData}>
