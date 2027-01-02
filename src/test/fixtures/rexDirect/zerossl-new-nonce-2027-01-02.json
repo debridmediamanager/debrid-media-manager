@@ -1,0 +1,28 @@
+{
+	"capturedAt": "2027-01-02T09:54:37Z",
+	"get": {
+		"status": 204,
+		"headers": {
+			"access-control-allow-origin": "*",
+			"cache-control": "max-age=0, no-cache, no-store",
+			"connection": "keep-alive",
+			"content-type": "application/octet-stream",
+			"date": "Sat, 02 Jan 2027 09:54:37 GMT",
+			"link": "<https://acme.zerossl.com/v2/DV90>;rel=\"index\"",
+			"replay-nonce": "YeSfEm8lFFF_iciPp898OqkeJ6iwuTpB5HKIp-w02NE",
+			"server": "nginx",
+			"strict-transport-security": "max-age=31536000; includeSubDomains"
+		}
+	},
+	"head": {
+		"status": 504,
+		"headers": {
+			"connection": "close",
+			"content-length": "160",
+			"content-type": "text/html",
+			"date": "Sat, 02 Jan 2027 09:54:37 GMT",
+			"server": "nginx"
+		}
+	},
+	"url": "https://acme.zerossl.com/v2/DV90/newNonce"
+}

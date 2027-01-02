@@ -76,9 +76,27 @@ export function rexDirectCertCoversLan(certificate: string, hostname: string): b
 	return acme.crypto.readCertificateInfo(certificate).domains.altNames.includes(`*.${hostname}`);
 }
 
+/**
+ * Ask for nonces with GET. The package only sends HEAD, which ZeroSSL answered with 504
+ * for minutes to hours at a time from 2027-01-01 20:36 UTC while GET on the same URL kept
+ * working, so orders failed before they began. RFC 8555 §7.2 has a CA serve both.
+ */
+function nonceByGet(client: acme.Client): void {
+	const { http } = client.api;
+	http.getNonce = async () => {
+		const response = await http.request(await http.getResourceUrl('newNonce'), 'get');
+		const nonce = response.headers['replay-nonce'];
+		if (!nonce) {
+			throw new Error(`rex-direct: the CA gave no nonce (HTTP ${response.status})`);
+		}
+		return nonce;
+	};
+}
+
 export async function issueRexDirectCert(hostname: string): Promise<IssuedCert> {
 	const { accountKey, externalAccountBinding, email, directoryUrl } = config();
 	const client = new acme.Client({ directoryUrl, accountKey, externalAccountBinding });
+	nonceByGet(client);
 	const privateKey = await acme.crypto.createPrivateEcdsaKey();
 	// The names go in the SAN only: a CommonName holds at most 64 characters, and a
 	// 32-hex `<hash>.rex-direct.debridmediamanager.com` is 66, which ZeroSSL refused at

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const auto = vi.fn();
 vi.mock('@geektr/acme-dns01', () => ({
 	Client: vi.fn(function () {
-		return { auto };
+		return { auto, api: { http: {} } };
 	}),
 	directory: { zerossl: { production: 'https://acme.zerossl.com/v2/DV90' } },
 	// The package's own default, which aborts any single request after 30 s.
